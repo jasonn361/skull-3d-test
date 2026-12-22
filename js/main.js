@@ -1,6 +1,6 @@
 // Start-up and wiring between the 3D view and the page controls.
 import { Viewer, THREE } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -441,7 +441,7 @@ async function start() {
   syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
 
-  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, findUnloaded, openFound,
+  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, findUnloaded, openFound, openWhole,
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
@@ -938,7 +938,8 @@ function switchUrl( entry, select = null, extra = null ) {
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
   // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
-  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
+  // (whole: a row of the Relations tab that names a whole of the other view, js/feat_relations.js openAsked)
+  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel', 'whole' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -1008,12 +1009,14 @@ function switchSection( entry, select = null, extra = null ) {
 // A thing the search found that this page has not loaded (js/find_index.js): the view that shows it, opened with
 // it selected. In a region of the view, its layer is added to the view (as the layer's own button does); in
 // another region that region is opened, with its layer when the thing is not of the bones' model.
+// (hit.whole: the thing is the first part of this whole, which the new view opens: js/feat_relations.js)
 function openFound( hit ) {
-  if ( hit.near && addLayer?.( hit.layer, hit.id ) ) return;
+  const whole = hit.whole || null;
+  if ( hit.near && addLayer?.( hit.layer, hit.id, whole ) ) return;
   const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
   const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
   const entry = id && sectionById( id );
-  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? null : { off: offFor( id, layers ) } );
+  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? ( whole && { whole } ) : { off: offFor( id, layers ), whole } );
 }
 
 // A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as
@@ -1025,6 +1028,36 @@ function findUnloaded( id, again ) {
   if ( ! index ) return null;
   if ( ! index.entries ) { const read = index.load(); if ( again ) read.then( again, () => {} ); return undefined; }
   return index.entries.length ? index.hit( id, others.view ) : undefined;
+}
+
+// A row of the Relations tab that names a whole the app has a card for (the carpal bones, the upper teeth, the
+// iliopsoas: js/feat_relations.js wholeOf). The whole is shown as the review shows a group of parts
+// (js/review_model.js tintParts): nothing selected, so the model is in one piece, its parts shown; the feature
+// tints them and brings them into view. Its card opens as it does from the parts list. The way back is kept as
+// for a jump to a part: the back button of the card returns to the part and its row (coordinator, 2026-12-22:
+// "open that whole and light up all of it").
+function openWhole( card, ids, back = true ) {
+  const from = back ? viewer.selected : null, parts = ids.filter( ( id ) => viewer.parts.has( id ) );
+  const type = sectionCard?.content?.cards.get( card )?.type;
+  if ( ( back && ! from ) || ! parts.length || ( type !== 'group' && type !== 'region' ) || featureAction( 'blockPartPick' ) ) return false;
+  const lock = window.skullApp?.partLock;
+  if ( lock ) { partLocked( lock ); return false; }
+  if ( back ) navStack.push( { part: from, tab: sectionCard.active || null, state: relationsFeature()?.snapshot() || null } );
+  while ( navStack.length > 5 ) navStack.shift();
+  jumping = true;
+  try {
+    viewer.setPartsHidden( parts.filter( ( id ) => viewer.parts.get( id ).hidden ), false );
+    viewer.select( null );
+    // the model in one piece, as during the review: a whole is seen where it is (going back selects the part
+    // again, which spreads the model again if that is how she has it)
+    if ( viewer.apartPending ) viewer.cancelApartSoon();
+    if ( viewer.apart.on ) viewer.setApart( false, 0 );
+  } finally { jumping = false; }
+  sectionCard.openGroup( card, manifest, state, null );
+  cardSelected();
+  syncBack();
+  updateInsets();
+  return true;
 }
 
 // content/layers.json, once: the names of the layers (tree headings, picker rows, layer buttons)
@@ -1044,7 +1077,7 @@ const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers :
 // The layer buttons of the Parts panel and the layer bar in the view (two layers or more): a layer on or off
 // (person, 2026-12-17: only these toggles hide a layer, "Show all" does not bring it back)
 let layerBar = null;
-let addLayer = null; // ( layer, select ): the view with that layer added, opened (with a part selected); false when there is none
+let addLayer = null; // ( layer, select, whole ): the view with that layer added, opened (with a part selected, or a whole opened); false when there is none
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
   const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
@@ -1060,12 +1093,12 @@ function wireLayerChips() {
   const loaded = ( id ) => partsOf( id ).length > 0;
   // (select: a part found by the search in a layer that is not in the view, opened in the new one with that part
   // selected and in view. A layer added by its own button takes the view as it stands along: carry, see carryView)
-  addLayer = ( id, select = null ) => {
+  addLayer = ( id, select = null, whole = null ) => {
     const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
     const target = M?.resolve( REGISTRY, sel.regions, on );
     const entry = target && sectionById( target );
     if ( ! entry || entry === section ) return false;
-    switchSection( entry, select, select ? { off: offFor( target, on ) } : { off: offFor( target, on ), carry: true } );
+    switchSection( entry, select, select ? { off: offFor( target, on ), whole } : { off: offFor( target, on ), carry: true } );
     return true;
   };
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
@@ -1611,7 +1644,7 @@ function syncBack() {
     back.addEventListener( 'click', goBack );
     $( 'card' ).querySelector( '.card-head' ).before( back );
   }
-  const text = fill( t( 'rel_back' ), { name: nameOf( viewer.parts.get( step.part )?.def ) } );
+  const text = fill( t( 'rel_back' ), { name: nameCap( viewer.parts.get( step.part )?.def ) } );
   if ( back.textContent !== text ) back.textContent = text;
   back.dataset.to = step.part;
   if ( back.hidden ) { back.hidden = false; updateInsets(); }
@@ -1622,12 +1655,20 @@ function syncBack() {
 function openGroupCard( id, names ) {
   if ( featureAction( 'blockPartPick' ) ) return;
   if ( ! sectionCard?.openGroup( id, manifest, state, names ) ) return;
+  forgetWhole();
   cardSelected();
   updateInsets();
 }
+// With nothing selected the way back belongs to the whole a row opened (openWhole): it goes when that card is
+// closed or another group's card is opened.
+function forgetWhole() {
+  if ( viewer.selected || ! navStack.length ) return;
+  navStack.length = 0;
+  syncBack();
+}
 
 function closeCard() {
-  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  if ( sectionCard?.closeGroup() ) { forgetWhole(); onSelect( viewer.selected, true ); }
   else viewer.select( null );
 }
 

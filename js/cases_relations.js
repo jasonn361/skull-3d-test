@@ -228,7 +228,23 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'relations: one accordion on a laptop or a lying iPad, two columns on an upright iPad',
       root().dataset.layout === ( ! wide && $( 'app' ).clientWidth >= 700 ? 'two' : 'one' ) && !! panel.querySelector( '.rel-right' ) === ! narrow, { layout: root().dataset.layout, wide, width: $( 'app' ).clientWidth } );
     const order = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
-    test( 'relations: the groups are always the same seven in the same order', order.join() === RELATION_GROUPS.join(), order );
+    test( 'relations: the groups stand in one order, and only the ones this kind of card can never have rows in are left out', order.join() === index.groupsFor( top.id ).join()
+      && RELATION_GROUPS.every( ( group ) => order.includes( group ) || ! index.counts( top.id, 'all' )[ group ] ), order );
+    // "Attachments" stands on a muscle's card alone: a bone, a ligament, a nerve or a vessel is attached nowhere
+    // (coordinator, 2026-12-22), and no group with rows is ever left out
+    const kinds = new Map(), groupBad = [];
+    for ( const card of cards ) {
+      const layer = index.entity( card.id )?.layer, drawn = index.groupsFor( card.id );
+      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
+      if ( ! kinds.has( layer ) ) kinds.set( layer, card );
+    }
+    for ( const [ layer, card ] of kinds ) {
+      await show( card.part );
+      const boxes = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
+      if ( boxes.join() !== index.groupsFor( card.id ).join() ) groupBad.push( layer + ' ' + card.id + ': ' + boxes.join() );
+    }
+    await show( top.part );
+    test( 'relations: only a muscle has the group of its attachments, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
     if ( narrow ) test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
     else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
     const depthBad = [];
@@ -243,7 +259,7 @@ export async function runCases( app, { check, stage, out } ) {
         // Core and All the same: no switch, the page just shows the rows; otherwise the switch carries the counts
         if ( twin ) { if ( panel.querySelector( '#rel-depth' ) ) depthBad.push( card.id + ' ' + depth + ' switch shown though Core = All' ); }
         else if ( pressed?.dataset.depth !== depth || Number( pressed.dataset.count ) !== counts.total ) depthBad.push( card.id + ' ' + depth + ' control' );
-        for ( const group of RELATION_GROUPS ) {
+        for ( const group of index.groupsFor( card.id ) ) {
           if ( countOf( group ) !== counts[ group ] ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' count' );
           if ( ! counts[ group ] ) continue;
           feature.toggleGroup( group );
@@ -377,8 +393,18 @@ export async function runCases( app, { check, stage, out } ) {
     // is not loaded (the list of the part search)
     const inPage = ( end ) => { const part = modelPartId( index.boneOf( end ) || end, viewer.parts ); return !! part && ! viewer.parts.get( part )?.missing; };
     const away = ( end ) => [ end, index.entity( end ) ? index.boneOf( end ) : null ].some( ( id ) => { const hit = id && unloaded( id ); return !! hit && ! hit.held; } );
+    // a far end that names a whole is asked through its parts: content/relation_types.json "wholes" (the quadriceps:
+    // its four heads), else its members, down to the last (the carpal bones)
+    const partsOf = ( end, seen = new Set() ) => {
+      if ( seen.has( end ) ) return [];
+      seen.add( end );
+      const list = index.wholes[ end ]?.parts || index.entity( end )?.members || [];
+      return list.length ? list.flatMap( ( id ) => partsOf( id, seen ) ) : [ end ];
+    };
+    const known = ( end ) => [ end, ...partsOf( end ) ];
+    const wholeCard = ( id ) => { const type = app.sectionCard?.content?.cards.get( id )?.type; return type === 'group' || type === 'region'; };
     const bad3d = [];
-    let no3d = 0, arrows = 0, far = 0;
+    let no3d = 0, arrows = 0, far = 0, wholes = 0;
     for ( const card of cards.slice( 0, 4 ) ) {
       for ( const group of RELATION_GROUPS ) {
         if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
@@ -387,19 +413,24 @@ export async function runCases( app, { check, stage, out } ) {
           const go = row.querySelector( '.rel-go' ), mark = row.querySelector( '.rel-no3d' );
           if ( go ) {
             arrows ++;
-            // to a part of the model that is not the card's own, or to a thing that is not loaded (never both)
-            const here = !! go.dataset.to && viewer.parts.has( go.dataset.to ) && go.dataset.to !== card.part && ! go.dataset.found;
-            const there = ! go.dataset.to && !! unloaded( go.dataset.found ) && ! unloaded( go.dataset.found ).held && go.dataset.where === ( unloaded( go.dataset.found ).near ? 'layer' : 'region' );
+            // to one thing only: a part of the model that is not the card's own, the card of a whole whose parts are
+            // in the model, or a thing that is not loaded
+            const { to, whole, found, where } = go.dataset, hit = found ? unloaded( found ) : null;
+            const here = !! to && viewer.parts.has( to ) && to !== card.part;
+            const set = !! whole && wholeCard( whole ) && feature.target( card.views.find( ( item ) => item.rel.id === row.dataset.rel ) )?.parts.every( ( id ) => viewer.parts.has( id ) );
+            const there = !! hit && ! hit.held && where === ( hit.near ? 'layer' : 'region' );
             if ( there ) far ++;
-            if ( ! ( here || there ) || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
+            if ( set ) wholes ++;
+            if ( [ to, whole, found ].filter( Boolean ).length !== 1 || ! ( here || set || there ) || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
           }
           if ( mark ) {
             no3d ++;
             const view = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
             const ends = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
             // the mark is only for what the app does not have: not for a part of the model (of any layer, shown
-            // or switched off) and not for a part of a layer or a region that is not loaded
-            if ( go || ends.some( inPage ) || ends.some( away ) || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
+            // or switched off), not for a part of a layer or a region that is not loaded and not for a whole with
+            // such parts
+            if ( go || ends.flatMap( known ).some( inPage ) || ends.flatMap( known ).some( away ) || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
           }
         }
       }
@@ -407,8 +438,51 @@ export async function runCases( app, { check, stage, out } ) {
     evidence.no3d = no3d;
     evidence.arrows = arrows;
     evidence.far = far;
-    test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model or to a part that is not loaded',
-      listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, listRead } );
+    evidence.wholes = wholes;
+    test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model, to a whole of it or to a part that is not loaded',
+      listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, wholes, listRead } );
+
+    // ---- a row that names a whole (coordinator, 2026-12-22: "open that whole and light up all of it") ----
+    stage( 'relations: a whole' );
+    let named = null;
+    for ( const card of cards ) {
+      const view = card.views.find( ( item ) => feature.target( ( feature.cardId = card.id, item ) )?.card );
+      if ( view ) { named = { card, view, target: feature.target( view ) }; break; }
+    }
+    evidence.whole = named ? named.view.rel.id + ' > ' + named.target.card : null;
+    if ( named ) {
+      const { card, view, target } = named, box = $( 'card' );
+      const lit = () => ( viewer._tints ? [ ...viewer._tints.keys() ].sort().join() : '' );
+      const kinds = viewer._spreadKinds.size > 1, kind = viewer._spreadKind( target.parts[ 0 ] );
+      // the layers its parts are not of are see-through, and only while it is lit
+      const faded = () => [ ...viewer.parts.values() ].filter( ( p ) => p.mesh?.visible && p.faded ).map( ( p ) => viewer._spreadKind( p.def.id ) );
+      const others = ( list ) => ( kinds ? list.length > 0 && ! list.includes( kind ) : ! list.length );
+      const open = async () => {
+        viewer.select( null );
+        await show( card.part, view.group );
+        feature.rowNode( view.rel.id ).querySelector( '.rel-go' ).click();
+        await until( () => app.sectionCard.group === target.card && lit() );
+      };
+      await open();
+      const back = $( 'card-back' );
+      test( 'relations: a row that names a whole opens its card, lights all its parts and nothing else, with nothing selected and the other layers see-through',
+        app.sectionCard.group === target.card && ! box.hidden && ! viewer.selected && lit() === [ ...target.parts ].sort().join() && target.parts.every( ( id ) => ! viewer.parts.get( id ).hidden )
+          && others( faded() ) && ! viewer.apart.on,
+        { whole: target.card, group: app.sectionCard.group, selected: viewer.selected, lit: lit().slice( 0, 200 ), faded: faded().length, apart: viewer.apart.on } );
+      test( 'relations: the card of a whole has the way back to the part it was opened from', !! back && ! back.hidden && back.dataset.to === card.part, { to: back?.dataset.to } );
+      back?.click();
+      await until( () => viewer.selected === card.part && root()?.dataset.card === card.id );
+      feature.sync();
+      const own = lit();
+      test( 'relations: Back from a whole returns to the part, its tab and its open group, and the whole is no longer lit',
+        viewer.selected === card.part && feature.shown() && feature.current === view.group && ! app.sectionCard.group && ! target.parts.every( ( id ) => own.split( ',' ).includes( id ) ) && ! faded().length && back.hidden,
+        { selected: viewer.selected, current: feature.current, lit: own.slice( 0, 120 ), faded: faded().length } );
+      await open();
+      $( 'card-close' ).click();
+      await until( () => ! lit() );
+      test( 'relations: closing the card of a whole puts out its light and forgets the way back', ! lit() && ! faded().length && ! app.sectionCard.group && box.hidden && back.hidden,
+        { lit: lit().slice( 0, 120 ), faded: faded().length, group: app.sectionCard.group } );
+    }
 
     // ---- jump and back ----
     stage( 'relations: jump and back' );
@@ -508,7 +582,7 @@ export async function runCases( app, { check, stage, out } ) {
       const firstGroup = RELATION_GROUPS.find( ( group ) => index.counts( top.id, 'all' )[ group ] );
       await show( top.part, firstGroup );
       if ( $( 'card-tab-relations' ).firstChild.textContent.trim() !== textIn( 'tab_relations', lang ) ) langBad.push( lang + ' tab' );
-      for ( const group of RELATION_GROUPS ) {
+      for ( const group of index.groupsFor( top.id ) ) {
         const name = panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-grp-name` )?.textContent;
         if ( name !== textIn( groupKey( group, index.entity( top.id )?.layer ), lang ) ) langBad.push( lang + ' ' + group );
       }

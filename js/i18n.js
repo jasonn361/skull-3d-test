@@ -978,7 +978,7 @@ export function whyLine( name, text ) {
 const PROPER_START = /^(Angle|Sharpey|Havers|Haversian|Volkmann|Gerdy|Spee|Wilson|Lister|Luschka|Chassaignac|Highmore|Spix|Achilles|Frankfurt|Palmer|Universal|Safari|Chrome|Edge|Apple|Pencil|Cornell|Latin|English|Vietnamese|iPad)\b/u;
 export function inSentence( value, before ) {
   const v = String( value );
-  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
+  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹←→\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
   const m = v.match( /^(\p{Lu})(\p{Ll}[\p{L}\p{M}]*)/u );
   if ( ! m || PROPER_START.test( v ) ) return v;
   return v.charAt( 0 ).toLocaleLowerCase( lang ) + v.slice( 1 );

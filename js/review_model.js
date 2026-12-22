@@ -15,6 +15,7 @@ import { notice } from './ui.js';
 
 export const BLUE = '#6EC1FF';      // the viewer's selection blue
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model
+const WHOLE_RAYS = 6;            // parts of a whole whose visibility is asked (frameWhole)
 export const TAP_UNIT_MM = 1000;    // the model is in metres; the engine judges taps in mm
 // brief 62 (the ribcage: both sides are real parts): a landmark of a side part carries its side in its id
 // (rib_6_r.tubercle) while its card and its questions use the content id (rib_6.tubercle). The tap answers
@@ -169,6 +170,31 @@ export class ReviewModel {
     v.flyTo( { theta: best.theta, phi: best.phi, radius, target }, ms );
     // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
     // there when something covers the asked part
+  }
+  // several parts framed together, by the same rule (a whole: js/feat_relations.js openWhole): from the side the
+  // model is seen from now when half of them shows from there, else the first of the six views that shows most.
+  // At most WHOLE_RAYS parts are asked, spread over the whole (the ribs' cartilages are twenty).
+  frameWhole( ids, ms = 350 ) {
+    const v = this.viewer, step = Math.max( 1, ids.length / WHOLE_RAYS );
+    const asked = [];
+    for ( let i = 0; i < ids.length; i += step ) asked.push( ids[ Math.floor( i ) ] );
+    const share = ( side ) => {
+      const fit = v.regionFit( ids, side );
+      if ( ! fit ) return 0;
+      const eye = v._fromFrame( new THREE.Spherical( fit.radius, side.phi, side.theta ) ).add( fit.target );
+      return asked.reduce( ( sum, id ) => sum + this.seenShare( id, fit.target, eye ), 0 ) / asked.length;
+    };
+    let best = { ...v._direction(), share: 0 };
+    best.share = share( best );
+    for ( const name of best.share < 0.5 ? [ 'front', 'right', 'left', 'back', 'top', 'below' ] : [] ) {
+      const view = v.section.views[ name ];
+      if ( ! view ) continue;
+      const side = { theta: v._viewTheta( view ), phi: view.phi }, seen = share( side );
+      if ( seen > best.share + 0.05 ) best = { ...side, share: seen };
+      if ( best.share >= 0.5 ) break;
+    }
+    this.lastFrame = best;
+    return v.frameRegion( ids, ms, best );
   }
   // the share of the part's surface points (about 60) that a ray from the camera point reaches first
   seenShare( id, target, eye ) {

@@ -75,6 +75,8 @@ export function mountMotion( viewer, card, url ) {
     // (person, 2026-12-18 "a quick geometry explosion when playing for the first time": selecting a muscle spreads
     // the others, and the first Play put them all back in one frame; now they glide home, then the motion starts)
     if ( viewer.apart?.on ) viewer.setApart( false, glide ? undefined : 0 );
+    // (a whole that a row of the Relations tab lit, the iliopsoas: the bones it moves are drawn in full again)
+    viewer.setLit?.( null );
     // (person, 2026-12-18) on Play the view turns to the side where the muscle is: looking along the joint's
     // axis (the movement is seen flat on), turned 45 degrees towards the acting muscles, framing the joint and
     // the part that moves

@@ -1,5 +1,5 @@
 // The section card reuses the original card frame and part actions.
-import { getLang, nameOf, t } from './i18n.js';
+import { getLang, nameCap, nameOf, t } from './i18n.js';
 import { $, renderCard } from './ui.js';
 import { renderLatin } from './content.js';
 import { renderAka } from './content.js';
@@ -137,7 +137,7 @@ export class SectionCard {
     if ( group ) {
       const other = getLang() === 'vi' ? 'en' : 'vi';
       const names = group.names || this.groupNames || { vi: '', en: '' };
-      $( 'card-name' ).textContent = nameOf( names );
+      $( 'card-name' ).textContent = nameCap( names ); // (a title: the names are stored lower case)
       // one language only: the line under the title holds the page language's other names ("còn gọi" / "also called")
       renderAka( $( 'card-alt' ), group.id, t( 'aka' ) );
       renderLatin( $( 'card-latin' ), group.id );

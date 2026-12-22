@@ -8,6 +8,7 @@ import { fill, getLang, t, textIn } from './i18n.js';
 import { $ } from './ui.js';
 import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
+import { BLUE, ReviewModel } from './review_model.js'; // a whole is shown as the review shows a group of parts
 
 // "Show on model": dark, saturated tones that read on the cream cel bone and are not in the
 // landmark palette (its twelve colours are all light and bright): a navy for insertions, a deep
@@ -69,6 +70,8 @@ class RelationsFeature {
     this.painted = '';
     this.lastPart = null;
     this.finding = false;  // the list of what the page has not loaded was asked for (foundOf)
+    this.lit = null;       // a whole that a row opened: { card, parts }, lit while its card is the one shown (sync)
+    this.seer = null;      // the review's framing of a tinted part from a side where it is seen (openWhole)
   }
 
   get depth() { return this.app.state.depth === 'all' ? 'all' : 'core'; }
@@ -107,6 +110,14 @@ class RelationsFeature {
     this.lastPart = this.viewer.selected;
     if ( params.get( 'tab' ) === 'relations' ) this.showTab();
     this.host.refreshCard();
+    this.openAsked( params.get( 'whole' ) );
+  }
+
+  // whole=<id>: a row of another view led to a whole whose parts are here (jump, the page's openFound). It opens as
+  // a row of this view opens it; when it cannot, its first part stays selected (select=).
+  openAsked( id ) {
+    const at = id && this.index.entity( id ) ? this.reach( id ) : null;
+    if ( at?.card ) this.openWhole( { card: at.card, parts: at.parts }, false );
   }
 
   // ---- a section without the section card (the skull today): two tabs on the plain card ----
@@ -190,11 +201,12 @@ class RelationsFeature {
     return part && ! this.viewer.parts.get( part )?.missing ? part : null;
   }
 
-  // the name of what a row's arrow opens: the part, or the thing found in a layer or a region that is not loaded
-  // (a far end that this page's packs do not name is called by the part's own name)
+  // the name of what a row's arrow opens: a whole by its card's name, a part by its own name (the bone a place is
+  // on; the first part of a whole that has no card), a thing found in a layer or a region that is not loaded
   targetName( target, lang = getLang() ) {
-    if ( target.found ) return ( lang === 'en' ? target.found.en : target.found.vi ) || this.entityName( target.id, lang );
-    return this.index.entity( target.id ) ? this.partName( target.id, lang ) : this.entityName( contentPartId( target.part ), lang );
+    if ( target.found ) return ( target.whole ? '' : lang === 'en' ? target.found.en : target.found.vi ) || this.entityName( target.id, lang );
+    if ( target.card ) return ( this.index.entity( target.card ) ? this.entityName( target.card, lang ) : this.card?.content?.cards.get( target.card )?.names?.[ lang ] ) || this.entityName( target.id, lang );
+    return this.partOf( target.id ) === target.part ? this.partName( target.id, lang ) : this.entityName( contentPartId( target.part ), lang );
   }
 
   // a group's heading on the card that is drawn
@@ -276,31 +288,81 @@ class RelationsFeature {
     return null;
   }
 
-  // Where a far end can be reached: { part } a part of the page's model (the far end, the bone a place is on);
-  // { found } a thing of a layer or a region that is not loaded (foundOf); null: nowhere, the app does not have
-  // it in 3D; undefined: not known yet.
+  // A far end that names a whole which the app shows as several parts, or under another id: { card, parts }.
+  // parts: the ids of its parts in the app's order (relation_types.json "wholes": the quadriceps' four heads, the
+  // three sacroiliac ligaments; else the members of a bone group or of a set: the carpal bones, the upper
+  // molars, the two processes of the zygomatic arch). card: the card of that whole when this page holds one (a
+  // group of the parts list: the carpal bones, the upper teeth, the iliopsoas), else null. named: the table says
+  // that the app has such a card, in the view that holds the parts. Null: not a whole.
+  wholeOf( id ) {
+    const entity = this.index.entity( id );
+    if ( ! entity ) return null;
+    const said = this.index.wholes?.[ id ] || null;
+    const flat = ( x, seen ) => {
+      if ( seen.has( x ) ) return [];
+      seen.add( x );
+      const members = this.index.entity( x )?.members;
+      return members?.length ? members.flatMap( ( member ) => flat( member, seen ) ) : [ x ];
+    };
+    const parts = said?.parts || ( entity.members?.length ? flat( id, new Set() ) : null );
+    if ( ! parts?.length ) return null;
+    const card = said?.card || id, type = this.card?.content?.cards.get( card )?.type;
+    return { card: type === 'group' || type === 'region' ? card : null, parts, named: !! said?.card };
+  }
+
+  // the parts of the page's model that a thing is: itself, or both sides of a pair
+  modelParts( id ) { return [ id, id + '_r', id + '_l' ].filter( ( key ) => this.viewer.parts.has( key ) && ! this.viewer.parts.get( key ).missing ); }
+
+  // Where a far end can be reached:
+  //   { parts }        parts of the page's model: the far end itself (the bone a place is on), or the parts of a
+  //                    whole that has no card of its own (the first one is where the arrow goes)
+  //   { card, parts }  a whole with its card in this page: the card opens and all its parts are lit
+  //   { found }        a thing of a layer or a region that is not loaded (foundOf). A whole: its first part there,
+  //                    with whole: true when that view opens the whole itself (openAsked)
+  //   null             nowhere: the app does not have it in 3D
+  //   undefined        not known yet
   reach( id ) {
     const part = this.partOf( id );
-    if ( part ) return { part };
+    if ( part ) return { parts: [ part ] };
+    const whole = this.wholeOf( id );
+    if ( whole ) {
+      const here = whole.parts.map( ( key ) => this.partOf( key ) ).filter( Boolean );
+      if ( here.length && whole.card ) {
+        const all = [ ...new Set( here.flatMap( ( key ) => this.modelParts( contentPartId( key ) ) ) ) ];
+        return { card: whole.card, parts: all.length ? all : here };
+      }
+      if ( here.length ) return { parts: [ ...new Set( here ) ] };
+      for ( const key of whole.parts ) {
+        const found = this.foundOf( key );
+        if ( found === undefined ) return undefined;
+        if ( found && ! found.held ) return { found, whole: whole.named };
+      }
+      return null;
+    }
     const found = this.foundOf( id );
     if ( ! found ) return found;
     // (a bone that two regions hold, the hip bone of the pelvis and of the lower limb: the one of this view)
     const here = modelPartId( found.part || found.id, this.viewer.parts );
-    if ( here && ! this.viewer.parts.get( here )?.missing ) return { part: here };
+    if ( here && ! this.viewer.parts.get( here )?.missing ) return { parts: [ here ] };
     return found.held ? null : { found };
   }
 
   // the far ends a row can lead to: the far end itself, for a joint row of a bone the bones that face it
   farEnds( view ) { return view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ]; }
 
-  // What a row's arrow goes to: { id, part } a part the page has loaded (for a joint the first facing bone in
-  // 3D): a jump inside the page; else { id, found } a thing the app has in a layer or a region that is not loaded.
+  // What a row's arrow goes to (for a joint: by its first facing bone that can be reached in the page):
+  //   { id, part }         a part the page has loaded: a jump inside the page
+  //   { id, card, parts }  a whole with its card: the card opens and the whole is lit
+  //   { id, found, whole } a thing the app has in a layer or a region that is not loaded (whole: see reach)
   target( view ) {
     let far = null;
     for ( const id of this.farEnds( view ) ) {
       const at = this.reach( id );
-      if ( at?.part && contentPartId( at.part ) !== this.cardId ) return { id, part: at.part };
-      if ( at?.found && ! far ) far = { id, found: at.found };
+      if ( ! at ) continue;
+      if ( at.card ) return { id, card: at.card, parts: at.parts };
+      const part = at.parts?.find( ( key ) => contentPartId( key ) !== this.cardId );
+      if ( part ) return { id, part };
+      if ( at.found && ! far ) far = { id, found: at.found, whole: !! at.whole };
     }
     return far;
   }
@@ -342,7 +404,8 @@ class RelationsFeature {
     if ( legend ) left.append( legend );
     const groups = element( 'div', 'rel-groups' );
     left.append( groups );
-    for ( const group of RELATION_GROUPS ) {
+    // (a group this kind of card can never have rows in is left out: it does not "come later")
+    for ( const group of this.index.groupsFor( id ) ) {
       const rows = by( views, group ), total = by( all, group ).length;
       const box = element( 'div', 'rel-grp' );
       box.dataset.group = group;
@@ -430,7 +493,8 @@ class RelationsFeature {
       try { names = this.app.tree?.ui?.groups?.get( id )?.names || null; } catch { names = null; }
       names = names || this.card.content.cards.get( id )?.names || null;
       const name = names?.[ getLang() ] || names?.en || '';
-      return name && name !== id ? name : null;
+      // (with its capital, as the page's own region words have it: "Main region: Facial skeleton")
+      return name && name !== id ? capital( name, getLang() ) : null;
     };
     const home = regionName( card.home );
     if ( ! home ) return null;
@@ -539,9 +603,7 @@ class RelationsFeature {
       const go = button( '→', 'rel-go', () => this.jump( view, target ) );
       go.setAttribute( 'aria-label', fill( t( 'rel_go' ), { name } ) );
       go.title = go.getAttribute( 'aria-label' );
-      // (to: a part of the page's model; found: a thing in a layer ("layer") or a region ("region") that is not loaded)
-      if ( target.part ) go.dataset.to = target.part;
-      else { go.dataset.found = target.found.id; go.dataset.where = target.found.near ? 'layer' : 'region'; }
+      this.mark( go, target );
       item.append( go );
     } else if ( this.notIn3d( view ) ) {
       item.dataset.no3d = '1';
@@ -577,14 +639,19 @@ class RelationsFeature {
     const whole = ! view.places?.length && ! view.place && this.index.entity( this.cardId )?.layer !== 'bone';
     if ( ! whole ) pair( 'rel_where', where.charAt( 0 ).toLocaleUpperCase( lang ) + where.slice( 1 ) ); // a name that opens the line starts with a capital
     const ends = [];
-    const jumps = new Map(); // what the buttons open: a part of the page's model, or 'found:<id>' (a thing not loaded)
+    const jumps = new Map(); // what the buttons open: a part of the page's model, 'card:<id>' (a whole's card) or 'found:<id>' (a thing not loaded)
     const far = new Set(); // the ones that are the row's far end itself (the rest are that thing's other ends)
     const note = ( id, own = false ) => {
       const at = this.reach( id );
-      if ( ! at || ( at.part && contentPartId( at.part ) === this.cardId ) ) return;
-      const key = at.part || 'found:' + at.found.id;
-      if ( ! jumps.has( key ) ) jumps.set( key, { id, ...at } );
-      if ( own ) far.add( key );
+      if ( ! at ) return;
+      // a whole with its card: one button; else one for each part of the page's model (not the card's own)
+      const list = at.card ? [ [ 'card:' + at.card, { id, card: at.card, parts: at.parts } ] ]
+        : at.found ? [ [ 'found:' + at.found.id, { id, found: at.found, whole: !! at.whole } ] ]
+          : at.parts.filter( ( part ) => contentPartId( part ) !== this.cardId ).map( ( part ) => [ part, { id, part } ] );
+      for ( const [ key, target ] of list ) {
+        if ( ! jumps.has( key ) ) jumps.set( key, target );
+        if ( own ) far.add( key );
+      }
     };
     if ( rel.type === 'articulates_at' && view.side === 'a' ) for ( const id of view.others ) note( id );
     else if ( rel.type !== 'clinical' ) {
@@ -650,8 +717,7 @@ class RelationsFeature {
       // never of the far thing itself (the muscle, now that it is a part of the model)
       const label = rel.type === 'articulates_at' || rel.type === 'clinical' || far.has( key ) ? 'rel_jump' : 'rel_jump_other';
       const go = button( fill( t( label ), { name } ), 'rel-action rel-jump', () => this.jump( view, target ) );
-      if ( target.part ) go.dataset.to = target.part;
-      else { go.dataset.found = target.found.id; go.dataset.where = target.found.near ? 'layer' : 'region'; }
+      this.mark( go, target );
       actions.append( go );
     }
     if ( actions.childNodes.length ) box.append( actions );
@@ -732,11 +798,43 @@ class RelationsFeature {
     this.rowNode( this.row )?.scrollIntoView( { block: 'nearest' } );
   }
 
+  // what an arrow or a jump button leads to, written on it (the tests read it): to = a part of the page's model;
+  // whole = the card of a whole that is opened and lit; found = a thing in a layer ("layer") or a region
+  // ("region") that is not loaded (opens = the whole that the other view opens, of which found is the first part)
+  mark( go, target ) {
+    if ( target.part ) go.dataset.to = target.part;
+    else if ( target.card ) go.dataset.whole = target.card;
+    else {
+      go.dataset.found = target.found.id;
+      go.dataset.where = target.found.near ? 'layer' : 'region';
+      if ( target.whole ) go.dataset.opens = target.id;
+    }
+  }
+
+  // A whole that has its own card (the carpal bones, the upper teeth, the iliopsoas): the card is opened, as its
+  // row in the parts list opens it, and all its parts are lit and brought into view, the way the review shows
+  // a group of parts: nothing selected, the parts in the selection blue, from a side they are seen from
+  // (js/review_model.js); the other layers are faded as for a picked part. The card's back button leads back to
+  // this row (coordinator, 2026-12-22). A layer of its parts that is switched off comes back on.
+  // back: false for a whole opened from another view's row (openAsked): the way back is the browser's.
+  openWhole( target, back = true ) {
+    for ( const part of target.parts ) for ( const layer of this.viewer.layersOffOf?.( part ) || [] ) this.viewer.setLayerOff( layer, false );
+    if ( ! this.host.openWhole?.( target.card, target.parts, back ) ) return false;
+    this.lit = { card: target.card, parts: target.parts };
+    this.sync();
+    if ( ! this.seer ) this.seer = new ReviewModel( this.app, this.host );
+    this.seer.deselect(); // the pivot's glide back to the model's middle would undo the framing
+    this.host.startFraming?.();
+    this.seer.frameWhole( target.parts );
+    return true;
+  }
+
   // go to the other part and open its Relations tab on the matching row
   jump( view, target ) {
     const from = this.cardId;
     // a thing the page has not loaded: the view that shows it is opened with it selected, as the part search does
-    if ( target.found ) { this.host.openFound?.( target.found ); return !! this.host.openFound; }
+    if ( target.found ) { this.host.openFound?.( target.whole ? { ...target.found, whole: target.id } : target.found ); return !! this.host.openFound; }
+    if ( target.card ) return this.openWhole( target );
     // a part of a layer that is turned off: its layer comes back on with it, as the layer's own button would do
     // (coordinator, 2026-12-22: such a row has the arrow like any other, it does not say "not in 3D")
     for ( const layer of this.viewer.layersOffOf?.( target.part ) || [] ) this.viewer.setLayerOff( layer, false );
@@ -777,6 +875,12 @@ class RelationsFeature {
   sync() {
     const part = this.shown() ? this.viewer.selected : null;
     let tints = null, paint = null;
+    // a whole that a row opened is lit as long as its card is the one shown
+    // (not under a review, which has the model for its questions; it is lit again when the review closes)
+    if ( this.lit && this.card?.group !== this.lit.card ) this.lit = null;
+    const lit = this.lit && ! document.body.classList.contains( 'reviewing' ) ? this.lit.parts : null;
+    if ( lit ) tints = new Map( lit.map( ( id ) => [ id, BLUE ] ) );
+    this.viewer.setLit?.( this.viewer._motionParts ? null : lit ); // (its Play shows the bones it moves: js/motion_ui.js)
     if ( part ) {
       const id = contentPartId( part );
       const views = this.index.relationsFor( id, this.depth );
@@ -802,7 +906,8 @@ class RelationsFeature {
       if ( ! paint && place ) paint = { part, ids: [ place ], colours: null, selected: place, kinds: null };
     }
     const key = JSON.stringify( [ part, tints ? [ ...tints.keys() ] : null, paint ? [ paint.ids, paint.selected, paint.colours ? [ ...paint.colours.values() ] : null ] : null ] );
-    if ( key === this.painted ) return;
+    // (a whole whose light Play took for its own colours is lit again when the motion is over)
+    if ( key === this.painted && ! ( lit && ! this.viewer.tinted?.length ) ) return;
     this.painted = key;
     this.viewer.setTints( tints );
     this.paint = paint;

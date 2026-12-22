@@ -262,12 +262,19 @@ const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments',
   vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
 const shownStatus = ( status ) => status === 'cross_checked';
 
+// The group a row stands in on a card: that of the far end's layer; on a muscle's own card the bone places it is
+// attached to are its attachments, not "joints".
+const groupOn = ( layer, far ) => ( far === 'bone' && layer === 'muscle' ? 'attachments' : GROUP_OF_LAYER[ far ] );
+
 export class RelationIndex {
   // types: relation_types.json; entities, relations: the pack's files; cards, facts: Maps of the
   // section's content (may be empty); parts: the model's part defs (manifest.parts)
   constructor( { types, entities, relations, cards = new Map(), facts = new Map(), tips = {}, parts = [], packId = null } ) {
     this.types = types?.types || {};
     this.layers = types?.layers || [];
+    // a far end that names a whole the app shows as several parts or under another id: id -> { card, parts }
+    // (relation_types.json "wholes"; js/feat_relations.js wholeOf)
+    this.wholes = types?.wholes || {};
     this.packId = packId;
     this.facts = facts;
     this.entities = new Map();
@@ -425,9 +432,7 @@ export class RelationIndex {
       const side = onA ? 'a' : 'b';
       if ( ! onA && ! onB ) continue;
       const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
-      const layer = this.entities.get( other ).layer;
-      // a muscle's own card lists the bone places it is attached to as its attachments, not as "joints"
-      const group = layer === 'bone' && this.entities.get( id )?.layer === 'muscle' ? 'attachments' : GROUP_OF_LAYER[ layer ];
+      const group = groupOn( this.entities.get( id )?.layer, this.entities.get( other ).layer );
       if ( ! group ) continue;
       // a place is a landmark of this card; a member of a group card is a place too; a set's
       // place is its member on this bone
@@ -489,6 +494,19 @@ export class RelationIndex {
       for ( const tip of this.tipsFor( rel, lang, crude ) ) if ( ! seen.has( tip.id ) ) { seen.add( tip.id ); out.push( tip ); }
     }
     return out;
+  }
+
+  // The groups a card can have rows in at all, by the closed list of relation types (relation_types.json: the
+  // layers each end may have). Only a muscle is attached somewhere: an artery's card has no "Attachments" to
+  // come later (coordinator, 2026-12-22).
+  groupsFor( id ) {
+    const layer = this.entities.get( id )?.layer, out = new Set();
+    for ( const { a = [], b = [] } of Object.values( this.types ) ) {
+      if ( a.includes( layer ) ) for ( const far of b ) out.add( groupOn( layer, far ) );
+      if ( b.includes( layer ) ) for ( const far of a ) out.add( groupOn( layer, far ) );
+    }
+    const has = this.counts( id, 'all' );
+    return RELATION_GROUPS.filter( ( group ) => ! out.size || out.has( group ) || has[ group ] );
   }
 
   // { joints: n, ... } and total, for the current depth

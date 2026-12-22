@@ -556,6 +556,7 @@ export class Viewer {
     // back to the middle of the model (the page's default; false: the camera stays where it is)
     this.pivotOnSelect = true;
     this._pivotBack = false;
+    this._litKind = null; // the kind of the parts of a whole that is lit (setLit)
     this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ), muscle: naturalTones( 'muscle' ) };
@@ -1278,7 +1279,8 @@ export class Viewer {
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ! this.layerOff.has( partLayer( p.def ) ) && ! ( partLayer( p.def ) === 'tooth' && this.layerOff.has( 'bone' ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
-      const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
+      const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
+        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
       p.mesh.visible = show;
       if ( faded !== !! p.faded ) {
         p.faded = faded;
@@ -1448,6 +1450,18 @@ export class Viewer {
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
   }
+  // A whole lit by itself (js/feat_relations.js openWhole): the layers its parts do not belong to are drawn faded,
+  // as they are for a picked part of another layer (person, 2026-12-17: only the toggles hide a layer). No ids: as
+  // before.
+  setLit( ids ) {
+    const kind = ids?.length && this._spreadKinds.size > 1 ? this._spreadKind( ids[ 0 ] ) : null;
+    if ( kind === this._litKind ) return;
+    this._litKind = kind;
+    // ("only this" had faded the layer of these parts: it is shown again, as for a picked part, see select)
+    if ( kind && this._fadeKind && this._fadeKind !== kind ) this._fadeKind = null;
+    this.applyVisibility();
+    this.requestRender();
+  }
   // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
   // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
   layersOffOf( id ) {
@@ -1562,23 +1576,26 @@ export class Viewer {
     return this._frameShownFrom( d.theta, d.phi, ms );
   }
 
-  // Frame the available home bones of a region in the current direction.
-  frameRegion( ids, ms = 350 ) {
+  // Frame the available home bones of a region in the current direction (or from the side given).
+  frameRegion( ids, ms = 350, side = this._direction() ) {
+    const fit = this.regionFit( ids, side );
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = false;
+    this.flyTo( { theta: side.theta, phi: side.phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+  // where the camera frames these parts together from a side: { radius, target }, or null
+  regionFit( ids, { theta, phi } ) {
     const chunks = Array.from( ids, ( id ) => this._partPoints( id ) ).filter( Boolean );
-    if ( ! chunks.length ) return false;
+    if ( ! chunks.length ) return null;
     const points = new Float32Array( chunks.reduce( ( size, chunk ) => size + chunk.length, 0 ) );
     let offset = 0;
     for ( const chunk of chunks ) {
       points.set( chunk, offset );
       offset += chunk.length;
     }
-    const { theta, phi } = this._direction();
-    const fit = this.fitOutline( theta, phi, this.section.homeFill, points );
-    if ( ! fit ) return false;
-    this.focusId = null;
-    this.framed = false;
-    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
-    return true;
+    return this.fitOutline( theta, phi, this.section.homeFill, points );
   }
 
   // the free area changed (or a kept part was hidden) while the shown parts are framed: frame them again
