@@ -13,8 +13,9 @@ Rebuild (leg):
 
     /tmp/bvenv/bin/python -I tools/vessels/dump_za.py                      # Z-Anatomy curves -> /tmp/vessels_za_lines.json (bpy)
     LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python -I tools/vessels/build_paths.py
-                                                                           # leg.py parts; clear.py lifts every line out of the
-                                                                           # bones; built.py draws what the source lacks
+                                                                           # leg.py parts; sizes.py widths are written in first;
+                                                                           # clear.py lifts every line out of the bones;
+                                                                           # built.py draws what the source lacks
     LAYER=vessel REGION=lower_limb NO_PREVIEW=1 sh tools/muscles/run_all.sh
     python3 tools/vessels/build_content.py leg                             # cards, facts, relations, tips, tree, registry, packs, sources
     LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/check_links.py leg
@@ -29,7 +30,9 @@ Files:
 - data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
   facts with two sources each, muscle supply, named branches (BRANCHES, BRANCH_FACTS), places on the course (COURSE,
   COURSE_FACTS), pulse points (CLINICAL), bone and space relations (RELATIONS), memory tips (tips()), SOURCES.
-- sizes.py: measured diameters (SIZES / CAP), applied by build_paths.py.
+- sizes.py: measured diameters (SIZES by height, CAP for branch starts, REACH), keyed by the pieces of leg.py and
+  written into the source lines before anything else reads them. A value is the mean of two measuring studies that
+  were read; the file lists them, the entries that rest on one study, and the vessels checked and left alone.
 - check_links.py: every LINKS pair really touches in the model.
 
 Landmarks (landmarks.py; its docstring has the full rule), after the books' "nguyên ủy, đường đi, tận cùng":
@@ -41,6 +44,11 @@ Landmarks (landmarks.py; its docstring has the full rule), after the books' "ngu
   outer one of the little toe, which joins the arch) gets no mark.
 - each record takes a point and a side from which no bone and no other vessel covers it (clear_side), and a
   palette colour that does not read as red on an artery or blue on a vein (TINTS).
+
+Thickness: Z-Anatomy draws the femoral artery and vein at one width from groin to knee and starts every side branch
+at the width of its parent (a 7 mm descending genicular artery). In-vivo studies give the inside of a vessel and
+cadaver studies the outside; the two differ by about 0.5 mm in the leg, less than the studies differ from each other.
+After any change to sizes.py run the whole list above: landmarks and questions sit on the tubes.
 
 Rules that came from mistakes:
 - never cite a page that was not read (a page behind a robot check is not read); DROPPED_SOURCES removes a record.

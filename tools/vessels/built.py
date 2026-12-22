@@ -336,9 +336,8 @@ if __name__ == '__main__':
     if args:
         za = json.load(open(args[0]))
     else:
-        import clear
-        from config import PARTS, REGION  # noqa: E402
-        za, _ = clear.clear(json.load(open('/tmp/vessels_za_lines.json')), clear.objects_of(PARTS), REGION)
+        import build_paths                 # (the lines as the build reads them: measured sizes, lifted off the bones)
+        za = build_paths.za
 
     def spline(ctrl, step=0.002):          # (as build_paths.spline)
         P = np.asarray(ctrl, float)

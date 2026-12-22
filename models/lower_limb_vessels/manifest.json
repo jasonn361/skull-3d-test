@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_vessels/vessels_low.glb",
-   "triangles": 21936,
-   "vertices": 11338,
-   "bytes": 901140,
+   "triangles": 21942,
+   "vertices": 11341,
+   "bytes": 901348,
    "bbox": {
     "min": [
      -0.146694,
@@ -37,16 +37,16 @@
     ],
     "max": [
      0.000532,
-     1.067748,
+     1.067744,
      0.136096
     ]
    }
   },
   "medium": {
    "file": "models/lower_limb_vessels/vessels_medium.glb",
-   "triangles": 59938,
-   "vertices": 30339,
-   "bytes": 2269736,
+   "triangles": 59944,
+   "vertices": 30342,
+   "bytes": 2269960,
    "bbox": {
     "min": [
      -0.146665,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/lower_limb_vessels/vessels_full.glb",
-   "triangles": 106272,
-   "vertices": 53506,
-   "bytes": 3938068,
+   "triangles": 103704,
+   "vertices": 52222,
+   "bytes": 3845612,
    "bbox": {
     "min": [
      -0.146665,
@@ -102,26 +102,26 @@
    "material": "vessel",
    "source_object": "Femoral artery.r",
    "triangles": {
-    "low": 1036,
-    "medium": 2784,
+    "low": 850,
+    "medium": 2376,
     "full": 2784
    },
    "bbox": {
     "min": [
-     -0.077325,
-     0.55954,
-     -0.018397
+     -0.075677,
+     0.56088,
+     -0.016804
     ],
     "max": [
-     -0.045431,
-     0.897382,
-     0.051043
+     -0.046029,
+     0.89705,
+     0.050447
     ]
    },
    "center": [
-    -0.061378,
-    0.728461,
-    0.016323
+    -0.060853,
+    0.728965,
+    0.016821
    ]
   },
   {
@@ -136,26 +136,26 @@
    "material": "vessel",
    "source_object": "Superficial epigastric artery.r",
    "triangles": {
-    "low": 322,
-    "medium": 906,
-    "full": 1944
+    "low": 284,
+    "medium": 794,
+    "full": 1568
    },
    "bbox": {
     "min": [
      -0.075012,
-     0.847322,
-     0.044761
+     0.847803,
+     0.04538
     ],
     "max": [
-     -0.045512,
+     -0.04607,
      1.067752,
      0.100546
     ]
    },
    "center": [
-    -0.060262,
-    0.957537,
-    0.072654
+    -0.060541,
+    0.957778,
+    0.072963
    ]
   },
   {
@@ -170,26 +170,26 @@
    "material": "vessel",
    "source_object": "built:superficial_circumflex_iliac_artery",
    "triangles": {
-    "low": 128,
-    "medium": 362,
+    "low": 134,
+    "medium": 378,
     "full": 832
    },
    "bbox": {
     "min": [
      -0.11422,
      0.843856,
-     0.040398
+     0.040672
     ],
     "max": [
      -0.056334,
      0.929824,
-     0.057682
+     0.05893
     ]
    },
    "center": [
     -0.085277,
     0.88684,
-    0.04904
+    0.049801
    ]
   },
   {
@@ -204,8 +204,8 @@
    "material": "vessel",
    "source_object": "Superficial external pudendal artery.r",
    "triangles": {
-    "low": 182,
-    "medium": 512,
+    "low": 190,
+    "medium": 536,
     "full": 1072
    },
    "bbox": {
@@ -238,7 +238,7 @@
    "material": "vessel",
    "source_object": "Deep external pudendal artery.r",
    "triangles": {
-    "low": 84,
+    "low": 90,
     "medium": 240,
     "full": 240
    },
@@ -272,8 +272,8 @@
    "material": "vessel",
    "source_object": "Deep femoral artery.r",
    "triangles": {
-    "low": 590,
-    "medium": 1658,
+    "low": 620,
+    "medium": 1732,
     "full": 1984
    },
    "bbox": {
@@ -306,8 +306,8 @@
    "material": "vessel",
    "source_object": "Lateral circumflex femoral artery.r, Descending branch of lateral circumflex femoral artery",
    "triangles": {
-    "low": 552,
-    "medium": 1550,
+    "low": 578,
+    "medium": 1620,
     "full": 3232
    },
    "bbox": {
@@ -340,8 +340,8 @@
    "material": "vessel",
    "source_object": "Medial circumflex femoral artery.r",
    "triangles": {
-    "low": 162,
-    "medium": 458,
+    "low": 170,
+    "medium": 480,
     "full": 960
    },
    "bbox": {
@@ -374,8 +374,8 @@
    "material": "vessel",
    "source_object": "built:perforating_arteries",
    "triangles": {
-    "low": 330,
-    "medium": 926,
+    "low": 346,
+    "medium": 968,
     "full": 1296
    },
    "bbox": {
@@ -408,26 +408,26 @@
    "material": "vessel",
    "source_object": "Superior medial genicular artery.r",
    "triangles": {
-    "low": 430,
-    "medium": 1208,
-    "full": 1872
+    "low": 308,
+    "medium": 860,
+    "full": 1584
    },
    "bbox": {
     "min": [
      -0.067373,
      0.425464,
-     -0.014896
+     -0.013306
     ],
     "max": [
-     -0.041379,
-     0.569948,
-     0.014286
+     -0.041479,
+     0.568023,
+     0.012549
     ]
    },
    "center": [
-    -0.054376,
-    0.497706,
-    -0.000305
+    -0.054426,
+    0.496743,
+    -0.000379
    ]
   },
   {
@@ -442,26 +442,26 @@
    "material": "vessel",
    "source_object": "Popliteal artery.r",
    "triangles": {
-    "low": 584,
-    "medium": 1504,
-    "full": 1504
+    "low": 528,
+    "medium": 1128,
+    "full": 1128
    },
    "bbox": {
     "min": [
-     -0.093369,
-     0.385403,
-     -0.068305
+     -0.09273,
+     0.385626,
+     -0.067881
     ],
     "max": [
-     -0.060617,
-     0.565409,
-     -0.010715
+     -0.062488,
+     0.564234,
+     -0.012426
     ]
    },
    "center": [
-    -0.076993,
-    0.475406,
-    -0.03951
+    -0.077609,
+    0.47493,
+    -0.040154
    ]
   },
   {
@@ -476,8 +476,8 @@
    "material": "vessel",
    "source_object": "Middle genicular artery.r",
    "triangles": {
-    "low": 184,
-    "medium": 516,
+    "low": 192,
+    "medium": 540,
     "full": 968
    },
    "bbox": {
@@ -510,8 +510,8 @@
    "material": "vessel",
    "source_object": "built:middle_genicular_artery",
    "triangles": {
-    "low": 70,
-    "medium": 196,
+    "low": 72,
+    "medium": 204,
     "full": 224
    },
    "bbox": {
@@ -544,26 +544,26 @@
    "material": "vessel",
    "source_object": "Superior medial genicular artery.r",
    "triangles": {
-    "low": 178,
-    "medium": 502,
-    "full": 888
+    "low": 176,
+    "medium": 492,
+    "full": 608
    },
    "bbox": {
     "min": [
-     -0.077706,
-     0.449058,
-     -0.037939
+     -0.077295,
+     0.449068,
+     -0.038274
     ],
     "max": [
-     -0.042183,
-     0.507497,
-     0.011643
+     -0.042378,
+     0.507347,
+     0.011636
     ]
    },
    "center": [
-    -0.059944,
-    0.478277,
-    -0.013148
+    -0.059837,
+    0.478207,
+    -0.013319
    ]
   },
   {
@@ -578,26 +578,26 @@
    "material": "vessel",
    "source_object": "Superior lateral genicular artery.r",
    "triangles": {
-    "low": 236,
-    "medium": 528,
-    "full": 528
+    "low": 174,
+    "medium": 400,
+    "full": 400
    },
    "bbox": {
     "min": [
-     -0.119556,
-     0.478756,
-     -0.035485
+     -0.119453,
+     0.478781,
+     -0.033944
     ],
     "max": [
-     -0.072387,
-     0.5283,
-     0.004451
+     -0.073376,
+     0.526748,
+     0.004433
     ]
    },
    "center": [
-    -0.095972,
-    0.503528,
-    -0.015517
+    -0.096415,
+    0.502765,
+    -0.014756
    ]
   },
   {
@@ -612,26 +612,26 @@
    "material": "vessel",
    "source_object": "Inferior medial genicular artery.r",
    "triangles": {
-    "low": 252,
-    "medium": 648,
-    "full": 648
+    "low": 182,
+    "medium": 508,
+    "full": 640
    },
    "bbox": {
     "min": [
-     -0.074528,
-     0.413471,
-     -0.066102
+     -0.073476,
+     0.413558,
+     -0.065265
     ],
     "max": [
-     -0.034818,
-     0.440549,
+     -0.035991,
+     0.439801,
      0.008908
     ]
    },
    "center": [
-    -0.054673,
-    0.42701,
-    -0.028597
+    -0.054733,
+    0.42668,
+    -0.028178
    ]
   },
   {
@@ -646,26 +646,26 @@
    "material": "vessel",
    "source_object": "Inferior lateral genicular artery.r",
    "triangles": {
-    "low": 220,
-    "medium": 618,
-    "full": 816
+    "low": 172,
+    "medium": 482,
+    "full": 672
    },
    "bbox": {
     "min": [
-     -0.118164,
-     0.429268,
-     -0.067139
+     -0.118089,
+     0.430247,
+     -0.065939
     ],
     "max": [
-     -0.074941,
-     0.455881,
-     0.003935
+     -0.075676,
+     0.455242,
+     0.003933
     ]
    },
    "center": [
-    -0.096552,
-    0.442575,
-    -0.031602
+    -0.096882,
+    0.442745,
+    -0.031003
    ]
   },
   {
@@ -680,8 +680,8 @@
    "material": "vessel",
    "source_object": "Patellar anastomosis.r",
    "triangles": {
-    "low": 320,
-    "medium": 902,
+    "low": 336,
+    "medium": 944,
     "full": 1616
    },
    "bbox": {
@@ -714,26 +714,26 @@
    "material": "vessel",
    "source_object": "Anterior tibial artery.r",
    "triangles": {
-    "low": 498,
-    "medium": 1400,
-    "full": 1632
+    "low": 550,
+    "medium": 1536,
+    "full": 1536
    },
    "bbox": {
     "min": [
-     -0.108122,
+     -0.108333,
      0.084415,
-     -0.054655
+     -0.054887
     ],
     "max": [
      -0.070084,
-     0.388015,
-     -0.008128
+     0.388242,
+     -0.007911
     ]
    },
    "center": [
-    -0.089103,
-    0.236215,
-    -0.031392
+    -0.089209,
+    0.236329,
+    -0.031399
    ]
   },
   {
@@ -748,15 +748,15 @@
    "material": "vessel",
    "source_object": "Patellar anastomosis.r",
    "triangles": {
-    "low": 150,
-    "medium": 424,
+    "low": 158,
+    "medium": 444,
     "full": 448
    },
    "bbox": {
     "min": [
      -0.113974,
-     0.373769,
-     -0.037914
+     0.373761,
+     -0.037906
     ],
     "max": [
      -0.097482,
@@ -766,8 +766,8 @@
    },
    "center": [
     -0.105728,
-    0.397837,
-    -0.012794
+    0.397832,
+    -0.01279
    ]
   },
   {
@@ -782,8 +782,8 @@
    "material": "vessel",
    "source_object": "built:posterior_tibial_recurrent_artery",
    "triangles": {
-    "low": 76,
-    "medium": 214,
+    "low": 80,
+    "medium": 224,
     "full": 416
    },
    "bbox": {
@@ -816,8 +816,8 @@
    "material": "vessel",
    "source_object": "built:anterior_lateral_malleolar_artery",
    "triangles": {
-    "low": 76,
-    "medium": 216,
+    "low": 80,
+    "medium": 226,
     "full": 416
    },
    "bbox": {
@@ -827,15 +827,15 @@
      -0.037085
     ],
     "max": [
-     -0.080876,
-     0.115076,
-     -0.018536
+     -0.080878,
+     0.115077,
+     -0.018527
     ]
    },
    "center": [
-    -0.093208,
+    -0.093209,
     0.098012,
-    -0.027811
+    -0.027806
    ]
   },
   {
@@ -850,8 +850,8 @@
    "material": "vessel",
    "source_object": "built:anterior_medial_malleolar_artery",
    "triangles": {
-    "low": 86,
-    "medium": 240,
+    "low": 90,
+    "medium": 252,
     "full": 496
    },
    "bbox": {
@@ -884,7 +884,7 @@
    "material": "vessel",
    "source_object": "Dorsalis pedis artery.r",
    "triangles": {
-    "low": 198,
+    "low": 206,
     "medium": 408,
     "full": 408
    },
@@ -918,7 +918,7 @@
    "material": "vessel",
    "source_object": "Lateral tarsal artery.r",
    "triangles": {
-    "low": 172,
+    "low": 180,
     "medium": 384,
     "full": 384
    },
@@ -952,8 +952,8 @@
    "material": "vessel",
    "source_object": "built:medial_tarsal_arteries",
    "triangles": {
-    "low": 84,
-    "medium": 240,
+    "low": 90,
+    "medium": 252,
     "full": 560
    },
    "bbox": {
@@ -986,7 +986,7 @@
    "material": "vessel",
    "source_object": "Arcuate artery.r",
    "triangles": {
-    "low": 148,
+    "low": 156,
     "medium": 408,
     "full": 408
    },
@@ -1020,8 +1020,8 @@
    "material": "vessel",
    "source_object": "Dorsal metatarsal arteries.r",
    "triangles": {
-    "low": 314,
-    "medium": 882,
+    "low": 330,
+    "medium": 922,
     "full": 2040
    },
    "bbox": {
@@ -1054,8 +1054,8 @@
    "material": "vessel",
    "source_object": "Dorsal digital arteries of foot.r",
    "triangles": {
-    "low": 312,
-    "medium": 878,
+    "low": 328,
+    "medium": 918,
     "full": 3616
    },
    "bbox": {
@@ -1088,7 +1088,7 @@
    "material": "vessel",
    "source_object": "Deep plantar artery.r",
    "triangles": {
-    "low": 84,
+    "low": 88,
     "medium": 176,
     "full": 176
    },
@@ -1122,26 +1122,26 @@
    "material": "vessel",
    "source_object": "Popliteal artery.r, Posterior tibial artery.r, built:circumflex_fibular_branch, Calcaneal branches of posterior tibial artery.r",
    "triangles": {
-    "low": 688,
-    "medium": 1930,
-    "full": 3320
+    "low": 612,
+    "medium": 1712,
+    "full": 2608
    },
    "bbox": {
     "min": [
      -0.120086,
-     0.038562,
+     0.038563,
      -0.075588
     ],
     "max": [
-     -0.052713,
-     0.387325,
-     -0.03032
+     -0.052613,
+     0.387136,
+     -0.030319
     ]
    },
    "center": [
-    -0.086399,
-    0.212943,
-    -0.052954
+    -0.086349,
+    0.21285,
+    -0.052953
    ]
   },
   {
@@ -1156,26 +1156,26 @@
    "material": "vessel",
    "source_object": "Fibular artery.r, Calcaneal branches of fibular artery.r",
    "triangles": {
-    "low": 572,
-    "medium": 1608,
-    "full": 3584
+    "low": 544,
+    "medium": 1520,
+    "full": 3360
    },
    "bbox": {
     "min": [
-     -0.113084,
+     -0.112562,
      0.0441,
      -0.076884
     ],
     "max": [
      -0.077001,
-     0.375439,
-     -0.047645
+     0.374983,
+     -0.048987
     ]
    },
    "center": [
-    -0.095042,
-    0.209769,
-    -0.062265
+    -0.094782,
+    0.209541,
+    -0.062936
    ]
   },
   {
@@ -1190,8 +1190,8 @@
    "material": "vessel",
    "source_object": "Medial plantar artery.r, Superficial branch of medial plantar artery.r",
    "triangles": {
-    "low": 182,
-    "medium": 510,
+    "low": 190,
+    "medium": 532,
     "full": 768
    },
    "bbox": {
@@ -1224,8 +1224,8 @@
    "material": "vessel",
    "source_object": "Lateral plantar artery.r",
    "triangles": {
-    "low": 104,
-    "medium": 296,
+    "low": 110,
+    "medium": 310,
     "full": 456
    },
    "bbox": {
@@ -1258,8 +1258,8 @@
    "material": "vessel",
    "source_object": "Plantar arch.r",
    "triangles": {
-    "low": 134,
-    "medium": 376,
+    "low": 140,
+    "medium": 392,
     "full": 400
    },
    "bbox": {
@@ -1292,8 +1292,8 @@
    "material": "vessel",
    "source_object": "Plantar metatarsal arteries.r, Perforating branches of plantar metatarsal arteries.r",
    "triangles": {
-    "low": 300,
-    "medium": 844,
+    "low": 316,
+    "medium": 882,
     "full": 2224
    },
    "bbox": {
@@ -1326,8 +1326,8 @@
    "material": "vessel",
    "source_object": "Common plantar digital arteries.r",
    "triangles": {
-    "low": 132,
-    "medium": 372,
+    "low": 138,
+    "medium": 390,
     "full": 560
    },
    "bbox": {
@@ -1360,8 +1360,8 @@
    "material": "vessel",
    "source_object": "Proper plantar digital arteries.r",
    "triangles": {
-    "low": 334,
-    "medium": 942,
+    "low": 352,
+    "medium": 984,
     "full": 4000
    },
    "bbox": {
@@ -1394,8 +1394,8 @@
    "material": "vessel",
    "source_object": "Superior gluteal artery.r",
    "triangles": {
-    "low": 252,
-    "medium": 710,
+    "low": 266,
+    "medium": 742,
     "full": 1608
    },
    "bbox": {
@@ -1428,8 +1428,8 @@
    "material": "vessel",
    "source_object": "Inferior gluteal artery.r",
    "triangles": {
-    "low": 280,
-    "medium": 786,
+    "low": 294,
+    "medium": 822,
     "full": 1440
    },
    "bbox": {
@@ -1462,8 +1462,8 @@
    "material": "vessel",
    "source_object": "Obturator artery.r",
    "triangles": {
-    "low": 146,
-    "medium": 410,
+    "low": 152,
+    "medium": 428,
     "full": 672
    },
    "bbox": {
@@ -1496,15 +1496,15 @@
    "material": "vessel",
    "source_object": "Femoral vein.r",
    "triangles": {
-    "low": 1042,
+    "low": 946,
     "medium": 2496,
     "full": 2496
    },
    "bbox": {
     "min": [
-     -0.075073,
-     0.565195,
-     -0.0195
+     -0.073287,
+     0.566435,
+     -0.017968
     ],
     "max": [
      -0.035603,
@@ -1513,9 +1513,9 @@
     ]
    },
    "center": [
-    -0.055338,
-    0.725241,
-    0.016048
+    -0.054445,
+    0.725861,
+    0.016815
    ]
   },
   {
@@ -1530,8 +1530,8 @@
    "material": "vessel",
    "source_object": "Deep femoral vein.r",
    "triangles": {
-    "low": 586,
-    "medium": 1644,
+    "low": 614,
+    "medium": 1718,
     "full": 2240
    },
    "bbox": {
@@ -1564,8 +1564,8 @@
    "material": "vessel",
    "source_object": "Lateral circumflex femoral veins.r",
    "triangles": {
-    "low": 432,
-    "medium": 1216,
+    "low": 454,
+    "medium": 1272,
     "full": 1432
    },
    "bbox": {
@@ -1598,8 +1598,8 @@
    "material": "vessel",
    "source_object": "Medial circumflex femoral veins.r",
    "triangles": {
-    "low": 206,
-    "medium": 578,
+    "low": 216,
+    "medium": 604,
     "full": 984
    },
    "bbox": {
@@ -1632,8 +1632,8 @@
    "material": "vessel",
    "source_object": "built:perforating_veins",
    "triangles": {
-    "low": 344,
-    "medium": 968,
+    "low": 362,
+    "medium": 1012,
     "full": 2424
    },
    "bbox": {
@@ -1666,26 +1666,26 @@
    "material": "vessel",
    "source_object": "Anterior tibial veins.r, Popliteal vein.r",
    "triangles": {
-    "low": 636,
-    "medium": 1344,
-    "full": 1344
+    "low": 618,
+    "medium": 1408,
+    "full": 1408
    },
    "bbox": {
     "min": [
-     -0.101764,
+     -0.101765,
      0.372755,
-     -0.070262
+     -0.070352
     ],
     "max": [
-     -0.065664,
-     0.571673,
-     -0.011317
+     -0.067444,
+     0.570476,
+     -0.012918
     ]
    },
    "center": [
-    -0.083714,
-    0.472214,
-    -0.04079
+    -0.084604,
+    0.471616,
+    -0.041635
    ]
   },
   {
@@ -1700,8 +1700,8 @@
    "material": "vessel",
    "source_object": "Genicular veins.r",
    "triangles": {
-    "low": 622,
-    "medium": 1750,
+    "low": 654,
+    "medium": 1828,
     "full": 4416
    },
    "bbox": {
@@ -1712,13 +1712,13 @@
     ],
     "max": [
      -0.035215,
-     0.532641,
+     0.532504,
      0.01652
     ]
    },
    "center": [
     -0.078134,
-    0.450237,
+    0.450169,
     -0.026764
    ]
   },
@@ -1734,7 +1734,7 @@
    "material": "vessel",
    "source_object": "Anterior tibial veins.r",
    "triangles": {
-    "low": 498,
+    "low": 522,
     "medium": 1392,
     "full": 1392
    },
@@ -1742,18 +1742,18 @@
     "min": [
      -0.114988,
      0.119179,
-     -0.043264
+     -0.043265
     ],
     "max": [
      -0.09041,
-     0.375522,
+     0.375523,
      -0.012949
     ]
    },
    "center": [
     -0.102699,
     0.247351,
-    -0.028106
+    -0.028107
    ]
   },
   {
@@ -1768,8 +1768,8 @@
    "material": "vessel",
    "source_object": "Posterior tibial veins.r",
    "triangles": {
-    "low": 616,
-    "medium": 1732,
+    "low": 646,
+    "medium": 1810,
     "full": 1824
    },
    "bbox": {
@@ -1802,8 +1802,8 @@
    "material": "vessel",
    "source_object": "Fibular veins.r",
    "triangles": {
-    "low": 570,
-    "medium": 1602,
+    "low": 598,
+    "medium": 1674,
     "full": 1824
    },
    "bbox": {
@@ -1836,8 +1836,8 @@
    "material": "vessel",
    "source_object": "Medial plantar veins.r",
    "triangles": {
-    "low": 170,
-    "medium": 480,
+    "low": 180,
+    "medium": 502,
     "full": 840
    },
    "bbox": {
@@ -1870,8 +1870,8 @@
    "material": "vessel",
    "source_object": "Lateral plantar veins.r",
    "triangles": {
-    "low": 102,
-    "medium": 286,
+    "low": 106,
+    "medium": 298,
     "full": 408
    },
    "bbox": {
@@ -1904,7 +1904,7 @@
    "material": "vessel",
    "source_object": "Plantar venous arch.r",
    "triangles": {
-    "low": 146,
+    "low": 152,
     "medium": 336,
     "full": 336
    },
@@ -1938,8 +1938,8 @@
    "material": "vessel",
    "source_object": "Plantar metatarsal veins.r",
    "triangles": {
-    "low": 282,
-    "medium": 792,
+    "low": 296,
+    "medium": 828,
     "full": 1776
    },
    "bbox": {
@@ -1972,8 +1972,8 @@
    "material": "vessel",
    "source_object": "Plantar digital veins.r",
    "triangles": {
-    "low": 366,
-    "medium": 1030,
+    "low": 384,
+    "medium": 1076,
     "full": 4640
    },
    "bbox": {
@@ -2006,8 +2006,8 @@
    "material": "vessel",
    "source_object": "Superior gluteal veins.r",
    "triangles": {
-    "low": 310,
-    "medium": 872,
+    "low": 326,
+    "medium": 912,
     "full": 1880
    },
    "bbox": {
@@ -2040,8 +2040,8 @@
    "material": "vessel",
    "source_object": "Inferior gluteal veins.r",
    "triangles": {
-    "low": 358,
-    "medium": 1006,
+    "low": 376,
+    "medium": 1050,
     "full": 2176
    },
    "bbox": {
@@ -2074,8 +2074,8 @@
    "material": "vessel",
    "source_object": "Dorsal venous arch of foot.r",
    "triangles": {
-    "low": 182,
-    "medium": 510,
+    "low": 190,
+    "medium": 534,
     "full": 720
    },
    "bbox": {
@@ -2108,8 +2108,8 @@
    "material": "vessel",
    "source_object": "Dorsal metatarsal veins.r",
    "triangles": {
-    "low": 352,
-    "medium": 990,
+    "low": 370,
+    "medium": 1034,
     "full": 2456
    },
    "bbox": {
@@ -2142,8 +2142,8 @@
    "material": "vessel",
    "source_object": "Dorsal digital veins of foot.r",
    "triangles": {
-    "low": 254,
-    "medium": 714,
+    "low": 266,
+    "medium": 746,
     "full": 3056
    },
    "bbox": {
@@ -2176,8 +2176,8 @@
    "material": "vessel",
    "source_object": "Intercapitular veins of foot.r",
    "triangles": {
-    "low": 240,
-    "medium": 674,
+    "low": 252,
+    "medium": 704,
     "full": 1440
    },
    "bbox": {
@@ -2210,8 +2210,8 @@
    "material": "vessel",
    "source_object": "Great saphenous vein.r",
    "triangles": {
-    "low": 1012,
-    "medium": 2840,
+    "low": 1062,
+    "medium": 2968,
     "full": 5520
    },
    "bbox": {
@@ -2244,26 +2244,26 @@
    "material": "vessel",
    "source_object": "built:superficial_circumflex_iliac_vein",
    "triangles": {
-    "low": 138,
-    "medium": 390,
+    "low": 146,
+    "medium": 408,
     "full": 944
    },
    "bbox": {
     "min": [
      -0.116445,
-     0.845659,
-     0.04043
+     0.845657,
+     0.040904
     ],
     "max": [
-     -0.037711,
+     -0.037712,
      0.927812,
-     0.057682
+     0.05893
     ]
    },
    "center": [
     -0.077078,
-    0.886736,
-    0.049056
+    0.886734,
+    0.049917
    ]
   },
   {
@@ -2278,8 +2278,8 @@
    "material": "vessel",
    "source_object": "External pudendal veins.r",
    "triangles": {
-    "low": 168,
-    "medium": 470,
+    "low": 176,
+    "medium": 492,
     "full": 960
    },
    "bbox": {
@@ -2312,8 +2312,8 @@
    "material": "vessel",
    "source_object": "Superficial epigastric vein.r",
    "triangles": {
-    "low": 414,
-    "medium": 1164,
+    "low": 434,
+    "medium": 1216,
     "full": 2976
    },
    "bbox": {
@@ -2346,8 +2346,8 @@
    "material": "vessel",
    "source_object": "Small saphenous vein.r",
    "triangles": {
-    "low": 708,
-    "medium": 1990,
+    "low": 744,
+    "medium": 2080,
     "full": 2328
    },
    "bbox": {

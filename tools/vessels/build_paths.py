@@ -14,7 +14,10 @@ checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRA
    - where two independent measurement studies agree on a vessel's diameter at a level (SIZES in sizes.py, sources
      beside each entry): there the tube gets that diameter, interpolated along the height between levels;
    - at the start of a side branch, where Z-Anatomy flares the branch out to the width of its parent: the branch
-     is held to its own widest measured or drawn size beyond the flare (CAP in sizes.py).
+     is held to its own measured size (CAP in sizes.py).
+   The sizes are written into Z-Anatomy's lines before anything else reads them (resize), so step 3 rests the tube
+   that is drawn on the bones, not the wider one of the source. A branch whose start the thinner parent no longer
+   reaches is carried on to the parent's centre line (REACH in sizes.py).
 3. No vessel is left inside a bone (clear.py): where Z-Anatomy's line lies under the surface of this model's bone it
    is lifted onto the bone, and the ends that sit on it follow. raw_report.json lists what was moved and how far.
 4. Vessels Z-Anatomy lacks, or runs on the wrong side of a bone, are drawn from their textbook course (BUILT,
@@ -40,16 +43,13 @@ ZA = args[0] if args else '/tmp/vessels_za_lines.json'
 WORK = args[1] if len(args) > 1 else WORK_DEFAULT
 os.makedirs(WORK, exist_ok=True)
 za = json.load(open(ZA))
-import clear  # noqa: E402
-za, CLEARED = clear.clear(za, clear.objects_of(PARTS), REGION)      # (everything below reads the lifted lines)
 
 MIN_R = 0.0003   # the thinnest tube drawn (0.6 mm thick): Z-Anatomy's finest twigs end at 0.4 mm
 
 
-def sized(name, line, k):
-    """The polyline [x, y, z, r] of spline k of object `name`, with the measured sizes and the branch cap applied."""
-    a = np.array(line, dtype=float)
-    prof = sizes.SIZES.get(name) if k == 0 else None      # (k: 0 = the object's main, longest line)
+def measured(a, prof=None, cap=None):
+    """Points [x, y, z, r] with a profile of sizes by height (sizes.SIZES) and a widest size (sizes.CAP) applied."""
+    a = np.array(a, dtype=float)
     if prof:
         ys = [y for y, _ in prof]
         top_first = ys[0] > ys[-1]
@@ -66,9 +66,13 @@ def sized(name, line, k):
             r1 = r if d1 is None else d1 / 2000
             t = 0.0 if y0 == y1 else (y0 - y) / (y0 - y1)
             a[i, 3] = (1 - t) * r0 + t * r1
-    cap = sizes.CAP.get(name)
     if cap is not None:
         a[:, 3] = np.minimum(a[:, 3], cap / 2000)
+    return a
+
+
+def floored(line):
+    a = np.array(line, dtype=float)
     a[:, 3] = np.maximum(a[:, 3], MIN_R)
     return a
 
@@ -153,15 +157,23 @@ def meeting(line, other):
     return int(d.min(axis=1).argmin())
 
 
-def stretch(spec):
-    """One line of an object, whole or cut at the point where another object meets it (see the top of this file)."""
+def span(spec):
+    """(object, line number, first point, one past the last point) of the stretch a piece names."""
     op = next((c for c in '<>' if c in spec), None)
     head, other = spec.split(op, 1) if op else (spec, None)
     obj, _, pick = head.partition('#')
-    line = np.asarray(za[obj]['lines'][int(pick or 0)], float)
-    if op:
-        i = meeting(line, other)
-        line = line[:i + 1] if op == '<' else line[i:]
+    k = int(pick or 0)
+    n = len(za[obj]['lines'][k])
+    if not op:
+        return obj, k, 0, n
+    i = meeting(np.asarray(za[obj]['lines'][k], float), other)
+    return (obj, k, 0, i + 1) if op == '<' else (obj, k, i, n)
+
+
+def stretch(spec):
+    """One line of an object, whole or cut at the point where another object meets it (see the top of this file)."""
+    obj, k, i0, i1 = span(spec)
+    line = np.asarray(za[obj]['lines'][k][i0:i1], float)
     if len(line) < 2:
         raise SystemExit(f'{spec}: nothing left of the line')
     return line
@@ -183,9 +195,69 @@ def joined(spec):
     return out
 
 
+def spans(name):
+    """Every stretch of Z-Anatomy's lines that a piece draws, and which of them carry the piece's profile of sizes."""
+    if any(c in name for c in '<>+'):
+        out = [span(part) for part in name.split('+')]
+        return out, set(range(len(out)))
+    obj, _, pick = name.partition('#')
+    src = za[obj]['lines']
+    keep = [int(k) for k in pick.split(',')] if pick else list(range(len(src)))
+    km = max(keep, key=lambda k: len(src[k]))      # (the object's main, longest line)
+    return [(obj, k, 0, len(src[k])) for k in keep], {keep.index(km)}
+
+
+def resize():
+    """Writes the measured sizes (sizes.py) into Z-Anatomy's lines."""
+    done = []
+    for _, pieces in PARTS:
+        for name in pieces:
+            prof, cap = sizes.SIZES.get(name), sizes.CAP.get(name)
+            if name.startswith('built:') or (prof is None and cap is None):
+                continue
+            found, main = spans(name)
+            for n, (obj, k, i0, i1) in enumerate(found):
+                a = measured(za[obj]['lines'][k][i0:i1], prof if n in main else None, cap)
+                for i, r in zip(range(i0, i1), a[:, 3]):
+                    za[obj]['lines'][k][i][3] = float(r)
+            done.append(name)
+    missing = [n for n in list(sizes.SIZES) + list(sizes.CAP) if n not in done]
+    if missing:
+        raise SystemExit(f'sizes.py names pieces that no part uses: {missing}')
+
+
+def reach():
+    """A branch whose first point lay on the surface of its wider parent in Z-Anatomy is carried on to the parent's
+    centre line, where the measured parent is too thin to reach it (sizes.REACH: piece -> the object it leaves)."""
+    for name, host in sizes.REACH.items():
+        found, _ = spans(name)
+        H = np.vstack([np.asarray(l, float)[:, :3] for l in za[host]['lines'] if len(l) > 1])
+        seg = np.concatenate([np.linspace(p, q, 12, endpoint=False) for l in za[host]['lines'] if len(l) > 1
+                              for p, q in zip(np.asarray(l, float)[:-1, :3], np.asarray(l, float)[1:, :3])] + [H[-1:]])
+        for obj, k, i0, i1 in found:
+            line = za[obj]['lines'][k]
+            ends = [(float(np.linalg.norm(seg - np.asarray(line[i][:3]), axis=1).min()), i) for i in (0, len(line) - 1)]
+            d, i = min(ends)
+            if d > 0.008:
+                raise SystemExit(f'{name}: no end near {host} ({d * 1000:.1f} mm)')
+            if d < 1e-4:
+                continue
+            foot = seg[np.linalg.norm(seg - np.asarray(line[i][:3]), axis=1).argmin()]
+            point = [float(foot[0]), float(foot[1]), float(foot[2]), float(line[i][3])]
+            if i == 0:
+                line.insert(0, point)
+            else:
+                line.append(point)
+
+
+resize()
+reach()
+import clear  # noqa: E402
+za, CLEARED = clear.clear(za, clear.objects_of(PARTS), REGION)      # (everything below reads the lifted lines)
+
 if any(x.startswith('built:') for _, pieces in PARTS for x in pieces):
     import built
-    BUILT = built.lines(za, REGION, sized, spline)
+    BUILT = built.lines(za, REGION, None, spline)
 else:
     BUILT = {}
 
@@ -197,7 +269,7 @@ if __name__ == '__main__':
             if name.startswith('built:'):
                 ls = BUILT[name[6:]]
             elif any(c in name for c in '<>+'):
-                ls = [sized(name, joined(name), 0)]
+                ls = [floored(joined(name))]
             else:
                 # "<object>#1,2": only those lines of the object (Z-Anatomy's order), where one object holds two vessels
                 obj, _, pick = name.partition('#')
@@ -205,7 +277,7 @@ if __name__ == '__main__':
                 keep = [int(k) for k in pick.split(',')] if pick else list(range(len(src)))
                 km = max(keep, key=lambda k: len(src[k]))
                 order = [km] + [k for k in keep if k != km]
-                ls = [sized(name, src[k], 0 if k == km else 1) for k in order if len(src[k]) > 1]
+                ls = [floored(src[k]) for k in order if len(src[k]) > 1]
             plines[name] = [np.round(np.asarray(l), 6).tolist() for l in ls]
             n0 = t0 = 0
             for l in ls:
