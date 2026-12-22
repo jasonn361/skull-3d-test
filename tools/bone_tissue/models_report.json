@@ -13444,11 +13444,11 @@
  },
  "cut_spine_l3_l4": {
   "low": {
-   "bytes": 439328,
+   "bytes": 435448,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12051,
-     "vertices": 12194,
+     "triangles": 12062,
+     "vertices": 12205,
      "bbox": {
       "min": [
        -0.090747,
@@ -13467,17 +13467,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 16300,
-     "vertices": 21522,
+     "triangles": 15652,
+     "vertices": 20652,
      "bbox": {
       "min": [
-       -0.090255,
+       -0.090091,
        -0.01137,
        -0.0008
       ],
       "max": [
        0.064483,
-       0.057053,
+       0.05702,
        0.0
       ]
      },
@@ -13487,17 +13487,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2027,
-     "vertices": 2046,
+     "triangles": 2190,
+     "vertices": 2209,
      "bbox": {
       "min": [
-       -0.090673,
+       -0.090498,
        -0.011664,
        -0.0006
       ],
       "max": [
        0.064579,
-       0.05747,
+       0.057471,
        -0.0006
       ]
      },
@@ -13507,12 +13507,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3674,
-     "vertices": 4226,
+     "triangles": 3703,
+     "vertices": 4262,
      "bbox": {
       "min": [
        -0.082653,
-       0.004163,
+       0.004048,
        -0.0008
       ],
       "max": [
@@ -13763,14 +13763,14 @@
     0.0329,
     0.001
    ],
-   "triangles": 65944
+   "triangles": 65499
   },
   "medium": {
-   "bytes": 562528,
+   "bytes": 556744,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19535,
-     "vertices": 19524,
+     "triangles": 19529,
+     "vertices": 19518,
      "bbox": {
       "min": [
        -0.090747,
@@ -13789,17 +13789,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 23028,
-     "vertices": 30048,
+     "triangles": 22460,
+     "vertices": 29340,
      "bbox": {
       "min": [
-       -0.09032,
+       -0.090151,
        -0.011512,
        -0.0008
       ],
       "max": [
        0.069373,
-       0.057171,
+       0.057146,
        0.0
       ]
      },
@@ -13809,17 +13809,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5012,
-     "vertices": 5900,
+     "triangles": 4773,
+     "vertices": 5631,
      "bbox": {
       "min": [
-       -0.090563,
+       -0.090389,
        -0.011616,
        -0.0006
       ],
       "max": [
        0.069326,
-       0.057365,
+       0.057342,
        -0.0006
       ]
      },
@@ -13829,8 +13829,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3950,
-     "vertices": 4552,
+     "triangles": 3956,
+     "vertices": 4558,
      "bbox": {
       "min": [
        -0.082653,
@@ -14085,14 +14085,14 @@
     0.0329,
     0.001
    ],
-   "triangles": 85638
+   "triangles": 84831
   },
   "full": {
-   "bytes": 742684,
+   "bytes": 734596,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 34356,
-     "vertices": 33948,
+     "triangles": 34351,
+     "vertices": 33943,
      "bbox": {
       "min": [
        -0.090747,
@@ -14111,17 +14111,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 32368,
-     "vertices": 42060,
+     "triangles": 31408,
+     "vertices": 40938,
      "bbox": {
       "min": [
-       -0.090351,
+       -0.090172,
        -0.011427,
        -0.0008
       ],
       "max": [
        0.069383,
-       0.057171,
+       0.057149,
        0.0
       ]
      },
@@ -14131,17 +14131,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5083,
-     "vertices": 7514,
+     "triangles": 4994,
+     "vertices": 7310,
      "bbox": {
       "min": [
-       -0.09049,
+       -0.090317,
        -0.011289,
        -0.0006
       ],
       "max": [
        0.069357,
-       0.057293,
+       0.057292,
        -0.0006
       ]
      },
@@ -14151,12 +14151,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 5142,
-     "vertices": 5938,
+     "triangles": 5205,
+     "vertices": 6014,
      "bbox": {
       "min": [
        -0.082653,
-       0.003266,
+       0.004462,
        -0.0008
       ],
       "max": [
@@ -14407,16 +14407,16 @@
     0.0329,
     0.001
    ],
-   "triangles": 114953
+   "triangles": 113962
   }
  },
  "cut_spine_c2_c3": {
   "low": {
-   "bytes": 360740,
+   "bytes": 360328,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11944,
-     "vertices": 11834,
+     "triangles": 11935,
+     "vertices": 11825,
      "bbox": {
       "min": [
        -0.062624,
@@ -14435,17 +14435,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 12536,
-     "vertices": 16662,
+     "triangles": 12428,
+     "vertices": 16512,
      "bbox": {
       "min": [
-       -0.062099,
+       -0.06205,
        -0.012354,
        -0.000581
       ],
       "max": [
        0.061073,
-       0.044604,
+       0.042691,
        0.0
       ]
      },
@@ -14455,17 +14455,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1731,
-     "vertices": 1770,
+     "triangles": 1705,
+     "vertices": 1747,
      "bbox": {
       "min": [
-       -0.062453,
-       -0.012442,
+       -0.062373,
+       -0.012439,
        -0.000436
       ],
       "max": [
        0.061332,
-       0.044904,
+       0.042992,
        -0.000436
       ]
      },
@@ -14475,12 +14475,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2908,
-     "vertices": 3352,
+     "triangles": 3016,
+     "vertices": 3476,
      "bbox": {
       "min": [
-       -0.058898,
-       0.000609,
+       -0.058982,
+       0.000586,
        -0.000581
       ],
       "max": [
@@ -14731,14 +14731,14 @@
     0.018,
     0.001
    ],
-   "triangles": 54306
+   "triangles": 54271
   },
   "medium": {
-   "bytes": 419812,
+   "bytes": 418996,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 14720,
-     "vertices": 14586,
+     "triangles": 14717,
+     "vertices": 14583,
      "bbox": {
       "min": [
        -0.062624,
@@ -14757,17 +14757,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 17088,
-     "vertices": 22554,
+     "triangles": 16916,
+     "vertices": 22410,
      "bbox": {
       "min": [
-       -0.062129,
+       -0.06206,
        -0.012354,
        -0.000581
       ],
       "max": [
        0.061073,
-       0.044608,
+       0.042703,
        0.0
       ]
      },
@@ -14777,17 +14777,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1957,
-     "vertices": 1961,
+     "triangles": 1958,
+     "vertices": 1955,
      "bbox": {
       "min": [
-       -0.062345,
-       -0.012485,
+       -0.062265,
+       -0.012364,
        -0.000436
       ],
       "max": [
        0.061088,
-       0.0448,
+       0.042895,
        -0.000436
       ]
      },
@@ -14797,12 +14797,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3196,
-     "vertices": 3684,
+     "triangles": 3304,
+     "vertices": 3810,
      "bbox": {
       "min": [
-       -0.058898,
-       0.000672,
+       -0.058907,
+       0.000873,
        -0.000581
       ],
       "max": [
@@ -15053,14 +15053,14 @@
     0.018,
     0.001
    ],
-   "triangles": 63323
+   "triangles": 63257
   },
   "full": {
-   "bytes": 544536,
+   "bytes": 541340,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 22191,
-     "vertices": 21531,
+     "triangles": 22184,
+     "vertices": 21524,
      "bbox": {
       "min": [
        -0.062693,
@@ -15079,17 +15079,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 24316,
-     "vertices": 32064,
+     "triangles": 24008,
+     "vertices": 31650,
      "bbox": {
       "min": [
-       -0.062146,
+       -0.062065,
        -0.012354,
        -0.000581
       ],
       "max": [
        0.061073,
-       0.044608,
+       0.042699,
        0.0
       ]
      },
@@ -15099,17 +15099,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4804,
-     "vertices": 5861,
+     "triangles": 4656,
+     "vertices": 5677,
      "bbox": {
       "min": [
-       -0.062273,
+       -0.062185,
        -0.012379,
        -0.000436
       ],
       "max": [
        0.061039,
-       0.044728,
+       0.042823,
        -0.000436
       ]
      },
@@ -15119,12 +15119,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3682,
-     "vertices": 4246,
+     "triangles": 3604,
+     "vertices": 4160,
      "bbox": {
       "min": [
-       -0.058941,
-       0.000298,
+       -0.058956,
+       0.000345,
        -0.000581
       ],
       "max": [
@@ -15375,16 +15375,16 @@
     0.018,
     0.001
    ],
-   "triangles": 83692
+   "triangles": 83151
   }
  },
  "cut_spine_c3_c4": {
   "low": {
-   "bytes": 334844,
+   "bytes": 333372,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10079,
-     "vertices": 11120,
+     "triangles": 10074,
+     "vertices": 11115,
      "bbox": {
       "min": [
        -0.065851,
@@ -15403,11 +15403,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 11916,
-     "vertices": 15858,
+     "triangles": 11860,
+     "vertices": 15792,
      "bbox": {
       "min": [
-       -0.065431,
+       -0.065338,
        0.001369,
        -0.000587
       ],
@@ -15423,12 +15423,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1579,
-     "vertices": 1636,
+     "triangles": 1505,
+     "vertices": 1554,
      "bbox": {
       "min": [
-       -0.065834,
-       0.001243,
+       -0.065755,
+       0.001241,
        -0.00044
       ],
       "max": [
@@ -15443,12 +15443,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2776,
-     "vertices": 3192,
+     "triangles": 2696,
+     "vertices": 3100,
      "bbox": {
       "min": [
        -0.06231,
-       0.011252,
+       0.011282,
        -0.000587
       ],
       "max": [
@@ -15699,14 +15699,14 @@
     0.0253,
     0.001
    ],
-   "triangles": 49701
+   "triangles": 49486
   },
   "medium": {
-   "bytes": 391424,
+   "bytes": 390820,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12776,
-     "vertices": 13884,
+     "triangles": 12768,
+     "vertices": 13876,
      "bbox": {
       "min": [
        -0.065851,
@@ -15725,11 +15725,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 16144,
-     "vertices": 21324,
+     "triangles": 16128,
+     "vertices": 21282,
      "bbox": {
       "min": [
-       -0.065523,
+       -0.065443,
        0.001369,
        -0.000587
       ],
@@ -15745,12 +15745,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1783,
-     "vertices": 1807,
+     "triangles": 1763,
+     "vertices": 1786,
      "bbox": {
       "min": [
-       -0.065726,
-       0.001352,
+       -0.065635,
+       0.001338,
        -0.00044
       ],
       "max": [
@@ -15765,12 +15765,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2994,
-     "vertices": 3446,
+     "triangles": 2912,
+     "vertices": 3352,
      "bbox": {
       "min": [
        -0.06231,
-       0.011332,
+       0.011191,
        -0.000587
       ],
       "max": [
@@ -16021,14 +16021,14 @@
     0.0253,
     0.001
    ],
-   "triangles": 58304
+   "triangles": 58178
   },
   "full": {
-   "bytes": 507696,
+   "bytes": 508756,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19186,
-     "vertices": 20240,
+     "triangles": 19184,
+     "vertices": 20238,
      "bbox": {
       "min": [
        -0.065851,
@@ -16047,11 +16047,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 23304,
-     "vertices": 30702,
+     "triangles": 23416,
+     "vertices": 30882,
      "bbox": {
       "min": [
-       -0.065534,
+       -0.065455,
        0.001369,
        -0.000587
       ],
@@ -16067,12 +16067,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4292,
-     "vertices": 5325,
+     "triangles": 4295,
+     "vertices": 5314,
      "bbox": {
       "min": [
-       -0.065654,
-       0.001414,
+       -0.065575,
+       0.00141,
        -0.00044
       ],
       "max": [
@@ -16087,12 +16087,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3314,
-     "vertices": 3812,
+     "triangles": 3384,
+     "vertices": 3894,
      "bbox": {
       "min": [
        -0.06231,
-       0.011385,
+       0.011285,
        -0.000587
       ],
       "max": [
@@ -16343,16 +16343,16 @@
     0.0253,
     0.001
    ],
-   "triangles": 76773
+   "triangles": 76956
   }
  },
  "cut_spine_c4_c5": {
   "low": {
-   "bytes": 333736,
+   "bytes": 333452,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10594,
-     "vertices": 11185,
+     "triangles": 10590,
+     "vertices": 11181,
      "bbox": {
       "min": [
        -0.069511,
@@ -16371,11 +16371,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10628,
-     "vertices": 14250,
+     "triangles": 10572,
+     "vertices": 14160,
      "bbox": {
       "min": [
-       -0.069196,
+       -0.069115,
        0.003758,
        -0.000592
       ],
@@ -16391,11 +16391,11 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1511,
-     "vertices": 1550,
+     "triangles": 1554,
+     "vertices": 1596,
      "bbox": {
       "min": [
-       -0.069507,
+       -0.069428,
        0.003452,
        -0.000444
       ],
@@ -16411,8 +16411,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2636,
-     "vertices": 3030,
+     "triangles": 2628,
+     "vertices": 3022,
      "bbox": {
       "min": [
        -0.065458,
@@ -16667,10 +16667,10 @@
     0.0252,
     0.001
    ],
-   "triangles": 49746
+   "triangles": 49721
   },
   "medium": {
-   "bytes": 389208,
+   "bytes": 389924,
    "parts": {
     "bc_compact_bone": {
      "triangles": 13408,
@@ -16693,11 +16693,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14620,
-     "vertices": 19422,
+     "triangles": 14700,
+     "vertices": 19524,
      "bbox": {
       "min": [
-       -0.069207,
+       -0.069128,
        0.003754,
        -0.000592
       ],
@@ -16713,12 +16713,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1779,
-     "vertices": 1801,
+     "triangles": 1793,
+     "vertices": 1813,
      "bbox": {
       "min": [
-       -0.069399,
-       0.003632,
+       -0.06932,
+       0.003662,
        -0.000444
       ],
       "max": [
@@ -16733,8 +16733,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2990,
-     "vertices": 3442,
+     "triangles": 2972,
+     "vertices": 3422,
      "bbox": {
       "min": [
        -0.065458,
@@ -16819,7 +16819,7 @@
      "bbox": {
       "min": [
        -0.067797,
-       0.015359,
+       0.015308,
        -0.009785
       ],
       "max": [
@@ -16989,14 +16989,14 @@
     0.0252,
     0.001
    ],
-   "triangles": 58204
+   "triangles": 58280
   },
   "full": {
-   "bytes": 495632,
+   "bytes": 493872,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20334,
-     "vertices": 20761,
+     "triangles": 20330,
+     "vertices": 20757,
      "bbox": {
       "min": [
        -0.069717,
@@ -17015,11 +17015,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 20452,
-     "vertices": 27048,
+     "triangles": 20236,
+     "vertices": 26754,
      "bbox": {
       "min": [
-       -0.069196,
+       -0.069115,
        0.003754,
        -0.000592
       ],
@@ -17035,12 +17035,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 3817,
-     "vertices": 4699,
+     "triangles": 3782,
+     "vertices": 4632,
      "bbox": {
       "min": [
-       -0.069327,
-       0.003704,
+       -0.069244,
+       0.003735,
        -0.000444
       ],
       "max": [
@@ -17055,8 +17055,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3410,
-     "vertices": 3926,
+     "triangles": 3432,
+     "vertices": 3952,
      "bbox": {
       "min": [
        -0.065458,
@@ -17141,7 +17141,7 @@
      "bbox": {
       "min": [
        -0.067797,
-       0.015359,
+       0.015308,
        -0.009785
       ],
       "max": [
@@ -17311,16 +17311,16 @@
     0.0252,
     0.001
    ],
-   "triangles": 75436
+   "triangles": 75203
   }
  },
  "cut_spine_c5_c6": {
   "low": {
-   "bytes": 337912,
+   "bytes": 337460,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10712,
-     "vertices": 11219,
+     "triangles": 10707,
+     "vertices": 11214,
      "bbox": {
       "min": [
        -0.070034,
@@ -17339,12 +17339,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10424,
-     "vertices": 13968,
+     "triangles": 10384,
+     "vertices": 13914,
      "bbox": {
       "min": [
-       -0.069382,
-       0.000602,
+       -0.069369,
+       0.000615,
        -0.000597
       ],
       "max": [
@@ -17359,12 +17359,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1467,
-     "vertices": 1511,
+     "triangles": 1493,
+     "vertices": 1532,
      "bbox": {
       "min": [
-       -0.07002,
-       0.0003,
+       -0.069942,
+       0.000313,
        -0.000448
       ],
       "max": [
@@ -17379,8 +17379,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2704,
-     "vertices": 3108,
+     "triangles": 2696,
+     "vertices": 3100,
      "bbox": {
       "min": [
        -0.066487,
@@ -17635,14 +17635,14 @@
     0.0218,
     0.001
    ],
-   "triangles": 50237
+   "triangles": 50210
   },
   "medium": {
-   "bytes": 394544,
+   "bytes": 394252,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 14018,
-     "vertices": 14508,
+     "triangles": 14009,
+     "vertices": 14499,
      "bbox": {
       "min": [
        -0.070034,
@@ -17661,12 +17661,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14424,
-     "vertices": 19092,
+     "triangles": 14344,
+     "vertices": 19020,
      "bbox": {
       "min": [
-       -0.069711,
-       0.000723,
+       -0.069636,
+       0.000613,
        -0.000597
       ],
       "max": [
@@ -17681,12 +17681,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1628,
-     "vertices": 1642,
+     "triangles": 1665,
+     "vertices": 1682,
      "bbox": {
       "min": [
-       -0.069913,
-       0.000415,
+       -0.069836,
+       0.000421,
        -0.000448
       ],
       "max": [
@@ -17701,12 +17701,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2956,
-     "vertices": 3400,
+     "triangles": 3090,
+     "vertices": 3558,
      "bbox": {
       "min": [
        -0.066487,
-       0.00632,
+       0.006322,
        -0.000597
       ],
       "max": [
@@ -17957,14 +17957,14 @@
     0.0218,
     0.001
    ],
-   "triangles": 59021
+   "triangles": 59103
   },
   "full": {
-   "bytes": 502164,
+   "bytes": 502768,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 21313,
-     "vertices": 21710,
+     "triangles": 21316,
+     "vertices": 21713,
      "bbox": {
       "min": [
        -0.070034,
@@ -17983,12 +17983,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 20156,
-     "vertices": 26622,
+     "triangles": 20180,
+     "vertices": 26670,
      "bbox": {
       "min": [
-       -0.069661,
-       0.000605,
+       -0.069584,
+       0.000617,
        -0.000597
       ],
       "max": [
@@ -18003,12 +18003,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 3709,
-     "vertices": 4612,
+     "triangles": 3784,
+     "vertices": 4667,
      "bbox": {
       "min": [
-       -0.06984,
-       0.00048,
+       -0.069762,
+       0.000493,
        -0.000448
       ],
       "max": [
@@ -18023,8 +18023,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3300,
-     "vertices": 3798,
+     "triangles": 3312,
+     "vertices": 3812,
      "bbox": {
       "min": [
        -0.066487,
@@ -18279,16 +18279,16 @@
     0.0218,
     0.001
    ],
-   "triangles": 76637
+   "triangles": 76751
   }
  },
  "cut_spine_c6_c7": {
   "low": {
-   "bytes": 354764,
+   "bytes": 354636,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 10951,
-     "vertices": 11489,
+     "triangles": 10945,
+     "vertices": 11483,
      "bbox": {
       "min": [
        -0.07626,
@@ -18307,12 +18307,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 12116,
-     "vertices": 16146,
+     "triangles": 12148,
+     "vertices": 16152,
      "bbox": {
       "min": [
-       -0.075436,
-       -0.003076,
+       -0.075419,
+       -0.003056,
        -0.000603
       ],
       "max": [
@@ -18327,12 +18327,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1548,
-     "vertices": 1592,
+     "triangles": 1541,
+     "vertices": 1588,
      "bbox": {
       "min": [
-       -0.076012,
-       -0.003305,
+       -0.075931,
+       -0.003292,
        -0.000452
       ],
       "max": [
@@ -18347,8 +18347,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2764,
-     "vertices": 3182,
+     "triangles": 2746,
+     "vertices": 3162,
      "bbox": {
       "min": [
        -0.072306,
@@ -18623,14 +18623,14 @@
     0.0184,
     0.001
    ],
-   "triangles": 52404
+   "triangles": 52405
   },
   "medium": {
-   "bytes": 421816,
+   "bytes": 422740,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 14691,
-     "vertices": 15334,
+     "triangles": 14692,
+     "vertices": 15335,
      "bbox": {
       "min": [
        -0.07626,
@@ -18649,12 +18649,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 17188,
-     "vertices": 22590,
+     "triangles": 17288,
+     "vertices": 22722,
      "bbox": {
       "min": [
-       -0.075544,
-       -0.003049,
+       -0.075465,
+       -0.00298,
        -0.000603
       ],
       "max": [
@@ -18669,12 +18669,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1761,
-     "vertices": 1765,
+     "triangles": 1733,
+     "vertices": 1739,
      "bbox": {
       "min": [
-       -0.075926,
-       -0.003268,
+       -0.07585,
+       -0.003249,
        -0.000452
       ],
       "max": [
@@ -18689,12 +18689,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3032,
-     "vertices": 3488,
+     "triangles": 3010,
+     "vertices": 3466,
      "bbox": {
       "min": [
        -0.072306,
-       0.003152,
+       0.003141,
        -0.000603
       ],
       "max": [
@@ -18965,10 +18965,10 @@
     0.0184,
     0.001
    ],
-   "triangles": 62776
+   "triangles": 62827
   },
   "full": {
-   "bytes": 553060,
+   "bytes": 552876,
    "parts": {
     "bc_compact_bone": {
      "triangles": 22996,
@@ -18991,12 +18991,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 24508,
-     "vertices": 32130,
+     "triangles": 24480,
+     "vertices": 32088,
      "bbox": {
       "min": [
-       -0.075516,
-       -0.002805,
+       -0.075436,
+       -0.002791,
        -0.000603
       ],
       "max": [
@@ -19011,12 +19011,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4469,
-     "vertices": 5625,
+     "triangles": 4422,
+     "vertices": 5594,
      "bbox": {
       "min": [
-       -0.075854,
-       -0.003196,
+       -0.075778,
+       -0.003177,
        -0.000452
       ],
       "max": [
@@ -19031,8 +19031,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3492,
-     "vertices": 4016,
+     "triangles": 3510,
+     "vertices": 4038,
      "bbox": {
       "min": [
        -0.072306,
@@ -19307,16 +19307,16 @@
     0.0184,
     0.001
    ],
-   "triangles": 84088
+   "triangles": 84031
   }
  },
  "cut_spine_c7_t1": {
   "low": {
-   "bytes": 397864,
+   "bytes": 398132,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11021,
-     "vertices": 12380,
+     "triangles": 11031,
+     "vertices": 12390,
      "bbox": {
       "min": [
        -0.080699,
@@ -19335,12 +19335,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15548,
-     "vertices": 20574,
+     "triangles": 15512,
+     "vertices": 20538,
      "bbox": {
       "min": [
-       -0.079703,
-       -0.007057,
+       -0.079651,
+       -0.006921,
        -0.000608
       ],
       "max": [
@@ -19355,12 +19355,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1699,
-     "vertices": 1745,
+     "triangles": 1746,
+     "vertices": 1790,
      "bbox": {
       "min": [
-       -0.080425,
-       -0.007219,
+       -0.080351,
+       -0.00734,
        -0.000456
       ],
       "max": [
@@ -19375,12 +19375,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2776,
-     "vertices": 3190,
+     "triangles": 2764,
+     "vertices": 3180,
      "bbox": {
       "min": [
        -0.075768,
-       -0.000159,
+       -0.000513,
        -0.000608
       ],
       "max": [
@@ -19651,10 +19651,10 @@
     0.0169,
     0.001
    ],
-   "triangles": 58561
+   "triangles": 58570
   },
   "medium": {
-   "bytes": 477820,
+   "bytes": 477756,
    "parts": {
     "bc_compact_bone": {
      "triangles": 15186,
@@ -19677,12 +19677,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 21728,
-     "vertices": 28476,
+     "triangles": 21708,
+     "vertices": 28464,
      "bbox": {
       "min": [
-       -0.079694,
-       -0.006874,
+       -0.079603,
+       -0.006919,
        -0.000608
       ],
       "max": [
@@ -19697,12 +19697,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1939,
-     "vertices": 1944,
+     "triangles": 1944,
+     "vertices": 1946,
      "bbox": {
       "min": [
-       -0.080316,
-       -0.007253,
+       -0.080242,
+       -0.007229,
        -0.000456
       ],
       "max": [
@@ -19718,7 +19718,7 @@
     },
     "bc_basivertebral_vein": {
      "triangles": 3218,
-     "vertices": 3702,
+     "vertices": 3704,
      "bbox": {
       "min": [
        -0.075768,
@@ -19993,10 +19993,10 @@
     0.0169,
     0.001
    ],
-   "triangles": 70994
+   "triangles": 70979
   },
   "full": {
-   "bytes": 631188,
+   "bytes": 631180,
    "parts": {
     "bc_compact_bone": {
      "triangles": 24263,
@@ -20019,12 +20019,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 30692,
-     "vertices": 40158,
+     "triangles": 30736,
+     "vertices": 40200,
      "bbox": {
       "min": [
-       -0.079597,
-       -0.00693,
+       -0.079814,
+       -0.006936,
        -0.000608
       ],
       "max": [
@@ -20039,12 +20039,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5369,
-     "vertices": 6936,
+     "triangles": 5351,
+     "vertices": 6905,
      "bbox": {
       "min": [
-       -0.080242,
-       -0.007178,
+       -0.080168,
+       -0.007155,
        -0.000456
       ],
       "max": [
@@ -20059,8 +20059,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3486,
-     "vertices": 4014,
+     "triangles": 3498,
+     "vertices": 4028,
      "bbox": {
       "min": [
        -0.075768,
@@ -20335,16 +20335,16 @@
     0.0169,
     0.001
    ],
-   "triangles": 95199
+   "triangles": 95237
   }
  },
  "cut_spine_t1_t2": {
   "low": {
-   "bytes": 405888,
+   "bytes": 406692,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11783,
-     "vertices": 13345,
+     "triangles": 11772,
+     "vertices": 13334,
      "bbox": {
       "min": [
        -0.080354,
@@ -20363,12 +20363,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15720,
-     "vertices": 20778,
+     "triangles": 15872,
+     "vertices": 20964,
      "bbox": {
       "min": [
-       -0.079504,
-       -0.010391,
+       -0.079423,
+       -0.010361,
        -0.00064
       ],
       "max": [
@@ -20383,17 +20383,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1650,
-     "vertices": 1697,
+     "triangles": 1651,
+     "vertices": 1691,
      "bbox": {
       "min": [
-       -0.08027,
-       -0.010557,
+       -0.080192,
+       -0.010551,
        -0.00048
       ],
       "max": [
        0.080251,
-       0.029556,
+       0.029588,
        -0.00048
       ]
      },
@@ -20403,8 +20403,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3082,
-     "vertices": 3550,
+     "triangles": 3074,
+     "vertices": 3542,
      "bbox": {
       "min": [
        -0.074608,
@@ -20659,14 +20659,14 @@
     0.0183,
     0.001
    ],
-   "triangles": 59810
+   "triangles": 59944
   },
   "medium": {
-   "bytes": 495640,
+   "bytes": 496796,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 16350,
-     "vertices": 17957,
+     "triangles": 16358,
+     "vertices": 17965,
      "bbox": {
       "min": [
        -0.080354,
@@ -20685,17 +20685,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 22404,
-     "vertices": 29346,
+     "triangles": 22528,
+     "vertices": 29526,
      "bbox": {
       "min": [
-       -0.079667,
-       -0.010264,
+       -0.079656,
+       -0.010235,
        -0.00064
       ],
       "max": [
        0.080144,
-       0.029256,
+       0.029242,
        0.0
       ]
      },
@@ -20705,17 +20705,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1989,
-     "vertices": 1966,
+     "triangles": 1966,
+     "vertices": 1949,
      "bbox": {
       "min": [
-       -0.080161,
-       -0.010583,
+       -0.080083,
+       -0.010549,
        -0.00048
       ],
       "max": [
        0.080162,
-       0.02945,
+       0.029474,
        -0.00048
       ]
      },
@@ -20725,8 +20725,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3494,
-     "vertices": 4026,
+     "triangles": 3512,
+     "vertices": 4048,
      "bbox": {
       "min": [
        -0.074608,
@@ -20981,14 +20981,14 @@
     0.0183,
     0.001
    ],
-   "triangles": 73434
+   "triangles": 73561
   },
   "full": {
-   "bytes": 659092,
+   "bytes": 658320,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 26620,
-     "vertices": 27965,
+     "triangles": 26615,
+     "vertices": 27960,
      "bbox": {
       "min": [
        -0.080354,
@@ -21007,17 +21007,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 31452,
-     "vertices": 41070,
+     "triangles": 31304,
+     "vertices": 40872,
      "bbox": {
       "min": [
-       -0.079784,
-       -0.010312,
+       -0.079715,
+       -0.010291,
        -0.00064
       ],
       "max": [
        0.080144,
-       0.029204,
+       0.029285,
        0.0
       ]
      },
@@ -21027,17 +21027,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5474,
-     "vertices": 7038,
+     "triangles": 5479,
+     "vertices": 7050,
      "bbox": {
       "min": [
-       -0.080088,
-       -0.010511,
+       -0.080012,
+       -0.010481,
        -0.00048
       ],
       "max": [
        0.080088,
-       0.029374,
+       0.029407,
        -0.00048
       ]
      },
@@ -21047,8 +21047,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3535,
-     "vertices": 4074,
+     "triangles": 3527,
+     "vertices": 4066,
      "bbox": {
       "min": [
        -0.074608,
@@ -21086,8 +21086,8 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 11283,
-     "vertices": 14644,
+     "triangles": 11279,
+     "vertices": 14638,
      "bbox": {
       "min": [
        -0.075874,
@@ -21128,8 +21128,8 @@
      ]
     },
     "bc_cartilage_end_plate": {
-     "triangles": 3764,
-     "vertices": 4178,
+     "triangles": 3760,
+     "vertices": 4172,
      "bbox": {
       "min": [
        -0.074445,
@@ -21303,7 +21303,7 @@
     0.0183,
     0.001
    ],
-   "triangles": 99399
+   "triangles": 99235
   }
  },
  "cut_spine_t2_t3": {
@@ -21311,8 +21311,8 @@
    "bytes": 395952,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11646,
-     "vertices": 12762,
+     "triangles": 11640,
+     "vertices": 12756,
      "bbox": {
       "min": [
        -0.080159,
@@ -21331,11 +21331,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14628,
-     "vertices": 19374,
+     "triangles": 14688,
+     "vertices": 19428,
      "bbox": {
       "min": [
-       -0.079229,
+       -0.079205,
        -0.011883,
        -0.000651
       ],
@@ -21351,17 +21351,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1481,
-     "vertices": 1518,
+     "triangles": 1465,
+     "vertices": 1506,
      "bbox": {
       "min": [
-       -0.079875,
-       -0.012043,
+       -0.079806,
+       -0.011941,
        -0.000489
       ],
       "max": [
        0.062905,
-       0.035054,
+       0.034965,
        -0.000489
       ]
      },
@@ -21371,12 +21371,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3108,
-     "vertices": 3576,
+     "triangles": 3118,
+     "vertices": 3590,
      "bbox": {
       "min": [
        -0.073923,
-       -0.000447,
+       -0.000665,
        -0.000651
       ],
       "max": [
@@ -21627,10 +21627,10 @@
     0.0219,
     0.001
    ],
-   "triangles": 58987
+   "triangles": 59035
   },
   "medium": {
-   "bytes": 477636,
+   "bytes": 475976,
    "parts": {
     "bc_compact_bone": {
      "triangles": 16402,
@@ -21653,11 +21653,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 20376,
-     "vertices": 26718,
+     "triangles": 20224,
+     "vertices": 26568,
      "bbox": {
       "min": [
-       -0.079335,
+       -0.079281,
        -0.011883,
        -0.000651
       ],
@@ -21673,17 +21673,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1908,
-     "vertices": 1856,
+     "triangles": 1871,
+     "vertices": 1814,
      "bbox": {
       "min": [
-       -0.079767,
-       -0.011893,
+       -0.079698,
+       -0.011923,
        -0.000489
       ],
       "max": [
        0.062881,
-       0.035047,
+       0.035035,
        -0.000489
       ]
      },
@@ -21693,12 +21693,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3582,
-     "vertices": 4122,
+     "triangles": 3534,
+     "vertices": 4070,
      "bbox": {
       "min": [
        -0.073923,
-       -0.000433,
+       -0.000582,
        -0.000651
       ],
       "max": [
@@ -21949,14 +21949,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 71820
+   "triangles": 71583
   },
   "full": {
-   "bytes": 631260,
+   "bytes": 630456,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 26659,
-     "vertices": 27873,
+     "triangles": 26657,
+     "vertices": 27868,
      "bbox": {
       "min": [
        -0.080159,
@@ -21975,11 +21975,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 28802,
-     "vertices": 37668,
+     "triangles": 28728,
+     "vertices": 37542,
      "bbox": {
       "min": [
-       -0.079496,
+       -0.079504,
        -0.011883,
        -0.000651
       ],
@@ -21995,17 +21995,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5359,
-     "vertices": 6634,
+     "triangles": 5273,
+     "vertices": 6586,
      "bbox": {
       "min": [
-       -0.079717,
-       -0.011828,
+       -0.079633,
+       -0.011821,
        -0.000489
       ],
       "max": [
        0.062687,
-       0.034955,
+       0.034933,
        -0.000489
       ]
      },
@@ -22015,12 +22015,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3852,
-     "vertices": 4436,
+     "triangles": 3906,
+     "vertices": 4502,
      "bbox": {
       "min": [
        -0.073923,
-       -0.000498,
+       -0.000433,
        -0.000651
       ],
       "max": [
@@ -22271,16 +22271,16 @@
     0.0219,
     0.001
    ],
-   "triangles": 97028
+   "triangles": 96920
   }
  },
  "cut_spine_t3_t4": {
   "low": {
-   "bytes": 398988,
+   "bytes": 399420,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12631,
-     "vertices": 13123,
+     "triangles": 12616,
+     "vertices": 13108,
      "bbox": {
       "min": [
        -0.078196,
@@ -22299,11 +22299,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14008,
-     "vertices": 18570,
+     "triangles": 14140,
+     "vertices": 18660,
      "bbox": {
       "min": [
-       -0.07787,
+       -0.077531,
        -0.014635,
        -0.000663
       ],
@@ -22319,11 +22319,11 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1582,
-     "vertices": 1609,
+     "triangles": 1559,
+     "vertices": 1587,
      "bbox": {
       "min": [
-       -0.078176,
+       -0.078081,
        -0.014684,
        -0.000497
       ],
@@ -22339,12 +22339,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3200,
-     "vertices": 3684,
+     "triangles": 3254,
+     "vertices": 3740,
      "bbox": {
       "min": [
        -0.07129,
-       -5.9e-05,
+       0.000259,
        -0.000663
       ],
       "max": [
@@ -22595,14 +22595,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 60146
+   "triangles": 60294
   },
   "medium": {
-   "bytes": 478060,
+   "bytes": 479032,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 17186,
-     "vertices": 17677,
+     "triangles": 17179,
+     "vertices": 17674,
      "bbox": {
       "min": [
        -0.078196,
@@ -22621,11 +22621,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 19416,
-     "vertices": 25470,
+     "triangles": 19484,
+     "vertices": 25536,
      "bbox": {
       "min": [
-       -0.077806,
+       -0.077628,
        -0.014635,
        -0.000663
       ],
@@ -22641,17 +22641,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1979,
-     "vertices": 1938,
+     "triangles": 2020,
+     "vertices": 1964,
      "bbox": {
       "min": [
-       -0.078058,
+       -0.077983,
        -0.014616,
        -0.000497
       ],
       "max": [
        0.060307,
-       0.038,
+       0.037953,
        -0.000497
       ]
      },
@@ -22661,12 +22661,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3582,
-     "vertices": 4124,
+     "triangles": 3616,
+     "vertices": 4164,
      "bbox": {
       "min": [
        -0.07129,
-       -0.000338,
+       -0.000391,
        -0.000663
       ],
       "max": [
@@ -22917,14 +22917,14 @@
     0.0219,
     0.001
    ],
-   "triangles": 72574
+   "triangles": 72710
   },
   "full": {
-   "bytes": 641520,
+   "bytes": 637204,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 28262,
-     "vertices": 28583,
+     "triangles": 28253,
+     "vertices": 28574,
      "bbox": {
       "min": [
        -0.078275,
@@ -22943,11 +22943,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 28256,
-     "vertices": 36990,
+     "triangles": 27836,
+     "vertices": 36432,
      "bbox": {
       "min": [
-       -0.077748,
+       -0.077779,
        -0.014635,
        -0.000663
       ],
@@ -22963,17 +22963,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5319,
-     "vertices": 6541,
+     "triangles": 5090,
+     "vertices": 6301,
      "bbox": {
       "min": [
-       -0.077985,
-       -0.014573,
+       -0.0779,
+       -0.014574,
        -0.000497
       ],
       "max": [
        0.07403,
-       0.038084,
+       0.038071,
        -0.000497
       ]
      },
@@ -22983,12 +22983,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4110,
-     "vertices": 4738,
+     "triangles": 4056,
+     "vertices": 4676,
      "bbox": {
       "min": [
        -0.07129,
-       -0.000193,
+       -0.00038,
        -0.000663
       ],
       "max": [
@@ -23239,16 +23239,16 @@
     0.0219,
     0.001
    ],
-   "triangles": 99416
+   "triangles": 98704
   }
  },
  "cut_spine_t4_t5": {
   "low": {
-   "bytes": 407408,
+   "bytes": 409620,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11407,
-     "vertices": 12217,
+     "triangles": 11417,
+     "vertices": 12227,
      "bbox": {
       "min": [
        -0.076714,
@@ -23267,11 +23267,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13688,
-     "vertices": 18090,
+     "triangles": 13856,
+     "vertices": 18330,
      "bbox": {
       "min": [
-       -0.076198,
+       -0.076127,
        -0.016097,
        -0.000674
       ],
@@ -23287,17 +23287,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1524,
-     "vertices": 1544,
+     "triangles": 1515,
+     "vertices": 1542,
      "bbox": {
       "min": [
-       -0.076647,
+       -0.076558,
        -0.016161,
        -0.000506
       ],
       "max": [
        0.057279,
-       0.046391,
+       0.046349,
        -0.000506
       ]
      },
@@ -23307,12 +23307,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3130,
-     "vertices": 3602,
+     "triangles": 3272,
+     "vertices": 3766,
      "bbox": {
       "min": [
        -0.069514,
-       0.006412,
+       0.006577,
        -0.000674
       ],
       "max": [
@@ -23563,14 +23563,14 @@
     0.0304,
     0.001
    ],
-   "triangles": 60841
+   "triangles": 61152
   },
   "medium": {
-   "bytes": 496776,
+   "bytes": 497748,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 16853,
-     "vertices": 17417,
+     "triangles": 16849,
+     "vertices": 17413,
      "bbox": {
       "min": [
        -0.076714,
@@ -23589,11 +23589,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 19248,
-     "vertices": 25242,
+     "triangles": 19360,
+     "vertices": 25386,
      "bbox": {
       "min": [
-       -0.076023,
+       -0.075719,
        -0.016097,
        -0.000674
       ],
@@ -23609,17 +23609,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2072,
-     "vertices": 1999,
+     "triangles": 2083,
+     "vertices": 1988,
      "bbox": {
       "min": [
-       -0.076539,
-       -0.016049,
+       -0.07645,
+       -0.016172,
        -0.000506
       ],
       "max": [
        0.05701,
-       0.045993,
+       0.045975,
        -0.000506
       ]
      },
@@ -23630,11 +23630,11 @@
     },
     "bc_basivertebral_vein": {
      "triangles": 3708,
-     "vertices": 4272,
+     "vertices": 4276,
      "bbox": {
       "min": [
        -0.069514,
-       0.0067,
+       0.007031,
        -0.000674
       ],
       "max": [
@@ -23885,14 +23885,14 @@
     0.0304,
     0.001
    ],
-   "triangles": 75101
+   "triangles": 75220
   },
   "full": {
-   "bytes": 656712,
+   "bytes": 653040,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 27838,
-     "vertices": 28590,
+     "triangles": 27809,
+     "vertices": 28560,
      "bbox": {
       "min": [
        -0.076866,
@@ -23911,11 +23911,11 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 27520,
-     "vertices": 36060,
+     "triangles": 27140,
+     "vertices": 35514,
      "bbox": {
       "min": [
-       -0.076313,
+       -0.076065,
        -0.016097,
        -0.000674
       ],
@@ -23931,17 +23931,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5252,
-     "vertices": 6356,
+     "triangles": 5099,
+     "vertices": 6225,
      "bbox": {
       "min": [
-       -0.076467,
-       -0.016106,
+       -0.076378,
+       -0.016041,
        -0.000506
       ],
       "max": [
        0.056683,
-       0.046153,
+       0.046151,
        -0.000506
       ]
      },
@@ -23951,12 +23951,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4116,
-     "vertices": 4746,
+     "triangles": 4226,
+     "vertices": 4872,
      "bbox": {
       "min": [
        -0.069514,
-       0.007072,
+       0.006424,
        -0.000674
       ],
       "max": [
@@ -24207,16 +24207,16 @@
     0.0304,
     0.001
    ],
-   "triangles": 101550
+   "triangles": 101098
   }
  },
  "cut_spine_t5_t6": {
   "low": {
-   "bytes": 402416,
+   "bytes": 406780,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11400,
-     "vertices": 12337,
+     "triangles": 11405,
+     "vertices": 12342,
      "bbox": {
       "min": [
        -0.075224,
@@ -24235,17 +24235,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13492,
-     "vertices": 17874,
+     "triangles": 13896,
+     "vertices": 18384,
      "bbox": {
       "min": [
-       -0.074038,
+       -0.073902,
        -0.021861,
        -0.000686
       ],
       "max": [
        0.052646,
-       0.05215,
+       0.052148,
        0.0
       ]
      },
@@ -24255,17 +24255,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1549,
-     "vertices": 1570,
+     "triangles": 1501,
+     "vertices": 1525,
      "bbox": {
       "min": [
-       -0.07496,
-       -0.021927,
+       -0.074867,
+       -0.02201,
        -0.000514
       ],
       "max": [
        0.052666,
-       0.052462,
+       0.052469,
        -0.000514
       ]
      },
@@ -24275,12 +24275,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3200,
-     "vertices": 3686,
+     "triangles": 3413,
+     "vertices": 3934,
      "bbox": {
       "min": [
        -0.068682,
-       0.011831,
+       0.012365,
        -0.000686
       ],
       "max": [
@@ -24531,14 +24531,14 @@
     0.0357,
     0.001
    ],
-   "triangles": 60852
+   "triangles": 61426
   },
   "medium": {
-   "bytes": 492776,
+   "bytes": 494284,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 17022,
-     "vertices": 18116,
+     "triangles": 17037,
+     "vertices": 18131,
      "bbox": {
       "min": [
        -0.075224,
@@ -24557,17 +24557,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 19160,
-     "vertices": 25062,
+     "triangles": 19220,
+     "vertices": 25158,
      "bbox": {
       "min": [
-       -0.074515,
+       -0.074483,
        -0.021861,
        -0.000686
       ],
       "max": [
        0.05261,
-       0.052138,
+       0.052152,
        0.0
       ]
      },
@@ -24577,17 +24577,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2180,
-     "vertices": 2057,
+     "triangles": 2175,
+     "vertices": 2069,
      "bbox": {
       "min": [
-       -0.07485,
-       -0.021845,
+       -0.074757,
+       -0.021838,
        -0.000514
       ],
       "max": [
        0.052626,
-       0.052339,
+       0.052361,
        -0.000514
       ]
      },
@@ -24597,12 +24597,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3704,
-     "vertices": 4270,
+     "triangles": 3878,
+     "vertices": 4470,
      "bbox": {
       "min": [
        -0.068682,
-       0.012471,
+       0.011741,
        -0.000686
       ],
       "max": [
@@ -24853,14 +24853,14 @@
     0.0357,
     0.001
    ],
-   "triangles": 75359
+   "triangles": 75603
   },
   "full": {
-   "bytes": 654644,
+   "bytes": 657816,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 29484,
-     "vertices": 30253,
+     "triangles": 29481,
+     "vertices": 30249,
      "bbox": {
       "min": [
        -0.075224,
@@ -24879,17 +24879,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 26976,
-     "vertices": 35226,
+     "triangles": 27192,
+     "vertices": 35544,
      "bbox": {
       "min": [
-       -0.074353,
+       -0.07432,
        -0.021861,
        -0.000686
       ],
       "max": [
        0.052631,
-       0.05216,
+       0.052169,
        0.0
       ]
      },
@@ -24899,17 +24899,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5196,
-     "vertices": 6238,
+     "triangles": 5256,
+     "vertices": 6301,
      "bbox": {
       "min": [
-       -0.074777,
-       -0.021767,
+       -0.074684,
+       -0.021822,
        -0.000514
       ],
       "max": [
        0.05257,
-       0.052229,
+       0.052289,
        -0.000514
       ]
      },
@@ -24919,12 +24919,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4336,
-     "vertices": 5002,
+     "triangles": 4534,
+     "vertices": 5230,
      "bbox": {
       "min": [
        -0.068682,
-       0.011427,
+       0.011896,
        -0.000686
       ],
       "max": [
@@ -25175,16 +25175,16 @@
     0.0357,
     0.001
    ],
-   "triangles": 102889
+   "triangles": 103360
   }
  },
  "cut_spine_t6_t7": {
   "low": {
-   "bytes": 418648,
+   "bytes": 417804,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12896,
-     "vertices": 13528,
+     "triangles": 12890,
+     "vertices": 13521,
      "bbox": {
       "min": [
        -0.075622,
@@ -25203,17 +25203,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14708,
-     "vertices": 19524,
+     "triangles": 14588,
+     "vertices": 19350,
      "bbox": {
       "min": [
-       -0.074595,
+       -0.074502,
        -0.020823,
        -0.000697
       ],
       "max": [
        0.055217,
-       0.054753,
+       0.054749,
        0.0
       ]
      },
@@ -25223,17 +25223,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1743,
-     "vertices": 1771,
+     "triangles": 1773,
+     "vertices": 1799,
      "bbox": {
       "min": [
-       -0.075559,
+       -0.075457,
        -0.021022,
        -0.000523
       ],
       "max": [
        0.055409,
-       0.055053,
+       0.055055,
        -0.000523
       ]
      },
@@ -25243,8 +25243,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3450,
-     "vertices": 3978,
+     "triangles": 3444,
+     "vertices": 3972,
      "bbox": {
       "min": [
        -0.067685,
@@ -25499,13 +25499,13 @@
     0.0379,
     0.001
    ],
-   "triangles": 63978
+   "triangles": 63876
   },
   "medium": {
-   "bytes": 509540,
+   "bytes": 509152,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 18529,
+     "triangles": 18530,
      "vertices": 19195,
      "bbox": {
       "min": [
@@ -25525,17 +25525,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 20360,
-     "vertices": 26652,
+     "triangles": 20328,
+     "vertices": 26622,
      "bbox": {
       "min": [
-       -0.074447,
+       -0.074341,
        -0.020823,
        -0.000697
       ],
       "max": [
        0.054955,
-       0.05474,
+       0.054741,
        0.0
       ]
      },
@@ -25545,17 +25545,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2566,
-     "vertices": 2387,
+     "triangles": 2489,
+     "vertices": 2314,
      "bbox": {
       "min": [
-       -0.075451,
-       -0.020783,
+       -0.075348,
+       -0.020784,
        -0.000523
       ],
       "max": [
        0.054817,
-       0.054945,
+       0.054947,
        -0.000523
       ]
      },
@@ -25565,8 +25565,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3854,
-     "vertices": 4448,
+     "triangles": 3868,
+     "vertices": 4466,
      "bbox": {
       "min": [
        -0.067667,
@@ -25821,14 +25821,14 @@
     0.0379,
     0.001
    ],
-   "triangles": 78664
+   "triangles": 78570
   },
   "full": {
-   "bytes": 670908,
+   "bytes": 669676,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 31534,
-     "vertices": 32127,
+     "triangles": 31546,
+     "vertices": 32138,
      "bbox": {
       "min": [
        -0.075622,
@@ -25847,17 +25847,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 28012,
-     "vertices": 36576,
+     "triangles": 27824,
+     "vertices": 36276,
      "bbox": {
       "min": [
-       -0.07524,
+       -0.075036,
        -0.020823,
        -0.000697
       ],
       "max": [
        0.054945,
-       0.05475,
+       0.054752,
        0.0
       ]
      },
@@ -25867,17 +25867,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5421,
-     "vertices": 6507,
+     "triangles": 5358,
+     "vertices": 6437,
      "bbox": {
       "min": [
-       -0.075378,
-       -0.020874,
+       -0.075284,
+       -0.020887,
        -0.000523
       ],
       "max": [
        0.054961,
-       0.05487,
+       0.054872,
        -0.000523
       ]
      },
@@ -25887,12 +25887,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4466,
-     "vertices": 5152,
+     "triangles": 4344,
+     "vertices": 5014,
      "bbox": {
       "min": [
-       -0.067671,
-       0.012145,
+       -0.067686,
+       0.011943,
        -0.000697
       ],
       "max": [
@@ -26143,16 +26143,16 @@
     0.0379,
     0.001
    ],
-   "triangles": 106167
+   "triangles": 105806
   }
  },
  "cut_spine_t7_t8": {
   "low": {
-   "bytes": 439456,
+   "bytes": 439628,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13101,
-     "vertices": 13681,
+     "triangles": 13100,
+     "vertices": 13680,
      "bbox": {
       "min": [
        -0.075399,
@@ -26171,17 +26171,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14720,
-     "vertices": 19482,
+     "triangles": 14740,
+     "vertices": 19506,
      "bbox": {
       "min": [
-       -0.075036,
+       -0.074925,
        -0.0232,
        -0.000709
       ],
       "max": [
        0.058841,
-       0.055936,
+       0.055934,
        0.0
       ]
      },
@@ -26191,11 +26191,11 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1783,
-     "vertices": 1801,
+     "triangles": 1800,
+     "vertices": 1837,
      "bbox": {
       "min": [
-       -0.075342,
+       -0.075232,
        -0.023149,
        -0.000531
       ],
@@ -26211,8 +26211,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3536,
-     "vertices": 4076,
+     "triangles": 3528,
+     "vertices": 4068,
      "bbox": {
       "min": [
        -0.065807,
@@ -26250,8 +26250,8 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 13472,
-     "vertices": 18073,
+     "triangles": 13474,
+     "vertices": 18079,
      "bbox": {
       "min": [
        -0.072096,
@@ -26467,14 +26467,14 @@
     0.038,
     0.001
    ],
-   "triangles": 67325
+   "triangles": 67355
   },
   "medium": {
-   "bytes": 535064,
+   "bytes": 535824,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19464,
-     "vertices": 19931,
+     "triangles": 19483,
+     "vertices": 19950,
      "bbox": {
       "min": [
        -0.075399,
@@ -26493,17 +26493,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 20568,
-     "vertices": 26838,
+     "triangles": 20548,
+     "vertices": 26904,
      "bbox": {
       "min": [
-       -0.07418,
+       -0.074109,
        -0.0232,
        -0.000709
       ],
       "max": [
        0.058784,
-       0.055889,
+       0.055896,
        0.0
       ]
      },
@@ -26513,17 +26513,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 3052,
-     "vertices": 2728,
+     "triangles": 3193,
+     "vertices": 2833,
      "bbox": {
       "min": [
-       -0.075211,
-       -0.023143,
+       -0.075106,
+       -0.023384,
        -0.000531
       ],
       "max": [
        0.058819,
-       0.056108,
+       0.056109,
        -0.000531
       ]
      },
@@ -26533,8 +26533,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3988,
-     "vertices": 4596,
+     "triangles": 3990,
+     "vertices": 4600,
      "bbox": {
       "min": [
        -0.065961,
@@ -26789,14 +26789,14 @@
     0.038,
     0.001
    ],
-   "triangles": 83067
+   "triangles": 83209
   },
   "full": {
-   "bytes": 696732,
+   "bytes": 698200,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32812,
-     "vertices": 33417,
+     "triangles": 32823,
+     "vertices": 33428,
      "bbox": {
       "min": [
        -0.075399,
@@ -26815,17 +26815,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 28280,
-     "vertices": 36864,
+     "triangles": 28352,
+     "vertices": 37014,
      "bbox": {
       "min": [
-       -0.07503,
+       -0.074654,
        -0.023215,
        -0.000709
       ],
       "max": [
        0.058873,
-       0.055923,
+       0.055931,
        0.0
       ]
      },
@@ -26835,17 +26835,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5582,
-     "vertices": 6640,
+     "triangles": 5573,
+     "vertices": 6655,
      "bbox": {
       "min": [
-       -0.075151,
+       -0.075034,
        -0.023134,
        -0.000531
       ],
       "max": [
        0.05873,
-       0.056049,
+       0.056052,
        -0.000531
       ]
      },
@@ -26855,12 +26855,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4465,
-     "vertices": 5152,
+     "triangles": 4555,
+     "vertices": 5258,
      "bbox": {
       "min": [
-       -0.065895,
-       0.01149,
+       -0.065857,
+       0.011814,
        -0.000709
       ],
       "max": [
@@ -27111,16 +27111,16 @@
     0.038,
     0.001
    ],
-   "triangles": 110447
+   "triangles": 110611
   }
  },
  "cut_spine_t8_t9": {
   "low": {
-   "bytes": 443072,
+   "bytes": 441532,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13565,
-     "vertices": 14118,
+     "triangles": 13556,
+     "vertices": 14109,
      "bbox": {
       "min": [
        -0.079325,
@@ -27139,17 +27139,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15480,
-     "vertices": 20496,
+     "triangles": 15384,
+     "vertices": 20376,
      "bbox": {
       "min": [
-       -0.078864,
+       -0.078589,
        -0.020509,
        -0.00072
       ],
       "max": [
        0.060216,
-       0.058589,
+       0.058585,
        0.0
       ]
      },
@@ -27159,17 +27159,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1923,
-     "vertices": 1951,
+     "triangles": 1901,
+     "vertices": 1939,
      "bbox": {
       "min": [
-       -0.079228,
-       -0.020574,
+       -0.079123,
+       -0.020731,
        -0.00054
       ],
       "max": [
        0.060481,
-       0.05889,
+       0.058885,
        -0.00054
       ]
      },
@@ -27179,12 +27179,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3386,
-     "vertices": 3900,
+     "triangles": 3332,
+     "vertices": 3840,
      "bbox": {
       "min": [
-       -0.068348,
-       0.010864,
+       -0.068382,
+       0.011008,
        -0.00072
       ],
       "max": [
@@ -27435,14 +27435,14 @@
     0.0416,
     0.001
    ],
-   "triangles": 67031
+   "triangles": 66850
   },
   "medium": {
-   "bytes": 549064,
+   "bytes": 549732,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19464,
-     "vertices": 20396,
+     "triangles": 19468,
+     "vertices": 20400,
      "bbox": {
       "min": [
        -0.079325,
@@ -27461,17 +27461,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 21888,
-     "vertices": 28620,
+     "triangles": 21856,
+     "vertices": 28650,
      "bbox": {
       "min": [
-       -0.078936,
+       -0.07882,
        -0.020509,
        -0.00072
       ],
       "max": [
        0.060216,
-       0.05858,
+       0.05857,
        0.0
       ]
      },
@@ -27481,17 +27481,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4336,
-     "vertices": 3974,
+     "triangles": 4308,
+     "vertices": 3994,
      "bbox": {
       "min": [
-       -0.079129,
-       -0.02063,
+       -0.079013,
+       -0.020448,
        -0.00054
       ],
       "max": [
        0.059896,
-       0.058773,
+       0.058763,
        -0.00054
       ]
      },
@@ -27501,12 +27501,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3798,
-     "vertices": 4378,
+     "triangles": 4061,
+     "vertices": 4686,
      "bbox": {
       "min": [
-       -0.068475,
-       0.011002,
+       -0.068333,
+       0.011273,
        -0.00072
       ],
       "max": [
@@ -27757,14 +27757,14 @@
     0.0416,
     0.001
    ],
-   "triangles": 84592
+   "triangles": 84799
   },
   "full": {
-   "bytes": 709176,
+   "bytes": 709772,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32075,
-     "vertices": 33417,
+     "triangles": 32062,
+     "vertices": 33404,
      "bbox": {
       "min": [
        -0.079325,
@@ -27783,17 +27783,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 30080,
-     "vertices": 39216,
+     "triangles": 30148,
+     "vertices": 39270,
      "bbox": {
       "min": [
-       -0.078449,
+       -0.078444,
        -0.020531,
        -0.00072
       ],
       "max": [
        0.060216,
-       0.058468,
+       0.058585,
        0.0
       ]
      },
@@ -27803,17 +27803,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5868,
-     "vertices": 7013,
+     "triangles": 5914,
+     "vertices": 7072,
      "bbox": {
       "min": [
-       -0.079057,
-       -0.02048,
+       -0.078943,
+       -0.020436,
        -0.00054
       ],
       "max": [
        0.060134,
-       0.058701,
+       0.05858,
        -0.00054
       ]
      },
@@ -27823,12 +27823,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4536,
-     "vertices": 5232,
+     "triangles": 4626,
+     "vertices": 5342,
      "bbox": {
       "min": [
-       -0.068305,
-       0.011693,
+       -0.068362,
+       0.011595,
        -0.00072
       ],
       "max": [
@@ -28079,16 +28079,16 @@
     0.0416,
     0.001
    ],
-   "triangles": 111117
+   "triangles": 111308
   }
  },
  "cut_spine_t9_t10": {
   "low": {
-   "bytes": 438936,
+   "bytes": 438660,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 13221,
-     "vertices": 14812,
+     "triangles": 13213,
+     "vertices": 14804,
      "bbox": {
       "min": [
        -0.082397,
@@ -28107,17 +28107,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15496,
-     "vertices": 20586,
+     "triangles": 15524,
+     "vertices": 20562,
      "bbox": {
       "min": [
-       -0.081599,
+       -0.08176,
        -0.017357,
        -0.000736
       ],
       "max": [
        0.063667,
-       0.065739,
+       0.065735,
        0.0
       ]
      },
@@ -28127,17 +28127,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1979,
-     "vertices": 2012,
+     "triangles": 2013,
+     "vertices": 2035,
      "bbox": {
       "min": [
-       -0.082216,
-       -0.017392,
+       -0.082061,
+       -0.017396,
        -0.000552
       ],
       "max": [
        0.063983,
-       0.066044,
+       0.066036,
        -0.000552
       ]
      },
@@ -28147,12 +28147,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3490,
-     "vertices": 4018,
+     "triangles": 3552,
+     "vertices": 4092,
      "bbox": {
       "min": [
-       -0.071025,
-       0.01702,
+       -0.071122,
+       0.016423,
        -0.000736
       ],
       "max": [
@@ -28403,14 +28403,14 @@
     0.0471,
     0.001
    ],
-   "triangles": 66959
+   "triangles": 67075
   },
   "medium": {
-   "bytes": 545432,
+   "bytes": 543340,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19289,
-     "vertices": 20873,
+     "triangles": 19290,
+     "vertices": 20874,
      "bbox": {
       "min": [
        -0.082397,
@@ -28429,17 +28429,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 21372,
-     "vertices": 27996,
+     "triangles": 21104,
+     "vertices": 27684,
      "bbox": {
       "min": [
-       -0.081494,
+       -0.08123,
        -0.017357,
        -0.000736
       ],
       "max": [
        0.063703,
-       0.065742,
+       0.065735,
        0.0
       ]
      },
@@ -28449,17 +28449,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5563,
-     "vertices": 5479,
+     "triangles": 5654,
+     "vertices": 5584,
      "bbox": {
       "min": [
-       -0.082108,
+       -0.081985,
        -0.017324,
        -0.000552
       ],
       "max": [
        0.063675,
-       0.065937,
+       0.065928,
        -0.000552
       ]
      },
@@ -28469,12 +28469,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4180,
-     "vertices": 4824,
+     "triangles": 4090,
+     "vertices": 4718,
      "bbox": {
       "min": [
-       -0.071212,
-       0.016794,
+       -0.071215,
+       0.016808,
        -0.000736
       ],
       "max": [
@@ -28725,14 +28725,14 @@
     0.0471,
     0.001
    ],
-   "triangles": 85144
+   "triangles": 84878
   },
   "full": {
-   "bytes": 695772,
+   "bytes": 691020,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 30979,
-     "vertices": 33060,
+     "triangles": 30980,
+     "vertices": 33061,
      "bbox": {
       "min": [
        -0.082397,
@@ -28751,17 +28751,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 30044,
-     "vertices": 39162,
+     "triangles": 29584,
+     "vertices": 38568,
      "bbox": {
       "min": [
-       -0.081821,
+       -0.081776,
        -0.017357,
        -0.000736
       ],
       "max": [
        0.063713,
-       0.065635,
+       0.065632,
        0.0
       ]
      },
@@ -28771,17 +28771,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5976,
-     "vertices": 7076,
+     "triangles": 5795,
+     "vertices": 6874,
      "bbox": {
       "min": [
-       -0.082035,
-       -0.017275,
+       -0.081897,
+       -0.017347,
        -0.000552
       ],
       "max": [
        0.063633,
-       0.065869,
+       0.065854,
        -0.000552
       ]
      },
@@ -28791,12 +28791,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4862,
-     "vertices": 5614,
+     "triangles": 4792,
+     "vertices": 5530,
      "bbox": {
       "min": [
-       -0.071223,
-       0.016917,
+       -0.07111,
+       0.015913,
        -0.000736
       ],
       "max": [
@@ -29047,16 +29047,16 @@
     0.0471,
     0.001
    ],
-   "triangles": 109385
+   "triangles": 108675
   }
  },
  "cut_spine_t10_t11": {
   "low": {
-   "bytes": 445988,
+   "bytes": 446728,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12686,
-     "vertices": 13440,
+     "triangles": 12689,
+     "vertices": 13443,
      "bbox": {
       "min": [
        -0.075711,
@@ -29075,17 +29075,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15872,
-     "vertices": 21000,
+     "triangles": 15980,
+     "vertices": 21168,
      "bbox": {
       "min": [
-       -0.074778,
+       -0.074774,
        -0.019179,
        -0.000752
       ],
       "max": [
        0.065717,
-       0.063051,
+       0.063034,
        0.0
       ]
      },
@@ -29095,17 +29095,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2051,
-     "vertices": 2077,
+     "triangles": 2091,
+     "vertices": 2113,
      "bbox": {
       "min": [
-       -0.075418,
-       -0.019358,
+       -0.075295,
+       -0.019297,
        -0.000564
       ],
       "max": [
        0.066022,
-       0.063355,
+       0.063334,
        -0.000564
       ]
      },
@@ -29115,8 +29115,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3512,
-     "vertices": 4046,
+     "triangles": 3478,
+     "vertices": 4008,
      "bbox": {
       "min": [
        -0.064252,
@@ -29371,14 +29371,14 @@
     0.0438,
     0.001
    ],
-   "triangles": 68056
+   "triangles": 68173
   },
   "medium": {
-   "bytes": 561960,
+   "bytes": 563504,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19333,
-     "vertices": 20105,
+     "triangles": 19351,
+     "vertices": 20123,
      "bbox": {
       "min": [
        -0.075711,
@@ -29397,17 +29397,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 22508,
-     "vertices": 29388,
+     "triangles": 22524,
+     "vertices": 29514,
      "bbox": {
       "min": [
-       -0.074675,
+       -0.07496,
        -0.019179,
        -0.000752
       ],
       "max": [
        0.065729,
-       0.063035,
+       0.063024,
        0.0
       ]
      },
@@ -29417,17 +29417,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5486,
-     "vertices": 5918,
+     "triangles": 5439,
+     "vertices": 5903,
      "bbox": {
       "min": [
-       -0.075311,
-       -0.019151,
+       -0.075187,
+       -0.019154,
        -0.000564
       ],
       "max": [
        0.065525,
-       0.063256,
+       0.063241,
        -0.000564
       ]
      },
@@ -29437,12 +29437,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3808,
-     "vertices": 4388,
+     "triangles": 4004,
+     "vertices": 4616,
      "bbox": {
       "min": [
-       -0.06445,
-       0.011715,
+       -0.064497,
+       0.010695,
        -0.000752
       ],
       "max": [
@@ -29693,14 +29693,14 @@
     0.0438,
     0.001
    ],
-   "triangles": 87165
+   "triangles": 87348
   },
   "full": {
-   "bytes": 726772,
+   "bytes": 726988,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32880,
-     "vertices": 33266,
+     "triangles": 32883,
+     "vertices": 33269,
      "bbox": {
       "min": [
        -0.075824,
@@ -29719,17 +29719,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 31328,
-     "vertices": 40764,
+     "triangles": 31364,
+     "vertices": 40770,
      "bbox": {
       "min": [
-       -0.074966,
+       -0.074679,
        -0.019179,
        -0.000752
       ],
       "max": [
        0.065722,
-       0.063054,
+       0.063039,
        0.0
       ]
      },
@@ -29739,17 +29739,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5063,
-     "vertices": 7375,
+     "triangles": 4967,
+     "vertices": 7283,
      "bbox": {
       "min": [
-       -0.075239,
-       -0.01907,
+       -0.075113,
+       -0.019209,
        -0.000564
       ],
       "max": [
        0.06562,
-       0.063175,
+       0.063159,
        -0.000564
       ]
      },
@@ -29759,12 +29759,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4736,
-     "vertices": 5462,
+     "triangles": 4772,
+     "vertices": 5508,
      "bbox": {
       "min": [
-       -0.064527,
-       0.011733,
+       -0.064331,
+       0.010562,
        -0.000752
       ],
       "max": [
@@ -30015,12 +30015,12 @@
     0.0438,
     0.001
    ],
-   "triangles": 113867
+   "triangles": 113846
   }
  },
  "cut_spine_t11_t12": {
   "low": {
-   "bytes": 449872,
+   "bytes": 450460,
    "parts": {
     "bc_compact_bone": {
      "triangles": 12181,
@@ -30043,17 +30043,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 16188,
-     "vertices": 21414,
+     "triangles": 16240,
+     "vertices": 21492,
      "bbox": {
       "min": [
-       -0.07054,
+       -0.071309,
        -0.021909,
        -0.000768
       ],
       "max": [
        0.065554,
-       0.061343,
+       0.061337,
        0.0
       ]
      },
@@ -30063,17 +30063,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1991,
-     "vertices": 2018,
+     "triangles": 1967,
+     "vertices": 1989,
      "bbox": {
       "min": [
-       -0.071712,
-       -0.021922,
+       -0.071609,
+       -0.021988,
        -0.000576
       ],
       "max": [
        0.065595,
-       0.06167,
+       0.061659,
        -0.000576
       ]
      },
@@ -30083,12 +30083,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3446,
-     "vertices": 3968,
+     "triangles": 3558,
+     "vertices": 4100,
      "bbox": {
       "min": [
-       -0.061306,
-       0.006821,
+       -0.061298,
+       0.006787,
        -0.000768
       ],
       "max": [
@@ -30339,14 +30339,14 @@
     0.0406,
     0.001
    ],
-   "triangles": 68005
+   "triangles": 68145
   },
   "medium": {
-   "bytes": 568000,
+   "bytes": 568916,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 18662,
-     "vertices": 19481,
+     "triangles": 18660,
+     "vertices": 19479,
      "bbox": {
       "min": [
        -0.071958,
@@ -30365,17 +30365,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 22788,
-     "vertices": 29796,
+     "triangles": 22912,
+     "vertices": 29910,
      "bbox": {
       "min": [
-       -0.071435,
+       -0.071265,
        -0.021909,
        -0.000768
       ],
       "max": [
        0.065496,
-       0.061371,
+       0.061356,
        0.0
       ]
      },
@@ -30385,17 +30385,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5095,
-     "vertices": 5841,
+     "triangles": 4987,
+     "vertices": 5726,
      "bbox": {
       "min": [
-       -0.071627,
-       -0.02186,
+       -0.071458,
+       -0.021862,
        -0.000576
       ],
       "max": [
        0.065432,
-       0.061563,
+       0.061551,
        -0.000576
       ]
      },
@@ -30405,8 +30405,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3844,
-     "vertices": 4422,
+     "triangles": 3840,
+     "vertices": 4418,
      "bbox": {
       "min": [
        -0.061301,
@@ -30661,14 +30661,14 @@
     0.0406,
     0.001
    ],
-   "triangles": 86949
+   "triangles": 86959
   },
   "full": {
-   "bytes": 737312,
+   "bytes": 734712,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 32724,
-     "vertices": 33606,
+     "triangles": 32710,
+     "vertices": 33592,
      "bbox": {
       "min": [
        -0.071958,
@@ -30687,17 +30687,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 31620,
-     "vertices": 41142,
+     "triangles": 31368,
+     "vertices": 40836,
      "bbox": {
       "min": [
-       -0.071433,
+       -0.070564,
        -0.021912,
        -0.000768
       ],
       "max": [
        0.06571,
-       0.06133,
+       0.061356,
        0.0
       ]
      },
@@ -30707,17 +30707,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4938,
-     "vertices": 7285,
+     "triangles": 4831,
+     "vertices": 7129,
      "bbox": {
       "min": [
-       -0.071555,
-       -0.021936,
+       -0.071405,
+       -0.02183,
        -0.000576
       ],
       "max": [
        0.065618,
-       0.061489,
+       0.061477,
        -0.000576
       ]
      },
@@ -30727,12 +30727,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4943,
-     "vertices": 5696,
+     "triangles": 5033,
+     "vertices": 5808,
      "bbox": {
       "min": [
-       -0.061136,
-       0.006859,
+       -0.061012,
+       0.006651,
        -0.000768
       ],
       "max": [
@@ -30983,16 +30983,16 @@
     0.0406,
     0.001
    ],
-   "triangles": 114770
+   "triangles": 114487
   }
  },
  "cut_spine_t12_l1": {
   "low": {
-   "bytes": 434672,
+   "bytes": 434504,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 11826,
-     "vertices": 12423,
+     "triangles": 11824,
+     "vertices": 12421,
      "bbox": {
       "min": [
        -0.085902,
@@ -31011,17 +31011,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15784,
-     "vertices": 20868,
+     "triangles": 15720,
+     "vertices": 20778,
      "bbox": {
       "min": [
-       -0.084818,
+       -0.084625,
        -0.020843,
        -0.000784
       ],
       "max": [
        0.06225,
-       0.069455,
+       0.069442,
        0.0
       ]
      },
@@ -31031,17 +31031,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1887,
-     "vertices": 1907,
+     "triangles": 1938,
+     "vertices": 1970,
      "bbox": {
       "min": [
-       -0.085794,
-       -0.020924,
+       -0.085678,
+       -0.020905,
        -0.000588
       ],
       "max": [
        0.062243,
-       0.069757,
+       0.069744,
        -0.000588
       ]
      },
@@ -31051,8 +31051,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3564,
-     "vertices": 4102,
+     "triangles": 3558,
+     "vertices": 4096,
      "bbox": {
       "min": [
        -0.074234,
@@ -31307,14 +31307,14 @@
     0.0477,
     0.001
    ],
-   "triangles": 66176
+   "triangles": 66155
   },
   "medium": {
-   "bytes": 548024,
+   "bytes": 548692,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 18089,
-     "vertices": 18626,
+     "triangles": 18091,
+     "vertices": 18628,
      "bbox": {
       "min": [
        -0.085902,
@@ -31333,17 +31333,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 22424,
-     "vertices": 29358,
+     "triangles": 22560,
+     "vertices": 29472,
      "bbox": {
       "min": [
-       -0.085444,
+       -0.084767,
        -0.020873,
        -0.000784
       ],
       "max": [
        0.06241,
-       0.069455,
+       0.069416,
        0.0
       ]
      },
@@ -31353,17 +31353,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4859,
-     "vertices": 5679,
+     "triangles": 4884,
+     "vertices": 5729,
      "bbox": {
       "min": [
-       -0.085684,
+       -0.085568,
        -0.020812,
        -0.000588
       ],
       "max": [
        0.062371,
-       0.069649,
+       0.069608,
        -0.000588
       ]
      },
@@ -31373,12 +31373,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4116,
-     "vertices": 4740,
+     "triangles": 4032,
+     "vertices": 4644,
      "bbox": {
       "min": [
-       -0.074091,
-       0.012499,
+       -0.074201,
+       0.012401,
        -0.000784
       ],
       "max": [
@@ -31629,14 +31629,14 @@
     0.0477,
     0.001
    ],
-   "triangles": 84431
+   "triangles": 84510
   },
   "full": {
-   "bytes": 717548,
+   "bytes": 716488,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 31723,
-     "vertices": 32201,
+     "triangles": 31718,
+     "vertices": 32196,
      "bbox": {
       "min": [
        -0.085904,
@@ -31655,17 +31655,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 31312,
-     "vertices": 40704,
+     "triangles": 31152,
+     "vertices": 40530,
      "bbox": {
       "min": [
-       -0.085418,
+       -0.085377,
        -0.020873,
        -0.000784
       ],
       "max": [
        0.062411,
-       0.069447,
+       0.069429,
        0.0
       ]
      },
@@ -31675,17 +31675,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4972,
-     "vertices": 7310,
+     "triangles": 4994,
+     "vertices": 7309,
      "bbox": {
       "min": [
-       -0.085632,
-       -0.020787,
+       -0.085498,
+       -0.02077,
        -0.000588
       ],
       "max": [
        0.062369,
-       0.069571,
+       0.069564,
        -0.000588
       ]
      },
@@ -31695,12 +31695,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4934,
-     "vertices": 5682,
+     "triangles": 4992,
+     "vertices": 5750,
      "bbox": {
       "min": [
-       -0.074299,
-       0.013582,
+       -0.074379,
+       0.013258,
        -0.000784
       ],
       "max": [
@@ -31734,8 +31734,8 @@
      ]
     },
     "bc_anulus_fibrosus": {
-     "triangles": 14094,
-     "vertices": 19319,
+     "triangles": 14090,
+     "vertices": 19313,
      "bbox": {
       "min": [
        -0.080577,
@@ -31776,8 +31776,8 @@
      ]
     },
     "bc_cartilage_end_plate": {
-     "triangles": 3862,
-     "vertices": 3516,
+     "triangles": 3858,
+     "vertices": 3510,
      "bbox": {
       "min": [
        -0.077452,
@@ -31951,16 +31951,16 @@
     0.0477,
     0.001
    ],
-   "triangles": 112303
+   "triangles": 112210
   }
  },
  "cut_spine_l1_l2": {
   "low": {
-   "bytes": 451484,
+   "bytes": 447756,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12589,
-     "vertices": 12704,
+     "triangles": 12586,
+     "vertices": 12701,
      "bbox": {
       "min": [
        -0.090162,
@@ -31979,17 +31979,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 18144,
-     "vertices": 23952,
+     "triangles": 17696,
+     "vertices": 23358,
      "bbox": {
       "min": [
-       -0.089519,
+       -0.089467,
        -0.018833,
        -0.0008
       ],
       "max": [
        0.066107,
-       0.063516,
+       0.063366,
        0.0
       ]
      },
@@ -31999,17 +31999,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2043,
-     "vertices": 2061,
+     "triangles": 2022,
+     "vertices": 2044,
      "bbox": {
       "min": [
-       -0.090075,
+       -0.089938,
        -0.018877,
        -0.0006
       ],
       "max": [
        0.066108,
-       0.063816,
+       0.063806,
        -0.0006
       ]
      },
@@ -32019,12 +32019,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3670,
-     "vertices": 4224,
+     "triangles": 3656,
+     "vertices": 4210,
      "bbox": {
       "min": [
-       -0.079529,
-       0.007767,
+       -0.079553,
+       0.007351,
        -0.0008
       ],
       "max": [
@@ -32275,14 +32275,14 @@
     0.041,
     0.001
    ],
-   "triangles": 68327
+   "triangles": 67841
   },
   "medium": {
-   "bytes": 568856,
+   "bytes": 570456,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 19764,
-     "vertices": 19482,
+     "triangles": 19754,
+     "vertices": 19472,
      "bbox": {
       "min": [
        -0.090162,
@@ -32301,17 +32301,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 24480,
-     "vertices": 31980,
+     "triangles": 24696,
+     "vertices": 32178,
      "bbox": {
       "min": [
-       -0.089742,
+       -0.089555,
        -0.018833,
        -0.0008
       ],
       "max": [
        0.066292,
-       0.063516,
+       0.063411,
        0.0
       ]
      },
@@ -32321,17 +32321,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5148,
-     "vertices": 6133,
+     "triangles": 5208,
+     "vertices": 6213,
      "bbox": {
       "min": [
-       -0.089986,
+       -0.089823,
        -0.018843,
        -0.0006
       ],
       "max": [
        0.066236,
-       0.063703,
+       0.063698,
        -0.0006
       ]
      },
@@ -32341,12 +32341,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4020,
-     "vertices": 4632,
+     "triangles": 3992,
+     "vertices": 4598,
      "bbox": {
       "min": [
-       -0.079568,
-       0.008028,
+       -0.079555,
+       0.007633,
        -0.0008
       ],
       "max": [
@@ -32597,14 +32597,14 @@
     0.041,
     0.001
    ],
-   "triangles": 87527
+   "triangles": 87765
   },
   "full": {
-   "bytes": 760792,
+   "bytes": 759252,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 35158,
-     "vertices": 33812,
+     "triangles": 35146,
+     "vertices": 33801,
      "bbox": {
       "min": [
        -0.090162,
@@ -32623,17 +32623,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 34710,
-     "vertices": 45018,
+     "triangles": 34480,
+     "vertices": 44670,
      "bbox": {
       "min": [
-       -0.089693,
+       -0.089491,
        -0.018897,
        -0.0008
       ],
       "max": [
        0.0663,
-       0.063516,
+       0.063505,
        0.0
       ]
      },
@@ -32644,16 +32644,16 @@
     },
     "bc_red_marrow": {
      "triangles": 5398,
-     "vertices": 7990,
+     "vertices": 7984,
      "bbox": {
       "min": [
-       -0.089908,
+       -0.089755,
        -0.018802,
        -0.0006
       ],
       "max": [
        0.066209,
-       0.063636,
+       0.063626,
        -0.0006
       ]
      },
@@ -32663,12 +32663,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4944,
-     "vertices": 5698,
+     "triangles": 4896,
+     "vertices": 5644,
      "bbox": {
       "min": [
-       -0.0796,
-       0.007752,
+       -0.079549,
+       0.007091,
        -0.0008
       ],
       "max": [
@@ -32744,8 +32744,8 @@
      ]
     },
     "bc_cartilage_end_plate": {
-     "triangles": 3896,
-     "vertices": 3468,
+     "triangles": 3902,
+     "vertices": 3486,
      "bbox": {
       "min": [
        -0.084718,
@@ -32919,16 +32919,16 @@
     0.041,
     0.001
    ],
-   "triangles": 119023
+   "triangles": 118739
   }
  },
  "cut_spine_l2_l3": {
   "low": {
-   "bytes": 440136,
+   "bytes": 437952,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12879,
-     "vertices": 12780,
+     "triangles": 12857,
+     "vertices": 12758,
      "bbox": {
       "min": [
        -0.088472,
@@ -32947,17 +32947,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 16980,
-     "vertices": 22308,
+     "triangles": 16756,
+     "vertices": 22008,
      "bbox": {
       "min": [
-       -0.088048,
+       -0.087515,
        -0.01586,
        -0.0008
       ],
       "max": [
        0.062499,
-       0.060927,
+       0.060945,
        0.0
       ]
      },
@@ -32967,17 +32967,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2186,
-     "vertices": 2198,
+     "triangles": 2111,
+     "vertices": 2138,
      "bbox": {
       "min": [
-       -0.088398,
+       -0.088225,
        -0.015877,
        -0.0006
       ],
       "max": [
        0.062523,
-       0.06131,
+       0.061304,
        -0.0006
       ]
      },
@@ -32987,12 +32987,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3624,
-     "vertices": 4168,
+     "triangles": 3598,
+     "vertices": 4138,
      "bbox": {
       "min": [
-       -0.080332,
-       0.005548,
+       -0.080386,
+       0.004853,
        -0.0008
       ],
       "max": [
@@ -33243,14 +33243,14 @@
     0.0346,
     0.001
    ],
-   "triangles": 66567
+   "triangles": 66220
   },
   "medium": {
-   "bytes": 563952,
+   "bytes": 561620,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20118,
-     "vertices": 19796,
+     "triangles": 20104,
+     "vertices": 19782,
      "bbox": {
       "min": [
        -0.088472,
@@ -33269,17 +33269,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 23888,
-     "vertices": 31140,
+     "triangles": 23608,
+     "vertices": 30762,
      "bbox": {
       "min": [
-       -0.088099,
+       -0.087736,
        -0.015873,
        -0.0008
       ],
       "max": [
        0.062534,
-       0.060962,
+       0.060953,
        0.0
       ]
      },
@@ -33289,17 +33289,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5207,
-     "vertices": 6117,
+     "triangles": 5144,
+     "vertices": 6073,
      "bbox": {
       "min": [
-       -0.088292,
+       -0.088116,
        -0.015817,
        -0.0006
       ],
       "max": [
        0.062487,
-       0.061202,
+       0.061196,
        -0.0006
       ]
      },
@@ -33309,8 +33309,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4114,
-     "vertices": 4740,
+     "triangles": 4108,
+     "vertices": 4732,
      "bbox": {
       "min": [
        -0.080393,
@@ -33565,14 +33565,14 @@
     0.0346,
     0.001
    ],
-   "triangles": 86498
+   "triangles": 86135
   },
   "full": {
-   "bytes": 747320,
+   "bytes": 751016,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 35493,
-     "vertices": 34589,
+     "triangles": 35490,
+     "vertices": 34586,
      "bbox": {
       "min": [
        -0.088472,
@@ -33591,17 +33591,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 33176,
-     "vertices": 42936,
+     "triangles": 33524,
+     "vertices": 43392,
      "bbox": {
       "min": [
-       -0.088093,
+       -0.087925,
        -0.015886,
        -0.0008
       ],
       "max": [
        0.062534,
-       0.060978,
+       0.060967,
        0.0
       ]
      },
@@ -33611,17 +33611,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 5116,
-     "vertices": 7628,
+     "triangles": 5273,
+     "vertices": 7821,
      "bbox": {
       "min": [
-       -0.08822,
+       -0.088046,
        -0.015802,
        -0.0006
       ],
       "max": [
        0.062439,
-       0.06113,
+       0.061124,
        -0.0006
       ]
      },
@@ -33631,12 +33631,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 5096,
-     "vertices": 5880,
+     "triangles": 5140,
+     "vertices": 5928,
      "bbox": {
       "min": [
-       -0.080379,
-       0.004913,
+       -0.080397,
+       0.005501,
        -0.0008
       ],
       "max": [
@@ -33887,16 +33887,16 @@
     0.0346,
     0.001
    ],
-   "triangles": 116555
+   "triangles": 117101
   }
  },
  "cut_spine_l4_l5": {
   "low": {
-   "bytes": 443240,
+   "bytes": 439640,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 12261,
-     "vertices": 12017,
+     "triangles": 12249,
+     "vertices": 12005,
      "bbox": {
       "min": [
        -0.100793,
@@ -33915,17 +33915,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 15180,
-     "vertices": 20064,
+     "triangles": 14636,
+     "vertices": 19404,
      "bbox": {
       "min": [
-       -0.0999,
-       -0.014142,
+       -0.100185,
+       -0.01413,
        -0.0008
       ],
       "max": [
        0.070389,
-       0.056785,
+       0.056832,
        0.0
       ]
      },
@@ -33935,17 +33935,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2129,
-     "vertices": 2146,
+     "triangles": 2044,
+     "vertices": 2066,
      "bbox": {
       "min": [
-       -0.100698,
-       -0.014496,
+       -0.100519,
+       -0.014462,
        -0.0006
       ],
       "max": [
        0.070582,
-       0.057316,
+       0.057334,
        -0.0006
       ]
      },
@@ -33955,12 +33955,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 3616,
-     "vertices": 4158,
+     "triangles": 3759,
+     "vertices": 4330,
      "bbox": {
       "min": [
        -0.0916,
-       0.002015,
+       0.001646,
        -0.0008
       ],
       "max": [
@@ -34211,14 +34211,14 @@
     0.036,
     0.001
    ],
-   "triangles": 66594
+   "triangles": 66096
   },
   "medium": {
-   "bytes": 562892,
+   "bytes": 557004,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20250,
-     "vertices": 19368,
+     "triangles": 20246,
+     "vertices": 19364,
      "bbox": {
       "min": [
        -0.100793,
@@ -34237,12 +34237,12 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 21080,
-     "vertices": 27546,
+     "triangles": 20432,
+     "vertices": 26766,
      "bbox": {
       "min": [
-       -0.100218,
-       -0.014067,
+       -0.100032,
+       -0.013968,
        -0.0008
       ],
       "max": [
@@ -34257,17 +34257,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4791,
-     "vertices": 5580,
+     "triangles": 4539,
+     "vertices": 5272,
      "bbox": {
       "min": [
-       -0.10059,
-       -0.014388,
+       -0.100411,
+       -0.014349,
        -0.0006
       ],
       "max": [
        0.070296,
-       0.057206,
+       0.057237,
        -0.0006
       ]
      },
@@ -34277,12 +34277,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 4104,
-     "vertices": 4726,
+     "triangles": 4091,
+     "vertices": 4716,
      "bbox": {
       "min": [
        -0.0916,
-       0.002061,
+       0.001459,
        -0.0008
       ],
       "max": [
@@ -34533,14 +34533,14 @@
     0.036,
     0.001
    ],
-   "triangles": 86091
+   "triangles": 85174
   },
   "full": {
-   "bytes": 744852,
+   "bytes": 736332,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 36546,
-     "vertices": 34496,
+     "triangles": 36537,
+     "vertices": 34487,
      "bbox": {
       "min": [
        -0.100793,
@@ -34559,17 +34559,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 29272,
-     "vertices": 38028,
+     "triangles": 28372,
+     "vertices": 36966,
      "bbox": {
       "min": [
-       -0.100243,
-       -0.014191,
+       -0.100056,
+       -0.013982,
        -0.0008
       ],
       "max": [
        0.070532,
-       0.057027,
+       0.056843,
        0.0
       ]
      },
@@ -34579,17 +34579,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4838,
-     "vertices": 7062,
+     "triangles": 4544,
+     "vertices": 6647,
      "bbox": {
       "min": [
-       -0.100517,
-       -0.014292,
+       -0.100338,
+       -0.014282,
        -0.0006
       ],
       "max": [
        0.070451,
-       0.057148,
+       0.057164,
        -0.0006
       ]
      },
@@ -34599,12 +34599,12 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 5130,
-     "vertices": 5918,
+     "triangles": 5259,
+     "vertices": 6076,
      "bbox": {
       "min": [
        -0.0916,
-       0.002537,
+       0.00139,
        -0.0008
       ],
       "max": [
@@ -34855,16 +34855,16 @@
     0.036,
     0.001
    ],
-   "triangles": 116307
+   "triangles": 115233
   }
  },
  "cut_spine_l5_s1": {
   "low": {
-   "bytes": 542480,
+   "bytes": 542124,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 27125,
-     "vertices": 23934,
+     "triangles": 27110,
+     "vertices": 23919,
      "bbox": {
       "min": [
        -0.118462,
@@ -34883,17 +34883,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 16440,
-     "vertices": 22122,
+     "triangles": 16420,
+     "vertices": 22074,
      "bbox": {
       "min": [
-       -0.117986,
+       -0.117818,
        -0.070158,
        -0.0008
       ],
       "max": [
        0.084652,
-       0.060695,
+       0.060726,
        0.0
       ]
      },
@@ -34903,17 +34903,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4031,
-     "vertices": 4017,
+     "triangles": 4001,
+     "vertices": 3994,
      "bbox": {
       "min": [
-       -0.118293,
+       -0.118123,
        -0.070705,
        -0.0006
       ],
       "max": [
        0.084822,
-       0.060996,
+       0.061031,
        -0.0006
       ]
      },
@@ -34923,8 +34923,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 1948,
-     "vertices": 2238,
+     "triangles": 1956,
+     "vertices": 2250,
      "bbox": {
       "min": [
        -0.108394,
@@ -35217,14 +35217,14 @@
     0.0425,
     0.001
    ],
-   "triangles": 84629
+   "triangles": 84572
   },
   "medium": {
-   "bytes": 714868,
+   "bytes": 717264,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 43946,
-     "vertices": 37413,
+     "triangles": 43960,
+     "vertices": 37435,
      "bbox": {
       "min": [
        -0.118552,
@@ -35243,17 +35243,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 22924,
-     "vertices": 30354,
+     "triangles": 23140,
+     "vertices": 30618,
      "bbox": {
       "min": [
-       -0.117884,
+       -0.117717,
        -0.070402,
        -0.0008
       ],
       "max": [
        0.084654,
-       0.060647,
+       0.06073,
        0.0
       ]
      },
@@ -35263,17 +35263,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 7189,
-     "vertices": 7907,
+     "triangles": 7152,
+     "vertices": 7873,
      "bbox": {
       "min": [
-       -0.118184,
-       -0.070596,
+       -0.118014,
+       -0.070597,
        -0.0006
       ],
       "max": [
        0.084636,
-       0.060839,
+       0.060923,
        -0.0006
       ]
      },
@@ -35283,7 +35283,7 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2246,
+     "triangles": 2244,
      "vertices": 2584,
      "bbox": {
       "min": [
@@ -35577,14 +35577,14 @@
     0.0425,
     0.001
    ],
-   "triangles": 114525
+   "triangles": 114716
   },
   "full": {
-   "bytes": 1012760,
+   "bytes": 1009764,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 80216,
-     "vertices": 66658,
+     "triangles": 80225,
+     "vertices": 66673,
      "bbox": {
       "min": [
        -0.118552,
@@ -35603,17 +35603,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 32132,
-     "vertices": 42240,
+     "triangles": 31548,
+     "vertices": 41466,
      "bbox": {
       "min": [
-       -0.11799,
-       -0.070092,
+       -0.117822,
+       -0.070402,
        -0.0008
       ],
       "max": [
        0.084829,
-       0.060673,
+       0.06071,
        0.0
       ]
      },
@@ -35623,17 +35623,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 6840,
-     "vertices": 9235,
+     "triangles": 6948,
+     "vertices": 9324,
      "bbox": {
       "min": [
-       -0.118111,
+       -0.117943,
        -0.070523,
        -0.0006
       ],
       "max": [
        0.084737,
-       0.060794,
+       0.060847,
        -0.0006
       ]
      },
@@ -35643,8 +35643,8 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 2796,
-     "vertices": 3228,
+     "triangles": 2792,
+     "vertices": 3226,
      "bbox": {
       "min": [
        -0.108447,
@@ -35937,16 +35937,16 @@
     0.0425,
     0.001
    ],
-   "triangles": 167118
+   "triangles": 166647
   }
  },
  "cut_sacrum": {
   "low": {
-   "bytes": 320324,
+   "bytes": 319668,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 20990,
-     "vertices": 22695,
+     "triangles": 20981,
+     "vertices": 22680,
      "bbox": {
       "min": [
        -0.098591,
@@ -35965,8 +35965,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 18852,
-     "vertices": 24936,
+     "triangles": 18748,
+     "vertices": 24798,
      "bbox": {
       "min": [
        -0.096128,
@@ -35974,7 +35974,7 @@
        -0.0008
       ],
       "max": [
-       0.096127,
+       0.0961,
        0.056604,
        0.0
       ]
@@ -35985,7 +35985,7 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 3274,
+     "triangles": 3271,
      "vertices": 3274,
      "bbox": {
       "min": [
@@ -35994,7 +35994,7 @@
        -0.0006
       ],
       "max": [
-       0.096191,
+       0.096108,
        0.057001,
        -0.0006
       ]
@@ -36158,14 +36158,14 @@
      0.0004
     ]
    },
-   "triangles": 47276
+   "triangles": 47160
   },
   "medium": {
-   "bytes": 466480,
+   "bytes": 465972,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 31900,
-     "vertices": 33388,
+     "triangles": 31870,
+     "vertices": 33338,
      "bbox": {
       "min": [
        -0.098591,
@@ -36184,8 +36184,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 26956,
-     "vertices": 35304,
+     "triangles": 26908,
+     "vertices": 35250,
      "bbox": {
       "min": [
        -0.0966,
@@ -36193,7 +36193,7 @@
        -0.0008
       ],
       "max": [
-       0.096079,
+       0.096037,
        0.056631,
        0.0
       ]
@@ -36204,8 +36204,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 6848,
-     "vertices": 8073,
+     "triangles": 6838,
+     "vertices": 8069,
      "bbox": {
       "min": [
        -0.09719,
@@ -36213,7 +36213,7 @@
        -0.0006
       ],
       "max": [
-       0.096057,
+       0.095929,
        0.056886,
        -0.0006
       ]
@@ -36377,14 +36377,14 @@
      0.0004
     ]
    },
-   "triangles": 70943
+   "triangles": 70855
   },
   "full": {
-   "bytes": 688680,
+   "bytes": 689472,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 55461,
-     "vertices": 56373,
+     "triangles": 55509,
+     "vertices": 56453,
      "bbox": {
       "min": [
        -0.098612,
@@ -36403,8 +36403,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 38064,
-     "vertices": 49662,
+     "triangles": 38152,
+     "vertices": 49788,
      "bbox": {
       "min": [
        -0.096139,
@@ -36412,7 +36412,7 @@
        -0.0008
       ],
       "max": [
-       0.096038,
+       0.095985,
        0.056665,
        0.0
       ]
@@ -36424,7 +36424,7 @@
     },
     "bc_red_marrow": {
      "triangles": 7391,
-     "vertices": 10163,
+     "vertices": 10169,
      "bbox": {
       "min": [
        -0.097116,
@@ -36432,7 +36432,7 @@
        -0.0006
       ],
       "max": [
-       0.095952,
+       0.095897,
        0.056821,
        -0.0006
       ]
@@ -36596,16 +36596,16 @@
      0.0004
     ]
    },
-   "triangles": 108074
+   "triangles": 108210
   }
  },
  "cut_spine_c1_c2": {
   "low": {
-   "bytes": 808608,
+   "bytes": 806752,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 38844,
-     "vertices": 51310,
+     "triangles": 38826,
+     "vertices": 51282,
      "bbox": {
       "min": [
        -0.100703,
@@ -36626,8 +36626,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 53928,
-     "vertices": 70368,
+     "triangles": 53800,
+     "vertices": 70176,
      "bbox": {
       "min": [
        -0.099584,
@@ -36648,8 +36648,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4106,
-     "vertices": 4340,
+     "triangles": 3949,
+     "vertices": 4184,
      "bbox": {
       "min": [
        -0.09968,
@@ -36674,7 +36674,7 @@
      "vertices": 1752,
      "bbox": {
       "min": [
-       -0.070942,
+       -0.070966,
        0.02302,
        -0.0008
       ],
@@ -36967,14 +36967,14 @@
     ]
    },
    "times": 2.5,
-   "triangles": 123492
+   "triangles": 123189
   },
   "medium": {
-   "bytes": 1065904,
+   "bytes": 1064028,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 51945,
-     "vertices": 77808,
+     "triangles": 51915,
+     "vertices": 77765,
      "bbox": {
       "min": [
        -0.10065,
@@ -36995,8 +36995,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 77006,
-     "vertices": 100086,
+     "triangles": 76762,
+     "vertices": 99774,
      "bbox": {
       "min": [
        -0.099546,
@@ -37017,8 +37017,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 4983,
-     "vertices": 5132,
+     "triangles": 4890,
+     "vertices": 5037,
      "bbox": {
       "min": [
        -0.099551,
@@ -37039,11 +37039,11 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 1618,
-     "vertices": 1870,
+     "triangles": 1630,
+     "vertices": 1884,
      "bbox": {
       "min": [
-       -0.070849,
+       -0.070876,
        0.02257,
        -0.0008
       ],
@@ -37336,14 +37336,14 @@
     ]
    },
    "times": 2.5,
-   "triangles": 163889
+   "triangles": 163534
   },
   "full": {
-   "bytes": 1537964,
+   "bytes": 1537852,
    "parts": {
     "bc_compact_bone": {
-     "triangles": 79737,
-     "vertices": 129865,
+     "triangles": 79693,
+     "vertices": 129803,
      "bbox": {
       "min": [
        -0.10074,
@@ -37364,8 +37364,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 107922,
-     "vertices": 139884,
+     "triangles": 108034,
+     "vertices": 139962,
      "bbox": {
       "min": [
        -0.099597,
@@ -37386,8 +37386,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 16277,
-     "vertices": 22751,
+     "triangles": 16253,
+     "vertices": 22723,
      "bbox": {
       "min": [
        -0.099572,
@@ -37408,11 +37408,11 @@
      ]
     },
     "bc_basivertebral_vein": {
-     "triangles": 1774,
-     "vertices": 2046,
+     "triangles": 1760,
+     "vertices": 2030,
      "bbox": {
       "min": [
-       -0.071028,
+       -0.071067,
        0.022745,
        -0.0008
       ],
@@ -37705,7 +37705,7 @@
     ]
    },
    "times": 2.5,
-   "triangles": 241269
+   "triangles": 241299
   }
  }
 }

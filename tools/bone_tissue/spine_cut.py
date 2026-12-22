@@ -281,12 +281,12 @@ def lined_in(g, thick):
     """The room inside a bone's wall: thick(normals, points) gives the wall's thickness for the outward directions at its
     outline (and at the outlines of the holes in it)."""
     wall = []
-    for ring in (g.exterior, *g.interiors):
+    for ring, hole in ((g.exterior, False), *((r, True) for r in g.interiors)):
         line = LineString(shapely.get_coordinates(ring)).segmentize(0.0003)
         q = shapely.get_coordinates(line)[:-1]
         d = np.roll(q, -2, axis=0) - np.roll(q, 2, axis=0)
         out = np.column_stack([d[:, 1], -d[:, 0]]) / (np.linalg.norm(d, axis=1)[:, None] + 1e-15)
-        if shapely.is_ccw(ring) != (ring is g.exterior):
+        if shapely.is_ccw(ring) == hole:
             out = -out
         t = thick(out, q)
         for _ in range(6):                                            # (no steps in the wall)
