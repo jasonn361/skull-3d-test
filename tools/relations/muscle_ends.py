@@ -247,7 +247,8 @@ ENDS = {
         'insertion': ['proximal_phalanx_1', at('sesamoids_foot', by=[VTT, 'wp-flexor-hallucis-brevis'])],
     },
     'adductor_hallucis': {
-        'origin': [at('metatarsal_2.base', detail=OBLIQUE), at('metatarsal_3.base', detail=OBLIQUE), at('metatarsal_4.base', detail=OBLIQUE), at('lig.mtp_plantar', detail=TRANSVERSE)],
+        'origin': [at('metatarsal_2.base', detail=OBLIQUE), at('metatarsal_3.base', detail=OBLIQUE), at('metatarsal_4.base', detail=OBLIQUE),
+                   *[at(end, by=[VTT, 'kh-adductor-hallucis'], detail=OBLIQUE) for end in ('cuboid', 'lateral_cuneiform')], at('lig.mtp_plantar', detail=TRANSVERSE)],
         'insertion': ['proximal_phalanx_1.base'],
     },
     'flexor_digiti_minimi_brevis': {'insertion': ['proximal_phalanx_5.base']},

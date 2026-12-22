@@ -203,6 +203,11 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
                       'color': CODED[(gi * 3 + i // 2) % len(CODED)], 'material': 'muscle', 'source_object': ', '.join(p['source_objects']),
                       'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
 
+    # The sources stand for a whole group of muscles (data.py GROUPS). Three ends the textbook (VTT) words otherwise, so it
+    # is no source of the card's line there (read 2026-12-22): p. 32 the outer rim of the orbit and the zygomatic bone,
+    # p. 36 the skin below the chin alone, p. 36 the spine "of the atlas", which has none (the axis is meant).
+    VTT_SAYS_OTHERWISE = {('levator_labii_superioris', 'origin'), ('platysma', 'insertion'), ('obliquus_capitis_inferior', 'origin')}
+
     # muscle cards, facts, relations
     for m in MUSCLES:
         if MEMBER[m['group']] != MID:
@@ -213,8 +218,9 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
 
         def fact(key, kind, rel, vi, en, about=eid, bones=None, sources=None, status='cross_checked'):
             fid = f'f.{eid}.{key}'
+            mine = [s for s in src if not (s['ref'].startswith('vtt-') and (m['name'], key) in VTT_SAYS_OTHERWISE)]
             f = {'id': fid, 'about': about, 'kind': kind, 'relation': rel, 'object': {'vi': m['vi'], 'en': m['en']},
-                 'text': {'vi': vi, 'en': en}, 'depth': 'core' if m['core'] else 'extra', 'status': status, 'sources': sources or src}
+                 'text': {'vi': vi, 'en': en}, 'depth': 'core' if m['core'] else 'extra', 'status': status, 'sources': sources or mine}
             if status != 'cross_checked':      # (shown nowhere: the sources name different things)
                 facts.append(f)
                 return fid

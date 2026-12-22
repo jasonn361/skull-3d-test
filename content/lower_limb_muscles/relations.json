@@ -782,6 +782,60 @@
    "fact": "f.m.adductor_hallucis.o"
   },
   {
+   "id": "r.muscle.adductor_hallucis.origin.cuboid",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "cuboid",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương hộp (đầu chéo).",
+    "en": "Origin: the cuboid (oblique head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-adductor-hallucis"
+    }
+   ],
+   "more_facts": [
+    "f.m.adductor_hallucis.o"
+   ]
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.origin.lateral_cuneiform",
+   "type": "origin",
+   "a": "muscle.adductor_hallucis",
+   "b": "lateral_cuneiform",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương chêm ngoài (đầu chéo).",
+    "en": "Origin: the lateral cuneiform (oblique head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-adductor-hallucis"
+    }
+   ],
+   "more_facts": [
+    "f.m.adductor_hallucis.o"
+   ]
+  },
+  {
    "id": "r.muscle.adductor_hallucis.origin.lig.mtp_plantar",
    "type": "origin",
    "a": "muscle.adductor_hallucis",

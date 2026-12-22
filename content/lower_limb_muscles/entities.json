@@ -1116,6 +1116,16 @@
     "en": "sesamoid bones of the foot"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "lateral_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm ngoài",
+    "en": "lateral cuneiform"
+   },
+   "vi_status": "checked"
   }
  ]
 }
