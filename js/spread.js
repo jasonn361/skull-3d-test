@@ -119,6 +119,14 @@ export function solidFromRuns( d, h ) {
   return { h, lo, n, solid: g, cells, pts, m, min: d.min, max: d.max, c: m ? [ cx / m, cy / m, cz / m ] : [ 0, 0, 0 ], stride: Math.max( 1, Math.ceil( m / THIN ) ) };
 }
 
+// The number of A's first surface cube (they run from low z to high) that, with oz added, lies at layer z or above: only
+// those between two layers of B are asked about in overlap and into.
+function fromLayer( A, inv, oz, z ) {
+  const p = A.pts; let a = 0, b = A.m;
+  while ( a < b ) { const k = ( a + b ) >> 1; if ( Math.floor( p[ 3 * k + 2 ] * inv + oz ) < z ) a = k + 1; else b = k; }
+  return a;
+}
+
 // How many of A's surface cubes, with A moved by ( rx, ry, rz ) against B, have their centre in
 // a cube of B. Stops counting above `stop` (the answer is then just more than stop). stride: only
 // every so-many-th cube of A is asked (a quick look). least: 1 counts any cube of B, 2 only the
@@ -130,13 +138,13 @@ export function overlap( A, B, rx = 0, ry = 0, rz = 0, stop = Infinity, stride =
   const inv = 1 / B.h, nx = B.n[ 0 ], ny = B.n[ 1 ], nz = B.n[ 2 ], g = B.solid, p = A.pts;
   const ox = rx * inv - B.lo[ 0 ], oy = ry * inv - B.lo[ 1 ], oz = rz * inv - B.lo[ 2 ];
   let c = 0;
-  for ( let i = 0, e = A.m * 3, d = 3 * stride; i < e; i += d ) {
+  const d = 3 * stride, e = 3 * fromLayer( A, inv, oz, nz );
+  for ( let i = d * Math.ceil( fromLayer( A, inv, oz, 0 ) / stride ); i < e; i += d ) {
     const ix = Math.floor( p[ i ] * inv + ox );
     if ( ix < 0 || ix >= nx ) continue;
     const iy = Math.floor( p[ i + 1 ] * inv + oy );
     if ( iy < 0 || iy >= ny ) continue;
     const iz = Math.floor( p[ i + 2 ] * inv + oz );
-    if ( iz < 0 || iz >= nz ) continue;
     if ( g[ ix + nx * ( iy + ny * iz ) ] >= least && ++ c > stop ) return c;
   }
   return c;
@@ -153,13 +161,15 @@ export function into( A, B, rx, ry, rz, stopAll, stopDeep, stride = 1 ) {
   const inv = 1 / B.h, nx = B.n[ 0 ], ny = B.n[ 1 ], nz = B.n[ 2 ], g = B.solid, p = A.pts;
   const ox = rx * inv - B.lo[ 0 ], oy = ry * inv - B.lo[ 1 ], oz = rz * inv - B.lo[ 2 ];
   let c = 0, d = 0;
-  for ( let i = 0, e = A.m * 3, st = 3 * stride; i < e; i += st ) {
+  // (every eighth cube first, then the ones between: where they are in each other at all it is mostly one patch, found
+  // sooner so; the answer is the same)
+  const one = 3 * stride, st = 8 * one, i0 = one * Math.ceil( fromLayer( A, inv, oz, 0 ) / stride ), e = 3 * fromLayer( A, inv, oz, nz );
+  for ( let turn = 0; turn < 8; turn ++ ) for ( let i = i0 + turn * one; i < e; i += st ) {
     const ix = Math.floor( p[ i ] * inv + ox );
     if ( ix < 0 || ix >= nx ) continue;
     const iy = Math.floor( p[ i + 1 ] * inv + oy );
     if ( iy < 0 || iy >= ny ) continue;
     const iz = Math.floor( p[ i + 2 ] * inv + oz );
-    if ( iz < 0 || iz >= nz ) continue;
     const s = g[ ix + nx * ( iy + ny * iz ) ];
     if ( s && ( ++ c > stopAll || ( s === 2 && ++ d > stopDeep ) ) ) return true;
   }
@@ -1334,10 +1344,14 @@ export class SpreadWorld {
         if ( a >= 0 && a < nu && b >= 0 && b < W && D[ i ] + dd > g[ a * W + b ] && hit( a * W + b ) ) return;
       }
     };
-    const cells = ( U, v ) => { const l = []; over( U, v, mine, ( q ) => { l.push( q ); } ); return l; };
-    const some = ( U, v, most_ ) => { let n = 0; over( U, v, edge, () => ++ n > most_ ); return n; };
-    const share = ( lists ) => { const s = new Set(); for ( const l of lists ) for ( const q of l ) s.add( q ); return s.size / own.n; };
-    const no = new Map( units.map( ( U, i ) => [ U, i ] ) ), hung = new Map(), pairs = units.map( () => [] ), twin = ( U ) => ( mid && mirrors( U ) ? unitOf.get( this.twin.get( U.key ) ) || U : null );
+    const no = new Map( units.map( ( U, i ) => [ U, i ] ) ), few = R.seeLeft * own.n;
+    // (each of these is asked again and again for the same unit and place: worked out once)
+    const once = ( f ) => { const m = units.map( () => new Map() ); return ( U, v ) => { const k = ( ( Math.round( v[ 0 ] * 4000 ) + 4000 ) * 8001 + Math.round( v[ 1 ] * 4000 ) + 4000 ) * 8001 + Math.round( v[ 2 ] * 4000 ) + 4000, l = m[ no.get( U ) ]; let r = l.get( k ); if ( r === undefined ) l.set( k, r = f( U, v ) ); return r; }; };
+    const cells = once( ( U, v ) => { const l = []; over( U, v, mine, ( q ) => { l.push( q ); } ); return l; } );
+    const some = once( ( U, v ) => { let n = 0; over( U, v, edge, () => ++ n > few ); return n; } );
+    const mark = new Uint32Array( mine.length ); let turn = 0;
+    const share = ( lists ) => { let n = 0; turn ++; for ( const l of lists ) for ( const q of l ) if ( mark[ q ] !== turn ) { mark[ q ] = turn; n ++; } return n / own.n; };
+    const hung = new Map(), pairs = units.map( () => [] ), twin = ( U ) => ( mid && mirrors( U ) ? unitOf.get( this.twin.get( U.key ) ) || U : null );
     if ( R.seePieces > 0 ) for ( const H of this.hanging() ) { const on = unitOf.get( H.on ), us = units.filter( ( U ) => H.ids.includes( U.key ) ); if ( on && us.length && ! us.some( ( U ) => U.fixed || U.row ) ) hung.set( on, [ ...( hung.get( on ) || [] ), ...us ] ); }
     for ( const U of units ) for ( const k of U.ids ) for ( const n of this.near( k ) ) { const Q = unitOf.get( n ); if ( Q && Q !== U ) pairs[ no.get( U ) ].push( Q ); }
     const ways = DIRS.slice(), add = ( d ) => { d = unit( d ); if ( ! ways.some( ( x ) => dot( x, d ) > 0.98 ) ) ways.push( d ); };
@@ -1353,16 +1367,19 @@ export class SpreadWorld {
       let r = m.get( k ); if ( r === undefined ) m.set( k, r = this.unitsHit( units[ a ], v, units[ b ], w ) );
       return r;
     };
-    // (and whether a unit may stand at v, and go there: asked once too)
-    const once = ( f ) => { const m = units.map( () => new Map() ); return ( U, v ) => { const k = v.map( ( x ) => Math.round( x * 4000 ) ).join(), l = m[ no.get( U ) ]; let r = l.get( k ); if ( r === undefined ) l.set( k, r = f( U, v ) ); return r; }; };
+    // (and whether a unit may stand at v, and go there)
     const may = once( ( U, v ) => ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) ), way = once( path );
     const first = units.map( ( U, i ) => i ).sort( ( a, b ) => !! ( units[ b ].fixed || units[ b ].row ) - !! ( units[ a ].fixed || units[ a ].row ) ); // (what cannot go is asked first: most ways end there)
-    const stuck = new Set(), most = R.seePieces > 0 ? R.showMost : R.showSoft, step = R.seePieces > 0 ? R.seeStep : 2 * R.seeStep, tries_ = ( R.seePieces > 0 ? 5 : 1 ) * R.showTries; let moved = false;
+    const stuck = new Set(), most = R.seePieces > 0 ? R.showMost : R.showSoft, step = R.seePieces > 0 ? R.seeStep : 2 * R.seeStep, tries_ = ( R.seePieces > 0 ? 5 : 1 ) * R.showTries; let moved = false, lately = [];
     const here = loose ? units.filter( ( U ) => ! U.fixed && ! U.row && this.homeOf( U.key ) === this.homeOf( sel ) && U.ids.some( ( k ) => this.near( sel ).includes( k ) ) ) : [];
     for ( let n = 0; n < 24; n ++ ) {
       const hides = new Map(); for ( const U of units ) { const l = cells( U, U.v ); if ( l.length ) hides.set( U, l ); }
       const before = share( hides.values() );
       if ( before <= R.seeLeft && ! loose ) break;
+      // (a soft part deep behind the others: where the last four asked about did not show more of it, the rest will not
+      // either; with much of it hidden still, _aside asks for the full plan)
+      if ( ! ( R.seePieces > 0 ) && n >= 4 && lately[ n - 4 ] - before < ( before > R.calmTouch ? 0.05 : 0.002 ) ) break;
+      lately.push( before );
       const list = loose ? here.filter( ( U ) => ! stuck.has( U ) && len( U.v ) < R.gapMin - 1e-6 ) : [ ...hides.keys() ].filter( ( U ) => ! U.fixed && ! U.row && ! stuck.has( U ) ).sort( ( a, b ) => hides.get( b ).length - hides.get( a ).length );
       if ( ! list.length ) break;
       const U0 = list[ 0 ], from = [ [ U0 ] ], side = ( U, x ) => dot( sub( U.c, S.c ), x ) > 0;
@@ -1372,12 +1389,12 @@ export class SpreadWorld {
       // (every set and way with the least it can cost, the nearest place where the set no longer hides anything;
       // asked in that order, so that most of them never are)
       const tries = [], least = ( us, d, t ) => ( len( plus( U0.v, mul( d, t ) ) ) / R.calmFar ) ** 2 + us.length * R.calmPart;
-      const clears = ( us, by ) => { let m = 0; for ( const U of us ) if ( ( m += some( U, plus( U.v, by ), R.seeLeft * own.n - m ) ) > R.seeLeft * own.n ) return false; return true; };
+      const clears = ( us, by ) => { let m = 0; for ( const U of us ) if ( ( m += some( U, plus( U.v, by ) ) ) > few ) return false; return true; };
       for ( const us of from ) for ( const d of ways ) { yield; for ( let t = loose ? R.gapMin : step; t <= most + 1e-9; t += step ) if ( clears( us, mul( d, t ) ) ) { tries.push( { us, d, t, f: least( us, d, t ) } ); break; } }
       tries.sort( ( a, b ) => a.f - b.f );
       let best = null, asked = 0;
       for ( const { us, d, t: t0, f: f0 } of tries ) {
-        if ( best && f0 >= best.f || asked > ( best ? 1 : 25 ) * tries_ ) break;
+        if ( best && f0 >= best.f || asked > ( best ? 1 : stuck.size && ! ( R.seePieces > 0 ) ? 5 : 25 ) * tries_ ) break;
         yield;
         for ( let t = t0; t <= most + 1e-9; t += step ) {
           if ( best && least( us, d, t ) >= best.f ) break;
