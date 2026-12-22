@@ -91,6 +91,15 @@ def larynx():
     return joints, M, P
 
 
+# the Play row's words, from the cards' own checked lines (content/neck_muscles/facts.json, "function")
+WORDS = {
+    'posterior_crico_arytenoid': ('mở thanh môn', 'opens the glottis'), 'lateral_crico_arytenoid': ('khép thanh môn', 'closes the glottis'),
+    'thyro_arytenoid': ('khép thanh môn, làm chùng dây thanh', 'closes the glottis and slackens the vocal folds'),
+    'oblique_arytenoid': ('khép thanh môn và lỗ vào thanh quản', 'closes the glottis and the laryngeal inlet'),
+    'transverse_arytenoid': ('kéo hai sụn phễu lại gần nhau, khép thanh môn', 'draws the arytenoids together, closing the glottis'),
+}
+
+
 if __name__ == '__main__':
     J, M, P = pharynx()
     joints, M2, P2 = larynx(); M |= M2; P |= P2
@@ -98,4 +107,4 @@ if __name__ == '__main__':
         json.dump({'joins': J, 'joints': joints, 'motions': M, 'helps': {}, 'muscles': P}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
         print('trial written')
         sys.exit()
-    put(J, M, P, joints)
+    put(J, M, P, joints, labels={f'muscle.{m}{s}': w for m, w in WORDS.items() for s in ('_r', '_l', '')})

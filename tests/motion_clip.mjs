@@ -59,7 +59,7 @@ for (const id of ids) {
     per.sort((x, y) => y[1] - x[1]);
     // unrelated: moved, not acting/affected, and resting on no moving bone (carried muscles ride a moving bone)
     const aff = mm ? new Set([...mm.affected, ...(mm.ids || [])]) : new Set(), movingBones = new Set();
-    if (mm) for (const m of mm.motions || []) for (const b of (m.moving || mm.data.joints[m.joint]?.moving || [])) movingBones.add(b);
+    if (mm) for (const m of mm.motions || []) for (const b of mm.moving(m)) movingBones.add(b);
     const unrelated = [];
     for (const [mi, m] of moved) { const k = mus[mi][0]; if (aff.has(k) || k === id) continue; const part = v.parts.get(k); const touch = mm?._touching ? mm._touching(k, part) : new Set();
       if ([...touch].some(b => movingBones.has(b))) continue; unrelated.push([k.replace('muscle.', ''), +(m * 1000).toFixed(0)]); }

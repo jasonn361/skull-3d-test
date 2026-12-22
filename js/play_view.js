@@ -138,9 +138,11 @@ const littleOnes = ( viewer, ids, keep ) => {
 
 // What has to go see-through for an eye in the direction dir to see the muscles ids, and to see what they move when that is
 // as small as they are (the voice box's cartilages, the hyoid bone); and what stands well in front of the place round them
-// (the other half of the scalp, where one looks at the voice box from above). keep: the parts that act or move. A Set of ids.
+// (the other half of the scalp, where one looks at the voice box from above). keep: the parts that act or move. A Set of ids,
+// with layers: how many of them lie over the muscles on average.
 function throughFor( viewer, ids, dir, drawn, keep ) {
-  const out = coversOf( look( viewer, ids, dir, drawn ), keep );
+  const seen = look( viewer, ids, dir, drawn ), out = coversOf( seen, keep );
+  out.layers = [ ...out ].reduce( ( n, id ) => n + seen.covers.get( id ), 0 );
   const round = look( viewer, ids, dir, drawn, 16, null, Math.max( AROUND, ROOM / Math.max( 0.01, lengthOf( viewer, ids ) ) ) );
   for ( const [ id, share ] of round.aside ) if ( share > ASIDE && ! keep.has( id ) ) out.add( id );
   const moved = littleOnes( viewer, ids, keep );

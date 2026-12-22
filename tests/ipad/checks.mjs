@@ -2179,7 +2179,8 @@ export const CHECKS = [
       // [ view, muscle, looked at from (degrees round the body: 0 in front, 180 behind), does it turn ]
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', [ [ 'muscle.gastrocnemius_r', 180, false ], [ 'muscle.gastrocnemius_r', 0, true ] ] ],
-        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ] ] ],
+        // (the pronator quadratus lies under the tendons: seen through them from in front, no turn)
+        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ], [ 'muscle.pronator_quadratus_r', 0, false ], [ 'muscle.pronator_quadratus_r', 180, true ] ] ],
         [ 'mix-vertebral_column--bone-muscle', [ [ 'muscle.latissimus_dorsi_r', 180, false ] ] ],
       ];
       for ( const [ sec, cases ] of VIEWS ) {
@@ -2208,7 +2209,56 @@ export const CHECKS = [
           t.ok( turns ? r.first > 20 : r.first < 1, id + ' seen from ' + ( from ? 'behind' : 'in front' ) + ': Play ' + ( turns ? 'turns the view to it' : 'keeps the angle' ), 'turned by ' + r.first.toFixed( 1 ) + ' degrees' );
           t.ok( r.again < 1, id + ': turned a little by hand, the next Play keeps that angle', 'turned by ' + r.again.toFixed( 1 ) + ' degrees' );
         }
+        // a group's card plays the movement its muscles share; no movement in common, no Play (tools/motions/groups.py)
+        const GROUPS = { 'mix-lower_limb--bone-muscle': [ 'm_thigh_ant', 'tibia_r' ], 'mix-upper_limb--bone-muscle': [ 'm_arm_ant', 'ulna_r' ], 'mix-vertebral_column--bone-muscle': [ 'm_back_intermediate', null ] };
+        const [ group, bone ] = GROUPS[ sec ], g = await page.evaluate( async ( [ group, bone ] ) => {
+          const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+          window.skullApp.openGroupCard( group ); await wait( 900 );
+          const range = document.getElementById( 'motion-range' ); if ( ! range || ! bone ) return { play: !! range, moved: 0 };
+          const at = async ( t ) => { range.value = t; range.dispatchEvent( new Event( 'input' ) ); await wait( 300 ); return v.parts.get( bone ).mesh.matrix.toArray(); };
+          const a = await at( '0' ), b = await at( '1' ); await at( '0' );
+          return { play: true, moved: Math.max( ...a.map( ( x, i ) => Math.abs( x - b[ i ] ) ) ) };
+        }, [ group, bone ] );
+        t.ok( bone ? g.play && g.moved > 0.3 : ! g.play, group + ( bone ? ': the group\'s card plays their movement' : ': muscles without a movement in common have no Play' ), JSON.stringify( g ) );
+        if ( sec.startsWith( 'mix-upper_limb' ) ) {
+          // (coordinator, 2026-12-22) what lies in front of a covered muscle goes see-through while its Play runs and comes
+          // back after. Nothing is hidden by it, what she hid and the layers stay as they are; the landmark colours step back
+          // and return, their switch stays on
+          const r = await page.evaluate( async () => {
+            const v = window.skullApp.viewer, lm = window.skullApp.landmarks, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+            const list = ( f ) => [ ...v.parts ].filter( ( [ , p ] ) => p.mesh && f( p ) ).map( ( [ id ] ) => id );
+            const hers = () => JSON.stringify( [ list( ( p ) => p.hidden ), [ ...v.layerOff ], !! v.keeping, window.skullApp.state.landmarks ] );
+            const now = () => ( { hers: hers(), faded: list( ( p ) => p.faded ), shown: list( ( p ) => p.mesh.visible ).length, quiet: !! lm.regions.quiet } );
+            window.skullApp.pickFromList( 'muscle.pronator_quadratus_r' ); await wait( 1500 );
+            if ( v.apartPending ) v.cancelApartSoon(); if ( v.apart?.on ) v.setApart( false, 0 );
+            v.hide( 'muscle.palmaris_longus_r' ); lm.setGlobal( true );
+            v.flyTo( { theta: 0, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( 'muscle.pronator_quadratus_r' ) }, 0 ); await wait( 500 );
+            const before = now(); document.getElementById( 'motion-play' ).click(); await wait( 900 );
+            const during = now(); document.getElementById( 'motion-play' ).click(); await wait( 100 );
+            v.select( null ); await wait( 900 );
+            const after = now(); lm.setGlobal( false ); v.setHidden( [] );
+            return { before, during, after };
+          } );
+          const { before, during, after } = r;
+          t.ok( ! before.faded.length && during.faded.length > 0 && during.shown === before.shown && ! during.faded.includes( 'muscle.pronator_quadratus_r' ), 'what lies in front of the pronator quadratus goes see-through, nothing is hidden', before.shown + ' -> ' + during.shown + ' shown, see-through: ' + during.faded.join( ' ' ) );
+          t.ok( ! after.faded.length && after.shown === before.shown, 'after the Play it is all back', after.faded.join( ' ' ) + ' ' + after.shown + ' of ' + before.shown );
+          t.ok( during.hers === before.hers && after.hers === before.hers, 'what she hid, her layers and the landmark switch stay as they are', [ before, during, after ].map( ( x ) => x.hers ).join( ' | ' ).slice( 0, 300 ) );
+          t.ok( ! before.quiet && during.quiet && ! after.quiet, 'the landmark colours step back during the Play and return', [ before, during, after ].map( ( x ) => x.quiet ).join( ' ' ) );
+        }
         if ( cases[ 0 ][ 0 ] === 'muscle.latissimus_dorsi_r' ) {
+          // the back straightens from bending forwards: both arms go with it and hang, the left one as the right one's mirror
+          // image (it used to stay behind, and held the left trapezius up in the air)
+          const arms = await page.evaluate( async () => {
+            const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+            window.skullApp.pickFromList( 'muscle.iliocostalis_r' ); await wait( 1500 );
+            const g = document.getElementById( 'motion-range' ); g.value = '0'; g.dispatchEvent( new Event( 'input' ) ); await wait( 800 );
+            const at = ( id ) => { const q = v.parts.get( id ), c = v.camera.position.clone().fromArray( q.def.center ), rest = c.clone(); return { p: c.applyMatrix4( q.mesh.matrix ).toArray(), way: c.distanceTo( rest ) }; };
+            const r = at( 'humerus_r' ), l = at( 'humerus_l' );
+            g.value = '1'; g.dispatchEvent( new Event( 'input' ) ); await wait( 300 );
+            return { way: r.way, off: Math.hypot( r.p[ 0 ] + l.p[ 0 ], r.p[ 1 ] - l.p[ 1 ], r.p[ 2 ] - l.p[ 2 ] ) };
+          } );
+          t.ok( arms.way > 0.1 && arms.off < 0.002, 'both arms go with the bending back, one the mirror image of the other', JSON.stringify( arms ) );
+          await page.evaluate( async () => { window.skullApp.pickFromList( 'muscle.latissimus_dorsi_r' ); await new Promise( ( r ) => setTimeout( r, 1500 ) ); document.getElementById( 'motion-play' ).click(); await new Promise( ( r ) => setTimeout( r, 1200 ) ); document.getElementById( 'motion-play' ).click(); } );
           // the Play starts with the arm overhead: the whole arm is in the picture, down to the fingers, clear of the bars
           const hand = await page.evaluate( async () => {
             const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) ), g = document.getElementById( 'motion-range' );
