@@ -4,7 +4,6 @@ import numpy as np
 import bpy, bmesh
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
-from scipy.spatial import cKDTree
 
 
 def to_bm(v, f):
@@ -97,21 +96,18 @@ def tube_mesh(line, sides=20):
     return v, outward(v, f)
 
 
-def split_long(v, f, longest, beside=None, within=0.0):
-    """the triangles with no edge longer than `longest`: long edges are halved, the longest ones first (beside: only those whose
-    middle lies `within` that distance of these points). The shape stays exactly as it is; a painted mark needs points on both
-    sides of its border"""
-    near = cKDTree(beside) if beside is not None else None
-    v, f = np.asarray(v, dtype=np.float64), np.asarray(f, dtype=np.int64)
+def halve(v, f, wanted):
+    """edges halved for as long as wanted(points, edges, lengths) picks any, the longest edge of a triangle always first: (points,
+    triangles, the two ends of every new point, one array per round). The shape stays exactly as it is. v may hold more than the
+    place in its first three columns (light, shade): a new point gets the mean of its two ends in all of them"""
+    v, f, ends = np.asarray(v, dtype=np.float64), np.asarray(f, dtype=np.int64), []
     while True:
         e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1)
-        edge, of = np.unique(e, axis=0, return_inverse=True); of = of.reshape(3, -1)          # (the edge at each side of each triangle)
-        d = np.linalg.norm(v[edge[:, 0]] - v[edge[:, 1]], axis=1)
-        long = d > longest
-        if near is not None:
-            long &= np.isfinite(near.query(v[edge].mean(1), distance_upper_bound=within)[0])
+        key, of = np.unique(e[:, 0] * len(v) + e[:, 1], return_inverse=True); of = of.reshape(3, -1)      # (the edge at each side of each triangle)
+        edge = np.stack([key // len(v), key % len(v)], 1)
+        d = np.linalg.norm(v[edge[:, 0], :3] - v[edge[:, 1], :3], axis=1)
         side = d[of].argmax(0); mine = of[side, np.arange(len(f))]                             # (each triangle's longest edge)
-        split = np.zeros(len(edge), bool); mark = long[of].any(0); was = -1
+        split = np.zeros(len(edge), bool); mark = wanted(v, edge, d)[of].any(0); was = -1
         while mark.sum() != was:                                                               # (a triangle beside one that is halved at an
             was = mark.sum(); split[mine[mark]] = True; mark |= split[of].any(0)               # edge which is not its own longest is halved first)
         # an edge is halved in this round only where it is the longest one of every triangle it belongs to
@@ -120,10 +116,11 @@ def split_long(v, f, longest, beside=None, within=0.0):
             other[of[k][of[k] != mine]] = True
         now = split & ~other
         if not split.any():
-            return v, f
+            return v, f, ends
         if not now.any():
             now[np.flatnonzero(split)[d[split].argmax()]] = True
         new = np.full(len(edge), -1); new[now] = len(v) + np.arange(int(now.sum()))
+        ends.append(edge[now])
         v = np.concatenate([v, v[edge[now]].mean(1)])
         out = []
         cut_ = new[of] >= 0; k = np.where(cut_.any(0), cut_.argmax(0), -1)
@@ -133,6 +130,11 @@ def split_long(v, f, longest, beside=None, within=0.0):
             a, b, c = t[:, s_], t[:, (s_ + 1) % 3], t[:, (s_ + 2) % 3]
             out += [np.stack([a, m, c], 1), np.stack([m, b, c], 1)]
         f = np.concatenate(out)
+
+
+def split_long(v, f, longest):
+    """the triangles with no edge longer than `longest` (a painted mark needs points on both sides of its border)"""
+    return halve(v, f, lambda v, edge, d: d > longest)[:2]
 
 
 def decimate(v, f, target):

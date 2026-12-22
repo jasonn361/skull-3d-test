@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/neck_organs/organs_full.glb",
-   "triangles": 4896,
-   "vertices": 2448,
-   "bytes": 179428,
+   "triangles": 5386,
+   "vertices": 2693,
+   "bytes": 197068,
    "bbox": {
     "min": [
      -0.010855,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 604,
     "medium": 1372,
-    "full": 3500
+    "full": 3990
    },
    "bbox": {
     "min": [

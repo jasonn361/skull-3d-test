@@ -13,8 +13,7 @@ pericardium.py, lungs.py, thymus.py, pleura.py). Here:
     lobes, which keep the shape lungs.py gave them; the pleural sacs are moved off the lungs again after that
     (pleura.py, cover), wherever a lung would show through the coarser surface;
   - what is painted needs points on both sides of its border: the oesophagus' long smooth triangles are halved until
-    none is longer than 7.5 mm (its narrow places), those of a lobe beside its fissures and borders (landmarks.py,
-    lobe_lines: bands 6 mm wide) until none there is longer than LINED.
+    none is longer than 7.5 mm (its narrow places). Finer points beside the borders come later (finer.py).
 
 Run: /tmp/bvenv/bin/python -I tools/organs/build_raw.py [WORK]
 Out: /tmp/thorax_organs_build/raw.npz, /tmp/neck_organs_build/raw.npz (+ raw_report.json), WORK/raw_report.json"""
@@ -40,7 +39,6 @@ PART = os.path.join(WORK, 'raw_pieces')
 OUT = {'thorax': '/tmp/thorax_organs_build', 'neck': '/tmp/neck_organs_build'}
 FILE = {'heart': 'heart_fit'}                     # (the heart as room.py fitted it)
 CHAMBERS = ('right_atrium', 'left_atrium', 'right_ventricle', 'left_ventricle')
-LINED, BESIDE = 0.0040, 0.0040                    # a lobe's triangles that near its painted lines are no longer than this
 AT_ONCE = 4                                       # pieces built at the same time, each in a process of its own (bpy holds one scene)
 
 
@@ -81,8 +79,7 @@ def piece(row):
     elif kind == 'pleura':
         parts = [take(stored('pleura_' + name), 'pleura')]
     elif kind == 'lungs':
-        v, f = take(stored('lungs'), safe(name))
-        parts = [split_long(v, f, LINED, np.load(os.path.join(PART, 'lobe_lines.npz'))[pid], BESIDE)]
+        parts = [take(stored('lungs'), safe(name))]
     elif kind == 'valve':
         parts = [take(stored('heart_fit'), name + '_valve')] + [take(stored('leaflets'), name + k) for k in ('_anterior', '_cords')]
     else:
@@ -126,9 +123,6 @@ if __name__ == '__main__':
     if ONE:
         piece(next(p for m in OUT for p in of_member(m) if p[0] == ONE))
         sys.exit(0)
-    from landmarks import lobe_lines
-    lobes = {p[0]: take(stored('lungs'), safe(p[2].split(':', 1)[1])) for p in of_member('thorax') if p[2].startswith('lungs:')}
-    np.savez(os.path.join(PART, 'lobe_lines.npz'), **lobe_lines(lobes))
     report = {}
     with ThreadPoolExecutor(AT_ONCE) as pool:
         for member, folder in OUT.items():

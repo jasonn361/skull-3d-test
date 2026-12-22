@@ -193,9 +193,9 @@ def arc(a):
 class Round:
     """the member's parts and everything the rules ask for, made when first asked for"""
 
-    def __init__(self, rid):
+    def __init__(self, rid, shapes=None):
         self.rid = rid
-        self._part, self._keep = {}, {}
+        self._part, self._keep = {p: Part(rid, p, s) for p, s in (shapes or {}).items()}, {}
 
     def part(self, pid):
         if pid not in self._part:
@@ -916,14 +916,6 @@ def front_line(R, pid):
     return line[np.argsort(-line[:, 1])]
 
 
-def lobe_lines(shapes):
-    """the lines painted as narrow bands on the lobes (their fissures and borders), for lobes given as {id: (points, triangles)}
-    -> {id: points}. build_raw.py makes the triangles beside them small enough for a band to be drawn without gaps"""
-    R = Round('thorax_organs')
-    R._part.update({pid: Part(R.rid, pid, s) for pid, s in shapes.items()})
-    return {pid: np.concatenate([R.border(pid, *k) for k in (('F', 'WMDV'), ('D', 'WMV'), ('W', 'V'), ('W', 'M'))]) for pid in shapes}
-
-
 def notch_ends(R):
     """the cardiac notch on the left lung's front border: its upper corner (where the border stands nearest the midline), its
     deepest point, and the tip of the lingula under it"""
@@ -1045,10 +1037,10 @@ def scaled(p, by_level):
     return out
 
 
-def fields(member, only=None, trial=False):
-    """every row's field on each of its parts: [(row, part, field), ...]"""
+def fields(member, only=None, trial=False, shapes=None):
+    """every row's field on each of its parts: [(row, part, field), ...] (shapes: {part: (points, triangles)} in place of the built models)"""
     rid = member + '_organs'
-    R, out = Round(rid), []
+    R, out = Round(rid, shapes), []
     for row in ROWS[member]:
         if only and only not in row[0]:
             continue

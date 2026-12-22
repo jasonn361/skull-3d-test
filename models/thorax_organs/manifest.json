@@ -28,7 +28,7 @@
    "file": "models/thorax_organs/organs_low.glb",
    "triangles": 39644,
    "vertices": 19620,
-   "bytes": 1449912,
+   "bytes": 1449916,
    "bbox": {
     "min": [
      -0.131598,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_organs/organs_medium.glb",
-   "triangles": 99158,
-   "vertices": 49377,
-   "bytes": 3592632,
+   "triangles": 99156,
+   "vertices": 49376,
+   "bytes": 3592564,
    "bbox": {
     "min": [
      -0.131565,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_organs/organs_full.glb",
-   "triangles": 237704,
-   "vertices": 118650,
-   "bytes": 8580416,
+   "triangles": 252396,
+   "vertices": 125996,
+   "bytes": 9109336,
    "bbox": {
     "min": [
      -0.131565,
@@ -100,7 +100,7 @@
    "triangles": {
     "low": 1458,
     "medium": 3646,
-    "full": 7994
+    "full": 10074
    },
    "bbox": {
     "min": [
@@ -134,7 +134,7 @@
    "triangles": {
     "low": 1326,
     "medium": 3318,
-    "full": 7992
+    "full": 9398
    },
    "bbox": {
     "min": [
@@ -168,7 +168,7 @@
    "triangles": {
     "low": 1624,
     "medium": 4062,
-    "full": 9988
+    "full": 11874
    },
    "bbox": {
     "min": [
@@ -202,7 +202,7 @@
    "triangles": {
     "low": 1648,
     "medium": 4124,
-    "full": 9988
+    "full": 11534
    },
    "bbox": {
     "min": [
@@ -236,7 +236,7 @@
    "triangles": {
     "low": 578,
     "medium": 1448,
-    "full": 12998
+    "full": 13090
    },
    "bbox": {
     "min": [
@@ -270,7 +270,7 @@
    "triangles": {
     "low": 552,
     "medium": 1380,
-    "full": 11494
+    "full": 11572
    },
    "bbox": {
     "min": [
@@ -304,7 +304,7 @@
    "triangles": {
     "low": 518,
     "medium": 1294,
-    "full": 2404
+    "full": 2722
    },
    "bbox": {
     "min": [
@@ -338,7 +338,7 @@
    "triangles": {
     "low": 434,
     "medium": 1086,
-    "full": 2148
+    "full": 2386
    },
    "bbox": {
     "min": [
@@ -373,7 +373,7 @@
    "triangles": {
     "low": 2020,
     "medium": 5054,
-    "full": 12000
+    "full": 12068
    },
    "bbox": {
     "min": [
@@ -406,7 +406,7 @@
    "triangles": {
     "low": 744,
     "medium": 1860,
-    "full": 5996
+    "full": 7008
    },
    "bbox": {
     "min": [
@@ -440,7 +440,7 @@
    "triangles": {
     "low": 548,
     "medium": 1372,
-    "full": 4494
+    "full": 4984
    },
    "bbox": {
     "min": [
@@ -474,7 +474,7 @@
    "triangles": {
     "low": 564,
     "medium": 1414,
-    "full": 4500
+    "full": 5400
    },
    "bbox": {
     "min": [
@@ -508,7 +508,7 @@
    "triangles": {
     "low": 1012,
     "medium": 2530,
-    "full": 5492
+    "full": 5972
    },
    "bbox": {
     "min": [
@@ -542,7 +542,7 @@
    "triangles": {
     "low": 624,
     "medium": 1562,
-    "full": 3494
+    "full": 3878
    },
    "bbox": {
     "min": [
@@ -576,7 +576,7 @@
    "triangles": {
     "low": 1132,
     "medium": 2830,
-    "full": 7488
+    "full": 8602
    },
    "bbox": {
     "min": [
@@ -610,7 +610,7 @@
    "triangles": {
     "low": 1144,
     "medium": 2862,
-    "full": 6984
+    "full": 8030
    },
    "bbox": {
     "min": [
@@ -644,7 +644,7 @@
    "triangles": {
     "low": 1316,
     "medium": 3290,
-    "full": 8600
+    "full": 9850
    },
    "bbox": {
     "min": [
@@ -678,7 +678,7 @@
    "triangles": {
     "low": 2230,
     "medium": 5576,
-    "full": 12804
+    "full": 12168
    },
    "bbox": {
     "min": [
@@ -712,7 +712,7 @@
    "triangles": {
     "low": 1920,
     "medium": 4804,
-    "full": 12622
+    "full": 11564
    },
    "bbox": {
     "min": [
@@ -746,7 +746,7 @@
    "triangles": {
     "low": 2660,
     "medium": 6654,
-    "full": 14990
+    "full": 13750
    },
    "bbox": {
     "min": [
@@ -779,8 +779,8 @@
    "source_object": "Superior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
     "low": 2552,
-    "medium": 6384,
-    "full": 14534
+    "medium": 6382,
+    "full": 14026
    },
    "bbox": {
     "min": [
@@ -814,7 +814,7 @@
    "triangles": {
     "low": 2726,
     "medium": 6814,
-    "full": 15204
+    "full": 13972
    },
    "bbox": {
     "min": [
@@ -849,7 +849,7 @@
    "triangles": {
     "low": 4388,
     "medium": 10974,
-    "full": 16000
+    "full": 18396
    },
    "bbox": {
     "min": [
@@ -884,7 +884,7 @@
    "triangles": {
     "low": 4298,
     "medium": 10748,
-    "full": 16000
+    "full": 18582
    },
    "bbox": {
     "min": [

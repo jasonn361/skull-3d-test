@@ -1197,7 +1197,7 @@
    "about": "organ.heart.anterior_interventricular_sulcus",
    "kind": "relation",
    "text": {
-    "vi": "Trong rãnh có nhánh gian thất trước của động mạch vành trái và tĩnh mạch tim lớn.",
+    "vi": "Trong rãnh có nhánh gian thất trước của động mạch vành trái và tĩnh mạch vành lớn.",
     "en": "It holds the anterior interventricular branch of the left coronary artery and the great cardiac vein."
    },
    "depth": "core",
@@ -1235,8 +1235,8 @@
    "about": "organ.heart.posterior_interventricular_sulcus",
    "kind": "relation",
    "text": {
-    "vi": "Trong rãnh có động mạch gian thất sau và tĩnh mạch tim giữa.",
-    "en": "It holds the posterior interventricular artery and the middle cardiac vein."
+    "vi": "Trong rãnh có nhánh gian thất sau của động mạch vành phải và tĩnh mạch tim giữa.",
+    "en": "It holds the posterior interventricular branch of the right coronary artery and the middle cardiac vein."
    },
    "depth": "core",
    "status": "cross_checked",
