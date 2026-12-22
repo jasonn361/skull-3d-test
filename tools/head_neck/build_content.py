@@ -333,7 +333,9 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
     if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):           # (the question tool owns this once it runs)
         write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
     write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': ('Laryngeal cartilages' if REGION == 'larynx' else 'Muscles no other pack names') + ': tools/head_neck/build_content.py', 'entities': ents})
-    write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origin/insertion rows (tools/head_neck/data.py)', 'relations': rels, 'notes': []})
+    # (the origins, insertions and nerves of this file are completed by tools/relations/muscles.py: run it after this tool,
+    # then names.py, across.mjs and tools/soft_questions/build.py; see tools/relations/README.md)
+    write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)', 'relations': rels, 'notes': []})
     write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': LABEL[MID],
                             'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                             'features': {'relations': True},

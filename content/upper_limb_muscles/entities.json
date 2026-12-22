@@ -599,17 +599,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "radius.anterior_surface",
-   "layer": "bone",
-   "external": true,
-   "part": "radius",
-   "names": {
-    "vi": "mặt trước xương quay",
-    "en": "anterior surface"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "radius",
    "layer": "bone",
    "external": true,
@@ -986,6 +975,269 @@
    "names": {
     "vi": "đốt gần ngón tay III",
     "en": "proximal phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.costal_cartilage.1_6",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn sườn I đến VI",
+    "en": "costal cartilages 1 to 6"
+   },
+   "members": [
+    "cartilage.costal_1",
+    "cartilage.costal_2",
+    "cartilage.costal_3",
+    "cartilage.costal_4",
+    "cartilage.costal_5",
+    "cartilage.costal_6"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.3_5",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn III đến V",
+    "en": "ribs 3 to 5"
+   },
+   "members": [
+    "rib_3",
+    "rib_4",
+    "rib_5"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.1_8",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn I đến VIII",
+    "en": "ribs 1 to 8"
+   },
+   "members": [
+    "rib_1",
+    "rib_2.serratus_anterior_tuberosity",
+    "rib_3",
+    "rib_4",
+    "rib_5",
+    "rib_6",
+    "rib_7",
+    "rib_8"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "manubrium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "cán ức",
+    "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn I",
+    "en": "costal cartilage 1"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn II",
+    "en": "costal cartilage 2"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn III",
+    "en": "costal cartilage 3"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn IV",
+    "en": "costal cartilage 4"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn V",
+    "en": "costal cartilage 5"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VI",
+    "en": "costal cartilage 6"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IV",
+    "en": "fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2.serratus_anterior_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_2",
+   "names": {
+    "vi": "lồi củ cơ răng trước",
+    "en": "tuberosity for serratus anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VIII",
+    "en": "eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_4.base",
+   "layer": "bone",
+   "external": true,
+   "part": "proximal_phalanx_hand_4",
+   "names": {
+    "vi": "nền đốt gần ngón tay IV",
+    "en": "base of the proximal phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay IV",
+    "en": "proximal phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "radius.anterior_border",
+   "layer": "bone",
+   "external": true,
+   "part": "radius",
+   "names": {
+    "vi": "bờ trước xương quay",
+    "en": "anterior border of the radius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.interosseous_membrane_forearm",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "màng gian cốt cẳng tay",
+    "en": "interosseous membrane of the forearm"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.radial_collateral_elbow",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng bên quay khớp khuỷu",
+    "en": "radial collateral ligament of the elbow"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.annular_radius",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng vòng",
+    "en": "annular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezoid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thê",
+    "en": "trapezoid"
    },
    "vi_status": "checked"
   }

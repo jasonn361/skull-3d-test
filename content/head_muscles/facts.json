@@ -1516,7 +1516,7 @@
     }
    ],
    "bones": [
-    "frontal_bone.nasal_spine",
+    "frontal_bone",
     "maxilla.frontal_process",
     "lacrimal_bone.lacrimal_sac_fossa"
    ]
@@ -3458,7 +3458,7 @@
     }
    ],
    "bones": [
-    "mandible.alveolar_part"
+    "mandible.body"
    ]
   },
   {
@@ -4776,41 +4776,8 @@
     "en": "digastric"
    },
    "text": {
-    "vi": "Nguyên ủy: bụng sau: khuyết chũm xương thái dương.",
-    "en": "Origin: posterior belly: the mastoid notch of the temporal bone."
-   },
-   "depth": "core",
-   "status": "cross_checked",
-   "sources": [
-    {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-suprahyoid"
-    },
-    {
-     "ref": "tyh-co-mac-co-than"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
-    }
-   ],
-   "bones": [
-    "temporal_bone.mastoid_notch"
-   ]
-  },
-  {
-   "id": "f.muscle.digastric.insertion",
-   "about": "muscle.digastric",
-   "kind": "attachment",
-   "relation": "insertion",
-   "object": {
-    "vi": "cơ nhị thân",
-    "en": "digastric"
-   },
-   "text": {
-    "vi": "Bám tận: bụng trước: hố cơ hai bụng xương hàm dưới; gân trung gian dính vào thân và sừng lớn xương móng.",
-    "en": "Insertion: anterior belly: the digastric fossa of the mandible; the intermediate tendon is held to the body and greater horn of the hyoid."
+    "vi": "Nguyên ủy: bụng trước: hố cơ hai bụng xương hàm dưới; bụng sau: khuyết chũm xương thái dương.",
+    "en": "Origin: anterior belly: the digastric fossa of the mandible; posterior belly: the mastoid notch of the temporal bone."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -4830,7 +4797,41 @@
    ],
    "bones": [
     "mandible.digastric_fossa",
-    "hyoid_bone.body"
+    "temporal_bone.mastoid_notch"
+   ]
+  },
+  {
+   "id": "f.muscle.digastric.insertion",
+   "about": "muscle.digastric",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ nhị thân",
+    "en": "digastric"
+   },
+   "text": {
+    "vi": "Bám tận: gân trung gian dính vào thân và sừng lớn xương móng.",
+    "en": "Insertion: the intermediate tendon is held to the body and greater horn of the hyoid."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-muscles"
+    },
+    {
+     "ref": "tma-suprahyoid"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "bones": [
+    "hyoid_bone.body",
+    "hyoid_bone.greater_horn"
    ]
   },
   {

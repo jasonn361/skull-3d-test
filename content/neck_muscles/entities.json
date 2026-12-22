@@ -505,27 +505,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "vertebra_t8.body",
-   "layer": "bone",
-   "external": true,
-   "part": "vertebra_t8",
-   "names": {
-    "vi": "thân đốt sống ngực",
-    "en": "body of a thoracic vertebra"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "vertebra_t8",
-   "layer": "bone",
-   "external": true,
-   "names": {
-    "vi": "đốt sống ngực VIII",
-    "en": "T8 vertebra"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "atlas.anterior_tubercle",
    "layer": "bone",
    "external": true,
@@ -597,17 +576,6 @@
    "names": {
     "vi": "mỏm ngang đốt đội",
     "en": "transverse process of the atlas"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "occipital_bone.condyle",
-   "layer": "bone",
-   "external": true,
-   "part": "occipital_bone",
-   "names": {
-    "vi": "lồi cầu chẩm",
-    "en": "occipital condyle"
    },
    "vi_status": "checked"
   },
@@ -843,6 +811,333 @@
    "names": {
     "vi": "sụn phễu",
     "en": "arytenoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.anterior_tubercle.c3_c6",
+   "layer": "bone",
+   "names": {
+    "vi": "củ trước mỏm ngang đốt sống cổ III đến VI",
+    "en": "anterior tubercles of the transverse processes of C3 to C6"
+   },
+   "members": [
+    "vertebra_c3.anterior_tubercle",
+    "vertebra_c4.anterior_tubercle",
+    "vertebra_c5.anterior_tubercle",
+    "vertebra_c6.carotid_tubercle"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.posterior_tubercle.c2_c7",
+   "layer": "bone",
+   "names": {
+    "vi": "củ sau mỏm ngang đốt sống cổ II đến VII",
+    "en": "posterior tubercles of the transverse processes of C2 to C7"
+   },
+   "members": [
+    "axis.transverse_process",
+    "vertebra_c3.posterior_tubercle",
+    "vertebra_c4.posterior_tubercle",
+    "vertebra_c5.posterior_tubercle",
+    "vertebra_c6.posterior_tubercle",
+    "vertebra_c7.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.posterior_tubercle.c4_c6",
+   "layer": "bone",
+   "names": {
+    "vi": "củ sau mỏm ngang đốt sống cổ IV đến VI",
+    "en": "posterior tubercles of the transverse processes of C4 to C6"
+   },
+   "members": [
+    "vertebra_c4.posterior_tubercle",
+    "vertebra_c5.posterior_tubercle",
+    "vertebra_c6.posterior_tubercle"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.anterior_tubercle.c3_c5",
+   "layer": "bone",
+   "names": {
+    "vi": "củ trước mỏm ngang đốt sống cổ III đến V",
+    "en": "anterior tubercles of the transverse processes of C3 to C5"
+   },
+   "members": [
+    "vertebra_c3.anterior_tubercle",
+    "vertebra_c4.anterior_tubercle",
+    "vertebra_c5.anterior_tubercle"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.body.t1_t3",
+   "layer": "bone",
+   "names": {
+    "vi": "thân đốt sống ngực I đến III",
+    "en": "bodies of T1 to T3"
+   },
+   "members": [
+    "vertebra_t1.body",
+    "vertebra_t2.body",
+    "vertebra_t3.body"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.body.c2_c4",
+   "layer": "bone",
+   "names": {
+    "vi": "thân đốt sống cổ II đến IV",
+    "en": "bodies of C2 to C4"
+   },
+   "members": [
+    "axis.body",
+    "vertebra_c3.body",
+    "vertebra_c4.body"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ansa_cervicalis",
+   "layer": "nerve",
+   "names": {
+    "vi": "quai cổ",
+    "en": "ansa cervicalis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.anterior_rami",
+   "layer": "nerve",
+   "names": {
+    "vi": "nhánh trước các thần kinh sống",
+    "en": "anterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.facial",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh mặt",
+    "en": "facial nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.accessory",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh phụ",
+    "en": "accessory nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.hypoglossal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh hạ thiệt",
+    "en": "hypoglossal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3.anterior_tubercle",
+   "layer": "bone",
+   "part": "vertebra_c3",
+   "names": {
+    "vi": "củ trước mỏm ngang đốt sống cổ III",
+    "en": "anterior tubercle of the transverse process of the C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5.anterior_tubercle",
+   "layer": "bone",
+   "part": "vertebra_c5",
+   "names": {
+    "vi": "củ trước mỏm ngang đốt sống cổ V",
+    "en": "anterior tubercle of the transverse process of the C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ III",
+    "en": "C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ V",
+    "en": "C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1.body",
+   "layer": "bone",
+   "part": "vertebra_t1",
+   "names": {
+    "vi": "thân đốt sống ngực I",
+    "en": "body of the T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2.body",
+   "layer": "bone",
+   "part": "vertebra_t2",
+   "names": {
+    "vi": "thân đốt sống ngực II",
+    "en": "body of the T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3.body",
+   "layer": "bone",
+   "part": "vertebra_t3",
+   "names": {
+    "vi": "thân đốt sống ngực III",
+    "en": "body of the T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực I",
+    "en": "T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực II",
+    "en": "T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực III",
+    "en": "T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3.body",
+   "layer": "bone",
+   "part": "vertebra_c3",
+   "names": {
+    "vi": "thân đốt sống cổ III",
+    "en": "body of the C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.body",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "thân đốt sống cổ",
+    "en": "body of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3.posterior_tubercle",
+   "layer": "bone",
+   "part": "vertebra_c3",
+   "names": {
+    "vi": "củ sau mỏm ngang đốt sống cổ III",
+    "en": "posterior tubercle of the transverse process of the C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5.posterior_tubercle",
+   "layer": "bone",
+   "part": "vertebra_c5",
+   "names": {
+    "vi": "củ sau mỏm ngang đốt sống cổ V",
+    "en": "posterior tubercle of the transverse process of the C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6.posterior_tubercle",
+   "layer": "bone",
+   "part": "vertebra_c6",
+   "names": {
+    "vi": "củ sau mỏm ngang đốt sống cổ VI",
+    "en": "posterior tubercle of the transverse process of the C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.suboccipital",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh dưới chẩm",
+    "en": "suboccipital nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.vagus",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh lang thang",
+    "en": "vagus nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.stylohyoid",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng trâm – móng",
+    "en": "stylohyoid ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.glossopharyngeal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh lưỡi – hầu",
+    "en": "glossopharyngeal nerve"
    },
    "vi_status": "checked"
   }

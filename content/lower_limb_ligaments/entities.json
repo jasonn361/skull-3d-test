@@ -904,6 +904,158 @@
     "en": "tibia"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.acetabular_margin",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "viền ổ cối",
+    "en": "acetabular margin"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.intertrochanteric_line",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "đường gian mấu",
+    "en": "intertrochanteric line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.neck",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "cổ đùi",
+    "en": "neck of femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.superior_pubic_ramus",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "ngành trên xương mu",
+    "en": "superior pubic ramus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischium",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "xương ngồi",
+    "en": "ischium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.greater_trochanter",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "mấu chuyển lớn",
+    "en": "greater trochanter"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.lateral_condyle",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "lồi cầu ngoài",
+    "en": "lateral condyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula.head",
+   "layer": "bone",
+   "external": true,
+   "part": "fibula",
+   "names": {
+    "vi": "chỏm mác",
+    "en": "head of fibula"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mác",
+    "en": "fibula"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia.lateral_condyle",
+   "layer": "bone",
+   "external": true,
+   "part": "tibia",
+   "names": {
+    "vi": "lồi cầu ngoài",
+    "en": "lateral condyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula.lateral_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "fibula",
+   "names": {
+    "vi": "mắt cá ngoài",
+    "en": "lateral malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "talus.talar_sulcus",
+   "layer": "bone",
+   "external": true,
+   "part": "talus",
+   "names": {
+    "vi": "rãnh sên",
+    "en": "talar sulcus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "calcaneus.calcaneal_sulcus",
+   "layer": "bone",
+   "external": true,
+   "part": "calcaneus",
+   "names": {
+    "vi": "rãnh gót",
+    "en": "calcaneal sulcus"
+   },
+   "vi_status": "checked"
   }
  ]
 }

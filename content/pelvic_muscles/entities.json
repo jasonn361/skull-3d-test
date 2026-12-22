@@ -195,6 +195,35 @@
     "en": "ischial tuberosity"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "nerve.to_levator_ani",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh cơ nâng hậu môn",
+    "en": "nerve to levator ani"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.pudendal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh thẹn",
+    "en": "pudendal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.anterior_rami",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "nhánh trước các thần kinh sống",
+    "en": "anterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
   }
  ]
 }

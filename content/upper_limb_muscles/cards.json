@@ -1166,8 +1166,8 @@
     ],
     "extra": [
      {
-      "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
-      "en": "Flexor digitorum profundus arises from the anterior surface of the ulna.",
+      "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước và mặt trong xương trụ.",
+      "en": "Flexor digitorum profundus arises from the anterior and medial surfaces of the ulna.",
       "facts_in_text": [
        "f.upper_limb_muscles.flexor_digitorum_profundus.from.ulna.medial_surface.fdp"
       ]
@@ -4447,8 +4447,8 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
-      "en": "Flexor digitorum profundus arises from the anterior surface of the ulna.",
+      "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước và mặt trong xương trụ.",
+      "en": "Flexor digitorum profundus arises from the anterior and medial surfaces of the ulna.",
       "facts_in_text": [
        "f.ulna.medial_surface.fdp"
       ]

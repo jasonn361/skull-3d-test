@@ -13748,6 +13748,132 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "kh-intrinsic-back-muscles",
+   "title": "Intrinsic back muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/intrinsic-back-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-serratus-posterior",
+   "title": "Serratus posterior muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/serratus-posterior-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-quadratus-lumborum",
+   "title": "Quadratus lumborum muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-psoas-major",
+   "title": "Psoas major muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/psoas-major-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-ischiocavernosus",
+   "title": "Ischiocavernosus muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/ischiocavernosus-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-interspinales",
+   "title": "Interspinales muscles (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/interspinales-muscles",
+   "licence": "CC BY-NC-SA 3.0; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-multifidus",
+   "title": "Multifidus muscles (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/muscular-system/muscles-of-back/multifidus-muscles/18007",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyzone-multifidus",
+   "title": "Multifidus (AnatomyZone)",
+   "publisher": "anatomyzone",
+   "url": "https://anatomyzone.com/back/muscles/multifidus/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-longus-colli",
+   "title": "Longus colli muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Longus_colli_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-extensor-indicis",
+   "title": "Extensor indicis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extensor_indicis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-pollicis-brevis",
+   "title": "Flexor pollicis brevis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_pollicis_brevis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lumbricals-foot",
+   "title": "Lumbricals of the foot (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbricals_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lumbricals-hand",
+   "title": "Lumbricals of the hand (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbricals_of_the_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "kh-flexor-digitorum-superficialis",
+   "title": "Flexor digitorum superficialis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/flexor-digitorum-superficialis-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

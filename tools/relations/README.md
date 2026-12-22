@@ -8,11 +8,13 @@ it; only a thing the app has nowhere says "Chưa có 3D".
 node tools/relations/check.mjs             # every row of every pack; last line RELATIONS: PASS|FAIL
 node tools/relations/check.mjs -v          # also lists what the app does not have in 3D yet
 python3 tools/relations/painted.py         # after a tool that paints landmarks or writes content/index.json
+python3 tools/relations/muscles.py         # after a tool that writes a muscle pack, or a change of muscle_ends.py
 python3 tools/relations/names.py           # after a tool that writes relations.json, entities.json or cards.json
 node tools/relations/across.mjs            # last: after any tool that writes a pack (relations, names, facts, tips, cards)
+python3 tools/soft_questions/build.py ID   # for a muscle pack whose origins or insertions changed (needs numpy)
 ```
 
-`check.mjs` runs the other three with `--check` too, so it says when one of them has something to write. The iPad
+`check.mjs` runs the others with `--check` too, so it says when one of them has something to write. The iPad
 check `relations` runs `check.mjs` and taps one arrow of each kind. `app.mjs` reads the whole app's packs as one
 region, for the tools here.
 
@@ -49,6 +51,30 @@ A part of the left side leads to the left side (`inModel`; `side=l` in the addre
 that "Show on model" tints are those that really join the selected one (`joining`): of its own side, of both sides for
 a bone in the middle (a vertebra and its ribs), and the one of the other side at a joint between the two (the two
 parietal bones).
+
+## The muscles' origins, insertions and nerves (`muscle_ends.py`, `muscles.py`)
+
+Every muscle has a row for each place its checked facts name, and for its nerve. Most stand in the pack of the bone or
+the nerve; `muscle_ends.py` lists the others, always as the complete list of a muscle's origins (or insertions), and
+`muscles.py` writes them into the muscle's own pack. The builders of the muscle packs write rows on one stand-in
+vertebra (T8 for "the thoracic spinous processes"); the tool puts the right ones in their place, so run it after them.
+
+- The textbook (VTT) goes first; an end that the muscle's own checked fact does not name needs two sources that were
+  read (`by=`), and the row then has a sentence of its own.
+- A place that is nothing in the app (the skin, the eyeball) stands under `NO_ROW` with the reason. `--check` fails for
+  a muscle with a checked fact and neither a row nor a reason.
+- The practice questions "Which bone does ... arise from?" are made of these rows: a list that lacks an end makes a
+  wrong choice that is right. `check.mjs` compares every such question with the rows.
+
+## One row for a run of neighbours (sets)
+
+"The spinous processes of T2 to T5" is one row. Its end is a set, an entity with `members`
+(`set.spinous_process.t2_t5`): the row stands on the card of each member, and there it names the whole run. A row of a
+single member that says the same thing is folded into it (js/content.js `membersOf`, `within`).
+
+- `each` on a row of a whole (the quadriceps, the intercostal nerves): it is true of each part and stands on their
+  cards too. Without it the row stays on the whole.
+- `detail` ({vi, en}): the head, the belly or the branch that the row is about, in brackets after the name.
 
 ## Wholes (`content/relation_types.json`, `wholes`)
 

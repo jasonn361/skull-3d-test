@@ -6,9 +6,11 @@ practice questions included). One general rule for every region and layer:
   every landmark of a part (tools/soft_landmarks: origin, insertion, heads, attachments):
                                                "tap it", and "which one is highlighted" (mcq, 4 choices: the
                                                part's other landmarks first, then the same kind on the nearest parts)
-  every muscle with checked attachment rows:   "which bone does <muscle> arise from / insert on" (mcq: the right
-                                               bones and the nearest other bones of the region, the checked fact as
-                                               its "why"; only facts with status cross_checked, two sources)
+  every muscle that arises from (inserts on)   "which bone does <muscle> arise from / insert on" (mcq: the bone and
+  ONE bone, by its checked relation rows:      the three nearest other bones of the bone's own region, the muscle's
+                                               own checked fact that names the bone as its "why"; only facts with status
+                                               cross_checked, two sources). The rows are complete (tools/relations/
+                                               muscles.py --check): no wrong choice is a bone it is attached to too
 
 Only names, places and checked facts; no new text claims. Idempotent: questions it made carry "by": TAG and are
 replaced on every run; others are left alone.
@@ -19,6 +21,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
+import attach_names  # noqa: E402  (which regions have the bones: no inside view)
+
 TAG = 'tools/soft_questions'
 
 
@@ -44,14 +49,16 @@ def seeded(key, seq):
 
 
 def bone_cards():
+    """The bones a question can name: where each stands, and the regions that have it. A tooth and a cartilage are no
+    bones; a sesamoid lies in a tendon, so it is never a clearly wrong answer."""
     out = {}
-    for rid, r in REG.items():
-        if r.get('status') == 'ready' and 'bone' in r.get('layers', []):
-            p = os.path.join(ROOT, 'content', rid, 'cards.json')
-            if os.path.exists(p):
-                for c in read(f'content/{rid}/cards.json')['cards']:
-                    if c.get('type') == 'bone':
-                        out.setdefault(c['id'], (rid, c))
+    for rid in attach_names.bone_regions():
+        if 'bone' not in REG[rid]['layers']:
+            continue
+        at = {content_id(p['id']): np.array(p['center']) for p in reversed(read(REG[rid].get('manifest') or f'models/{rid}/manifest.json')['parts'])}
+        for c in read(f'content/{rid}/cards.json')['cards']:
+            if c.get('type') == 'bone' and c['id'] in at and not c['id'].startswith(('tooth_', 'sesamoid')):
+                out.setdefault(c['id'], (at[c['id']], set()))[1].add(rid)
     return out
 
 
@@ -112,41 +119,47 @@ def build(rid):
                 add({'item': l, 'depth': C[l].get('depth', 'core'), 'id': 'mcq.identity:' + l, 'kind': 'mcq', 'template': 'identity',
                      'facts': [], 'prompt': {'vi': 'Vùng được tô sáng là mốc nào?', 'en': 'Which landmark is in the highlighted area?'},
                      'options': [l] + seeded(l, choices)})
-    # which bone: from the checked relation rows (any region's relations.json naming the muscle)
-    bones = bone_cards()
-    rows = {}
+    # which bone: from the checked relation rows (any region's relations.json naming the muscle). A row can lead to a
+    # set of places, the spinous processes of T2 to T5: each of their bones is right. A muscle that ends on a costal
+    # cartilage is not asked about the rib. The "why" is a fact that names the bone, the muscle's own first; without
+    # one (extensor digiti minimi "ends in the extensor expansion") there is no question.
+    bones, rows, own = bone_cards(), {}, {}
+    for f in facts_of(rid).values():
+        if f.get('kind') == 'attachment' and f.get('status') == 'cross_checked':
+            own.setdefault((f['about'], f.get('relation')), []).append(f)
+
+    def why(e, kind, bone, fid):
+        for f in own.get((e, kind), []):   # ("bones": the places it names; the leg's muscles have one fact for all of them)
+            if 'bones' not in f or any(re.sub(r'_[rl]$', '', b.split('.', 1)[0]) == bone for b in f['bones']):
+                return f['id']
+        return fid
     for name in sorted(os.listdir(os.path.join(ROOT, 'content'))):
-        p = os.path.join(ROOT, 'content', name, 'relations.json')
-        if os.path.isfile(p):
-            F = None
-            for r in read(f'content/{name}/relations.json').get('relations', []):
-                if r.get('type') in ('origin', 'insertion') and r.get('a') in centre and r.get('fact'):
-                    F = F if F is not None else facts_of(name)
-                    f = F.get(r['fact'])
-                    bone = r['b'].split('.', 1)[0]
-                    if f and f.get('status') == 'cross_checked' and bone in bones:
-                        rows.setdefault((r['a'], r['type']), []).append((bone, f['id']))
-    bone_centre = {}
-    for b, (brid, _) in bones.items():
-        mp = os.path.join(ROOT, 'models', brid, 'manifest.json')
-        if os.path.exists(mp) and brid not in bone_centre:
-            for p in read(f'models/{brid}/manifest.json').get('parts', []):
-                bone_centre.setdefault(content_id(p['id']), np.array(p['center']))
-    for (e, kind), got in sorted(rows.items()):
-        right = []
-        for b, fid in got:
-            if b not in [x for x, _ in right]:
-                right.append((b, fid))
-        if len(right) != 1:   # (one right answer per question: a muscle from several bones is asked about each fact elsewhere)
+        if not os.path.isfile(os.path.join(ROOT, 'content', name, 'relations.json')):
             continue
-        b, fid = right[0]
-        if b not in bone_centre:
+        F, sets = facts_of(name), {}
+        if os.path.isfile(os.path.join(ROOT, 'content', name, 'entities.json')):
+            sets = {x['id']: x['members'] for x in read(f'content/{name}/entities.json')['entities'] if x.get('members')}
+        for r in read(f'content/{name}/relations.json').get('relations', []):
+            if r.get('type') not in ('origin', 'insertion') or r['a'] not in centre:
+                continue
+            if (F.get(r['fact']) or {} if r.get('fact') else r).get('status') != 'cross_checked':
+                continue
+            for end in sets.get(r['b'], [r['b']]):
+                bone = 'rib_' + end[len('cartilage.costal_'):] if end.startswith('cartilage.costal_') else end.split('.', 1)[0]
+                if bone in bones:
+                    right = rows.setdefault((r['a'], r['type']), {})
+                    right[bone] = right.get(bone) or why(r['a'], r['type'], bone, r.get('fact') if name != rid else None)
+    for (e, kind), right in sorted(rows.items()):
+        if len(right) != 1 or C[e].get('subtype') == 'ring':   # (one right answer per question; a ring arises from no bone)
             continue
-        others = sorted([x for x in bone_centre if x != b and x in bones and x not in [y for y, _ in got]],
-                        key=lambda x: float(np.linalg.norm(bone_centre[x] - bone_centre[b])))[:3]
-        if len(others) < 3:
+        (b, fid), = right.items()
+        # (its own region first: the hand hangs beside the thigh)
+        others = sorted([x for x in bones if x != b], key=lambda x: (not bones[x][1] & bones[b][1], float(np.linalg.norm(bones[x][0] - bones[b][0]))))[:3]
+        if not fid or len(others) < 3:
             continue
         mvi, men = C[e]['names']['vi'], C[e]['names']['en']
+        if C[e].get('type') != 'muscle' or C[e].get('subtype'):   # ("the iliotibial tract", but "biceps brachii")
+            men = 'the ' + men
         prompt = {'origin': {'vi': f'{mvi[0].upper() + mvi[1:]} có nguyên ủy ở xương nào?', 'en': f'Which bone does {men} arise from?'},
                   'insertion': {'vi': f'{mvi[0].upper() + mvi[1:]} bám tận vào xương nào?', 'en': f'Which bone does {men} insert on?'}}[kind]
         add({'item': e, 'depth': 'core', 'id': f'mcq.{kind}:{e}', 'kind': 'mcq', 'template': kind, 'facts': [fid], 'prompt': prompt,

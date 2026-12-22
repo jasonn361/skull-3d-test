@@ -16,12 +16,20 @@
 //   - a row is left out without a word: its pack has no name for one of its ends, so a view with that pack and
 //     without the one that has the thing does not list it (tools/relations/names.py writes the names)
 //   - a part is filed under another layer than its own, so its rows stand under the wrong heading
-//   - a muscle or a ligament leaves one of its own attachments to "Đầy đủ": on its own card they are Core
+//   - a muscle or a ligament leaves one of its own attachments, or a muscle its nerve, to "Đầy đủ": on its own card they
+//     are Core
 //   - a joint that is Core on a bone's card names a bone it joins only under "Đầy đủ" (T8 with rib IX, without rib VIII)
 //   - a joint is on the card of one of its bones only: the first metacarpal meets the trapezium, whose card says nothing
 //     of it (rows that only one vertebra of a kind had, as a model for the others, left the others without)
 //   - a joint that is painted on a bone is not on that bone's card (23 were not: the joint of a rib with its cartilage,
 //     the joints within the wrist, those of the toes, seven in the skull)
+//   - a row's ends are not of the layers its type is for (content/relation_types.json), or a row says "each" of a thing
+//     that is no whole with parts there
+//   - a muscle has a checked origin, insertion or nerve and no row for it, or stands on other vertebrae and ribs than the
+//     table says (muscles.py --check); a ligament has a checked attachment and no row; a bone's checked fact says a muscle
+//     arises there, and no row stands on it
+//   - a practice question "Which bone does ... arise from?" has a right answer that no row gives, or a wrong choice that a
+//     row says is right too (tools/soft_questions/build.py makes them from the rows: run it for the muscle's pack)
 //   - a card lists the same two things twice, or painted.py --check or names.py --check finds something to write
 //   - a card's rows depend on what the view shows (a muscle without its nerve while the nerves are off): read as the
 //     page reads them (js/content.js loadRelations), each view of each region must give a card the rows that the
@@ -33,7 +41,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { RelationIndex, contentPartId, loadRelations, loadSectionContent } from '../../js/content.js';
 import { FindIndex } from '../../js/find_index.js';
-import { ROOT, read, has, reg, regionOf, defs, parts, cards, groups, packs, painted, paintedOn, types, index } from './app.mjs';
+import { ROOT, read, has, reg, regionOf, defs, parts, cards, facts, groups, packs, painted, paintedOn, types, index } from './app.mjs';
 import { FILE, across, bases, membersOf, saidWith, textOf } from './across.mjs';
 
 const problems = [];
@@ -52,6 +60,10 @@ const CALLED = {
   'joint.intervertebral': { sacrum: 'joint.lumbosacral' },
   'joint.facet': { sacrum: 'joint.lumbosacral' },
 };
+// A ligament that is part of the muscles' model: the lower edge of the external oblique's aponeurosis.
+const FILED = { 'muscle.inguinal_ligament': 'ligament' };
+// A ligament that ends on nothing: a ring of the hip capsule's own fibres.
+const NO_END = new Set( [ 'lig.zona_orbicularis' ] );
 // Painted as the joints are, and none: the cleft between the petrous part of the temporal bone and the occipital bone.
 const NO_JOINT = new Set( [ 'joint.petro_occipital_fissure' ] );
 
@@ -99,8 +111,9 @@ const unlisted = new Map();
 for ( const part of parts.keys() ) {
   if ( ! index.entity( part ) ) continue;
   if ( [ 'muscle', 'ligament' ].includes( index.entity( part ).layer ) ) {
-    const at = ( depth ) => index.relationsFor( part, depth ).filter( ( view ) => view.group === 'attachments' ).length;
-    if ( at( 'core' ) !== at( 'all' ) ) bad( 'the card of ' + part + ' shows ' + at( 'core' ) + ' of its ' + at( 'all' ) + ' attachments before "Đầy đủ" is asked for' );
+    const own = ( view ) => view.group === 'attachments' || ( view.side === 'a' && view.rel.type === 'innervated_by' );
+    const at = ( depth ) => index.relationsFor( part, depth ).filter( own ).length;
+    if ( at( 'core' ) !== at( 'all' ) ) bad( 'the card of ' + part + ' shows ' + at( 'core' ) + ' of its ' + at( 'all' ) + ' attachments and nerves before "Đầy đủ" is asked for' );
   }
   for ( const view of index.relationsFor( part, 'all' ) ) {
     if ( view.rel.type === 'clinical' ) continue;
@@ -197,7 +210,7 @@ for ( const pack of packs ) {
     entities: { entities: pack.entities }, relations: { relations: pack.relations } } );
   const kept = new Set( mine.rows.map( ( row ) => row.id ) ), fact = new Map( pack.facts.map( ( x ) => [ x.id, x ] ) );
   for ( const def of pack.defs ) {
-    const id = contentPartId( def.id ), is = LAYER[ id.split( '.' )[ 0 ] ] || 'bone', filed = mine.entity( id )?.layer;
+    const id = contentPartId( def.id ), is = FILED[ id ] || LAYER[ id.split( '.' )[ 0 ] ] || 'bone', filed = mine.entity( id )?.layer;
     if ( pack.relations.length && filed !== is ) bad( pack.id + ': ' + id + ' is filed as ' + filed + ', not as ' + is + ': its rows stand under the wrong heading (run tools/relations/names.py)' );
   }
   for ( const row of pack.relations ) {
@@ -206,6 +219,11 @@ for ( const pack of packs ) {
     if ( ! kept.has( row.id ) && ( row.fact ? fact.get( row.fact )?.status : row.status ) === 'cross_checked' ) {
       bad( at + ': left out: ' + ( types.types[ row.type ] ? 'the pack has no name for ' + [ row.a, row.b ].filter( ( end ) => ! mine.entity( end ) ).join( ', ' ) + ' (run tools/relations/names.py)' : 'no such type of row: ' + row.type ) );
     }
+    for ( const side of kept.has( row.id ) ? [ 'a', 'b' ] : [] ) {
+      const layer = mine.entity( row[ side ] ).layer;
+      if ( ! types.types[ row.type ][ side ].includes( layer ) ) bad( at + ': ' + row[ side ] + ' is of the layer ' + layer + ', which "' + row.type + '" does not have as its ' + side + ' (content/relation_types.json)' );
+    }
+    if ( row.each !== undefined && ( row.each !== true || ! [ row.a, row.b ].some( ( end ) => wholes[ end ]?.parts?.length ) ) ) bad( at + ': says "each", and neither end is a whole with parts (content/relation_types.json "wholes")' );
     if ( ONE_BONE.has( row.type ) ) for ( const end of [ row.a, row.b ] ) {
       if ( groups.has( end ) && cards.get( end )?.type === 'group' && groups.get( end ).parts.size > 1 && index.entity( end )?.group ) {
         bad( at + ': says it of ' + end + ' as a whole, so it stands on the card of each of its ' + groups.get( end ).parts.size + ' parts: name the bones it is true of' );
@@ -224,6 +242,36 @@ for ( const pack of packs ) {
     }
   }
 }
+
+// ---- what the checked facts say has its row, and the questions made of the rows are fair
+const rowsOn = ( id, type ) => index.relationsFor( id, 'all' ).filter( ( view ) => view.side === 'a' && view.rel.type === type );
+const checked = [ ...facts.values() ].filter( ( fact ) => fact.kind === 'attachment' && fact.status === 'cross_checked' );
+for ( const id of new Set( checked.map( ( fact ) => fact.about ) ) ) {
+  if ( ! id.startsWith( 'lig.' ) || ! parts.has( id ) ) continue;
+  const row = rowsOn( id, 'attaches_to' ).length > 0;
+  if ( row === NO_END.has( id ) ) bad( id + ( row ? ' has a row now: take it out of NO_END' : ' has a checked attachment and no row that says where it attaches' ) );
+}
+const stoodOn = new Set( packs.flatMap( ( pack ) => pack.relations ).flatMap( ( row ) => [ row.fact, ...( row.more_facts || [] ) ] ) );
+const rowsAt = new Map();   // "origin <place>" -> the names of the muscles there; a run of neighbours is each of them
+for ( const row of index.rows ) for ( const id of index.membersOf( row.b ) ) rowsAt.set( row.type + ' ' + id, [ ...( rowsAt.get( row.type + ' ' + id ) || [] ), norm( index.name( row.a, 'en' ) ) ] );
+for ( const fact of checked ) {
+  if ( ( fact.relation !== 'origin' && fact.relation !== 'insertion' ) || fact.about.startsWith( 'muscle.' ) || stoodOn.has( fact.id ) ) continue;
+  if ( ! ( rowsAt.get( fact.relation + ' ' + fact.about ) || [] ).includes( norm( fact.object?.en ) ) ) bad( fact.id + ': no row says what this checked fact says (' + fact.text.en + ')' );
+}
+let choices = 0;
+for ( const pack of packs ) {
+  const file = path.posix.dirname( regionOf( pack.id ).pack ) + '/questions.json';
+  for ( const q of has( file ) ? read( file ).questions : [] ) {
+    if ( q.kind !== 'mcq' || ! q.item.startsWith( 'muscle.' ) || ( q.template !== 'origin' && q.template !== 'insertion' ) ) continue;
+    // (a costal cartilage counts as its rib)
+    const bones = new Set( rowsOn( q.item, q.template ).flatMap( ( view ) => index.membersOf( view.other ) ).map( ( id ) => home( id ).replace( /^cartilage\.costal_/, 'rib_' ) ) );
+    const [ right, ...wrong ] = q.options, too = wrong.filter( ( id ) => bones.has( id ) );
+    choices ++;
+    if ( ! bones.has( right ) ) bad( pack.id + ': ' + q.id + ' takes ' + right + ' as the right answer, the rows say ' + [ ...bones ].join( ', ' ) + ' (run tools/soft_questions/build.py)' );
+    if ( too.length ) bad( pack.id + ': ' + q.id + ' has ' + too.join( ', ' ) + ' as a wrong choice, and it is right too (run tools/soft_questions/build.py)' );
+  }
+}
+if ( choices < 100 ) bad( 'only ' + choices + ' questions about the bone of a muscle read' );
 
 // ---- the same rows in every view: the page's own reading (js/content.js loadRelations), with the files from here,
 // against the whole app. What a row says of its thing: its names, what it faces (a bone is not named beside a place on
@@ -256,8 +304,8 @@ for ( const base of bases ) {
   }
 }
 
-// ---- the two tools that keep the names true
-for ( const tool of [ 'painted.py', 'names.py' ] ) {
+// ---- the tools that keep the names and the muscles' rows true
+for ( const tool of [ 'painted.py', 'names.py', 'muscles.py' ] ) {
   const run = spawnSync( 'python3', [ path.join( ROOT, 'tools/relations', tool ), '--check' ], { encoding: 'utf8' } );
   if ( run.status !== 0 ) bad( 'tools/relations/' + tool + ' --check: ' + ( run.error?.message || ( run.stdout + run.stderr ).trim().split( '\n' ).slice( 0, 6 ).join( ' | ' ).slice( 0, 600 ) ) );
 }
