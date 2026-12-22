@@ -117,8 +117,9 @@ export class MuscleMotion {
       // each of its points follows the bones nearest to it (as a muscle across two joints does, below). The rule is
       // by what a part is not (not a bone, a cartilage, a tooth, a muscle), so a new layer (vessels, organs) is carried
       // with no change here. A part whose box comes nowhere near a moving bone's box is passed by at once.
-      const mvBoxes = ( m._mvBoxes ||= ( moving || [] ).map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
-      const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && mvBoxes.some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
+      let mvBoxes = null;   // (made only when another layer is in the view)
+      const boxes = () => ( mvBoxes ||= ( moving || [] ).map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
+      const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && boxes().some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
       for ( const [ id, part ] of this.v.parts ) {
         if ( carried( part ) ) {
           if ( ! part.mesh || ! nearMoving( part ) ) continue;
