@@ -8,7 +8,7 @@ wall and cavity in both source models; the left main bronchus, which passes abov
 (TeachMeAnatomy, "The heart": the tracheal bifurcation and the bronchi lie behind the base), dips 3.5 mm into
 the atrium's upper left corner where the left pulmonary veins enter.
 
-Three fits, each leaving room for the pericardium between the heart and its neighbour:
+Four fits, each leaving room for the pericardium between the heart and its neighbour:
 
 1. The heart's back wall is moved forward until the oesophagus and the aorta lie ROOM behind it. The move is one
    field for everything in the heart (chambers, valves, coronary vessels: Fit.warp): full at the back wall, fading
@@ -22,6 +22,15 @@ Three fits, each leaving room for the pericardium between the heart and its neig
    1.6 mm into the diaphragm in the source models, is lifted to DIA_ROOM above it (the heart rests on the central tendon with the
    pericardium between: Gray's Anatomy, "The pericardium"). The stump of the inferior vena cava on the right
    atrium is left alone: it passes through the diaphragm.
+4. away() once more, off the front chest wall (sternum, costal cartilages, ribs, the muscles on their inner
+   face). In the source models the right ventricle's outflow part (the conus) lies 0.8 mm from the transversus
+   thoracis behind the third space and the fourth cartilage, 2 to 4 cm left of the midline: no room for the
+   pericardium, let alone for what lies in front of it there. Down to the fourth cartilage the left lung's thin
+   front border and the pleura cover the heart (Gray's Anatomy, "The lungs": the anterior border of the left lung
+   leaves the sternal line at the fourth cartilage; Vo Truong Toan lecture, "Doi chieu cua phoi va mang phoi":
+   the same); only below that does the pericardium lie bare against the chest wall. So the heart's wall and the
+   pulmonary trunk are moved to FRONT_ROOM behind the chest wall (the sac's FIT, and FRONT_GAP in front of the
+   sac: pericardium.py), and a coronary vessel on the wall to VESSEL_ROOM.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/room.py [WORK]
 Out: WORK/heart_fit.npz (the pieces of heart.npz, fitted), WORK/room.npz (the fields), WORK/room_report.json"""
@@ -40,6 +49,11 @@ REACH = 0.026         # ... and the further depth over which the move fades out
 BEHIND = ('Oesophagus', 'Thoracic aorta')
 AIR_ROOM = 0.0024     # how far the heart's wall ends up from the trachea and the bronchi
 DIA_ROOM = 0.0020     # ... and the ventricles' lower surface above the diaphragm
+FRONT_GAP = 0.0030    # what lies between the sac and the front chest wall: the lung's thin front border and the pleura
+FRONT_ROOM = 0.0055   # how far the heart's wall ends up behind the front chest wall (the sac's fit of 2.5 mm and FRONT_GAP)
+VESSEL_ROOM = 0.0035  # ... and a coronary vessel on it (the sac lies right on such a vessel)
+WALL = [('models/thorax/thorax_full.glb', ('manubrium', 'sternum_body', 'cartilage.costal_', 'rib_')),
+        ('models/thorax_muscles/muscles_full.glb', ('muscle.transversus_thoracis', 'muscle.internal_intercostals', 'muscle.innermost_intercostals'))]
 FLAT = 0.006          # everything this near a place that has to move moves with it in full (it keeps its shape)
 FADE = 0.020          # ... and the further distance over which the move fades out
 AWAY_CELL = 0.001     # the step of those moves' fields
@@ -118,7 +132,7 @@ def spread(field):
 
 class Fit:
     """the heart's fit to what lies against it: warp(points) moves points of the heart (forward off the
-    oesophagus and aorta, then off the airway, then off the diaphragm)"""
+    oesophagus and aorta, then off the airway, then off the diaphragm, then off the front chest wall)"""
 
     def __init__(self, path):
         d = np.load(path)
@@ -163,21 +177,23 @@ class Shift:
 
 
 def away(points, dist, room, flat=FLAT, reach=FADE, cell=AWAY_CELL, passes=8, done=0.00003):
-    """The move that takes the points nearer than `room` to an obstacle straight off it. dist(P) -> (signed
+    """The move that takes the points nearer than `room` (one value, or one per point) to an obstacle straight off it. dist(P) -> (signed
     distance to the obstacle, the unit direction away from it). Each such place moves by what it lacks, and so
     does everything within `flat` of it (the place moves as one piece, so its shape is kept); beyond that the
     move fades to nothing over `reach`. The direction is the blend of the directions over the place. Returns
     (Shift or None, report)."""
     points = np.asarray(points, dtype=np.float64)
+    room = np.broadcast_to(np.asarray(room, dtype=np.float64), (len(points),))       # (one room for all, or one per point)
     S, N = dist(points)
     bad = room - S > done
-    rep = {'points_too_near': int(bad.sum()), 'nearest_before_mm': round(float(S.min()) * 1000, 2)}
+    rep = {'points_too_near': int(bad.sum()), 'nearest_before_mm': round(float(S.min()) * 1000, 2), 'most_lacking_mm': round(float((room - S).max()) * 1000, 2)}
     if not bad.any():
         return None, rep
     pad = flat + reach + 3 * cell
     lo = points[bad].min(0) - pad
     n = np.ceil((points[bad].max(0) + pad - lo) / cell).astype(int) + 1
-    P = points[((points > lo) & (points < lo + (n - 1) * cell)).all(1)]
+    box = ((points > lo) & (points < lo + (n - 1) * cell)).all(1)
+    P = points[box]; room = room[box]
     shift = Shift(lo, cell, np.zeros((*n, 3)))
     R = int(round((flat + reach) / cell)); g = np.arange(-R, R + 1) * cell
     d = np.sqrt(g[:, None, None] ** 2 + g[None, :, None] ** 2 + g[None, None, :] ** 2)
@@ -200,7 +216,8 @@ def away(points, dist, room, flat=FLAT, reach=FADE, cell=AWAY_CELL, passes=8, do
         shift.field += size[..., None] * way
     S, _ = dist(P + shift.at(P))
     size = np.linalg.norm(shift.field, axis=-1)
-    rep.update({'passes': k + 1, 'nearest_after_mm': round(float(S.min()) * 1000, 2), 'most_moved_mm': round(float(size.max()) * 1000, 2),
+    rep.update({'passes': k + 1, 'nearest_after_mm': round(float(S.min()) * 1000, 2), 'most_lacking_after_mm': round(float((room - S).max()) * 1000, 2),
+                'most_moved_mm': round(float(size.max()) * 1000, 2),
                 'steepest_fade': round(float(np.abs(np.stack(np.gradient(size, cell))).max()), 2)})
     return shift, rep
 
@@ -242,12 +259,25 @@ if __name__ == '__main__':
     dia = trimesh.load(os.path.join(HERE, '..', '..', 'models', 'thorax_muscles', 'muscles_full.glb'), process=False).geometry['muscle.diaphragm']
     ventricles = np.concatenate([heart[k + '__v'] for k in chambers if 'ventricle' in k]).astype(np.float64)
     coronary = [l for n in HEART_VESSELS for l in curves[n]['lines']]          # (they lie on the wall and move with it)
+    wall = []                                                                  # the front chest wall, as one mesh
+    box_lo, box_hi = hv.min(0) - 0.03, hv.max(0) + 0.03
+    for path, starts in WALL:
+        for n_, g in trimesh.load(os.path.join(HERE, '..', '..', path), process=False).geometry.items():
+            v_ = np.asarray(g.vertices, dtype=np.float64)
+            if n_.startswith(starts) and (v_.max(0) > box_lo).all() and (v_.min(0) < box_hi).all():
+                wall.append((v_, np.asarray(g.faces, dtype=np.int64)))
+    off_ = np.cumsum([0] + [len(v_) for v_, f_ in wall])[:-1]
+    wall = [(np.concatenate([v_ for v_, f_ in wall]), np.concatenate([f_ + o for (v_, f_), o in zip(wall, off_)]))]
+    pt_v = np.asarray(load_src('Pulmonary trunk', WORK)[0], dtype=np.float64)
     away_rep = {}
-    for label, pts, solids, least in (('airway', hv, sdf.bodies(*load_bp(BP['trachea'])) + sdf.bodies(*load_bp(BP['bronchus'])), AIR_ROOM),
-                                      ('diaphragm', ventricles, [(np.asarray(dia.vertices, dtype=np.float64), np.asarray(dia.faces, dtype=np.int64))], DIA_ROOM)):
-        now = np.concatenate([fit.warp(pts)] + [tube_samples(fit.warp_line(l), 0.0005) for l in coronary])
-        shift, rep = away(now, nearest_of(solids), least)
-        away_rep[label] = {'room_mm': least * 1000, **rep}
+    for label, pts, solids, least, least_vessel in (('airway', hv, sdf.bodies(*load_bp(BP['trachea'])) + sdf.bodies(*load_bp(BP['bronchus'])), AIR_ROOM, AIR_ROOM),
+                                                    ('diaphragm', ventricles, [(np.asarray(dia.vertices, dtype=np.float64), np.asarray(dia.faces, dtype=np.int64))], DIA_ROOM, DIA_ROOM),
+                                                    ('chest wall', np.concatenate([hv, pt_v]), wall, FRONT_ROOM, VESSEL_ROOM)):
+        body = fit.warp(pts)
+        tubes = np.concatenate([tube_samples(fit.warp_line(l), 0.0005) for l in coronary])
+        shift, rep = away(np.concatenate([body, tubes]), nearest_of(solids), np.concatenate([np.full(len(body), least), np.full(len(tubes), least_vessel)]))
+        away_rep[label] = {'room_mm': least * 1000, 'room_for_a_coronary_vessel_mm': least_vessel * 1000, **rep}
+        print(label, json.dumps(away_rep[label]), flush=True)
         if shift is not None:
             k = len(fit.off)
             field.update({f'away{k}_lo': shift.lo, f'away{k}_cell': shift.cell, f'away{k}': shift.field.astype(np.float32)})

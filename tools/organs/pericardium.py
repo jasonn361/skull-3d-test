@@ -13,9 +13,10 @@ outer skin only), then the surface CLOSE - FIT inside that one. Distances are ex
 distance transform of the grid elsewhere. The coronary vessels are not part of that solid (the sac does not
 follow them one by one); FIT is wide enough to cover nearly all of them, and where one stands out further the
 sac swells over it broadly, so that no ridge shows the vessel through the sac. Where the sac would run into a neighbour that does not give way (the trachea and
-bronchi, the oesophagus, the descending aorta, the azygos vein, the chest wall, the diaphragm) it gives way itself and keeps GAP
-from it, never nearer than FIT_LEAST to the heart (room.py made that room). The lungs and the thymus are fitted
-to the sac afterwards (neighbours.py, thymus.py).
+bronchi, the oesophagus, the descending aorta, the azygos vein, the diaphragm) it gives way itself and keeps GAP
+from it, never nearer than FIT_LEAST to the heart (room.py made that room). From the front chest wall it keeps
+FRONT_GAP: the lungs' thin front borders and the pleura lie between the two (room.py, fit 4). The lungs and the
+thymus are fitted to the sac afterwards (neighbours.py, thymus.py).
 
 Run: /tmp/bvenv/bin/python -I tools/organs/pericardium.py [WORK]
 Out: WORK/pericardium.npz (pericardium__v, __f), WORK/pericardium_report.json"""
@@ -29,7 +30,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import sdf  # noqa: E402
 from meshops import decimate, capped  # noqa: E402
-from room import Fit  # noqa: E402
+from room import Fit, FRONT_GAP, WALL  # noqa: E402
 from neighbours import Firm  # noqa: E402
 from sources import WORK as WORK_DEFAULT, load_src, load_bp, HEART_VESSELS, LOBES, BP  # noqa: E402
 
@@ -49,8 +50,6 @@ SWELL_FLAT, SWELL_FADE = 0.0015, 0.010   # ... over it, at full height within SW
 STUB_GAP = 0.0015     # a pulmonary vein's piece inside the sac ends this far before the lung or a bronchus
 LID = 0.004           # thickness of the lid that closes the inferior vena cava's opening in the sac's floor
 KEEP = 80000          # triangles kept in WORK/pericardium.npz (build_raw.py brings it down to the part's count)
-WALL = [('models/thorax/thorax_full.glb', ('manubrium', 'sternum_body', 'cartilage.costal_', 'rib_')),
-        ('models/thorax_muscles/muscles_full.glb', ('muscle.transversus_thoracis', 'muscle.internal_intercostals', 'muscle.innermost_intercostals'))]
 t0 = time.time()
 
 
@@ -141,14 +140,15 @@ for line in raw['Thoracic aorta']['lines'] + raw['Azygos vein']['lines']:      #
     line = np.asarray(line)
     box = grid.box(line[:, :3].min(0), line[:, :3].max(0), pad=line[:, 3].max() / 2 + 0.004)
     firm = np.minimum(firm, grid.eval(lambda P: sdf.tube(P, line), where=box, fill=1.0))
-solids = [(np.asarray(dia.vertices, dtype=np.float64), np.asarray(dia.faces, dtype=np.int64))]
+g_lo, g_hi = grid.lo, grid.lo + (grid.n - 1) * H
+firm = np.minimum(firm, sdf.solid_field(grid, np.asarray(dia.vertices, dtype=np.float64), np.asarray(dia.faces, dtype=np.int64), far=1.0, r=8, local=True)[0])
+front = grid.full(1.0)                                       # the front chest wall, a field of its own (FRONT_GAP)
 for path, starts in WALL:
     sc = scene if path.endswith('muscles_full.glb') else trimesh.load(os.path.join(ROOT, path), process=False)
-    solids += [(np.asarray(g.vertices, dtype=np.float64), np.asarray(g.faces, dtype=np.int64)) for n, g in sc.geometry.items() if n.startswith(starts)]
-g_lo, g_hi = grid.lo, grid.lo + (grid.n - 1) * H
-for v, f in solids:
-    if (v.max(0) > g_lo).all() and (v.min(0) < g_hi).all():
-        firm = np.minimum(firm, sdf.solid_field(grid, v, f, far=1.0, r=8, local=True)[0])
+    for n, g in sc.geometry.items():
+        v, f = np.asarray(g.vertices, dtype=np.float64), np.asarray(g.faces, dtype=np.int64)
+        if n.startswith(starts) and (v.max(0) > g_lo).all() and (v.min(0) < g_hi).all():
+            front = np.minimum(front, sdf.solid_field(grid, v, f, far=1.0, r=int(np.ceil((FRONT_GAP + ROUND) / H)) + 2, local=True)[0])
 log('neighbours on the grid')
 phi = grid.full(1.0)
 height = (grid.lo[1] + np.arange(grid.n[1]) * H).astype(np.float32)[None, :, None]
@@ -248,6 +248,7 @@ if len(lack):
     log('the sac swells over', len(lack), 'grid points of coronary vessels, at most mm', round(float(need.max()) * 1000, 2))
     del swell
 psi = join(psi, GAP - firm, ROUND, 1)                        # (the sac gives way to its firm neighbours ...)
+psi = join(psi, FRONT_GAP - front, ROUND, 1)                 # (... and leaves the lungs' front borders their room)
 # (... but stays FIT_LEAST off the heart and COR_LEAST off its vessels)
 psi = join(psi, exact_near(np.where(solid, -H, far), FIT_LEAST, sdf.distance(cv, cf)), 0.0006, -1)
 psi = join(psi, cor - COR_LEAST, 0.0002, -1)
