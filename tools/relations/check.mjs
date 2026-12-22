@@ -16,6 +16,10 @@
 //   - a row is left out without a word: its pack has no name for one of its ends, so a view with that pack and
 //     without the one that has the thing does not list it (tools/relations/names.py writes the names)
 //   - a part is filed under another layer than its own, so its rows stand under the wrong heading
+//   - a muscle or a ligament leaves one of its own attachments to "Đầy đủ": on its own card they are Core
+//   - a joint that is Core on a bone's card names a bone it joins only under "Đầy đủ" (T8 with rib IX, without rib VIII)
+//   - a joint is on the card of one of its bones only: the first metacarpal meets the trapezium, whose card says nothing
+//     of it (rows that only one vertebra of a kind had, as a model for the others, left the others without)
 //   - a card lists the same two things twice, or painted.py --check or names.py --check finds something to write
 //   - a card's rows depend on what the view shows (a muscle without its nerve while the nerves are off): read as the
 //     page reads them (js/content.js loadRelations), each view of each region must give a card the rows that the
@@ -36,13 +40,6 @@ const bad = ( s ) => problems.push( s );
 // Two different things that share a name, by the far end's id: the thing of the app with that name, and why it is
 // not the same.
 const NOT_THE_SAME = {
-};
-
-// One thing that two regions each have a card of, under a name of its own: a row calls it by the name of the view it
-// is in. (Every other thing has one name wherever a row says it.)
-const TWO_NAMES = {
-  'joint.costovertebral': 'the ribcage: khớp đầu sườn, the spine: khớp sườn–đốt sống; the VTT book names neither',
-  'joint.costotransverse': 'the two write the dash another way',
 };
 
 // ---- what the page knows of the parts it has not loaded: the part search's list
@@ -81,14 +78,31 @@ for ( const e of find.entries ) for ( const name of namesOf( e.id, e ) ) call( n
 for ( const [ id, group ] of groups ) if ( group.parts.size ) for ( const name of namesOf( id, { ...group.names, ...( cards.get( id )?.names || {} ) } ) ) call( name, id );
 
 // ---- every row of every card
+const facing = ( view ) => new Set( view.others.flatMap( ( id ) => wholeParts( id ) ).map( ( id ) => index.boneOf( id ) || id ) );
 const missing = new Map();   // a far end the app does not have in 3D -> the number of rows that say so
 const listedOnce = new Map();
 let asked = 0, arrows = 0;
 const unlisted = new Map();
 for ( const part of parts.keys() ) {
   if ( ! index.entity( part ) ) continue;
+  if ( [ 'muscle', 'ligament' ].includes( index.entity( part ).layer ) ) {
+    const at = ( depth ) => index.relationsFor( part, depth ).filter( ( view ) => view.group === 'attachments' ).length;
+    if ( at( 'core' ) !== at( 'all' ) ) bad( 'the card of ' + part + ' shows ' + at( 'core' ) + ' of its ' + at( 'all' ) + ' attachments before "Đầy đủ" is asked for' );
+  }
   for ( const view of index.relationsFor( part, 'all' ) ) {
     if ( view.rel.type === 'clinical' ) continue;
+    if ( view.rel.type === 'articulates_at' && view.side === 'a' ) {
+      const core = index.relationsFor( part, 'core' ).find( ( one ) => one.rel.type === 'articulates_at' && one.side === 'a' && one.other === view.other );
+      const on = ( one ) => new Set( one.others.map( ( id ) => index.boneOf( id ) || id ) );
+      const lacks = core ? [ ...on( view ) ].filter( ( id ) => ! on( core ).has( id ) ) : [];
+      if ( lacks.length ) bad( 'the card of ' + part + ': ' + view.other + ' is Core without ' + lacks.join( ', ' ) + ', which only "Đầy đủ" shows: give those rows depth core too' );
+      // (the bone, or the bones of a whole that the row names: the upper teeth)
+      for ( const far of facing( view ) ) {
+        if ( far === part || ! parts.has( far ) ) continue;
+        const back = index.relationsFor( far, 'all' ).filter( ( one ) => one.rel.type === 'articulates_at' && one.side === 'a' && one.other === view.other );
+        if ( ! back.some( ( one ) => facing( one ).has( part ) ) ) bad( 'the card of ' + part + ' has ' + view.other + ' with ' + far + ', whose own card ' + ( back.length ? 'faces other bones there' : 'has no row for that joint' ) );
+      }
+    }
     const same = [ part, view.group, view.rel.type, view.side, view.own, view.other ].join( ' ' );
     if ( listedOnce.has( same ) ) bad( 'the card of ' + part + ' lists ' + view.other + ' twice (' + view.rel.type + '): ' + listedOnce.get( same ) + ', ' + view.rel.id );
     listedOnce.set( same, view.rel.id );
@@ -187,9 +201,6 @@ for ( const pack of packs ) {
     for ( const id of row.with || [] ) {
       if ( home( id ) === home( row.a ) ) bad( at + ': faces its own bone (' + id + ')' );
       for ( const lang of [ 'vi', 'en' ] ) if ( ! mine.entity( id ) || ! mine.name( id, lang ) ) { bad( at + ': the pack has no ' + lang + ' name for ' + id + ', which it faces' ); break; }
-      // the other bone's own rows at this joint face back
-      const back = index.rows.filter( ( x ) => x.type === row.type && x.b === row.b && home( x.a ) === home( id ) );
-      if ( back.length && ! back.some( ( x ) => index.others( x ).some( ( y ) => home( y ) === home( row.a ) ) ) ) bad( at + ': faces ' + id + ', whose own row at this joint does not face ' + home( row.a ) );
     }
   }
 }
@@ -199,9 +210,9 @@ for ( const pack of packs ) {
 // it, as js/feat_relations.js says it), the places it is about, the other ends in its details, its tips.
 if ( textOf( across() ) !== ( has( FILE ) ? fs.readFileSync( path.join( ROOT, FILE ), 'utf8' ) : '' ) ) bad( FILE + ' is not what the packs say (run node tools/relations/across.mjs)' );
 const rowsOf = ( from, part ) => from.relationsFor( part, 'all' ).map( ( view ) => {
-  const called = ( id ) => ( TWO_NAMES[ id ] ? '' : [ from.name( id, 'vi' ), from.name( id, 'en' ), from.name( from.boneOf( id ), 'vi' ), from.name( from.boneOf( id ), 'en' ) ].join( '/' ) );
+  const called = ( id ) => [ from.name( id, 'vi' ), from.name( id, 'en' ), from.name( from.boneOf( id ), 'vi' ), from.name( from.boneOf( id ), 'en' ) ].join( '/' );
   const faces = view.others.filter( ( id ) => ! view.others.some( ( x ) => x !== id && from.boneOf( x ) === id ) );
-  return [ view.group, view.rel.type, view.side, view.places.length ? '' : view.own, view.other, called( view.other ), faces.map( ( id ) => id + ' ' + called( id ) ).sort(), [ ...view.places ].sort(), view.rel.depth,
+  return [ view.group, view.rel.type, view.side, view.places.length ? '' : view.own, view.other, called( view.other ), faces.map( ( id ) => id + ' ' + called( id ) ).sort(), [ ...view.places ].sort(), view.depth,
     [ ...new Set( saidWith( from, view ).map( ( rel ) => rel.id ) ) ].sort(), from.tipsForView( view, null, true ).map( ( tip ) => tip.id ).sort() ].join( ' | ' );
 } ).sort();
 const whole = new Map( [ ...parts.keys() ].filter( ( part ) => index.entity( part ) ).map( ( part ) => [ part, rowsOf( index, part ) ] ) );

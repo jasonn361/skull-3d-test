@@ -414,7 +414,7 @@ export class RelationIndex {
   // The rows of a card (a bone, a landmark, a group, a muscle ...), one view per stored row:
   // { rel, side ('a' | 'b'), own (the end on this card), place (own, when it is a part of the
   //   card and not the card itself), other (the far end), others (for a joint: the facing
-  //   bones), group }. depth 'core' lists core rows only.
+  //   bones), group, depth (of the row on THIS card) }. depth 'core' lists core rows only.
   relationsFor( id, depth = 'all' ) {
     const lang = getLang();
     const key = id + '|' + depth + '|' + lang;
@@ -432,7 +432,6 @@ export class RelationIndex {
       }
     }
     for ( const rel of rows ) {
-      if ( depth !== 'all' && rel.depth !== 'core' ) continue;
       if ( ! langOk( rel, lang ) ) continue;
       const mine = [ id, ...groups ];
       const onA = this.chain( rel.a ).some( ( end ) => mine.includes( end ) ), onB = this.chain( rel.b ).some( ( end ) => mine.includes( end ) );
@@ -442,13 +441,18 @@ export class RelationIndex {
       const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
       const group = groupOn( rel.type, side, this.entities.get( other ).layer );
       if ( ! group ) continue;
+      // What a muscle or a ligament is itself attached to is the first thing the textbook teaches about it: Core on its
+      // own card, whatever depth the same row has on the bone's card or on a group's (coordinator, 2026-12-22).
+      const itself = group === 'attachments' && ( own === id || this.entities.get( own ).part === id );
+      const deep = itself ? 'core' : rel.depth;
+      if ( depth !== 'all' && deep !== 'core' ) continue;
       // a place is a landmark of this card; a member of a group card is a place too; a set's
       // place is its member on this bone
       const inSet = sets.find( ( row ) => row.set === own );
       const place = inSet ? ( inSet.member !== id ? inSet.member : null ) : own !== id && ! groups.includes( own ) ? own : null;
       // (on a group's own card its members do not face it: the finger bones' joints lie between them)
       const others = side === 'a' ? this.others( rel ).filter( ( far ) => ! this.chain( far ).includes( id ) ) : [];
-      views.push( { rel, side, own, place, other, others, group } );
+      views.push( { rel, side, own, place, other, others, group, depth: deep } );
     }
     const merged = this.merge( views, this.entities.get( id )?.group === true );
     this.cache.set( key, merged );
@@ -479,6 +483,7 @@ export class RelationIndex {
       }
       first.rels.push( rel );
       if ( first.rel.depth !== 'core' && rel.depth === 'core' ) first.rel = rel; // (core when one of its stored rows is)
+      if ( view.depth === 'core' ) first.depth = 'core';
       if ( view.place && ! first.places.includes( view.place ) ) first.places.push( view.place );
       for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
       if ( ! first.place && first.places.length ) first.place = first.places[ 0 ];
@@ -497,6 +502,7 @@ export class RelationIndex {
       }
       for ( const rel of view.rels ) if ( ! first.rels.includes( rel ) ) first.rels.push( rel );
       if ( first.rel.depth !== 'core' && view.rel.depth === 'core' ) first.rel = view.rel;
+      if ( view.depth === 'core' ) first.depth = 'core';
       for ( const place of view.places ) if ( ! first.places.includes( place ) ) first.places.push( place );
       for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
     }

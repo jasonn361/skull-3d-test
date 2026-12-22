@@ -411,7 +411,7 @@ class RelationsFeature {
     const id = this.cardId = contentPartId( part.id );
     const lang = getLang();
     const all = this.index.relationsFor( id, 'all' );
-    const views = this.depth === 'all' ? all : all.filter( ( view ) => view.rel.depth === 'core' );
+    const views = this.depth === 'all' ? all : all.filter( ( view ) => view.depth === 'core' );
     const two = this.twoColumns();
     const root = element( 'div', 'rel ' + ( two ? 'rel-two' : 'rel-one' ) );
     root.dataset.card = id;
@@ -425,7 +425,7 @@ class RelationsFeature {
     this.current = current;
     if ( this.row && ! views.some( ( view ) => view.rel.id === this.row && view.group === current ) ) this.row = null;
 
-    left.append( this.tools( { core: all.filter( ( view ) => view.rel.depth === 'core' ).length, all: all.length } ) );
+    left.append( this.tools( { core: all.filter( ( view ) => view.depth === 'core' ).length, all: all.length } ) );
     const regions = this.regionsLine( part );
     if ( regions ) left.append( regions );
     const legend = this.legend( id, current );
@@ -603,7 +603,7 @@ class RelationsFeature {
     const item = element( 'li', 'rel-row' + ( rel.id === this.row ? ' sel' : '' ) );
     item.dataset.rel = rel.id;
     item.dataset.type = rel.type;
-    item.dataset.depth = rel.depth;
+    item.dataset.depth = view.depth;
     item.dataset.other = view.other;
     const place = this.placeOf( view );
     if ( place ) item.dataset.place = place;
@@ -889,7 +889,7 @@ class RelationsFeature {
     this.lastPart = this.viewer.selected;
     this.open = match ? match.group : view.group;
     this.row = match ? match.rel.id : null;
-    if ( match && match.rel.depth !== 'core' && this.depth !== 'all' ) this.host.setSetting( 'depth', 'all' );
+    if ( match && match.depth !== 'core' && this.depth !== 'all' ) this.host.setSetting( 'depth', 'all' );
     this.showTab();
     this.host.refreshCard();
     const node = this.rowNode( this.row );

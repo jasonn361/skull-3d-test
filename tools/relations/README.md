@@ -29,6 +29,12 @@ sacrum also in a view of the leg's muscles alone. The rows are read apart from t
 
 `check.mjs` loads 32 views the way the page does and compares every card with the whole app's.
 
+## Core and All
+
+A row's `depth` in relations.json (`core` or `extra`) is what the bone's card goes by. On the card of the muscle or the
+ligament itself its own attachments are always Core, for that is the first thing the textbook teaches about it
+(js/content.js `relationsFor`, `view.depth`). `check.mjs` fails when such a card leaves one to "Đầy đủ".
+
 ## Where an arrow goes (js/feat_relations.js `reach`, `target`)
 
 1. A place painted on the bones (a joint, a space: `models/<region>/landmarks.json`): its landmark card opens on the

@@ -1580,14 +1580,14 @@ export const CHECKS = [
         const on = await state( q );
         t.ok( on.selected === 'muscle.gluteus_maximus_r' && ! on.off.includes( 'muscle' ) && on.back, 'a tap turns the muscles on and selects the gluteus maximus', JSON.stringify( on ) );
         await t.shot( 'relations-layer-on', q );
-        // (its nerve is said by the nerves' pack, its origins on the sacrum and the coccyx by the pelvis's: listed all the same)
-        const lacks = [];
-        await q.locator( '#rel-depth [data-depth="all"]' ).tap();
+        // (its nerve is said by the nerves' pack, its origins on the sacrum and the coccyx by the pelvis's: listed all the
+        // same, and at once: a muscle's own attachments are Core on its card, though they are extra rows on the bones')
+        const lacks = [], core = await q.locator( '#rel-depth [data-depth="core"]' ).getAttribute( 'aria-pressed' );
         for ( const [ group, ids ] of [ [ 'nerves', [ 'nerve.inferior_gluteal' ] ], [ 'attachments', [ 'sacrum', 'coccyx', 'femur.gluteal_tuberosity' ] ] ] ) {
           const list = await open( q, group );
           for ( const id of ids ) if ( ! list.some( ( row ) => row.other === id && row.go && row.name ) ) lacks.push( group + ' ' + id );
         }
-        t.ok( ! lacks.length, 'the gluteus maximus lists its nerve, though the nerves are not in the view, and its origins on bones of another region', JSON.stringify( lacks ) );
+        t.ok( ! lacks.length && core === 'true', 'the gluteus maximus lists its nerve, though the nerves are not in the view, and its origins on bones of another region, all before "Đầy đủ" is asked for', JSON.stringify( { core, lacks } ) );
         t.ok( ! q.problems.length, 'no errors on the artery\'s page', q.problems.slice( 0, 6 ).join( ' | ' ) );
         await ctx.close();
       };
