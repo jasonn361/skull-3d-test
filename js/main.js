@@ -9,11 +9,12 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, REGISTRY, chooseSection, sectionFromRegion } from './sections.js';
+import { SECTIONS, REGISTRY, chooseSection, sectionById, sectionFromRegion } from './sections.js';
 import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './region_picker.js';
+import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
-import { readJson, joinManifests, allUrls } from './joined.js';
+import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { Themes } from './themes.js';
 
@@ -331,6 +332,7 @@ async function start() {
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
+    viewer.keepAngle = regionsOf( section.id ).length > 1; // (several regions on: a pick from the list keeps the angle)
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
@@ -382,7 +384,7 @@ async function start() {
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
-  viewer.setOutlines( state.outlines && ! section.cutOf );
+  viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
@@ -832,21 +834,10 @@ function setAuto( on ) {
 }
 
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
-function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
+function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines ); if ( persist ) save( 'outlines' ); syncControls(); }
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
 
 // ---- controls ----
-// a section by id: a ready one, or a choice of the region and layer picker made now (js/mix.js)
-function sectionById( id ) {
-  id = window.SkullMix?.canon( REGISTRY, id ) ?? id;
-  let entry = SECTIONS.find( ( e ) => e.id === id );
-  if ( entry ) return entry;
-  if ( ! window.SkullMix?.ensure( REGISTRY, id ) ) return null;
-  const region = REGISTRY.regions.find( ( r ) => r.id === id );
-  entry = region ? sectionFromRegion( region ) : null;
-  if ( entry ) SECTIONS.push( entry );
-  return entry;
-}
 // the layers of a section to turn off at the start: those it holds that the choice left out (the skull's teeth)
 function offFor( id, layers ) {
   const M = window.SkullMix, sel = M?.selectionOf( REGISTRY, id );
@@ -893,9 +884,14 @@ function wireSectionControls() {
   row.querySelector( '.region-row-v' ).textContent = t( section.labelKey );
   row.hidden = REGISTRY.regions.length < 2;
   row.addEventListener( 'click', () => sectionMenu.toggle() );
-  // the search also lists parts of the other ready regions; a tap switches there and opens the part
-  others = new OtherRegions( { box: $( 'parts-other' ), none: $( 'parts-none' ), drawer: $( 'parts-drawer' ), current: section.id,
-    regions: REGISTRY.regions, onGo: ( region, id ) => { const entry = SECTIONS.find( ( e ) => e.id === region.id ); if ( entry ) switchSection( entry, id ); } } );
+  // the search also lists what this page has not loaded: the parts of the other ready regions and of the layers
+  // that are not in the view (js/find_index.js); a tap opens the view that shows the part, with it selected
+  const findFile = { index: 'content/index.json', book: 'content/textbook_regions.json' };
+  others = new OtherRegions( { box: $( 'parts-other' ), none: $( 'parts-none' ), drawer: $( 'parts-drawer' ),
+    index: new FindIndex( { registry: REGISTRY, read: ( what ) => ( what === 'alt' ? loadAltNames() : what === 'latin' ? loadLatinNames() : what === 'short' ? loadShort() : readJson( findFile[ what ] ) ) } ),
+    view: { packs: new Set( [ section.id, ...( REGISTRY.regions.find( ( r ) => r.id === section.id )?.members || [] ) ] ),
+      regions: window.SkullMix?.selectionOf( REGISTRY, section.id )?.regions || [ section.id ] },
+    regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound } );
   wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
   // the spine's ghost is its neighbouring bones: named so, and no side to choose
@@ -962,7 +958,7 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
-      apart: !! v.apart?.on, scale: v.spreadScale || 1,
+      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
@@ -1004,6 +1000,17 @@ function switchSection( entry, select = null, extra = null ) {
   setTimeout( () => go( href ), fade ? 140 : 0 );
 }
 
+// A thing the search found that this page has not loaded (js/find_index.js): the view that shows it, opened with
+// it selected. In a region of the view, its layer is added to the view (as the layer's own button does); in
+// another region that region is opened, with its layer when the thing is not of the bones' model.
+function openFound( hit ) {
+  if ( hit.near && addLayer?.( hit.layer, hit.id ) ) return;
+  const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
+  const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
+  const entry = id && sectionById( id );
+  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? null : { off: offFor( id, layers ) } );
+}
+
 // content/layers.json, once: the names of the layers (tree headings, picker rows, layer buttons)
 function loadLayers() {
   if ( ! layersLoad ) {
@@ -1021,6 +1028,7 @@ const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers :
 // The layer buttons of the Parts panel and the layer bar in the view (two layers or more): a layer on or off
 // (person, 2026-12-17: only these toggles hide a layer, "Show all" does not bring it back)
 let layerBar = null;
+let addLayer = null; // ( layer, select ): the view with that layer added, opened (with a part selected); false when there is none
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
   const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
@@ -1034,6 +1042,16 @@ function wireLayerChips() {
   for ( const r of sel.regions ) for ( const l of M?.layersOf( REGISTRY, r ) || [] ) offered.add( l );
   for ( const l of section.layers || [] ) offered.add( l );
   const loaded = ( id ) => partsOf( id ).length > 0;
+  // (select: a part found by the search in a layer that is not in the view, opened in the new one with that part
+  // selected and in view. Either way the view as it stands goes along: carry, see carryView)
+  addLayer = ( id, select = null ) => {
+    const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
+    const target = M?.resolve( REGISTRY, sel.regions, on );
+    const entry = target && sectionById( target );
+    if ( ! entry || entry === section ) return false;
+    switchSection( entry, select, { off: offFor( target, on ), carry: true } );
+    return true;
+  };
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
@@ -1041,12 +1059,7 @@ function wireLayerChips() {
     cover: { shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
       isOn: () => ! viewer?.windowOpen,
       toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
-    add: ( id ) => {
-      const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
-      const target = M?.resolve( REGISTRY, sel.regions, on );
-      const entry = target && sectionById( target );
-      if ( entry && entry !== section ) switchSection( entry, null, { off: offFor( target, on ), carry: true } );
-    } } );
+    add: ( id ) => addLayer( id ) } );
   if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
 }
 
@@ -1171,7 +1184,10 @@ function wireControls() {
     refreshTree();
     picker?.refresh(); layerBar?.build();
     $( 'region-row' ).querySelector( '.region-row-v' ).textContent = t( section.labelKey );
-    if ( others?.hits.length ) others.update( $( 'parts-search' ).value );
+    // a search text is read again in the new language (a short form counts Vietnamese first letters on the
+    // Vietnamese page only); the list of other regions and layers follows the tree
+    if ( tree && $( 'parts-search' ).value ) tree.setFilter( $( 'parts-search' ).value );
+    else if ( others?.hits.length ) others.update( $( 'parts-search' ).value );
     syncDrawerLabel();
     onSelect( viewer.selected, true );
     refreshSpeedFacts();
@@ -1335,7 +1351,7 @@ let uprightInset = false;
 // out, the midline). The page works without it: every part is then its own unit.
 function loadSpreadFile() {
   if ( ! section.spreadUrl ) return Promise.resolve( null );
-  return readJson( section.spreadUrl ).catch( () => null );
+  return readSpread( section ).catch( () => null );
 }
 
 function loadTreeFile() {
@@ -1363,7 +1379,8 @@ function buildTree( data ) {
       hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
       groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
       onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
-      onFilter: ( text ) => others?.update( text ),
+      short: () => findLoaded.short,
+      onFilter: ( text, n, sure, follows ) => others?.update( text, sure, follows ),
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );
@@ -1417,11 +1434,15 @@ function blurSearch() {
   if ( document.activeElement === f ) f.blur();
 }
 
+let shortAsked = false;
 function setSearch( text ) {
   const f = $( 'parts-search' );
   if ( f.value !== text ) f.value = text;
   $( 'search-clear' ).hidden = ! f.value;
   tree.setFilter( f.value );
+  // the short forms ("tmj": content/search_abbr.json) are read at the first search text; when they are in,
+  // the text then in the field is searched again
+  if ( f.value && ! shortAsked ) { shortAsked = true; loadShort().then( () => { if ( f.value ) tree.setFilter( f.value ); } ); }
 }
 
 // A framing is about to start (a pick from the tree, an eye while parts are kept, "Only this", a
@@ -1509,7 +1530,7 @@ function setSpeedOpen( open ) {
 // A pick from the parts list brings the part back if it was hidden and selects it. While parts
 // are kept ("Only this" was used) it joins them and all the parts shown are framed together
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
-// the whole skull in view.
+// the whole skull in view, or, with several regions on, brought into view from the angle as it is.
 function pickFromList( id ) {
   // a review or a test running: the model is part of the question, nothing is picked (feat_review.js)
   if ( featureAction( 'blockPartPick' ) ) return;
@@ -1707,7 +1728,7 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'display-menu', 'speed', 'topbar' ]
+  const boxes = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'display-menu', 'speed', 'topbar', 'layer-bar', 'cut-bar' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
@@ -2300,12 +2321,16 @@ function applyViewPresets() {
     }
     // spread=button: a selection does not spread by itself (the card's button alone does)
     if ( params.get( 'spread' ) === 'button' || section.noSpread ) viewer.spreadOnSelect = false;
-    const carried = params.has( 'select' ) || SELFTEST ? null : takeView();
-    if ( carried ) {
-      const there = carried.hidden.filter( ( k ) => viewer.parts.has( k ) );
-      if ( carried.only && viewer.parts.has( carried.selected ) ) viewer.isolate( carried.selected );
+    // (kept: a part that the search found in a layer that was not in the view comes with a carried view too. What was
+    // hidden, "only this" and the spread's distance stay as they were; the found part, named by select, is then selected
+    // and brought into view like a pick from the list. carried: a layer or region alone, where the selection and the
+    // camera stay as well)
+    const kept = SELFTEST ? null : takeView(), carried = params.has( 'select' ) ? null : kept;
+    if ( kept ) {
+      const there = kept.hidden.filter( ( k ) => viewer.parts.has( k ) );
+      if ( kept.only && viewer.parts.has( kept.selected ) ) viewer.isolate( kept.selected );
       else if ( there.length ) { for ( const k of there ) viewer.parts.get( k ).hidden = true; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
-      if ( carried.scale !== 1 ) viewer.setSpreadScale?.( carried.scale );
+      if ( kept.scale !== 1 ) viewer.setSpreadScale?.( kept.scale );
     }
     const addressed = params.has( 'select' );
     const asked = carried ? ( viewer.parts.has( carried.selected ) ? carried.selected : null )
@@ -2330,7 +2355,9 @@ function applyViewPresets() {
       if ( params.get( 'apart' ) === '1' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.setApart( true, 0 ); }
       else if ( params.get( 'apart' ) === '0' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); }
       // like picking from the list: turn the part towards the viewer (unless a view was asked for)
-      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0 ); }
+      // (several regions on: found by the search in a layer that was off, seen from the angle the view had before)
+      const from = viewer.keepAngle && kept?.cam ? viewer._toFrame( new THREE.Vector3( ...kept.cam.p ).sub( new THREE.Vector3( ...kept.cam.t ) ) ) : null;
+      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0, from ); }
       if ( carried?.apart ) viewer.setApartSoon();
     }
     if ( carried?.cam ) {
@@ -2357,6 +2384,8 @@ function applyViewPresets() {
       }
       window.__skull.carriedView = carried;   // (the checks read it)
     }
+    // (spread with no part selected, a tap beside the model after a pick: the same, from the camera put back above)
+    if ( carried?.apart && ! carried.selected && carried.around ) viewer.apartAround( carried.around );
     viewer.requestRender();
   } finally { applyingViewPresets = false; }
 }

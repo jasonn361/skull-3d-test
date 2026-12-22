@@ -5,13 +5,14 @@
 // Last line: "MOTION VISIBLE: PASS|FAIL". Run it with tests/motion_attach.mjs for every muscle section before a merge:
 //   leg_muscles_view, arm_muscles_view, mix-skull--bone-muscle, mix-vertebral_column--bone-muscle (+ the trunk's)
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
-await p.waitForTimeout(2500);
-const ids = only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts].filter(([k, q]) => q.def.layer === 'muscle').map(([k]) => k));
+await p.waitForTimeout(2500); await noDraw(p);
+const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts].filter(([k, q]) => q.def.layer === 'muscle').map(([k]) => k)));
 let bad = 0;
 for (const id of ids) {
   const r = await p.evaluate(async (id) => {
@@ -44,8 +45,9 @@ for (const id of ids) {
     let whole = null, base = [], rests = false;
     for (const d of files) for (const mid of d.muscles?.[id] || []) {
       const m = d.motions?.[mid]; if (!m || m.kind === 'contract' || !m.joint) continue;
-      const own = J.joints?.[m.joint]?.bones; if (!own) continue;
-      const carried = m.moving || d.joints?.[m.joint]?.moving || J.joints[m.joint].moving || [];
+      // (the left shoulder's joints are only in the back's own file: they are the right ones' mirror images)
+      const own = J.joints?.[m.joint]?.bones || d.joints?.[m.joint]?.bones; if (!own) continue;
+      const carried = m.moving || d.joints?.[m.joint]?.moving || J.joints[m.joint]?.moving || [];
       const fixed = own.filter((b) => !carried.includes(b));
       base.push(...fixed);
       if (fixed.some((b) => a.has(b) && !moved.includes(b))) rests = true;

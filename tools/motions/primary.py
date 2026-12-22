@@ -21,12 +21,13 @@ PRIMARY = {
     'flexor_digitorum_longus': (r'^(mtp|pip|dip)_', 'gấp bốn ngón chân ngoài', 'flexes the lateral four toes'),
     'flexor_hallucis_longus': (r'^(mtp|ip)_1_', 'gấp ngón chân cái', 'flexes the big toe'),
     # arm
-    'pectoralis_major': (r'^glenohumeral_adduction', 'khép cánh tay', 'adducts the arm'),
+    # (the pectoralis major and the latissimus dorsi have Plays of their own: tools/motions/shoulder.py, run after this)
     'pectoralis_minor': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước', 'draws the scapula forward'),
     'serratus_anterior': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước, áp vào thành ngực', 'draws the scapula forward against the chest wall'),
     'teres_major': (r'^glenohumeral_adduction', 'khép cánh tay', 'adducts the arm'),
     'coracobrachialis': (r'^glenohumeral_flexion', 'gấp cánh tay', 'flexes the arm'),
-    'biceps_brachii': (r'^radioulnar_supination', 'ngửa cẳng tay', 'supinates the forearm'),
+    # (the person, 2026-12-22: the movement a muscle is best known for, not the one a textbook lists first)
+    'biceps_brachii': (r'^elbow_flexion', 'gấp cẳng tay', 'flexes the forearm'),
     'flexor_carpi_radialis': (r'^radiocarpal_flexion', 'gấp bàn tay ở cổ tay', 'flexes the hand at the wrist'),
     'flexor_carpi_ulnaris': (r'^radiocarpal_flexion', 'gấp bàn tay ở cổ tay', 'flexes the hand at the wrist'),
     'extensor_carpi_radialis_longus': (r'^radiocarpal_extension', 'duỗi bàn tay ở cổ tay', 'extends the hand at the wrist'),
@@ -36,7 +37,6 @@ PRIMARY = {
     'rectus_capitis_posterior_major': (r'_extension$', 'ngửa đầu', 'extends the head'),
     # trunk
     'trapezius': (r'^sternoclavicular_elevation', 'nâng vai', 'elevates the shoulder'),
-    'latissimus_dorsi': (r'^glenohumeral_extension', 'duỗi cánh tay', 'extends the arm'),
     'rhomboid_major': (r'^sternoclavicular_retraction', 'kéo xương vai vào trong, về phía cột sống', 'draws the scapula back towards the spine'),
     'rhomboid_minor': (r'^sternoclavicular_retraction', 'kéo xương vai vào trong, về phía cột sống', 'draws the scapula back towards the spine'),
     'levator_scapulae': (r'^sternoclavicular_elevation', 'nâng xương vai', 'elevates the scapula'),

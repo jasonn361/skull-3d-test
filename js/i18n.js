@@ -272,6 +272,15 @@ const SECTION_TEXT = {
   // teeth are never called bones (person, 2026-12-17)
   q_name_it_tooth: {"vi": "Răng được tô sáng là răng nào?", "en": "Which tooth is highlighted?"},
   q_name_it_teeth: {"vi": "Những răng được tô sáng là nhóm răng nào?", "en": "Which group of teeth is highlighted?"},
+  // nor is a cartilage, a muscle, a ligament or a nerve: each is asked by its own kind; a part with
+  // no kind (a joint capsule, a tendon, a part of a cut view) is asked as a part (questions.js namePrompt)
+  q_name_it_cartilage: {"vi": "Sụn được tô sáng là sụn nào?", "en": "Which cartilage is highlighted?"},
+  q_name_it_cartilages: {"vi": "Những sụn được tô sáng là sụn nào?", "en": "Which cartilages are highlighted?"},
+  q_name_it_muscle: {"vi": "Cơ được tô sáng là cơ nào?", "en": "Which muscle is highlighted?"},
+  q_name_it_ligament: {"vi": "Dây chằng được tô sáng là dây chằng nào?", "en": "Which ligament is highlighted?"},
+  q_name_it_nerve: {"vi": "Dây thần kinh được tô sáng là dây thần kinh nào?", "en": "Which nerve is highlighted?"},
+  q_name_it_part: {"vi": "Phần được tô sáng là phần nào?", "en": "Which part is highlighted?"},
+  q_name_it_parts: {"vi": "Những phần được tô sáng là phần nào?", "en": "Which parts are highlighted?"},
   q_right: {"vi": "Đúng", "en": "Correct"},
   q_wrong: {"vi": "Chưa đúng", "en": "Not quite"},
   q_opt_right: {"vi": "đáp án đúng", "en": "right answer"},
@@ -410,6 +419,7 @@ const SECTION_TEXT = {
   dash_scope_here_note: {"vi": "Chỉ các câu hỏi của vùng đang mở: {name}.", "en": "Only the questions of the open region: {name}."},
   dash_scope_custom_note: {"vi": "Đánh dấu các nhóm hoặc các xương muốn luyện.", "en": "Tick the groups or the bones you want to practise."},
   dash_scope_custom_note_teeth: {"vi": "Đánh dấu các nhóm, các xương hoặc các răng muốn luyện.", "en": "Tick the groups, bones or teeth you want to practise."},
+  dash_scope_custom_note_parts: {"vi": "Đánh dấu các nhóm hoặc các phần muốn luyện.", "en": "Tick the groups or the parts you want to practise."},
   dash_pick_bones: {"vi": "{n} phần", "en": "{n} parts"},
   dash_pick_some: {"vi": "{k}/{n} phần", "en": "{k} of {n} parts"},
   dash_custom_n: {"vi": "Tự chọn: {n} phần", "en": "Custom: {n} parts"},
@@ -426,6 +436,7 @@ const SECTION_TEXT = {
   dash_tour_total: {"vi": "Tổng: đúng {right}/{n} câu", "en": "Total: {right} of {n} right"},
   dash_pick_first: {"vi": "Đánh dấu nhóm hoặc xương ở trên", "en": "Tick groups or bones above"},
   dash_pick_first_teeth: {"vi": "Đánh dấu nhóm, xương hoặc răng ở trên", "en": "Tick groups, bones or teeth above"},
+  dash_pick_first_parts: {"vi": "Đánh dấu nhóm hoặc phần ở trên", "en": "Tick groups or parts above"},
   dash_quick: {"vi": "Kiểm tra nhanh", "en": "Quick quiz"},
   dash_quick_line: {"vi": "{n} câu, không tính giờ · {scope}", "en": "{n} questions, untimed · {scope}"},
   dash_retry: {"vi": "Làm lại câu sai", "en": "Retry wrong answers"},
@@ -583,6 +594,8 @@ const SECTION_TEXT = {
   picker_layers: {"vi": "Lớp", "en": "Layers"},
   rectus_sheath: {"vi": "Bao cơ thẳng bụng", "en": "Rectus sheath"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
+  // (2026-12-22: the search also lists the parts of the layers that are not in the view)
+  picker_other_layers: {"vi": "Ở lớp khác", "en": "In other layers"},
   // ---- stage 3a (her notes): copied by script from stage3a_strings.json, never by hand
   tab_notes: {"vi": "Ghi chú", "en": "Notes"},
   note_placeholder: {"vi": "Gõ ghi chú về phần này", "en": "Type your note on this part"},
@@ -818,6 +831,8 @@ const SECTION_TEXT = {
   np_photo_failed: {"vi": "Không mở được ảnh này.", "en": "This photo could not be opened."},
   np_pic_full: {"vi": "Trang đã có đủ 3 hình", "en": "This page has 3 pictures already"},
   np_pic_max: {"vi": "Mỗi trang tối đa {n} hình", "en": "At most {n} pictures a page"},
+  np_pic_no_room: {"vi": "Trang này không còn chỗ trống cho hình.", "en": "This page has no free space for a picture."},
+  np_drawn_kept: {"vi": "Nét vừa vẽ vẫn ở trên mô hình 3D.", "en": "What you drew stays on the 3D model."},
   np_pic_failed: {"vi": "Chưa thêm được hình. Thử lại sau.", "en": "The picture could not be added. Try again later."},
   np_pic_alt: {"vi": "Hình phần này trên mô hình 3D", "en": "Picture of this part on the 3D model"},
   np_pic_missing: {"vi": "Không mở được hình này", "en": "This picture could not be opened"},

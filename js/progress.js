@@ -21,7 +21,7 @@ export function factsShown( q, facts, lang = getLang() ) {
   const ids = new Set();
   if ( typeof q.fact === 'string' ) ids.add( q.fact );
   if ( Array.isArray( q.facts ) && ! ( q.kind === 'reveal' && q.template === 'identity' ) ) for ( const f of q.facts ) ids.add( f );
-  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) ids.add( f );
+  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) if ( f !== null ) ids.add( f ); // null: an option without a "why not" line
   for ( const id of ids ) if ( facts.get( id )?.status !== 'cross_checked' || ! langOk( facts.get( id ), lang ) ) return false;
   return true;
 }
@@ -59,6 +59,28 @@ export function partNamesOf( manifest ) {
   return out;
 }
 
+// What each part of the model is, for the wording of a question about it ('femur_r' -> 'femur'):
+// 'tooth' by its material, else its layer ('bone' when the manifest names none: the bone
+// regions). A layer also holds parts that are not of its kind (a joint capsule, a disc or a
+// meniscus among the ligaments, a tendon among the muscles, a trunk of a plexus among the nerves):
+// a part of a soft layer counts as that kind only when its own Vietnamese name begins with the
+// textbook's word for it, else it has no kind (null) and is asked as "which part". A layer with
+// no word here (vessels, organs) has no kind either.
+const KIND_WORDS = { cartilage: [ 'sụn' ], muscle: [ 'cơ' ], ligament: [ 'dây chằng' ], nerve: [ 'thần kinh', 'dây thần kinh' ] };
+export function partKindsOf( manifest ) {
+  const out = {};
+  for ( const p of manifest?.parts || [] ) {
+    if ( ! p || typeof p.id !== 'string' ) continue;
+    const id = p.id.replace( /_[rl]$/, '' );
+    if ( out[ id ] !== undefined ) continue;
+    const layer = p.material === 'tooth' ? 'tooth' : typeof p.layer === 'string' ? p.layer : p.material === 'bone' ? 'bone' : null;
+    const name = typeof p.vi === 'string' ? p.vi.trim().toLocaleLowerCase( 'vi' ) : '';
+    const words = KIND_WORDS[ layer ];
+    out[ id ] = layer === 'bone' || layer === 'tooth' ? layer : words && words.some( ( w ) => name.startsWith( w + ' ' ) ) ? layer : null;
+  }
+  return out;
+}
+
 // The engine and its runner. content: the section's SectionContent (cards, facts, muscles).
 export function makeReview( { tree, content, questions, manifest, section, store, now, zone = null, mode, typeName, askKinds = ASK_KINDS, landmarks = 'all' } ) {
   const review = section.review || {};
@@ -69,6 +91,7 @@ export function makeReview( { tree, content, questions, manifest, section, store
     facts: { facts: [ ...content.facts.values() ].filter( ( fact ) => langOk( fact, getLang() ) ), muscles: [ ...content.muscles.values() ] },
     questions: f.data,
     partNames: partNamesOf( manifest ),
+    partKinds: partKindsOf( manifest ),
     derive: true,
   } );
   const runner = new Runner( { engine, store, now, zone, mode, typeName } );

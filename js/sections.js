@@ -235,6 +235,7 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   section.default = !! region.default;
   section.status = region.status;
   if ( Array.isArray( region.was ) ) section.was = [ ...region.was ];
+  if ( Array.isArray( region.layer_of ) ) section.layerOf = [ ...region.layer_of ];
   section.label = region.label;
   // a cut view ("See inside") is named by its registry label, so that a new cut needs no line in js/i18n.js
   if ( region.cut_of && region.label && typeof region.label === 'object' ) addSectionText( section.labelKey, region.label );
@@ -270,6 +271,10 @@ function joinedSection( region, regions ) {
   options.manifestUrl = [ ...members, ...aux ].map( ( s ) => s.manifestUrl );
   options.levelUrl = ( level ) => [ ...members, ...aux ].map( ( s ) => s.levelUrl( level ) );
   if ( aux.length ) options.auxMembers = aux;
+  // (2026-12-22) registry "bones_mirror": regions modelled on the right side only, whose bones the layer's left muscles
+  // move too (the back's left muscles and the arm): their left twins are made from the right ones (js/joined.js)
+  const twins = [ ...new Set( ( hasBones ? ids : [] ).flatMap( ( id ) => ( regions.find( ( r ) => r.id === id ) || {} ).bones_mirror || [] ) ) ].filter( ( id ) => [ ...members, ...aux ].some( ( s ) => s.id === id ) );
+  if ( twins.length ) options.auxMirror = twins;
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
   // the leg + pelvis view (2026-12-17): the named lines of the members that have them; the leg's own texts; and
   // its own parts tree where the members' trees would show a shared bone twice
@@ -333,6 +338,32 @@ export function secAlias( sec ) {
 export const REGISTRY = ( typeof window !== 'undefined' && window.__skull?.registry ) || { regions: [] };
 
 export const SECTIONS = REGISTRY.regions.filter( ( region ) => region.status === 'ready' ).map( ( region ) => sectionFromRegion( region ) );
+
+// A section by its id: a ready one, or a choice of the region and layer picker ("mix-skull--bone-nerve", js/mix.js),
+// made on first use (null: none).
+export function sectionById( id ) {
+  const M = typeof window !== 'undefined' ? window.SkullMix : null;
+  id = M?.canon( REGISTRY, id ) ?? id;
+  let entry = SECTIONS.find( ( e ) => e.id === id );
+  if ( entry ) return entry;
+  if ( ! M?.ensure( REGISTRY, id ) ) return null;
+  const region = REGISTRY.regions.find( ( r ) => r.id === id );
+  entry = region ? sectionFromRegion( region ) : null;
+  if ( entry ) SECTIONS.push( entry );
+  return entry;
+}
+// The section that shows a layer's own region (the head's nerves, the arm's ligaments: "member" regions with
+// "layer_of"): the choice in view (its id) with that layer added when the region it belongs to is part of it, else
+// that region with its bones and that layer. Null: no such region.
+export function sectionWithLayer( sec, current = null ) {
+  const M = typeof window !== 'undefined' ? window.SkullMix : null;
+  const r = REGISTRY.regions.find( ( x ) => x.id === sec );
+  if ( ! M || ! r?.layer_of?.length || ! r.layers?.length ) return null;
+  const now = current ? M.selectionOf( REGISTRY, current ) : null;
+  const near = !! now && r.layer_of.some( ( id ) => now.regions.includes( id ) );
+  const id = M.resolve( REGISTRY, near ? now.regions : [ r.layer_of[ 0 ] ], [ ...new Set( [ ...( near ? now.layers : [ 'bone' ] ), ...r.layers ] ) ] );
+  return id ? sectionById( id ) : null;
+}
 
 // The skull: the registry's when the page has one, else its profile alone (the device test page).
 export const SKULL = SECTIONS.find( ( section ) => section.id === 'skull' ) || createSection( 'skull', { ...SKULL_PROFILE, default: true } );

@@ -188,7 +188,9 @@ export async function runCases( app, { check, stage, out } ) {
       const box2 = $( 'parts-other' );
       await until( () => visible( box2 ) && !! box2.querySelector( `.other-hit[data-id="${ CSS.escape( pid ) }"]` ) );
       const hit = box2.querySelector( `.other-hit[data-id="${ CSS.escape( pid ) }"]` );
-      f.search = { text: pe[ lang ], id: pid, shown: visible( box2 ), head: box2.querySelector( '.other-head' )?.textContent, hits: box2.querySelectorAll( '.other-hit' ).length,
+      // the heading the hit stands under (parts of this region's other layers have a heading of their own before it)
+      const headOf = ( b ) => { let e = b?.previousElementSibling; while ( e && ! e.classList.contains( 'other-head' ) ) e = e.previousElementSibling; return e?.textContent; };
+      f.search = { text: pe[ lang ], id: pid, shown: visible( box2 ), head: headOf( hit ), hits: box2.querySelectorAll( '.other-hit' ).length,
         where: hit?.querySelector( '.other-where' )?.textContent, tall: [ ...box2.querySelectorAll( '.other-hit' ) ].every( tall ),
         own: [ ...box2.querySelectorAll( '.other-hit' ) ].every( ( b ) => b.dataset.region !== section.id ) };
       const n = went.length;
