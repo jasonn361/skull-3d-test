@@ -1,0 +1,309 @@
+// The layout's own checks (the redesign, 2026-12-22): Home, the light and dark look, the menus and how they move, the
+// note page beside the rail, "My notes" in the card's place, a round of questions, a phone both ways round, and the fit
+// of every label in both languages. Written like the others (checks.mjs), which lists them after its own.
+import * as L from './lib.mjs';
+import { fitAudit } from './fit_audit.mjs';
+
+const j = ( x ) => JSON.stringify( x );
+const click = ( p, sel ) => p.evaluate( ( s ) => document.querySelector( s ).click(), sel );
+const tap = async ( p, sel, ms = 900 ) => { await p.tap( sel ); await p.waitForTimeout( ms ); };
+const noHint = ( p ) => p.addInitScript( () => { try { localStorage.setItem( 'install_hint', JSON.stringify( { ok: true } ) ); } catch ( e ) { /* private mode */ } } );
+const pageOpen = ( p ) => p.evaluate( async () => !! ( await import( './js/note_page.js' ) ).openPage() );
+const waitPage = ( p, want ) => p.waitForFunction( async ( want ) => !! ( await import( './js/note_page.js' ) ).openPage() === want, want, { polling: 200, timeout: 60000 } );
+
+// ---- what is moving on an element: each animation or transition, the properties it moves, how long
+const moving = ( p, sel ) => p.evaluate( ( sel ) => {
+  const el = document.querySelector( sel ); if ( ! el ) return null;
+  return el.getAnimations().map( ( a ) => ( { kind: a.transitionProperty ? 'transition:' + a.transitionProperty : 'animation:' + ( a.animationName || '' ),
+    props: [ ...new Set( a.effect.getKeyframes().flatMap( ( k ) => Object.keys( k ) ) ) ].filter( ( k ) => ! [ 'offset', 'easing', 'composite', 'computedOffset' ].includes( k ) ), ms: a.effect.getTiming().duration } ) );
+}, sel );
+// (only what the device draws without laying the page out again, and short)
+const cheap = ( list, name ) => !! list && list.some( ( a ) => a.kind === name ) && list.every( ( a ) => a.props.every( ( x ) => [ 'opacity', 'transform', 'display' ].includes( x ) ) && a.ms <= 200 );
+// run what moves under an element to its end (a machine without a GPU draws too few frames to wait by the clock)
+const finish = ( p, sel ) => p.evaluate( ( sel ) => { for ( const el of document.querySelectorAll( sel ) ) { for ( const a of document.getAnimations() ) if ( el.contains( a.effect?.target ) ) { try { a.finish(); } catch ( e ) { /* endless */ } } void getComputedStyle( el ).opacity; } }, sel );
+
+export const LAYOUT_CHECKS = [
+  {
+    id: 'home', title: 'Home: a plain start opens it, the choice there opens the model, "continue" goes back to the part', query: '?lang=vi',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const state = () => p.evaluate( () => { const $ = ( id ) => document.getElementById( id ); return { page: document.documentElement.dataset.page, home: $( 'rail-home' ).getAttribute( 'aria-current' ), model: $( 'rail-model' ).getAttribute( 'aria-current' ), shown: !! $( 'home' ).offsetParent,
+        section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: ! $( 'card' ).hidden, review: !! window.skullApp?.review?.open, sum: $( 'home-sum' ).textContent, ticked: [ ...document.querySelectorAll( '.home-region.cur' ) ].map( ( b ) => b.dataset.region ).join(),
+        layers: [ ...document.querySelectorAll( '.home-layers .picker-layer.on' ) ].map( ( b ) => b.dataset.layer ).join(), last: $( 'home-last' ).hidden ? '' : $( 'home-last-name' ).textContent, pic: /^data:image\//.test( $( 'home-last-img' ).getAttribute( 'src' ) || '' ), start: $( 'home-start' ).hidden ? '' : $( 'home-start' ).textContent,
+        question: !! document.querySelector( '#review-panel .rv-q' ), notes: !! $( 'my-notes' )?.offsetParent }; } );
+      const show = async () => { await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ), p.tap( '#home-go' ) ] ); await L.waitReady( p ); };
+      let s = await state();
+      t.ok( s.page === 'home' && s.shown && s.home === 'page' && ! s.model, 'a plain start opens Home, marked on the rail', j( s ) );
+      t.ok( s.ticked === 'skull' && /\d/.test( s.start ), 'the region of the last visit is ticked, today\'s review is offered (' + s.start.trim() + ')', j( s ) );
+      await t.shot( 'home' );
+      await tap( p, '#rail-model' ); s = await state();
+      t.ok( s.page === 'model' && ! s.shown && s.model === 'page' && ! s.home, '"Model" on the rail shows the model', j( s ) );
+      await p.reload(); await L.waitReady( p ); s = await state();
+      t.ok( s.page === 'model', 'a reload on the model stays there', j( s ) );
+      await tap( p, '#rail-home' ); await p.reload(); await L.waitReady( p ); s = await state();
+      t.ok( s.page === 'home' && s.shown, 'a reload on Home stays there', j( s ) );
+      await tap( p, '.home-region[data-region="upper_limb"]' ); await tap( p, '.home-region[data-region="skull"]' ); await tap( p, '.home-layers .picker-layer[data-layer="muscle"]' ); s = await state();
+      t.ok( s.ticked === 'upper_limb' && s.layers === 'bone,muscle', 'regions and layers are ticked one by one (' + s.sum + ')', j( s ) );
+      await show(); s = await state();
+      t.ok( s.page === 'model' && /upper_limb|arm_muscles/.test( s.section || '' ), '"Show" opens that choice on the model (' + s.section + ')', j( s ) );
+      await p.evaluate( () => window.skullApp.pickFromList( 'humerus_r' ) ); await p.waitForTimeout( 3000 );
+      await tap( p, '#rail-home', 1500 ); s = await state();
+      t.ok( /cánh tay/i.test( s.last ) && s.pic, 'the part picked last stands on the "continue" card with its picture', j( s ) );
+      await tap( p, '#home-last', 1800 ); s = await state();
+      t.ok( s.page === 'model' && s.selected === 'humerus_r' && s.card, '"continue" goes back to that part and its card', j( s ) );
+      await tap( p, '#rail-home', 1200 ); await tap( p, '#home-start', 2000 ); s = await state();
+      t.ok( s.review && s.question, 'the start button opens a question', j( s ) );
+      await tap( p, '#review-exit', 1200 ); s = await state();
+      t.ok( s.page === 'home' && ! s.review && s.shown, 'leaving the round goes back to Home', j( s ) );
+      await tap( p, '#my-notes-quick', 1500 ); s = await state();
+      t.ok( s.page === 'model' && s.notes, '"Notes" on the rail leaves Home and opens the notes', j( s ) );
+      await tap( p, '#rail-home', 1200 ); await L.setLanguage( p, 'en' );
+      const vi = await L.vietnameseOnScreen( p );
+      t.ok( ! vi.length, 'Home in English has no Vietnamese words', vi.slice( 0, 8 ).join( ' | ' ) );
+      await t.shot( 'home-en' );
+      const link = await t.open( '?section=pelvis&select=sacrum' ), q = await link.page.evaluate( () => ( { page: document.documentElement.dataset.page, sec: window.skullApp.section.id, sel: window.skullApp.viewer.selected } ) );
+      t.ok( q.page === 'model' && q.sec === 'pelvis' && q.sel === 'sacrum', 'a link to a part opens the model, not Home', j( q ) );
+      await link.ctx.close();
+    },
+  },
+  {
+    id: 'looks', title: 'Light and dark: the look follows the device, a choice is kept', orientations: [ 'landscape' ], query: '?section=upper_limb',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const look = () => p.evaluate( () => ( { theme: document.documentElement.dataset.theme, on: document.getElementById( 'mode-toggle' ).getAttribute( 'aria-checked' ), model: window.skullApp.viewer.theme, row: document.querySelector( '#theme-seg button[aria-pressed="true"]' )?.dataset.theme } ) );
+      const is = ( l, theme, row ) => l.theme === theme && l.on === String( theme === 'dark' ) && l.model === theme && l.row === row;
+      const device = async ( colorScheme ) => { await p.emulateMedia( { colorScheme } ); await p.waitForTimeout( 500 ); };
+      await device( 'light' ); let l = await look(); t.ok( is( l, 'light', 'auto' ), 'a first visit follows the device: light', j( l ) );
+      await device( 'dark' ); l = await look(); t.ok( is( l, 'dark', 'auto' ), 'the device goes dark, the app with it', j( l ) );
+      await t.shot( 'dark' );
+      await device( 'light' ); await tap( p, '#mode-toggle', 700 ); l = await look(); t.ok( is( l, 'dark', 'dark' ), 'the switch on the rail: dark, on a light device', j( l ) );
+      await p.reload(); await L.waitReady( p ); l = await look(); t.ok( is( l, 'dark', 'dark' ), 'the choice is kept after a reload', j( l ) );
+      await tap( p, '#btn-display', 600 ); await tap( p, '#theme-seg button[data-theme="auto"]', 600 ); l = await look(); t.ok( is( l, 'light', 'auto' ), 'Display: "Auto" follows the device again', j( l ) );
+      await tap( p, '#theme-seg button[data-theme="light"]', 500 ); await device( 'dark' ); l = await look(); t.ok( is( l, 'light', 'light' ), 'Display: "Light" stays light on a dark device', j( l ) );
+    },
+  },
+  {
+    // person, 2026-12-22: "Add menu animations too and also on notes page but make sure its optimized and performant"
+    id: 'menus', title: 'Menus grow out of their button and fade away, on the note page too, at no cost to the 3D view', orientations: [ 'landscape' ], query: '?section=upper_limb&select=clavicle_r',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p ); await p.waitForTimeout( 2500 );
+      const cdp = await p.context().newCDPSession( p ); await cdp.send( 'Performance.enable' );
+      const layouts = async () => ( await cdp.send( 'Performance.getMetrics' ) ).metrics.find( ( m ) => m.name === 'LayoutCount' ).value;
+      const shown = ( sel ) => p.evaluate( ( s ) => { const e = document.querySelector( s ); return { hidden: e.hidden, display: getComputedStyle( e ).display }; }, sel );
+      // ---- menus that are hidden and shown
+      const fades = await p.evaluate( () => CSS.supports( 'transition-behavior', 'allow-discrete' ) );
+      for ( const [ name, btn, menu ] of [ [ 'Display', '#btn-display', '#display-menu' ], [ 'the languages', '#btn-lang', '#lang-menu' ], [ 'the region picker', '#section-btn', '#section-list' ] ] ) {
+        await click( p, btn );
+        const a = await moving( p, menu ), l0 = await layouts(); await p.waitForTimeout( 220 ); const n = await layouts() - l0; await finish( p, menu );
+        t.ok( cheap( a, 'animation:pop-in' ) && n <= 1, name + ': comes in by opacity and size alone, without laying the page out again', j( { a, layouts: n } ) );
+        const at = await p.evaluate( ( s ) => document.querySelector( s ).style.getPropertyValue( '--pop-o' ), menu );
+        t.ok( /^(0|100%) (0|100%)$/.test( at ), name + ': grows from the corner at its button (' + at + ')' );
+        await click( p, btn );
+        const b = await moving( p, menu ), s = await shown( menu );
+        t.ok( s.hidden && ( fades ? s.display !== 'none' && cheap( b, 'transition:opacity' ) : s.display === 'none' ), name + ': closed for the page at once, fading on the screen', j( { b, s } ) );
+        await finish( p, menu ); await p.waitForTimeout( 80 );
+        t.ok( ( await shown( menu ) ).display === 'none', name + ': gone after the fade' );
+      }
+      // ---- the 3D view draws nothing for a menu
+      const frames = ( open ) => p.evaluate( async ( open ) => { const v = window.skullApp.viewer, f0 = v.frameCount, b = document.getElementById( 'btn-display' ); if ( open ) { b.click(); setTimeout( () => b.click(), 500 ); } await new Promise( ( r ) => setTimeout( r, 1500 ) ); return v.frameCount - f0; }, open );
+      const rest = await frames( false ), used = await frames( true );
+      t.ok( used <= rest + 1, 'opening and closing a menu asks the 3D view for no frame (' + used + '; at rest ' + rest + ')' );
+      // ---- the switch: its knob slides, every colour changes at once
+      const sw = await p.evaluate( () => { document.getElementById( 'mode-toggle' ).click(); const all = document.getAnimations(), own = all.filter( ( x ) => x.effect?.target?.closest?.( '.mode-track' ) ); return { own: own.map( ( x ) => x.transitionProperty + ' ' + x.effect.getTiming().duration ), others: all.length - own.length }; } );
+      t.ok( sw.own.length >= 3 && sw.own.every( ( x ) => /^(transform|opacity) (3[0-4]0|[12]\d\d|\d\d)$/.test( x ) ) && ! sw.others, 'the light and dark switch: the knob slides, all colours change in one frame', j( sw ) );
+      await finish( p, '#mode-toggle' ); await click( p, '#mode-toggle' ); await finish( p, '#mode-toggle' );
+      // ---- the note page: its menu is taken out of the page, a still copy fades
+      const ghosts = () => p.evaluate( () => [ ...document.querySelectorAll( '.pop-out' ) ].map( ( g ) => ( { named: !! g.id || !! g.querySelector( '[id]' ), inert: g.inert, taps: getComputedStyle( g ).pointerEvents } ) ) );
+      await click( p, '#card-tab-notes' ); await p.waitForSelector( '#note-page-add', { state: 'visible' } );
+      await click( p, '#note-page-add' ); await p.waitForSelector( '#note-bg-menu' );
+      t.ok( cheap( await moving( p, '#note-bg-menu' ), 'animation:pop-in' ), 'the new page menu comes in the same way' );
+      await finish( p, '#note-bg-menu' );
+      await p.locator( '.note-bg-row', { hasText: /kẻ dòng|lined/i } ).first().tap(); await p.waitForSelector( '#np-more', { state: 'visible' } ); await p.waitForTimeout( 1200 );
+      await click( p, '#np-more' ); const a = await moving( p, '#np-menu' ); await finish( p, '#np-menu' ); await click( p, '#np-more' );
+      const g = await ghosts(), out = await moving( p, '.pop-out' );
+      t.ok( cheap( a, 'animation:pop-in' ) && cheap( out, 'animation:pop-out' ), 'the note page\'s menu comes and goes the same way', j( { a, out } ) );
+      t.ok( g.length === 1 && ! g[ 0 ].named && g[ 0 ].inert && g[ 0 ].taps === 'none', 'what fades away takes no tap and has no name', j( g ) );
+      await finish( p, '.pop-out' ); for ( let i = 0; i < 6; i ++ ) await click( p, '#np-more' ); await p.waitForTimeout( 500 );
+      const left = await p.evaluate( () => ( { menus: document.querySelectorAll( '.np-pop' ).length, open: document.getElementById( 'np-more' ).getAttribute( 'aria-expanded' ) } ) );
+      t.ok( ! left.menus && left.open === 'false' && ! ( await ghosts() ).length, 'six quick taps on its button leave nothing behind', j( left ) );
+      await p.emulateMedia( { reducedMotion: 'reduce' } );
+      await click( p, '#np-more' ); const r = await moving( p, '#np-menu' ); await click( p, '#np-more' );
+      t.ok( ! r.length && ! ( await ghosts() ).length, 'with "reduce motion" on, a menu comes and goes at once', j( r ) );
+    },
+  },
+  {
+    id: 'rail', title: 'A note page beside the rail: every place on the rail leaves it, what was drawn stays', orientations: [ 'landscape' ], query: '?section=upper_limb&select=clavicle_r',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const rail = () => p.evaluate( () => { const $ = ( id ) => document.getElementById( id ); return { at: [ 'rail-home', 'rail-model', 'my-notes-quick' ].filter( ( id ) => $( id ).getAttribute( 'aria-current' ) ).join(), display: $( 'btn-display' ).inert, lang: $( 'btn-lang' ).inert, page: document.documentElement.dataset.page }; } );
+      const kept = async () => { const s = await L.notesStore( p ); return { strokes: s.blobs.filter( ( b ) => b.type === 'stroke' && ! b.deleted ).length, pages: s.pages.filter( ( x ) => ! x.deleted ).length, all: s.pages.length }; };
+      const again = async () => { await p.waitForSelector( 'button.note-thumb', { state: 'visible' } ); await click( p, 'button.note-thumb' ); await waitPage( p, true ); await p.waitForTimeout( 1200 ); };
+      await tap( p, '#card-tab-notes' ); await tap( p, '#note-page-add' ); await p.locator( '.note-bg-row', { hasText: /kẻ dòng|lined/i } ).first().tap(); await waitPage( p, true ); await p.waitForTimeout( 1500 );
+      const g = await p.evaluate( () => { const r = ( s ) => document.querySelector( s ).getBoundingClientRect(), hit = ( s ) => { const q = r( s ), e = document.elementFromPoint( q.left + q.width / 2, q.top + q.height / 2 ); return !! e?.closest( s ); }, bar = document.getElementById( 'np-bar' );
+        return { gap: Math.round( r( '#note-page' ).left - r( '#rail' ).right ), right: Math.round( innerWidth - r( '#note-page' ).right ), taps: [ '.np-back', '#np-more', '#rail-model', '#rail-home', '#mode-toggle' ].filter( ( s ) => ! hit( s ) ), cut: bar.scrollWidth > bar.clientWidth }; } );
+      t.ok( g.gap === 0 && g.right === 0, 'the page stands between the rail and the window\'s edge', j( g ) );
+      t.ok( ! g.taps.length && ! g.cut, 'its bar and the rail can be tapped, nothing is cut', j( g ) );
+      let r = await rail();
+      t.ok( r.at === 'my-notes-quick' && r.display && r.lang, 'the rail marks "Notes"; Display and the languages wait until the page is closed', j( r ) );
+      const vp = p.viewportSize(), x0 = vp.width * 0.42, x1 = vp.width * 0.66, y0 = vp.height * 0.35, y1 = vp.height * 0.5;
+      await L.fingerPath( p, L.line( x0, y0, x1, y1 ) ); await L.fingerPath( p, L.line( x0, y1, x1, y0 ) ); await p.waitForTimeout( 1500 );
+      const drawn = await kept(); t.ok( drawn.strokes >= 2 && drawn.pages === 1, 'finger strokes are saved (' + drawn.strokes + ')', j( drawn ) );
+      await tap( p, '#mode-toggle', 700 ); t.ok( await pageOpen( p ) && await p.evaluate( () => document.documentElement.dataset.theme ) === 'dark', 'the light and dark switch works beside the page' );
+      await t.shot( 'note-page-dark' ); await tap( p, '#mode-toggle', 500 );
+      await tap( p, '#rail-model' ); await waitPage( p, false ); await p.waitForTimeout( 1000 ); r = await rail();
+      t.ok( r.at === 'rail-model' && ! r.display && ! r.lang && r.page === 'model', '"Model" leaves the page for the model', j( r ) );
+      await again(); await tap( p, '#rail-home' ); await waitPage( p, false ); await p.waitForTimeout( 1000 ); r = await rail();
+      t.ok( r.at === 'rail-home' && r.page === 'home', '"Study" leaves the page for Home', j( r ) );
+      await tap( p, '#rail-model' ); await again(); await tap( p, '#my-notes-quick' ); await waitPage( p, false ); await p.waitForTimeout( 1200 );
+      t.ok( !! await L.visible( p, '#my-notes' ), '"Notes" leaves the page for the list of all notes' );
+      await tap( p, '#my-notes-quick' ); await again(); await tap( p, '#btn-review' ); await waitPage( p, false ); await p.waitForTimeout( 1500 );
+      t.ok( await p.evaluate( () => !! window.skullApp.review?.open ), '"Review" leaves the page for the review' );
+      const end = await kept(); t.ok( end.strokes === drawn.strokes && end.pages === 1 && end.all === 1, 'after four ways out the page and its strokes are all there', j( { drawn, end } ) );
+    },
+  },
+  {
+    id: 'mynotes', title: '"My notes" stands in the card\'s place and gives it back', query: '?section=upper_limb&select=clavicle_r',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p ); await p.waitForTimeout( 800 );
+      const state = () => p.evaluate( () => { const r = ( s ) => { const e = document.querySelector( s ); if ( ! e || ! e.getClientRects().length ) return null; const b = e.getBoundingClientRect(); return [ b.left, b.top, b.right, b.bottom ].map( Math.round ); };
+        const hit = ( s ) => { const b = document.querySelector( s ).getBoundingClientRect(), h = document.elementFromPoint( ( b.left + b.right ) / 2, ( b.top + b.bottom ) / 2 ); return !! h?.closest( s ); }, c = document.getElementById( 'card' );
+        return { my: r( '#my-notes' ), at: r( '#card' ), card: ! c.hidden && getComputedStyle( c ).visibility === 'visible', free: hit( '#views .reset' ) && hit( '#views .views-six' ), rail: r( '#rail' ), name: document.getElementById( 'card-name' ).textContent, review: ! document.getElementById( 'review-panel' ).hidden, H: innerHeight }; } );
+      const same = ( a, b ) => !! a && !! b && a.every( ( v, i ) => Math.abs( v - b[ i ] ) <= 1 );
+      const a = await state(); await tap( p, '#my-notes-quick' ); let b = await state();
+      t.ok( b.my && ! b.card, 'it opens and the card is put away', j( b ) );
+      t.ok( t.orient === 'landscape' ? same( b.my, a.at ) : b.my?.[ 0 ] === b.rail[ 2 ] && b.my[ 3 ] === b.H, 'it stands ' + ( t.orient === 'landscape' ? 'exactly in the card\'s place' : 'beside the rail, down to the bottom' ), j( { b, a } ) );
+      t.ok( b.free, 'the view buttons and Reset are free of it', j( b ) );
+      await t.shot( 'my-notes' );
+      await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 500 ); b = await state();
+      t.ok( ! b.my && b.card && b.name === a.name && same( b.at, a.at ), 'Escape closes it and leaves the card as it was', j( b ) );
+      await tap( p, '#my-notes-quick' ); await p.evaluate( () => window.skullApp.pickFromList( 'scapula_r' ) ); await p.waitForTimeout( 1200 ); b = await state();
+      t.ok( ! b.my && b.card && b.name !== a.name, 'a part picked meanwhile shows its card', j( b ) );
+      await tap( p, '#my-notes-quick' ); await tap( p, '#btn-review', 1200 ); b = await state();
+      t.ok( ! b.my && b.review, 'the review opens in its place', j( b ) );
+    },
+  },
+  {
+    id: 'round', title: 'A round of questions fills the screen; leaving it goes back to where it was started', query: '?lang=vi',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const calm = () => p.evaluate( async () => { const v = window.skullApp.viewer; let q = 0; const t0 = performance.now(); while ( q < 4 && performance.now() - t0 < 12000 ) { await new Promise( ( r ) => setTimeout( r, 90 ) ); q = v.tween || v.apartPending ? 0 : q + 1; } } );
+      const state = () => p.evaluate( () => { const $ = ( id ) => document.getElementById( id ), vis = ( e ) => !! e && e.getClientRects().length > 0 && getComputedStyle( e ).visibility !== 'hidden', b = ( e ) => { const r = e.getBoundingClientRect(); return [ r.left, r.top, r.right, r.bottom ].map( Math.round ); }, f = $( 'review-stage' );
+        return { round: document.body.classList.contains( 'rv-focus' ), page: $( 'review-panel' ).dataset.page || '', open: !! window.skullApp.review?.open, away: [ 'rail', 'topbar', 'parts-drawer', 'home', 'card' ].filter( ( id ) => vis( $( id ) ) ).join(), home: vis( $( 'home' ) ), card: vis( $( 'card' ) ), count: document.querySelector( '.rv-count' )?.textContent || '', apart: window.skullApp.viewer.apart.on,
+          frame: vis( f ) ? b( f ) : null, views: b( $( 'views' ) ), exit: $( 'review-exit' )?.textContent || '' }; } );
+      await p.waitForFunction( () => window.skullApp?.review?.runner && document.getElementById( 'home-start' )?.offsetParent, null, { timeout: 60000 } );
+      await tap( p, '#home-start', 1200 ); await calm(); let s = await state();
+      t.ok( s.round && s.page === 'ask' && ! s.away, 'a question takes the whole screen: rail, list, Home and card are away', j( s ) );
+      t.ok( !! s.frame && s.views[ 0 ] >= s.frame[ 0 ] && s.views[ 2 ] <= s.frame[ 2 ] && s.views[ 3 ] <= s.frame[ 3 ], 'the model has its own frame, the view buttons inside it', j( s ) );
+      await t.shot( 'question' );
+      await p.touchscreen.tap( ( s.frame[ 0 ] + s.frame[ 2 ] ) / 2, ( s.frame[ 1 ] + s.frame[ 3 ] ) / 2 ); await p.waitForTimeout( 700 ); s = await state();
+      t.ok( s.round && ! s.card, 'a tap on the model gives nothing away: no card', j( s ) );
+      if ( await L.visible( p, '#review-apart' ) ) {
+        await tap( p, '#review-apart', 400 ); await p.waitForFunction( () => window.skullApp.viewer.apart.on, null, { timeout: 15000 } ).catch( () => {} ); await calm();
+        t.ok( ( await state() ).apart, '"Spread apart" works in a question' );
+      }
+      const first = s.count;
+      for ( let i = 0; i < 4 && ! await L.visible( p, '#review-panel .rv-next' ); i ++ ) { await L.answerStep( p, { x: s.frame[ 0 ], y: s.frame[ 1 ], width: s.frame[ 2 ] - s.frame[ 0 ], height: s.frame[ 3 ] - s.frame[ 1 ] } ); await p.waitForTimeout( 500 ); }
+      const n = await p.evaluate( () => { const b = document.querySelector( '#review-panel .rv-next' ), r = b?.getBoundingClientRect(); return r && { bottom: Math.round( r.bottom ), H: innerHeight, says: document.querySelector( '.rv-verdict' )?.textContent }; } );
+      t.ok( !! n && n.bottom <= n.H && !! n.says, 'the answer says right or wrong, "Next" is in view', j( n ) );
+      await t.shot( 'answered' );
+      await tap( p, '#review-panel .rv-next', 800 ); await calm(); s = await state();
+      t.ok( s.round && s.count !== first && ! s.apart, 'the next question starts with every part in its place (' + s.count.trim() + ')', j( s ) );
+      await tap( p, '#review-exit', 800 ); s = await state();
+      t.ok( ! s.round && ! s.open && s.home, 'leaving goes back to Home, where it was started', j( s ) );
+      await tap( p, '#rail-model' ); await p.evaluate( () => { const v = window.skullApp.viewer; window.skullApp.pickFromList( v.parts.has( 'mandible' ) ? 'mandible' : [ ...v.parts.keys() ][ 0 ] ); } ); await p.waitForTimeout( 1500 ); await calm();
+      await p.locator( '#card-review-part' ).scrollIntoViewIfNeeded(); await tap( p, '#card-review-part', 1200 ); s = await state();
+      t.ok( s.round && s.page === 'ask', '"Review this part" on a card opens its questions', j( s ) );
+      await tap( p, '#review-exit', 900 ); s = await state(); t.ok( ! s.round && s.card, 'leaving goes back to that card', j( s ) );
+      // a test asks once before it is given up
+      await p.evaluate( () => window.skullApp.review.openPanel() ); await p.evaluate( () => window.skullApp.review.beginExam( 10 ) ); await p.waitForTimeout( 1200 );
+      const exit = ( await state() ).exit; await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 );
+      await tap( p, '#review-exit', 300 ); s = await state(); t.ok( s.round && s.exit !== exit, 'leaving a running test asks once (' + s.exit.trim() + ')', j( s ) );
+      await p.waitForTimeout( 4600 ); t.ok( ( await state() ).exit === exit, 'and stops asking after a few seconds' );
+    },
+  },
+  {
+    // the iPad is the main device; a phone gets the same app: the rail as a bar at the foot, the layers behind one button
+    id: 'phone', title: 'A phone, upright and on its side: list, card, layers, look, language, turning it', orientations: [ 'portrait' ], query: '?section=upper_limb',
+    async run( t ) {
+      for ( const [ size, lang ] of [ [ 'phone', 'vi' ], [ 'phone_side', 'en' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=upper_limb&lang=' + lang, noHint, size ), up = size === 'phone', w = lang + ', ' + ( up ? 'upright' : 'on its side' ) + ': ';
+        const state = () => p.evaluate( () => ( { list: ! document.getElementById( 'parts-drawer' ).hidden, card: ! document.getElementById( 'card' ).hidden, sel: window.skullApp.viewer.selected, on: document.querySelectorAll( '#layer-bar .layer-bar-chip.on' ).length, badge: document.getElementById( 'layers-on' )?.textContent.trim(), theme: document.documentElement.dataset.theme, lang: document.documentElement.lang } ) );
+        const box = ( s ) => p.evaluate( ( s ) => { const r = document.querySelector( s ).getBoundingClientRect(); return [ r.left, r.top, r.right, r.bottom ].map( Math.round ); }, s );
+        const vp = p.viewportSize(), r = await box( '#rail' );
+        t.ok( up ? r[ 1 ] > vp.height / 2 && r[ 2 ] === vp.width : r[ 0 ] === 0 && r[ 3 ] === vp.height && r[ 2 ] < 80, w + 'the rail is ' + ( up ? 'a bar at the foot' : 'a column at the left' ), j( r ) );
+        await tap( p, '#parts-tab' ); let s = await state(); t.ok( s.list, w + 'the list opens', j( s ) );
+        const row = p.locator( '#parts-tree .tr:visible', { hasText: lang === 'vi' ? 'Xương đòn' : 'Clavicle' } );
+        if ( ! await row.count() ) await p.locator( '#parts-tree .tr:visible' ).first().tap(); await p.waitForTimeout( 900 );
+        await t.shot( size + '-list', p );
+        await row.first().tap(); await p.waitForTimeout( 1500 ); s = await state(); t.ok( ! s.list && s.card && /clavicle/.test( s.sel || '' ), w + 'a part picked there closes the list and shows its card', j( s ) );
+        const c = await box( '#card' ); t.ok( up ? c[ 0 ] === 0 && c[ 2 ] === vp.width && c[ 3 ] === r[ 1 ] : c[ 2 ] === vp.width && c[ 1 ] === 0 && c[ 0 ] > r[ 2 ] + 200, w + 'the card is ' + ( up ? 'a sheet above the bar' : 'at the side, the model between it and the rail' ), j( { c, r } ) );
+        await t.shot( size + '-card', p );
+        await tap( p, '#btn-layers', 500 ); await p.locator( '#layer-pop .layer-bar-chip:not(.on)' ).first().tap(); await p.waitForTimeout( 3000 ); s = await state();
+        t.ok( s.on === 2 && s.badge === '2' && /clavicle/.test( s.sel || '' ), w + 'a layer turned on in the layers menu: counted on its button, the part stays chosen', j( s ) );
+        await p.touchscreen.tap( Math.round( vp.width * 0.35 ), Math.round( vp.height * 0.3 ) ); await p.waitForTimeout( 500 );
+        t.ok( ! await L.visible( p, '#layer-pop' ), w + 'a tap beside the layers menu closes it' );
+        const theme = s.theme; if ( up ) await tap( p, '#btn-display', 500 ); await tap( p, '#mode-toggle', 700 ); s = await state(); t.ok( s.theme !== theme, w + 'the light and dark switch works', j( s ) );
+        if ( up ) await tap( p, '#btn-display', 500 );
+        await L.setLanguage( p, lang === 'vi' ? 'en' : 'vi' ); s = await state(); t.ok( s.lang !== lang && /clavicle/.test( s.sel || '' ), w + 'the language changes, the part stays chosen', j( s ) );
+        if ( up ) await tap( p, '#btn-display', 500 );
+        await p.setViewportSize( { width: vp.height, height: vp.width } ); await p.waitForTimeout( 1500 ); s = await state(); const r2 = await box( '#rail' ), c2 = await box( '#card' );
+        t.ok( s.card && /clavicle/.test( s.sel || '' ) && ( up ? r2[ 2 ] < 80 && c2[ 2 ] === vp.height : r2[ 1 ] > vp.width / 2 && c2[ 0 ] === 0 ), w + 'turned: rail and card take their other places, the part stays chosen', j( { r2, c2, s } ) );
+        await t.shot( size + '-turned', p );
+        t.ok( ! p.problems.length, w + 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // person, 2026-12-22: "make sure the text fit into its container, no overlap, and any highlight of the container
+    // should be the correct size ... Just make sure the words in English and in Vietnamese fit". What is not a fault:
+    // the part's name in the note page's bar may end in "…" (person, 2026-12-17), a row of chips may scroll sideways.
+    id: 'fit', title: 'Every label fits its box in Vietnamese and in English, nothing overlaps, highlights sit right', query: '?section=upper_limb',
+    async run( t ) {
+      const sizes = t.orient === 'landscape' ? [ 'landscape', 'phone_side' ] : [ 'portrait', 'phone' ], lines = {}; let screens = 0;
+      for ( const size of sizes ) for ( const lang of [ 'vi', 'en' ] ) {
+        const found = [], counts = lines[ size + lang ] = {};
+        const setup = async ( p ) => { await noHint( p ); await p.emulateMedia( { reducedMotion: 'reduce' } ); };
+        const scan = async ( p, name ) => { screens ++; await p.waitForTimeout( 350 );
+          await p.evaluate( () => { const v = window.skullApp?.viewer; if ( v?.renderNow && document.documentElement.dataset.page !== 'home' ) try { v.renderNow(); } catch ( e ) { /* no 3D */ } } );
+          const a = await p.evaluate( fitAudit ); counts[ name ] = a.count;
+          for ( const i of a.issues ) if ( i.kind !== 'hscroll' && ! ( i.kind === 'ellipsis' && /np-bar|np-place/.test( i.key ) ) ) found.push( name + ': ' + i.kind + ' "' + i.text + '" ' + i.key + ( i.with ? ' ~ ' + i.with : '' ) + ( i.px ? ' (' + i.px + ' px)' : '' ) );
+          if ( a.pageWide ) found.push( name + ': the page is ' + a.pageWide + ' px wide' ); };
+        const { ctx: c0, page: h } = await t.open( '?lang=' + lang, setup, size ); await scan( h, 'home' ); await c0.close();
+        const { ctx, page: p } = await t.open( '?section=upper_limb&select=clavicle_r&lang=' + lang, setup, size );
+        const go = async ( name, fn ) => { try { await fn(); await scan( p, name ); } catch ( e ) { found.push( name + ': could not get there (' + String( e.message ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
+        await scan( p, 'card' );
+        for ( const x of [ 'landmarks', 'relations', 'notes' ] ) await go( 'card ' + x, () => click( p, '#card-tab-' + x ) );
+        await go( 'display', () => click( p, '#btn-display' ) ); await p.keyboard.press( 'Escape' );
+        if ( await L.visible( p, '#btn-lang' ) ) { await go( 'languages', () => click( p, '#btn-lang' ) ); await p.keyboard.press( 'Escape' ); }
+        if ( await L.visible( p, '#btn-layers' ) ) { await go( 'layers', () => click( p, '#btn-layers' ) ); await p.keyboard.press( 'Escape' ); }
+        await go( 'list', () => L.setList( p, true ) );
+        await go( 'regions', async () => { await click( p, '#section-btn' ); await p.waitForTimeout( 500 ); } ); await p.keyboard.press( 'Escape' );
+        if ( size !== 'landscape' ) await L.setList( p, false ).catch( () => {} );
+        await go( 'my notes', () => click( p, '#my-notes-quick' ) );
+        await go( 'review', async () => { await click( p, '#btn-review' ); await p.waitForTimeout( 900 ); } );
+        for ( const i of [ 1, 2, 3 ] ) await go( 'review ' + ( i + 1 ), () => p.evaluate( ( i ) => document.querySelectorAll( '.dash-nav-btn' )[ i ].click(), i ) );
+        await go( 'question', async () => { await p.evaluate( () => { document.querySelectorAll( '.dash-nav-btn' )[ 0 ].click(); document.getElementById( 'review-start' ).click(); } ); await p.waitForTimeout( 900 ); } );
+        await go( 'answered', async () => { await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 ); } );
+        await go( 'back on the card', async () => { await click( p, '#review-exit' ); await p.waitForTimeout( 400 ); await p.evaluate( () => { window.skullApp.review.close?.(); window.skullApp.pickFromList( 'clavicle_r' ); } ); await p.waitForTimeout( 1200 ); } );
+        await go( 'new page', async () => { await click( p, '#card-tab-notes' ); await p.waitForTimeout( 400 ); await click( p, '#note-page-add' ); } );
+        await go( 'note page', async () => { await p.evaluate( () => document.querySelectorAll( '.note-bg-row' )[ 3 ].click() ); await p.waitForSelector( '#np-more', { state: 'visible' } ); await p.waitForTimeout( 1000 ); } );
+        await go( 'note page menu', () => click( p, '#np-more' ) );
+        await t.shot( 'fit-' + size + '-' + lang, p );
+        const once = [ ...new Set( found ) ];
+        t.ok( ! once.length, size + ', ' + lang + ': every label fits, nothing overlaps', once.length + ' found: ' + once.slice( 0, 12 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      // a button's words take no more lines in Vietnamese than in English (names of parts are as long as they are)
+      const more = new Set(), NAMES = /step-next|\.tr\b|names|rv-option|home-last|card-name|rel-|lm-|note-thumb|crumb|h[1-4]|legend/;
+      for ( const size of sizes ) for ( const name in lines[ size + 'vi' ] ) for ( const [ k, a ] of Object.entries( lines[ size + 'vi' ][ name ] ) ) { const b = lines[ size + 'en' ][ name ]?.[ k ]; if ( b && b.n === 1 && a.n > 1 && ! NAMES.test( k ) ) more.add( size + ' ' + name + ': "' + a.text + '" ' + a.n + ' lines, "' + b.text + '" 1' ); }
+      t.ok( ! more.size, 'no button is on two lines in Vietnamese where English has one (' + screens + ' screens)', [ ...more ].slice( 0, 10 ).join( ' | ' ) );
+    },
+  },
+];

@@ -4452,6 +4452,10 @@ class NotePage {
     if ( kind === 'beside' ) {
       const q = besideSpot( a, r, box.offsetWidth, box.offsetHeight );
       box.style.left = q.x + 'px'; box.style.top = q.y + 'px';
+    } else {
+      // a low window (a phone on its side): a menu longer than the room under the bar scrolls
+      const room = Math.round( r.height - parseFloat( box.style.top ) - 8 );
+      if ( box.offsetHeight > room ) { box.style.maxHeight = room + 'px'; box.style.overflowY = 'auto'; }
     }
     // the point it grows out of when it opens (css/app.css pop-in): its top edge, under the button's middle
     if ( kind !== 'beside' ) box.style.setProperty( '--pop-o', Math.round( Math.max( 0, Math.min( w, a.left + a.width / 2 - r.left - parseFloat( box.style.left ) ) ) ) + 'px 0' );

@@ -38,7 +38,7 @@ export function serve( root ) {
 }
 
 export const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
-export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 } };
+export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 }, phone: { width: 390, height: 844 }, phone_side: { width: 844, height: 390 } };
 // GPU-less machines (the cloud) draw WebGL with SwiftShader; a real GPU can be used with --gpu
 export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
 
@@ -81,6 +81,28 @@ export async function visible( page, sel ) {
   const l = page.locator( sel ), n = await l.count();
   for ( let i = 0; i < n; i ++ ) if ( await l.nth( i ).isVisible().catch( () => false ) ) return l.nth( i );
   return null;
+}
+
+// ---- where the page keeps its main buttons
+// The parts list: open or closed. Its own button stands on the stage while it is closed, its X inside it.
+export async function setList( page, open ) {
+  if ( await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) === open ) return;
+  await page.tap( open ? '#parts-tab' : '#drawer-close', { timeout: 10000 } ); await page.waitForTimeout( 600 );
+}
+// The region picker: its button is the head of the parts list
+export async function openRegions( page ) { await setList( page, true ); await page.tap( '#section-btn' ); await page.waitForTimeout( 900 ); }
+// The region picker's rows tapped in turn, then "Show"; the list is closed again where it lies over the model (upright)
+export async function pickRegions( page, regions ) {
+  await openRegions( page );
+  for ( const r of regions ) { await page.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await page.waitForTimeout( 400 ); }
+  await page.tap( '.picker-go' ); await page.waitForTimeout( 300 );
+  const { width, height } = page.viewportSize();
+  if ( width < height ) await setList( page, false ).catch( () => {} );
+}
+// The language: a menu on the rail; on a phone in the Display menu
+export async function setLanguage( page, lang ) {
+  await page.tap( await page.locator( '#btn-lang' ).isVisible() ? '#btn-lang' : '#btn-display' ); await page.waitForTimeout( 400 );
+  await page.locator( '#lang-seg button[data-lang="' + lang + '"]' ).tap(); await page.waitForTimeout( 1500 );
 }
 
 // ---- touch gestures (Chrome DevTools touch events: real touchstart/move/end and pointer events)

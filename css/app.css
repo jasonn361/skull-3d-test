@@ -1355,6 +1355,8 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   .rail-btn, #btn-lang { min-height: 46px; padding: 4px 0 3px; gap: 2px; }
   #rail :is(#fps, #btn-reload) { display: none; }
   #card:not(.folded) { display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-top: 0; }
+  /* (what is brought into view stops under the head) */
+  #card:not(.folded) { scroll-padding-top: calc(var(--sh-head, 100px) + 6px); }
   #card:not(.folded) #card-body { overflow: visible; }
   #card:not(.folded) .card-head {
     position: sticky; z-index: 3; top: 0; row-gap: 4px; margin: 0 calc(-1 * var(--card-pad)); padding: calc(var(--safe-t) + 8px) var(--card-pad) 6px;

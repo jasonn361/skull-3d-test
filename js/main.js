@@ -2108,7 +2108,7 @@ const cardState = {
 // The six views in the width the stage's foot has: as they are, closer together (English on a small iPad with the list
 // and a card open), or, beside the list open on an upright screen, away until it closes: never squeezed so that one
 // word lies over the next. On a phone's side beside the card, where they stay: as close as they go, and when that is
-// still too wide Reset stands over the row's end. Their widths are measured once for each language (and again when the
+// still too wide Reset stands over the row's end (the list open too: no room for the six at all). Their widths are measured once for each language (and again when the
 // font has come).
 const viewsWidth = new Map();
 const VIEWS_FIT = [ 'views-tight', 'views-least', 'views-own', 'views-gone' ];
@@ -2126,15 +2126,17 @@ function fitViews( width, mayGo ) {
     const tight = six.offsetWidth + side();
     foot.classList.add( 'views-least' );
     six.style.flex = 'none';
-    w = { full: w0, tight, least: six.offsetWidth + side() };
+    const least = six.offsetWidth + side();
+    foot.classList.add( 'views-own' );
+    w = { full: w0, tight, least, alone: six.offsetWidth };
     six.style.flex = '';
     if ( full ) viewsWidth.set( key, w ); // (0: the stage is not shown yet)
   }
-  const tight = w.full > width - 24, over = tight && w.tight > width - 12;
+  const tight = w.full > width - 24, over = tight && w.tight > width - 12, gone = over && ( mayGo || w.alone > width - 12 );
   foot.classList.toggle( 'views-tight', tight );
-  foot.classList.toggle( 'views-gone', mayGo && over );
-  foot.classList.toggle( 'views-least', ! mayGo && over );
-  foot.classList.toggle( 'views-own', ! mayGo && over && w.least > width - 12 );
+  foot.classList.toggle( 'views-gone', gone );
+  foot.classList.toggle( 'views-least', over && ! gone );
+  foot.classList.toggle( 'views-own', over && ! gone && w.least > width - 12 );
 }
 // the width of a button that says one of two words ("Spread apart" / "Put back"), with the longer of them
 function ownWidth( b ) {
