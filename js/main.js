@@ -701,7 +701,7 @@ function atRest() {
   return new Promise( ( resolve ) => { if ( ! viewer.moving ) resolve(); else restWaiters.push( resolve ); } );
 }
 
-const FULL_PRELOAD_MAX = 260000; // triangles of a view's detailed level above which it is not loaded ahead (the skull with its ear bones: 255,722)
+const FULL_PRELOAD_MAX = 280000; // triangles of a view's detailed level above which it is not loaded ahead (the skull with its ear bones: 255,722; with the nose and ear cartilages too about 267,900)
 function preloadFull() {
   if ( preloaded || ! auto ) return;
   preloaded = true;
