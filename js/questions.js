@@ -327,6 +327,17 @@ export class Engine {
   // one of the questions this engine holds (only those were checked when the file was read)
   _held( q ) { return isPlain( q ) && typeof q.id === 'string' && this.q.get( q.id ) === q; }
   answerOf( q ) { return q.answer !== undefined ? q.answer : q.item; }
+  // The keys of a question's right answer, as its verdict carries them: the set of a "choose all", every accepted
+  // place of a fill (a number as text), a true/false's multiple choice answer, else its one answer. Also asked where a
+  // right answer is written out without a verdict (a question left unanswered, a test read back: js/exam.js).
+  rightOf( q ) {
+    if ( q.kind === 'choose_all' ) return q.right.slice();
+    if ( q.kind === 'true_false' ) { const base = this.q.get( q.base ); return [ base ? this.answerOf( base ) : q.claim ]; }
+    if ( q.kind === 'point_it' ) return [ q.item ];
+    // (what "Show answer" lists: an attachment fill's accept, the muscle's sites only)
+    if ( q.kind === 'fill' ) return q.template === 'number' ? [ String( q.answer ) ] : Array.isArray( q.accept ) ? q.accept.slice() : [ this.answerOf( q ) ];
+    return [ this.answerOf( q ) ];
+  }
   // An answer key's names as the question shows them (its option_names, as on its buttons; a true/false
   // question: its multiple choice's), else the item's names. Used where the right answer is written out.
   answerName( qid, key ) {
@@ -620,18 +631,17 @@ export class Engine {
     }
     if ( q.kind === 'true_false' ) {
       if ( typeof r.pick !== 'boolean' ) return no;
-      const base = this.q.get( q.base );
-      return { valid: true, ok: r.pick === q.answer, right: [ base ? this.answerOf( base ) : q.claim ], claimTrue: q.answer, touched: null, why: null };
+      return { valid: true, ok: r.pick === q.answer, right: this.rightOf( q ), claimTrue: q.answer, touched: null, why: null };
     }
     if ( q.kind === 'choose_all' ) {
       if ( ! Array.isArray( r.picks ) || ! r.picks.length || ! r.picks.every( ( k ) => q.options.includes( k ) ) ) return no;
       const got = new Set( r.picks );
       const ok = got.size === q.right.length && q.right.every( ( k ) => got.has( k ) );
-      return { valid: true, ok, right: q.right.slice(), touched: null, why: null };
+      return { valid: true, ok, right: this.rightOf( q ), touched: null, why: null };
     }
     if ( q.kind === 'point_it' ) {
       // "I don't know, show me": counted as not known, the right place shown
-      if ( r.show === true ) return { valid: true, ok: false, right: [ q.item ], touched: null, why: null, shown: true };
+      if ( r.show === true ) return { valid: true, ok: false, right: this.rightOf( q ), touched: null, why: null, shown: true };
       const t = isPlain( r.tap ) ? r.tap : null;
       if ( ! t || typeof t.part !== 'string' || ! t.part ) return no;
       const part = t.part.replace( /_r$/, '' );
@@ -644,17 +654,18 @@ export class Engine {
         ok = t.area === q.item || ( t.landmark === q.item && near );
         touched = t.area || ( near ? t.landmark : part );
       } else if ( it && it.type === 'group' ) {
-        ok = ( this.groups[ q.item ].parts || [] ).includes( part );
+        // (a group of paired parts lists both sides, "rib_1_r" and "rib_1_l", and a tap names the part without its side:
+        // every tap on a true rib was marked wrong)
+        ok = ( this.groups[ q.item ].parts || [] ).some( ( p ) => p === part || p.replace( /_[rl]$/, '' ) === part );
         touched = part;
       } else {
         ok = part === q.item;
         touched = part;
       }
-      return { valid: true, ok: !! ok, right: [ q.item ], touched, why: null };
+      return { valid: true, ok: !! ok, right: this.rightOf( q ), touched, why: null };
     }
     if ( q.kind === 'fill' ) {
-      // right: what "Show answer" lists (an attachment fill's accept: the muscle's sites only)
-      const right = q.template === 'number' ? [ String( q.answer ) ] : ( Array.isArray( q.accept ) ? q.accept.slice() : [ answer ] );
+      const right = this.rightOf( q );
       if ( r.show === true ) return this._withNames( q, { valid: true, ok: false, right, touched: null, why: null, shown: true } );
       if ( typeof r.typed !== 'string' || ! fold( r.typed ) ) return no;
       let ok;
@@ -678,7 +689,7 @@ export class Engine {
       ok = this._typedRight( q, r.typed, [ answer ] );
     } else return no;
     const why = q.kind === 'mcq' ? options.map( ( key ) => this.why( q, key ) ) : null;
-    return { valid: true, ok, right: [ answer ], touched: null, why };
+    return { valid: true, ok, right: this.rightOf( q ), touched: null, why };
   }
 }
 

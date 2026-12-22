@@ -13,6 +13,7 @@ landscape 1080x810), with touch only, and go through:
 | `fillin` | a fill-in (label) page makes all its figure pages at once, no "Next figures" button, Show answers works |
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
+| `answers` | after a test every question is listed with its own right answer, in words: the data of every view in both languages (`tools/right_answers/check.mjs`, 5 s, also runs by itself), then on the screen the list of misses and the same test opened again from the dashboard (portrait) |
 | `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
 | `flaky` | a server error (HTTP 503) on one file: passing errors are asked again and everything loads; a layer whose files stay missing (the larynx cartilages, the leg's muscles) is left out, the rest works, and a note in the page's language names the layer with a "Try again" (portrait) |
 | `regions` | every ready region opens with its model and no errors (portrait) |

@@ -502,6 +502,68 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22: "The acromion joins …" left unanswered was listed with the answer "acromion", a tooth's number question
+    // with "tooth_11") The data of every view first (tools/right_answers/check.mjs), then on the screen: a test with one
+    // question of every sort, none answered, its list of misses, and the same test opened again from the dashboard.
+    id: 'answers', title: 'After a test every question is listed with its own right answer', orientations: [ 'portrait' ], query: '?section=upper_limb&lang=vi&level=low',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const r = spawnSync( process.execPath, [ path.join( repo, 'tools', 'right_answers', 'check.mjs' ) ], { encoding: 'utf8' } );
+      const lines = ( r.stdout + r.stderr ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: in every view and both languages the listed answer is the question\'s own, in words (tools/right_answers/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
+      const p = t.page;
+      for ( const lang of [ 'vi', 'en' ] ) {
+        await L.dismissHints( p );
+        if ( lang === 'en' ) {
+          await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
+          await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 800 );
+        }
+        await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 60000 } ).catch( () => {} );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
+        const want = await p.evaluate( () => {
+          const f = window.skullApp.review, e = f.engine, lang = document.documentElement.lang, sorts = new Map();
+          for ( const q of e.q.values() ) { const k = q.kind + ' ' + q.template; if ( ! sorts.has( k ) || /^scapula\.acromion$/.test( q.item ) ) sorts.set( k, q ); }
+          const named = ( q, keys ) => keys.map( ( k ) => e.answerName( q.id, k )?.[ lang ] || '(' + k + ' has no name)' ).join( ', ' );
+          const right = ( q ) => named( q, e.view( q ).options.map( ( o ) => o.key ).filter( ( k ) => e.judge( q, { pick: k } ).ok ) );
+          const out = [ ...sorts ].map( ( [ sort, q ] ) => ( { sort, id: q.id, answer: q.kind === 'mcq' || q.kind === 'name_it' ? right( q ) : q.kind === 'choose_all' ? named( q, q.right )
+            : q.kind === 'point_it' ? named( q, [ q.item ] ) : q.kind === 'true_false' ? ( e.judge( q, { pick: true } ).ok ? '' : '(' + right( e.question( q.base ) ) + ')' )
+            : q.template === 'number' ? String( q.answer ) : named( q, e.judge( q, { show: true } ).right ) } ) );
+          f.beginExam( 1, null, { kind: 'quick', timed: false } );
+          f.seq = new f.seq.constructor( f.runner, 'exam', [ ...sorts.values() ].map( ( q ) => ( { id: q.item, q } ) ), {} );
+          f.showCurrent();
+          return out;
+        } );
+        t.ok( want.length >= 8, lang + ': the test holds one question of every sort (' + want.map( ( x ) => x.sort ).join( ', ' ) + ')' );
+        await p.waitForTimeout( 600 );
+        await p.tap( '#exam-finish' ); await p.waitForTimeout( 300 ); await p.tap( '#exam-finish' ); await p.waitForTimeout( 900 );
+        const listed = await p.evaluate( () => [ ...document.querySelectorAll( '#review-panel .rv-misses li.skipped .rv-miss-a' ) ].map( ( x ) => x.innerText.trim() ) );
+        const off = want.filter( ( x, i ) => ! listed[ i ]?.endsWith( x.answer ) ).map( ( x ) => x.id + ': "' + listed[ want.indexOf( x ) ] + '", not "' + x.answer + '"' );
+        t.ok( listed.length === want.length && ! off.length, lang + ': the list of questions left unanswered gives each one\'s own answer (' + listed.length + ')', off.slice( 0, 4 ).join( ' | ' ) );
+        await t.shot( 'answers-list-' + lang, p );
+        // the same test from the dashboard's list of tests: one question at a time
+        await p.tap( '#dash-back' ); await p.waitForTimeout( 700 );
+        const again = await p.evaluate( async () => {
+          const wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), out = [];
+          for ( const b of document.querySelectorAll( '#review-panel .dash-nav-btn' ) ) { if ( document.querySelector( '#dash-history .dash-item' ) ) break; b.click(); await wait( 400 ); }
+          // (the model stands still meanwhile: only the words are read, and each question would turn it to its place)
+          window.skullApp.viewer.suspended = true;
+          document.querySelector( '#dash-history .dash-item' )?.click(); await wait( 300 );
+          for ( let i = 0; i < 40; i ++ ) {
+            out.push( document.querySelector( '#answer-review .rv-answer' )?.innerText.trim() || '' );
+            const next = document.getElementById( 'areview-next' );
+            if ( ! next || next.disabled ) break;
+            next.click(); await wait( 60 );
+          }
+          window.skullApp.viewer.suspended = false; window.skullApp.viewer.requestRender();
+          return out;
+        } );
+        const off2 = want.filter( ( x, i ) => ! again[ i ]?.endsWith( x.answer ) ).map( ( x ) => x.id + ': "' + again[ want.indexOf( x ) ] + '", not "' + x.answer + '"' );
+        t.ok( again.length === want.length && ! off2.length, lang + ': the same test opened again from the dashboard gives the same answers (' + again.length + ')', off2.slice( 0, 4 ).join( ' | ' ) );
+        await t.shot( 'answers-again-' + lang, p );
+      }
+    },
+  },
+  {
     id: 'exam', title: 'Mock exam: part cards stay blocked, hand in, result shown',
     async run( t ) {
       const p = t.page;

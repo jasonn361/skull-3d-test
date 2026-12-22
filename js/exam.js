@@ -144,7 +144,10 @@ export function answerLine( engine, view, verdict ) {
     const q = engine.question( view.qid );
     return q ? q.right.map( ( k ) => nameOf( engine.names( k ) ) || k ).join( ', ' ) : '';
   }
-  const right = verdict && verdict.right && verdict.right.length ? verdict.right : [ view.answer || view.item ].filter( Boolean );
+  // (a question left unanswered, or read back from the list of tests, has no verdict: its answer comes from the question
+  // itself. The item it asks about stood here: "The acromion joins …" gave "acromion", 212 of 12,373 questions)
+  const q = engine.question( view.qid );
+  const right = verdict && verdict.right && verdict.right.length ? verdict.right : q ? engine.rightOf( q ) : [ view.item ];
   return right.map( ( k ) => ( view.template === 'number' && view.kind === 'fill' ? k : nameOf( engine.answerName( view.qid, k ) ) || k ) ).join( ', ' );
 }
 
