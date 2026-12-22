@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 13210,
+   "triangles": 15008,
    "vertices": 6465,
-   "bytes": 509804,
+   "bytes": 576484,
    "bbox": {
     "min": [
      -0.140861,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 33836,
+   "triangles": 37320,
    "vertices": 16778,
-   "bytes": 1252568,
+   "bytes": 1379972,
    "bbox": {
     "min": [
      -0.140861,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 149325,
+   "triangles": 157063,
    "vertices": 74837,
-   "bytes": 5431336,
+   "bytes": 5709784,
    "bbox": {
     "min": [
      -0.140861,
@@ -328,9 +328,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.r",
    "triangles": {
-    "low": 1264,
-    "medium": 2990,
-    "full": 5174
+    "low": 1758,
+    "medium": 3704,
+    "full": 6094
    },
    "bbox": {
     "min": [
@@ -348,7 +348,26 @@
     -0.042383,
     1.054647,
     0.082905
-   ]
+   ],
+   "window": {
+    "full": 3238,
+    "medium": 2019,
+    "low": 979
+   },
+   "window_split": {
+    "full": [
+     6094,
+     3238
+    ],
+    "medium": [
+     3704,
+     2019
+    ],
+    "low": [
+     1758,
+     979
+    ]
+   }
   },
   {
    "id": "muscle.pyramidalis_r",
@@ -394,9 +413,9 @@
    "material": "muscle",
    "source_object": "External abdominal oblique muscle.r",
    "triangles": {
-    "low": 386,
-    "medium": 1410,
-    "full": 7220
+    "low": 492,
+    "medium": 1664,
+    "full": 7848
    },
    "bbox": {
     "min": [
@@ -414,7 +433,26 @@
     -0.072882,
     1.070886,
     0.035159
-   ]
+   ],
+   "window": {
+    "full": 3226,
+    "medium": 833,
+    "low": 245
+   },
+   "window_split": {
+    "full": [
+     7848,
+     3226
+    ],
+    "medium": [
+     1664,
+     833
+    ],
+    "low": [
+     492,
+     245
+    ]
+   }
   },
   {
    "id": "muscle.inguinal_ligament_r",
@@ -460,9 +498,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.r",
    "triangles": {
-    "low": 342,
-    "medium": 1246,
-    "full": 7219
+    "low": 468,
+    "medium": 1592,
+    "full": 8321
    },
    "bbox": {
     "min": [
@@ -480,7 +518,26 @@
     -0.064896,
     1.045593,
     0.034327
-   ]
+   ],
+   "window": {
+    "full": 2766,
+    "medium": 669,
+    "low": 227
+   },
+   "window_split": {
+    "full": [
+     8321,
+     2766
+    ],
+    "medium": [
+     1592,
+     669
+    ],
+    "low": [
+     468,
+     227
+    ]
+   }
   },
   {
    "id": "muscle.cremaster_r",
@@ -526,9 +583,9 @@
    "material": "muscle",
    "source_object": "Transversus abdominis muscle.r",
    "triangles": {
-    "low": 374,
-    "medium": 1366,
-    "full": 7220
+    "low": 560,
+    "medium": 1792,
+    "full": 8516
    },
    "bbox": {
     "min": [
@@ -546,7 +603,26 @@
     -0.068201,
     1.051766,
     0.020376
-   ]
+   ],
+   "window": {
+    "full": 5518,
+    "medium": 1243,
+    "low": 385
+   },
+   "window_split": {
+    "full": [
+     8516,
+     5518
+    ],
+    "medium": [
+     1792,
+     1243
+    ],
+    "low": [
+     560,
+     385
+    ]
+   }
   },
   {
    "id": "muscle.quadratus_lumborum_r",
@@ -823,9 +899,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.l",
    "triangles": {
-    "low": 1264,
-    "medium": 2990,
-    "full": 5174
+    "low": 1738,
+    "medium": 3706,
+    "full": 6044
    },
    "bbox": {
     "min": [
@@ -843,7 +919,26 @@
     0.042488,
     1.054668,
     0.082915
-   ]
+   ],
+   "window": {
+    "full": 3187,
+    "medium": 1988,
+    "low": 969
+   },
+   "window_split": {
+    "full": [
+     6044,
+     3187
+    ],
+    "medium": [
+     3706,
+     1988
+    ],
+    "low": [
+     1738,
+     969
+    ]
+   }
   },
   {
    "id": "muscle.pyramidalis_l",
@@ -889,9 +984,9 @@
    "material": "muscle",
    "source_object": "External abdominal oblique muscle.l",
    "triangles": {
-    "low": 386,
-    "medium": 1410,
-    "full": 7220
+    "low": 492,
+    "medium": 1678,
+    "full": 7842
    },
    "bbox": {
     "min": [
@@ -909,7 +1004,26 @@
     0.072882,
     1.070886,
     0.035158
-   ]
+   ],
+   "window": {
+    "full": 3197,
+    "medium": 844,
+    "low": 245
+   },
+   "window_split": {
+    "full": [
+     7842,
+     3197
+    ],
+    "medium": [
+     1678,
+     844
+    ],
+    "low": [
+     492,
+     245
+    ]
+   }
   },
   {
    "id": "muscle.inguinal_ligament_l",
@@ -955,9 +1069,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.l",
    "triangles": {
-    "low": 342,
-    "medium": 1246,
-    "full": 7220
+    "low": 462,
+    "medium": 1574,
+    "full": 8200
    },
    "bbox": {
     "min": [
@@ -975,7 +1089,26 @@
     0.064896,
     1.045593,
     0.034327
-   ]
+   ],
+   "window": {
+    "full": 2648,
+    "medium": 658,
+    "low": 226
+   },
+   "window_split": {
+    "full": [
+     8200,
+     2648
+    ],
+    "medium": [
+     1574,
+     658
+    ],
+    "low": [
+     462,
+     226
+    ]
+   }
   },
   {
    "id": "muscle.cremaster_l",
@@ -1021,9 +1154,9 @@
    "material": "muscle",
    "source_object": "Transversus abdominis muscle.l",
    "triangles": {
-    "low": 374,
-    "medium": 1366,
-    "full": 7220
+    "low": 560,
+    "medium": 1798,
+    "full": 8540
    },
    "bbox": {
     "min": [
@@ -1041,7 +1174,26 @@
     0.068201,
     1.051766,
     0.020376
-   ]
+   ],
+   "window": {
+    "full": 5546,
+    "medium": 1242,
+    "low": 385
+   },
+   "window_split": {
+    "full": [
+     8540,
+     5546
+    ],
+    "medium": [
+     1798,
+     1242
+    ],
+    "low": [
+     560,
+     385
+    ]
+   }
   },
   {
    "id": "muscle.quadratus_lumborum_l",
@@ -1153,5 +1305,9 @@
  "landmarks": {
   "file": "models/thorax_muscles/landmarks.json",
   "count": 69
+ },
+ "window": {
+  "id": "rectus_sheath",
+  "about": "the front of the rectus sheath: the listed parts' \"window\" triangles (the last of their index) are left out while it is open (tools/trunk_muscles/sheath_window.py)"
  }
 }

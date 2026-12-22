@@ -960,11 +960,11 @@
   },
   "muscle.external_oblique_l": {
    "from": "textbook border",
-   "tendon_share": 0.705
+   "tendon_share": 0.729
   },
   "muscle.external_oblique_r": {
    "from": "textbook border",
-   "tendon_share": 0.701
+   "tendon_share": 0.725
   },
   "muscle.inguinal_ligament_l": {
    "from": "source",
@@ -992,11 +992,11 @@
   },
   "muscle.internal_oblique_l": {
    "from": "textbook border",
-   "tendon_share": 0.833
+   "tendon_share": 0.853
   },
   "muscle.internal_oblique_r": {
    "from": "textbook border",
-   "tendon_share": 0.831
+   "tendon_share": 0.853
   },
   "muscle.levatores_costarum_l": {
    "from": "source",
@@ -1052,11 +1052,11 @@
   },
   "muscle.transversus_abdominis_l": {
    "from": "textbook border",
-   "tendon_share": 0.498
+   "tendon_share": 0.575
   },
   "muscle.transversus_abdominis_r": {
    "from": "textbook border",
-   "tendon_share": 0.5
+   "tendon_share": 0.576
   },
   "muscle.transversus_thoracis_l": {
    "from": "source",

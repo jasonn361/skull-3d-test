@@ -558,6 +558,7 @@ const SECTION_TEXT = {
   picker_group_tissue: {"vi": "Mô xương và mô sụn", "en": "Inside bone and cartilage"},
   picker_region: {"vi": "Vùng", "en": "Region"},
   picker_layers: {"vi": "Lớp", "en": "Layers"},
+  rectus_sheath: {"vi": "Bao cơ thẳng bụng", "en": "Rectus sheath"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
   // ---- stage 3a (her notes): copied by script from stage3a_strings.json, never by hand
   tab_notes: {"vi": "Ghi chú", "en": "Notes"},
