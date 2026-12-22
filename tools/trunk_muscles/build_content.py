@@ -121,7 +121,8 @@ for f in glob.glob(os.path.join(ROOT, 'content/*/relations.json')):
     if os.path.basename(os.path.dirname(f)) == MID: continue
     for r in json.load(open(f, encoding='utf-8'))['relations']: existing.add((r.get('a'), r.get('b'), r.get('type')))
 # a bone place on a relation row is a card id (one card stands for e.g. every thoracic spinous process); the
-# exact landmark ids stay in the facts' "bones" (for painting the attachment on the right vertebra/rib)
+# exact landmark ids stay in the facts' "bones" (for painting the attachment on the right vertebra/rib), and
+# tools/relations/muscles.py puts the exact vertebrae and ribs in the place of the rows made here
 ALLCARDS = {}
 for f in glob.glob(os.path.join(ROOT, 'content/*/cards.json')):
     if os.path.basename(os.path.dirname(f)) == MID: continue
@@ -219,7 +220,9 @@ write(C + 'tips.json', {'version': 1, 'about': 'Trunk muscle memory tips (tools/
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Trunk muscles the bone data does not name (tools/trunk_muscles/build_content.py).', 'entities': entities})
-write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)', 'relations': relations, 'notes': []})
+# (the origins, insertions and nerves of this file are completed by tools/relations/muscles.py: run it after this tool,
+# then names.py, across.mjs and tools/soft_questions/build.py; see tools/relations/README.md)
+write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)', 'relations': relations, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                         'features': {'relations': True},

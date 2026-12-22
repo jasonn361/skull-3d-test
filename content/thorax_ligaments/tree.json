@@ -38,8 +38,8 @@
        "kind": "group",
        "id": "lgg_costovertebral",
        "label": {
-        "vi": "Khớp đầu sườn",
-        "en": "Joint of the head of the rib (costovertebral joint)"
+        "vi": "Khớp sườn – đốt sống",
+        "en": "Costovertebral joint"
        },
        "card": "lgg.costovertebral",
        "children": [

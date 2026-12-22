@@ -19,8 +19,8 @@ def border(v, f):
     return d[c[inv] == 1]
 
 
-def skirt(v, f, bones, deep=1.3, reach=2.2, skip=None):
-    """the skin's open rims are carried on into the bone they end on, so no gap opens along them"""
+def skirt(v, f, bones, deep=1.3, reach=2.2, skip=None, side=False):
+    """the skin's open rims are carried on into the bone they end on, so no gap opens along them; side: a free edge that runs towards the bone stays as it is (else a flap grows in its corner)"""
     b = border(v, f)
     if not len(b):
         return v, f
@@ -38,6 +38,10 @@ def skirt(v, f, bones, deep=1.3, reach=2.2, skip=None):
     ok = np.abs(s) < reach
     if skip is not None:
         ok &= ~skip(v[u])
+    if side:
+        t = np.array([np.subtract(*v[u[nb[i][:2]]]) if len(nb[i]) > 1 else np.zeros(3) for i in range(len(u))])
+        t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]
+        ok &= ~((np.abs(s) > 0.5) & (np.abs(((C - v[u]) / np.maximum(np.abs(s), 1e-9)[:, None] * t).sum(1)) > 0.5))
     w = C - N * deep
     new = len(v) + np.cumsum(ok) - 1
     V = np.vstack([v, w[ok]])

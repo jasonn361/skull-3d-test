@@ -465,6 +465,762 @@
    "vi_sources": [
     "vtt-bai-giang-giai-phau-2026"
    ]
+  },
+  {
+   "id": "lig.transverse_atlas",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngang đốt đội",
+    "en": "transverse ligament of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.alar",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cánh",
+    "en": "alar ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.apical_dens",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng đỉnh răng",
+    "en": "apical ligament of the dens"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.anterior_longitudinal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng dọc trước",
+    "en": "anterior longitudinal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.nuchal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gáy",
+    "en": "nuchal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.anterior_arch",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "cung trước đốt đội",
+    "en": "anterior arch of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt đội",
+    "en": "atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.foramen_magnum",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "lỗ lớn xương chẩm",
+    "en": "foramen magnum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.posterior_arch",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "cung sau đốt đội",
+    "en": "posterior arch of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.tubercle_for_transverse_ligament",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "củ dây chằng ngang",
+    "en": "tubercle for the transverse ligament of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.lateral_mass",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "khối bên đốt đội",
+    "en": "lateral mass of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.dens",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "răng đốt trục",
+    "en": "dens of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt trục",
+    "en": "axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.condyle",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "lồi cầu chẩm",
+    "en": "occipital condyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.apex_of_dens",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "đỉnh răng đốt trục",
+    "en": "apex of the dens"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.body",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "thân đốt trục",
+    "en": "body of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3.body",
+   "layer": "bone",
+   "part": "vertebra_c3",
+   "names": {
+    "vi": "thân đốt sống cổ III",
+    "en": "body of the C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ III",
+    "en": "C3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.body",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "thân đốt sống cổ",
+    "en": "body of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ IV",
+    "en": "C4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5.body",
+   "layer": "bone",
+   "part": "vertebra_c5",
+   "names": {
+    "vi": "thân đốt sống cổ V",
+    "en": "body of the C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ V",
+    "en": "C5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6.body",
+   "layer": "bone",
+   "part": "vertebra_c6",
+   "names": {
+    "vi": "thân đốt sống cổ VI",
+    "en": "body of the C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VI",
+    "en": "C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.body",
+   "layer": "bone",
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "thân đốt sống cổ VII",
+    "en": "body of the C7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VII",
+    "en": "C7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1.body",
+   "layer": "bone",
+   "part": "vertebra_t1",
+   "names": {
+    "vi": "thân đốt sống ngực I",
+    "en": "body of the T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực I",
+    "en": "T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2.body",
+   "layer": "bone",
+   "part": "vertebra_t2",
+   "names": {
+    "vi": "thân đốt sống ngực II",
+    "en": "body of the T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực II",
+    "en": "T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3.body",
+   "layer": "bone",
+   "part": "vertebra_t3",
+   "names": {
+    "vi": "thân đốt sống ngực III",
+    "en": "body of the T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực III",
+    "en": "T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4.body",
+   "layer": "bone",
+   "part": "vertebra_t4",
+   "names": {
+    "vi": "thân đốt sống ngực IV",
+    "en": "body of the T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực IV",
+    "en": "T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5.body",
+   "layer": "bone",
+   "part": "vertebra_t5",
+   "names": {
+    "vi": "thân đốt sống ngực V",
+    "en": "body of the T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực V",
+    "en": "T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.body",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "thân đốt sống ngực VI",
+    "en": "body of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VI",
+    "en": "T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7.body",
+   "layer": "bone",
+   "part": "vertebra_t7",
+   "names": {
+    "vi": "thân đốt sống ngực VII",
+    "en": "body of the T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VII",
+    "en": "T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.body",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "thân đốt sống ngực",
+    "en": "body of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9.body",
+   "layer": "bone",
+   "part": "vertebra_t9",
+   "names": {
+    "vi": "thân đốt sống ngực IX",
+    "en": "body of the T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực IX",
+    "en": "T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10.body",
+   "layer": "bone",
+   "part": "vertebra_t10",
+   "names": {
+    "vi": "thân đốt sống ngực X",
+    "en": "body of the T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực X",
+    "en": "T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11.body",
+   "layer": "bone",
+   "part": "vertebra_t11",
+   "names": {
+    "vi": "thân đốt sống ngực XI",
+    "en": "body of the T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực XI",
+    "en": "T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t12.body",
+   "layer": "bone",
+   "part": "vertebra_t12",
+   "names": {
+    "vi": "thân đốt sống ngực XII",
+    "en": "body of the T12 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực XII",
+    "en": "T12 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1.body",
+   "layer": "bone",
+   "part": "vertebra_l1",
+   "names": {
+    "vi": "thân đốt sống thắt lưng I",
+    "en": "body of the L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng I",
+    "en": "L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2.body",
+   "layer": "bone",
+   "part": "vertebra_l2",
+   "names": {
+    "vi": "thân đốt sống thắt lưng II",
+    "en": "body of the L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng II",
+    "en": "L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.body",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "thân đốt sống thắt lưng",
+    "en": "body of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng III",
+    "en": "L3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4.body",
+   "layer": "bone",
+   "part": "vertebra_l4",
+   "names": {
+    "vi": "thân đốt sống thắt lưng IV",
+    "en": "body of the L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng IV",
+    "en": "L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5.body",
+   "layer": "bone",
+   "part": "vertebra_l5",
+   "names": {
+    "vi": "thân đốt sống thắt lưng V",
+    "en": "body of the L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng V",
+    "en": "L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.base",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "nền xương cùng",
+    "en": "base of the sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cùng",
+    "en": "sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.anterior_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "củ trước đốt đội",
+    "en": "anterior tubercle of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.pelvic_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "mặt chậu hông xương cùng",
+    "en": "pelvic surface of the sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.sacral_canal",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "ống cùng",
+    "en": "sacral canal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.lamina",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mảnh cung đốt trục",
+    "en": "lamina of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.lamina",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mảnh cung đốt sống ngực VI",
+    "en": "lamina of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mỏm gai đốt trục",
+    "en": "spinous process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.spinous_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm gai đốt sống ngực VI",
+    "en": "spinous process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VII",
+    "en": "spinous process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.median_sacral_crest",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "mào cùng giữa",
+    "en": "median sacral crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.posterior_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "củ sau đốt đội",
+    "en": "posterior tubercle of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực VI",
+    "en": "transverse process of the T6 vertebra"
+   },
+   "vi_status": "checked"
   }
  ]
 }

@@ -1,0 +1,1228 @@
+{
+ "version": 1,
+ "pack": "lower_limb_vessels",
+ "about": "The vessels of the lower limb (tools/vessels/build_content.py leg).",
+ "entities": [
+  {
+   "id": "artery.femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch đùi",
+    "en": "femoral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superficial_epigastric",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch thượng vị nông",
+    "en": "superficial epigastric artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superficial_circumflex_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ chậu nông",
+    "en": "superficial circumflex iliac artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superficial_external_pudendal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch thẹn ngoài nông",
+    "en": "superficial external pudendal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_external_pudendal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch thẹn ngoài sâu",
+    "en": "deep external pudendal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch đùi sâu",
+    "en": "deep artery of thigh"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ đùi ngoài",
+    "en": "lateral circumflex femoral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.medial_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ đùi trong",
+    "en": "medial circumflex femoral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.perforating",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch xuyên",
+    "en": "perforating arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.descending_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối xuống",
+    "en": "descending genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.popliteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch khoeo",
+    "en": "popliteal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.sural",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bụng chân",
+    "en": "sural arteries",
+    "vi_alt": [
+     "các động mạch cơ bụng chân"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.middle_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối giữa",
+    "en": "middle genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_medial_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối trên trong",
+    "en": "superior medial genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_lateral_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối trên ngoài",
+    "en": "superior lateral genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_medial_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối dưới trong",
+    "en": "inferior medial genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_lateral_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối dưới ngoài",
+    "en": "inferior lateral genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.genicular_anastomosis",
+   "layer": "vessel",
+   "names": {
+    "vi": "mạng mạch khớp gối",
+    "en": "genicular anastomosis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chày trước",
+    "en": "anterior tibial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_tibial_recurrent",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược chày trước",
+    "en": "anterior tibial recurrent artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_tibial_recurrent",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch quặt ngược chày sau",
+    "en": "posterior tibial recurrent artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_lateral_malleolar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mắt cá trước ngoài",
+    "en": "anterior lateral malleolar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_medial_malleolar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mắt cá trước trong",
+    "en": "anterior medial malleolar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsalis_pedis",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mu chân",
+    "en": "dorsalis pedis artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_tarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cổ chân ngoài",
+    "en": "lateral tarsal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.medial_tarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cổ chân trong",
+    "en": "medial tarsal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.arcuate",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cung",
+    "en": "arcuate artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsal_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch mu đốt bàn chân",
+    "en": "dorsal metatarsal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsal_digital_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch mu ngón chân",
+    "en": "dorsal digital arteries of foot"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "nhánh gan chân sâu",
+    "en": "deep plantar artery",
+    "vi_alt": [
+     "động mạch gan chân sâu"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chày sau",
+    "en": "posterior tibial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.fibular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mác",
+    "en": "fibular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.medial_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gan chân trong",
+    "en": "medial plantar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gan chân ngoài",
+    "en": "lateral plantar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_plantar_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung mạch gan chân sâu",
+    "en": "deep plantar arch",
+    "vi_alt": [
+     "cung gan chân sâu"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.plantar_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan đốt bàn chân",
+    "en": "plantar metatarsal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.common_plantar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón chân chung",
+    "en": "common plantar digital arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.proper_plantar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón chân riêng",
+    "en": "proper plantar digital arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mông trên",
+    "en": "superior gluteal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mông dưới",
+    "en": "inferior gluteal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.obturator",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bịt",
+    "en": "obturator artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch đùi",
+    "en": "femoral vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.deep_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch đùi sâu",
+    "en": "deep vein of thigh"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.lateral_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mũ đùi ngoài",
+    "en": "lateral circumflex femoral veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.medial_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mũ đùi trong",
+    "en": "medial circumflex femoral veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.perforating",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch xuyên",
+    "en": "perforating veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.popliteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch khoeo",
+    "en": "popliteal vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gối",
+    "en": "genicular veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.anterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch chày trước",
+    "en": "anterior tibial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.posterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch chày sau",
+    "en": "posterior tibial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.fibular",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mác",
+    "en": "fibular veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.medial_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan chân trong",
+    "en": "medial plantar veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.lateral_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan chân ngoài",
+    "en": "lateral plantar veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.plantar_venous_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch gan chân",
+    "en": "plantar venous arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.plantar_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan đốt bàn chân",
+    "en": "plantar metatarsal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.plantar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan ngón chân",
+    "en": "plantar digital veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mông trên",
+    "en": "superior gluteal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.inferior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mông dưới",
+    "en": "inferior gluteal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_venous_arch_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch mu chân",
+    "en": "dorsal venous arch of foot"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu đốt bàn chân",
+    "en": "dorsal metatarsal veins"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.dorsal_digital_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu ngón chân",
+    "en": "dorsal digital veins of foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.intercapitular_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian chỏm",
+    "en": "intercapitular veins of foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.great_saphenous",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch hiển lớn",
+    "en": "great saphenous vein",
+    "vi_alt": [
+     "tĩnh mạch hiển dài"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superficial_circumflex_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch mũ chậu nông",
+    "en": "superficial circumflex iliac vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.external_pudendal",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch thẹn ngoài nông",
+    "en": "external pudendal veins",
+    "vi_alt": [
+     "các tĩnh mạch thẹn ngoài"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superficial_epigastric",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch thượng vị nông",
+    "en": "superficial epigastric vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.small_saphenous",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch hiển bé",
+    "en": "small saphenous vein",
+    "vi_alt": [
+     "tĩnh mạch hiển nhỏ"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.external_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chậu ngoài",
+    "en": "external iliac artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.internal_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chậu trong",
+    "en": "internal iliac artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.external_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch chậu ngoài",
+    "en": "external iliac vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.internal_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch chậu trong",
+    "en": "internal iliac vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gluteus_maximus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gluteus_medius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gluteus_minimus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tensor_fasciae_latae",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.piriformis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superior_gemellus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.quadratus_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.obturator_externus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.sartorius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.vastus_lateralis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.vastus_medialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.vastus_intermedius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectineus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_magnus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gracilis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.biceps_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.short_head_of_biceps_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.semitendinosus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.semimembranosus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tibialis_anterior",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_hallucis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.fibularis_tertius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.fibularis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.fibularis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gastrocnemius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.plantaris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.soleus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.popliteus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tibialis_posterior",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_hallucis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_hallucis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_hallucis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_hallucis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.quadratus_plantae",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_hallucis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.dorsal_interossei",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.plantar_interossei",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "space.greater_sciatic_foramen",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "lỗ ngồi lớn",
+    "en": "greater sciatic foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "space.popliteal_fossa",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "hố khoeo",
+    "en": "popliteal fossa"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia.medial_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "tibia",
+   "names": {
+    "vi": "mắt cá trong",
+    "en": "medial malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chày",
+    "en": "tibia"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_5.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metatarsal_5",
+   "names": {
+    "vi": "nền xương đốt bàn chân V",
+    "en": "base of the fifth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân V",
+    "en": "fifth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.medial_epicondyle",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "mỏm trên lồi cầu trong",
+    "en": "medial epicondyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đùi",
+    "en": "femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula.lateral_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "fibula",
+   "names": {
+    "vi": "mắt cá ngoài",
+    "en": "lateral malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mác",
+    "en": "fibula"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

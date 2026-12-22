@@ -12,6 +12,8 @@ from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 
 W_, SPOT, OVER, MOST = 600, 1.5, 0.08, 0.5  # pixels a side; mm2; mm
+COVER = {f"lig.external_intercostal_membrane_{s}": [f"muscle.{m}_intercostals_{s}" for m in ("internal", "innermost")] for s in "rl"}
+COVERS = (12.0, 0.3, 1.6)  # these lie in front of a muscle: a spot of it up to 12 mm2 is covered again, .3 mm over it
 
 
 def moved(region, lv):
@@ -25,7 +27,8 @@ def moved(region, lv):
     return S, T
 
 
-def look(P, lig, B):
+def look(P, lig, B, behind=()):
+    """behind: muscles that lie behind some of the ligaments (COVER)"""
     ks = list(P)
     T = np.vstack([P[k][0][P[k][1]] for k in ks])
     own = np.concatenate([np.full(len(P[k][1]), i) for i, k in enumerate(ks)])
@@ -55,7 +58,7 @@ def look(P, lig, B):
             for i in np.unique(I[I >= 0]):
                 lb, n = nd.label(I == i)
                 a = np.bincount(lb.ravel(), minlength=n + 1)[1:] * s * s
-                z_ = np.nonzero(a < SPOT)[0]
+                z_ = np.nonzero(a < (COVERS[0] if ks[i] in behind else SPOT))[0]
                 if not len(z_):
                     continue
                 ob = nd.find_objects(lb)
@@ -66,6 +69,8 @@ def look(P, lig, B):
                     J = I[sl][ring]
                     j = np.bincount(J + 1).argmax() - 1
                     if j < 0 or j == i or not L[j] or (J == j).mean() < 0.9:
+                        continue
+                    if ks[i] in behind and ks[i] not in COVER.get(ks[j], ()):
                         continue
                     A, R = X[sl][g], X[sl][ring & (I[sl] == j)]
                     if np.median(cKDTree(A).query(R)[0]) > max(0.35, 3 * s):
@@ -89,14 +94,15 @@ def clean(region, lv, joints, rounds=4):
     Bl = tk.balls(joints, lv)
     lig = {*S, *OL}
     bone = tk.Solid(list(Bn.values()))
+    M = {k: x for k, x in (tk.load(mr, lv, tk.MUSC) if set(S) & set(COVER) else {}).items() if any(k in c for c in COVER.values())}
     mid = {
-        **{k: -1.0 for k in Bn},
+        **{k: -1.0 for k in [*Bn, *M]},
         **{k: float(np.median(bone.sd(x[0])[0])) for k, x in OL.items()},
         **{k: float(np.median(bone.sd(V[k][S[k][2]])[0])) for k in S},
     }
     best = None
     for it in range(rounds + 1):
-        o = [x for x in look({**Bn, **OL, **{k: (V[k], S[k][1]) for k in S}}, lig, Bl) if mid[x[1]] < mid[x[2]]]
+        o = [x for x in look({**Bn, **OL, **M, **{k: (V[k], S[k][1]) for k in S}}, lig, Bl, M) if mid[x[1]] < mid[x[2]]]
         print(region, lv, joints, f"round {it}:", *tell(o), flush=True)
         z = sum(x[0] for x in o if x[2] in S)
         if best is None or z < best[0] - 0.05:
@@ -104,7 +110,7 @@ def clean(region, lv, joints, rounds=4):
         elif it > 1:
             break  # (no better any more)
         by = collections.defaultdict(list)
-        [by[x[2]].append(x[3]) for x in o if x[2] in S]
+        [by[x[2]].append((x[3], COVERS[1:] if x[1] in M else (OVER, MOST))) for x in o if x[2] in S]
         if it == rounds or not by:
             break
         for k, A in by.items():
@@ -112,7 +118,9 @@ def clean(region, lv, joints, rounds=4):
             top = S[k][2]
             fo = f[top[f].all(1)]
             v = V[k]
-            A = np.vstack(A)
+            over = np.concatenate([np.full(len(x), o[0]) for x, o in A])
+            most = max(o[1] for _, o in A)
+            A = np.vstack([x for x, _ in A])
             if not len(fo):
                 continue
             n = vnormals(v, fo)
@@ -122,14 +130,14 @@ def clean(region, lv, joints, rounds=4):
             I = np.asarray(I).ravel()
             fn = fnormals(v, fo)[0]
             h = ((A - C) * fn[I]).sum(1)
-            q = (np.sqrt(d2) < 1.0) & (h > -0.05)
+            q = (np.sqrt(d2) < np.where(over > OVER, 2.0, 1.0)) & (h > -0.05)
             up = np.zeros(len(v))
             for c in range(3):
-                np.maximum.at(up, fo[I[q]][:, c], np.maximum(h[q], 0) + OVER)
+                np.maximum.at(up, fo[I[q]][:, c], np.maximum(h[q], 0) + over[q])
             x = v + n * up[:, None]
             mv = x - T0[k]
             l = np.linalg.norm(mv, axis=1)
-            V[k] = T0[k] + mv * np.minimum(1.0, MOST / np.maximum(l, 1e-9))[:, None]
+            V[k] = T0[k] + mv * np.minimum(1.0, most / np.maximum(l, 1e-9))[:, None]
     V = best[1]
     return {k: V[k] - T0[k] for k in V if np.abs(V[k] - T0[k]).max() > 1e-4}
 

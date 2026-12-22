@@ -116,6 +116,25 @@ INFO = {
         'a': ('binds the talus to the calcaneus', 'nối chặt xương sên với xương gót', ['kh-joints-ligaments-foot', 'wp-interosseous-talocalcaneal-ligament'])},
 }
 
+# Where these attach, by their "o" above: the rows of the Relations tab that the lower limb's own rows leave out (their
+# cards had none, 2026-12-22). The zona orbicularis has no end of its own: it is a ring of the capsule's fibres.
+_FIBULAR_HEAD = ['fibula.head', 'tibia.lateral_condyle']
+ATTACH = {
+    'hip_capsule': ['hip_bone.acetabular_margin', 'femur.intertrochanteric_line', 'femur.neck'],
+    'pubofemoral': ['hip_bone.superior_pubic_ramus', 'femur.intertrochanteric_line'],
+    'ischiofemoral': ['hip_bone.ischium', 'femur.greater_trochanter'],
+    'knee_capsule': ['femur', 'tibia', 'patella'],
+    'transverse_knee': ['lig.lateral_meniscus', 'lig.medial_meniscus'],
+    'oblique_popliteal': ['femur.lateral_condyle'],
+    'arcuate_popliteal': ['fibula.head'],
+    'superior_tibiofibular_capsule': _FIBULAR_HEAD,
+    'anterior_fibular_head': _FIBULAR_HEAD,
+    'posterior_fibular_head': _FIBULAR_HEAD,
+    'anterior_tibiofibular': ['tibia', 'fibula.lateral_malleolus'],
+    'posterior_tibiofibular': ['tibia', 'fibula.lateral_malleolus'],
+    'interosseous_talocalcaneal': ['talus.talar_sulcus', 'calcaneus.calcaneal_sulcus'],
+}
+
 # tips: the bones' cruciate tips (intercondylar fossa of the femur) also on the cruciate ligaments' cards
 COPY_TIPS = {'anterior_cruciate': ['femur.intercondylar_fossa.t4', 'femur.intercondylar_fossa.r2'],
              'posterior_cruciate': ['femur.intercondylar_fossa.t4', 'femur.intercondylar_fossa.r2']}

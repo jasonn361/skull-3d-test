@@ -103,7 +103,9 @@ def fit(W):
     )
     for s in "rl":
         q = "external_intercostal_membrane_" + s
-        W.skin(q, RB, src=W.outer(q, RB), L=2.0, rho=5.0, m=0.25, lay=0.2, n=40, relax=10, reach=3.6)  # (its edges reach the ribs)
+        W.skin(
+            q, RB, src=W.outer(q, RB), L=2.0, rho=5.0, m=0.25, lay=0.2, n=40, relax=10, reach=3.6, side=True
+        )  # (its edges reach the ribs)
     J = joints(W)
     for q, (j, h, a) in J.items():
         print(q, j.round(1), "height", round(h, 1), "from", a.round(2))

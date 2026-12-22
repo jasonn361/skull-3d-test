@@ -1,8 +1,216 @@
 {
  "version": 1,
  "pack": "lower_limb_ligaments",
- "about": "the foot's ligaments and the knee extras: the bones each attaches to (tools/ligaments/foot_data.py, knee_data.py); the other leg ligaments are named by the lower limb's own rows",
+ "about": "where the ligaments attach that the lower limb's own rows do not name (tools/ligaments/lig_info.py, foot_data.py, knee_data.py)",
  "relations": [
+  {
+   "id": "r.l.hip_capsule.hip_bone.acetabular_margin",
+   "type": "attaches_to",
+   "a": "lig.hip_capsule",
+   "b": "hip_bone.acetabular_margin",
+   "depth": "core",
+   "fact": "f.l.hip_capsule.o"
+  },
+  {
+   "id": "r.l.hip_capsule.femur.intertrochanteric_line",
+   "type": "attaches_to",
+   "a": "lig.hip_capsule",
+   "b": "femur.intertrochanteric_line",
+   "depth": "core",
+   "fact": "f.l.hip_capsule.o"
+  },
+  {
+   "id": "r.l.hip_capsule.femur.neck",
+   "type": "attaches_to",
+   "a": "lig.hip_capsule",
+   "b": "femur.neck",
+   "depth": "core",
+   "fact": "f.l.hip_capsule.o"
+  },
+  {
+   "id": "r.l.pubofemoral.hip_bone.superior_pubic_ramus",
+   "type": "attaches_to",
+   "a": "lig.pubofemoral",
+   "b": "hip_bone.superior_pubic_ramus",
+   "depth": "core",
+   "fact": "f.l.pubofemoral.o"
+  },
+  {
+   "id": "r.l.pubofemoral.femur.intertrochanteric_line",
+   "type": "attaches_to",
+   "a": "lig.pubofemoral",
+   "b": "femur.intertrochanteric_line",
+   "depth": "core",
+   "fact": "f.l.pubofemoral.o"
+  },
+  {
+   "id": "r.l.ischiofemoral.hip_bone.ischium",
+   "type": "attaches_to",
+   "a": "lig.ischiofemoral",
+   "b": "hip_bone.ischium",
+   "depth": "core",
+   "fact": "f.l.ischiofemoral.o"
+  },
+  {
+   "id": "r.l.ischiofemoral.femur.greater_trochanter",
+   "type": "attaches_to",
+   "a": "lig.ischiofemoral",
+   "b": "femur.greater_trochanter",
+   "depth": "core",
+   "fact": "f.l.ischiofemoral.o"
+  },
+  {
+   "id": "r.l.knee_capsule.femur",
+   "type": "attaches_to",
+   "a": "lig.knee_capsule",
+   "b": "femur",
+   "depth": "core",
+   "fact": "f.l.knee_capsule.o"
+  },
+  {
+   "id": "r.l.knee_capsule.tibia",
+   "type": "attaches_to",
+   "a": "lig.knee_capsule",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.l.knee_capsule.o"
+  },
+  {
+   "id": "r.l.knee_capsule.patella",
+   "type": "attaches_to",
+   "a": "lig.knee_capsule",
+   "b": "patella",
+   "depth": "core",
+   "fact": "f.l.knee_capsule.o"
+  },
+  {
+   "id": "r.l.transverse_knee.lig.lateral_meniscus",
+   "type": "attaches_to",
+   "a": "lig.transverse_knee",
+   "b": "lig.lateral_meniscus",
+   "depth": "core",
+   "fact": "f.l.transverse_knee.o"
+  },
+  {
+   "id": "r.l.transverse_knee.lig.medial_meniscus",
+   "type": "attaches_to",
+   "a": "lig.transverse_knee",
+   "b": "lig.medial_meniscus",
+   "depth": "core",
+   "fact": "f.l.transverse_knee.o"
+  },
+  {
+   "id": "r.l.oblique_popliteal.femur.lateral_condyle",
+   "type": "attaches_to",
+   "a": "lig.oblique_popliteal",
+   "b": "femur.lateral_condyle",
+   "depth": "core",
+   "fact": "f.l.oblique_popliteal.o"
+  },
+  {
+   "id": "r.l.arcuate_popliteal.fibula.head",
+   "type": "attaches_to",
+   "a": "lig.arcuate_popliteal",
+   "b": "fibula.head",
+   "depth": "core",
+   "fact": "f.l.arcuate_popliteal.o"
+  },
+  {
+   "id": "r.l.superior_tibiofibular_capsule.fibula.head",
+   "type": "attaches_to",
+   "a": "lig.superior_tibiofibular_capsule",
+   "b": "fibula.head",
+   "depth": "core",
+   "fact": "f.l.superior_tibiofibular_capsule.o"
+  },
+  {
+   "id": "r.l.superior_tibiofibular_capsule.tibia.lateral_condyle",
+   "type": "attaches_to",
+   "a": "lig.superior_tibiofibular_capsule",
+   "b": "tibia.lateral_condyle",
+   "depth": "core",
+   "fact": "f.l.superior_tibiofibular_capsule.o"
+  },
+  {
+   "id": "r.l.anterior_fibular_head.fibula.head",
+   "type": "attaches_to",
+   "a": "lig.anterior_fibular_head",
+   "b": "fibula.head",
+   "depth": "core",
+   "fact": "f.l.anterior_fibular_head.o"
+  },
+  {
+   "id": "r.l.anterior_fibular_head.tibia.lateral_condyle",
+   "type": "attaches_to",
+   "a": "lig.anterior_fibular_head",
+   "b": "tibia.lateral_condyle",
+   "depth": "core",
+   "fact": "f.l.anterior_fibular_head.o"
+  },
+  {
+   "id": "r.l.posterior_fibular_head.fibula.head",
+   "type": "attaches_to",
+   "a": "lig.posterior_fibular_head",
+   "b": "fibula.head",
+   "depth": "core",
+   "fact": "f.l.posterior_fibular_head.o"
+  },
+  {
+   "id": "r.l.posterior_fibular_head.tibia.lateral_condyle",
+   "type": "attaches_to",
+   "a": "lig.posterior_fibular_head",
+   "b": "tibia.lateral_condyle",
+   "depth": "core",
+   "fact": "f.l.posterior_fibular_head.o"
+  },
+  {
+   "id": "r.l.anterior_tibiofibular.tibia",
+   "type": "attaches_to",
+   "a": "lig.anterior_tibiofibular",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.l.anterior_tibiofibular.o"
+  },
+  {
+   "id": "r.l.anterior_tibiofibular.fibula.lateral_malleolus",
+   "type": "attaches_to",
+   "a": "lig.anterior_tibiofibular",
+   "b": "fibula.lateral_malleolus",
+   "depth": "core",
+   "fact": "f.l.anterior_tibiofibular.o"
+  },
+  {
+   "id": "r.l.posterior_tibiofibular.tibia",
+   "type": "attaches_to",
+   "a": "lig.posterior_tibiofibular",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.l.posterior_tibiofibular.o"
+  },
+  {
+   "id": "r.l.posterior_tibiofibular.fibula.lateral_malleolus",
+   "type": "attaches_to",
+   "a": "lig.posterior_tibiofibular",
+   "b": "fibula.lateral_malleolus",
+   "depth": "core",
+   "fact": "f.l.posterior_tibiofibular.o"
+  },
+  {
+   "id": "r.l.interosseous_talocalcaneal.talus.talar_sulcus",
+   "type": "attaches_to",
+   "a": "lig.interosseous_talocalcaneal",
+   "b": "talus.talar_sulcus",
+   "depth": "core",
+   "fact": "f.l.interosseous_talocalcaneal.o"
+  },
+  {
+   "id": "r.l.interosseous_talocalcaneal.calcaneus.calcaneal_sulcus",
+   "type": "attaches_to",
+   "a": "lig.interosseous_talocalcaneal",
+   "b": "calcaneus.calcaneal_sulcus",
+   "depth": "core",
+   "fact": "f.l.interosseous_talocalcaneal.o"
+  },
   {
    "id": "r.l.lateral_talocalcaneal.talus",
    "type": "attaches_to",

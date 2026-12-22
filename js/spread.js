@@ -339,6 +339,9 @@ export class SpreadWorld {
     if ( ! this.homes.length ) this.homes.push( whole );
     for ( const k of this.parts.keys() ) if ( ! this._homeOf.has( k ) ) this._homeOf.set( k, this.homes.length > 1 ? { ...whole, side: null } : this.homes[ 0 ] );
     this.side = this.homes.length === 1 ? this.homes[ 0 ].side : null; // (plan's own reading of it; else by part: crosses)
+    // a limb drawn on one side only beside a region with two: the way round the left rib is not the mirror image
+    // of the way round the right one, where the arm is (see plannedSteps)
+    this.oneSided = this.homes.length > 1 && this.homes.some( ( h ) => ! h.mid );
     // mirrored parts: the centre of one, mirrored in the midline, is the centre of the other
     this.twin = new Map();
     if ( this.mid ) {
@@ -442,7 +445,7 @@ export class SpreadWorld {
     let p = this._plans.get( sel );
     if ( ! p && this.R.aside > 0 ) {
       // (a mirrored pair: one side is worked out, the other is its mirror image)
-      const tw = this.twin.get( sel ), other = tw && this.solid( tw ) && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at;
+      const tw = ! this.oneSided && this.twin.get( sel ), other = tw && this.solid( tw ) && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at;
       const eye = this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ], out = this.outer( sel );
       p = other ? this.mirrorPlan( yield* this._aside( tw, out ? this.mirror( eye ) : eye ) ) : yield* this._aside( sel, eye );
       if ( this.solid( sel ) && ! this.missing().length ) { this._plans.set( sel, p ); if ( tw && this.solid( tw ) && ! out ) this._plans.set( tw, this.mirrorPlan( p ) ); }
@@ -938,6 +941,7 @@ export class SpreadWorld {
       push( mean );
       for ( const U of [ ...us ].sort( ( a, b ) => size.get( b ) * len( own0.get( b ) ) - size.get( a ) * len( own0.get( a ) ) ) ) if ( ! still( own0.get( U ) ) ) push( fl( unit( own0.get( U ) ) ) );
       push( fl( unit( sub( mul( cc, 1 / w ), S.c ) ) ) );
+      if ( this.homes.length > 1 && us.length > 1 ) for ( const d of DIRS ) push( fl( d ) );
       const gap = Math.max( 0, ...us.map( ( U ) => ( U.touch ? U.gap || 0 : 0 ) ) );
       // (no further than the parts that touch the selected part had to go on their own, by half
       // again: a piece that would have to go further is split instead)
@@ -1019,18 +1023,24 @@ export class SpreadWorld {
         // where that is clear; else the nearest clear place along its own line or any of the
         // cube's directions: a part wedged between two pieces, the vomer between the upper jaw
         // and the sphenoid, is never left inside one of them)
-        const okAt = ( v ) => ! hitsPlaced( us, v ) && ! inSel( U0, v ) && out( U0, v ) && path( U0, v ) && ! this.crosses( U0.ids, v );
+        // (first a place where it does not stand in front of the selected part; any other only when there is none)
+        let see = true, at_ = null;
+        const okAt = ( v ) => ! hitsPlaced( us, v ) && ! inSel( U0, v ) && out( U0, v ) && path( U0, v ) && ! this.crosses( U0.ids, v ) && ( ! see || ! covers( U0.ids, v ) );
         const byNear_ = placed.filter( ( P ) => ! P.us.some( ( Y ) => Y.row ) ).sort( ( a, b ) => ( P => P.us.some( ( Y ) => meets( U0, Y ) ) ? 0 : 1 )( a ) - ( P => P.us.some( ( Y ) => meets( U0, Y ) ) ? 0 : 1 )( b ) || len( sub( a.v, o ) ) - len( sub( b.v, o ) ) );
-        const Q = byNear_.find( ( P ) => okAt( P.v ) );
-        if ( Q ) v0 = Q.v;
-        else {
-          let best_ = null;
-          for ( const d of [ d0, ...DIRS ] ) for ( let t = step; t <= len( o ) + 0.1 && ( ! best_ || len( sub( mul( d, t ), o ) ) < best_.f ); t += step ) {
-            const v = mul( d, t );
-            if ( okAt( v ) ) { const f = len( sub( v, o ) ); if ( ! best_ || f < best_.f ) best_ = { v, f }; break; }
+        for ( ; ; see = false ) {
+          const Q = byNear_.find( ( P ) => okAt( P.v ) );
+          if ( Q ) at_ = Q.v;
+          else {
+            let best_ = null;
+            for ( const d of [ d0, ...DIRS ] ) for ( let t = step; t <= len( o ) + 0.1 && ( ! best_ || len( sub( mul( d, t ), o ) ) < best_.f ); t += step ) {
+              const v = mul( d, t );
+              if ( okAt( v ) ) { const f = len( sub( v, o ) ); if ( ! best_ || f < best_.f ) best_ = { v, f }; break; }
+            }
+            if ( best_ ) at_ = best_.v;
           }
-          if ( best_ ) v0 = best_.v;
+          if ( at_ || ! see ) break;
         }
+        if ( at_ ) v0 = at_;
       }
       put( us, v0 );
     }
@@ -1065,6 +1075,8 @@ export class SpreadWorld {
         if ( again ) break;
       }
     }
+    // In a view of several regions, then: as few joints open as these places allow.
+    if ( this.homes.length > 1 ) yield* this._rejoin( { units, placed, mid, mirrors, inSel, out, covers, path, short, meets, mate, near_ } );
     // Last, what touches nothing (the hyoid, the coccyx, a floating rib without its vertebra) goes along with
     // the part it hangs on (see hanging), where it is clear there, so that it is not left behind in the air.
     // All of them at once, one hangs on another; one that is not clear stays, with what hangs on it and its
@@ -1088,6 +1100,94 @@ export class SpreadWorld {
       break;
     }
     return placed;
+  }
+
+  // In a view of several regions, after the pieces are placed: for the place v of each piece in turn, the set of parts
+  // (with their mirror images at the mirror of v) that should go there too, so that the fewest joints are open. A
+  // smallest cut finds it exactly: a joint between a part that goes and one that stays costs one, a part that is not
+  // clear of the selected part there cannot go, and a part takes along what it would run into there. What cannot go
+  // and what runs into what is asked only of the parts that the cut wants to move, and the cut made again with the
+  // answers. The place that closes the most joints goes first, until none closes any.
+  *_rejoin( c ) {
+    const { units, placed, mid, mirrors, inSel, out, covers, path, short, meets, mate, near_ } = c, N = units.length, INF = 1e6;
+    const no = new Map( units.map( ( U, i ) => [ U, i ] ) ), twin = units.map( ( U ) => ( mid && mirrors( U ) ? no.get( mate( U ) ) : - 1 ) ); // (-1: no mirror image; itself: on the midline)
+    const pairs = [];
+    for ( let i = 0; i < N; i ++ ) for ( let j = i + 1; j < N; j ++ ) if ( meets( units[ i ], units[ j ] ) ) pairs.push( [ i, j ] );
+    // (the places, by number: what was asked of a part at one of them is asked once)
+    const spots = [], spot = ( v ) => { const i = spots.findIndex( ( w ) => near_( v, w ) ); return i >= 0 ? i : spots.push( v ) - 1; };
+    const at = units.map( ( U ) => spot( U.v ) ), other = [], mirrored = ( a ) => ( other[ a ] ??= spot( this.mirror( spots[ a ] ) ) );
+    const mayGo = new Map(), runs = new Map();
+    const may = ( i, a ) => {
+      const k = i * 1024 + a; let r = mayGo.get( k );
+      if ( r === undefined ) { const U = units[ i ], v = spots[ a ]; mayGo.set( k, r = ! U.row && ! U.lead && ! ( U.touch && len( v ) < ( U.gap || 0 ) - 1e-9 ) && ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v ) && path( U, v ) ); }
+      return r;
+    };
+    const hit = ( i, a, j, b ) => {
+      const k = ( ( i * N + j ) * 1024 + a ) * 1024 + b; let r = runs.get( k );
+      if ( r === undefined ) { const U = units[ i ], Q = units[ j ], v = spots[ a ], w = spots[ b ]; runs.set( k, r = !! ( this.unitsHit( U, v, Q, w ) || Q.row && ! still( v ) && this.unitsHit( U, short( v ), Q, w ) ) ); }
+      return r;
+    };
+    // the parts to go so that the fewest joints are open: to[ i ] the place of part i, can[ i ] whether it may go
+    // there, along: [ i, j ] j goes if i goes
+    const cut = ( to, can, along ) => {
+      const src = N, end = N + 1, cap = Array.from( { length: N + 2 }, () => new Map() ), one = new Float64Array( N );
+      const arc = ( a, b, x ) => { if ( x > 0 ) { cap[ a ].set( b, ( cap[ a ].get( b ) || 0 ) + x ); if ( ! cap[ b ].has( a ) ) cap[ b ].set( a, 0 ); } };
+      for ( const [ i, j ] of pairs ) {
+        const A = at[ i ] !== at[ j ], B = can[ j ] ? at[ i ] !== to[ j ] : A, C = can[ i ] ? to[ i ] !== at[ j ] : A, D = can[ i ] ? ( can[ j ] ? to[ i ] !== to[ j ] : C ) : B;
+        one[ i ] += C - A; one[ j ] += D - C; arc( j, i, B + C - A - D );
+      }
+      for ( let i = 0; i < N; i ++ ) {
+        if ( ! can[ i ] ) arc( i, end, INF ); else if ( at[ i ] === to[ i ] ) arc( src, i, INF );
+        if ( one[ i ] > 0 ) arc( i, end, one[ i ] ); else arc( src, i, - one[ i ] );
+      }
+      for ( const [ i, j ] of along ) arc( i, j, INF );
+      for ( ;; ) {
+        const from = new Map( [ [ src, - 1 ] ] ), q = [ src ];
+        for ( let h = 0; h < q.length && ! from.has( end ); h ++ ) for ( const [ b, x ] of cap[ q[ h ] ] ) if ( x > 0 && ! from.has( b ) ) { from.set( b, q[ h ] ); q.push( b ); }
+        if ( ! from.has( end ) ) return units.map( ( U, i ) => i ).filter( ( i ) => from.has( i ) && can[ i ] && at[ i ] !== to[ i ] );
+        let f = Infinity; for ( let b = end; b !== src; b = from.get( b ) ) f = Math.min( f, cap[ from.get( b ) ].get( b ) );
+        if ( f >= INF ) return [];
+        for ( let b = end; b !== src; b = from.get( b ) ) { const a = from.get( b ); cap[ a ].set( b, cap[ a ].get( b ) - f ); cap[ b ].set( a, cap[ b ].get( a ) + f ); }
+      }
+    };
+    for ( let n = 0; n < 60; n ++ ) {
+      let best = null;
+      const vs = new Set(); placed.forEach( ( P ) => { if ( ! P.us.some( ( U ) => U.row ) ) vs.add( spot( P.v ) ); } );
+      for ( const a of vs ) {
+        const flat = ! mid || Math.abs( spots[ a ][ this.mid.axis ] ) < 1e-6;
+        for ( const s of flat ? [ 0 ] : [ 1, - 1 ] ) {
+          // (a place to a side: the parts of that side to it, those of the other side to its mirror, none of the midline)
+          const to = units.map( ( U, i ) => ( flat ? a : twin[ i ] < 0 ? ( s > 0 ? a : - 1 ) : twin[ i ] === i ? - 1 : s * ( U.c[ this.mid.axis ] - this.mid.at ) > 0 ? a : mirrored( a ) ) );
+          const can = to.map( ( x ) => x >= 0 ), along = []; twin.forEach( ( j, i ) => { if ( j >= 0 && j !== i ) along.push( [ i, j ] ); } );
+          for ( let ask = 0; ask < 200; ask ++ ) {
+            yield;
+            const go = cut( to, can, along ), now = at.slice(); for ( const i of go ) now[ i ] = to[ i ];
+            const gain = pairs.reduce( ( g, [ i, j ] ) => g + ( at[ i ] !== at[ j ] ) - ( now[ i ] !== now[ j ] ), 0 );
+            if ( gain < 1 || best && gain <= best.gain ) break;
+            const bad = go.filter( ( i ) => ! may( i, to[ i ] ) );
+            if ( bad.length ) { for ( const i of bad ) can[ i ] = false; continue; }
+            let more = false;
+            for ( const i of go ) for ( let j = 0; j < N; j ++ ) if ( now[ j ] === at[ j ] && now[ j ] !== now[ i ] && hit( i, now[ i ], j, now[ j ] ) ) { along.push( [ i, j ] ); more = true; }
+            if ( more ) continue;
+            if ( ! flat && go.some( ( i ) => go.some( ( j ) => j > i && now[ i ] !== now[ j ] && hit( i, now[ i ], j, now[ j ] ) ) ) ) break;
+            // (what together stands in front of the selected part there: again without the part that covers most of it)
+            const b = [ a, ...( flat ? [] : [ mirrored( a ) ] ) ].find( ( x ) => covers( units.filter( ( U, i ) => now[ i ] === x && ! U.row ).flatMap( ( U ) => U.ids ), spots[ x ] ) );
+            if ( b === undefined ) { best = { gain, go: go.map( ( i ) => [ i, to[ i ] ] ) }; break; }
+            let most; for ( const share of [ 0.5, 0.25, 0.1, 0 ] ) most ??= go.find( ( i ) => now[ i ] === b && covers( units[ i ].ids, spots[ b ], share ) );
+            if ( most === undefined ) break;
+            can[ most ] = false;
+          }
+        }
+      }
+      if ( ! best ) return;
+      for ( const [ i, b ] of best.go ) {
+        const U = units[ i ], v = spots[ b ], P = placed.find( ( X ) => X.us.includes( U ) ), Q = placed.find( ( X ) => near_( X.v, v ) );
+        P.us.splice( P.us.indexOf( U ), 1 );
+        U.v = v.slice(); at[ i ] = b; if ( ! still( v ) ) U.kind = U.kind || 'pushed';
+        if ( Q ) Q.us.push( U ); else placed.push( { us: [ U ], v: U.v } );
+      }
+      for ( let i = placed.length - 1; i >= 0; i -- ) if ( ! placed[ i ].us.length ) placed.splice( i, 1 );
+    }
   }
 
   // A plan in the mirror of the midline: every part named by its twin (a part with none, on the

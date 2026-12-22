@@ -21,6 +21,16 @@
 // The line lies on the farther side of an edge, as the hull's did, with a soft edge of about one
 // pixel on both sides.
 //
+// Nerves and vessels (2026-12-22, asked: the thin branches looked nearly black, "red and blue
+// should stay readable"): the line of a part is up to 1.2 mm of the model wide, and most of these
+// are thinner than that, so the line beside a thin branch and the soft edge on it left nothing of
+// its colour. Their line now follows how wide the strand is on screen where the line would lie:
+// a strand a few lines wide is drawn as every other part is, a thinner one takes a finer line,
+// and under about one and a half lines it takes none and keeps its colour. Nothing else changes:
+// the strands are told from the other parts by a number of their own in the off-screen picture
+// (ID_FRAG_STRAND), and while no strand is on screen the shaders are the ones every view had
+// before, to the letter; the strands' own are made from them (fit) and used only while one is shown.
+//
 // Cost: the parts are drawn once more with a trivial shader (the hulls, which this replaces,
 // cost the same), plus one full-screen pass of 8 to 16 texture reads per pixel.
 import * as THREE from 'three';
@@ -67,6 +77,49 @@ void main() {
   gl_FragColor = vec4( uId, e );
 }`;
 const ID_FRAG_BATCH = ID_FRAG.replace( '// edge-ink', '// ink-batch' ).replace( 'uniform float uId;', 'varying float vId;' ).replace( 'vec4( uId, e )', 'vec4( vId, e )' );
+
+// A nerve or a vessel (a strand). r: 127 / 255, the one number no other part has (the others have
+// 0 to 126, and 128 to 254 on a tooth), so the ink pass knows a strand wherever it reads one and
+// the other parts' pixels stay as they were. g: the strand's own number (0 to 126) and, above it,
+// the top bit of its distance; ba: the rest of the distance. The distance is written as its
+// logarithm, 17 bits over STRAND_OCT octaves from STRAND_Z0: a step of 0.007 % of the distance
+// at any distance (the 24 bits of the others' reach further than the 16 left here would).
+const STRAND_Z0 = 0.002, STRAND_OCT = 13.5;
+const STRAND_GLSL = /* glsl */`
+vec4 strandOut( float num, float z ) {
+  float q = floor( clamp( log2( max( z, ${ STRAND_Z0.toFixed( 4 ) } ) / ${ STRAND_Z0.toFixed( 4 ) } ) / ${ STRAND_OCT.toFixed( 2 ) }, 0.0, 1.0 ) * 131071.0 + 0.5 );
+  float hi = floor( q / 65536.0 ), mid = floor( ( q - hi * 65536.0 ) / 256.0 );
+  return vec4( 127.0, num + hi * 128.0, mid, q - hi * 65536.0 - mid * 256.0 ) / 255.0;
+}`;
+const ID_FRAG_STRAND = /* glsl */`
+// edge-ink
+uniform float uNum;
+varying float vZ;
+${ STRAND_GLSL }
+void main() {
+  gl_FragColor = strandOut( uNum, vZ );
+}`;
+// the batch draws every part with one shader: with a strand among them, it knows one by its
+// number there too (the strand's own number comes beside it in the batch's table)
+const ID_VERT_BATCH_STRAND = fit( 'batch', ID_VERT_BATCH, [
+  [ 'varying float vId;\n', 'varying float vId;\nvarying float vNum;\n' ],
+  [ '  vId = getBatchingColor( getIndirectIndex( gl_DrawID ) ).r;\n', '  vec4 idOf = getBatchingColor( getIndirectIndex( gl_DrawID ) );\n  vId = idOf.r;\n  vNum = idOf.g;\n' ],
+] );
+const ID_FRAG_BATCH_STRAND = fit( 'batch', ID_FRAG_BATCH, [
+  [ 'varying float vId;\n', 'varying float vId;\nvarying float vNum;\n' + STRAND_GLSL + '\n' ],
+  [ 'void main() {\n', 'void main() {\n  if ( abs( vId - 127.0 / 255.0 ) < 0.002 ) { gl_FragColor = strandOut( floor( vNum + 0.5 ), vZ ); return; }\n' ],
+] );
+
+// a shader made from another by putting new text for old: null when a piece is no longer there
+// (the shader it is made from was changed), and the strands are then drawn as any other part
+function fit( what, src, swaps ) {
+  if ( src === null ) return null;
+  for ( const [ a, b ] of swaps ) {
+    if ( src.split( a ).length !== 2 ) { console.error( 'edge-ink: the strands\' ' + what + ' shader no longer fits the one it is made from: ' + a.trim().slice( 0, 60 ) ); return null; }
+    src = src.replace( a, () => b );
+  }
+  return src;
+}
 
 // (2026-12-21) from this many parts on, the off-screen picture draws them as one batch: one draw
 // for all of them in place of one per part (the whole body, every layer: 833 parts, which cost
@@ -234,6 +287,196 @@ void main() {
   gl_FragColor = vec4( col * a, a );
 }`;
 
+// The ink pass while a nerve or a vessel (a strand) is on screen: the pass above, with the strands
+// read by their own number and distance (ID_FRAG_STRAND), and their line weighed by their width.
+//
+// A strand takes part with a weight that follows its width on screen: the line it draws on what
+// lies behind or beside it by the width of the strand where the read met it; the ink it takes on
+// itself, from what it lies on or in front of, by its own width at the pixel. The line of a
+// nearer part across a strand is drawn in full, as on any part, unless that part is only what
+// the strand lies on, rising on one side of it (a vessel on the slope of a bone).
+const INK_FRAG_STRAND = fit( 'ink', INK_FRAG, [
+  [ `uniform float uFine;      // how narrow they are (share of the groove's width)
+`, `uniform float uFine;      // how narrow they are (share of the groove's width)
+uniform float uStrand;    // 1: the line of a strand follows its width on screen, 0: as any other part's
+uniform vec4 uStrandW;    // xy: a read at radius r draws the line of a strand from x * r wide (none) to y * r wide (in full); zw: the same for the ink on the strand itself, times the inner radius
+` ],
+  [ `float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
+`, `// a read of any part but a strand: how far it is
+float dist( vec4 s ) { return dot( s.gba, vec3( 1.0, 1.0 / 255.0, 1.0 / 65025.0 ) ) * uFar; }
+bool strand( vec4 s ) { return abs( s.r - 127.0 / 255.0 ) < 0.002; }
+// What a read shows. part: which part it is: its number, and for a strand (they all share one
+// number) 2 + its own number among them, so a strand is known by part >= 2; z: how far it is.
+void read( vec4 s, out float part, out float z ) {
+  if ( strand( s ) ) {
+    vec3 b = floor( s.gba * 255.0 + 0.5 );
+    float hi = floor( b.x / 128.0 );
+    part = 2.0 + b.x - hi * 128.0;
+    z = ${ STRAND_Z0.toFixed( 4 ) } * exp2( ( hi * 65536.0 + b.y * 256.0 + b.z ) * ${ ( STRAND_OCT / 131071 ).toExponential( 9 ) } );
+  } else {
+    part = s.r;
+    z = dist( s );
+  }
+}
+float partOf( vec4 s ) { float part, z; read( s, part, z ); return part; }
+// How wide a strand is on screen (device pixels): read along the eight directions from a pixel
+// of it, as far as gCap, in steps of half the inner radius and then a whole one.
+float gUnit, gCap, gThin;
+vec2 gInW;                // the widths between which a strand takes ink on itself
+float gPC;                // which part the pixel is
+float gWC = - 1.0;        // the width of the strand at the pixel (- 1: not measured)
+float gWT = - 1.0, gPT = - 1.0; vec2 gAtT;   // of the strand a read last met: its width, which it is, where it was measured
+// straight across through uv in direction k and the opposite one (most: no need to read further)
+float across( vec2 uv, float p, int k, float most ) {
+  float len = 1.0;
+  for ( int side = 0; side < 2; side ++ ) {
+    vec2 d = D[ k + 4 * side ], was = vec2( 0.0 );
+    float run = 0.0;
+    for ( int m = 1; m <= 10; m ++ ) {
+      vec2 st = floor( d * gUnit * ( m <= 6 ? 0.5 * float( m ) : float( m ) - 3.0 ) + 0.5 );
+      if ( st == was ) continue;
+      if ( abs( partOf( tap( uv + st * uTexel ) ) - p ) > 0.002 ) break;
+      was = st; run = length( st );
+      if ( len + run >= most ) break;
+    }
+    len += run;
+    if ( len >= most ) break;
+  }
+  return len;
+}
+// the shortest of the four ways across at uv (k0: the one to try first), evened out with the same
+// one pixel further along the strand on either side (a strand two pixels wide is one, two or
+// three wide pixel by pixel). Under gThin it takes no line whatever the rest says: no more reads.
+float widthAt( vec2 uv, float p, int k0 ) {
+  float w = gCap, sum = 0.0, n = 1.0; int kMin = 0;
+  vec2 along = vec2( 0.0 );
+  for ( int m = 0; m < 6; m ++ ) {
+    bool beside = m >= 4;
+    if ( m == 4 ) {
+      if ( w >= gCap ) return w;
+      along = floor( D[ kMin + 2 ] + 0.5 ) * uTexel;
+      sum = w;
+    }
+    vec2 q = m == 4 ? uv + along : m == 5 ? uv - along : uv;
+    if ( beside && abs( partOf( tap( q ) ) - p ) > 0.002 ) continue;
+    int k = beside ? kMin : ( k0 + m ) & 3;
+    float len = across( q, p, k, beside ? gCap : w );
+    if ( beside ) { sum += len; n += 1.0; continue; }
+    if ( len < w ) { w = len; kMin = k; }
+    if ( w <= gThin ) return w;
+  }
+  return sum / n;
+}
+` ],
+  [ `  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); }
+  float ink = 0.0, nearSide = 0.0, same = 1.0;
+`, `  // (read as any other part first: most pixels have no strand near them)
+  float p[ 8 ];
+  bool met = false;
+  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); p[ i ] = s[ i ].r; met = met || strand( s[ i ] ); }
+  if ( met ) for ( int i = 0; i < 8; i ++ ) if ( strand( s[ i ] ) ) read( s[ i ], p[ i ], z[ i ] );
+  float ink = 0.0, nearSide = 0.0, same = 1.0;
+  bool sc = uStrand > 0.0 && idc >= 2.0;
+  // The widths the reads below ask for: of the strand each one met (wT), and of the pixel's own
+  // (gWC). They are measured here, in one place: a graphics card puts a function's code in again
+  // wherever it is called, and called from each read's own branch this one alone made the shader
+  // take seconds to build. (i = 8: the pixel's own. Of a strand that several reads meet close
+  // together the width is measured once; i, the direction of the read, is most often the way
+  // across a strand beside the pixel)
+  float wT[ 8 ];
+  bool own = false;
+  if ( met || sc ) for ( int i = 0; i < 9; i ++ ) {
+    bool me = i == 8;
+    vec2 at = uv;
+    float q = gPC;
+    bool ask = own && gWC < 0.0;
+    if ( ! me ) {
+      ask = uStrand > 0.0 && p[ i ] >= 2.0;
+      if ( abs( p[ i ] - idc ) > 0.002 ) own = own || sc;
+      else if ( ask ) {
+        // (a strand's own surface: only where it passes in front of itself, see the last branch below)
+        int j = i < 4 ? i + 4 : i - 4;
+        float dz = zc - z[ i ], foot = min( zc, z[ i ] ) * uTanPx * length( stepOf( i, r ) );
+        ask = dz > 1.6 * foot && abs( p[ j ] - idc ) <= 0.002 && abs( z[ j ] - zc ) < 0.6 * dz;
+      }
+      at = uv + stepOf( i, r ) * uTexel;
+      q = p[ i ];
+      ask = ask && ( gPT != q || length( ( at - gAtT ) / uTexel ) > 1.5 * r );
+    }
+    if ( ask ) {
+      float w = widthAt( at, q, me ? 0 : i );
+      if ( me ) gWC = w; else { gPT = q; gAtT = at; gWT = w; }
+    }
+    if ( ! me ) wT[ i ] = gWT;
+  }
+` ],
+  [ `    if ( abs( s[ i ].r - idc ) > 0.002 ) {
+`, `    bool st = uStrand > 0.0 && p[ i ] >= 2.0;
+    float nearK = 1.0;
+    if ( abs( p[ i ] - idc ) > 0.002 ) {
+` ],
+  [ `      h = max( farSide, 0.62 * level );
+`, `      if ( st || sc ) {
+        float kT = 1.0, kC = 1.0;
+        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, wT[ i ] );
+        if ( sc && dz < 1.4 * foot ) kC = smoothstep( gInW.x, gInW.y, gWC );   // (level with it or in front of it)
+        if ( sc && farSide > 0.0 ) {
+          // the edge of something in front of the strand, or only what the strand lies on, rising
+          // on this side? The second when the same part shows again right across the strand and
+          // the strand is in front of the line between the two
+          vec2 e = stepOf( i, r );
+          vec2 b = floor( - e / length( e ) * ( 1.5 * gWC + 2.0 ) + 0.5 );
+          float pb, zb;
+          read( tap( uv + b * uTexel ), pb, zb );
+          if ( abs( pb - p[ i ] ) <= 0.002 ) {
+            float le = length( e ), lb = length( b );
+            farSide *= 1.0 - smoothstep( - 0.6 * foot, - 0.2 * foot, ( z[ i ] * lb + zb * le ) / ( le + lb ) - zc );
+          }
+        }
+        farSide *= kT;
+        level *= min( kT, kC );
+        nearK = min( kT, kC );
+      }
+      h = max( farSide, 0.62 * level );
+` ],
+  [ `      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz );
+`, `      nearSide += smoothstep( 0.6 * foot, 1.4 * foot, - dz ) * nearK;
+` ],
+  [ `      float goesOn = abs( s[ j ].r - idc ) > 0.002 ?`, `      float goesOn = abs( p[ j ] - idc ) > 0.002 ?` ],
+  [ `      h = step_ * goesOn;
+`, `      h = step_ * goesOn;
+      // (a strand that passes in front of itself: by the width of the nearer stretch)
+      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, wT[ i ] );
+` ],
+  [ `  float idc = c.r, zc = dist( c );
+  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
+`, `  float idc = c.r, zc, pc;                             // (pc: the part's number again, but a strand's own)
+  read( c, pc, zc );
+  float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
+  gPC = pc; gUnit = rIn; gInW = uStrandW.zw * rIn; gCap = max( uStrandW.y * rOut, uStrandW.w * rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
+` ],
+  // (both rings from one place too: the outer one, the creases, then the inner one)
+  [ `  float zo[ 8 ], zi[ 8 ];
+  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
+`, `  float zi[ 8 ];
+  vec3 o, n;
+` ],
+  // (a strand is a smooth tube: no crease lines on it, so the reads of that step are all of the
+  // pixel's own part, which is no strand, and the step stands as it is)
+  [ `  bool part = idc < 0.999 && uCrease > 0.0;
+`, `  for ( int turn = 0; turn < 2; turn ++ ) {
+  n = ring( uv, pc, zc, turn == 0 ? rOut : rIn, turn == 0 ? 1.0 : 0.0, near, zi );
+  if ( turn == 1 ) break;
+  o = n;
+  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
+` ],
+  [ `  vec3 n = ring( uv, idc, zc, rIn, 0.0, near, zi );
+`, `  }
+` ],
+] );
+// the strands have their own number and line only where all three of their shaders could be made
+const STRANDS = !! ( INK_FRAG_STRAND && ID_VERT_BATCH_STRAND && ID_FRAG_BATCH_STRAND );
+
 export class EdgeInk {
 
   constructor( viewer ) {
@@ -243,10 +486,10 @@ export class EdgeInk {
     this.far = { value: viewer.camera.far };
     this.target = this._newTarget();
     this._restored = 0;
-    this.material = new THREE.ShaderMaterial( {
+    const inkMaterial = ( fragmentShader, uniforms ) => new THREE.ShaderMaterial( {
       name: 'edgeink',
       vertexShader: INK_VERT,
-      fragmentShader: INK_FRAG,
+      fragmentShader,
       depthTest: false,
       depthWrite: false,
       // premultiplied ink over the frame; the canvas's own alpha is written too (a line lies on
@@ -254,28 +497,31 @@ export class EdgeInk {
       blending: THREE.CustomBlending,
       blendSrc: THREE.OneFactor,
       blendDst: THREE.OneMinusSrcAlphaFactor,
-      uniforms: {
-        tId: { value: this.target.texture },
-        uTexel: { value: new THREE.Vector2( 1, 1 ) },
-        uPx: shared.uPx,
-        uFar: this.far,
-        uTanPx: { value: 0.001 },
-        uReach: { value: 2.3 },
-        uThin: { value: 0.25 },
-        uCreaseR: { value: 5 },
-        uGroove: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 0 ] ) },   // bones: off, the model facets drew stray strokes
-        uRidge: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 1 ] ) },
-        uCreaseMm: { value: new THREE.Vector2( 3, 1.3 ) },
-        uCrease: { value: 0.9 },
-        uFine: { value: 0.12 },
-        uK: { value: 0.96 },
-        uInk: { value: new THREE.Color() },
-        uLight2: { value: new THREE.Vector2( - 0.66, 0.75 ) },
-        uProjInv: { value: new THREE.Matrix4() },
-        uCamWorld: { value: new THREE.Matrix4() },
-        uWobble: { value: 0.45 },
-      },
+      uniforms,
     } );
+    this.material = inkMaterial( INK_FRAG, {
+      tId: { value: this.target.texture },
+      uTexel: { value: new THREE.Vector2( 1, 1 ) },
+      uPx: shared.uPx,
+      uFar: this.far,
+      uTanPx: { value: 0.001 },
+      uReach: { value: 2.3 },
+      uThin: { value: 0.25 },
+      uCreaseR: { value: 5 },
+      uGroove: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 0 ] ) },   // bones: off, the model facets drew stray strokes
+      uRidge: { value: new THREE.Vector2( 99, TOOTH_CREASE[ 1 ] ) },
+      uCreaseMm: { value: new THREE.Vector2( 3, 1.3 ) },
+      uCrease: { value: 0.9 },
+      uFine: { value: 0.12 },
+      uK: { value: 0.96 },
+      uInk: { value: new THREE.Color() },
+      uLight2: { value: new THREE.Vector2( - 0.66, 0.75 ) },
+      uProjInv: { value: new THREE.Matrix4() },
+      uCamWorld: { value: new THREE.Matrix4() },
+      uWobble: { value: 0.45 },
+    } );
+    // the same pass while a nerve or a vessel is on screen (the same settings: one set of uniforms)
+    this.strandMaterial = STRANDS ? inkMaterial( INK_FRAG_STRAND, { ...this.material.uniforms, uStrand: { value: 1 }, uStrandW: { value: new THREE.Vector4( 1.5, 3.5, 4, 7 ) } } ) : null;
     const g = new THREE.BufferGeometry();
     g.setAttribute( 'position', new THREE.Float32BufferAttribute( [ - 1, - 1, 0, 3, - 1, 0, - 1, 3, 0 ], 3 ) );
     this.mesh = new THREE.Mesh( g, this.material );
@@ -293,6 +539,8 @@ export class EdgeInk {
     // 2026-12-17 (asked: outlines too thick, inner lines lost zoomed out): 2.7 / 2.2 / 1.5 drew a
     // contour so heavy that, zoomed out, it ran over the thin inner lines; now it thins with the zoom (2.0 close up was a bit too thin)
     this.R = 2.4; this.maxMm = 1.2; this.minR = 1.0;
+    // the line of a nerve or vessel follows its width on screen (false: as any other part's, for the tests)
+    this.strandLines = true;
     this.lastCalls = 0;
     this.lastTriangles = 0;
   }
@@ -304,8 +552,16 @@ export class EdgeInk {
     } );
   }
 
-  // the material that writes a part's number and distance (a part drawn on its own)
-  idMaterial( slot, fine ) {
+  // the material that writes a part's number and distance (a part drawn on its own);
+  // fine: a tooth, strand: a nerve or a vessel
+  idMaterial( slot, fine, strand ) {
+    if ( strand && STRANDS ) return new THREE.ShaderMaterial( {
+      name: 'partid',
+      vertexShader: ID_VERT,
+      fragmentShader: ID_FRAG_STRAND,
+      side: THREE.DoubleSide,
+      uniforms: { uId: { value: 127 / 255 }, uNum: { value: slot % 127 } },
+    } );
     return new THREE.ShaderMaterial( {
       name: 'partid',
       vertexShader: ID_VERT,
@@ -328,10 +584,12 @@ export class EdgeInk {
       nv += pos.count; ni += g.index ? g.index.count : pos.count;
     }
     if ( list.length < BATCH_FROM ) return;
+    // (with a strand among the parts, the shaders that know one)
+    const strands = list.some( ( m ) => m.userData.idMat.uniforms.uNum );
     const mat = new THREE.ShaderMaterial( {
       name: 'partid-batch',
-      vertexShader: ID_VERT_BATCH,
-      fragmentShader: ID_FRAG_BATCH,
+      vertexShader: strands ? ID_VERT_BATCH_STRAND : ID_VERT_BATCH,
+      fragmentShader: strands ? ID_FRAG_BATCH_STRAND : ID_FRAG_BATCH,
       side: THREE.DoubleSide,
       uniforms: { uFar: this.far },
     } );
@@ -363,7 +621,8 @@ export class EdgeInk {
       }
       const gid = G.gid;
       const i = b.addInstance( gid );
-      b.setColorAt( i, col.setRGB( m.userData.idMat.uniforms.uId.value, 0, 0 ) );
+      // (g: a strand's own number)
+      b.setColorAt( i, col.setRGB( m.userData.idMat.uniforms.uId.value, m.userData.idMat.uniforms.uNum ? m.userData.idMat.uniforms.uNum.value : 0, 0 ) );
       key.mat[ i ] = m.userData.idMat.id;
       key.id[ i ] = m.id;
       slot.set( m, { i, g, M: new THREE.Matrix4().set( 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ), on: true } );
@@ -504,6 +763,11 @@ export class EdgeInk {
     this._lastMeshes = meshes;
     v.scene.updateMatrixWorld();
     const live = this._live( meshes ), alone = this._alone || ( this._alone = [] );
+    // a nerve or a vessel on screen: the ink pass that knows one (the same pass as ever otherwise)
+    const strands = this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
+    if ( strands ) this.strandMaterial.uniforms.uStrand.value = this.strandLines ? 1 : 0;
+    this.mesh.material = strands ? this.strandMaterial : this.material;
+    this.lastStrands = strands;
     alone.length = 0;
     if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
     else this._sortBatch( live, alone, cam );
@@ -547,6 +811,6 @@ export class EdgeInk {
   }
 
   facts() {
-    return { active: this.active, enabled: this.enabled, failed: this.failed, w: this.target.width, h: this.target.height, calls: this.lastCalls, batched: this.lastBatched || 0 };
+    return { active: this.active, enabled: this.enabled, failed: this.failed, w: this.target.width, h: this.target.height, calls: this.lastCalls, batched: this.lastBatched || 0, strands: !! this.lastStrands };
   }
 }

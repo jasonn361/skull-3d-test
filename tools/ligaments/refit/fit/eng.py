@@ -24,13 +24,17 @@ def edges(f):
     return u, inv.ravel(), c
 
 
-def refine(v, f, L, keep=None):
-    """conforming split of every edge longer than L (mm); keep: per-face labels carried along"""
+def refine(v, f, L, keep=None, where=None):
+    """conforming split of every edge longer than L (mm); keep: per-face labels carried along; where(points): only edges that pass such a place"""
     lab = np.zeros(len(f), int) if keep is None else np.asarray(keep)
     for _ in range(12):
         e, inv, _c = edges(f)
         ln = np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1)
         mark = ln > L
+        if where is not None and mark.any():
+            i = np.nonzero(mark)[0]
+            t = np.linspace(0, 1, 9)[:, None, None]
+            mark[i] = where((v[e[i, 0]] * (1 - t) + v[e[i, 1]] * t).reshape(-1, 3)).reshape(9, -1).any(0)
         if not mark.any():
             break
         mid = np.full(len(e), -1)

@@ -218,6 +218,446 @@
     "en": "medial cutaneous nerve of forearm"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectoralis_major",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectoralis_minor",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ ngực bé",
+    "en": "pectoralis minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.subclavius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dưới đòn",
+    "en": "subclavius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.serratus_anterior",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ răng trước",
+    "en": "serratus anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.deltoid",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.supraspinatus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ trên gai",
+    "en": "supraspinatus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.infraspinatus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dưới gai",
+    "en": "infraspinatus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.teres_minor",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ tròn bé",
+    "en": "teres minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.teres_major",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ tròn lớn",
+    "en": "teres major"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.subscapularis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dưới vai",
+    "en": "subscapularis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.biceps_brachii",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.coracobrachialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ quạ cánh tay",
+    "en": "coracobrachialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.brachialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ cánh tay",
+    "en": "brachialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.triceps_brachii",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.anconeus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khuỷu",
+    "en": "anconeus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.brachioradialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ cánh tay quay",
+    "en": "brachioradialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi cổ tay quay dài",
+    "en": "extensor carpi radialis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_radialis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi cổ tay quay ngắn",
+    "en": "extensor carpi radialis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.supinator",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ ngửa",
+    "en": "supinator"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi các ngón",
+    "en": "extensor digitorum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digiti_minimi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón út",
+    "en": "extensor digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_carpi_ulnaris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_pollicis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dạng ngón cái dài",
+    "en": "abductor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_pollicis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón cái ngắn",
+    "en": "extensor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_pollicis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón cái dài",
+    "en": "extensor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_indicis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón trỏ",
+    "en": "extensor indicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pronator_teres",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_carpi_radialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp cổ tay quay",
+    "en": "flexor carpi radialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palmaris_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gan tay dài",
+    "en": "palmaris longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_superficialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_pollicis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón cái dài",
+    "en": "flexor pollicis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pronator_quadratus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ sấp vuông",
+    "en": "pronator quadratus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_pollicis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dạng ngón cái ngắn",
+    "en": "abductor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_pollicis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.opponens_pollicis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ đối ngón cái",
+    "en": "opponens pollicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_profundus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón sâu",
+    "en": "flexor digitorum profundus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.lumbricals_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ giun",
+    "en": "lumbricals of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_carpi_ulnaris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_pollicis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dạng ngón út",
+    "en": "abductor digiti minimi of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón út ngắn",
+    "en": "flexor digiti minimi brevis of the hand"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.opponens_digiti_minimi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ đối ngón út",
+    "en": "opponens digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.palmar_interossei",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt gan tay",
+    "en": "palmar interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.dorsal_interossei_hand",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt mu tay",
+    "en": "dorsal interossei of the hand"
+   },
+   "vi_status": "checked"
   }
  ]
 }

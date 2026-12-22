@@ -67,6 +67,8 @@ const SEL_RIM = 1;
 const SEL_XRAY_ALPHA = 0.28;
 const SEL_XRAY_FOCUS_ALPHA = 0.12; // selectFocus sections: the rest is greyed, so a fainter see-through layer
 const TENDON_K = 0.86; // how far a tendon or a part's pale layers go towards the pale tone (js/cel-material.js)
+const ASKED_XRAY_ALPHA = 0.45; // the parts a question asks about: nothing else says which part is meant
+const ASKED_TENDON = 0.4;      // how pale a tendon or an aponeurosis of an asked part stays under its tint (0: as blue as the belly)
 const SEL_PULSE_MS = 650;
 const SEL_PULSE_PX = 1.5;
 
@@ -82,7 +84,7 @@ const SOFT_SPREAD = 3;
 const FADE_ALPHA = 0.08;
 // a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
 // cartilage parts (the larynx) are switched with the bones
-const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
+export const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
 const fadeMats = new Map();
 function fadeMaterial( hex ) {
   if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
@@ -538,6 +540,8 @@ export class Viewer {
     // the camera eases to keep the selected part and its arrows in view at the end of a spread
     // or a slide (keepInView; false: never, as some older test cases expect)
     this.keepView = true;
+    // a view of several regions (js/main.js): a part picked from the list does not turn the view, see _focusPart
+    this.keepAngle = false;
     this._fingers = new Set(); // pointers pressed anywhere on the page now (see keepInView)
     this._kivWant = false;
     {
@@ -560,6 +564,7 @@ export class Viewer {
     // back to the middle of the model (the page's default; false: the camera stays where it is)
     this.pivotOnSelect = true;
     this._pivotBack = false;
+    this._litKind = null; // the kind of the parts of a whole that is lit (setLit)
     this._pivotHold = null; // the selected part whose view she moved sideways (see the controls' 'end')
 
     const naturalBy = { bone: naturalTones( 'bone' ), tooth: naturalTones( 'tooth' ), muscle: naturalTones( 'muscle' ) };
@@ -635,6 +640,8 @@ export class Viewer {
     this.xray.matrixAutoUpdate = false;
     this.xray.visible = false;
     this.root.add( this.xray );
+    // these three mark one part; a question about several parts has a set for each (_markSet), with the same materials
+    this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, part: null } ];
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
     // the ink outlines: drawn from what is on screen, so a line holds where parts touch or overlap;
     // while they are drawn the hulls are not (the hulls' 'visible' still says which parts have an outline)
@@ -1028,7 +1035,7 @@ export class Viewer {
           p.mesh = new THREE.Mesh( g, this.fallback ? p.toonMat : p.mat );
           p.mesh.userData.partId = id;
           p.mesh.matrixAutoUpdate = false;
-          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth' );
+          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth', p.def.layer === 'nerve' || p.def.layer === 'vessel' );
           p.mesh.layers.enable( ID_LAYER );
           p.hullMesh = new THREE.Mesh( g, p.hullMat );
           p.hullMesh.layers.set( HULL_LAYER );
@@ -1195,7 +1202,9 @@ export class Viewer {
     if ( ! this._dim ) this._dim = deriveTones( '#767c86', { cavity: CODED_CAVITY } );
     return this._dim;
   }
-  setTints( tints ) {
+  // through: the tinted parts are marked as a picked part is (the outline, and the see-through layer where others
+  // cover them), in their own tint: the parts a review question asks about (js/review_model.js)
+  setTints( tints, { through = false } = {} ) {
     const next = tints && tints.size ? new Map() : null;
     if ( next ) {
       this._tintTones = this._tintTones || new Map();
@@ -1206,10 +1215,23 @@ export class Viewer {
       }
     }
     const key = ( map ) => map ? [ ...map ].map( ( [ id, tone ] ) => id + ':' + tone.base.getHexString() ).sort().join() : '';
-    if ( key( next ) === key( this._tints ) ) return;
+    const marked = !! ( through && next && next.size );
+    if ( key( next ) === key( this._tints ) && marked === !! this._through ) return;
     this._tints = next && next.size ? next : null;
+    this._through = marked;
     this.tinted = this._tints ? [ ...this._tints.keys() ] : [];
     this.applyColours();
+    this.requestRender();
+  }
+  // The parts a question is about (js/review_model.js), or null: drawn even while their layer is off or faded ("Only
+  // this" on a part of another layer), or she would be asked about something she cannot see. The layer buttons stay as
+  // they are, and so does the rest of the layer.
+  setAsked( ids ) {
+    const next = ids && ids.length ? new Set( ids ) : null;
+    const key = ( x ) => x ? [ ...x ].sort().join() : '';
+    if ( key( next ) === key( this._asked ) ) return;
+    this._asked = next;
+    this.applyVisibility();
     this.requestRender();
   }
 
@@ -1240,7 +1262,11 @@ export class Viewer {
         u.uMottleTint.value.setRGB( c.r / Math.max( b.r, 1e-3 ), c.g / Math.max( b.g, 1e-3 ), c.b / Math.max( b.b, 1e-3 ) );
         u.uMottleScale.value = mo.scale;
       }
-      p.mat.stencilRef = sel ? 1 : 0;
+      const asked = this._through && this._tints.has( id );
+      // a tendon or an aponeurosis stays pale in a tint, but one that a question asks about has to show its colour
+      p.tendonPale ??= u.uTendonK.value;
+      u.uTendonK.value = asked ? ASKED_TENDON : p.tendonPale;
+      p.mat.stencilRef = sel || asked ? 1 : 0;
       // its own outline as every part's (the blue one is selLine, drawn round it)
       const hu = p.hullMat.uniforms;
       hu.uColor.value.copy( src.outline );
@@ -1251,30 +1277,63 @@ export class Viewer {
     this._updateXray();
   }
 
+  // The marks that show a part through whatever covers it (see SEL_COLOR): on the selected part, or on the parts a
+  // question asks about, in their tint (setTints, through)
   _updateXray() {
-    const p = this.selected && this.parts.get( this.selected );
-    const show = !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback && ! this._plain );
-    this.xray.visible = show;
-    // parts inside one another (selectFocus): a faint see-through layer, the rest is grey already
-    this.xray.material.uniforms.uAlpha.value = this.section.selectFocus ? SEL_XRAY_FOCUS_ALPHA : SEL_XRAY_ALPHA;
+    const sel = this.selected && this.parts.get( this.selected );
+    const can = ( p ) => !! ( p && p.mesh && ! p.hidden && ! p.missing && ! this.fallback );
+    const asked = this._through ? [ ...this._tints.keys() ].map( ( id ) => this.parts.get( id ) ).filter( can ) : [];
+    const list = asked.length ? asked : [ sel ];
+    const show = !! asked.length || ( can( sel ) && ! this._plain );
+    const color = asked.length ? this._tints.get( asked[ 0 ].def.id ).base : SEL_COLOR;
+    for ( const m of [ this.xray, this.selLine ] ) m.material.uniforms.uColor.value.copy( color );
+    this.xray.material.uniforms.uAlpha.value = this._xrayAlpha();
     // cut-open shells (the periosteum of a halved bone) show their inside: both faces mark the
     // stencil, or the blue outline's hull would fill the open shell
     const side = this.section.selectFocus ? THREE.DoubleSide : THREE.FrontSide;
     if ( this.xray.material.side !== side ) { this.xray.material.side = side; this.xray.material.needsUpdate = true; }
-    // the overlay sits where the selected part is drawn (it may be sliding home after a spread)
-    if ( p && p.mesh ) this.xray.matrix.copy( p.mesh.matrix ); else this.xray.matrix.identity();
-    this.xray.matrixWorldNeedsUpdate = true;
-    if ( show ) this.xray.geometry = p.mesh.geometry;
-    else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
-    // the blue outline and its rim go with the x-ray (they need its stencil marks)
-    for ( const m of [ this.selRim, this.selLine ] ) {
-      m.visible = show && this.outlinesAsked !== false;
-      m.matrix.copy( this.xray.matrix );
-      m.matrixWorldNeedsUpdate = true;
-      m.geometry = this.xray.geometry;
+    for ( let i = 0; i < Math.max( list.length, this._marks.length ); i ++ ) {
+      const s = this._markSet( i ), on = show && !! list[ i ];
+      s.part = list[ i ] || null;
+      if ( on ) s.xray.geometry = s.part.mesh.geometry;
+      else if ( s.xray.geometry.attributes.position ) s.xray.geometry = new THREE.BufferGeometry();
+      // the blue outline and its rim go with the x-ray (they need its stencil marks)
+      s.rim.geometry = s.line.geometry = s.xray.geometry;
+      s.xray.visible = on;
+      s.rim.visible = s.line.visible = on && this.outlinesAsked !== false;
     }
+    this._marksFollow();
     if ( ! show ) this._pulseSet( 0 );
   }
+  // parts inside one another (selectFocus): a faint see-through layer, the rest is grey already
+  _xrayAlpha() { return this.section.selectFocus ? SEL_XRAY_FOCUS_ALPHA : this._through ? ASKED_XRAY_ALPHA : SEL_XRAY_ALPHA; }
+  // the marks of the i-th marked part (made when a question first needs them; the first set is the selection's)
+  _markSet( i ) {
+    while ( this._marks.length <= i ) {
+      const copy = ( m ) => {
+        const o = m.clone();
+        o.raycast = m.raycast;
+        o.geometry = new THREE.BufferGeometry();
+        o.visible = false;
+        this.root.add( o );
+        return o;
+      };
+      const s = this._marks[ 0 ];
+      this._marks.push( { xray: copy( s.xray ), rim: copy( s.rim ), line: copy( s.line ), part: null } );
+    }
+    return this._marks[ i ];
+  }
+  // every mark sits where its part is drawn (a part may be sliding home after a spread)
+  _marksFollow() {
+    for ( const s of this._marks ) {
+      for ( const m of [ s.xray, s.rim, s.line ] ) {
+        if ( s.part && s.part.mesh ) m.matrix.copy( s.part.mesh.matrix ); else m.matrix.identity();
+        m.matrixWorldNeedsUpdate = true;
+      }
+    }
+  }
+  // all of them, for a figure that leaves the marks out
+  get marks() { return this._marks.flatMap( ( s ) => [ s.xray, s.rim, s.line ] ); }
 
   // the soft pulse of a new selection: 0 -> 1 -> 0 over SEL_PULSE_MS (a smooth bump)
   _pulseStart() {
@@ -1285,7 +1344,7 @@ export class Viewer {
     this.selRim.material.uniforms.uGrow.value = this.selLine.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
     // (a cut view keeps its fainter see-through layer once the pulse is over: it used to end on the full one, which
     // painted every covered face of the picked part blue)
-    this.xray.material.uniforms.uAlpha.value = ( this.section.selectFocus ? SEL_XRAY_FOCUS_ALPHA : SEL_XRAY_ALPHA ) + k * 0.25;
+    this.xray.material.uniforms.uAlpha.value = this._xrayAlpha() + k * 0.25;
     if ( ! k ) this._pulse = null;
   }
   // one frame of the pulse; true while it goes on
@@ -1303,9 +1362,11 @@ export class Viewer {
     for ( const p of this.parts.values() ) {
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
-      const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ! this.layerOff.has( partLayer( p.def ) ) && ! ( partLayer( p.def ) === 'tooth' && this.layerOff.has( 'bone' ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
+      const asked = !! this._asked?.has( p.def.id ); // (setAsked)
+      const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
-      const faded = show && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) );
+      const faded = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
+        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
       p.mesh.visible = show;
       if ( faded !== !! p.faded ) {
         p.faded = faded;
@@ -1469,11 +1530,34 @@ export class Viewer {
   setLayerOff( layer, off ) {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
-    if ( off && this.selected && partLayer( this.parts.get( this.selected )?.def ) === layer ) this.select( null );
+    if ( off && this.selected && ! this._asked?.has( this.selected ) && partLayer( this.parts.get( this.selected )?.def ) === layer ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
+  }
+  // A whole lit by itself (js/feat_relations.js openWhole): the layers its parts do not belong to are drawn faded,
+  // as they are for a picked part of another layer (person, 2026-12-17: only the toggles hide a layer). No ids: as
+  // before.
+  setLit( ids ) {
+    const kind = ids?.length && this._spreadKinds.size > 1 ? this._spreadKind( ids[ 0 ] ) : null;
+    if ( kind === this._litKind ) return;
+    this._litKind = kind;
+    // ("only this" had faded the layer of these parts: it is shown again, as for a picked part, see select)
+    if ( kind && this._fadeKind && this._fadeKind !== kind ) this._fadeKind = null;
+    this.applyVisibility();
+    this.requestRender();
+  }
+  // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
+  // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
+  layersOffOf( id ) {
+    const p = this.parts.get( id ), layer = p ? partLayer( p.def ) : null;
+    return [ layer, layer === 'tooth' ? 'bone' : null ].filter( ( l ) => l && this.layerOff.has( l ) );
+  }
+  // (the teeth go with the bones)
+  _isLayerOff( p ) {
+    const l = partLayer( p.def );
+    return this.layerOff.has( l ) || ( l === 'tooth' && this.layerOff.has( 'bone' ) );
   }
   // The window in the front of the rectus sheath (person, 2026-12-22: "Have both"): open, the parts over the
   // rectus abdominis are drawn without their window triangles (the six-pack shows, as textbook figures draw it);
@@ -1525,6 +1609,17 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
+  }
+  // what is shown now, and back to it: a place that its neighbours cover is shown on its bone alone (isolate), and
+  // the way back from it (js/main.js goBack) shows again what that hid; the camera is the caller's
+  shownNow() { return { ids: [ ...this.parts.keys() ].filter( ( id ) => ! this.parts.get( id ).hidden ), keeping: this.keeping, fadeKind: this._fadeKind }; }
+  showAgain( { ids, keeping, fadeKind } ) {
+    for ( const id of ids ) if ( this.parts.has( id ) ) this.parts.get( id ).hidden = false;
+    this.keeping = keeping;
+    this._fadeKind = fadeKind;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
   }
   // every part back; after parts were kept (or one part on its own), the whole skull comes back
   // into the free area, seen from the same side
@@ -1584,23 +1679,26 @@ export class Viewer {
     return this._frameShownFrom( d.theta, d.phi, ms );
   }
 
-  // Frame the available home bones of a region in the current direction.
-  frameRegion( ids, ms = 350 ) {
+  // Frame the available home bones of a region in the current direction (or from the side given).
+  frameRegion( ids, ms = 350, side = this._direction() ) {
+    const fit = this.regionFit( ids, side );
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = false;
+    this.flyTo( { theta: side.theta, phi: side.phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+  // where the camera frames these parts together from a side: { radius, target }, or null
+  regionFit( ids, { theta, phi } ) {
     const chunks = Array.from( ids, ( id ) => this._partPoints( id ) ).filter( Boolean );
-    if ( ! chunks.length ) return false;
+    if ( ! chunks.length ) return null;
     const points = new Float32Array( chunks.reduce( ( size, chunk ) => size + chunk.length, 0 ) );
     let offset = 0;
     for ( const chunk of chunks ) {
       points.set( chunk, offset );
       offset += chunk.length;
     }
-    const { theta, phi } = this._direction();
-    const fit = this.fitOutline( theta, phi, this.section.homeFill, points );
-    if ( ! fit ) return false;
-    this.focusId = null;
-    this.framed = false;
-    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
-    return true;
+    return this.fitOutline( theta, phi, this.section.homeFill, points );
   }
 
   // the free area changed (or a kept part was hidden) while the shown parts are framed: frame them again
@@ -2008,11 +2106,7 @@ export class Viewer {
     const u1 = a.on ? 1 : 0;
     a.u = done ? u1 : u0 + ( u1 - u0 ) * e;
     shared.uApart.value = a.u;
-    const s = this.selected && this.parts.get( this.selected );
-    if ( s && s.mesh ) this.xray.matrix.copy( s.mesh.matrix ); else this.xray.matrix.identity();
-    this.selRim.matrix.copy( this.xray.matrix );
-    this.selLine.matrix.copy( this.xray.matrix );
-    this.xray.matrixWorldNeedsUpdate = this.selRim.matrixWorldNeedsUpdate = this.selLine.matrixWorldNeedsUpdate = true;
+    this._marksFollow();
     // picking right after (before the next frame) finds the parts where they are drawn
     this.root.updateMatrixWorld();
   }
@@ -2715,6 +2809,15 @@ export class Viewer {
     return out;
   }
 
+  // the same for several parts together, up to about 3000 in all, each part thinned alike
+  _pointsOf( ids ) {
+    const lists = ids.map( ( id ) => this._partPoints( id ) || [] );
+    const stride = Math.max( 1, Math.ceil( lists.reduce( ( n, a ) => n + a.length / 3, 0 ) / 3000 ) );
+    const pts = [];
+    for ( const a of lists ) for ( let i = 0; i < a.length; i += 3 * stride ) pts.push( a[ i ], a[ i + 1 ], a[ i + 2 ] );
+    return new Float32Array( pts );
+  }
+
   // surface points of the parts shown, for framing them together: one part as _partPoints, several
   // up to about 6000 in all (every part thinned by the same stride, so in proportion to its size)
   _shownPoints() {
@@ -2840,19 +2943,26 @@ export class Viewer {
       const sz = pbox.getSize( v );
       r = Math.hypot( sz.x, sz.y ) / 2;
     }
-    const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
-    const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
-    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * this.camera.aspect;
-    const half = Math.atan( Math.min( tanV * fh, tanH * fw ) * this.section.focusSphereFill );
     const c = this.controls, S = this.section;
     const lo = Math.max( S.focusMinDistance || 0, c.minDistance, r + 0.02 );
     const hi = Math.max( lo, Math.min( S.focusMaxDistance || Infinity, c.maxDistance ) );
     // a small bone is framed as if it were focusMinRadius big, so its neighbours stay in view
     const rf = Math.max( r, S.focusMinRadius || 0 );
-    return { radius: THREE.MathUtils.clamp( rf / Math.sin( half ), lo, hi ), target, r };
+    return { radius: THREE.MathUtils.clamp( this.ballDistance( rf, S.focusSphereFill ), lo, hi ), target, r };
   }
 
-  // Turn the camera so the part faces the viewer.
+  // the camera's distance at which a ball of radius r takes `fill` of the free area's smaller half size
+  ballDistance( r, fill ) {
+    const fw = Math.max( 0.05, ( this.width - this.insets.left - this.insets.right ) / this.width );
+    const fh = Math.max( 0.05, ( this.height - this.insets.top - this.insets.bottom ) / this.height );
+    const tanV = Math.tan( THREE.MathUtils.degToRad( FOV ) / 2 ), tanH = tanV * this.camera.aspect;
+    return r / Math.sin( Math.atan( Math.min( tanV * fh, tanH * fw ) * fill ) );
+  }
+
+  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays and the
+  // camera only moves to the part: the spread clears what stands in front of it. (The way from the middle of the view
+  // to the part is no guide there: with the arm on, the jaw was looked at from behind and above.) Without the spread
+  // (a review question) the view turns to the part as before.
   // side: { theta, phi } to look from (else the part's own side)
   focusPart( id, ms = 350, side = null ) {
     this._focusPart( id, ms, side );
@@ -2860,39 +2970,48 @@ export class Viewer {
   }
 
   _focusPart( id, ms, side = null ) {
-    const p = this.parts.get( id );
-    if ( ! p ) return;
+    if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
     this.focusId = id;
     this.framed = false;
+    const stay = ! side && this.keepAngle && this.spreadOnSelect;
+    this.flyTo( { ...this.poseOf( [ id ], stay ? this._direction() : side ), keepRoll: stay }, ms );
+  }
+
+  // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
+  // side ({ theta, phi }; without it the side that faces out of the model): { theta, phi, radius, target }
+  poseOf( ids, side = null ) {
+    const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
-    const pc = this.partCenter( id );
-    let theta, phi;
-    const fixed = this.section.partView[ id ];
-    const dir = pc.clone().sub( center );
-    if ( side ) ( { theta, phi } = side );
-    else if ( fixed || dir.length() < 0.018 ) {
-      const view = this.section.views[ fixed || 'front' ];
-      theta = this._viewTheta( view );
-      phi = view.phi;
-    } else {
-      dir.normalize().applyQuaternion( this.frameQ );
-      theta = Math.atan2( dir.x, dir.z );
-      // from level or a little above: a view from below the jaw is hard to read
-      phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
+    const all = one ? null : this._pointsOf( ids );
+    const pc = one ? this.partCenter( id ) : new THREE.Box3().setFromArray( all ).getCenter( new THREE.Vector3() ).applyMatrix4( this.root.matrixWorld );
+    let { theta, phi } = side || {};
+    if ( ! side ) {
+      const fixed = one && this.section.partView[ id ];
+      const dir = pc.clone().sub( center );
+      if ( fixed || dir.length() < 0.018 ) {
+        const view = this.section.views[ fixed || 'front' ];
+        theta = this._viewTheta( view );
+        phi = view.phi;
+      } else {
+        dir.normalize().applyQuaternion( this.frameQ );
+        theta = Math.atan2( dir.x, dir.z );
+        // from level or a little above: a view from below the jaw is hard to read
+        phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
+      }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
-    const sphere = this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
-    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target }, ms ); return; }
-    const small = this.section.smallPartRule( p.def );
+    const sphere = one && this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
+    if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target };
+    const small = one && this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
-    const points = this.section.focusFrame === 'part' ? this._partPoints( id ) : null;
-    const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
-    if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
-    this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) }, ms );
+    const points = all || ( this.section.focusFrame === 'part' ? this._partPoints( id ) : null );
+    const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, all ? this.section.homeFill : small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
+    if ( fit ) return { theta, phi, radius: fit.radius, target: fit.target };
+    return { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) };
   }
 
   // The camera's roll about its view axis (radians, -PI to PI): 0 upright (its up towards the

@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 14986,
-   "vertices": 7759,
-   "bytes": 643024,
+   "triangles": 15096,
+   "vertices": 7814,
+   "bytes": 647000,
    "bbox": {
     "min": [
      -0.147498,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 29024,
-   "vertices": 14776,
-   "bytes": 1148552,
+   "triangles": 29316,
+   "vertices": 14922,
+   "bytes": 1159076,
    "bbox": {
     "min": [
      -0.147275,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 53046,
-   "vertices": 26789,
-   "bytes": 2013836,
+   "triangles": 53652,
+   "vertices": 27092,
+   "bytes": 2035660,
    "bbox": {
     "min": [
      -0.147718,
@@ -223,19 +223,19 @@
    },
    "bbox": {
     "min": [
-     -0.117952,
-     0.815448,
+     -0.118034,
+     0.815417,
      -0.023962
     ],
     "max": [
      -0.07669,
-     0.85751,
+     0.857575,
      0.009782
     ]
    },
    "center": [
-    -0.097321,
-    0.836479,
+    -0.097362,
+    0.836496,
     -0.00709
    ]
   },
@@ -2131,14 +2131,14 @@
     "Deep transverse metatarsal ligament.r"
    ],
    "triangles": {
-    "low": 132,
-    "medium": 132,
-    "full": 156
+    "low": 242,
+    "medium": 424,
+    "full": 762
    },
    "vertices": {
-    "low": 74,
-    "medium": 74,
-    "full": 86
+    "low": 129,
+    "medium": 220,
+    "full": 389
    },
    "bbox": {
     "min": [
@@ -2147,13 +2147,13 @@
      0.056576
     ],
     "max": [
-     -0.076879,
+     -0.076981,
      0.015077,
      0.085094
     ]
    },
    "center": [
-    -0.104207,
+    -0.104258,
     0.011973,
     0.070835
    ]

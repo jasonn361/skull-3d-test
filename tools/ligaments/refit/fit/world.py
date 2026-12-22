@@ -563,6 +563,7 @@ class World:
         reach=2.2,
         skip=None,
         fill=0,
+        side=False,
     ):
         """a joint capsule: one open skin. over: ligaments it stays below; hug: (radius) a loose source bag is first drawn in to a taut skin over bone and deep parts"""
         v, f = src or s.src(pid)
@@ -574,7 +575,7 @@ class World:
             v, f = isocut(v, f, opening(v))
         if sk:
             v, f = trim(v, f, bones, lay, length=2.2, deep=deep)
-            v, f = skirt(v, f, bones, reach=reach, skip=skip)
+            v, f = skirt(v, f, bones, reach=reach, skip=skip, side=side)
             lay = 0.12  # its rims: a smooth line on the bone, from there straight into it
         x = Skin(v, f, bones, L=L, rho=rho, lay=lay, m=m, hold=hold, short=short)
         x.lay(

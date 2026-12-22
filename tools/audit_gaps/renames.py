@@ -14,7 +14,7 @@ and since 2026-12-22 (VTT p. 50, 51 and 99):
 Every Vietnamese string of the content packs (names, alternate names, card text, facts, tips, question prompts, the
 search index) is switched; typed-answer lists keep the old forms and gain the new ones. Idempotent.
 
-    python3 tools/audit_gaps/renames.py
+    python3 tools/audit_gaps/renames.py        (then tools/bone_tissue/build_content.py and tools/relations/README.md)
 """
 import json, os, glob
 

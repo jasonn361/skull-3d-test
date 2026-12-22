@@ -5,12 +5,24 @@ Peripheral nerves as soft-tissue member regions (`<region>_nerves`, layer `nerve
 
 Source: Z-Anatomy Startup.blend, collection "7: Nervous system & Sense organs" (bevelled Bezier curves, centre
 lines + radius). Main trunks get their thickness from ultrasound cross-section areas where two studies agree
-(build_paths.py PROFILE); nerves Z-Anatomy lacks are built on its muscles/bones (build_paths.py, BUILT).
+(build_paths.py PROFILE).
+
+Courses (leg): routes_leg.py brings every stretch that Z-Anatomy has in another layer than the textbooks onto its textbook
+course (ROUTES) and draws the nerves it lacks (DRAWN: inferior gluteal, to obturator internus and superior gemellus,
+lateral sural cutaneous, the intermediate cutaneous nerve of the thigh, the sciatic nerve's L4 and S3 roots). The tool is
+tools/vessels/planes.py with LAYER=nerve; its check must end NERVE LAYERS: PASS. The vessels are built round the nerves,
+so after any change here the vessels' whole list runs too (tools/vessels/README.md).
+Traps in the source: it takes the femoral, obturator and lateral femoral cutaneous nerves from L1 to L3 (the books: L2 to
+L4); "Medial crural cutaneous branches of saphenous nerve" is in truth a branch of the femoral nerve to the upper inner
+thigh, the true ones are "Saphenous nerve.r#2" and "#3"; the infrapatellar branch runs below the tibial tuberosity; the
+sural nerve runs on the inner side of the calcaneal tendon; the saphenous nerve ends above the ankle.
 
 Rebuild (leg):
 
     /tmp/bvenv/bin/python -I tools/nerves/dump_za.py                      # Z-Anatomy curves -> /tmp/nerves_za_lines.json (bpy)
-    LAYER=nerve REGION=lower_limb /tmp/bvenv/bin/python -I tools/nerves/build_paths.py
+    LAYER=nerve REGION=lower_limb /tmp/bvenv/bin/python tools/nerves/build_paths.py
+    LAYER=nerve REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/planes.py /tmp/lower_limb_nerves_build
+                                                                          # the check: must end NERVE LAYERS: PASS
     LAYER=nerve REGION=lower_limb NO_PREVIEW=1 sh tools/muscles/run_all.sh
     python3 tools/nerves/build_content.py                                  # cards, facts, relations, tree, registry, packs, sources, alt names
     python3 -I tools/latin_names/build.py <ta98.sqlite>
@@ -18,8 +30,11 @@ Rebuild (leg):
     python3 tools/soft_questions/build.py lower_limb_nerves
     python3 tools/layer_check.py
 
+When only the courses change (same parts, names and cards), `build_content.py leg --manifest` instead of the full
+build_content.py writes the manifest alone: the cards have been edited by other tools since they were first written.
+
 Data: data_leg.py (names, còn gọi, Latin, origins, what each supplies, muscle-nerve pairs, places on bones, sources).
-leg.py: which Z-Anatomy objects make each part.
+leg.py: which Z-Anatomy objects make each part ("Obj", "Obj#0,1" = its lines 0 and 1, "a+b" = two objects as one piece).
 
 Arm and trunk: the same steps with REGION=upper_limb / thorax, `build_content.py arm|trunk`, `landmarks.py
 upper_limb_nerves|thorax_nerves`, `soft_questions/build.py upper_limb_nerves|thorax_nerves`.

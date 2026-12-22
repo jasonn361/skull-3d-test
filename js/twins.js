@@ -9,6 +9,7 @@
 // are tubes as js/curves.js draws them. Everything here is a child of the twin part's mesh, so it follows a
 // spread and a rail slide; nothing is pickable (a tap on a twin picks its own bone, as before).
 import * as THREE from 'three';
+import { depthOf } from './regions.js';
 
 const RADIUS = 0.0009;    // as js/curves.js
 const INK = 0.0015;
@@ -39,7 +40,8 @@ export function installTwins( feature ) {
     return ( feature.byCard.get( entry.card.id ) || [] ).find( ( e ) => e.part === other ) || null;
   };
 
-  const paintRegion = ( twin, mesh, index = 0, sel = 0 ) => {
+  // colour: the one its landmark is given (a review question, the Relations tab), else its own
+  const paintRegion = ( twin, mesh, index = 0, sel = 0, given = null ) => {
     const record = regions.byId.get( twin.id );
     if ( ! record ) return;
     const cut = regions._cut( record, viewer.level, mesh.geometry );
@@ -49,7 +51,7 @@ export function installTwins( feature ) {
     if ( ! total ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
     const G = new Float32Array( total ), M = new Float32Array( total * 2 );
-    const colour = new THREE.Color( record.colour );
+    const colour = new THREE.Color( given || record.colour );
     for ( let o = 0; o < total; o ++ ) {
       if ( cut.ribbon ) {
         P.set( cut.ribbon.P.subarray( o * 3, o * 3 + 3 ), o * 3 );
@@ -70,6 +72,7 @@ export function installTwins( feature ) {
     geometry.setAttribute( 'tint', new THREE.BufferAttribute( C, 3 ) );
     geometry.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
     geometry.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
+    geometry.setAttribute( 'deep', new THREE.BufferAttribute( new Float32Array( total ).fill( depthOf( cut ) ), 1 ) );
     const material = regions.material.clone();
     material.uniforms.uSel.value = sel;
     const paint = new THREE.Mesh( geometry, material );
@@ -81,9 +84,9 @@ export function installTwins( feature ) {
     shown.push( { mesh: paint, dispose: () => { geometry.dispose(); material.dispose(); } } );
   };
 
-  const paintCurve = ( twin, mesh ) => {
+  const paintCurve = ( twin, mesh, given = null ) => {
     const lines = twin.curve[ viewer.level ] || twin.curve.full;
-    const colour = new THREE.Color( regions.colourOf( twin.id ) || '#cccccc' ).lerp( new THREE.Color( 1, 1, 1 ), 0.1 );
+    const colour = new THREE.Color( given || regions.colourOf( twin.id ) || '#cccccc' ).lerp( new THREE.Color( 1, 1, 1 ), 0.1 );
     const mat = new THREE.MeshBasicMaterial( { toneMapped: false, color: colour } );
     const ink = new THREE.MeshBasicMaterial( { toneMapped: false, depthWrite: false, color: new THREE.Color( 0.015, 0.012, 0.02 ) } );
     const group = new THREE.Group();
@@ -107,7 +110,8 @@ export function installTwins( feature ) {
   const update = ( display ) => {
     const on = !! ( display && display.part && display.ids?.length );
     const sel = on ? display.selected : null;
-    const key = on ? display.part + '|' + display.ids.join() + '|' + sel + '|' + viewer.level : null;
+    const given = ( id ) => display.colours?.get( id ) || null;
+    const key = on ? display.part + '|' + display.ids.join() + '|' + sel + '|' + viewer.level + '|' + ( display.colours ? display.ids.map( given ).join() : '' ) : null;
     if ( key === current ) return;
     clear();
     current = key;
@@ -118,12 +122,12 @@ export function installTwins( feature ) {
       const twin = mirrorOf( id );
       if ( ! twin ) continue;
       const mesh = viewer.parts.get( twin.part ).mesh;
-      if ( twin.curve ) paintCurve( twin, mesh ); else paintRegion( twin, mesh, twin === selMirror ? 0 : 1, sel ? 0 : - 1 );
+      if ( twin.curve ) paintCurve( twin, mesh, given( id ) ); else paintRegion( twin, mesh, twin === selMirror ? 0 : 1, sel ? 0 : - 1, given( id ) );
     }
     if ( sel ) for ( const twin of twinsOf( sel ) ) {
       if ( twin === selMirror ) continue;
       const mesh = viewer.parts.get( twin.part ).mesh;
-      if ( twin.curve ) paintCurve( twin, mesh ); else paintRegion( twin, mesh );
+      if ( twin.curve ) paintCurve( twin, mesh, given( sel ) ); else paintRegion( twin, mesh, 0, 0, given( sel ) );
     }
     viewer.requestRender?.();
   };

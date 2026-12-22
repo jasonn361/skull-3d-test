@@ -2,7 +2,7 @@
 vertebrae and the intercostal membranes. Both sides are real parts (_r, _l).
 
 Names: VTT lecture (màng gian sườn ngoài, màng gian sườn trong); the ribcage's own checked name (dây chằng trong khớp
-đầu sườn); the rest built from the app's checked joint names (khớp đầu sườn, khớp sườn – mỏm ngang) and marked draft.
+đầu sườn); the rest built from the app's joint names (khớp sườn – đốt sống, khớp sườn – mỏm ngang) and marked draft.
 Grouping: by joint (Kenhub "Costovertebral joints", "Sternocostal joints", TeachMeAnatomy "The thoracic spine"); the
 membranes belong to the intercostal spaces (Kenhub "Intercostal spaces"), not to a joint. (2026-12-19) The sternocostal
 ligaments, the superior and lateral costotransverse and the lumbocostal ligament are built by tools/ligaments/thorax.py
@@ -41,8 +41,8 @@ L = {
         A=('The intra-articular ligament runs from the crest on the head of the rib to the intervertebral disc (ribs 2 to 9).',
            'Dây chằng trong khớp đi từ mào đầu sườn tới đĩa gian đốt sống (ở xương sườn II đến IX).',
            ['tma-thoracic-spine', 'kh-costovertebral-joints', 'els-intra-articular-head-of-rib'], ['rib_6.crest_of_head']),
-        F=('It splits the joint of the head of the rib into an upper and a lower cavity and steadies the joint.',
-           'Dây chằng chia khớp đầu sườn thành ổ khớp trên và ổ khớp dưới, và giữ vững khớp.', ['kh-costovertebral-joints', 'els-intra-articular-head-of-rib'])),
+        F=('It splits the costovertebral joint into an upper and a lower cavity and steadies the joint.',
+           'Dây chằng chia khớp sườn – đốt sống thành ổ khớp trên và ổ khớp dưới, và giữ vững khớp.', ['kh-costovertebral-joints', 'els-intra-articular-head-of-rib'])),
     'costotransverse': dict(
         vi='dây chằng sườn – mỏm ngang', en='costotransverse ligament', la='lig. costotransversarium', draft=True,
         bones=RIBS[:10] + TV[:10],
@@ -62,7 +62,7 @@ L = {
            ['wp-external-intercostal-membrane', 'dartmouth-bha-ch20', 'kh-intercostal-spaces'])),
     'internal_intercostal_membrane': dict(
         vi='màng gian sườn trong', en='internal intercostal membrane', la='membrana intercostalis interna', src=[VTT],
-        bones=RIBS + TV,
+        bones=RIBS,   # (its inner end passes into the superior costotransverse ligament: it holds no vertebra itself)
         A=('The internal intercostal membrane lies at the back, between the ribs, from the angles of the ribs to the vertebral column.',
            'Màng gian sườn trong nằm ở phía sau, giữa các xương sườn, từ góc sườn tới cột sống.',
            ['kh-intercostal-spaces', 'dartmouth-bha-ch20'], ['rib_6.angle']),

@@ -1,8 +1,16 @@
 {
  "version": 1,
  "pack": "upper_limb_muscles",
- "about": "muscle -> bone attachments not already in content/upper_limb (tools/arm_muscles)",
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
  "relations": [
+  {
+   "id": "r.muscle.pectoralis_major.origin.manubrium",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
   {
    "id": "r.muscle.pectoralis_major.origin.sternum_body",
    "type": "origin",
@@ -12,10 +20,18 @@
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
   },
   {
-   "id": "r.muscle.pectoralis_minor.origin.rib_3",
+   "id": "r.muscle.pectoralis_major.origin.set.costal_cartilage.1_6",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "set.costal_cartilage.1_6",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_minor.origin.set.rib.3_5",
    "type": "origin",
    "a": "muscle.pectoralis_minor",
-   "b": "rib_3",
+   "b": "set.rib.3_5",
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_minor.origin.1"
   },
@@ -36,12 +52,35 @@
    "fact": "f.upper_limb_muscles.subclavius.insertion.2"
   },
   {
-   "id": "r.muscle.serratus_anterior.origin.rib_1",
+   "id": "r.muscle.serratus_anterior.origin.set.rib.1_8",
    "type": "origin",
    "a": "muscle.serratus_anterior",
-   "b": "rib_1",
+   "b": "set.rib.1_8",
    "depth": "core",
    "fact": "f.upper_limb_muscles.serratus_anterior.origin.1"
+  },
+  {
+   "id": "r.muscle.brachialis.insertion.ulna.coronoid_process",
+   "type": "insertion",
+   "a": "muscle.brachialis",
+   "b": "ulna.coronoid_process",
+   "text": {
+    "vi": "Bám tận: mỏm vẹt.",
+    "en": "Insertion: the coronoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-brachialis-muscle"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.brachialis.from.ulna.tuberosity.brachialis"
+   ]
   },
   {
    "id": "r.muscle.anconeus.origin.humerus.lateral_epicondyle",
@@ -112,6 +151,10 @@
    "type": "origin",
    "a": "muscle.flexor_carpi_ulnaris",
    "b": "humerus.medial_epicondyle",
+   "detail": {
+    "vi": "đầu cánh tay",
+    "en": "humeral head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
   },
@@ -120,8 +163,39 @@
    "type": "origin",
    "a": "muscle.flexor_carpi_ulnaris",
    "b": "ulna.olecranon",
+   "detail": {
+    "vi": "đầu trụ",
+    "en": "ulnar head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.origin.ulna.posterior_border",
+   "type": "origin",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "ulna.posterior_border",
+   "detail": {
+    "vi": "đầu trụ",
+    "en": "ulnar head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ sau (đầu trụ).",
+    "en": "Origin: the posterior border (ulnar head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-flexor-carpi-ulnaris"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_carpi_ulnaris.origin.1"
+   ]
   },
   {
    "id": "r.muscle.flexor_carpi_ulnaris.insertion.hamate.hook",
@@ -144,16 +218,66 @@
    "type": "origin",
    "a": "muscle.flexor_digitorum_superficialis",
    "b": "humerus.medial_epicondyle",
+   "detail": {
+    "vi": "đầu cánh tay – trụ",
+    "en": "humeroulnar head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
   },
   {
-   "id": "r.muscle.flexor_digitorum_superficialis.origin.radius.anterior_surface",
+   "id": "r.muscle.flexor_digitorum_superficialis.origin.ulna.coronoid_process",
    "type": "origin",
    "a": "muscle.flexor_digitorum_superficialis",
-   "b": "radius.anterior_surface",
+   "b": "ulna.coronoid_process",
+   "detail": {
+    "vi": "đầu cánh tay – trụ",
+    "en": "humeroulnar head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm vẹt (đầu cánh tay – trụ).",
+    "en": "Origin: the coronoid process (humeroulnar head)."
+   },
    "depth": "core",
-   "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-flexor-digitorum-superficialis"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+   ]
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.origin.radius.anterior_border",
+   "type": "origin",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "radius.anterior_border",
+   "detail": {
+    "vi": "đầu quay",
+    "en": "radial head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ trước xương quay (đầu quay).",
+    "en": "Origin: the anterior border of the radius (radial head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-flexor-digitorum-superficialis"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_digitorum_superficialis.origin.1"
+   ]
   },
   {
    "id": "r.muscle.flexor_digitorum_superficialis.insertion.middle_phalanx_hand_2.base",
@@ -188,6 +312,52 @@
    "fact": "f.upper_limb_muscles.flexor_digitorum_superficialis.insertion.2"
   },
   {
+   "id": "r.muscle.flexor_digitorum_profundus.origin.lig.interosseous_membrane_forearm",
+   "type": "origin",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "lig.interosseous_membrane_forearm",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng tay.",
+    "en": "Origin: the interosseous membrane of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-digitorum-profundus"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_digitorum_profundus.from.ulna.medial_surface.fdp"
+   ]
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_longus.origin.lig.interosseous_membrane_forearm",
+   "type": "origin",
+   "a": "muscle.flexor_pollicis_longus",
+   "b": "lig.interosseous_membrane_forearm",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng tay.",
+    "en": "Origin: the interosseous membrane of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_pollicis_longus.from.radius.anterior_surface.fpl"
+   ]
+  },
+  {
    "id": "r.muscle.flexor_pollicis_longus.insertion.distal_phalanx_hand_1.base",
    "type": "insertion",
    "a": "muscle.flexor_pollicis_longus",
@@ -210,6 +380,75 @@
    "b": "humerus.lateral_epicondyle",
    "depth": "core",
    "fact": "f.upper_limb_muscles.extensor_carpi_radialis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.supinator.origin.humerus.lateral_epicondyle",
+   "type": "origin",
+   "a": "muscle.supinator",
+   "b": "humerus.lateral_epicondyle",
+   "text": {
+    "vi": "Nguyên ủy: mỏm trên lồi cầu ngoài.",
+    "en": "Origin: the lateral epicondyle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-supinator-muscle"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.supinator.from.ulna.supinator_crest.supinator"
+   ]
+  },
+  {
+   "id": "r.muscle.supinator.origin.lig.radial_collateral_elbow",
+   "type": "origin",
+   "a": "muscle.supinator",
+   "b": "lig.radial_collateral_elbow",
+   "text": {
+    "vi": "Nguyên ủy: dây chằng bên quay khớp khuỷu.",
+    "en": "Origin: the radial collateral ligament of the elbow."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-supinator-muscle"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.supinator.from.ulna.supinator_crest.supinator"
+   ]
+  },
+  {
+   "id": "r.muscle.supinator.origin.lig.annular_radius",
+   "type": "origin",
+   "a": "muscle.supinator",
+   "b": "lig.annular_radius",
+   "text": {
+    "vi": "Nguyên ủy: dây chằng vòng.",
+    "en": "Origin: the annular ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-supinator-muscle"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.supinator.from.ulna.supinator_crest.supinator"
+   ]
   },
   {
    "id": "r.muscle.extensor_digitorum.origin.humerus.lateral_epicondyle",
@@ -260,12 +499,27 @@
    "fact": "f.upper_limb_muscles.extensor_digiti_minimi.origin.1"
   },
   {
-   "id": "r.muscle.extensor_digiti_minimi.insertion.middle_phalanx_hand_5.base",
+   "id": "r.muscle.extensor_digiti_minimi.insertion.proximal_phalanx_hand_5",
    "type": "insertion",
    "a": "muscle.extensor_digiti_minimi",
-   "b": "middle_phalanx_hand_5.base",
+   "b": "proximal_phalanx_hand_5",
+   "text": {
+    "vi": "Bám tận: đốt gần ngón tay V.",
+    "en": "Insertion: the proximal phalanx of the little finger."
+   },
    "depth": "core",
-   "fact": "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.extensor_digiti_minimi.insertion.2"
+   ]
   },
   {
    "id": "r.muscle.extensor_carpi_ulnaris.origin.humerus.lateral_epicondyle",
@@ -300,12 +554,58 @@
    "fact": "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
   },
   {
+   "id": "r.muscle.abductor_pollicis_longus.origin.lig.interosseous_membrane_forearm",
+   "type": "origin",
+   "a": "muscle.abductor_pollicis_longus",
+   "b": "lig.interosseous_membrane_forearm",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng tay.",
+    "en": "Origin: the interosseous membrane of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.abductor_pollicis_longus.origin.1"
+   ]
+  },
+  {
    "id": "r.muscle.extensor_pollicis_brevis.origin.radius.posterior_surface",
    "type": "origin",
    "a": "muscle.extensor_pollicis_brevis",
    "b": "radius.posterior_surface",
    "depth": "core",
    "fact": "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_brevis.origin.lig.interosseous_membrane_forearm",
+   "type": "origin",
+   "a": "muscle.extensor_pollicis_brevis",
+   "b": "lig.interosseous_membrane_forearm",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng tay.",
+    "en": "Origin: the interosseous membrane of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.extensor_pollicis_brevis.origin.1"
+   ]
   },
   {
    "id": "r.muscle.extensor_pollicis_brevis.insertion.proximal_phalanx_hand_1.base",
@@ -324,6 +624,29 @@
    "fact": "f.upper_limb_muscles.extensor_pollicis_longus.origin.1"
   },
   {
+   "id": "r.muscle.extensor_pollicis_longus.origin.lig.interosseous_membrane_forearm",
+   "type": "origin",
+   "a": "muscle.extensor_pollicis_longus",
+   "b": "lig.interosseous_membrane_forearm",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng tay.",
+    "en": "Origin: the interosseous membrane of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.extensor_pollicis_longus.origin.1"
+   ]
+  },
+  {
    "id": "r.muscle.extensor_pollicis_longus.insertion.distal_phalanx_hand_1.base",
    "type": "insertion",
    "a": "muscle.extensor_pollicis_longus",
@@ -340,12 +663,54 @@
    "fact": "f.upper_limb_muscles.extensor_indicis.origin.1"
   },
   {
-   "id": "r.muscle.extensor_indicis.insertion.middle_phalanx_hand_2.base",
+   "id": "r.muscle.extensor_indicis.origin.lig.interosseous_membrane_forearm",
+   "type": "origin",
+   "a": "muscle.extensor_indicis",
+   "b": "lig.interosseous_membrane_forearm",
+   "text": {
+    "vi": "Nguyên ủy: màng gian cốt cẳng tay.",
+    "en": "Origin: the interosseous membrane of the forearm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.extensor_indicis.origin.1"
+   ]
+  },
+  {
+   "id": "r.muscle.extensor_indicis.insertion.muscle.extensor_digitorum",
    "type": "insertion",
    "a": "muscle.extensor_indicis",
-   "b": "middle_phalanx_hand_2.base",
+   "b": "muscle.extensor_digitorum",
+   "detail": {
+    "vi": "gân ngón trỏ",
+    "en": "tendon of the index finger"
+   },
+   "text": {
+    "vi": "Bám tận: cơ duỗi các ngón (gân ngón trỏ).",
+    "en": "Insertion: extensor digitorum (tendon of the index finger)."
+   },
    "depth": "core",
-   "fact": "f.upper_limb_muscles.extensor_indicis.insertion.2"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-extensor-indicis"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.extensor_indicis.insertion.2"
+   ]
   },
   {
    "id": "r.muscle.abductor_pollicis_brevis.origin.scaphoid.tubercle",
@@ -376,8 +741,66 @@
    "type": "origin",
    "a": "muscle.flexor_pollicis_brevis",
    "b": "trapezium.tubercle",
+   "detail": {
+    "vi": "đầu nông",
+    "en": "superficial head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.origin.trapezoid",
+   "type": "origin",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "trapezoid",
+   "detail": {
+    "vi": "đầu sâu",
+    "en": "deep head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương thê (đầu sâu).",
+    "en": "Origin: the trapezoid (deep head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-pollicis-brevis"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+   ]
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.origin.capitate",
+   "type": "origin",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "capitate",
+   "detail": {
+    "vi": "đầu sâu",
+    "en": "deep head"
+   },
+   "text": {
+    "vi": "Nguyên ủy: xương cả (đầu sâu).",
+    "en": "Origin: the capitate (deep head)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-pollicis-brevis"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.flexor_pollicis_brevis.origin.1"
+   ]
   },
   {
    "id": "r.muscle.flexor_pollicis_brevis.insertion.proximal_phalanx_hand_1.base",
@@ -404,18 +827,50 @@
    "fact": "f.upper_limb_muscles.opponens_pollicis.insertion.2"
   },
   {
-   "id": "r.muscle.adductor_pollicis.origin.metacarpal_3.body",
-   "type": "origin",
-   "a": "muscle.adductor_pollicis",
-   "b": "metacarpal_3.body",
-   "depth": "core",
-   "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
-  },
-  {
    "id": "r.muscle.adductor_pollicis.origin.capitate",
    "type": "origin",
    "a": "muscle.adductor_pollicis",
    "b": "capitate",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.origin.metacarpal_2.base",
+   "type": "origin",
+   "a": "muscle.adductor_pollicis",
+   "b": "metacarpal_2.base",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.origin.metacarpal_3.base",
+   "type": "origin",
+   "a": "muscle.adductor_pollicis",
+   "b": "metacarpal_3.base",
+   "detail": {
+    "vi": "đầu chéo",
+    "en": "oblique head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.origin.metacarpal_3.body",
+   "type": "origin",
+   "a": "muscle.adductor_pollicis",
+   "b": "metacarpal_3.body",
+   "detail": {
+    "vi": "đầu ngang",
+    "en": "transverse head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.adductor_pollicis.origin.1"
   },
@@ -476,6 +931,41 @@
    "fact": "f.upper_limb_muscles.opponens_digiti_minimi.insertion.2"
   },
   {
+   "id": "r.muscle.lumbricals_hand.origin.muscle.flexor_digitorum_profundus",
+   "type": "origin",
+   "a": "muscle.lumbricals_hand",
+   "b": "muscle.flexor_digitorum_profundus",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.lumbricals_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.lumbricals_hand.insertion.muscle.extensor_digitorum",
+   "type": "insertion",
+   "a": "muscle.lumbricals_hand",
+   "b": "muscle.extensor_digitorum",
+   "detail": {
+    "vi": "phần ngoài của các gân ngón tay",
+    "en": "lateral part of the finger tendons"
+   },
+   "text": {
+    "vi": "Bám tận: cơ duỗi các ngón (phần ngoài của các gân ngón tay).",
+    "en": "Insertion: extensor digitorum (lateral part of the finger tendons)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-lumbricals-hand"
+    }
+   ],
+   "more_facts": [
+    "f.upper_limb_muscles.lumbricals_hand.insertion.2"
+   ]
+  },
+  {
    "id": "r.muscle.palmar_interossei.origin.metacarpal_2.body",
    "type": "origin",
    "a": "muscle.palmar_interossei",
@@ -504,8 +994,40 @@
    "type": "insertion",
    "a": "muscle.palmar_interossei",
    "b": "proximal_phalanx_hand_2.base",
-   "depth": "extra",
+   "depth": "core",
    "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_4.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_4.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.insertion.proximal_phalanx_hand_5.base",
+   "type": "insertion",
+   "a": "muscle.palmar_interossei",
+   "b": "proximal_phalanx_hand_5.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.palmar_interossei.insertion.2"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_1.body",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "metacarpal_1.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_2.body",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "metacarpal_2.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
   },
   {
    "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_3.body",
@@ -516,11 +1038,43 @@
    "fact": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
   },
   {
+   "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_4.body",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "metacarpal_4.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.origin.metacarpal_5.body",
+   "type": "origin",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "metacarpal_5.body",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.origin.1"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.insertion.proximal_phalanx_hand_2.base",
+   "type": "insertion",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "proximal_phalanx_hand_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+  },
+  {
    "id": "r.muscle.dorsal_interossei_hand.insertion.proximal_phalanx_hand_3.base",
    "type": "insertion",
    "a": "muscle.dorsal_interossei_hand",
    "b": "proximal_phalanx_hand_3.base",
-   "depth": "extra",
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.insertion.proximal_phalanx_hand_4.base",
+   "type": "insertion",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "proximal_phalanx_hand_4.base",
+   "depth": "core",
    "fact": "f.upper_limb_muscles.dorsal_interossei_hand.insertion.2"
   }
  ],

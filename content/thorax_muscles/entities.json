@@ -89,7 +89,7 @@
   },
   {
    "id": "muscle.inguinal_ligament",
-   "layer": "muscle",
+   "layer": "ligament",
    "names": {
     "vi": "dây chằng bẹn",
     "en": "inguinal ligament"
@@ -201,6 +201,1132 @@
    "members": [
     "muscle.quadratus_lumborum"
    ]
+  },
+  {
+   "id": "vertebra_c7.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VII",
+    "en": "transverse process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VII",
+    "en": "C7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực",
+    "en": "transverse process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XII",
+    "en": "twelfth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_5",
+   "names": {
+    "vi": "rãnh sườn V",
+    "en": "costal groove of the fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "xiphoid_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm mũi kiếm",
+    "en": "xiphoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn II",
+    "en": "costal cartilage 2"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VI",
+    "en": "costal cartilage 6"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VII",
+    "en": "costal cartilage 7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng I",
+    "en": "L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng II",
+    "en": "L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng III",
+    "en": "L3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "joint.pubic_symphysis",
+   "layer": "joint",
+   "external": true,
+   "names": {
+    "vi": "khớp mu",
+    "en": "pubic symphysis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn V",
+    "en": "costal cartilage 5"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_crest",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "mào mu",
+    "en": "pubic crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.anterior_superior_iliac_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gai chậu trước trên",
+    "en": "anterior superior iliac spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "củ mu",
+    "en": "pubic tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn X",
+    "en": "tenth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XI",
+    "en": "eleventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pecten_pubis",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "đường lược xương mu",
+    "en": "pecten pubis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng",
+    "en": "transverse process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IX",
+    "en": "ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VIII",
+    "en": "eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c7_t11",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VII đến đốt sống ngực XI",
+    "en": "transverse processes of C7 to T11"
+   },
+   "members": [
+    "vertebra_c7.transverse_process",
+    "vertebra_t1.transverse_process",
+    "vertebra_t2.transverse_process",
+    "vertebra_t3.transverse_process",
+    "vertebra_t4.transverse_process",
+    "vertebra_t5.transverse_process",
+    "vertebra_t6.transverse_process",
+    "vertebra_t7.transverse_process",
+    "vertebra_t8.transverse_process",
+    "vertebra_t9.transverse_process",
+    "vertebra_t10.transverse_process",
+    "vertebra_t11.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.1_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn I đến XII",
+    "en": "ribs 1 to 12"
+   },
+   "members": [
+    "rib_1",
+    "rib_2",
+    "rib_3",
+    "rib_4",
+    "rib_5",
+    "rib_6",
+    "rib_7",
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.1_11",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn I đến XI",
+    "en": "ribs 1 to 11"
+   },
+   "members": [
+    "rib_1",
+    "rib_2",
+    "rib_3",
+    "rib_4",
+    "rib_5",
+    "rib_6",
+    "rib_7",
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.2_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn II đến XII",
+    "en": "ribs 2 to 12"
+   },
+   "members": [
+    "rib_2",
+    "rib_3",
+    "rib_4",
+    "rib_5",
+    "rib_6",
+    "rib_7",
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.costal_groove.1_11",
+   "layer": "bone",
+   "names": {
+    "vi": "rãnh sườn I đến XI",
+    "en": "costal grooves of ribs 1 to 11"
+   },
+   "members": [
+    "rib_1",
+    "rib_2",
+    "rib_3.costal_groove",
+    "rib_4.costal_groove",
+    "rib_5.costal_groove",
+    "rib_6.costal_groove",
+    "rib_7.costal_groove",
+    "rib_8.costal_groove",
+    "rib_9.costal_groove",
+    "rib_10",
+    "rib_11"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.6_9",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn VI đến IX",
+    "en": "ribs 6 to 9"
+   },
+   "members": [
+    "rib_6",
+    "rib_7",
+    "rib_8",
+    "rib_9"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.8_11",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn VIII đến XI",
+    "en": "ribs 8 to 11"
+   },
+   "members": [
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.costal_cartilage.2_6",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn sườn II đến VI",
+    "en": "costal cartilages 2 to 6"
+   },
+   "members": [
+    "cartilage.costal_2",
+    "cartilage.costal_3",
+    "cartilage.costal_4",
+    "cartilage.costal_5",
+    "cartilage.costal_6"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.costal_cartilage.5_7",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn sườn V đến VII",
+    "en": "costal cartilages 5 to 7"
+   },
+   "members": [
+    "cartilage.costal_5",
+    "cartilage.costal_6",
+    "cartilage.costal_7"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.intercostal_nerve.7_11",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh gian sườn VII đến XI",
+    "en": "intercostal nerves 7 to 11"
+   },
+   "members": [
+    "nerve.intercostal_7",
+    "nerve.intercostal_8",
+    "nerve.intercostal_9",
+    "nerve.intercostal_10",
+    "nerve.intercostal_11"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.5_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn V đến XII",
+    "en": "ribs 5 to 12"
+   },
+   "members": [
+    "rib_5",
+    "rib_6",
+    "rib_7",
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.10_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn X đến XII",
+    "en": "ribs 10 to 12"
+   },
+   "members": [
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.costal_cartilage.7_10",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn sườn VII đến X",
+    "en": "costal cartilages 7 to 10"
+   },
+   "members": [
+    "cartilage.costal_7",
+    "cartilage.costal_8",
+    "cartilage.costal_9",
+    "cartilage.costal_10"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.l1_l4",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng I đến IV",
+    "en": "transverse processes of L1 to L4"
+   },
+   "members": [
+    "vertebra_l1.transverse_process",
+    "vertebra_l2.transverse_process",
+    "vertebra_l3.transverse_process",
+    "vertebra_l4.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.7_12",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn VII đến XII",
+    "en": "ribs 7 to 12"
+   },
+   "members": [
+    "rib_7",
+    "rib_8",
+    "rib_9",
+    "rib_10",
+    "rib_11",
+    "rib_12"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.body.l1_l3",
+   "layer": "bone",
+   "names": {
+    "vi": "thân đốt sống thắt lưng I đến III",
+    "en": "bodies of L1 to L3"
+   },
+   "members": [
+    "vertebra_l1.body",
+    "vertebra_l2.body",
+    "vertebra_l3.body"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.phrenic",
+   "layer": "nerve",
+   "names": {
+    "vi": "thần kinh hoành",
+    "en": "phrenic nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t1",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực I",
+    "en": "transverse process of the T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t2",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực II",
+    "en": "transverse process of the T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t3",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực III",
+    "en": "transverse process of the T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t4",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực IV",
+    "en": "transverse process of the T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t5",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực V",
+    "en": "transverse process of the T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực VI",
+    "en": "transverse process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t7",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực VII",
+    "en": "transverse process of the T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t9",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực IX",
+    "en": "transverse process of the T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t10",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực X",
+    "en": "transverse process of the T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t11",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực XI",
+    "en": "transverse process of the T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực I",
+    "en": "T1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực II",
+    "en": "T2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực III",
+    "en": "T3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực IV",
+    "en": "T4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực V",
+    "en": "T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VI",
+    "en": "T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VII",
+    "en": "T7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực IX",
+    "en": "T9 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực X",
+    "en": "T10 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực XI",
+    "en": "T11 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn I",
+    "en": "first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn III",
+    "en": "third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IV",
+    "en": "fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.posterior_rami",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "nhánh sau các thần kinh sống",
+    "en": "posterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn",
+    "en": "intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_3",
+   "names": {
+    "vi": "rãnh sườn III",
+    "en": "costal groove of the third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_4",
+   "names": {
+    "vi": "rãnh sườn IV",
+    "en": "costal groove of the fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "rãnh sườn VI",
+    "en": "costal groove of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_7",
+   "names": {
+    "vi": "rãnh sườn VII",
+    "en": "costal groove of the seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_8",
+   "names": {
+    "vi": "rãnh sườn VIII",
+    "en": "costal groove of the eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_9",
+   "names": {
+    "vi": "rãnh sườn IX",
+    "en": "costal groove of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn III",
+    "en": "costal cartilage 3"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn IV",
+    "en": "costal cartilage 4"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VIII",
+    "en": "costal cartilage 8"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn IX",
+    "en": "costal cartilage 9"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn X",
+    "en": "costal cartilage 10"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1.body",
+   "layer": "bone",
+   "part": "vertebra_l1",
+   "names": {
+    "vi": "thân đốt sống thắt lưng I",
+    "en": "body of the L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2.body",
+   "layer": "bone",
+   "part": "vertebra_l2",
+   "names": {
+    "vi": "thân đốt sống thắt lưng II",
+    "en": "body of the L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.body",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "thân đốt sống thắt lưng",
+    "en": "body of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_7",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn VII",
+    "en": "seventh intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_8",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn VIII",
+    "en": "eighth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_9",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn IX",
+    "en": "ninth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_10",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn X",
+    "en": "tenth intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.intercostal_11",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh gian sườn XI",
+    "en": "eleventh intercostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.subcostal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh dưới sườn",
+    "en": "subcostal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.iliohypogastric",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh chậu hạ vị",
+    "en": "iliohypogastric nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.ilioinguinal",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh chậu bẹn",
+    "en": "ilio-inguinal nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.genitofemoral",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh sinh dục đùi",
+    "en": "genitofemoral nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l1",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng I",
+    "en": "transverse process of the L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l2",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng II",
+    "en": "transverse process of the L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l4",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng IV",
+    "en": "transverse process of the L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng IV",
+    "en": "L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.anterior_rami",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "nhánh trước các thần kinh sống",
+    "en": "anterior rami of the spinal nerves"
+   },
+   "vi_status": "checked"
   }
  ]
 }

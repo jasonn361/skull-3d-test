@@ -110,6 +110,203 @@
     "en": "subcostal nerve"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "rib_3.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_3",
+   "names": {
+    "vi": "rãnh sườn III",
+    "en": "costal groove of the third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn III",
+    "en": "third rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_4",
+   "names": {
+    "vi": "rãnh sườn IV",
+    "en": "costal groove of the fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IV",
+    "en": "fourth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_5",
+   "names": {
+    "vi": "rãnh sườn V",
+    "en": "costal groove of the fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "rãnh sườn VI",
+    "en": "costal groove of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_7",
+   "names": {
+    "vi": "rãnh sườn VII",
+    "en": "costal groove of the seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_8",
+   "names": {
+    "vi": "rãnh sườn VIII",
+    "en": "costal groove of the eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VIII",
+    "en": "eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_9",
+   "names": {
+    "vi": "rãnh sườn IX",
+    "en": "costal groove of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IX",
+    "en": "ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn I",
+    "en": "first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn X",
+    "en": "tenth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XI",
+    "en": "eleventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XII",
+    "en": "twelfth rib"
+   },
+   "vi_status": "checked"
   }
  ]
 }

@@ -97,8 +97,9 @@ export function weakItems( stats, only = null ) {
     .sort( ( a, b ) => score( stats.statOf( b ) ) - score( stats.statOf( a ) ) );
 }
 
-// The progress tree: regions, the bones placed in each, and each bone's landmarks.
-// engine.studyParts() lists the regions, then the bones and group cards.
+// The progress tree: regions, the parts placed in each (bones, muscles, ligaments... each with the
+// layer it stands in), and each part's landmarks. engine.studyParts() lists the regions, then the
+// parts and group cards.
 export function progressTree( engine, stats ) {
   const parts = engine.studyParts();
   const regions = parts.filter( ( p ) => p.kind === 'region' );
@@ -109,21 +110,29 @@ export function progressTree( engine, stats ) {
     const rb = bones.filter( ( b ) => inR.has( b.id ) ).map( ( b ) => {
       const bIds = engine.partItems( b.focus );
       const lms = bIds.filter( ( id ) => id !== b.id && engine.items.get( id )?.type === 'landmark' );
-      return { focus: b.focus, id: b.id, ids: bIds, sum: sumStats( bIds, stats.statOf ), landmarks: lms };
+      return { focus: b.focus, id: b.id, layer: b.layer, ids: bIds, sum: sumStats( bIds, stats.statOf ), landmarks: lms };
     } );
     return { focus: r.focus, id: r.id, ids, sum: sumStats( ids, stats.statOf ), bones: rb };
   } );
 }
 
-// The study part ("bone:<id>") of an item or a card: a bone or group itself; a landmark's bone;
-// a bone of a group (a metatarsal) its group. null: no part of the review holds it.
+// A region's rows under the headings of the parts list: the rows of one layer together, the first
+// of each with `head`, the layer's name (none when the region holds a single layer).
+// nameOf( layer ): its name, or '' (its rows then stand without a heading).
+export function underLayers( rows, nameOf ) {
+  const layers = [ ...new Set( rows.map( ( r ) => r.layer ) ) ];
+  if ( layers.length < 2 ) return rows;
+  return layers.flatMap( ( l ) => rows.filter( ( r ) => r.layer === l ).map( ( r, i ) => ( i ? r : { ...r, head: nameOf( l ) } ) ) );
+}
+
+// The study part ("bone:<id>") of an item or a card: a part of any layer or a group itself (also a
+// group that is not asked about itself: a joint with its ligaments); a landmark's part; a bone of
+// a group (a metatarsal) its group. null: no part of the review holds it.
 export function focusOf( engine, id ) {
   const it = id && engine.items.get( id );
-  if ( ! it ) return null;
-  if ( it.type === 'bone' || it.type === 'group' ) return 'bone:' + id;
-  if ( it.type === 'metatarsal' && it.group ) return 'bone:' + it.group;
-  if ( it.type === 'landmark' && it.part ) return focusOf( engine, it.part ) || null;
-  return null;
+  if ( it && it.type === 'metatarsal' ) return it.group ? 'bone:' + it.group : null;
+  if ( it && it.type === 'landmark' ) return it.part ? focusOf( engine, it.part ) : null;
+  return id && engine.partItems( 'bone:' + id ).length ? 'bone:' + id : null;
 }
 
 // ---- her last tests, for answer review later ----

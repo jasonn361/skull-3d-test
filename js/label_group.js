@@ -440,7 +440,7 @@ export function withRest( app, ids, fn ) {
 // these parts alone, from a figure's camera, with tints (part id -> colour) while fn runs
 function withParts( app, ids, cam, tints, fn ) {
   const v = app.viewer, c = v.camera, keep = new Set( ids );
-  const was = { p: c.position.clone(), q: c.quaternion.clone(), up: c.up.clone(), fov: c.fov, near: c.near, far: c.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, tinted: v.tinted, vis: [] };
+  const was = { p: c.position.clone(), q: c.quaternion.clone(), up: c.up.clone(), fov: c.fov, near: c.near, far: c.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, through: v._through, tinted: v.tinted, vis: [] };
   try {
     for ( const [ id, p ] of v.parts ) {
       if ( ! p.mesh ) continue;
@@ -450,7 +450,7 @@ function withParts( app, ids, cam, tints, fn ) {
     }
     // the tints first: they redraw the selection's blue outline and x-ray, which a figure leaves out
     v.setTints( tints && tints.map && tints.map.size ? tints.map : null );
-    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
+    for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
     v._viewName = null; v.ghostOn = false; shared.uIso.value = tints && tints.uIso !== undefined ? tints.uIso : 1;
     c.position.fromArray( cam.p ); c.quaternion.fromArray( cam.q );
     c.fov = cam.fov; c.near = cam.near; c.far = cam.far;
@@ -458,7 +458,7 @@ function withParts( app, ids, cam, tints, fn ) {
     return fn();
   } finally {
     for ( const [ p, m, h ] of was.vis ) { if ( ! p ) { m.visible = h; continue; } p.mesh.visible = m; if ( p.hullMesh && h !== null ) p.hullMesh.visible = h; }
-    v._tints = was.tints; v.tinted = was.tinted; v.applyColours();
+    v._tints = was.tints; v._through = was.through; v.tinted = was.tinted; v.applyColours();
     v._viewName = was.viewName; v.ghostOn = was.ghost; shared.uIso.value = was.iso;
     c.position.copy( was.p ); c.quaternion.copy( was.q ); c.up.copy( was.up );
     c.fov = was.fov; c.near = was.near; c.far = was.far;

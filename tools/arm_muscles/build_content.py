@@ -192,7 +192,9 @@ write(C + 'tips.json', {'version': 1, 'about': 'Real memory tips only: each a mn
 if not os.path.exists(os.path.join(ROOT, C + 'questions.json')) or not read(C + 'questions.json').get('questions'):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Arm muscles the upper limb data does not name (tools/arm_muscles).', 'entities': entities})
-write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'muscle -> bone attachments not already in content/upper_limb (tools/arm_muscles)', 'relations': relations, 'notes': []})
+# (the origins, insertions and nerves of this file are completed by tools/relations/muscles.py: run it after this tool,
+# then names.py, across.mjs and tools/soft_questions/build.py; see tools/relations/README.md)
+write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)', 'relations': relations, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': mtree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                         'features': {'relations': True},

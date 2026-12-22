@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "back_muscles",
- "about": "muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)",
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
  "relations": [
   {
    "id": "r.muscle.trapezius.origin.occipital_bone.external_occipital_protuberance",
@@ -20,60 +20,98 @@
    "fact": "f.trapezius.origin"
   },
   {
-   "id": "r.muscle.trapezius.origin.vertebra_c7.spinous_process",
+   "id": "r.muscle.trapezius.origin.lig.nuchal",
    "type": "origin",
    "a": "muscle.trapezius",
-   "b": "vertebra_c7.spinous_process",
+   "b": "lig.nuchal",
    "depth": "core",
    "fact": "f.trapezius.origin"
   },
   {
-   "id": "r.muscle.trapezius.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.trapezius.origin.set.spinous_process.c7_t12",
    "type": "origin",
    "a": "muscle.trapezius",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.c7_t12",
    "depth": "core",
    "fact": "f.trapezius.origin"
   },
   {
-   "id": "r.muscle.latissimus_dorsi.origin.vertebra_t8.spinous_process",
-   "type": "origin",
-   "a": "muscle.latissimus_dorsi",
-   "b": "vertebra_t8.spinous_process",
+   "id": "r.muscle.trapezius.innervated_by.nerve.accessory",
+   "type": "innervated_by",
+   "a": "muscle.trapezius",
+   "b": "nerve.accessory",
    "depth": "core",
-   "fact": "f.latissimus_dorsi.origin"
+   "fact": "f.trapezius.nerve"
   },
   {
-   "id": "r.muscle.latissimus_dorsi.origin.rib_10",
+   "id": "r.muscle.latissimus_dorsi.origin.set.spinous_process.t6_t12",
    "type": "origin",
    "a": "muscle.latissimus_dorsi",
-   "b": "rib_10",
+   "b": "set.spinous_process.t6_t12",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực VI đến XII.",
+    "en": "Origin: the spinous processes of T6 to T12."
+   },
    "depth": "core",
-   "fact": "f.latissimus_dorsi.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-back-superficial"
+    }
+   ],
+   "more_facts": [
+    "f.latissimus_dorsi.origin"
+   ]
   },
   {
-   "id": "r.muscle.latissimus_dorsi.origin.rib_11",
+   "id": "r.muscle.latissimus_dorsi.origin.set.rib.9_12",
    "type": "origin",
    "a": "muscle.latissimus_dorsi",
-   "b": "rib_11",
+   "b": "set.rib.9_12",
+   "text": {
+    "vi": "Nguyên ủy: xương sườn IX đến XII.",
+    "en": "Origin: ribs 9 to 12."
+   },
    "depth": "core",
-   "fact": "f.latissimus_dorsi.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-latissimus-dorsi"
+    }
+   ],
+   "more_facts": [
+    "f.latissimus_dorsi.origin"
+   ]
   },
   {
-   "id": "r.muscle.latissimus_dorsi.origin.rib_12",
-   "type": "origin",
+   "id": "r.muscle.latissimus_dorsi.innervated_by.nerve.thoracodorsal",
+   "type": "innervated_by",
    "a": "muscle.latissimus_dorsi",
-   "b": "rib_12",
+   "b": "nerve.thoracodorsal",
    "depth": "core",
-   "fact": "f.latissimus_dorsi.origin"
+   "fact": "f.latissimus_dorsi.nerve"
   },
   {
-   "id": "r.muscle.rhomboid_major.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.rhomboid_major.origin.set.spinous_process.t2_t5",
    "type": "origin",
    "a": "muscle.rhomboid_major",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.t2_t5",
    "depth": "core",
    "fact": "f.rhomboid_major.origin"
+  },
+  {
+   "id": "r.muscle.rhomboid_major.innervated_by.nerve.dorsal_scapular",
+   "type": "innervated_by",
+   "a": "muscle.rhomboid_major",
+   "b": "nerve.dorsal_scapular",
+   "depth": "core",
+   "fact": "f.rhomboid_major.nerve"
   },
   {
    "id": "r.muscle.rhomboid_minor.origin.vertebra_c7.spinous_process",
@@ -84,10 +122,10 @@
    "fact": "f.rhomboid_minor.origin"
   },
   {
-   "id": "r.muscle.rhomboid_minor.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.rhomboid_minor.origin.vertebra_t1.spinous_process",
    "type": "origin",
    "a": "muscle.rhomboid_minor",
-   "b": "vertebra_t8.spinous_process",
+   "b": "vertebra_t1.spinous_process",
    "depth": "core",
    "fact": "f.rhomboid_minor.origin"
   },
@@ -100,18 +138,18 @@
    "fact": "f.rhomboid_minor.insertion"
   },
   {
-   "id": "r.muscle.levator_scapulae.origin.axis.transverse_process",
-   "type": "origin",
-   "a": "muscle.levator_scapulae",
-   "b": "axis.transverse_process",
+   "id": "r.muscle.rhomboid_minor.innervated_by.nerve.dorsal_scapular",
+   "type": "innervated_by",
+   "a": "muscle.rhomboid_minor",
+   "b": "nerve.dorsal_scapular",
    "depth": "core",
-   "fact": "f.levator_scapulae.origin"
+   "fact": "f.rhomboid_minor.nerve"
   },
   {
-   "id": "r.muscle.levator_scapulae.origin.vertebra_c4.transverse_process",
+   "id": "r.muscle.levator_scapulae.origin.set.transverse_process.c1_c4",
    "type": "origin",
    "a": "muscle.levator_scapulae",
-   "b": "vertebra_c4.transverse_process",
+   "b": "set.transverse_process.c1_c4",
    "depth": "core",
    "fact": "f.levator_scapulae.origin"
   },
@@ -124,114 +162,135 @@
    "fact": "f.levator_scapulae.insertion"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.origin.vertebra_c7.spinous_process",
+   "id": "r.muscle.levator_scapulae.innervated_by.nerve.dorsal_scapular",
+   "type": "innervated_by",
+   "a": "muscle.levator_scapulae",
+   "b": "nerve.dorsal_scapular",
+   "depth": "core",
+   "fact": "f.levator_scapulae.nerve"
+  },
+  {
+   "id": "r.muscle.serratus_posterior_superior.origin.lig.nuchal",
    "type": "origin",
    "a": "muscle.serratus_posterior_superior",
-   "b": "vertebra_c7.spinous_process",
+   "b": "lig.nuchal",
    "depth": "core",
    "fact": "f.serratus_posterior_superior.origin"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.serratus_posterior_superior.origin.set.spinous_process.c7_t3",
    "type": "origin",
    "a": "muscle.serratus_posterior_superior",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.c7_t3",
    "depth": "core",
    "fact": "f.serratus_posterior_superior.origin"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.insertion.rib_2",
+   "id": "r.muscle.serratus_posterior_superior.insertion.set.rib.2_5",
    "type": "insertion",
    "a": "muscle.serratus_posterior_superior",
-   "b": "rib_2",
+   "b": "set.rib.2_5",
    "depth": "core",
    "fact": "f.serratus_posterior_superior.insertion"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.insertion.rib_3",
-   "type": "insertion",
+   "id": "r.muscle.serratus_posterior_superior.innervated_by.nerve.intercostal",
+   "type": "innervated_by",
    "a": "muscle.serratus_posterior_superior",
-   "b": "rib_3",
+   "b": "nerve.intercostal",
    "depth": "core",
-   "fact": "f.serratus_posterior_superior.insertion"
+   "fact": "f.serratus_posterior_superior.nerve"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.insertion.rib_4",
-   "type": "insertion",
-   "a": "muscle.serratus_posterior_superior",
-   "b": "rib_4",
-   "depth": "core",
-   "fact": "f.serratus_posterior_superior.insertion"
-  },
-  {
-   "id": "r.muscle.serratus_posterior_superior.insertion.rib_5",
-   "type": "insertion",
-   "a": "muscle.serratus_posterior_superior",
-   "b": "rib_5",
-   "depth": "core",
-   "fact": "f.serratus_posterior_superior.insertion"
-  },
-  {
-   "id": "r.muscle.serratus_posterior_inferior.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.serratus_posterior_inferior.origin.set.spinous_process.t11_l2",
    "type": "origin",
    "a": "muscle.serratus_posterior_inferior",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.t11_l2",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực XI đến đốt sống thắt lưng II.",
+    "en": "Origin: the spinous processes of T11 to L2."
+   },
    "depth": "core",
-   "fact": "f.serratus_posterior_inferior.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    },
+    {
+     "ref": "kh-serratus-posterior"
+    }
+   ],
+   "more_facts": [
+    "f.serratus_posterior_inferior.origin"
+   ]
   },
   {
-   "id": "r.muscle.serratus_posterior_inferior.origin.vertebra_l3.spinous_process",
-   "type": "origin",
-   "a": "muscle.serratus_posterior_inferior",
-   "b": "vertebra_l3.spinous_process",
-   "depth": "core",
-   "fact": "f.serratus_posterior_inferior.origin"
-  },
-  {
-   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_9",
+   "id": "r.muscle.serratus_posterior_inferior.insertion.set.rib.9_12",
    "type": "insertion",
    "a": "muscle.serratus_posterior_inferior",
-   "b": "rib_9",
+   "b": "set.rib.9_12",
    "depth": "core",
    "fact": "f.serratus_posterior_inferior.insertion"
   },
   {
-   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_10",
-   "type": "insertion",
+   "id": "r.muscle.serratus_posterior_inferior.innervated_by.set.intercostal_nerve.9_11",
+   "type": "innervated_by",
    "a": "muscle.serratus_posterior_inferior",
-   "b": "rib_10",
+   "b": "set.intercostal_nerve.9_11",
+   "text": {
+    "vi": "Thần kinh gian sườn IX đến XI.",
+    "en": "Intercostal nerves 9 to 11."
+   },
    "depth": "core",
-   "fact": "f.serratus_posterior_inferior.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-serratus-posterior"
+    },
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    }
+   ],
+   "more_facts": [
+    "f.serratus_posterior_inferior.nerve"
+   ]
   },
   {
-   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_11",
-   "type": "insertion",
+   "id": "r.muscle.serratus_posterior_inferior.innervated_by.nerve.subcostal",
+   "type": "innervated_by",
    "a": "muscle.serratus_posterior_inferior",
-   "b": "rib_11",
+   "b": "nerve.subcostal",
+   "text": {
+    "vi": "Thần kinh dưới sườn.",
+    "en": "Subcostal nerve."
+   },
    "depth": "core",
-   "fact": "f.serratus_posterior_inferior.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-serratus-posterior"
+    },
+    {
+     "ref": "wp-serratus-posterior-inferior"
+    }
+   ],
+   "more_facts": [
+    "f.serratus_posterior_inferior.nerve"
+   ]
   },
   {
-   "id": "r.muscle.serratus_posterior_inferior.insertion.rib_12",
-   "type": "insertion",
-   "a": "muscle.serratus_posterior_inferior",
-   "b": "rib_12",
-   "depth": "core",
-   "fact": "f.serratus_posterior_inferior.insertion"
-  },
-  {
-   "id": "r.muscle.splenius_capitis.origin.vertebra_c7.spinous_process",
+   "id": "r.muscle.splenius_capitis.origin.lig.nuchal",
    "type": "origin",
    "a": "muscle.splenius_capitis",
-   "b": "vertebra_c7.spinous_process",
+   "b": "lig.nuchal",
    "depth": "core",
    "fact": "f.splenius_capitis.origin"
   },
   {
-   "id": "r.muscle.splenius_capitis.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.splenius_capitis.origin.set.spinous_process.c7_t3",
    "type": "origin",
    "a": "muscle.splenius_capitis",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.c7_t3",
    "depth": "core",
    "fact": "f.splenius_capitis.origin"
   },
@@ -252,108 +311,282 @@
    "fact": "f.splenius_capitis.insertion"
   },
   {
-   "id": "r.muscle.splenius_cervicis.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.splenius_capitis.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.splenius_capitis",
+   "b": "nerve.posterior_rami",
+   "detail": {
+    "vi": "C3, C4",
+    "en": "C3, C4"
+   },
+   "depth": "core",
+   "fact": "f.splenius_capitis.nerve"
+  },
+  {
+   "id": "r.muscle.splenius_cervicis.origin.set.spinous_process.t3_t6",
    "type": "origin",
    "a": "muscle.splenius_cervicis",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.t3_t6",
    "depth": "core",
    "fact": "f.splenius_cervicis.origin"
   },
   {
-   "id": "r.muscle.splenius_cervicis.insertion.atlas.transverse_process",
+   "id": "r.muscle.splenius_cervicis.insertion.set.transverse_process.c1_c3",
    "type": "insertion",
    "a": "muscle.splenius_cervicis",
-   "b": "atlas.transverse_process",
+   "b": "set.transverse_process.c1_c3",
    "depth": "core",
    "fact": "f.splenius_cervicis.insertion"
   },
   {
-   "id": "r.muscle.splenius_cervicis.insertion.axis.transverse_process",
-   "type": "insertion",
+   "id": "r.muscle.splenius_cervicis.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
    "a": "muscle.splenius_cervicis",
-   "b": "axis.transverse_process",
+   "b": "nerve.posterior_rami",
+   "detail": {
+    "vi": "các thần kinh sống cổ dưới",
+    "en": "lower cervical nerves"
+   },
    "depth": "core",
-   "fact": "f.splenius_cervicis.insertion"
-  },
-  {
-   "id": "r.muscle.splenius_cervicis.insertion.vertebra_c4.transverse_process",
-   "type": "insertion",
-   "a": "muscle.splenius_cervicis",
-   "b": "vertebra_c4.transverse_process",
-   "depth": "core",
-   "fact": "f.splenius_cervicis.insertion"
+   "fact": "f.splenius_cervicis.nerve"
   },
   {
    "id": "r.muscle.iliocostalis.origin.hip_bone.iliac_crest",
    "type": "origin",
    "a": "muscle.iliocostalis",
    "b": "hip_bone.iliac_crest",
+   "text": {
+    "vi": "Nguyên ủy: mào chậu.",
+    "en": "Origin: the iliac crest."
+   },
    "depth": "core",
-   "fact": "f.iliocostalis.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "more_facts": [
+    "f.iliocostalis.origin"
+   ]
   },
   {
    "id": "r.muscle.iliocostalis.origin.sacrum",
    "type": "origin",
    "a": "muscle.iliocostalis",
    "b": "sacrum",
+   "text": {
+    "vi": "Nguyên ủy: xương cùng.",
+    "en": "Origin: the sacrum."
+   },
    "depth": "core",
-   "fact": "f.iliocostalis.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "more_facts": [
+    "f.iliocostalis.origin"
+   ]
   },
   {
-   "id": "r.muscle.iliocostalis.insertion.rib_6.angle",
+   "id": "r.muscle.iliocostalis.insertion.set.rib_angle.1_12",
    "type": "insertion",
    "a": "muscle.iliocostalis",
-   "b": "rib_6.angle",
+   "b": "set.rib_angle.1_12",
+   "text": {
+    "vi": "Bám tận: góc sườn I đến XII.",
+    "en": "Insertion: the angles of ribs 1 to 12."
+   },
    "depth": "core",
-   "fact": "f.iliocostalis.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "more_facts": [
+    "f.iliocostalis.insertion"
+   ]
   },
   {
-   "id": "r.muscle.iliocostalis.insertion.rib_9.angle",
+   "id": "r.muscle.iliocostalis.insertion.set.transverse_process.c4_c7",
    "type": "insertion",
    "a": "muscle.iliocostalis",
-   "b": "rib_9.angle",
+   "b": "set.transverse_process.c4_c7",
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống cổ IV đến VII.",
+    "en": "Insertion: the transverse processes of C4 to C7."
+   },
    "depth": "core",
-   "fact": "f.iliocostalis.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "more_facts": [
+    "f.iliocostalis.insertion"
+   ]
   },
   {
-   "id": "r.muscle.iliocostalis.insertion.vertebra_c4.transverse_process",
-   "type": "insertion",
+   "id": "r.muscle.iliocostalis.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
    "a": "muscle.iliocostalis",
-   "b": "vertebra_c4.transverse_process",
+   "b": "nerve.posterior_rami",
    "depth": "core",
-   "fact": "f.iliocostalis.insertion"
+   "fact": "f.iliocostalis.nerve"
   },
   {
    "id": "r.muscle.longissimus.origin.hip_bone.iliac_crest",
    "type": "origin",
    "a": "muscle.longissimus",
    "b": "hip_bone.iliac_crest",
+   "text": {
+    "vi": "Nguyên ủy: mào chậu.",
+    "en": "Origin: the iliac crest."
+   },
    "depth": "core",
-   "fact": "f.longissimus.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-erector-spinae"
+    }
+   ],
+   "more_facts": [
+    "f.longissimus.origin"
+   ]
   },
   {
    "id": "r.muscle.longissimus.origin.sacrum",
    "type": "origin",
    "a": "muscle.longissimus",
    "b": "sacrum",
+   "text": {
+    "vi": "Nguyên ủy: xương cùng.",
+    "en": "Origin: the sacrum."
+   },
    "depth": "core",
-   "fact": "f.longissimus.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-erector-spinae"
+    }
+   ],
+   "more_facts": [
+    "f.longissimus.origin"
+   ]
   },
   {
-   "id": "r.muscle.longissimus.insertion.vertebra_t8.transverse_process",
-   "type": "insertion",
+   "id": "r.muscle.longissimus.origin.set.transverse_process.t1_t5",
+   "type": "origin",
    "a": "muscle.longissimus",
-   "b": "vertebra_t8.transverse_process",
+   "b": "set.transverse_process.t1_t5",
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống ngực I đến V.",
+    "en": "Origin: the transverse processes of T1 to T5."
+   },
    "depth": "core",
-   "fact": "f.longissimus.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "more_facts": [
+    "f.longissimus.origin"
+   ]
   },
   {
-   "id": "r.muscle.longissimus.insertion.vertebra_c4.transverse_process",
+   "id": "r.muscle.longissimus.insertion.set.transverse_process.t1_t12",
    "type": "insertion",
    "a": "muscle.longissimus",
-   "b": "vertebra_c4.transverse_process",
+   "b": "set.transverse_process.t1_t12",
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống ngực I đến XII.",
+    "en": "Insertion: the transverse processes of T1 to T12."
+   },
    "depth": "core",
-   "fact": "f.longissimus.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "more_facts": [
+    "f.longissimus.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.longissimus.insertion.set.transverse_process.c2_c6",
+   "type": "insertion",
+   "a": "muscle.longissimus",
+   "b": "set.transverse_process.c2_c6",
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống cổ II đến VI.",
+    "en": "Insertion: the transverse processes of C2 to C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "more_facts": [
+    "f.longissimus.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.longissimus.insertion.set.rib.7_12",
+   "type": "insertion",
+   "a": "muscle.longissimus",
+   "b": "set.rib.7_12",
+   "text": {
+    "vi": "Bám tận: xương sườn VII đến XII.",
+    "en": "Insertion: ribs 7 to 12."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "more_facts": [
+    "f.longissimus.insertion"
+   ]
   },
   {
    "id": "r.muscle.longissimus.insertion.temporal_bone.mastoid_process",
@@ -364,76 +597,146 @@
    "fact": "f.longissimus.insertion"
   },
   {
-   "id": "r.muscle.spinalis.origin.vertebra_l3.spinous_process",
+   "id": "r.muscle.longissimus.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.longissimus",
+   "b": "nerve.posterior_rami",
+   "depth": "core",
+   "fact": "f.longissimus.nerve"
+  },
+  {
+   "id": "r.muscle.spinalis.origin.set.spinous_process.t11_l2",
    "type": "origin",
    "a": "muscle.spinalis",
-   "b": "vertebra_l3.spinous_process",
+   "b": "set.spinous_process.t11_l2",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực XI đến đốt sống thắt lưng II.",
+    "en": "Origin: the spinous processes of T11 to L2."
+   },
    "depth": "core",
-   "fact": "f.spinalis.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "more_facts": [
+    "f.spinalis.origin"
+   ]
   },
   {
-   "id": "r.muscle.spinalis.origin.vertebra_t8.spinous_process",
+   "id": "r.muscle.spinalis.origin.vertebra_c7.spinous_process",
    "type": "origin",
    "a": "muscle.spinalis",
-   "b": "vertebra_t8.spinous_process",
+   "b": "vertebra_c7.spinous_process",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống cổ VII.",
+    "en": "Origin: the spinous process of C7."
+   },
    "depth": "core",
-   "fact": "f.spinalis.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "more_facts": [
+    "f.spinalis.origin"
+   ]
   },
   {
-   "id": "r.muscle.spinalis.insertion.vertebra_t8.spinous_process",
+   "id": "r.muscle.spinalis.insertion.set.spinous_process.c2_c4",
    "type": "insertion",
    "a": "muscle.spinalis",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.c2_c4",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống cổ II đến IV.",
+    "en": "Insertion: the spinous processes of C2 to C4."
+   },
    "depth": "core",
-   "fact": "f.spinalis.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "more_facts": [
+    "f.spinalis.insertion"
+   ]
   },
   {
-   "id": "r.muscle.spinalis.insertion.axis.spinous_process",
+   "id": "r.muscle.spinalis.insertion.set.spinous_process.t2_t8",
    "type": "insertion",
    "a": "muscle.spinalis",
-   "b": "axis.spinous_process",
+   "b": "set.spinous_process.t2_t8",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống ngực II đến VIII.",
+    "en": "Insertion: the spinous processes of T2 to T8."
+   },
    "depth": "core",
-   "fact": "f.spinalis.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-erector-spinae"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    }
+   ],
+   "more_facts": [
+    "f.spinalis.insertion"
+   ]
   },
   {
-   "id": "r.muscle.semispinalis.origin.vertebra_c4.transverse_process",
+   "id": "r.muscle.spinalis.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.spinalis",
+   "b": "nerve.posterior_rami",
+   "depth": "core",
+   "fact": "f.spinalis.nerve"
+  },
+  {
+   "id": "r.muscle.semispinalis.origin.set.transverse_process.c4_t10",
    "type": "origin",
    "a": "muscle.semispinalis",
-   "b": "vertebra_c4.transverse_process",
+   "b": "set.transverse_process.c4_t10",
    "depth": "core",
    "fact": "f.semispinalis.origin"
   },
   {
-   "id": "r.muscle.semispinalis.origin.vertebra_c7.transverse_process",
-   "type": "origin",
-   "a": "muscle.semispinalis",
-   "b": "vertebra_c7.transverse_process",
-   "depth": "core",
-   "fact": "f.semispinalis.origin"
-  },
-  {
-   "id": "r.muscle.semispinalis.origin.vertebra_t8.transverse_process",
-   "type": "origin",
-   "a": "muscle.semispinalis",
-   "b": "vertebra_t8.transverse_process",
-   "depth": "core",
-   "fact": "f.semispinalis.origin"
-  },
-  {
-   "id": "r.muscle.semispinalis.insertion.axis.spinous_process",
+   "id": "r.muscle.semispinalis.insertion.set.spinous_process.c2_t4",
    "type": "insertion",
    "a": "muscle.semispinalis",
-   "b": "axis.spinous_process",
+   "b": "set.spinous_process.c2_t4",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống cổ II đến đốt sống ngực IV.",
+    "en": "Insertion: the spinous processes of C2 to T4."
+   },
    "depth": "core",
-   "fact": "f.semispinalis.insertion"
-  },
-  {
-   "id": "r.muscle.semispinalis.insertion.vertebra_t8.spinous_process",
-   "type": "insertion",
-   "a": "muscle.semispinalis",
-   "b": "vertebra_t8.spinous_process",
-   "depth": "core",
-   "fact": "f.semispinalis.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    },
+    {
+     "ref": "wp-semispinalis"
+    }
+   ],
+   "more_facts": [
+    "f.semispinalis.insertion"
+   ]
   },
   {
    "id": "r.muscle.semispinalis.insertion.occipital_bone",
@@ -444,12 +747,12 @@
    "fact": "f.semispinalis.insertion"
   },
   {
-   "id": "r.muscle.multifidus.origin.sacrum",
-   "type": "origin",
-   "a": "muscle.multifidus",
-   "b": "sacrum",
+   "id": "r.muscle.semispinalis.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.semispinalis",
+   "b": "nerve.posterior_rami",
    "depth": "core",
-   "fact": "f.multifidus.origin"
+   "fact": "f.semispinalis.nerve"
   },
   {
    "id": "r.muscle.multifidus.origin.hip_bone.posterior_superior_iliac_spine",
@@ -460,84 +763,435 @@
    "fact": "f.multifidus.origin"
   },
   {
-   "id": "r.muscle.multifidus.insertion.vertebra_l3.spinous_process",
-   "type": "insertion",
+   "id": "r.muscle.multifidus.origin.set.mammillary_process.l1_l5",
+   "type": "origin",
    "a": "muscle.multifidus",
-   "b": "vertebra_l3.spinous_process",
+   "b": "set.mammillary_process.l1_l5",
+   "text": {
+    "vi": "Nguyên ủy: mỏm núm vú đốt sống thắt lưng I đến V.",
+    "en": "Origin: the mammillary processes of L1 to L5."
+   },
    "depth": "core",
-   "fact": "f.multifidus.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    }
+   ],
+   "more_facts": [
+    "f.multifidus.origin"
+   ]
   },
   {
-   "id": "r.muscle.multifidus.insertion.vertebra_t8.spinous_process",
-   "type": "insertion",
+   "id": "r.muscle.multifidus.origin.set.transverse_process.t1_t12",
+   "type": "origin",
    "a": "muscle.multifidus",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.transverse_process.t1_t12",
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống ngực I đến XII.",
+    "en": "Origin: the transverse processes of T1 to T12."
+   },
    "depth": "core",
-   "fact": "f.multifidus.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    }
+   ],
+   "more_facts": [
+    "f.multifidus.origin"
+   ]
   },
   {
-   "id": "r.muscle.multifidus.insertion.axis.spinous_process",
-   "type": "insertion",
+   "id": "r.muscle.multifidus.origin.set.articular_process.c4_c7",
+   "type": "origin",
    "a": "muscle.multifidus",
-   "b": "axis.spinous_process",
+   "b": "set.articular_process.c4_c7",
+   "text": {
+    "vi": "Nguyên ủy: mỏm khớp đốt sống cổ IV đến VII.",
+    "en": "Origin: the articular processes of C4 to C7."
+   },
    "depth": "core",
-   "fact": "f.multifidus.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    }
+   ],
+   "more_facts": [
+    "f.multifidus.origin"
+   ]
   },
   {
-   "id": "r.muscle.rotatores.origin.vertebra_t8.transverse_process",
+   "id": "r.muscle.multifidus.insertion.set.spinous_process.c2_l5",
+   "type": "insertion",
+   "a": "muscle.multifidus",
+   "b": "set.spinous_process.c2_l5",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống cổ II đến đốt sống thắt lưng V.",
+    "en": "Insertion: the spinous processes of C2 to L5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-multifidus"
+    },
+    {
+     "ref": "anatomyzone-multifidus"
+    }
+   ],
+   "more_facts": [
+    "f.multifidus.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.multifidus.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.multifidus",
+   "b": "nerve.posterior_rami",
+   "depth": "core",
+   "fact": "f.multifidus.nerve"
+  },
+  {
+   "id": "r.muscle.rotatores.origin.set.transverse_process.t2_t12",
    "type": "origin",
    "a": "muscle.rotatores",
-   "b": "vertebra_t8.transverse_process",
+   "b": "set.transverse_process.t2_t12",
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống ngực II đến XII.",
+    "en": "Origin: the transverse processes of T2 to T12."
+   },
    "depth": "core",
-   "fact": "f.rotatores.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "more_facts": [
+    "f.rotatores.origin"
+   ]
   },
   {
-   "id": "r.muscle.rotatores.insertion.vertebra_t8.lamina",
+   "id": "r.muscle.rotatores.insertion.set.lamina.t1_t11",
    "type": "insertion",
    "a": "muscle.rotatores",
-   "b": "vertebra_t8.lamina",
+   "b": "set.lamina.t1_t11",
+   "text": {
+    "vi": "Bám tận: mảnh cung đốt sống ngực I đến XI.",
+    "en": "Insertion: the laminae of T1 to T11."
+   },
    "depth": "core",
-   "fact": "f.rotatores.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "more_facts": [
+    "f.rotatores.insertion"
+   ]
   },
   {
-   "id": "r.muscle.rotatores.insertion.vertebra_t8.spinous_process",
+   "id": "r.muscle.rotatores.insertion.set.spinous_process.t1_t11",
    "type": "insertion",
    "a": "muscle.rotatores",
-   "b": "vertebra_t8.spinous_process",
+   "b": "set.spinous_process.t1_t11",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống ngực I đến XI.",
+    "en": "Insertion: the spinous processes of T1 to T11."
+   },
    "depth": "core",
-   "fact": "f.rotatores.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-rotatores"
+    }
+   ],
+   "more_facts": [
+    "f.rotatores.insertion"
+   ]
   },
   {
-   "id": "r.muscle.interspinales.origin.vertebra_l3.spinous_process",
+   "id": "r.muscle.rotatores.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.rotatores",
+   "b": "nerve.posterior_rami",
+   "depth": "core",
+   "fact": "f.rotatores.nerve"
+  },
+  {
+   "id": "r.muscle.interspinales.origin.set.spinous_process.c3_t2",
    "type": "origin",
    "a": "muscle.interspinales",
-   "b": "vertebra_l3.spinous_process",
+   "b": "set.spinous_process.c3_t2",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống cổ III đến đốt sống ngực II.",
+    "en": "Origin: the spinous processes of C3 to T2."
+   },
    "depth": "core",
-   "fact": "f.interspinales.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.origin"
+   ]
   },
   {
-   "id": "r.muscle.interspinales.insertion.vertebra_l3.spinous_process",
+   "id": "r.muscle.interspinales.origin.vertebra_t11.spinous_process",
+   "type": "origin",
+   "a": "muscle.interspinales",
+   "b": "vertebra_t11.spinous_process",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực XI.",
+    "en": "Origin: the spinous process of the T11 vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.origin"
+   ]
+  },
+  {
+   "id": "r.muscle.interspinales.origin.vertebra_t12.spinous_process",
+   "type": "origin",
+   "a": "muscle.interspinales",
+   "b": "vertebra_t12.spinous_process",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống ngực XII.",
+    "en": "Origin: the spinous process of the T12 vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.origin"
+   ]
+  },
+  {
+   "id": "r.muscle.interspinales.origin.set.spinous_process.l2_l5",
+   "type": "origin",
+   "a": "muscle.interspinales",
+   "b": "set.spinous_process.l2_l5",
+   "text": {
+    "vi": "Nguyên ủy: mỏm gai đốt sống thắt lưng II đến V.",
+    "en": "Origin: the spinous processes of L2 to L5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.origin"
+   ]
+  },
+  {
+   "id": "r.muscle.interspinales.insertion.set.spinous_process.c2_t1",
    "type": "insertion",
    "a": "muscle.interspinales",
-   "b": "vertebra_l3.spinous_process",
+   "b": "set.spinous_process.c2_t1",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống cổ II đến đốt sống ngực I.",
+    "en": "Insertion: the spinous processes of C2 to T1."
+   },
    "depth": "core",
-   "fact": "f.interspinales.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.insertion"
+   ]
   },
   {
-   "id": "r.muscle.intertransversarii.origin.vertebra_l3.transverse_process",
+   "id": "r.muscle.interspinales.insertion.vertebra_t10.spinous_process",
+   "type": "insertion",
+   "a": "muscle.interspinales",
+   "b": "vertebra_t10.spinous_process",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống ngực X.",
+    "en": "Insertion: the spinous process of the T10 vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.interspinales.insertion.vertebra_t11.spinous_process",
+   "type": "insertion",
+   "a": "muscle.interspinales",
+   "b": "vertebra_t11.spinous_process",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống ngực XI.",
+    "en": "Insertion: the spinous process of the T11 vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.interspinales.insertion.set.spinous_process.l1_l4",
+   "type": "insertion",
+   "a": "muscle.interspinales",
+   "b": "set.spinous_process.l1_l4",
+   "text": {
+    "vi": "Bám tận: mỏm gai đốt sống thắt lưng I đến IV.",
+    "en": "Insertion: the spinous processes of L1 to L4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "rp-interspinales"
+    }
+   ],
+   "more_facts": [
+    "f.interspinales.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.interspinales.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.interspinales",
+   "b": "nerve.posterior_rami",
+   "depth": "core",
+   "fact": "f.interspinales.nerve"
+  },
+  {
+   "id": "r.muscle.intertransversarii.origin.set.transverse_process.l2_l5",
    "type": "origin",
    "a": "muscle.intertransversarii",
-   "b": "vertebra_l3.transverse_process",
+   "b": "set.transverse_process.l2_l5",
+   "text": {
+    "vi": "Nguyên ủy: mỏm sườn đốt sống thắt lưng II đến V.",
+    "en": "Origin: the transverse processes of L2 to L5."
+   },
    "depth": "core",
-   "fact": "f.intertransversarii.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "more_facts": [
+    "f.intertransversarii.origin"
+   ]
   },
   {
-   "id": "r.muscle.intertransversarii.insertion.vertebra_l3.transverse_process",
+   "id": "r.muscle.intertransversarii.insertion.set.transverse_process.l1_l4",
    "type": "insertion",
    "a": "muscle.intertransversarii",
-   "b": "vertebra_l3.transverse_process",
+   "b": "set.transverse_process.l1_l4",
+   "text": {
+    "vi": "Bám tận: mỏm sườn đốt sống thắt lưng I đến IV.",
+    "en": "Insertion: the transverse processes of L1 to L4."
+   },
    "depth": "core",
-   "fact": "f.intertransversarii.insertion"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-intertransversarii"
+    }
+   ],
+   "more_facts": [
+    "f.intertransversarii.insertion"
+   ]
+  },
+  {
+   "id": "r.muscle.intertransversarii.innervated_by.nerve.posterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.intertransversarii",
+   "b": "nerve.posterior_rami",
+   "depth": "core",
+   "fact": "f.intertransversarii.nerve"
+  },
+  {
+   "id": "r.muscle.intertransversarii.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.intertransversarii",
+   "b": "nerve.anterior_rami",
+   "depth": "core",
+   "fact": "f.intertransversarii.nerve"
   }
  ],
  "notes": []

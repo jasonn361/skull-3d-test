@@ -8,6 +8,9 @@ was checked (2026-12-18). Idempotent: rerun it after any content tool, then run 
  - the two disputed blood-supply readings in lower_limb_muscles facts get their capital
  - after a short label and a colon at the start of a text ("Chỗ bám: Dây chằng ...", "Hip bone: The ____ ...")
    the text goes on lower case, as everywhere else in the app ("Nguyên ủy: mạc ...", "Động tác: kéo ...")
+ - "khớp cùng–cụt" -> "khớp cùng – cụt": in Vietnamese the dash between two names stands between spaces, as the
+   textbook (VTT) and most of the app's names have it; a run of numbers keeps it tight, with the dash and not a hyphen
+   ("II-IV" -> "II–IV", in English "2-4" -> "2–4")
 Usage: python3 tools/caps/fix.py
 """
 import json, os, re, glob
@@ -17,6 +20,10 @@ PROPER = set(json.load(open(os.path.join(ROOT, 'tools/caps/proper_words.json')))
 WORD = re.compile(r"[^\W\d_][\w'’]*")
 
 
+def proper(w):  # "Sharpey's" is the proper name Sharpey (as in check.mjs)
+    return w in PROPER or re.sub(r"['’]s$", '', w) in PROPER
+
+
 def lower_name(s):
     if not isinstance(s, str) or not s:
         return s
@@ -24,7 +31,7 @@ def lower_name(s):
     if not m:
         return s
     w = m.group(0)
-    if w[0] == w[0].lower() or w in PROPER or w.upper() == w or re.search(r'[A-ZĐ]', w[1:]):
+    if w[0] == w[0].lower() or proper(w) or w.upper() == w or re.search(r'[A-ZĐ]', w[1:]):
         return s
     return s[:m.start()] + w[0].lower() + s[m.start() + 1:]
 
@@ -78,9 +85,22 @@ def colon_fix(s):
     if not m or len(m.group(1).split()) > 5:
         return s
     w = m.group(3)
-    if w[0] == w[0].lower() or w in PROPER or w.upper() == w or re.search(r'[A-ZĐ]', w[1:]):
+    if w[0] == w[0].lower() or proper(w) or w.upper() == w or re.search(r'[A-ZĐ]', w[1:]):
         return s
     return s[:m.start(3)] + w[0].lower() + s[m.start(3) + 1:]
+
+
+NUMBER = re.compile(r'[CTLS]?\d+|[IVX]+')
+DASH = re.compile(r'(?<=[^\W_])–(?=[^\W_])')
+RUN = re.compile(r'(?<![\w-])([CTLS]?\d+|[IVX]+)-(?=([CTLS]?\d+|[IVX]+)(?![\w-]))')
+
+
+def dash_fix(s, vi):
+    def spaced(m):
+        before, after = re.search(r'[^\W_]+$', s[:m.start()]).group(0), re.match(r'[^\W_]+', s[m.end():]).group(0)
+        return '–' if NUMBER.fullmatch(before) and NUMBER.fullmatch(after) else ' – '
+    s = RUN.sub(r'\1–', s)
+    return DASH.sub(spaced, s) if vi else s
 
 
 def text_fix(o, key=None):
@@ -93,26 +113,32 @@ def text_fix(o, key=None):
             o = r.sub(t, o)
         if key in ('vi', 'en'):
             o = colon_fix(o)
+        if key in ('vi', 'en', 'vi_alt'):
+            o = dash_fix(o, key != 'en')
         return o
     return o
 
 
 def tips_fix(d):
-    # memory tips keep the capitals of their mnemonic ("LAMP: Lateral ...") : only the fixed replacements
-    def go(o):
+    # memory tips keep the capitals of their mnemonic ("LAMP: Lateral ...") : only the fixed replacements and the dash
+    def go(o, key=None):
         if isinstance(o, dict):
-            return {k: go(v) for k, v in o.items()}
+            return {k: go(v, k) for k, v in o.items()}
         if isinstance(o, list):
-            return [go(v) for v in o]
+            return [go(v, key) for v in o]
         if isinstance(o, str):
             for r, t in REPL:
                 o = r.sub(t, o)
+            if key in ('vi', 'en', 'vi_alt'):
+                o = dash_fix(o, key != 'en')
         return o
     return go(d)
 
 
 changed = []
 for p in sorted(glob.glob(os.path.join(ROOT, 'content', '**', '*.json'), recursive=True)):
+    if os.path.basename(p) == 'relations_across.json':  # a copy of the packs, written by tools/relations/across.mjs
+        continue
     orig = open(p, encoding='utf-8').read()
     d = json.loads(orig)
     base = os.path.basename(p)

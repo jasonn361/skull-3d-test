@@ -10,53 +10,18 @@
 // What is right is asked of the app's judge (the option it marks right, the typed name it takes); its words are those on
 // the option's button. The written answer must be exactly these, the same with and without an answer given.
 // usage: node tools/right_answers/check.mjs [site folder]     -> "RIGHT ANSWERS: PASS|FAIL", exit code 0 | 1
-import fs from 'node:fs';
-import path from 'node:path';
-import vm from 'node:vm';
-import { registerHooks } from 'node:module';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadPage } from '../page_modules.mjs';
 
-const ROOT = path.resolve( process.argv[ 2 ] || path.join( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' ) );
-const fileUrl = ( f ) => pathToFileURL( path.join( ROOT, f ) ).href;
-const page = fs.readFileSync( path.join( ROOT, 'index.html' ), 'utf8' );
-
-// what the modules expect of a page: its registry, its import map, and the few things they touch when they load
-const registry = JSON.parse( /var REG = (\{.*?\}); \/\/ registry/s.exec( page )[ 1 ] );
-const imports = JSON.parse( /<script type="importmap"[^>]*>([\s\S]*?)<\/script>/.exec( page )[ 1 ] ).imports;
-registerHooks( { resolve( spec, context, next ) {
-  const k = Object.keys( imports ).filter( ( x ) => spec === x || ( x.endsWith( '/' ) && spec.startsWith( x ) ) ).sort( ( a, b ) => b.length - a.length )[ 0 ];
-  return next( k ? fileUrl( imports[ k ] + spec.slice( k.length ) ) : spec, context );
-} } );
-globalThis.window = globalThis;
-globalThis.__skull = { registry, errors: [] };
-globalThis.document = { documentElement: { lang: '', classList: { add() {}, remove() {} } } };
-globalThis.location = { search: '' };
-vm.runInThisContext( fs.readFileSync( path.join( ROOT, 'js/mix.js' ), 'utf8' ) );
-const [ { sectionFromRegion }, { joinJson }, { SectionContent }, { makeReview }, { answerLine, askedLine }, { initText, setLang, t } ] =
-  await Promise.all( [ 'sections', 'joined', 'content', 'progress', 'exam', 'i18n' ].map( ( m ) => import( fileUrl( 'js/' + m + '.js' ) ) ) );
-
-const cache = new Map();
-const readOne = ( f ) => { if ( ! cache.has( f ) ) cache.set( f, JSON.parse( fs.readFileSync( path.join( ROOT, f ), 'utf8' ) ) ); return cache.get( f ); };
-const read = ( url ) => ( Array.isArray( url ) ? joinJson( url.map( readOne ) ) : readOne( url ) );
-
-// every view of the picker
-const Mix = globalThis.SkullMix, region = ( id ) => registry.regions.find( ( r ) => r.id === id );
-const choices = ( list ) => list.reduce( ( out, x ) => out.concat( out.map( ( y ) => [ ...y, x ] ) ), [ [] ] ).slice( 1 );
-const bases = registry.regions.filter( ( r ) => Mix.isBase( r ) ).map( ( r ) => r.id );
-const views = new Set( bases.flatMap( ( id ) => ( Mix.alone( region( id ) ) ? [ id ] : choices( Mix.layersOf( registry, id ) ).map( ( layers ) => Mix.resolve( registry, [ id ], layers ) ) ) ) );
-views.add( Mix.resolve( registry, bases.filter( ( id ) => ! Mix.alone( region( id ) ) ), Mix.LAYERS ) );
+const { views, open, review, load } = await loadPage( process.argv[ 2 ] );
+const [ { answerLine, askedLine }, { t } ] = await Promise.all( [ 'exam', 'i18n' ].map( load ) );
 
 const faults = new Map(); // question id -> the first thing wrong with it
 let looked = 0;
 const ids = new Set();
 for ( const id of views ) {
-  Mix.ensure( registry, id );
-  const section = sectionFromRegion( region( id ) ), manifest = read( section.manifestUrl );
-  const content = new SectionContent( read( section.cardsUrl ), read( section.factsUrl ), read( section.tipsUrl ), null );
+  const v = open( id );
   for ( const lang of [ 'vi', 'en' ] ) {
-    setLang( lang );
-    initText( manifest.ui_text, section.modelStrings );
-    const { engine } = makeReview( { tree: read( section.treeUrl ), content, questions: read( section.questionsUrl ), manifest, section, store: {} } );
+    const { engine } = review( v, lang );
     for ( const q of engine.q.values() ) {
       looked ++;
       ids.add( q.id );
@@ -92,12 +57,13 @@ for ( const id of views ) {
       if ( listed !== want.join( ', ' ) ) say( 'the list says "' + listed + '", the right answer is "' + want.join( ', ' ) + '"' );
       if ( answerLine( engine, view, verdict ) !== listed ) say( 'the list says "' + listed + '" without an answer and "' + answerLine( engine, view, verdict ) + '" with one' );
       const asked = askedLine( engine, view );
+      if ( /highlighted|tô sáng/i.test( asked ) && ! view.onModel ) say( 'it asks about something highlighted, and a test marks nothing' );
       if ( ! asked || /\{\w+\}|undefined|\bq_[a-z]/.test( asked ) || ( /[._]/.test( q.item ) && asked.includes( q.item ) ) ) say( 'its question is listed as "' + asked + '"' );
     }
   }
 }
 for ( const line of [ ...faults.values() ].slice( 0, 40 ) ) console.log( line );
 if ( faults.size > 40 ) console.log( '... and ' + ( faults.size - 40 ) + ' more' );
-console.log( views.size + ' views, ' + ids.size + ' questions, looked at ' + looked + ' times' );
+console.log( views.length + ' views, ' + ids.size + ' questions, looked at ' + looked + ' times' );
 console.log( 'RIGHT ANSWERS: ' + ( faults.size || ! ids.size ? 'FAIL (' + faults.size + ' questions)' : 'PASS' ) );
 process.exit( faults.size || ! ids.size ? 1 : 0 );

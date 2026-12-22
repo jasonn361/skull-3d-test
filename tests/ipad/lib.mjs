@@ -46,8 +46,29 @@ const IGNORED_CONSOLE = [ /GL Driver Message/i, /GPU stall/i, /WebGL.*performanc
 
 // A fresh iPad tab (own storage) on the app. Collects page errors, console errors and failed requests.
 // setup(page): run before the page opens (a check's network rules: the "flaky" check's simulated 503s).
+// The cloud browser takes larger shaders than a tablet does. A program that asks for more uniform vectors than an iPad has
+// fails in every check as it fails there, and the page's own report of it fails the check. (2026-12-22: the whole body
+// with every layer had lost its outlines, tendons and smooth shading on an iPad while every check passed.)
+const IPAD_UNIFORM_VECTORS = 1024;
+function shadersAsOnIpad( most ) {
+  const P = window.WebGL2RenderingContext && window.WebGL2RenderingContext.prototype;
+  if ( ! P ) return;
+  const get = P.getProgramParameter;
+  P.getProgramParameter = function ( program, what ) {
+    const out = get.call( this, program, what );
+    if ( what !== this.LINK_STATUS || ! out ) return out;
+    let n = 0;
+    for ( let i = 0, all = get.call( this, program, this.ACTIVE_UNIFORMS ); i < all; i ++ ) {
+      const u = this.getActiveUniform( program, i );
+      n += u.size * ( u.type === this.FLOAT_MAT4 ? 4 : u.type === this.FLOAT_MAT3 ? 3 : 1 );
+    }
+    return n <= most;
+  };
+}
+
 export async function openApp( browser, base, query, orient, setup ) {
   const ctx = await browser.newContext( { viewport: ORIENTATIONS[ orient ], hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: IPAD_UA, locale: 'vi-VN' } );
+  await ctx.addInitScript( shadersAsOnIpad, IPAD_UNIFORM_VECTORS );
   const page = await ctx.newPage();
   if ( setup ) await setup( page );
   page.problems = [];

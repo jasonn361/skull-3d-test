@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "pelvic_muscles",
- "about": "muscle -> bone attachments, from the cross-checked facts (tools/trunk_muscles/data.py)",
+ "about": "origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)",
  "relations": [
   {
    "id": "r.muscle.levator_ani.origin.hip_bone.pubis",
@@ -20,6 +20,22 @@
    "fact": "f.levator_ani.origin"
   },
   {
+   "id": "r.muscle.levator_ani.innervated_by.nerve.to_levator_ani",
+   "type": "innervated_by",
+   "a": "muscle.levator_ani",
+   "b": "nerve.to_levator_ani",
+   "depth": "core",
+   "fact": "f.levator_ani.nerve"
+  },
+  {
+   "id": "r.muscle.levator_ani.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.levator_ani",
+   "b": "nerve.pudendal",
+   "depth": "core",
+   "fact": "f.levator_ani.nerve"
+  },
+  {
    "id": "r.muscle.coccygeus.origin.hip_bone.ischial_spine",
    "type": "origin",
    "a": "muscle.coccygeus",
@@ -28,12 +44,36 @@
    "fact": "f.coccygeus.origin"
   },
   {
+   "id": "r.muscle.coccygeus.innervated_by.nerve.anterior_rami",
+   "type": "innervated_by",
+   "a": "muscle.coccygeus",
+   "b": "nerve.anterior_rami",
+   "detail": {
+    "vi": "S4, S5",
+    "en": "S4, S5"
+   },
+   "depth": "core",
+   "fact": "f.coccygeus.nerve"
+  },
+  {
    "id": "r.muscle.external_anal_sphincter.origin.coccyx",
    "type": "origin",
    "a": "muscle.external_anal_sphincter",
    "b": "coccyx",
    "depth": "core",
    "fact": "f.external_anal_sphincter.origin"
+  },
+  {
+   "id": "r.muscle.external_anal_sphincter.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.external_anal_sphincter",
+   "b": "nerve.pudendal",
+   "detail": {
+    "vi": "các thần kinh hậu môn dưới",
+    "en": "inferior anal nerves"
+   },
+   "depth": "core",
+   "fact": "f.external_anal_sphincter.nerve"
   },
   {
    "id": "r.muscle.ischiocavernosus.origin.hip_bone.ischiopubic_ramus",
@@ -48,8 +88,31 @@
    "type": "origin",
    "a": "muscle.ischiocavernosus",
    "b": "hip_bone.ischial_tuberosity",
+   "text": {
+    "vi": "Nguyên ủy: ụ ngồi.",
+    "en": "Origin: the ischial tuberosity."
+   },
    "depth": "core",
-   "fact": "f.ischiocavernosus.origin"
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-ischiocavernosus"
+    },
+    {
+     "ref": "wp-ischiocavernosus"
+    }
+   ],
+   "more_facts": [
+    "f.ischiocavernosus.origin"
+   ]
+  },
+  {
+   "id": "r.muscle.ischiocavernosus.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.ischiocavernosus",
+   "b": "nerve.pudendal",
+   "depth": "core",
+   "fact": "f.ischiocavernosus.nerve"
   },
   {
    "id": "r.muscle.superficial_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
@@ -60,6 +123,22 @@
    "fact": "f.superficial_transverse_perineal.origin"
   },
   {
+   "id": "r.muscle.superficial_transverse_perineal.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.superficial_transverse_perineal",
+   "b": "nerve.pudendal",
+   "depth": "core",
+   "fact": "f.superficial_transverse_perineal.nerve"
+  },
+  {
+   "id": "r.muscle.bulbospongiosus.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.bulbospongiosus",
+   "b": "nerve.pudendal",
+   "depth": "core",
+   "fact": "f.bulbospongiosus.nerve"
+  },
+  {
    "id": "r.muscle.deep_transverse_perineal.origin.hip_bone.ischiopubic_ramus",
    "type": "origin",
    "a": "muscle.deep_transverse_perineal",
@@ -68,12 +147,28 @@
    "fact": "f.deep_transverse_perineal.origin"
   },
   {
+   "id": "r.muscle.deep_transverse_perineal.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.deep_transverse_perineal",
+   "b": "nerve.pudendal",
+   "depth": "core",
+   "fact": "f.deep_transverse_perineal.nerve"
+  },
+  {
    "id": "r.muscle.external_urethral_sphincter.origin.hip_bone.ischiopubic_ramus",
    "type": "origin",
    "a": "muscle.external_urethral_sphincter",
    "b": "hip_bone.ischiopubic_ramus",
    "depth": "core",
    "fact": "f.external_urethral_sphincter.origin"
+  },
+  {
+   "id": "r.muscle.external_urethral_sphincter.innervated_by.nerve.pudendal",
+   "type": "innervated_by",
+   "a": "muscle.external_urethral_sphincter",
+   "b": "nerve.pudendal",
+   "depth": "core",
+   "fact": "f.external_urethral_sphincter.nerve"
   }
  ],
  "notes": []

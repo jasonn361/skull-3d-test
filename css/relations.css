@@ -1,12 +1,15 @@
 /* The Relations tab ("Liên quan"): js/feat_relations.js. Loaded with the feature. */
 .tab-count { font-size: 12px; opacity: 0.75; margin-left: 2px; font-variant-numeric: tabular-nums; }
+.card-head:has(#card-back:not([hidden])) { flex-wrap: wrap; row-gap: 4px; }
+.card-head:has(#card-back:not([hidden])) .card-title { flex-basis: 0; }
+.card-back-row { flex: 0 0 100%; }
+.card-back-row:has(#card-back[hidden]), #card.folded .card-back-row, #card.peek .card-back-row { display: none; }
 #card-back {
-  display: inline-flex; align-items: center; align-self: flex-start; flex: none; gap: 6px;
-  min-height: 40px; padding: 0 12px 0 10px; margin: 0 0 4px -2px;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 12px 0 10px; margin: 0 0 0 -2px;
   border: 1px solid var(--line); border-radius: 18px; font-size: 14px; font-weight: 600; color: var(--focus);
 }
 #card-back[hidden] { display: none; }
-#card.folded #card-back, #card.peek #card-back { display: none; }
 .rel-summary {
   display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 8px 10px; text-align: left;
   border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; line-height: 1.4; color: var(--focus);
@@ -23,7 +26,9 @@
 .rel-two .rel-tools, .rel-two .rel-regions, .rel-two .rel-legend { grid-column: 1 / -1; }
 .rel-two .rel-tools { justify-content: flex-start; gap: 4px 18px; }
 .rel-two .rel-groups { grid-column: 1; }
-.rel-two .rel-right { grid-column: 2; }
+/* (under the card's handle, name and tabs, which stay on top: the rows of a heading tapped low in the list opened
+   above the part of the sheet that shows, so the tap seemed to do nothing) */
+.rel-two .rel-right { grid-column: 2; position: sticky; top: calc(var(--sh-handle, 28px) + var(--sh-head, 0px) + var(--sh-tabs, 68px)); }
 .rel-tools .seg { box-shadow: none; background: var(--hover); border: 0; }
 .rel-tools .seg button { min-height: 40px; font-variant-numeric: tabular-nums; }
 .rel-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; }

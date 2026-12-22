@@ -28,7 +28,7 @@ REGION_NODE = ('n_lower_limb', {'vi': 'Chi dưới', 'en': 'Lower limb'})
 AFTER = ('lower_limb_muscles', 'lower_limb_ligaments')
 GROUP_HOME = 'hip'
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-lumbar-plexus', 'tma-sacral-plexus']
-LICENCE_NOTE = 'Nerve thickness and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
+LICENCE_NOTE = 'Nerve thickness, the stretches Z-Anatomy has in another layer than the textbooks, and three nerves (inferior gluteal, nerve to obturator internus, lateral sural cutaneous) rebuilt from sources (tools/nerves).'
 EXTRA_BRANCH = [('sural', 'medial_sural_cutaneous'), ('sural', 'common_fibular')]
 
 # plexus groups (textbook grouping: plexus > nerve > branches)
@@ -83,14 +83,14 @@ NAMES = {
 BRANCHES = {
     'Femoral branch of genitofemoral nerve.r': ('femoral_branch', 'nhánh đùi thần kinh sinh dục đùi', 'femoral branch of the genitofemoral nerve'),
     'Genital branch of genitofemoral nerve.r': ('genital_branch', 'nhánh sinh dục thần kinh sinh dục đùi', 'genital branch of the genitofemoral nerve'),
-    'Anterior cutaneous branches of femoral nerve.r': ('anterior_cutaneous_branches', 'các nhánh bì trước thần kinh đùi', 'anterior cutaneous branches of the femoral nerve'),
+    'Anterior cutaneous branches of femoral nerve.r+Medial crural cutaneous branches of saphenous nerve.r': ('anterior_cutaneous_branches', 'các nhánh bì trước thần kinh đùi', 'anterior cutaneous branches of the femoral nerve'),
     'Infrapatellar branch of saphenous nerve.r': ('infrapatellar_branch', 'nhánh dưới bánh chè', 'infrapatellar branch of the saphenous nerve'),   # D
-    'Medial crural cutaneous branches of saphenous nerve.r': ('medial_crural_cutaneous_branches', 'các nhánh bì cẳng chân trong', 'medial crural cutaneous branches'),  # D
+    'Saphenous nerve.r#2,3': ('medial_crural_cutaneous_branches', 'các nhánh bì cẳng chân trong', 'medial crural cutaneous branches'),  # D
     'Anterior branch of obturator nerve.r': ('anterior_branch', 'nhánh trước thần kinh bịt', 'anterior branch of the obturator nerve'),
     'Posterior branch of obturator nerve.r': ('posterior_branch', 'nhánh sau thần kinh bịt', 'posterior branch of the obturator nerve'),
     'built:to_superior_gemellus': ('branch_superior_gemellus', 'nhánh cho cơ sinh đôi trên', 'branch to superior gemellus'),
-    'Anterior root of posterior femoral cutaneous nerve.r': ('anterior_root', 'rễ trước thần kinh bì đùi sau', 'anterior root of the posterior femoral cutaneous nerve'),
-    'Posterior root of posterior femoral cutaneous nerve.r': ('posterior_root', 'rễ sau thần kinh bì đùi sau', 'posterior root of the posterior femoral cutaneous nerve'),
+    'Anterior root of posterior femoral cutaneous nerve.r#1,2': ('anterior_root', 'rễ trước thần kinh bì đùi sau', 'anterior root of the posterior femoral cutaneous nerve'),
+    'Posterior root of posterior femoral cutaneous nerve.r#0,1': ('posterior_root', 'rễ sau thần kinh bì đùi sau', 'posterior root of the posterior femoral cutaneous nerve'),
     'Common plantar digital branches of medial plantar nerve': ('common_plantar_digital', 'các thần kinh gan ngón chân chung (của thần kinh gan chân trong)', 'common plantar digital nerves of the medial plantar nerve'),
     'Proper plantar digital branches of medial plantar nerve.r': ('proper_plantar_digital', 'các thần kinh gan ngón chân riêng (của thần kinh gan chân trong)', 'proper plantar digital nerves of the medial plantar nerve'),
     'Common plantar digital branches of lateral plantar nerve.r': ('common_plantar_digital', 'các thần kinh gan ngón chân chung (của thần kinh gan chân ngoài)', 'common plantar digital nerves of the lateral plantar nerve'),

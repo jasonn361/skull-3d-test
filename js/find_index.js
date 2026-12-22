@@ -29,7 +29,7 @@ const HARD = new Set( [ 'bone', 'tooth', 'cartilage' ] );
 // Every thing the search can open, in the order of content/index.json:
 //   { id, vi, en, region (the region it belongs to), pack (the registry region that holds its model: the region
 //     itself, or a layer region), layer (the layer to have on: 'bone' for all that comes with the bones),
-//     landmark (true: a place on a part), rec (js/search_match.js record), order }
+//     landmark (true: a place on a part), part (the part a place is on, else null), rec (js/search_match.js record), order }
 // registry: content/registry.json as the page has it; index, book: the two files' data; alt, latin: the tables
 // of js/content.js (a Map each, or null).
 export function makeEntries( registry, index, book, alt = null, latin = null ) {
@@ -59,7 +59,7 @@ export function makeEntries( registry, index, book, alt = null, latin = null ) {
       if ( ! at ) continue;
     }
     const a = alt?.get( id );
-    out.push( { id, vi: e.vi || '', en: e.en || '', region: at.region, pack: at.pack, layer: at.layer, landmark: !! e.part && ! layerOf.has( id ),
+    out.push( { id, vi: e.vi || '', en: e.en || '', region: at.region, pack: at.pack, layer: at.layer, landmark: !! e.part && ! layerOf.has( id ), part: e.part || null,
       rec: record( [ e.vi, e.en, ...( a?.vi || [] ), ...( a?.en || [] ) ], [ latin?.get( id ) ] ), order: out.length } );
   }
   return out;
@@ -106,5 +106,19 @@ export class FindIndex {
       .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
         || this.rank( a.region ) - this.rank( b.region ) || a.order - b.order );
     return { near: hits.filter( ( h ) => h.near ).slice( 0, limit ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
+  }
+
+  // The thing with this id as the list holds it, for a row of a card that leads to a part of another layer or
+  // region (the Relations tab, js/feat_relations.js), which opens it as a hit of the search opens: a hit as
+  // find() gives one, with near (in a region of the view) and held (true: in a pack the page has loaded, so
+  // there is nothing to open). Null when the app has no such thing, or before the list is read.
+  hit( id, view ) {
+    if ( ! this.entries ) return null;
+    if ( ! this.byId ) {
+      this.byId = new Map();
+      for ( const e of this.entries ) if ( ! this.byId.has( e.id ) ) this.byId.set( e.id, e );
+    }
+    const e = this.byId.get( id );
+    return e ? { ...e, score: 0, lead: false, near: new Set( view?.regions || [] ).has( e.region ), held: !! view?.packs?.has( e.pack ) } : null;
   }
 }

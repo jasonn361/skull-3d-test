@@ -8,4 +8,4 @@ BONES = ['models/lower_limb/lower_limb_{level}.glb']
 BUDGET = {'full': 90000, 'medium': 40000, 'low': 14000}
 MIN = {'full': 200, 'medium': 120, 'low': 60}
 SOURCE = ('Z-Anatomy Startup.blend, collection "7: Nervous system & Sense organs" (CC BY-SA 4.0): nerve centre lines; '
-          'tubes rebuilt with measured thickness and three nerves drawn from sources (tools/nerves)')
+          'tubes rebuilt with measured thickness, on their textbook courses, and three nerves drawn from sources (tools/nerves)')

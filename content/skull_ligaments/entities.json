@@ -11,6 +11,210 @@
     "en": "pterygospinous ligament"
    },
    "vi_status": "draft"
+  },
+  {
+   "id": "lig.tmj_capsule",
+   "layer": "ligament",
+   "names": {
+    "vi": "bao khớp (khớp thái dương – hàm dưới)",
+    "en": "capsule of the TMJ"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.tmj_disc",
+   "layer": "ligament",
+   "names": {
+    "vi": "đĩa khớp (khớp thái dương – hàm dưới)",
+    "en": "articular disc of the TMJ"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.lateral_temporomandibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngoài",
+    "en": "lateral (temporomandibular) ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.sphenomandibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bướm – hàm dưới",
+    "en": "sphenomandibular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.stylomandibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trâm – hàm dưới",
+    "en": "stylomandibular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.stylohyoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trâm – móng",
+    "en": "stylohyoid ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mandibular_fossa",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "hố hàm dưới",
+    "en": "mandibular fossa"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.articular_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "củ khớp",
+    "en": "articular tubercle (articular eminence)"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.neck",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "cổ lồi cầu xương hàm dưới",
+    "en": "neck of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm dưới",
+    "en": "mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.head",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "chỏm xương hàm dưới",
+    "en": "head of mandible (condyle)"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.spine",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "gai xương bướm",
+    "en": "spine of sphenoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bướm",
+    "en": "sphenoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.lingula",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "gai Spix",
+    "en": "lingula of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.styloid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm trâm",
+    "en": "styloid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "góc hàm dưới",
+    "en": "angle of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.lateral_pterygoid_plate",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "mảnh ngoài mỏm chân bướm",
+    "en": "lateral pterygoid plate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.lesser_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "sừng nhỏ xương móng",
+    "en": "lesser horn of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương móng",
+    "en": "hyoid bone"
+   },
+   "vi_status": "checked"
   }
  ]
 }
