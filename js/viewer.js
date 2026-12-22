@@ -1195,6 +1195,14 @@ export class Viewer {
       u.uCavity.value.copy( src.cavity );
       u.uLine.value.copy( src.line );
       u.uFx.value = 1;
+      // a tissue's mottle (manifest part mottle: { color, k, scale }), on its own natural tones only
+      const mo = p.def.mottle;
+      u.uMottle.value = mo && src === p.natural ? mo.k : 0;
+      if ( mo && src === p.natural ) {
+        const c = new THREE.Color( mo.color ), b = p.natural.base;
+        u.uMottleTint.value.setRGB( c.r / Math.max( b.r, 1e-3 ), c.g / Math.max( b.g, 1e-3 ), c.b / Math.max( b.b, 1e-3 ) );
+        u.uMottleScale.value = mo.scale;
+      }
       p.mat.stencilRef = sel ? 1 : 0;
       // its own outline as every part's (the blue one is selLine, drawn round it)
       const hu = p.hullMat.uniforms;
@@ -1238,7 +1246,9 @@ export class Viewer {
   }
   _pulseSet( k ) {
     this.selRim.material.uniforms.uGrow.value = this.selLine.material.uniforms.uGrow.value = k * SEL_PULSE_PX;
-    this.xray.material.uniforms.uAlpha.value = SEL_XRAY_ALPHA + k * 0.25;
+    // (a cut view keeps its fainter see-through layer once the pulse is over: it used to end on the full one, which
+    // painted every covered face of the picked part blue)
+    this.xray.material.uniforms.uAlpha.value = ( this.section.selectFocus ? SEL_XRAY_FOCUS_ALPHA : SEL_XRAY_ALPHA ) + k * 0.25;
     if ( ! k ) this._pulse = null;
   }
   // one frame of the pulse; true while it goes on
@@ -1275,8 +1285,9 @@ export class Viewer {
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
-      // the selected part keeps its outline even with outlines off (not when it is drawn plain)
-      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain ) );
+      // the selected part keeps its outline even with outlines off (not when it is drawn plain; not in a cut view, where
+      // dark ink round every fine strut would bury the part's own colours: the blue line alone marks it there)
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;

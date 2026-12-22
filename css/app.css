@@ -843,6 +843,12 @@ html.no3d #section-list { display: none; }
 /* the layer toggles in the view (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer) */
 #layer-bar { position: absolute; z-index: 9; /* with the 3D view's own controls, under the card, drawer, notes and menus (2026-12-18) */ top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
 #layer-bar[hidden] { display: none; }
+/* a cut view ("See inside"): what is cut open, and the way back to the model */
+#cut-bar { position: absolute; z-index: 9; top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; padding: 5px; border-radius: 26px; }
+#cut-bar[hidden] { display: none; }
+#cut-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: var(--on-bg); color: var(--on-text); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+#card .card-actions #btn-inside { grid-column: 1 / -1; background: var(--hl); color: #fff; font-weight: 650; border-color: transparent; }
+#card .card-actions #btn-inside[hidden] { display: none; }
 .layer-bar-k { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
 .layer-bar-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
 .layer-bar-chip.on { background: var(--on-bg); color: var(--on-text); border-color: transparent; font-weight: 650; }

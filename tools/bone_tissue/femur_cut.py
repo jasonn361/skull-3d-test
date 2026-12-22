@@ -154,10 +154,18 @@ def trabecular_holes(region, spacing, strut, stretch, rng, quad=1):
     return unary_union(cells).intersection(keep)
 
 
-def femur_cut(lv, rng, glb_path):
+def femur_cut(lv, rng, glb_path, half='back'):
+    """half 'back': the posterior half, its cut face seen from the front. half 'front': the anterior half turned
+    round (180 degrees about the bone's long axis), so its cut face faces the viewer too: the two halves lie side by
+    side like an opened book. The front half is worked out mirrored (so the same rules for medial and lateral hold)
+    and mirrored back at the end; it has no nutrient foramen (that is on the back) and no brackets."""
+    front = half == 'front'
     P0, I = read_part(glb_path, 'femur_r')
     R, org = coronal_frame(P0, I)
     P = (P0 - org) @ R.T
+    if front:
+        P[:, 2] *= -1
+        I = I[:, [0, 2, 1]]
     P[:, 1] -= P[:, 1].min()          # the lower end at y = 0
     N = vertex_normals(P, I)
     L = P[:, 1].max()
@@ -180,7 +188,7 @@ def femur_cut(lv, rng, glb_path):
     perp = np.array([-neck_dir[1], neck_dir[0]])
     nd3 = np.array([neck_dir[0], neck_dir[1], 0.0])
     # fovea capitis: a pit just below and behind the head's apex, bare of cartilage (the ligament of the head)
-    fov = nd3 + np.array([0, -0.35, -0.25])
+    fov = nd3 + np.array([0, -0.35, 0.25 if front else -0.25])   # (behind = +z in the front half's mirrored frame)
     fov /= np.linalg.norm(fov)
 
     def smooth(e0, e1, x):
@@ -406,6 +414,17 @@ def femur_cut(lv, rng, glb_path):
     parts['bc_endosteum'] = [prism(S(endo), -D, 0.0)]
     parts['bc_yellow_marrow'] = [prism(S(cavity), -D, -0.0002), prism(yellow_holes, -D, -0.0006, bottom=False, walls=False)]
     parts['bc_epiphyseal_line'] = [prism(S(eline), -D, 0.0)]
+
+    if front:
+        out = {k: merge(vv) for k, vv in parts.items()}
+        cx = (outline.bounds[0] + outline.bounds[2]) / 2
+        for k, m in out.items():
+            pos_ = m.pos.copy()
+            pos_[:, 0] = -(pos_[:, 0] - cx)
+            nrm_ = m.nrm.copy()
+            nrm_[:, 0] *= -1
+            out[k] = Mesh(pos_, nrm_, m.tri[:, [0, 2, 1]])
+        return out
 
     # nutrient foramen on the back of the shaft (linea aspera), a little above the middle; the artery comes
     # from behind, runs up through the wall and splits in the marrow cavity into a branch up and one down
