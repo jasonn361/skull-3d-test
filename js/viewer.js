@@ -567,12 +567,13 @@ export class Viewer {
       const flatLook = this.section.cutOf || new URLSearchParams( location.search ).get( 'smooth' ) === 'none';
       mat.uniforms.uSmooth.value = flatLook ? 0 : 1;
       if ( def.material !== 'muscle' ) {
-        // (all but muscles: a softer light, the shade in the part's own warm tone, and half of the shape normal,
-        // which evens out the facets of large triangles)
+        // (all but muscles: a softer light, and the shade in the part's own warm tone)
         mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 );
         mat.uniforms.uSmoothWarm.value = 1;
-        mat.uniforms.uSmoothN.value = 0.5;
       }
+      // (bones and teeth: half of the shape normal, which evens out the facets of large triangles. Not the layers
+      // that bend in Play: muscle_motion.js turns their ordinary normal along, the shape normal stays as it was)
+      if ( isTooth || def.material === 'bone' ) mat.uniforms.uSmoothN.value = 0.5;
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
