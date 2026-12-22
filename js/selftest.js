@@ -356,12 +356,12 @@ export async function runSelfTest( app ) {
     app.setOutlines( true );
     out.drawCalls = { outlinesOn: callsOn, outlinesOff: callsOff };
     out.innerLines = inner ? inner.facts : null;
-    // every hull goes, the selected part's and its blue line too (person 2026-12-19: outlines off means none at all),
-    // and the inner lines' one call; the fallback toon
+    // every hull goes, the selected part's too, and the inner lines' one call; the blue line round it stays (person
+    // 2026-12-22: "no outlines should not apply to the blue highlight"); the fallback toon
     // material draws no outlines, so with shader=toon the toggle changes nothing (an unforced
     // fallback fails here and in 'cel shader in use')
     check( 'outlines toggle', forcedToon ? callsOff === callsOn
-      : ( ! viewer.fallback && hullsOff === 0 && marksOff === 0 && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff + inkOn - inkOff + marksOn - marksOff ),
+      : ( ! viewer.fallback && hullsOff === 0 && marksOff === marksOn && hullsOn > hullsOff && callsOn - callsOff === hullsOn - hullsOff + linesOn - linesOff + inkOn - inkOff + marksOn - marksOff ),
     callsOn + ' -> ' + callsOff + ', hulls ' + hullsOn + ' -> ' + hullsOff + ', inner lines ' + linesOn + ' -> ' + linesOff + ', ink ' + inkOn + ' -> ' + inkOff + ', blue line and rim ' + marksOn + ' -> ' + marksOff );
     // ink outlines: on with the outlines (not with the fallback look or ink=0), their off-screen
     // picture as large as the frame, every shown part drawn into it; off with the outlines

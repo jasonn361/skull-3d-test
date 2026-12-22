@@ -9,7 +9,7 @@ import { SKULL, POLE, packedName } from './sections.js';
 import { fetchRetry } from './net.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
-import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
+import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 // brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
 // normals kept as float32 to 0.00001) need three's meshopt decoder; it is fetched only when a model needs it.
@@ -81,14 +81,13 @@ const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
-// (what goes see-through for a Play lies in many layers over its muscle: all of them together take no more than this share
-// of the muscle's colour, and one alone is drawn with at most FRONT_ALPHA. What the muscle pulls along is to be seen moving:
-// it takes more, and keeps its lines)
-const FRONT_TAKES = 0.3, FRONT_ALPHA = 0.13, LED_TAKES = 0.5;
+// (the red of a muscle that hides one that plays: see setSeeThrough)
+const FRONT_ALPHA = 0.13;
 // a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
 // cartilage parts (the larynx) are switched with the bones
 export const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
-const fadeMats = new Map(), frontAlpha = { value: FRONT_ALPHA }, ledAlpha = { value: LED_TAKES };
+const fadeColour = ( d ) => ( d.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( d.layer ) ? '#B9A27A' : '#E9DFC6' );
+const fadeMats = new Map();
 // (redesign) on the light page a pale see-through part was hardly there: its colour is darker then, its faces a little
 // clearer and its edges stronger, so many of them over one another do not turn murky (not what lies in front of a
 // muscle that plays: that has its own measure, setSeeThrough)
@@ -103,13 +102,14 @@ function fadeTheme( theme ) {
   fadePale = theme === 'light';
   for ( const m of fadeMats.values() ) if ( m.userData.away ) fadeTone( m, m.userData.away );
 }
-function fadeMaterial( hex, front = '' ) {   // (front: 'front' or 'led', see setSeeThrough)
+function fadeMaterial( hex, front = false ) {   // (front: all but the tendon, see setSeeThrough)
   const key = hex + '|' + front;
   if ( fadeMats.has( key ) ) return fadeMats.get( key );
   const m = new THREE.ShaderMaterial( {
-    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: front === 'led' ? ledAlpha : front ? frontAlpha : { value: FADE_ALPHA }, uEdge: { value: 0.22 } },
-    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; uniform float uEdge; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), ' + ( front ? 'uAlpha * ( 1.0 + 2.0 * f * f )' : 'uAlpha + uEdge * f * f' ) + ' );\n#include <colorspace_fragment>\n}',
+    uniforms: { uColor: { value: new THREE.Color( hex ) }, ...( front ? {} : { uAlpha: { value: FADE_ALPHA }, uEdge: { value: 0.22 } } ) },
+    vertexShader: ( front ? 'attribute vec4 color; varying float vRed; ' : '' ) + 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; ' + ( front ? 'vRed = color.a; ' : '' ) + '}',
+    fragmentShader: 'uniform vec3 uColor; ' + ( front ? '' : 'uniform float uAlpha; uniform float uEdge; ' ) + 'varying vec3 vN; varying vec3 vV; ' + ( front ? 'varying float vRed; ' : '' ) + 'void main(){ ' + ( front ? 'if ( vRed < 0.5 ) discard; ' : '' ) + 'float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), ' +
+      ( front ? `${ FRONT_ALPHA } * ( 1.0 + 2.0 * f * f )` : 'uAlpha + uEdge * f * f' ) + ' );\n#include <colorspace_fragment>\n}',
     transparent: true, depthWrite: false, side: front ? THREE.FrontSide : THREE.DoubleSide,
   } );
   if ( ! front ) { m.userData.away = hex; fadeTone( m, hex ); }
@@ -139,6 +139,7 @@ const GHOST_OPACITY = 0.25;
 const APART_MS = 280;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
+const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -1194,9 +1195,10 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
-  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
-  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected", and
+  // 2026-12-22: "no outlines should not apply to the blue highlight") The switch is for the black lines only. `asked` is the
+  // user's own switch: off, the selected part's black line goes as every other's does; its blue edge and see-through
+  // overlay, and those of the parts a question marks, are drawn all the same (_updateXray).
   setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
@@ -1326,7 +1328,7 @@ export class Viewer {
       // the blue outline and its rim go with the x-ray (they need its stencil marks)
       s.rim.geometry = s.line.geometry = s.xray.geometry;
       s.xray.visible = on;
-      s.rim.visible = s.line.visible = on && this.outlinesAsked !== false;
+      s.rim.visible = s.line.visible = on;   // (whatever the Outlines switch says: setOutlines)
     }
     this._marksFollow();
     if ( ! show ) this._pulseSet( 0 );
@@ -1383,17 +1385,26 @@ export class Viewer {
     return true;
   }
 
-  // Parts that go see-through because they lie in front of a deep muscle that plays: a Map of part id -> a colour (null: the
-  // see-through layers' own), or null when the Play is over; layers: how many of them lie over the muscle on average; led:
-  // { ids, layers }, those among them that the muscle pulls along. Nothing is hidden by it, and no choice of the person is changed.
-  setSeeThrough( parts, layers = 1, led = null ) {
-    const next = parts?.size ? parts : null, key = ( m ) => ( m ? [ ...m ].map( ( [ id, c ] ) => id + ( c || '' ) + ( m.led?.has( id ) ? '+' : '' ) ).sort().join() : '' );
-    const share = ( takes, n ) => 1 - Math.pow( 1 - takes, 1 / Math.max( 1, n ) );
-    if ( next ) { next.led = led?.ids; frontAlpha.value = Math.min( FRONT_ALPHA, share( FRONT_TAKES, layers ) ); ledAlpha.value = share( LED_TAKES, led?.layers ?? 1 ); }
+  // The parts that go see-through because they hide a deep muscle that plays (a Set of ids), or null when the Play is over:
+  // their red does, their tendons and their outline stay as they are (person, 2026-12-22: "Some of the tendons disappear when
+  // the animation play"). Nothing is hidden by it, and no choice of the person is changed.
+  setSeeThrough( parts ) {
+    const next = parts?.size ? parts : null, key = ( ids ) => ( ids ? [ ...ids ].sort().join() : '' );
     if ( key( next ) === key( this.seeThrough ) ) return;
     this.seeThrough = next;
     this.applyVisibility();
     this.requestRender( true );
+  }
+
+  // (it goes where the part's own mesh goes, and has its shape: also while a Play bends it, and on another level of detail)
+  _redMesh( p ) {
+    const m = new THREE.Mesh( undefined, fadeMaterial( fadeColour( p.def ), true ) );
+    Object.defineProperty( m, 'geometry', { get: () => p.mesh.geometry, set() {} } );
+    m.raycast = noRaycast;
+    m.renderOrder = 2;
+    m.matrixAutoUpdate = false;
+    p.mesh.add( m );
+    return m;
   }
 
   applyVisibility() {
@@ -1404,17 +1415,20 @@ export class Viewer {
       const asked = !! this._asked?.has( p.def.id ); // (setAsked)
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
-      // (or what lies in front of a deep muscle while its Play runs: js/play_view.js; it counts as shown)
-      const front = show && ! asked && this.seeThrough?.has( p.def.id ) ? this.seeThrough.led?.has( p.def.id ) ? 'led' : 'front' : '', away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
+      const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
         ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
-      const faded = away || !! front, look = ! faded ? null : front && this.seeThrough.get( p.def.id ) || ( p.def.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( p.def.layer ) ? '#B9A27A' : '#E9DFC6' );
+      // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
+      const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
-      const as = look && look + front;
-      if ( faded !== !! p.faded || as !== ( p.fadedAs ?? null ) ) {
-        p.faded = faded; p.fadedAs = as;
-        p.mesh.material = faded ? fadeMaterial( look, front ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
-        if ( faded && front !== 'led' ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
-        p.mesh.renderOrder = faded ? 2 : 0;
+      const as = away ? 'away' : front ? 'front' : null;
+      if ( as !== ( p.fadedAs ?? null ) ) {
+        p.fadedAs = as; p.faded = away || front;
+        // (front: the part's own mesh goes on drawing the tendon, a second one draws the red over it)
+        p.mesh.material = away ? fadeMaterial( fadeColour( p.def ) ) : front ? p.tendonMat ||= tendonOnly( p.mat ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
+        if ( front && ! p.redMesh ) p.redMesh = this._redMesh( p );
+        if ( p.redMesh ) p.redMesh.visible = front;
+        if ( away ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
+        p.mesh.renderOrder = away ? 2 : 0;
       }
       if ( show && ! away && ! p.aux ) shown ++;
     }
@@ -2077,10 +2091,12 @@ export class Viewer {
   // plan of a large world (more than PLAN_STEPS_FROM parts) is worked out over many short turns of at most
   // PLAN_SLICE_MS (its solids, then SpreadWorld.plannedSteps), between which the page draws and takes touches;
   // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
+  // (2026-12-22: so are those of the ribcage and the spine, SpreadWorld.many, small as their worlds are: several plans
+  // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
   // True while it is on its way (the aim waits for it); false when it can be made at once.
   _planLater( id, ms, keep ) {
     const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
-    if ( ! W || W.parts.size <= PLAN_STEPS_FROM || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many ) || ( ! W.missing().length && W.ready( id ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
     const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
@@ -2089,7 +2105,7 @@ export class Viewer {
       const t = performance.now();
       try {
         let miss = job.g ? [] : W.missing();
-        while ( performance.now() - t < PLAN_SLICE_MS ) {
+        while ( performance.now() - t < ( W.parts.size > PLAN_STEPS_FROM ? PLAN_SLICE_MS : PLAN_SLICE_FEW ) ) {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
           // (the view turned meanwhile: the plan is made for the new one)
           if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
