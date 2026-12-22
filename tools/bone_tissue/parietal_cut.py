@@ -184,6 +184,27 @@ def half(lv, rng, P, I, veins_at):
             near[k:k + 2000] = (((P[k:k + 2000, None, :] - B[None, :, :]) ** 2).sum(-1).min(1) < 0.003 ** 2)
     zone = near[I].any(1)[src]
     out_t, in_t = (kind[src] == 1) & ~zone, (kind[src] == -1) & ~zone
+    # a membrane is one sheet: small islands of it left on single teeth of a serrated border are dropped (one sat on
+    # a tooth of the front half and read as a loose fragment)
+    def sheet(sel):
+        idx = np.flatnonzero(sel)
+        par = {}
+
+        def find(a):
+            while par.setdefault(a, a) != a:
+                par[a] = par[par[a]]
+                a = par[a]
+            return a
+        for t in tri[idx]:
+            a, b, c = find(int(t[0])), find(int(t[1])), find(int(t[2]))
+            par[b] = a
+            par[c] = a
+        roots = np.array([find(int(t[0])) for t in tri[idx]])
+        u, cnt = np.unique(roots, return_counts=True)
+        keep = np.zeros(len(tri), bool)
+        keep[idx[roots == u[cnt.argmax()]]] = True
+        return keep
+    out_t, in_t = sheet(out_t), sheet(in_t)
     edge_t = ~out_t & ~in_t
 
     def surf(sel, off):
