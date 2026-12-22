@@ -1092,13 +1092,14 @@ function wireLayerChips() {
   for ( const l of section.layers || [] ) offered.add( l );
   const loaded = ( id ) => partsOf( id ).length > 0;
   // (select: a part found by the search in a layer that is not in the view, opened in the new one with that part
-  // selected and in view. A layer added by its own button takes the view as it stands along: carry, see carryView)
+  // selected and in view; whole: the whole it stands for, opened there: openAsked in js/feat_relations.js. Either way
+  // the view as it stands goes along: carry, see carryView)
   addLayer = ( id, select = null, whole = null ) => {
     const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
     const target = M?.resolve( REGISTRY, sel.regions, on );
     const entry = target && sectionById( target );
     if ( ! entry || entry === section ) return false;
-    switchSection( entry, select, select ? { off: offFor( target, on ), whole } : { off: offFor( target, on ), carry: true } );
+    switchSection( entry, select, { off: offFor( target, on ), carry: true, whole } );
     return true;
   };
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
@@ -2401,12 +2402,16 @@ function applyViewPresets() {
     }
     // spread=button: a selection does not spread by itself (the card's button alone does)
     if ( params.get( 'spread' ) === 'button' || section.noSpread ) viewer.spreadOnSelect = false;
-    const carried = params.has( 'select' ) || SELFTEST ? null : takeView();
-    if ( carried ) {
-      const there = carried.hidden.filter( ( k ) => viewer.parts.has( k ) );
-      if ( carried.only && viewer.parts.has( carried.selected ) ) viewer.isolate( carried.selected );
+    // (kept: a part that the search found in a layer that was not in the view comes with a carried view too. What was
+    // hidden, "only this" and the spread's distance stay as they were; the found part, named by select, is then selected
+    // and brought into view like a pick from the list. carried: a layer or region alone, where the selection and the
+    // camera stay as well)
+    const kept = SELFTEST ? null : takeView(), carried = params.has( 'select' ) ? null : kept;
+    if ( kept ) {
+      const there = kept.hidden.filter( ( k ) => viewer.parts.has( k ) );
+      if ( kept.only && viewer.parts.has( kept.selected ) ) viewer.isolate( kept.selected );
       else if ( there.length ) { for ( const k of there ) viewer.parts.get( k ).hidden = true; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
-      if ( carried.scale !== 1 ) viewer.setSpreadScale?.( carried.scale );
+      if ( kept.scale !== 1 ) viewer.setSpreadScale?.( kept.scale );
     }
     const addressed = params.has( 'select' );
     const asked = carried ? ( viewer.parts.has( carried.selected ) ? carried.selected : null )
