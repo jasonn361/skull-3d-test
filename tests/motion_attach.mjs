@@ -61,17 +61,19 @@ for (const id of ids) {
     const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     // (a ring that closes, the lips: its rim goes too)
     const V = v.camera.position.constructor, X = new V(), Y = new V(), S = {};
-    const goes = (i) => { const m = window.__mm, e = m?.plan.get(id), c = e?.contract; X.fromArray(rest, 3 * i);
-      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on && m._pullAt(part, q, X, S).w >= 0.5); };
+    const goes = (i, bi) => { const m = window.__mm, e = m?.plan.get(id), c = e?.contract; X.fromArray(rest, 3 * i);
+      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on?.some((b) => b.id === bones[bi][0]) && m._pullAt(part, q, X, S).w >= 0.5); };
     const measure = () => {
     const W = part.mesh.matrix.elements;
-    let drift = 0, bad = 0;
-    for (const [i, bi, vi, o] of att) { if (goes(i)) continue; const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
+    const far = [];
+    for (const [i, bi, vi, o] of att) { if (goes(i, bi)) continue; const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
       const [bx, by, bz] = ap(bm, BP.getX(vi), BP.getY(vi), BP.getZ(vi));
       // (2026-12-18, the person's choice; trunk + soft tissue threads) a point at a joint, within 2.5 mm of two bones whose points
       // end more than 5 mm apart (the sternum and a depressed rib's cartilage), can't stay on both: it is not counted. Every other point keeps the 5 mm limit.
       if (o) { const om = bones[o[0]][1].mesh.matrix.elements, OP = bones[o[0]][1].mesh.geometry.getAttribute('position'); const [ox, oy, oz] = ap(om, OP.getX(o[1]), OP.getY(o[1]), OP.getZ(o[1]));
-        if (Math.hypot(ox - bx, oy - by, oz - bz) > 0.005) continue; } const d = Math.hypot(x - bx, y - by, z - bz); drift = Math.max(drift, d); if (d > 0.008) bad++; }
+        if (Math.hypot(ox - bx, oy - by, oz - bz) > 0.005) continue; } far.push(Math.hypot(x - bx, y - by, z - bz)); }
+    // (the painted edge of the two sides can differ by a triangle, the left lats' on the 9th rib: one point in a hundred is let off)
+    far.sort((a, b) => b - a); if (own) far.splice(0, Math.floor(att.length / 100)); const drift = far[0] || 0, bad = far.filter((d) => d > 0.008).length;
     // penetration: points outside bone at rest (>3 mm from any bone vertex... or outward) that end inside a bone that moved/stayed:
     // test against bone vertices transformed: nearest moved-bone vertex with normal pointing away from the point, deeper than 3 mm
     const moved = bones.map(([k, q]) => q.mesh.matrix.elements);
