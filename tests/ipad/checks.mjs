@@ -335,24 +335,49 @@ export const CHECKS = [
       // on".) The outlines' off-screen picture drew every part once more, one draw each (534 draws, about as much
       // of the page's own work again as the frame itself). Now the parts go as one batch: a handful of draws, and
       // the picture is the same to the pixel as drawing them one by one, at rest, with a part picked and spread.
+      // (2026-12-22) The rim of the picture, 8 pixels wide, is counted apart. The cloud's software drawing cuts a
+      // triangle off at the picture's edge, and on a sliver thinner than a pixel it then sets a stray pixel with a
+      // made-up number and distance, another one in the batch than one by one (430, 5 on every run since 10.2.0).
+      // Move the edge a few rows away, same camera and same pixels, and it is gone; such pixels lay up to 6 from the
+      // edge at this distance. Up to 2 a picture are let through there; inside the rim not one is, and the check
+      // tries itself on pixels changed on purpose (`tried`).
       const inkCheck = () => p.evaluate( async () => {
         const v = window.skullApp.viewer, R = v.renderer, ink = v.ink;
         const grab = () => { const g = ink.target, px = new Uint8Array( g.width * g.height * 4 ); R.readRenderTargetPixels( g, 0, 0, g.width, g.height, px ); return px; };
         for ( let i = 0; i < 40 && ! ink._batch; i ++ ) { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); }
-        let diff = 0, drawn = 0, calls = 0, batched = 0;
+        const RIM = 8, W = () => ink.target.width, H = () => ink.target.height;
+        const compare = ( A, B ) => {
+          const w = W(), h = H(), out = { inside: 0, rim: 0, at: [] };
+          for ( let i = 0; i < A.length; i += 4 ) if ( A[ i ] !== B[ i ] || A[ i + 1 ] !== B[ i + 1 ] || A[ i + 2 ] !== B[ i + 2 ] || A[ i + 3 ] !== B[ i + 3 ] ) {
+            const x = ( i / 4 ) % w, y = Math.floor( i / 4 / w );
+            if ( Math.min( x, y, w - 1 - x, h - 1 - y ) < RIM ) out.rim ++; else out.inside ++;
+            if ( out.at.length < 5 ) out.at.push( x + ',' + y );
+          }
+          return out;
+        };
+        // one value of one pixel changed by 1: in the middle and in the four corners just inside the rim it counts, on the rim's last pixels it is the rim's
+        const tryIt = ( B ) => {
+          const w = W(), h = H(), one = ( x, y, c ) => { const A = B.slice(); A[ ( y * w + x ) * 4 + c ] ^= 1; return compare( A, B ); }, a = RIM, x1 = w - 1 - RIM, y1 = h - 1 - RIM;
+          return [ [ w >> 1, h >> 1 ], [ a, a ], [ x1, a ], [ a, y1 ], [ x1, y1 ] ].every( ( [ x, y ], i ) => { const q = one( x, y, i % 4 ); return q.inside === 1 && q.rim === 0; } )
+            && [ [ a - 1, h >> 1 ], [ x1 + 1, h >> 1 ], [ w >> 1, a - 1 ], [ w >> 1, y1 + 1 ] ].every( ( [ x, y ], i ) => { const q = one( x, y, i % 4 ); return q.inside === 0 && q.rim === 1; } );
+        };
+        let diff = 0, rim = 0, tried = false, drawn = 0, calls = 0, batched = 0; const at = [];
         for ( let k = 0; k < 3; k ++ ) {
           v.controls._rotateLeft( 0.8 ); v.controls.update();
           v.renderNow(); const A = grab(); calls = Math.max( calls, ink.lastCalls ); batched = ink.lastBatched;
           ink.oneByOne = true; v.renderNow(); const B = grab(); ink.oneByOne = false;
-          for ( let i = 0; i < A.length; i += 4 ) { if ( A[ i ] !== B[ i ] || A[ i + 1 ] !== B[ i + 1 ] || A[ i + 2 ] !== B[ i + 2 ] || A[ i + 3 ] !== B[ i + 3 ] ) diff ++; if ( B[ i ] !== 255 ) drawn ++; }
+          const c = compare( A, B ); diff += c.inside; rim = Math.max( rim, c.rim ); at.push( ...c.at );
+          if ( ! k ) tried = tryIt( B );
+          for ( let i = 0; i < B.length; i += 4 ) if ( B[ i ] !== 255 ) drawn ++;
         }
         v.controls._rotateLeft( - 2.4 ); v.controls.update(); v.renderNow();
         let shown = 0; for ( const q of v.parts.values() ) if ( q.mesh && q.mesh.visible && ! q.faded ) shown ++;
-        return { active: ink.active, diff, drawn, calls, batched, shown };
+        return { active: ink.active, diff, rim, tried, where: at.length ? ', at ' + at.join( ' ' ) : '', drawn, calls, batched, shown };
       } );
       const ink0 = await inkCheck();
       t.ok( ink0.active && ink0.batched === ink0.shown && ink0.calls <= 4, 'with outlines on, the outlines\' picture of ' + ink0.shown + ' parts takes ' + ink0.calls + ' draws (' + ink0.batched + ' parts in one batch; 534 draws before)' );
-      t.ok( ink0.drawn > 50000 && ink0.diff === 0, 'the outlines\' picture is the same to the pixel as with every part drawn on its own (' + ink0.diff + ' pixels differ, ' + ink0.drawn + ' compared on the model, 3 angles)' );
+      t.ok( ink0.drawn > 50000 && ink0.diff === 0 && ink0.rim <= 2, 'the outlines\' picture is the same to the pixel as with every part drawn on its own (' + ink0.diff + ' pixels differ, ' + ink0.rim + ' more on the outermost 8 rows and columns, where 2 are allowed' + ink0.where + '; ' + ink0.drawn + ' compared on the model, 3 angles)' );
+      t.ok( ink0.tried, 'that comparison sees a single pixel changed by one step, right up to the rim' );
       const inkMs = await p.evaluate( () => {
         const v = window.skullApp.viewer, R = v.renderer, w = v.width, h = v.height, was = v.outlines;
         R.setSize( 1, 1, false );
@@ -425,7 +450,7 @@ export const CHECKS = [
       }
       // the outlines' picture again with the last part picked and spread (other layers see-through, parts moved)
       const ink1 = await inkCheck();
-      t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ')' );
+      t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0 && ink1.rim <= 2 && ink1.tried, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ', ' + ink1.rim + ' more on the rim' + ink1.where + ')' );
       // (2026-12-22) What this browser lets pass and a tablet does not: a shader may take 1024 uniform vectors there (WebGL 2
       // promises 256). The fine lines' shader took two for every part, 1744 with every layer on, so on an iPad the whole body
       // lost its outlines, tendons and smooth shading (the plain look a failed shader falls back to). Asked last, so that the
@@ -1395,6 +1420,10 @@ export const CHECKS = [
   {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
+      // (every region, every pair and all together, each with every choice of layers: the parts list has its headings)
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const trees = spawnSync( process.execPath, [ path.join( repo, 'tests', 'parts_trees.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( trees.status === 0, 'data: no view\'s parts list falls back to plain groups (tests/parts_trees.mjs)', ( trees.stdout || trees.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
       t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
       for ( const id of ids ) {
@@ -2730,6 +2759,24 @@ export const CHECKS = [
         t.ok( r.on && r.moved > 0 && r.far <= most, `${ sel }: what covers it goes, no farther than ${ most } mm (${ r.moved } parts, ${ r.far.toFixed( 0 ) } mm)`, JSON.stringify( r ) );
         await t.shot( 'spreadtrunk-' + sel.replace( /\W/g, '-' ), page );
       }
+      // the plan of a broad muscle takes a while (several are made, the calmest is taken): the page draws and takes
+      // touches meanwhile. On 10.2.1 it stood still for one to two seconds. (Only the reckoning: no pictures drawn)
+      const held = await page.evaluate( async ( sels ) => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), out = [], render = v.renderer.render;
+        v.renderer.render = () => {};
+        const seen = new PerformanceObserver( ( l ) => { for ( const e of l.getEntries() ) out[ out.length - 1 ].longest = Math.max( out[ out.length - 1 ].longest, Math.round( e.duration ) ); } );
+        for ( const sel of sels ) {
+          v.setApart( false, 0 ); await wait( 500 );
+          out.push( { sel, longest: 0, ms: 0 } );
+          if ( out.length === 1 ) seen.observe( { entryTypes: [ 'longtask' ] } );
+          const t0 = performance.now(); window.skullApp.pickFromList( sel );
+          for ( let i = 0; i < 800 && ! ( v._ap.id === sel && v._ap.plan && ! v._planJob ); i ++ ) await wait( 25 );
+          out[ out.length - 1 ].ms = Math.round( performance.now() - t0 ); await wait( 300 );
+        }
+        seen.disconnect(); v.renderer.render = render;
+        return out;
+      }, [ 'muscle.internal_intercostals_r', 'muscle.diaphragm', 'muscle.external_intercostals_l' ] );
+      t.ok( held.every( ( x ) => x.longest <= 400 ), 'the page is never held for long while a broad muscle\'s spread is worked out (at most 400 ms)', JSON.stringify( held ) );
       await ctx.close();
     },
   },
