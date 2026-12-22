@@ -10,8 +10,8 @@
 // (a few milliseconds per level, in small slices while nothing moves) and drawn for the whole
 // skull in ONE instanced draw call: one instance per edge, a quad a little over one CSS pixel
 // wide, built in the vertex shader, depth-tested against the surfaces, not writing depth.
-// Each part's offset (Spread apart), visibility and ink colour come from small uniform arrays,
-// so a part hidden, spread or recoloured costs nothing here. An edge is drawn only while at least
+// Each part's offset (Spread apart), visibility and ink colour come from a small table the vertex
+// shader reads (uPart), so a part hidden, spread or recoloured costs nothing here. An edge is drawn only while at least
 // one of its two faces turns towards the camera, so the far side never shows through.
 import * as THREE from 'three';
 import { shared, frameLook } from './cel-material.js';
@@ -34,22 +34,28 @@ const MIN_RUN_MUSCLE = 0.025;
 // four of them ran along a branch two pixels wide and left nothing of its colour. They take none.
 const SMOOTH = new Set( [ 'nerve', 'vessel' ] );
 const NO_LINES = { n: 0, a: new Float32Array( 0 ), b: new Float32Array( 0 ), n1: new Float32Array( 0 ), n2: new Float32Array( 0 ) };
+// The table of the parts, a float texture: a column for each part, rows of PART_COLS parts, two texels
+// each (its offset and 1 = drawn; below it its ink). A view may hold any number of parts. (2026-12-22:
+// these were uniform arrays, and the whole body with every layer, 865 parts, needed 1744 uniform
+// vectors. An iPad takes 1024: the shader failed there and the page went over to its plain look, without
+// outlines, tendons or smooth shading.)
+const PART_COLS = 256;
 const LINE_VERT = /* glsl */`
 attribute vec3 aA;
 attribute vec3 aB;
 attribute vec3 aN1;
 attribute vec3 aN2;
 attribute float aPart;
-uniform vec4 uOff[ NPARTS ];   // xyz: the part's offset (model space), w: 1 = drawn
-uniform vec3 uInk[ NPARTS ];
+uniform sampler2D uPart;       // see PART_COLS: xyz the part's offset (model space), w 1 = drawn; its ink
 uniform vec2 uViewport;        // canvas size, CSS pixels
 uniform float uLineW;          // line width, CSS pixels
 uniform float uPull;           // share of the distance by which a line comes towards the camera
 varying vec3 vInk;
 void main() {
   int i = int( aPart + 0.5 );
-  vec4 off = uOff[ i ];
-  vInk = uInk[ i ];
+  ivec2 at = ivec2( i % PART_COLS, i / PART_COLS * 2 );
+  vec4 off = texelFetch( uPart, at, 0 );
+  vInk = texelFetch( uPart, at + ivec2( 0, 1 ), 0 ).rgb;
   vec4 va = modelViewMatrix * vec4( aA + off.xyz, 1.0 );
   vec4 vb = modelViewMatrix * vec4( aB + off.xyz, 1.0 );
   // at least one of the two faces turns towards the camera (view space, perspective)
@@ -205,18 +211,19 @@ export class InnerLines {
     this._job = null; // the level being worked on: { level, src, i, found, ms }
     this._timer = 0;
     this._keptN = 0;
-    const n = this.ids.length;
+    const rows = 2 * Math.max( 1, Math.ceil( this.ids.length / PART_COLS ) );
+    this.table = new THREE.DataTexture( new Float32Array( PART_COLS * rows * 4 ), PART_COLS, rows, THREE.RGBAFormat, THREE.FloatType );
+    this.table.needsUpdate = true;
     this.material = new THREE.ShaderMaterial( {
       name: 'innerlines',
       vertexShader: LINE_VERT,
       fragmentShader: LINE_FRAG,
-      defines: { NPARTS: n },
+      defines: { PART_COLS },
       depthWrite: false,
       // These quads are built in screen space, so their winding stays fixed when a model mirrors.
       side: viewer.ghostModel ? THREE.DoubleSide : THREE.FrontSide,
       uniforms: {
-        uOff: { value: Array.from( { length: n }, () => new THREE.Vector4() ) },
-        uInk: { value: Array.from( { length: n }, () => new THREE.Color() ) },
+        uPart: { value: this.table },
         uViewport: shared.uViewport,
         uLineW: { value: 1.1 },
         uPull: { value: 0.0015 },
@@ -236,7 +243,7 @@ export class InnerLines {
     this.namedFor = null;   // the part geometries the lines were laid on
     this.namedFacts = null;
     this.namedMaterial = this.material.clone();
-    for ( const k of [ 'uOff', 'uInk', 'uViewport' ] ) this.namedMaterial.uniforms[ k ] = this.material.uniforms[ k ];
+    for ( const k of [ 'uPart', 'uViewport' ] ) this.namedMaterial.uniforms[ k ] = this.material.uniforms[ k ];
     this.namedMaterial.uniforms.uLineW.value = 1.6;
     this.namedMaterial.uniforms.uPull.value = 0.002;
     this.namedMesh = new THREE.Mesh( new THREE.InstancedBufferGeometry(), this.namedMaterial );
@@ -456,21 +463,28 @@ export class InnerLines {
       this.mesh.geometry = L.geom;
       v._motionRelines?.(); // (lines found on resting shapes during a motion: bent with the muscles once on screen)
     }
-    const u = this.material.uniforms;
-    let any = false;
+    // (the table goes to the graphics chip again only when something in it changed)
+    const table = this.table.image.data;
+    let any = false, changed = false;
+    const put = ( at, x, y, z ) => {
+      if ( table[ at ] === Math.fround( x ) && table[ at + 1 ] === Math.fround( y ) && table[ at + 2 ] === Math.fround( z ) ) return;
+      table[ at ] = x; table[ at + 1 ] = y; table[ at + 2 ] = z; changed = true;
+    };
     for ( const [ id, p ] of v.parts ) {
-      const s = this.slot.get( id );
-      const o = u.uOff.value[ s ];
-      if ( p.hullMesh && p.hullMesh.visible && p.mesh.visible ) {
-        const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
-        // (a part the muscle motion turns or bends: js/muscle_motion.js moves its lines' points itself)
-        if ( v._motionParts?.has( id ) ) o.set( 0, 0, 0, 1 ); else o.set( e[ 12 ], e[ 13 ], e[ 14 ], 1 );
-        // the outline's ink: the part's own, also on the selected part (its blue outline is a
-        // separate mesh, see viewer.js selLine)
-        u.uInk.value[ s ].copy( p.hullMat.uniforms.uColor.value );
-        any = true;
-      } else o.w = 0;
+      const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 2 * PART_COLS + s % PART_COLS ) * 4;
+      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible ? 1 : 0;
+      if ( table[ at + 3 ] !== on ) { table[ at + 3 ] = on; changed = true; }
+      if ( ! on ) continue;
+      const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
+      // (a part the muscle motion turns or bends: js/muscle_motion.js moves its lines' points itself)
+      if ( v._motionParts?.has( id ) ) put( at, 0, 0, 0 ); else put( at, e[ 12 ], e[ 13 ], e[ 14 ] );
+      // the outline's ink: the part's own, also on the selected part (its blue outline is a
+      // separate mesh, see viewer.js selLine)
+      const ink = p.hullMat.uniforms.uColor.value;
+      put( at + PART_COLS * 4, ink.r, ink.g, ink.b );
+      any = true;
     }
+    if ( changed ) this.table.needsUpdate = true;
     this.mesh.visible = any;
     this.namedMesh.visible = any && namedOk;
   }
@@ -491,13 +505,16 @@ function layBaked( baked, g ) {
   return { n: baked.n, a, b, n1: baked.n1, n2: baked.n2 };
 }
 
-// a, b: 12 bytes each; the two face normals: 3 bytes each; the part: 1 byte
-const BYTES_PER_EDGE = 31;
+// a, b: 12 bytes each; the two face normals: 3 bytes each; the part: 2 bytes
+const BYTES_PER_EDGE = 32;
 
 // one instanced geometry from the crease edges of every part ([ slot, creases ] pairs)
+// (a part's number takes two bytes. 2026-12-22: in one byte, from the 257th part on a line followed the switch,
+// the offset and the motion of another part: in the skull with its nerves and in the whole body the lines of hidden
+// ribs and vertebrae hung in the air as loose strokes)
 function merge( found ) {
   const n = found.reduce( ( s, [ , c ] ) => s + c.n, 0 );
-  const A = new Float32Array( n * 3 ), B = new Float32Array( n * 3 ), N1 = new Int8Array( n * 3 ), N2 = new Int8Array( n * 3 ), S = new Uint8Array( n );
+  const A = new Float32Array( n * 3 ), B = new Float32Array( n * 3 ), N1 = new Int8Array( n * 3 ), N2 = new Int8Array( n * 3 ), S = new Uint16Array( n );
   let at = 0;
   for ( const [ s, c ] of found ) {
     A.set( c.a, at * 3 ); B.set( c.b, at * 3 );

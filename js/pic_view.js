@@ -85,7 +85,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       else if ( keepIds.size > 1 ) p.mesh.visible = true;
       if ( p.hullMesh && ( ! keepIds.has( id ) || ! v.outlines ) ) p.hullMesh.visible = false;
     }
-    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { solo.push( [ m, m.visible ] ); m.visible = false; }
+    for ( const m of v.marks ) { solo.push( [ m, m.visible ] ); m.visible = false; }
     v.ghostOn = false; shared.uIso.value = 1; v._viewName = null;
   }
   const regions = app.landmarks && app.landmarks.regions;

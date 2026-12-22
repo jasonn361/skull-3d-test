@@ -457,7 +457,10 @@ async function passExam( app, f, original, { check, stage, out } ) {
       } else if ( k === 'point_it' ) {
         q.tapAnswer( { part: 'none', landmark: null, dist: null, anchor: null, area: null } );
       }
-      if ( k !== 'name_it' && k !== 'point_it' && f.engine.question( q.dataset.qid )?.template !== 'identity' && ( app.landmarks.relationPaint?.review || app.viewer.selected ) ) leaks.push( k + ' marks its part on the model' );
+      // only what a question asks about as "highlighted" (or to be tapped) shows on the model
+      const onModel = f.engine.view( f.engine.question( q.dataset.qid ) )?.onModel, marked = !! ( app.landmarks.relationPaint?.review || app.viewer.selected || app.viewer.tinted?.length );
+      if ( ! onModel && marked ) leaks.push( k + ' marks its part on the model' );
+      if ( onModel && k !== 'point_it' && ! marked ) leaks.push( k + ' asks about something highlighted and nothing is' );
       answered ++;
       await wait( 20 );
       // right or wrong at once after the answer (his word, 2026-12-15), and the live score counts it

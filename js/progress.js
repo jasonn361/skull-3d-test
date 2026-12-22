@@ -21,7 +21,7 @@ export function factsShown( q, facts, lang = getLang() ) {
   const ids = new Set();
   if ( typeof q.fact === 'string' ) ids.add( q.fact );
   if ( Array.isArray( q.facts ) && ! ( q.kind === 'reveal' && q.template === 'identity' ) ) for ( const f of q.facts ) ids.add( f );
-  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) ids.add( f );
+  if ( isPlain( q.why ) ) for ( const f of Object.values( q.why ) ) if ( f !== null ) ids.add( f ); // null: an option without a "why not" line
   for ( const id of ids ) if ( facts.get( id )?.status !== 'cross_checked' || ! langOk( facts.get( id ), lang ) ) return false;
   return true;
 }
