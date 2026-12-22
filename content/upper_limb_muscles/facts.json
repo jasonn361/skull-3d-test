@@ -421,7 +421,7 @@
    "neighbours": [],
    "bones": [
     "humerus.medial_epicondyle",
-    "radius.anterior_surface"
+    "radius.anterior_border"
    ]
   },
   {
@@ -650,9 +650,7 @@
     }
    ],
    "neighbours": [],
-   "bones": [
-    "middle_phalanx_hand_5.base"
-   ]
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.extensor_carpi_ulnaris.origin.1",
@@ -876,9 +874,7 @@
     }
    ],
    "neighbours": [],
-   "bones": [
-    "middle_phalanx_hand_2.base"
-   ]
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.abductor_pollicis_brevis.origin.1",
@@ -6004,20 +6000,17 @@
     "en": "flexor digitorum profundus"
    },
    "text": {
-    "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước xương trụ.",
-    "en": "Flexor digitorum profundus arises from the anterior surface of the ulna."
+    "vi": "Cơ gấp các ngón sâu bám gốc từ mặt trước và mặt trong xương trụ.",
+    "en": "Flexor digitorum profundus arises from the anterior and medial surfaces of the ulna."
    },
    "depth": "all",
    "status": "cross_checked",
    "sources": [
     {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
      "ref": "wp-flexor-digitorum-profundus"
-    },
-    {
-     "ref": "kh-flexor-digitorum-profundus"
-    },
-    {
-     "ref": "tma-anterior-forearm"
     }
    ],
    "neighbours": [],

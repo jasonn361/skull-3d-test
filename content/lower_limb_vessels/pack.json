@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "lower_limb_vessels",
+ "section": "lower_limb_vessels",
+ "label": {
+  "vi": "Mạch máu chi dưới",
+  "en": "Vessels of the lower limb"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/lower_limb_vessels/manifest.json",
+  "landmarks": "models/lower_limb_vessels/landmarks.json",
+  "regions": "models/lower_limb_vessels/landmark_regions.json"
+ },
+ "vi_draft": false
+}

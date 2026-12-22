@@ -229,7 +229,9 @@ write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (t
                         'parts': tips_parts, 'checked': tips_checked})
 write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Muscles the lower limb data does not name (tools/muscles/build_content.py).', 'entities': entities})
-write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'none of its own: the attachments are the lower limb\'s rows', 'relations': [], 'notes': []})
+# (the origins, insertions and nerves of this file are completed by tools/relations/muscles.py: run it after this tool,
+# then names.py, across.mjs and tools/soft_questions/build.py; see tools/relations/README.md)
+write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)', 'relations': [], 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': mtree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                         'features': {'relations': True},

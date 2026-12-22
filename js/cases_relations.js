@@ -4,7 +4,7 @@
 import { getLang, t, textIn } from './i18n.js';
 import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
-import { RELATION_COLOURS } from './feat_relations.js';
+import { RELATION_COLOURS, groupKey } from './feat_relations.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -61,10 +61,15 @@ export async function runCases( app, { check, stage, out } ) {
   };
   const countOf = ( group ) => Number( panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-count` )?.textContent );
 
+  // a part of this model, not a bone of another region that only the movements need
+  const drawn = ( part ) => !! part && viewer.parts.has( part ) && ! viewer.parts.get( part ).missing && ! viewer.parts.get( part ).aux;
+  // what an entity is in this model: a part, or the right and the left one; and the side a part is on
+  const sidesOf = ( id ) => [ id, id + '_r', id + '_l' ].filter( drawn );
+  const sideOf = ( part ) => part.match( /_[rl]$/ )?.[ 0 ] || '';
   // the parts of this model that have rows, richest first
   const cards = [ ...viewer.parts.keys() ]
     .map( ( part ) => ( { part, id: contentPartId( part ), views: index.relationsFor( contentPartId( part ), 'all' ) } ) )
-    .filter( ( card ) => card.views.length && ! viewer.parts.get( card.part )?.missing )
+    .filter( ( card ) => card.views.length && drawn( card.part ) )
     .sort( ( a, b ) => b.views.length - a.views.length );
   evidence.cards = cards.length;
   test( 'relations: the pack is loaded and parts of the model have rows', index.rows.length > 0 && cards.length > 0, { rows: index.rows.length, cards: cards.length } );
@@ -174,6 +179,39 @@ export async function runCases( app, { check, stage, out } ) {
       }
     }
     test( 'relations: one row per joint on a card (its surfaces listed), and no clinical sentence twice on a card', ! twice.length, twice.slice( 0, 8 ) );
+    // one row for a run of neighbours ("spinous processes of T2 to T5", an entity with members): it stands once on the
+    // card of each bone of the run, at the place on that bone; on the muscle's card it is one row, and the places of
+    // the run have no row of their own beside it
+    const runOff = [], told = ( view, rel ) => ( view.rels || [ view.rel ] ).includes( rel ), on = ( id ) => index.boneOf( id ) || id;
+    const spoken = index.rows.filter( ( rel ) => ! rel.langs || rel.langs.includes( getLang() ) );
+    const runs = spoken.filter( ( rel ) => index.isSet( rel.b ) );
+    for ( const rel of runs ) {
+      const members = index.membersOf( rel.b );
+      for ( const part of new Set( members.map( on ) ) ) {
+        const views = index.relationsFor( part, 'all' ).filter( ( view ) => told( view, rel ) );
+        if ( views.length !== 1 || ! members.includes( views[ 0 ].at ) || on( views[ 0 ].at ) !== part || views[ 0 ].other !== rel.a ) runOff.push( rel.id + ' on ' + part );
+      }
+      const mine = index.relationsFor( on( rel.a ), 'all' ).filter( ( view ) => view.side === 'a' && view.rel.type === rel.type );
+      if ( mine.filter( ( view ) => told( view, rel ) && view.other === rel.b ).length !== 1 || mine.some( ( view ) => view.other !== rel.b && members.includes( view.other ) && view.rel.a === rel.a ) ) runOff.push( rel.id + ' on its own card' );
+    }
+    evidence.runs = runs.length;
+    test( 'relations: a run of neighbours (T2 to T5) is one row, on the card of each of its bones and on the card of what is attached there', ! runOff.length, { runs: runs.length, bad: runOff.slice( 0, 8 ) } );
+    // what is said of a whole that the app shows as several parts (the quadriceps) stands on the card of each part when
+    // the row says so ("each"), and only then
+    const eachOff = [];
+    for ( const rel of spoken ) for ( const [ end, far ] of [ [ rel.a, rel.b ], [ rel.b, rel.a ] ] ) for ( const part of index.isSet( end ) ? [] : index.wholes[ end ]?.parts || [] ) {
+      const there = index.relationsFor( part, 'all' ).filter( ( view ) => told( view, rel ) ).length;
+      if ( there !== ( rel.each && part !== far ? 1 : 0 ) ) eachOff.push( rel.id + ' on ' + part + ': ' + there );
+    }
+    test( 'relations: what is said of each part of a whole stands on the card of each part, and nothing else of the whole does', ! eachOff.length, eachOff.slice( 0, 8 ) );
+    // the head, the belly or the branch a row is about stands after its phrase, in the page's language alone
+    const detailOff = [];
+    for ( const rel of spoken.filter( ( one ) => one.detail ) ) for ( const lang of [ 'vi', 'en' ] ) for ( const end of [ rel.a, rel.b ] ) {
+      const card = index.isSet( end ) ? on( index.membersOf( end )[ 0 ] ) : on( end ), other = lang === 'vi' ? 'en' : 'vi';
+      const line = index.relationsFor( card, 'all' ).filter( ( view ) => told( view, rel ) ).map( ( view ) => feature.phrase( view, lang ) ).join( ' | ' );
+      if ( ! rel.detail[ lang ] || ! line.includes( rel.detail[ lang ] ) || ( rel.detail.vi !== rel.detail.en && line.includes( rel.detail[ other ] ) ) ) detailOff.push( rel.id + ' ' + lang + ' on ' + card + ': ' + line );
+    }
+    test( 'relations: the head, belly or branch a row is about is named after its phrase, in the language of the page', ! detailOff.length, detailOff.slice( 0, 8 ) );
     // one heading once: the Clinical list of a card (bones, landmarks and group cards such as the
     // tarsals) never shows one heading twice, in Vietnamese or English; the notes at one place are
     // one row that keeps every note
@@ -222,7 +260,25 @@ export async function runCases( app, { check, stage, out } ) {
     stage( 'relations: groups and counts' );
     await show( top.part );
     const order = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
-    test( 'relations: the groups are always the same seven in the same order', order.join() === RELATION_GROUPS.join(), order );
+    test( 'relations: the groups stand in one order, and only the ones this kind of card can never have rows in are left out', order.join() === index.groupsFor( top.id ).join()
+      && RELATION_GROUPS.every( ( group ) => order.includes( group ) || ! index.counts( top.id, 'all' )[ group ] ), order );
+    // "Attachments" stands on the card of a muscle or a ligament alone: a bone, a nerve or a vessel is attached
+    // nowhere (coordinator, 2026-12-22), and no group with rows is ever left out
+    const kinds = new Map(), groupBad = [];
+    for ( const card of cards ) {
+      const layer = index.entity( card.id )?.layer, drawn = index.groupsFor( card.id );
+      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' || layer === 'ligament' ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
+      if ( ! kinds.has( layer ) ) kinds.set( layer, card );
+    }
+    for ( const [ layer, card ] of kinds ) {
+      await show( card.part );
+      const boxes = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
+      if ( boxes.join() !== index.groupsFor( card.id ).join() ) groupBad.push( layer + ' ' + card.id + ': ' + boxes.join() );
+    }
+    await show( top.part );
+    const turned = cards.filter( ( card ) => /insertion.*origin/.test( card.views.filter( ( view ) => view.group === 'attachments' ).map( ( view ) => view.rel.type ).join() ) );
+    test( 'relations: a muscle\'s origins stand before its insertions', ! turned.length, turned.slice( 0, 8 ).map( ( card ) => card.id ) );
+    test( 'relations: only a muscle or a ligament has the group of its attachments, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
     test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
     // (the rows once stood in a second column, past the screen's edge on an upright iPad)
     const first = RELATION_GROUPS.find( ( group ) => countOf( group ) > 0 );
@@ -233,8 +289,12 @@ export async function runCases( app, { check, stage, out } ) {
     feature.toggleGroup( first );
     const depthBad = [];
     let withSwitch = 0, withoutSwitch = 0, fewerInCore = 0;
-    for ( const card of cards.slice( 0, 6 ) ) {
-      const twin = index.counts( card.id, 'core' ).total === index.counts( card.id, 'all' ).total;
+    // six cards, one of them with more rows in All than in Core (where the view has one)
+    const differs = ( card ) => index.counts( card.id, 'core' ).total < index.counts( card.id, 'all' ).total;
+    const some = cards.slice( 0, 6 );
+    if ( ! some.some( differs ) ) some.push( ...cards.filter( differs ).slice( 0, 1 ) );
+    for ( const card of some ) {
+      const twin = ! differs( card );
       for ( const depth of [ 'core', 'all' ] ) {
         setDepth( depth );
         await show( card.part );
@@ -243,7 +303,7 @@ export async function runCases( app, { check, stage, out } ) {
         // Core and All the same: no switch, the page just shows the rows; otherwise the switch carries the counts
         if ( twin ) { if ( panel.querySelector( '#rel-depth' ) ) depthBad.push( card.id + ' ' + depth + ' switch shown though Core = All' ); }
         else if ( pressed?.dataset.depth !== depth || Number( pressed.dataset.count ) !== counts.total ) depthBad.push( card.id + ' ' + depth + ' control' );
-        for ( const group of RELATION_GROUPS ) {
+        for ( const group of index.groupsFor( card.id ) ) {
           if ( countOf( group ) !== counts[ group ] ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' count' );
           if ( ! counts[ group ] ) continue;
           feature.toggleGroup( group );
@@ -259,7 +319,7 @@ export async function runCases( app, { check, stage, out } ) {
     }
     evidence.depthSwitch = { withSwitch, withoutSwitch, fewerInCore };
     test( 'relations: the counts and the rows of every group follow Core | All', ! depthBad.length, depthBad.slice( 0, 8 ) );
-    test( 'relations: a bone whose Core and All differ has the switch and Core lists fewer rows (and one with the same has none)', withSwitch > 0 && fewerInCore === withSwitch, evidence.depthSwitch );
+    test( 'relations: a bone whose Core and All differ has the switch and Core lists fewer rows (and one with the same has none)', ( withSwitch > 0 || ! cards.some( differs ) ) && fewerInCore === withSwitch, evidence.depthSwitch );
     // the first card with extra rows: a tap on All switches the depth of the whole card
     const rich = cards.find( ( card ) => index.counts( card.id, 'core' ).total < index.counts( card.id, 'all' ).total ) || top;
     setDepth( 'core' );
@@ -295,7 +355,7 @@ export async function runCases( app, { check, stage, out } ) {
     // raw id ("vertebrae", "thoracic_cage"): one part for every distinct home of the cards, in vi and en
     {
       const content = feature.card?.content, groups = feature.card?.groups;
-      const byHome = new Map();
+      const byHome = new Map(), bones = cards.some( ( card ) => index.entity( card.id )?.layer === 'bone' );
       for ( const part of viewer.parts.keys() ) {
         if ( viewer.parts.get( part )?.missing ) continue;
         const card = content?.cardForPart( contentPartId( part ), groups );
@@ -313,7 +373,8 @@ export async function runCases( app, { check, stage, out } ) {
           const texts = line ? [ line.querySelector( '.rel-region-home' )?.textContent || '', ...all( line, '.rel-region' ).map( ( chip ) => chip.textContent ) ] : [];
           const word = ( texts[ 0 ] || '' ).replace( /^[^:]*:\s*/, '' );
           seen.push( lang + ' ' + home + ': ' + ( texts[ 0 ] || '(hidden)' ) );
-          if ( ! line ) bad.push( lang + ' ' + home + ': no main-region line' );
+          // (the nerves or the vessels without the bones: their list names the limb, not its regions; no line then)
+          if ( ! line ) { if ( bones ) bad.push( lang + ' ' + home + ': no main-region line' ); }
           else if ( ! word.trim() || texts.some( idLike ) ) bad.push( lang + ' ' + home + ': ' + texts.join( ' | ' ) );
         }
       }
@@ -369,8 +430,26 @@ export async function runCases( app, { check, stage, out } ) {
 
     // ---- rows whose far end is not in the 3D model ----
     stage( 'relations: not in 3D' );
+    // (the list of what the app has outside this page is read first: an arrow or a mark waits for it)
+    const unloaded = ( id ) => host.findUnloaded?.( id, null );
+    unloaded( top.id );
+    const listRead = await until( () => unloaded( top.id ) !== undefined, 15000 );
+    // a far end that the app shows in 3D: a part of this page's model, a space or a joint painted on its bones, or a
+    // thing of a layer or a region that is not loaded (the list of the part search)
+    const inPage = ( end ) => drawn( modelPartId( index.boneOf( end ) || end, viewer.parts ) ) || ( app.landmarks?.byCard.get( end ) || [] ).some( ( entry ) => drawn( entry.part ) );
+    const away = ( end ) => [ end, index.entity( end ) ? index.boneOf( end ) : null ].some( ( id ) => { const hit = id && unloaded( id ); return !! hit && ! hit.held; } );
+    // a far end that names a whole is asked through its parts: content/relation_types.json "wholes" (the quadriceps:
+    // its four heads), else its members, down to the last (the carpal bones)
+    const partsOf = ( end, seen = new Set() ) => {
+      if ( seen.has( end ) ) return [];
+      seen.add( end );
+      const list = index.wholes[ end ]?.parts || index.entity( end )?.members || [];
+      return list.length ? list.flatMap( ( id ) => partsOf( id, seen ) ) : [ end ];
+    };
+    const known = ( end ) => [ end, ...partsOf( end ) ];
+    const wholeCard = ( id ) => { const type = app.sectionCard?.content?.cards.get( id )?.type; return type === 'group' || type === 'region'; };
     const bad3d = [];
-    let no3d = 0, arrows = 0;
+    let no3d = 0, arrows = 0, far = 0, wholes = 0, places = 0;
     for ( const card of cards.slice( 0, 4 ) ) {
       for ( const group of RELATION_GROUPS ) {
         if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
@@ -379,31 +458,141 @@ export async function runCases( app, { check, stage, out } ) {
           const go = row.querySelector( '.rel-go' ), mark = row.querySelector( '.rel-no3d' );
           if ( go ) {
             arrows ++;
-            if ( ! viewer.parts.has( go.dataset.to ) || go.dataset.to === card.part || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
+            // to one thing only: a part of the model that is not the card's own, a place painted on its bones, the card
+            // of a whole whose parts are in the model, or a thing that is not loaded
+            const { to, whole, found, where, mark: spot } = go.dataset, hit = found ? unloaded( found ) : null;
+            const entry = spot ? app.landmarks?.byId.get( spot ) : null, says = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
+            const place = !! entry && drawn( entry.part ) && [ says.other, ...says.others ].includes( entry.card.id );
+            const here = drawn( to ) && to !== card.part;
+            const set = !! whole && wholeCard( whole ) && feature.target( says )?.parts.every( ( id ) => viewer.parts.has( id ) );
+            const there = !! hit && ! hit.held && where === ( hit.near ? 'layer' : 'region' );
+            if ( there ) far ++;
+            if ( set ) wholes ++;
+            if ( place ) places ++;
+            if ( [ to, whole, found, spot ].filter( Boolean ).length !== 1 || ! ( here || set || there || place ) || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
           }
           if ( mark ) {
             no3d ++;
             const view = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
-            const ends = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
-            const inModel = ends.some( ( end ) => { const bone = index.boneOf( end ); return bone && modelPartId( bone, viewer.parts ); } );
-            if ( go || inModel || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
+            const ends = view.others.length ? view.others : [ view.other ];
+            // the mark is only for what the app does not have: not for a part of the model (of any layer, shown
+            // or switched off), not for a part of a layer or a region that is not loaded and not for a whole with
+            // such parts
+            if ( go || ends.flatMap( known ).some( inPage ) || ends.flatMap( known ).some( away ) || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
           }
         }
       }
     }
     evidence.no3d = no3d;
     evidence.arrows = arrows;
-    test( 'relations: a row whose far end is not in 3D says so and has no arrow; an arrow always leads to a part of the model', ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows } );
+    evidence.far = far;
+    evidence.wholes = wholes;
+    evidence.places = places;
+    test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model, to a whole of it, to a place painted on it or to a part that is not loaded',
+      listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, wholes, places, listRead } );
+
+    // ---- a part of one side (the left parietal bone joins the left temporal bone) ----
+    stage( 'relations: sides' );
+    const across = [], sided = {};
+    for ( const side of [ '_l', '_r' ] ) {
+      const some = cards.filter( ( card ) => sideOf( card.part ) === side && card.views.some( ( view ) => feature.farEnds( view ).some( ( id ) => sidesOf( index.boneOf( id ) || id ).length > 1 ) ) );
+      sided[ side ] = 0;
+      for ( const card of some.slice( 0, 3 ) ) {
+        for ( const group of RELATION_GROUPS ) {
+          if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
+          await show( card.part, group );
+          for ( const go of all( panel, '.rel-row .rel-go[data-to]' ) ) {
+            const { to } = go.dataset;
+            if ( sidesOf( contentPartId( to ) ).length < 2 ) continue;
+            sided[ side ] ++;
+            if ( sideOf( to ) !== side ) across.push( card.part + ' > ' + to );
+          }
+        }
+      }
+    }
+    evidence.sided = sided;
+    test( 'relations: a row of a part of one side leads to the part of the same side, where the model has both', ! across.length, { across: across.slice( 0, 8 ), sided } );
+
+    // ---- a row that names a space or a joint painted on the bones (the popliteal fossa, the pubic symphysis) ----
+    stage( 'relations: a painted place' );
+    let spotted = null;
+    for ( const card of cards ) {
+      const view = card.views.find( ( item ) => feature.target( ( feature.cardId = card.id, item ) )?.mark );
+      if ( view ) { spotted = { card, view }; break; }
+    }
+    evidence.place = spotted ? spotted.view.rel.id : null;
+    if ( spotted ) {
+      const { card, view } = spotted, landmarks = app.landmarks;
+      viewer.select( null );
+      await show( card.part, view.group );
+      const shownParts = () => [ ...viewer.parts.values() ].filter( ( p ) => ! p.hidden ).length;
+      const before = { shown: shownParts(), apart: viewer.apart.on }, go = feature.rowNode( view.rel.id ).querySelector( '.rel-go' ), id = go.dataset.mark;
+      const entry = landmarks.byId.get( id );
+      go.click();
+      await until( () => landmarks.active === id && viewer.selected === entry.part );
+      const back = $( 'card-back' );
+      test( 'relations: a row that names a painted space or joint opens it on its bone, with the way back',
+        entry.card.id === view.other && landmarks.active === id && viewer.selected === entry.part && app.sectionCard.active === 'landmarks' && !! back && ! back.hidden && back.dataset.to === card.part,
+        { id, active: landmarks.active, selected: viewer.selected, tab: app.sectionCard.active, to: back?.dataset.to } );
+      back?.click();
+      await until( () => viewer.selected === card.part && feature.shown() && viewer.apart.on === before.apart );
+      test( 'relations: Back from a painted place returns to the part, its tab and its open group, and to the model as it was',
+        viewer.selected === card.part && feature.shown() && feature.current === view.group && ! landmarks.active && back.hidden && shownParts() === before.shown && viewer.apart.on === before.apart,
+        { selected: viewer.selected, current: feature.current, active: landmarks.active, shown: shownParts(), before, apart: viewer.apart.on } );
+    }
+
+    // ---- a row that names a whole (coordinator, 2026-12-22: "open that whole and light up all of it") ----
+    stage( 'relations: a whole' );
+    let named = null;
+    for ( const card of cards ) {
+      const view = card.views.find( ( item ) => feature.target( ( feature.cardId = card.id, item ) )?.card );
+      if ( view ) { named = { card, view, target: feature.target( view ) }; break; }
+    }
+    evidence.whole = named ? named.view.rel.id + ' > ' + named.target.card : null;
+    if ( named ) {
+      const { card, view, target } = named, box = $( 'card' );
+      const lit = () => ( viewer._tints ? [ ...viewer._tints.keys() ].sort().join() : '' );
+      const kinds = viewer._spreadKinds.size > 1, kind = viewer._spreadKind( target.parts[ 0 ] );
+      // the layers its parts are not of are see-through, and only while it is lit
+      const faded = () => [ ...viewer.parts.values() ].filter( ( p ) => p.mesh?.visible && p.faded ).map( ( p ) => viewer._spreadKind( p.def.id ) );
+      const others = ( list ) => ( kinds ? list.length > 0 && ! list.includes( kind ) : ! list.length );
+      const open = async () => {
+        viewer.select( null );
+        await show( card.part, view.group );
+        feature.rowNode( view.rel.id ).querySelector( '.rel-go' ).click();
+        await until( () => app.sectionCard.group === target.card && lit() );
+      };
+      await open();
+      const back = $( 'card-back' );
+      test( 'relations: a row that names a whole opens its card, lights all its parts and nothing else, with nothing selected and the other layers see-through',
+        app.sectionCard.group === target.card && ! box.hidden && ! viewer.selected && lit() === [ ...target.parts ].sort().join() && target.parts.every( ( id ) => ! viewer.parts.get( id ).hidden )
+          && others( faded() ) && ! viewer.apart.on,
+        { whole: target.card, group: app.sectionCard.group, selected: viewer.selected, lit: lit().slice( 0, 200 ), faded: faded().length, apart: viewer.apart.on } );
+      test( 'relations: the card of a whole has the way back to the part it was opened from', !! back && ! back.hidden && back.dataset.to === card.part, { to: back?.dataset.to } );
+      back?.click();
+      await until( () => viewer.selected === card.part && root()?.dataset.card === card.id );
+      feature.sync();
+      const own = lit();
+      test( 'relations: Back from a whole returns to the part, its tab and its open group, and the whole is no longer lit',
+        viewer.selected === card.part && feature.shown() && feature.current === view.group && ! app.sectionCard.group && ! target.parts.every( ( id ) => own.split( ',' ).includes( id ) ) && ! faded().length && back.hidden,
+        { selected: viewer.selected, current: feature.current, lit: own.slice( 0, 120 ), faded: faded().length } );
+      await open();
+      $( 'card-close' ).click();
+      await until( () => ! lit() );
+      test( 'relations: closing the card of a whole puts out its light and forgets the way back', ! lit() && ! faded().length && ! app.sectionCard.group && box.hidden && back.hidden,
+        { lit: lit().slice( 0, 120 ), faded: faded().length, group: app.sectionCard.group } );
+    }
 
     // ---- jump and back ----
     stage( 'relations: jump and back' );
     let hop = null;
     for ( const card of cards ) {
-      const view = card.views.find( ( item ) => item.group === 'joints' && feature.target( ( feature.cardId = card.id, item ) ) );
+      const view = card.views.find( ( item ) => item.group === 'joints' && feature.target( ( feature.cardId = card.id, item ) )?.part );
       if ( view ) { hop = { card, view }; break; }
     }
     evidence.jump = hop ? hop.view.rel.id : null;
-    test( 'relations: some row can jump to another part of the model', !! hop );
+    // (muscles without the bones: every row leads out of the view, to its layer or its region)
+    test( 'relations: some row can jump to another part of the model', !! hop || ! cards.some( ( card ) => index.entity( card.id )?.layer === 'bone' ) );
     if ( hop ) {
       viewer.select( null );
       await until( () => ! $( 'card-back' ) || $( 'card-back' ).hidden );
@@ -440,12 +629,29 @@ export async function runCases( app, { check, stage, out } ) {
     // ---- show on model ----
     stage( 'relations: show on model' );
     setDepth( 'all' );
-    const jointed = cards.find( ( card ) => { feature.cardId = card.id; return index.articulating( card.id, 'all' ).some( ( bone ) => modelPartId( bone, viewer.parts ) ); } );
+    // the parts that join a part: of its own side, of both sides for a part in the middle (a vertebra and its ribs),
+    // and the one of the other side at a joint between the two (the sagittal suture)
+    const joins = ( card ) => {
+      const side = sideOf( card.part ), out = new Set( index.articulating( card.id, 'all' ).flatMap( sidesOf ).filter( ( part ) => ! side || ! sideOf( part ) || sideOf( part ) === side ) );
+      if ( side && card.views.some( ( { rel } ) => rel.type === 'articulates_at' && index.entity( rel.b )?.paired ) ) for ( const part of sidesOf( card.id ) ) out.add( part );
+      out.delete( card.part );
+      return [ ...out ].sort();
+    };
+    const tinted = () => ( viewer._tints ? [ ...viewer._tints.keys() ].sort() : [] );
+    const jointed = cards.find( ( card ) => joins( card ).length );
     if ( jointed ) {
       setOnModel( true );
+      const wrong = [], tried = {};
+      for ( const side of [ '', '_l', '_r' ] ) {
+        for ( const card of cards.filter( ( item ) => sideOf( item.part ) === side && joins( item ).length ).slice( 0, 3 ) ) {
+          await show( card.part, 'joints' );
+          tried[ card.part ] = tinted().length;
+          if ( tinted().join() !== joins( card ).join() ) wrong.push( { part: card.part, tints: tinted(), want: joins( card ) } );
+        }
+      }
+      test( 'relations: Show on model tints the parts of the same side, both of a pair for a part in the middle, and the other one of a pair at a joint between the two', ! wrong.length, { wrong: wrong.slice( 0, 3 ), tried } );
       await show( jointed.part, 'joints' );
-      const wantTints = index.articulating( jointed.id, 'all' ).map( ( bone ) => modelPartId( bone, viewer.parts ) ).filter( ( part ) => part && part !== jointed.part ).sort();
-      const tints = viewer._tints ? [ ...viewer._tints.keys() ].sort() : [];
+      const wantTints = joins( jointed ), tints = tinted();
       const colours = viewer._tints ? [ ...new Set( [ ...viewer._tints.values() ].map( ( tone ) => '#' + ( tone?.base?.getHex ? tone.base.getHex() : Number( tone?.base ?? tone ) ).toString( 16 ).padStart( 6, '0' ).toUpperCase() ) ) ] : [];
       evidence.tinted = tints.length;
       test( 'relations: Show on model tints the bones that join the selected one, in one colour, and the legend says which',
@@ -493,9 +699,9 @@ export async function runCases( app, { check, stage, out } ) {
       const firstGroup = RELATION_GROUPS.find( ( group ) => index.counts( top.id, 'all' )[ group ] );
       await show( top.part, firstGroup );
       if ( $( 'card-tab-relations' ).firstChild.textContent.trim() !== textIn( 'tab_relations', lang ) ) langBad.push( lang + ' tab' );
-      for ( const group of RELATION_GROUPS ) {
+      for ( const group of index.groupsFor( top.id ) ) {
         const name = panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-grp-name` )?.textContent;
-        if ( name !== textIn( 'rel_group_' + group, lang ) ) langBad.push( lang + ' ' + group );
+        if ( name !== textIn( groupKey( group, index.entity( top.id )?.layer ), lang ) ) langBad.push( lang + ' ' + group );
       }
       if ( ! $( 'rel-onmodel' ).textContent.includes( textIn( 'rel_on_model', lang ) ) ) langBad.push( lang + ' switch' );
       const rows = rowsOf( firstGroup );
@@ -521,6 +727,18 @@ export async function runCases( app, { check, stage, out } ) {
       for ( const view of card.views ) for ( const lang of [ 'vi', 'en' ] ) if ( ! feature.title( view, lang ) ) nameless.push( view.rel.id + ' ' + lang );
     }
     test( 'relations: every row of every part has a title in both languages', ! nameless.length, nameless.slice( 0, 8 ) );
+    // (2026-12-22: "second metacarpal (base of the second metacarpal)", "Origin: neck of femur (femur)")
+    const doubled = new Set();
+    for ( const card of cards ) for ( const view of card.views ) for ( const id of [ ...( view.others || [] ), view.other ] ) for ( const lang of [ 'vi', 'en' ] ) {
+      const bone = index.boneOf( id ), low = ( of ) => feature.entityName( of, lang ).toLocaleLowerCase( lang );
+      if ( bone && bone !== id && low( bone ) && feature.boneLabel( id, lang ).toLocaleLowerCase( lang ).split( low( bone ) ).length !== 2 ) doubled.add( feature.boneLabel( id, lang ) );
+    }
+    // (and "medial border" alone, on the rhomboid's card, said no bone at all)
+    for ( const card of cards ) for ( const view of card.views ) for ( const lang of view.group === 'attachments' ? [ 'vi', 'en' ] : [] ) {
+      const bone = index.boneOf( view.other ), title = feature.title( view, lang );
+      if ( bone && ! title.toLocaleLowerCase( lang ).includes( feature.entityName( bone, lang ).toLocaleLowerCase( lang ) ) ) doubled.add( title + ' without its bone' );
+    }
+    test( 'relations: a place is named with its bone, and the bone is said once', ! doubled.size, [ ...doubled ].slice( 0, 8 ) );
   } finally {
     setLanguage( original.lang );
 

@@ -223,5 +223,5 @@
     return true;
   }
 
-  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
+  W.SkullMix = { LAYERS: LAYERS, canon: canon, resolve: resolve, selectionOf: selectionOf, layersOf: layersOf, membersOf: membersOf, synth: synth, ensure: ensure, parse: parse, isBase: isBase, alone: alone, shown: shown };
 } )( typeof window !== 'undefined' ? window : globalThis );

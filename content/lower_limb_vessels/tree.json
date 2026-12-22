@@ -1,0 +1,195 @@
+{
+ "version": 2,
+ "section": {
+  "id": "lower_limb_vessels"
+ },
+ "label": {
+  "vi": "Mạch máu chi dưới",
+  "en": "Vessels of the lower limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "v_lower_limb",
+   "label": {
+    "vi": "Chi dưới",
+    "en": "Lower limb"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "vessel",
+     "children": [
+      {
+       "kind": "group",
+       "id": "v_ll_arteries",
+       "label": {
+        "vi": "Động mạch chi dưới",
+        "en": "Arteries of the lower limb"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "v_ll_femoral",
+         "label": {
+          "vi": "Động mạch đùi",
+          "en": "Femoral artery"
+         },
+         "children": [
+          "artery.femoral",
+          "artery.superficial_epigastric",
+          "artery.superficial_circumflex_iliac",
+          "artery.superficial_external_pudendal",
+          "artery.deep_external_pudendal",
+          "artery.deep_femoral",
+          "artery.lateral_circumflex_femoral",
+          "artery.medial_circumflex_femoral",
+          "artery.perforating",
+          "artery.descending_genicular"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "v_ll_popliteal",
+         "label": {
+          "vi": "Động mạch khoeo",
+          "en": "Popliteal artery"
+         },
+         "children": [
+          "artery.popliteal",
+          "artery.superior_medial_genicular",
+          "artery.superior_lateral_genicular",
+          "artery.middle_genicular",
+          "artery.inferior_medial_genicular",
+          "artery.inferior_lateral_genicular",
+          "artery.sural",
+          "artery.genicular_anastomosis"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "v_ll_anterior_tibial",
+         "label": {
+          "vi": "Động mạch chày trước",
+          "en": "Anterior tibial artery"
+         },
+         "children": [
+          "artery.anterior_tibial",
+          "artery.anterior_tibial_recurrent",
+          "artery.posterior_tibial_recurrent",
+          "artery.anterior_lateral_malleolar",
+          "artery.anterior_medial_malleolar"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "v_ll_dorsalis_pedis",
+         "label": {
+          "vi": "Động mạch mu chân",
+          "en": "Dorsalis pedis artery"
+         },
+         "children": [
+          "artery.dorsalis_pedis",
+          "artery.lateral_tarsal",
+          "artery.medial_tarsal",
+          "artery.arcuate",
+          "artery.dorsal_metatarsal",
+          "artery.dorsal_digital_foot",
+          "artery.deep_plantar"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "v_ll_posterior_tibial",
+         "label": {
+          "vi": "Động mạch chày sau",
+          "en": "Posterior tibial artery"
+         },
+         "children": [
+          "artery.posterior_tibial",
+          "artery.fibular"
+         ]
+        },
+        "artery.medial_plantar",
+        {
+         "kind": "group",
+         "id": "v_ll_lateral_plantar",
+         "label": {
+          "vi": "Động mạch gan chân ngoài",
+          "en": "Lateral plantar artery"
+         },
+         "children": [
+          "artery.lateral_plantar",
+          "artery.deep_plantar_arch",
+          "artery.plantar_metatarsal",
+          "artery.common_plantar_digital",
+          "artery.proper_plantar_digital"
+         ]
+        },
+        "artery.superior_gluteal",
+        "artery.inferior_gluteal",
+        "artery.obturator"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "v_ll_veins",
+       "label": {
+        "vi": "Tĩnh mạch chi dưới",
+        "en": "Veins of the lower limb"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "v_ll_deep_veins",
+         "label": {
+          "vi": "Các tĩnh mạch sâu",
+          "en": "Deep veins"
+         },
+         "children": [
+          "vein.femoral",
+          "vein.deep_femoral",
+          "vein.lateral_circumflex_femoral",
+          "vein.medial_circumflex_femoral",
+          "vein.perforating",
+          "vein.popliteal",
+          "vein.genicular",
+          "vein.anterior_tibial",
+          "vein.posterior_tibial",
+          "vein.fibular",
+          "vein.medial_plantar",
+          "vein.lateral_plantar",
+          "vein.plantar_venous_arch",
+          "vein.plantar_metatarsal",
+          "vein.plantar_digital",
+          "vein.superior_gluteal",
+          "vein.inferior_gluteal"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "v_ll_superficial_veins",
+         "label": {
+          "vi": "Các tĩnh mạch nông",
+          "en": "Superficial veins"
+         },
+         "children": [
+          "vein.small_saphenous",
+          "vein.great_saphenous",
+          "vein.superficial_circumflex_iliac",
+          "vein.external_pudendal",
+          "vein.superficial_epigastric",
+          "vein.dorsal_venous_arch_foot",
+          "vein.dorsal_metatarsal",
+          "vein.dorsal_digital_foot",
+          "vein.intercapitular_foot"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

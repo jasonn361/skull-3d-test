@@ -11,14 +11,15 @@ Writes
 
 Names, groups, facts and the muscle-nerve pairs: tools/nerves/data_leg.py (two sources for every fact).
 Relations: muscle -> nerve "innervated_by" (shown on both cards, under "Thần kinh" on the muscle's and "Cơ" on the
-nerve's), nerve -> nerve "branch_of". Idempotent.   python3 tools/nerves/build_content.py
+nerve's), nerve -> nerve "branch_of". Idempotent.   python3 tools/nerves/build_content.py [leg | arm | trunk | head]
+Only the courses or sizes changed (same parts, names and facts): add --manifest, then nothing but the manifest is written.
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import importlib
-REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm | trunk (tools/nerves/data_<key>.py)
+REGION_KEY = ([a for a in sys.argv[1:] if not a.startswith('-')] or ['leg'])[0]          # leg | arm | trunk (tools/nerves/data_<key>.py)
 D = importlib.import_module('data_' + REGION_KEY)
 
 MID = D.MID
@@ -48,6 +49,11 @@ def write_manual(p, data):
     rows = [f'{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}' for k, v in data.items()]
     with open(os.path.join(ROOT, p), 'w', encoding='utf-8') as f:
         f.write('{\n' + ',\n'.join(rows) + '\n}\n')
+
+
+def listed(names, word):
+    """'a', 'a và b', 'a, b và c'."""
+    return names[0] if len(names) == 1 else ', '.join(names[:-1]) + f' {word} ' + names[-1]
 
 
 def cap(s):
@@ -119,10 +125,16 @@ for m, n, src in D.SUPPLY:
              muscle='muscle.' + m)
     relations.append({'id': f'r.muscle.{m}.innervated_by.nerve.{n}', 'type': 'innervated_by', 'a': 'muscle.' + m, 'b': 'nerve.' + n,
                       'depth': 'core', 'fact': f['id']})
-    supply_rows.setdefault(n, []).append(f)
+    supply_rows.setdefault(n, []).append((f, mvi, men))
+# the card says it in one sentence that names every muscle (each pair keeps its own fact, with its own two sources)
 for c in cards:
     n = c['id'][len('nerve.'):]
-    c['text']['extra'] = [line(f) for f in supply_rows.get(n, [])]
+    rows = supply_rows.get(n)
+    if rows:
+        nvi, nen = D.NAMES[n][0], D.NAMES[n][2]
+        c['text']['extra'] = [{'vi': f'{cap(nvi)} chi phối vận động {listed([r[1] for r in rows], "và")}.',
+                               'en': f'The {nen} supplies {listed([r[2] for r in rows], "and")}.',
+                               'facts_in_text': [r[0]['id'] for r in rows]}]
 
 # course places (landmarks made by tools/nerves/landmarks.py) that need a fact of their own
 for n, cid, *_ in D.COURSE:
@@ -154,7 +166,12 @@ manifest = {
     'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0},
 }
+if '--manifest' in sys.argv:
+    manifest['landmarks']['count'] = len(read(f'models/{MID}/landmarks.json')['landmarks'])
 write(f'models/{MID}/manifest.json', manifest)
+if '--manifest' in sys.argv:
+    print(MID, len(parts), 'parts, manifest only')
+    sys.exit()
 for fn, empty in (('landmarks.json', {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []}),
                   ('landmark_regions.json', {'version': 1, 'section': MID, 'palette': read(next(f for f in (f'models/{D.BONE_REGION}/landmark_regions.json', f'models/{D.BONE_REGION}/landmark_regions_full.json') if os.path.exists(os.path.join(ROOT, f))))['palette'], 'marks': {}}),
                   ('typical_area_patches.json', {'version': 1, 'section': MID, 'rings': 4, 'segs': 32, 'about': 'none (every nerve landmark is a painted stretch of the nerve)', 'marks': {}})):

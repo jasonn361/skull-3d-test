@@ -7,8 +7,8 @@
 // only while its own section is open (Relations) works as before. The row of chips above the text
 // (#card-tabs, the old tabs) opens a section and brings it into view; a section's own heading
 // opens and closes it.
-import { getLang, nameOf, t } from './i18n.js';
-import { $, renderCard } from './ui.js';
+import { getLang, nameCap, nameOf, t } from './i18n.js';
+import { $, cardScroll, renderCard, scrollCard } from './ui.js';
 import { renderLatin } from './content.js';
 import { renderAka } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
@@ -248,7 +248,7 @@ export class SectionCard {
   }
 
   render( manifest, part, state, side = part?.side ) {
-    const scroll = this.body.scrollTop;
+    const scroll = cardScroll();
     this.context = { manifest, part, state, side };
     const group = this.group && this.content?.cards.get( this.group );
     renderCard( manifest, part, side );
@@ -266,7 +266,7 @@ export class SectionCard {
     if ( group ) {
       const other = getLang() === 'vi' ? 'en' : 'vi';
       const names = group.names || this.groupNames || { vi: '', en: '' };
-      $( 'card-name' ).textContent = nameOf( names );
+      $( 'card-name' ).textContent = nameCap( names ); // (a title: the names are stored lower case)
       // one language only: the line under the title holds the page language's other names ("còn gọi" / "also called")
       renderAka( $( 'card-alt' ), group.id, t( 'aka' ) );
       renderLatin( $( 'card-latin' ), group.id );
@@ -308,7 +308,7 @@ export class SectionCard {
     if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     // a group of muscles: its action played on the model (js/motion_ui.js)
     if ( group && this.motionGroupRow ) { try { this.motionGroupRow( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
-    this.body.scrollTop = scroll;
+    scrollCard( scroll );
   }
 
   changeSetting( key, value ) {

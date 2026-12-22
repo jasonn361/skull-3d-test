@@ -1,23 +1,23 @@
 """Leg nerves (lumbar + sacral plexus), right side; the left is the mirrored ghost like the leg muscles.
 PARTS: part id -> source pieces. The first piece is the nerve itself; the others are its named branches, kept in the
 same part and shown as its landmarks ("nhánh ..."), the way a muscle's heads are. "built:<id>" = drawn here from
-sources because Z-Anatomy has no such curve (tools/nerves/build_paths.py BUILT)."""
+sources because Z-Anatomy has no such curve (routes_leg.py DRAWN)."""
 
 PARTS = [
     ('nerve.iliohypogastric_r', ['Iliohypogastric nerve.r']),
     ('nerve.ilioinguinal_r', ['Ilio-inguinal nerve.r']),
     ('nerve.genitofemoral_r', ['Genitofemoral nerve.r', 'Femoral branch of genitofemoral nerve.r', 'Genital branch of genitofemoral nerve.r']),
     ('nerve.lateral_femoral_cutaneous_r', ['Lateral femoral cutaneous nerve.r']),
-    ('nerve.femoral_r', ['Femoral nerve.r', 'Anterior cutaneous branches of femoral nerve.r']),
-    ('nerve.saphenous_r', ['Saphenous nerve.r', 'Infrapatellar branch of saphenous nerve.r', 'Medial crural cutaneous branches of saphenous nerve.r']),
+    ('nerve.femoral_r', ['Femoral nerve.r', 'Anterior cutaneous branches of femoral nerve.r+Medial crural cutaneous branches of saphenous nerve.r']),
+    ('nerve.saphenous_r', ['Saphenous nerve.r#0,1', 'Infrapatellar branch of saphenous nerve.r', 'Saphenous nerve.r#2,3']),
     ('nerve.obturator_r', ['Obturator nerve.r', 'Anterior branch of obturator nerve.r', 'Posterior branch of obturator nerve.r']),
     ('nerve.superior_gluteal_r', ['Superior gluteal nerve.r']),
     ('nerve.inferior_gluteal_r', ['built:inferior_gluteal']),
     ('nerve.to_piriformis_r', ['Nerve to piriformis muscle.r']),
     ('nerve.to_obturator_internus_r', ['built:to_obturator_internus', 'built:to_superior_gemellus']),
     ('nerve.to_quadratus_femoris_r', ['Nerve to quadratus femoris muscle.r']),
-    ('nerve.posterior_femoral_cutaneous_r', ['Posterior femoral cutaneous nerve.r', 'Anterior root of posterior femoral cutaneous nerve.r',
-                                             'Posterior root of posterior femoral cutaneous nerve.r']),
+    ('nerve.posterior_femoral_cutaneous_r', ['Posterior femoral cutaneous nerve.r#0', 'Anterior root of posterior femoral cutaneous nerve.r#1,2',
+                                             'Posterior root of posterior femoral cutaneous nerve.r#0,1']),
     ('nerve.pudendal_r', ['Pudendal nerve.r']),
     ('nerve.sciatic_r', ['Sciatic nerve.r']),
     ('nerve.tibial_r', ['Tibial nerve.r']),

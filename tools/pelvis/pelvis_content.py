@@ -104,7 +104,7 @@ FACTS = [
          'Lỗ ngồi bé là lỗ do khuyết ngồi bé tạo nên, được dây chằng cùng gai và dây chằng cùng củ khép lại.',
          'The lesser sciatic foramen is the opening made by the lesser sciatic notch, closed off by the sacrospinous and sacrotuberous ligaments.', [E1, E3]),
     fact('f.joint.sacrococcygeal.identity', 'joint.sacrococcygeal', 'identity',
-         'Khớp cùng–cụt là khớp giữa đỉnh xương cùng và nền xương cụt.',
+         'Khớp cùng – cụt là khớp giữa đỉnh xương cùng và nền xương cụt.',
          'The sacrococcygeal joint joins the apex of the sacrum to the base of the coccyx.', [E3, TMA_COCCYX, V11]),
 ]
 
@@ -156,7 +156,7 @@ NEW = {
     'joint.sacroiliac': ('area', 'core', 'khớp cùng chậu', [], 'sacroiliac joint', ['f.joint.sacroiliac.identity'], []),
     'space.greater_sciatic_foramen': ('area', 'core', 'lỗ ngồi lớn', [], 'greater sciatic foramen', ['f.space.greater_sciatic_foramen.identity'], []),
     'space.lesser_sciatic_foramen': ('area', 'core', 'lỗ ngồi bé', [], 'lesser sciatic foramen', ['f.space.lesser_sciatic_foramen.identity'], []),
-    'joint.sacrococcygeal': ('area', 'extra', 'khớp cùng–cụt', [], 'sacrococcygeal joint', ['f.joint.sacrococcygeal.identity'], []),
+    'joint.sacrococcygeal': ('area', 'extra', 'khớp cùng – cụt', [], 'sacrococcygeal joint', ['f.joint.sacrococcygeal.identity'], []),
 }
 
 # the note under a drawn item whose outline the bones alone do not close (a ligament not in the model yet)

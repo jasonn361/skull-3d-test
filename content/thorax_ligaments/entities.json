@@ -98,6 +98,254 @@
    "vi_sources": [
     "vtt-bai-giang-giai-phau-2026"
    ]
+  },
+  {
+   "id": "lig.intra_articular_costal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng trong khớp đầu sườn",
+    "en": "intra-articular ligament of the head of the rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn IV",
+    "en": "costal cartilage 4"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sternum_body.costal_notches",
+   "layer": "bone",
+   "external": true,
+   "part": "sternum_body",
+   "names": {
+    "vi": "khuyết sườn của thân ức",
+    "en": "costal notches of the body"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sternum_body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân ức",
+    "en": "body of the sternum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "manubrium.costal_notches",
+   "layer": "bone",
+   "external": true,
+   "part": "manubrium",
+   "names": {
+    "vi": "khuyết sườn của cán ức",
+    "en": "costal notches of the manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "manubrium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "cán ức",
+    "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VII",
+    "en": "costal cartilage 7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "xiphoid_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm mũi kiếm",
+    "en": "xiphoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.head",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "đầu sườn VI",
+    "en": "head of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.body",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "thân đốt sống ngực VI",
+    "en": "body of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VI",
+    "en": "T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5.body",
+   "layer": "bone",
+   "part": "vertebra_t5",
+   "names": {
+    "vi": "thân đốt sống ngực V",
+    "en": "body of the T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực V",
+    "en": "T5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.crest_of_head",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "mào đầu sườn VI",
+    "en": "crest of the head of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.neck",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "cổ sườn VI",
+    "en": "neck of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t6.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_t6",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực VI",
+    "en": "transverse process of the T6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực",
+    "en": "transverse process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "củ sườn VI",
+    "en": "tubercle of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12.body",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_12",
+   "names": {
+    "vi": "thân sườn XII",
+    "en": "body of the twelfth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XII",
+    "en": "twelfth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng I",
+    "en": "L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "góc sườn VI",
+    "en": "angle of the sixth rib"
+   },
+   "vi_status": "checked"
   }
  ]
 }

@@ -24,6 +24,14 @@ export function writeName( box, name, long ) {
   if ( box.textContent !== name ) box.replaceChildren( ...softName( name, long ) );
 }
 
+// How far the part card is scrolled. Its body scrolls on a wide screen, the whole sheet on an upright one (css/app.css
+// "the upright sheet, content first"): both are read and set, the one that does not scroll stays at 0. With nothing
+// given the card goes to its top (another part, another tab, a landmark). A place it already has is not set again: that
+// would stop a flick on an iPad.
+const CARD_SCROLLS = [ 'card', 'card-body' ];
+export const cardScroll = () => CARD_SCROLLS.map( ( id ) => $( id ).scrollTop );
+export const scrollCard = ( to = [ 0, 0 ] ) => CARD_SCROLLS.map( $ ).forEach( ( box, i ) => { if ( box.scrollTop !== to[ i ] ) box.scrollTop = to[ i ]; } );
+
 // Teeth in arch order as seen from the front: right side back-to-front, then left front-to-back.
 function toothRank( fdi ) {
   const q = Math.floor( fdi / 10 ), n = fdi % 10;
