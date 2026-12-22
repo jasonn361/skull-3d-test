@@ -1003,6 +1003,52 @@ export const CHECKS = [
     },
   },
   {
+    // 2026-12-22 (found by the notes' own tests on the skull): a page on a nerve did not open from My notes while the
+    // nerves were off: the address named the nerves' own region, which the app does not open by itself
+    id: 'layernotes', title: 'A note on a part of a layer that is off opens from My notes, with that layer switched on', orientations: [ 'portrait' ],
+    query: '?section=skull',
+    async run( t ) {
+      const p = t.page, A = 'nerve.olfactory_r', B = 'nerve.optic_r', TEXT = 'thử ghi chú';
+      await L.dismissHints( p );
+      await p.waitForFunction( () => window.skullApp?.notes?.notes, null, { timeout: 120000 } );
+      // a page on one nerve, a typed note on another, written as the app writes them
+      const page = await p.evaluate( async ( { A, B, TEXT } ) => {
+        const { packPoints } = await import( './js/notes_pack.js' ), notes = window.skullApp.notes.notes, id = 'page:' + notes.dev + '-' + Date.now() + '-ln1', name = { vi: 'x', en: 'x' };
+        await notes.writeStroke( { id, part: A, sec: 'head_nerves', name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } },
+          { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts: packPoints( [ { x: 120, y: 140, p: 0.5, t: 0 }, { x: 300, y: 180, p: 0.5, t: 16 } ] ) } );
+        await notes.writeText( B, TEXT, null, [], { name, sec: 'head_nerves' } );
+        return id;
+      }, { A, B, TEXT } );
+      const tapRow = async ( part ) => {
+        await L.waitReady( p ); await L.dismissHints( p );
+        await p.waitForFunction( () => window.skullApp?.notes?.notes, null, { timeout: 120000 } );
+        await p.evaluate( () => document.getElementById( 'my-notes-quick' ).click() );
+        await p.waitForFunction( ( part ) => document.querySelector( '#my-notes .my-notes-row[data-part="' + part + '"]' ), part, { timeout: 20000 } );
+        await p.evaluate( ( part ) => document.querySelector( '#my-notes .my-notes-row[data-part="' + part + '"]' ).click(), part ).catch( () => {} ); // (the tap may load another view)
+      };
+      // (asked again and again from here: the page may be loading another view meanwhile)
+      const until = async ( fn, arg ) => { for ( const end = Date.now() + 45000; Date.now() < end; await p.waitForTimeout( 300 ) ) if ( await p.evaluate( fn, arg ).catch( () => false ) ) return true; return false; };
+      const now = () => p.evaluate( async () => { const a = window.skullApp, o = ( await import( './js/note_page.js' ) ).openPage(); return JSON.stringify( { section: a?.section?.id, page: o && o.page.id, selected: a?.viewer?.selected } ); } );
+      await tapRow( A );
+      let ok = await until( async ( [ id, A ] ) => !! window.skullApp?.viewer?.parts.has( A ) && ( await import( './js/note_page.js' ) ).openPage()?.page.id === id && !! document.getElementById( 'np-more' )?.getClientRects().length, [ page, A ] );
+      t.ok( ok, 'with only the bones on, the page on a nerve opens from My notes', await now() );
+      const parts = () => p.evaluate( ( A ) => { const v = window.skullApp.viewer; return { nerve: v.parts.has( A ), bone: v.parts.has( 'mandible' ), muscle: [ ...v.parts.keys() ].some( ( id ) => id.startsWith( 'muscle.' ) ) }; }, A );
+      const a = await parts();
+      t.ok( a.nerve && a.bone, 'the nerves are on, the bones too', JSON.stringify( a ) );
+      await t.shot( 'layernotes-page' );
+      await p.evaluate( async () => { await ( await import( './js/note_page.js' ) ).openPage()?.close(); } );
+      ok = await until( ( A ) => window.skullApp.viewer.selected === A, A );
+      t.ok( ok, 'the page closed, its nerve is the part chosen', await now() );
+      // a typed note, from the skull with its muscles: the muscles stay
+      await p.goto( new URL( '?section=mix-skull--bone-muscle&lang=vi', p.url() ).href );
+      await tapRow( B );
+      ok = await until( ( [ B, TEXT ] ) => window.skullApp?.viewer?.selected === B && [ ...document.querySelectorAll( '#card textarea' ) ].some( ( e ) => e.value === TEXT ), [ B, TEXT ] );
+      t.ok( ok, 'a typed note on a nerve opens on its card', await now() );
+      const b = await parts();
+      t.ok( b.nerve && b.bone && b.muscle, 'the layers that were on stay on', JSON.stringify( b ) );
+    },
+  },
+  {
     // 2026-12-18 (his report: "the 3D view does not switch models and layers for you when scrolling to new
     // regions or parts, it just completely disappears"; "a lot of bugs with 3D view in notes"): the notes' 3D
     // window follows the page: a page of a part whose layer is off turns that layer on, a page of another

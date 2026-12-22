@@ -4,6 +4,7 @@
 import { fill, getLang, t, textIn, nameOf } from './i18n.js';
 import { notice } from './ui.js';
 import { notesOrder } from './notes_ui.js';
+import { sectionById, holds } from './sections.js';
 import { packPoints } from './notes_pack.js';
 import * as THREE from 'three';
 import { openPage, livePages, goLabel, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture, partPicture, picMeta } from './note_page.js';
@@ -1473,7 +1474,7 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
           test( 'at the last page of a part the next part\'s page follows, its join a clear heading ("' + t( 'np_go_next_part' ) + ': ...")',
             !! L2 && L2.el.dataset.page === pb1 && L2.join >= 64 && L2.el.querySelector( '.nb-join' ).textContent === wantP.kind + ': ' + wantP.where && wantP.kind === t( 'np_go_next_part' ),
             { join: L2 && L2.el.querySelector( '.nb-join' )?.textContent, want: wantP.kind + ': ' + wantP.where } );
-          const { ah } = geo( pg );
+          const { ah } = geo( pg ), sel0 = viewer.selected;
           nextAt( pg, ah * 0.5 + 40 );
           const up = twoFingers( pg, - 140 );
           await frames( 3 );
@@ -1481,7 +1482,7 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
           up();
           pg = await ready( await opened( pb1 ) );
           test( 'scrolled into the next part the head names it at once; the 3D view behind is left alone (its pick would make the scroll stutter)',
-            mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P1, { mid, sel: viewer.selected } );
+            sel0 !== P2 && mid.sel === sel0 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === sel0, { sel0, mid, sel: viewer.selected } );
           // (2026-12-17: the part is chosen when the notes close, on its Notes tab)
           await pg.close();
           await until( () => viewer.selected === P2 && card.active === 'notes', 4000 );
@@ -1502,7 +1503,8 @@ export async function runCases( app, { check, stage, out, tapBox } ) {
             !! LR && LR.el.dataset.page === pq1 && LR.tg.kind === 'region' && ! $( 'np-go-' + dir ) && ( dir === 'prev' || ( joinR || '' ).indexOf( t( 'np_go_next_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0 ), { join: joinR, want: wantR.text } );
           const went = [], hadNavigate = app.navigate, cover = window.__skull?.cover;
           app.navigate = ( url ) => { went.push( url ); };
-          const urlOk = ( x ) => { const u = x ? new URL( x ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes'; };
+          // (a layer's own region, the head's nerves, opens in a view that holds it)
+          const urlOk = ( x ) => { const u = x ? new URL( x ) : null, to = u && sectionById( u.searchParams.get( 'section' ) ); return !! to && holds( to, other.id ) && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes'; };
           try {
             await pg.book.turn( dir );
             const pq = await opened( pq1 );

@@ -6,7 +6,7 @@ import { openStore, stampOf } from './store.js';
 import { loadRenames } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
-import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds, secAlias } from './sections.js';
+import { SECTIONS, REGISTRY, sectionFromRegion, sectionWithLayer, homeOf, holds, secAlias } from './sections.js';
 import { fold } from './tree.js';
 import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { notice, leave } from './ui.js';
@@ -58,9 +58,11 @@ export function noteRegions() {
   }
   return out;
 }
-// the region list's entry that opens a region's notes: the region itself, else the smallest view holding it
-export function entryFor( sec ) {
-  return SECTIONS.find( ( s ) => s.id === sec )
+// the region list's entry that opens a region's notes: the region itself; a layer's own region (the head's nerves, the
+// arm's ligaments) with the region it belongs to, added to what is in view (current: the section's id) when it can be;
+// else the smallest view holding it
+export function entryFor( sec, current = null ) {
+  return SECTIONS.find( ( s ) => s.id === sec ) || sectionWithLayer( sec, current )
     || SECTIONS.filter( ( s ) => ! s.mix && ( s.members || [] ).some( ( m ) => m.id === sec ) ).sort( ( a, b ) => a.members.length - b.members.length )[ 0 ] || null;
 }
 export function notesOrder( trees, list, renames, also = null ) {
@@ -867,7 +869,7 @@ class NotesFeature {
         goTo: ( tg, dir, extra ) => this.goTo( tg, dir, extra ),
         contents: () => this.contents(),
         // 2026-12-18: a page of a region not loaded here: that region opens (its cover over the page) at this page
-        follow: ( id ) => { const entry = entryFor( part.sec ); if ( entry && this.app.switchSection && entry !== this.app.section ) this.app.switchSection( entry, null, { tab: 'notes', notes: id } ); },
+        follow: ( id ) => { const entry = entryFor( part.sec, this.app.section.id ); if ( entry && this.app.switchSection && entry !== this.app.section ) this.app.switchSection( entry, null, { tab: 'notes', notes: id } ); },
         labelSheet: o.labelSheet || 0, group: o.group || null,
         labelNext: ( i, group ) => this.openPageOf( part, { bg: 'label', labelSheet: i, group: group || null } ),
         tags: ! o.pageId && lm && this.viewer.selected === part.id ? [ String( lm ) ] : [],
@@ -890,7 +892,7 @@ class NotesFeature {
           this.host.refreshTree?.();
           // a page of another region left: that region opens at the page's part (the Notes tab)
           if ( o.away ) {
-            const entry = entryFor( part.sec );
+            const entry = entryFor( part.sec, this.app.section.id );
             if ( entry && this.app.switchSection ) { this.app.switchSection( entry, part.id, { tab: 'notes' } ); return; }
           }
           if ( this.pendingShow ) { const id = this.pendingShow; this.pendingShow = null; if ( id === part.id ) this.showPart( id ); }
@@ -971,7 +973,7 @@ class NotesFeature {
       return this.openPageOf( { id: tg.part, name: tg.name, sec: tg.sec }, { pageId: tg.page, startView: extra.startView, carry: extra.carry, away: true } );
     }
     if ( ! holds( this.app.section, tg.sec ) ) {
-      const entry = entryFor( tg.sec );
+      const entry = entryFor( tg.sec, this.app.section.id );
       if ( entry && this.app.switchSection ) this.app.switchSection( entry, tg.part, { tab: 'notes', notes: tg.page } );
       return null;
     }
@@ -1376,13 +1378,13 @@ class NotesFeature {
     }
     // a page of the other section (2026-12-18, his report): that region loads under its cover and the
     // cover lifts on the open page (no part picked first: it is picked when the page closes)
-    const entry = pageId ? entryFor( sectionId ) : null;
-    if ( entry && this.app.switchSection ) { this.closeMyNotes(); this.app.switchSection( entry, null, { tab: 'notes', notes: pageId } ); return; }
+    const entry = entryFor( sectionId, this.app.section.id );
+    if ( pageId && entry && this.app.switchSection ) { this.closeMyNotes(); this.app.switchSection( entry, null, { tab: 'notes', notes: pageId } ); return; }
     // the other section: the page loads it, the part and its Notes tab; never while a note of
     // hers is held only in memory
     const go = () => {
       const url = new URL( location.href );
-      url.search = new URLSearchParams( { section: sectionId, select: id, tab: 'notes', lang: getLang(), ...( pageId ? { notes: pageId } : {} ) } ).toString();
+      url.search = new URLSearchParams( { section: entry?.id || sectionId, select: id, tab: 'notes', lang: getLang(), ...( pageId ? { notes: pageId } : {} ) } ).toString();
       url.hash = '';
       location.assign( url.href );
     };

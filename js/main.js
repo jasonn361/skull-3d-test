@@ -9,7 +9,7 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, REGISTRY, chooseSection, sectionFromRegion, homeOf } from './sections.js';
+import { SECTIONS, REGISTRY, chooseSection, sectionById, sectionFromRegion, homeOf } from './sections.js';
 import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './region_picker.js';
 import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
@@ -899,17 +899,6 @@ deviceDark?.addEventListener?.( 'change', () => {
 } );
 
 // ---- controls ----
-// a section by id: a ready one, or a choice of the region and layer picker made now (js/mix.js)
-function sectionById( id ) {
-  id = window.SkullMix?.canon( REGISTRY, id ) ?? id;
-  let entry = SECTIONS.find( ( e ) => e.id === id );
-  if ( entry ) return entry;
-  if ( ! window.SkullMix?.ensure( REGISTRY, id ) ) return null;
-  const region = REGISTRY.regions.find( ( r ) => r.id === id );
-  entry = region ? sectionFromRegion( region ) : null;
-  if ( entry ) SECTIONS.push( entry );
-  return entry;
-}
 // the layers of a section to turn off at the start: those it holds that the choice left out (the skull's teeth)
 function offFor( id, layers ) {
   const M = window.SkullMix, sel = M?.selectionOf( REGISTRY, id );
