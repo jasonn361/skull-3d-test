@@ -89,6 +89,7 @@ export class Themes {
     this.calm = oneOf( q( 'calm' ) || s.calm, CALMS, 'medium' );
     this.own = null; // { url, w, h }: her picture, once it is back from its database
     this.kept = s.ownPic === true; // a picture of hers is kept on this device
+    this.brought = false; // her picture is back from its database, or she has none
     this.ready = this._bring();
     this.apply();
   }
@@ -96,8 +97,9 @@ export class Themes {
   apply() {
     const r = document.documentElement, set = ( k, v ) => { if ( v ) r.setAttribute( k, v ); else r.removeAttribute( k ); };
     set( 'data-skin', this.skin === 'default' ? '' : this.skin );
-    // her picture only once it is there: until then (and when it is gone) the theme's own background
-    set( 'data-art', this.art === 'own' ? ( this.own ? 'own' : '' ) : this.art === 'plain' ? 'plain' : '' );
+    // her picture only once it is there: while it is on its way the theme's two colours (as the page's
+    // first script left it), and the theme's own background when she has none after all
+    set( 'data-art', this.art === 'own' ? ( this.own ? 'own' : this.brought ? '' : 'plain' ) : this.art === 'plain' ? 'plain' : '' );
     set( 'data-calm', this.art === 'own' && this.own && this.calm !== 'medium' ? this.calm : '' );
     if ( this.own ) r.style.setProperty( '--bg-own', 'url("' + this.own.url + '")' ); else r.style.removeProperty( '--bg-own' );
     this.sync();
@@ -118,9 +120,9 @@ export class Themes {
 
   // her picture from an earlier visit (its database is not opened, so not made, when she has none)
   async _bring() {
-    if ( ! this.kept ) return;
-    const rec = await dbDo( 'readonly', ( st ) => st.get( OWN ) );
+    const rec = this.kept ? await dbDo( 'readonly', ( st ) => st.get( OWN ) ) : null;
     if ( rec && rec.bytes ) this._use( rec );
+    this.brought = true;
     this.apply();
   }
   _use( rec ) {
