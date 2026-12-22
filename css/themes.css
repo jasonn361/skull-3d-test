@@ -1,128 +1,54 @@
-/* Themes. A theme ("skin") re-defines the page's colour and background settings and nothing else:
-   no layout, size, spacing or font rule lives here, so no label wraps or moves under a theme.
-   <html data-theme="dark|light"> stays the brightness; <html data-skin="…"> picks the theme, and
-   every theme has a day set (light) and a night set (dark).
-   Never set by a theme: --hl / --hl-ink (the selection blue), --accent (gold), the colours of
-   layers, landmarks, relations and the model, or a note page's paper.
-   The pictures are this app's own drawings (tools/themes/make_art.mjs).
+/* Backgrounds (Display menu: "Hình nền"). Behind the model the page shows its own two colours, the
+   app's cats ("Mèo") or a picture of the student's own. Only the background changes: the app's
+   colours stay as they are (person, 2026-12-22), and no layout, size, spacing or font rule lives
+   here, so no label wraps or moves.
+   <html data-theme="dark|light"> stays the brightness; <html data-backdrop="cats|own"> marks the
+   background chosen (js/themes.js; none = the page as it always was, untouched by this file).
+   The cats are this app's own drawings (tools/themes/make_art.mjs), one picture for each brightness.
 
-   The background, back to front: the two colours (--bg1 to --bg2), the picture (--bg-art), a veil
-   that calms a picture of the student's own (--bg-veil), the soft pale patch the model stands on (--bg-spot).
-   Pictures saved in notes use the two colours and the patch only (js/still.js), never the picture.
-   A page with no theme and no picture chosen is untouched by this file. */
+   The background, back to front: the page's two colours (--bg1 to --bg2), the picture (--bg-art), a
+   veil that calms a picture of the student's own (--bg-veil), the soft patch the model stands on
+   (the app's --bg-spot; a stronger one of this file's own, --bg-patch, over a picture of the
+   student's). None of the app's own tokens is set here. Pictures saved in notes use the page's two
+   colours only (js/still.js), so they are the same with any background. */
 :root { --bg-art: none; --bg-art-at: center bottom; --bg-veil: linear-gradient(transparent, transparent); }
-:root[data-skin] body, :root[data-art] body {
-  background: var(--bg-spot), var(--bg-veil), var(--bg-art) var(--bg-art-at) / cover no-repeat, linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+:root[data-backdrop] body {
+  background: var(--bg-patch, var(--bg-spot)), var(--bg-veil), var(--bg-art) var(--bg-art-at) / cover no-repeat, linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
 }
 
-/* ---- Đồng cỏ / Meadow ---- */
-:root[data-skin="meadow"] {
-  --bg1: #C6E4F4; --bg2: #DFF0EC;
-  --bg-art: url(../themes/meadow_day.svg);
-  --bg-spot: radial-gradient(ellipse 64% 54% at 50% 46%, rgba(238, 245, 250, 0.9), rgba(238, 245, 250, 0.72) 42%, rgba(238, 245, 250, 0) 76%);
-  --panel: rgba(255, 254, 249, 0.94); --panel-solid: #FFFEF9;
-  --line: rgba(30, 62, 40, 0.14);
-  --text: #1A2A20; --muted: #50604F;
-  --hover: rgba(30, 62, 40, 0.07);
-  --on-bg: #2A5738; --on-text: #FFFFFF;
-  --shadow: 0 6px 22px rgba(36, 66, 46, 0.18);
-}
-:root[data-skin="meadow"][data-theme="dark"] {
-  --bg1: #1A2E4C; --bg2: #14292F;
-  --bg-art: url(../themes/meadow_night.svg);
-  --bg-spot: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(128, 148, 170, 0.42), rgba(128, 148, 170, 0.3) 40%, rgba(128, 148, 170, 0) 74%);
-  --panel: rgba(18, 32, 38, 0.92); --panel-solid: #13222A;
-  --line: rgba(255, 255, 255, 0.11);
-  --text: #E8EFEA; --muted: #A5B5AE;
-  --hover: rgba(255, 255, 255, 0.07);
-  --on-bg: #DCEBDD; --on-text: #13231A;
-  --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-}
+/* ---- Mèo / Cats: cats along the bottom edge, drawn for the dark and for the light page ---- */
+:root[data-backdrop="cats"] { --bg-art: url(../themes/cats_night.svg); }
+:root[data-backdrop="cats"][data-theme="light"] { --bg-art: url(../themes/cats_day.svg); }
 
-/* ---- Trời xanh / Blue sky ---- */
-:root[data-skin="sky"] {
-  --bg1: #BFE2F8; --bg2: #E8F5FF;
-  --bg-art: url(../themes/sky_day.svg);
-  --bg-spot: radial-gradient(ellipse 64% 54% at 50% 46%, rgba(240, 247, 253, 0.9), rgba(240, 247, 253, 0.7) 42%, rgba(240, 247, 253, 0) 76%);
-  --panel: rgba(255, 255, 255, 0.94); --panel-solid: #FFFFFF;
-  --line: rgba(18, 52, 96, 0.13);
-  --text: #13233A; --muted: #4C5E78;
-  --hover: rgba(18, 52, 96, 0.07);
-  --on-bg: #17355F; --on-text: #FFFFFF;
-  --shadow: 0 6px 22px rgba(30, 70, 120, 0.18);
-}
-:root[data-skin="sky"][data-theme="dark"] {
-  --bg1: #17275A; --bg2: #223A72;
-  --bg-art: url(../themes/sky_night.svg);
-  --bg-spot: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(140, 158, 200, 0.42), rgba(140, 158, 200, 0.3) 40%, rgba(140, 158, 200, 0) 74%);
-  --panel: rgba(17, 27, 58, 0.92); --panel-solid: #121C3D;
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #EAF0FF; --muted: #AAB6D8;
-  --hover: rgba(255, 255, 255, 0.08);
-  --on-bg: #DDE7FF; --on-text: #111B3A;
-  --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-}
-
-/* ---- Truyện tranh / Comic strip ---- */
-:root[data-skin="comic"] {
-  --bg1: #E9EDF2; --bg2: #DFE5EC;
-  --bg-art: url(../themes/comic_day.svg);
-  --bg-spot: radial-gradient(ellipse 64% 54% at 50% 46%, rgba(232, 238, 245, 0.92), rgba(232, 238, 245, 0.74) 42%, rgba(232, 238, 245, 0) 76%);
-  --panel: rgba(255, 255, 255, 0.95); --panel-solid: #FFFFFF;
-  --line: rgba(28, 30, 34, 0.2);
-  --text: #1D2025; --muted: #555962;
-  --hover: rgba(28, 30, 34, 0.07);
-  --on-bg: #23262B; --on-text: #FFFFFF;
-  --shadow: 0 5px 0 rgba(28, 30, 34, 0.1), 0 6px 20px rgba(40, 40, 46, 0.14);
-}
-:root[data-skin="comic"][data-theme="dark"] {
-  --bg1: #1C2234; --bg2: #141927;
-  --bg-art: url(../themes/comic_night.svg);
-  --bg-spot: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(132, 144, 176, 0.42), rgba(132, 144, 176, 0.3) 40%, rgba(132, 144, 176, 0) 74%);
-  --panel: rgba(25, 30, 47, 0.94); --panel-solid: #1A1F31;
-  --line: rgba(255, 255, 255, 0.16);
-  --text: #ECE9E0; --muted: #ADB1BF;
-  --hover: rgba(255, 255, 255, 0.08);
-  --on-bg: #ECE9E0; --on-text: #1A1F31;
-  --shadow: 0 5px 0 rgba(0, 0, 0, 0.22), 0 6px 22px rgba(0, 0, 0, 0.36);
-}
-
-/* ---- the background choice: the theme's own picture (no mark), its colours only, or the student's own picture ---- */
-:root[data-art="plain"] { --bg-art: none; }
-:root[data-art="own"] {
+/* ---- a picture of the student's own: a veil in the page's colour calms it, and the model's patch is stronger ---- */
+:root[data-backdrop="own"] {
   --bg-art: var(--bg-own, none); --bg-art-at: center center;
-  --bg-spot: radial-gradient(ellipse 64% 54% at 50% 46%, rgba(238, 242, 247, 0.88), rgba(238, 242, 247, 0.68) 42%, rgba(238, 242, 247, 0) 76%);
-  --bg-veil: linear-gradient(rgba(244, 246, 249, var(--bg-calm, 0.35)), rgba(244, 246, 249, var(--bg-calm, 0.35)));
-}
-:root[data-art="own"][data-theme="dark"] {
-  --bg-spot: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(124, 138, 160, 0.5), rgba(124, 138, 160, 0.36) 40%, rgba(124, 138, 160, 0) 74%);
+  --bg-patch: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(124, 138, 160, 0.5), rgba(124, 138, 160, 0.36) 40%, rgba(124, 138, 160, 0) 74%);
   --bg-veil: linear-gradient(rgba(16, 19, 25, var(--bg-calm, 0.35)), rgba(16, 19, 25, var(--bg-calm, 0.35)));
 }
-:root[data-art="own"][data-calm="vivid"] { --bg-calm: 0.12; }
-:root[data-art="own"][data-calm="soft"] { --bg-calm: 0.6; }
+:root[data-backdrop="own"][data-theme="light"] {
+  --bg-patch: radial-gradient(ellipse 64% 54% at 50% 46%, rgba(238, 242, 247, 0.88), rgba(238, 242, 247, 0.68) 42%, rgba(238, 242, 247, 0) 76%);
+  --bg-veil: linear-gradient(rgba(244, 246, 249, var(--bg-calm, 0.35)), rgba(244, 246, 249, var(--bg-calm, 0.35)));
+}
+:root[data-backdrop="own"][data-calm="vivid"] { --bg-calm: 0.12; }
+:root[data-backdrop="own"][data-calm="soft"] { --bg-calm: 0.6; }
 
 /* the credits link stands straight on the background: over a picture it gets the panel's fill */
-:root[data-skin] #credits-link, :root[data-art] #credits-link { background: var(--panel); color: var(--text); }
+:root[data-backdrop] #credits-link { background: var(--panel); color: var(--text); }
 
-/* ---- the Display menu's rows: the theme tiles and the own picture's controls ---- */
-#skin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-#skin-grid button { display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-width: 0; padding: 6px 6px 7px; border-radius: 12px; background: var(--hover); font-size: 14px; line-height: 1.25; text-align: center; }
-#skin-grid button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
-.skin-view { display: block; height: 58px; border-radius: 8px; border: 1px solid var(--line); background: #232A36 center bottom / cover no-repeat; }
-/* each tile shows its own theme, in the brightness the page has now */
-#skin-grid [data-skin="default"] .skin-view { background-image: linear-gradient(180deg, #232A36, #12151B); }
-#skin-grid [data-skin="comic"] .skin-view { background-image: url(../themes/comic_night.svg); }
-#skin-grid [data-skin="sky"] .skin-view { background-image: url(../themes/sky_night.svg); }
-#skin-grid [data-skin="meadow"] .skin-view { background-image: url(../themes/meadow_night.svg); }
-:root[data-theme="light"] #skin-grid [data-skin="default"] .skin-view { background-image: linear-gradient(180deg, #F4F6F9, #DDE3EA); }
-:root[data-theme="light"] #skin-grid [data-skin="comic"] .skin-view { background-image: url(../themes/comic_day.svg); }
-:root[data-theme="light"] #skin-grid [data-skin="sky"] .skin-view { background-image: url(../themes/sky_day.svg); }
-:root[data-theme="light"] #skin-grid [data-skin="meadow"] .skin-view { background-image: url(../themes/meadow_day.svg); }
-/* ... or the own picture it carries (js/themes.js puts it on the tile) */
-.skin-view.own { background-position: center; }
+/* ---- the Display menu's row: a tile for each background, then the chosen picture's controls ---- */
+#backdrop-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+#backdrop-grid button { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; padding: 5px 5px 6px; border-radius: 12px; background: var(--hover); font-size: 13px; line-height: 1.25; text-align: center; }
+#backdrop-grid button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+#backdrop-grid button > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backdrop-view { display: flex; align-items: center; justify-content: center; height: 46px; border-radius: 8px; border: 1px solid var(--line); background: linear-gradient(180deg, #232A36, #12151B) center / cover no-repeat; }
+/* each tile shows its background in the brightness the page has now */
+:root[data-theme="light"] .backdrop-view { background-image: linear-gradient(180deg, #F4F6F9, #DDE3EA); }
+#backdrop-grid [data-backdrop="cats"] .backdrop-view { background: url(../themes/cats_night.svg) -35px bottom / 224px auto no-repeat, linear-gradient(180deg, #232A36, #12151B); } /* the first cats, large enough to see */
+:root[data-theme="light"] #backdrop-grid [data-backdrop="cats"] .backdrop-view { background: url(../themes/cats_day.svg) -35px bottom / 224px auto no-repeat, linear-gradient(180deg, #F4F6F9, #DDE3EA); }
+/* the "add pictures" tile: a plus on a dashed frame */
+#backdrop-add .backdrop-view { background: none; border-style: dashed; border-color: currentColor; font-size: 24px; line-height: 1; opacity: 0.75; }
 #own-row { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
 #own-row[hidden] { display: none; }
-.own-line { display: flex; align-items: center; gap: 6px; }
-.own-line button { flex: 1 1 0; min-width: 0; padding: 4px 8px; line-height: 1.25; background: var(--hover); }
-#own-thumb { flex: none; width: 58px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--hover) center / cover no-repeat; }
-.own-note { margin: 2px 6px 0; font-size: 13px; color: var(--muted); }
+#own-remove { align-self: stretch; min-height: 44px; padding: 6px 8px; line-height: 1.25; border-radius: 10px; background: var(--hover); }
+.own-note { margin: 4px 6px 0; font-size: 13px; color: var(--muted); }

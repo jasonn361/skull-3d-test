@@ -150,12 +150,9 @@
   });
   var theme = q.get('bg') || s.theme;
   document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
-  // the theme and background chosen (js/themes.js, css/themes.css), set before the first paint. An
-  // own picture comes with the module: until then the theme's two colours, not its picture.
-  var skin = q.get('skin') || s.skin;
-  if (skin === 'comic' || skin === 'sky' || skin === 'meadow') document.documentElement.setAttribute('data-skin', skin); else skin = 'default';
-  var art = q.get('art') || (s.skinArt && s.skinArt[skin]);
-  if (art === 'plain' || (art === 'own' && s.ownPics && s.ownPics.indexOf && s.ownPics.indexOf(skin) >= 0)) document.documentElement.setAttribute('data-art', 'plain');
+  // the background chosen (js/themes.js, css/themes.css): the cats are on before the first paint. A picture
+  // of the student's own comes with the module: until then the page's own background.
+  if ((q.get('backdrop') || s.backdrop) === 'cats') document.documentElement.setAttribute('data-backdrop', 'cats');
   document.documentElement.lang = lang;
   // the page's own words are Vietnamese until i18n.js fills them: on the English page they stay out of sight till then
   if (lang === 'en') document.documentElement.classList.add('t-wait');
@@ -182,20 +179,7 @@
         if (el) return;
         var light = document.documentElement.getAttribute('data-theme') === 'light';
         var calm = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        // under a theme (css/themes.css): its two colours and its text colour, not the built-in ones
-        var bg = BG[light ? 'light' : 'dark'], ink = light ? '#18202B' : '#E9EDF3';
-        if (document.documentElement.hasAttribute('data-skin')) {
-          try {
-            var cs = getComputedStyle(document.documentElement), c1 = cs.getPropertyValue('--bg1').trim(), c2 = cs.getPropertyValue('--bg2').trim(), c3 = cs.getPropertyValue('--text').trim();
-            if (c1 && c2) bg = 'linear-gradient(180deg,' + c1 + ' 0%,' + c2 + ' 100%)';
-            if (c3) ink = c3;
-          } catch (e) {}
-        }
-        el = document.createElement('div');
-        el.id = 'switch-cover';
-        el.setAttribute('aria-hidden', 'true');
-        el.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;' +
-          'background:' + bg + ';color:' + ink + ';font:600 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
+          'background:' + BG[light ? 'light' : 'dark'] + ';color:' + (light ? '#18202B' : '#E9EDF3') + ';font:600 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
           'opacity:' + (fade && !calm ? '0' : '1') + ';transition:' + (calm ? 'none' : 'opacity 120ms ease-out') + ';';
         var label = document.createElement('div');
         label.textContent = name || '';
@@ -481,37 +465,24 @@
         <button type="button" data-theme="light" data-t="light">Sáng</button>
       </div>
     </div>
-    <div class="menu-row" id="skin-row">
-      <span class="menu-label" data-t="skin_label">Chủ đề</span>
-      <div id="skin-grid" role="group" data-t-aria="skin_label">
-        <button type="button" data-skin="default"><span class="skin-view" aria-hidden="true"></span><span data-t="skin_default">Mặc định</span></button>
-        <button type="button" data-skin="comic"><span class="skin-view" aria-hidden="true"></span><span data-t="skin_comic">Truyện tranh</span></button>
-        <button type="button" data-skin="sky"><span class="skin-view" aria-hidden="true"></span><span data-t="skin_sky">Trời xanh</span></button>
-        <button type="button" data-skin="meadow"><span class="skin-view" aria-hidden="true"></span><span data-t="skin_meadow">Đồng cỏ</span></button>
-      </div>
-    </div>
-    <div class="menu-row" id="art-row">
-      <span class="menu-label" data-t="art_label">Hình nền</span>
-      <div class="seg" role="group" id="art-seg" data-t-aria="art_label">
-        <button type="button" data-art="theme" data-t="art_theme">Theo chủ đề</button>
-        <button type="button" data-art="plain" data-t="art_plain">Màu trơn</button>
-        <button type="button" data-art="own" data-t="art_own">Ảnh của tôi</button>
+    <div class="menu-row" id="backdrop-row">
+      <span class="menu-label" data-t="backdrop_label">Hình nền</span>
+      <div id="backdrop-grid" role="group" data-t-aria="backdrop_label">
+        <button type="button" data-backdrop="default"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_default">Mặc định</span></button>
+        <button type="button" data-backdrop="cats"><span class="backdrop-view" aria-hidden="true"></span><span data-t="backdrop_cats">Mèo</span></button>
+        <button type="button" id="backdrop-add"><span class="backdrop-view" aria-hidden="true">+</span><span data-t="backdrop_add">Thêm ảnh</span></button>
       </div>
       <div id="own-row" hidden>
-        <div class="own-line">
-          <span id="own-thumb" aria-hidden="true"></span>
-          <button type="button" id="own-change" data-t="own_change">Đổi ảnh</button>
-          <button type="button" id="own-remove" data-t="own_remove">Xóa ảnh</button>
-        </div>
         <span class="menu-label" data-t="calm_label">Độ rõ của ảnh</span>
         <div class="seg" role="group" id="calm-seg" data-t-aria="calm_label">
           <button type="button" data-calm="vivid" data-t="calm_vivid">Rõ</button>
           <button type="button" data-calm="medium" data-t="calm_medium">Vừa</button>
           <button type="button" data-calm="soft" data-t="calm_soft">Dịu</button>
         </div>
-        <p class="own-note" data-t="own_note">Ảnh chỉ lưu trên thiết bị này.</p>
+        <button type="button" id="own-remove" data-t="own_remove">Xóa ảnh này</button>
       </div>
-      <input type="file" id="own-file" accept="image/*" hidden>
+      <p class="own-note" data-t="own_note">Ảnh của bạn chỉ lưu trên thiết bị này.</p>
+      <input type="file" id="own-file" accept="image/*" multiple hidden>
     </div>
     <div id="ghost-row" class="menu-row" hidden>
       <span class="menu-label" data-t="mirror"></span>

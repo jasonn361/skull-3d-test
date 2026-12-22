@@ -1,39 +1,37 @@
-// Themes (Display menu: "Chủ đề" and "Hình nền"). A theme changes the page's colours and its
-// background and nothing else (css/themes.css); the brightness switch (Tối / Sáng) picks each
-// theme's night or day set. Behind the model a theme shows its own picture, its two colours only,
-// or a picture of the student's own. Each theme remembers its own choice and its own picture, so
-// changing theme brings that theme's picture back.
+// Backgrounds (Display menu: "Hình nền"). Behind the model the page shows its own two colours
+// ("Mặc định"), the app's cats ("Mèo") or a picture of the student's own. Only the background
+// changes (css/themes.css): the app's colours stay as they are, in the dark and in the light look.
+// The student can keep several pictures side by side and change between them with one tap; each
+// picture remembers its own strength.
 //
-// Kept on this device: the choices with the other display settings (skull.settings: skin, skinArt,
-// skinCalm, ownPics; an older version of the app ignores and keeps them), the pictures in a small
-// database of their own ("appearance"), never in the study database (notes and progress are not
-// touched). That database is made only once a picture is chosen. A picture is made smaller on
+// Kept on this device: the choice with the other display settings (skull.settings: backdrop,
+// backdropPics, backdropCalm; an older version of the app ignores and keeps them), the pictures in a
+// small database of their own ("appearance"), never in the study database (notes and progress are
+// not touched). That database is made only once a picture is chosen. A picture is made smaller on
 // this device and goes nowhere else.
 //
-// The inline script in index.html sets data-skin / data-art before the first paint; this module
-// sets them again the same way, brings the picture back, and runs the menu rows.
+// The inline script in index.html sets data-backdrop for the cats before the first paint; this
+// module sets it again the same way, brings the pictures back, and runs the menu row.
+import { t, fill } from './i18n.js';
 
-export const SKINS = [ 'default', 'comic', 'sky', 'meadow' ];
-export const ARTS = [ 'theme', 'plain', 'own' ];
+export const BUILT_IN = [ 'default', 'cats' ];
 export const CALMS = [ 'vivid', 'medium', 'soft' ];
 
 const SETTINGS_KEY = 'skull.settings';
 const DB = 'appearance', STORE = 'files';
-const PIC = ( skin ) => 'background:' + skin, THUMB = ( skin ) => 'thumb:' + skin; // a theme's picture, and its small copy for the menu
+const PIC = ( id ) => 'background:' + id, THUMB = ( id ) => 'thumb:' + id; // a picture, and its small copy for the menu
 const LONG = 2048, QUALITY = 0.85; // a picture as kept: its long side in pixels, its JPEG quality
 const SMALL = 240; // the small copy's long side
+const OWN = 'pic:'; // a choice that is one of the student's pictures: 'pic:' + its id
 
 const oneOf = ( v, list, d ) => list.includes( v ) ? v : d;
+const isId = ( v ) => typeof v === 'string' && /^[a-z0-9]{4,24}$/.test( v );
 function readSettings() {
   try { const s = JSON.parse( localStorage.getItem( SETTINGS_KEY ) || '{}' ); return s && typeof s === 'object' && ! Array.isArray( s ) ? s : {}; }
   catch ( e ) { return {}; }
 }
-// a saved { theme: choice } list, with only the themes and choices there are
-function choices( v, list ) {
-  const out = {};
-  if ( v && typeof v === 'object' && ! Array.isArray( v ) ) for ( const k of SKINS ) if ( list.includes( v[ k ] ) ) out[ k ] = v[ k ];
-  return out;
-}
+let made = 0;
+const newId = () => Date.now().toString( 36 ) + ( made ++ ).toString( 36 ) + Math.floor( Math.random() * 1296 ).toString( 36 );
 
 // ---- the pictures' database (pictures as bytes, which every Safari can keep)
 function db() {
@@ -59,17 +57,17 @@ async function dbDo( mode, work ) {
     } catch ( e ) { try { d.close(); } catch ( e2 ) { /* closed */ } ok( null ); }
   } );
 }
-// several records in one go: { key: record } (a missing one is left out)
+// several records in one go: { key: record } (a missing one is left out); null = the database could not be read
 async function dbGet( keys ) {
   const d = await db(), out = {};
-  if ( ! d ) return out;
+  if ( ! d ) return null;
   return new Promise( ( ok ) => {
     try {
       const tx = d.transaction( STORE, 'readonly' ), st = tx.objectStore( STORE );
       for ( const k of keys ) { const req = st.get( k ); req.onsuccess = () => { if ( req.result ) out[ k ] = req.result; }; }
       tx.oncomplete = () => { d.close(); ok( out ); };
-      tx.onerror = tx.onabort = () => { d.close(); ok( out ); };
-    } catch ( e ) { try { d.close(); } catch ( e2 ) { /* closed */ } ok( out ); }
+      tx.onerror = tx.onabort = () => { d.close(); ok( null ); };
+    } catch ( e ) { try { d.close(); } catch ( e2 ) { /* closed */ } ok( null ); }
   } );
 }
 
@@ -109,163 +107,210 @@ async function shrink( file ) {
 const address = ( rec ) => URL.createObjectURL( new Blob( [ rec.bytes ], { type: rec.type || 'image/jpeg' } ) );
 
 export class Themes {
-  // params: the address's options (skin, art, calm: presets, never saved); persist: false = nothing is stored (the self-test)
+  // params: the address's options (backdrop=cats: a preset, never saved); persist: false = nothing is stored (the self-test)
   constructor( { params = null, persist = true, notice = null } = {} ) {
     this.persist = persist;
     this.notice = notice; // ( key ) => void: a short message by its text key
-    const s = readSettings(), q = ( k ) => params ? params.get( k ) : null;
-    this.skin = oneOf( q( 'skin' ) || s.skin, SKINS, 'default' );
-    this.arts = choices( s.skinArt, [ 'plain', 'own' ] ); // each theme's background ('theme', its own picture, is not written)
-    this.calms = choices( s.skinCalm, [ 'vivid', 'soft' ] ); // each own picture's strength ('medium' is not written)
-    this.kept = new Set( Array.isArray( s.ownPics ) ? s.ownPics.filter( ( k ) => SKINS.includes( k ) ) : [] ); // the themes with a picture kept on this device
-    // the address's choices hold for this visit, for the theme the page opened with, until one is made by hand
-    this.visit = { skin: this.skin, art: oneOf( q( 'art' ), ARTS, null ), calm: oneOf( q( 'calm' ), CALMS, null ) };
-    this.own = null; // { skin, url, w, h }: a theme's picture, once it is back from the database
-    this.thumbs = {}; // theme -> the address of its picture's small copy (for the menu)
-    this.lost = new Set(); // themes whose kept picture could not be brought back
+    const s = readSettings(), preset = params ? params.get( 'backdrop' ) : null;
+    this.pics = Array.isArray( s.backdropPics ) ? [ ...new Set( s.backdropPics.filter( isId ) ) ] : []; // the student's pictures kept on this device, in the order they were added
+    this.calms = {}; // picture -> 'vivid' | 'soft' ('medium' is not written)
+    if ( s.backdropCalm && typeof s.backdropCalm === 'object' ) for ( const id of this.pics ) if ( [ 'vivid', 'soft' ].includes( s.backdropCalm[ id ] ) ) this.calms[ id ] = s.backdropCalm[ id ];
+    const saved = typeof s.backdrop === 'string' && ( BUILT_IN.includes( s.backdrop ) || ( s.backdrop.startsWith( OWN ) && this.pics.includes( s.backdrop.slice( OWN.length ) ) ) ) ? s.backdrop : 'default';
+    // the address's choice holds for this visit until one is made by hand (it is not written)
+    this.saved = saved;
+    this.byHand = ! BUILT_IN.includes( preset );
+    this.current = this.byHand ? saved : preset;
+    this.unkept = new Set(); // pictures that could not be saved: they stay until the page is closed
+    this.held = {}; // ... their bytes, held here meanwhile (also every picture when nothing is stored)
+    this.own = null; // { id, url, w, h }: the picture behind the model, once it is back from the database
+    this.thumbs = {}; // picture -> the address of its small copy (for the menu)
+    this.lost = new Set(); // pictures that could not be brought back on this visit
     this.fetching = null;
+    this.drawn = ''; // the pictures' tiles as last built
     this.ready = this._bring();
     this.apply();
+    // the tiles' names follow the page's language (the same hook as the Home Screen card)
+    if ( window.MutationObserver ) new MutationObserver( () => { this.drawn = ''; this.sync(); } ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
   }
 
-  artOf( skin ) { return ( this.visit.skin === skin && this.visit.art ) || this.arts[ skin ] || 'theme'; }
-  get art() { return this.artOf( this.skin ); }
-  get calm() { return ( this.visit.skin === this.skin && this.visit.calm ) || this.calms[ this.skin ] || 'medium'; }
-  // this theme's own picture is the one behind the model
-  get shown() { return this.art === 'own' && !! this.own && this.own.skin === this.skin; }
+  // the student's picture chosen as the background (its id), if one is
+  get picId() { return this.current.startsWith( OWN ) ? this.current.slice( OWN.length ) : null; }
+  get calm() { return this.calms[ this.picId ] || 'medium'; }
+  // that picture is the one behind the model
+  get shown() { const id = this.picId; return !! id && !! this.own && this.own.id === id; }
   // ... or is on its way from the database
-  get coming() { return this.art === 'own' && ! this.shown && this.kept.has( this.skin ) && ! this.lost.has( this.skin ); }
+  get coming() { const id = this.picId; return !! id && ! this.shown && ! this.lost.has( id ); }
 
   apply() {
     const r = document.documentElement, set = ( k, v ) => { if ( v ) r.setAttribute( k, v ); else r.removeAttribute( k ); };
-    const shown = this.shown, coming = this.coming;
-    set( 'data-skin', this.skin === 'default' ? '' : this.skin );
-    // an own picture only once it is there: while it is on its way the theme's two colours (as the page's
-    // first script left it), and the theme's own background when there is none after all
-    set( 'data-art', shown ? 'own' : coming || this.art === 'plain' ? 'plain' : '' );
+    const shown = this.shown;
+    // a picture only once it is there: while it is on its way, and when it cannot be brought back, the page's own background
+    set( 'data-backdrop', shown ? 'own' : this.current === 'cats' ? 'cats' : '' );
     set( 'data-calm', shown && this.calm !== 'medium' ? this.calm : '' );
     if ( shown ) r.style.setProperty( '--bg-own', 'url("' + this.own.url + '")' ); else r.style.removeProperty( '--bg-own' );
-    if ( coming ) this._fetch( this.skin );
+    if ( this.coming ) this._fetch( this.picId );
     this.sync();
   }
 
-  _save( key, value ) {
+  _save( changes ) {
     if ( ! this.persist ) return;
-    try { localStorage.setItem( SETTINGS_KEY, JSON.stringify( { ...readSettings(), [ key ]: value } ) ); } catch ( e ) { /* private mode */ }
+    try {
+      const s = { ...readSettings(), ...changes };
+      for ( const k of Object.keys( changes ) ) if ( changes[ k ] === undefined ) delete s[ k ];
+      localStorage.setItem( SETTINGS_KEY, JSON.stringify( s ) );
+    } catch ( e ) { /* private mode */ }
   }
-  // one theme's choice in a { theme: choice } list; the usual choice is not written
-  _choose( list, key, skin, value, usual ) {
-    if ( value === usual ) delete this[ list ][ skin ]; else this[ list ][ skin ] = value;
-    this._save( key, this[ list ] );
+  // what is written: the pictures that are kept, their strengths, and the choice (a picture that is not kept is not written as the choice)
+  _saveAll() {
+    const kept = this.pics.filter( ( id ) => ! this.unkept.has( id ) ), calms = {};
+    for ( const id of kept ) if ( this.calms[ id ] ) calms[ id ] = this.calms[ id ];
+    if ( this.byHand ) this.saved = this.current;
+    const id = this.saved.startsWith( OWN ) ? this.saved.slice( OWN.length ) : null;
+    this._save( {
+      backdrop: this.saved === 'default' || ( id && this.unkept.has( id ) ) ? undefined : this.saved,
+      backdropPics: kept.length ? kept : undefined,
+      backdropCalm: Object.keys( calms ).length ? calms : undefined,
+    } );
   }
 
-  setSkin( id ) { this.skin = oneOf( id, SKINS, 'default' ); this._save( 'skin', this.skin ); this.apply(); }
-  setCalm( v ) {
-    this._choose( 'calms', 'skinCalm', this.skin, oneOf( v, CALMS, 'medium' ), 'medium' );
-    if ( this.visit.skin === this.skin ) this.visit.calm = null;
+  // 'default', 'cats' or 'pic:' + a picture's id
+  setBackdrop( v ) {
+    this.current = BUILT_IN.includes( v ) || ( typeof v === 'string' && v.startsWith( OWN ) && this.pics.includes( v.slice( OWN.length ) ) ) ? v : 'default';
+    this.byHand = true;
+    this._saveAll();
     this.apply();
   }
-  setArt( v ) {
-    v = oneOf( v, ARTS, 'theme' );
-    const has = ( this.own && this.own.skin === this.skin ) || ( this.kept.has( this.skin ) && ! this.lost.has( this.skin ) );
-    if ( v === 'own' && ! has ) { this.pick(); return; } // this theme has no picture yet: choose one first
-    this._choose( 'arts', 'skinArt', this.skin, v, 'theme' );
-    if ( this.visit.skin === this.skin ) this.visit.art = null;
+  // the strength of the picture that is the background now
+  setCalm( v ) {
+    const id = this.picId;
+    if ( ! id ) return;
+    v = oneOf( v, CALMS, 'medium' );
+    if ( v === 'medium' ) delete this.calms[ id ]; else this.calms[ id ] = v;
+    this._saveAll();
     this.apply();
   }
 
   // the small copies of the pictures kept from earlier visits, for the menu (the database is not
-  // opened, so not made, when no picture is kept)
+  // opened, so not made, when no picture is kept). A picture whose copy is gone from the database is
+  // gone (the browser may clear a site's storage): it leaves the list.
   async _bring() {
-    if ( ! this.kept.size ) return;
-    const got = await dbGet( [ ...this.kept ].map( THUMB ) );
-    for ( const skin of this.kept ) if ( got[ THUMB( skin ) ] && ! this.thumbs[ skin ] ) this._thumb( skin, got[ THUMB( skin ) ] );
-    this.sync();
-  }
-  // a theme's kept picture, when that theme is the one on the page
-  async _fetch( skin ) {
-    if ( this.fetching === skin ) return;
-    this.fetching = skin;
-    const rec = await dbDo( 'readonly', ( st ) => st.get( PIC( skin ) ) );
-    if ( this.fetching === skin ) this.fetching = null;
-    if ( ! rec || ! rec.bytes ) { this.lost.add( skin ); if ( this.skin === skin ) this.apply(); return; }
-    if ( this.skin !== skin || this.art !== 'own' || this.shown ) return; // another theme or background by now
-    this._use( skin, rec );
+    if ( ! this.pics.length ) return;
+    const ids = [ ...this.pics ], got = await dbGet( ids.map( THUMB ) );
+    if ( ! got ) { for ( const id of ids ) this.lost.add( id ); this.apply(); return; } // not readable now: nothing is forgotten
+    let gone = false;
+    for ( const id of ids ) {
+      if ( got[ THUMB( id ) ] ) { if ( ! this.thumbs[ id ] ) this._thumb( id, got[ THUMB( id ) ] ); }
+      else if ( ! this.unkept.has( id ) && this.pics.includes( id ) ) { this._forget( id ); gone = true; }
+    }
+    if ( gone ) this._saveAll();
     this.apply();
   }
-  _use( skin, rec ) {
-    if ( this.own ) URL.revokeObjectURL( this.own.url );
-    this.own = rec ? { skin, url: address( rec ), w: rec.w, h: rec.h } : null;
+  // the kept picture that is the background now
+  async _fetch( id ) {
+    if ( this.fetching === id ) return;
+    this.fetching = id;
+    const rec = this.held[ id ] || await dbDo( 'readonly', ( st ) => st.get( PIC( id ) ) );
+    if ( this.fetching === id ) this.fetching = null;
+    if ( ! rec || ! rec.bytes ) { this.lost.add( id ); if ( this.picId === id ) this.apply(); return; }
+    if ( this.picId !== id || this.shown ) return; // another background by now
+    this._use( id, rec );
+    this.apply();
   }
-  _thumb( skin, rec ) {
-    if ( this.thumbs[ skin ] ) URL.revokeObjectURL( this.thumbs[ skin ] );
-    if ( rec ) this.thumbs[ skin ] = address( rec ); else delete this.thumbs[ skin ];
+  _use( id, rec ) {
+    if ( this.own ) URL.revokeObjectURL( this.own.url );
+    this.own = rec ? { id, url: address( rec ), w: rec.w, h: rec.h } : null;
+  }
+  _thumb( id, rec ) {
+    if ( this.thumbs[ id ] ) URL.revokeObjectURL( this.thumbs[ id ] );
+    if ( rec ) this.thumbs[ id ] = address( rec ); else delete this.thumbs[ id ];
+  }
+  // a picture leaves the list (not the database: see remove)
+  _forget( id ) {
+    this.pics = this.pics.filter( ( k ) => k !== id );
+    delete this.calms[ id ];
+    delete this.held[ id ];
+    this.unkept.delete( id );
+    this.lost.delete( id );
+    this._thumb( id, null );
+    if ( this.own && this.own.id === id ) this._use( id, null );
+    if ( this.picId === id ) this.current = 'default';
+    if ( this.saved === OWN + id ) this.saved = 'default';
   }
 
   pick() { this.file?.click(); }
-  // a picture for the theme on the page
-  async choose( file ) {
-    if ( ! file ) return false;
-    const skin = this.skin, made = await shrink( file );
-    if ( ! made ) { this.notice?.( 'own_pic_bad' ); return false; }
-    this._use( skin, made.pic );
-    this._thumb( skin, made.thumb );
-    this.lost.delete( skin );
-    this._choose( 'arts', 'skinArt', skin, 'own', 'theme' );
-    if ( this.visit.skin === skin ) this.visit.art = null;
-    this.apply();
-    if ( ! this.persist ) return true;
-    const kept = await dbDo( 'readwrite', ( st ) => { st.put( made.pic, PIC( skin ) ); return st.put( made.thumb, THUMB( skin ) ); } );
-    if ( kept ) this.kept.add( skin ); else this.kept.delete( skin );
-    this._save( 'ownPics', [ ...this.kept ] );
-    if ( ! kept ) this.notice?.( 'own_pic_unsaved' );
-    return true;
+  // pictures chosen by the student, one or several at once: each is added, and the first becomes the background
+  async choose( files ) {
+    files = [ ...( files || [] ) ];
+    if ( ! files.length ) return 0;
+    let added = 0, bad = 0, unsaved = 0;
+    for ( const file of files ) {
+      const out = await shrink( file );
+      if ( ! out ) { bad ++; continue; }
+      const id = newId();
+      this.pics.push( id );
+      this._thumb( id, out.thumb );
+      if ( ! added ) { this._use( id, out.pic ); this.current = OWN + id; this.byHand = true; }
+      added ++;
+      this.apply();
+      if ( ! this.persist ) { this.held[ id ] = out.pic; continue; }
+      const kept = await dbDo( 'readwrite', ( st ) => { st.put( out.pic, PIC( id ) ); return st.put( out.thumb, THUMB( id ) ); } );
+      if ( ! kept ) { this.unkept.add( id ); this.held[ id ] = out.pic; unsaved ++; }
+      this._saveAll();
+    }
+    if ( bad ) this.notice?.( 'own_pic_bad' );
+    else if ( unsaved ) this.notice?.( 'own_pic_unsaved' );
+    return added;
   }
-  // takes away the picture of the theme on the page (the other themes keep theirs)
+  // takes away the picture that is the background now (the others stay)
   async remove() {
-    const skin = this.skin, had = this.kept.delete( skin );
-    if ( this.own && this.own.skin === skin ) this._use( skin, null );
-    this._thumb( skin, null );
-    this.lost.delete( skin );
-    this._choose( 'arts', 'skinArt', skin, 'theme', 'theme' );
-    if ( this.visit.skin === skin ) this.visit.art = null;
-    this._save( 'ownPics', [ ...this.kept ] );
+    const id = this.picId;
+    if ( ! id ) return;
+    const kept = ! this.unkept.has( id );
+    this._forget( id );
+    this.byHand = true;
+    this._saveAll();
     this.apply();
-    if ( this.persist && had ) await dbDo( 'readwrite', ( st ) => { st.delete( PIC( skin ) ); return st.delete( THUMB( skin ) ); } );
+    if ( this.persist && kept ) await dbDo( 'readwrite', ( st ) => { st.delete( PIC( id ) ); return st.delete( THUMB( id ) ); } );
   }
 
-  // ---- the rows in the Display menu (their markup is in index.html; texts come from data-t)
+  // ---- the row in the Display menu (its markup is in index.html; texts come from data-t)
   mount( root ) {
     this.root = root;
-    const on = ( sel, fn ) => root.querySelectorAll( sel ).forEach( ( b ) => b.addEventListener( 'click', () => fn( b ) ) );
-    on( '#skin-grid button', ( b ) => this.setSkin( b.dataset.skin ) );
-    on( '#art-seg button', ( b ) => this.setArt( b.dataset.art ) );
-    on( '#calm-seg button', ( b ) => this.setCalm( b.dataset.calm ) );
-    on( '#own-change', () => this.pick() );
-    on( '#own-remove', () => this.remove() );
+    const grid = root.querySelector( '#backdrop-grid' );
+    grid?.addEventListener( 'click', ( e ) => {
+      const b = e.target.closest( 'button' );
+      if ( ! b || ! grid.contains( b ) ) return;
+      if ( b.id === 'backdrop-add' ) this.pick(); else if ( b.dataset.backdrop ) this.setBackdrop( b.dataset.backdrop );
+    } );
+    root.querySelectorAll( '#calm-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => this.setCalm( b.dataset.calm ) ) );
+    root.querySelector( '#own-remove' )?.addEventListener( 'click', () => this.remove() );
     this.file = root.querySelector( '#own-file' );
-    this.file?.addEventListener( 'change', () => { const f = this.file.files && this.file.files[ 0 ]; this.file.value = ''; this.choose( f ); } );
+    this.file?.addEventListener( 'change', () => { const files = [ ...( this.file.files || [] ) ]; this.file.value = ''; this.choose( files ); } );
     this.sync();
   }
   sync() {
-    const root = this.root;
-    if ( ! root ) return;
-    const press = ( sel, key, v ) => root.querySelectorAll( sel ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset[ key ] === v ) ) );
-    const using = this.shown || this.coming; // an own picture is this theme's background
-    press( '#skin-grid button', 'skin', this.skin );
-    press( '#art-seg button', 'art', using ? 'own' : this.art === 'own' ? 'theme' : this.art );
-    press( '#calm-seg button', 'calm', this.calm );
+    const root = this.root, grid = root && root.querySelector( '#backdrop-grid' );
+    if ( ! grid ) return;
+    // a tile for each of the student's pictures, before the "add" tile (built again only when they change)
+    const now = this.pics.map( ( id ) => id + '=' + ( this.thumbs[ id ] || ( this.own && this.own.id === id ? this.own.url : '' ) ) ).join( '|' ) + '#' + document.documentElement.lang;
+    if ( now !== this.drawn ) {
+      this.drawn = now;
+      grid.querySelectorAll( 'button.own' ).forEach( ( b ) => b.remove() );
+      const add = grid.querySelector( '#backdrop-add' );
+      this.pics.forEach( ( id, i ) => {
+        const b = document.createElement( 'button' ), view = document.createElement( 'span' ), name = document.createElement( 'span' );
+        b.type = 'button'; b.className = 'own'; b.dataset.backdrop = OWN + id;
+        view.className = 'backdrop-view'; view.setAttribute( 'aria-hidden', 'true' );
+        const small = this.thumbs[ id ] || ( this.own && this.own.id === id ? this.own.url : '' );
+        if ( small ) view.style.backgroundImage = 'url("' + small + '")';
+        name.textContent = fill( t( 'backdrop_pic' ), { n: String( i + 1 ) } );
+        b.append( view, name );
+        grid.insertBefore( b, add );
+      } );
+    }
+    grid.querySelectorAll( 'button[data-backdrop]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset.backdrop === this.current ) ) );
+    root.querySelectorAll( '#calm-seg button' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset.calm === this.calm ) ) );
     const row = root.querySelector( '#own-row' );
-    if ( row ) row.hidden = ! using;
-    const small = this.thumbs[ this.skin ] || ( this.shown ? this.own.url : '' ), thumb = root.querySelector( '#own-thumb' );
-    if ( thumb ) thumb.style.backgroundImage = using && small ? 'url("' + small + '")' : '';
-    // a theme that carries an own picture shows it on its tile
-    root.querySelectorAll( '#skin-grid button' ).forEach( ( b ) => {
-      const view = b.querySelector( '.skin-view' ), k = b.dataset.skin;
-      if ( ! view ) return;
-      const mine = this.artOf( k ) === 'own' ? this.thumbs[ k ] || ( this.own && this.own.skin === k ? this.own.url : '' ) : '';
-      view.style.backgroundImage = mine ? 'url("' + mine + '")' : '';
-      view.classList.toggle( 'own', !! mine );
-    } );
+    if ( row ) row.hidden = ! this.picId;
   }
 }

@@ -1,208 +1,137 @@
-// Writes the background pictures of the app's themes: themes/<skin>_<day|night>.svg.
+// Writes the cats pictures of the "Mèo" (Cats) background: themes/cats_day.svg and themes/cats_night.svg.
 // The pictures are this app's own drawings (shapes made here from a few numbers), not copies of
-// anyone's artwork. Same numbers, same files: run it again after changing a palette or a shape.
+// anyone's artwork. Same numbers, same files: run it again after changing a colour or a shape.
 //   node tools/themes/make_art.mjs
 //
-// Every picture is drawn on a 1600 x 1600 board and shown "cover", anchored bottom centre
-// (css/themes.css). An upright iPad shows x 200..1400, a sideways one y 400..1600, a phone x 430..1170,
-// a laptop y 600..1600: scenery sits along the bottom, and whatever flanks the model keeps to
-// x 230..480 and 1120..1370 so both ways of holding the iPad show it. The middle stays calm: the
-// model stands there (the page lays a soft pale patch over it, --bg-spot).
-// Colours: a day picture keeps to cool pale tones wherever the model can stand (sky, paper): bone is a
-// warm cream, and on cream or pale yellow it would be lost (tests/themes.mjs measures this).
+// A picture is drawn on a 1600 x 1600 board and shown "cover", anchored bottom centre (css/themes.css).
+// An upright iPad shows x 200..1400, a sideways one y 400..1600, a phone x 430..1170, a laptop
+// y 600..1600: the cats sit along the bottom edge, and whatever flanks the model keeps to x 230..480 and
+// 1120..1370 so both ways of holding the iPad show it. The middle stays calm: the model stands there.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OUT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '../../themes' );
 const S = 1600;
-
-function rng( seed ) { // mulberry32
-  let a = seed >>> 0;
-  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul( a ^ a >>> 15, 1 | a ); t = t + Math.imul( t ^ t >>> 7, 61 | t ) ^ t; return ( ( t ^ t >>> 14 ) >>> 0 ) / 4294967296; };
-}
 const f = ( n ) => String( Math.round( n * 10 ) / 10 );
-// a smooth line through points (Catmull-Rom as cubic Béziers)
-function smooth( pts ) {
-  let d = 'M' + f( pts[ 0 ][ 0 ] ) + ' ' + f( pts[ 0 ][ 1 ] );
-  for ( let i = 0; i < pts.length - 1; i ++ ) {
-    const p0 = pts[ Math.max( 0, i - 1 ) ], p1 = pts[ i ], p2 = pts[ i + 1 ], p3 = pts[ Math.min( pts.length - 1, i + 2 ) ];
-    d += 'C' + f( p1[ 0 ] + ( p2[ 0 ] - p0[ 0 ] ) / 6 ) + ' ' + f( p1[ 1 ] + ( p2[ 1 ] - p0[ 1 ] ) / 6 ) + ' '
-      + f( p2[ 0 ] - ( p3[ 0 ] - p1[ 0 ] ) / 6 ) + ' ' + f( p2[ 1 ] - ( p3[ 1 ] - p1[ 1 ] ) / 6 ) + ' ' + f( p2[ 0 ] ) + ' ' + f( p2[ 1 ] );
-  }
-  return d;
-}
-// the top line of a hill: a base height with a few slow waves
-function ridge( y, waves, step = 40 ) {
-  const pts = [];
-  for ( let x = - 80; x <= S + 80; x += step ) {
-    let h = 0;
-    for ( const [ amp, len, shift ] of waves ) h += amp * Math.sin( ( x + shift ) / len * Math.PI * 2 );
-    pts.push( [ x, y - h ] );
-  }
-  return pts;
-}
-const ridgeY = ( pts, x ) => { // the ridge's height at x (straight between its points)
-  for ( let i = 0; i < pts.length - 1; i ++ ) if ( x >= pts[ i ][ 0 ] && x <= pts[ i + 1 ][ 0 ] ) { const k = ( x - pts[ i ][ 0 ] ) / ( pts[ i + 1 ][ 0 ] - pts[ i ][ 0 ] ); return pts[ i ][ 1 ] + k * ( pts[ i + 1 ][ 1 ] - pts[ i ][ 1 ] ); }
-  return pts[ 0 ][ 1 ];
-};
-const hill = ( pts, fill, extra = '' ) => `<path d="${ smooth( pts ) }L${ S + 80 } ${ S + 20 }L-80 ${ S + 20 }Z" fill="${ fill }"${ extra }/>`;
-
-let uid = 0;
-// a heap cloud with a flat base: puffs along the base and smaller ones piled on top, lit from above
-function cloud( r, cx, base, w, h, top, shade, opacity = 1 ) {
-  const id = 'c' + ( ++ uid ), puffs = [];
-  const n = Math.max( 4, Math.round( w / ( h * 0.42 ) ) );
-  for ( let i = 0; i < n; i ++ ) {
-    const k = i / ( n - 1 ), x = cx - w / 2 + k * w;
-    const dome = Math.sin( k * Math.PI ); // tall in the middle
-    const rad = h * ( 0.26 + 0.2 * dome ) * ( 0.85 + r() * 0.3 );
-    puffs.push( [ x, base - rad * 0.55, rad ] );
-    if ( dome > 0.35 ) puffs.push( [ x + ( r() - 0.5 ) * rad * 0.8, base - rad * 0.9 - h * 0.38 * dome * ( 0.7 + r() * 0.5 ), rad * ( 0.7 + r() * 0.35 ) ] );
-  }
-  const circles = puffs.map( ( [ x, y, q ] ) => `<circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( q ) }"/>` ).join( '' );
-  return `<linearGradient id="${ id }g" gradientUnits="userSpaceOnUse" x1="0" y1="${ f( base - h ) }" x2="0" y2="${ f( base ) }"><stop offset="0.25" stop-color="${ top }"/><stop offset="1" stop-color="${ shade }"/></linearGradient>`
-    + `<clipPath id="${ id }"><rect x="${ f( cx - w ) }" y="${ f( base - h * 2 ) }" width="${ f( w * 2 ) }" height="${ f( h * 2 ) }"/></clipPath>`
-    + `<g clip-path="url(#${ id })" fill="url(#${ id }g)" opacity="${ opacity }">${ circles }<rect x="${ f( cx - w / 2 ) }" y="${ f( base - h * 0.2 ) }" width="${ f( w ) }" height="${ f( h * 0.2 ) }"/></g>`;
-}
-// a four-point sparkle
-const sparkle = ( x, y, q, fill, opacity = 1 ) => `<path d="M${ f( x ) } ${ f( y - q ) }Q${ f( x ) } ${ f( y ) } ${ f( x + q ) } ${ f( y ) }Q${ f( x ) } ${ f( y ) } ${ f( x ) } ${ f( y + q ) }Q${ f( x ) } ${ f( y ) } ${ f( x - q ) } ${ f( y ) }Q${ f( x ) } ${ f( y ) } ${ f( x ) } ${ f( y - q ) }Z" fill="${ fill }" opacity="${ opacity }"/>`;
 const svg = ( body ) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ S } ${ S }" width="${ S }" height="${ S }" preserveAspectRatio="xMidYMax slice">${ body }</svg>\n`;
-// where things that flank the model may stand (x), left or right of the middle
-const flank = ( r, left ) => left ? 240 + r() * 230 : 1130 + r() * 230;
 
-// ---------------------------------------------------------------- Meadow (Đồng cỏ): hills under a wide sky
-function meadow( night ) {
-  uid = 0;
-  const r = rng( 11 );
-  const P = night
-    ? { sky: [ '#0E1A33', '#1A2E4C', '#2A4A63' ], cloudTop: '#3C5A7C', cloudShade: '#22395A', far: '#1F4250', mid: '#18363E', near: '#132C30', front: [ '#15332F', '#0E2422' ],
-      tree: '#0E2428', treeLit: '#17383A', trunk: '#0B1B1E', blade: [ '#1F4A40', '#0C1F1D' ], flower: [ '#FFE08A', '#FFF3C4' ] }
-    : { sky: [ '#8FC8EC', '#C4E3F4', '#E3F1F2' ], cloudTop: '#FFFFFF', cloudShade: '#D3E4F1', far: '#A8CDB9', mid: '#8AC187', near: '#6DB26B', front: [ '#7FC265', '#55A04E' ],
-      tree: '#4A9455', treeLit: '#6FB56C', trunk: '#6A5843', blade: [ '#8FD070', '#3F8A45' ], flower: [ '#FFFFFF', '#FFE27A', '#F7B4C6' ] };
-  let b = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ P.sky[ 0 ] }"/><stop offset="0.55" stop-color="${ P.sky[ 1 ] }"/><stop offset="0.84" stop-color="${ P.sky[ 2 ] }"/></linearGradient>`
-    + `<linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ P.front[ 0 ] }"/><stop offset="1" stop-color="${ P.front[ 1 ] }"/></linearGradient>`
-    + `<radialGradient id="moon"><stop offset="0" stop-color="#FFF6D6" stop-opacity="0.9"/><stop offset="0.25" stop-color="#FFF1C2" stop-opacity="0.35"/><stop offset="1" stop-color="#FFF1C2" stop-opacity="0"/></radialGradient></defs>`;
-  b += `<rect width="${ S }" height="${ S }" fill="url(#sky)"/>`;
-  if ( night ) {
-    for ( let i = 0; i < 150; i ++ ) { const x = r() * S, y = r() * 1150, q = 0.8 + r() * 1.8; b += `<circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( q ) }" fill="#fff" opacity="${ f( 0.25 + r() * 0.6 ) }"/>`; }
-    b += `<circle cx="1255" cy="560" r="150" fill="url(#moon)"/><circle cx="1255" cy="560" r="34" fill="#FFF6D6"/>`;
+// The cats are this app's own: plain house cats (a ginger tabby, a black-and-white one, a grey-blue kitten,
+// a three-coloured one, a cream one with dark points) built here from ovals, triangles and a few lines.
+// The picture has no fill of its own, so the page's two colours show through and the app's colours stay
+// as they are. The far left of the bottom edge is left free: on a wide screen the credits link stands there.
+const g3 = ( n ) => String( Math.round( n * 1000 ) / 1000 );
+const place = ( x, y, s, body, flip = false ) => `<g transform="translate(${ f( x ) } ${ f( y ) }) scale(${ g3( flip ? - s : s ) } ${ g3( s ) })">${ body }</g>`;
+const rimmed = ( P ) => P.rim ? ` stroke="${ P.rim }" stroke-width="4" stroke-linejoin="round"` : '';
+// a tail: one thick round line, with the outline under it
+const tailLine = ( P, d, w, colour ) => ( P.rim ? `<path d="${ d }" fill="none" stroke="${ P.rim }" stroke-width="${ w + 8 }" stroke-linecap="round"/>` : '' )
+  + `<path d="${ d }" fill="none" stroke="${ colour || P.tail || P.coat }" stroke-width="${ w }" stroke-linecap="round"/>`;
+// the two ears of a head at (0, hy)
+function catEars( P, hy, rx, ry, inner = true ) {
+  let b = '';
+  for ( const k of [ - 1, 1 ] ) {
+    const d = `M${ f( k * rx * 0.92 ) } ${ f( hy - ry * 0.42 ) }L${ f( k * rx * 0.8 ) } ${ f( hy - ry * 1.5 ) }L${ f( k * rx * 0.2 ) } ${ f( hy - ry * 0.9 ) }Z`;
+    if ( P.rim ) b += `<path d="${ d }" fill="${ P.rim }" stroke="${ P.rim }" stroke-width="18" stroke-linejoin="round"/>`;
+    b += `<path d="${ d }" fill="${ P.ear || P.coat }" stroke="${ P.ear || P.coat }" stroke-width="10" stroke-linejoin="round"/>`;
+    if ( inner ) b += `<path d="M${ f( k * rx * 0.76 ) } ${ f( hy - ry * 0.68 ) }L${ f( k * rx * 0.73 ) } ${ f( hy - ry * 1.24 ) }L${ f( k * rx * 0.42 ) } ${ f( hy - ry * 0.92 ) }Z" fill="${ P.earIn }"/>`;
   }
-  // heaps of cloud low on the horizon, left and right of the model, and a few small ones higher up
-  // (their flat bases stand behind the far hills, so they rise from the horizon)
-  b += cloud( r, 300, 1345, 520, 250, P.cloudTop, P.cloudShade );
-  b += cloud( r, 1330, 1350, 560, 300, P.cloudTop, P.cloudShade );
-  b += cloud( r, 800, 1340, 380, 110, P.cloudTop, P.cloudShade, 0.9 );
-  b += cloud( r, 380, 720, 250, 96, P.cloudTop, P.cloudShade, 0.85 );
-  b += cloud( r, 1235, 870, 210, 80, P.cloudTop, P.cloudShade, 0.8 );
-  b += cloud( r, 1120, 520, 170, 60, P.cloudTop, P.cloudShade, 0.6 );
-  // hills, far to near
-  const far = ridge( 1322, [ [ 34, 900, 120 ], [ 12, 330, 40 ] ] ), mid = ridge( 1392, [ [ 42, 1250, 700 ], [ 14, 420, 90 ] ] ), near = ridge( 1462, [ [ 36, 1000, 260 ], [ 10, 300, 0 ] ] ), front = ridge( 1528, [ [ 20, 1400, 900 ], [ 6, 260, 30 ] ] );
-  b += hill( far, P.far ) + hill( mid, P.mid );
-  // round trees along the middle hill, kept to the sides
-  const tree = ( x, q ) => { const y = ridgeY( mid, x ); return `<rect x="${ f( x - q * 0.09 ) }" y="${ f( y - q * 0.75 ) }" width="${ f( q * 0.18 ) }" height="${ f( q * 0.85 ) }" fill="${ P.trunk }"/><circle cx="${ f( x ) }" cy="${ f( y - q * 1.25 ) }" r="${ f( q ) }" fill="${ P.tree }"/><circle cx="${ f( x - q * 0.3 ) }" cy="${ f( y - q * 1.5 ) }" r="${ f( q * 0.55 ) }" fill="${ P.treeLit }"/><circle cx="${ f( x + q * 0.62 ) }" cy="${ f( y - q * 0.85 ) }" r="${ f( q * 0.6 ) }" fill="${ P.tree }"/>`; };
-  for ( const [ x, q ] of [ [ 262, 46 ], [ 338, 34 ], [ 420, 26 ], [ 1196, 30 ], [ 1272, 44 ], [ 1356, 30 ] ] ) b += tree( x, q );
-  b += hill( near, P.near ) + hill( front, 'url(#front)' );
-  // grass and small flowers in front
-  for ( let i = 0; i < 230; i ++ ) {
-    const x = r() * S, y0 = ridgeY( front, x ) + 6 + r() * 70, len = 12 + r() * 20, lean = ( r() - 0.5 ) * 12;
-    b += `<path d="M${ f( x ) } ${ f( y0 ) }q${ f( lean * 0.3 ) } ${ f( - len * 0.6 ) } ${ f( lean ) } ${ f( - len ) }" stroke="${ P.blade[ r() < 0.55 ? 0 : 1 ] }" stroke-width="${ f( 2 + r() * 1.6 ) }" stroke-linecap="round" fill="none" opacity="0.8"/>`;
-  }
-  for ( let i = 0; i < ( night ? 40 : 70 ); i ++ ) {
-    const x = r() * S, y = ridgeY( front, x ) + ( night ? - 60 + r() * 120 : 4 + r() * 66 ), c = P.flower[ Math.floor( r() * P.flower.length ) ];
-    b += night ? `<circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( 5 + r() * 4 ) }" fill="${ c }" opacity="0.14"/><circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( 1.6 + r() ) }" fill="${ c }" opacity="0.95"/>`
-      : `<circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( 2.4 + r() * 2 ) }" fill="${ c }"/>`;
-  }
-  return svg( b );
+  return b;
 }
-
-// ---------------------------------------------------------------- Blue sky (Trời xanh): above a sea of cloud
-function sky( night ) {
-  uid = 0;
-  const r = rng( 23 );
-  const P = night
-    ? { sky: [ '#0F1C40', '#1A2E60', '#2A447F' ], back: '#2C4580', mid: '#38559A', front: '#4767B0', cloudTop: '#4767B0', cloudShade: '#2F4A8C', star: '#FFD866', plane: [ '#C9D6FF', '#8EA3E0' ], trail: '#C9D6FF', dot: '#FF9C8A' }
-    : { sky: [ '#6FBDF0', '#B4DEF8', '#E6F5FF' ], back: '#CFE9FA', mid: '#E6F4FD', front: '#FFFFFF', cloudTop: '#FFFFFF', cloudShade: '#D5EBFA', star: '#FFD24A', plane: [ '#FFFFFF', '#CFE4F5' ], trail: '#FFFFFF', dot: '#FF8E78' };
-  let b = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ P.sky[ 0 ] }"/><stop offset="0.6" stop-color="${ P.sky[ 1 ] }"/><stop offset="0.92" stop-color="${ P.sky[ 2 ] }"/></linearGradient></defs>`;
-  b += `<rect width="${ S }" height="${ S }" fill="url(#sky)"/>`;
-  if ( night ) {
-    for ( let i = 0; i < 120; i ++ ) { const x = r() * S, y = r() * 1250; b += `<circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( 0.8 + r() * 1.6 ) }" fill="#fff" opacity="${ f( 0.25 + r() * 0.55 ) }"/>`; }
-    // a thin moon: a pale disc with a sky-coloured disc over it
-    b += `<circle cx="1262" cy="560" r="46" fill="#FFF3C4"/><circle cx="1282" cy="546" r="42" fill="${ P.sky[ 1 ] }"/>`;
-  }
-  // round clouds left and right of the model
-  b += cloud( r, 330, 1010, 300, 130, P.cloudTop, P.cloudShade, 0.95 );
-  b += cloud( r, 1270, 880, 270, 118, P.cloudTop, P.cloudShade, 0.95 );
-  b += cloud( r, 1210, 1180, 200, 84, P.cloudTop, P.cloudShade, 0.85 );
-  b += cloud( r, 420, 640, 200, 80, P.cloudTop, P.cloudShade, 0.8 );
-  b += cloud( r, 1150, 500, 150, 56, P.cloudTop, P.cloudShade, 0.6 );
-  // sparkles and small dots
-  for ( const [ x, y, q, o ] of [ [ 262, 820, 20, 1 ], [ 470, 880, 11, 0.9 ], [ 1345, 700, 17, 1 ], [ 1130, 760, 10, 0.9 ], [ 300, 520, 12, 0.8 ], [ 1300, 450, 13, 0.8 ], [ 520, 1190, 13, 0.9 ], [ 1090, 1290, 15, 1 ] ] ) b += sparkle( x, y, q, P.star, o );
-  for ( const [ x, y, q ] of [ [ 250, 1120, 6 ], [ 452, 760, 5 ], [ 1362, 1040, 6 ], [ 1150, 640, 5 ] ] ) b += `<circle cx="${ x }" cy="${ y }" r="${ q }" fill="${ P.dot }" opacity="0.85"/>`;
-  // a folded paper plane with its looping path
-  const plane = ( x, y, k, turn ) => `<g transform="translate(${ x } ${ y }) rotate(${ turn }) scale(${ k })"><path d="M-46 -6L46 -22L-6 26Z" fill="${ P.plane[ 0 ] }"/><path d="M-6 26L46 -22L2 6Z" fill="${ P.plane[ 1 ] }"/><path d="M-6 26L2 6L-20 12Z" fill="${ P.plane[ 1 ] }" opacity="0.7"/></g>`;
-  b += `<path d="M236 1260C300 1180 380 1190 390 1236C398 1276 340 1284 338 1246C336 1196 420 1150 470 1120" fill="none" stroke="${ P.trail }" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 13" opacity="0.9"/>` + plane( 498, 1104, 0.9, - 12 );
-  b += `<path d="M1368 590C1320 560 1262 580 1228 628" fill="none" stroke="${ P.trail }" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 12" opacity="0.85"/>` + plane( 1208, 646, 0.62, 152 );
-  // the sea of cloud along the bottom: three rows of round tops
-  const row = ( y, q, fill, seed ) => { const rr = rng( seed ); let s = `<rect x="-80" y="${ y }" width="${ S + 160 }" height="${ S - y + 40 }" fill="${ fill }"/>`; for ( let x = - 60; x < S + 80; ) { const q2 = q * ( 0.7 + rr() * 0.6 ); s += `<circle cx="${ f( x ) }" cy="${ f( y + q2 * 0.25 ) }" r="${ f( q2 ) }" fill="${ fill }"/>`; x += q2 * ( 1.05 + rr() * 0.5 ); } return s; };
-  b += row( 1392, 70, P.back, 5 ) + row( 1462, 78, P.mid, 6 ) + row( 1536, 84, P.front, 7 );
-  return svg( b );
+// eyes, nose, mouth and whiskers around (0, y)
+function catFace( P, y, closed ) {
+  const w = 31;
+  let b = closed
+    ? `<path d="M${ - w - 12 } ${ y - 2 }q12 10 24 0M${ w - 12 } ${ y - 2 }q12 10 24 0" fill="none" stroke="${ P.line }" stroke-width="4" stroke-linecap="round"/>`
+    : [ - w, w ].map( ( x ) => `<ellipse cx="${ x }" cy="${ y }" rx="11" ry="12.5" fill="${ P.eye }"/><ellipse cx="${ x }" cy="${ y }" rx="4.2" ry="10.5" fill="${ P.pupil }"/>` + ( P.glint ? `<circle cx="${ x + 3.5 }" cy="${ y - 5.5 }" r="2.4" fill="#fff" opacity="${ P.glint }"/>` : '' ) ).join( '' );
+  b += `<path d="M-7 ${ y + 15 }h14l-7 9z" fill="${ P.nose }" stroke="${ P.nose }" stroke-width="2.5" stroke-linejoin="round"/>`
+    + `<path d="M0 ${ y + 26 }q-8 10 -17 3M0 ${ y + 26 }q8 10 17 3" fill="none" stroke="${ P.line }" stroke-width="3.2" stroke-linecap="round"/>`;
+  for ( const k of [ - 1, 1 ] ) b += `<path d="M${ k * ( w + 14 ) } ${ y + 20 }l${ k * 50 } -9M${ k * ( w + 14 ) } ${ y + 27 }l${ k * 53 } 2M${ k * ( w + 14 ) } ${ y + 34 }l${ k * 48 } 12" fill="none" stroke="${ P.whisker }" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>`;
+  return b;
 }
-
-// ---------------------------------------------------------------- Comic strip (Truyện tranh): ink on paper, printer's dots
-function comic( night ) {
-  uid = 0;
-  const r = rng( 37 );
-  const P = night
-    ? { paper: [ '#1C2234', '#141927' ], ink: '#E9E6DC', fill: '#232A40', dotA: '#D9756A', dotB: '#6F8FD0', dotC: '#E0B44E', oa: 0.34, ground: '#1F2638' }
-    : { paper: [ '#E9EDF2', '#DFE5EC' ], ink: '#23262B', fill: '#FFFFFF', dotA: '#E5675A', dotB: '#5C9BD8', dotC: '#F0BC3D', oa: 0.4, ground: '#D3DAE3' };
-  let b = `<defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ P.paper[ 0 ] }"/><stop offset="1" stop-color="${ P.paper[ 1 ] }"/></linearGradient></defs>`;
-  b += `<rect width="${ S }" height="${ S }" fill="url(#paper)"/>`;
-  // printer's dots: a fan from a corner, large near it and fading out
-  const dots = ( cx, cy, reach, colour, step = 26 ) => {
-    let s = '';
-    for ( let j = 0, y = cy - reach; y <= cy + reach; y += step * 0.866, j ++ ) for ( let x = cx - reach + ( j % 2 ) * step / 2; x <= cx + reach; x += step ) {
-      const d = Math.hypot( x - cx, y - cy ) / reach;
-      if ( d >= 1 || x < - 20 || x > S + 20 || y < - 20 || y > S + 20 ) continue;
-      const q = step * 0.44 * ( 1 - d ) ** 0.8;
-      if ( q > 0.9 ) s += `<circle cx="${ f( x ) }" cy="${ f( y ) }" r="${ f( q ) }"/>`;
-    }
-    return `<g fill="${ colour }" opacity="${ P.oa }">${ s }</g>`;
-  };
-  b += dots( 150, 430, 520, P.dotB ) + dots( 1470, 520, 480, P.dotA ) + dots( 250, 1500, 420, P.dotC ) + dots( 1400, 1560, 460, P.dotB );
-  // a hand-drawn line: the points shaken a little
-  const wob = ( pts, k = 2.2 ) => smooth( pts.map( ( [ x, y ] ) => [ x + ( r() - 0.5 ) * k, y + ( r() - 0.5 ) * k ] ) );
-  const ink = ( d, w = 5, fill = 'none' ) => `<path d="${ d }" fill="${ fill }" stroke="${ P.ink }" stroke-width="${ w }" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // an outlined cloud: bumps along the top, a flat base
-  const puff = ( cx, base, w, h ) => {
-    const n = Math.max( 3, Math.round( w / 70 ) ), pts = [ [ cx - w / 2, base ] ];
-    for ( let i = 0; i < n; i ++ ) { const x0 = cx - w / 2 + i * w / n, x1 = x0 + w / n, top = base - h * ( 0.45 + 0.55 * Math.sin( ( i + 0.5 ) / n * Math.PI ) ); pts.push( [ x0 + ( x1 - x0 ) * 0.12, top + h * 0.2 ], [ ( x0 + x1 ) / 2, top ], [ x1 - ( x1 - x0 ) * 0.12, top + h * 0.2 ] ); }
-    pts.push( [ cx + w / 2, base ] );
-    return ink( wob( pts, 3 ) + 'Z', 5, P.fill );
-  };
-  b += puff( 350, 760, 250, 96 ) + puff( 1250, 900, 230, 88 ) + puff( 1180, 560, 170, 62 ) + puff( 420, 1080, 180, 66 );
-  // short strokes of wind beside the clouds
-  for ( const [ x, y, len ] of [ [ 250, 850, 90 ], [ 300, 880, 60 ], [ 1300, 990, 80 ], [ 1250, 1018, 52 ], [ 1100, 640, 60 ] ] ) b += ink( wob( [ [ x, y ], [ x + len / 2, y - 3 ], [ x + len, y ] ], 2 ), 4 );
-  // small ink stars
-  const star = ( x, y, q ) => { const pts = []; for ( let i = 0; i < 10; i ++ ) { const a = - Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? q * 0.45 : q; pts.push( [ x + Math.cos( a ) * k, y + Math.sin( a ) * k ] ); } return `<path d="M${ pts.map( ( p ) => f( p[ 0 ] ) + ' ' + f( p[ 1 ] ) ).join( 'L' ) }Z" fill="${ P.dotC }" stroke="${ P.ink }" stroke-width="4" stroke-linejoin="round"/>`; };
-  for ( const [ x, y, q ] of [ [ 270, 600, 22 ], [ 470, 900, 14 ], [ 1340, 720, 20 ], [ 1140, 1100, 15 ], [ 1360, 1180, 12 ], [ 250, 1180, 13 ] ] ) b += star( x, y, q );
-  // the ground: a pale band under an ink line, with tufts of grass and a few flowers
-  const g = ridge( 1486, [ [ 16, 1500, 300 ], [ 5, 340, 60 ] ], 50 );
-  b += hill( g, P.ground ) + ink( wob( g, 3 ), 6 );
-  for ( let i = 0; i < 46; i ++ ) {
-    const x = 20 + r() * ( S - 40 ), y = ridgeY( g, x ) + ( r() < 0.5 ? 0 : 26 + r() * 60 );
-    for ( let k = - 1; k <= 1; k ++ ) b += ink( `M${ f( x + k * 7 ) } ${ f( y ) }q${ f( k * 4 ) } ${ f( - 14 ) } ${ f( k * 11 ) } ${ f( - 22 - r() * 8 ) }`, 4 );
-  }
-  for ( const x of [ 236, 392, 520, 1090, 1232, 1372, 760 ] ) {
-    const y = ridgeY( g, x ) + 48 + r() * 30;
-    b += ink( `M${ x } ${ f( y ) }q3 -20 0 -38`, 4 ) + `<circle cx="${ x }" cy="${ f( y - 48 ) }" r="11" fill="${ r() < 0.5 ? P.dotA : P.dotC }" stroke="${ P.ink }" stroke-width="4"/>`;
-  }
+// a head seen from the front, centred on (0, -215)
+function catHead( P, closed = false ) {
+  let b = catEars( P, - 215, 78, 64 ) + `<ellipse cx="0" cy="-215" rx="78" ry="64" fill="${ P.coat }"${ rimmed( P ) }/>`;
+  if ( P.mark ) b += P.mark;
+  if ( P.muzzle ) b += `<ellipse cx="0" cy="-192" rx="43" ry="30" fill="${ P.muzzle }"/>`;
+  if ( P.stripe ) b += `<path d="M-17 -273l4 21M0 -277v23M17 -273l-4 21" fill="none" stroke="${ P.stripe }" stroke-width="8" stroke-linecap="round"/>`;
+  return b + catFace( P, - 222, closed );
+}
+// a cat sitting, seen from the front (about 310 high, its feet on y = 0)
+function catSitting( P ) {
+  let b = tailLine( P, 'M58 -26C128 -8 172 -62 148 -130', 30 );
+  if ( P.tip ) b += `<path d="M157 -98C159 -110 155 -121 148 -130" fill="none" stroke="${ P.tip }" stroke-width="30" stroke-linecap="round"/>`;
+  b += `<path d="M-82 0C-98 -72 -72 -152 -40 -178L40 -178C72 -152 98 -72 82 0Z" fill="${ P.coat }"${ rimmed( P ) }/>`;
+  if ( P.belly ) b += `<path d="M-38 -4C-52 -64 -40 -126 0 -166C40 -126 52 -64 38 -4Z" fill="${ P.belly }"/>`;
+  if ( P.stripe ) for ( const k of [ - 1, 1 ] ) b += `<path d="M${ k * 86 } -44q${ - k * 20 } -4 ${ - k * 30 } -15M${ k * 88 } -78q${ - k * 20 } -5 ${ - k * 29 } -17M${ k * 82 } -112q${ - k * 16 } -5 ${ - k * 24 } -15" fill="none" stroke="${ P.stripe }" stroke-width="9" stroke-linecap="round"/>`;
+  b += `<path d="M0 -84V-10" stroke="${ P.shade }" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>`;
+  for ( const k of [ - 1, 1 ] ) b += `<ellipse cx="${ k * 27 }" cy="-10" rx="24" ry="13" fill="${ P.paw || P.belly || P.coat }" stroke="${ P.rim || P.shade }" stroke-width="3"/>`;
+  return b + catHead( P );
+}
+// a cat sitting with its back to us (about 265 high)
+function catBack( P ) {
+  let b = tailLine( P, 'M40 -24C112 -2 168 -10 186 -54', 27 );
+  b += `<path d="M-76 0C-92 -70 -66 -146 -36 -170L36 -170C66 -146 92 -70 76 0Z" fill="${ P.coat }"${ rimmed( P ) }/>`;
+  b += `<path d="M0 -146V-22" stroke="${ P.shade }" stroke-width="5" stroke-linecap="round" opacity="0.55"/>`;
+  return b + catEars( P, - 204, 68, 56, false ) + `<ellipse cx="0" cy="-204" rx="68" ry="56" fill="${ P.coat }"${ rimmed( P ) }/>`;
+}
+// a cat lying like a loaf, asleep, its head to the left (about 300 wide, 150 high)
+function catLoaf( P ) {
+  let b = `<path d="M-150 0C-168 -72 -122 -124 -40 -126L64 -126C134 -120 166 -70 152 0Z" fill="${ P.coat }"${ rimmed( P ) }/>`;
+  if ( P.patch ) b += `<path d="M34 -124C70 -120 118 -116 140 -90C156 -66 160 -40 156 -14C128 -48 76 -70 34 -124Z" fill="${ P.patch[ 0 ] }"/><path d="M-8 -125L44 -125C40 -98 16 -84 -6 -92Z" fill="${ P.patch[ 1 ] }"/>`;
+  b += tailLine( P, 'M146 -20C106 6 46 2 14 -15', 24, P.patch ? P.patch[ 0 ] : null );
+  for ( const k of [ - 1, 1 ] ) b += `<ellipse cx="${ - 96 + k * 26 }" cy="-9" rx="22" ry="11" fill="${ P.paw || P.coat }" stroke="${ P.rim || P.shade }" stroke-width="3"/>`;
+  return b + place( - 96, 112, 0.82, catHead( P, true ) );
+}
+// a cat looking over the bottom edge: the top of its head and two paws
+function catPeeking( P ) {
+  let b = place( 0, 186, 1, catHead( P ) );
+  for ( const k of [ - 1, 1 ] ) b += `<ellipse cx="${ k * 66 }" cy="-7" rx="27" ry="16" fill="${ P.paw || P.coat }" stroke="${ P.rim || P.shade }" stroke-width="3"/><path d="M${ k * 66 - 9 } -3v-9M${ k * 66 + 9 } -3v-9" stroke="${ P.rim || P.shade }" stroke-width="3" stroke-linecap="round"/>`;
+  return b;
+}
+// a ball of wool with its loose end on the floor
+const wool = ( c, shade, rim ) => `<path d="M-40 -8C-104 12 -146 -20 -200 -6C-236 4 -258 -10 -288 -4" fill="none" stroke="${ c }" stroke-width="6" stroke-linecap="round"/>`
+  + `<circle cx="0" cy="-46" r="46" fill="${ c }" stroke="${ rim }" stroke-width="4"/>`
+  + `<path d="M-40 -64C-14 -84 22 -84 42 -62M-46 -44C-16 -70 24 -70 46 -42M-40 -24C-12 -50 22 -50 40 -22M-18 -88C-34 -60 -30 -24 -10 -2M10 -92C-8 -62 -4 -24 18 -4" fill="none" stroke="${ shade }" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>`;
+// one paw print
+const pawPrint = ( x, y, s, turn, fill, opacity ) => `<g transform="translate(${ f( x ) } ${ f( y ) }) rotate(${ f( turn ) }) scale(${ g3( s ) })" fill="${ fill }" opacity="${ opacity }"><path d="M0 -4C16 -6 28 8 24 22C20 32 8 30 0 26C-8 30 -20 32 -24 22C-28 8 -16 -6 0 -4Z"/><ellipse cx="-27" cy="-14" rx="9" ry="12" transform="rotate(-22 -27 -14)"/><ellipse cx="-10" cy="-28" rx="9" ry="12.5" transform="rotate(-7 -10 -28)"/><ellipse cx="10" cy="-28" rx="9" ry="12.5" transform="rotate(7 10 -28)"/><ellipse cx="27" cy="-14" rx="9" ry="12" transform="rotate(22 27 -14)"/></g>`;
+// a trail of paw prints from (x0, y0) to (x1, y1), left and right feet in turn
+function pawTrail( x0, y0, x1, y1, n, fill, opacity ) {
+  const dx = x1 - x0, dy = y1 - y0, len = Math.hypot( dx, dy ), turn = Math.atan2( dx, - dy ) * 180 / Math.PI;
+  let b = '';
+  for ( let i = 0; i < n; i ++ ) { const k = i / ( n - 1 ), side = i % 2 ? 19 : - 19; b += pawPrint( x0 + dx * k - dy / len * side, y0 + dy * k + dx / len * side, 0.62, turn, fill, opacity ); }
+  return b;
+}
+function cats( night ) {
+  const C = night
+    ? { ginger: { coat: '#9C693E', rim: '#5B3B21', shade: '#6F4728', stripe: '#77491F', belly: '#BCA587', paw: '#BCA587', earIn: '#8C5F55', nose: '#A7625F', line: '#2A1C10', whisker: '#E9DCC8', eye: '#F0D774', pupil: '#231A10', tip: '#77491F' },
+      tux: { coat: '#141820', rim: '#46526A', shade: '#46526A', belly: '#AEB5C0', paw: '#AEB5C0', muzzle: '#AEB5C0', earIn: '#3A3440', nose: '#A7625F', line: '#141820', whisker: '#C9D0DB', eye: '#B9D56C', pupil: '#10130F' },
+      blue: { coat: '#4E596D', rim: '#2E3644', shade: '#394253' },
+      calico: { coat: '#A9ADB3', rim: '#5A6170', shade: '#7F858F', patch: [ '#96633A', '#23262C' ], earIn: '#8C5F55', nose: '#A7625F', line: '#2B2E35', whisker: '#E3E6EA', eye: '#F0D774', pupil: '#231A10' },
+      cream: { coat: '#A99C88', rim: '#5E5446', shade: '#7F7464', ear: '#4E4238', earIn: '#3A302A', nose: '#4E4238', line: '#3A302A', whisker: '#E6DDCC', eye: '#86B8EA', pupil: '#101820', mark: '<ellipse cx="0" cy="-200" rx="46" ry="36" fill="#6A5A4C" opacity="0.75"/>' },
+      wool: [ '#7C6FA8', '#5B4F86', '#3D3460' ], print: '#AEBBD2', printOpacity: 0.085 }
+    : { ginger: { coat: '#EDAC6A', rim: '#B9743A', shade: '#C98846', stripe: '#D38A45', belly: '#FBEAD2', paw: '#FBEAD2', earIn: '#F3BBA4', nose: '#D9837F', line: '#5E4027', whisker: '#7A5A3E', eye: '#6E9A4C', pupil: '#2B2A22', glint: 0.9, tip: '#D38A45' },
+      tux: { coat: '#434852', rim: '#2A2E36', shade: '#2A2E36', belly: '#F6F6F3', paw: '#F6F6F3', muzzle: '#F6F6F3', earIn: '#8E828A', nose: '#D9837F', line: '#2A2E36', whisker: '#9A9FA8', eye: '#B4CC5E', pupil: '#22251E', glint: 0.9 },
+      blue: { coat: '#93A0B4', rim: '#6C788C', shade: '#75829A' },
+      calico: { coat: '#FAF6EE', rim: '#B9B3A8', shade: '#CFC8BB', patch: [ '#E59C58', '#514D49' ], earIn: '#F3BBA4', nose: '#D9837F', line: '#6A6258', whisker: '#A49C90', eye: '#6E9A4C', pupil: '#2B2A22' },
+      cream: { coat: '#F1E5D0', rim: '#B5A58C', shade: '#CDBFA6', ear: '#8A7361', earIn: '#6E5A4B', nose: '#6E5A4B', line: '#6E5A4B', whisker: '#A39480', eye: '#5E96D2', pupil: '#1F2A36', glint: 0.9, mark: '<ellipse cx="0" cy="-200" rx="46" ry="36" fill="#A58D78" opacity="0.7"/>' },
+      wool: [ '#B7A6E0', '#8F7CC4', '#7462A8' ], print: '#6F7F99', printOpacity: 0.1 };
+  let b = '';
+  // paw prints up both sides of the model, faint
+  b += pawTrail( 262, 1236, 418, 700, 8, C.print, C.printOpacity ) + pawTrail( 1352, 1180, 1196, 620, 8, C.print, C.printOpacity );
+  // along the bottom, left to right: the ginger tabby, a kitten with its back to us, the wool, the sleeping
+  // three-coloured cat, the black-and-white cat, and (on a wide screen only) one looking over the edge
+  b += place( 352, 1604, 1.05, catSitting( C.ginger ) );
+  b += place( 566, 1603, 0.7, catBack( C.blue ) );
+  b += place( 742, 1602, 0.78, wool( ...C.wool ) );
+  b += place( 962, 1603, 0.9, catLoaf( C.calico ) );
+  b += place( 1276, 1604, 1.1, catSitting( C.tux ), true );
+  b += place( 1496, 1601, 1, catPeeking( C.cream ) );
   return svg( b );
 }
 
 fs.mkdirSync( OUT, { recursive: true } );
-for ( const [ name, make ] of [ [ 'meadow', meadow ], [ 'sky', sky ], [ 'comic', comic ] ] ) for ( const night of [ false, true ] ) {
-  const file = path.join( OUT, name + ( night ? '_night' : '_day' ) + '.svg' ), text = make( night );
+for ( const night of [ false, true ] ) {
+  const file = path.join( OUT, 'cats' + ( night ? '_night' : '_day' ) + '.svg' ), text = cats( night );
   fs.writeFileSync( file, text );
   console.log( path.basename( file ), text.length, 'bytes' );
 }
