@@ -10,6 +10,7 @@ landscape 1080x810), with touch only, and go through:
 | `view3d` | a finger drag turns the model, a flick keeps it gliding and it comes to rest, a view button turns it |
 | `card` | a tap on a bone opens its card, every tab shows something, X closes it |
 | `notes` | a new lined page is saved the moment it opens; finger drawing is saved; a sticky note is added and saved; the scroll handle and one-finger scrolling move the page; after a reload every page, stroke and sticky note is still there |
+| `notesbar` | the note page's bar in each 3D mode (3D off, the small window dragged under the menus, split, full screen): every menu, strip and panel is opened by a real tap (the 3D menu by a hold) and must lie on top at every point, also with the text row showing; in full screen the tools, finger drawing, the menus and the 3D button answer, Add and the eraser's "Clear page" are dimmed, Undo and Redo show on the 3D at once, Escape closes a menu, then the full screen, never the page; after leaving and a reload every stroke and page is still there |
 | `fillin` | a fill-in (label) page makes all its figure pages at once, no "Next figures" button, Show answers works |
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |

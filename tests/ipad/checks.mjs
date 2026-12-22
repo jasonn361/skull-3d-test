@@ -838,6 +838,197 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22, live 9.26.2, tried by real taps) On a note page a menu, strip or panel lay under whatever stood
+    // at its place: under the text row (its first line could not be read), under the small 3D window once the window
+    // had been dragged there, with the scroll handle's line across it, and under the full screen 3D. With the 3D in
+    // full screen the bar did not answer a tap at all (switched off since the first full 3D, before its tools drew
+    // there): no tool could be changed, no menu opened, finger drawing could not be turned off, and Escape closed
+    // the whole page. Undo left its stroke on the split 3D until the model was turned.
+    // Here every menu is opened as a person opens it (a tap; the 3D menu by a hold) in each 3D mode: 3D off, the
+    // small window (dragged under the menus), split, full screen. It must lie on top at every point. In full screen
+    // the tools answer, what would add to the page that cannot be seen is dimmed, Undo and Redo show on the 3D at
+    // once, Escape closes a menu, then the full screen, never the page. At the end every page and stroke is kept.
+    id: 'notesbar', title: 'Note page bar in every 3D mode: menus open on top by a tap, the bar answers in full screen, nothing is lost',
+    async run( t ) {
+      const p = t.page;
+      if ( ! await openNotePage( t, rx( 'kẻ dòng', 'lined' ) ) ) return;
+      const vp = p.viewportSize();
+      const state = () => p.evaluate( async () => {
+        const np = ( await import( './js/note_page.js' ) ).openPage();
+        if ( ! np ) return null;
+        const c = document.querySelector( '#np-full .np-full-ink' ), s = np.full ? np.full.session : np.mini ? np.mini.session : null;
+        let paint = 0;
+        if ( c && c.width ) { const d = c.getContext( '2d' ).getImageData( 0, 0, c.width, c.height ).data; for ( let i = 3; i < d.length; i += 4 ) if ( d[ i ] > 40 ) paint ++; }
+        return { shown: np.full ? np.full.kind : np.mini ? 'mini' : 'off', drawn: np.full || np.mini ? !! s && s.frames > 0 : true, tool: np.ink.tool, finger: !! np.ink.finger, popup: np.popup ? np.popup.el.id || 'open' : null,
+          strokes: np.ink.recs.filter( ( r ) => ! r.erased ).length, paint, cam: s && s.cam && s.cam.p ? s.cam.p.map( ( x ) => x.toFixed( 3 ) ).join() : '' };
+      } );
+      const until = async ( fn, ms = 20000 ) => { const end = Date.now() + ms; let s = await state(); while ( ! ( s && fn( s ) ) && Date.now() < end ) { await p.waitForTimeout( 400 ); s = await state(); } return s; };
+      // a tap as a finger gives it (it fails, after 4 s, on a button that takes no touch), and a hold
+      const tap = async ( sel, wait = 500 ) => { try { await p.locator( sel ).first().tap( { timeout: 4000 } ); } catch ( e ) { return false; } await p.waitForTimeout( wait ); return true; };
+      const hold = async ( sel ) => { const b = await p.locator( sel ).first().boundingBox().catch( () => null ); if ( ! b ) return false; await L.fingerPath( p, [ [ b.x + b.width / 2, b.y + b.height / 2 ] ], 16, 750 ); await p.waitForTimeout( 500 ); return true; };
+      // an open menu goes with a touch beside it: on the part's name in the bar, which does nothing itself
+      const shut = async () => {
+        const b = await p.locator( '#np-pagehead .np-name' ).first().boundingBox().catch( () => null );
+        if ( b ) await p.touchscreen.tap( b.x + 3, b.y + b.height / 2 );
+        await p.waitForTimeout( 350 );
+        if ( ( await state() )?.popup ) await p.evaluate( async () => ( await import( './js/note_page.js' ) ).openPage()?.closePopup() );
+      };
+      // [ what, how it is opened, its button, the menu ]
+      const MENUS = [
+        [ 'the pen\'s strip', 'tap', '.np-tool[data-tool="pen"]', '#np-strip' ],
+        [ 'the Add menu', 'tap', '.np-tool[data-tool="add"]', '#np-add-menu' ],
+        [ 'the 3D menu', 'hold', '#np-3d', '#np-view-menu' ],
+        [ 'the page list', 'tap', '#np-place', '#np-pages' ],
+        [ 'the contents', 'tap', '#np-toc', '#np-toc-panel' ],
+        [ 'the new page menu', 'tap', '#np-new', '#np-new-menu' ],
+        [ 'the Share panel', 'tap', '#np-share', '#np-share-panel' ],
+        [ 'the "more" menu', 'tap', '#np-more', '#np-menu' ],
+      ];
+      const MORE = MENUS[ 7 ];
+      // opens one as a person does; it must lie on top at every point
+      const menu = async ( [ what, how, btn, sel ], where ) => {
+        const did = how === 'hold' ? await hold( btn ) : await tap( btn );
+        const el = did ? await p.waitForSelector( sel, { state: 'attached', timeout: 5000 } ).catch( () => null ) : null;
+        t.ok( !! el, where + ': a ' + how + ' on its button opens ' + what );
+        if ( ! el ) return false;
+        await p.waitForTimeout( 450 ); // (it comes in with a short move: measured at rest)
+        const m = await L.onTop( p, sel );
+        t.ok( !! m && m.points > 0 && m.top === m.points, where + ': ' + what + ' lies on top at every point', m ? m.top + ' of ' + m.points + ' points on top; over it: ' + JSON.stringify( m.cover ) : 'it is gone' );
+        return true;
+      };
+      const stored = async () => { const st = await L.notesStore( p ); return { strokes: st.blobs.filter( ( b ) => b.type === 'stroke' && ! b.deleted ).length, pages: st.pages.filter( ( x ) => ! x.deleted ).length }; };
+      let drawn = 0;
+      // a finger stroke on the split or full 3D: saved, and shown on the model. Undo takes it off the 3D at once
+      // (the model is not touched in between), Redo puts it back
+      const inkOn3d = async ( where, n ) => {
+        const b = await p.locator( '#np-full .np-full-canvas' ).boundingBox().catch( () => null );
+        if ( ! b ) { t.ok( false, where + ': the 3D picture is there to draw on' ); return; }
+        const s0 = await state(), cx = b.x + b.width / 2, cy = b.y + b.height * 0.62;
+        for ( let i = 0; i < n; i ++ ) { await L.fingerPath( p, L.line( cx - 60, cy - 8 + i * 26, cx + 60, cy + 8 + i * 26 ), 30, 100 ); drawn ++; await until( ( x ) => x.strokes === s0.strokes + i + 1, 9000 ); }
+        await p.waitForTimeout( 1200 );
+        const s1 = await state();
+        t.ok( s1.strokes === s0.strokes + n && s1.paint > s0.paint, where + ': a finger stroke on the 3D is kept and shows on the model', JSON.stringify( { before: s0.strokes, after: s1.strokes, paint: [ s0.paint, s1.paint ] } ) );
+        t.ok( ( await stored() ).strokes === drawn, where + ': it is saved (' + drawn + ' strokes in the store)', JSON.stringify( await stored() ) );
+        const un = await tap( '.np-tool[data-tool="undo"]', 700 ), s2 = await state();
+        t.ok( un && s2.strokes === s1.strokes - 1 && s2.paint < s1.paint, where + ': Undo takes the stroke off the 3D at once', JSON.stringify( { tapped: un, strokes: [ s1.strokes, s2.strokes ], paint: [ s1.paint, s2.paint ] } ) );
+        const re = await tap( '.np-tool[data-tool="redo"]', 700 ), s3 = await state();
+        t.ok( re && s3.strokes === s1.strokes && s3.paint > s2.paint, where + ': Redo puts it back', JSON.stringify( { tapped: re, strokes: [ s2.strokes, s3.strokes ], paint: [ s2.paint, s3.paint ] } ) );
+      };
+
+      // finger drawing on (the scroll handle shows then); two strokes on the page
+      const finger = await L.visible( p, '#np-finger' );
+      if ( finger && await finger.getAttribute( 'aria-pressed' ) !== 'true' ) { await finger.tap(); await p.waitForTimeout( 300 ); }
+      await L.fingerPath( p, L.line( vp.width * 0.38, vp.height * 0.5, vp.width * 0.62, vp.height * 0.56 ) ); await L.fingerPath( p, L.line( vp.width * 0.38, vp.height * 0.56, vp.width * 0.62, vp.height * 0.5 ) );
+      drawn += 2;
+      await p.waitForTimeout( 1500 );
+      const first = await stored();
+      t.ok( first.strokes === 2 && first.pages === 1, 'two finger strokes on the page are saved', JSON.stringify( first ) );
+
+      for ( const mode of [ 'off', 'mini', 'split', 'full' ] ) {
+        const where = { off: '3D off', mini: 'small 3D window', split: 'split', full: 'full screen 3D' }[ mode ];
+        if ( mode === 'off' ) t.ok( ( await state() )?.shown === 'off', 'a new page opens with the 3D off' );
+        else {
+          // the mode is chosen as a person chooses it: a hold on the 3D button, then its row
+          const row = await hold( '#np-3d' ) && await tap( '#np-view-menu [data-mode="' + mode + '"]' );
+          const s = await until( ( x ) => x.shown === mode && x.drawn, 40000 );
+          t.ok( row && s?.shown === mode && s.drawn, where + ': a hold on the 3D button, then a tap on its row, brings it', JSON.stringify( s ) );
+          if ( s?.shown !== mode ) { await shut(); continue; }
+          await p.waitForTimeout( 800 );
+        }
+        if ( mode === 'mini' ) {
+          // the small window is dragged by its handle to the top right, where the menus open
+          const h = await p.locator( '#np-mini-move' ).boundingBox().catch( () => null ), w = await p.locator( '#np-mini' ).boundingBox().catch( () => null ), bar = await p.locator( '#np-bar' ).boundingBox();
+          if ( h && w ) {
+            const x0 = h.x + h.width / 2, y0 = h.y + h.height / 2;
+            await L.fingerPath( p, L.line( x0, y0, x0 + ( vp.width - 10 ) - ( w.x + w.width ), y0 + ( bar.y + bar.height + 10 ) - w.y, 16 ), 30, 250 );
+            await p.waitForTimeout( 500 );
+          }
+          const now = await p.locator( '#np-mini' ).boundingBox().catch( () => null );
+          t.ok( !! now && now.y < bar.y + bar.height + 40 && now.x + now.width > vp.width - 40, 'the small 3D window is dragged by its handle to the top right, under the menus', JSON.stringify( now ) );
+        }
+        let bar = true;
+        if ( mode === 'full' ) {
+          // the bar takes a touch in full screen at all (on live 9.26.2 it was switched off there)
+          bar = await tap( '.np-tool[data-tool="highlighter"]' ) && ( await state() )?.tool === 'highlighter';
+          t.ok( bar, where + ': the bar answers a tap (the highlighter becomes the tool)', JSON.stringify( await state() ) );
+          if ( bar ) {
+            t.ok( await tap( '.np-tool[data-tool="eraser"]' ) && ( await state() )?.tool === 'eraser', where + ': the eraser answers' );
+            const strip = await tap( '.np-tool[data-tool="eraser"]' ) && await p.waitForSelector( '#np-clear', { state: 'attached', timeout: 4000 } ).catch( () => null );
+            t.ok( !! strip && await p.locator( '#np-clear' ).isDisabled(), where + ': the eraser\'s "Clear page" is dimmed (the page cannot be seen)' );
+            await shut();
+            // the text tool: its row shows whole, the 3D's own buttons step down under it, and a menu still lies on top
+            t.ok( await tap( '.np-tool[data-tool="text"]' ) && ( await state() )?.tool === 'text', where + ': the text tool answers' );
+            await p.waitForTimeout( 400 );
+            const rowTop = await L.onTop( p, '#np-text-row' ), headTop = await L.onTop( p, '#np-full .np-full-head' );
+            t.ok( !! rowTop && rowTop.top === rowTop.points && !! headTop && headTop.top === headTop.points, where + ': the text row shows whole and the 3D\'s own buttons stand clear under it', JSON.stringify( { row: rowTop, head: headTop } ) );
+            await menu( MORE, where + ', text row showing' );
+            await t.shot( 'notesbar-full-text-row-menu' );
+            await shut();
+            const add = p.locator( '.np-tool[data-tool="add"]' ).first(), ab = await add.boundingBox();
+            await p.touchscreen.tap( ab.x + ab.width / 2, ab.y + ab.height / 2 ); await p.waitForTimeout( 500 );
+            t.ok( await add.isDisabled() && ! ( await state() )?.popup, where + ': Add is dimmed and opens nothing (it would add to the page that cannot be seen)' );
+          }
+        }
+        if ( ! bar ) continue;
+        // the pen is the tool in use (a second tap on it opens its strip)
+        if ( ( await state() )?.tool !== 'pen' ) t.ok( await tap( '.np-tool[data-tool="pen"]' ) && ( await state() )?.tool === 'pen', where + ': the pen answers' );
+        for ( const m of MENUS ) {
+          if ( mode === 'full' && m[ 1 ] === 'tap' && m[ 2 ].includes( 'add' ) ) continue;
+          await menu( m, where );
+          if ( m === MORE && mode === 'mini' ) await t.shot( 'notesbar-small-window-menu' );
+          if ( m === MENUS[ 0 ] && mode === 'full' ) await t.shot( 'notesbar-full-strip' );
+          await shut();
+        }
+        if ( mode === 'off' ) {
+          // with the text tool on, its row hangs under the bar where the menus open
+          t.ok( await tap( '.np-tool[data-tool="text"]' ) && await L.visible( p, '#np-text-row' ), 'the text tool shows its row under the bar' );
+          await menu( MORE, where + ', text row showing' );
+          await t.shot( 'notesbar-text-row-menu' );
+          await shut();
+          await tap( '.np-tool[data-tool="pen"]' );
+        }
+        if ( mode === 'split' ) await inkOn3d( where, 1 );
+        if ( mode === 'full' ) {
+          await inkOn3d( where, 2 );
+          // finger drawing off: one finger turns the model and draws nothing; and on again
+          const a = await state();
+          const off = await tap( '#np-finger' ) && ! ( await state() ).finger;
+          const cb = await p.locator( '#np-full .np-full-canvas' ).boundingBox();
+          await L.fingerPath( p, L.line( cb.x + cb.width * 0.35, cb.y + cb.height * 0.6, cb.x + cb.width * 0.65, cb.y + cb.height * 0.7 ), 30, 200 );
+          await p.waitForTimeout( 1500 );
+          const b = await state();
+          t.ok( off && b.cam !== a.cam && b.strokes === a.strokes, where + ': with finger drawing turned off by its button, one finger turns the model and draws nothing', JSON.stringify( { off, cam: [ a.cam, b.cam ], strokes: [ a.strokes, b.strokes ] } ) );
+          t.ok( await tap( '#np-finger' ) && ( await state() ).finger, where + ': finger drawing goes on again' );
+          // Escape: the open menu first, the full screen stays
+          await tap( '#np-more' );
+          const m0 = await state();
+          await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 600 );
+          const m1 = await state();
+          t.ok( !! m0?.popup && !! m1 && ! m1.popup && m1.shown === 'full', where + ': Escape closes the open menu first and the full screen stays', JSON.stringify( { before: m0, after: m1 } ) );
+          // the 3D button turns the 3D off
+          const offNow = await tap( '#np-3d' ) && ( await until( ( x ) => x.shown === 'off', 8000 ) )?.shown === 'off';
+          t.ok( offNow, where + ': a tap on the 3D button turns the 3D off' );
+          t.ok( ! await p.locator( '.np-tool[data-tool="add"]' ).first().isDisabled(), 'out of full screen Add answers again' );
+          // and Escape in full screen with nothing open leaves the full screen, not the page
+          const again = await hold( '#np-3d' ) && await tap( '#np-view-menu [data-mode="full"]' ) && ( await until( ( x ) => x.shown === 'full' && x.drawn, 40000 ) )?.shown === 'full';
+          await p.waitForTimeout( 600 );
+          await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 1500 );
+          const e = await state();
+          t.ok( again && !! e && e.shown !== 'full', where + ': Escape with nothing open leaves the full screen and the page stays open', JSON.stringify( e ) );
+        }
+      }
+      // leave and reload: every page and stroke is still there, and no page was made on the way
+      const kept = await L.notesStore( p ), had = await stored();
+      t.ok( had.strokes === drawn && had.pages === 1, 'every stroke drawn is in the store (' + drawn + ') on the one page', JSON.stringify( had ) );
+      if ( await state() ) await tap( '.np-back', 800 );
+      await p.reload(); await L.waitReady( p );
+      const after = await L.notesStore( p );
+      const lost = kept.blobs.filter( ( b ) => ! b.deleted && ! after.blobs.some( ( a ) => a.id === b.id && ! a.deleted ) );
+      const lostPages = kept.pages.filter( ( x ) => ! x.deleted && ! after.pages.some( ( a ) => a.id === x.id && ! a.deleted ) );
+      t.ok( ! lost.length && ! lostPages.length && after.pages.filter( ( x ) => ! x.deleted ).length === 1, 'after leaving and a reload every page, stroke and picture is still there', JSON.stringify( { lost, lostPages, pages: after.pages.length } ) );
+    },
+  },
+  {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
