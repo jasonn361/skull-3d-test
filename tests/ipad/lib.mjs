@@ -194,6 +194,24 @@ export async function answerStep( page, modelBox ) {
   return null;
 }
 
+// Waits until the screen is at rest: three pictures of it in a row, `gap` ms apart, are the same, so a smooth
+// scroll, a colour on its way to another and a sheet sliding in are over. After `most` ms it gives up and
+// returns false. (2026-12-22: the "readable" check read the review dashboard's tabs while the page was still
+// scrolling to the tapped tab's section and the tab's mark was changing on the way, and took a colour halfway
+// between two looks for a text that cannot be read. How long that scroll takes depends on the machine.)
+export async function atRest( page, most = 8000, gap = 250 ) {
+  const end = Date.now() + most;
+  let last = await page.screenshot(), same = 0;
+  while ( Date.now() < end ) {
+    await page.waitForTimeout( gap );
+    const now = await page.screenshot();
+    same = now.equals( last ) ? same + 1 : 0;
+    if ( same >= 2 ) return true;
+    last = now;
+  }
+  return false;
+}
+
 // How well every piece of text on screen can be read (2026-12-22: the Home Screen hint card had dark text
 // on its dark fill in the Light setting, 1.03:1, and nothing measured it). For each text: its colour as the
 // styles give it (faded by any opacity on the way up) against what is really painted behind it, read from a

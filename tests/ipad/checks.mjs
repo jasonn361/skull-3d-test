@@ -609,7 +609,7 @@ export const CHECKS = [
         let texts = 0, screens = 0;
         // one screen: every text on it (inside: only the texts of that box, which must be there)
         const read = async ( screen, inside, least = 1 ) => {
-          await p.waitForTimeout( 500 );
+          await L.atRest( p ); // a screen is read once nothing on it moves or changes colour any more
           let rows = await L.textContrast( p );
           if ( inside ) { rows = rows.filter( ( r ) => r.where.startsWith( inside ) ); if ( rows.length < least ) bad.push( screen + ': not on screen (' + rows.length + ' texts in ' + inside + ')' ); }
           texts += rows.length; screens ++;
