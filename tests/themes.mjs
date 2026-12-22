@@ -1,28 +1,35 @@
 // Release check for the backgrounds (person 2026-12-22: no built-in themes of other people's characters;
-// the student puts pictures of their own behind the model, kept on their device, and the app has one
-// built-in cats theme; the app's colours stay as they are).
+// the student puts pictures of their own behind the model, kept on their device, and the app has its own
+// cats and its own painted scenes; the app's colours stay as they are).
 // Only the page's background may change, and the model must stay clear:
-//   files    the cats' two pictures are there, open as pictures and bring nothing in from outside
-//   tokens   with the cats or a picture of the student's own, every colour token of the app is exactly
-//            what it is without; text on the app's see-through panels is readable over the darkest and the
-//            lightest thing a picture can put behind them; no words stand bare on a picture
+//   files    the cats' two pictures are there, open as pictures and bring nothing in from outside; each
+//            painted scene (js/themes.js SCENES) has its day and night picture and their small copies,
+//            the stylesheet shows them and the page's first script knows its name
+//   tokens   with the cats, a scene or a picture of the student's own, every colour token of the app is
+//            exactly what it is without; text on the app's see-through panels is readable over the darkest
+//            and the lightest thing a picture can put behind them; no words stand bare on a picture; a
+//            scene's night picture is the dark one
 //   layout   with the cats each control stands exactly where it stands without (VI and EN, with a part
-//            card and the Display menu open); with a picture of the student's own nothing outside the menu
-//            moves; the new rows are in the page's language, no name is cut short, and no Vietnamese line
-//            is taller than its English one
+//            card and the Display menu open); with a scene or a picture of the student's own nothing
+//            outside the menu moves; the new rows are in the page's language, no name is cut short, and no
+//            Vietnamese line is taller than its English one
 //   model    with the cats, the bone against the background and the ink line against the background are
 //            at least as clear along the model's outline as the weaker of today's two looks (outlines on
 //            and off, upright and sideways, bones alone and a view with muscles, ligaments and nerves);
 //            with the hardest pictures a student could choose (one in the model's own colour, black,
-//            white, a chessboard) the outline stays clear at every strength
-//   notes    a 3D picture taken for notes is the same with the cats or a picture behind the model: the
-//            page's two colours, nothing of the background in it
-//   own      several pictures are added in one go, each gets its tile, one tap changes between them, each
-//            keeps its own strength, all are kept over a reload in the pictures' own database and removed
-//            one at a time; the study database (notes, progress) is as it was
+//            white, a chessboard) and the outlines on, at every point of the model's edge the bone or
+//            its ink line stands off the picture, at every strength; the same is asked of every scene,
+//            at its strongest and its softest
+//   notes    a 3D picture taken for notes is the same with the cats, a scene or a picture behind the
+//            model: the page's two colours, nothing of the background in it
+//   own      a scene is one tap away and has a strength of its own and nothing to remove; several
+//            pictures are added in one go, each gets its tile, one tap changes between them, each keeps
+//            its own strength, all are kept over a reload in the pictures' own database and removed one
+//            at a time; the study database (notes, progress) is as it was
 //   plain    a page with no background chosen is untouched (no marks on <html>, the app's own background,
 //            no pictures' database)
-//   boot     the saved cats are on the page before the first paint; the address's backdrop=cats is not saved
+//   boot     the saved cats, and a saved scene at its strength, are on the page before the first paint;
+//            the address's backdrop=... shows a background without saving it
 // usage: node tests/themes.mjs [--site DIR | --url URL] [--only tokens,layout,...] [--numbers]   -> "THEMES: PASS|FAIL"
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,10 +40,12 @@ const only = arg( '--only' ) ? arg( '--only' ).split( ',' ) : null;
 const BRIGHT = [ 'light', 'dark' ], CALMS = [ 'vivid', 'medium', 'soft' ];
 const CATS = [ 'themes/cats_day.svg', 'themes/cats_night.svg' ];
 const MUSCLE_VIEW = 'mix-upper_limb--bone-muscle-ligament-nerve';
-// The least an outline may stand off a picture of the student's own (colour difference, CIE76 dE, the
-// weakest tenth of the outline). Today's weaker look gives about 60; under about 10 two colours are hard
-// to tell apart at a glance.
-const OWN_INK = 20;
+// The least the model's edge may stand off a picture of the student's own: at each point of the edge the
+// better of the two (the bone against the picture, the ink line against the picture; colour difference,
+// CIE76 dE), then the weakest tenth of the edge. Under about 10 two colours are hard to tell apart at a
+// glance. Where today's own weaker look gives less than this (a dark muscle view on the dark page), nine
+// tenths of that is asked.
+const OWN_EDGE = 20;
 
 const { chromium } = loadPlaywright();
 const site = arg( '--url' ) ? null : await serve( arg( '--site' ) || path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..' ) );
@@ -44,23 +53,29 @@ const base = arg( '--url' ) || site.url;
 const browser = await chromium.launch( { args: launchArgs( args.includes( '--gpu' ) ) } );
 const fails = [], notes = [];
 const fail = ( check, text ) => { fails.push( check + ': ' + text ); };
+const read = async ( file ) => { const res = await fetch( new URL( file, base ) ).catch( () => null ); return res && res.ok ? res.text() : ''; };
+// the app's painted scenes, by the names js/themes.js gives them; each has a day and a night picture
+const SCENES = ( /export const SCENES = \[([^\]]*)\]/.exec( await read( 'js/themes.js' ) ) || [ 0, '' ] )[ 1 ].split( ',' ).map( ( v ) => v.trim().replace( /['"]/g, '' ) ).filter( Boolean );
+const sceneFiles = ( scene ) => [ `themes/${ scene }_day.jpg`, `themes/${ scene }_night.jpg` ];
+const small = ( file ) => file.replace( '.jpg', '_s.jpg' ); // its copy for the menu's tile
+const PICTURES = [ ...CATS, ...SCENES.flatMap( sceneFiles ) ];
 
 // ---- in the page ------------------------------------------------------------------------------------
-// the look as a student sets it: the brightness switch, then a background ('default', 'cats', or 'own' +
-// the place of one of their pictures: 'own0' is the first) through the tiles' own handler
+// the look as a student sets it: the brightness switch, then a background ('default', 'cats', a scene's
+// name, or 'own' + the place of one of their pictures: 'own0' is the first) through the tiles' own handler
 const setLook = ( page, backdrop, bright, calm = null ) => page.evaluate( async ( [ backdrop, bright, calm, pictures ] ) => {
   document.querySelector( `#theme-seg button[data-theme="${ bright }"]` ).click();
   const th = window.skullApp.themes, own = /^own(\d+)$/.exec( backdrop );
   th.setBackdrop( own ? 'pic:' + th.pics[ + own[ 1 ] ] : backdrop );
   if ( calm ) th.setCalm( calm );
-  // the pictures are in before anything is measured: the cats' files, or the student's picture from its database
+  // the pictures are in before anything is measured: the app's own files, or the student's picture from its database
   const loaded = ( u ) => new Promise( ( ok ) => { const i = new Image(); i.onload = i.onerror = ok; i.src = u; } );
   await Promise.all( pictures.map( loaded ) );
   for ( let i = 0; i < 300 && th.picId && ! th.shown; i ++ ) await new Promise( ( r ) => setTimeout( r, 50 ) );
   if ( th.shown ) await loaded( th.own.url );
   await new Promise( ( r ) => requestAnimationFrame( () => requestAnimationFrame( r ) ) );
   return { backdrop: document.documentElement.getAttribute( 'data-backdrop' ), shown: th.shown };
-}, [ backdrop, bright, calm, CATS ] ).then( async ( r ) => { await page.waitForTimeout( 350 ); return r; } );
+}, [ backdrop, bright, calm, PICTURES ] ).then( async ( r ) => { await page.waitForTimeout( 350 ); return r; } );
 
 // every custom property the app's own stylesheet sets on :root, as the page has it now, and the colours
 // the contrast is worked out from as [ r, g, b, a ]
@@ -120,7 +135,8 @@ const moved = ( ref, got ) => {
 
 // How clearly the model stands off what is behind it, along its outline (colour difference, CIE76 dE):
 // "surface" = the model 9 px inside its edge against the background 9 px outside; "ink" = the edge
-// itself (the outline) against the background; "inside" = the model's usual colour just inside its edge.
+// itself (the outline) against the background; "edge" = the better of the two at each point; each is the
+// weakest tenth of the outline. "inside" = the model's usual colour just inside its edge.
 // picture: null = the page as shown, else a notes picture (a JPEG data URL) whose own outline
 // notesPicture() has just noted.
 async function clarity( page, picture = null ) {
@@ -148,7 +164,7 @@ async function clarity( page, picture = null ) {
     const dE = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] );
     const canvas = document.getElementById( 'view' );
     const free = ( px, py ) => { if ( ! live ) return true; const e = document.elementFromPoint( px, py ); return e === canvas || ( !! e && e.id === 'app' ); }; // not under a button or a panel
-    const surf = [], ink = [], rgb = [ [], [], [] ];
+    const surf = [], ink = [], edge = [], rgb = [ [], [], [] ];
     for ( let y = 12; y < H - 12; y += 2 ) for ( let x0 = 12; x0 < W - 12; x0 += 2 ) {
       const i = y * W + x0;
       if ( ! m[ i ] || ( m[ i - 1 ] && m[ i + 1 ] && m[ i - W ] && m[ i + W ] ) ) continue; // an edge pixel of the model
@@ -160,16 +176,18 @@ async function clarity( page, picture = null ) {
       const ox = Math.round( x0 + nx * 9 ), oy = Math.round( y + ny * 9 ), ix = Math.round( x0 - nx * 9 ), iy = Math.round( y - ny * 9 );
       if ( m[ oy * W + ox ] || ! m[ iy * W + ix ] || ! free( ox, oy ) || ! free( ix, iy ) ) continue;
       const out = lab( ( oy * W + ox ) * 4 ), at = ( iy * W + ix ) * 4;
-      surf.push( dE( out, lab( at ) ) );
+      const bone = dE( out, lab( at ) );
+      surf.push( bone );
       for ( let k = 0; k < 3; k ++ ) rgb[ k ].push( d[ at + k ] );
       // the outline: the darkest of the first pixels inside the edge
       let line = null;
       for ( const k of [ 0.5, 1.5, 2.5, 3.5 ] ) { const q = lab( ( Math.round( y - ny * k ) * W + Math.round( x0 - nx * k ) ) * 4 ); if ( ! line || q[ 0 ] < line[ 0 ] ) line = q; }
       ink.push( dE( out, line ) );
+      edge.push( Math.max( bone, dE( out, line ) ) );
     }
     const p10 = ( a ) => { a = [ ...a ].sort( ( u, v ) => u - v ); return a.length ? Math.round( a[ Math.floor( a.length * 0.1 ) ] * 10 ) / 10 : 0; };
     const mid = ( a ) => { a = [ ...a ].sort( ( u, v ) => u - v ); return a.length ? a[ a.length >> 1 ] : 0; };
-    return { points: surf.length, surface: p10( surf ), ink: p10( ink ), inside: rgb.map( mid ) };
+    return { points: surf.length, surface: p10( surf ), ink: p10( ink ), edge: p10( edge ), inside: rgb.map( mid ) };
   }, [ shot, ! picture ] );
 }
 // the app's own picture for notes (js/still.js), at the view's size; its outline is noted for clarity()
@@ -225,6 +243,36 @@ if ( run( 'files' ) ) {
     if ( outside ) fail( 'files', `${ file } brings something in from outside itself: ${ outside.slice( 0, 3 ).join( ' ' ) }` );
     notes.push( `files ${ file }: ${ text.length } bytes` );
   }
+  // a scene: a day and a night painting, the same square, and a small copy of each for its tile
+  const jpeg = ( buf ) => { // the size of a JPEG picture, from its frame header
+    if ( buf[ 0 ] !== 0xFF || buf[ 1 ] !== 0xD8 ) return null;
+    for ( let i = 2; i + 9 < buf.length; ) {
+      if ( buf[ i ] !== 0xFF ) return null;
+      const mark = buf[ i + 1 ];
+      if ( mark >= 0xC0 && mark <= 0xCF && mark !== 0xC4 && mark !== 0xC8 && mark !== 0xCC ) return { w: buf.readUInt16BE( i + 7 ), h: buf.readUInt16BE( i + 5 ) };
+      i += 2 + buf.readUInt16BE( i + 2 );
+    }
+    return null;
+  };
+  const sheet = await read( 'css/themes.css' ), first = /\/\^\(([a-z0-9_|]+)\)\$\/\.test\(backdrop\)/.exec( await read( 'index.html' ) );
+  for ( const scene of SCENES ) {
+    const sizes = {};
+    for ( const [ file, most ] of [ ...sceneFiles( scene ).map( ( f ) => [ f, 700 ] ), ...sceneFiles( scene ).map( ( f ) => [ small( f ), 30 ] ) ] ) {
+      const res = await fetch( new URL( file, base ) ).catch( () => null );
+      if ( ! res || ! res.ok ) { fail( 'files', `${ file } is not there (${ res ? res.status : 'no answer' })` ); continue; }
+      const buf = Buffer.from( await res.arrayBuffer() ), size = jpeg( buf );
+      if ( ! size ) { fail( 'files', `${ file } is not a JPEG picture` ); continue; }
+      sizes[ file ] = size;
+      if ( buf.length > most * 1024 ) fail( 'files', `${ file } is ${ Math.round( buf.length / 1024 ) } KB (at most ${ most } KB)` );
+      if ( ! sheet.includes( file ) ) fail( 'files', `css/themes.css does not show ${ file }` );
+      notes.push( `files ${ file }: ${ size.w } x ${ size.h }, ${ Math.round( buf.length / 1024 ) } KB` );
+    }
+    const [ day, night ] = sceneFiles( scene ).map( ( f ) => sizes[ f ] );
+    if ( day && night && ( day.w !== night.w || day.h !== night.h || day.w !== day.h || day.w < 1536 ) ) fail( 'files', `${ scene }: its day and night picture must be the same square, 1536 px or more (${ day.w } x ${ day.h }, ${ night.w } x ${ night.h })` );
+  }
+  // the page's first script puts a saved background on before the first paint: it must know every name
+  const known = first ? first[ 1 ].split( '|' ).sort().join() : '';
+  if ( known !== [ 'cats', ...SCENES ].sort().join() ) fail( 'files', `the first script in index.html knows "${ known }", the backgrounds are ${ [ 'cats', ...SCENES ].join() }` );
   done( 'files' );
 }
 
@@ -236,20 +284,32 @@ if ( run( 'tokens' ) ) {
     await setLook( page, 'default', b );
     const plain = await tokens( page ), c = plain.col, solid = c[ 'panel-solid' ];
     if ( Object.keys( plain.raw ).length < 20 ) fail( 'tokens', `only ${ Object.keys( plain.raw ).length } of the app's tokens were found` );
-    for ( const back of [ 'cats', 'own0' ] ) {
+    for ( const back of [ 'cats', ...SCENES, 'own0' ] ) {
       const set = await setLook( page, back, b );
-      if ( set.backdrop !== ( back === 'cats' ? 'cats' : 'own' ) ) { fail( 'tokens', `${ back } ${ b } was not put behind the model (${ set.backdrop })` ); continue; }
+      if ( set.backdrop !== ( back === 'own0' ? 'own' : back ) ) { fail( 'tokens', `${ back } ${ b } was not put behind the model (${ set.backdrop })` ); continue; }
       const now = await tokens( page ), changed = Object.keys( plain.raw ).filter( ( k ) => now.raw[ k ] !== plain.raw[ k ] );
       if ( changed.length ) fail( 'tokens', `${ back } ${ b } changes ${ changed.map( ( k ) => `--${ k } (${ now.raw[ k ] }, without ${ plain.raw[ k ] })` ).slice( 0, 4 ).join( '; ' ) }` );
       // nothing is written straight on a picture
       const words = await bare( page );
       if ( words.length ) fail( 'tokens', `${ back } ${ b }: words stand bare on the background: ${ words.slice( 0, 4 ).join( ', ' ) }` );
+      // the words shown while the model loads would stand on a scene or a picture: there they have a fill of their own
+      if ( back !== 'cats' && /rgba\(\s*0,\s*0,\s*0,\s*0\s*\)|transparent/.test( await page.evaluate( () => getComputedStyle( document.getElementById( 'loading' ) ).backgroundColor ) ) ) fail( 'tokens', `${ back } ${ b }: the loading words have no fill of their own over the picture` );
     }
     // the app's own panels with a picture behind: text on a solid panel, and on the see-through panel over
     // the darkest and the lightest thing a picture can put behind it
     const pairs = [ [ 'text on a panel', c.text, solid, 7 ], [ 'muted text on a panel', c.muted, solid, 4.5 ], [ 'text on a pressed button', c[ 'on-text' ], c[ 'on-bg' ], 4.5 ], [ 'the blue link colour on a panel', c[ 'hl-ink' ], solid, 4.5 ], [ 'the focus ring on a panel', c.focus, solid, 3 ] ];
     for ( const [ g, under ] of [ [ 'black', [ 0, 0, 0 ] ], [ 'white', [ 255, 255, 255 ] ] ] ) { const p = over( c.panel, under ); pairs.push( [ `text on a see-through panel over ${ g }`, c.text, p, 7 ], [ `muted text on a see-through panel over ${ g }`, c.muted, p, 4.5 ] ); }
     for ( const [ what, a, bkg, min ] of pairs ) { const r = contrast( a, bkg ); notes.push( `tokens ${ b }: ${ what } ${ r.toFixed( 2 ) }:1` ); if ( r < min ) fail( 'tokens', `${ b }: ${ what } ${ r.toFixed( 2 ) }:1 (needs ${ min }:1)` ); }
+  }
+  // a scene's night picture is the dark one (the two files are not the wrong way round)
+  for ( const scene of SCENES ) {
+    const [ day, night ] = await page.evaluate( ( files ) => Promise.all( files.map( ( f ) => new Promise( ( ok ) => {
+      const i = new Image(); i.onerror = () => ok( null );
+      i.onload = () => { const c = document.createElement( 'canvas' ); c.width = c.height = 32; const x = c.getContext( '2d' ); x.drawImage( i, 0, 0, 32, 32 ); const d = x.getImageData( 0, 0, 32, 32 ).data; let sum = 0; for ( let k = 0; k < d.length; k += 4 ) sum += 0.2126 * d[ k ] + 0.7152 * d[ k + 1 ] + 0.0722 * d[ k + 2 ]; ok( sum / ( d.length / 4 ) / 255 ); };
+      i.src = f;
+    } ) ) ), sceneFiles( scene ).map( small ) );
+    notes.push( `tokens ${ scene }: brightness of the day picture ${ day == null ? '?' : day.toFixed( 2 ) }, of the night picture ${ night == null ? '?' : night.toFixed( 2 ) }` );
+    if ( day == null || night == null || night > 0.45 || day < night + 0.2 ) fail( 'tokens', `${ scene }: the night picture must be the dark one (brightness: day ${ day }, night ${ night })` );
   }
   if ( page.problems.length ) fail( 'tokens', page.problems.join( '; ' ) );
   await ctx.close();
@@ -258,7 +318,7 @@ if ( run( 'tokens' ) ) {
 
 // ---- layout -----------------------------------------------------------------------------------------
 if ( run( 'layout' ) ) {
-  const tall = {}; // the new rows' lines, how tall each is: { 'portrait what': { vi, en } }
+  const tall = {}, named = {}; // the new rows' lines, how tall each is: { 'portrait what': { vi, en } }; the tiles' names in each language
   for ( const lang of [ 'vi', 'en' ] ) for ( const orient of [ 'portrait', 'landscape' ] ) {
     const { ctx, page } = await open( `?section=lower_limb&lang=${ lang }`, orient ), where = `${ lang } ${ orient }`;
     const p = await bonePoint( page );
@@ -272,6 +332,13 @@ if ( run( 'layout' ) ) {
       await setLook( page, 'cats', b );
       const m = moved( ref[ b ], await boxes( page ) );
       if ( m.length ) fail( 'layout', `cats ${ b } ${ where }: ${ m.length } moved: ${ m.slice( 0, 3 ).join( '; ' ) }` );
+    }
+    // a scene adds its strength to the menu: nothing outside the menu moves
+    for ( const scene of SCENES ) for ( const b of BRIGHT ) {
+      const set = await setLook( page, scene, b );
+      if ( set.backdrop !== scene ) fail( 'layout', `${ scene } was not put behind the model (${ b } ${ where })` );
+      const m = moved( out[ b ], await boxes( page, true ) );
+      if ( m.length ) fail( 'layout', `${ scene } ${ b } ${ where }: ${ m.length } moved outside the menu: ${ m.slice( 0, 3 ).join( '; ' ) }` );
     }
     // pictures of the student's own add tiles and a picture's controls to the menu: nothing outside it moves
     await addPictures( page, [ await picture( page, { top: '#7b4a8e', bottom: '#f08a5d' } ), await picture( page, { top: '#1f7a4d', bottom: '#2d6cdf' } ) ] );
@@ -298,7 +365,8 @@ if ( run( 'layout' ) ) {
     if ( /[a-z]+_[a-z_]+/.test( rows.text ) || rows.missing.some( ( k ) => /^(backdrop|own|calm)_/.test( k ) ) ) fail( 'layout', `a bare text key in the new rows (${ where }): ${ rows.missing.join( ', ' ) } ${ rows.text.slice( 0, 80 ) }` );
     if ( rows.cut.length ) fail( 'layout', `a tile's name is cut short (${ where }): ${ rows.cut.join( ', ' ) }` );
     if ( rows.small.length ) fail( 'layout', `a button is smaller than a finger (${ where }): ${ rows.small.join( ', ' ) }` );
-    if ( rows.names.length !== 5 ) fail( 'layout', `the row has ${ rows.names.length } tiles with two pictures added (${ where }): ${ rows.names.join( ' | ' ) }` );
+    if ( rows.names.length !== 5 + SCENES.length ) fail( 'layout', `the row has ${ rows.names.length } tiles with two pictures added (${ where }): ${ rows.names.join( ' | ' ) }` );
+    named[ lang ] = rows.names;
     // the menu stays on the screen (it scrolls inside itself when it is taller)
     if ( rows.menu.bottom > rows.menu.screen || rows.menu.top < 0 ) fail( 'layout', `the Display menu runs off the screen (${ where }): ${ rows.menu.top } to ${ rows.menu.bottom } of ${ rows.menu.screen }` );
     for ( const [ k, v ] of Object.entries( rows.lines ) ) ( tall[ orient + ' ' + k ] ||= {} )[ lang ] = v;
@@ -306,6 +374,8 @@ if ( run( 'layout' ) ) {
     if ( page.problems.length ) fail( 'layout', page.problems.join( '; ' ) );
     await ctx.close();
   }
+  // every scene has its own name in each language
+  SCENES.forEach( ( scene, i ) => { const vi = named.vi && named.vi[ 2 + i ], en = named.en && named.en[ 2 + i ]; if ( ! vi || ! en || vi === en ) fail( 'layout', `the scene ${ scene } is not named in both languages (${ vi } / ${ en })` ); } );
   // a Vietnamese line is never taller than the English one (it must not wrap where English fits)
   for ( const [ what, h ] of Object.entries( tall ) ) if ( h.vi > h.en ) fail( 'layout', `${ what }: the Vietnamese line is ${ h.vi } px tall, the English ${ h.en }` );
   done( 'layout' );
@@ -348,6 +418,21 @@ if ( run( 'model' ) || run( 'notes' ) ) {
       }
       await notesSame( r, name, b );
     }
+    // the least the model's edge may stand off a scene or a picture (see OWN_EDGE)
+    const least = Math.round( Math.min( OWN_EDGE, 0.9 * Math.min( ref.live.light.edge, ref.live.dark.edge ) ) * 10 ) / 10;
+    notes.push( `  without a picture the edge stands off by ${ ref.live.light.edge } / ${ ref.live.dark.edge } (light / dark); with a scene or a picture at least ${ least } is asked${ outline ? '' : ' (outlines off: told, not asked)' }` );
+    // the app's own scenes, at their strongest (the thinnest veil) and their softest
+    for ( const scene of SCENES ) for ( const b of BRIGHT ) {
+      const line = [];
+      for ( const calm of [ 'vivid', 'soft' ] ) {
+        const r = await measure( scene, b, calm ), name = `${ scene } (${ calm }) ${ b }, ${ where }`;
+        line.push( `${ calm } edge ${ r.live.edge } (surface ${ r.live.surface }, ink ${ r.live.ink })` );
+        if ( r.set.backdrop !== scene ) { fail( 'model', `${ name }: the scene was not put behind the model` ); continue; }
+        if ( run( 'model' ) && outline && r.live.edge < least ) fail( 'model', `${ name }: the model's edge against the scene ${ r.live.edge } (needs ${ least })` );
+        if ( calm === 'vivid' ) await notesSame( r, name, b );
+      }
+      notes.push( `  ${ scene } ${ b }: ${ line.join( '; ' ) }` );
+    }
     // the hardest pictures a student could choose: one in the model's own colour, black, white, a chessboard
     if ( hard ) {
       const bone = 'rgb(' + ref.live.light.inside.join( ',' ) + ')';
@@ -358,9 +443,9 @@ if ( run( 'model' ) || run( 'notes' ) ) {
         const line = [];
         for ( const calm of CALMS ) {
           const r = await measure( 'own' + i, b, calm ), name = `${ hardest[ i ][ 0 ] } (${ calm }) ${ b }, ${ where }`;
-          line.push( `${ calm } surface ${ r.live.surface }, ink ${ r.live.ink }` );
+          line.push( `${ calm } edge ${ r.live.edge } (surface ${ r.live.surface }, ink ${ r.live.ink })` );
           if ( ! r.set.shown ) { fail( 'model', `${ name }: the picture was not put behind the model` ); continue; }
-          if ( run( 'model' ) && outline && r.live.ink < OWN_INK ) fail( 'model', `${ name }: the outline against the picture ${ r.live.ink } (needs ${ OWN_INK })` );
+          if ( run( 'model' ) && outline && r.live.edge < least ) fail( 'model', `${ name }: the model's edge against the picture ${ r.live.edge } (needs ${ least })` );
           if ( calm === 'medium' ) await notesSame( r, name, b );
         }
         notes.push( `  ${ hardest[ i ][ 0 ] } ${ b }: ${ line.join( '; ' ) }` );
@@ -394,7 +479,7 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
     const look = () => page.evaluate( async () => {
       const t = window.skullApp.themes, r = document.documentElement, out = { backdrop: r.getAttribute( 'data-backdrop' ), calm: r.getAttribute( 'data-calm' ), place: t.picId ? t.pics.indexOf( t.picId ) : - 1, top: null };
       if ( t.shown ) { const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = t.own.url; } ); const c = document.createElement( 'canvas' ); c.width = c.height = 4; const x = c.getContext( '2d' ); x.drawImage( im, 0, 0, im.width, 16, 0, 0, 4, 4 ); out.top = [ ...x.getImageData( 1, 1, 1, 1 ).data ].slice( 0, 3 ); }
-      out.row = ! document.getElementById( 'own-row' ).hidden; out.strength = document.querySelector( '#calm-seg button[aria-pressed="true"]' )?.dataset.calm;
+      out.row = ! document.getElementById( 'own-row' ).hidden; out.remove = ! document.getElementById( 'own-remove' ).hidden; out.strength = document.querySelector( '#calm-seg button[aria-pressed="true"]' )?.dataset.calm;
       const tiles = [ ...document.querySelectorAll( '#backdrop-grid button' ) ];
       out.tiles = tiles.map( ( b ) => b.textContent.trim().replace( /^\+/, '' ) ).join( ' | ' );
       out.pressed = tiles.filter( ( b ) => b.getAttribute( 'aria-pressed' ) === 'true' ).map( ( b ) => b.textContent.trim() ).join();
@@ -406,13 +491,36 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
     const ownTile = ( n ) => `#backdrop-grid button.own >> nth=${ n }`;
     const behind = ( what ) => page.waitForFunction( () => document.documentElement.getAttribute( 'data-backdrop' ) === 'own', null, { timeout: 15000 } ).then( () => page.waitForTimeout( 400 ), () => fail( 'own', what ) );
     const kept = () => page.evaluate( async () => { const d = await new Promise( ( ok ) => { const r = indexedDB.open( 'appearance' ); r.onsuccess = () => ok( r.result ); } ); const keys = await new Promise( ( ok ) => { const q = d.transaction( 'files' ).objectStore( 'files' ).getAllKeys(); q.onsuccess = () => ok( q.result ); } ); d.close(); return keys.map( ( k ) => k.replace( /:.*/, '' ) ).sort().join(); } );
+    const tile = ( v ) => `#backdrop-grid button[data-backdrop="${ v }"]`;
+    // the tiles as they stand: the plain page, the cats, the scenes, then the student's pictures, then "add"
+    const names = await page.evaluate( ( scenes ) => scenes.map( ( v ) => { const b = document.querySelector( `#backdrop-grid button[data-backdrop="${ v }"]` ); return b ? b.textContent.trim() : '(no tile)'; } ), SCENES );
+    const row = ( ...own ) => [ 'Mặc định', 'Mèo', ...names, ...own, 'Thêm ảnh' ].join( ' | ' );
     await tap( '#btn-display' );
     let got = await look();
-    if ( got.tiles !== 'Mặc định | Mèo | Thêm ảnh' || got.pressed !== 'Mặc định' || got.row ) fail( 'own', 'the row before any picture: ' + JSON.stringify( got ) );
+    if ( got.tiles !== row() || got.pressed !== 'Mặc định' || got.row ) fail( 'own', 'the row before any picture: ' + JSON.stringify( got ) );
+    // a scene is one tap away; it has a strength of its own and nothing to remove
+    for ( const [ i, scene ] of SCENES.entries() ) {
+      await tap( tile( scene ) ); got = await look();
+      if ( got.backdrop !== scene || got.pressed !== names[ i ] || ! got.row || got.remove || got.strength !== 'medium' || got.calm ) fail( 'own', `the scene ${ scene } after one tap: ` + JSON.stringify( got ) );
+    }
+    if ( SCENES.length ) {
+      const scene = SCENES[ 0 ];
+      await tap( tile( scene ) ); await tap( '#calm-seg button[data-calm="soft"]' ); got = await look();
+      if ( got.backdrop !== scene || got.calm !== 'soft' || got.strength !== 'soft' ) fail( 'own', `the scene ${ scene } made soft: ` + JSON.stringify( got ) );
+      // the cats have no strength; the scene's comes back with it
+      await tap( tile( 'cats' ) ); got = await look();
+      if ( got.backdrop !== 'cats' || got.calm || got.row ) fail( 'own', 'the cats after a soft scene: ' + JSON.stringify( got ) );
+      await tap( tile( scene ) ); got = await look();
+      if ( got.backdrop !== scene || got.calm !== 'soft' ) fail( 'own', `the scene ${ scene } did not keep its strength: ` + JSON.stringify( got ) );
+      // back at "medium" and on the plain page nothing of it is left on the device
+      await tap( '#calm-seg button[data-calm="medium"]' ); await tap( tile( 'default' ) ); got = await look();
+      const left = ( await state() ).settings;
+      if ( got.backdrop || got.calm || got.row || /backdrop/.test( left || '' ) ) fail( 'own', 'the plain page after a scene: ' + JSON.stringify( got ) + ' settings: ' + left );
+    }
     // two pictures chosen in one go: two tiles, the first is behind the model
     await addPictures( page, [ A.file, B.file ] ); await behind( 'the first picture chosen was not put behind the model' );
     got = await look();
-    if ( got.tiles !== 'Mặc định | Mèo | Ảnh 1 | Ảnh 2 | Thêm ảnh' || got.pressed !== 'Ảnh 1' || ! is( got, A ) || ! got.row || got.strength !== 'medium' || got.small !== '11' ) fail( 'own', 'after two pictures were added in one go: ' + JSON.stringify( got ) );
+    if ( got.tiles !== row( 'Ảnh 1', 'Ảnh 2' ) || got.pressed !== 'Ảnh 1' || ! is( got, A ) || ! got.row || ! got.remove || got.strength !== 'medium' || got.small !== '11' ) fail( 'own', 'after two pictures were added in one go: ' + JSON.stringify( got ) );
     await tap( '#calm-seg button[data-calm="soft"]' );
     // one tap to the second picture, which has its own strength
     await tap( ownTile( 1 ) ); await behind( 'the second picture was not put behind the model' ); got = await look();
@@ -421,9 +529,9 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
     await tap( ownTile( 0 ) ); await behind( 'the first picture did not come back' ); got = await look();
     if ( ! is( got, A ) || got.calm !== 'soft' ) fail( 'own', 'back on the first picture: ' + JSON.stringify( got ) );
     // the cats and the plain page are one tap away, and the pictures stay in the row
-    await tap( '#backdrop-grid button[data-backdrop="cats"]' ); got = await look();
+    await tap( tile( 'cats' ) ); got = await look();
     if ( got.backdrop !== 'cats' || got.row || got.pressed !== 'Mèo' || got.small !== '11' ) fail( 'own', 'the cats after a picture: ' + JSON.stringify( got ) );
-    await tap( '#backdrop-grid button[data-backdrop="default"]' ); got = await look();
+    await tap( tile( 'default' ) ); got = await look();
     if ( got.backdrop || got.row || got.pressed !== 'Mặc định' ) fail( 'own', 'the plain page after the cats: ' + JSON.stringify( got ) );
     await tap( ownTile( 0 ) ); await behind( 'the first picture did not come back after the plain page' );
     // all of it is kept over a reload, in the pictures' own database
@@ -436,43 +544,52 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
     let keys = await kept();
     if ( keys !== 'background,background,thumb,thumb' ) fail( 'own', 'kept in the pictures\' database: ' + keys );
     await tap( '#btn-display' ); got = await look();
-    if ( got.tiles !== 'Mặc định | Mèo | Ảnh 1 | Ảnh 2 | Thêm ảnh' || got.small !== '11' ) fail( 'own', 'the row after a reload: ' + JSON.stringify( got ) );
+    if ( got.tiles !== row( 'Ảnh 1', 'Ảnh 2' ) || got.small !== '11' ) fail( 'own', 'the row after a reload: ' + JSON.stringify( got ) );
     await tap( ownTile( 1 ) ); await behind( 'the second picture did not come back after a reload' ); got = await look();
     if ( ! is( got, B ) || got.calm !== 'vivid' ) fail( 'own', 'after a reload the second picture: ' + JSON.stringify( got ) );
     // taking one picture away leaves the other
     await tap( '#own-remove' ); got = await look(); keys = await kept();
-    if ( got.backdrop || got.row || got.tiles !== 'Mặc định | Mèo | Ảnh 1 | Thêm ảnh' || got.pressed !== 'Mặc định' || keys !== 'background,thumb' ) fail( 'own', 'one picture was not taken away alone: ' + JSON.stringify( got ) + ' kept: ' + keys );
+    if ( got.backdrop || got.row || got.tiles !== row( 'Ảnh 1' ) || got.pressed !== 'Mặc định' || keys !== 'background,thumb' ) fail( 'own', 'one picture was not taken away alone: ' + JSON.stringify( got ) + ' kept: ' + keys );
     await tap( ownTile( 0 ) ); await behind( 'the first picture went with the second' ); got = await look();
     if ( ! is( got, A ) || got.calm !== 'soft' ) fail( 'own', 'the first picture is not the one shown after the second was removed: ' + JSON.stringify( got ) );
     await tap( '#own-remove' ); got = await look(); keys = await kept();
     const end = await state();
-    if ( got.backdrop || got.row || keys || got.tiles !== 'Mặc định | Mèo | Thêm ảnh' || /backdrop/.test( end.settings || '' ) ) fail( 'own', 'the last picture was not removed: ' + JSON.stringify( got ) + ' kept: ' + keys + ' settings: ' + end.settings );
+    if ( got.backdrop || got.row || keys || got.tiles !== row() || /backdrop/.test( end.settings || '' ) ) fail( 'own', 'the last picture was not removed: ' + JSON.stringify( got ) + ' kept: ' + keys + ' settings: ' + end.settings );
     // a file that is not a picture is turned down with a message, and adds nothing
     await page.locator( '#own-file' ).setInputFiles( [ { name: 'notes.jpg', mimeType: 'image/jpeg', buffer: Buffer.from( 'not a picture' ) } ] );
     await page.waitForFunction( () => { const n = document.getElementById( 'notice' ); return n && ! n.hidden && n.textContent.trim(); }, null, { timeout: 15000 } ).catch( () => fail( 'own', 'no message for a file that is not a picture' ) );
     got = await look();
     const said = await page.evaluate( () => document.getElementById( 'notice' ).textContent.trim() );
-    if ( said !== 'Có ảnh không mở được.' || got.tiles !== 'Mặc định | Mèo | Thêm ảnh' || got.backdrop ) fail( 'own', `a file that is not a picture: "${ said }" ${ JSON.stringify( got ) }` );
+    if ( said !== 'Có ảnh không mở được.' || got.tiles !== row() || got.backdrop ) fail( 'own', `a file that is not a picture: "${ said }" ${ JSON.stringify( got ) }` );
     await tap( '#btn-display' ).catch( () => {} );
   }
   if ( run( 'boot' ) ) {
-    // the cats saved on the device are on <html> when the page's own first script has run, before any module
-    await page.evaluate( () => { window.skullApp.themes.setBackdrop( 'cats' ); } );
-    await page.addInitScript( () => { document.addEventListener( 'DOMContentLoaded', () => { window.__backdropAtStart = document.documentElement.getAttribute( 'data-backdrop' ); } ); } );
-    await page.reload(); await loaded( page );
-    const at = await page.evaluate( () => window.__backdropAtStart );
-    if ( at !== 'cats' ) fail( 'boot', `the saved cats were not on the page before the first paint (${ at })` );
+    // what is saved on the device is on <html> as soon as the page's body begins (its first script has run,
+    // no module has): the cats, and each scene at its strength
+    await page.addInitScript( () => { new MutationObserver( ( list, o ) => {
+      if ( ! document.body ) return;
+      o.disconnect(); const r = document.documentElement;
+      window.__backdropAtStart = [ r.getAttribute( 'data-backdrop' ), r.getAttribute( 'data-calm' ), window.skullApp ? 'the app had started' : null ].join();
+    } ).observe( document, { childList: true, subtree: true } ); } );
+    for ( const [ back, calm ] of [ [ 'cats', null ], ...SCENES.map( ( scene, i ) => [ scene, i % 2 ? 'vivid' : 'soft' ] ) ] ) {
+      await page.evaluate( ( [ back, calm ] ) => { const t = window.skullApp.themes; t.setBackdrop( back ); if ( calm ) t.setCalm( calm ); }, [ back, calm ] );
+      await page.reload(); await loaded( page );
+      const at = await page.evaluate( () => window.__backdropAtStart ), want = [ back, calm, null ].join();
+      if ( at !== want ) fail( 'boot', `the saved ${ back } was not on the page before the first paint ("${ at }", should be "${ want }")` );
+    }
   }
   if ( page.problems.length ) fail( 'own', page.problems.join( '; ' ) );
   await ctx.close();
   if ( run( 'boot' ) ) {
-    // the address's own choice shows the cats on a device that never chose them, and is not written
-    const o = await openApp( browser, base, '?section=skull&lang=vi&backdrop=cats', 'portrait' );
-    const at = await o.page.evaluate( () => ( { backdrop: document.documentElement.getAttribute( 'data-backdrop' ), pressed: document.querySelector( '#backdrop-grid button[aria-pressed="true"]' )?.dataset.backdrop, settings: localStorage.getItem( 'skull.settings' ) } ) );
-    if ( at.backdrop !== 'cats' || at.pressed !== 'cats' ) fail( 'boot', 'backdrop=cats in the address does not show the cats: ' + JSON.stringify( at ) );
-    if ( /backdrop/.test( at.settings || '' ) ) fail( 'boot', 'the address\'s choice was written to the device: ' + at.settings );
-    if ( o.page.problems.length ) fail( 'boot', o.page.problems.join( '; ' ) );
-    await o.ctx.close();
+    // the address's own choice shows a background on a device that never chose one, and is not written
+    for ( const back of [ 'cats', ...SCENES.slice( - 1 ) ] ) {
+      const o = await openApp( browser, base, '?section=skull&lang=vi&backdrop=' + back, 'portrait' );
+      const at = await o.page.evaluate( () => ( { backdrop: document.documentElement.getAttribute( 'data-backdrop' ), pressed: document.querySelector( '#backdrop-grid button[aria-pressed="true"]' )?.dataset.backdrop, settings: localStorage.getItem( 'skull.settings' ) } ) );
+      if ( at.backdrop !== back || at.pressed !== back ) fail( 'boot', `backdrop=${ back } in the address does not show it: ` + JSON.stringify( at ) );
+      if ( /backdrop/.test( at.settings || '' ) ) fail( 'boot', 'the address\'s choice was written to the device: ' + at.settings );
+      if ( o.page.problems.length ) fail( 'boot', o.page.problems.join( '; ' ) );
+      await o.ctx.close();
+    }
   }
   done( 'own', 'plain', 'boot' );
 }

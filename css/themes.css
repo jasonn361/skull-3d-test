@@ -1,15 +1,17 @@
 /* Backgrounds (Display menu: "Hình nền"). Behind the model the page shows its own two colours, the
-   app's cats ("Mèo") or a picture of the student's own. Only the background changes: the app's
-   colours stay as they are (person, 2026-12-22), and no layout, size, spacing or font rule lives
-   here, so no label wraps or moves.
-   <html data-theme="dark|light"> stays the brightness; <html data-backdrop="cats|own"> marks the
-   background chosen (js/themes.js; none = the page as it always was, untouched by this file).
-   The cats are this app's own drawings (tools/themes/make_art.mjs), one picture for each brightness.
+   app's cats ("Mèo"), one of the app's painted scenes ("Đồi cỏ", ...) or a picture of the student's
+   own. Only the background changes: the app's colours stay as they are (person, 2026-12-22), and
+   no layout, size, spacing or font rule lives here (but the pill of the loading words over a
+   picture), so no label wraps or moves.
+   <html data-theme="dark|light"> stays the brightness; <html data-backdrop="cats|<scene>|own"> marks
+   the background chosen (js/themes.js; none = the page as it always was, untouched by this file).
+   The cats and the scenes are this app's own pictures (tools/themes/make_art.mjs, paint_scenes.py),
+   one for each brightness.
 
    The background, back to front: the page's two colours (--bg1 to --bg2), the picture (--bg-art), a
-   veil that calms a picture of the student's own (--bg-veil), the soft patch the model stands on
-   (the app's --bg-spot; a stronger one of this file's own, --bg-patch, over a picture of the
-   student's). None of the app's own tokens is set here. Pictures saved in notes use the page's two
+   veil that calms a scene or a picture of the student's own (--bg-veil), the soft patch the model
+   stands on (the app's --bg-spot; a stronger one of this file's own, --bg-patch, over a scene or a
+   picture). None of the app's own tokens is set here. Pictures saved in notes use the page's two
    colours only (js/still.js), so they are the same with any background. */
 :root { --bg-art: none; --bg-art-at: center bottom; --bg-veil: linear-gradient(transparent, transparent); }
 :root[data-backdrop] body {
@@ -20,18 +22,29 @@
 :root[data-backdrop="cats"] { --bg-art: url(../themes/cats_night.svg); }
 :root[data-backdrop="cats"][data-theme="light"] { --bg-art: url(../themes/cats_day.svg); }
 
-/* ---- a picture of the student's own: a veil in the page's colour calms it, and the model's patch is stronger ---- */
-:root[data-backdrop="own"] {
-  --bg-art: var(--bg-own, none); --bg-art-at: center center;
+/* ---- the app's painted scenes: a day picture for the light page, a night one for the dark page ---- */
+:root[data-backdrop="hills"] { --bg-art: url(../themes/hills_night.jpg); }
+:root[data-backdrop="hills"][data-theme="light"] { --bg-art: url(../themes/hills_day.jpg); }
+:root[data-backdrop="lanterns"] { --bg-art: url(../themes/lanterns_night.jpg); }
+:root[data-backdrop="lanterns"][data-theme="light"] { --bg-art: url(../themes/lanterns_day.jpg); }
+
+/* ---- a picture of the student's own ---- */
+:root[data-backdrop="own"] { --bg-art: var(--bg-own, none); --bg-art-at: center center; }
+
+/* ---- a scene or a picture behind the model: a veil in the page's colour calms it (its strength is
+   the student's choice: data-calm), and the model's patch is stronger ---- */
+:root[data-backdrop]:not([data-backdrop="cats"]) {
   --bg-patch: radial-gradient(ellipse 62% 54% at 50% 47%, rgba(124, 138, 160, 0.5), rgba(124, 138, 160, 0.36) 40%, rgba(124, 138, 160, 0) 74%);
   --bg-veil: linear-gradient(rgba(16, 19, 25, var(--bg-calm, 0.35)), rgba(16, 19, 25, var(--bg-calm, 0.35)));
 }
-:root[data-backdrop="own"][data-theme="light"] {
+:root[data-backdrop]:not([data-backdrop="cats"])[data-theme="light"] {
   --bg-patch: radial-gradient(ellipse 64% 54% at 50% 46%, rgba(238, 242, 247, 0.88), rgba(238, 242, 247, 0.68) 42%, rgba(238, 242, 247, 0) 76%);
   --bg-veil: linear-gradient(rgba(244, 246, 249, var(--bg-calm, 0.35)), rgba(244, 246, 249, var(--bg-calm, 0.35)));
 }
-:root[data-backdrop="own"][data-calm="vivid"] { --bg-calm: 0.12; }
-:root[data-backdrop="own"][data-calm="soft"] { --bg-calm: 0.6; }
+:root[data-backdrop][data-calm="vivid"] { --bg-calm: 0.12; }
+:root[data-backdrop][data-calm="soft"] { --bg-calm: 0.6; }
+/* the words shown while the model loads would stand on the picture: they get the panel's fill */
+:root[data-backdrop]:not([data-backdrop="cats"]) .loading { padding: 8px 14px; border-radius: 12px; background: var(--panel); color: var(--text); }
 
 /* the credits link stands straight on the background: over a picture it gets the panel's fill */
 :root[data-backdrop] #credits-link { background: var(--panel); color: var(--text); }
@@ -46,9 +59,13 @@
 :root[data-theme="light"] .backdrop-view { background-image: linear-gradient(180deg, #F4F6F9, #DDE3EA); }
 #backdrop-grid [data-backdrop="cats"] .backdrop-view { background: url(../themes/cats_night.svg) -35px bottom / 224px auto no-repeat, linear-gradient(180deg, #232A36, #12151B); } /* the first cats, large enough to see */
 :root[data-theme="light"] #backdrop-grid [data-backdrop="cats"] .backdrop-view { background: url(../themes/cats_day.svg) -35px bottom / 224px auto no-repeat, linear-gradient(180deg, #F4F6F9, #DDE3EA); }
+#backdrop-grid [data-backdrop="hills"] .backdrop-view { background-image: url(../themes/hills_night_s.jpg); }
+:root[data-theme="light"] #backdrop-grid [data-backdrop="hills"] .backdrop-view { background-image: url(../themes/hills_day_s.jpg); }
+#backdrop-grid [data-backdrop="lanterns"] .backdrop-view { background-image: url(../themes/lanterns_night_s.jpg); }
+:root[data-theme="light"] #backdrop-grid [data-backdrop="lanterns"] .backdrop-view { background-image: url(../themes/lanterns_day_s.jpg); }
 /* the "add pictures" tile: a plus on a dashed frame */
 #backdrop-add .backdrop-view { background: none; border-style: dashed; border-color: currentColor; font-size: 24px; line-height: 1; opacity: 0.75; }
 #own-row { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
-#own-row[hidden] { display: none; }
+#own-row[hidden], #own-remove[hidden] { display: none; }
 #own-remove { align-self: stretch; min-height: 44px; padding: 6px 8px; line-height: 1.25; border-radius: 10px; background: var(--hover); }
 .own-note { margin: 4px 6px 0; font-size: 13px; color: var(--muted); }

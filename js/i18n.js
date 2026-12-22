@@ -27,10 +27,12 @@ const EXTRA = {
   keep_hint: { en: 'To see several parts together: tap “{isolate}”, then add more from the “{parts}” list.', vi: 'Xem nhiều phần cùng lúc: bấm “{isolate}”, rồi chọn thêm trong “{parts}”.' },
   keep_count: { en: 'Showing {n} of {total} parts. Add more from the “{parts}” list.', vi: 'Đang hiện {n}/{total} phần. Chọn thêm trong “{parts}”.' },
   // stage 1 (from the strings file of the build plan; {name} slots are filled by the page)
-  // the background: the app's cats or the student's own pictures (js/themes.js; Display menu)
+  // the background: the app's cats, its painted scenes or the student's own pictures (js/themes.js; Display menu)
   backdrop_label: { en: 'Wallpaper', vi: 'Hình nền' },
   backdrop_default: { en: 'Default', vi: 'Mặc định' },
   backdrop_cats: { en: 'Cats', vi: 'Mèo' },
+  backdrop_hills: { en: 'Hills', vi: 'Đồi cỏ' },
+  backdrop_lanterns: { en: 'Lanterns', vi: 'Đèn lồng' },
   backdrop_pic: { en: 'Picture {n}', vi: 'Ảnh {n}' },
   backdrop_add: { en: 'Add pictures', vi: 'Thêm ảnh' },
   calm_label: { en: 'Picture strength', vi: 'Độ rõ của ảnh' },

@@ -1,8 +1,8 @@
 // Backgrounds (Display menu: "Hình nền"). Behind the model the page shows its own two colours
-// ("Mặc định"), the app's cats ("Mèo") or a picture of the student's own. Only the background
-// changes (css/themes.css): the app's colours stay as they are, in the dark and in the light look.
-// The student can keep several pictures side by side and change between them with one tap; each
-// picture remembers its own strength.
+// ("Mặc định"), the app's cats ("Mèo"), one of the app's painted scenes ("Đồi cỏ", ...) or a picture
+// of the student's own. Only the background changes (css/themes.css): the app's colours stay as they
+// are, in the dark and in the light look. The student can keep several pictures side by side and
+// change between them with one tap; each scene and each picture remembers its own strength.
 //
 // Kept on this device: the choice with the other display settings (skull.settings: backdrop,
 // backdropPics, backdropCalm; an older version of the app ignores and keeps them), the pictures in a
@@ -10,11 +10,13 @@
 // not touched). That database is made only once a picture is chosen. A picture is made smaller on
 // this device and goes nowhere else.
 //
-// The inline script in index.html sets data-backdrop for the cats before the first paint; this
-// module sets it again the same way, brings the pictures back, and runs the menu row.
+// The inline script in index.html sets data-backdrop (and data-calm) for the cats and the scenes
+// before the first paint (its list of names must match BUILT_IN here); this module sets them again
+// the same way, brings the pictures back, and runs the menu row.
 import { t, fill } from './i18n.js';
 
-export const BUILT_IN = [ 'default', 'cats' ];
+export const SCENES = [ 'hills', 'lanterns' ]; // the app's painted scenes: themes/<name>_day.jpg, _night.jpg and their small copies (_s)
+export const BUILT_IN = [ 'default', 'cats', ...SCENES ];
 export const CALMS = [ 'vivid', 'medium', 'soft' ];
 
 const SETTINGS_KEY = 'skull.settings';
@@ -113,8 +115,8 @@ export class Themes {
     this.notice = notice; // ( key ) => void: a short message by its text key
     const s = readSettings(), preset = params ? params.get( 'backdrop' ) : null;
     this.pics = Array.isArray( s.backdropPics ) ? [ ...new Set( s.backdropPics.filter( isId ) ) ] : []; // the student's pictures kept on this device, in the order they were added
-    this.calms = {}; // picture -> 'vivid' | 'soft' ('medium' is not written)
-    if ( s.backdropCalm && typeof s.backdropCalm === 'object' ) for ( const id of this.pics ) if ( [ 'vivid', 'soft' ].includes( s.backdropCalm[ id ] ) ) this.calms[ id ] = s.backdropCalm[ id ];
+    this.calms = {}; // scene or picture -> 'vivid' | 'soft' ('medium' is not written)
+    if ( s.backdropCalm && typeof s.backdropCalm === 'object' ) for ( const id of [ ...SCENES, ...this.pics ] ) if ( [ 'vivid', 'soft' ].includes( s.backdropCalm[ id ] ) ) this.calms[ id ] = s.backdropCalm[ id ];
     const saved = typeof s.backdrop === 'string' && ( BUILT_IN.includes( s.backdrop ) || ( s.backdrop.startsWith( OWN ) && this.pics.includes( s.backdrop.slice( OWN.length ) ) ) ) ? s.backdrop : 'default';
     // the address's choice holds for this visit until one is made by hand (it is not written)
     this.saved = saved;
@@ -135,7 +137,10 @@ export class Themes {
 
   // the student's picture chosen as the background (its id), if one is
   get picId() { return this.current.startsWith( OWN ) ? this.current.slice( OWN.length ) : null; }
-  get calm() { return this.calms[ this.picId ] || 'medium'; }
+  // the app's scene chosen as the background (its name), if one is
+  get scene() { return SCENES.includes( this.current ) ? this.current : null; }
+  // the strength of the scene or picture that is the background now
+  get calm() { return this.calms[ this.picId || this.scene ] || 'medium'; }
   // that picture is the one behind the model
   get shown() { const id = this.picId; return !! id && !! this.own && this.own.id === id; }
   // ... or is on its way from the database
@@ -143,10 +148,10 @@ export class Themes {
 
   apply() {
     const r = document.documentElement, set = ( k, v ) => { if ( v ) r.setAttribute( k, v ); else r.removeAttribute( k ); };
-    const shown = this.shown;
+    const shown = this.shown, scene = this.scene;
     // a picture only once it is there: while it is on its way, and when it cannot be brought back, the page's own background
-    set( 'data-backdrop', shown ? 'own' : this.current === 'cats' ? 'cats' : '' );
-    set( 'data-calm', shown && this.calm !== 'medium' ? this.calm : '' );
+    set( 'data-backdrop', shown ? 'own' : this.current === 'cats' || scene ? this.current : '' );
+    set( 'data-calm', ( shown || scene ) && this.calm !== 'medium' ? this.calm : '' );
     if ( shown ) r.style.setProperty( '--bg-own', 'url("' + this.own.url + '")' ); else r.style.removeProperty( '--bg-own' );
     if ( this.coming ) this._fetch( this.picId );
     this.sync();
@@ -160,10 +165,10 @@ export class Themes {
       localStorage.setItem( SETTINGS_KEY, JSON.stringify( s ) );
     } catch ( e ) { /* private mode */ }
   }
-  // what is written: the pictures that are kept, their strengths, and the choice (a picture that is not kept is not written as the choice)
+  // what is written: the pictures that are kept, the strengths (of the scenes and of those pictures), and the choice (a picture that is not kept is not written as the choice)
   _saveAll() {
     const kept = this.pics.filter( ( id ) => ! this.unkept.has( id ) ), calms = {};
-    for ( const id of kept ) if ( this.calms[ id ] ) calms[ id ] = this.calms[ id ];
+    for ( const id of [ ...SCENES, ...kept ] ) if ( this.calms[ id ] ) calms[ id ] = this.calms[ id ];
     if ( this.byHand ) this.saved = this.current;
     const id = this.saved.startsWith( OWN ) ? this.saved.slice( OWN.length ) : null;
     this._save( {
@@ -173,16 +178,16 @@ export class Themes {
     } );
   }
 
-  // 'default', 'cats' or 'pic:' + a picture's id
+  // 'default', 'cats', a scene's name or 'pic:' + a picture's id
   setBackdrop( v ) {
     this.current = BUILT_IN.includes( v ) || ( typeof v === 'string' && v.startsWith( OWN ) && this.pics.includes( v.slice( OWN.length ) ) ) ? v : 'default';
     this.byHand = true;
     this._saveAll();
     this.apply();
   }
-  // the strength of the picture that is the background now
+  // the strength of the scene or picture that is the background now
   setCalm( v ) {
-    const id = this.picId;
+    const id = this.picId || this.scene;
     if ( ! id ) return;
     v = oneOf( v, CALMS, 'medium' );
     if ( v === 'medium' ) delete this.calms[ id ]; else this.calms[ id ] = v;
@@ -310,7 +315,9 @@ export class Themes {
     }
     grid.querySelectorAll( 'button[data-backdrop]' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset.backdrop === this.current ) ) );
     root.querySelectorAll( '#calm-seg button' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset.calm === this.calm ) ) );
-    const row = root.querySelector( '#own-row' );
-    if ( row ) row.hidden = ! this.picId;
+    // a scene or a picture has a strength; only a picture of the student's own can be removed
+    const row = root.querySelector( '#own-row' ), remove = root.querySelector( '#own-remove' );
+    if ( row ) row.hidden = ! this.picId && ! this.scene;
+    if ( remove ) remove.hidden = ! this.picId;
   }
 }
