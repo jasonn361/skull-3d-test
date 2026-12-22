@@ -18,16 +18,19 @@ from shapely.geometry.polygon import orient
 
 
 class Mesh:
-    def __init__(self, pos=None, nrm=None, tri=None):
+    def __init__(self, pos=None, nrm=None, tri=None, pale=False):
         self.pos = np.zeros((0, 3)) if pos is None else np.asarray(pos, float)
         self.nrm = np.zeros((0, 3)) if nrm is None else np.asarray(nrm, float)
         self.tri = np.zeros((0, 3), np.int64) if tri is None else np.asarray(tri, np.int64)
+        # which corners the app draws in its pale tone (js/cel-material.js: tendon, COLOR_0 alpha 0): every other ring of a disc
+        self.pale = np.broadcast_to(np.asarray(pale, bool), (len(self.pos),)).copy()
 
     def add(self, other):
         n = len(self.pos)
         self.pos = np.vstack([self.pos, other.pos])
         self.nrm = np.vstack([self.nrm, other.nrm])
         self.tri = np.vstack([self.tri, other.tri + n])
+        self.pale = np.concatenate([self.pale, other.pale])
         return self
 
     def transformed(self, m4):
@@ -36,7 +39,7 @@ class Mesh:
         nm = np.linalg.inv(m4[:3, :3]).T
         n = self.nrm @ nm.T
         n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-        out = Mesh(p, n, self.tri.copy())
+        out = Mesh(p, n, self.tri.copy(), self.pale)
         if np.linalg.det(m4[:3, :3]) < 0:
             out.tri = out.tri[:, [0, 2, 1]]
         return out
@@ -298,11 +301,11 @@ def weld(m, tol=1e-7):
     used = np.unique(m.tri.reshape(-1))
     remap = np.full(len(m.pos), -1)
     remap[used] = np.arange(len(used))
-    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri])
-    key = np.round(np.hstack([m.pos / tol, m.nrm * 1000]))
+    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri], m.pale[used])
+    key = np.round(np.hstack([m.pos / tol, m.nrm * 1000] + ([m.pale[:, None]] if m.pale.any() else [])))
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     inv = inv.reshape(-1)
-    return Mesh(m.pos[first], m.nrm[first], inv[m.tri])
+    return Mesh(m.pos[first], m.nrm[first], inv[m.tri], m.pale[first])
 
 
 # ------------------------------------------------------------------ file
@@ -344,11 +347,15 @@ def write_glb(path, parts, copyright_text):
         accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
         attrs['NORMAL'] = len(accessors) - 1
         attrs['_SNORMAL'] = attrs['NORMAL']        # the shape normal is the surface normal here: stored once
-        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both
-        v = view(np.full((n, 4), 255, np.uint8).tobytes(), 34962)
-        views[v]['byteStride'] = 4
-        accessors.append({'bufferView': v, 'componentType': 5121, 'count': n, 'type': 'VEC4', 'normalized': True})
-        attrs['COLOR_0'] = attrs['_AUX'] = len(accessors) - 1
+        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both (but for the pale corners)
+        for names, pale in ((('COLOR_0', '_AUX'), None),) + ((('COLOR_0',), m.pale),) * bool(m.pale.any()):
+            c = np.full((n, 4), 255, np.uint8)
+            if pale is not None:
+                c[pale, 3] = 0
+            v = view(c.tobytes(), 34962)
+            views[v]['byteStride'] = 4
+            accessors.append({'bufferView': v, 'componentType': 5121, 'count': n, 'type': 'VEC4', 'normalized': True})
+            attrs.update({k: len(accessors) - 1 for k in names})
         idx = m.tri.reshape(-1)
         if n < 65536:
             data, ct = idx.astype(np.uint16).tobytes(), 5123

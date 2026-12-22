@@ -5,10 +5,14 @@
 # writes those marks out (surfaces.npz: "<object>__v", "__f", "__c" = points, triangles, joint surface or not); the app's
 # full-detail limb bones are the same meshes, so every triangle finds its mark by its place.
 # Left out: the fibrous joint between tibia and fibula above the ankle (no cartilage there: VTT 5.2.1.10.2 "khớp sợi").
+# The spine: the facets of the joints between the vertebrae and those for the ribs. A few of its bones have fewer triangles in
+# the app than in the source: there a triangle is marked when most of it lies on marked faces. The source marks the ends of
+# the vertebral bodies too: those are left out here (no joint cartilage; the disc's cartilage end plates: spine_cut.py). It
+# leaves C7 bare: its facets are the faces that lie opposite the marked ones of C6 and T1.
 # Filled in: the groove between the humerus' capitulum and trochlea, in which the rim of the radius' head runs (Gray's
 # Anatomy; Fornalski 2003, "a point of articulation for the rim of the radial head"); the source leaves it bare.
 #
-# Run (needs only numpy): python3 tools/bone_tissue/joint_marks.py /path/to/surfaces.npz
+# Run (needs only numpy): python3 tools/bone_tissue/joint_marks.py /path/to/surfaces.npz [limbs|spine]   (one half only: the other's marks stay)
 import base64
 import json
 import os
@@ -20,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(HERE, 'joint_marks.json')
 MODELS = ('models/lower_limb/lower_limb_full.glb', 'models/upper_limb/upper_limb_full.glb')
+SPINE = 'models/vertebral_column/vertebral_column_full.glb'
 
 _MARKS = None
 
@@ -41,10 +46,56 @@ def parts_of(path):
     return [x['name'] for x in j['nodes'] if 'mesh' in x and x['name'].endswith('_r')]
 
 
-def main():
+def spine(Z):
+    """The marks of the vertebrae and the sacrum: {part: true for each triangle that belongs to a joint facet}."""
+    from femur_cut import read_part
+    from joint_surface import Near, areas, dots, normals, pieces
+    names = {'atlas': 'Atlas (C1)', 'axis': 'Axis (C2)', 'sacrum': 'Sacrum'}
+    names.update({'vertebra_%s%d' % (r, i): 'Vertebra %s%d' % (r.upper(), i) for r, a, b in (('c', 3, 7), ('t', 1, 12), ('l', 1, 5)) for i in range(a, b + 1)})
+    out, mesh = {}, {}
+    for part, name in names.items():
+        P, I = mesh[part] = read_part(os.path.join(ROOT, SPINE), part)
+        v, f, c = Z[name + '__v'], Z[name + '__f'], Z[name + '__c'].astype(bool)
+        v = np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1)                    # Blender's axes to the app's
+        S, t = dots(v, f, 0.0009)
+        q, k = dots(P, I, 0.0012)
+        i, _ = Near(S, 0.0015)(q)
+        same = (i >= 0) & ((normals(P, I)[k] * normals(v, f)[t[i]]).sum(1) > 0.3)
+        on = np.bincount(k, same & c[t[i]], len(I)) > 0.5 * np.bincount(k, minlength=len(I))
+        # the ends of the bodies: large marked areas about the middle; what looks to the side at their corners, in the
+        # chest, is a facet for a rib's head
+        _, one, w = np.unique(np.round(P * 1e6).astype(np.int64), axis=0, return_index=True, return_inverse=True)
+        F, a, n = w.ravel()[I], areas(P, I), normals(P, I)
+        lab = pieces(F, on)
+        rib = (np.abs(n[:, 0]) > 0.6) & (np.abs(n[:, 1]) < 0.7) & part.startswith('vertebra_t')
+        for j in range(lab.max() + 1):
+            m = lab == j
+            if abs((P[I[m]].mean(1)[:, 0] * a[m]).sum() / a[m].sum()) < 0.003 and a[m].sum() > 100e-6 and part != 'axis' or \
+                    part == 'axis' and P[I[m]].mean(1)[:, 1].mean() < 1.522 and np.abs((n[m, 1] * a[m]).sum() / a[m].sum()) > 0.9:
+                on[m & ~rib] = False
+        lab = pieces(F, on)
+        for j in range(lab.max() + 1):
+            if a[lab == j].sum() < 12e-6:                                # (crumbs)
+                on[lab == j] = False
+        out[part] = on
+    # C7: opposite its neighbours' facets
+    P, I = mesh['vertebra_c7']
+    q, k = dots(P, I, 0.0012)
+    for part, side in (('vertebra_c6', -1), ('vertebra_t1', 1)):         # C6's lower facets, T1's upper ones
+        Q, K = mesh[part]
+        n = normals(Q, K)
+        S, t = dots(Q, K[out[part] & (n[:, 1] * side > 0.3)], 0.0012)
+        n = n[out[part] & (n[:, 1] * side > 0.3)]
+        i, _ = Near(S, 0.004)(q)
+        face = (i >= 0) & ((normals(P, I)[k] * n[t[i]]).sum(1) < -0.7)
+        out['vertebra_c7'] |= np.bincount(k, face, len(I)) > 0.5 * np.bincount(k, minlength=len(I))
+    return out
+
+
+def limbs(Z):
+    """The marks of the limb bones, the same."""
     from femur_cut import read_part
     from joint_surface import dots, nearest, pieces
-    Z = np.load(sys.argv[1])
     src = {}
     for k in Z.files:
         if k.endswith('.r__c'):
@@ -94,9 +145,20 @@ def main():
     a, b = (dots(P, I[lab == k], 0.0008)[0] for k in range(lab.max() + 1) if c[lab == k][:, 1].mean() < P[:, 1].min() + 0.05)
     low = np.where(~on & (c[:, 1] < P[:, 1].min() + 0.04))[0]
     on[low[nearest(c[low], a)[1] + nearest(c[low], b)[1] < 0.0076]] = True
-    out = {'about': 'Joint surfaces of the app\'s limb bones (full detail), one bit per triangle, first triangle first: tools/bone_tissue/joint_marks.py. '
+    return bones
+
+
+def main():
+    Z, only = np.load(sys.argv[1]), sys.argv[2:]
+    old = json.load(open(OUT, encoding='utf-8'))['bones'] if only else {}
+    bones = {}
+    for name, half in (('limbs', limbs), ('spine', spine)):
+        if name in only or not only:
+            bones.update(half(Z))
+    new = {k: {'triangles': len(v), 'marked': int(v.sum()), 'on': base64.b64encode(np.packbits(v).tobytes()).decode()} for k, v in bones.items()}
+    out = {'about': 'Joint surfaces of the app\'s limb bones and vertebrae (full detail), one bit per triangle, first triangle first: tools/bone_tissue/joint_marks.py. '
                     'From Z-Anatomy (CC BY-SA 4.0): the faces that carry its "Cartilage" material.',
-           'bones': {k: {'triangles': len(v), 'marked': int(v.sum()), 'on': base64.b64encode(np.packbits(v).tobytes()).decode()} for k, v in sorted(bones.items())}}
+           'bones': dict(sorted({**old, **new}.items()))}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write('\n')
