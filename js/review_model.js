@@ -189,12 +189,45 @@ export class ReviewModel {
     v.flyTo( pose, ms );
   }
 
+  // the part of the picture that no bar and not the panel covers, in CSS px of the canvas
+  freeBox() {
+    const v = this.viewer, ins = v.insets, canvas = v.canvas.getBoundingClientRect();
+    const bars = [ 'layer-bar', 'cut-bar' ].map( ( id ) => document.getElementById( id )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
+    return { left: ins.left, right: v.width - ins.right, top: Math.max( ins.top, ...bars.map( ( b ) => b.bottom - canvas.top ) ), bottom: v.height - ins.bottom };
+  }
+  // The same for whole parts: a thigh muscle framed as a selection frames it had its upper end under the layer buttons,
+  // and "which bone does it arise from?" is about that end. The pose moves over, and back where the parts are larger than
+  // the free area. True when it changed.
+  intoFree( pose, ids ) {
+    const v = this.viewer, ins = v.insets, box = this.freeBox(), root = v.root.matrixWorld, points = v._pointsOf( ids );
+    const free = { left: box.left + CLEAR_PX, right: box.right - CLEAR_PX, top: box.top + CLEAR_PX, bottom: box.bottom - CLEAR_PX };
+    const px = v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ); // CSS px of a metre seen from a metre
+    const midX = ( ins.left + v.width - ins.right ) / 2, midY = ( ins.top + v.height - ins.bottom ) / 2;
+    const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), p = new THREE.Vector3();
+    let changed = false;
+    for ( let pass = 0; pass < 4 && points.length; pass ++ ) {
+      const eye = v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
+      new THREE.Matrix4().lookAt( eye, pose.target, v.section.frame ).extractBasis( x, y, z ); // (a flight ends upright)
+      let left = Infinity, right = - Infinity, top = Infinity, bottom = - Infinity, far = 0;
+      for ( let i = 0; i < points.length; i += 3 ) {
+        p.fromArray( points, i ).applyMatrix4( root ).sub( eye );
+        const d = - p.dot( z ), sx = midX + p.dot( x ) * px / d, sy = midY - p.dot( y ) * px / d;
+        left = Math.min( left, sx ); right = Math.max( right, sx ); top = Math.min( top, sy ); bottom = Math.max( bottom, sy ); far = Math.max( far, d );
+      }
+      const size = Math.max( ( right - left ) / ( free.right - free.left ), ( bottom - top ) / ( free.bottom - free.top ) );
+      if ( size > 1.001 ) { pose.radius *= size; changed = true; continue; } // (measured again from there)
+      const over = ( a, b, from, to ) => ( a < from ? from - a : b > to ? to - b : 0 );
+      const dx = over( left, right, free.left, free.right ), dy = over( top, bottom, free.top, free.bottom );
+      if ( Math.abs( dx ) < 0.5 && Math.abs( dy ) < 0.5 ) break;
+      pose.target = pose.target.clone().addScaledVector( x, - dx * far / px ).addScaledVector( y, dy * far / px );
+      changed = true;
+    }
+    return changed;
+  }
   // A place that would lie under a bar or the panel (the upper end of a bone framed whole, under the layer buttons on an
   // upright iPad): the pose moves over by what is missing. True when it moved.
   clearOfBars( pose, ball ) {
-    const v = this.viewer, ins = v.insets, canvas = v.canvas.getBoundingClientRect();
-    const bars = [ 'layer-bar', 'cut-bar' ].map( ( id ) => document.getElementById( id )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
-    const free = { left: ins.left, right: v.width - ins.right, top: Math.max( ins.top, ...bars.map( ( b ) => b.bottom - canvas.top ) ), bottom: v.height - ins.bottom };
+    const v = this.viewer, ins = v.insets, free = this.freeBox();
     const eye = this.app.landmarks.pins.eyeOf( pose ), x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), way = ball.center.clone().sub( eye );
     new THREE.Matrix4().lookAt( eye, pose.target, v.camera.up ).extractBasis( x, y, z );
     const px = - v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ) / way.dot( z );   // CSS px per metre at the place
@@ -258,6 +291,10 @@ export class ReviewModel {
     if ( closer && ! cut ) {
       const ball = this.ballOf( ids ), near = Math.max( SEEN_NEAREST, v.ballDistance( ball.radius, SEEN_SIZE ) );
       if ( near < eyeOf( pose ).distanceTo( ball.center ) ) pose = { ...pose, radius: near, target: ball.center };
+    }
+    if ( ! cut ) {
+      pose = { ...pose };
+      if ( this.intoFree( pose, ids ) && v.selected === ids[ 0 ] ) v._pivotHold = ids[ 0 ]; // (not glided back to the part's middle)
     }
     this.lastFrame = { theta: pose.theta, phi: pose.phi, share: best.share };
     v.focusId = null;

@@ -57,6 +57,7 @@ for ( const id of views ) {
       if ( listed !== want.join( ', ' ) ) say( 'the list says "' + listed + '", the right answer is "' + want.join( ', ' ) + '"' );
       if ( answerLine( engine, view, verdict ) !== listed ) say( 'the list says "' + listed + '" without an answer and "' + answerLine( engine, view, verdict ) + '" with one' );
       const asked = askedLine( engine, view );
+      if ( /highlighted|tô sáng/i.test( asked ) && ! view.onModel ) say( 'it asks about something highlighted, and a test marks nothing' );
       if ( ! asked || /\{\w+\}|undefined|\bq_[a-z]/.test( asked ) || ( /[._]/.test( q.item ) && asked.includes( q.item ) ) ) say( 'its question is listed as "' + asked + '"' );
     }
   }

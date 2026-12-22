@@ -80,3 +80,37 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
   }
   return rows;
 };
+
+// Every other question about a whole part ("which bone does the sartorius insert on?", "how many roots has this
+// tooth?"): how much of the part it names stands on the screen where no bar and no panel lies over it, asked one after
+// another, so that each finds the view where the part before it was looked at. Gives [ { item, share } ], one a part.
+//   after: every part, shown as the answers after a test and the dashboard's lists show it
+export const seenNamed = async ( { after = false } = {} ) => {
+  const THREE = await import( 'three' );
+  const app = window.skullApp, f = app.review, e = f.engine, v = app.viewer, c = v.canvas.getBoundingClientRect(), p = new THREE.Vector3();
+  const bars = [ '#review-panel', '#topbar', '#layer-bar', '#cut-bar' ].map( ( s ) => document.querySelector( s )?.getBoundingClientRect() ).filter( ( b ) => b?.width && b.height );
+  const clear = ( x, y ) => x > c.left && x < c.right && y > c.top && y < c.bottom && ! bars.some( ( b ) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom );
+  const fly = v.flyTo, rows = [], done = new Set();
+  v.flyTo = ( to, ms, ...rest ) => fly.call( v, to, 0, ...rest );
+  v.suspended = true;
+  try {
+    for ( const q of e.q.values() ) {
+      const view = e.view( q, {} );
+      if ( ! view?.mark || view.mark.type === 'landmark' || ( view.onModel && ! after ) || done.has( q.item ) ) continue;
+      done.add( q.item );
+      if ( after ) f.showItem( q.item ); else { f.unmark( true ); f.mark( view ); }
+      v.camera.updateMatrixWorld();
+      let all = 0, seen = 0;
+      for ( const id of view.mark.parts.map( ( x ) => f.modelPart( x ) ).filter( Boolean ) ) {
+        const mesh = v.parts.get( id ).mesh, at = mesh.geometry.getAttribute( 'position' );
+        mesh.updateWorldMatrix( true, false );
+        for ( let i = 0, step = Math.max( 1, Math.floor( at.count / 500 ) ); i < at.count; i += step ) {
+          p.fromBufferAttribute( at, i ).applyMatrix4( mesh.matrixWorld ).project( v.camera );
+          all ++; if ( mesh.visible && p.z < 1 && clear( c.left + ( p.x + 1 ) / 2 * c.width, c.top + ( 1 - p.y ) / 2 * c.height ) ) seen ++;
+        }
+      }
+      rows.push( { item: q.item, share: all ? seen / all : 0 } );
+    }
+  } finally { f.unmark(); v.flyTo = fly; v.suspended = false; }
+  return rows;
+};

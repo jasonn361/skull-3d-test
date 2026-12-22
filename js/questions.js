@@ -616,6 +616,9 @@ export class Engine {
       v.prompt = q.template === 'orientation' ? 'q_orientation' : null;
       v.back = { card: q.item, facts: q.template === 'identity' ? [] : [ q.fact ], side: q.template === 'orientation' ? 'right' : null };
     }
+    // asked about what is marked on the model: "which bone is highlighted?", but also "which FDI number does the
+    // highlighted tooth have?" (2026-12-22: in a test that tooth was not marked). Its words tell, so a new one is not missed.
+    v.onModel = q.kind === 'name_it' || q.kind === 'point_it' || q.template === 'identity' || /\bhighlighted\b/i.test( v.promptText ? v.promptText.en : '' );
     return v;
   }
   // The options of a name_it: its own when the file gives them, else those of the item's

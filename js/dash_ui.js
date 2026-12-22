@@ -319,7 +319,7 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
     const why = o && ( textOf( o.whyText ) || ( () => { const w = engine.why( engine.question( v.qid ), o.key ); const f = w && w.fact && engine.facts.get( w.fact ); return f && engine.shown( f ) ? textOf( f.text ) : ''; } )() );
     if ( why ) box.append( el( 'p', 'rv-fact', whyLine( nameOf( o.names ), why ) ) );
   }
-  if ( v.kind === 'point_it' || v.kind === 'name_it' || v.template === 'identity' ) box.append( el( 'p', 'rv-note', t( 'dash_on_model' ) ) );
+  if ( v.onModel ) box.append( el( 'p', 'rv-note', t( 'dash_on_model' ) ) );
   const nav = el( 'div', 'rv-row' );
   const prev = btn( t( 'dash_prev' ), 'rv-btn', () => onGo( shown[ at - 1 ] ) );
   prev.id = 'areview-prev';

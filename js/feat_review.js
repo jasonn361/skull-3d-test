@@ -1022,6 +1022,7 @@ class ReviewFeature {
   }
   // the model during answer review and from the dashboard's lists: the item shown, painted, framed
   showOnModel( view ) {
+    const again = this.shownView === view; // drawn again (another language): the view stays as she has it
     this.unmark( true );
     const m = view && view.mark;
     const parts = ( ( m && m.parts ) || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
@@ -1036,6 +1037,7 @@ class ReviewFeature {
       }
     } else {
       this.model.paintAsked( parts, ASKED_COLOUR );
+      if ( fresh || ! again ) this.model.frameSeen( parts, { closer: true } );
     }
     if ( this.stalePaint && ! this.painted ) this.clearPaint();
     this.stalePaint = false;
@@ -1209,17 +1211,23 @@ class ReviewFeature {
   mark( view ) {
     const m = view && view.mark;
     if ( ! m ) return;
-    // the mock exam gives no hint: the model shows the asked part only when the question is the
-    // part itself (name it, tap it, "which is this?"); a fill or a question about a part would
-    // show its answer
-    if ( this.open && this.exam && this.seq && this.seq.src === 'exam' && ! ( view.kind === 'name_it' || view.kind === 'point_it' || view.template === 'identity' ) ) { this.model.deselect(); return; }
+    const again = this.marked === view.item; // two questions about one thing in a row
+    this.marked = view.item;
+    // the mock exam gives no hint: the model shows the asked part only when the question is about
+    // what is marked (name it, tap it, "the highlighted tooth"); a fill or a question about a part
+    // would show its answer
+    if ( this.open && this.exam && this.seq && this.seq.src === 'exam' && ! view.onModel ) { this.model.deselect(); return; }
     const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
     if ( ! parts.length ) return;
     // a landmark on several parts: the part of the entry it is asked on
     if ( m.type === 'landmark' ) { const e = this.lmEntry( view.item ); if ( e ) parts[ 0 ] = e.part; }
-    // pass 4: a "tap it" question shows the part bare; a bone or group asked by name is tinted
+    // pass 4: a "tap it" question shows the part bare; a highlighted part, or a group, is tinted
     if ( view.kind === 'point_it' ) { this.model.bare( parts, m.type !== 'landmark' ); if ( m.type === 'landmark' ) { this.alone( view ); this.paintCandidates( view ); } return; }
-    if ( view.kind === 'name_it' && m.type !== 'landmark' ) { this.model.tintParts( parts ); return; }
+    if ( m.type !== 'landmark' ) {
+      if ( view.onModel || parts.length > 1 ) this.model.tintParts( parts );
+      else this.markPart( parts[ 0 ], again );
+      return;
+    }
     this.model.showParts( parts );
     const fresh = this.viewer.selected !== parts[ 0 ];
     if ( fresh ) this.host.selectPart( parts[ 0 ] );
@@ -1231,6 +1239,18 @@ class ReviewFeature {
       return;
     }
     this.unmark();
+  }
+  // A question that names its part (which bone a muscle arises from): the part is selected, drawn even while its layer
+  // is off, and framed from the side where it shows, as a highlighted one is (2026-12-22: the view stayed where the
+  // question before had left it, a muscle's ends out of sight or the muscle on the far side). Asked again about the
+  // same part, the view stays as she has it.
+  markPart( part, again ) {
+    const kept = again && this.viewer.selected === part;
+    this.model.clearTints();
+    this.model.showParts( [ part ] );
+    if ( kept ) return;
+    if ( this.viewer.selected !== part ) this.host.selectPart( part );
+    this.model.frameSeen( [ part ], { closer: true } );
   }
   // a bone just selected flies to its own framing first; the turn to the landmark comes after it, or that flight
   // would replace it

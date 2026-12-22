@@ -2,7 +2,7 @@
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
 import { carriedCheck } from './layers_fn.mjs';
-import { seenAsked } from './seen_fn.mjs';
+import { seenAsked, seenNamed } from './seen_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -73,6 +73,27 @@ async function seenIn( t, places ) {
     t.ok( rows.length > 0, id + ': its ' + ( places ? 'landmarks' : 'parts' ) + ' are asked by name (' + rows.length + ')' );
     const bad = rows.filter( ( r ) => small( r, views.cuts.includes( id ) ) );
     t.ok( ! bad.length, id + ': enough of every one shows' + ( rows.length ? ' (least ' + Math.min( ...rows.map( ( r ) => r.px ) ) + ' px2' + ( places ? '' : ', ' + Math.round( 100 * Math.min( ...rows.map( ( r ) => r.share ) ) ) + '%' ) + ')' : '' ), bad.length + ': ' + list( bad.sort( ( a, b ) => a.px - b.px ) ) );
+    // a part that a question names ("which bone does the sartorius insert on?") is in view, all of it (2026-12-22: the
+    // view stayed where the question before had left it)
+    if ( ! places && views.regions.includes( id ) ) {
+      for ( const after of [ false, true ] ) {
+        const named = await page.evaluate( seenNamed, { after } ), out = named.filter( ( r ) => r.share < 0.95 );
+        t.ok( ! out.length, id + ': a part ' + ( after ? 'looked at after a test or from the lists' : 'that a question names' ) + ' is in view (' + named.length + ')', out.length + ': ' + out.slice( 0, 8 ).map( ( r ) => r.item + ' ' + Math.round( 100 * r.share ) + '%' ).join( ' | ' ) );
+      }
+    }
+    if ( ! places && id === views.regions.find( ( x ) => x.includes( 'skull' ) ) ) {
+      // in a test only what a question calls highlighted is marked: the number of "the highlighted tooth" is asked too
+      // (2026-12-22: 270 such questions had nothing highlighted)
+      await page.evaluate( () => {
+        const f = window.skullApp.review, q = [ ...f.engine.q.values() ].find( ( x ) => x.item === 'tooth_47' && x.kind === 'mcq' && x.template === 'number' );
+        f.beginExam( 1, null, { only: new Set( [ q.item ] ), kind: 'quick', timed: false, label: '' } );
+        f.seq = new f.seq.constructor( f.runner, 'exam', [ { id: q.item, q } ], {} ); f.showCurrent();
+      } );
+      await page.waitForTimeout( 1500 );
+      const [ tooth ] = await page.evaluate( seenAsked, { now: true } );
+      t.ok( tooth?.item === 'tooth_47' && ! small( tooth ), id + ': a test marks the highlighted tooth whose number it asks', JSON.stringify( tooth || null ) );
+      await t.shot( 'tooth-in-a-test', page );
+    }
     if ( id === views.regions.find( ( x ) => x.includes( 'lower_limb' ) ) ) {
       // a layer switched off: its parts are still asked, and each is shown for its own question
       if ( ! places ) for ( const layer of [ 'ligament', 'nerve' ] ) {
