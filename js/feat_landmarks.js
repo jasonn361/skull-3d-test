@@ -153,6 +153,7 @@ class LandmarkFeature {
       [ ...this.byId.values() ].map( ( entry ) => ( { id: entry.id, part: entry.part, kind: entry.kind, depth: entry.card.depth, typical: entry.typical_area === true } ) ),
       { nameOf: ( id ) => { const names = this.byId.get( id ).card.names; return names[ getLang() ] || names.en; },
         noteOf: ( id ) => this.noteOf( this.byId.get( id ) ) } );
+    this.pins.regions = this.regions;   // (the way a landmark is looked at depends on what shows of its paint)
     // drawn lines (a smooth tube through the way points of the record, js/curves.js): painted beside the regions
     this.curves = new LandmarkCurves( this.viewer, [ ...this.byId.values() ], ( id ) => this.regions.colourOf( id ) );
     if ( this.curves.size ) {
