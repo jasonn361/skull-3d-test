@@ -5,6 +5,7 @@ import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
+import { rectusOpen } from './rectus_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -2948,22 +2949,20 @@ export const CHECKS = [
         for ( const [ w, h ] of SIZES ) {
           await size( p, w, h );
           const chips = await reach( p, '#layer-bar button' ), views = await reach( p, '#views button' );
-          t.ok( chips.length >= 5 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
+          t.ok( chips.length >= 4 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
           t.ok( views.length >= 7 && views.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every view button can be tapped', bad( views ) );
           if ( w === 584 || w === 375 ) await t.shot( lang + '-' + w );
         }
       }
-      // and real taps: the muscles go off and come back, the sheath closes and opens
+      // and real taps: the muscles go off and come back
       for ( const [ w, h ] of [ [ 584, 776 ], [ 375, 812 ] ] ) {
         await size( p, w, h );
-        for ( const sel of [ '.layer-bar-chip[data-layer="muscle"]', '.layer-bar-cover' ] ) {
-          const pressed = () => p.locator( '#layer-bar ' + sel ).getAttribute( 'aria-pressed' );
-          const before = await pressed();
-          await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
-          const once = await pressed();
-          await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
-          t.ok( once !== before && await pressed() === before, w + ' x ' + h + ': a tap on ' + sel + ' switches it, a second one switches it back', before + ', then ' + once );
-        }
+        const sel = '#layer-bar .layer-bar-chip[data-layer="muscle"]', pressed = () => p.locator( sel ).getAttribute( 'aria-pressed' );
+        const before = await pressed();
+        await p.tap( sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
+        const once = await pressed();
+        await p.tap( sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
+        t.ok( once !== before && await pressed() === before, w + ' x ' + h + ': a tap on the muscles\' button switches them, a second one switches them back', before + ', then ' + once );
       }
       // See inside: Close in reach at every size, and it goes back to the model
       const { ctx, page } = await t.open( '?section=cut_tibia' );
@@ -3307,13 +3306,14 @@ export const CHECKS = [
     async run( t ) {
       // [ view, how many Plays it has at least, tendons of a muscle that are parts of their own, [ muscle, tendons that have to be
       // seen all along ] ]
-      const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], sheath = [ 'muscle.linea_alba', 'muscle.rectus_sheath_r' ];
+      const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], alba = [ 'muscle.linea_alba' ];
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', 60, { 'muscle.gastrocnemius_r': calcaneal, 'muscle.soleus_r': calcaneal, 'muscle.tensor_fasciae_latae_r': tract, 'muscle.gluteus_maximus_r': tract },
           [ [ 'muscle.soleus_r', calcaneal ], [ 'muscle.gastrocnemius_r', [ ...calcaneal, 'muscle.gastrocnemius_r' ] ], [ 'muscle.vastus_intermedius_r', tract ], [ 'muscle.extensor_hallucis_longus_r', [ 'muscle.extensor_digitorum_longus_r' ] ] ] ],
         [ 'mix-upper_limb--bone-muscle', 55, {}, [ [ 'muscle.supinator_r', [ 'muscle.extensor_carpi_radialis_longus_r', 'muscle.extensor_digitorum_r' ] ] ] ],
         [ 'mix-skull-vertebral_column--bone-muscle', 80, { 'muscle.frontalis_r': galea, 'muscle.occipitalis_r': galea }, [ [ 'muscle.frontalis_r', galea ] ] ],
-        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': sheath }, [ [ 'muscle.rectus_abdominis_r', sheath ] ] ],
+        // (the sheath of the rectus abdominis is not drawn any more: the linea alba beside the muscle, and under the flat muscles that end in it)
+        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': alba }, [ [ 'muscle.rectus_abdominis_r', alba ], [ 'muscle.external_oblique_r', alba ] ] ],
       ];
       for ( const [ sec, least, tendonsOf, cases ] of VIEWS ) {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -3334,6 +3334,43 @@ export const CHECKS = [
           }
           await t.shot( 'playsolid-' + id.replace( 'muscle.', '' ), page );
         }
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // (person 2026-12-22: "remove the sheath for the rectus abdominus"; it lay over the muscle whenever a flat belly muscle was
+    // picked and had a button of its own) The rectus abdominis lies open in every state of the page: nothing picked, each flat
+    // muscle picked and playing, its own Play, the Play of the group. Only the pyramidalis, which lies in front of its lowest
+    // part in the body too, may stand before it, and the flat muscles' edges where they end on its border. The model, the list of parts and the bar hold nothing of the sheath, in both
+    // languages, and no question asks for it; its card and names stay, for the notes made on it (notes_gate.mjs).
+    id: 'nosheath', title: 'Nothing lies over the rectus abdominis, and the sheath has no button', orientations: [ 'portrait' ],
+    async run( t ) {
+      const FLAT = [ 'external_oblique', 'internal_oblique', 'transversus_abdominis' ].flatMap( ( m ) => [ 'muscle.' + m + '_r', 'muscle.' + m + '_l' ] ), MAY = /^muscle\.pyramidalis_[rl]$/;
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const { ctx, page } = await t.open( '?section=mix-thorax-pelvis--bone-muscle&lang=' + lang );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && window.skullApp.viewer.parts.has( 'muscle.rectus_abdominis_r' ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        const r = await page.evaluate( rectusOpen, { picks: lang === 'vi' ? [ 'muscle.rectus_abdominis_r', ...FLAT ] : [ 'muscle.external_oblique_r' ], group: 'm_abdominal_anterolateral' } );
+        t.ok( ! r.parts.length && ! r.rows && ! r.cover, lang + ': the model, the list of parts and the bar hold nothing of the sheath', JSON.stringify( [ r.parts, r.rows, r.cover ] ) );
+        t.ok( r.buttons.length >= 2 && ! r.buttons.some( ( b ) => /bao cơ|sheath/i.test( b ) ), lang + ': no button of the sheath in the bar (' + r.buttons.join( ', ' ) + ')' );
+        t.ok( r.states.length >= ( lang === 'vi' ? 16 : 4 ), lang + ': ' + r.states.length + ' states looked at', r.states.map( ( s ) => s.name ).join( '; ' ) );
+        for ( const s of r.states ) {
+          // (a flat muscle ends at the edge of the rectus with a lap of a millimetre or two: under 2 % of the muscle each; the
+          // sheath hid all of it)
+          const over = s.over.filter( ( [ k, share ] ) => ! MAY.test( k ) && share > 4 );
+          t.ok( s.cells > 200 && ! s.sheath.length && ! over.length && s.open > 90, lang + ', ' + s.name + ': the rectus abdominis lies open (' + s.open + ' % of it with nothing in front)', JSON.stringify( s ) );
+        }
+        if ( lang === 'vi' ) {
+          const q = await page.evaluate( async () => { const d = await ( await fetch( 'content/thorax_muscles/questions.json' ) ).json(); const all = d.questions || d; return { n: all.length, sheath: all.filter( ( x ) => /rectus_sheath/.test( JSON.stringify( x ) ) ).map( ( x ) => x.id ) }; } );
+          t.ok( q.n > 50 && ! q.sheath.length, 'none of the ' + q.n + ' questions of the chest and belly muscles asks for the sheath', q.sheath.slice( 0, 6 ).join( ', ' ) );
+          const card = await page.evaluate( async () => { const d = await ( await fetch( 'content/index.json' ) ).json(), e = d.entities[ 'muscle.rectus_sheath' ]; return e ? { vi: e.vi, en: e.en, in3d: e.in3d } : null; } );
+          t.ok( card && card.vi && card.en && card.in3d === false, 'the sheath keeps its names for the notes made on it, as a thing that is not drawn', JSON.stringify( card ) );
+          await page.evaluate( () => window.skullApp.pickFromList( 'muscle.external_oblique_r' ) ); await page.waitForTimeout( 2500 );
+          await t.shot( 'nosheath-oblique-picked', page );
+        }
+        t.ok( ! page.problems.length, lang + ': no errors on the page', page.problems.slice( 0, 4 ).join( ' | ' ) );
         await ctx.close();
       }
     },

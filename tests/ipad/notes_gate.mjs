@@ -1,6 +1,8 @@
 // Notes-upgrade gate: notes made on the old build stay byte-identical after the new build loads (same origin).
 // 2026-12-22: and pages made on the old build with a picture lying over writing that was there before it: on the new
 // build the picture is moved, made smaller, turned and deleted, each time undone, with every stroke accounted for.
+// 2026-12-22: and notes on a part that the model no longer draws (the sheath of the rectus abdominis): they stand under
+// "Phần đã đổi" with the name they were made under, and every page opens as it was made.
 // node tests/ipad/notes_gate.mjs ROOT   (ROOT holds old/ = the live build, new/ = the build about to publish; last line NOTES GATE: PASS|FAIL)
 import * as L from './lib.mjs';
 import { noteHand } from './notes_hand.mjs';
@@ -103,6 +105,60 @@ const made = [];
 made.push( await make( 'a picture where the app put it', [ 250, 520 ] ) );
 made.push( await make( 'a picture dragged over writing', [ 100, 160 ] ) );
 made.push( await make( 'words coloured after the picture came', [ 250, 520 ], true ) );
+
+// ---- a part that the model no longer draws ----
+// (person 2026-12-22: "remove the sheath for the rectus abdominus"; a note made on it must still open) While the old
+// build still draws it the notes are made by hand: a typed note, a page with writing and a 3D picture, a label page of
+// the part, a label page of its group made from the muscle beside it. Once the old build has left it out too, a typed
+// note and a written page are put into the store as an older version left them.
+const GONE = { id: 'muscle.rectus_sheath_r', beside: 'muscle.rectus_abdominis_r', sec: 'thorax_muscles', view: 'mix-thorax--bone-muscle', name: { vi: 'Bao cơ thẳng bụng (phải)', en: 'Rectus sheath (right)' }, text: 'Bao cơ thẳng bụng: lá trước và lá sau' };
+const view = async ( build ) => { await page.goto( srv.url + build + '/?section=' + GONE.view + '&lang=vi' ); await L.waitReady( page ); await L.dismissHints( page ); await page.waitForFunction( () => window.skullApp?.notes?.notes && window.skullApp.viewer?.level, null, { timeout: 240000 } ); await page.waitForTimeout( 2500 ); };
+const leave = async () => { await page.tap( '.np-back' ).catch( () => {} ); await page.waitForTimeout( 1200 ); };
+const kept = async ( what ) => { const s = await h.read(); return s ? { what, id: s.id, was: J( [ s.strokes, s.boxes ] ), strokes: Object.keys( s.strokes ).length, pics: h.pics( s ).length } : null; };
+const gone = { pages: [], group: null, drawn: false };
+await view( 'old' );
+gone.drawn = await page.evaluate( ( id ) => window.skullApp.viewer.parts.has( id ), GONE.id );
+if ( gone.drawn ) {
+  const notesOf = async ( id ) => { await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await page.waitForTimeout( 1500 ); await page.tap( '#card-tab-notes' ); await page.waitForTimeout( 800 ); };
+  const addPage = async ( bg ) => { await page.tap( '#note-page-add' ); await page.waitForTimeout( 700 ); await page.locator( '.note-bg-row[data-bg="' + bg + '"]' ).tap(); await page.waitForTimeout( 1500 ); };
+  await notesOf( GONE.id );
+  await page.locator( '#notes-body textarea' ).first().fill( GONE.text ); await page.evaluate( () => document.activeElement && document.activeElement.blur() ); await page.waitForTimeout( 1500 );
+  await addPage( 'lined' );
+  await h.write( [ [ 120, 200, 110 ], [ 260, 200, 110 ], [ 120, 240, 110 ] ] );
+  await h.mode( 'split' ); await h.on3d( 0.42, 0.42, 0.58, 0.5, 2500 ); await h.off();
+  let pg = await kept( 'a page with writing and a 3D picture' );
+  if ( ok( pg && pg.strokes >= 4 && pg.pics === 1, 'old build, ' + GONE.id + ': a page with writing and a 3D picture of it', J( pg ) ) ) gone.pages.push( pg );
+  await leave();
+  await notesOf( GONE.id );
+  await addPage( 'label' );
+  if ( ! await page.locator( '.lg-go' ).isDisabled() ) {      // (it has landmarks of its own: its label page)
+    await page.locator( '.lg-go' ).tap(); await page.waitForTimeout( 6000 );
+    await h.write( [ [ 60, 60, 90 ] ] );
+    pg = await kept( 'its label page' );
+    if ( ok( pg && pg.strokes === 1, 'old build, ' + GONE.id + ': a label page of it, with a stroke', J( pg ) ) ) gone.pages.push( pg );
+    await leave();
+  }
+  await notesOf( GONE.beside );
+  await addPage( 'label' );
+  await page.locator( '.lg-row' ).nth( 1 ).tap(); await page.waitForTimeout( 400 );
+  await page.locator( '.lg-seg-btn[data-depth="names"]' ).tap().catch( () => {} ); await page.waitForTimeout( 300 );
+  await page.locator( '.lg-go' ).tap(); await page.waitForTimeout( 8000 );
+  await h.write( [ [ 60, 60, 90 ] ] );
+  pg = await kept( 'the label page of its group' );
+  const among = await page.evaluate( async ( id ) => { const g = ( await import( './js/note_page.js' ) ).openPage(); return !! g?.page.bg.label?.group?.parts.includes( id ); }, GONE.id );
+  if ( ok( pg && pg.strokes === 1 && among, 'old build: a label page of the group that ' + GONE.id + ' belongs to, with a stroke', J( pg ) ) ) gone.group = pg;
+  await leave();
+} else {
+  const id = await page.evaluate( async ( G ) => {
+    const { packPoints } = await import( './js/notes_pack.js' ), notes = window.skullApp.notes.notes, id = 'page:' + notes.dev + '-' + Date.now() + '-gone';
+    await notes.writeStroke( { id, part: G.id, sec: G.sec, name: G.name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } },
+      { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts: packPoints( [ { x: 120, y: 140, p: 0.5, t: 0 }, { x: 300, y: 180, p: 0.5, t: 16 } ] ) } );
+    await notes.writeText( G.id, G.text, null, [], { name: G.name, sec: G.sec } );
+    return id;
+  }, GONE );
+  gone.pages.push( { what: 'a written page', id, was: null, strokes: 1, pics: 0 } );
+  await page.waitForTimeout( 1500 );
+}
 const seeded = await raw();
 await go( 'new' );
 for ( const m of made ) {
@@ -130,6 +186,34 @@ if ( made[ 0 ] ) {
   await go( 'new' );
   const s = await open( made[ 0 ].id );
   ok( ! h.pics( s ).length && J( Object.keys( s.strokes ).sort() ) === J( [ ...made[ 0 ].older ].sort() ), 'new build: a picture deleted for good, the app started again: all the writing is there and nothing else', J( s ) );
+}
+// the part the model no longer draws: its notes under "Phần đã đổi", by the name they were made under, each page as it was
+await view( 'new' );
+ok( ! await page.evaluate( ( id ) => window.skullApp.viewer.parts.has( id ), GONE.id ), 'new build: ' + GONE.id + ' is not drawn' );
+const myNotes = async () => {
+  if ( ! await page.locator( '#my-notes .my-notes-row' ).first().isVisible().catch( () => false ) ) await page.evaluate( () => document.getElementById( 'my-notes-quick' ).click() );
+  await page.waitForFunction( ( id ) => document.querySelector( '#my-notes .my-notes-row[data-part="' + id + '"]' ), GONE.id, { timeout: 20000 } ).catch( () => {} );
+  const row = () => page.evaluate( ( id ) => { const r = document.querySelector( '#my-notes .my-notes-row[data-part="' + id + '"]' ), box = r && r.parentElement; return r ? { retired: box.classList.contains( 'my-notes-retired' ), head: r.closest( '.my-notes-sec' ).querySelector( '.my-notes-section' ).innerText.trim(), name: r.querySelector( '.my-notes-name' ).innerText.trim(), open: r.getAttribute( 'aria-expanded' ) === 'true', text: box.querySelector( '.my-notes-text' )?.innerText ?? null, thumbs: box.querySelectorAll( '.note-thumbs button' ).length } : null; }, GONE.id );
+  let r = await row();
+  if ( r && ! r.open ) { await page.locator( '#my-notes .my-notes-row[data-part="' + GONE.id + '"]' ).tap(); await page.waitForTimeout( 1000 ); r = await row(); }
+  return r;
+};
+const listed = await myNotes();
+ok( listed && listed.retired && listed.head === 'Phần đã đổi' && listed.name === GONE.name.vi, 'new build: the notes on ' + GONE.id + ' stand under "Phần đã đổi", by its name', J( listed ) );
+ok( listed && listed.text === GONE.text && listed.thumbs === gone.pages.length && gone.pages.length > 0, 'new build: its typed note reads as it was typed, and every page of it is there (' + gone.pages.length + ')', J( listed ) );
+for ( let i = 0; listed && i < gone.pages.length; i ++ ) {
+  await myNotes();
+  await page.locator( '#my-notes .my-notes-retired .note-thumbs button' ).nth( i ).tap(); await page.waitForTimeout( 5000 );
+  const s = await h.read(), m = gone.pages.find( ( x ) => s && x.id === s.id );
+  ok( m && ( m.was === null ? Object.keys( s.strokes ).length === m.strokes : J( [ s.strokes, s.boxes ] ) === m.was ), 'new build, ' + GONE.id + ', ' + ( m ? m.what : 'page ' + ( i + 1 ) ) + ': it opens as it was made', J( s ) );
+  await leave();
+}
+if ( gone.group ) {
+  await page.evaluate( async ( [ id, pid ] ) => { const g = ( await import( './js/note_page.js' ) ).openPage(); if ( g ) await g.close(); const n = window.skullApp.notes; await n.openPageOf( n.partInfo( window.skullApp.manifest.parts.find( ( x ) => x.id === id ) ), { pageId: pid } ); }, [ GONE.beside, gone.group.id ] );
+  await page.waitForTimeout( 6000 );
+  const s = await h.read();
+  ok( s && s.id === gone.group.id && J( [ s.strokes, s.boxes ] ) === gone.group.was, 'new build, ' + gone.group.what + ': it opens as it was made', J( s ) );
+  await leave();
 }
 const now = await raw(), changed = [ ...seeded ].filter( ( [ id, r ] ) => now.get( id ) !== r );
 ok( seeded.size > 20 && ! changed.length, 'every stroke, box and picture record made on the old build is still stored, byte for byte (' + seeded.size + ')', J( changed.map( ( x ) => x[ 0 ] ) ) );
