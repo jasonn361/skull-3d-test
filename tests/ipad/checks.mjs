@@ -1449,4 +1449,36 @@ export const CHECKS = [
       t.ok( points > 500, 'points of other layers on moving bones were looked at (' + points + ')' );
     },
   },
+  {
+    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
+    // With the Outlines switch off a selected bone and a selected muscle have no ink and no blue line (the see-through
+    // overlay still marks them); switched on again both are back; a cut view keeps its blue line.
+    id: 'outlinesoff', title: 'Outlines off: a selected part has no outline either', orientations: [ 'portrait' ],
+    async run( t ) {
+      const look = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, q = v.parts.get( v.selected ); return { sel: v.selected, line: v.selLine.visible, rim: v.selRim.visible, xray: v.xray.visible, hull: !! q?.hullMesh.visible, hulls: [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length }; } );
+      const ready = ( p ) => p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
+      for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'mix-upper_limb--bone-muscle', 'muscle.biceps_brachii_r' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec );
+        await ready( p ); await L.dismissHints( p );
+        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await p.waitForTimeout( 2500 );
+        const on = await look( p );
+        t.ok( on.sel === id && on.line && on.hull, sec + ': with outlines on the selected part has its outline and blue line', JSON.stringify( on ) );
+        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
+        const off = await look( p );
+        t.ok( ! off.line && ! off.rim && ! off.hull && off.hulls === 0, sec + ': with outlines off no part has an outline, the selected one included', JSON.stringify( off ) );
+        t.ok( off.sel === id && off.xray, sec + ': the selection still shows (its see-through overlay)', JSON.stringify( off ) );
+        await t.shot( 'outlinesoff-' + sec.replace( /[^a-z]+/g, '-' ), p );
+        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
+        const back = await look( p );
+        t.ok( back.line && back.hull && back.hulls === on.hulls, sec + ': switched on again, the outlines are back', JSON.stringify( back ) );
+        await ctx.close();
+      }
+      const { ctx, page: p } = await t.open( '?section=bone_tissue' );
+      await ready( p ); await L.dismissHints( p );
+      await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await p.waitForTimeout( 2500 );
+      const cut = await look( p );
+      t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) keeps the blue line on the selected part', JSON.stringify( cut ) );
+      await ctx.close();
+    },
+  },
 ];

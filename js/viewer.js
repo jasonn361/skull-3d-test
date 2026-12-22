@@ -1138,7 +1138,10 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this.requestRender(); }
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
+  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
+  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
     this.applyColours();
@@ -1241,7 +1244,7 @@ export class Viewer {
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
     // the blue outline and its rim go with the x-ray (they need its stencil marks)
     for ( const m of [ this.selRim, this.selLine ] ) {
-      m.visible = show;
+      m.visible = show && this.outlinesAsked !== false;
       m.matrix.copy( this.xray.matrix );
       m.matrixWorldNeedsUpdate = true;
       m.geometry = this.xray.geometry;
@@ -1295,9 +1298,9 @@ export class Viewer {
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
-      // the selected part keeps its outline even with outlines off (not when it is drawn plain; not in a cut view, where
+      // the selected part keeps its outline where the view itself draws none (not when the user turned outlines off; not when it is drawn plain; not in a cut view, where
       // dark ink round every fine strut would bury the part's own colours: the blue line alone marks it there)
-      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus ) );
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus && this.outlinesAsked !== false ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
