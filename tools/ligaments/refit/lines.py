@@ -7,12 +7,15 @@ band that made a second line beside its outline (the hidden lower edge) and dash
 A refitted sheet (a band or a capsule: a face with an inner face under it) gets no lines of its own; the app draws the
 border between two parts by itself. A solid part (a meniscus, a disc, a cruciate ligament) keeps the folds that can be
 seen: the app's own angles (js/inner-lines.js), runs of at least RUN mm, none inside a bone or closely under another
-ligament. Parts that are not refitted find their own lines as before ("only_listed")."""
+ligament. Cords and thin plates (PLAIN) are solid too, but their folds are only the corners of a many-sided tube or the
+two borders of a plate, which the outline draws already: no lines. Parts that are not refitted find their own lines as
+before ("only_listed")."""
 import json, os, re, sys
 import numpy as np, igl
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'baked_lines'))
 import glbio  # noqa: E402
+PLAIN = ('interspinous', 'intertransverse', 'nuchal', 'alar', 'apical_dens', 'transverse_atlas', 'stylohyoid')
 RUN, NEAR = 8.0, 1.0        # mm: shortest run of joined lines; a line this close under another part's face is left out
 region = sys.argv[1]; rid = region + '_ligaments'
 js = open(os.path.join(ROOT, 'js', 'inner-lines.js')).read()
@@ -67,7 +70,7 @@ parts, total = [], [0, 0]
 for i in ids:
     v = S[f'full/{i}__v'].astype(float) * 1000; f = S[f'full/{i}__f'].astype(np.int64); top = S[f'full/{i}__o'] > 0
     q, n1, n2 = folds(v, f); total[0] += len(q); edges = []
-    if not top.all(): q = q[:0]      # (a sheet)
+    if not top.all() or re.sub(r'_[rl]$', '', i[4:]) in PLAIN: q = q[:0]      # (a sheet, a cord)
     if len(q):
         N = n1 + n2; N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; hid = np.zeros(len(q))
         near = [s for j, s in others.items() if j != i and (s.lo < v.max(0) + 2).all() and (s.hi > v.min(0) - 2).all()]

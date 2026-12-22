@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/larynx_ligaments/ligaments_low.glb",
-   "triangles": 1752,
-   "vertices": 912,
-   "bytes": 90292,
+   "triangles": 1720,
+   "vertices": 896,
+   "bytes": 89136,
    "bbox": {
     "min": [
      -0.021822,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/larynx_ligaments/ligaments_medium.glb",
-   "triangles": 3432,
-   "vertices": 1752,
-   "bytes": 150860,
+   "triangles": 3428,
+   "vertices": 1750,
+   "bytes": 150716,
    "bbox": {
     "min": [
      -0.021822,
@@ -56,7 +56,7 @@
    "file": "models/larynx_ligaments/ligaments_full.glb",
    "triangles": 6140,
    "vertices": 3106,
-   "bytes": 248472,
+   "bytes": 248476,
    "bbox": {
     "min": [
      -0.021822,
@@ -79,12 +79,12 @@
     "Quadrangular membrane.l"
    ],
    "triangles": {
-    "low": 456,
+    "low": 436,
     "medium": 888,
     "full": 1508
    },
    "vertices": {
-    "low": 228,
+    "low": 218,
     "medium": 444,
     "full": 754
    },
@@ -123,7 +123,7 @@
    },
    "bbox": {
     "min": [
-     -0.008034,
+     -0.007804,
      1.476008,
      0.029156
     ],
@@ -134,7 +134,7 @@
     ]
    },
    "center": [
-    -0.000157,
+    -4.2e-05,
     1.48468,
     0.03182
    ]
@@ -146,12 +146,12 @@
     "Cricopharyngeal ligament.l"
    ],
    "triangles": {
-    "low": 156,
+    "low": 148,
     "medium": 328,
     "full": 624
    },
    "vertices": {
-    "low": 82,
+    "low": 78,
     "medium": 168,
     "full": 316
    },
@@ -191,19 +191,19 @@
    "bbox": {
     "min": [
      -0.003245,
-     1.462002,
-     0.019276
+     1.462222,
+     0.019263
     ],
     "max": [
-     0.003268,
+     0.003265,
      1.467294,
      0.020446
     ]
    },
    "center": [
-    1.2e-05,
-    1.464648,
-    0.019861
+    1e-05,
+    1.464758,
+    0.019855
    ]
   },
   {
@@ -223,7 +223,7 @@
    },
    "bbox": {
     "min": [
-     -0.002208,
+     -0.002201,
      1.476787,
      0.0261
     ],
@@ -234,7 +234,7 @@
     ]
    },
    "center": [
-    1.1e-05,
+    1.4e-05,
     1.479615,
     0.027088
    ]
@@ -245,20 +245,20 @@
     "Hyo-epiglottic ligament (built)"
    ],
    "triangles": {
-    "low": 52,
-    "medium": 88,
+    "low": 48,
+    "medium": 84,
     "full": 164
    },
    "vertices": {
-    "low": 28,
-    "medium": 46,
+    "low": 26,
+    "medium": 44,
     "full": 84
    },
    "bbox": {
     "min": [
      -0.005512,
      1.49552,
-     0.024343
+     0.024341
     ],
     "max": [
      0.005504,

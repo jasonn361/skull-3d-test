@@ -18,12 +18,12 @@
  "levels": {
   "low": {
    "file": "models/skull_ligaments/ligaments_low.glb",
-   "triangles": 1832,
-   "vertices": 940,
-   "bytes": 85932,
+   "triangles": 1864,
+   "vertices": 956,
+   "bytes": 87084,
    "bbox": {
     "min": [
-     -0.060036,
+     -0.060017,
      1.504009,
      -0.001382
     ],
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/skull_ligaments/ligaments_medium.glb",
-   "triangles": 3548,
-   "vertices": 1798,
-   "bytes": 147792,
+   "triangles": 3544,
+   "vertices": 1796,
+   "bytes": 147652,
    "bbox": {
     "min": [
      -0.060004,
@@ -56,7 +56,7 @@
    "file": "models/skull_ligaments/ligaments_full.glb",
    "triangles": 5860,
    "vertices": 2954,
-   "bytes": 231076,
+   "bytes": 231072,
    "bbox": {
     "min": [
      -0.05994,
@@ -78,13 +78,13 @@
     "Articular capsule of temporomandibular joint.r"
    ],
    "triangles": {
-    "low": 524,
-    "medium": 1008,
+    "low": 556,
+    "medium": 1004,
     "full": 1616
    },
    "vertices": {
-    "low": 262,
-    "medium": 504,
+    "low": 278,
+    "medium": 502,
     "full": 808
    },
    "bbox": {
@@ -188,20 +188,20 @@
    },
    "bbox": {
     "min": [
-     -0.038566,
+     -0.038574,
      1.546168,
-     0.008604
+     0.008589
     ],
     "max": [
-     -0.031996,
+     -0.03201,
      1.569095,
      0.021471
     ]
    },
    "center": [
-    -0.035281,
+    -0.035292,
     1.557631,
-    0.015038
+    0.01503
    ]
   },
   {
@@ -419,9 +419,9 @@
    },
    "bbox": {
     "min": [
-     0.031997,
-     1.546057,
-     0.008606
+     0.03201,
+     1.54608,
+     0.00859
     ],
     "max": [
      0.038593,
@@ -430,9 +430,9 @@
     ]
    },
    "center": [
-    0.035295,
-    1.557576,
-    0.015032
+    0.035302,
+    1.557588,
+    0.015024
    ]
   },
   {
