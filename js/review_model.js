@@ -99,7 +99,7 @@ export class ReviewModel {
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
     v._pivotHold = s.hold;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
-    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone() }, 0 );
+    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone(), back: true }, 0 );
   }
 
   // parts shown for one question are hidden again when it ends

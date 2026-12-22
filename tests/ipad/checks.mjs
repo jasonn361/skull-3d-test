@@ -53,6 +53,24 @@ async function openNotePage( t, kind ) {
   return true;
 }
 
+// every flight, slide and spread has ended
+const zoomCalm = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 200 && n < 4; i ++ ) { await new Promise( ( r ) => setTimeout( r, 150 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; } } );
+// Where the camera stands. out: how many of the model's points (where its parts stand, spread too; part: that part's alone)
+// lie outside the free part of the picture or are cut off at the back, of all; tall: their height on the screen
+const zoomState = ( p, part = null ) => p.evaluate( ( part ) => {
+  const v = window.skullApp.viewer, c = v.camera, n = v.insets, pts = part ? v._partPoints( part ) : v._outlinePoints(), q = c.position.clone(), eye = c.position;
+  c.updateMatrixWorld();
+  let out = 0, top = Infinity, bottom = - Infinity;
+  for ( let i = 0; i < pts.length; i += 3 ) {
+    q.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( v.root.matrixWorld );
+    const cut = q.distanceTo( eye ) > c.far; q.project( c );
+    const x = ( q.x + 1 ) / 2 * v.width, y = ( 1 - q.y ) / 2 * v.height;
+    if ( cut || x < n.left || x > v.width - n.right || y < n.top || y > v.height - n.bottom ) out ++;
+    top = Math.min( top, y ); bottom = Math.max( bottom, y );
+  }
+  return { out, of: pts.length / 3, away: + eye.distanceTo( v.controls.target ).toFixed( 3 ), limit: + v.controls.maxDistance.toFixed( 3 ), at: v.controls.target.toArray().map( ( x ) => + x.toFixed( 3 ) ), tall: Math.round( bottom - top ), sel: v.selected, spread: v.apart.on };
+}, part );
+
 // Every question that highlights something, measured (seen_fn.mjs), in every region with all its layers (where most is
 // covered) and, for the parts, in every cut view (where only the area counts: a cut view shows each part as its builder
 // set it, a thin shell of bone with an enlarged piece beside it). What lies under a bar or the panel does not count.
@@ -3170,21 +3188,7 @@ export const CHECKS = [
     id: 'zoomout', title: 'Zoomed out as far as it goes, the whole model is in the picture', orientations: [ 'portrait', 'landscape' ],
     async run( t ) {
       const BODY = 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone';
-      const calm = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 200 && n < 4; i ++ ) { await new Promise( ( r ) => setTimeout( r, 150 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; } } );
-      // out: the share of the model (where its parts stand, spread too) outside the free part of the picture, or cut off at the back
-      const state = ( p ) => p.evaluate( () => {
-        const v = window.skullApp.viewer, c = v.camera, n = v.insets, pts = v._outlinePoints(), q = c.position.clone(), eye = c.position;
-        c.updateMatrixWorld();
-        let out = 0, top = Infinity, bottom = - Infinity;
-        for ( let i = 0; i < pts.length; i += 3 ) {
-          q.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( v.root.matrixWorld );
-          const cut = q.distanceTo( eye ) > c.far; q.project( c );
-          const x = ( q.x + 1 ) / 2 * v.width, y = ( 1 - q.y ) / 2 * v.height;
-          if ( cut || x < n.left || x > v.width - n.right || y < n.top || y > v.height - n.bottom ) out ++;
-          top = Math.min( top, y ); bottom = Math.max( bottom, y );
-        }
-        return { out: + ( 300 * out / pts.length ).toFixed( 1 ), away: + eye.distanceTo( v.controls.target ).toFixed( 2 ), limit: + v.controls.maxDistance.toFixed( 2 ), tall: Math.round( bottom - top ), sel: v.selected, spread: v.apart.on };
-      } );
+      const calm = zoomCalm, state = zoomState;
       // [ view, the parts picked, how far a pick may stand back ]
       for ( const [ sec, picks, near ] of [ [ BODY, [ 'mandible', 'distal_phalanx_1_r' ], 2.5 ], [ 'mix-skull-upper_limb--bone', [ 'distal_phalanx_hand_2_r' ], 2.5 ], [ 'lower_limb', [ 'talus_r' ], 1 ] ] ) {
         const { ctx, page: p } = await t.open( '?section=' + sec ), what = sec.replace( BODY, 'the whole body' );
@@ -3209,9 +3213,63 @@ export const CHECKS = [
           await draw( true ); await p.waitForTimeout( 1500 );
           await t.shot( 'zoomout-' + sec.replace( /--.*/, '' ).slice( 0, 20 ) + '-' + id, p );
           await draw( false );
+          if ( near < 2 ) continue; // (a region alone: the button shows the region, as ever)
+          await p.tap( '#views button[data-view="front"]' ); await calm( p ); s = await state( p, id );
+          t.ok( s.out === 0 && s.away <= near, what + ': the button for the front with ' + id + ' picked looks at it from no further than ' + near + ' m', JSON.stringify( s ) );
         }
+        t.ok( ! p.problems.length, what + ': no errors on the page', p.problems.slice( 0, 5 ).join( ' | ' ) );
         await ctx.close();
       }
+    },
+  },
+  {
+    // (2026-12-22, with the check above) The farthest look goes with the point looked at, so a view that is put back must not be
+    // held to the limit of the view before it; and a note page, which covers the model, must not leave a limit or a framing
+    // worked out for a canvas without a size.
+    id: 'zoomkeep', title: 'A view from far away comes back from as far away', orientations: [ 'portrait' ],
+    async run( t ) {
+      const TOE = 'distal_phalanx_1_r', calm = zoomCalm, state = zoomState;
+      const { ctx, page: p } = await t.open( '?section=mix-lower_limb--bone' );
+      const near = ( a, b ) => Math.abs( a / b - 1 ) < 0.01;
+      const pick = async ( id ) => { await p.evaluate( async ( id ) => { const app = window.skullApp; if ( app.spreadReady ) await app.spreadReady; app.pickFromList( id ); await new Promise( ( r ) => setTimeout( r, 1000 ) ); }, id ); await calm( p ); };
+      await L.dismissHints( p ); await calm( p );
+      await pick( TOE ); await L.pinchOut( p, 5 ); await calm( p );
+      const a = await state( p );
+      t.ok( a.out === 0, 'a toe picked, zoomed out: the whole leg is in the picture', JSON.stringify( a ) );
+      await p.evaluate( async () => { window.__view = ( await import( './js/still.js' ) ).currentView( window.skullApp ); } );
+      await p.tap( '#card-close' ); await calm( p );
+      const b = await state( p );
+      t.ok( ! b.sel && near( b.away, a.away ) && b.limit < a.limit + 0.01, 'the card closed: the camera is not pulled in', JSON.stringify( [ a, b ] ) );
+      await p.tap( '#views button.reset' ); await calm( p );
+      const c = await state( p );
+      t.ok( c.away < 0.8 * a.away && c.limit < 0.8 * a.limit, 'Reset: near again, and so is the farthest look', JSON.stringify( c ) );
+      await p.evaluate( async () => { ( await import( './js/still.js' ) ).showView( window.skullApp, window.__view ); } ); await calm( p );
+      const d = await state( p );
+      t.ok( d.sel === TOE && near( d.away, a.away ) && d.at.every( ( x, i ) => Math.abs( x - a.at[ i ] ) < 0.01 ), 'the view stored on a note page comes back from as far away', JSON.stringify( [ a, d ] ) );
+      // a part shown alone, a note page over the model, the iPad turned behind it
+      await pick( 'femur_r' ); await p.tap( '#btn-isolate' ); await calm( p );
+      const e = await state( p, 'femur_r' );
+      await p.tap( '#card-tab-notes' ); await p.waitForTimeout( 700 ); await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 );
+      await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 );
+      t.ok( await p.evaluate( () => document.getElementById( 'view' ).hidden ), 'a note page covers the model' );
+      await p.setViewportSize( { width: 1080, height: 810 } ); await p.waitForTimeout( 1200 );
+      const f = await state( p );
+      t.ok( f.limit < 15, 'the iPad turned behind the note page: the farthest look stays a real one', JSON.stringify( f ) );
+      await p.tap( '.np-back' ); await p.waitForTimeout( 800 ); await calm( p );
+      const g = await state( p, 'femur_r' );
+      t.ok( e.out === 0 && g.out === 0 && g.tall > 0.5 * 810, 'the page closed: the femur shown alone fills the turned picture', JSON.stringify( [ e, g ] ) );
+      await t.shot( 'zoomkeep-femur-turned', p );
+      await p.setViewportSize( { width: 810, height: 1080 } ); await p.waitForTimeout( 800 ); await calm( p );
+      // zoomed out with the card open, the card closed, then a layer added: the page loads again
+      await p.evaluate( () => { const v = window.skullApp.viewer; v.showAll?.(); } ); await calm( p );
+      await pick( TOE ); await L.pinchOut( p, 5 ); await calm( p ); await p.tap( '#card-close' ); await calm( p );
+      const h = await state( p ), parts = await p.evaluate( () => window.skullApp.viewer.parts.size );
+      await p.evaluate( () => [ ...document.querySelectorAll( '#layer-bar button' ) ].find( ( b ) => b.getAttribute( 'aria-pressed' ) !== 'true' && ! b.disabled )?.click() );
+      await p.waitForFunction( ( n ) => window.skullApp?.viewer?.parts?.size > n && window.skullApp.viewer.level, parts, { timeout: 90000 } ).catch( () => {} ); await p.waitForTimeout( 3000 ); await calm( p );
+      const k = await state( p );
+      t.ok( k.of !== h.of && near( k.away, h.away ), 'a layer added: the zoom stays', JSON.stringify( [ h, k ] ) );
+      t.ok( ! p.problems.length, 'no errors on the page', p.problems.slice( 0, 5 ).join( ' | ' ) );
+      await ctx.close();
     },
   },
   {

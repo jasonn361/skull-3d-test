@@ -2732,13 +2732,15 @@ export class Viewer {
   // How far away the camera may go: at least so far that the whole model is in the free area, whichever way it is turned,
   // with the point looked at in its middle (a jaw picked in the whole body: the feet too), the parts where they stand or
   // will stand while spread. So the limit goes with that point (target; the end of a flight in progress), the free area and
-  // the spread. A limit that gets smaller (the card closed, the parts back together) does not pull the camera in.
-  _updateMaxDistance( target = this.tween ? this.tween.b.target : this.controls.target ) {
+  // the spread. A limit that gets smaller (the card closed, the parts back together) does not pull the camera in: where it
+  // stands (stands: that distance, or the one a view that is put back was looked at from) is always allowed.
+  _updateMaxDistance( target = this.tween ? this.tween.b.target : this.controls.target, stands = this.camera.position.distanceTo( this.controls.target ) ) {
+    if ( this.width < 8 || this.height < 8 ) return; // (a note page covers the view: a canvas without a size says nothing)
     const c = this.controls, one = this.stressCount === 1, factor = one ? 1.3 : this.stressScale * 2;
     const r = this._reachFrom( target );
     // (reach: how far back a Play had to go to hold the arm overhead, js/play_view.js)
     const max = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0, one ? this.ballDistance( r, this.section.homeFill ) : 0 );
-    c.maxDistance = Math.max( max, Math.min( c.maxDistance, this.camera.position.distanceTo( c.target ) ) );
+    c.maxDistance = Math.max( max, stands );
     ( this._maxAt ||= new THREE.Vector3() ).copy( target );
     // nothing is cut off at the back from there
     const far = Math.max( FAR, Math.ceil( c.maxDistance + r + 1 ) );
@@ -2781,6 +2783,10 @@ export class Viewer {
       if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
     }
     const grid = this.stressCount > 1 ? this.stressScale : 1;
+    // (a part picked in a view of the skull with other regions: seen from this side as a pick sees it, see poseOf; from
+    // where the whole body fits it would be a dot, and the turn round it would push the feet out of the picture)
+    const part = this.stressCount === 1 && this.selected && this.section.focusFrame === 'model' && this.fitDistance() > this.section.maxDistance && this.parts.get( this.selected );
+    if ( part && part.mesh && ! part.hidden && v !== this.section.views.home ) { this.flyTo( { theta, phi, radius: this.section.maxDistance, target: this._pivotPoint( this.selected ) }, ms ); return; }
     this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
   }
 
@@ -3131,7 +3137,7 @@ export class Viewer {
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
     // of the flight is clamped below.
-    this._updateMaxDistance( to.target );
+    this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
     const lim = [ c.minDistance, c.maxDistance ];
     c.minDistance = 0; c.maxDistance = Infinity;
     this._ownUpdate = true; // not the user's gesture (see the controls' 'change')

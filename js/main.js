@@ -2225,6 +2225,7 @@ function wirePointer() {
 
 // ---- layout: keep the skull in the middle of the free area ----
 const lastSize = { w: 0, h: 0 }; // the app's size at the last call
+let frameOwed = false; // a framing left out while a note page covered the view
 // framing: false when a framing of the page's own follows at once (it is not done twice)
 function updateInsets( animate = true, framing = true ) {
   const app = $( 'app' ).getBoundingClientRect();
@@ -2274,7 +2275,10 @@ function updateInsets( animate = true, framing = true ) {
   const resized = W !== lastSize.w || H !== lastSize.h;
   lastSize.w = W; lastSize.h = H;
   const changed = resized || [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( prev[ k ] || 0 ) - viewer.insets[ k ] ) > 0.5 );
-  if ( changed && framing && ! viewer.testing && viewer.level ) {
+  // (the iPad turned while a note page covers the view: a canvas without a size frames nothing; it is done when the page closes)
+  if ( viewer.width < 8 || viewer.height < 8 ) frameOwed ||= changed && framing;
+  else if ( ( changed && framing || frameOwed ) && ! viewer.testing && viewer.level ) {
+    frameOwed = false;
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
   }
@@ -2451,7 +2455,7 @@ function applyViewPresets() {
       if ( viewer.controls.minDistance > far ) viewer.controls.minDistance = far;
       c.position.fromArray( k.p ); c.up.fromArray( k.up ); viewer.controls.target.fromArray( k.t );
       if ( k.zoom ) { c.zoom = k.zoom; c.updateProjectionMatrix(); }
-      viewer._updateMaxDistance?.( viewer.controls.target );   // (nor is it pulled nearer: the farthest look goes with the point looked at)
+      viewer._updateMaxDistance?.( viewer.controls.target );   // (nor is it pulled nearer: where the camera stands is allowed)
       c.lookAt( viewer.controls.target ); viewer.controls.update();
       viewer.tween = null;   // ("only this" put back above starts a move to frame the part: not wanted here)
       viewer._viewName = null;

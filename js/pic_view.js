@@ -106,7 +106,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   const d0 = st.p.distanceTo( st.t ) || 0.3;
   // 2026-12-17 (his ask: small parts as a tooth could not be looked at closely): the closest look is
   // a twelfth of the part's framing distance, whatever the main view's limit
-  const near = Math.max( d0 / 12, 0.006 ), far = Math.max( d0, Math.min( Math.max( d0 * 6, ( ctl.maxDistance || 2 ) ), 9 ) ); // (never nearer than the picture was taken from)
+  const near = Math.max( d0 / 12, 0.006 ), far = Math.max( d0, Math.min( Math.max( d0 * 6, v.section.maxDistance, v.fitDistance() * 1.3 ), 9 ) ); // (never nearer than the picture was taken from)
   // the live size: drawn as the still is (its CSS size, long px on its long side, so the lines have
   // the still's weight), with as many pixels as the frame has on the screen, but not past what an old
   // iPad keeps up with (1100 on the long side)
