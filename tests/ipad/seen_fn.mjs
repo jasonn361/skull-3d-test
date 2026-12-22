@@ -1,0 +1,82 @@
+// The page side of the iPad checks "seenasked" and "seenplace": how much of the thing a question asks about is marked on
+// the screen, for every "which part is highlighted?" question of the view that is open. Small pictures are compared: what
+// changes when the mark is taken off (or given another colour) is what she sees of it. Nothing on the screen changes.
+//   places: false, the parts and the groups; true, the landmarks
+//   layer:  only the parts of this layer, asked while the layer is switched off
+//   now:    only the question she is at, as the app shows it
+// Gives [ { item, px, share, under } ]: px, CSS px2 of the iPad's screen marked and in sight (the outline round a part
+// too); share, how much of the part's own shape on the screen is marked (null for a landmark: all of its paint counts);
+// under, how much of it lies under the review panel or a bar.
+export const seenAsked = async ( { places = false, layer = null, now = false } ) => {
+  const THREE = await import( 'three' );
+  const app = window.skullApp, f = app.review, e = f.engine, v = app.viewer, lm = app.landmarks;
+  for ( let i = 0; i < 200 && ! v.treesReady; i ++ ) await new Promise( ( r ) => setTimeout( r, 100 ) );
+  if ( places ) for ( const level of [ 'full', 'medium', 'light' ] ) await lm.regions.loadLevel( level ).catch( () => {} );
+  const S = places ? 2 : 4, c = v.canvas.getBoundingClientRect(), W = Math.round( c.width / S ), H = Math.round( c.height / S );
+  const bars = [ '#review-panel', '#topbar', '#layer-bar', '#cut-bar', '#parts-tab' ].map( ( s ) => document.querySelector( s ) ).filter( ( x ) => x && x.offsetParent !== null || x && getComputedStyle( x ).position === 'fixed' && ! x.hidden )
+    .map( ( x ) => x.getBoundingClientRect() ).filter( ( b ) => b.width && b.height );
+  const under = ( x, y ) => { const X = c.left + ( x + .5 ) * S, Y = c.top + ( y + .5 ) * S; return bars.some( ( b ) => X >= b.left && X <= b.right && Y >= b.top && Y <= b.bottom ); };
+  const small = new THREE.WebGLRenderTarget( W, H, { stencilBuffer: true, depthBuffer: true } );
+  const frame = () => {
+    const r = v.renderer, was = r.getRenderTarget(), colour = r.getClearColor( new THREE.Color() ), alpha = r.getClearAlpha(), b = new Uint8Array( W * H * 4 );
+    r.setClearColor( 0x000000, 0 ); r.setRenderTarget( small ); r.clear( true, true, true );
+    v.camera.updateMatrixWorld(); r.render( v.scene, v.camera );
+    r.readRenderTargetPixels( small, 0, 0, W, H, b );
+    r.setRenderTarget( was ); r.setClearColor( colour, alpha );
+    return b;
+  };
+  // the small picture is linear light: compared as the eye sees it
+  const eye = Float32Array.from( { length: 256 }, ( _, i ) => { const x = i / 255; return 255 * ( x <= 0.0031308 ? 12.92 * x : 1.055 * x ** ( 1 / 2.4 ) - 0.055 ); } );
+  const differ = ( a, b, i ) => Math.max( Math.abs( eye[ a[ i ] ] - eye[ b[ i ] ] ), Math.abs( eye[ a[ i + 1 ] ] - eye[ b[ i + 1 ] ] ), Math.abs( eye[ a[ i + 2 ] ] - eye[ b[ i + 2 ] ] ) ) > 14;
+  const measure = ( view ) => {
+    const marked = frame();
+    let plain, shape = null;
+    if ( places ) {
+      const paint = lm.relationPaint, was = paint?.colours;
+      if ( ! was ) return { item: view.item, px: 0, share: null, under: 0 };
+      paint.colours = new Map( [ ...was.keys() ].map( ( id ) => [ id, '#1f5aff' ] ) ); lm.sync();
+      plain = frame();
+      paint.colours = was; lm.sync();
+    } else {
+      const own = new Set( view.mark.parts.map( ( p ) => v.parts.get( f.modelPart( p ) )?.mesh ).filter( Boolean ) ), hid = [];
+      v.scene.traverse( ( o ) => { if ( ( o.isMesh || o.isLine || o.isPoints || o.isSprite ) && o.visible !== own.has( o ) ) { hid.push( [ o, o.visible ] ); o.visible = own.has( o ); } } );
+      shape = frame();
+      for ( const [ o, was ] of hid ) o.visible = was;
+      const tints = v._tints, through = v._through;
+      v.setTints( null );
+      plain = frame();
+      if ( now && tints ) v.setTints( new Map( [ ...tints ].map( ( [ id, tone ] ) => [ id, '#' + tone.base.getHexString() ] ) ), { through } );
+    }
+    // all: the points of the part's own shape (a landmark: of its paint); own: those marked; seen: every point marked, the
+    // outline round the part too (a thin nerve is little else)
+    let all = 0, own = 0, seen = 0, hidden = 0;
+    for ( let k = 0, i = 0; k < W * H; k ++, i += 4 ) {
+      const on = differ( marked, plain, i ), inside = shape ? shape[ i + 3 ] >= 128 : on;
+      if ( ! on && ! inside ) continue;
+      const off = under( k % W, H - 1 - Math.floor( k / W ) );
+      if ( inside ) { all ++; if ( off ) hidden ++; else if ( on ) own ++; }
+      if ( on && ! off ) seen ++;
+    }
+    return { item: view.item, px: seen * S * S, share: shape ? ( all ? own / all : 0 ) : null, under: all ? hidden / all : 0 };
+  };
+  if ( now ) { const view = f.currentView(); const out = view?.mark ? [ measure( view ) ] : []; small.dispose(); return out; }
+  const fly = v.flyTo, rows = [], done = new Set(), layerOf = ( id ) => v.parts.get( id )?.def.layer || 'bone';
+  v.flyTo = ( to, ms, ...rest ) => fly.call( v, to, 0, ...rest );
+  v.suspended = true;
+  if ( layer ) v.setLayerOff( layer, true );
+  try {
+    const asked = [ ...e.q.values() ].filter( ( q ) => q.kind === 'name_it' && ! done.has( q.item ) && done.add( q.item ) ).map( ( q ) => e.view( q, {} ) )
+      .filter( ( view ) => view?.mark && ( view.mark.type === 'landmark' ) === places && ( ! layer || view.mark.parts.some( ( p ) => layerOf( f.modelPart( p ) ) === layer ) ) );
+    for ( const view of asked ) {
+      f.model.endQuestion();
+      f.mark( view );
+      if ( places ) { f.flyToken = ( f.flyToken || 0 ) + 1; f.paint( view, { fly: true } ); }   // (the turn to the place, at once)
+      rows.push( measure( view ) );
+    }
+  } finally {
+    f.unmark(); f.model.endQuestion();
+    if ( layer ) v.setLayerOff( layer, false );
+    v.flyTo = fly; v.suspended = false; small.dispose();
+  }
+  return rows;
+};

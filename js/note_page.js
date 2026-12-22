@@ -914,7 +914,7 @@ function withFigure( app, partId, fig, fn ) {
       if ( p.hullMesh && ( id !== partId || ! v.outlines ) ) p.hullMesh.visible = false;
     }
     // the selected part's blue outline and x-ray overlay: not in a figure
-    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
+    for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
     v._viewName = null; v.ghostOn = false; shared.uIso.value = 1;
     cam.position.fromArray( fig.cam.p ); cam.quaternion.fromArray( fig.cam.q );
     cam.fov = fig.cam.fov; cam.near = fig.cam.near; cam.far = fig.cam.far;
@@ -1016,7 +1016,7 @@ function withWhole( app, partId, fig, fn ) {
   }
   const crop = [ Math.max( 0, u0 - 0.03 ), Math.max( 0, v0 - 0.03 ), Math.min( 1, u1 + 0.03 ), Math.min( 1, v1 + 0.03 ) ];
   if ( ! ( crop[ 2 ] > crop[ 0 ] && crop[ 3 ] > crop[ 1 ] ) ) return null;
-  const was = { p: cam.position.clone(), q: cam.quaternion.clone(), fov: cam.fov, near: cam.near, far: cam.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, tinted: v.tinted, vis: [] };
+  const was = { p: cam.position.clone(), q: cam.quaternion.clone(), fov: cam.fov, near: cam.near, far: cam.far, viewName: v._viewName, ghost: v.ghostOn, iso: shared.uIso.value, tints: v._tints, through: v._through, tinted: v.tinted, vis: [] };
   try {
     for ( const [ id, p ] of v.parts ) {
       if ( ! p.mesh ) continue;
@@ -1026,7 +1026,7 @@ function withWhole( app, partId, fig, fn ) {
     }
     // the tints first: they redraw the selection's see-through blue layer and outline, which the inset leaves out
     v.setTints( insetGrey( v, [ partId ] ) );
-    for ( const m of [ v.xray, v.selRim, v.selLine ] ) if ( m ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
+    for ( const m of v.marks ) { was.vis.push( [ null, m, m.visible ] ); m.visible = false; }
     v._viewName = null; v.ghostOn = false; shared.uIso.value = 0;
     cam.position.copy( look.position ); cam.quaternion.copy( look.quaternion );
     cam.fov = look.fov; cam.near = look.near; cam.far = look.far;
@@ -1034,7 +1034,7 @@ function withWhole( app, partId, fig, fn ) {
     return fn( crop, arrow );
   } finally {
     for ( const [ p, m, h ] of was.vis ) { if ( ! p ) { m.visible = h; continue; } p.mesh.visible = m; if ( p.hullMesh && h !== null ) p.hullMesh.visible = h; }
-    v._tints = was.tints; v.tinted = was.tinted; v.applyColours();
+    v._tints = was.tints; v._through = was.through; v.tinted = was.tinted; v.applyColours();
     v._viewName = was.viewName; v.ghostOn = was.ghost; shared.uIso.value = was.iso;
     cam.position.copy( was.p ); cam.quaternion.copy( was.q );
     cam.fov = was.fov; cam.near = was.near; cam.far = was.far;

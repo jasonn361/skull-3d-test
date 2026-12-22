@@ -1023,12 +1023,12 @@ class ReviewFeature {
     const fresh = this.viewer.selected !== parts[ 0 ];
     if ( fresh ) this.host.selectPart( parts[ 0 ] );
     if ( m.type === 'landmark' ) {
-      if ( this.paint( view, { fly: ! fresh } ) ) {
+      if ( this.paint( view, { fly: false } ) ) {
         this.alone( view );
-        if ( fresh ) this.flyAfterSelect( view, () => this.shownView === view );
+        this.turnTo( view, fresh, () => this.shownView === view );
       }
     } else {
-      this.viewer.setTints( new Map( parts.map( ( id ) => [ id, ASKED_COLOUR ] ) ) );
+      this.model.paintAsked( parts, ASKED_COLOUR );
     }
     if ( this.stalePaint && ! this.painted ) this.clearPaint();
     this.stalePaint = false;
@@ -1175,10 +1175,8 @@ class ReviewFeature {
     if ( ! entry || this.viewer.selected !== entry.part ) return false;
     lm.relationPaint = { part: entry.part, ids: [ entry.id ], selected: entry.id, colours: new Map( [ [ entry.id, ASKED_COLOUR ] ] ), review: true };
     lm.sync();
-    if ( fly ) {
-      const pose = lm.pins.focusPose( entry.id );
-      if ( pose ) { this.viewer.focusId = null; this.viewer.flyTo( pose, matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 350 ); }
-    }
+    // (after a "tap it" answer the whole bone stays in view, her tap and the right place)
+    if ( fly ) this.model.showLandmark( entry, { ms: matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 350, whole: view.kind === 'point_it' } );
     this.painted = true;
     return true;
   }
@@ -1213,32 +1211,43 @@ class ReviewFeature {
     // a landmark on several parts: the part of the entry it is asked on
     if ( m.type === 'landmark' ) { const e = this.lmEntry( view.item ); if ( e ) parts[ 0 ] = e.part; }
     // pass 4: a "tap it" question shows the part bare; a bone or group asked by name is tinted
-    if ( view.kind === 'point_it' ) { this.model.bare( parts ); if ( m.type === 'landmark' ) { this.alone( view ); this.paintCandidates( view ); } return; }
+    if ( view.kind === 'point_it' ) { this.model.bare( parts, m.type !== 'landmark' ); if ( m.type === 'landmark' ) { this.alone( view ); this.paintCandidates( view ); } return; }
     if ( view.kind === 'name_it' && m.type !== 'landmark' ) { this.model.tintParts( parts ); return; }
     this.model.showParts( parts );
     const fresh = this.viewer.selected !== parts[ 0 ];
     if ( fresh ) this.host.selectPart( parts[ 0 ] );
-    if ( this.paint( view, { fly: ! fresh } ) ) {
+    if ( this.paint( view, { fly: false } ) ) {
       // any question on a landmark another bone covers (a lower molar's cusp under the upper
       // teeth, 2026-12-17) shows its bone alone, or the painted spot is not seen
       this.alone( view );
-      // a bone just selected flies to its own framing first; the turn to the landmark comes after
-      // it, or that flight would replace it
-      if ( fresh ) this.flyAfterSelect( view );
+      this.turnTo( view, fresh );
       return;
     }
     this.unmark();
   }
+  // a bone just selected flies to its own framing first; the turn to the landmark comes after it, or that flight
+  // would replace it
+  turnTo( view, fresh, still = null ) {
+    if ( fresh || ! this.app.landmarks.regions.loaded.has( this.viewer.level ) ) this.flyAfterSelect( view, still );
+    else this.paint( view, { fly: true } );
+  }
+  // the turn to the landmark: after the flight of a bone just selected, and once this detail level's paint is read (what
+  // covers the place, and which side shows it, are told by the paint)
   flyAfterSelect( view, still = null ) {
     const token = this.flyToken = ( this.flyToken || 0 ) + 1;
-    const begun = performance.now();
-    const step = () => {
-      if ( token !== this.flyToken || ! this.painted ) return;
+    const begun = performance.now(), regions = this.app.landmarks.regions;
+    const mine = () => {
+      if ( token !== this.flyToken || ! this.painted ) return false;
       const seq = this.open ? this.seq : this.tabSeq;
-      if ( still ? ! still() : ( ! seq || seq.current() !== view ) ) return;
-      const waited = performance.now() - begun;
-      if ( ( this.viewer.tween || waited < 120 ) && waited < 2000 ) { requestAnimationFrame( step ); return; }
-      this.paint( view, { fly: true } );
+      return still ? still() : !! seq && seq.current() === view;
+    };
+    const turn = () => { this.alone( view ); this.paint( view, { fly: true } ); };
+    const step = () => {
+      if ( ! mine() ) return;
+      const waited = performance.now() - begun, level = this.viewer.level;
+      if ( ( this.viewer.tween || waited < 120 || ! regions.loaded.has( level ) ) && waited < 2000 ) { requestAnimationFrame( step ); return; }
+      turn();
+      if ( ! regions.loaded.has( level ) ) regions.loadLevel( level ).then( () => { if ( mine() ) turn(); }, () => {} );   // (a slow network)
     };
     requestAnimationFrame( step );
   }
@@ -1249,11 +1258,11 @@ class ReviewFeature {
     this.pendingTap = typeof node.tapAnswer === 'function' ? ( tap ) => { if ( node.tapAnswer( tap ) ) this.pendingTap = null; } : null;
     this.claimTaps( !! this.pendingTap );
   }
-  // a landmark another bone covers: its bone alone for this question
+  // a landmark others cover: its bone alone for this question
   alone( view ) {
     const lm = this.app.landmarks;
-    const entry = lm && this.lmEntry( view.item );
-    if ( entry ) this.model.aloneIfCovered( entry );
+    const entry = lm && ! this.model.alone && this.lmEntry( view.item );
+    if ( entry ) this.model.aloneIfCovered( entry, view.kind !== 'point_it' );
   }
   // after a "tap it" answer: the right place shown (in the panel; the tab's card stays as it is)
   showRight( view ) {
@@ -1261,7 +1270,7 @@ class ReviewFeature {
     const m = view.mark;
     const parts = ( m.parts || [] ).map( ( p ) => this.modelPart( p ) ).filter( Boolean );
     if ( ! parts.length ) return;
-    if ( m.type !== 'landmark' ) { this.viewer.setTints( new Map( parts.map( ( id ) => [ id, '#ff5a1f' ] ) ) ); return; }
+    if ( m.type !== 'landmark' ) { this.model.paintAsked( parts, ASKED_COLOUR ); return; }
     this.host.selectPart( parts[ 0 ] );
     // turned to face it: a right place on the far side was not seen
     this.paint( view, { fly: true } );

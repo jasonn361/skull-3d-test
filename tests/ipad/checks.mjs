@@ -2,6 +2,7 @@
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
 import { carriedCheck } from './layers_fn.mjs';
+import { seenAsked } from './seen_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -47,6 +48,50 @@ async function openNotePage( t, kind ) {
   await p.locator( '.note-bg-row', { hasText: kind } ).first().tap();
   await p.waitForTimeout( 1500 );
   return true;
+}
+
+// Every question that highlights something, measured (seen_fn.mjs), in every region with all its layers (where most is
+// covered) and, for the parts, in every cut view (where only the area counts: a cut view shows each part as its builder
+// set it, a thin shell of bone with an enlarged piece beside it). What lies under a bar or the panel does not count.
+const SEEN_PART = 0.25, SEEN_PART_PX = 250, SEEN_PLACE_PX = 200;
+async function seenIn( t, places ) {
+  const views = await t.page.evaluate( () => {
+    const all = window.__skull?.registry?.regions || [], ORDER = [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
+    const soft = ( id ) => ORDER.filter( ( l ) => all.some( ( r ) => r.status === 'member' && ( r.layer_of || [] ).includes( id ) && ( r.layers || [] ).includes( l ) ) );
+    const own = all.filter( ( r ) => r.status === 'ready' && ! r.members?.length && ! r.mix );
+    return { regions: own.filter( ( r ) => ! r.cut_of ).map( ( r ) => 'mix-' + r.id + '--' + [ 'bone', ...soft( r.id ) ].join( '-' ) ), cuts: own.filter( ( r ) => r.cut_of ).map( ( r ) => r.id ) };
+  } );
+  t.ok( views.regions.length >= 6 && views.cuts.length >= 7, 'the regions and the cut views are listed (' + views.regions.length + ', ' + views.cuts.length + ')' );
+  const small = ( r, cut = false ) => ( places ? r.px < SEEN_PLACE_PX : r.px < SEEN_PART_PX || ! cut && r.share < SEEN_PART );
+  const list = ( rows ) => rows.slice( 0, 8 ).map( ( r ) => r.item + ' ' + r.px + ' px2' + ( r.share === null ? '' : ' ' + Math.round( r.share * 100 ) + '%' ) ).join( ' | ' );
+  const one = async ( id ) => {
+    const { ctx, page } = await t.open( '?section=' + id );
+    await L.dismissHints( page );
+    await page.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && window.skullApp.viewer.treesReady, null, { timeout: 90000 } ).catch( () => {} );
+    await page.evaluate( () => document.getElementById( 'btn-review' ).click() ); await page.waitForTimeout( 900 );
+    const rows = await page.evaluate( seenAsked, { places } );
+    t.ok( rows.length > 0, id + ': its ' + ( places ? 'landmarks' : 'parts' ) + ' are asked by name (' + rows.length + ')' );
+    const bad = rows.filter( ( r ) => small( r, views.cuts.includes( id ) ) );
+    t.ok( ! bad.length, id + ': enough of every one shows' + ( rows.length ? ' (least ' + Math.min( ...rows.map( ( r ) => r.px ) ) + ' px2' + ( places ? '' : ', ' + Math.round( 100 * Math.min( ...rows.map( ( r ) => r.share ) ) ) + '%' ) + ')' : '' ), bad.length + ': ' + list( bad.sort( ( a, b ) => a.px - b.px ) ) );
+    if ( id === views.regions.find( ( x ) => x.includes( 'lower_limb' ) ) ) {
+      // a layer switched off: its parts are still asked, and each is shown for its own question
+      if ( ! places ) for ( const layer of [ 'ligament', 'nerve' ] ) {
+        const less = await page.evaluate( seenAsked, { layer } ), lost = less.filter( ( r ) => small( r ) );
+        t.ok( less.length > 0 && ! lost.length, id + ': the ' + layer + ' layer switched off: a part of it is shown for its question (' + less.length + ')', lost.length + ': ' + list( lost ) );
+      }
+      // one question as she meets it: opened, turned to, at rest
+      const item = places ? 'femur.fovea' : 'lig.anterior_cruciate';
+      await page.evaluate( ( item ) => { const f = window.skullApp.review, kinds = f.saved.kinds; f.saved.kinds = [ 'name_it' ]; f.beginExam( 1, null, { only: new Set( [ item ] ), kind: 'quick', timed: false, label: '' } ); f.saved.kinds = kinds; }, item );
+      await page.waitForTimeout( 3500 );
+      const [ met ] = await page.evaluate( seenAsked, { places, now: true } );
+      t.ok( met?.item === item && ! small( met ), id + ': a question opened in the review shows it too (' + item + ')', JSON.stringify( met || null ) );
+      await t.shot( 'question', page );
+    }
+    await ctx.close();
+  };
+  // two views at a time: without a graphics card the skull alone takes over two minutes
+  const queue = [ ...views.regions, ...( places ? [] : views.cuts ) ];
+  await Promise.all( [ 1, 2 ].map( async () => { while ( queue.length ) await one( queue.shift() ); } ) );
 }
 
 export const CHECKS = [
@@ -1523,6 +1568,19 @@ export const CHECKS = [
         await ctx.close();
       }
     },
+  },
+  {
+    // (2026-12-22, found on live: a cruciate ligament was asked by name while the capsule of its joint hid it; one part
+    // question in four showed less than a quarter of the part, flat ligaments were seen on edge, and the parts of a layer
+    // switched off were asked without being drawn.) Every question that highlights a part shows enough of it.
+    id: 'seenasked', title: 'Every question that highlights a part shows enough of it, whatever covers it', orientations: [ 'portrait' ],
+    async run( t ) { await seenIn( t, false ); },
+  },
+  {
+    // (the same for the landmarks: a tendon over the place, a place on the far side of its own bone, a pit of 3 mm on a
+    // thigh bone seen whole)
+    id: 'seenplace', title: 'Every question that highlights a landmark shows enough of it, from a side where it is in sight', orientations: [ 'portrait' ],
+    async run( t ) { await seenIn( t, true ); },
   },
   {
     // (2026-12-19, person: "Pelvis and thorax shared same muscles ... why aren't we following the textbooks") Every layer
