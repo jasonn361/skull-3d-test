@@ -16,6 +16,7 @@ from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, meshes, re
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
 from parietal_cut import refine
+from strut_groups import end_group, rungs
 
 
 def smooth(e0, e1, x):
@@ -340,7 +341,18 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
                         cut_ = int(rng.integers(0, 4))
                         rr = list(zip(rows, lv_y))[e0_:e1_ - cut_] if e0_ == 0 else list(zip(rows, lv_y))[e0_ + cut_:e1_]
                         curves.append(np.array([(a + (b - a) * uu, yy) for (a, b), yy in rr]))
-    for y_w, y_e, y_j in () if through else ((y_c0, 0.0, -0.005), (y_c1, L, L + 0.005)):
+    wide, long_ = (sp * 3.4, 1.7) if curved else (sp * 2.6, 1.0)          # (the network's meshes)
+    if curved:
+        # a wide network in the middle; from its last meshes on, struts that run along the bone
+        net = bend(meshes(bend(room, -1), [(y_s0, y_s1)], wide, st * 0.7, long_, rng), 1)
+        middle = unary_union([Polygon(g.exterior) for g in getattr(net, 'geoms', [net])]).buffer(-0.2 * st)
+        ends = [end_group(lambda y: rowx(lies, min(max(y, inner.bounds[1] + 0.001), inner.bounds[3] - 0.001)), y_w, y_e, sp * 1.5,
+                          (wide * 0.8, st * 2.5), inner.exterior.coords, lambda x, y: x + mid_x(y), rng)
+                for y_w, y_e in ((y_s0 + wide * long_, 0.0), (y_s1 - wide * long_, L))]
+        curves = [max(getattr(g, 'geoms', [g]), key=lambda q: q.length) for e in ends for g in [LineString(c).difference(middle) for c in e]]
+        curves = [np.array(c.coords) for c in curves if c.length > sp]
+        ties = [net] + [LineString(c).buffer(st * 0.4, cap_style=2) for c in rungs(curves, [middle.exterior.coords], room, sp * 2.4, sp * 4, rng)]
+    for y_w, y_e, y_j in () if through or curved else ((y_c0, 0.0, -0.005), (y_c1, L, L + 0.005)):
         a0, a1 = rowx(lies, y_w)
         ew = [rowx(lies, y_w + (y_e - y_w) * k) for k in (0.6, 0.7, 0.8, 0.9)]          # (under the whole of the end, where it is widest)
         e0, e1 = min(w[0] for w in ew), max(w[1] for w in ew)
@@ -350,25 +362,19 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
             u = k / n
             xe = e0 + (e1 - e0) * u + rng.uniform(-0.0004, 0.0004)
             xw = (a0 + (am - a0) * (u / 0.5) ** 1.6) if u < 0.5 else (a1 - (a1 - am) * ((1 - u) / 0.5) ** 1.6)
-            # (where the plates begin differs from one to the next, more so in a bone without a canal that would end them)
-            yw = y_w + (y_w - y_e) * rng.uniform(*((-0.35, 0.35) if curved else (-0.05, 0.25))) * (1 - abs(2 * u - 1))
+            yw = y_w + (y_w - y_e) * rng.uniform(-0.05, 0.25) * (1 - abs(2 * u - 1))       # (where they begin differs from one to the next)
             pts = [[xw, yw], [xw + (xe - xw) * 0.35, yw + (y_e - yw) * 0.45], [xe, y_w + (y_e - y_w) * 0.8], [xe, y_j]]
             curves.append(_spline([np.array(p + [0.0]) for p in pts], 16)[:, :2])
-            if curved:                                       # (nearly parallel plates: uneven, as in the bone, not ruled)
-                c_, w_ = curves[-1], (e1 - e0) / n * 0.55
-                c_[:, 0] += mid_x(c_[:, 1]) + np.interp(np.linspace(0, 1, len(c_)), np.linspace(0, 1, 6), rng.uniform(-w_, w_, 6))
     struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
-    # a sparse network where the plates give way to the canal; a bone without a canal has it all along its middle, wider
-    wide, long_ = (sp * 3.4, 1.7) if curved else (sp * 2.6, 1.0)
-    past = max(0.03 * L, wide * long_) + 1.5 * wave
-    ends = ((0.004, L),) if through else ((0.004, y_c0 + 0.02 * L), (y_c1 - 0.02 * L, L))
-    clear = 1.5 * wave + st                                      # (past the canal's uneven end)
-    shut = () if canal.is_empty else ((max(y_m0, y_c0 - past), y_c0 - clear), (y_c1 + clear, min(y_m1, y_c1 + past)))    # (where the cavity ends)
-    ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng, shut)]
-    if not through:
-        nets = [(y_s0 - 0.03 * L, y_s1 + 0.03 * L)] if curved else [(y_c0 - past, y_c0 + 0.06 * L), (y_c1 - 0.06 * L, y_c1 + past)]
-        net = meshes(bend(room, -1) if curved else room, nets, wide, st * 0.7, long_, rng)
-        struts = unary_union([struts, bend(net, 1) if curved else net])
+    if not curved:
+        # a sparse network where the plates give way to the canal
+        past = max(0.03 * L, wide * long_) + 1.5 * wave
+        ends = ((0.004, L),) if through else ((0.004, y_c0 + 0.02 * L), (y_c1 - 0.02 * L, L))
+        clear = 1.5 * wave + st                              # (past the canal's uneven end)
+        shut = () if canal.is_empty else ((max(y_m0, y_c0 - past), y_c0 - clear), (y_c1 + clear, min(y_m1, y_c1 + past)))    # (where the cavity ends)
+        ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng, shut)]
+        if not through:
+            ties.append(meshes(room, [(y_c0 - past, y_c0 + 0.06 * L), (y_c1 - 0.06 * L, y_c1 + past)], wide, st * 0.7, long_, rng))
     cavity, spaces = marrow(room, unary_union([struts] + ties), canal, st)
     core, lining, rest = lined(cavity, ENDO, st)
     spaces = unary_union([spaces, rest])

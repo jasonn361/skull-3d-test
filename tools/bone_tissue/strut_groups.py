@@ -36,11 +36,14 @@ def _longest(free):
     return max(runs, key=lambda r: r[1] - r[0]) if runs else None
 
 
-def group(guides, spacing, closest, beside=(), past=0.004):
+def group(guides, spacing, closest, beside=(), past=0.004, join=4.0):
     """The struts of one group: they run side by side and never cross. guides: curves of the group from its one edge to the
     other, each with the same number of points. The struts lie `spacing` apart where the group is widest; where two would lie
-    nearer than `closest`, one of them runs into the other. beside: struts already drawn that these must not cross either.
-    past: how far they run on beyond their ends (into the wall)."""
+    nearer than `closest`, one of them runs into the other, over a length of `join` such gaps. closest: one distance, or two
+    for the struts' first and last points (so that they start wide apart and more and more join in on the way).
+    beside: struts already drawn that these must not cross either. past: how far they run on beyond their ends (into the wall)."""
+    c0, c1 = np.broadcast_to(closest, 2)
+    step = min(c0, c1) / FINE
     G = np.array([_through(g, np.linspace(0, 1, 60)) for g in guides])
     fine = _through(G, np.linspace(0, 1, 12 * len(guides) + 1))
     width = np.cumsum([0.0] + [shapely.distance(shapely.points(b), LineString(a)).max() for a, b in zip(fine, fine[1:])])
@@ -56,17 +59,20 @@ def group(guides, spacing, closest, beside=(), past=0.004):
     for i in order:
         c = curves[i]
         d0, d1 = c[0] - c[1], c[-1] - c[-2]
-        c = _even(np.vstack([c[0] + d0 / np.linalg.norm(d0) * past, c, c[-1] + d1 / np.linalg.norm(d1) * past]), closest / FINE)
+        c = _even(np.vstack([c[0] + d0 / np.linalg.norm(d0) * past, c, c[-1] + d1 / np.linalg.norm(d1) * past]), step)
         if drawn:
-            run = _longest(shapely.distance(shapely.points(c), shapely.multilinestrings(drawn)) >= closest)
+            gap = np.interp(np.linspace(0, 1, len(c)), [0.0, 0.75], [c0, c1])
+            run = _longest(shapely.distance(shapely.points(c), shapely.multilinestrings(drawn)) >= gap)
             if run is None or run[1] - run[0] < 3 * FINE:
                 continue
             a, b = run
             pieces = [c[a:b + 1]]
-            for end, own in ((a, c[max(0, a - 4 * FINE):a][::-1]), (b, c[b + 1:b + 1 + 4 * FINE])):
-                if len(own):                                      # it runs into its neighbour over a length of four gaps
+            for end, own in ((a, c[:a][::-1]), (b, c[b + 1:])):
+                m = int(join * gap[end] / step)
+                own = own[:m]
+                if len(own):                                      # it runs into its neighbour
                     other = min(drawn, key=lambda q: q.distance(Point(c[end])))
-                    w = np.linspace(0, 1, 4 * FINE + 1)[1:len(own) + 1, None]
+                    w = np.linspace(0, 1, m + 1)[1:len(own) + 1, None]
                     w = w * w * (3 - 2 * w)
                     own = own * (1 - w) + _onto(other, own) * w
                     pieces = [own[::-1]] + pieces if end == a else pieces + [own]
@@ -121,3 +127,19 @@ def rungs(curves, others, room, every, longest, rng):
                 mids.append(mid)
             at += rng.uniform(0.75, 1.25) * every
     return out
+
+
+def end_group(walls, y_w, y_e, spacing, closest, wall, place, rng):
+    """The struts of a bone's end: they run along the bone, spread with it under the whole joint surface, and more and more of
+    them join in on the way there. walls(y): where the walls lie at a level (x of both); y_w, y_e: the levels where the first
+    ones begin and where the bone ends; closest: see group; wall: the walls' line; place(x, y): the x of a point worked out
+    on the straightened bone, on the bone itself."""
+    y = y_w + (y_e - y_w) * np.linspace(0, 1, 40)
+    broad = max(y, key=lambda v: walls(v)[1] - walls(v)[0])      # (past its broadest level an end only rounds off)
+    guides = []
+    for u in np.linspace(0.04, 0.96, 7):
+        ab = np.array([walls(v if (broad - v) * (y_e - y_w) > 0 else broad) for v in y])
+        sway = np.interp(y, np.linspace(y.min(), y.max(), 7), rng.uniform(-0.3, 0.3, 7) * spacing)       # (uneven, as in the bone, not ruled)
+        x = ab[:, 0] + (ab[:, 1] - ab[:, 0]) * u + np.convolve(np.pad(sway, 4, mode='edge'), np.ones(9) / 9, 'valid')
+        guides.append(np.stack([place(x, y), y], axis=1))
+    return group(guides, spacing, closest, beside=[wall], past=0.0, join=3.0)

@@ -12950,7 +12950,7 @@
  },
  "cut_clavicle": {
   "low": {
-   "bytes": 647884,
+   "bytes": 716764,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 779,
@@ -12993,8 +12993,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 4075,
-     "vertices": 4908,
+     "triangles": 4231,
+     "vertices": 5158,
      "bbox": {
       "min": [
        -0.0,
@@ -13013,16 +13013,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 8300,
-     "vertices": 11736,
+     "triangles": 10080,
+     "vertices": 14544,
      "bbox": {
       "min": [
-       0.001175,
+       0.001135,
        -0.017123,
        -0.0008
       ],
       "max": [
-       0.159199,
+       0.159082,
        0.065123,
        0.0
       ]
@@ -13033,17 +13033,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1612,
-     "vertices": 1588,
+     "triangles": 1578,
+     "vertices": 1554,
      "bbox": {
       "min": [
-       0.000818,
-       -0.017247,
+       0.000819,
+       -0.017248,
        -0.0006
       ],
       "max": [
        0.159542,
-       0.065247,
+       0.065248,
        -0.0006
       ]
      },
@@ -13053,8 +13053,8 @@
      ]
     },
     "bc_epiphyseal_line": {
-     "triangles": 368,
-     "vertices": 564,
+     "triangles": 360,
+     "vertices": 552,
      "bbox": {
       "min": [
        0.151353,
@@ -13062,7 +13062,7 @@
        -0.0008
       ],
       "max": [
-       0.156648,
+       0.156646,
        0.055168,
        0.0
       ]
@@ -13111,10 +13111,10 @@
      ]
     }
    },
-   "triangles": 20057
+   "triangles": 21951
   },
   "medium": {
-   "bytes": 832016,
+   "bytes": 960756,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 901,
@@ -13157,8 +13157,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 4863,
-     "vertices": 5816,
+     "triangles": 5052,
+     "vertices": 6131,
      "bbox": {
       "min": [
        -0.0,
@@ -13177,8 +13177,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10648,
-     "vertices": 14868,
+     "triangles": 13088,
+     "vertices": 18468,
      "bbox": {
       "min": [
        0.001123,
@@ -13186,7 +13186,7 @@
        -0.0008
       ],
       "max": [
-       0.159282,
+       0.159283,
        0.065099,
        0.0
       ]
@@ -13197,16 +13197,16 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 3165,
-     "vertices": 3089,
+     "triangles": 4248,
+     "vertices": 3908,
      "bbox": {
       "min": [
-       0.000943,
+       0.000921,
        -0.017125,
        -0.0006
       ],
       "max": [
-       0.159463,
+       0.159458,
        0.065125,
        -0.0006
       ]
@@ -13217,11 +13217,11 @@
      ]
     },
     "bc_epiphyseal_line": {
-     "triangles": 380,
-     "vertices": 588,
+     "triangles": 392,
+     "vertices": 600,
      "bbox": {
       "min": [
-       0.151349,
+       0.15135,
        -0.006948,
        -0.0008
       ],
@@ -13275,10 +13275,10 @@
      ]
     }
    },
-   "triangles": 25793
+   "triangles": 29517
   },
   "full": {
-   "bytes": 1109624,
+   "bytes": 1300916,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1023,
@@ -13321,8 +13321,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 6759,
-     "vertices": 7883,
+     "triangles": 6949,
+     "vertices": 8203,
      "bbox": {
       "min": [
        -0.0,
@@ -13341,16 +13341,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13976,
-     "vertices": 19404,
+     "triangles": 17840,
+     "vertices": 25428,
      "bbox": {
       "min": [
-       0.00112,
+       0.001101,
        -0.017225,
        -0.0008
       ],
       "max": [
-       0.159257,
+       0.159259,
        0.065225,
        0.0
       ]
@@ -13361,17 +13361,17 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 3562,
-     "vertices": 4150,
+     "triangles": 4736,
+     "vertices": 5352,
      "bbox": {
       "min": [
-       0.000987,
-       -0.017198,
+       0.000993,
+       -0.017197,
        -0.0006
       ],
       "max": [
-       0.159372,
-       0.065198,
+       0.159367,
+       0.065197,
        -0.0006
       ]
      },
@@ -13381,8 +13381,8 @@
      ]
     },
     "bc_epiphyseal_line": {
-     "triangles": 464,
-     "vertices": 708,
+     "triangles": 480,
+     "vertices": 732,
      "bbox": {
       "min": [
        0.151065,
@@ -13390,7 +13390,7 @@
        -0.0008
       ],
       "max": [
-       0.156772,
+       0.156771,
        0.055183,
        0.0
       ]
@@ -13439,7 +13439,7 @@
      ]
     }
    },
-   "triangles": 34364
+   "triangles": 39608
   }
  }
 }
