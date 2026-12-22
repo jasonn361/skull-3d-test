@@ -9,7 +9,8 @@ _P = [
     ('stylohyoid', ['Stylohyoid ligament']),
     ('pterygospinous', ['Pterygospinous ligament']),
 ]
-PARTS = [(f'lig.{n}_{s}', [f'{o}.{s}' for o in objs]) for s in ('r', 'l') for n, objs in _P]
+SWAPPED = {'lateral_temporomandibular'}      # Z-Anatomy's object ".r" of this one lies on the left joint, ".l" on the right
+PARTS = [(f'lig.{n}_{s}', [f"{o}.{s if n not in SWAPPED else 'rl'[s == 'r']}" for o in objs]) for s in ('r', 'l') for n, objs in _P]
 BONES = ['models/skull_{level}.glb']
 BUDGET = {'full': 16000, 'medium': 8000, 'low': 3200}
 MIN = {'full': 160, 'medium': 100, 'low': 60}
