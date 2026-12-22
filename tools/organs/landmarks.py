@@ -1061,6 +1061,26 @@ def fields(member, only=None, trial=False):
     return out
 
 
+APART = 25 * MM
+
+
+def colours(found):
+    """a colour number for every area. The page has twelve colours, a lobe of the lung has up to eighteen areas: two areas of one part
+    nearer than APART never share one (the apex and the groove for the brachiocephalic vein below it were one colour)"""
+    out, given, k = [], {}, 0
+    for row, p, f in found:
+        pts, mine = p.v[f < 0], given.setdefault(p.id, [])
+        tree = cKDTree(pts)
+        near = [min([tree.query(q)[0].min() for q, c in mine if c == n], default=np.inf) for n in range(12)]
+        ring = [(k + 5 * i) % 12 for i in range(12)]
+        k += 5
+        c = next((n for n in ring if near[n] > APART), None)
+        if c is None:
+            c = int(np.argmax(near))
+        mine.append((pts, c)); out.append(c)
+    return out
+
+
 def main(member, only=None, dump=None):
     rid = member + '_organs'
     found = fields(member, only, trial=bool(only or dump))
@@ -1075,11 +1095,10 @@ def main(member, only=None, dump=None):
     L = SL.read(os.path.join(folder, 'landmarks.json')); R = SL.read(os.path.join(folder, 'landmark_regions.json'))
     L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
     R['marks'] = {}
-    cards, ci = {}, 0
-    for row, p, f in found:
+    cards = {}
+    for (row, p, f), colour in zip(found, colours(found)):
         cid, parts, vi, alt, en, en_alt, la, depth, rule, opt = row
-        mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f)), ci)
-        ci += 5
+        mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f)), colour)
         if mark is None:
             raise SystemExit(f'{cid} on {p.id}: empty on a level')
         if opt.get('zone'):

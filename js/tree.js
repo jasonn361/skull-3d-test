@@ -14,6 +14,7 @@ const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
 // the layers in their fixed order (their headings come from content/layers.json)
 export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
+export const GROUPS_DEEP = 3; // a group may stand in a group that stands in a group (tools/regions/check.mjs keeps every file to it)
 
 // Tone marks and case left out, for the search: NFD, the combining marks removed, and the
 // d with stroke (which has no decomposition) mapped to d by hand.
@@ -74,7 +75,9 @@ export function checkTree( data, manifest, joined = false ) {
       }
       if ( n.kind !== 'region' && n.kind !== 'group' ) throw new Error( 'kind' );
       if ( ( n.kind === 'region' ) !== ( where === 'top' ) ) throw new Error( 'place' );
-      if ( n.kind === 'group' && depth >= 2 ) throw new Error( 'depth' );
+      // (three groups deep: lungs > bronchial tree > right main bronchus, and the arm's nerves; two was the limit until
+      // 2026-12-22, so a view with either fell back to one flat list)
+      if ( n.kind === 'group' && depth >= GROUPS_DEEP ) throw new Error( 'depth' );
       let nid = n.id;
       if ( joined && n.kind === 'group' && str( nid ) && ids.has( nid ) ) { let k = 2; while ( ids.has( nid + '-' + k ) ) k ++; nid = nid + '-' + k; }
       if ( ! str( nid ) || ! /^[\w-]+$/.test( nid ) || ids.has( nid ) || ! named( n ) ) throw new Error( 'id' );

@@ -8,8 +8,11 @@ import { installTwins } from './twins.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll, joinJson } from './joined.js';
 import { renderAka, renderLatin } from './content.js';
+import { layerOf } from './region_picker.js';
 // a tooth, a group of teeth or a tooth's landmark (never called a bone, person 2026-12-17)
 const isTooth = ( id ) => /^(tooth_\d|teeth_|tooth\.|teeth\.)/.test( String( id || '' ) );
+// a note's own words for the part it is about: a tooth, a bone, or a part (an organ, a muscle, a nerve is no bone)
+export const wordsFor = ( key, def ) => key + ( isTooth( def?.id ) ? '_tooth' : def && ( layerOf( def ) !== 'bone' || /^cartilage\./.test( def.id ) ) ? '_part' : '' );
 
 // the families of a tooth's landmarks, in the order of the list (record.group); a tooth shows one family at a time
 // (brief 14: the surface anatomy families come after the surfaces; an entry may have no region yet, its card is still listed)
@@ -359,7 +362,7 @@ class LandmarkFeature {
     }
     if ( covered && ! this.noticed ) {
       this.noticed = true;
-      notice( () => fill( t( isTooth( bone.def?.id || this.viewer.selected ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
+      notice( () => fill( t( wordsFor( 'landmark_alone', bone.def ) ), { name: nameOf( bone.def ) } ), 12000 );
     }
     this.sync();
     return true;
@@ -528,7 +531,7 @@ class LandmarkFeature {
     }
     // say why a list is short or empty, instead of "nothing found"
     const line0 = ! own.length ? 'landmark_none' : ! rows.length ? 'landmark_none_core' : null;
-    const line = line0 && isTooth( this.viewer.selected ) ? line0 + '_tooth' : line0;
+    const line = line0 && wordsFor( line0, this.viewer.parts.get( this.viewer.selected )?.def );
     if ( line ) {
       const note = element( 'p', 'muted landmark-note', t( line ) );
       note.dataset.note = line;

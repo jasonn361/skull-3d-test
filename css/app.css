@@ -859,6 +859,11 @@ body:has(#parts-drawer:not([hidden])) #cut-bar { left: min(calc(var(--safe-l) + 
 .layer-bar-cover:not(.on) .name { opacity: 0.75; }
 #layer-bar .layer-bar-chip:not(.on) { background: transparent; color: var(--text); opacity: 1; }
 #layer-bar .layer-bar-chip:not(.on) .name { opacity: 0.75; }
+/* wide: the open card (or the review panel in its place) takes the right third. The row ends beside it, and what does not fit goes
+   on in a second line: every button of it can be tapped (2026-12-22: the organs' switch lay under the card) */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  body:has(:is(#card, #review-panel):not([hidden])) #layer-bar { flex-wrap: wrap; max-width: calc(100% - var(--safe-l) - var(--safe-r) - 36px - max(320px, calc((100vw - var(--safe-l) - var(--safe-r)) / 3 - 12px))); }
+}
 
 /* ---- the upright sheet, content first (bug sweep 2026-12-19, the owner's pick: "keep a third, content
    first"): the card stays a third of the screen and scrolls as one, so the tab's text comes straight

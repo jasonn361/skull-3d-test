@@ -3,6 +3,7 @@ import { Vector3 } from 'three';
 import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { decodeBytes, decodeRuns } from './regions.js';
+import { wordsFor } from './feat_landmarks.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -467,7 +468,7 @@ async function checkLists( app, feature, test, evidence ) {
     if ( ! sameIds( rows, own ) || rows.some( ( id ) => byId.get( id ).part !== part ) ) wrong.push( part );
     const note = document.querySelector( '#card-panel-landmarks .landmark-note' );
     notes[ part ] = note?.dataset.note || null;
-    if ( ! own.length && ( note?.dataset.note !== 'landmark_none' || note.textContent !== t( 'landmark_none' ) ) ) wrong.push( part + ':note' );
+    if ( ! own.length && ( note?.dataset.note !== wordsFor( 'landmark_none', viewer.parts.get( part ).def ) || note.textContent !== t( note.dataset.note ) ) ) wrong.push( part + ':note' );
     if ( document.querySelector( '#card-panel-landmarks' ).textContent.includes( t( 'nothing_found' ) ) ) wrong.push( part + ':nothing_found' );
   }
   evidence.lists = { bones: bones.length, wrong };
@@ -530,7 +531,7 @@ async function checkCovered( app, feature, test, evidence ) {
   const isolated = await until( () => viewer.shownCount() === 1 && viewer._soloPart() === item.part );
   const firstNote = notice();
   const bone = app.manifest.parts.find( ( part ) => part.id === item.part );
-  const noteText = fill( t( 'landmark_alone' ), { name: nameOf( bone ) } );
+  const noteText = fill( t( wordsFor( 'landmark_alone', bone ) ), { name: nameOf( bone ) } );
   const noteMatches = !! firstNote && ! $( 'notice' ).hidden && $( 'notice' ).textContent.includes( noteText );
   const point = feature.pins.project( id );
   const visible = point && point.x >= 0 && point.x <= viewer.width && point.y >= 0 && point.y <= viewer.height;

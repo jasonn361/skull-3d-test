@@ -12,6 +12,7 @@
 import * as THREE from 'three';
 import { fill, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
+import { wordsFor } from './feat_landmarks.js';
 
 export const BLUE = '#6EC1FF';      // the viewer's selection blue
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model
@@ -130,7 +131,7 @@ export class ReviewModel {
     this.alone = ( this.alone || [] ).concat( others );
     if ( ! this.noticed ) {
       this.noticed = true;
-      notice( () => fill( t( /^tooth_\d/.test( entry.part ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
+      notice( () => fill( t( wordsFor( 'landmark_alone', v.parts.get( entry.part ).def ) ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
     }
     return true;
   }

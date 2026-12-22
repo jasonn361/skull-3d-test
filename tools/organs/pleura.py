@@ -41,7 +41,9 @@ How, on a grid, per side:
    cut: the sac's sheets are thin);
 7. the surface is levelled (level): the walls come from a grid and leave steps of half a grid point in it, up to a
    centimetre wide. Every point goes to where the surface smoothed over LEVEL lies; where that is much farther than
-   such a step (STEP) the surface has a real edge or groove, which stays;
+   such a step (STEP) the surface has a real edge or groove, which stays. Then the edges themselves are drawn smooth
+   over BORDER (even): a sheet's border keeps no teeth and no lip, and draws back by about as much. The lung stays
+   under cover all the while;
 8. after the mesh is brought down to KEEP triangles, it is moved off the lung wherever the lung would show
    through (COVER).
 
@@ -87,6 +89,8 @@ PAD = 0.022               # the grid's margin round the lung
 CORNER = 0.010            # the borders of the sheets in front and beside the spine are rounded to this radius, seen from the front
 FACING_FRONT = (0.055, 0.070)  # ... as far from the midline as the first, fading out to the second (farther out the sheets turn to the side)
 LEVEL, STEP = 0.0035, 0.0006  # the surface's grid steps are smoothed out over the first; what stands out much farther than the second is no step
+BORDER, HOLD, LAST = 0.0025, 0.0008, 0.0014  # the sheets' borders are drawn smooth over the first, the surface held this far off the lung meanwhile, then smoothed once more over the last
+FINE = 240000             # triangles while the surface is smoothed
 SCAPULAR = 0.10           # the scapular line's distance from the midline (the model's inferior angle lies at 0.094)
 PARAVERTEBRAL = 0.035     # ... and the paravertebral line's
 t0 = time.time()
@@ -194,6 +198,26 @@ def level(v, f, lung, rounds=2):
         n = igl.per_vertex_normals(v, f)
         d = ((s - v) * n).sum(1); d /= 1 + (d / STEP) ** 4
         v += n * np.maximum(d, -np.maximum(lung(v) - 2 * INSIDE, 0))[:, None]
+    return v, float(np.linalg.norm(v - start, axis=1).max())
+
+
+def even(v, f, lung, rounds=3):
+    """the whole surface smoothed over BORDER, its edges too: each point goes to where the heat flow on the mesh takes it (not
+    only along its normal, which frays an edge). What comes nearer to the lung than HOLD goes back out to there; a last, lighter
+    smoothing (LAST) takes the seams between the held and the free places away. `lung`: a function, points -> their signed distance
+    from the lung and the direction away from it"""
+    v = np.asarray(v, dtype=np.float64).copy(); f = np.asarray(f, dtype=np.int64); start = v.copy()
+
+    def heat(v, over):
+        L, M = igl.cotmatrix(v, f), igl.massmatrix(v, f, igl.MASSMATRIX_TYPE_BARYCENTRIC)
+        return splu((M - over ** 2 / 2 * L).tocsc()).solve(M @ v)
+
+    for _ in range(rounds):
+        v = heat(v, BORDER / np.sqrt(rounds))
+        for _ in range(2):
+            d, n = lung(v)
+            v = v + n * np.maximum(HOLD - d, 0)[:, None]
+    v = heat(v, LAST)
     return v, float(np.linalg.norm(v - start, axis=1).max())
 
 
@@ -343,10 +367,13 @@ def build(WORK, side):
     pv, pf, vols = sdf.keep_big(pv, pf, min_share=0.5)
     full = trimesh.Trimesh(pv, pf, process=False)
     log('sac', len(pf), 'triangles, watertight', full.is_watertight, 'volume cm3', round(abs(full.volume) * 1e6, 1), 'grid points at the grid faces', at_edge)
-    # 7. and 8. levelled, brought down, off the lung
+    # 7. and 8. levelled, its borders smooth, brought down, off the lung
     mv = np.concatenate([v for v, f in mine]); at_ = np.cumsum([0] + [len(v) for v, f in mine])[:-1]
-    pv, levelled = level(pv, pf, sdf.distance(mv, np.concatenate([f + o for (v, f), o in zip(mine, at_)])))
-    log('levelled, no point moved farther than', round(levelled * 1000, 2), 'mm')
+    mf = np.concatenate([f + o for (v, f), o in zip(mine, at_)])
+    pv, pf = decimate(pv, pf, FINE)
+    pv, levelled = level(pv, pf, sdf.distance(mv, mf))
+    pv, evened = even(pv, pf, sdf.signed_closest(mv, mf))
+    log('levelled, no point moved farther than', round(levelled * 1000, 2), 'mm; borders smoothed, no point moved farther than', round(evened * 1000, 2), 'mm')
     pv, pf = decimate(pv, pf, KEEP)
     lung_pts = np.concatenate([np.concatenate([v, v[f].mean(1)]) for v, f in mine])
     pv, moved = cover(pv, pf, lung_pts)
