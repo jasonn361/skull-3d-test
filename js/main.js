@@ -15,6 +15,7 @@ import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRe
 import { SectionCard } from './card.js';
 import { readJson, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
+import { Themes } from './themes.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
 S.started = true; // the watchdog in index.html waits for this
@@ -172,6 +173,7 @@ let slowTimer = 0;
 let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
 let tree, menu, sectionMenu, sectionCard, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
+let themes = null; // the theme and background picture chosen (js/themes.js)
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeLayers = null; // content/layers.json: null = not asked for, undefined = on its way
 let layersLoad = null; // its promise (the tree's layer headings, the picker's and the layer buttons' names)
@@ -306,6 +308,9 @@ async function start() {
   initText( manifest.ui_text, section.modelStrings );
   setLang( state.lang );
   applyTheme();
+  // the theme and background picture (Display menu); nothing is stored in the self-test
+  themes = new Themes( { params, persist: ! SELFTEST, notice: ( key ) => ui.notice( t( key ), 5000 ) } );
+  themes.mount( $( 'display-menu' ) );
   applyText();
   refreshTree(); // the count on the tab (the tree itself comes with its file)
   treeReady = treeLoad.then( ( d ) => buildTree( d ) );
@@ -360,7 +365,7 @@ async function start() {
   } ) : Promise.resolve( null );
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
-  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
+  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, themes, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList, setPartsOpen,
     setDrawerOpen: setPartsOpen, openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
     topbar: { addButton: ( button ) => $( 'btn-display' ).before( button ) },
