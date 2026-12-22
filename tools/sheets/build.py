@@ -42,7 +42,6 @@ CLEAR = dict(gap=.15 * MM)                      # what crosses a strap runs so f
 ARISES = dict(gap=-.3 * MM, below=0, deep=0, tube=1.5 * MM, soft=2 * MM)      # what arises from it sits so deep in it
 DEEP = dict(gap=.15 * MM, below=9 * MM)         # the source model has this nerve of the skin under the tendons
 SKIN = dict(gap=.15 * MM, below=.8 * MM, deep=2 * MM)
-FOOT = dict(gap=.2 * MM, below=20 * MM, deep=20 * MM, soft=6 * MM, bell=0)      # what lies under the skin of the back of the foot; the source has much of it among the tendons
 m = lambda how, *names: {'muscle.%s_r' % n: how for n in names}   # noqa: E731
 BACK_VEINS = ('vein.small_saphenous_r', 'vein.great_saphenous_r', 'vein.dorsal_venous_arch_foot_r', 'vein.dorsal_metatarsal_r')      # one net: they move together
 BESIDE = (*BACK_VEINS, 'nerve.saphenous_r')     # the nerve runs beside the great saphenous vein, in touch with it
@@ -57,9 +56,6 @@ LIES_ON = {
 }
 WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns down beside the pisiform: what lies on it moves towards the palm, not into the bone
 # nerves and veins that run over the faces of several parts, once those are in place: the parts, a box, the side they are seen from
-BACK = [*m(0, 'tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius', 'extensor_digitorum_brevis', 'extensor_hallucis_brevis', 'dorsal_interossei', 'inferior_extensor_retinaculum'), *['metatarsal_%d_r' % i for i in range(1, 6)], 'cuboid_r', 'navicular_r', 'medial_cuneiform_r', 'intermediate_cuneiform_r', 'lateral_cuneiform_r', 'talus_r', 'calcaneus_r']
-BEFORE_TOES = lambda S: S[..., 2] < np.maximum(.060 + .42 * (S[..., 0] + .095), .059)   # noqa: E731    behind the heads of the metatarsals
-FOOT_ROUND = dict(p=(-.082, .040, -.035), q=(-.095, -.012, .072), up=(0, 1, 0), sides=(-70, 105), wide=80 * MM, where=BEFORE_TOES)      # positive: the outer side
 STRAPS = m(0, 'superior_extensor_retinaculum', 'inferior_extensor_retinaculum', 'superior_fibular_retinaculum', 'inferior_fibular_retinaculum')
 ANKLE_ROUND = dict(p=(-.083, .045, -.035), q=(-.083, .135, -.032), up=(0, 0, 1), sides=(-175, 175), wide=70 * MM)
 NEXT = dict(gap=.1 * MM, below=1.2 * MM, deep=1.5 * MM, soft=3 * MM)      # a vein or a small artery beside a nerve that was moved clear of a strap

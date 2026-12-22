@@ -103,7 +103,7 @@ def elbow(P):
     B = axis + d * .06; B = onto(P, muscles[2:], B, -d); A, B = line(A, rows, 4), line(B, rows, 4); c0 = np.array([-.215, 1.09, -.05])
     S, _ = strap(U, A, B, unit(np.array([.55, 0, 1.])), .4 * MM, cols, (bi, muscles[2:]), sink=(.6 * MM, -.3 * MM), floor=(-1 * MM, -1 * MM), reach=.5 * MM, across=3, along=1.5)
     S = round_end(S, .16); free, e = ends(S, over=5 * MM); free[:, cols // 2:] = 1; S, _ = lift(S, c0, U, .3 * MM, free=free)
-    return [dict(S=S, T=.75 * MM * ramp(rows, .22, .3)[:, None] * np.interp(e, [0, 7 * MM], [.25, 1]), c0=c0, under=under, size=dict(full=(26, 34), medium=(10, 16), low=(5, 9)), seed=5, over=5 * MM, loose=True)]
+    return [dict(S=S, T=.75 * MM * ramp(rows, .22, .3)[:, None] * np.interp(e, [0, 7 * MM], [.25, 1]), c0=c0, under=under, size=dict(full=(36, 34), medium=(12, 16), low=(5, 9)), seed=5, relief=.42, pitch=3.4 * MM, over=5 * MM, loose=True)]
 
 
 PALM_CUT = .8410        # the lower border of the flexor retinaculum: above it the tendon, below it the sheet
