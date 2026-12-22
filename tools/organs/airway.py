@@ -19,7 +19,7 @@ in the plane through the web between them (WEB). Everything beyond a cut belongs
 
 The source's tree is a little larger than the lungs that were fitted to this body: its finest twigs would come out of
 the lungs' surface. So after lungs.py this step runs once more (--ends): the five lobar bronchi are built again, every
-twig that would reach the surface of its own lobe cut straight across just under it (DEEP).
+twig that would reach the surface of its own lobe cut straight across just under it (DEEP), its end closed.
 
 The three BodyParts3D bodies (trachea, right tree, left tree) are joined, given a wall WALL thick (the tubes are
 solid in the source; a lumen appears wherever a tube is wider than twice the wall) and cut into the named pieces
@@ -522,7 +522,17 @@ def build(key):
     outer = phi
     if key in RINGED:
         outer = phi - grid.eval(lambda P: ring_relief(key, P, pv, d['cut_' + key]), where=bnd & (np.abs(phi) < 0.0015), fill=0)
-    psi = np.maximum(outer, -(phi + np.float32(WALL)))                      # the wall: hollow where a lumen fits
+    lumen = -(phi + np.float32(WALL))                                       # the wall: hollow where a lumen fits
+    for x in d['ends']:                                                     # (a twig's end is closed by a wall as thick)
+        q, n, reach = x[:3], x[3:6], x[6] + 0.002
+        a, b = np.maximum(grid.index_of(np.stack([q - reach - WALL, q + reach + WALL])), 0)
+        if np.any(a >= b):
+            continue
+        box = tuple(slice(i, j + 1) for i, j in zip(a, b))
+        P = np.stack(np.meshgrid(*[grid.lo[c] + np.arange(grid.n[c])[box[c]] * H for c in range(3)], indexing='ij'), -1) - q; s = P @ n
+        shut = np.where(np.linalg.norm(P - s[..., None] * n, axis=-1) < reach, s + WALL, -1.0).astype(np.float32)
+        lumen[box] = np.maximum(lumen[box], shut)
+    psi = np.maximum(outer, lumen)
     nearest = sdf.nearest_face(V, F)
     lab = grid.eval(lambda P: fpart[nearest(P)], where=bnd, fill=255, dtype=np.uint8)
     side_by_side(grid, V, F, fpart, lab, bnd, d['planes'])
@@ -533,7 +543,7 @@ def build(key):
     others = np.maximum.reduce([share[c] for c in share if c != k]) if len(share) > 1 else np.zeros(grid.n, np.float32)
     g = np.where(bnd, (others - share[k]) * np.float32(1.25 * SMOOTH), np.float32(4 * H)).astype(np.float32)
     field = np.maximum(psi, g)
-    del share, others, g, lab, dd, phi, outer, psi
+    del share, others, g, lab, dd, phi, outer, lumen, psi
     cuts = {key: field}
     if key == 'trachea':
         ii = np.indices(grid.n, sparse=True)
@@ -589,13 +599,14 @@ if __name__ == '__main__':
     C, tree = V[F].mean(1), body[was] > 0
     seam = C[tree][cKDTree(C[~tree]).query(C[tree], distance_upper_bound=0.0006)[0] < 0.0006]
     log('where the trees begin on the trachea:', len(seam), 'faces, round', (seam.mean(0) * 1000).round(1).tolist())
+    more = []
     if ENDS:
         V, F, fpart, more = ends(V, F, fpart)
         planes += more
         ONLY = ONLY or ','.join(LOBES)
     log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
     np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)},
-             planes=np.array(planes), seam=seam, **{'cut_' + p: np.array([cuts[p]['at'], cuts[p]['away_from_the_fork']]) for p in RINGED})
+             planes=np.array(planes), ends=np.array(more).reshape(-1, 7), seam=seam, **{'cut_' + p: np.array([cuts[p]['at'], cuts[p]['away_from_the_fork']]) for p in RINGED})
     a0, n0, _ = borders.inlet_plane()
     out = {}
     if ONLY:

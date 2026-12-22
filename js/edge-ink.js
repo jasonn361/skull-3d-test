@@ -195,6 +195,10 @@ void main() {
       float foot = zc * uTanPx * length( stepOf( k, rc ) );
       float z1 = dist( s[ k ] ), z2 = dist( s[ k + 4 ] );
       float a = ( zc - z1 ) / foot, b = ( z2 - zc ) / foot;
+      // (2026-12-22: a thin stretch of a part that passes in front of a farther one falls away on
+      // both sides, like a bronchus before its own branches: that is no ridge, and a grey patch
+      // filled it. Its edges have the fold's line. Teeth as they were.)
+      if ( idc <= 0.5 && a < - 1.0 && b > 1.0 ) continue;
       float t = ( a - b ) / max( 1.0 + a * b, 0.08 );
       cr[ k ] = fade * max( smoothstep( groove, groove * 1.8, t ), 0.85 * smoothstep( ridge, ridge * 1.8, - t ) );
       sOut[ k ] = ( z2 - z1 ) / ( 2.0 * foot );
