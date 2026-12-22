@@ -1,5 +1,5 @@
 """Choose the ink lines of the refitted ligaments, once, for every level.
-Run (from the repo root, after the models are written): python tools/ligaments/refit/lines.py REGION
+Run (from the repo root, after the models are written): python tools/ligaments/refit/lines.py REGION      (also: larynx)
      then: ONLY=<region>_ligaments python3 -I tools/baked_lines/bake.py
 In:  shapes/<REGION>.npz (collect.py), the region's full models      Out: models/<region>_ligaments/extra_lines.json
 Why: the app inks every fold over 42 / 62 degrees of a part and draws a line a little in front of its place. On a thin
@@ -58,9 +58,11 @@ def runs(v, q):
     return np.bincount(c, l, minlength=len(v))[c]
 
 
-S = np.load(os.path.join(HERE, 'shapes', region + '.npz')); ids = sorted(k[5:-3] for k in S.files if k.startswith('full/') and k.endswith('__v'))
+S = np.load(os.path.join(HERE, 'shapes', {'larynx': 'vertebral_column'}.get(region, region) + '.npz'))      # (one build: split_larynx.py)
 bones = R[rid]['layer_of']; bones = [bones] if isinstance(bones, str) else bones
 others = {k: Solid(*x) for r in [*bones, rid] if 'levels' in R[r] or os.path.exists(os.path.join(ROOT, f'models/{r}/{r}_full.glb')) for k, x in model(r).items()}
+ids = sorted(k[5:-3] for k in S.files if k.startswith('full/') and k.endswith('__v') and k[5:-3] in others)
+if not ids: sys.exit(0)
 parts, total = [], [0, 0]
 for i in ids:
     v = S[f'full/{i}__v'].astype(float) * 1000; f = S[f'full/{i}__f'].astype(np.int64); top = S[f'full/{i}__o'] > 0
