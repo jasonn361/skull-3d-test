@@ -800,7 +800,7 @@ export class Viewer {
   async download( name, onProgress, early, plain ) {
     // brief 64: a region made of other regions has one file per member at each level (joined manifest)
     const files = this.manifest.levels[ name ].files;
-    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain );
+    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain, early );
     // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
     const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
     const url = packed ? packedName( file ) : file;
@@ -845,7 +845,7 @@ export class Viewer {
   }
 
   // every member's file of a level, at once; the progress counts the bytes of them all
-  async _downloadAll( name, files, onProgress, plain ) {
+  async _downloadAll( name, files, onProgress, plain, early ) {
     const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
     const urls = files.map( ( f ) => ( packed ? packedName( f ) : f ) );
     const expected = this.manifest.levels[ name ].bytes || 0;
@@ -858,7 +858,9 @@ export class Viewer {
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
       const optional = members[ i ]?.status === 'member' || i >= ( this.section.members || [] ).length;  // (the hidden bones a Play needs)
-      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
+      // (the inline script's request, for a region that brings member regions with it: the skull)
+      const begun = early?.level === name && early.url === url ? early.response : null;
+      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); }, begun ); } catch ( e ) {
         if ( ! optional ) throw e;
         console.warn( 'layer left out:', members[ i ].id, e.message );
         skipped.push( members[ i ].id );
@@ -871,8 +873,8 @@ export class Viewer {
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
-  async _getOne( url, onBytes ) {
-    const res = await fetchRetry( url );
+  async _getOne( url, onBytes, begun = null ) {
+    const res = begun ? await begun.then( ( r ) => ( r.ok ? r : fetchRetry( url ) ), () => fetchRetry( url ) ) : await fetchRetry( url );
     if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
     if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); onBytes( b.byteLength ); return b; }
     const reader = res.body.getReader(), chunks = [];

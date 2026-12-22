@@ -10,7 +10,7 @@ Order of a rebuild:
 
 1. `fit.py FOLDER` (the PLY files): turns and moves the ear as one rigid piece so that its canals meet the skull's
    (external and internal acoustic meatus, stylomastoid foramen, carotid canal: 1.2 to 2.9 mm off). Writes `data/ossicles.npz`.
-2. `build_models.py`: three levels, both sides, `models/ear_bones/`.
+2. `build_models.py`: three levels, both sides, `models/ear_bones/`.  Then `node tools/ethmoid_model/make_mo.mjs models/ear_bones/ossicles` (packed twins, .mo.glb).
 3. `build_content.py`: cards, facts, tips, questions, registry, from `data.py`. (First time: before 4 and again after it.)
 4. `landmarks.py [FOLDER]`: paints 14 landmarks and 3 joints on both sides; with a folder it draws a check picture.
 5. `build_content.py` again, then `tools/latin_names/match.py` and `build.py`, `tools/relations/painted.py`, `names.py`,

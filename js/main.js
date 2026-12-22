@@ -214,8 +214,9 @@ async function fetchJson( url ) {
 // is left out of the view: the section is made again from the members that came, the rest of the app starts as
 // usual, and a small note says which layer is missing with a "Try again". A region's own bones (status
 // "ready") still stop the start, as before. Notes are filed under each part's home region, so nothing of them changes.
-async function readMemberLists() {
-  let got = await Promise.allSettled( section.manifestUrl.map( fetchJson ) );
+// early: the inline script's requests for a region that brings member regions with it (the skull): its own list is one
+async function readMemberLists( early ) {
+  let got = await Promise.allSettled( section.manifestUrl.map( ( url, i ) => ( early && ! i ? early.manifest.catch( () => fetchJson( url ) ) : fetchJson( url ) ) ) );
   const members = section.members || [];
   // (2026-12-21) the hidden bones a Play needs (auxMembers, after the members): one that cannot be had is left out
   // quietly (that Play then moves what is in the view, as before)
@@ -291,7 +292,7 @@ async function start() {
   const early = S.early;
   // (2026-12-18) a view made of regions: the members' models lists first, so that a layer whose list cannot
   // be had is left out of everything below (its tree, cards, landmarks, models)
-  const memberLists = Array.isArray( section.manifestUrl ) && ! early ? await readMemberLists() : null;
+  const memberLists = Array.isArray( section.manifestUrl ) ? await readMemberLists( early ) : null;
   // Prepare optional data alongside the base model without holding up its first frame.
   const featureLoads = ( section.featureModules || [] ).map( ( url ) => import( url )
     .then( ( module ) => module.prepareFeature( section, { level: state.level } ) )
@@ -300,10 +301,10 @@ async function start() {
   // once, when the file arrives; only when the tree is needed before that (the drawer opens), or
   // when the file fails, one flat group per class is built instead (see needTree)
   const treeLoad = loadTreeFile();
-  manifest = early ? await early.manifest.catch( () => null ) : null;
+  manifest = early && ! memberLists ? await early.manifest.catch( () => null ) : null;
   // (a region made of other regions, brief 64: its members' lists joined)
   if ( ! manifest ) manifest = Array.isArray( section.manifestUrl )
-    ? joinManifests( section, memberLists || await Promise.all( section.manifestUrl.map( fetchJson ) ) ) : await fetchJson( section.manifestUrl );
+    ? joinManifests( section, memberLists ) : await fetchJson( section.manifestUrl );
   timings.manifest = performance.now();
   applyPalette( manifest );
   initText( manifest.ui_text, section.modelStrings );
@@ -700,7 +701,7 @@ function atRest() {
   return new Promise( ( resolve ) => { if ( ! viewer.moving ) resolve(); else restWaiters.push( resolve ); } );
 }
 
-const FULL_PRELOAD_MAX = 250000; // triangles of a view's detailed level above which it is not loaded ahead
+const FULL_PRELOAD_MAX = 260000; // triangles of a view's detailed level above which it is not loaded ahead (the skull with its ear bones: 255,722)
 function preloadFull() {
   if ( preloaded || ! auto ) return;
   preloaded = true;
@@ -885,7 +886,7 @@ function wireSectionControls() {
   const findFile = { index: 'content/index.json', book: 'content/textbook_regions.json' };
   others = new OtherRegions( { box: $( 'parts-other' ), none: $( 'parts-none' ), drawer: $( 'parts-drawer' ),
     index: new FindIndex( { registry: REGISTRY, read: ( what ) => ( what === 'alt' ? loadAltNames() : what === 'latin' ? loadLatinNames() : what === 'short' ? loadShort() : readJson( findFile[ what ] ) ) } ),
-    view: { packs: new Set( [ section.id, ...( REGISTRY.regions.find( ( r ) => r.id === section.id )?.members || [] ) ] ),
+    view: { packs: new Set( [ section.id, ...( section.members || [] ).map( ( m ) => m.id ) ] ),
       regions: window.SkullMix?.selectionOf( REGISTRY, section.id )?.regions || [ section.id ] },
     regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound } );
   wireLayerChips();

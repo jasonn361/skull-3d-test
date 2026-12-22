@@ -245,12 +245,15 @@ def main():
         reg = json.loads(mm.group(1))
         old = next((r for r in reg['regions'] if r['id'] == MID), {})
         entry = {'id': MID, 'status': 'member', 'group': 'head', 'layers': ['bone'], 'pack': C + 'pack.json', 'manifest': f'models/{MID}/manifest.json',
-                 'levels': f'models/{MID}/{D.MODEL_STEM}_{{level}}.glb', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': [D.BASE]}
+                 'levels': f'models/{MID}/{D.MODEL_STEM}_{{level}}.glb', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': [D.BASE], 'packed': True}
         if 'baked_lines' in old:
             entry['baked_lines'] = old['baked_lines']
         regions = [r for r in reg['regions'] if r['id'] != MID]
         at = next(i for i, r in enumerate(regions) if r['id'] == 'larynx_cartilages')
         reg['regions'] = regions[:at] + [entry] + regions[at:]
+        # the skull opened by itself brings them too (js/sections.js sectionFromRegion)
+        base = next(r for r in regions if r['id'] == D.BASE)
+        base['with'] = [x for x in base.get('with', []) if x != MID] + [MID]
         new = s[:mm.start(1)] + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + s[mm.end(1):]
         if new != s:
             open(p, 'w', encoding='utf-8').write(new)

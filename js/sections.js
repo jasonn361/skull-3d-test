@@ -193,8 +193,19 @@ export const packedName = ( url ) => ( plainModels() ? url : url.replace( /\.glb
 
 // One region of content/registry.json as a section: the rule paths unless the region names its own.
 // regions: the registry's regions (a region with members finds them there).
-export function sectionFromRegion( region, regions = REGISTRY.regions ) {
+// alone: the region's own files only (a member of a view, its notes), without what its registry entry says comes "with" it.
+export function sectionFromRegion( region, regions = REGISTRY.regions, alone = false ) {
   if ( Array.isArray( region.members ) && region.members.length ) return joinedSection( region, regions );
+  // (2026-12-22, the ear bones) registry "with": member regions that belong to a region's own bones but have files of
+  // their own. The region opened by itself brings them, joined as in any view; its id, name and stored settings stay
+  const own = alone ? [] : ( region.with || [] ).filter( ( id ) => regions.some( ( r ) => r.id === id && r.status === 'member' ) );
+  if ( own.length ) {
+    const section = joinedSection( { ...region, members: [ region.id, ...own ] }, regions );
+    section.base = true; // (a region of the picker, not a view made of regions)
+    section.default = !! region.default;
+    delete section.titleKey;
+    return section;
+  }
   const id = region.id, content = `content/${ id }/`;
   const options = { ...( PROFILES[ region.profile ] || {} ) };
   const read = region.read || [];
@@ -262,7 +273,7 @@ function joinedSection( region, regions ) {
     if ( b && b.status === 'ready' && ! b.members && ! ids.includes( w ) && ! auxIds.includes( w ) ) auxIds.push( w );
   }
   const asSection = ( list ) => list.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
-    .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
+    .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions, true ) );
   const members = asSection( ids ), aux = asSection( auxIds );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
   // (2026-12-19: the skull with its larynx cartilages, neck muscles... is a view of members; it keeps the skull's own
