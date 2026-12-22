@@ -447,11 +447,15 @@ export class RelationIndex {
     }
     for ( const rel of rows ) {
       if ( ! langOk( rel, lang ) ) continue;
-      const mine = [ id, ...groups ];
-      const onA = this.chain( rel.a ).some( ( end ) => mine.includes( end ) ), onB = this.chain( rel.b ).some( ( end ) => mine.includes( end ) );
-      // a row inside one card (both ends on it) is listed once, from its a end
-      const side = onA ? 'a' : 'b';
+      // an end is on this card when it is the card's thing or a place on it, or the very group or set the card is a part
+      // of. Another member of that group is not (2026-12-22: the pyramidalis and the linea alba are both parts of the
+      // abdominal wall, so the linea alba's card said "insertion: linea alba" in place of "pyramidalis")
+      const here = ( end ) => groups.includes( end ) || this.chain( end ).includes( id );
+      const onA = here( rel.a ), onB = here( rel.b );
       if ( ! onA && ! onB ) continue;
+      // a row inside one card (both ends on it) is listed once, from its a end; so is what forms a space that is on this
+      // bone (the tarsal sinus of the calcaneus): "tarsal sinus: helps form · talar sulcus (talus)", not the other way
+      const side = onA || ( rel.type === 'forms' && rel.b !== id ) ? 'a' : 'b';
       const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
       const group = groupOn( rel.type, side, this.entities.get( other ).layer );
       if ( ! group ) continue;
@@ -469,6 +473,9 @@ export class RelationIndex {
       views.push( { rel, side, own, at, place, other, others, group, depth: deep } );
     }
     const merged = this.merge( views, this.entities.get( id )?.group === true );
+    // where a muscle arises, then where it inserts, as the textbook tells it (the rows come in the order of the packs)
+    const last = ( view ) => Number( view.group === 'attachments' && view.rel.type === 'insertion' );
+    merged.sort( ( one, two ) => last( one ) - last( two ) );
     this.cache.set( key, merged );
     return merged;
   }

@@ -180,6 +180,39 @@ export async function runCases( app, { check, stage, out } ) {
       }
     }
     test( 'relations: one row per joint on a card (its surfaces listed), and no clinical sentence twice on a card', ! twice.length, twice.slice( 0, 8 ) );
+    // one row for a run of neighbours ("spinous processes of T2 to T5", an entity with members): it stands once on the
+    // card of each bone of the run, at the place on that bone; on the muscle's card it is one row, and the places of
+    // the run have no row of their own beside it
+    const runOff = [], told = ( view, rel ) => ( view.rels || [ view.rel ] ).includes( rel ), on = ( id ) => index.boneOf( id ) || id;
+    const spoken = index.rows.filter( ( rel ) => ! rel.langs || rel.langs.includes( getLang() ) );
+    const runs = spoken.filter( ( rel ) => index.isSet( rel.b ) );
+    for ( const rel of runs ) {
+      const members = index.membersOf( rel.b );
+      for ( const part of new Set( members.map( on ) ) ) {
+        const views = index.relationsFor( part, 'all' ).filter( ( view ) => told( view, rel ) );
+        if ( views.length !== 1 || ! members.includes( views[ 0 ].at ) || on( views[ 0 ].at ) !== part || views[ 0 ].other !== rel.a ) runOff.push( rel.id + ' on ' + part );
+      }
+      const mine = index.relationsFor( on( rel.a ), 'all' ).filter( ( view ) => view.side === 'a' && view.rel.type === rel.type );
+      if ( mine.filter( ( view ) => told( view, rel ) && view.other === rel.b ).length !== 1 || mine.some( ( view ) => view.other !== rel.b && members.includes( view.other ) && view.rel.a === rel.a ) ) runOff.push( rel.id + ' on its own card' );
+    }
+    evidence.runs = runs.length;
+    test( 'relations: a run of neighbours (T2 to T5) is one row, on the card of each of its bones and on the card of what is attached there', ! runOff.length, { runs: runs.length, bad: runOff.slice( 0, 8 ) } );
+    // what is said of a whole that the app shows as several parts (the quadriceps) stands on the card of each part when
+    // the row says so ("each"), and only then
+    const eachOff = [];
+    for ( const rel of spoken ) for ( const [ end, far ] of [ [ rel.a, rel.b ], [ rel.b, rel.a ] ] ) for ( const part of index.isSet( end ) ? [] : index.wholes[ end ]?.parts || [] ) {
+      const there = index.relationsFor( part, 'all' ).filter( ( view ) => told( view, rel ) ).length;
+      if ( there !== ( rel.each && part !== far ? 1 : 0 ) ) eachOff.push( rel.id + ' on ' + part + ': ' + there );
+    }
+    test( 'relations: what is said of each part of a whole stands on the card of each part, and nothing else of the whole does', ! eachOff.length, eachOff.slice( 0, 8 ) );
+    // the head, the belly or the branch a row is about stands after its phrase, in the page's language alone
+    const detailOff = [];
+    for ( const rel of spoken.filter( ( one ) => one.detail ) ) for ( const lang of [ 'vi', 'en' ] ) for ( const end of [ rel.a, rel.b ] ) {
+      const card = index.isSet( end ) ? on( index.membersOf( end )[ 0 ] ) : on( end ), other = lang === 'vi' ? 'en' : 'vi';
+      const line = index.relationsFor( card, 'all' ).filter( ( view ) => told( view, rel ) ).map( ( view ) => feature.phrase( view, lang ) ).join( ' | ' );
+      if ( ! rel.detail[ lang ] || ! line.includes( rel.detail[ lang ] ) || ( rel.detail.vi !== rel.detail.en && line.includes( rel.detail[ other ] ) ) ) detailOff.push( rel.id + ' ' + lang + ' on ' + card + ': ' + line );
+    }
+    test( 'relations: the head, belly or branch a row is about is named after its phrase, in the language of the page', ! detailOff.length, detailOff.slice( 0, 8 ) );
     // one heading once: the Clinical list of a card (bones, landmarks and group cards such as the
     // tarsals) never shows one heading twice, in Vietnamese or English; the notes at one place are
     // one row that keeps every note
@@ -249,6 +282,8 @@ export async function runCases( app, { check, stage, out } ) {
       if ( boxes.join() !== index.groupsFor( card.id ).join() ) groupBad.push( layer + ' ' + card.id + ': ' + boxes.join() );
     }
     await show( top.part );
+    const turned = cards.filter( ( card ) => /insertion.*origin/.test( card.views.filter( ( view ) => view.group === 'attachments' ).map( ( view ) => view.rel.type ).join() ) );
+    test( 'relations: a muscle\'s origins stand before its insertions', ! turned.length, turned.slice( 0, 8 ).map( ( card ) => card.id ) );
     test( 'relations: only a muscle or a ligament has the group of its attachments, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
     if ( narrow ) test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
     else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
@@ -697,6 +732,11 @@ export async function runCases( app, { check, stage, out } ) {
     for ( const card of cards ) for ( const view of card.views ) for ( const id of [ ...( view.others || [] ), view.other ] ) for ( const lang of [ 'vi', 'en' ] ) {
       const bone = index.boneOf( id ), low = ( of ) => feature.entityName( of, lang ).toLocaleLowerCase( lang );
       if ( bone && bone !== id && low( bone ) && feature.boneLabel( id, lang ).toLocaleLowerCase( lang ).split( low( bone ) ).length !== 2 ) doubled.add( feature.boneLabel( id, lang ) );
+    }
+    // (and "medial border" alone, on the rhomboid's card, said no bone at all)
+    for ( const card of cards ) for ( const view of card.views ) for ( const lang of view.group === 'attachments' ? [ 'vi', 'en' ] : [] ) {
+      const bone = index.boneOf( view.other ), title = feature.title( view, lang );
+      if ( bone && ! title.toLocaleLowerCase( lang ).includes( feature.entityName( bone, lang ).toLocaleLowerCase( lang ) ) ) doubled.add( title + ' without its bone' );
     }
     test( 'relations: a place is named with its bone, and the bone is said once', ! doubled.size, [ ...doubled ].slice( 0, 8 ) );
   } finally {

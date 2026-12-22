@@ -278,7 +278,9 @@ class RelationsFeature {
       // (on the card of a group whose own bones it joins, nothing is on its other side: the name of its painted place)
       return capital( names.join( ', ' ) || this.card?.content?.cards.get( other )?.names?.[ lang ] || '', lang );
     }
-    return capital( this.entityName( other, lang ), lang );
+    // (where a muscle or a ligament is attached: the place with its bone, "medial border (scapula)", for its card says
+    // no bone; 2026-12-22, "Bờ trong" alone on the rhomboid's card)
+    return capital( view.group === 'attachments' ? this.boneLabelReverse( other, lang ) : this.entityName( other, lang ), lang );
   }
 
   phrase( view, lang = getLang() ) {
@@ -608,8 +610,11 @@ class RelationsFeature {
   placeMark( id, first = false ) {
     const place = element( 'span', 'rel-place' + ( this.hasRegion( id ) ? '' : ' notyet' ) );
     place.dataset.place = id;
+    // (a place on another bone, which helps form a space of this one, is named with its bone)
+    const bone = this.index.boneOf( id ), away = bone && bone !== this.cardId && this.index.entity( this.cardId )?.layer === 'bone' && ! this.index.entity( this.cardId ).group;
+    const name = away ? this.boneLabelReverse( id ) : this.entityName( id );
     // the first word of the line gets its capital (sentence case, 2026-12-18)
-    place.append( first ? capital( this.entityName( id ), getLang() ) : this.entityName( id ) );
+    place.append( first ? capital( name, getLang() ) : name );
     return place;
   }
 
@@ -774,8 +779,8 @@ class RelationsFeature {
   }
 
   // "mặt ngoài ... (xương chậu)": a far end is named with its bone after it
-  boneLabelReverse( id ) {
-    const [ name, bone ] = this.placeOnBone( id );
+  boneLabelReverse( id, lang = getLang() ) {
+    const [ name, bone ] = this.placeOnBone( id, lang );
     return bone ? name + ' (' + bone + ')' : name;
   }
 

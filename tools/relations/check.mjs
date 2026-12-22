@@ -30,6 +30,8 @@
 //     arises there, and no row stands on it
 //   - a practice question "Which bone does ... arise from?" has a right answer that no row gives, or a wrong choice that a
 //     row says is right too (tools/soft_questions/build.py makes them from the rows: run it for the muscle's pack)
+//   - a card names itself as the far end of one of its rows ("linea alba: insertion of linea alba", which was the
+//     pyramidalis' row: js/content.js relationsFor chose the wrong end where both are parts of one group)
 //   - a card lists the same two things twice, or painted.py --check or names.py --check finds something to write
 //   - a card's rows depend on what the view shows (a muscle without its nerve while the nerves are off): read as the
 //     page reads them (js/content.js loadRelations), each view of each region must give a card the rows that the
@@ -244,6 +246,7 @@ for ( const pack of packs ) {
 }
 
 // ---- what the checked facts say has its row, and the questions made of the rows are fair
+for ( const id of index.entities.keys() ) for ( const view of index.relationsFor( id, 'all' ) ) if ( view.other === id ) bad( id + ': its own card names it as the far end of ' + view.rel.id );
 const rowsOn = ( id, type ) => index.relationsFor( id, 'all' ).filter( ( view ) => view.side === 'a' && view.rel.type === type );
 const checked = [ ...facts.values() ].filter( ( fact ) => fact.kind === 'attachment' && fact.status === 'cross_checked' );
 for ( const id of new Set( checked.map( ( fact ) => fact.about ) ) ) {
