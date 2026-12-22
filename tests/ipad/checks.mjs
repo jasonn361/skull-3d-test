@@ -1136,6 +1136,107 @@ export const CHECKS = [
     },
   },
   {
+    // The part search (person, 2026-12-22: "I want to be able to search for acl without having to type everything
+    // out"). The matching and the short forms on the content files: tools/search/check.mjs. On the page: "acl"
+    // typed while only the leg's bones are shown offers the ligament under "in other layers" with its name in the
+    // page language alone; a tap opens the view with the ligaments, the ligament selected; there "pcl" and "dcct"
+    // each show the one ligament; from another region it stands under "in other regions"; a short form that is
+    // no first letters ("tmj") finds its joint.
+    id: 'search', title: 'Part search: short names (acl, dcct, tmj) find the part, also in layers and regions that are off', query: '?section=lower_limb&lang=vi',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const tool = path.join( repo, 'tools', 'search', 'check.mjs' );
+      const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
+      t.ok( r.status === 0, 'data: short forms sourced, the texts find their parts, nothing found before is lost (tools/search/check.mjs)', ( r.stdout || r.stderr || '' ).trim().split( '\n' ).slice( 0, 10 ).join( ' | ' ) );
+      const names = JSON.parse( fs.readFileSync( path.join( repo, 'content', 'index.json' ), 'utf8' ) ).entities;
+      const cap = ( s ) => s.charAt( 0 ).toUpperCase() + s.slice( 1 );
+      const ACL = 'lig.anterior_cruciate', PCL = 'lig.posterior_cruciate';
+      const type = async ( p, text ) => {
+        if ( ! await L.visible( p, '#parts-search' ) ) { await p.evaluate( () => window.skullApp.setPartsOpen( true ) ); await p.waitForTimeout( 700 ); }
+        await p.fill( '#parts-search', text );
+        await p.waitForTimeout( 600 );
+      };
+      // what the two lists show: the tree's part rows and landmark rows, the hits outside the view under their headings
+      const shown = ( p ) => p.evaluate( () => {
+        const seen = ( e ) => e.getClientRects().length > 0;
+        const hits = [];
+        let head = '';
+        for ( const e of document.querySelectorAll( '#parts-other .other-head, #parts-other .other-hit' ) ) {
+          if ( e.classList.contains( 'other-head' ) ) { head = e.textContent; continue; }
+          hits.push( { id: e.dataset.id, head, layer: e.dataset.layer || '', name: e.querySelector( '.other-name' ).textContent, where: e.querySelector( '.other-where' ).textContent, h: Math.round( e.getBoundingClientRect().height ) } );
+        }
+        return { rows: [ ...document.querySelectorAll( '#parts-tree .tr-part' ) ].filter( seen ).map( ( e ) => e.querySelector( '.nm' ).textContent ),
+          marks: [ ...document.querySelectorAll( '#parts-tree .tr-landmark' ) ].filter( seen ).map( ( e ) => e.textContent.trim() ),
+          hits, none: seen( document.getElementById( 'parts-none' ) ) };
+      } );
+      const hitOf = async ( p, id ) => {
+        await p.waitForFunction( ( x ) => !! document.querySelector( '#parts-other .other-hit[data-id="' + x + '"]' ), id, { timeout: 20000 } ).catch( () => {} );
+        return ( await shown( p ) ).hits.find( ( h ) => h.id === id );
+      };
+      const marked = ( s ) => /[\u0300-\u036f]|[đĐ]/.test( s.normalize( 'NFD' ) );
+
+      // 1. only the leg's bones are shown: the ligament is offered under "in other layers", in Vietnamese alone
+      const p = t.page;
+      await L.dismissHints( p );
+      await type( p, 'acl' );
+      const near = await hitOf( p, ACL ), s1 = await shown( p );
+      t.ok( !! near && near.head === 'Ở lớp khác' && near.layer === 'ligament', 'leg bones, "acl": the anterior cruciate ligament is offered under "Ở lớp khác"', JSON.stringify( s1 ) );
+      t.ok( !! near && near.name === cap( names[ ACL ].vi ) && near.where === 'Dây chằng' && ! s1.hits.some( ( h ) => h.name === cap( names[ h.id ]?.en || '' ) ),
+        'its row: the Vietnamese name alone and the layer it is in', JSON.stringify( near ) );
+      t.ok( s1.hits.every( ( h ) => h.h >= 44 ) && ! s1.none, 'hits are 44 px rows or taller; no "nothing found" beside them', JSON.stringify( s1.hits.map( ( h ) => h.h ) ) );
+      await t.shot( 'search-acl-leg-bones' );
+      // 2. a tap opens the view with the ligaments, the ligament selected
+      if ( near ) {
+        await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), p.locator( '#parts-other .other-hit[data-id="' + ACL + '"]' ).tap() ] );
+        await L.waitReady( p );
+        await p.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
+        const st = await p.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' } ) );
+        t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( ACL ) && st.card === cap( names[ ACL ].vi ),
+          'a tap on it opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        // 3. the ligaments are in the view: found in the parts list itself, one row each
+        await type( p, 'acl' );
+        const a = await shown( p );
+        t.ok( a.rows.length === 1 && a.rows[ 0 ] === cap( names[ ACL ].vi ) && ! a.hits.some( ( h ) => h.id === ACL ), 'with the ligaments shown, "acl": its one row in the parts list, not offered again below', JSON.stringify( a ) );
+        await t.shot( 'search-acl-leg-ligaments' );
+        await type( p, 'pcl' );
+        const b = await shown( p );
+        t.ok( b.rows.length === 1 && b.rows[ 0 ] === cap( names[ PCL ].vi ), '"pcl": the posterior cruciate ligament alone (not every plantar c… ligament)', JSON.stringify( b.rows ) );
+        await type( p, 'dcct' );
+        const c = await shown( p );
+        t.ok( c.rows.length === 1 && c.rows[ 0 ] === cap( names[ ACL ].vi ), '"dcct" (dây chằng chéo trước): the anterior cruciate ligament alone', JSON.stringify( c.rows ) );
+        await type( p, 'zzqxw' );
+        await p.waitForTimeout( 600 );
+        const z = await shown( p );
+        t.ok( ! z.rows.length && ! z.hits.length && z.none, 'a text that fits nothing: "nothing found"', JSON.stringify( z ) );
+      }
+      if ( t.orient !== 'portrait' ) return;
+      // 4. from another region, in English: under "In other regions" with its region and layer; no Vietnamese
+      {
+        const { ctx, page: q } = await t.open( '?lang=en' );
+        await L.dismissHints( q );
+        await type( q, 'acl' );
+        const far = await hitOf( q, ACL ), s = await shown( q );
+        t.ok( !! far && far.head === 'In other regions' && far.name === cap( names[ ACL ].en ) && far.where === 'Lower limb · ligaments', 'skull, English, "acl": under "In other regions" with its region and layer', JSON.stringify( s ) );
+        t.ok( ! s.hits.some( ( h ) => marked( h.name + h.where + h.head ) ), 'English page: no Vietnamese in the hits', JSON.stringify( s.hits ) );
+        await t.shot( 'search-acl-skull-en', q );
+        // a short form that is no first letters: the joint in the parts list, its ligaments under "In other layers"
+        await type( q, 'tmj' );
+        await q.waitForFunction( () => document.querySelectorAll( '#parts-other .other-hit' ).length > 0, null, { timeout: 20000 } ).catch( () => {} );
+        const j = await shown( q );
+        t.ok( j.marks.some( ( m ) => /temporomandibular joint/i.test( m ) ), '"tmj": the temporomandibular joint in the parts list', JSON.stringify( j.marks ) );
+        t.ok( j.hits.some( ( h ) => h.head === 'In other layers' && h.layer === 'ligament' ), '"tmj": its ligaments under "In other layers"', JSON.stringify( j.hits ) );
+        await t.shot( 'search-tmj-skull-en', q );
+        // the hits follow the page language
+        await q.locator( '#lang-seg button[data-lang="vi"]' ).tap();
+        await q.waitForFunction( () => document.querySelector( '#parts-other .other-head' )?.textContent === 'Ở lớp khác', null, { timeout: 20000 } ).catch( () => {} );
+        const v = await shown( q );
+        t.ok( v.hits.length > 0 && v.hits.every( ( h ) => h.name === cap( names[ h.id ]?.vi || '' ) ), 'switched to Vietnamese: the hits are in Vietnamese', JSON.stringify( v.hits ) );
+        t.ok( ! q.problems.length, 'no errors on the skull page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // The spread (person, 2026-12-17: "the spread is broken ... none of them are moving as a group"):
     // in every region, for a sample of parts (the skull's upper and lower teeth and cheekbone among
     // them), the selected part stays put and is not covered from where the camera looks, nothing is

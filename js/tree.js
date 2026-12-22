@@ -8,17 +8,26 @@
 // manifest class instead.
 import { t, nameOf, fill, getLang } from './i18n.js';
 import { orderedGroups } from './ui.js';
-import { modelPartId } from './content.js';
+import { modelPartId, contentPartId, loaded as contentLoaded } from './content.js';
+import { fold, record, plan, fitOf, wordsOf } from './search_match.js';
 
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
 // the layers in their fixed order (their headings come from content/layers.json)
 export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
 
-// Tone marks and case left out, for the search: NFD, the combining marks removed, and the
-// d with stroke (which has no decomposition) mapped to d by hand.
-export function fold( s ) {
-  return String( s || '' ).normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).replace( /[đĐ]/g, 'd' ).toLowerCase();
+// Tone marks and case left out, for the search (the search's matching is js/search_match.js: no page there,
+// so every list and a later design can use it)
+export { fold };
+
+// The other names of a part or landmark, in both languages (content/alt_names.json: "còn gọi" / "also
+// called"), and its Latin name (content/latin_names.json), once those tables are in. A mirrored landmark
+// (id@part) and a sided part (femur_r) take their card's, as the card does. The Latin name is found by its
+// words and their first letters, not by letters inside a word (js/search_match.js record).
+function otherNames( id ) {
+  const base = String( id ).split( '@' )[ 0 ], bare = contentPartId( base );
+  const alt = contentLoaded.altNames?.get( base ) || contentLoaded.altNames?.get( bare );
+  return { alt: [ ...( alt?.vi || [] ), ...( alt?.en || [] ) ], latin: [ contentLoaded.latin?.get( base ) || contentLoaded.latin?.get( bare ) ] };
 }
 
 // The tree file checked against the manifest. Returns the tree in the page's own form, or null
@@ -138,9 +147,10 @@ export class PartsTree {
     // id for its landmarks; a layer is open unless '-<region>:<layer>' is here
     this.userOpen = new Set();
     this.autoOpen = new Set(); // rows opened for a selection (not remembered)
-    this.filter = ''; // the folded words of the search, joined by one space
-    this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay, intro, lv }
-    this.rows = new Map(); // part id -> { el, name, eye, parent, hay, num, find, short, part, node }
+    this.filter = ''; // the words of the search (tone marks, case and punctuation left out), joined by one space
+    this.found = { plan: null, sure: true, made: null, stamp: 0 }; // the search in use (js/search_match.js) and what the records were made of
+    this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay (its record), intro, lv }
+    this.rows = new Map(); // part id -> { el, name, eye, parent, said (its own names), rec, num, find, short, part, node }
     this.provider = null;
     this.branches = new Map(); // part id -> its landmark rows
   }
@@ -231,7 +241,7 @@ export class PartsTree {
     kids.id = 'tg-kids-' + node.id.replace( ':', '-' );
     chev.setAttribute( 'aria-controls', kids.id );
     box.append( row, kids );
-    const hay = fold( said.join( ' | ' ) );
+    const hay = record( said );
     const g = { node, el: box, row, kids, chev, nm, sub, cnt, eye, gn, parts: [], parent, names: node.names || null, hay, intro: null, lv };
     this.groups.set( node.id, g );
     const toggle = () => this.toggleGroup( node.id ); // (does nothing while a filter is active)
@@ -304,8 +314,8 @@ export class PartsTree {
     const eye = this._eye();
     row.append( slot, dot, name, eye );
     const short = node.short;
-    const hay = fold( [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ].filter( Boolean ).join( ' | ' ) );
-    const r = { el: row, name, eye, slot, parent, hay, num, find: node.find, short, part: p, node };
+    const said = [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ];
+    const r = { el: row, name, eye, slot, parent, said, rec: null, recAt: 0, num, find: node.find, short, part: p, node };
     this.rows.set( p.id, r );
     name.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onPick( p.id ); } );
     eye.addEventListener( 'click', () => {
@@ -353,10 +363,38 @@ export class PartsTree {
     this.branches.set( id, branch );
   }
 
-  _childMatches( row, words ) {
-    const names = row.names;
-    const hay = fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...( row.aliases?.() || [] ) ].join( ' | ' ) );
-    return words.every( ( word ) => hay.includes( word ) );
+  // ---- what a row is found by (made on the first search, and again when the card texts, the depth or
+  // the name tables changed: this.found.stamp) ----
+  // A part: its names (row and manifest, both languages), its search words (find), its card's names and
+  // attachment names, its other names and its Latin name.
+  _recOf( r ) {
+    if ( r.rec && r.recAt === this.found.stamp ) return r.rec;
+    const content = this.o.content?.();
+    const card = content?.cardForPart( r.part.id, this.data.groupCards );
+    const names = card?.names;
+    const attachments = card?.type === 'bone' ? content.attachmentNames( card, this.o.depth?.() ) : [];
+    const more = otherNames( r.part.id );
+    r.rec = record( [ ...r.said, names?.vi, names?.en, ...( names?.vi_alt || [] ), ...attachments, ...more.alt ], more.latin );
+    r.recAt = this.found.stamp;
+    return r.rec;
+  }
+
+  // a landmark row: its names, its attachment names, its other names and its Latin name
+  _childRec( child ) {
+    if ( child.rec && child.recAt === this.found.stamp ) return child.rec;
+    const names = child.names || {};
+    const more = otherNames( child.id );
+    child.rec = record( [ names.vi, names.en, ...( names.vi_alt || [] ), ...( child.aliases?.() || [] ), ...more.alt ], more.latin );
+    child.recAt = this.found.stamp;
+    return child.rec;
+  }
+
+  // every word of the search fits the landmark row
+  _childMatches( child ) {
+    const p = this.found.plan || ( this.found.plan = plan( this.filter.split( ' ' ), this.o.short?.() || null, getLang() !== 'en' ) );
+    const rec = this._childRec( child );
+    for ( let i = 0; i < p.words.length; i ++ ) if ( ! fitOf( p, i, rec, this.found.sure ) ) return false;
+    return true;
   }
 
   // While searching, an item over several bones (child.whole: its card id) is listed once: under the
@@ -369,7 +407,7 @@ export class PartsTree {
     const { children, row, toggle, id, node, rows, lv } = branch;
     const words = this.filter ? this.filter.split( ' ' ) : [];
     const available = rows.filter( ( child ) => child.visible?.() !== false );
-    const shown = words.length ? available.filter( ( child ) => this._childMatches( child, words ) && this._firstOfWhole( child, id ) ) : available;
+    const shown = words.length ? available.filter( ( child ) => this._childMatches( child ) && this._firstOfWhole( child, id ) ) : available;
     const open = ! row.hidden && !! shown.length && this.isOpen( id );
     children.hidden = ! open;
     // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
@@ -560,13 +598,14 @@ export class PartsTree {
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
   }
 
-  // The search: the text trimmed, its runs of spaces made one, folded. Every word must match.
-  // A part matches on its names (row and manifest, both languages), its search words (find), its
-  // card's names and attachment names, and its landmarks' names; a word of digits only on its
-  // number chip and its search words. A region or group matches by its name and search words (its
-  // parts all shown then). Returns the number of parts shown.
+  // The search: the words of the text (tone marks, case and punctuation left out). Every word must fit
+  // (js/search_match.js: a name, a word or letters of one, the first letters of a name's words as in "acl",
+  // a short form as in "tmj"). A part is found by its names (row and manifest, both languages), its search
+  // words (find), its card's names and attachment names, its other names, its Latin name, and its
+  // landmarks; a word of digits only by its number chip and its search words. A region or group is found
+  // by its name and search words (its parts all shown then). Returns the number of parts shown.
   setFilter( text ) {
-    const f = fold( String( text || '' ).trim().replace( /\s+/g, ' ' ) );
+    const f = wordsOf( text ).join( ' ' );
     const was = this.filter;
     this.filter = f;
     const n = this._applyFilter();
@@ -578,35 +617,55 @@ export class PartsTree {
       this._applyOpen();
       if ( sel ) this.scrollTo( sel );
     }
-    // the search in the other regions (region_picker.js OtherRegions) follows every new text
-    this.o.onFilter?.( text, n );
+    // the search in the other regions and layers (region_picker.js OtherRegions) follows every new text;
+    // it guesses only when nothing here fits the text surely
+    this.o.onFilter?.( text, n, n > 0 && this.found.sure );
     return n;
   }
 
   _applyFilter() {
     const words = this.filter ? this.filter.split( ' ' ) : [];
     this.root.classList.toggle( 'filtering', words.length > 0 );
-    let count = 0;
     if ( ! words.length ) {
       for ( const r of this.rows.values() ) r.el.hidden = false;
       for ( const g of this.groups.values() ) {
         g.el.hidden = false; g.eye.hidden = false;
         if ( g.intro ) this._fillIntro( g, this.o.content?.() );
       }
+      this.found.plan = null;
+      this.found.sure = true;
       this._applyOpen();
       this._counts();
       if ( this.o.none ) this.o.none.hidden = true;
       return this.rows.size;
     }
-    const content = this.o.content?.();
+    // the records are made again when what they are made of changed
+    const made = [ this.o.content?.(), this.o.depth?.(), contentLoaded.altNames, contentLoaded.latin ];
+    if ( ! this.found.made || made.some( ( x, i ) => x !== this.found.made[ i ] ) ) { this.found.made = made; this.found.stamp ++; }
+    // the text read once: which of its words are short forms (js/search_match.js)
+    this.found.plan = plan( words, this.o.short?.() || null, getLang() !== 'en' );
+    // what fits surely; only when nothing does, what fits by a guess
+    let count = 0;
+    for ( const sure of [ true, false ] ) {
+      this.found.sure = sure;
+      count = this._showFound( words );
+      if ( count ) break;
+    }
+    this._counts();
+    for ( const branch of this.branches.values() ) this._refreshBranch( branch );
+    if ( this.o.none ) this.o.none.hidden = count > 0;
+    return count;
+  }
+
+  // the rows that fit the search shown, the rest hidden; returns the number of parts shown
+  _showFound( words ) {
+    const p = this.found.plan, sure = this.found.sure;
+    let count = 0;
     const partMatch = ( r ) => {
-      const card = content?.cardForPart( r.part.id, this.data.groupCards );
-      const names = card?.names;
-      const attachments = card?.type === 'bone' ? content.attachmentNames( card, this.o.depth?.() ) : [];
-      const aliases = names ? fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...attachments ].join( ' | ' ) ) : '';
-      return words.every( ( w ) => DIGITS.test( w ) ? r.num.includes( w ) || r.find.includes( w ) : r.hay.includes( w ) || aliases.includes( w ) );
+      const rec = this._recOf( r );
+      return words.every( ( w, i ) => DIGITS.test( w ) ? r.num.includes( w ) || r.find.includes( w ) : fitOf( p, i, rec, sure ) > 0 );
     };
-    const groupMatch = ( g ) => words.every( ( w ) => ! DIGITS.test( w ) && g.hay.includes( w ) );
+    const groupMatch = ( g ) => words.every( ( w, i ) => ! DIGITS.test( w ) && fitOf( p, i, g.hay, sure ) > 0 );
     const vis = new Set();
     const matched = new Set();
     for ( const g of this.groups.values() ) if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g );
@@ -615,12 +674,12 @@ export class PartsTree {
     this.wholeHome = new Map();
     for ( const [ id ] of this.rows ) {
       for ( const child of this.branches.get( id )?.rows || [] ) {
-        if ( child.whole && ! this.wholeHome.has( child.whole ) && child.visible?.() !== false && this._childMatches( child, words ) ) this.wholeHome.set( child.whole, id );
+        if ( child.whole && ! this.wholeHome.has( child.whole ) && child.visible?.() !== false && this._childMatches( child ) ) this.wholeHome.set( child.whole, id );
       }
     }
     for ( const [ id, r ] of this.rows ) {
       const branch = this.branches.get( id );
-      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child, words ) && this._firstOfWhole( child, id ) );
+      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child ) && this._firstOfWhole( child, id ) );
       const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
       r.el.hidden = ! show;
       if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }
@@ -633,9 +692,6 @@ export class PartsTree {
       g.chev.setAttribute( 'aria-expanded', 'true' );
       if ( g.intro ) g.intro.box.hidden = true;
     }
-    this._counts();
-    for ( const branch of this.branches.values() ) this._refreshBranch( branch );
-    if ( this.o.none ) this.o.none.hidden = count > 0;
     return count;
   }
 
