@@ -1704,10 +1704,10 @@
  },
  "cut_flat_bone": {
   "low": {
-   "bytes": 3408736,
+   "bytes": 3401140,
    "parts": {
     "bc_periosteum": {
-     "triangles": 8336,
+     "triangles": 8300,
      "vertices": 21896,
      "bbox": {
       "min": [
@@ -1728,7 +1728,7 @@
      ]
     },
     "bc_outer_table": {
-     "triangles": 15532,
+     "triangles": 15582,
      "vertices": 22412,
      "bbox": {
       "min": [
@@ -1791,7 +1791,7 @@
      ]
     },
     "bc_inner_table": {
-     "triangles": 7652,
+     "triangles": 7602,
      "vertices": 21536,
      "bbox": {
       "min": [
@@ -1833,7 +1833,7 @@
      ]
     },
     "bc_dura_mater": {
-     "triangles": 9000,
+     "triangles": 8950,
      "vertices": 23372,
      "bbox": {
       "min": [
@@ -1854,13 +1854,13 @@
      ]
     }
    },
-   "triangles": 59461
+   "triangles": 59375
   },
   "medium": {
-   "bytes": 3408736,
+   "bytes": 3401140,
    "parts": {
     "bc_periosteum": {
-     "triangles": 8336,
+     "triangles": 8300,
      "vertices": 21896,
      "bbox": {
       "min": [
@@ -1881,7 +1881,7 @@
      ]
     },
     "bc_outer_table": {
-     "triangles": 15532,
+     "triangles": 15582,
      "vertices": 22412,
      "bbox": {
       "min": [
@@ -1944,7 +1944,7 @@
      ]
     },
     "bc_inner_table": {
-     "triangles": 7652,
+     "triangles": 7602,
      "vertices": 21536,
      "bbox": {
       "min": [
@@ -1986,7 +1986,7 @@
      ]
     },
     "bc_dura_mater": {
-     "triangles": 9000,
+     "triangles": 8950,
      "vertices": 23372,
      "bbox": {
       "min": [
@@ -2007,13 +2007,13 @@
      ]
     }
    },
-   "triangles": 59461
+   "triangles": 59375
   },
   "full": {
-   "bytes": 3408736,
+   "bytes": 3401140,
    "parts": {
     "bc_periosteum": {
-     "triangles": 8336,
+     "triangles": 8300,
      "vertices": 21896,
      "bbox": {
       "min": [
@@ -2034,7 +2034,7 @@
      ]
     },
     "bc_outer_table": {
-     "triangles": 15532,
+     "triangles": 15582,
      "vertices": 22412,
      "bbox": {
       "min": [
@@ -2097,7 +2097,7 @@
      ]
     },
     "bc_inner_table": {
-     "triangles": 7652,
+     "triangles": 7602,
      "vertices": 21536,
      "bbox": {
       "min": [
@@ -2139,7 +2139,7 @@
      ]
     },
     "bc_dura_mater": {
-     "triangles": 9000,
+     "triangles": 8950,
      "vertices": 23372,
      "bbox": {
       "min": [
@@ -2160,7 +2160,7 @@
      ]
     }
    },
-   "triangles": 59461
+   "triangles": 59375
   }
  }
 }
