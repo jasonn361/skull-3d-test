@@ -1,17 +1,19 @@
 # Cut views of the other long bones: the app's own bone, cut lengthwise in its coronal plane, the two halves side by
 # side with their cut faces forward, exactly as the femur's (femur_cut.py, whose helpers this uses). What differs from
-# bone to bone is given by a spec: where the shaft begins and ends, the wall's thickness, which surfaces carry joint
-# cartilage, where the epiphyseal lines run, where red marrow stays in the adult, and where the nutrient artery enters
-# and which way its canal slants. Sources for each bone's spec: facts_research_3.json.
+# bone to bone is given by a spec: where the shaft begins and ends, the wall's thickness, how thick the joint cartilage
+# is (where it lies comes from the model's own marks: joint_surface.py), where the epiphyseal lines run, where red marrow
+# stays in the adult, and where the nutrient artery enters and which way its canal slants. Sources for each bone's spec:
+# facts_research_3.json, for the hand and foot facts_research_4.json.
 import math
 
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, read_part, section, smooth_outline,
+from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, read_part, section, skin, smooth_outline,
                        trabecular_holes, vertex_normals)
 from geom import Mesh, merge, prism, tube
+from joint_surface import along_cut, cut_ring, joint_surface, sheet
 from parietal_cut import refine
 
 
@@ -100,12 +102,14 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     `times` larger: the enlarged piece beside a thin bone's halves."""
     front = half == 'front'
     P0, I = read_part(glb_path, part)
-    Q = np.eye(3)
+    Q, times_, real = np.eye(3), 1.0, P0             # real: the surface's points where they lie in the body, at their own size
     if spec.get('stand'):
         # a bone that lies askew in the body (hand, foot): stood upright first, and drawn `times` larger
         Q, times_ = spec['stand'](P0, I)
-        P0 = (P0 - P0.mean(0)) @ Q.T * times_
+        ctr = P0.mean(0)
+        P0 = (P0 - ctr) @ Q.T * times_
         P0, I = refine(P0, I, h=lv['round'])        # the small bones' few flat facets rounded, as on the skull vault
+        real = P0 / times_ @ Q + ctr
     R, org = frame(P0, I, (0.0, 0.0, 1.0) if spec.get('stand') else spec.get('normal', (0.0, 0.0, 1.0)), spec.get('fit', False))
     P = (P0 - org) @ R.T
     # No long bone is straight front to back (the humerus' lower end leans forward, the radius bows), so a flat cut
@@ -156,37 +160,20 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     ctx = {'L': L, 'xb': xb, 'xc': (xb[0] + xb[2]) / 2, 'P': P, 'outline': outline, 'front': front,
            'dir': local, 'ant': local((0, 0, 1)), 'med': local((1, 0, 0)), 'up': np.array([0.0, 1.0, 0.0])}
     spec['setup'](ctx)
-    cart_t = lambda p, n: spec['cartilage'](p, n, ctx)
-    ct = np.array([cart_t(p, n) for p, n in zip(P, N)])
-    art_v = ct > 0.00015
-    pos, nrm, tri, src = clip_back(P, N, I)
-    ctp = np.zeros(len(pos))
-    ctp[:len(P)] = ct
-    for t_, s_ in zip(tri, src):
-        for v_ in t_:
-            if v_ >= len(P):
-                ctp[v_] = max(ctp[v_], ct[I[s_]].mean())
-    art_t = art_v[I[src]].sum(1) >= 2
-    flat = np.isclose(pos[:, 2], 0)[:, None]
-
-    def surf(sel, off):
-        off = np.asarray(off)[:, None] if np.ndim(off) else off
-        return Mesh(np.where(flat, pos + nrm * off * np.array([1, 1, 0]), pos + nrm * off), nrm, tri[sel])
-    parts = {'bc_compact_bone': [surf(np.ones(len(tri), bool), 0.0)],
-             'bc_periosteum': [surf(~art_t, PERI)],
-             'bc_articular_cartilage': [surf(art_t, np.maximum(ctp, 0.0002))]}
+    # joint cartilage: on the joint surfaces the model's source marks, as thick as measured there (spec thick, m, real size)
+    P, N, I, inside, on = joint_surface(glb_path, part).cut(P, N, real, I, lv['seam'] / times_)
+    ct = sheet(inside, np.array([spec['thick'](p[1] / L, n[1]) for p, n in zip(P, N)]), PERI / times_) * times_
+    pos, nrm, tri, src, ctp = clip_back(P, N, I, ct)
+    art_t = on[src]
+    parts = {'bc_compact_bone': [skin(pos, nrm, tri, 0.0)],
+             'bc_periosteum': [skin(pos, nrm, tri[~art_t], PERI)],
+             'bc_articular_cartilage': [skin(pos, nrm, tri[art_t], ctp)]}
 
     # the layers on the cut face
     ring_out = outline.buffer(PERI, join_style=1).difference(outline)
     dense = LineString(np.array(outline.exterior.coords)).segmentize(0.0006)
-    circles, near_art = [], []
-    for q in np.array(dense.coords):
-        t = cart_t(np.array([q[0], q[1], 0.0]), _plane_normal(outline, q))
-        if t > 0.00015:
-            circles.append(Point(q).buffer(t, quad_segs=3))
-            near_art.append(Point(q).buffer(0.0012, quad_segs=2))
-    cart_ring = unary_union(circles).difference(outline) if circles else Polygon()
-    peri_ring = ring_out.difference(unary_union(near_art)) if near_art else ring_out
+    cart_ring, covered = cut_ring(outline, *along_cut(pos, tri, art_t, ctp), PERI)
+    peri_ring = ring_out.difference(covered)
 
     y_s0, y_s1 = spec['shaft'][0] * L, spec['shaft'][1] * L
     t_mid, t_end = spec['wall'], spec.get('shell', 0.0007)
@@ -452,10 +439,10 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     # it grew from the shaft's centre (the epiphysis' card says which end has one)
     ep, me = [], []
     if y_d is not None:
-        ep.append(bracket(0.002, y_d - g / 2, xl, 0.006))
+        ep.append(bracket(min(0.002, max(0.0, y_d - g / 2 - 0.005)), y_d - g / 2, xl, 0.006))       # (a thin epiphysis' bracket still reads as one)
         me.append(bracket(y_d + g / 2, y_s0 - g / 2, xl, 0.006))
     if y_p is not None:
-        ep.append(bracket(y_p + g / 2, L - 0.002, xl, 0.006))
+        ep.append(bracket(y_p + g / 2, max(L - 0.002, min(L, y_p + g / 2 + 0.005)), xl, 0.006))
         me.append(bracket(y_s1 + g / 2, y_p - g / 2, xl, 0.006))
     parts['bc_epiphysis'], parts['bc_metaphysis'] = ep, me
     parts['bc_diaphysis'] = [bracket(y_s0 + g / 2, y_s1 - g / 2, xl, 0.006)]
@@ -466,46 +453,38 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     return finish(parts)
 
 
+def _scar(c, end, pts, toward):
+    """The line left by a growth plate, drawn through measured points. pts: (u, d) with u = share of the bone's width
+    where the line runs (1 = the edge on the side `toward`, a direction of the body) and d = its distance (m) from that
+    end of the bone ('top' or 'bottom'). The heights come from published scans and X-rays: facts_research_3.json."""
+    L, o = c['L'], c['outline']
+    ys = [L - d if end == 'top' else d for _, d in pts]
+    b = o.intersection(box(-1, min(ys), 1, max(ys) + 0.0005)).bounds
+    us = [u if c['dir'](toward)[0] > 0 else 1 - u for u, _ in pts]
+    P = sorted((b[0] + (b[2] - b[0]) * u, y) for u, y in zip(us, ys))
+    P = [(P[0][0] * 2 - P[1][0], P[0][1] * 2 - P[1][1])] + P + [(P[-1][0] * 2 - P[-2][0], P[-1][1] * 2 - P[-2][1])]     # on through the wall
+    return [tuple(q) for q in _spline(np.array(P), 70)]
+
+
+MEDIAL, BACK = (1.0, 0.0, 0.0), (0.0, 0.0, -1.0)
+
+
 # ------------------------------------------------------------------ tibia
 def _tibia_setup(c):
-    P, L = c['P'], c['L']
-    top = P[P[:, 1] > L - 0.02]
-    c['x_emi'] = top[top[:, 1].argmax(), 0]                      # the intercondylar eminence
-    low = P[P[:, 1] < 0.03]
-    c['x_mal'] = low[low[:, 1].argmin(), 0]                      # the medial malleolus' tip
-    c['m'] = 1.0 if c['x_mal'] > c['xc'] else -1.0               # which way is medial
-    mid = low[np.abs(low[:, 0] - (c['xc'] - c['m'] * 0.004)) < 0.008]
-    c['y_plaf'] = float(np.percentile(mid[:, 1], 10)) if len(mid) else 0.012   # the inferior articular surface's level
-    c['y_d'] = c['y_plaf'] + 0.011
-    c['y_p'] = L - 0.019
-
-
-def _tibia_cartilage(p, n, c):
-    L = c['L']
-    # upper surfaces of the two condyles (the tibial plateau); none on the intercondylar area between them
-    if p[1] > L - 0.016 and n[1] > 0.6:
-        if abs(p[0] - c['x_emi']) < 0.0075:
-            return 0.0
-        return 0.003 * smooth(0.6, 0.9, n[1]) * smooth(0.0075, 0.012, abs(p[0] - c['x_emi']))
-    # inferior articular surface (for the talus) and the lateral face of the medial malleolus
-    if p[1] < c['y_plaf'] + 0.004 and n[1] < -0.6 and (p[0] - c['x_mal']) * c['m'] < -0.004:
-        return 0.0015 * smooth(0.6, 0.85, -n[1])
-    if p[1] < c['y_plaf'] + 0.001 and n[0] * c['m'] < -0.6:
-        return 0.0012
-    return 0.0
+    c['y_p'], c['y_d'] = c['L'] - 0.0200, 0.0222
 
 
 def _tibia_elines(c):
-    L, xb, xc = c['L'], c['xb'], c['xc']
-    hw = (xb[2] - xb[0]) / 2
-    # upper: nearly level, a little below the plateau, dipping slightly toward both sides
-    up = [(x, c['y_p'] + 0.002 * math.cos((x - xc) / hw * math.pi * 1.5) - 0.002 * ((x - xc) / hw) ** 2) for x in np.linspace(xb[0], xb[2], 60)]
-    # lower: level above the inferior articular surface, the medial malleolus below it (part of the lower epiphysis)
-    lo = [(x, c['y_d'] + 0.0012 * math.sin((x - xc) / hw * math.pi * 2)) for x in np.linspace(xb[0], xb[2], 60)]
+    # upper: highest in the lateral third, lower toward the medial edge; 12-14 mm under the two joint surfaces, 16.5 mm
+    # under the area between them
+    up = _scar(c, 'top', [(0.02, 0.0215), (0.15, 0.0180), (0.32, 0.0165), (0.51, 0.0195), (0.67, 0.0210), (0.84, 0.0220), (0.98, 0.0238)], MEDIAL)
+    # lower: about 10 mm above the inferior articular surface (which lies 12 mm above the malleolus' tip), with a small
+    # rise in its medial half; the malleolus belongs to the lower epiphysis
+    lo = _scar(c, 'bottom', [(0.02, 0.0220), (0.30, 0.0218), (0.56, 0.0232), (0.80, 0.0222), (0.98, 0.0220)], MEDIAL)
     return [up, lo]
 
 
-TIBIA = {'limb': 'lower', 'gap': 0.105, 'setup': _tibia_setup, 'cartilage': _tibia_cartilage, 'elines': _tibia_elines,
+TIBIA = {'limb': 'lower', 'gap': 0.105, 'setup': _tibia_setup, 'thick': lambda y, up: 0.0011 if y < 0.5 else 0.0022 if up > 0 else 0.0010, 'elines': _tibia_elines,
          'shaft': (0.17, 0.80), 'wall': 0.0048, 'foramen': {'y': 0.66, 'dir': -1, 'side': 'back'}}
 
 
@@ -517,22 +496,11 @@ def _level_line(c, y, wave=0.0012, bend=0.0):
 
 # ------------------------------------------------------------------ fibula
 def _fibula_setup(c):
-    c['y_p'], c['y_d'] = c['L'] - 0.019, 0.026
+    # upper line about 14 mm under the head's tip; lower one level with the tibia's joint surface for the talus
+    c['y_p'], c['y_d'] = c['L'] - 0.0140, 0.0262
 
 
-def _fibula_cartilage(p, n, c):
-    L = c['L']
-    # the head's facet for the tibia's lateral condyle faces up, forward and medially
-    d = c['up'] * 0.75 + c['med'] * 0.5 + c['ant'] * 0.43
-    if p[1] > L - 0.017 and n @ d / np.linalg.norm(d) > 0.72:
-        return 0.0012
-    # the lateral malleolus' facet for the talus faces medially
-    if p[1] < 0.024 and p[1] > 0.004 and n @ c['med'] > 0.72:
-        return 0.0012
-    return 0.0
-
-
-FIBULA = {'limb': 'lower', 'gap': 0.05, 'window': ('top', 0.075, 3.0), 'piece_x': 0.135, 'setup': _fibula_setup, 'cartilage': _fibula_cartilage,
+FIBULA = {'limb': 'lower', 'gap': 0.05, 'window': ('top', 0.075, 3.0), 'piece_x': 0.135, 'setup': _fibula_setup, 'thick': lambda y, up: 0.0011 if y < 0.5 else 0.0010,
           'elines': lambda c: [_level_line(c, c['y_p'], 0.0008), _level_line(c, c['y_d'], 0.0008)],
           'shaft': (0.13, 0.86), 'wall': 0.0030, 'trab': 0.6, 'art_r': 0.6, 'for_r': 0.0006,
           'foramen': {'y': 0.50, 'dir': -1, 'side': 'back'}}
@@ -540,47 +508,21 @@ FIBULA = {'limb': 'lower', 'gap': 0.05, 'window': ('top', 0.075, 3.0), 'piece_x'
 
 # ------------------------------------------------------------------ humerus
 def _humerus_setup(c):
-    P, L = c['P'], c['L']
-    m = 1.0 if c['med'][0] > 0 else -1.0
-    c['m'] = m
-    top = P[P[:, 1] > L - 0.05]
-    c['x_ax'] = float(np.median(P[(P[:, 1] > 0.4 * L) & (P[:, 1] < 0.6 * L)][:, 0]))
-    c['y_p'], c['y_d'] = L - 0.030, 0.024
-    low = P[P[:, 1] < 0.03]
-    c['x_lo'] = (low[:, 0].min(), low[:, 0].max())
-
-
-def _humerus_cartilage(p, n, c):
-    L, m = c['L'], c['m']
-    # the head: a half ball facing medially, up and a little back
-    d = c['med'] * 0.72 + c['up'] * 0.62 - c['ant'] * 0.3
-    d = d / np.linalg.norm(d)
-    if p[1] > L - 0.048 and (p[0] - c['x_ax']) * m > 0.002:
-        k = n @ d
-        if k > 0.25:
-            return 0.0018 * smooth(0.25, 0.55, k)
-    # the lower end: the capitulum (lateral) and the trochlea (medial); the epicondyles carry none
-    if p[1] < 0.021:
-        lo, hi = c['x_lo']
-        w = hi - lo
-        u = (p[0] - lo) / w if m > 0 else (hi - p[0]) / w          # 0 lateral edge .. 1 medial edge
-        if 0.20 < u < 0.80 and (n[1] < 0.25):
-            if u < 0.48 and n @ c['ant'] < -0.3:                    # the capitulum does not reach the back
-                return 0.0
-            return 0.0012 * smooth(0.20, 0.27, u) * (1 - smooth(0.74, 0.80, u))
-    return 0.0
+    c['m'] = 1.0 if c['med'][0] > 0 else -1.0
+    c['y_p'], c['y_d'] = c['L'] - 0.0220, 0.0170
 
 
 def _humerus_elines(c):
-    L, xb, m = c['L'], c['xb'], c['m']
-    # upper: tent-shaped, its top under the head's middle, lower at the greater tubercle and at the head's lower edge
-    xs = np.linspace(xb[0], xb[2], 60)
-    w = xb[2] - xb[0]
-    up = []
-    for x in xs:
-        u = (x - xb[0]) / w if m > 0 else (xb[2] - x) / w             # 0 lateral .. 1 medial
-        up.append((x, L - 0.036 + 0.014 * math.exp(-((u - 0.5) / 0.3) ** 2) - 0.006 * smooth(0.6, 1.0, u)))
-    return [up, _level_line(c, c['y_d'], 0.001)]
+    # upper: tent-shaped, its top about 14 mm under the head's top, its ends under the greater tubercle and at the head's
+    # lower edge
+    up = _scar(c, 'top', [(0.02, 0.0280), (0.15, 0.0235), (0.32, 0.0175), (0.50, 0.0145), (0.68, 0.0170), (0.84, 0.0230), (0.98, 0.0300)], MEDIAL)
+    # lower: from above the lateral epicondyle over the capitulum and the trochlea to the trochlea's medial edge; the
+    # medial epicondyle has a line of its own across its base
+    xb, w = c['xb'], c['xb'][2] - c['xb'][0]
+    X = lambda u: xb[0] + w * (u if c['m'] > 0 else 1 - u)
+    lo = [(X(-0.04), 0.0262), (X(0.04), 0.0236), (X(0.18), 0.0198), (X(0.38), 0.0170), (X(0.58), 0.0152), (X(0.74), 0.0116), (X(0.79), 0.0090)]
+    ep = [(X(0.79), 0.0090), (X(0.82), 0.0118), (X(0.87), 0.0200), (X(0.93), 0.0290), (X(0.95), 0.0330)]
+    return [up] + [[tuple(q) for q in _spline(np.array(sorted(l)), 40)] for l in (lo, ep)]
 
 
 def _humerus_red(c):
@@ -590,74 +532,38 @@ def _humerus_red(c):
     return Polygon(line + [(xb[2] + 0.01, L - 0.085), (xb[0] - 0.01, L - 0.085)]).buffer(0)
 
 
-HUMERUS = {'limb': 'upper', 'gap': 0.095, 'setup': _humerus_setup, 'cartilage': _humerus_cartilage, 'elines': _humerus_elines,
+HUMERUS = {'limb': 'upper', 'gap': 0.095, 'setup': _humerus_setup, 'thick': lambda y, up: 0.0010 if y < 0.5 else 0.0014, 'elines': _humerus_elines,
            'red': _humerus_red, 'shaft': (0.20, 0.76), 'wall': 0.0042,
            'foramen': {'y': 0.44, 'dir': -1, 'side': 'front', 'bias': (1, 0, 0)}}
 
 
 # ------------------------------------------------------------------ radius
 def _radius_setup(c):
-    c['y_p'], c['y_d'] = c['L'] - 0.012, 0.017
-    low = c['P'][c['P'][:, 1] < 0.02]
-    c['x_sty'] = low[low[:, 1].argmin(), 0]                          # the styloid process' tip
+    c['y_p'], c['y_d'] = c['L'] - 0.0067, 0.0130
 
 
-def _radius_cartilage(p, n, c):
-    L = c['L']
-    # the head: its cupped top (for the capitulum) and its rim all round (for the ulna's radial notch and the annular ligament)
-    if p[1] > L - 0.011 and (n[1] > 0.55 or (abs(n[1]) < 0.45 and p[1] > L - 0.009)):
-        return 0.0010
-    # the lower end: the carpal articular surface (faces down) and the ulnar notch (faces medially)
-    if p[1] < 0.013 and n[1] < -0.6 and abs(p[0] - c['x_sty']) > 0.004:
-        return 0.0010
-    if p[1] < 0.014 and p[1] > 0.003 and n @ c['med'] > 0.75:
-        return 0.0010
-    return 0.0
-
-
-RADIUS = {'limb': 'upper', 'gap': 0.06, 'window': ('bottom', 0.06, 3.0), 'piece_x': 0.15, 'setup': _radius_setup, 'cartilage': _radius_cartilage,
-          'elines': lambda c: [_level_line(c, c['y_p'], 0.0005), _level_line(c, c['y_d'], 0.0008)],
-          'shaft': (0.16, 0.86), 'wall': 0.0028, 'trab': 0.6, 'art_r': 0.6, 'for_r': 0.0006,
+RADIUS = {'limb': 'upper', 'gap': 0.06, 'window': ('bottom', 0.06, 3.0), 'piece_x': 0.15, 'setup': _radius_setup, 'thick': lambda y, up: 0.0010,
+          # upper: 5.5 mm under the head's surface; lower: 11 mm above the styloid process' tip, 3.5 mm above the ulnar side
+          'elines': lambda c: [_scar(c, 'top', [(0.02, 0.0076), (0.5, 0.0068), (0.98, 0.0058)], MEDIAL),
+                               _scar(c, 'bottom', [(0.02, 0.0118), (0.27, 0.0122), (0.5, 0.0129), (0.76, 0.0138), (0.98, 0.0144)], MEDIAL)],
+          'shaft': (0.16, 0.86), 'wall': 0.0032, 'trab': 0.6, 'art_r': 0.6, 'for_r': 0.0006,
           'foramen': {'y': 0.66, 'dir': 1, 'side': 'front'}}
 
 
 # ------------------------------------------------------------------ ulna (cut front to back, through the trochlear notch)
 def _ulna_setup(c):
-    P, L = c['P'], c['L']
-    a = c['ant']
-    top = P[P[:, 1] > L - 0.07]
-    i = np.argmax(top @ a)
-    c['y_cor'] = float(top[i, 1])                                    # the coronoid process' tip
-    c['y_p'], c['y_d'] = L - 0.014, 0.012
-
-
-def _ulna_cartilage(p, n, c):
-    L = c['L']
-    # the trochlear notch, from the olecranon's beak to the coronoid process' tip, faces forward
-    if c['y_cor'] - 0.002 < p[1] < L - 0.003 and n @ c['ant'] > 0.35:
-        return 0.0010
-    # the radial notch on the coronoid process' lateral side
-    if abs(p[1] - c['y_cor'] + 0.004) < 0.007 and n @ c['med'] < -0.8 and (p - c['P'].mean(0)) @ c['ant'] > 0:
-        return 0.0010
-    # the head: its lower surface (for the articular disc) and its lateral rim (for the radius' ulnar notch)
-    if p[1] < 0.008 and (n[1] < -0.6 or n @ c['med'] < -0.7) and (p - c['P'][c['P'][:, 1] < 0.01].mean(0)) @ c['ant'] > -0.003:
-        return 0.0010
-    return 0.0
+    c['y_p'], c['y_d'] = c['L'] - 0.0075, 0.0092
 
 
 def _ulna_elines(c):
-    # upper: across the olecranon near its top, slanting; lower: across the head
-    L = c['L']
-    xb = c['xb']
-    s = 1.0 if c['ant'][0] > 0 else -1.0
-    hw = (xb[2] - xb[0]) / 2
-    up = [(x, c['y_p'] + s * 0.004 * (x - c['xc']) / hw) for x in np.linspace(xb[0], xb[2], 60)]
-    return [up, _level_line(c, c['y_d'], 0.0005)]
+    # upper: a cap on the olecranon, slanting from just under its beak in front to 11 mm under its top behind; lower:
+    # across the head, 4 mm above its lower surface
+    return [_scar(c, 'top', [(0.02, 0.0036), (0.5, 0.0078), (0.98, 0.0114)], BACK), _level_line(c, c['y_d'], 0.0003)]
 
 
 ULNA = {'limb': 'upper', 'gap': 0.06, 'normal': (1.0, 0.0, 0.0), 'window': ('top', 0.07, 3.0), 'piece_x': 0.15, 'setup': _ulna_setup,
-        'cartilage': _ulna_cartilage, 'elines': _ulna_elines,
-        'shaft': (0.14, 0.80), 'wall': 0.0028, 'trab': 0.6, 'art_r': 0.6, 'art_out': 0.3, 'for_r': 0.0006,
+        'thick': lambda y, up: 0.0010, 'elines': _ulna_elines,
+        'shaft': (0.14, 0.80), 'wall': 0.0021, 'trab': 0.6, 'art_r': 0.6, 'art_out': 0.3, 'for_r': 0.0006,
         'foramen': {'y': 0.66, 'dir': 1, 'side': 'back', 'edge': (0, 0, 1)}}
 
 SPECS = {'tibia': TIBIA, 'fibula': FIBULA, 'humerus': HUMERUS, 'radius': RADIUS, 'ulna': ULNA}
@@ -721,6 +627,13 @@ def _stand(distal, toward, flat=None):
     return f
 
 
+# Mean thickness (mm) of the joint cartilage at each small bone's base and head: measured at the finger's middle joint
+# (0.40 and 0.43), at the third toe's (0.28 and 0.26) and between the second metatarsal and its cuneiform (0.61), on the
+# heads of the metacarpals 0.4-1.1; the joints in between take the value of the nearest one measured (facts_research_4.json).
+CART_MM = {(False, 'meta'): (0.6, 0.7), (False, 'prox'): (0.6, 0.43), (False, 'mid'): (0.40, 0.40), (False, 'dist'): (0.40, 0.40),
+           (True, 'meta'): (0.6, 0.6), (True, 'prox'): (0.5, 0.26), (True, 'mid'): (0.28, 0.26), (True, 'dist'): (0.28, 0.28)}
+
+
 # The wall of each small bone as a part of its width where the shaft is narrowest, by ray 1..5 (facts_research_4.json,
 # "measures": which are measured and which are set between measured neighbours).
 WALL_PART = {
@@ -730,71 +643,50 @@ WALL_PART = {
     (True, 'mid'): (None, 0.20, 0.20, 0.20, 0.12), (True, 'dist'): (0.075, 0.11, 0.11, 0.11, 0.11)}
 
 
-def _ray_bone(kind, n, foot, distal, toward, palm):
-    """kind: meta | prox | mid | dist; n: the ray's number; palm: the direction the palm or sole faces."""
+# How far the growth line lies from the joint surface of its end (from the top of a head, else from the middle of the
+# base's surface), as a part of the bone's length, by ray 1..5: read off published hand and foot X-rays of children whose
+# plates were still open or just closing (facts_research_4.json, "measures").
+LINE_PART = {
+    (False, 'meta'): (0.13, 0.16, 0.16, 0.16, 0.16), (False, 'prox'): (0.115, 0.09, 0.09, 0.09, 0.11),
+    (False, 'mid'): (None, 0.095, 0.095, 0.095, 0.095), (False, 'dist'): (0.155, 0.125, 0.125, 0.125, 0.125),
+    (True, 'meta'): (0.11, 0.165, 0.165, 0.165, 0.165), (True, 'prox'): (0.115, 0.12, 0.12, 0.12, 0.12),
+    (True, 'mid'): (None, 0.25, 0.25, 0.25, None), (True, 'dist'): (0.19, 0.30, 0.30, 0.30, 0.30)}
+
+
+def _ray_bone(kind, n, foot, distal, toward):
+    """kind: meta | prox | mid | dist; n: the ray's number; toward: the direction of the body that faces the viewer."""
     epi_head = kind == 'meta' and n != 1     # growth end: the head of metacarpals/metatarsals 2-5, else the base
-    d_epi = {'meta': 0.030, 'prox': 0.016, 'mid': 0.012, 'dist': 0.010}[kind]
     # the little toe's middle bone: a nearly square block, no longer than it is wide, spongy inside; whether it has a
     # growth end of its own is disputed, so none is drawn
     block = foot and kind == 'mid' and n == 5
+    base_t, head_t = (t / 1000 for t in CART_MM[(foot, kind)])
 
     def setup(c):
         L = c['L']
-        d = min(d_epi, 0.2 * L)
-        c['y_d'], c['y_p'] = (None, None) if block else (d, None) if epi_head else (None, L - d)
-        c['pal'] = c['dir'](palm)
-        if foot and kind == 'meta' and n == 5:
-            top = c['P'][c['P'][:, 1] > 0.75 * L]
-            s_ = np.sign(c['med'][0])
-            lo, hi = (top[:, 0] * s_).min(), (top[:, 0] * s_).max()
-            c['from_lat'] = lambda p: (p[0] * s_ - lo) / (hi - lo)          # 0 = the tuberosity's side, 1 = the fourth's
-
-    def cartilage(p, nn, c):
-        L = c['L']
-        db = min(0.022, 0.2 * L)
-        if foot and kind == 'meta' and n == 5 and p[1] > 0.7 * L:
-            # the surface for the cuboid is cut slantwise beside the tuberosity, which itself carries none; the small
-            # surface for the fourth metatarsal lies on the side next to it
-            u = c['from_lat'](p)
-            if u > 0.36 and nn @ (c['up'] * 0.86 + c['med'] * 0.51) > 0.72 and p[1] > 0.80 * L:
-                return 0.0018 * smooth(0.72, 0.85, nn @ (c['up'] * 0.86 + c['med'] * 0.51)) * smooth(0.36, 0.44, u)
-            return 0.0015 if u > 0.7 and nn @ c['med'] > 0.85 and p[1] > L - 0.055 else 0.0
-        if p[1] > L - db and nn[1] > 0.55:                                    # the base's joint surface
-            return 0.0018 * smooth(0.55, 0.8, nn[1])
-        if kind == 'meta' and p[1] > L - 0.030 and n != 1:                     # facets for the neighbouring bases
-            s = nn @ c['med']
-            if (s > 0.85 and n < 5 and not foot) or (s < -0.85 and n > 2 and not foot):
-                return 0.0015
-            if foot and ((s > 0.85 and n > 2) or (s < -0.85 and n < 5)):
-                return 0.0015
-        if kind != 'dist' and p[1] < min(0.030, 0.22 * L):                     # the head, reaching further on the palm's side
-            k = -nn[1] * 0.85 + max(0.0, nn @ c['pal']) * 0.5
-            if k > 0.5:
-                return 0.0018 * smooth(0.5, 0.75, k)
-        return 0.0
+        c['y_d'] = c['y_p'] = None
+        if not block:
+            # the end's joint surface, straight along the bone: its height and slant over the end's middle part
+            o, xb = c['outline'], c['xb']
+            half = o.intersection(box(-1, -1, 1, 0.2 * L) if epi_head else box(-1, 0.75 * L, 1, L + 1)).bounds
+            e = [(x, o.intersection(box(x, -1, x + 0.0003, L + 1)).bounds) for x in np.linspace(half[0], half[2], 50)[6:-6]]
+            e = np.array([(x, b[1] if epi_head else b[3]) for x, b in e])
+            k = np.polyfit(e[:, 0], e[:, 1], 1)[0] * (0.0 if epi_head else 1.0)      # a rounded head: straight across
+            xm = e[:, 0].mean()
+            d = LINE_PART[(foot, kind)][n - 1] * L
+            y = d if epi_head else e[12:-12, 1].mean() + k * (xm - e[12:-12, 0].mean()) - d
+            c['line'] = (xm, y, k, (half[2] - half[0]) / 2)
+            c['y_d'], c['y_p'] = (y, None) if epi_head else (None, y)
 
     def elines(c):
         if block:
             return []
         # along the end it belongs to: a base that slants (the big toe's first bone) has a slanting growth line
-        o, L, xb = c['outline'], c['L'], c['xb']
-        d = c['y_d'] if epi_head else L - c['y_p']
-        xs = np.linspace(xb[0], xb[2], 60)
-        half = o.intersection(box(-1, -1, 1, 1.2 * d) if epi_head else box(-1, 0.7 * L, 1, L + 1))     # that end only
-        hb = half.bounds
-        e = []
-        for x in np.linspace(hb[0], hb[2], 50)[6:-6]:
-            r = half.intersection(box(x, -1, x + 0.0003, L + 1))
-            if not r.is_empty:
-                e.append((x, r.bounds[1] if epi_head else r.bounds[3]))
-        e = np.array(e)
-        k = np.polyfit(e[:, 0], e[:, 1], 1)[0] * (0.0 if epi_head else 1.0)      # a rounded head: straight across
-        xm, y0 = e[:, 0].mean(), e[:, 1].mean()
-        hw = (hb[2] - hb[0]) / 2
-        return [[(x, y0 + k * (x - xm) + (d if epi_head else -d) * 0.9 + 0.0008 * math.sin((x - xm) / hw * math.pi * 2)) for x in xs]]
-    shaft = {'meta': (0.26, 0.76 if epi_head else 0.70), 'prox': (0.24, 0.62 if foot and n == 1 else 0.70), 'mid': (0.28, 0.66), 'dist': (0.36, 0.62)}[kind]
+        (xm, y, k, hw), xb = c['line'], c['xb']
+        return [[(x, y + k * (x - xm) + 0.0008 * math.sin((x - xm) / hw * math.pi * 2)) for x in np.linspace(xb[0], xb[2], 60)]]
+    shaft = {'meta': (0.26, 0.76 if epi_head else 0.70), 'prox': (0.24, 0.62 if foot and n == 1 else 0.70),
+             'mid': (0.28, 0.58 if foot else 0.66), 'dist': (0.34, 0.52) if foot and n != 1 else (0.36, 0.62)}[kind]
     flat = {'prox': (0.06, 0.12, 0.2, 0.3), 'mid': (0.06, 0.12, 0.2, 0.3), 'dist': (0.65, 0.8, 0.88, 0.94)}.get(kind)
-    return {'stand': _stand(np.asarray(distal, float), toward, flat), 'setup': setup, 'cartilage': cartilage, 'elines': elines,
+    return {'stand': _stand(np.asarray(distal, float), toward, flat), 'setup': setup, 'thick': lambda y, up: base_t if y > 0.5 else head_t, 'elines': elines,
             'shaft': shaft, 'wall': 0.0055, 'wall_part': WALL_PART[(foot, kind)][n - 1], 'shell': 0.0016, 'trab': 0.8, 'eline': 0.0007,
             'cav_part': 0.36 if kind == 'dist' else None, 'no_cavity': block, 'foramen': None}
 
@@ -807,18 +699,18 @@ def ray_cut(lv, rng, glb, n, foot, half='back'):
     cs = [read_part(glb, x)[0] for x in names]
     mids = [c.mean(0) for c in cs]
     if foot:
-        toward, palm = np.array([0.0, 1.0, 0.0]), np.array([0.0, -1.0, 0.0])      # seen from above
+        toward = np.array([0.0, 1.0, 0.0])      # seen from above
     else:
-        toward = palm = np.array([0.0, 0.0, 1.0])                                 # seen from the palm
+        toward = np.array([0.0, 0.0, 1.0])      # seen from the palm
         if n == 1:
             # the thumb is turned about its axis: its palm side lies across the flat of its first phalanx
             w = np.linalg.svd(cs[1] - mids[1], full_matrices=False)[2]
             v = w[2] if w[2] @ np.array([1.0, 0.0, 1.0]) > 0 else -w[2]
-            toward = palm = v
+            toward = v
     out, y = {}, 0.0
     for i in reversed(range(len(names))):       # from the tip up, so that the ray stands on y = 0
         dist = mids[i + 1] - mids[i] if i + 1 < len(names) else mids[i] - mids[i - 1]
-        spec = _ray_bone(kinds[i], n, foot, dist, toward, palm)
+        spec = _ray_bone(kinds[i], n, foot, dist, toward)
         got = long_bone_cut(lv, rng, glb, names[i], spec, half=half)
         top = got['bc_compact_bone'].pos[:, 1].max()
         for k, m in got.items():

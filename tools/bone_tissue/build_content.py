@@ -158,6 +158,37 @@ SCALE_NOTE = {
     'bc_periosteum': WIDE, 'bc_endosteum': WIDE, 'bc_epiphyseal_line': WIDE,
     'bc_compact_bone_model': BLOCK,
 }
+# what the drawing sets approximately in a long bone (heights of the growth lines are averages read off scans and X-rays of
+# other people, the zones' borders are not given by any source: facts_research_3.json and _4.json): the card says so
+APPROX = {
+    'bc_epiphyseal_line': {'vi': 'Trong hình, vị trí của đường này chỉ là gần đúng.', 'en': 'In this view, the position of this line is approximate.'},
+    'bc_epiphysis': {'vi': 'Trong hình, ranh giới giữa đầu xương và hành xương chỉ là gần đúng.',
+                     'en': 'In this view, the border between the epiphysis and the metaphysis is approximate.'},
+    'bc_metaphysis': {'vi': 'Trong hình, ranh giới của hành xương chỉ là gần đúng.', 'en': 'In this view, the borders of the metaphysis are approximate.'},
+    'bc_diaphysis': {'vi': 'Trong hình, ranh giới giữa thân xương và hành xương chỉ là gần đúng.',
+                     'en': 'In this view, the border between the diaphysis and the metaphysis is approximate.'},
+    'bc_marrow_cavity': {'vi': 'Trong hình, chiều dài của ổ tủy chỉ là gần đúng.', 'en': 'In this view, the length of the marrow cavity is approximate.'},
+}
+CART_APPROX = {'vi': 'Trong hình, độ dày của sụn chỉ là gần đúng.', 'en': 'In this view, the thickness of the cartilage is approximate.'}
+
+
+def approx(cid, cfg):
+    """The sentence that says what is only approximate in this view's drawing of a part, or None."""
+    if cfg.get('ray'):
+        # no measurements were found of the walls and cavities of the tip bones, nor of the lesser toes' middle bones
+        bones = ('đốt giữa và đốt xa', 'middle and distal phalanges') if cfg['sec'][:9] == 'cut_foot_' and cfg['sec'] != 'cut_foot_1' else ('đốt xa', 'distal phalanx')
+        if cid == 'bc_compact_bone':
+            return {'vi': f'Trong hình, độ dày của xương đặc ở {bones[0]} chỉ là gần đúng.', 'en': f'In this view, the thickness of the compact bone in the {bones[1]} is approximate.'}
+        if cid == 'bc_marrow_cavity':
+            if cfg['sec'] == 'cut_foot_5':        # (the little toe's middle bone has no cavity)
+                bones = ('đốt xa', 'distal phalanx')
+            return {'vi': f'Trong hình, chiều dài của ổ tủy và độ rộng của nó ở {bones[0]} chỉ là gần đúng.',
+                    'en': f'In this view, the length of the marrow cavity, and its width in the {bones[1]}, are approximate.'}
+    if cid == 'bc_articular_cartilage' and (cfg.get('ray') or cfg['sec'] in ('cut_fibula', 'cut_radius', 'cut_ulna')):
+        return CART_APPROX
+    return APPROX.get(cid)
+
+
 # parts best seen on the block's top face (the cross-section of the osteons)
 PROXIMAL_FRAME = []  # every picked part is framed whole (both ends of the femur where the part sits in both)
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
@@ -243,10 +274,15 @@ def region(cfg, rep, facts, by_about):
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
         if cfg.get('shared'):
             note = (SPONGY_RAY if cfg.get('ray') else SPONGY_HERE) if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
+            rough = approx(cid, cfg)
+            if rough:
+                note = {k: ((note[k] + ' ') if note else '') + rough[k] for k in ('vi', 'en')}
             if cfg.get('ray'):                   # small bones, drawn enlarged: every card says so
                 note = {k: ((note[k] + ' ') if note else '') + RAY_NOTE[k] for k in ('vi', 'en')}
             if rep['full'].get('piece_box'):     # a thin bone: every card says that the end beside the halves is enlarged
                 note = {k: ((note[k] + ' ') if note else '') + END_NOTE[k] for k in ('vi', 'en')}
+        elif SEC == 'bone_tissue' and cid in APPROX:
+            note = {k: ((note[k] + ' ') if note else '') + APPROX[cid][k] for k in ('vi', 'en')}
         if note:
             out['scale_note'] = note
         return out

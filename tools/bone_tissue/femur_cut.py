@@ -17,6 +17,7 @@ from shapely.geometry import LineString, MultiLineString, MultiPoint, Point, Pol
 from shapely.ops import polygonize, unary_union
 
 from geom import Mesh, merge, prism, tube
+from joint_surface import along_cut, cut_ring, joint_surface, sheet
 
 # periosteum and endosteum are drawn thicker than real (real: about 0.1 mm; one cell layer) so they can be seen
 PERI, ENDO = 0.00035, 0.0003
@@ -92,10 +93,12 @@ def vertex_normals(P, I):
     return vn / (np.linalg.norm(vn, axis=1, keepdims=True) + 1e-15)
 
 
-def clip_back(P, N, I):
-    """Keeps the part of the surface with z <= 0. Returns (positions, normals, triangles, kept-triangle source ids)."""
+def clip_back(P, N, I, value=None):
+    """Keeps the part of the surface with z <= 0. Returns (positions, normals, triangles, kept-triangle source ids), and
+    the values given at the points (value) carried on to the new ones."""
     sd = P[:, 2]
     pos, nrm, tri, src = list(P), list(N), [], []
+    val = None if value is None else list(value)
     cache = {}
 
     def cut(a, b):
@@ -108,6 +111,8 @@ def clip_back(P, N, I):
             nn = N[a_] + (N[b_] - N[a_]) * u
             pos.append(q)
             nrm.append(nn / (np.linalg.norm(nn) + 1e-15))
+            if val is not None:
+                val.append(val[a_] + (val[b_] - val[a_]) * u)
             cache[k] = len(pos) - 1
         return cache[k]
     for ti, t in enumerate(I):
@@ -128,7 +133,18 @@ def clip_back(P, N, I):
         for k in range(1, len(poly) - 1):
             tri.append([poly[0], poly[k], poly[k + 1]])
             src.append(ti)
-    return np.array(pos), np.array(nrm), np.array(tri), np.array(src)
+    out = np.array(pos), np.array(nrm), np.array(tri), np.array(src)
+    return out if val is None else out + (np.array(val),)
+
+
+def skin(pos, nrm, tri, off):
+    """A surface moved outward by off (one thickness, or one per point); on the cut (z = 0) it stays in the cut's plane, so
+    that it meets the layer drawn on the cut face."""
+    off = np.broadcast_to(np.asarray(off, float), (len(pos),))[:, None]
+    flat = np.isclose(pos[:, 2], 0)[:, None]
+    side = nrm * [1, 1, 0]
+    side = side / np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 0.3)
+    return Mesh(np.where(flat, pos + side * off, pos + nrm * off), nrm, tri)
 
 
 def smooth_outline(poly, r=0.0006):
@@ -176,98 +192,69 @@ def femur_cut(lv, rng, glb_path, half='back'):
     outline = max(outline.geoms, key=lambda g: g.area) if hasattr(outline, 'geoms') else outline
     outline = smooth_outline(outline).simplify(lv['tol'] * 0.6)
 
-    # the head: a sphere fitted to the top of the bone
-    top = P[P[:, 1] > L - 0.03]
-    A = np.c_[2 * top, np.ones(len(top))]
-    sol = np.linalg.lstsq(A, (top ** 2).sum(1), rcond=None)[0]
-    hc = sol[:3]
-    hr = math.sqrt(sol[3] + hc @ hc)
-    # the neck's axis, from the middle of the neck section to the head's centre (2D, in the cut plane)
-    neck_mid = P[(P[:, 1] > 0.885 * L) & (P[:, 1] < 0.905 * L) & (P[:, 0] > hc[0] - 0.045) & (P[:, 0] < hc[0] - 0.012)]
-    nm = neck_mid[:, :2].mean(0) if len(neck_mid) else np.array([hc[0] - 0.03, 0.89 * L])
-    neck_dir = np.array([hc[0], hc[1]]) - nm
-    neck_dir /= np.linalg.norm(neck_dir)
+    # the head: a ball fitted to the innermost part of the upper end, then to every point that lies on it (the greater
+    # trochanter reaches almost as high, so the bone's top alone would pull the ball toward it)
+    def ball(q):
+        A = np.c_[2 * q, np.ones(len(q))]
+        sol = np.linalg.lstsq(A, (q ** 2).sum(1), rcond=None)[0]
+        return sol[:3], math.sqrt(sol[3] + sol[:3] @ sol[:3])
+    top = P[P[:, 1] > L - 0.045]
+    hc, hr = ball(top[top[:, 0] > top[:, 0].max() - 0.03])
+    for _ in range(12):
+        hc, hr = ball(P[(np.abs(np.linalg.norm(P - hc, axis=1) - hr) < 0.0015) & (P[:, 1] > L - 0.06)])
+    assert 0.021 < hr < 0.027, hr
+    # the neck's axis, from the middle of the neck where it is narrowest to the head's centre (2D, in the cut plane)
+    best = None
+    for a in np.radians(np.arange(25, 66, 1)):
+        d_, q_ = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        for t in np.arange(1.0, 1.5, 0.05) * hr:
+            m_ = hc[:2] - d_ * t
+            seg = outline.intersection(LineString([m_ - q_ * 0.04, m_ + q_ * 0.04]))
+            seg = max(seg.geoms, key=lambda g: g.length) if hasattr(seg, 'geoms') else seg
+            off = abs((np.array(seg.centroid.coords[0]) - hc[:2]) @ q_)
+            if best is None or seg.length + 3 * off < best[0]:
+                best = (seg.length + 3 * off, d_)
+    neck_dir = best[1]
     perp = np.array([-neck_dir[1], neck_dir[0]])
     nd3 = np.array([neck_dir[0], neck_dir[1], 0.0])
-    # fovea capitis: a pit just below and behind the head's apex, bare of cartilage (the ligament of the head)
-    fov = nd3 + np.array([0, -0.35, 0.25 if front else -0.25])   # (behind = +z in the front half's mirrored frame)
+    # fovea capitis: the pit on the head's inner side, where the bone lies deeper than the ball; bare of cartilage (the
+    # ligament of the head attaches there)
+    v_ = P - hc
+    d_ = np.linalg.norm(v_, axis=1)
+    pit = (d_ < 0.95 * hr) & (v_[:, 0] > 0.75 * d_)
+    fov = (v_[pit] / d_[pit][:, None] * (0.97 - d_[pit] / hr)[:, None]).sum(0)
     fov /= np.linalg.norm(fov)
 
     def smooth(e0, e1, x):
         t = min(1.0, max(0.0, (x - e0) / (e1 - e0)))
         return t * t * (3 - 2 * t)
 
-    # joint cartilage thickness (m) at a surface point; 0 = no cartilage. Head: thickest on the upper dome
-    # (about 2.5 mm), thinning to nothing at the head-neck junction; none in the fovea. Condyles: about 2.2 mm in
-    # the middle, thinning to their edges; none in the intercondylar notch.
-    def cart_t(p, n):
-        v = p - hc
-        dist = np.linalg.norm(v)
-        if dist < hr + 0.004:
-            d = (v @ nd3) / hr
-            if d < -0.45:
-                return 0.0
-            if math.acos(max(-1, min(1, (v / dist) @ fov))) < 0.2:
-                return 0.0
-            up = max(0.0, v[1] / hr)
-            return 0.0025 * smooth(-0.45, 0.05, d) * (0.65 + 0.35 * up)
-        if p[1] < 0.045:
-            face = max(-n[1], -n[2])
-            if abs(n[0]) > 0.75 or face < 0.35:
-                return 0.0
-            if n[1] < -0.35 and p[1] > 0.02 and n[2] > -0.55:
-                return 0.0          # roof of the intercondylar notch
-            return 0.0022 * smooth(0.35, 0.8, face)
-        return 0.0
-    ct = np.array([cart_t(p, n) for p, n in zip(P, N)])
-    art_v = ct > 0.00015
-
-    pos, nrm, tri, src = clip_back(P, N, I)
-    # thickness at the new (cut) vertices: from the nearest original vertex of the same triangle
-    ctp = np.zeros(len(pos))
-    ctp[:len(P)] = ct
-    for t_, s_ in zip(tri, src):
-        for v_ in t_:
-            if v_ >= len(P):
-                ctp[v_] = max(ctp[v_], ct[I[s_]].mean())
-    art_t = art_v[I[src]].sum(1) >= 2
-    flat = np.isclose(pos[:, 2], 0)[:, None]
-    def surf(sel, off):
-        off = np.asarray(off)[:, None] if np.ndim(off) else off
-        return Mesh(np.where(flat, pos + nrm * off * np.array([1, 1, 0]), pos + nrm * off), nrm, tri[sel])
+    # joint cartilage on the head (none in the fovea) and the condyles: the joint surfaces the model's source marks, as
+    # thick as measured (hip 1.4 mm, femoral condyles 2.1 mm on average: facts_research_3.json), rounded off at their edges
+    P, N, I, inside, on = joint_surface(glb_path, 'femur_r').cut(P, N, P0, I, lv['seam'])
+    ct = sheet(inside, np.where(P[:, 1] > L / 2, 0.0014, 0.0021), PERI)
+    pos, nrm, tri, src, ctp = clip_back(P, N, I, ct)
+    art_t = on[src]
     parts = {}
-    parts['bc_compact_bone'] = [surf(np.ones(len(tri), bool), 0.0)]
+    parts['bc_compact_bone'] = [skin(pos, nrm, tri, 0.0)]
     # the fovea has no periosteum either (the ligament of the head attaches there)
-    fov_t = np.array([np.linalg.norm(pos[t_].mean(0) - hc) < hr + 0.004 and
-                      math.acos(max(-1, min(1, ((pos[t_].mean(0) - hc) / (np.linalg.norm(pos[t_].mean(0) - hc) + 1e-12)) @ fov))) < 0.2
-                      for t_ in tri])
-    parts['bc_periosteum'] = [surf(~art_t & ~fov_t, PERI)]
-    parts['bc_articular_cartilage'] = [surf(art_t, np.maximum(ctp, 0.0002))]
+    c_ = pos[tri].mean(1) - hc
+    r_ = np.linalg.norm(c_, axis=1)
+    fov_t = ~art_t & (r_ < hr + 0.004) & (c_ @ fov > math.cos(0.42) * r_)
+    parts['bc_periosteum'] = [skin(pos, nrm, tri[~art_t & ~fov_t], PERI)]
+    parts['bc_articular_cartilage'] = [skin(pos, nrm, tri[art_t], ctp)]
 
     # 2D layers on the cut face
     ring_out = outline.buffer(PERI, join_style=1).difference(outline)
-    ext = np.array(outline.exterior.coords)
-    dense = LineString(ext).segmentize(0.0006)
-    circles, near_art = [], []
-    for q in np.array(dense.coords):
-        p3 = np.array([q[0], q[1], 0.0])
-        # the surface normal in the plane: pointing out of the outline
-        nn = np.array([0.0, 0.0, 0.0])
-        t = cart_t(p3, _plane_normal(outline, q))
-        if t > 0.00015:
-            circles.append(Point(q).buffer(t, quad_segs=3))
-            near_art.append(Point(q).buffer(0.0012, quad_segs=2))
-    cart_ring = unary_union(circles).difference(outline) if circles else Polygon()
-    art_zone = unary_union(near_art) if near_art else Polygon()
-    peri_ring = ring_out.difference(art_zone)
+    dense = LineString(np.array(outline.exterior.coords)).segmentize(0.0006)
+    cart_ring, covered = cut_ring(outline, *along_cut(pos, tri, art_t, ctp), PERI)
+    peri_ring = ring_out.difference(covered)
 
     # wall (compact bone) thickness round the cut outline
     y_s0, y_s1 = 0.19 * L, 0.81 * L       # the shaft: above the condyles' flare, up to the lesser trochanter
     def wall_t(q):
         x, y = q
         v = np.array([x - hc[0], y - hc[1]])
-        if np.linalg.norm(v) < hr * 1.02 and (v @ neck_dir) > -0.45 * hr:
-            return 0.0007                             # thin shell over the head
         medial = x > 0.006
         t_mid = 0.0070 if medial else 0.0065
         if y < y_s0:
@@ -278,10 +265,12 @@ def femur_cut(lv, rng, glb_path, half='back'):
         # thins into the greater trochanter; the upper side of the neck and the trochanter's top are thin
         below_axis = (neck_dir[0] * v[1] - neck_dir[1] * v[0]) < 0
         if below_axis and medial:
-            return 0.0045 + (0.0060 - 0.0045) * (1 - smooth(y_s1, 0.86 * L, y))
-        if below_axis:
-            return 0.0010 + (t_mid * 0.85 - 0.0010) * (1 - smooth(y_s1, 0.86 * L, y))
-        return 0.0010
+            t = 0.0045 + (0.0060 - 0.0045) * (1 - smooth(y_s1, 0.86 * L, y))
+        else:
+            t = 0.0010 + (t_mid * 0.85 - 0.0010) * (1 - smooth(y_s1, 0.86 * L, y))
+        # a thin shell over the whole head
+        k = smooth(-0.75, -0.30, (v @ neck_dir) / hr) if np.linalg.norm(v) < hr * 1.25 else 0.0
+        return t + (0.0007 - t) * k
     inn = []
     for q in np.array(dense.coords)[:-1]:
         nrm2 = _plane_normal(outline, q)
@@ -304,29 +293,40 @@ def femur_cut(lv, rng, glb_path, half='back'):
     cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
     endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
 
-    # epiphyseal lines (adult scars of the growth plates), about 0.5 mm wide:
-    # head: a smooth cap-shaped curve across the base of the head (the neck's end bulges into the head);
-    # greater trochanter: an oblique line across its base; lower end: an undulating line at the adductor
-    # tubercle's level, rising to a peak in the middle and cupping a little at the sides.
-    base = np.array([hc[0], hc[1]]) - neck_dir * hr * 0.62
-    pts = [base + perp * u + neck_dir * 0.0035 * (1 - (u / (hr * 1.1)) ** 2) for u in np.linspace(-hr * 1.1, hr * 1.1, 40)]
-    line_head = LineString(pts).buffer(0.0004, cap_style=2)
-    # trochanter: from the lateral wall at 0.865 L to the notch between trochanter and neck
+    # epiphyseal lines (adult scars of the growth plates), drawn about 0.8 mm wide. Their places come from published
+    # scans and X-rays (facts_research_3.json):
+    # head: through the middle of the head, not across the neck: from the upper head-neck junction up and in, highest in
+    # the head's inner half, then down to its lower edge. Points measured on two CT scans of just closed plates, in
+    # parts of the head's radius from its centre: (across the neck, upper side to lower side; along the neck).
+    HEAD_LINE = [(-0.90, -0.76), (-0.77, -0.50), (-0.64, -0.26), (-0.50, -0.11), (-0.20, 0.01), (0.05, 0.15), (0.30, 0.31),
+                 (0.52, 0.355), (0.75, 0.24), (0.93, 0.0), (1.04, -0.22)]
+    hc2 = np.array([hc[0], hc[1]])
+    pts_head = _spline(np.array([hc2 + hr * (-perp * u + neck_dir * a) for u, a in HEAD_LINE]), 60)
+    line_head = LineString(pts_head).buffer(0.0004, cap_style=2)
+    # greater trochanter: from the notch between trochanter and neck steeply down, then out to the lateral wall about
+    # 24 mm below the trochanter's top
     tops = []
     for x in np.linspace(xb[0] + 0.012, hc[0] - 0.02, 40):
         col = outline.intersection(LineString([(x, 0.80 * L), (x, L + 0.01)]))
         if not col.is_empty:
             tops.append((x, col.bounds[3]))
     notch = min(tops, key=lambda t: t[1]) if tops else (xb[0] + 0.02, 0.92 * L)
-    tr0 = (xb[0], 0.862 * L)
-    line_tr = LineString([tr0, ((tr0[0] + notch[0]) / 2 + 0.002, (tr0[1] + notch[1]) / 2 - 0.003), (notch[0], notch[1] - 0.004)])
-    line_tr = LineString(_spline(np.array(line_tr.coords), 20)).buffer(0.0004, cap_style=2)
-    y_d = 0.034
+    y_tr = max(y for x, y in tops if x <= notch[0]) if tops else 0.94 * L        # the trochanter's top in this cut
+    row = outline.intersection(box(-1, y_tr - 0.0245, hc[0] - 0.02, y_tr - 0.0235)).bounds
+    xl_tr = row[0]
+    pts_tr = _spline(np.array([(notch[0] + 0.001, notch[1] + 0.001), (notch[0] - 0.003, notch[1] - 0.007),
+                               (notch[0] * 0.6 + xl_tr * 0.4, y_tr - 0.0175), (xl_tr * 0.7 + notch[0] * 0.3, y_tr - 0.0210),
+                               (xl_tr - 0.001, y_tr - 0.0245)]), 40)
+    line_tr = LineString(pts_tr).buffer(0.0004, cap_style=2)
+    # lower end: highest at both sides (the medial end at the adductor tubercle), a valley over each condyle and a small
+    # peak between them, about 18 mm above the notch between the condyles
+    low = outline.intersection(box(-1, 0.030, 1, 0.044)).bounds
+    pts_low = [(low[0] + (low[2] - low[0]) * u, y) for u, y in
+               ((-0.05, 0.0425), (0.02, 0.0405), (0.12, 0.0365), (0.25, 0.0345), (0.40, 0.0360), (0.50, 0.0370), (0.60, 0.0357),
+                (0.75, 0.0335), (0.88, 0.0365), (0.98, 0.0415), (1.05, 0.0440))]
+    y_d = 0.036
     xc_d = (xb[0] + xb[2]) / 2
-    hw = (xb[2] - xb[0]) / 2
-    pts = [(x, y_d + 0.004 * math.exp(-((x - xc_d) / 0.009) ** 2) - 0.0015 * math.exp(-((abs(x - xc_d) - 0.016) / 0.006) ** 2)
-            + 0.003 * ((x - xc_d) / hw) ** 4) for x in np.linspace(xb[0], xb[2], 60)]
-    line_low = LineString(pts).buffer(0.0004, cap_style=2)
+    line_low = LineString(_spline(np.array(pts_low), 70)).buffer(0.0004, cap_style=2)
     eline = unary_union([line_head, line_tr, line_low]).intersection(inner)
     spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline.buffer(0.0002))
 
@@ -400,9 +400,9 @@ def femur_cut(lv, rng, glb_path, half='back'):
 
     # marrow in the spaces (adult): red in the neck and between the trochanters (proximal metaphysis);
     # yellow (fatty) in the head (epiphysis), the greater trochanter (apophysis), the shaft and the whole lower end.
-    head_side = Polygon([tuple(base + perp * 0.08), tuple(base + perp * 0.08 + neck_dir * 0.08),
-                         tuple(base - perp * 0.08 + neck_dir * 0.08), tuple(base - perp * 0.08)])
-    tr_side = Polygon([tr0, (notch[0], notch[1] - 0.004), (notch[0], L + 0.02), (xb[0] - 0.02, L + 0.02), (xb[0] - 0.02, tr0[1])])
+    far = lambda u, a: tuple(hc2 + hr * (-perp * u + neck_dir * a))
+    head_side = Polygon([tuple(q) for q in pts_head] + [far(2.0, -0.6), far(2.0, 2.5), far(-1.2, 2.5), far(-1.6, -0.7)]).buffer(0)
+    tr_side = Polygon([tuple(q) for q in pts_tr] + [(xb[0] - 0.02, y_tr - 0.0245), (xb[0] - 0.02, L + 0.02), (notch[0] + 0.001, L + 0.02)]).buffer(0)
     red_zone = box(-1, 0.70 * L, 1, L + 0.1).difference(head_side).difference(tr_side)
     red_holes = holes.intersection(red_zone)
     yellow_holes = holes.difference(red_zone)
@@ -488,7 +488,7 @@ def femur_cut(lv, rng, glb_path, half='back'):
     # brackets beside the bone: the zones (lateral side) and the marrow cavity (medial side)
     xl = outline.bounds[0] - 0.012
     xm = outline.bounds[2] + 0.012
-    y_head_line = base[1]
+    y_head_line = LineString(pts_head).intersection(inner).bounds[1]                # the lowest point of the head's epiphysis, at its lower edge
     def bracket(y0, y1, x, tick):
         pts = [[x + tick, y0, 0.0], [x, y0, 0.0], [x, y1, 0.0], [x + tick, y1, 0.0]]
         fine = []
@@ -499,7 +499,7 @@ def femur_cut(lv, rng, glb_path, half='back'):
         return tube(fine, 0.0014, lv['tsides'])
     g = 0.0025
     parts['bc_epiphysis'] = [bracket(0.002, y_d - g / 2, xl, 0.006), bracket(y_head_line + g / 2, L - 0.002, xm, -0.006)]
-    parts['bc_metaphysis'] = [bracket(y_d + g / 2, y_s0 - g / 2, xl, 0.006), bracket(y_s1 + g / 2, L - 0.075, xl, 0.006)]
+    parts['bc_metaphysis'] = [bracket(y_d + g / 2, y_s0 - g / 2, xl, 0.006), bracket(y_s1 + g / 2, y_tr - 0.0245 - g / 2, xl, 0.006)]
     parts['bc_diaphysis'] = [bracket(y_s0 + g / 2, y_s1 - g / 2, xl, 0.006)]
     parts['bc_marrow_cavity'] = [bracket(cb[1] + 0.004, cb[3] - 0.004, xm, -0.006)]
     out = {k: merge(vv) for k, vv in parts.items()}
