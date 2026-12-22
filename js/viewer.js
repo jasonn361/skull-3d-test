@@ -1299,7 +1299,7 @@ export class Viewer {
 
   // Parts that go see-through because they lie in front of a deep muscle that plays: a Map of part id -> a colour (null: the
   // see-through layers' own), or null when the Play is over; layers: how many of them lie over the muscle on average; led:
-  // { ids, layers }, those among them that the muscle pulls along. Nothing is hidden by it, and no choice of hers is changed.
+  // { ids, layers }, those among them that the muscle pulls along. Nothing is hidden by it, and no choice of the person is changed.
   setSeeThrough( parts, layers = 1, led = null ) {
     const next = parts?.size ? parts : null, key = ( m ) => ( m ? [ ...m ].map( ( [ id, c ] ) => id + ( c || '' ) + ( m.led?.has( id ) ? '+' : '' ) ).sort().join() : '' );
     const share = ( takes, n ) => 1 - Math.pow( 1 - takes, 1 / Math.max( 1, n ) );

@@ -263,7 +263,7 @@ class LandmarkFeature {
     // or the one place of its open row (app.relations sets relationPaint and calls sync)
     const paint = this.relationPaint;
     // (coordinator, 2026-12-22) the painted landmarks hid the red of the muscle that plays: they step back while it is red
-    // (js/motion_ui.js tells) and are back after. The switch stays as it is; a landmark she has open, the Landmarks tab and
+    // (js/motion_ui.js tells) and are back after. The switch stays as it is; a landmark that is open, the Landmarks tab and
     // the places the Relations tab paints keep their colours
     const quiet = !! this.viewer.motionShown && ! this.active && ! paint && this.card.active !== 'landmarks';
     this.regions.setQuiet( quiet );

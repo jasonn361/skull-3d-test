@@ -1022,9 +1022,10 @@ export class MuscleMotion {
     return m;
   }
 
-  // a point's weights over those bones: the five nearest, inverse distance to the 3rd power less that of the sixth (cached by
+  // a point's weights over those bones: the five nearest, inverse distance to the 4th power less that of the sixth (cached by
   // point). (2026-12-22: of the three nearest alone, one came in or dropped out all at once from one point to the next: a kink
-  // in the belly wall as the trunk bends, spikes behind the bent knee)
+  // in the belly wall as the trunk bends, spikes behind the bent knee; to the 3rd power the muscles behind the bent knee ran
+  // half as much again into each other)
   _skinWeights( part, bones, R0 ) {
     const cache = part._skinW || ( part._skinW = new Map() );
     // (perf: by the point's index while a mesh is bent, see _free)
@@ -1045,7 +1046,7 @@ export class MuscleMotion {
     // tendon pressed between two bones (the rotator cuff under the acromion, over the head of the humerus) was
     // dragged halfway by the other one (arm thread 2026-12-18)
     if ( ds[ 0 ][ 1 ] < 0.0025 ) { w = [ [ ds[ 0 ][ 0 ], 1 ] ]; if ( ix ) ix.w[ vx.i ] = w; else cache.set( key, w ); return w; }
-    const near = ( d ) => 1 / Math.pow( Math.max( d, 0.002 ), 3 ), least = ds.length > 5 ? near( ds.pop()[ 1 ] ) * 0.999 : 0;
+    const near = ( d ) => 1 / Math.pow( Math.max( d, 0.002 ), 4 ), least = ds.length > 5 ? near( ds.pop()[ 1 ] ) * 0.999 : 0;
     const raw = ds.map( ( [ i, d ] ) => [ i, near( d ) - least ] ).filter( ( [ , x ] ) => x > 0 );
     const sum = raw.reduce( ( a, [ , x ] ) => a + x, 0 ) || 1;
     w = raw.map( ( [ i, x ] ) => [ i, x / sum ] );

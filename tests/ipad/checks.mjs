@@ -2648,13 +2648,13 @@ export const CHECKS = [
         t.ok( bone ? g.play && g.moved > 0.3 : ! g.play, group + ( bone ? ': the group\'s card plays their movement' : ': muscles without a movement in common have no Play' ), JSON.stringify( g ) );
         if ( sec.startsWith( 'mix-upper_limb' ) ) {
           // (coordinator, 2026-12-22) what lies in front of a covered muscle goes see-through while its Play runs and comes
-          // back after. Nothing is hidden by it, what she hid and the layers stay as they are; the landmark colours step back
+          // back after. Nothing is hidden by it, what the person hid and the layers stay as they are; the landmark colours step back
           // and return, their switch stays on
           const r = await page.evaluate( async () => {
             const v = window.skullApp.viewer, lm = window.skullApp.landmarks, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
             const list = ( f ) => [ ...v.parts ].filter( ( [ , p ] ) => p.mesh && f( p ) ).map( ( [ id ] ) => id );
-            const hers = () => JSON.stringify( [ list( ( p ) => p.hidden ), [ ...v.layerOff ], !! v.keeping, window.skullApp.state.landmarks ] );
-            const now = () => ( { hers: hers(), faded: list( ( p ) => p.faded ), shown: list( ( p ) => p.mesh.visible ).length, quiet: !! lm.regions.quiet } );
+            const own = () => JSON.stringify( [ list( ( p ) => p.hidden ), [ ...v.layerOff ], !! v.keeping, window.skullApp.state.landmarks ] );
+            const now = () => ( { own: own(), faded: list( ( p ) => p.faded ), shown: list( ( p ) => p.mesh.visible ).length, quiet: !! lm.regions.quiet } );
             window.skullApp.pickFromList( 'muscle.pronator_quadratus_r' ); await wait( 1500 );
             if ( v.apartPending ) v.cancelApartSoon(); if ( v.apart?.on ) v.setApart( false, 0 );
             v.hide( 'muscle.palmaris_longus_r' ); lm.setGlobal( true );
@@ -2668,7 +2668,7 @@ export const CHECKS = [
           const { before, during, after } = r;
           t.ok( ! before.faded.length && during.faded.length > 0 && during.shown === before.shown && ! during.faded.includes( 'muscle.pronator_quadratus_r' ), 'what lies in front of the pronator quadratus goes see-through, nothing is hidden', before.shown + ' -> ' + during.shown + ' shown, see-through: ' + during.faded.join( ' ' ) );
           t.ok( ! after.faded.length && after.shown === before.shown, 'after the Play it is all back', after.faded.join( ' ' ) + ' ' + after.shown + ' of ' + before.shown );
-          t.ok( during.hers === before.hers && after.hers === before.hers, 'what she hid, her layers and the landmark switch stay as they are', [ before, during, after ].map( ( x ) => x.hers ).join( ' | ' ).slice( 0, 300 ) );
+          t.ok( during.own === before.own && after.own === before.own, 'what the person hid, the layers and the landmark switch stay as they are', [ before, during, after ].map( ( x ) => x.own ).join( ' | ' ).slice( 0, 300 ) );
           t.ok( ! before.quiet && during.quiet && ! after.quiet, 'the landmark colours step back during the Play and return', [ before, during, after ].map( ( x ) => x.quiet ).join( ' ' ) );
         }
         if ( cases[ 0 ][ 0 ] === 'muscle.latissimus_dorsi_r' ) {

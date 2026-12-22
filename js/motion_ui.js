@@ -68,7 +68,7 @@ export function mountMotion( viewer, card, url ) {
   // less so, for that is to be seen moving.
   let under = null; // { ids, aux, keep, eye: where the eye stood at the last look, at }
   const seeThrough = ( parts ) => viewer.setSeeThrough( motion ? new Map( [ ...parts ].map( ( id ) => [ id, ! motion.highlight ? null : motion.shortening.has( id ) ? SHORT_COLOUR : motion.stretched.has( id ) ? LONG_COLOUR : null ] ) ) : null, parts.layers, parts.led );
-  // she turned the model: what lies in front now (at most twice a second, once she has turned it by 12 degrees)
+  // the model was turned by hand: what lies in front now (at most twice a second, after 12 degrees)
   const lookAgain = ( now = performance.now() ) => {
     if ( ! under || ! motion || viewer.tween || now - under.at < 500 ) return;
     const eye = viewer._eyeDir();

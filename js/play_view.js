@@ -121,7 +121,7 @@ export function look( viewer, ids, dir, drawn, cells = CELLS, keep = null, aroun
 }
 
 const here = ( viewer ) => new THREE.Vector3( ...viewer._eyeDir() );
-// what is drawn, or will be once the Play runs (aux: the hidden regions whose bones it brings along); away: a layer she looks
+// what is drawn, or will be once the Play runs (aux: the hidden regions whose bones it brings along); away: a layer one looks
 // through already. What this Play has made see-through counts as drawn, or it would come back at the next look
 const drawnWith = ( aux ) => ( id, part ) => ( part.aux ? aux.has( part.aux ) : part.mesh?.visible && ! part.away );
 const coversOf = ( l, keep ) => new Set( [ ...l.covers ].filter( ( [ id, share ] ) => share > COVERS && ! keep.has( id ) ).map( ( [ id ] ) => id ) );
@@ -179,7 +179,7 @@ export function ownSide( viewer, ids, { aux = new Set(), axis = null, way = null
   return sides.map( ( d ) => ( { d, worth: worth( d ) } ) ).reduce( ( a, b ) => ( b.worth > a.worth ? b : a ) ).d;
 }
 
-// What goes see-through for the eye where it stands now (she turns the model while a deep muscle plays)
+// What goes see-through for the eye where it stands now (the model is turned while a deep muscle plays)
 export function coversNow( viewer, ids, aux, keep, along ) { return throughFor( viewer, ids, here( viewer ), drawnWith( aux ), keep, along ); }
 
 // From how far away a length of so many metres takes up this share of the free screen's shorter side.
@@ -194,7 +194,7 @@ function distanceFor( viewer, metres, share ) {
 // extent); closer: it turns no joint (the face's, the throat's), so the view need not hold a limb's way; must: the least cosine
 // between dir and where one looks from, else the view turns, whatever shows from there (the muscles behind the voice box) }.
 // Returns { did: 'turned', 'moved' or 'kept', covered: hidden by more than half where it is then looked at, deep, through: what
-// goes see-through for that (throughFor), share: how much of the muscles showed from where she looked, of what shows from
+// goes see-through for that (throughFor), share: how much of the muscles showed from where one looked, of what shows from
 // their own side }.
 export function playView( viewer, ids, to, aux = new Set(), keep = new Set(), along = new Set() ) {
   const now = here( viewer ), drawn = drawnWith( aux ), best = look( viewer, ids, to.dir, drawn, CELLS, keep ), seen = look( viewer, ids, now, drawn, CELLS, keep );
@@ -221,7 +221,7 @@ export function playView( viewer, ids, to, aux = new Set(), keep = new Set(), al
   };
   const fly = ( to ) => { viewer.reach = to.radius; c.maxDistance = Math.max( c.maxDistance, to.radius ); viewer.flyTo( to, 600 ); };
   const share = best.shown > 0 ? seen.shown / best.shown : 1;
-  // from where she looks, a covered muscle with what lies in front see-through; from the muscles' own side when that is not
+  // from where one looks, a covered muscle with what lies in front see-through; from the muscles' own side when that is not
   // enough (the hip's short rotators from the front: through the whole thigh and the hip bone); and when the movement cannot
   // be seen from here but can from there: the small thing they move is hidden (the big toe from behind), or it goes straight
   // towards the eye (the fingers closing, seen from their side)
