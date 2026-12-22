@@ -263,7 +263,7 @@ html.no3d #fps { display: none; }
 #parts-none { flex: none; margin: 8px 16px 16px; font-size: 15px; }
 /* what the marks in front of the parts mean (the review's progress) */
 #tree-legend {
-  flex: none; display: flex; flex-wrap: wrap; gap: 4px 9px; padding: 8px 10px calc(var(--safe-b) + 8px);
+  flex: none; display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: auto; padding: 8px 10px calc(var(--safe-b) + 8px);
   border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted);
 }
 #tree-legend[hidden] { display: none; }
@@ -994,9 +994,11 @@ html.no3d #section-list { display: none; }
   .picker-name { flex: 1 1 calc(100% - 40px); }
   .picker-tags { flex: 1 1 100%; justify-content: flex-start; padding-left: 30px; }
 }
-/* search results in the other regions, under the tree (which then takes only its own height) */
+/* search results in the other regions, under the tree (which then takes only its own height); #parts-first: those
+   of them that go before the tree (what a typed short form stands for, when the tree's rows only share its letters) */
 #parts-drawer.has-other #parts-tree { flex: 0 1 auto; }
-#parts-other { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
+#parts-other, #parts-first { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
+#parts-first { padding-bottom: 0; }
 .other-head { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .other-head::before, .other-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .other-hit {
@@ -1270,9 +1272,6 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
     position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; min-width: 46px; min-height: 46px; padding: 0; border-radius: 23px;
     color: var(--text); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
   }
-  body.list-open #btn-layers { display: none; }
-  /* (what is said about the model waits while the list covers it) */
-  body.list-open #hint { display: none; }
   #btn-layers[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
   #layers-on { position: absolute; right: -3px; top: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center; color: #fff; background: var(--hl); }
   #layers-on:empty { display: none; }
@@ -1296,6 +1295,8 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   #rail .rail-btn { flex: 1 1 0; width: auto; min-height: 49px; padding: 4px 0 3px; gap: 3px; }
   #rail :is(.rail-gap, #fps, #btn-lang, #btn-reload) { display: none; }
   #rail .rv-dot { right: calc(50% - 17px); }
+  /* the open list lies over the stage and holds the layers itself; what is said about the model waits meanwhile */
+  body.list-open :is(#btn-layers, #hint) { display: none; }
   /* (My notes and Review come a moment after the page: their places in the bar are kept) */
   #rail .rail-btn[hidden] { display: flex; visibility: hidden; }
   /* the top strip: the list's button at the left; the search and the layers' button at the right */
@@ -1362,6 +1363,17 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
     position: sticky; z-index: 3; top: 0; row-gap: 4px; margin: 0 calc(-1 * var(--card-pad)); padding: calc(var(--safe-t) + 8px) var(--card-pad) 6px;
     background: var(--panel-solid);
   }
+  /* one panel at a time: the open parts list takes the turn of the card (or of My notes, or the review's dashboard);
+     with both there was no room left for the model. It is back once the list closes */
+  body.list-open :is(#card, #my-notes, #review-panel) { display: none; }
+}
+/* a low window: what a search finds is one list that scrolls as one under the search field (the parts list and the
+   hits outside the view, each a box of its own, showed half a row each) */
+@media (max-height: 480px) {
+  #parts-drawer.has-other { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  #parts-drawer.has-other .drawer-head { position: sticky; z-index: 2; top: 0; background: var(--chrome); }
+  #parts-drawer.has-other :is(#parts-first, #parts-tree, #parts-other) { flex: none; overflow: visible; }
+  #parts-drawer.has-other #tree-legend { display: none; }
 }
 /* a small phone (360 px), and the 320 px card of a phone on its side: the card's two buttons in a row keep their
    words on one line */

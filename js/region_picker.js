@@ -5,9 +5,10 @@
 //   content/registry.json (the block in index.html): a region that is ready can be chosen; a region
 //   that is coming is shown faint and only says so. The current region is drawn in the selection blue.
 // - The layer buttons (Bones, Teeth ...) show only when the region has two layers or more.
-// - A search also looks in content/index.json for parts of the other ready regions.
+// - A search also lists what the page has not loaded: the parts of the other ready regions and of the layers
+//   that are not in the view (js/find_index.js).
 import { t, fill, nameOf, getLang } from './i18n.js';
-import { fold } from './tree.js';
+import { wordsOf } from './search_match.js';
 
 const el = ( tag, cls, text ) => {
   const e = document.createElement( tag );
@@ -407,80 +408,97 @@ export class LayerChips {
   }
 }
 
-// The search in the other ready regions: the entities of content/index.json shown in 3D, matched
-// on their names in both languages (every word, tone marks left out, as the tree's own search).
+// The search in what the page has not loaded (person, 2026-12-22): the parts and landmarks of the other regions
+// and the parts of the layers that are not in the view. js/find_index.js makes that list and js/search_match.js
+// does the matching ("acl", "tmj", names without tone marks); here is only their look: two short lists under
+// the tree, "In other layers" (the view's own regions) and "In other regions", each row a name in the page
+// language with where it is.
 export class OtherRegions {
-  // box: #parts-other; none: #parts-none; drawer: #parts-drawer; current: the region id;
-  // regions: the registry's regions; onGo(region, id): switch there and open that part
-  constructor( { box, none, drawer, current, regions, onGo, url = 'content/index.json', limit = 8 } ) {
-    Object.assign( this, { box, none, drawer, current, regions, onGo, url, limit } );
-    // the regions shown here: the current one and, for a region made of other regions (brief 64), its members
-    this.here = new Set( [ current, ...( ( regions || [] ).find( ( r ) => r.id === current )?.members || [] ) ] );
-    this.entries = null;
-    this.loading = null;
+  // box: #parts-other; none: #parts-none; drawer: #parts-drawer; index: the FindIndex; view: { packs, regions }
+  // (what the page has loaded and the regions it shows); regions: the registry's regions; layerName( id ): a
+  // layer's name in the page language; needLayers(): a promise, kept when those names are in; onGo( hit ):
+  // open the view that shows the hit, with it selected
+  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit = 8 } ) {
+    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit } );
     this.token = 0;
     this.text = '';
+    this.sure = false;
+    this.follows = false;
+    this.found = { near: [], far: [] };
     this.hits = [];
+    this.first = null; // a second box, before the tree (#parts-first, made when first needed): see show()
   }
 
-  load() {
-    if ( ! this.loading ) {
-      this.loading = fetch( this.url )
-        .then( ( r ) => { if ( ! r.ok ) throw new Error( 'HTTP ' + r.status ); return r.json(); } )
-        .then( ( d ) => {
-          const ready = new Set( this.regions.filter( ( r ) => r.status === 'ready' && ! this.here.has( r.id ) ).map( ( r ) => r.id ) );
-          this.entries = Object.entries( d?.entities || {} )
-            .filter( ( [ , e ] ) => e && e.in3d && ready.has( e.pack ) && ( e.vi || e.en ) )
-            .map( ( [ id, e ], i ) => ( { id, e, i, hay: fold( [ e.vi, e.en ].filter( Boolean ).join( ' | ' ) ) } ) );
-        } )
-        .catch( ( e ) => { console.warn( 'other regions not searched:', e && e.message ); this.entries = []; } );
-    }
-    return this.loading;
-  }
-
-  // a region's place in the registry (head to toe): equal hits list the higher region first
-  rank( id ) { const i = ( this.regions || [] ).findIndex( ( r ) => r.id === id ); return i < 0 ? 1e6 : i; }
-
-  // the tree's filter changed: text as typed, count = the parts the tree shows
-  async update( text ) {
+  // the tree's filter changed: text as typed; sure: the tree itself shows what fits the text surely (then
+  // nothing is guessed here); follows: the tree shows only rows that share a typed short form's first letters
+  // ("mcl": mấu chuyển lớn), so the hits here that the short form itself stands for go before the tree
+  async update( text, sure = this.sure, follows = this.follows ) {
     const token = ++ this.token;
-    const words = fold( String( text || '' ).trim().replace( /\s+/g, ' ' ) ).split( ' ' ).filter( Boolean );
     this.text = text;
-    if ( ! words.length || words.join( '' ).length < 2 || ! this.regions.some( ( r ) => r.status === 'ready' && ! this.here.has( r.id ) ) ) { this.show( [] ); return; }
-    if ( ! this.entries ) await this.load();
+    this.sure = !! sure;
+    this.follows = !! follows;
+    if ( wordsOf( text ).join( '' ).length < 2 ) { this.show( { near: [], far: [] } ); return; }
+    if ( ! this.index.entries ) await this.index.load();
     if ( token !== this.token ) return;
-    const starts = ( x ) => words.some( ( w ) => x.hay.startsWith( w ) || x.hay.includes( ' ' + w ) ) ? 0 : 1;
-    const hits = this.entries.filter( ( x ) => words.every( ( w ) => x.hay.includes( w ) ) )
-      .sort( ( a, b ) => ( a.e.part ? 1 : 0 ) - ( b.e.part ? 1 : 0 ) || starts( a ) - starts( b ) || this.rank( a.e.pack ) - this.rank( b.e.pack ) || a.i - b.i )
-      .slice( 0, this.limit );
-    this.show( hits );
+    const found = this.index.find( text, this.view, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en' } );
+    // a hit in a layer says which: the layers' names are asked for first
+    if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' ) ) await this.needLayers?.();
+    if ( token !== this.token ) return;
+    this.show( found );
   }
 
-  show( hits ) {
-    this.hits = hits;
-    const box = this.box;
+  show( found ) {
+    this.found = found;
+    this.hits = [ ...found.near, ...found.far ];
+    this.drawer?.classList.toggle( 'has-other', !! this.hits.length );
+    if ( this.drawer ) this.drawer.scrollTop = 0; // (a low window: the panel is the one scroller then, css/app.css)
+    // The lists stand under the tree. But what a typed short form itself stands for goes before the tree when
+    // the tree's own rows only share its first letters ("mcl" on the Vietnamese page with the ligaments off:
+    // the ligament, then the tree's mấu chuyển lớn, then mào củ lớn of another region). The panel is read in
+    // that order too, so those hits get a box of their own before the tree.
+    const tree = this.drawer?.querySelector( '#parts-tree' );
+    const up = tree && this.follows ? this.hits.filter( ( h ) => h.lead ) : [];
+    if ( up.length && ! this.first ) {
+      this.first = el( 'div' );
+      this.first.id = 'parts-first';
+      tree.before( this.first );
+    }
+    if ( this.first ) this.fill( this.first, up );
+    this.fill( this.box, this.hits.filter( ( h ) => ! up.includes( h ) ) );
+    if ( this.hits.length && this.none ) this.none.hidden = true;
+  }
+
+  // a box with its hits under their headings: other layers of the view's regions, then other regions
+  fill( box, hits ) {
     box.textContent = '';
     box.hidden = ! hits.length;
-    this.drawer?.classList.toggle( 'has-other', !! hits.length );
-    if ( ! hits.length ) return;
-    const head = el( 'div', 'other-head', t( 'picker_other' ) );
-    head.setAttribute( 'role', 'heading' );
-    head.setAttribute( 'aria-level', '3' );
-    box.append( head );
-    for ( const { id, e } of hits ) {
-      const region = this.regions.find( ( r ) => r.id === e.pack );
-      const b = el( 'button', 'other-hit' );
-      b.type = 'button';
-      b.dataset.id = id;
-      b.dataset.region = e.pack;
-      const n = ( getLang() === 'en' ? e.en : e.vi ) || e.en || e.vi;
-      b.append( el( 'span', 'other-name', n.charAt( 0 ).toUpperCase() + n.slice( 1 ) ), el( 'span', 'other-where', nameOf( region.label ) ) );
-      const c = el( 'span', 'other-go', '›' );
-      c.setAttribute( 'aria-hidden', 'true' );
-      b.append( c );
-      b.addEventListener( 'click', () => this.onGo?.( region, id ) );
-      box.append( b );
+    for ( const [ key, list ] of [ [ 'picker_other_layers', hits.filter( ( h ) => h.near ) ], [ 'picker_other', hits.filter( ( h ) => ! h.near ) ] ] ) {
+      if ( ! list.length ) continue;
+      const head = el( 'div', 'other-head', t( key ) );
+      head.setAttribute( 'role', 'heading' );
+      head.setAttribute( 'aria-level', '3' );
+      box.append( head );
+      for ( const hit of list ) {
+        const region = this.regions.find( ( r ) => r.id === hit.region );
+        const b = el( 'button', 'other-hit' );
+        b.type = 'button';
+        b.dataset.id = hit.id;
+        b.dataset.region = hit.pack;
+        if ( hit.layer !== 'bone' ) b.dataset.layer = hit.layer;
+        const n = ( getLang() === 'en' ? hit.en : hit.vi ) || hit.en || hit.vi;
+        // where: the region, and the layer when the thing is not of the bones' model ("Chi dưới · dây chằng":
+        // one label, so the layer goes on in lower case); in a view of one region a hit of that region says
+        // its layer alone (the region is the one on the page)
+        const layer = hit.layer !== 'bone' ? this.layerName?.( hit.layer ) || '' : '';
+        const here = hit.near && layer && this.view.regions.length === 1;
+        const where = here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
+        b.append( el( 'span', 'other-name', n.charAt( 0 ).toUpperCase() + n.slice( 1 ) ), el( 'span', 'other-where', where ) );
+        const c = el( 'span', 'other-go', '›' );
+        c.setAttribute( 'aria-hidden', 'true' );
+        b.append( c );
+        b.addEventListener( 'click', () => this.onGo?.( hit ) );
+        box.append( b );
+      }
     }
-    if ( this.none ) this.none.hidden = true;
   }
 }

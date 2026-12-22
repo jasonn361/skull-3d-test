@@ -1360,7 +1360,7 @@ class NotePage {
       pencilSeen: this.dev.pencil, finger: this.dev.finger, undoList: list,
       onStroke: ( s ) => this.onStroke( s ), onMarks: ( m ) => this.onMarks( m ), onCount: ( n ) => { this.count = n; this.syncLines(); },
       onPencilSeen: () => this.onPencilSeen(), onFinger: ( on ) => this.onFingerOff( on ),
-      onHistory: () => this.syncTools(), onFull: () => this.syncLines( true ),
+      onHistory: ( h ) => this.onHistory( h ), onFull: () => this.syncLines( true ),
       onTapes: () => this.syncPill(), onSelection: ( info ) => this.syncSel( info ), onShape: ( kind ) => { this.shape = kind; this.syncPill(); },
       // (2026-12-17, his ask: one finger scrolls while a box is being typed in) a finger (finger drawing off)
       // leaves the typing open: a tap of it ends the typing, a drag moves the page
@@ -1692,6 +1692,15 @@ class NotePage {
     this.syncStar();
   }
 
+  // 2026-12-22: Undo and Redo (the bar's or the keyboard's) show on the split / full 3D at once. Its ink layer was
+  // drawn again only with the model's next frame, so a stroke taken back stayed on the 3D until the model was turned.
+  // (Only then: a new stroke on the page leaves the count of steps to redo as it is, and costs nothing here.)
+  onHistory( h ) {
+    this.syncTools();
+    const redo = h ? h.redo : 0;
+    if ( this.full && redo !== ( this.redoWas || 0 ) ) this.fullInk( this.full );
+    this.redoWas = redo;
+  }
   syncTools() {
     const ink = this.ink, tool = ink.tool;
     for ( const id of TOOLS ) this.b[ id ].setAttribute( 'aria-pressed', String( tool === id ) );
@@ -2274,6 +2283,17 @@ class NotePage {
     return box;
   }
   modeNow() { return this.offModel ? 'off' : viewWant(); }
+  // the full screen 3D lies over the sheet: the page cannot be seen
+  covered() { return !! this.full && this.full.kind === 'full'; }
+  // 2026-12-22: what would put something on the page that cannot be seen (Add: a photo, a sticky note, a checklist,
+  // a shape) is dimmed while the 3D is in full screen; so is the eraser's "Clear page" (toggleStrip). The tools that
+  // work on the 3D (pen, highlighter, text) and everything else on the bar answer as in split.
+  syncCovered() {
+    const on = this.covered(), add = this.b && this.b.add;
+    if ( ! add ) return;
+    add.disabled = on;
+    if ( on && this.popup && this.popup.anchor === add ) this.closePopup();
+  }
   modeSwitch( small ) {
     const box = el( 'div', 'np-modes' + ( small ? ' small' : '' ) );
     box.setAttribute( 'role', 'group' );
@@ -2587,7 +2607,10 @@ class NotePage {
     this.wrap.style.marginLeft = ''; this.wrap.style.marginTop = '';
     this.root.classList.toggle( 'np-full-on', f.kind === 'full' );
     this.root.classList.toggle( 'np-split3', f.kind === 'split' );
-    if ( this.bar ) this.bar.inert = f.kind === 'full';
+    // 2026-12-22: the bar answers in full screen too (the tools, finger drawing, the menus, the 3D button). It had
+    // been switched off there since the first full 3D (2026-12-17), when its tools did nothing on the 3D; since
+    // 08.108 they draw and pin there, with no way to change tool, turn finger drawing off or leave by the 3D button
+    this.syncCovered();
     if ( f.kind === 'split' ) {
       const tall = this.splitTall(), R = this.root.getBoundingClientRect();
       this.root.classList.toggle( 'np-split3-v', tall );
@@ -2645,9 +2668,6 @@ class NotePage {
     this.app.viewLease = f.lease;
     f.off.forEach( ( x ) => { try { x(); } catch ( e ) { /* gone */ } } );
     f.off = [];
-    const key = ( e ) => { if ( this.full === f && e.key === 'Escape' && f.kind === 'full' ) { e.preventDefault(); e.stopImmediatePropagation(); this.setMode( viewGet( VIEW_BACK, 'off' ) ); } };
-    window.addEventListener( 'keydown', key, true );
-    f.off.push( () => window.removeEventListener( 'keydown', key, true ) );
     // (a view taken over from the page before shows the same model as it was: its picture is kept, no
     // redraw at a page turn, which held up the scroll)
     if ( ! f.adopted ) f.session.redraw();
@@ -2805,7 +2825,9 @@ class NotePage {
     this.unpaintLm();
     if ( this.root ) this.root.classList.remove( 'np-full-on', 'np-split3', 'np-split3-v' );
     if ( this.wrap ) { this.wrap.style.marginLeft = ''; this.wrap.style.marginTop = ''; }
-    if ( this.bar ) this.bar.inert = false;
+    // (the bar is left as it is: the 3D no longer switches it off, and a picture being turned in place, which
+    // takes the 3D from here, has switched it off for itself. On 9.26.2 this line switched it on again under it)
+    this.syncCovered();
     if ( f.kind === 'split' && ! this.closed ) { try { this.ink.resize(); } catch ( e ) { /* sized at its next frame */ } }
     if ( stay || this.closed ) return;
     this.syncModes();
@@ -4281,7 +4303,9 @@ class NotePage {
 
   listen() {
     const on = ( target, type, fn, opt ) => { target.addEventListener( type, fn, opt ); this.off.push( () => target.removeEventListener( type, fn, opt ) ); };
-    // Escape closes one thing per press: the share panel, the menu or a strip, the tips, the page.
+    // Escape closes one thing per press: the share panel, the menu or a strip, the tips, the full screen 3D
+    // (back to the mode before it; 2026-12-22: its own handler in holdFull came after this one and never
+    // ran, so Escape closed the whole page), the page.
     // Taken before the page's own handler, which would close the card under the note page.
     on( window, 'keydown', ( e ) => {
       if ( e.key !== 'Escape' ) return;
@@ -4291,7 +4315,8 @@ class NotePage {
       if ( this.viewEdit ) { this.endViewEdit( false ); return; }
       // a landmark shown in place: Escape closes it (the page stays)
       if ( this.lmView ) { this.endLmView( true ); return; }
-      if ( this.popup ) this.closePopup( ! this.edit ); else if ( this.edit ) this.endEdit(); else this.close();
+      if ( this.popup ) this.closePopup( ! this.edit ); else if ( this.edit ) this.endEdit();
+      else if ( this.covered() ) this.setMode( viewGet( VIEW_BACK, 'off' ) ); else this.close();
     }, true );
     // a tap outside the box being typed in ends the typing (a tap on the page itself: the ink's own
     // pointerdown does it); the sizes, the colours and the tool's own button keep it open
@@ -4476,7 +4501,7 @@ class NotePage {
       const b = button( 'np-row danger' );
       b.id = 'np-clear';
       b.append( icon( 'trash', 20 ), el( 'span', null, t( 'clear_page' ) ) );
-      b.disabled = ! this.ink.recs.some( ( r ) => ! r.erased ) && ! this.boxes.size;
+      b.disabled = this.covered() || ( ! this.ink.recs.some( ( r ) => ! r.erased ) && ! this.boxes.size );
       b.addEventListener( 'click', () => { this.closePopup( true ); this.ink.clearAll(); this.syncTools(); } );
       strip.append( b );
       this.popupAt( anchor, strip, 'centre' );
