@@ -1,7 +1,7 @@
 // The flows a student goes through on an iPad, each run in a fresh tab (empty storage) in portrait
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
-import { carriedCheck } from './layers_fn.mjs';
+import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { LAYOUT_CHECKS } from './checks_layout.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
@@ -2989,6 +2989,24 @@ export const CHECKS = [
         await ctx.close();
       }
       t.ok( points > 500, 'points of other layers on moving bones were looked at (' + points + ')' );
+      // (2026-12-22, on 10.0.0: with the bones layer left out in the picker the biceps took the whole leg along, and the
+      // ligaments, nerves and vessels stood still) the same Play moves the same parts just as far without the bones layer
+      const moved = {};
+      for ( const sec of [ 'mix-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel', 'mix-upper_limb-lower_limb--muscle-ligament-nerve-vessel' ] ) {
+        const { ctx, page } = await t.open( '?section=' + sec + '&level=medium' );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        for ( const id of [ 'muscle.biceps_brachii_r', 'muscle.semitendinosus_r' ] ) ( moved[ id ] ||= [] ).push( await page.evaluate( movedCheck, id ) );
+        await page.evaluate( () => { const g = document.getElementById( 'motion-range' ); if ( g ) { g.value = '1'; g.dispatchEvent( new Event( 'input' ) ); } } ); await page.waitForTimeout( 1500 ); await t.shot( 'layersmove-' + ( sec.includes( '--bone' ) ? 'bones' : 'nobones' ), page );
+        await ctx.close();
+      }
+      for ( const [ id, [ a, b ] ] of Object.entries( moved ) ) {
+        const other = Object.keys( a?.out || {} ).filter( ( k ) => ! ( Math.abs( a.out[ k ] - ( b?.out[ k ] ?? NaN ) ) <= 1 ) );
+        t.ok( !! a && !! b && ! other.length, id + ': without the bones layer every part moves as it does with it', other.slice( 0, 8 ).map( ( k ) => k + ' ' + b?.out[ k ] + ' mm, not ' + a.out[ k ] ).join( '; ' ) );
+        const leg = id.includes( 'brachii' ), still = Object.entries( b?.region || {} ).filter( ( [ m ] ) => m.startsWith( leg ? 'lower_limb' : 'upper_limb' ) ).flatMap( ( [ , l ] ) => l ).filter( ( k ) => b.out[ k ] > 1 );
+        t.ok( !! b && ! still.length && [ 'muscle', 'ligament', 'nerve' ].every( ( l ) => b.layers[ l ] ), id + ': the other limb stays still, and ligaments and nerves go along', still.slice( 0, 8 ).join( ', ' ) + ' ' + JSON.stringify( b?.layers ) );
+      }
     },
   },
   {

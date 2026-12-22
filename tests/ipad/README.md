@@ -44,7 +44,7 @@ landscape 1080x810), with touch only, and go through:
 | `perfbig` | the whole body with every layer (portrait): a quiet page soon after opening, light frames, the outlines' picture drawn as one batch, a pick and its spread without a long stop; every part's fine lines lie on that part, and no shader asks for more than any device has (256 uniform vectors; in every check a shader above an iPad's 1024 fails, as it does there) |
 | `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
 | `inview` | after a change to other regions something of the model is always in the picture (portrait) |
-| `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them (portrait) |
+| `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them; without the bones layer every part moves just as far as with it, and the other limb stays still (portrait) |
 | `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
 | `outlinesoff` | with Outlines off nothing has an outline: a selected bone, muscle or landmark, a note picture; switched on again it is all back (portrait) |
 
