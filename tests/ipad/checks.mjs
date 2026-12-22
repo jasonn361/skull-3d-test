@@ -3246,19 +3246,20 @@ export const CHECKS = [
       t.ok( ! b.sel && near( b.away, a.away ) && b.limit < a.limit + 0.01, 'the card closed: the camera is not pulled in', JSON.stringify( [ a, b ] ) );
       await p.tap( '#views button.reset' ); await calm( p );
       const c = await state( p );
-      t.ok( c.away < 0.8 * a.away && c.limit < 0.8 * a.limit, 'Reset: near again, and so is the farthest look', JSON.stringify( c ) );
+      t.ok( c.out === 0 && c.away < 0.8 * a.away, 'Reset: the whole leg, from nearer', JSON.stringify( c ) );
       await p.evaluate( async () => { ( await import( './js/still.js' ) ).showView( window.skullApp, window.__view ); } ); await calm( p );
       const d = await state( p );
       t.ok( d.sel === TOE && near( d.away, a.away ) && d.at.every( ( x, i ) => Math.abs( x - a.at[ i ] ) < 0.01 ), 'the view stored on a note page comes back from as far away', JSON.stringify( [ a, d ] ) );
       // a part shown alone, a note page over the model, the iPad turned behind it
       await pick( 'femur_r' ); await p.tap( '#btn-isolate' ); await calm( p );
       const e = await state( p, 'femur_r' );
-      await p.tap( '#card-tab-notes' ); await p.waitForTimeout( 700 ); await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 );
+      await p.tap( '#card-tab-notes' ); await p.waitForTimeout( 700 ); await p.tap( '#note-page-add' ); await p.waitForTimeout( 700 ); await calm( p );
+      const m = await state( p ); // (the card stands at its full height now: far away is right for the strip that is left)
       await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 );
       t.ok( await p.evaluate( () => document.getElementById( 'view' ).hidden ), 'a note page covers the model' );
       await p.setViewportSize( { width: 1080, height: 810 } ); await p.waitForTimeout( 1200 );
       const f = await state( p );
-      t.ok( f.limit < 15, 'the iPad turned behind the note page: the farthest look stays a real one', JSON.stringify( f ) );
+      t.ok( f.limit < m.limit + 0.01 && near( f.away, m.away ), 'the iPad turned behind the note page: the camera and its farthest look stay as they were', JSON.stringify( [ m, f ] ) );
       await p.tap( '.np-back' ); await p.waitForTimeout( 800 ); await calm( p );
       const g = await state( p, 'femur_r' );
       t.ok( e.out === 0 && g.out === 0 && g.tall > 0.5 * 810, 'the page closed: the femur shown alone fills the turned picture', JSON.stringify( [ e, g ] ) );
