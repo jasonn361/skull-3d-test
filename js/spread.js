@@ -572,13 +572,14 @@ export class SpreadWorld {
   //
   // In a view of several regions (person, 2026-12-22: "Some regions get affected even though its not blocking the
   // part at all in another region") a region of which nothing stands in front of the selected part stays where it
-  // is, and the others go round it. In the skull and the limbs there is room for that. Between the vertebrae and
-  // the ribs there is not always: everything around a vertebra holds together, and went far to get out of the way.
-  // Where the plan sends anything far, or moves another region, a second one is made in which only what stands
-  // in front of the selected part, and what hangs on nothing but it, moves at all (still); the calmer one is taken.
+  // is, and the others go round it. In the skull and the limbs there is room for that, so a part of theirs spreads its
+  // own region as on its own. Between the vertebrae and the ribs (rule still) there is not always: everything around
+  // a vertebra holds together, and went far to get out of the way. Where the plan sends anything far, or moves
+  // another region, a second one is made in which only what stands in front of the selected part, and what hangs on
+  // nothing but it, moves at all (still); the calmer one is taken.
   *_aside( sel, from = this.eye ) {
     const soft = ! ( this.R.seePieces > 0 );
-    if ( ! this.many || ! this.solid( sel ) || soft && ! ( this.rulesOf( sel ).still > 0 ) ) return yield* this._goAside( sel, from );
+    if ( ! this.many || ! this.solid( sel ) || ! ( this.rulesOf( sel ).still > 0 ) ) return yield* this._goAside( sel, from );
     const R = this.rulesOf( sel ), me = this.homeOf( sel ), far = ( P ) => Math.max( 0, ...[ ...P.to.values() ].map( len ) );
     // (how much a plan upsets the view: its open joints, the parts that go, how far, and what is left in front of the
     // selected part)
