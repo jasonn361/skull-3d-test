@@ -28,7 +28,7 @@
    "file": "models/thorax_muscles/muscles_low.glb",
    "triangles": 15008,
    "vertices": 6465,
-   "bytes": 576484,
+   "bytes": 576480,
    "bbox": {
     "min": [
      -0.140861,

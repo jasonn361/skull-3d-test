@@ -970,7 +970,7 @@ export class Viewer {
     // the parts with a window (manifest part "window": the triangles before it, per level): a twin geometry without it
     for ( const [ id, g ] of found ) {
       const n = this.parts.get( id )?.def.window?.[ name ];
-      if ( n && g.index && n * 3 < g.index.count ) { const o = windowTwin( g, n ); if ( this.windowOpen ) found.set( id, o ); }
+      if ( n && g.index && n * 3 < g.index.count ) { const o = windowTwin( g, n ); if ( this._windowWant( id ) ) found.set( id, o ); }
     }
     let triangles = 0;
     const missing = [];
@@ -1379,6 +1379,7 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
+    if ( this.windowOpen ) this._windowApply(); // (a part with a window is whole while it is selected)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
     if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
@@ -1445,18 +1446,30 @@ export class Viewer {
     open = !! open;
     if ( open === this.windowOpen ) return;
     this.windowOpen = open;
-    const pick = ( g ) => ( g.userData.twin && g.userData.windowOpen !== open ? g.userData.twin : g );
-    for ( const set of this.kept.values() ) for ( const [ id, g ] of set.geoms ) set.geoms.set( id, pick( g ) );
-    const geoms = new Map();
+    if ( this._windowApply() ) this.emit( 'level', { level: this.level } );
+    this.emit( 'window', open );
+  }
+  // A part that is selected, or whose landmark is being pointed at (windowWhole: review questions), is shown whole
+  // even while the window is open (person: anything a card refers to must be visible on the model).
+  setWindowWhole( ids ) { this.windowWhole = new Set( ids || [] ); if ( this._windowApply() ) this.requestRender(); }
+  _windowWant( id ) { return this.windowOpen && id !== this.selected && ! this.windowWhole?.has( id ); }
+  _windowApply() {
     let any = false;
+    for ( const set of this.kept.values() ) for ( const [ id, g ] of set.geoms ) {
+      const tw = g.userData.twin;
+      if ( tw && g.userData.windowOpen !== this._windowWant( id ) ) set.geoms.set( id, tw );
+    }
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh || p.missing ) continue;
-      const g = p.mesh.geometry, n = pick( g );
-      if ( n !== g ) any = true;
-      geoms.set( id, n );
+      const g = p.mesh.geometry, tw = g.userData.twin;
+      if ( ! tw || g.userData.windowOpen === this._windowWant( id ) ) continue;
+      // (a few thousand triangles: its search tree at once, so that picking and the spread need not wait)
+      if ( ! tw.boundsTree && g.boundsTree ) tw.computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
+      p.mesh.geometry = p.hullMesh.geometry = tw;
+      any = true;
     }
-    if ( any ) this._put( { name: this.level, geoms, load: this.lastLoad }, false );
-    this.emit( 'window', open );
+    if ( any ) { this._fitPts = null; this.requestRender(); }
+    return any;
   }
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The

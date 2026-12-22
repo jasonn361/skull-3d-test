@@ -129,6 +129,9 @@ export function findCreases( g, cosT, cosC, minRun ) {
       for ( let k = j + 1; k < start[ v + 1 ]; k ++ ) if ( ! used[ k ] && hi[ k ] === hi[ j ] ) { pair = k; break; }
       const f1 = face[ j ];
       let f2 = f1;
+      // (a sheet drawn without its window, the rectus sheath open: no lines; what is left of it runs under the
+      // muscle in places, and a line there would show through it. Its outline is drawn as ever.)
+      if ( g.userData.windowOpen ) continue;
       if ( pair >= 0 ) {
         used[ pair ] = 1;
         f2 = face[ pair ];

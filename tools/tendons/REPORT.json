@@ -1027,12 +1027,12 @@
    "tendon_share": 0.0
   },
   "muscle.rectus_abdominis_l": {
-   "from": "source",
-   "tendon_share": 0.285
+   "from": "textbook border",
+   "tendon_share": 0.158
   },
   "muscle.rectus_abdominis_r": {
-   "from": "source",
-   "tendon_share": 0.285
+   "from": "textbook border",
+   "tendon_share": 0.154
   },
   "muscle.rectus_sheath_l": {
    "from": "whole",

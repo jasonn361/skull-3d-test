@@ -19,17 +19,25 @@ import intersections as IX
 from intersections import read_glb, parts_of, write_glb, field_of_mark, region_from_field
 
 DIR = 'models/thorax_muscles'
-NAMES = ('rectus_sheath', 'external_oblique', 'internal_oblique', 'transversus_abdominis')
+NAMES = ('rectus_sheath', 'internal_oblique', 'transversus_abdominis', 'external_oblique')     # (the external oblique last: see LIFT)
 MARGIN_LAT, MARGIN_MED, MARGIN_END = 0.0015, 0.0005, 0.002
+MARGIN_TOP = 0.02    # (the sheath ends in a ragged edge just above the muscle's slips to the cartilages: all of it goes)
 STEP = 0.002
 EPS = 1e-7
+XIPHOID_TIP = 1.2209      # (content fact, tools/trunk_muscles/data.py levels)
+# Shut, one clean sheet must show over the muscle. In the model the sheets cross each other and the muscle pokes through
+# them in places. So the points of two sheets' windows are brought forward where needed (metres in front): the rectus
+# sheath in front of the muscle, and the external oblique aponeurosis (the outermost layer of the front of the sheath)
+# in front of the muscle and of the other three sheets.
+LIFT = {'rectus_sheath': 0.0008, 'external_oblique': 0.0016}
 
 
 class Window:
     """g(p) > 0 inside the window over one side's rectus"""
-    def __init__(self, rectus):
+    def __init__(self, rectus, pyramidalis):
         v = rectus['POSITION'].astype(np.float64); ax = np.abs(v[:, 0])
-        self.y0, self.y1 = v[:, 1].min() - MARGIN_END, v[:, 1].max() + MARGIN_END
+        w = np.concatenate([v, pyramidalis['POSITION'].astype(np.float64)]); self.kd_front = cKDTree(w[:, :2]); self.z_front = w[:, 2]
+        self.y0, self.y1 = v[:, 1].min() - MARGIN_END, v[:, 1].max() + MARGIN_TOP
         ys = np.arange(v[:, 1].min(), v[:, 1].max() + STEP, STEP); lat, med = [], []
         for y in ys:
             s = ax[np.abs(v[:, 1] - y) < 0.004]
@@ -38,6 +46,18 @@ class Window:
         self.ys = ys; self.lat = gaussian_filter1d(fill(lat), 0.012 / STEP, mode='nearest'); self.med = gaussian_filter1d(fill(med), 0.012 / STEP, mode='nearest')
         self.kd = cKDTree(v[:, :2]); self.z = v[:, 2]
 
+    def add_front(self, pts):
+        """more points that a later sheet must lie in front of"""
+        w = np.concatenate([self.kd_front.data, pts[:, :2]]); self.z_front = np.concatenate([self.z_front, pts[:, 2]]); self.kd_front = cKDTree(w)
+
+    def front(self, p):
+        """z of the foremost point within 5 mm of the points' x, y"""
+        out = np.full(len(p), -np.inf)
+        for i, ii in enumerate(self.kd_front.query_ball_point(p[:, :2], 0.005)):
+            if ii:
+                out[i] = self.z_front[ii].max()
+        return out
+
     def zc(self, p):
         _, ii = self.kd.query(p[:, :2], k=12)
         return self.z[ii].mean(1)
@@ -45,7 +65,8 @@ class Window:
     def g(self, p, sheath):
         ax = np.abs(p[:, 0]); y = p[:, 1]
         g = np.minimum(self.y1 - y, y - self.y0)
-        g = np.minimum(g, ax - np.interp(y, self.ys, self.med) + MARGIN_MED)      # the linea alba stays
+        # the linea alba stays (it ends at the tip of the xiphoid process: above it the window reaches the midline)
+        g = np.minimum(g, np.where(y > XIPHOID_TIP, 1.0, ax - np.interp(y, self.ys, self.med) + MARGIN_MED))
         if sheath:      # the whole front layer, round to the lateral edge of the muscle
             return np.minimum(g, p[:, 2] - self.zc(p))
         g = np.minimum(g, np.interp(y, self.ys, self.lat) + MARGIN_LAT - ax)
@@ -99,20 +120,37 @@ def split(d, g, extra):
     return nd, ne, len(out)
 
 
+def lift(d, w, name, n_out):
+    """bring the window's points forward (see LIFT); the step is spread over 8 mm around (largest nearby, then
+    averaged), so that the sheet stays smooth. The window's points are then added to what later sheets must clear."""
+    ids = np.unique(np.asarray(d['indices'])[n_out:]); p = np.asarray(d['POSITION'], dtype=np.float64).copy()
+    if len(ids) and name in LIFT:
+        q = p[ids]; need = np.maximum(w.front(q) + LIFT[name] - q[:, 2], 0.0)
+        # (by x, y only: a sheet is a thin shell, and its outer and inner face must step forward together, or the
+        # inner face would come through the outer one)
+        kd = cKDTree(q[:, :2]); mx = lambda a, r: np.array([a[ii].max() for ii in kd.query_ball_point(q[:, :2], r)])   # noqa: E731
+        top = mx(need, 0.008); step = np.array([top[ii].mean() for ii in kd.query_ball_point(q[:, :2], 0.004)])
+        p[ids, 2] += np.maximum(step, mx(need, 0.002))
+    if len(ids):
+        w.add_front(p[ids])
+    d = dict(d); d['POSITION'] = p
+    return d
+
+
 def main():
     mp = os.path.join(ROOT, DIR, 'manifest.json'); man = json.load(open(mp, encoding='utf-8'))
     IX._mark_parts()
     rp = os.path.join(ROOT, DIR, 'landmark_regions.json'); regions = json.load(open(rp, encoding='utf-8'))
     jf, bf = read_glb(os.path.join(ROOT, DIR, 'muscles_full.glb')); Pf = parts_of(jf, bf)
-    win = {s: Window(Pf[f'muscle.rectus_abdominis_{s}']) for s in 'rl'}
     counts = {}; done = {p['id']: p['window_split'] for p in man['parts'] if p.get('window_split')}
     for level in ('full', 'medium', 'low'):
         path = os.path.join(ROOT, DIR, f'muscles_{level}.glb'); j, b = read_glb(path); P = parts_of(j, b); new = {}
+        win = {s: Window(Pf[f'muscle.rectus_abdominis_{s}'], Pf[f'muscle.pyramidalis_{s}']) for s in 'rl'}
         for s in 'rl':
             for name in NAMES:
                 pid = f'muscle.{name}_{s}'; d = P[pid]
                 if done.get(pid, {}).get(level, [0, 0])[0] == len(d['indices']):     # split already
-                    counts.setdefault(pid, {})[level] = tuple(done[pid][level]); continue
+                    counts.setdefault(pid, {})[level] = tuple(done[pid][level]); new[pid] = lift(d, win[s], name, done[pid][level][1]); continue
                 g = win[s].g(d['POSITION'].astype(np.float64), name == 'rectus_sheath')
                 fields = {}
                 for mid, mark in regions['marks'].items():
@@ -126,7 +164,7 @@ def main():
                         regions['marks'][mid][level] = reg
                     else:
                         regions['marks'][mid].pop(level, None)
-                new[pid] = nd; counts.setdefault(pid, {})[level] = (len(nd['indices']), n_out)
+                new[pid] = lift(nd, win[s], name, n_out); counts.setdefault(pid, {})[level] = (len(nd['indices']), n_out)
         write_glb(path, j, b, new)
         man['levels'][level]['triangles'] = int(sum(len(d['indices']) for d in parts_of(*read_glb(path)).values()))
         man['levels'][level]['bytes'] = os.path.getsize(path)
