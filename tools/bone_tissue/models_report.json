@@ -36601,7 +36601,7 @@
  },
  "cut_spine_c1_c2": {
   "low": {
-   "bytes": 809220,
+   "bytes": 808964,
    "parts": {
     "bc_compact_bone": {
      "triangles": 38850,
@@ -36912,13 +36912,13 @@
      ]
     },
     "lig.nuchal": {
-     "triangles": 1291,
-     "vertices": 1813,
+     "triangles": 1217,
+     "vertices": 1905,
      "bbox": {
       "min": [
        -0.029419,
        0.00198,
-       -0.0327
+       -0.005
       ],
       "max": [
        0.058375,
@@ -36967,10 +36967,10 @@
     ]
    },
    "times": 2.5,
-   "triangles": 123641
+   "triangles": 123567
   },
   "medium": {
-   "bytes": 1066940,
+   "bytes": 1066680,
    "parts": {
     "bc_compact_bone": {
      "triangles": 51950,
@@ -37281,13 +37281,13 @@
      ]
     },
     "lig.nuchal": {
-     "triangles": 1295,
-     "vertices": 1819,
+     "triangles": 1221,
+     "vertices": 1911,
      "bbox": {
       "min": [
        -0.029419,
        0.00198,
-       -0.0327
+       -0.005
       ],
       "max": [
        0.058375,
@@ -37336,10 +37336,10 @@
     ]
    },
    "times": 2.5,
-   "triangles": 164024
+   "triangles": 163950
   },
   "full": {
-   "bytes": 1537956,
+   "bytes": 1537708,
    "parts": {
     "bc_compact_bone": {
      "triangles": 79751,
@@ -37650,13 +37650,13 @@
      ]
     },
     "lig.nuchal": {
-     "triangles": 1307,
-     "vertices": 1837,
+     "triangles": 1233,
+     "vertices": 1929,
      "bbox": {
       "min": [
        -0.029419,
        0.00198,
-       -0.0327
+       -0.005
       ],
       "max": [
        0.058375,
@@ -37705,7 +37705,7 @@
     ]
    },
    "times": 2.5,
-   "triangles": 241270
+   "triangles": 241196
   }
  }
 }

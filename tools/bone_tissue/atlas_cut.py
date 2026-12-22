@@ -27,6 +27,7 @@ LEVEL = 1.5415                                                        # height o
 DEPTH = -0.0095                                                       # where the frontal cut goes: through the middle of the dens, its apical and its alar ligaments
 SKULL_ENDS = plane([0, RIM[0], 0], [0, 1, 0]), plane([0, 0, RIM[1]], [0, 0, -1])        # where the skull ends that is drawn over the atlas,
 FRONTAL_ENDS = SKULL_ENDS[0], plane([0, 0, -0.060], [0, 0, -1])      # and in the piece behind the frontal cut
+SLICE = 0.005                                                         # what is left of the nuchal ligament below the cut across
 BLOCK = 0.0130, -0.0205, 0.0034                                       # the enlarged piece: half its width, how far back it reaches, its thickness
 TIMES = 2.5                                                           # how many times enlarged
 LOW = 1.5088                                                          # the lower end of the axis: there the nuchal ligament is cut off
@@ -189,9 +190,9 @@ def loosened(spaces, frame, st):
 
 def cut(lv, rng, frame, bones, ligs, ends=(), body=None, deep=DEEP):
     """The part of the bones and ligaments that lies behind the plane of a frame, with the layers of the cut face (deep: how far
-    these reach into the bone). ends: planes square to it (or level with it) at which the piece ends; body: how the inside of the
-    axis' body is drawn, if not as in small bones (its cut face, what is bone below it): (room, struts, vein's canal). Returns
-    the parts and the drawn layers."""
+    these reach into the bone). ligs: the ligaments, or {ligament: further planes at which it ends}; ends: planes square to the
+    frame's (or level with it) at which the piece ends; body: how the inside of the axis' body is drawn, if not as in small bones
+    (its cut face, what is bone below it): (room, struts, vein's canal). Returns the parts and the drawn layers."""
     out = Parts()
     st = lv['st'] * by_size('c1')
     whole, cuts, rooms, spaces, cart, veins = [], [], [], [], [], []
@@ -228,16 +229,17 @@ def cut(lv, rng, frame, bones, ligs, ends=(), body=None, deep=DEEP):
     behind, far = {}, {}
     for k, (P, I) in ligaments(2 * lv['h']).items():
         if k in ligs:
+            own = (*ends, *(ligs[k] if isinstance(ligs, dict) else ()))
             beside = k == MEMBRANE_ID and frame.R[2, 0] != 0          # (the two halves of this membrane begin beside the midline)
             far[k] = FLAVUM_BESIDE if beside else 0.8 * deep
             m, g = cut_solid(P, I, frame, far[k])
             if beside:
                 g = cut_solid(P, I, Frame(frame.R, frame.o - FLAVUM_BESIDE * frame.R[2]))[1]
-            behind[k] = merge([ended(m, frame, ends)] + [prism(q, 0.0, 0.0, bottom=False, walls=False).transformed(p.to(frame)) for p, q in faces_at(P, I, frame, ends)])
-            g = within(g, frame, ends)
+            behind[k] = merge([ended(m, frame, own)] + [prism(q, 0.0, 0.0, bottom=False, walls=False).transformed(p.to(frame)) for p, q in faces_at(P, I, frame, own)])
+            g = within(g, frame, own)
             if not g.is_empty:                                        # (it lies on what it is fastened to)
                 g = _area(unary_union([g, unary_union([g, hard]).buffer(0.0003).buffer(-0.0003).difference(hard).intersection(g.buffer(0.0009))]))
-            faces[k] = within(g.difference(whole), frame, ends)
+            faces[k] = within(g.difference(whole), frame, own)
     drawn = fitted(faces, min(lv['tol'], 0.3 * st), 0.0001)
     out.bone(drawn, rooms, cuts, deep, lv['tol'] * 1.2, ('vein',))
     for k, m in edge_faces(drawn, frame, ends, deep, lv['tol']).items():
@@ -279,8 +281,10 @@ LEVELLED = Frame([[-1.0, 0, 0], [0, 0, 1.0], [0, 1.0, 0]], [0, LEVEL, 0])
 
 
 def across(lv, rng):
-    """The atlas and the dens cut across, level, through the transverse ligament: the part below, seen from above."""
-    out, drawn = cut(lv, rng, LEVELLED, ('c1', 'c2'), {'lig.transverse_atlas', 'lig.tectorial', MEMBRANE_ID, 'lig.anterior_longitudinal', 'lig.posterior_longitudinal', 'lig.nuchal'})
+    """The atlas and the dens cut across, level, through the transverse ligament: the part below, seen from above. Of the nuchal
+    ligament only a slice, because the sheet would hide half of the axis' spinous process."""
+    ligs = dict.fromkeys(('lig.transverse_atlas', 'lig.tectorial', MEMBRANE_ID, 'lig.anterior_longitudinal', 'lig.posterior_longitudinal'), ())
+    out, drawn = cut(lv, rng, LEVELLED, ('c1', 'c2'), {**ligs, 'lig.nuchal': (plane([0, LEVEL - SLICE, 0], [0, -1, 0]),)})
     out.put('bc_vertebral_canal', canal(drawn, (0.0, 0.0), (0.0, -0.05), lv))
     return out
 
