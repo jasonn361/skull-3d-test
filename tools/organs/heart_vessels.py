@@ -20,7 +20,9 @@ Courses: Z-Anatomy's curves, moved with the heart they lie on (room.py). What ha
   anterior interventricular branch the first lateral ("diagonal") branch over the left ventricle and the twigs to the conus
   arteriosus and near the apex (FMA3862).
 - Z-Anatomy's circumflex line runs on over the left ventricle's border: from where it leaves the coronary sulcus it is the
-  left marginal branch.
+  left marginal branch. Two veins have a named first stretch, cut off in their lines only (one tube each): the anterior
+  interventricular vein (the great cardiac vein up to its highest point, where it turns into the coronary sulcus) and the right
+  marginal vein (the small cardiac vein as far as it runs with the right marginal branch).
 - Built here, because no source has them: a branch to the right atrium (the sinuatrial nodal branch, from the first
   stretch of the right coronary artery up behind the auricle to the node at the root of the superior vena cava) and the
   oblique vein of the left atrium (down the back of the atrium, past the left pulmonary veins, to the coronary sinus).
@@ -466,7 +468,9 @@ def courses(work, heart, log):
     a = even(joined(way, src(GCV, 0))); s = (arc(a) - OPENING) / MM
     k = s < VEIN_WIDTH[-1][0]; a[k, 3] = np.interp(s[k], *np.array(VEIN_WIDTH).T) * MM
     a[~k, 3] = np.minimum(a[~k, 3], VEIN_WIDTH[-1][1] * MM); add(*stem, a, opens=(arc(cs)[np.flatnonzero(d < 0).max()] - opening))
-    cut[stem] = [('vein.coronary_sinus', 'trunk', 0, SINUS), (*stem, SINUS, None)]
+    high = arc(a)[a[:, 1].argmax()]
+    log('the great cardiac vein turns from the anterior interventricular into the coronary sulcus', round((arc(a)[-1] - high) * 1000, 1), 'mm from its beginning')
+    cut[stem] = [('vein.coronary_sinus', 'trunk', 0, SINUS), (*stem, SINUS, high), (stem[0], 'anterior_interventricular', high, None)]
     branches(stem[0], [(f'branch#{i}', src(GCV, i)) for i in range(1, count(GCV))] + [(f'left_marginal#{i}', src(LMV, i)) for i in (2, 0, 3)], [stem])
 
     def led(on, stops, own, width):
@@ -485,7 +489,11 @@ def courses(work, heart, log):
 
     # ---- the unnamed object: the small cardiac vein, and the veins in front of the right ventricle
     u0, u2 = src(UNNAMED, 0), src(UNNAMED, 2); s, _ = nearest(u0, u2[0]); own = part_of(u0, 0.016, s)
-    joins('vein.small_cardiac', even(joined(led(SMALL_JOINS, SMALL_LEAD, own, 0.0026), own[9:], u2)), SMALL_JOINS)
+    small = even(joined(led(SMALL_JOINS, SMALL_LEAD, own, 0.0026), own[9:], u2)); joins('vein.small_cardiac', small, SMALL_JOINS)
+    beside = cKDTree(L[('artery.right_coronary', 'marginal')].a[:, :3]).query(small[:, :3])[0] < cKDTree(rca[:, :3]).query(small[:, :3])[0]
+    turn = arc(small)[np.flatnonzero(~beside).max()]; k = ('vein.small_cardiac', 'trunk')
+    log('the small cardiac vein runs beside the right marginal branch for', round((arc(small)[-1] - turn) * 1000, 1), 'mm')
+    cut[k] = [(*k, 0, turn), (k[0], 'right_marginal', turn, None)]
     part = 'vein.anterior_cardiac'; high = nearest(u0, [0.003, 1.3055, 0.066])[0]
     for name, line in (('trunk#0', part_of(u0, high)), ('trunk#1', src(UNNAMED, 3))):                  # (from the sulcus onto the ventricle)
         add(part, name, into_atrium(heart, line, rca), held=True)
