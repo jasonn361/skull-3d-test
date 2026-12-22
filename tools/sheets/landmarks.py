@@ -8,8 +8,10 @@ Names, sentences and depth are in sheet_parts.py (MARKS); where each place lies 
   compartment_<n>      the extensor retinaculum of the hand where the tendons of that compartment are the nearest
   band_<n>             the bands of the palm and the sole, from the place where they part
   stem, upper_limb, lower_limb      the limbs of the Y, from the place where they part, without the attachments
-The pin of each stands on the outer face. The insertion of the palmaris longus is painted anew too: build.py cuts its tendon
-where the palmar aponeurosis begins (tools/soft_landmarks/attach_extra.json leads that tool to the same place).
+  origin, insertion, <...>_layer    the quadriceps tendon: along the flesh that ends on it, on the kneecap, and the rest by the layer
+                       it belongs to
+The pin of each stands on the outer face. The insertions of the muscles that build.py cuts off where a sheet begins are painted
+anew too (CUT_ON; tools/soft_landmarks/attach_extra.json leads that tool to the same place).
 Idempotent: the cards and marks it made (source TAG) are replaced; tools/soft_landmarks/build.py leaves them alone."""
 import importlib.util
 import json
@@ -21,12 +23,13 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path[:0] = [HERE, os.path.join(HERE, '..', 'trunk_muscles')]
 import arm  # noqa: E402
 import leg  # noqa: E402
+import quadriceps  # noqa: E402
 from content import fact_id, shared  # noqa: E402
 from sheet_parts import MARKS, PACK, PARTS  # noqa: E402
-from wrap import MM, unit  # noqa: E402
+from wrap import MM, grid_normals, unit  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('soft_landmarks_build', os.path.join(HERE, '..', 'soft_landmarks', 'build.py'))      # (this folder has a build.py too)
 SL = importlib.util.module_from_spec(spec)
@@ -42,9 +45,14 @@ ROOMS = {1: ('abductor_pollicis_longus', 'extensor_pollicis_brevis'), 2: ('exten
 COLOURS = (0, 1, 3, 2, 4, 10, 6, 5, 7)         # places of the palette, so that neighbours differ clearly
 SOFT_ENDS = {'origin': 'muscle.biceps_brachii_r', 'attachment_flexor_retinaculum': 'muscle.flexor_retinaculum_hand_r', 'attachment_inferior_extensor_retinaculum': 'muscle.inferior_extensor_retinaculum_r'}
 
+CUT_ON = {'upper_limb_muscles': {'muscle.palmaris_longus_r': 'muscle.palmar_aponeurosis_r'}, 'lower_limb_muscles': dict.fromkeys(quadriceps.HEADS, quadriceps.TENDON)}
 
-def dense(part):
-    return np.vstack([part['v'], part['v'][part['f']].mean(axis=1)])
+
+def dense(part, n=0):
+    """the points of a surface: its corners and the middle of each triangle, or n steps along every edge"""
+    if not n:
+        return np.vstack([part['v'], part['v'][part['f']].mean(axis=1)])
+    k = np.array([(i, j, n - i - j) for i in range(n + 1) for j in range(n + 1 - i)]) / n; return np.einsum('kc,fcx->fkx', k, part['v'][part['f']]).reshape(-1, 3)
 
 
 def way(points, n=20):
@@ -75,9 +83,13 @@ class Limb:
         bone = mark.split('.')[0]
         return SL.target_points(f'{bone}_r', mark if '.' in mark else None)
 
-    def outer(self, pid):
-        """the points of a sheet's outer face: they look away from what lies nearest"""
-        me = f'muscle.{pid}_r'; m = self.soft[me]; mine = {f'muscle.{p}_r' for p in PARTS}
+    def outer(self, pid, key=None):
+        """the points of a sheet's outer face: they look away from what lies nearest. The quadriceps tendon lies in the flesh: what
+        is seen of it from the front, and of its deep layer the back"""
+        me = f'muscle.{pid}_r'; m = self.soft[me]
+        if me == quadriceps.TENDON:
+            return m['n'][:, 2] < -.8 if key == 'deep_layer' else (m['n'][:, 2] > .2) & (quadriceps.seen(self.P, self.P, m['v'] + m['n'] * .3 * MM, m['n']) > 30 * MM)
+        mine = {f'muscle.{p}_r' for p in PARTS}
         d, i = (t := cKDTree(np.concatenate([v for n, (v, _) in self.P.items() if n not in mine]))).query(m['v']); out = m['v'] - t.data[i]
         return np.einsum('ij,ij->i', out, m['n']) > .5 * d
 
@@ -164,6 +176,23 @@ def far_end(limb, pid):
     return lambda v: last - t.query(v)[0]
 
 
+def tendon(limb, pid):
+    """the quadriceps tendon: its three layers, each where the tendon as built is nearest to it; its insertion, what lies on
+    the kneecap; its origin, along the flesh that ends on its front and sides and at the upper end of the deep layer"""
+    v = limb.levels(pid); parts = {**limb.bones, **limb.soft}; near = {}; out = {}
+    for key, q in zip(('deep_layer', 'middle_layer', 'superficial_layer'), quadriceps.layers({**limb.P, **{n: (m['v'], m['f']) for n, m in SL.meshes('lower_limb_ligaments', 'full').items()}})):
+        n = np.asarray(q['way'], float) if 'way' in q else grid_normals(q['S'], q['c0'], .7); t = np.broadcast_to(np.asarray(q['T'])[..., None], q['S'].shape); near[key] = cKDTree(np.concatenate([(q['S'] + n * t * k).reshape(-1, 3) for k in (0, .5, 1)]))
+        if key == 'deep_layer':
+            upper = q['S'][:, 0, 1].min() - 8 * MM
+    flesh, bone = np.concatenate([dense(parts[n], 3) for n in quadriceps.HEADS if n != quadriceps.INTERMEDIUS]), dense(parts[quadriceps.KNEECAP], 9)
+    for lv in v:
+        d = {k: t.query(v[lv])[0] for k, t in near.items()}; mine = {k: d[k] - np.min([d[x] for x in d if x != k], axis=0) for k in d}; deep = mine['deep_layer']
+        ends = {'insertion': SL.field_to(bone, v[lv]) - BANDS[0], 'origin': np.minimum(np.maximum(SL.field_to(flesh, v[lv]) - BANDS[0], -deep), np.maximum(upper - v[lv][:, 1], deep))}; ends['origin'] = np.maximum(ends['origin'], -ends['insertion'])
+        for k, f in {**ends, **{k: np.max([f, *(-e for e in ends.values())], axis=0) for k, f in mine.items()}}.items():
+            out.setdefault(k, {})[lv] = f
+    return out
+
+
 def place(limb, pid, key):
     kind, n = key.rsplit('_', 1) if key[-1].isdigit() else (key, None)
     if kind == 'compartment':
@@ -175,6 +204,8 @@ def place(limb, pid, key):
 
 def fields(limb, pid):
     """{mark key: {level: field, below 0 inside}}, in the order of MARKS"""
+    if f'muscle.{pid}_r' == quadriceps.TENDON:
+        f = tendon(limb, pid); return {x['key']: f[x['key']] for x in MARKS[pid]}
     keyed = [(x['key'] if isinstance(x, dict) else 'attachment_' + x.split('.')[0], x) for x in MARKS[pid]]
     ends = attachments(limb, pid, [(k, x) for k, x in keyed if isinstance(x, str) or k in SOFT_ENDS]); v = limb.levels(pid); out = {}
     for k, x in keyed:
@@ -211,18 +242,17 @@ def build(rid):
     for k in old:
         areas['marks'].pop(k, None)
     for pid in (p for p in PARTS if PACK[p] == rid):
-        part = f'muscle.{pid}_r'; m = limb.soft[part]; outer = limb.outer(pid)
+        part = f'muscle.{pid}_r'; m = limb.soft[part]
         for i, ((key, f), x) in enumerate(zip(fields(limb, pid).items(), MARKS[pid])):
             mark, _ = SL.store(rid, part, f, COLOURS[i]); one = card(pid, key, x)
             if mark is None:
                 raise SystemExit(f'{pid}: {key} is empty on a level')
-            p, n = pin(m, f['full'], outer); mark['a'] = [[*p, *n]]; areas['marks'][one['id']] = mark; cards['cards'].append(one)
+            p, n = pin(m, f['full'], limb.outer(pid, key)); mark['a'] = [[*p, *n]]; areas['marks'][one['id']] = mark; cards['cards'].append(one)
             pins['landmarks'].append({'id': one['id'], 'card': one['id'], 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG, 'p': p, 'n': n, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
             print(f'{pid:32} {key:42} {mark["mm2"]:7.1f} mm2   {one["names"]["vi"]} | {one["names"]["en"]}')
-    if rid == 'upper_limb_muscles':
-        part, k = 'muscle.palmaris_longus_r', 'muscle.palmaris_longus.insertion'
-        f, gap = SL.paint(rid, part, [('muscle.palmar_aponeurosis_r', None)], [rid]); mark, (p, n) = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
-        rec = next(l for l in pins['landmarks'] if l['id'] == k); rec['p'], rec['n'] = SL.r5(p), [round(float(x), 3) for x in n]; print(f'palmaris_longus insertion {mark["mm2"]} mm2, {gap * 1000:.2f} mm from the aponeurosis')
+    for part, sheet in CUT_ON[rid].items():
+        k = part[:-2] + '.insertion'; f, gap = SL.paint(rid, part, [(sheet, None)], [rid]); mark, (p, n) = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
+        rec = next(l for l in pins['landmarks'] if l['id'] == k); rec['p'], rec['n'] = SL.r5(p), [round(float(x), 3) for x in n]; print(f'{k} {mark["mm2"]} mm2, {gap * 1000:.2f} mm from {sheet}')
     put_cards(); put_areas(); SL.write_landmarks(pins, f'{folder}/landmarks.json'); man['landmarks']['count'] = len(pins['landmarks']); SL.write_pretty(man, f'{folder}/manifest.json')
 
 

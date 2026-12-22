@@ -9,11 +9,14 @@ places (MARKS), build.py makes the models.
            first). The book's page decides: the retinacula of the ankle stand with the muscles whose tendons they hold
   lines    the card: (key, kind, vi, en, sources), two sources or more for every line, all read; `more` shows only
            under "Đầy đủ"
+  kind     'tendon': the common tendon of muscles, with an origin and an insertion as the calcaneal tendon has them (all
+           others are aponeuroses and retinacula)
   joins    what it is attached to: (relation type, far end, the key of the line that says it[, depth])
+  onward   what goes on from it: (relation type, that part, the key of the line)
   under    what runs beneath it, said by the line `beneath` (or the one named in `under_line`), in the textbook's order;
            (part, n): in compartment n
   tips     (kind, vi, en, why vi, why en, sources). A mnemonic of English words is quoted in the Vietnamese view too,
-           with each word explained
+           with each word explained; `tip_on` = the line that a tip on the name belongs to (else what it does)
 """
 VTT = 'vtt-bai-giang-giai-phau-2026'
 HAN_HAND, HAN_FOOT = 'tyh-co-cang-tay-ban-tay', 'tyh-co-cang-chan-ban-chan'     # the Hanoi textbook
@@ -145,6 +148,47 @@ ARM = {
 BOTH_FIBULAR = ('Đi dưới mạc: gân cơ mác dài và gân cơ mác ngắn.', 'Beneath it: the tendons of fibularis longus and fibularis brevis.')
 
 LEG = {
+    'quadriceps_tendon': dict(
+        vi='gân cơ tứ đầu đùi', en='quadriceps tendon', vtt=115, alt=[], alt_en=[],
+        la=None, home='thigh', place=('m_thigh_ant', 'muscle.vastus_medialis'), kind='tendon',
+        lines=[
+            ('o', 'attachment',
+             'Nguyên ủy: gân chung của cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.',
+             'Origin: the joined tendons of rectus femoris, vastus lateralis, vastus medialis and vastus intermedius.',
+             [VTT, 'tma-anterior-thigh', 'wp-quadriceps-tendon']),
+            ('i', 'attachment',
+             'Bám tận: nền xương bánh chè.',
+             'Insertion: the base of the patella.',
+             ['tma-patella', 'kh-patella', 'wp-patella', 'wp-quadriceps-tendon']),
+            ('a', 'function',
+             'Chức năng: truyền lực kéo của cơ tứ đầu đùi tới xương bánh chè, làm duỗi cẳng chân tại khớp gối.',
+             'Function: carries the pull of the quadriceps to the patella, extending the knee.',
+             [VTT, 'tma-anterior-thigh', 'wp-quadriceps-tendon']),
+            ('continues', 'course',
+             'Dưới xương bánh chè, gân tiếp tục thành dây chằng bánh chè, tới lồi củ chày.',
+             'Below the patella it continues as the patellar ligament, to the tibial tuberosity.',
+             [VTT, 'wp-patellar-tendon', 'tma-knee-joint'])],
+        more=[
+            ('layers', 'structure',
+             'Gân có thể chia làm ba lớp: lớp nông là gân cơ thẳng đùi, lớp giữa là gân cơ rộng trong và cơ rộng ngoài, lớp sâu là gân cơ rộng giữa.',
+             'It can be divided into three layers: rectus femoris in front, vastus medialis and vastus lateralis in the middle, vastus intermedius at the back.',
+             [VTT, 'fsm-knee-extensor-mechanism', 'waligora-2009-quadriceps-tendon']),
+            ('sides', 'course',
+             'Một số sợi của cơ rộng trong và cơ rộng ngoài đi dọc hai bờ xương bánh chè, tạo thành mạc giữ bánh chè trong và ngoài.',
+             'Some fibres of vastus medialis and vastus lateralis run down beside the patella and form the medial and lateral patellar retinacula.',
+             [VTT, 'wp-patellar-tendon']),
+            ('rupture', 'clinical',
+             'Đứt hoàn toàn gân cơ tứ đầu đùi: không duỗi được khớp gối; hay gặp hơn sau 40 tuổi.',
+             'Complete rupture of the quadriceps tendon: the knee cannot be extended; more common after the age of 40.',
+             ['sp-quadriceps-tendon-rupture', 'fsm-knee-extensor-mechanism'])],
+        joins=[*(('origin', f'muscle.{m}', 'o') for m in ('rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'vastus_intermedius')), ('insertion', 'patella.base', 'i')],
+        onward=('continuation_of', 'lig.patellar', 'continues'),
+        under=[], tip_on='o',
+        tips=[('name',
+               'Tên Latin “quadriceps” nghĩa là bốn đầu; tên tiếng Việt “tứ đầu” dịch đúng nghĩa đó.',
+               'Quadriceps means “four-headed” in Latin.',
+               'Bốn cơ cùng tận hết ở gân này: cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.', 'Four muscles end in this tendon: rectus femoris, vastus lateralis, vastus medialis and vastus intermedius.',
+               ['wp-quadriceps', 'dictionary-quadriceps'])]),
     'superior_extensor_retinaculum': dict(
         vi='mạc giữ gân duỗi trên', en='superior extensor retinaculum', vtt=124, alt=['hãm gân cơ duỗi trên'], alt_en=['transverse crural ligament'],
         la='retinaculum musculorum extensorum superius', home='leg', place=('m_leg_ant', 'muscle.fibularis_tertius'),
@@ -359,6 +403,18 @@ MARKS = {
              text=('Phía trước, mạc này nối tiếp mạc giữ gân duỗi dưới.', 'In front it continues the inferior extensor retinaculum.')),
         'calcaneus'],
     'flexor_retinaculum_foot': ['tibia', 'calcaneus'],
+    'quadriceps_tendon': [
+        dict(key='origin', vi='nguyên ủy gân cơ tứ đầu đùi', en='origin of the quadriceps tendon', line='o',
+             text=('Tại đây cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa tận hết thành gân chung.',
+                   'Here rectus femoris, vastus lateralis, vastus medialis and vastus intermedius pass into their common tendon.')),
+        dict(key='insertion', vi='bám tận gân cơ tứ đầu đùi', en='insertion of the quadriceps tendon', line='i',
+             text=('Gân bám vào nền xương bánh chè.', 'The tendon ends on the base of the patella.')),
+        dict(key='superficial_layer', vi='lớp nông gân cơ tứ đầu đùi', en='superficial layer of the quadriceps tendon', line='layers', depth='extra',
+             text=('Lớp nông là gân cơ thẳng đùi.', 'The superficial layer is the tendon of rectus femoris.')),
+        dict(key='middle_layer', vi='lớp giữa gân cơ tứ đầu đùi', en='middle layer of the quadriceps tendon', line='layers', depth='extra',
+             text=('Lớp giữa là gân cơ rộng trong và cơ rộng ngoài.', 'The middle layer is the tendons of vastus medialis and vastus lateralis.')),
+        dict(key='deep_layer', vi='lớp sâu gân cơ tứ đầu đùi', en='deep layer of the quadriceps tendon', line='layers', depth='extra',
+             text=('Lớp sâu là gân cơ rộng giữa.', 'The deep layer is the tendon of vastus intermedius.'))],
     'plantar_aponeurosis': ['calcaneus.medial_process', *(band(f'band_{n}', *SOLE, f'ngón chân {r}', f'{NTH[n]} toe', True) for n, r in ((1, 'I'), (2, 'II'), (3, 'III'), (4, 'IV'), (5, 'V')))],
 }
 
@@ -376,6 +432,8 @@ HELD = {
     'inferior_fibular_retinaculum': [(0, 'end', 'calcaneus', [], 1)],
     'flexor_retinaculum_foot': [(0, 'start', 'tibia', [], 1), (0, 'end', 'calcaneus', [], 1)],
 }
+# a tendon that goes with the bones as a muscle does, and the bone it slides over: kept off that one (motions.json "sheets")
+CLEAR = {'quadriceps_tendon': 'femur'}
 # a muscle that ends on a sheet and on no bone goes along with the bones of that one (motions.json "onto")
 ENDS_ON = {'palmaris_longus': ['flexor_retinaculum_hand']}
 
@@ -385,6 +443,11 @@ KH = 'https://www.kenhub.com/en/library/anatomy/'
 TMA = 'https://teachmeanatomy.info/upper-limb/'
 ELS = 'https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/'
 SOURCES = {
+    'wp-quadriceps-tendon': ('Quadriceps tendon', 'wikipedia', WIKI + 'Quadriceps_tendon'),
+    'fsm-knee-extensor-mechanism': ('Disorders of the extensor mechanism of the knee (Frontline Sports Medicine)', 'pressbooks', 'https://pressbooks.pub/frontlinesportsmed/chapter/disorders-of-the-extensor-mechanism-of-the-knee-2/'),
+    'waligora-2009-quadriceps-tendon': ('Clinical anatomy of the quadriceps femoris and extensor apparatus of the knee (Waligora 2009)', 'pmc', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911'),
+    'sp-quadriceps-tendon-rupture': ('Quadriceps tendon rupture (StatPearls)', 'statpearls', 'https://www.statpearls.com/point-of-care/28133'),
+    'dictionary-quadriceps': ('Quadriceps (Dictionary.com)', 'dictionary', 'https://www.dictionary.com/browse/quadriceps'),
     HAN_HAND: ('Cơ của các vùng cẳng tay và bàn tay', 'testyhoc', 'https://testyhoc.vn/co-cua-cac-vung-cang-tay-va-ban-tay', 'vi'),
     'wp-bicipital-aponeurosis': ('Bicipital aponeurosis', 'wikipedia', WIKI + 'Bicipital_aponeurosis'),
     'kh-bicipital-aponeurosis': ('Bicipital aponeurosis (Kenhub)', 'kenhub', KH + 'bicipital-aponeurosis'),

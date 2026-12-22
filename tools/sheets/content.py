@@ -12,7 +12,7 @@ packs from their own tables and drop these parts. What comes after it: README.md
 import json
 import os
 
-from sheet_parts import ENDS_ON, HELD, PACK, PARTS, SOURCES, compartment
+from sheet_parts import CLEAR, ENDS_ON, HELD, PACK, PARTS, SOURCES, compartment
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 FORMS = [(kw, tail) for kw in ({}, {'indent': 1}, {'indent': 2}, {'separators': (',', ':')}) for tail in ('', '\n')]
@@ -23,7 +23,9 @@ NEW_TYPES = {
     'passes_under': {'a': ['muscle', 'nerve', 'vessel'], 'b': ['muscle'], 'phrase_a': {'vi': 'đi dưới {b}', 'en': 'passes beneath {b}'},
                      'phrase_b': {'vi': 'đi bên dưới', 'en': 'passes beneath it'}},
 }
-FAR_ENDS = {'attaches_to': ('b', 'muscle'), 'forms': ('a', 'muscle')}     # the palmar aponeurosis joins the flexor retinaculum; that one helps form the carpal tunnel
+# the palmar aponeurosis joins the flexor retinaculum; that one helps form the carpal tunnel; the patellar ligament goes on from the quadriceps tendon
+FAR_ENDS = [('attaches_to', 'b', 'muscle'), ('forms', 'a', 'muscle'), ('continuation_of', 'a', 'ligament'), ('continuation_of', 'b', 'muscle')]
+ENDS = {'o': 'origin', 'i': 'insertion'}
 # the bones' pack knew the flexor retinaculum of the hand as a ligament without a model: it is this part
 ONE_THING = {'lig.flexor_retinaculum_hand': 'muscle.flexor_retinaculum_hand'}
 
@@ -71,7 +73,7 @@ def facts_of(pid):
         for key, kind, vi, en, sources in lines:
             assert len(set(sources)) > 1, (pid, key, 'one source')
             ends = [j[1] for j in q['joins'] if j[2] == key and j[0] != 'forms' and not j[1].startswith('muscle.')]
-            yield {'id': fact_id(pid, key), 'about': 'muscle.' + pid, 'kind': kind, 'relation': 'attachment' if kind == 'attachment' else None, 'object': name_of(pid),
+            yield {'id': fact_id(pid, key), 'about': 'muscle.' + pid, 'kind': kind, 'relation': ENDS.get(key, 'attachment') if kind == 'attachment' else None, 'object': name_of(pid),
                    'text': {'vi': vi, 'en': en}, 'depth': depth, 'status': 'cross_checked', 'sources': [{'ref': s} for s in sources],
                    'neighbours': [], **({'bones': ends} if kind == 'attachment' else {})}
 
@@ -81,8 +83,9 @@ def card_of(pid, facts):
     text = {'core': [], 'extra': []}
     for f in facts:
         text[f['depth']].append({**f['text'], 'facts_in_text': [f['id']]})
-    return {'id': 'muscle.' + pid, 'type': 'aponeurosis', 'names': {'vi': q['vi'], 'vi_alt': q['alt'], 'en': q['en'], 'vi_draft': False},
-            'home': q['home'], 'also': [], 'text': text, 'subtype': 'fascia'}
+    tendon = q.get('kind') == 'tendon'
+    return {'id': 'muscle.' + pid, 'type': 'muscle' if tendon else 'aponeurosis', 'names': {'vi': q['vi'], 'vi_alt': q['alt'], 'en': q['en'], 'vi_draft': False},
+            'home': q['home'], 'also': [], 'text': text, 'subtype': 'tendon' if tendon else 'fascia'}
 
 
 def rows_of(pid, said):
@@ -90,6 +93,8 @@ def rows_of(pid, said):
     the textbook's order (`order`), which the strap's card keeps (js/content.js relationsFor)."""
     q, me = PARTS[pid], 'muscle.' + pid
     rows = [(j[0], me, j[1], j[2], j[3] if len(j) > 3 else 'core', {}) for j in q['joins']]
+    if 'onward' in q:
+        rows.append((q['onward'][0], q['onward'][1], me, q['onward'][2], 'core', {}))
     line = q.get('under_line', 'beneath')
     for n, what in enumerate(q['under'], 1):
         what, room = what if isinstance(what, tuple) else (what, None)
@@ -103,7 +108,7 @@ def rows_of(pid, said):
 
 def tips_of(pid):
     q, me = PARTS[pid], 'muscle.' + pid
-    says = fact_id(pid, 'beneath' if any(x[0] == 'beneath' for x in q['lines']) else 'function')
+    says = fact_id(pid, q.get('tip_on') or ('beneath' if any(x[0] == 'beneath' for x in q['lines']) else 'function'))
     out = []
     for n, (kind, vi, en, why_vi, why_en, sources) in enumerate(q['tips'], 1):
         assert len(set(sources)) > 1, (pid, 'tip with one source')
@@ -162,7 +167,7 @@ def pack(name):
     merge(data['cards'], [card_of(pid, facts[pid]) for pid in mine], before=lambda c: c['type'] in ('group', 'landmark'))
     put()
     data, put = shared(folder + 'entities.json')
-    merge(data['entities'], [{'id': 'muscle.' + pid, 'layer': 'muscle', 'names': name_of(pid), 'vi_status': 'checked', 'kind': 'aponeurosis'} for pid in mine])
+    merge(data['entities'], [{'id': 'muscle.' + pid, 'layer': 'muscle', 'names': name_of(pid), 'vi_status': 'checked', **({} if PARTS[pid].get('kind') == 'tendon' else {'kind': 'aponeurosis'})} for pid in mine])
     put()
     data, put = shared(folder + 'relations.json')
     merge(data['relations'], [r for pid in mine for r in rows_of(pid, said)])
@@ -183,6 +188,7 @@ def pack(name):
     laid = json.load(open(os.path.join(ROOT, 'tools/sheets/laid.json')))
     end = lambda pid, sheet, side, bone, over, reach: {'at': laid[pid][sheet][side], **({'on': bone + '_r'} if bone else {}), **({'over': [f'muscle.{m}_r' for m in over]} if over else {}), **({'reach': reach} if reach != 1 else {})}      # noqa: E731
     data['sheets'] = {f'muscle.{pid}_r': {'ends': [end(pid, *x) for x in HELD[pid]]} for pid in mine if pid in HELD}
+    data['sheets'].update({f'muscle.{pid}_r': {'clear': bone + '_r'} for pid, bone in CLEAR.items() if pid in mine})
     if onto := {f'muscle.{m}_r': [f'muscle.{pid}_r' for pid in on] for m, on in ENDS_ON.items() if set(on) <= set(mine)}:
         data['onto'] = onto
     for pid in mine:
@@ -234,7 +240,7 @@ def everywhere():
     put()
     data, put = shared('content/relation_types.json')
     data['types'].update(NEW_TYPES)
-    for kind, (end, layer) in FAR_ENDS.items():
+    for kind, end, layer in FAR_ENDS:
         if layer not in data['types'][kind][end]:
             data['types'][kind][end].append(layer)
     put()

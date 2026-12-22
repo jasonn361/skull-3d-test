@@ -26,6 +26,7 @@ sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'trunk_muscles'), os.path.join
 import arm  # noqa: E402
 import finish  # noqa: E402
 import leg  # noqa: E402
+import quadriceps  # noqa: E402
 import turn  # noqa: E402
 from sheet_parts import PARTS  # noqa: E402
 from intersections import field_of_mark, parts_of, read_glb, region_area_mm2, region_from_field, write_glb  # noqa: E402
@@ -35,8 +36,11 @@ from wrap import MM, around, front, ride, unit  # noqa: E402
 LEVELS = ('full', 'medium', 'low')
 LIMBS = {'arm': ('upper_limb', arm), 'leg': ('lower_limb', leg)}
 LAYERS = ('muscles', 'ligaments', 'nerves', 'vessels')
+BESIDE_TENDON = {'full': 4 * MM, 'medium': 7 * MM, 'low': 12 * MM}
+AT_CUT = {'full': 2 * MM, 'medium': 4 * MM, 'low': 9 * MM}
 LONGEST = {'full': 8 * MM, 'medium': 8 * MM, 'low': 12 * MM}      # what is bent over a strap has no longer edges there
 PALMARIS, PALM = 'muscle.palmaris_longus_r', 'muscle.palmar_aponeurosis_r'
+CUT = (PALMARIS, *quadriceps.HEADS, quadriceps.TRACT)      # muscles that are cut off where a sheet begins (landmarks.py paints their insertions anew), and the iliotibial tract
 PIECE, LAID = os.path.join(HERE, 'palm_piece.npz'), os.path.join(HERE, 'laid.json')
 CLEAR = dict(gap=.15 * MM)                      # what crosses a strap runs so far above it
 ARISES = dict(gap=-.3 * MM, below=0, deep=0, tube=1.5 * MM, soft=2 * MM)      # what arises from it sits so deep in it
@@ -53,6 +57,7 @@ LIES_ON = {
     'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.sural_r': CLEAR, BESIDE: CLEAR},
     'muscle.superior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
     'muscle.inferior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
+    quadriceps.TENDON: {('artery.genicular_anastomosis_r', 'vein.genicular_r'): dict(CLEAR, below=4 * MM)},      # the arch above the kneecap
 }
 WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns down beside the pisiform: what lies on it moves towards the palm, not into the bone
 # nerves and veins that run over the faces of several parts, once those are in place: the parts, a box, the side they are seen from
@@ -188,11 +193,37 @@ def cut_palmaris(F, level, kept, marks):
     return low
 
 
-def split_long(d, near, longest):
+def cut_heads(F, level, sheets, P, marks):
+    """the four parts of the quadriceps end in the common tendon that was just built at this level (quadriceps.py)"""
+    S, N, T = sheets[1]['out']; wing = quadriceps.ground({'it': finish.shell(S, S + N * T[..., None])}, ['it']); joint, capsule = quadriceps.ground(P, quadriceps.JOINT), quadriceps.ground(P, [quadriceps.CAPSULE]); it = F['parts'][quadriceps.TENDON]; lid = quadriceps.lid(it['POSITION'].astype(float), it['indices'])
+    for pid in (*quadriceps.HEADS, quadriceps.TRACT):
+        d = F['parts'][pid]
+        if quadriceps.done(d['POSITION'], pid):             # cut before
+            continue
+        M = {'v': d['POSITION'].astype(float), 'f': d['indices']}; area = {k: field_of_mark(M, marks.areas[k][level]) for k in marks.of(pid) if level in marks.areas[k]}; kind = d['COLOR_0'].dtype; d = {**d, **area}
+        if pid == quadriceps.RECTUS:                        # its end is a curve that is seen: small triangles along it
+            g = quadriceps.beyond(M['v'], pid)[0]; h = g[d['indices']]; k = np.zeros(len(g), bool); k[d['indices'][(h.min(1) < 0) & (h.max(1) > 0)]] = True; d, _w = split_long(d, k, AT_CUT[level], 2)
+        d, area, n = quadriceps.cut({k: x for k, x in d.items() if k not in area}, pid, {k: d[k] for k in area}); d.update(area); v = d['POSITION'].astype(float)
+        if pid != quadriceps.TRACT:
+            fit = lambda v: quadriceps.fit(v, pid, sheets[1], capsule if pid == quadriceps.INTERMEDIUS else joint, wing, lid)      # noqa: E731
+            for _ in range(2):
+                v = d['POSITION'].astype(float); d, _w = split_long(d, np.linalg.norm(fit(v) - v, axis=1) > .4 * MM, BESIDE_TENDON[level])
+            v = d['POSITION'].astype(float); d['POSITION'] = fit(v).astype(np.float32)
+        area = {k: d.pop(k) for k in area}; d['COLOR_0'] = np.rint(d['COLOR_0']).astype(kind); F['parts'][pid] = d; F['was'][pid] = v; F['new'].add(pid); F.setdefault('shade', {})[pid] = {**{k: d[k] for k in ('NORMAL', '_SNORMAL')}, 'was': v, 'cap': n}; M = {'v': d['POSITION'].astype(float), 'f': d['indices']}
+        print(f'{level:6} {pid[7:-2]:34} {len(d["indices"]):6} triangles, end moved by up to {np.linalg.norm(d["POSITION"] - v, axis=1).max() * 1e3:.1f} mm')
+        for k, w in area.items():
+            reg = region_from_field(M, w) if (w < 0).any() else None
+            if reg:
+                marks.areas[k][level] = reg
+            else:
+                marks.areas[k].pop(level, None)
+
+
+def split_long(d, near, longest, rounds=5):
     """cuts edges over `longest` that have an end at the points `near` in half until there are none left; what stands at a
     point (every array of d) is the mean of the edge's ends. Returns the new arrays and how many points were added"""
     n0 = len(d['POSITION']); d = dict(d); p = np.unique(np.round(d['POSITION'], 6), axis=0, return_inverse=True)[1].ravel(); near = (np.bincount(p, near) > 0)[p]
-    for _ in range(5):
+    for _ in range(rounds):
         f = d['indices']; e, at = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1), axis=0, return_inverse=True); v = d['POSITION'].astype(float); cut = (np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) > longest) & near[e].any(1)
         if not cut.any():
             break
@@ -227,6 +258,14 @@ def shift(d, moved):
     for key, a, b in (('NORMAL', n0, n1), ('_SNORMAL', s0, s1)):
         c = np.linalg.norm(b - a, axis=1) > 1e-6; d[key] = np.where(c[:, None], b, d[key])
     d['POSITION'] = moved.astype(np.float32); return True
+
+
+def keep_normals(d, old):
+    """a muscle that was cut keeps the normals it had, also at the points its long edges were cut at: only turned as its
+    surface turned there. The points of the closed end have their own"""
+    B, f, n = turn.B, d['indices'], len(d['POSITION']) - old['cap']; a, b = (B['vertex_normals'](v, f) for v in (old['was'], d['POSITION'].astype(np.float64)))
+    for key, x, y in (('NORMAL', a[0], b[0]), ('_SNORMAL', B['shape_normals'](old['was'], *a), B['shape_normals'](d['POSITION'].astype(np.float64), *b))):
+        w = np.where((np.linalg.norm(y - x, axis=1) > 1e-6)[:, None], unit(old[key] + y - x), old[key]); w[n:] = y[n:]; d[key] = w.astype(np.float32)
 
 
 def add_node(j, pid, like):
@@ -265,14 +304,18 @@ def build(limb):
         for pid, q in sheets.items():
             (V, F), up = finish.build(q, P[lv], lv); made.setdefault(pid, {})[lv] = len(F); X['parts'][pid] = blank(V, F, arm.PALM_CUT if pid == PALM else None); X['was'][pid] = X['parts'][pid]['POSITION'].astype(float); X['new'].add(pid)
             print(f'{lv:6} {pid[7:-2]:34} {len(F):6} triangles, closed {trimesh.Trimesh(V, F, process=False).is_watertight}, lifted by up to {max(up) * 1e3:.2f} mm')
+            if pid == quadriceps.TENDON:
+                cut_heads(X, lv, q, P[lv], marks['muscles'])
             for on, how in LIES_ON.get(pid, {}).items():
                 L[lv].ride(on, [s['out'] for s in q if 'out' in s and s.get('top', True)], way=WAY.get(pid), **how)
         for names, seen, how, ons in THEN[limb]:
             now = L[lv].shapes(); face = seen(now, [x for x in names if x in now], **how)
             for on, h in ons.items():
                 L[lv].ride(on, [face], **h)
-        ids = [x for x in X['new'] if x in mine or x == PALMARIS]
+        ids = [x for x in X['new'] if x in mine or x in CUT]
         turn.bake(X['parts'], ids, f'{region}_muscles', lv)
+        for x, old in X.get('shade', {}).items():
+            keep_normals(X['parts'][x], old)
         for x in ids:
             if x in mine:
                 X['parts'][x]['COLOR_0'][:, 3] = 0
@@ -286,7 +329,7 @@ def build(limb):
     full = L['full']; hard = cKDTree(np.concatenate([v for v, _ in full.bones.values()]))
     for k, F in full.files.items():
         for x in sorted(F['new']):
-            if x not in mine and x != PALMARIS:
+            if x not in mine and x not in CUT:
                 marks[k].follow(x, F['was'][x], F['parts'][x], hard)
         if any(L[lv].files[k]['new'] for lv in LEVELS):
             marks[k].write()

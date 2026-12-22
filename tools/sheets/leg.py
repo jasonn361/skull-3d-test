@@ -21,6 +21,7 @@ cân gan chân / plantar aponeurosis (VTT p. 129)
     metatarsals on five bands, one to each toe, forked round its flexor tendons.
 """
 import numpy as np
+import quadriceps
 import trimesh
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter
@@ -138,4 +139,4 @@ def sole(P):
             dict(ribbon(way, 5.5 * MM, .4 * MM, down), c0=c0, under=under, size=dict(full=(8, 36), medium=(4, 18), low=(3, 11)), seed=32)]      # the transverse bundles that join the bands
 
 
-SHAPES = {'muscle.plantar_aponeurosis_r': sole, 'muscle.flexor_retinaculum_foot_r': inner, 'muscle.superior_fibular_retinaculum_r': outer_high, 'muscle.inferior_fibular_retinaculum_r': outer_low, 'muscle.inferior_extensor_retinaculum_r': ankle_front_low, 'muscle.superior_extensor_retinaculum_r': ankle_front}
+SHAPES = {quadriceps.TENDON: quadriceps.layers, 'muscle.plantar_aponeurosis_r': sole, 'muscle.flexor_retinaculum_foot_r': inner, 'muscle.superior_fibular_retinaculum_r': outer_high, 'muscle.inferior_fibular_retinaculum_r': outer_low, 'muscle.inferior_extensor_retinaculum_r': ankle_front_low, 'muscle.superior_extensor_retinaculum_r': ankle_front}
