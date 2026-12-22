@@ -6,6 +6,7 @@ import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-
 import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
 import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
 import { SKULL, POLE, packedName } from './sections.js';
+import { openSide } from './side.js'; // the side a picked part is looked at from
 import { fetchRetry } from './net.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
@@ -337,6 +338,7 @@ export class Viewer {
     const bb = manifest.bbox;
     const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
     this.center = bmin.clone().add( bmax ).multiplyScalar( 0.5 );
+    this.halfWidth = ( bmax.x - bmin.x ) / 2;
     this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
     this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
     this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
@@ -3006,7 +3008,7 @@ export class Viewer {
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
-  // side ({ theta, phi }; without it the side that faces out of the model): { theta, phi, radius, target }
+  // side ({ theta, phi }; without it the side they can be seen from, js/side.js): { theta, phi, radius, target }
   poseOf( ids, side = null ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
@@ -3026,6 +3028,11 @@ export class Viewer {
         // from level or a little above: a view from below the jaw is hard to read
         phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
       }
+      // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
+      // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind.
+      const limb = Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
+      const open = ! fixed && openSide( this, ids, limb ? null : { theta: flip * theta, phi } );
+      if ( open ) { theta = flip * open.theta; phi = open.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
