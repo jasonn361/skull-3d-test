@@ -9,7 +9,7 @@ import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOr
 import { compareHlc } from './review.js';
 import { fold } from './tree.js';
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { notice } from './ui.js';
+import { notice, leave } from './ui.js';
 import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
@@ -4426,7 +4426,7 @@ class NotePage {
     if ( ! p ) return false;
     this.popup = null;
     p.close?.();
-    p.el.remove();
+    leave( p.el ); // (redesign) with a short fade (js/ui.js)
     if ( p.anchor ) { p.anchor.setAttribute( 'aria-expanded', 'false' ); if ( focusBack ) p.anchor.focus( { preventScroll: true } ); }
     return true;
   }
@@ -4449,6 +4449,8 @@ class NotePage {
       const q = besideSpot( a, r, box.offsetWidth, box.offsetHeight );
       box.style.left = q.x + 'px'; box.style.top = q.y + 'px';
     }
+    // the point it grows out of when it opens (css/app.css pop-in): its top edge, under the button's middle
+    if ( kind !== 'beside' ) box.style.setProperty( '--pop-o', Math.round( Math.max( 0, Math.min( w, a.left + a.width / 2 - r.left - parseFloat( box.style.left ) ) ) ) + 'px 0' );
     anchor.setAttribute( 'aria-expanded', 'true' );
     notice( '', 1 ); // a passing line would lie over the strip or panel
     this.popup = { el: box, anchor, close };

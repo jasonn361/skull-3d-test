@@ -86,6 +86,10 @@ const EXTRA = {
   mode_label: { en: 'Appearance', vi: 'Giao diện' },
   mode_auto: { en: 'Auto', vi: 'Tự động' },
   mode_auto_note: { en: "Follows this device's light or dark setting.", vi: 'Theo chế độ sáng hoặc tối của thiết bị này.' },
+  // the rail's switch between light and dark (a switch: on = dark), and the language menu's rows
+  mode_dark: { en: 'Dark mode', vi: 'Chế độ tối' },
+  lang_vi: { en: 'Vietnamese', vi: 'Tiếng Việt' },
+  lang_en: { en: 'English', vi: 'Tiếng Anh' },
   nav_label: { en: 'Main sections', vi: 'Các mục chính' },
   nav_home: { en: 'Study', vi: 'Học' },
   nav_model: { en: 'Model', vi: 'Mô hình' },

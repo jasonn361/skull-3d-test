@@ -9,7 +9,7 @@ import { compareHlc } from './review.js';
 import { SECTIONS, REGISTRY, sectionFromRegion, homeOf, holds, secAlias } from './sections.js';
 import { fold } from './tree.js';
 import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { notice } from './ui.js';
+import { notice, leave } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
 import { openNotePage, openPage, livePages, makeThumb, readBlob, labelEntries, el, button, icon } from './note_page.js';
@@ -631,7 +631,7 @@ class NotesFeature {
     if ( ! h ) return;
     this.hold = null;
     h.off();
-    h.menu.remove();
+    leave( h.menu ); // (redesign) with a short fade (js/ui.js)
     // (the click that ends a hold is skipped once; a menu closed another way leaves no skip behind)
     setTimeout( () => { if ( h.btn ) delete h.btn.dataset.held; }, 400 );
     if ( focusBack && h.btn.isConnected ) h.btn.focus( { preventScroll: true } );

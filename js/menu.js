@@ -109,6 +109,8 @@ export class DisplayMenu {
       style.maxHeight = Math.max( 120, ( floor - top >= 240 ? floor : H - 8 ) - top ) + 'px';
     }
     Object.assign( this.menu.style, style );
+    // the corner it grows out of when it opens (css/app.css pop-in): the one at its button
+    this.menu.style.setProperty( '--pop-o', ( side === 'beside' || this.align === 'left' ? '0' : '100%' ) + ' ' + ( style.bottom !== 'auto' ? '100%' : '0' ) );
   }
 
   addRow( row, before = this.menu.querySelector( '#menu-credits' ) ) {

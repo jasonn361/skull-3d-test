@@ -186,7 +186,7 @@ const SLOW_MODEL_MS = 45000; // the model's notice (slowModel)
 let slowTimer = 0;
 let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
-let tree, menu, sectionMenu, sectionCard, treeReady; // the parts tree (tree.js) and the Display menu (menu.js)
+let tree, menu, sectionMenu, langMenu, sectionCard, treeReady; // the parts tree (tree.js) and the menus (menu.js): Display, the regions, the languages
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeLayers = null; // content/layers.json: null = not asked for, undefined = on its way
 let layersLoad = null; // its promise (the tree's layer headings, the picker's and the layer buttons' names)
@@ -325,7 +325,10 @@ async function start() {
   refreshTree(); // the count on the tab (the tree itself comes with its file)
   treeReady = treeLoad.then( ( d ) => buildTree( d ) );
   menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), side: 'beside',
-    onChange: ( open ) => { if ( open ) sectionMenu?.close(); } } );
+    onChange: ( open ) => { if ( open ) { sectionMenu?.close(); langMenu?.close(); } } } );
+  // (redesign) the languages: a small menu beside the rail's language button
+  langMenu = new DisplayMenu( { button: $( 'btn-lang' ), menu: $( 'lang-menu' ), side: 'beside', maxWidth: 232,
+    onChange: ( open ) => { if ( open ) { menu.close(); sectionMenu?.close(); } } } );
   wireSectionControls();
   wireCutViews();
   if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: sheetTwoCol } );
@@ -465,7 +468,7 @@ async function start() {
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
     setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
-    refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
+    refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); langMenu?.close(); },
     // (redesign) the answers changed: the marks of the parts list are read again
     progressChanged: readProgress,
     revealCard: () => {
@@ -920,7 +923,7 @@ function wireSectionControls() {
   sectionMenu = new DisplayMenu( { button, menu: list, align: 'left', maxWidth: 640,
     onChange: ( open ) => {
       row.setAttribute( 'aria-expanded', String( open ) );
-      if ( open ) { menu.close(); loadLayers(); picker?.reset(); picker?.sync(); } else picker?.unsay();
+      if ( open ) { menu.close(); langMenu?.close(); loadLayers(); picker?.reset(); picker?.sync(); } else picker?.unsay();
     } } );
   // a choice of regions and layers is opened (the popover's and the Study page's "Show")
   const pickRegion = ( id, layers ) => {
@@ -1217,7 +1220,8 @@ function syncControls() {
   $( 'btn-outlines' ).setAttribute( 'aria-pressed', String( state.outlines ) );
   $( 'btn-outlines' ).hidden = !! section.cutOf;
   ui.setPressed( 'theme-seg', 'theme', state.themeMode );
-  ui.setPressed( 'mode-seg', 'mode', state.theme );
+  $( 'mode-toggle' ).setAttribute( 'aria-checked', String( state.theme === 'dark' ) );
+  $( 'lang-now' ).textContent = state.lang.toUpperCase();
   $( 'mode-note' ).hidden = state.themeMode !== 'auto';
   ui.setPressed( 'ghost-seg', 'ghost', state.ghost );
   ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
@@ -1255,6 +1259,7 @@ function wireControls() {
       history.replaceState( history.state, '', url.href );
     }
     setLang( state.lang ); applyText(); save( 'lang' ); syncControls();
+    langMenu?.close(); // (the choice is made: the menu goes, the button says the language in use)
     // a notice that is up is written again (the slow-model note keeps its mark: it goes when the model arrives)
     { const was = slowNote?.isConnected; ui.refreshNotice(); if ( was ) slowNote = $( 'notice' ).firstChild; }
     refreshTree();
@@ -1273,7 +1278,8 @@ function wireControls() {
   } ) );
   $( 'btn-outlines' ).addEventListener( 'click', () => setOutlines( ! state.outlines ) );
   document.querySelectorAll( '#theme-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setThemeMode( b.dataset.theme ) ) );
-  document.querySelectorAll( '#mode-seg button' ).forEach( ( b ) => b.addEventListener( 'click', () => setThemeMode( b.dataset.mode ) ) );
+  // the rail's switch: the other look (a choice of its own, as a tap on Light or Dark in the menu)
+  $( 'mode-toggle' ).addEventListener( 'click', () => setThemeMode( state.theme === 'dark' ? 'light' : 'dark' ) );
   $( 'card-close' ).addEventListener( 'click', closeCard );
   $( 'btn-hide' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; if ( viewer.keeping && viewer.framed ) framingStarts(); viewer.hide( viewer.selected ); } );
   $( 'btn-isolate' ).addEventListener( 'click', () => { if ( ! viewer.selected ) return; framingStarts(); viewer.isolate( viewer.selected ); } );
@@ -1361,6 +1367,7 @@ function wireControls() {
     if ( e.key !== 'Escape' ) return;
     const field = $( 'parts-search' );
     if ( sectionMenu.isOpen ) sectionMenu.close();
+    else if ( langMenu?.isOpen ) langMenu.close();
     else if ( menu.isOpen ) menu.close();
     else if ( ! $( 'speed' ).hidden ) setSpeedOpen( false );
     else if ( drawerOpen() && field.value ) { e.preventDefault(); setSearch( '' ); }
@@ -1387,7 +1394,7 @@ let syncRail = () => {};
 function wireRail() {
   const rail = $( 'rail' ), model = $( 'rail-model' ), study = $( 'rail-home' );
   model.addEventListener( 'click', () => {
-    menu.close(); sectionMenu.close();
+    menu.close(); sectionMenu.close(); langMenu?.close();
     const app = window.skullApp;
     try { app?.notes?.closeMyNotes?.( false ); } catch ( e ) { /* nothing open */ }
     try { if ( app?.review?.open ) app.review.close(); } catch ( e ) { /* nothing open */ }
@@ -1401,7 +1408,7 @@ function wireRail() {
   }, true );
   syncRail = () => {
     const onHome = pageIs( 'home' );
-    const elsewhere = onHome || [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' );
+    const elsewhere = onHome || [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' && b.id !== 'btn-lang' );
     if ( onHome !== study.hasAttribute( 'aria-current' ) ) { if ( onHome ) study.setAttribute( 'aria-current', 'page' ); else study.removeAttribute( 'aria-current' ); }
     if ( elsewhere === ! model.hasAttribute( 'aria-current' ) ) return;
     if ( elsewhere ) model.removeAttribute( 'aria-current' ); else model.setAttribute( 'aria-current', 'page' );
@@ -1423,7 +1430,7 @@ function setPage( name, focus = true ) {
   // (a note page covers the whole window: it is closed by its own button first)
   if ( on && notePageOpen ) return;
   if ( on ) {
-    menu?.close(); sectionMenu?.close();
+    menu?.close(); sectionMenu?.close(); langMenu?.close();
     const app = window.skullApp;
     try { app?.notes?.closeMyNotes?.( false ); } catch ( e ) { /* nothing open */ }
     try { if ( app?.review?.open ) app.review.close(); } catch ( e ) { /* nothing open */ }

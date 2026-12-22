@@ -181,6 +181,27 @@ export function refreshNotice() {
   noticeDraw( n, noticeNow.text, noticeNow.action );
 }
 
+// (redesign) A menu or popup that is taken off the page leaves with a short fade (css/app.css .pop-out) instead
+// of vanishing. From this call on it is no part of the page's logic: its ids are gone, it takes no touch, no
+// focus and no reader, and it stands where it stood (its box is pinned, in case a rule by id placed it). Off
+// for prefers-reduced-motion, in the self-test and while the page is hidden: then it is removed at once.
+const still = () => { try { return document.hidden || matchMedia( '(prefers-reduced-motion: reduce)' ).matches || new URLSearchParams( location.search ).get( 'selftest' ) === '1'; } catch ( e ) { return true; } };
+export function leave( el ) {
+  if ( ! el || ! el.isConnected ) return;
+  if ( still() || ! el.offsetWidth ) { el.remove(); return; }
+  const st = el.style;
+  Object.assign( st, { left: el.offsetLeft + 'px', top: el.offsetTop + 'px', width: el.offsetWidth + 'px', height: el.offsetHeight + 'px', right: 'auto', bottom: 'auto', margin: '0', maxWidth: 'none', maxHeight: 'none', boxSizing: 'border-box' } );
+  el.removeAttribute( 'id' );
+  for ( const n of el.querySelectorAll( '[id]' ) ) n.removeAttribute( 'id' );
+  el.setAttribute( 'aria-hidden', 'true' );
+  el.inert = true;
+  el.classList.add( 'pop-out' );
+  let gone = false;
+  const done = () => { if ( ! gone ) { gone = true; el.remove(); } };
+  el.addEventListener( 'animationend', ( e ) => { if ( e.target === el ) done(); } );
+  setTimeout( done, 240 );
+}
+
 export function setPressed( groupId, attr, value ) {
   document.querySelectorAll( `#${ groupId } button` ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( b.dataset[ attr ] === String( value ) ) ) );
 }

@@ -478,15 +478,16 @@
     <span id="rail-gap" class="rail-gap" aria-hidden="true"></span>
     <button type="button" id="btn-reload" class="rail-btn" hidden data-t-aria="reload"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.6v4.2h-4.2"/></g></svg></button>
     <button type="button" id="btn-display" class="rail-btn" aria-expanded="false" aria-controls="display-menu" data-t-aria="display"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></svg><span class="rail-word display-word" data-t="display">Hiển thị</span></button>
-    <!-- the look, one tap away: light, dark (the Display menu also has "Auto": as the device) -->
-    <div class="seg" role="group" id="mode-seg" data-t-aria="mode_label">
-      <button type="button" data-mode="light" data-t-aria="light"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M5.5 18.5l1.6-1.6M16.9 7.1l1.6-1.6"/></g></svg></button>
-      <button type="button" data-mode="dark" data-t-aria="dark"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.9 13.2A8 8 0 1 1 10.8 4.1a6.5 6.5 0 0 0 9.1 9.1z"/></svg></button>
-    </div>
-    <div class="seg" role="group" id="lang-seg" data-t-aria="language">
-      <button type="button" data-lang="vi" lang="vi">VI</button>
-      <button type="button" data-lang="en" lang="en">EN</button>
-    </div>
+    <!-- the look, one tap away: one switch between light and dark; its knob slides and the sun turns into the
+         moon (css/app.css; the Display menu also has "Auto": as the device) -->
+    <button type="button" id="mode-toggle" role="switch" aria-checked="false" data-t-aria="mode_dark">
+      <span class="mode-track" aria-hidden="true"><span class="mode-knob">
+        <svg class="mode-sun" viewBox="0 0 24 24" width="14" height="14"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.5M12 19.1v2.5M2.4 12h2.5M19.1 12h2.5M5.2 5.2 7 7M17 17l1.8 1.8M5.2 18.8 7 17M17 7l1.8-1.8"/></g></svg>
+        <svg class="mode-moon" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M20.4 14.3A8.6 8.6 0 0 1 9.7 3.6a.7.7 0 0 0-.9-.8 9.3 9.3 0 1 0 12.4 12.4.7.7 0 0 0-.8-.9z"/></svg>
+      </span></span>
+    </button>
+    <!-- the language: the one in use on the button, the choice in a small menu beside it (#lang-menu) -->
+    <button type="button" id="btn-lang" class="rail-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" data-t-aria="language"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.3 2.3 3.5 5.2 3.5 8.6s-1.2 6.3-3.5 8.6c-2.3-2.3-3.5-5.2-3.5-8.6s1.2-6.3 3.5-8.6z"/></g></svg><span class="rail-word" id="lang-now">VI</span></button>
     <span id="fps">&ndash; fps</span>
   </nav>
 
@@ -500,6 +501,15 @@
   </header>
 
   <div id="section-list" class="panel" role="dialog" data-t-aria="picker_title" hidden></div>
+
+  <!-- the languages (opened by the rail's language button): each named in the language in view, with its code -->
+  <div id="lang-menu" class="panel" role="group" data-t-aria="language" hidden>
+    <p class="menu-label" data-t="language">Ngôn ngữ</p>
+    <div id="lang-seg" role="group" data-t-aria="language">
+      <button type="button" data-lang="vi"><span class="lang-name" data-t="lang_vi">Tiếng Việt</span><span class="lang-code">VI</span><svg class="ico lang-tick" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      <button type="button" data-lang="en"><span class="lang-name" data-t="lang_en">Tiếng Anh</span><span class="lang-code">EN</span><svg class="ico lang-tick" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    </div>
+  </div>
 
   <div id="display-menu" class="panel" role="group" data-t-aria="display_menu" hidden>
     <!-- the look of the whole app: light, dark, or as the device is set -->

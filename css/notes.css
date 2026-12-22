@@ -81,7 +81,7 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 /* the background chooser of "+ Trang": a small menu at the button */
 #note-bg-menu {
   position: absolute; z-index: 31; width: 560px; max-width: calc(100% - 16px); padding: 12px;
-  display: flex; flex-direction: column; gap: 10px; background: var(--panel-solid); animation: rise var(--t) ease-out;
+  display: flex; flex-direction: column; gap: 10px; background: var(--panel-solid); animation: pop-in var(--t-pop) var(--ease-out); transform-origin: var(--pop-o, 50% 0);
 }
 .note-bg-title { margin: 0 2px; font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-bg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
@@ -232,7 +232,7 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 
 .np-pop {
   position: absolute; z-index: 5; background: var(--panel-solid); border: 1px solid var(--line); border-radius: var(--r);
-  box-shadow: var(--shadow); animation: rise var(--t) ease-out;
+  box-shadow: var(--shadow); animation: pop-in var(--t-pop) var(--ease-out); transform-origin: var(--pop-o, 50% 0);
 }
 .np-strip { display: flex; align-items: center; gap: 4px; padding: 8px; }
 .np-strip-group { display: flex; align-items: center; gap: 4px; }
@@ -513,7 +513,7 @@ html.np-open #hint { display: none; }
 .note-hold {
   position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 2px; min-width: 220px; max-width: calc(100vw - 16px);
   padding: 6px; border-radius: var(--r); background: var(--panel-solid); color: var(--text); border: 1px solid var(--line);
-  box-shadow: var(--shadow); animation: rise var(--t) ease-out;
+  box-shadow: var(--shadow); animation: pop-in var(--t-pop) var(--ease-out); transform-origin: var(--pop-o, 50% 0);
 }
 .note-hold.ask { width: 300px; }
 .note-hold-ask { margin: 6px 8px 4px; font-size: 15px; line-height: 1.45; }

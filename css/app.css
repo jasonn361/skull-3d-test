@@ -151,14 +151,29 @@ button:disabled { opacity: 0.45; cursor: default; }
   background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
 }
 .rail-gap { flex: 1 1 8px; min-height: 8px; }
-/* the two small choices at the rail's foot: the look (light, dark) and the language; the one in use is a raised tile */
-#rail .seg {
-  flex: none; align-self: center; flex-direction: column; padding: 0; gap: 2px;
-  border: 0; border-radius: 12px; box-shadow: none; background: transparent;
+/* the look's switch at the rail's foot: light on the left (the sun), dark on the right (the moon). A tap slides
+   the knob over and turns the sun into the moon: transform and opacity only, so nothing is laid out or painted
+   again for it. html[data-theme] holds the state and is set before the first paint: nothing moves at launch. */
+#mode-toggle {
+  flex: none; align-self: center; display: grid; place-items: center; width: 56px; min-height: 44px; padding: 0;
+  border-radius: 12px; background: transparent; color: var(--text); -webkit-tap-highlight-color: transparent;
 }
-#rail .seg button { display: inline-grid; place-items: center; width: 48px; min-width: 44px; padding: 0; border-radius: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-#rail .seg button[aria-pressed="true"] { background: var(--panel-solid); color: var(--text); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); }
-#rail #mode-seg { margin-bottom: 4px; }
+.mode-track {
+  position: relative; display: block; width: 46px; height: 26px; border-radius: 13px;
+  background: var(--hover); box-shadow: inset 0 0 0 1px var(--line);
+}
+.mode-knob {
+  position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--panel-solid); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--line);
+  transition: transform 340ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.mode-knob svg { grid-area: 1 / 1; display: block; transition: transform 340ms cubic-bezier(0.4, 0, 0.2, 1), opacity 160ms linear; }
+.mode-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+html[data-theme="dark"] .mode-knob { transform: translateX(20px); }
+html[data-theme="dark"] .mode-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+html[data-theme="dark"] .mode-moon { opacity: 1; transform: none; }
+/* the language in use, under the globe: its code, the same in every language */
+#btn-lang .rail-word { font-size: 12.5px; font-weight: 650; letter-spacing: 0.02em; }
 /* frame rate while the model moves (see FpsMeter in viewer.js); dimmed between movements; it
    never takes a touch */
 #fps {
@@ -509,9 +524,24 @@ h3.sec-head { margin: 0; }
   position: absolute; z-index: 30; top: 70px; right: 12px; width: 320px;
   display: flex; flex-direction: column; gap: 4px; padding: 8px;
   background: var(--panel-solid); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  animation: rise var(--t) ease-out;
+  animation: pop-in var(--t-pop) var(--ease-out);
 }
 /* (the frame rate, the reload button and the Display button in the rail: see the rail) */
+/* the languages: a small menu beside the rail's language button; the one in use is ticked */
+#lang-menu { position: absolute; z-index: 30; left: 72px; bottom: 12px; width: 232px; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--panel-solid); animation: pop-in var(--t-pop) var(--ease-out); }
+#lang-menu .menu-label { margin: 4px 0 2px; }
+#lang-seg { display: flex; flex-direction: column; gap: 2px; }
+#lang-seg button {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px 0 12px;
+  text-align: left; font-size: 15px; background: transparent; color: var(--text);
+}
+#lang-seg .lang-name { flex: 1 1 auto; min-width: 0; }
+#lang-seg .lang-code { flex: none; font-size: 12px; font-weight: 650; letter-spacing: 0.03em; color: var(--muted); }
+#lang-seg .lang-tick { flex: none; color: var(--hl-ink); visibility: hidden; }
+#lang-seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); font-weight: 650; }
+#lang-seg button[aria-pressed="true"] .lang-code { color: inherit; }
+#lang-seg button[aria-pressed="true"] .lang-tick { visibility: visible; }
+@media (hover: hover) { #lang-seg button:not([aria-pressed="true"]):hover { background: var(--hover); } }
 .menu-row { display: flex; flex-direction: column; gap: 4px; padding: 4px 2px; }
 .menu-label { padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .menu-note { margin: 2px 6px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
@@ -723,6 +753,28 @@ html.no3d #display-menu, html.no3d #parts-drawer, html.no3d #card, html.no3d .lo
 #selftest { position: absolute; left: 0; bottom: 0; max-width: 40vw; max-height: 30vh; overflow: auto; font-size: 10px; z-index: 60; background: var(--panel-solid); margin: 0; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* ---- how menus come and go (redesign), in one place ----
+   A menu grows out of the corner at its button and fades in (pop-in; --pop-o: that corner, set by the code that
+   places it), and fades out when it closes. Only opacity and transform move, for 160 ms at most: the browser
+   does that without laying out or painting the page again, and the 3D view is not asked for a frame.
+   - A menu that is hidden and shown (the Display menu, the regions, the languages) fades out by a transition
+     that keeps it on screen until it ends (transition-behavior: allow-discrete; Safari 18, Chrome 117). An
+     older browser closes it at once, as before. The page's own logic sees it closed at once either way.
+   - A popup that is taken off the page (the note page's strips and menus: js/ui.js leave) plays pop-out first.
+   prefers-reduced-motion turns all of it off (the rule below). */
+:root { --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --t-pop: 160ms; --t-out: 110ms; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97); } }
+#display-menu, #section-list, #lang-menu { transform-origin: var(--pop-o, 0 0); }
+@supports (transition-behavior: allow-discrete) {
+  #display-menu, #section-list, #lang-menu {
+    transition: opacity var(--t-out) var(--ease-in), transform var(--t-out) var(--ease-in), display var(--t-out) allow-discrete;
+  }
+  /* (animation: none: a menu closed while it is still coming in goes at once. A browser starts no fade
+     out of a running animation, and without this it would come in to the end and then vanish.) */
+  #display-menu[hidden], #section-list[hidden], #lang-menu[hidden] { animation: none; opacity: 0; transform: scale(0.97); pointer-events: none; }
+}
+.pop-out { animation: pop-out var(--t-out) var(--ease-in) forwards !important; pointer-events: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* a section switch is a navigation: browsers that can, fade between the two pages themselves (the cover in
    index.html is the same picture on both sides); the others ignore the rule */
@@ -838,7 +890,7 @@ html.no3d #display-menu, html.no3d #parts-drawer, html.no3d #card, html.no3d .lo
   position: absolute; z-index: 30; left: calc(var(--safe-l) + 12px); top: 70px;
   width: min(600px, calc(100% - var(--safe-l) - var(--safe-r) - 24px));
   padding: 8px 12px 14px; background: var(--panel-solid);
-  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; animation: rise var(--t) ease-out;
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; animation: pop-in var(--t-pop) var(--ease-out);
 }
 html.no3d #section-list { display: none; }
 .picker-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 6px; }
