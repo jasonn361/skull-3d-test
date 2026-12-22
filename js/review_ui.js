@@ -247,8 +247,9 @@ export function questionView( view, ctx ) {
     const why = after.querySelector( '.rv-why-head' );
     if ( why ) why.before( p ); else after.append( p );
   };
-  // (the foot stays in view; the answer above it may start below the last option on a short screen. It is brought up
-  // as far as the right answer and its Latin name: the question and the options stay, the reasons go on below)
+  // (the foot stays in view; the answer above it may start below the last option on a short screen. It is brought up with
+  // its reasons when the options stay in view for that (the question, just read, may go), else as far as the right answer
+  // and its Latin name: the options stay, the reasons go on below)
   const finish = () => {
     latinLine();
     nextAt = performance.now();
@@ -257,7 +258,10 @@ export function questionView( view, ctx ) {
     for ( const b of [ skip, judge ] ) if ( b ) b.hidden = true;
     next.focus( { preventScroll: true } );
     next.scrollIntoView( { block: 'nearest' } );
-    ( after.querySelector( '.rv-latin' ) || after.children[ 1 ] || after ).scrollIntoView( { block: 'nearest' } );
+    const page = box.parentElement, options = box.querySelector( '.rv-options' );
+    const under = after.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
+    if ( options && page && under <= options.getBoundingClientRect().top - page.getBoundingClientRect().top - 4 ) page.scrollTop += Math.max( 0, under );
+    else ( after.querySelector( '.rv-latin' ) || after.children[ 1 ] || after ).scrollIntoView( { block: 'nearest' } );
   };
   // in the exam a pick shows only which one she chose
   const marked = ( list, v, key ) => {

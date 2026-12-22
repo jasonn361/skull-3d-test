@@ -23,9 +23,10 @@ export const KIND_ORDER = {
   bone: [ 'reveal', 'orientation', 'name_it', 'true_false', 'choose_all', 'point_it' ],
   group: [ 'reveal', 'name_it', 'true_false', 'point_it' ],
   metatarsal: [ 'name_it', 'point_it' ],
+  part: [ 'reveal', 'name_it', 'true_false', 'mcq', 'point_it', 'fill' ], // any other part: a muscle, a ligament, a nerve...
 };
-// Only landmarks and bones have detail questions (6.3).
-const HAS_DETAIL = { landmark: true, bone: true };
+// Landmarks, bones and other parts have detail questions (6.3); where a muscle arises and inserts is one.
+const HAS_DETAIL = { landmark: true, bone: true, part: true };
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -177,7 +178,9 @@ export function pickKind( counted, list ) {
 //   now, zone: the time and the zone;
 //   order: every item id in tree order;
 //   info: id -> { type, regions: [ region ids ], core: bool, group: id or null (a metatarsal's
-//     group card) };
+//     group card), from: a study day or null }. from: the day the review began to ask about such an
+//     item. Answered only before it (in tests), the item is no due one: it is new to the review and
+//     enters with the day's new items, so a release that adds parts brings no pile of due ones;
 //   eventsOf( id ): the item's events (an array; empty for an item never seen);
 //   newToday: the stored { day, count } (7.1) or null;
 //   region: the region to take new items from first (or null: from the first region);
@@ -194,11 +197,16 @@ export function planDay( { now, zone, order, info, eventsOf, newToday, region, r
   const ids = Array.isArray( order ) ? order : [];
   const pos = new Map( ids.map( ( id, i ) => [ id, i ] ) );
   const st = new Map();
+  let entered = 0; // new to the review today, though a test had asked them before (the store counts no such item)
   for ( const id of ids ) {
     const ev = ( eventsOf && eventsOf( id ) ) || [];
-    const all = schedule( ev, zone );
-    const start = schedule( ev, zone, today );
+    const from = ( info && info[ id ] && info[ id ].from ) || null;
+    const days = from && ev.length ? countedEvents( ev, zone ) : null;
+    const since = ( before ) => ( ! days || days.some( ( c ) => c.day >= from && ( ! before || c.day < before ) ) ? ev : [] );
+    const all = schedule( since( null ), zone );
+    const start = schedule( since( today ), zone, today );
     st.set( id, { all, start, today: answeredOn( ev, zone, today ) } );
+    if ( days && start.s === 0 && days.some( ( c ) => c.day < today ) && days.some( ( c ) => c.day === today && c.ev.src === 'review' ) ) entered ++;
   }
   // reviews today: items with a counted event today that were due when the day began; items new
   // today (no schedule before today) and items not due do not count. Nor do items added by hand
@@ -226,7 +234,7 @@ export function planDay( { now, zone, order, info, eventsOf, newToday, region, r
   // same number at every open of the day, so a reload cannot change the decision)
   const paused = dueAtStart > CAP;
   const used = newToday && newToday.day === today && Number.isInteger( newToday.count ) ? Math.max( 0, newToday.count ) : 0;
-  const newLeft = paused ? 0 : Math.max( 0, NEW_PER_DAY - used );
+  const newLeft = paused ? 0 : Math.max( 0, NEW_PER_DAY - used - entered );
   const handAdded = [];
   const taken = new Set( due );
   for ( const id of Array.isArray( added ) ? added : [] ) {

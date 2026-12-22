@@ -293,6 +293,9 @@ body.rv-locked #parts-tab, body.rv-locked #parts-drawer { visibility: hidden; }
 .rv-pick-more[aria-expanded="true"]::after { content: " ▴"; }
 .rv-pick-items { padding: 0 0 4px 26px; border-top: 1px solid var(--line); }
 .rv-pick-clear { align-self: flex-start; margin-top: 4px; }
+/* the name of a layer over its rows (Bones, Muscles...), in a region that holds two or more */
+.rv-layer { margin: 12px 0 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.rv-pick-items .rv-layer { padding-left: 8px; }
 .rv-tour { margin: 6px 0 12px; }
 .rv-tour-list { margin: 4px 0 6px; padding-left: 18px; }
 
@@ -385,7 +388,10 @@ body.rv-focus .rv-tap-hint { display: flex; align-items: center; gap: 12px; marg
 body.rv-focus .rv-tap-hint svg { display: block; }
 /* the answer, under the options */
 body.rv-focus .rv-after:not(:empty) { margin-top: 12px; }
-body.rv-focus :is(.rv-after, .rv-after > *) { scroll-margin-bottom: 92px; }
+/* (scrolled to its end, the last line stands clear of the fade over the foot) */
+body.rv-focus .rv-after { padding-bottom: 18px; }
+body.rv-focus .rv-areview > :nth-last-child(2) { margin-bottom: 18px; }
+body.rv-focus :is(.rv-after, .rv-after > *) { scroll-margin-bottom: 104px; }
 /* (its words come a moment after its line: the line keeps their height, or the answer slid under the foot) */
 body.rv-focus .rv-verdict { min-height: 1.4em; margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.4; }
 body.rv-focus .rv-answer { font-size: 17px; }

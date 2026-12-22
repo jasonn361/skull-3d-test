@@ -112,7 +112,7 @@ export function examHead( { left, onFinish } ) {
 // What a question asked, in one line, for the list at the end
 export function askedLine( engine, view ) {
   const textOf = ( v ) => ( v && typeof v === 'object' ? ( v[ getLang() ] || v.en || '' ) : '' );
-  if ( view.kind === 'fill' ) return textOf( view.text ).replace( /____/g, '…' );
+  if ( view.kind === 'fill' ) return textOf( view.text ).replace( /____/g, '…' ).replace( /…\.$/, '…' ); // (a blank at the end: "…", not "….")
   if ( view.kind === 'point_it' ) return textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
   if ( view.kind === 'true_false' ) return ( textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) + ' ' + fill( t( 'q_tf_claim' ), { name: nameOf( view.claimNames ) || view.claim } );
   if ( view.kind === 'choose_all' ) return fill( t( view.prompt ), { name: nameOf( view.names ) } );
