@@ -56,6 +56,7 @@ PIVOT = [-5.1, 1474.0, 5.8]
 OPENS = [-0.35, -0.94, 0]          # turning this way opens (right side)
 OPEN, SHUT = 18, -30               # from the model's half-open rest (5.1 mm between the vocal processes): 9 mm open, or closed
 LID = [0, 1481, 27.5]              # the foot of the epiglottis, where the thyroepiglottic ligament holds it
+LOWERS = 24                        # degrees the epiglottis tips back over the inlet (a swallow takes it much further, with the tongue and the rising larynx)
 
 
 def larynx():
@@ -71,12 +72,20 @@ def larynx():
         t = lambda **k: {'joint': f'cricoarytenoid_{s}', 'axis': R5(a), 'frame': {'target': [0.0, 1.476, 0.012], 'radius': 0.055, 'view': 'back', 'from': [0.0, 0.8, -0.6]}, **k}
         M[f'cricoarytenoid_opening_{s}'] = t(**{'from': SHUT, 'to': OPEN, 'kind': 'abduction', 'name': {'vi': 'mở thanh môn', 'en': 'opening of the glottis'}, 'opposite': f'cricoarytenoid_closing_{s}'})
         M[f'cricoarytenoid_closing_{s}'] = t(**{'from': OPEN, 'to': SHUT, 'kind': 'adduction', 'name': {'vi': 'khép thanh môn', 'en': 'closing of the glottis'}, 'opposite': f'cricoarytenoid_opening_{s}'})
+        M[f'cricoarytenoid_forward_{s}'] = t(**{'from': 0, 'to': 1, 'kind': 'adduction', 'slide': R5([0, 0, 2.2 * MM]), 'name': {'vi': 'kéo sụn phễu ra trước, làm chùng dây thanh', 'en': 'the arytenoid drawn forwards, slackening the vocal fold'}})
         M[f'cricoarytenoid_together_{s}'] = t(**{'from': 0, 'to': 1, 'kind': 'adduction', 'slide': R5([1.9 * x * MM, 0, 0]), 'name': {'vi': 'kéo hai sụn phễu lại gần nhau, khép thanh môn', 'en': 'the arytenoids drawn together, closing the glottis'}})
+    # the epiglottis tips back over the inlet, about its foot
+    joints['epiglottis'] = {'card': None, 'kind': 'syndesmosis', 'mobility': 'free', 'bones': ['larynx.thyroid_cartilage', 'larynx.epiglottis'], 'pivot': R5(np.array(LID) * MM), 'axis': [1.0, 0.0, 0.0],
+        'along': [0.0, 1.0, 0.0], 'band': 0.002, 'order': 72, 'moving': ['larynx.epiglottis'], 'name': {'vi': 'chỗ bám của sụn nắp vào sụn giáp', 'en': 'attachment of the epiglottis to the thyroid cartilage'}}
+    M['epiglottis_lowering'] = {'joint': 'epiglottis', 'axis': [1.0, 0.0, 0.0], 'from': 0, 'to': - LOWERS, 'kind': 'flexion', 'name': {'vi': 'hạ sụn nắp, khép lỗ vào thanh quản', 'en': 'lowering of the epiglottis, closing the laryngeal inlet'},
+        'frame': {'target': [0.0, 1.488, 0.018], 'radius': 0.06, 'view': 'back', 'from': [0.0, 0.8, -0.6]}}
     both = lambda k: [f'cricoarytenoid_{k}_r', f'cricoarytenoid_{k}_l']
     for s in 'rl':
         P[f'muscle.posterior_crico_arytenoid_{s}'] = both('opening')
         P[f'muscle.lateral_crico_arytenoid_{s}'] = both('closing')
-        P[f'muscle.thyro_arytenoid_{s}'] = both('closing')
+        P[f'muscle.thyro_arytenoid_{s}'] = both('closing') + both('forward')
+        # (the model's oblique arytenoid runs on to the epiglottis: its upper part is the aryepiglottic muscle, VTT p. 192)
+        P[f'muscle.oblique_arytenoid_{s}'] = both('together') + ['epiglottis_lowering']
     P['muscle.transverse_arytenoid'] = both('together')
     return joints, M, P
 

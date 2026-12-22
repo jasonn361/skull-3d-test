@@ -152,8 +152,10 @@ export function mountMotion( viewer, card, url ) {
         }
         to.radius = radius * W.getMaxScaleOnAxis(); to.target = target.applyMatrix4( W );
       } else {
-        // a muscle that moves no joint (the face's, the throat's): seen from the side that shows it best
-        dir.copy( ownSide( viewer, [ ...motion.acting ], aux ) );
+        // a muscle that moves no joint (the face's, the throat's): seen from the side that shows it best, or that its data
+        // names (the belly wall: from behind one would look at its inside)
+        const from = motion.contracts.find( ( c ) => c.frame?.from )?.frame.from;
+        if ( from ) dir.fromArray( from ).normalize(); else dir.copy( ownSide( viewer, [ ...motion.acting ], aux ) );
         to.closer = true;
       }
       if ( dir.lengthSq() > 1e-8 ) {
