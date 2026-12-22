@@ -3163,6 +3163,58 @@ export const CHECKS = [
     },
   },
   {
+    // (person, 2026-12-22: "if all regions are on i cant zoom out far enough") With the skull on, a view of several regions had
+    // the skull's zoom limit and the skull's distance for the view buttons: the whole body opened with head and feet cut off.
+    // Two fingers bring the whole model into the free part of the screen, from the start, with a part picked at either end of
+    // the body (the view then turns round that part) and with everything spread as far as the slider goes.
+    id: 'zoomout', title: 'Zoomed out as far as it goes, the whole model is in the picture', orientations: [ 'portrait', 'landscape' ],
+    async run( t ) {
+      const BODY = 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone';
+      const calm = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 200 && n < 4; i ++ ) { await new Promise( ( r ) => setTimeout( r, 150 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; } } );
+      // out: the share of the model (where its parts stand, spread too) outside the free part of the picture, or cut off at the back
+      const state = ( p ) => p.evaluate( () => {
+        const v = window.skullApp.viewer, c = v.camera, n = v.insets, pts = v._outlinePoints(), q = c.position.clone(), eye = c.position;
+        c.updateMatrixWorld();
+        let out = 0, top = Infinity, bottom = - Infinity;
+        for ( let i = 0; i < pts.length; i += 3 ) {
+          q.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( v.root.matrixWorld );
+          const cut = q.distanceTo( eye ) > c.far; q.project( c );
+          const x = ( q.x + 1 ) / 2 * v.width, y = ( 1 - q.y ) / 2 * v.height;
+          if ( cut || x < n.left || x > v.width - n.right || y < n.top || y > v.height - n.bottom ) out ++;
+          top = Math.min( top, y ); bottom = Math.max( bottom, y );
+        }
+        return { out: + ( 300 * out / pts.length ).toFixed( 1 ), away: + eye.distanceTo( v.controls.target ).toFixed( 2 ), limit: + v.controls.maxDistance.toFixed( 2 ), tall: Math.round( bottom - top ), sel: v.selected, spread: v.apart.on };
+      } );
+      // [ view, the parts picked, how far a pick may stand back ]
+      for ( const [ sec, picks, near ] of [ [ BODY, [ 'mandible', 'distal_phalanx_1_r' ], 2.5 ], [ 'mix-skull-upper_limb--bone', [ 'distal_phalanx_hand_2_r' ], 2.5 ], [ 'lower_limb', [ 'talus_r' ], 1 ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec ), what = sec.replace( BODY, 'the whole body' );
+        await L.dismissHints( p ); await calm( p );
+        // (only the camera is read: the pictures are drawn for the shots alone)
+        const draw = ( on ) => p.evaluate( ( on ) => { const v = window.skullApp.viewer; if ( on ) { delete v.renderer.render; if ( window.__draw ) v.renderer.render = window.__draw; v.requestRender(); } else { window.__draw = Object.hasOwn( v.renderer, 'render' ) ? v.renderer.render : null; v.renderer.render = () => {}; } }, on );
+        await draw( false );
+        let s = await state( p );
+        t.ok( s.out === 0, what + ' opens with the whole model in the picture', JSON.stringify( s ) );
+        await p.tap( '#views button[data-view="front"]' ); await calm( p ); s = await state( p );
+        t.ok( s.out === 0, what + ': the button for the front shows the whole model', JSON.stringify( s ) );
+        await L.pinchOut( p ); await calm( p );
+        const far = await state( p );
+        t.ok( far.out === 0 && far.away > 1.2 * s.away, what + ': two fingers zoom out further than that (' + s.away + ' to ' + far.away + ' m)', JSON.stringify( far ) );
+        for ( const id of picks ) {
+          await p.evaluate( async ( id ) => { const app = window.skullApp; if ( app.spreadReady ) await app.spreadReady; app.viewer.setSpreadScale( 1 ); app.pickFromList( id ); await new Promise( ( r ) => setTimeout( r, 1000 ) ); }, id ); await calm( p );
+          s = await state( p );
+          t.ok( s.sel === id && s.away <= near, what + ': ' + id + ' picked is looked at from no further than ' + near + ' m', JSON.stringify( s ) );
+          if ( id === picks[ 0 ] ) { await p.evaluate( () => window.skullApp.viewer.setSpreadScale( 3 ) ); await calm( p ); }
+          await L.pinchOut( p, 5 ); await calm( p ); s = await state( p );
+          t.ok( s.out === 0 && s.tall > 60 && s.spread, what + ': with ' + id + ' picked' + ( id === picks[ 0 ] ? ' and the parts spread as far as they go' : '' ) + ' two fingers bring the whole model into the picture', JSON.stringify( s ) );
+          await draw( true ); await p.waitForTimeout( 1500 );
+          await t.shot( 'zoomout-' + sec.replace( /--.*/, '' ).slice( 0, 20 ) + '-' + id, p );
+          await draw( false );
+        }
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (person 2026-12-18: "some buttons make the view switch angles too much like show all") The view is turned by hand,
     // then the card's buttons are tapped: they may move nearer or further, but look from the same side.
     id: 'keepangle', title: "The card's buttons keep the angle of view", orientations: [ 'portrait' ],

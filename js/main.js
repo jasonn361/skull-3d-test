@@ -2451,6 +2451,7 @@ function applyViewPresets() {
       if ( viewer.controls.minDistance > far ) viewer.controls.minDistance = far;
       c.position.fromArray( k.p ); c.up.fromArray( k.up ); viewer.controls.target.fromArray( k.t );
       if ( k.zoom ) { c.zoom = k.zoom; c.updateProjectionMatrix(); }
+      viewer._updateMaxDistance?.( viewer.controls.target );   // (nor is it pulled nearer: the farthest look goes with the point looked at)
       c.lookAt( viewer.controls.target ); viewer.controls.update();
       viewer.tween = null;   // ("only this" put back above starts a move to frame the part: not wanted here)
       viewer._viewName = null;

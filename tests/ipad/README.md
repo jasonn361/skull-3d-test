@@ -36,6 +36,7 @@ landscape 1080x810), with touch only, and go through:
 | `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
 | `inview` | after a change to other regions something of the model is always in the picture (portrait) |
 | `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them; without the bones layer every part moves just as far as with it, and the other limb stays still (portrait) |
+| `zoomout` | the whole body, skull + arm and the leg open with the whole model in the picture and the button for the front shows it whole; two fingers zoom out until the whole model is in the free part of the screen, also with a part picked at either end of it (the pick itself stays near) and with the parts spread as far as the slider goes |
 | `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
 | `outlinesoff` | with Outlines off nothing has a black line, the selected part included, and the blue edge of the highlight is as it was (measured on the picture): the skull, a part of every layer with two regions on, a Play half way; switched on again the black lines are back (portrait) |
 | `outlinesreview` | the same for the part a review question marks (bone, muscle, ligament, nerve) and in a cut view, whose borrowed note picture gives it its blue line back (portrait) |
