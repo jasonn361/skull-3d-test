@@ -34,26 +34,28 @@ for ( const level of [ 'low', 'medium', 'full' ] ) {
     const raw = new Uint8Array( bin.buffer, bin.byteOffset + ( bv.byteOffset || 0 ), bv.byteLength );
     const comps = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[ a.type ];
     const csize = { 5126: 4, 5125: 4, 5123: 2, 5121: 1 }[ a.componentType ];
+    // (two meshes may share one view, the right and the left ear's triangles: all of it is packed)
+    const count = bv.byteLength / ( comps * csize );
     let enc, ext;
     if ( bv.target === 34963 ) {
       const stride = csize;
-      enc = MeshoptEncoder.encodeGltfBuffer( raw.slice(), a.count, stride, 'INDICES' );
-      ext = { byteStride: stride, count: a.count, mode: 'INDICES' };
+      enc = MeshoptEncoder.encodeGltfBuffer( raw.slice(), count, stride, 'INDICES' );
+      ext = { byteStride: stride, count: count, mode: 'INDICES' };
     } else if ( a.componentType === 5126 && comps >= 3 ) {
       const stride = comps * 4;
       const f = new Float32Array( raw.slice().buffer );
-      const filtered = MeshoptEncoder.encodeFilterExp( f, a.count, stride, BITS );
-      enc = MeshoptEncoder.encodeGltfBuffer( filtered, a.count, stride, 'ATTRIBUTES' );
-      ext = { byteStride: stride, count: a.count, mode: 'ATTRIBUTES', filter: 'EXPONENTIAL' };
+      const filtered = MeshoptEncoder.encodeFilterExp( f, count, stride, BITS );
+      enc = MeshoptEncoder.encodeGltfBuffer( filtered, count, stride, 'ATTRIBUTES' );
+      ext = { byteStride: stride, count: count, mode: 'ATTRIBUTES', filter: 'EXPONENTIAL' };
       // check: decode and compare
-      const back = new Uint8Array( a.count * stride );
-      MeshoptDecoder.decodeGltfBuffer( back, a.count, stride, enc, 'ATTRIBUTES', 'EXPONENTIAL' );
+      const back = new Uint8Array( count * stride );
+      MeshoptDecoder.decodeGltfBuffer( back, count, stride, enc, 'ATTRIBUTES', 'EXPONENTIAL' );
       const g = new Float32Array( back.buffer );
       for ( let k = 0; k < f.length; k ++ ) worst = Math.max( worst, Math.abs( g[ k ] - f[ k ] ) / Math.max( Math.abs( f[ k - k % comps ] ), Math.abs( f[ k - k % comps + 1 ] ), Math.abs( f[ k - k % comps + 2 ] ), 1e-3 ) );
     } else {
       const stride = comps * csize;
-      enc = MeshoptEncoder.encodeGltfBuffer( raw.slice(), a.count, stride, 'ATTRIBUTES' );
-      ext = { byteStride: stride, count: a.count, mode: 'ATTRIBUTES' };
+      enc = MeshoptEncoder.encodeGltfBuffer( raw.slice(), count, stride, 'ATTRIBUTES' );
+      ext = { byteStride: stride, count: count, mode: 'ATTRIBUTES' };
     }
     const o = off; chunks.push( enc ); off = pad4( off + enc.length );
     const out = { buffer: 1, byteOffset: bv.byteOffset || 0, byteLength: bv.byteLength, target: bv.target };
