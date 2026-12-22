@@ -124,10 +124,10 @@ export function mountMotion( viewer, card, url ) {
         for ( const b of moving ) keep.add( b );
         for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...moving, ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
       }
-      // the side it is seen from, should it have to be turned to: the one its data names (a Play put together from several
-      // turns, tools/motions/shoulder.py, known.py; the belly wall: from behind one would look at its inside), else where most
-      // of the muscle shows
-      const from = [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
+      // the side it is seen from, should it have to be turned to: the one its data names (tools/motions/known.py; a Play put
+      // together from several turns; the belly wall: from behind one would look at its inside), else where the least lies in
+      // front of the muscle
+      const from = data.seen_from?.[ data.plays?.[ key ]?.like || key ] || [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
       const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize();
       to.dir = from ? new THREE.Vector3( ...from ).normalize() : ownSide( viewer, [ ...motion.acting ], aux, axis, keep );
       // (it turns only when the muscle is hidden from where one looks: js/play_view.js)

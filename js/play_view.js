@@ -18,6 +18,7 @@ const DEEP = 1 / 3;   // ... and lies deep when less than this does
 const COVERS = 0.01;  // what lies in front of at least this share of it goes see-through
 const SEEN = 0.055, SIZE = 0.15; // it can be followed when the movement's way takes up this much of the free screen's shorter side, and the muscle this much ...
 const CLOSER = 0.45;  // ... but the view never moves in further than until muscle and movement fill this much of it
+const SMALL = 0.12;   // (metres) what a muscle moves is laid open too when it is no larger than this (the voice box's cartilages, the hyoid bone); a limb is seen by the muscles it carries
 
 // a part's resting points (bent by a Play: js/muscle_motion.js keeps them aside)
 const restOf = ( g ) => {
@@ -112,7 +113,7 @@ function throughFor( viewer, ids, dir, drawn, keep, seen = look( viewer, ids, di
   const out = coversOf( seen, keep );
   out.layers = [ ...out ].reduce( ( n, id ) => n + seen.covers.get( id ), 0 );
   const moved = [ ...keep ].filter( ( id ) => ! ids.includes( id ) && viewer.parts.get( id )?.def.layer !== 'muscle' );
-  if ( moved.length && lengthOf( viewer, moved ) <= 1.5 * lengthOf( viewer, ids ) ) {
+  if ( moved.length && lengthOf( viewer, moved ) <= Math.min( SMALL, 1.5 * lengthOf( viewer, ids ) ) ) {
     const l = look( viewer, moved, dir, ( id, part ) => drawn( id, part ) && ! out.has( id ) );
     if ( l.shown < ENOUGH * l.own ) for ( const id of coversOf( l, keep ) ) out.add( id );
   }

@@ -112,12 +112,12 @@ PLAYS = {
     # the leg
     'sartorius': (LEG, ['knee_flexion', 'hip_lateral_rotation', 'hip_abduction', 'hip_flexion'], 'gấp, dạng và xoay ngoài đùi, gấp cẳng chân (tư thế ngồi của thợ may)', "flexes, abducts and laterally rotates the thigh and flexes the knee (the tailor's sitting position)"),
     'popliteus': (LEG, ['unlock_turn', 'unlock_bend'], 'gấp và xoay trong cẳng chân', 'flexes the leg and rotates it medially'),
-    'tibialis_anterior': (LEG, ['ankle_dorsiflexion'], 'gấp bàn chân về phía mu chân', 'dorsiflexes the foot'),
-    'fibularis_tertius': (LEG, ['subtalar_eversion', 'ankle_dorsiflexion'], None, None),
+    'tibialis_anterior': (LEG, ['ankle_dorsiflexion'], 'gấp mu chân', 'dorsiflexes the foot'),
+    'fibularis_tertius': (LEG, ['subtalar_eversion', 'ankle_dorsiflexion'], 'gấp mu chân và nghiêng ngoài bàn chân', 'dorsiflexes and everts the foot'),
     'fibularis_longus': (LEG, ['subtalar_eversion'], 'nghiêng ngoài bàn chân', 'everts the foot'),
     # (the VTT book, p. 126, names only the sole's way for the fibularis brevis, the other sources eversion: both are played)
-    'fibularis_brevis': (LEG, ['subtalar_eversion', 'ankle_plantarflexion'], 'nghiêng ngoài và gấp bàn chân về phía gan chân', 'everts and plantarflexes the foot'),
-    'tibialis_posterior': (LEG, ['subtalar_inversion', 'ankle_plantarflexion'], None, None),
+    'fibularis_brevis': (LEG, ['subtalar_eversion', 'ankle_plantarflexion'], 'nghiêng ngoài bàn chân và gấp gan chân', 'everts and plantarflexes the foot'),
+    'tibialis_posterior': (LEG, ['subtalar_inversion', 'ankle_plantarflexion'], 'nghiêng trong bàn chân và gấp gan chân', 'inverts and plantarflexes the foot'),
     # the sole's spreaders and closers (p. 130 to 132): the movement they are named for; the bending is their help
     'abductor_hallucis': (LEG, ['mtp_1_abduction'], 'dạng ngón chân cái', 'abducts the big toe'),
     'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
@@ -132,9 +132,31 @@ PLAYS = {
     'inguinal_ligament': (TRUNK, lambda s: to_other(iv(SPINE), s), None, None),   # (the lower edge of its tendon: it goes with it)
 }
 SCALE = {'semispinalis': 0.75}   # (as the splenius, tools/motions/primary.py)
+# the Play row names the movement that is played. These named the muscle's other actions too; the card's text has them all, and
+# the muscle joins in as a helper where one of them is played (HELPS)
+WORDS = {
+    'gluteus_maximus': ('duỗi đùi', 'extends the thigh at the hip'),
+    **dict.fromkeys(['gluteus_medius', 'gluteus_minimus'], ('dạng đùi', 'abducts the thigh')),
+    'tensor_fasciae_latae': ('góp phần dạng đùi', 'helps abduct the thigh'),
+    **dict.fromkeys(['piriformis', 'superior_gemellus', 'inferior_gemellus', 'obturator_internus', 'obturator_externus', 'quadratus_femoris'], ('xoay ngoài đùi', 'rotates the thigh laterally')),
+    'rectus_femoris': ('duỗi cẳng chân tại khớp gối', 'extends the knee'),
+    **dict.fromkeys(['pectineus', 'adductor_magnus', 'gracilis'], ('khép đùi', 'adducts the thigh')),
+    **dict.fromkeys(['biceps_femoris', 'short_head_of_biceps_femoris', 'semitendinosus', 'semimembranosus'], ('gấp cẳng chân tại khớp gối', 'flexes the knee')),
+    'gastrocnemius': ('gấp gan chân', 'plantarflexes the foot'), 'plantaris': ('góp phần gấp gan chân', 'helps plantarflex the foot'),
+    'adductor_hallucis': ('khép ngón chân cái', 'adducts the big toe'),
+}
 # where each is seen best from when its muscle is hidden (js/play_view.js): the eye's direction
 FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': [-0.35, 0.35, -0.85], 'turn_out_hold': [-0.7, 0.3, -0.65], 'turn_in_hold': [-0.35, 0.3, 0.9],
         'press_down_sc': [-0.3, 0.15, 1]}
+# the same for a muscle whose Play others share (else the page takes the side where the least lies in front of it): the back's
+# deep muscles and the hip's rotators from behind, as the books show them, the sole's muscles from below, the toes up
+BEHIND, SOLE = [-0.45, 0.15, -0.88], [0.25, -0.85, 0.46]
+SEEN_FROM = {
+    BACK: dict.fromkeys(['splenius_capitis', 'splenius_cervicis', 'iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'interspinales'], BEHIND),
+    LEG: {**dict.fromkeys(['piriformis', 'superior_gemellus', 'inferior_gemellus', 'quadratus_femoris', 'obturator_externus'], BEHIND), 'tibialis_posterior': [0.4, 0.1, -0.91],
+          **dict.fromkeys(['abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi', 'quadratus_plantae', 'lumbricals', 'flexor_hallucis_brevis',
+                           'adductor_hallucis', 'flexor_digiti_minimi_brevis', 'plantar_interossei'], SOLE)},
+}
 # (VTT page; the muscle's own fact in content/lower_limb_muscles/facts.json says the same)
 HELPS = {
     'gluteus_maximus': ['hip_lateral_rotation'],                             # p. 112
@@ -148,10 +170,12 @@ HELPS = {
     'gastrocnemius': ['knee_flexion'],                                       # p. 127
     'popliteus': ['knee_flexion', 'knee_medial_rotation'],                   # p. 128
 }
-# the interossei of the hand bend the knuckles and straighten the fingers together with the lumbricals (p. 96; second: Wikipedia
-# "Palmar interossei muscles")
+# the hand. The interossei bend the knuckles and straighten the fingers together with the lumbricals (p. 96; second: Wikipedia
+# "Palmar interossei muscles"); the short abductor of the thumb helps to oppose it (p. 93; Wikipedia "Abductor pollicis brevis
+# muscle"), the little finger's abductor to bend its first phalanx (p. 94; Kenhub "Abductor digiti minimi muscle of hand")
 CURL = lambda fingers: [f'mcp_{i}_flexion' for i in fingers] + [f'{k}_hand_{i}_extension' for k in ('pip', 'dip') for i in fingers]
-HELPS_ARM = {'palmar_interossei': CURL((2, 4, 5)), 'dorsal_interossei_hand': CURL((2, 3, 4))}
+HELPS_ARM = {'palmar_interossei': CURL((2, 4, 5)), 'dorsal_interossei_hand': CURL((2, 3, 4)),
+             'abductor_pollicis_brevis': ['cmc_1_flexion', 'cmc_1_medial_rotation'], 'abductor_digiti_minimi_hand': ['mcp_5_flexion']}
 MADE = ('sternum_follow__', 'arm_hang__', 'left_arm__')   # (sternum.py, arm_hang.py: worked out anew for the new Plays)
 
 
@@ -208,6 +232,9 @@ def main():
             if not d['helps'][pid]: del d['helps'][pid]
             if vi: d.setdefault('labels', {})[pid] = {'vi': vi, 'en': en}
             if b in SCALE: d.setdefault('scale', {})[pid] = SCALE[b]
+    for b, (vi, en) in WORDS.items(): D[LEG]['labels'][f'muscle.{b}_r'] = {'vi': vi, 'en': en}
+    for L, l in SEEN_FROM.items():
+        D[L]['seen_from'] = {f'muscle.{b}_{s}': [x if s == 'r' else -x, y, z] for b, (x, y, z) in l.items() for s in 'rl' if f'muscle.{b}_{s}' in D[L]['muscles']}
     # every muscle that has one of these movements works with them, as its main action or as a helper
     for d in D.values():
         for pid in d['muscles']:

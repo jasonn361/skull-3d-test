@@ -68,15 +68,27 @@ def clean(d, only=None):
 RIBS_R = [f'rib_{i}_r' for i in range(1, 13)]
 
 
-def under(probe, T, Ms, bone='scapula_r'):
-    """deepest the shoulder blade (or the clavicle) goes into a rib, or a rib into it, past where it is at rest"""
-    I = np.eye(4)
-    out = 0
-    for r in RIBS_R:
-        if r not in probe.pts: continue
-        out = max(out, probe.depth(bone, Ms, r, T.get(r, I)) - probe.depth(bone, I, r, I),
-                  probe.depth(r, T.get(r, I), bone, Ms) - probe.depth(r, I, bone, I))
+LIMIT = 0.0002
+hot = list(RIBS_R)   # (the rib that was in the way last is asked first: most tries fail at once)
+REST = {}
+
+
+def deeper(probe, T, a, b):
+    """how much deeper a goes into b, or b into a, than at rest"""
+    I, out = np.eye(4), -1.0
+    for x, y in ((a, b), (b, a)):
+        if (x, y) not in REST: REST[x, y] = probe.depth(x, I, y, I)
+        out = max(out, probe.depth(x, T.get(x, I), y, T.get(y, I)) - REST[x, y])
     return out
+
+
+def under(probe, T, bone='scapula_r'):
+    """does the shoulder blade (or the clavicle) go deeper into a rib, or a rib into it, than at rest?"""
+    for r in list(hot):
+        if r in probe.pts and deeper(probe, T, bone, r) >= LIMIT:
+            hot.remove(r); hot.insert(0, r)
+            return True
+    return False
 
 
 def lift(probe, d, mid, sc, moving, sc_pivot, key):
@@ -84,9 +96,8 @@ def lift(probe, d, mid, sc, moving, sc_pivot, key):
     the costoclavicular ligament ties it to the first rib, which carries it up (Wikipedia "Costoclavicular
     ligament"); None when it needs none"""
     I = np.eye(4)
-    def worst():
-        return max(under(probe, T, T.get('clavicle_r', I), 'clavicle_r') for T in (C.plan(d, mid, t, sc) for t in (0.5, 1)))
-    if worst() < 0.0002: return None
+    def clear(): return not any(under(probe, C.plan(d, mid, t, sc), 'clavicle_r') for t in (1, 0.5))
+    if clear(): return None
     T1 = C.plan(d, mid, 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([sc_pivot], T1.get('clavicle_r', I))[0]]
     lst = d['muscles'][mid]
@@ -97,7 +108,7 @@ def lift(probe, d, mid, sc, moving, sc_pivot, key):
                      'name': {'vi': 'xương đòn đi theo xương sườn I', 'en': 'the clavicle carried by the first rib'},
                      'moving': moving, 'order': 99.65}
                 d['motions'][key] = g; d['muscles'][mid] = lst + [key]
-                ok = worst() < 0.0002
+                ok = clear()
                 d['muscles'][mid] = lst; del d['motions'][key]
                 if ok: return g
     print('  no lift clears', mid)
@@ -108,18 +119,13 @@ def glide(probe, d, mid, sc, girdle, ac, key):
     """the least turn of the shoulder blade (and the arm on it) at the acromioclavicular joint, as the Play has
     taken that joint at its end, that keeps it off the ribs all the way; None when it needs none"""
     I = np.eye(4)
-    def ac_joint(T):
-        Ms, Mc = T.get('scapula_r', I), T.get('clavicle_r', I)
-        return max(probe.depth('scapula_r', Ms, 'clavicle_r', Mc) - probe.depth('scapula_r', I, 'clavicle_r', I),
-                   probe.depth('clavicle_r', Mc, 'scapula_r', Ms) - probe.depth('clavicle_r', I, 'scapula_r', I))
-    def worst():
+    def clear():
         # off the ribs, and the acromioclavicular joint's surfaces within the clip check's joint margin (1.5 mm)
-        out = 0
-        for t in (0.5, 1):
+        for t in (1, 0.5):
             T = C.plan(d, mid, t, sc)
-            out = max(out, under(probe, T, T.get('scapula_r', I)), ac_joint(T) - 0.0012)
-        return out
-    if worst() < 0.0002: return None
+            if deeper(probe, T, 'scapula_r', 'clavicle_r') - 0.0012 >= LIMIT or under(probe, T): return False
+        return True
+    if clear(): return None
     T1 = C.plan(d, mid, 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([ac], T1.get('clavicle_r', I))[0]]
     JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']['acromioclavicular_r']
@@ -132,7 +138,7 @@ def glide(probe, d, mid, sc, girdle, ac, key):
                      'kind': 'follow', 'name': {'vi': 'xương vai trượt trên thành ngực', 'en': 'the shoulder blade gliding on the chest wall'},
                      'moving': girdle, 'order': 99.7}
                 d['motions'][key] = g; d['muscles'][mid] = lst + [key]
-                ok = worst() < 0.0002
+                ok = clear()
                 d['muscles'][mid] = lst; del d['motions'][key]
                 if ok: return g
     print('  no glide clears', mid)
