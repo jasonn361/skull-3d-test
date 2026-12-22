@@ -901,6 +901,8 @@ function wireSectionControls() {
 // When the section's name does not fit the title button (the upright iPad), the chevron goes
 // (the button still opens the list and says so to a screen reader), which gives the name its room.
 // Still too long: the My notes button beside it goes too (brief 12; My notes stays in the parts list).
+// A name that needs more than two lines even then is written smaller, on up to three ("Bên trong đốt bàn
+// và ngón tay I" lost its last words on an iPad mini, the ones that say which finger).
 function fitTitle() {
   const btn = $( 'section-btn' ), name = btn?.querySelector( '.section-name' );
   if ( ! name ) return;
@@ -912,7 +914,7 @@ function fitTitle() {
     if ( typeof ResizeObserver === 'function' ) new ResizeObserver( () => requestAnimationFrame( fitTitle ) ).observe( name );
     document.fonts?.ready?.then( () => fitTitle(), () => {} );
   }
-  btn.classList.remove( 'tight', 'two' );
+  btn.classList.remove( 'tight', 'two', 'small' );
   brand?.classList.remove( 'no-quick' );
   const over = () => name.scrollWidth > name.clientWidth + 0.5 || name.scrollHeight > name.clientHeight + 1;
   // 2026-12-16 (audit: the chevron and My notes went from the upright iPad's bar): the name takes
@@ -920,6 +922,7 @@ function fitTitle() {
   if ( over() ) btn.classList.add( 'two' );
   if ( over() ) btn.classList.add( 'tight' );
   if ( brand?.querySelector( '.my-notes-quick' ) && over() ) brand.classList.add( 'no-quick' );
+  if ( over() ) btn.classList.add( 'small' );
 }
 
 // The address of the other section: the section and the language, and what the student has open

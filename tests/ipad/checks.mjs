@@ -2917,7 +2917,7 @@ export const CHECKS = [
   {
     // Narrow windows (found 2026-12-22 on 9.27.0): an iPad app in Split View or Slide Over, and a phone. The view row is a
     // second row there and lay over the layer buttons and over Close of "See inside": neither could be tapped.
-    id: 'narrow', title: 'Narrow windows (Split View, phone): the layer buttons and Close of See inside can be tapped', query: '?section=mix-thorax--bone-muscle', orientations: [ 'portrait' ],
+    id: 'narrow', title: 'Narrow windows (Split View, phone): the layer buttons and Close of See inside can be tapped, titles are whole', query: '?section=mix-thorax--bone-muscle', orientations: [ 'portrait' ],
     async run( t ) {
       const p = t.page;
       // half and two thirds of the iPads' screens, Slide Over (320, 375), phones
@@ -2957,6 +2957,24 @@ export const CHECKS = [
       const { ctx, page } = await t.open( '?section=cut_tibia' );
       await L.dismissHints( page );
       for ( const [ w, h ] of SIZES ) { await size( page, w, h ); const c = await reach( page, '#cut-back' ); t.ok( c.length === 1 && c[ 0 ].ok, 'See inside, ' + w + ' x ' + h + ': Close can be tapped', bad( c ) ); }
+      // the name of every region fits the title button, whole, in both languages, on the iPads' own screens too (found
+      // 2026-12-22 on an iPad mini: "Bên trong đốt bàn và ngón tay I" lost its last words, the ones that say which finger)
+      await page.waitForFunction( () => document.querySelector( '.my-notes-quick' ) && document.querySelector( '#btn-review' ), null, { timeout: 30000 } ).catch( () => {} );
+      for ( const [ w, h ] of [ [ 1180, 820 ], [ 820, 1180 ], [ 1024, 768 ], [ 768, 1024 ], ...SIZES.filter( ( s ) => s[ 0 ] >= 375 ) ] ) {
+        await size( page, w, h );
+        const r = await page.evaluate( async () => {
+          const name = document.querySelector( '#section-btn .section-name' ), was = name.textContent, cut = []; let n = 0;
+          const labels = JSON.parse( ( await ( await fetch( 'index.html' ) ).text() ).match( /var REG = (\{.*?\}); \/\/ registry/ )[ 1 ] ).regions.flatMap( ( q ) => q.label ? [ q.label.vi, q.label.en ] : [] );
+          for ( const text of new Set( labels ) ) {
+            name.textContent = text; window.dispatchEvent( new Event( 'resize' ) ); n ++;
+            const g = document.createRange(); g.selectNodeContents( name );
+            if ( g.getBoundingClientRect().width > name.getBoundingClientRect().width + 1 || name.scrollHeight > name.clientHeight + 1 ) cut.push( text );
+          }
+          name.textContent = was; window.dispatchEvent( new Event( 'resize' ) );
+          return { n, cut };
+        } );
+        t.ok( r.n > 90 && ! r.cut.length, 'the title button, ' + w + ' x ' + h + ': all ' + r.n + ' names of regions stand there whole', r.cut.slice( 0, 6 ).join( ' | ' ) );
+      }
       await size( page, 375, 812 ); await t.shot( 'inside-375', page );
       await page.tap( '#cut-back', { timeout: 5000 } ).catch( () => {} );
       await page.waitForFunction( () => window.skullApp?.section?.id && window.skullApp.section.id !== 'cut_tibia', null, { timeout: 30000 } ).catch( () => {} );

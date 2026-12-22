@@ -596,10 +596,14 @@ html.no3d #corner { display: none; }
 /* name too long for its room (main.js fitTitle): the chevron goes, the name keeps the space */
 #section-btn.tight { gap: 0; }
 #section-btn.tight .section-chevron { display: none; }
-.section-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-/* a name that does not fit on one line takes two, a little smaller (main.js fitTitle) */
+/* no "…" here: fitTitle sees whole pixels only, and a name a third of a pixel too wide would lose three letters to it */
+.section-name { min-width: 0; overflow: hidden; text-overflow: clip; }
+/* a name that does not fit on one line takes two, a little smaller (main.js fitTitle); the room on top
+   is for stacked accents: "đốt" on the first line had lost its acute */
 #section-btn.two { padding: 0 4px 0 6px; gap: 5px; }
-#section-btn.two .section-name { white-space: normal; font-size: 15px; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: normal; text-align: left; }
+#section-btn.two .section-name { white-space: normal; font-size: 15px; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: normal; text-align: left; padding-top: .2em; margin-top: -.2em; }
+/* on the smallest iPad even that can be too little: smaller again, up to three lines (they fit the button's 44 px) */
+#section-btn.small .section-name { font-size: 12.5px; line-height: 1.1; -webkit-line-clamp: 3; }
 .section-chevron {
   flex: none; width: 8px; height: 8px; margin: -4px 2px 0 0;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
