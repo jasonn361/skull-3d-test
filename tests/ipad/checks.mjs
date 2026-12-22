@@ -2091,6 +2091,61 @@ export const CHECKS = [
     },
   },
   {
+    // (person 2026-12-18: "when playing animation on a part the view should rotate to the side where that part is", and the
+    // same day: "some buttons make the view switch angles too much") Play turns the view only when the muscle is hidden from
+    // where one looks (js/play_view.js); else the angle stays, and the view goes back only as far as the movement needs.
+    id: 'playview', title: 'Play turns the view only to a muscle that is hidden from it', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, muscle, looked at from (degrees round the body: 0 in front, 180 behind), does it turn ]
+      const VIEWS = [
+        [ 'mix-lower_limb--bone-muscle', [ [ 'muscle.gastrocnemius_r', 180, false ], [ 'muscle.gastrocnemius_r', 0, true ] ] ],
+        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ] ] ],
+        [ 'mix-vertebral_column--bone-muscle', [ [ 'muscle.latissimus_dorsi_r', 180, false ] ] ],
+      ];
+      for ( const [ sec, cases ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + sec );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        for ( const [ id, from, turns ] of cases ) {
+          const r = await page.evaluate( async ( [ id, from ] ) => {
+            const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) ), rad = Math.PI / 180;
+            const angle = ( a, b ) => Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) ) / rad;
+            const look = async ( theta, phi ) => { v.flyTo( { theta, phi, radius: 1.4, target: v.partCenter( id ) }, 0 ); await wait( 200 ); };
+            // (viewer._eyeDir: where the eye will stand when the flight that runs has ended)
+            const play = async () => { const a = v._eyeDir(), b = document.getElementById( 'motion-play' ); if ( ! b ) return null; b.click(); await wait( 100 ); const d = angle( a, v._eyeDir() ); document.getElementById( 'motion-play' ).click(); await wait( 100 ); return d; };
+            const rest = async () => { const g = document.getElementById( 'motion-range' ); g.value = '0'; g.dispatchEvent( new Event( 'input' ) ); await wait( 100 ); };
+            if ( v.selected !== id ) { window.skullApp.pickFromList( id ); await wait( 1500 ); }
+            if ( v.apartPending ) v.cancelApartSoon(); if ( v.apart?.on ) v.setApart( false, 0 );
+            await rest(); await look( from * rad, 85 * rad );
+            const first = await play(); await rest();
+            // turned a little by hand, then Play again: it stays there
+            const d = v._direction(); await look( d.theta + 20 * rad, d.phi );
+            const again = await play(); await rest();
+            return { first, again };
+          }, [ id, from ] );
+          if ( r.first === null ) { t.ok( false, sec + ': ' + id + ' has a Play' ); continue; }
+          t.ok( turns ? r.first > 20 : r.first < 1, id + ' seen from ' + ( from ? 'behind' : 'in front' ) + ': Play ' + ( turns ? 'turns the view to it' : 'keeps the angle' ), 'turned by ' + r.first.toFixed( 1 ) + ' degrees' );
+          t.ok( r.again < 1, id + ': turned a little by hand, the next Play keeps that angle', 'turned by ' + r.again.toFixed( 1 ) + ' degrees' );
+        }
+        if ( cases[ 0 ][ 0 ] === 'muscle.latissimus_dorsi_r' ) {
+          // the Play starts with the arm overhead: the whole arm is in the picture, down to the fingers, clear of the bars
+          const hand = await page.evaluate( async () => {
+            const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) ), g = document.getElementById( 'motion-range' );
+            for ( let w = 0; w < 50 && ( v.tween || v._offT ); w ++ ) await wait( 200 );
+            g.value = '0'; g.dispatchEvent( new Event( 'input' ) ); await wait( 800 );
+            const q = v.parts.get( 'distal_phalanx_hand_3_r' ), p = v.camera.position.clone().fromArray( q.def.center ).applyMatrix4( q.mesh.matrix ).applyMatrix4( v.root.matrixWorld ).project( v.camera );
+            const bar = document.getElementById( 'layer-bar' ).getBoundingClientRect().bottom, card = document.getElementById( 'card' ).getBoundingClientRect().top, y = ( 1 - p.y ) / 2 * v.height;
+            return { shown: q.mesh.visible, x: Math.round( ( p.x + 1 ) / 2 * v.width ), y: Math.round( y ), bar: Math.round( bar ), card: Math.round( card ), w: v.width };
+          } );
+          t.ok( hand.shown && hand.x > 0 && hand.x < hand.w && hand.y > hand.bar - 10 && hand.y < hand.card, 'the raised arm is in the picture down to the fingers', JSON.stringify( hand ) );
+        }
+        await t.shot( 'playview-' + sec.split( '--' )[ 0 ], page );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (2026-12-22, found on live 9.26.1: from the skull with the jaw picked to the lower limb alone, the old camera
     // was carried over and the stage was empty until Reset) After every kind of change in the picker the model is in
     // view: a wholly different region opens exactly as it does when opened by itself; a region taken away from under
