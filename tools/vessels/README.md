@@ -33,6 +33,19 @@ Rebuild (leg):
     python3 tools/relations/names.py && node tools/relations/across.mjs    # the rows on the cards of other packs and regions
     python3 tools/layer_check.py && node tools/relations/check.mjs
 
+Rebuild (heart): the heart's own vessels (`heart_vessels`, a layer of the thorax region, headed "Tim" / "Heart") lie on the
+heart of the organ layer, so tools/organs makes their lines and tubes (tools/organs/heart_vessels.py; its top gives the
+sources of the courses and the widths). dump_za.py, build_paths.py and planes.py are not used for them.
+
+    /tmp/bvenv/bin/python -I tools/organs/heart_vessels.py                 # -> /tmp/heart_vessels_build/raw.npz, lines.json
+    LAYER=vessel REGION=heart NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/heart_vessels_build
+    python3 tools/vessels/build_content.py heart
+    LAYER=vessel REGION=heart /tmp/bvenv/bin/python tools/vessels/check_links.py heart
+    then the Latin names, landmarks.py heart_vessels, tools/soft_questions/build.py heart_vessels, names.py and across.mjs as above
+
+A change of these vessels changes the room the heart makes for them: tools/organs/build_raw.py and everything after it in
+tools/organs/README.md run again too.
+
 Files:
 - leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
 - routes_leg.py: the course of every vessel that the source has in another layer than the books: way points read off cross
@@ -42,7 +55,7 @@ Files:
 - planes.py: settles the lines along those routes, outside bones, nerves, other vessels, muscles and joint capsules, takes
   the sharp bends out that this leaves, and checks the result.
   The nerves use it too (LAYER=nerve, tools/nerves/routes_leg.py). surf.py: the surfaces of our models it reads.
-- data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
+- data_leg.py (data_heart.py: the same for the heart): names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
   facts with two sources each, muscle supply, named branches (BRANCHES, BRANCH_FACTS), places on the course (COURSE,
   COURSE_FACTS), pulse points (CLINICAL), bone and space relations (RELATIONS), memory tips (tips()), SOURCES.
 - sizes.py: measured diameters (SIZES by height, CAP for branch starts, REACH), keyed by the pieces of leg.py and

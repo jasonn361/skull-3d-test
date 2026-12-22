@@ -44,6 +44,7 @@ why; most write a report (`*_report.json`) with what they measured.
     $P -I tools/organs/leaflets.py            #    the two anterior leaflets with their cords, on the fitted heart
     $P -I tools/organs/airway.py              # 4  trachea and bronchial tree, hollow, cut into the named pieces
     $P -I tools/organs/pericardium.py         # 5  the sac round the fitted heart and its vessel roots
+    $P -I tools/organs/heart_vessels.py       #    the heart's own vessels, and the room the heart makes for them (about 5 minutes)
     $P -I tools/organs/cavity.py              # 6  the lungs' room as three smooth walls (about 5 minutes)
     $P -I tools/organs/lungs.py               # 7  the five lobes fitted into that room (about 9 minutes)
     $P -I tools/organs/airway.py --ends       #    the lobar bronchi again: twigs that would reach out of their lobe end inside it
@@ -52,24 +53,30 @@ why; most write a report (`*_report.json`) with what they measured.
     $P -I tools/organs/build_raw.py           # 10 every piece at its triangle count -> the two members' raw.npz
     LAYER=organ REGION=thorax NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/thorax_organs_build
     LAYER=organ REGION=neck NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/neck_organs_build
+    $P tools/organs/finer.py thorax           # 11 more points beside the painted borders, detailed level (then: neck)
     $P -I tools/organs/check.py               # the built models against each other, at every level
     python3 tools/organs/build_content.py thorax neck      # manifest, cards, facts, tips, relations, registry
     $P tools/organs/landmarks.py thorax       # the landmarks on the models and their cards (then: neck)
     python3 tools/soft_questions/build.py thorax_organs neck_organs
-    then the Latin names (tools/latin_names/README.md)
+    then the Latin names (tools/latin_names/README.md), python3 tools/relations/names.py, node tools/relations/across.mjs
+    and the checks: python3 tools/layer_check.py, node tools/relations/check.mjs, tools/outward/turn.py thorax --check
+
+The heart's vessels are the vessel layer's member `heart_vessels` (tools/vessels/README.md, "Rebuild (heart)").
 
 - The pieces of a step do not depend on each other and are built side by side, each in a process of its own
   (Blender's collapse has to run alone in its process). `airway.py --only left_inferior,right_main` builds those pieces
   again and keeps the others.
 - build_content.py writes cards.json without the landmarks' texts, so landmarks.py runs after it every time.
+- A changed landmark rule (landmarks.py, landmark_data.py) means finer.py again before landmarks.py: it puts the fine points
+  where that rule's border runs. It starts from the untouched model (WORK/bake_plain.*), so it can run any number of times.
 - After every build of these two members tools/outward/turn.py (`--check` must find 0): it turns surfaces that are wound
   the wrong way round.
-- The app draws organs with their outline alone, no lines inside a part (js/inner-lines.js, NO_LINES): there is nothing to
-  bake for them with tools/baked_lines.
+- The app draws organs without fine lines inside a part (js/inner-lines.js, SMOOTH): there is nothing to bake for them with
+  tools/baked_lines. Their normals keep the source's smooth surface (tools/muscles/config.py, FINE_NORMALS).
 - `landmarks.py thorax --only <text> --dump out.npz` is a trial: it writes the painted fields for a picture and
   nothing else.
-- Run the long steps (6, 7, 9) with their output sent to a log file: a foreground command is cut off after ten
-  minutes in the cloud.
+- Run the long steps (6, 7, 9, 11 and heart_vessels.py) with their output sent to a log file: a foreground command is cut off
+  after ten minutes in the cloud.
 
 Shared helpers: sdf.py (distance fields on a grid: solids from open or overlapping surfaces, smooth unions and
 cuts), meshops.py (Blender: plane cut with the cut closed, collapse decimate; long edges halved), tidy.py (loose
@@ -81,19 +88,29 @@ names, BodyParts3D ids, paths).
 
 landmark_data.py lists the landmarks (every place the Võ Trường Toản lecture names on these organs or labels in its
 figures) with the rule that finds each one, landmark_facts.py what each one is (two agreeing sources for every line),
-landmarks.py holds the rules. Two of them need explaining:
+landmarks.py holds the rules. What needs explaining:
 
 - the lungs' surfaces come from the neighbour each point really lies on (chest wall, mediastinum, diaphragm, spine,
   other lobe), and the posterior border runs over the transverse processes, as both Vietnamese books project it. The
   part beside the spine belongs to the medial surface (Võ Trường Toản; the Y Hà Nội book counts it to the costal one).
 - a field is stored in units of the mesh's own triangle size (`scaled`): the stored value is cut off at ±1 mm, which on
   coarse triangles pulls a border to the middle of the edges; the page's shader only uses the ratio of two values.
+- borders found by a nearest neighbour come out jagged: `evened` smooths every field along the surface over EVEN (WIDER for the
+  large areas of the lungs), and leaves alone what follows a real edge of the model (AS_THEY_ARE).
+- grooves are bands beside a line, not "where the gap is narrow": the coronary sulcus runs along the junction of the atria's
+  outer wall with the ventricles, the sulcus between the atria where their outer walls meet. A point counts as outer wall
+  only where the pericardium's side is free (Round.outside); the veins' mouths would else count as wall (far_from_mouths).
+- the fork of the trachea is painted from one cartilage ring to the next, never through a ring (RINGS_END); the trachea's lowest
+  ring, which the source has notched, is painted as one band (LOW_RING).
+- several parts of the same organ stand in each other's way once a part is picked. The app keeps together what a landmark lies
+  on (js/feat_landmarks.js, organOf: the whole organ if the place stays in sight, else its group in the parts list, else
+  the part alone). tests/ipad check `organplace` opens every landmark of the layer and measures what is in sight.
 
 ## What the later work needs from here
 
-- room.py's `Fit.warp` and `Fit.warp_line` move anything that belongs to the heart with it. The coronary
-  vessels and the vessel layer's pulmonary veins and great vessel roots need the same move to meet the fitted
-  heart.
+- room.py's `Fit.warp` and `Fit.warp_line` move anything that belongs to the heart with it, and heart_vessels.py's `Room.warp`
+  (WORK/heart_room.npz) presses its wall in where a coronary vessel needs room under the pericardium. The great vessels'
+  roots and the pulmonary veins of the vessel layer need both moves, in that order, to meet the heart as it is built.
 - lungs_report.json lists the vessels the lungs give way to (`vessels_counted`) and the thin wall vessels they
   do not (`thin_wall_vessels_left_out`): those lie in the chest wall outside the pleura in the body, while
   Z-Anatomy's curves for them float inside its lungs, so the vessel layer has to lay them on the wall.
