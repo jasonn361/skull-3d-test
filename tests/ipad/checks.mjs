@@ -5,6 +5,7 @@ import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
+import { blueEdge } from './edge_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -2990,51 +2991,78 @@ export const CHECKS = [
     },
   },
   {
-    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
-    // With the Outlines switch off a selected bone and a selected muscle have no ink and no blue line (the see-through
-    // overlay still marks them); switched on again both are back; a cut view keeps its blue line.
-    id: 'outlinesoff', title: 'Outlines off: a selected part has no outline either', orientations: [ 'portrait' ],
+    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected"; and
+    // 2026-12-22: "no outlines should not apply to the blue highlight") With the Outlines switch off nothing has a black line, the
+    // selected part included, and the blue highlight is drawn as it was: on a part of every layer with two regions on and during
+    // a Play. Switched on again, the black lines are back.
+    id: 'outlinesoff', title: 'Outlines off: the black lines go, the blue highlight stays', orientations: [ 'portrait' ],
     async run( t ) {
-      const look = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, q = v.parts.get( v.selected ); return { sel: v.selected, line: v.selLine.visible, rim: v.selRim.visible, xray: v.xray.visible, hull: !! q?.hullMesh.visible, hulls: [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length }; } );
-      const ready = ( p ) => p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
-      // (which parts turn see-through, and so lose their ink, is only settled once the others have moved apart: on a busy
-      // machine that came after a fixed wait, and the count of outlines before and after differed)
-      const still = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
-        await wait( 1500 ); for ( let w = 0, n = 0; w < 160 && n < 6; w ++ ) { await wait( 150 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending ? n + 1 : 0; } } );
-      for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'mix-upper_limb--bone-muscle', 'muscle.biceps_brachii_r' ] ] ) {
-        const { ctx, page: p } = await t.open( '?section=' + sec );
-        await ready( p ); await L.dismissHints( p );
-        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await still( p );
-        const on = await look( p );
-        t.ok( on.sel === id && on.line && on.hull, sec + ': with outlines on the selected part has its outline and blue line', JSON.stringify( on ) );
-        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
-        const off = await look( p );
-        t.ok( ! off.line && ! off.rim && ! off.hull && off.hulls === 0, sec + ': with outlines off no part has an outline, the selected one included', JSON.stringify( off ) );
-        t.ok( off.sel === id && off.xray, sec + ': the selection still shows (its see-through overlay)', JSON.stringify( off ) );
-        await t.shot( 'outlinesoff-' + sec.replace( /[^a-z]+/g, '-' ), p );
-        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
-        const back = await look( p );
-        t.ok( back.line && back.hull && back.hulls === on.hulls, sec + ': switched on again, the outlines are back', JSON.stringify( { before: on.hulls, back } ) );
+      const { ready, quick, still, both, pick } = blueEdge( t );
+      await Promise.all( [ async () => {
+        const { ctx, page: p } = await t.open( '?section=skull' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        await pick( p, 'mandible' ); await both( p, 'skull, mandible', { shot: 'outlinesoff-skull', again: true } );
         await ctx.close();
-      }
-      const { ctx, page: p } = await t.open( '?section=bone_tissue' );
-      await ready( p ); await L.dismissHints( p );
-      await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await still( p );
-      const cut = await look( p );
-      t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) keeps the blue line on the selected part', JSON.stringify( cut ) );
-      // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
-      // (its still had none) and has its blue line again afterwards
-      const borrowed = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
-        const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, mod = await import( new URL( map[ './js/pic_view.js' ] || './js/pic_view.js', location.href ).href );
-        const meta = mod.partMeta( app, v.selected ); delete meta.solo; delete meta.keep; meta.kind = 'view';
-        const c = document.createElement( 'canvas' ); c.width = c.height = 200; document.body.append( c );
-        const s = mod.openViewEdit( app, meta, c, 1, 200 ); await wait( 500 );
-        const hulls = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length; s?.close(); c.remove(); await wait( 300 );
-        return { opened: !! s, hulls }; } );
-      const after = await look( p );
-      t.ok( borrowed.opened && borrowed.hulls === 0, 'a picture of the cut view turned in 3D has no ink either', JSON.stringify( borrowed ) );
-      t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
-      await ctx.close();
+      }, async () => {
+        const { ctx, page: p } = await t.open( '?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        for ( const id of [ 'tibia_r', 'muscle.gastrocnemius_r', 'lig.patellar_r', 'nerve.sciatic_r', 'artery.femoral_r' ] ) { await pick( p, id ); await both( p, 'pelvis and leg, ' + id, id.startsWith( 'muscle' ) ? { shot: 'outlinesoff-muscle', again: true } : {} ); }
+        // during a Play
+        await pick( p, 'muscle.gastrocnemius_r' );
+        const plays = await p.evaluate( () => { const g = document.getElementById( 'motion-range' ); if ( ! g ) return false; g.value = String( ( + g.min + + g.max ) / 2 || 0.5 ); g.dispatchEvent( new Event( 'input' ) ); return true; } );
+        t.ok( plays, 'the muscle has a Play' ); await still( p );
+        await both( p, 'pelvis and leg, a Play half way', { shot: 'outlinesoff-play' } );
+        await ctx.close();
+      } ].map( ( f ) => f() ) );
+    },
+  },
+  {
+    // (the same for the part that a review question marks, and in a cut view, which has no black lines of its own)
+    id: 'outlinesreview', title: 'Outlines off: the part a question marks and a cut view keep the blue highlight', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { look, ready, quick, still, drawn, both } = blueEdge( t );
+      await Promise.all( [ async () => {
+        const { ctx, page: p } = await t.open( '?section=mix-lower_limb--bone-muscle-ligament-nerve' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        // the part a question marks, opened in the review as she meets it, one of each layer
+        await p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && window.skullApp.viewer.treesReady, null, { timeout: 90000 } );
+        await p.evaluate( () => document.getElementById( 'btn-review' ).click() ); await p.waitForTimeout( 1500 );
+        for ( const layer of [ 'bone', 'muscle', 'ligament', 'nerve' ] ) {
+          const item = await p.evaluate( ( layer ) => {
+            const f = window.skullApp.review, e = f.engine, v = window.skullApp.viewer;
+            const q = [ ...e.q.values() ].find( ( q ) => { const w = q.kind === 'name_it' && e.view( q, {} ); return w?.mark && w.mark.type !== 'landmark' && w.mark.parts.every( ( x ) => { const m = v.parts.get( f.modelPart( x ) ); return m && ( m.def.layer || 'bone' ) === layer; } ); } );
+            if ( ! q ) return null;
+            const kinds = f.saved.kinds; f.saved.kinds = [ 'name_it' ];
+            f.beginExam( 1, null, { only: new Set( [ q.item ] ), kind: 'quick', timed: false, label: '' } ); f.saved.kinds = kinds;
+            return q.item;
+          }, layer );
+          await p.waitForTimeout( 600 ); await still( p ); await both( p, 'review, the ' + layer + ' question about "' + item + '"', layer === 'muscle' ? { shot: 'outlinesoff-review' } : {} );
+        }
+        await ctx.close();
+      }, async () => {
+        // a cut view draws no black lines of its own: the blue edge is there with the switch on and off
+        const { ctx, page: p } = await t.open( '?section=bone_tissue' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await still( p );
+        const cut = await look( p ), cutOn = await drawn( p );
+        t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) has the blue line on the selected part', JSON.stringify( cut ) );
+        await p.evaluate( () => window.skullApp.setOutlines( false ) ); await p.waitForTimeout( 400 );
+        const cutOff = await drawn( p ); await p.evaluate( () => window.skullApp.setOutlines( true ) );
+        t.ok( cutOff.edge > 200 && cutOff.edge === cutOn.edge && cutOff.black === 0, 'a cut view keeps it with outlines off', JSON.stringify( { cutOn, cutOff } ) );
+        // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
+        // (its still had none) and has its blue line again afterwards
+        const borrowed = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+          const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, mod = await import( new URL( map[ './js/pic_view.js' ] || './js/pic_view.js', location.href ).href );
+          const meta = mod.partMeta( app, v.selected ); delete meta.solo; delete meta.keep; meta.kind = 'view';
+          const c = document.createElement( 'canvas' ); c.width = c.height = 200; document.body.append( c );
+          const s = mod.openViewEdit( app, meta, c, 1, 200 ); await wait( 500 );
+          const hulls = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length; s?.close(); c.remove(); await wait( 300 );
+          return { opened: !! s, hulls }; } );
+        const after = await look( p );
+        t.ok( borrowed.opened && borrowed.hulls === 0, 'a picture of the cut view turned in 3D has no ink either', JSON.stringify( borrowed ) );
+        t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
+        await ctx.close();
+      } ].map( ( f ) => f() ) );
     },
   },
   {

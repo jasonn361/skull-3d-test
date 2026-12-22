@@ -36,7 +36,8 @@ landscape 1080x810), with touch only, and go through:
 | `inview` | after a change to other regions something of the model is always in the picture (portrait) |
 | `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them; without the bones layer every part moves just as far as with it, and the other limb stays still (portrait) |
 | `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
-| `outlinesoff` | with Outlines off nothing has an outline: a selected bone, muscle or landmark, a note picture; switched on again it is all back (portrait) |
+| `outlinesoff` | with Outlines off nothing has a black line, the selected part included, and the blue edge of the highlight is as it was (measured on the picture): the skull, a part of every layer with two regions on, a Play half way; switched on again the black lines are back (portrait) |
+| `outlinesreview` | the same for the part a review question marks (bone, muscle, ligament, nerve) and in a cut view, whose borrowed note picture gives it its blue line back (portrait) |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 

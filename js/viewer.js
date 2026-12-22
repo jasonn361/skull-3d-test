@@ -1179,9 +1179,10 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
-  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
-  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected", and
+  // 2026-12-22: "no outlines should not apply to the blue highlight") The switch is for the black lines only. `asked` is the
+  // user's own switch: off, the selected part's black line goes as every other's does; its blue edge and see-through
+  // overlay, and those of the parts a question marks, are drawn all the same (_updateXray).
   setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
@@ -1310,7 +1311,7 @@ export class Viewer {
       // the blue outline and its rim go with the x-ray (they need its stencil marks)
       s.rim.geometry = s.line.geometry = s.xray.geometry;
       s.xray.visible = on;
-      s.rim.visible = s.line.visible = on && this.outlinesAsked !== false;
+      s.rim.visible = s.line.visible = on;   // (whatever the Outlines switch says: setOutlines)
     }
     this._marksFollow();
     if ( ! show ) this._pulseSet( 0 );
