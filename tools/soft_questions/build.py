@@ -17,6 +17,8 @@ Only names, places and checked facts (status cross_checked, two sources); no new
 made carry "by": TAG and are replaced on every run; others are left alone.
     python3 tools/soft_questions/build.py <registry region id> [...]      e.g. lower_limb_muscles
     python3 tools/soft_questions/build.py --ends <region id> [...]        only prints the "which bone" questions, to read
+    python3 tools/soft_questions/build.py --keep <region id> [...]        a question that is there already keeps its choices (after new shapes
+                                                                          of a layer, when the nearest parts came out in another order)
 """
 import json, os, re, struct, sys, hashlib
 import numpy as np
@@ -220,12 +222,13 @@ def show(q):
     print('\n'.join(f"      {q['option_names'][b]['en']}{line(b)}" for b in q['options'] if b != q['answer']))
 
 
-def build(rid, only_print=False):
+def build(rid, only_print=False, keep=False):
     reg = REG[rid]
     man = read(reg['manifest'])
     cards = read(f'content/{rid}/cards.json')['cards']
     C = {c['id']: c for c in cards}
     Q = read(f'content/{rid}/questions.json')
+    before = {q['id']: q['options'] for q in Q['questions'] if q.get('by') == TAG and q.get('options')} if keep else {}
     Q['questions'] = [q for q in Q['questions'] if q.get('by') != TAG]
     have = {q['id'] for q in Q['questions']}
     centre = {}
@@ -279,6 +282,9 @@ def build(rid, only_print=False):
             if q['template'] in ('origin', 'insertion'):
                 show(q)
         return len(out), {}
+    for q in out:
+        if q['template'] == 'identity' and all(o in C for o in before.get(q['id'], ['-'])):
+            q['options'] = before[q['id']]
     Q['questions'] += out
     with open(os.path.join(ROOT, 'content', rid, 'questions.json'), 'w', encoding='utf-8') as f:
         json.dump(Q, f, ensure_ascii=False, separators=(',', ':'))
@@ -291,7 +297,7 @@ def build(rid, only_print=False):
 def main():
     only_print = '--ends' in sys.argv
     for rid in [a for a in sys.argv[1:] if not a.startswith('-')]:
-        n, kinds = build(rid, only_print)
+        n, kinds = build(rid, only_print, '--keep' in sys.argv)
         print(rid, n, 'questions', kinds)
 
 
