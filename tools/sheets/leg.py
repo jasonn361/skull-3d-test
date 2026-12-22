@@ -53,7 +53,7 @@ def outer_high(P):
     U = Under(P, under, (-.115, .035, -.08), (-.08, .085, -.045)); rows, cols = 44, 70; c0 = np.array([-.075, .060, -.045]); w = np.linspace(0, 1, 6)[:, None]; mix = lambda p, q: np.asarray(p) * (1 - w) + np.asarray(q) * w   # noqa: E731
     A = onto(P, ['fibula_r'], mix([-.13, .0775, -.0565], [-.13, .0600, -.0560]), [1, 0, 0]); B = onto(P, ['calcaneus_r'], mix([-.13, .0560, -.0680], [-.13, .0425, -.0570]), [1, 0, 0]); A, B = line(A, rows, 5), line(B, rows, 5)
     S, _ = strap(U, A, B, [-1, 0, -.6], .4 * MM, cols, (['fibula_r'], ['calcaneus_r']), floor=(-3 * MM, -3 * MM), reach=1 * MM)
-    free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, free=free)
+    free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, soft=(8, 8), free=free)      # (over the edge of the posterior talofibular ligament without a dent)
     return [dict(S=S, T=.7 * MM * ramp(rows, .3, .3)[:, None] * np.interp(e, [0, 2.5 * MM], [.45, 1]), c0=c0, under=under, size=dict(full=(26, 28), medium=(10, 14), low=(5, 8)), seed=14, over=4 * MM)]
 
 
