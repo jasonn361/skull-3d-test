@@ -263,7 +263,7 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // showMost, showSoft: how far a part may go to uncover the selected one (see _unhide), a bone or a soft part;
   // showTries: how many places are looked at for that
   still: 0, calmTouch: 0.25, calmLeft: 0.08, calmPart: 0.5, calmFar: 0.028, calmHold: 0.35, calmFew: 20, calmGood: 60,
-  showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160 };
+  showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160, calmLoose: 10 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -977,6 +977,7 @@ export class SpreadWorld {
         yield* this._rejoin( { units, placed: pieceList, each: calm ? R.calmPart : 0, tied, mid, mirrors, inSel, out, covers, path, short, near_, meets: ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) ), mate: ( U ) => ( mid ? unitOf.get( this.twin.get( U.key ) ) || U : U ) } );
       }
     }
+    if ( calm && R.seePieces > 0 ) yield* this._unhide( { sel, eye, R, units, unitOf, mid, mirrors, inSel, out, path, tied }, true );
     const t1 = now(), to = new Map(), kind = new Map();
     for ( const U of units ) if ( ! still( U.v ) ) for ( const k of U.ids ) { to.set( k, U.v.slice() ); kind.set( k, U.kind ); }
     const left = [];
@@ -1310,7 +1311,9 @@ export class SpreadWorld {
   // place where they no longer do; what they would run into there goes along, and what hangs on them; a region that
   // stays (fixed) is never moved, so a way that leads into one is none. Of all those the one that upsets the view the
   // least (see _aside) is taken, then the next part that hides, until nothing does or none can go.
-  *_unhide( c ) {
+  // loose: instead, what touches the selected part and still stands there leaves it by the smallest gap, in the same way,
+  // where that takes no more than calmLoose: a part that is selected comes free of its neighbours, whether they hide it or not
+  *_unhide( c, loose = false ) {
     const { sel, eye, R, units, unitOf, mid, mirrors, inSel, out, path, tied } = c, zero = [ 0, 0, 0 ], e = unit( eye ), axes = this._axes( e ), cell = R.seeCell;
     const own = this._seen( [ sel ], e, axes ), S = this.parts.get( sel ), plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
     if ( ! own.n ) return false;
@@ -1355,20 +1358,22 @@ export class SpreadWorld {
     const may = once( ( U, v ) => ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) ), way = once( path );
     const first = units.map( ( U, i ) => i ).sort( ( a, b ) => !! ( units[ b ].fixed || units[ b ].row ) - !! ( units[ a ].fixed || units[ a ].row ) ); // (what cannot go is asked first: most ways end there)
     const stuck = new Set(), most = R.seePieces > 0 ? R.showMost : R.showSoft, step = R.seePieces > 0 ? R.seeStep : 2 * R.seeStep, tries_ = ( R.seePieces > 0 ? 5 : 1 ) * R.showTries; let moved = false;
+    const here = loose ? units.filter( ( U ) => ! U.fixed && ! U.row && this.homeOf( U.key ) === this.homeOf( sel ) && U.ids.some( ( k ) => this.near( sel ).includes( k ) ) ) : [];
     for ( let n = 0; n < 24; n ++ ) {
       const hides = new Map(); for ( const U of units ) { const l = cells( U, U.v ); if ( l.length ) hides.set( U, l ); }
       const before = share( hides.values() );
-      if ( before <= R.seeLeft ) break;
-      const list = [ ...hides.keys() ].filter( ( U ) => ! U.fixed && ! U.row && ! stuck.has( U ) ).sort( ( a, b ) => hides.get( b ).length - hides.get( a ).length );
+      if ( before <= R.seeLeft && ! loose ) break;
+      const list = loose ? here.filter( ( U ) => ! stuck.has( U ) && len( U.v ) < R.gapMin - 1e-6 ) : [ ...hides.keys() ].filter( ( U ) => ! U.fixed && ! U.row && ! stuck.has( U ) ).sort( ( a, b ) => hides.get( b ).length - hides.get( a ).length );
       if ( ! list.length ) break;
       const U0 = list[ 0 ], from = [ [ U0 ] ], side = ( U, x ) => dot( sub( U.c, S.c ), x ) > 0;
       const start = ( us ) => { if ( ! from.some( ( f ) => f.length === us.length && f.every( ( U ) => us.includes( U ) ) ) ) from.push( us ); };
-      start( list ); for ( const x of axes ) start( list.filter( ( U ) => side( U, x ) === side( U0, x ) ) );
+      if ( ! loose ) start( list );
+      if ( ! loose ) for ( const x of axes ) start( list.filter( ( U ) => side( U, x ) === side( U0, x ) ) );
       // (every set and way with the least it can cost, the nearest place where the set no longer hides anything;
       // asked in that order, so that most of them never are)
       const tries = [], least = ( us, d, t ) => ( len( plus( U0.v, mul( d, t ) ) ) / R.calmFar ) ** 2 + us.length * R.calmPart;
       const clears = ( us, by ) => { let m = 0; for ( const U of us ) if ( ( m += some( U, plus( U.v, by ), R.seeLeft * own.n - m ) ) > R.seeLeft * own.n ) return false; return true; };
-      for ( const us of from ) for ( const d of ways ) { yield; for ( let t = step; t <= most + 1e-9; t += step ) if ( clears( us, mul( d, t ) ) ) { tries.push( { us, d, t, f: least( us, d, t ) } ); break; } }
+      for ( const us of from ) for ( const d of ways ) { yield; for ( let t = loose ? R.gapMin : step; t <= most + 1e-9; t += step ) if ( clears( us, mul( d, t ) ) ) { tries.push( { us, d, t, f: least( us, d, t ) } ); break; } }
       tries.sort( ( a, b ) => a.f - b.f );
       let best = null, asked = 0;
       for ( const { us, d, t: t0, f: f0 } of tries ) {
@@ -1389,7 +1394,7 @@ export class SpreadWorld {
             const T = twin( U );
             if ( T === U && Math.abs( b[ this.mid.axis ] ) > 1e-9 || U.lead && dot( unit( v ) || zero, U.lead ) < R.seeLead || ! may( U, v ) ) { bad = true; return; }
             go.set( U, { v, b } ); q.push( U ); far = Math.max( far, len( v ) );
-            if ( ( far / R.calmFar ) ** 2 + go.size * R.calmPart >= ( best ? best.f : Infinity ) ) { bad = true; return; }
+            if ( ( far / R.calmFar ) ** 2 + go.size * R.calmPart >= ( best ? best.f : loose ? R.calmLoose : Infinity ) ) { bad = true; return; }
             if ( T && T !== U ) take( T, this.mirror( b ) );
             for ( const H of hung.get( U ) || [] ) if ( same( H.v, U.v ) ) take( H, b );
             for ( const L of pairs[ no.get( U ) ] ) if ( ! go.has( L ) && same( L.v, U.v ) && tied( U, L ) ) take( L, b );
@@ -1405,7 +1410,7 @@ export class SpreadWorld {
           }
           if ( bad ) continue;
           const after = share( units.map( ( U ) => ( go.has( U ) ? cells( U, go.get( U ).v ) : hides.get( U ) || [] ) ) );
-          if ( after >= before - 0.005 ) continue;
+          if ( loose ? after > Math.max( before, R.seeLeft ) : after >= before - 0.005 ) continue;
           let open = 0;
           for ( const [ U, g ] of go ) for ( const Q of pairs[ no.get( U ) ] ) { const h = go.get( Q ), x = ( ! same( g.v, h ? h.v : Q.v ) ) - ( ! same( U.v, Q.v ) ); open += h ? x / 2 : x; }
           const f = open + go.size * R.calmPart + ( far / R.calmFar ) ** 2 + after * R.showOver;
@@ -1413,7 +1418,7 @@ export class SpreadWorld {
           best = { f, go }; break;
         }
       }
-      if ( ! best || best.f >= before * R.showOver ) { stuck.add( U0 ); continue; }
+      if ( ! best || best.f >= ( loose ? R.calmLoose + before * R.showOver : before * R.showOver ) ) { stuck.add( U0 ); continue; }
       for ( const [ U, g ] of best.go ) { U.v = g.v; U.kind = U.kind || 'pushed'; }
       moved = true;
     }
@@ -1777,30 +1782,39 @@ export class SpreadWorld {
       return r;
     };
     const first = () => { for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) return [ ids[ i ], ids[ j ] ]; return null; };
-    const far = new Map();
-    let rounds = 0, fell = false, pair = null;
-    for ( ; ( pair = first() ) && rounds < 400; rounds ++ ) {
-      const [ a, b ] = pair, cs = cen( sel );
-      const m = held( a ) ? b : held( b ) ? a : len( sub( cen( a ), cs ) ) >= len( sub( cen( b ), cs ) ) ? a : b, o = m === a ? b : a;
-      const d1 = unit( sub( cen( m ), cen( o ) ) ) || this.up, d2 = unit( sub( cen( m ), cs ) ) || d1;
-      const g = this.groupOf.get( m ), vm = at( m ), bm = bt( m );
-      // (a piece of the plan goes whole: the parts it moved as one and that still stand as one)
-      const go = ! still( bm ) ? ids.filter( ( k ) => ! held( k ) && same( bt( k ), bm ) && same( at( k ), vm ) )
-        : g ? [ g.base, ...g.members ].filter( ( k ) => ! held( k ) && same( at( k ), vm ) ) : [ m ];
-      let d = mul( unit( plus( d1, d2 ) ) || d1, step );
-      // (never across the side plane: along it instead)
-      if ( this.crosses( go, plus( vm, d ) ) ) d = mul( this.flatSide( unit( d ), go ) || this.up, step );
-      for ( const k of go ) set( k, plus( at( k ), d ) );
-      far.set( m, ( far.get( m ) || 0 ) + step );
-      if ( far.get( m ) > 0.08 ) { rounds = 400; break; }
-    }
-    if ( pair && first() ) {
+    let rounds = 0, fell = false;
+    const settle = () => {
+      const far = new Map();
+      let pair = null;
+      for ( rounds = 0; ( pair = first() ) && rounds < 400; rounds ++ ) {
+        const [ a, b ] = pair, cs = cen( sel );
+        const m = held( a ) ? b : held( b ) ? a : len( sub( cen( a ), cs ) ) >= len( sub( cen( b ), cs ) ) ? a : b, o = m === a ? b : a;
+        const d1 = unit( sub( cen( m ), cen( o ) ) ) || this.up, d2 = unit( sub( cen( m ), cs ) ) || d1;
+        const g = this.groupOf.get( m ), vm = at( m ), bm = bt( m );
+        // (a piece of the plan goes whole: the parts it moved as one and that still stand as one)
+        const go = ! still( bm ) ? ids.filter( ( k ) => ! held( k ) && same( bt( k ), bm ) && same( at( k ), vm ) )
+          : g ? [ g.base, ...g.members ].filter( ( k ) => ! held( k ) && same( at( k ), vm ) ) : [ m ];
+        let d = mul( unit( plus( d1, d2 ) ) || d1, step );
+        // (never across the side plane: along it instead)
+        if ( this.crosses( go, plus( vm, d ) ) ) d = mul( this.flatSide( unit( d ), go ) || this.up, step );
+        for ( const k of go ) set( k, plus( at( k ), d ) );
+        far.set( m, ( far.get( m ) || 0 ) + step );
+        if ( far.get( m ) > 0.08 ) { rounds = 400; break; }
+      }
+      return ! pair || ! first();
+    };
+    if ( ! settle() ) {
       // afresh, around the place where sel stands
       fell = true;
       const keep = new Map( ids.filter( ( k ) => k !== sel && held( k ) ).map( ( k ) => [ k, at( k ) ] ) );
-      v.clear();
-      for ( const k of ids ) { const o = keep.get( k ) || plus( rest, bt( k ) ); if ( ! still( o ) ) v.set( k, o ); }
-      for ( const k of ids ) { ver.set( k, ( ver.get( k ) || 0 ) + 1 ); moved.add( k ); }
+      const afresh = () => {
+        v.clear();
+        for ( const k of ids ) { const o = keep.get( k ) || plus( rest, bt( k ) ); if ( ! still( o ) ) v.set( k, o ); }
+        for ( const k of ids ) { ver.set( k, ( ver.get( k ) || 0 ) + 1 ); moved.add( k ); }
+      };
+      afresh();
+      // (and what stands where a held part is makes room for it, as above; when that does not end either, it stays)
+      if ( keep.size && ! settle() ) afresh();
     }
     const left = [];
     for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) left.push( [ ids[ i ], ids[ j ] ] );
