@@ -692,9 +692,11 @@ html.no3d #section-list { display: none; }
 .layer-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
 .layer-chip.on .layer-dot { background: currentColor; }
 .layer-chip.some .layer-dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-/* search results in the other regions, under the tree (which then takes only its own height) */
+/* search results in the other regions, under the tree (which then takes only its own height); #parts-first: those
+   of them that go before the tree (what a typed short form stands for, when the tree's rows only share its letters) */
 #parts-drawer.has-other #parts-tree { flex: 0 1 auto; }
-#parts-other { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
+#parts-other, #parts-first { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
+#parts-first { padding-bottom: 0; }
 .other-head { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .other-head::before, .other-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .other-hit {

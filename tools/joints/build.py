@@ -500,7 +500,9 @@ def upper_limb():
     wrist = (L('radius.styloid_process') + L('ulna.styloid_process')) / 2
     elbow = (cap + tc) / 2
     joint('elbow_r', 'joint.elbow', 'hinge', ['humerus_r', 'ulna_r', 'radius_r'], ['ulna_r'], elbow, tc - cap, wrist - elbow, band=0.035)
-    pair('elbow_r', 'flexion', 'extension', 'ml', FRONT, 90, 0, 'gấp cẳng tay', 'flexion of the forearm', 'duỗi cẳng tay', 'extension of the forearm',
+    # (2026-12-22: 120 degrees, the hand up by the shoulder as the biceps is known for; the models' coronoid process and
+    # trochlea stay apart up to there, and meet from 125 on: tools/motions/clip_check.py)
+    pair('elbow_r', 'flexion', 'extension', 'ml', FRONT, 120, 0, 'gấp cẳng tay', 'flexion of the forearm', 'duỗi cẳng tay', 'extension of the forearm',
          'elbow_flexion', 'elbow_extension', test=wrist, rest_b=80)
 
     # --- the forearm: the radius turns about the line from the middle of its head to the head of the ulna

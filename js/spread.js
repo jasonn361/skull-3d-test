@@ -246,7 +246,13 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // seeRowCone: the members of a selected base leave it within this cosine (about 20 degrees) of their way out
   seeRowCone: 0.94,
   // seePieces: 1: what hangs together goes as one piece where it can (see aside, _pieces); 0: the older joining of units by pairs
-  seePieces: 1, seeLead: 0.85 };
+  seePieces: 1, seeLead: 0.85,
+  // seeHang: in a view of several regions, what touches nothing (the hyoid, the coccyx, a floating
+  // rib) hangs on the part nearest to it, no further than this, and goes along with it (see hanging)
+  seeHang: 0.02,
+  // seeFar: a part of another region this far from the selected part or further only goes along
+  // with what it hangs on, as long as it does not cover the selected part (see aside, idle)
+  seeFar: 0.2 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -274,7 +280,10 @@ for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z 
 //   { midline: { axis: 'x' | 'y' | 'z', at: number },      the plane of symmetry
 //     groups: [ { base: id, members: [ id, ... ] } ],        parts that move as one unit
 //     out: { id: [ x, y, z ] },                              a part's own way out (a direction)
-//     rules: { gapMax: 0.03, ... } }                         the region's own values of RULES
+//     rules: { gapMax: 0.03, ... },                          the region's own values of RULES
+//     homes: [ { parts: [ id, ... ], rules, side, midline } ] }  a view of several regions: the parts of
+//                                                            each, with that region's own rules, side and
+//                                                            midline (js/joined.js joinSpread)
 //   Without it every part is its own unit, a way out is looked for by trying directions, and
 //   there is no symmetry rule.
 // solidOf( id ): the part's solid (see buildSolid), or null when it has no shape yet.
@@ -289,9 +298,10 @@ export class SpreadWorld {
     data = data || {};
     // the region's own lengths (data.rules: any of RULES, e.g. a limb's longer gaps and rails);
     // what it does not give is read from RULES as it stands (the self-test changes RULES)
-    const over = data.rules && typeof data.rules === 'object' ? Object.fromEntries( Object.entries( data.rules ).filter( ( [ k, x ] ) => k in RULES && typeof x === 'number' && isFinite( x ) ) ) : null;
-    this.over = over && Object.keys( over ).length ? over : null;
-    this.R = this.over ? Object.assign( Object.create( RULES ), this.over ) : RULES;
+    const overOf = ( rules ) => { const o = rules && typeof rules === 'object' ? Object.fromEntries( Object.entries( rules ).filter( ( [ k, x ] ) => k in RULES && typeof x === 'number' && isFinite( x ) ) ) : null; return o && Object.keys( o ).length ? o : null; };
+    const rulesWith = ( over ) => ( over ? Object.assign( Object.create( RULES ), over ) : RULES );
+    this.over = overOf( data.rules );
+    this.R = rulesWith( this.over );
     const lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
     for ( const p of this.parts.values() ) for ( let k = 0; k < 3; k ++ ) { lo[ k ] = Math.min( lo[ k ], p.min[ k ] ); hi[ k ] = Math.max( hi[ k ], p.max[ k ] ); }
     this.min = lo; this.max = hi;
@@ -308,9 +318,27 @@ export class SpreadWorld {
     this.mid = ax >= 0 ? { axis: ax, at: + data.midline.at || 0 } : null;
     // one half of a body: its mirror image stands beyond the plane `side` (drawn, but no part of
     // the region), so no part crosses it while spread (see crosses)
-    const sx = data.side ? [ 'x', 'y', 'z' ].indexOf( data.side.axis ) : - 1;
-    this.side = sx >= 0 ? { axis: sx, at: + data.side.at || 0 } : null;
-    if ( this.side ) this.side.s = this.mc[ sx ] < this.side.at ? 1 : - 1; // the way towards the plane
+    const sideOf = ( side, mc ) => { const sx = side ? [ 'x', 'y', 'z' ].indexOf( side.axis ) : - 1, at = side ? + side.at || 0 : 0; return sx >= 0 ? { axis: sx, at, s: mc[ sx ] < at ? 1 : - 1 } : null; }; // (s: the way towards the plane)
+    // The homes: the regions the parts come from. A region on its own is one home. In a view of several
+    // regions (person, 2026-12-22: "the spread is broken if there are multiple regions toggled on") every
+    // part keeps what its own region says: how far things go around it (rules), whether it has a mirror
+    // image (midline) or a drawn one beyond the side plane (side), and the region's own width (outer).
+    // Joined into one description, the arm's side plane held back every part of the body, and a skull part
+    // was spread by the arm's long distances.
+    this.homes = []; this._homeOf = new Map();
+    for ( const d of Array.isArray( data.homes ) ? data.homes : [] ) {
+      const mine = ( d.parts || [] ).filter( ( k ) => this.parts.has( k ) && ! this._homeOf.has( k ) );
+      if ( ! mine.length ) continue;
+      const a = [ Infinity, Infinity, Infinity ], b = [ - Infinity, - Infinity, - Infinity ];
+      for ( const k of mine ) { const p = this.parts.get( k ); for ( let i = 0; i < 3; i ++ ) { a[ i ] = Math.min( a[ i ], p.min[ i ] ); b[ i ] = Math.max( b[ i ], p.max[ i ] ); } }
+      const h = { R: rulesWith( overOf( d.rules ) ), min: a, max: b, side: sideOf( d.side, mix( a, b, 0.5 ) ), mid: !! this.mid && !! d.midline };
+      this.homes.push( h );
+      for ( const k of mine ) this._homeOf.set( k, h );
+    }
+    const whole = { R: this.R, min: lo, max: hi, side: sideOf( data.side, this.mc ), mid: !! this.mid };
+    if ( ! this.homes.length ) this.homes.push( whole );
+    for ( const k of this.parts.keys() ) if ( ! this._homeOf.has( k ) ) this._homeOf.set( k, this.homes.length > 1 ? { ...whole, side: null } : this.homes[ 0 ] );
+    this.side = this.homes.length === 1 ? this.homes[ 0 ].side : null; // (plan's own reading of it; else by part: crosses)
     // mirrored parts: the centre of one, mirrored in the midline, is the centre of the other
     this.twin = new Map();
     if ( this.mid ) {
@@ -342,25 +370,32 @@ export class SpreadWorld {
     this._near = new Map();
     this._con = new Map();
     this._gap = new Map();
+    this._hanging = null;
     this._scene = null;
   }
 
-  // How far (metres) the parts ids, moved by v, reach beyond the side plane, more than they do
-  // at home (0: not at all, or no plane).
+  // the region the part comes from (see homes), and the rules that hold around it
+  homeOf( id ) { return this._homeOf.get( id ); }
+  rulesOf( id ) { const h = this._homeOf.get( id ); return h ? h.R : this.R; }
+
+  // How far (metres) the parts ids, moved by v, reach beyond the side plane of their region, more
+  // than they do at home (0: not at all, or no plane).
   crosses( ids, v ) {
-    const sd = this.side;
-    if ( ! sd || ! ( v[ sd.axis ] * sd.s > 0 ) ) return 0;
     let o = 0;
     for ( const k of ids ) {
+      const sd = this._homeOf.get( k ).side;
+      if ( ! sd || ! ( v[ sd.axis ] * sd.s > 0 ) ) continue;
       const p = this.parts.get( k ), edge = sd.s > 0 ? p.max[ sd.axis ] : - p.min[ sd.axis ], lim = Math.max( edge, sd.s * sd.at );
       o = Math.max( o, edge + sd.s * v[ sd.axis ] - lim );
     }
     return o > 0.0005 ? o : 0;
   }
 
-  // dir without its share towards the side plane (when it has one; null: nothing left)
-  flatSide( dir ) {
-    const sd = this.side;
+  // dir without its share towards the side plane of the parts ids (when one of them has one; null:
+  // nothing left)
+  flatSide( dir, ids ) {
+    let sd = null;
+    for ( const k of ids ) if ( ( sd = this._homeOf.get( k ).side ) ) break;
     if ( ! sd || ! ( dir[ sd.axis ] * sd.s > 0 ) ) return dir;
     const d = dir.slice();
     d[ sd.axis ] = 0;
@@ -369,7 +404,7 @@ export class SpreadWorld {
 
   // how far the part id, standing at offset o, may go along dir before it crosses the side plane
   sideRoom( id, o, dir ) {
-    const sd = this.side;
+    const sd = this._homeOf.get( id ).side;
     if ( ! sd || ! ( dir[ sd.axis ] * sd.s > 1e-9 ) ) return Infinity;
     const p = this.parts.get( id ), edge = sd.s > 0 ? p.max[ sd.axis ] : - p.min[ sd.axis ], lim = Math.max( edge, sd.s * sd.at );
     return Math.max( 0, ( lim - edge - sd.s * o[ sd.axis ] ) / ( sd.s * dir[ sd.axis ] ) );
@@ -481,8 +516,8 @@ export class SpreadWorld {
     return along > 0.5 * ( m[ 0 ] + m[ 3 ] + m[ 5 ] ) ? [ d, mul( d, - 1 ) ] : [];
   }
 
-  // a part of a pair that stands on the outside of the body, not near the midline
-  outer( id ) { const m = this.mid; return !! m && Math.abs( this.parts.get( id ).c[ m.axis ] - m.at ) > 0.2 * ( this.max[ m.axis ] - this.min[ m.axis ] ); }
+  // a part of a pair that stands on the outside of its region, not near the midline
+  outer( id ) { const m = this.mid, h = this._homeOf.get( id ); return !! m && Math.abs( this.parts.get( id ).c[ m.axis ] - m.at ) > 0.2 * ( h.max[ m.axis ] - h.min[ m.axis ] ); }
 
   // the two directions of the grid square to the eye e
   _axes( e ) { const u = unit( cross( Math.abs( dot( e, this.up ) ) > 0.95 ? [ 1, 0, 0 ] : this.up, e ) ); return [ u, cross( e, u ) ]; }
@@ -516,14 +551,15 @@ export class SpreadWorld {
   // aside as steps (perf, 2026-12-19): a generator that yields between units, so that the viewer can work a
   // large world's plan out over many frames (plannedSteps) without freezing the page; its value is the plan
   *_aside( sel, from = this.eye ) {
-    const t0 = now(), S = this.parts.get( sel ), A = this.solid( sel ), zero = [ 0, 0, 0 ], R = this.R, mid = this.onMid( sel );
+    const t0 = now(), S = this.parts.get( sel ), A = this.solid( sel ), zero = [ 0, 0, 0 ], R = this.rulesOf( sel ), mid = this.onMid( sel );
     const none = { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, shift: null, pull: 0, aside: true, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
     if ( ! A ) return none;
     const eye = from || this.eyes[ 0 ] || [ 0, 0, 1 ], eyes = [ eye ];
     // (the mirrored side too, but not for a part on the outside of the body seen from its own
     // side: through the whole model from the other side, its neighbours would have to go far)
     const facing = this.outer( sel ) && eye[ this.mid.axis ] * ( S.c[ this.mid.axis ] - this.mid.at ) > 0;
-    if ( this.mid && ! facing && Math.abs( eye[ this.mid.axis ] ) > 1e-6 ) eyes.push( this.mirror( eye ) );
+    // (nor for a part of a region with no mirror image of its own, a limb beside the trunk)
+    if ( this.homeOf( sel ).mid && ! facing && Math.abs( eye[ this.mid.axis ] ) > 1e-6 ) eyes.push( this.mirror( eye ) );
     // the selected part as each eye sees it, with an edge around it that is kept clear too
     const views = eyes.map( ( e ) => {
       const axes = this._axes( e ), [ u, w ] = axes;
@@ -559,7 +595,10 @@ export class SpreadWorld {
     // those within reach of the selected part (what touches it and what a part going aside could run into) and
     // those in front of it in a view. The rest stays where it is and is not asked about. A small region, every
     // region on its own, is planned whole as before.
-    const reach = this.parts.size > LOCAL_FROM ? LOCAL_MIN : Infinity, big = reach !== Infinity;
+    // (2026-12-22) Only where every part goes on its own (the soft layers). Where what hangs together goes as one
+    // piece (the bones), the whole body is planned: a part out of reach stayed at home while what it hangs on went,
+    // so the hand came off the forearm and the ribcage was torn in two; and it takes well under a second.
+    const reach = this.parts.size > LOCAL_FROM && ! ( R.seePieces > 0 ) ? LOCAL_MIN : Infinity, big = reach !== Infinity;
     const local = ( k ) => {
       if ( reach === Infinity || near.includes( k ) ) return true;
       const p = this.parts.get( k ), d = sub( p.c, S.c );
@@ -629,6 +668,12 @@ export class SpreadWorld {
       // (a region with `even`, a foot: what stands around goes too, so that no bone is left
       // standing between two that move)
       const gap = touch || R.even > 0 && U.ids.some( ( k ) => this.apartness( sel, k, 4 * S.R ) < 4 * S.R ) ? clamp( R.seeGapK * Math.min( S.R, U.R ), R.seeGapMin, R.seeGapMax ) : 0;
+      // (idle: a part of another region than the selected part's that need not go, out of the gap's reach or further
+      // than seeFar, and not in front of the selected part: the body under a skull; also all of a limb (a region
+      // without a mirror image) that does not touch it, so that the arm beside a vertebra stays in one piece. It
+      // goes along with what it hangs on and has no say in where that goes, see _pieces: it pulled half of the skull
+      // to itself, away from the half that made room for a tooth)
+      if ( R.seePieces > 0 && ! touch && this.homeOf( U.key ) !== this.homeOf( sel ) && ( gap === 0 || ! this.homeOf( U.key ).mid || ! U.ids.some( ( k ) => this.apartness( sel, k, R.seeFar ) < R.seeFar ) ) && ! covers( U.ids, zero ) ) { U.idle = U.done = true; continue; }
       // (a mirrored pair goes as mirror images: a place is right when it is right for both)
       const ok1 = ( X, v ) => ! inSel( X, v ) && out( X, v ) && free( X, v ) && ! covers( X.ids, v, X.row ? R.seeRow : 1 );
       const ok = ( v ) => ok1( U, v ) && ! ( pair && ( ! ok1( pair, still( v ) ? zero : this.mirror( v ) ) || ! still( v ) && this.unitsHit( U, v, pair, this.mirror( v ) ) ) );
@@ -636,7 +681,7 @@ export class SpreadWorld {
       if ( gap > 0 || ! ok( zero ) ) {
         // its own line, and the directions near it
         let own = unit( sub( U.c, S.c ) ) || unit( sub( U.c, this.mc ) ) || this.up;
-        const flat = ( d ) => { if ( d && mid && ! pair && ( U.row || this.onMid( U.key ) ) ) { d = d.slice(); d[ this.mid.axis ] = 0; d = unit( d ); } return d && this.flatSide( d ); };
+        const flat = ( d ) => { if ( d && mid && ! pair && ( U.row || this.onMid( U.key ) ) ) { d = d.slice(); d[ this.mid.axis ] = 0; d = unit( d ); } return d && this.flatSide( d, U.ids ); };
         own = flat( U.way || own ) || this.up;
         const ways = [ own ];
         for ( const x of [ ...eyes.map( ( e ) => unit( sub( own, mul( e, dot( own, e ) ) ) ) ), ...( touch ? this.longWays( U.key ) : [] ), ...DIRS ] ) { const d = flat( x ); if ( d && ! ways.some( ( y ) => dot( y, d ) > 0.995 ) ) ways.push( d ); }
@@ -712,8 +757,10 @@ export class SpreadWorld {
     // their directions; each half again in the parts that still hang together), and so on, down
     // to single units, which keep their own offsets. So the skull goes away from a cheekbone in
     // one piece, and splits in two at a tooth: the upper skull up, the jaw down.
+    // (a unit with a mirror image, or on the midline; a limb drawn on one side only has none and goes its own way)
+    const mirrors = ( U ) => this.homeOf( U.key ).mid;
     let pieceList;
-    if ( R.seePieces > 0 ) pieceList = this._pieces( { sel, S, units, unitOf, mid, eyes, inSel, out, covers, path, short } );
+    if ( R.seePieces > 0 ) pieceList = yield* this._pieces( { sel, S, R, units, unitOf, mid, mirrors, inSel, out, covers, path, short } );
     else {
     // The groups: parts that touch each other and go much the same way go as one piece, by one
       // offset (the line from the selected part to the middle of the group first, then the mean of
@@ -754,9 +801,9 @@ export class SpreadWorld {
           if ( tried( A1, B1 ) ) continue;
           if ( big && ++ tries > MERGE_TRIES ) break;
           yield;
-          let us = [ ...A1.us, ...B1.us ], ms = us.map( mate );
+          let us = [ ...A1.us, ...B1.us ], ms = us.filter( mirrors ).map( mate );
           const both = mid && ms.some( ( U ) => us.includes( U ) ); // (the piece reaches over the midline)
-          if ( both ) { us = [ ...new Set( [ ...us, ...ms ].flatMap( ( U ) => ( blockOf.get( U ) ? blockOf.get( U ).us : [ U ] ) ) ) ]; ms = null; } else if ( ! mid ) ms = null;
+          if ( both ) { us = [ ...new Set( [ ...us, ...ms ].flatMap( ( U ) => ( blockOf.get( U ) ? blockOf.get( U ).us : [ U ] ) ) ) ]; ms = null; } else if ( ! mid || ! ms.length ) ms = null;
           if ( us.some( ( U ) => ! own.has( U ) ) || ms && ms.some( ( U ) => ! own.has( U ) ) ) continue;
           const flat = ( x ) => { const d = x.slice(); if ( both ) d[ this.mid.axis ] = 0; return unit( d ); };
           let c = zero, m = zero, far = zero, w = 0;
@@ -797,7 +844,7 @@ export class SpreadWorld {
         for ( const B of all ) {
           if ( B.us.some( ( U ) => U.touch ) ) continue;
           yield;
-          const ms = mid ? B.us.map( mate ) : null, both = ms && ms.some( ( U ) => B.us.includes( U ) );
+          const mine = mid ? B.us.filter( mirrors ).map( mate ) : [], ms = mine.length ? mine : null, both = ms && ms.some( ( U ) => B.us.includes( U ) );
           for ( const Q of all.filter( ( x ) => x.n >= 2 * B.n && ! still( x.v ) && x.us.some( ( X ) => B.us.some( ( U ) => meets( U, X ) ) ) ).sort( ( a, b ) => b.n - a.n ) ) {
             const v = Q.v;
             if ( same( v, B.v ) || both && Math.abs( v[ this.mid.axis ] ) > 1e-9 || dot( v, B.v ) < 0 ) continue;
@@ -850,9 +897,9 @@ export class SpreadWorld {
   }
 
   // The pieces of aside (see there). c: what aside knows (its closures). Sets every unit's v;
-  // returns the pieces [ { us, v } ].
-  _pieces( c ) {
-    const { sel, S, units, unitOf, mid, inSel, out, covers, path, short } = c, R = this.R, zero = [ 0, 0, 0 ], step = R.seeStep;
+  // its value is the pieces [ { us, v } ] (steps, as _aside's).
+  *_pieces( c ) {
+    const { sel, S, R, units, unitOf, mid, mirrors, inSel, out, covers, path, short } = c, zero = [ 0, 0, 0 ], step = R.seeStep;
     const own0 = new Map( units.map( ( U ) => [ U, U.v.slice() ] ) );
     const size = new Map( units.map( ( U ) => [ U, U.ids.reduce( ( n, k ) => n + ( this.solid( k ) ? this.solid( k ).m : 0 ), 0 ) ] ) );
     const meets = ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) );
@@ -878,10 +925,10 @@ export class SpreadWorld {
       return us.every( ( U ) => path( U, v ) );
     };
     const tryPiece = ( us ) => {
-      const sym = mid && us.every( ( U ) => us.includes( mate( U ) ) );
-      const ms = mid && ! sym ? us.map( mate ) : null;
+      const two = mid ? us.filter( mirrors ) : [], sym = two.length > 0 && two.every( ( U ) => us.includes( mate( U ) ) );
+      const ms = two.length && ! sym ? two.map( mate ) : null;
       if ( ms && ( ms.some( ( U ) => us.includes( U ) || done.has( U ) ) ) ) return null;
-      const fl = ( d ) => { if ( ! d ) return null; if ( sym ) { d = d.slice(); d[ this.mid.axis ] = 0; d = unit( d ); } return d && this.flatSide( d ); };
+      const fl = ( d ) => { if ( ! d ) return null; if ( sym ) { d = d.slice(); d[ this.mid.axis ] = 0; d = unit( d ); } return d && this.flatSide( d, us.flatMap( ( U ) => U.ids ) ); };
       const maxOwn = Math.max( ...us.map( ( U ) => len( own0.get( U ) ) ) );
       if ( maxOwn < 1e-9 && ! hitsPlaced( us, zero ) && ! ( ms && hitsPlaced( ms, zero ) ) ) return { v: zero, ms };
       let m = zero, cc = zero, w = 0;
@@ -922,6 +969,8 @@ export class SpreadWorld {
     const split = ( us ) => {
       const fold = ( x ) => { if ( ! mid ) return x; const y = x.slice(); y[ this.mid.axis ] = Math.abs( y[ this.mid.axis ] ); return y; };
       const xs = new Map( us.map( ( U ) => [ U, fold( dirOf( U ) ) ] ) );
+      const all = us, rest = us.filter( ( U ) => U.idle ); // (the idle follow what they hang on, below)
+      if ( rest.length < us.length ) us = us.filter( ( U ) => ! U.idle ); else rest.length = 0;
       const big = [ ...us ].sort( ( a, b ) => size.get( b ) - size.get( a ) )[ 0 ];
       let ca = xs.get( big ), cb = null, lo = 2;
       for ( const U of us ) { const d = dot( xs.get( U ), ca ); if ( d < lo ) { lo = d; cb = xs.get( U ); } }
@@ -934,6 +983,11 @@ export class SpreadWorld {
         const mean = ( L ) => unit( L.reduce( ( s_, U ) => s_.map( ( x, i ) => x + xs.get( U )[ i ] * size.get( U ) ), zero ) ) || ca;
         ca = mean( A ); cb = mean( B );
       }
+      for ( let more = rest.length > 0; more; ) {
+        more = false;
+        for ( const H of [ A, B ] ) for ( const U of rest.filter( ( X ) => ! A.includes( X ) && ! B.includes( X ) && H.some( ( Y ) => meets( X, Y ) ) ) ) { H.push( U ); more = true; }
+      }
+      for ( const U of all ) if ( ! A.includes( U ) && ! B.includes( U ) ) ( dot( xs.get( U ), ca ) >= dot( xs.get( U ), cb ) ? A : B ).push( U );
       return [ ...comps( A ), ...comps( B ) ];
     };
     const byNear = ( a, b ) => Math.min( ...a.map( ( U ) => U.d ) ) - Math.min( ...b.map( ( U ) => U.d ) );
@@ -941,10 +995,17 @@ export class SpreadWorld {
     const put = ( us, v ) => { for ( const U of us ) { U.v = v.slice(); if ( ! still( v ) ) U.kind = U.kind || 'pushed'; done.add( U ); } placed.push( { us, v } ); };
     let guard = 0;
     while ( queue.length && guard ++ < 400 ) {
+      yield;
       const us = queue.shift().filter( ( U ) => ! done.has( U ) );
       if ( ! us.length ) continue;
       const r = tryPiece( us );
       if ( r ) { put( us, r.v ); if ( r.ms ) put( r.ms, still( r.v ) ? zero : this.mirror( r.v ) ); continue; }
+      // (with the parts of other regions along it cannot: without them)
+      const own = us.filter( ( U ) => ! U.idle );
+      if ( own.length && own.length < us.length ) {
+        const sets = comps( own ), go = sets.length === 1 ? tryPiece( own ) : null;
+        if ( go ) { put( own, go.v ); if ( go.ms ) put( go.ms, still( go.v ) ? zero : this.mirror( go.v ) ); queue.unshift( ...comps( us.filter( ( U ) => U.idle ) ) ); continue; }
+      }
       const parts_ = us.length > 1 ? split( us ) : null;
       if ( parts_ && parts_.length > 1 ) { queue.unshift( ...parts_.sort( byNear ) ); continue; }
       if ( us.length > 1 ) { queue.unshift( ...us.map( ( U ) => [ U ] ) ); continue; }
@@ -977,15 +1038,16 @@ export class SpreadWorld {
     // Then what was left behind on its own joins the larger piece beside it, where it is clear
     // there too (a palatine bone with the upper skull, the back of the skull with the vault, not
     // with the jaw): one part at a time, the smallest first, so that no piece is torn needlessly.
-    const sizeOfP = ( P ) => P.us.reduce( ( n, U ) => n + size.get( U ), 0 );
+    const sizeOfP = ( P ) => P.us.reduce( ( n, U ) => n + ( U.idle ? 0 : size.get( U ) ), 0 );
     const pieceOf = ( U ) => placed.find( ( P ) => P.us.includes( U ) );
     const near_ = ( v, w ) => len( sub( v, w ) ) < 1e-6;
     const clearOne = ( U, v, skip ) => ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v ) && path( U, v )
       && ! placed.some( ( X ) => X.us.some( ( Y ) => ! skip.includes( Y ) && ( this.unitsHit( U, v, Y, X.v ) || Y.row && ! still( v ) && this.unitsHit( U, short( v ), Y, X.v ) ) ) );
     for ( let again = true, n = 0; again && n < 200; n ++ ) {
       again = false;
-      const list = units.filter( ( U ) => ! U.row && ! U.lead ).sort( ( a, b ) => sizeOfP( pieceOf( a ) ) - sizeOfP( pieceOf( b ) ) || size.get( a ) - size.get( b ) );
+      const list = units.filter( ( U ) => ! U.row && ! U.lead && ! U.idle ).sort( ( a, b ) => sizeOfP( pieceOf( a ) ) - sizeOfP( pieceOf( b ) ) || size.get( a ) - size.get( b ) );
       for ( const U of list ) {
+        yield;
         const P = pieceOf( U ), M = mate( U ), twin = M !== U && ! M.lead ? M : null, PM = twin && pieceOf( twin );
         const others = placed.filter( ( Q ) => Q !== P && ! Q.us.some( ( Y ) => Y.row ) && ! near_( Q.v, P.v ) && sizeOfP( Q ) > sizeOfP( P ) && Q.us.some( ( Y ) => meets( U, Y ) ) ).sort( ( a, b ) => sizeOfP( b ) - sizeOfP( a ) );
         for ( const Q of others ) {
@@ -1002,6 +1064,28 @@ export class SpreadWorld {
         }
         if ( again ) break;
       }
+    }
+    // Last, what touches nothing (the hyoid, the coccyx, a floating rib without its vertebra) goes along with
+    // the part it hangs on (see hanging), where it is clear there, so that it is not left behind in the air.
+    // All of them at once, one hangs on another; one that is not clear stays, with what hangs on it and its
+    // mirror image, and the rest is asked again. What hangs on the selected part keeps its own place.
+    let hang = this.hanging().map( ( H ) => ( { ...H, us: units.filter( ( U ) => H.ids.includes( U.key ) ) } ) )
+      .filter( ( H ) => H.on !== sel && ! H.ids.includes( sel ) && H.us.length && ! H.us.some( ( U ) => U.touch || U.row || U.lead ) );
+    while ( hang.length ) {
+      yield;
+      const at = new Map();
+      for ( const H of hang ) { const on = unitOf.get( H.on ), v = at.get( on ) || on.v; for ( const U of H.us ) at.set( U, v ); }
+      const go = [ ...at.keys() ], bad = hang.find( ( H ) => H.us.some( ( U ) => ! near_( U.v, at.get( U ) ) && ! clearOne( U, at.get( U ), go ) || go.some( ( Q ) => this.unitsHit( U, at.get( U ), Q, at.get( Q ) ) ) ) );
+      if ( bad ) { const tw = mid && this.twin.get( bad.ids[ 0 ] ); hang = hang.filter( ( H ) => H !== bad && ! ( tw && H.ids.includes( tw ) ) ); continue; }
+      for ( const [ U, v ] of at ) {
+        if ( near_( U.v, v ) ) continue;
+        const P = pieceOf( U ), Q = placed.find( ( X ) => near_( X.v, v ) );
+        P.us.splice( P.us.indexOf( U ), 1 );
+        U.v = v.slice(); if ( ! still( v ) ) U.kind = U.kind || 'pushed';
+        if ( Q ) Q.us.push( U ); else placed.push( { us: [ U ], v: U.v } );
+      }
+      for ( let i = placed.length - 1; i >= 0; i -- ) if ( ! placed[ i ].us.length ) placed.splice( i, 1 );
+      break;
     }
     return placed;
   }
@@ -1153,6 +1237,37 @@ export class SpreadWorld {
     return n;
   }
 
+  // What touches nothing else of the world, or only a few parts (the hyoid, the larynx, the coccyx, a floating
+  // rib): [ { ids: the parts that hang together, on: the part nearest to them, no further than seeHang } ], from
+  // the largest set of parts that hang together outwards, so that `on` stands before what hangs on it.
+  // Only in a view of several regions, where the rest of the body goes from under it; a region on its own is
+  // left as it was.
+  hanging() {
+    if ( this._hanging ) return this._hanging;
+    if ( this.homes.length < 2 ) return ( this._hanging = [] );
+    const pool = [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) ), sets = [];
+    while ( pool.length ) {
+      const g = [ pool.shift() ];
+      for ( let i = 0; i < g.length; i ++ ) { const n = this.near( g[ i ] ); for ( let j = pool.length - 1; j >= 0; j -- ) if ( n.includes( pool[ j ] ) ) g.push( pool.splice( j, 1 )[ 0 ] ); }
+      sets.push( g );
+    }
+    sets.sort( ( a, b ) => b.length - a.length );
+    const list = [];
+    // (sets further off than that from everything stand on their own: the arm beside the skull)
+    while ( sets.length ) {
+      const held = sets.shift();
+      for ( ;; ) {
+        let best = null, gap = this.R.seeHang;
+        for ( const g of sets ) for ( const a of g ) for ( const b of held ) { const d = this.apartness( a, b, gap ); if ( d < gap ) { gap = d; best = { g, on: b }; } }
+        if ( ! best ) break;
+        sets.splice( sets.indexOf( best.g ), 1 );
+        held.push( ...best.g );
+        list.push( { ids: best.g, on: best.on } );
+      }
+    }
+    return ( this._hanging = list );
+  }
+
   // how firmly the parts that touch the part id hold it: id -> the surface cubes the two share
   // at home (at least 1 for a part that touches). The same number both ways.
   con( id ) { this.near( id ); return this._con.get( id ); }
@@ -1293,7 +1408,7 @@ export class SpreadWorld {
   //   not added to them, the other part of a colliding pair gives way, and two held parts are
   //   not asked against each other (optional; none by default).
   planFrom( sel, pos, again = false, hold = null ) {
-    const t0 = now(), base = this.planned( sel ), step = this.R.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
+    const t0 = now(), base = this.planned( sel ), R = this.rulesOf( sel ), step = R.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
     const ids = [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) );
     const v = new Map(), ver = new Map(), moved = new Set();
     const at = ( k ) => v.get( k ) || zero, bt = ( k ) => ( k === sel ? zero : base.to.get( k ) || zero );
@@ -1311,7 +1426,7 @@ export class SpreadWorld {
       for ( const k of U.ids ) need = Math.max( need, a - dot( sub( at( k ), rest ), d ) );
       need = Math.min( a, Math.ceil( need / step - 1e-9 ) * step );
       let add = need === a ? U.v : mul( d, need );
-      if ( need > 0 && this.crosses( U.ids, plus( at( U.key ), add ) ) ) { const f = this.flatSide( d ); add = f ? mul( f, need * dot( f, d ) ) : zero; }
+      if ( need > 0 && this.crosses( U.ids, plus( at( U.key ), add ) ) ) { const f = this.flatSide( d, U.ids ); add = f ? mul( f, need * dot( f, d ) ) : zero; }
       if ( need > 0 ) for ( const k of U.ids ) if ( ! held( k ) ) set( k, plus( at( k ), add ) );
     }
     const cen = ( k ) => plus( this.parts.get( k ).c, at( k ) );
@@ -1338,7 +1453,7 @@ export class SpreadWorld {
         : g ? [ g.base, ...g.members ].filter( ( k ) => ! held( k ) && same( at( k ), vm ) ) : [ m ];
       let d = mul( unit( plus( d1, d2 ) ) || d1, step );
       // (never across the side plane: along it instead)
-      if ( this.crosses( go, plus( vm, d ) ) ) d = mul( this.flatSide( unit( d ) ) || this.up, step );
+      if ( this.crosses( go, plus( vm, d ) ) ) d = mul( this.flatSide( unit( d ), go ) || this.up, step );
       for ( const k of go ) set( k, plus( at( k ), d ) );
       far.set( m, ( far.get( m ) || 0 ) + step );
       if ( far.get( m ) > 0.08 ) { rounds = 400; break; }
@@ -1354,7 +1469,7 @@ export class SpreadWorld {
     const left = [];
     for ( let i = 0; i < ids.length; i ++ ) for ( let j = i + 1; j < ids.length; j ++ ) if ( hit( ids[ i ], ids[ j ] ) ) left.push( [ ids[ i ], ids[ j ] ] );
     // the rails, from where sel stands
-    const L = clamp( this.R.railK * S.R, this.R.railMin, this.R.railMax ), myGroup = this.groupOf.get( sel );
+    const L = clamp( R.railK * S.R, R.railMin, R.railMax ), myGroup = this.groupOf.get( sel );
     const slide = ( dir, most, given ) => {
       for ( let t = step; t <= most + 1e-9; t += step ) {
         const o = plus( rest, mul( dir, t ) );
@@ -1367,7 +1482,7 @@ export class SpreadWorld {
       return Infinity;
     };
     const rails = [];
-    const measure = ( dir, given ) => { const f = Math.min( slide( dir, L + step, given ) - step, this.sideRoom( sel, rest, dir ) ); return f >= this.R.railShort - 1e-9 ? { dir: dir.slice(), len: Math.min( L, f ) } : null; };
+    const measure = ( dir, given ) => { const f = Math.min( slide( dir, L + step, given ) - step, this.sideRoom( sel, rest, dir ) ); return f >= R.railShort - 1e-9 ? { dir: dir.slice(), len: Math.min( L, f ) } : null; };
     base.rails.forEach( ( r, i ) => { const m = measure( r.dir, i === 0 && base.way && base.way.given ); if ( m ) rails.push( m ); } );
     // a buried part's way through (see plan): as long here as in the plan around it
     if ( base.rails[ 0 ] && base.rails[ 0 ].through && rails[ 0 ] && len( sub( rails[ 0 ].dir, base.rails[ 0 ].dir ) ) < 1e-9 ) rails[ 0 ] = { ...rails[ 0 ], len: Math.max( rails[ 0 ].len, base.rails[ 0 ].len ), through: true };
@@ -1379,7 +1494,7 @@ export class SpreadWorld {
     const back = len( rest );
     if ( back >= 0.0005 ) {
       const dir = mul( rest, - 1 / back ), f = slide( dir, back, false ), n = f === Infinity ? back : f - step;
-      if ( n >= Math.min( back, this.R.railShort ) - 1e-9 && n > 0 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: f === Infinity } ); } // (two arrows at most)
+      if ( n >= Math.min( back, R.railShort ) - 1e-9 && n > 0 ) { rails.length = Math.min( rails.length, 1 ); rails.push( { dir, len: n, home: f === Infinity } ); } // (two arrows at most)
     }
     const to = new Map();
     for ( const [ k, o ] of v ) if ( ! still( o ) ) to.set( k, o );
@@ -1497,7 +1612,7 @@ export class SpreadWorld {
         }
       }
       // (a unit that would cross the side plane goes along it instead)
-      if ( U.kind !== 'out' && this.crosses( U.ids, mul( d, this.R.even ? 1.5 * wide * clamp( this.R.gapK * S.R, this.R.gapMin, this.R.gapMax ) : this.R.gapMax * this.R.wide ) ) ) d = this.flatSide( d ) || this.up;
+      if ( U.kind !== 'out' && this.crosses( U.ids, mul( d, this.R.even ? 1.5 * wide * clamp( this.R.gapK * S.R, this.R.gapMin, this.R.gapMax ) : this.R.gapMax * this.R.wide ) ) ) d = this.flatSide( d, U.ids ) || this.up;
       return ( U.dir = d );
     };
     const put = ( U, a ) => { U.a = a; U.v = a > 0 ? mul( U.dir, a ) : [ 0, 0, 0 ]; };
@@ -1685,7 +1800,7 @@ export class SpreadWorld {
     };
     const into = ( U, B ) => {
       const was = U.b;
-      if ( B && mid && ! B.fixed && this.onMid( U.key ) ) flatten( B ); if ( B && ! B.fixed && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir ) || this.up; sync( B ); } U.b = B; U.v = B ? B.v : [ 0, 0, 0 ]; U.ver ++; if ( B && U.rank === Infinity ) { U.rank = 2; U.kind = 'pushed'; U.joined = ++ joins; }
+      if ( B && mid && ! B.fixed && this.onMid( U.key ) ) flatten( B ); if ( B && ! B.fixed && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir, U.ids ) || this.up; sync( B ); } U.b = B; U.v = B ? B.v : [ 0, 0, 0 ]; U.ver ++; if ( B && U.rank === Infinity ) { U.rank = 2; U.kind = 'pushed'; U.joined = ++ joins; }
       // what hangs on it (its tails, still in the block it leaves) goes with it
       if ( was && was !== B ) for ( const K of U.kids ) if ( K.b === was ) { for ( const x of U.ban ) K.ban.add( x ); if ( U.anchor ) K.anchor = true; into( K, B ); }
     };
@@ -1693,7 +1808,7 @@ export class SpreadWorld {
     // a block with no set way that has come to carry a unit across the side plane goes along the plane
     const sideFix = ( B ) => {
       if ( ! this.side || B.fixed ) return;
-      for ( const U of units ) if ( U.b === B && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir ) || this.up; sync( B ); return; }
+      for ( const U of units ) if ( U.b === B && this.crosses( U.ids, B.v ) ) { B.dir = this.flatSide( B.dir, U.ids ) || this.up; sync( B ); return; }
     };
     // Around a part on the midline a block that takes in a unit on the midline, or that joins a
     // block led from the midline, keeps to the midline itself, together with its mirrored block.

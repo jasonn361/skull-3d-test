@@ -315,6 +315,8 @@ void main() {
   // the part is shown alone, the shade on teeth
   // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
+  // (a muscle's inner side, seen in a fold or through an opening: its own colour in deep shade; the cel shade is purple on red)
+  back = mix( back, uBase * 0.35, uSmooth );
   // (the inner face of a tendon or an aponeurosis is pale too)
   back = mix( back, mix( uTendonShade, uTendonCol, 0.6 ), uTendonK * aaStep( 0.5, vTendon ) );
   // (soft tissue under smooth light: the inner face takes the same light as the outer one. Its thin sheets cross here

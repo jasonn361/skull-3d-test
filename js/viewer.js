@@ -964,6 +964,8 @@ export class Viewer {
       const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
       ms.forEach( ( m ) => m.dispose() );
     } );
+    // (js/joined.js: the left twins of bones modelled on the right only)
+    const twins = [ ...this.parts ].filter( ( [ id, p ] ) => p.def.mirror_of && ! found.has( id ) && found.has( p.def.mirror_of ) );
     const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
     for ( const id of unknown ) { found.get( id ).dispose(); found.delete( id ); }
     // the baked shading attributes, on every mesh (no per-vertex work here)
@@ -978,6 +980,7 @@ export class Viewer {
       for ( const g of found.values() ) g.dispose();
       throw e;
     }
+    for ( const [ id, p ] of twins ) found.set( id, mirrorGeometry( found.get( p.def.mirror_of ) ) );
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
     // the parts with a window (manifest part "window": the triangles before it, per level): a twin geometry without it
     for ( const [ id, g ] of found ) {
@@ -1710,8 +1713,9 @@ export class Viewer {
     const r = this.canvas.getBoundingClientRect();
     this._ndc.set( ( ( clientX - r.left ) / r.width ) * 2 - 1, - ( ( clientY - r.top ) / r.height ) * 2 + 1 );
     this.raycaster.setFromCamera( this._ndc, this.camera );
-    const hits = this.raycaster.intersectObjects( this.pickables(), false );
-    return hits.length ? hits[ 0 ].object.userData.partId : null;
+    const id = this.raycaster.intersectObjects( this.pickables(), false )[ 0 ]?.object.userData.partId;
+    // (a bone that is only there for the Play, js/sections.js auxMembers, has no card in this view: a tap on it does nothing)
+    return id && ! this.parts.get( id )?.aux ? id : null;
   }
 
   // Screen position (client px) of a world point.
@@ -1752,8 +1756,9 @@ export class Viewer {
   }
 
   // { on, id: the centre part or null, t: the animation value on screen (0 to 1), offsets: part
-  // id -> target offset (Vector3, metres; empty while off) }
-  get apart() { const a = this._ap; return { on: a.on, id: a.id, t: a.u, offsets: a.to }; }
+  // id -> target offset (Vector3, metres; empty while off), around: the part it was last spread around,
+  // also when that is no longer selected (id null) }
+  get apart() { const a = this._ap; return { on: a.on, id: a.id, t: a.u, offsets: a.to, around: a.on ? a.id || a.was || null : null }; }
 
   // Spread on (around the selected part) or off. ms: the animation (0 = at once; "reduce motion"
   // makes it 0). True when the state changed, false when it could not or did not.
@@ -1805,16 +1810,27 @@ export class Viewer {
     if ( this._inAway ) return;
     if ( ! a.on && ! a.anim ) return;
     if ( shown < 2 ) this._apartAim( null, 0 );
-    else if ( a.on && a.id && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+    else if ( a.on && a.id && a.id !== this._apFree && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
   }
 
   // no part is selected any more while spread: every part stays where it is, without rails
   _apartDrop() {
     const a = this._ap;
     if ( ! a.on || ! a.id ) return;
+    a.was = a.id;
     a.id = null; a.rails = []; a.rail = { i: - 1, t: 0 }; a.rest = new THREE.Vector3();
     this.emit( 'apart', { on: true, id: null } );
     this.emit( 'rails', this.railState );
+  }
+
+  // The spread as it stands with no part selected (a tap beside the model after a pick, see _apartDrop), put back in
+  // another view (main.js takeView): spread around the part id at once, without selecting it.
+  apartAround( id ) {
+    const p = this.parts.get( id );
+    if ( this.selected || this._ap.on || ! p || ! p.mesh || this.stressCount !== 1 || this.shownCount() < 2 ) return false;
+    this._apFree = id;
+    this._apartAim( id, 0 );
+    return true;
   }
 
   // Aim the spread at the part id (null: back together), animated over ms from the offsets on
@@ -1862,6 +1878,8 @@ export class Viewer {
     this._zoomLimit();
     if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
     this.emit( 'rails', this.railState );
+    // (apartAround: the parts are in their places, or something else was asked for meanwhile)
+    if ( this._apFree && ! later ) { const free = on && this._apFree === id && ! this.selected; this._apFree = null; if ( free ) this._apartDrop(); }
   }
 
   // (perf, 2026-12-19: one pick in the whole body with every layer froze the page for up to a minute.) The
@@ -2122,13 +2140,17 @@ export class Viewer {
 
   // The region's own description for the spread: { midline, groups, out } (see js/spread.js;
   // null: none, every part is then its own unit and nothing has a set way out). A spread that is
-  // on is worked out again at once.
+  // on is worked out again at once, also one with no part selected any more.
   setSpreadData( data ) {
     this._spreadData = data && typeof data === 'object' ? data : null;
     this._spreadWorld = null; this._spreadWorlds = null;
     this._prepDone = false;
     this._plansDone = false;
-    if ( this._ap.on ) this._apartAim( this.canApart() ? this.selected : null, 0 );
+    if ( this._ap.on ) {
+      const free = this.selected ? null : this.apart.around;
+      this._apartAim( this.canApart() ? this.selected : null, 0 );
+      if ( free ) this.apartAround( free );
+    }
     if ( this.treesReady ) this._solidsSoon(); // the solids are made again, ahead
   }
 
@@ -2172,7 +2194,14 @@ export class Viewer {
     // (person 2026-12-18: the muscles' spread must be as plain as the bones'. Every muscle touches its neighbours, so
     // "what hangs together goes as one piece" moved the whole limb as one block: soft layers spread part by part)
     const soft = many && SOFT_LAYERS.has( key );
-    const data = this._spreadData && { ...this._spreadData, rules: { aside: 1, ...this._spreadData.rules, ...( soft ? { seePieces: 0 } : {} ) } };
+    const rules = ( r ) => ( { aside: 1, ...r, ...( soft ? { seePieces: 0 } : {} ) } );
+    const data = this._spreadData && { ...this._spreadData, rules: rules( this._spreadData.rules ) };
+    // (a view of several regions: each one's parts with its own rules; its side plane only where the mirror image
+    // is drawn, which most of these views have not)
+    if ( data && data.homes ) {
+      const partsOf = new Map( ( this.manifest.members || [] ).map( ( m ) => [ m.id, m.parts ] ) );
+      data.homes = data.homes.map( ( h ) => ( { ...h, parts: h.members.flatMap( ( m ) => partsOf.get( m ) || [] ), rules: rules( h.rules ), side: this.ghostModel ? h.side : null } ) );
+    }
     const W = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up );
     this._spreadWorlds.set( key, W );
     return ( this._spreadWorld = W );
@@ -2541,7 +2570,8 @@ export class Viewer {
   _updateMaxDistance() {
     if ( ! this.fitFromBounds ) return;
     const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
-    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor );
+    // (reach: how far back a Play had to go to hold the arm overhead, js/play_view.js)
+    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0 );
   }
 
   view( name, ms = 350 ) {
@@ -3434,6 +3464,22 @@ function disposeTwin( g ) {
   o.userData.twin = g.userData.twin = null;
   if ( o.boundsTree ) o.disposeBoundsTree();
   o.dispose();
+}
+
+// (2026-12-22) the mirror image of a geometry (left for right): its own points and normals the other way round in x, and
+// every triangle turned round so that its front stays its front
+function mirrorGeometry( g ) {
+  const o = new THREE.BufferGeometry();
+  for ( const k in g.attributes ) {
+    const a = g.attributes[ k ].clone();
+    if ( [ 'position', 'normal', 'snormal' ].includes( k ) ) for ( let i = 0; i < a.count; i ++ ) a.setX( i, - a.getX( i ) );
+    o.setAttribute( k, a );
+  }
+  const ix = g.index ? g.index.array.slice() : Uint32Array.from( { length: g.getAttribute( 'position' ).count }, ( _, i ) => i );
+  for ( let i = 0; i < ix.length; i += 3 ) { const t = ix[ i + 1 ]; ix[ i + 1 ] = ix[ i + 2 ]; ix[ i + 2 ] = t; }
+  o.setIndex( new THREE.BufferAttribute( ix, 1 ) );
+  o.computeBoundingBox(); o.computeBoundingSphere();
+  return o;
 }
 
 function prepGeometry( g ) {

@@ -200,6 +200,35 @@ export const CHECKS = [
         t.ok( slide.ratios.length <= 4 && slide.ratios.every( ( r ) => r >= 1 ), 'the slider keeps the picture at 1x or sharper, a few sizes at most (' + slide.ratios.join( ', ' ) + ')' );
       }
       await t.shot( 'spread-slider' );
+      // (2026-12-22, live 9.26.1) nothing touched, nothing drawn: a view with too few parts for the outlines'
+      // batch (under 64) kept asking for one, a draw every 0.65 s for ever (9 in 6 s on the skull and on the
+      // arm with the collarbone picked)
+      for ( const q of [ '?section=skull', '?section=upper_limb&select=clavicle_r' ] ) {
+        await p.goto( new URL( q, p.url() ).href ); await L.waitReady( p ); await L.dismissHints( p );
+        await p.waitForTimeout( 8000 );
+        const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+        await p.waitForTimeout( 6000 );
+        const still = await p.evaluate( ( f0 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f0, parts: v.parts.size, ink: v.ink.active }; }, f0 );
+        t.ok( still.ink && still.draws === 0, q + ' (' + still.parts + ' parts, outlines on): left alone for 6 s, the 3D view is not drawn again (' + still.draws + ' draws)' );
+        // (2026-12-22) and what then stands there is the finished picture: drawn again, it stays the same. The skull's
+        // fine lines were laid exactly on the bone only when a later draw noticed that the search trees were built, so
+        // with nothing drawn at rest they could stay rough (0.15 % of the picture changed at the next draw)
+        const a = await L.shot( p );
+        for ( let i = 0; i < 3; i ++ ) { await p.evaluate( () => window.skullApp.viewer.requestRender() ); await p.waitForTimeout( 600 ); }
+        const changed = await L.diff( p, a, await L.shot( p ) );
+        t.ok( changed < 0.0001, q + ': the picture at rest is the finished one (drawn again, ' + ( changed * 100 ).toFixed( 3 ) + ' % of it changes)' );
+        // the same whatever the timing was: the trees taken away and built again with nothing else drawn
+        const lines = await p.evaluate( async () => {
+          const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          for ( const x of v.parts.values() ) if ( x.mesh ) x.mesh.geometry.boundsTree = null;
+          v.treesReady = false; v._needTrees = true; I.rebuild(); // (asks for one draw)
+          const t0 = performance.now(); let rough = false;
+          while ( performance.now() - t0 < 60000 && ! v.treesReady ) { await wait( 20 ); rough ||= !! I.levels.get( v.level )?.raw; }
+          await wait( 1500 );
+          return { trees: v.treesReady, rough, raw: I.levels.get( v.level )?.raw };
+        } );
+        t.ok( lines.trees && lines.rough && lines.raw === false, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
+      }
     },
   },
   {
@@ -215,7 +244,10 @@ export const CHECKS = [
       const t0 = await p.evaluate( () => performance.now() );
       await p.waitForTimeout( 20000 );
       const t1 = await p.evaluate( () => performance.now() );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
       await p.waitForTimeout( 10000 );
+      const still = await p.evaluate( ( f1 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f1, ink: v.ink.active }; }, f1 );
+      t.ok( still.ink && still.draws === 0, 'left alone from 20 to 30 s after opening, with outlines on, the whole body is not drawn again (' + still.draws + ' draws)' );
       const late = await p.evaluate( ( t1 ) => window.__lt.filter( ( x ) => x[ 0 ] > t1 ).reduce( ( a, x ) => a + x[ 1 ], 0 ), t1 );
       t.ok( late < 500, '20 to 30 s after opening the page is quiet (' + Math.round( late ) + ' ms of long tasks, budget 500)' );
       const r = await p.evaluate( async () => {
@@ -649,6 +681,103 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22) In the Light setting the "add to Home Screen" card could not be read: its fill is always dark
+    // and its text took the Light setting's dark colour (1.03:1). No check opened the app in the Light setting.
+    // Here every text of that card (each of its forms), of the messages and of the main screens is measured
+    // against what is painted behind it (lib.mjs textContrast), in the Light and in the Dark setting.
+    id: 'readable', title: 'Every text can be read in the Light and the Dark setting: hint card, messages, main screens', orientations: [ 'portrait' ],
+    async run( t ) {
+      // One page at a time: two open pages share the renderer, and every reading then takes five times as long.
+      // The Dark setting is read on the page the run opened; that page is closed before the Light setting's opens.
+      const dark = t.page;
+      for ( const look of [ 'dark', 'light' ] ) {
+        const name = look === 'light' ? 'Light' : 'Dark';
+        if ( look === 'light' ) {
+          const sofar = dark.problems.length;
+          await dark.context().close();
+          dark.problems.length = sofar; // requests cut off by the closing are not errors of the page
+          t.page = ( await t.open( SECTION + '&bg=light' ) ).page;
+        }
+        const p = t.page;
+        t.ok( ( await p.getAttribute( 'html', 'data-theme' ) ) === look, name + ' setting: the page opens in it' );
+        const bad = [];
+        let texts = 0, screens = 0;
+        // one screen: every text on it (inside: only the texts of that box, which must be there)
+        const read = async ( screen, inside, least = 1 ) => {
+          await L.atRest( p ); // a screen is read once nothing on it moves or changes colour any more
+          let rows = await L.textContrast( p );
+          if ( inside ) { rows = rows.filter( ( r ) => r.where.startsWith( inside ) ); if ( rows.length < least ) bad.push( screen + ': not on screen (' + rows.length + ' texts in ' + inside + ')' ); }
+          texts += rows.length; screens ++;
+          const weak = L.hardToRead( rows );
+          if ( weak.length ) bad.push( screen + ': ' + L.readingList( weak ) );
+        };
+        const told = ( what ) => { t.ok( ! bad.length, name + ' setting: ' + what + ' (' + screens + ' screens, ' + texts + ' texts)', bad.join( ' || ' ) ); bad.length = 0; texts = 0; screens = 0; };
+        const tap = async ( sel ) => { const e = await L.visible( p, sel ); if ( ! e ) throw new Error( 'not on screen: ' + sel ); await e.tap(); await p.waitForTimeout( 700 ); };
+        const step = async ( screen, go ) => { try { await go(); await read( screen ); } catch ( e ) { bad.push( screen + ': could not be opened (' + String( e.message || e ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
+
+        // the Home Screen hint card: as it comes up on a first visit, then each form it has for a device
+        await p.waitForSelector( '#install-hint', { timeout: 15000 } ).catch( () => {} );
+        await read( 'the hint card as it comes up', '#install-hint', 4 );
+        await t.shot( look + '-hint-card', p );
+        for ( const form of [ 'ios-safari', 'ios-chrome', 'ios-other', 'android', 'chrome', 'chrome+install', 'edge', 'mac-safari', 'other' ] ) {
+          await p.evaluate( async ( form ) => { const m = await import( './js/install_hint.js' ); m.showHint( { found: { kind: form.split( '+' )[ 0 ], ver: 0 }, prompt: form.includes( '+' ) ? { prompt() {} } : null } ); }, form );
+          await read( 'the hint card (' + form + ')', '#install-hint', 2 );
+        }
+        told( 'the Home Screen hint card in each of its forms' );
+        await L.dismissHints( p );
+
+        // messages: the first hint, a message, one with a button, one with a close button, the new version message
+        await p.evaluate( () => { const h = document.getElementById( 'hint' ); h.hidden = false; h.classList.remove( 'fade' ); } );
+        await read( 'the first hint', '#hint' );
+        await p.evaluate( () => { document.getElementById( 'hint' ).hidden = true; } );
+        const say = ( text, label, cls ) => p.evaluate( async ( [ text, label, cls ] ) => { const u = await import( './js/ui.js' ); u.notice( text, 0, label ? { label, cls: cls || undefined, fn: () => {} } : null ); }, [ text, label || '', cls || '' ] );
+        await say( 'Đã lưu tiến độ và ghi chú ra tệp.' ); await read( 'a message', '#notice' );
+        await say( 'Không tải được dữ liệu của vùng này.', 'Thử lại' ); await read( 'a message with a button', '#notice', 2 );
+        await say( 'Ghi chú này chưa lưu được.', '✕', 'notice-x' ); await read( 'a message with a close button', '#notice' );
+        await p.evaluate( async () => { const u = await import( './js/ui.js' ); u.notice( '', 1 ); } );
+        await p.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
+        await p.evaluate( () => window.skullApp.update.check() );
+        await read( 'the new version message', '#update-banner', 2 );
+        await t.shot( look + '-new-version', p );
+        await p.unroute( '**/index.html' );
+        await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
+        told( 'the first hint, messages and the new version message' );
+
+        // the main screens
+        await step( 'main view', async () => {} );
+        await step( 'region picker', () => tap( '#section-btn' ) );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        if ( ( await p.getAttribute( '#section-btn', 'aria-expanded' ) ) === 'true' ) await tap( '#section-btn' ).catch( () => {} );
+        await step( 'Display menu', () => tap( '#btn-display' ) );
+        await tap( '#btn-display' ).catch( () => {} );
+        await step( 'parts list', () => tap( '#parts-tab' ) );
+        await tap( '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'part card', async () => { const pt = await L.bonePoint( p, await freeBox( p ) ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); } );
+        await t.shot( look + '-card', p );
+        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => tap( '#card-tab-' + tab ) );
+        await step( 'new page: kinds', () => tap( '#note-page-add' ) );
+        await step( 'note page', async () => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 ); } );
+        await step( 'note page: add menu', async () => { await p.locator( '.np-tool[aria-label="Thêm"], .np-tool[aria-label="Add"]' ).first().tap(); await p.waitForTimeout( 600 ); } );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        await step( 'note page: more menu', () => tap( '#np-more' ) );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        if ( await L.visible( p, '.np-menu' ) ) await tap( '#np-more' ).catch( () => {} );
+        await tap( '.np-back' ).catch( () => {} );
+        await tap( '#card-close' ).catch( () => {} );
+        await step( 'My notes', () => tap( '#my-notes-quick' ) );
+        for ( const x of [ '.my-notes-close', '[aria-label="Đóng"]', '[aria-label="Close"]' ] ) { const e = await L.visible( p, x ); if ( e ) { await e.tap(); break; } }
+        await p.waitForTimeout( 500 ); await L.dismissHints( p );
+        await step( 'review: today', async () => { await tap( '#btn-review' ); await p.waitForTimeout( 800 ); } );
+        for ( const [ i, tab ] of [ [ 1, 'practice' ], [ 2, 'mock exam' ], [ 3, 'progress' ] ] ) await step( 'review: ' + tab, async () => { await p.locator( '.dash-nav-btn' ).nth( i ).tap(); await p.waitForTimeout( 600 ); } );
+        await step( 'review question', async () => { await p.locator( '.dash-nav-btn' ).nth( 0 ).tap(); await p.waitForTimeout( 500 ); await tap( '#review-start' ); await p.waitForTimeout( 1000 ); } );
+        await step( 'review question answered', async () => { if ( ! await L.answerStep( p, await freeBox( p ) ) ) throw new Error( 'no answer to give' ); await p.waitForTimeout( 600 ); } );
+        await t.shot( look + '-review', p );
+        told( 'the main screens' );
+        if ( p !== dark ) t.ok( ! p.problems.length, name + ' setting: no errors on the page', p.problems.slice( 0, 8 ).join( ' | ' ) );
+      }
+    },
+  },
+  {
     // (2026-12-18) The live app once stopped at "The 3D model did not load this time" over one HTTP 503 from
     // GitHub Pages on models/larynx_cartilages/manifest.json. A file the server cannot give for a moment is asked
     // for again (js/net.js); a layer of a view (a member region: cartilage, muscles...) that still cannot be had is
@@ -786,6 +915,197 @@ export const CHECKS = [
       t.ok( ok, 'turning into a page of another region brings that region in at the page, with the 3D window showing the new part', JSON.stringify( last ) );
       await t.shot( 'notes3d-other-region' );
       t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
+    },
+  },
+  {
+    // (2026-12-22, live 9.26.2, tried by real taps) On a note page a menu, strip or panel lay under whatever stood
+    // at its place: under the text row (its first line could not be read), under the small 3D window once the window
+    // had been dragged there, with the scroll handle's line across it, and under the full screen 3D. With the 3D in
+    // full screen the bar did not answer a tap at all (switched off since the first full 3D, before its tools drew
+    // there): no tool could be changed, no menu opened, finger drawing could not be turned off, and Escape closed
+    // the whole page. Undo left its stroke on the split 3D until the model was turned.
+    // Here every menu is opened as a person opens it (a tap; the 3D menu by a hold) in each 3D mode: 3D off, the
+    // small window (dragged under the menus), split, full screen. It must lie on top at every point. In full screen
+    // the tools answer, what would add to the page that cannot be seen is dimmed, Undo and Redo show on the 3D at
+    // once, Escape closes a menu, then the full screen, never the page. At the end every page and stroke is kept.
+    id: 'notesbar', title: 'Note page bar in every 3D mode: menus open on top by a tap, the bar answers in full screen, nothing is lost',
+    async run( t ) {
+      const p = t.page;
+      if ( ! await openNotePage( t, rx( 'kẻ dòng', 'lined' ) ) ) return;
+      const vp = p.viewportSize();
+      const state = () => p.evaluate( async () => {
+        const np = ( await import( './js/note_page.js' ) ).openPage();
+        if ( ! np ) return null;
+        const c = document.querySelector( '#np-full .np-full-ink' ), s = np.full ? np.full.session : np.mini ? np.mini.session : null;
+        let paint = 0;
+        if ( c && c.width ) { const d = c.getContext( '2d' ).getImageData( 0, 0, c.width, c.height ).data; for ( let i = 3; i < d.length; i += 4 ) if ( d[ i ] > 40 ) paint ++; }
+        return { shown: np.full ? np.full.kind : np.mini ? 'mini' : 'off', drawn: np.full || np.mini ? !! s && s.frames > 0 : true, tool: np.ink.tool, finger: !! np.ink.finger, popup: np.popup ? np.popup.el.id || 'open' : null,
+          strokes: np.ink.recs.filter( ( r ) => ! r.erased ).length, paint, cam: s && s.cam && s.cam.p ? s.cam.p.map( ( x ) => x.toFixed( 3 ) ).join() : '' };
+      } );
+      const until = async ( fn, ms = 20000 ) => { const end = Date.now() + ms; let s = await state(); while ( ! ( s && fn( s ) ) && Date.now() < end ) { await p.waitForTimeout( 400 ); s = await state(); } return s; };
+      // a tap as a finger gives it (it fails, after 4 s, on a button that takes no touch), and a hold
+      const tap = async ( sel, wait = 500 ) => { try { await p.locator( sel ).first().tap( { timeout: 4000 } ); } catch ( e ) { return false; } await p.waitForTimeout( wait ); return true; };
+      const hold = async ( sel ) => { const b = await p.locator( sel ).first().boundingBox().catch( () => null ); if ( ! b ) return false; await L.fingerPath( p, [ [ b.x + b.width / 2, b.y + b.height / 2 ] ], 16, 750 ); await p.waitForTimeout( 500 ); return true; };
+      // an open menu goes with a touch beside it: on the part's name in the bar, which does nothing itself
+      const shut = async () => {
+        const b = await p.locator( '#np-pagehead .np-name' ).first().boundingBox().catch( () => null );
+        if ( b ) await p.touchscreen.tap( b.x + 3, b.y + b.height / 2 );
+        await p.waitForTimeout( 350 );
+        if ( ( await state() )?.popup ) await p.evaluate( async () => ( await import( './js/note_page.js' ) ).openPage()?.closePopup() );
+      };
+      // [ what, how it is opened, its button, the menu ]
+      const MENUS = [
+        [ 'the pen\'s strip', 'tap', '.np-tool[data-tool="pen"]', '#np-strip' ],
+        [ 'the Add menu', 'tap', '.np-tool[data-tool="add"]', '#np-add-menu' ],
+        [ 'the 3D menu', 'hold', '#np-3d', '#np-view-menu' ],
+        [ 'the page list', 'tap', '#np-place', '#np-pages' ],
+        [ 'the contents', 'tap', '#np-toc', '#np-toc-panel' ],
+        [ 'the new page menu', 'tap', '#np-new', '#np-new-menu' ],
+        [ 'the Share panel', 'tap', '#np-share', '#np-share-panel' ],
+        [ 'the "more" menu', 'tap', '#np-more', '#np-menu' ],
+      ];
+      const MORE = MENUS[ 7 ];
+      // opens one as a person does; it must lie on top at every point
+      const menu = async ( [ what, how, btn, sel ], where ) => {
+        const did = how === 'hold' ? await hold( btn ) : await tap( btn );
+        const el = did ? await p.waitForSelector( sel, { state: 'attached', timeout: 5000 } ).catch( () => null ) : null;
+        t.ok( !! el, where + ': a ' + how + ' on its button opens ' + what );
+        if ( ! el ) return false;
+        await p.waitForTimeout( 450 ); // (it comes in with a short move: measured at rest)
+        const m = await L.onTop( p, sel );
+        t.ok( !! m && m.points > 0 && m.top === m.points, where + ': ' + what + ' lies on top at every point', m ? m.top + ' of ' + m.points + ' points on top; over it: ' + JSON.stringify( m.cover ) : 'it is gone' );
+        return true;
+      };
+      const stored = async () => { const st = await L.notesStore( p ); return { strokes: st.blobs.filter( ( b ) => b.type === 'stroke' && ! b.deleted ).length, pages: st.pages.filter( ( x ) => ! x.deleted ).length }; };
+      let drawn = 0;
+      // a finger stroke on the split or full 3D: saved, and shown on the model. Undo takes it off the 3D at once
+      // (the model is not touched in between), Redo puts it back
+      const inkOn3d = async ( where, n ) => {
+        const b = await p.locator( '#np-full .np-full-canvas' ).boundingBox().catch( () => null );
+        if ( ! b ) { t.ok( false, where + ': the 3D picture is there to draw on' ); return; }
+        const s0 = await state(), cx = b.x + b.width / 2, cy = b.y + b.height * 0.62;
+        for ( let i = 0; i < n; i ++ ) { await L.fingerPath( p, L.line( cx - 60, cy - 8 + i * 26, cx + 60, cy + 8 + i * 26 ), 30, 100 ); drawn ++; await until( ( x ) => x.strokes === s0.strokes + i + 1, 9000 ); }
+        await p.waitForTimeout( 1200 );
+        const s1 = await state();
+        t.ok( s1.strokes === s0.strokes + n && s1.paint > s0.paint, where + ': a finger stroke on the 3D is kept and shows on the model', JSON.stringify( { before: s0.strokes, after: s1.strokes, paint: [ s0.paint, s1.paint ] } ) );
+        t.ok( ( await stored() ).strokes === drawn, where + ': it is saved (' + drawn + ' strokes in the store)', JSON.stringify( await stored() ) );
+        const un = await tap( '.np-tool[data-tool="undo"]', 700 ), s2 = await state();
+        t.ok( un && s2.strokes === s1.strokes - 1 && s2.paint < s1.paint, where + ': Undo takes the stroke off the 3D at once', JSON.stringify( { tapped: un, strokes: [ s1.strokes, s2.strokes ], paint: [ s1.paint, s2.paint ] } ) );
+        const re = await tap( '.np-tool[data-tool="redo"]', 700 ), s3 = await state();
+        t.ok( re && s3.strokes === s1.strokes && s3.paint > s2.paint, where + ': Redo puts it back', JSON.stringify( { tapped: re, strokes: [ s2.strokes, s3.strokes ], paint: [ s2.paint, s3.paint ] } ) );
+      };
+
+      // finger drawing on (the scroll handle shows then); two strokes on the page
+      const finger = await L.visible( p, '#np-finger' );
+      if ( finger && await finger.getAttribute( 'aria-pressed' ) !== 'true' ) { await finger.tap(); await p.waitForTimeout( 300 ); }
+      await L.fingerPath( p, L.line( vp.width * 0.38, vp.height * 0.5, vp.width * 0.62, vp.height * 0.56 ) ); await L.fingerPath( p, L.line( vp.width * 0.38, vp.height * 0.56, vp.width * 0.62, vp.height * 0.5 ) );
+      drawn += 2;
+      await p.waitForTimeout( 1500 );
+      const first = await stored();
+      t.ok( first.strokes === 2 && first.pages === 1, 'two finger strokes on the page are saved', JSON.stringify( first ) );
+
+      for ( const mode of [ 'off', 'mini', 'split', 'full' ] ) {
+        const where = { off: '3D off', mini: 'small 3D window', split: 'split', full: 'full screen 3D' }[ mode ];
+        if ( mode === 'off' ) t.ok( ( await state() )?.shown === 'off', 'a new page opens with the 3D off' );
+        else {
+          // the mode is chosen as a person chooses it: a hold on the 3D button, then its row
+          const row = await hold( '#np-3d' ) && await tap( '#np-view-menu [data-mode="' + mode + '"]' );
+          const s = await until( ( x ) => x.shown === mode && x.drawn, 40000 );
+          t.ok( row && s?.shown === mode && s.drawn, where + ': a hold on the 3D button, then a tap on its row, brings it', JSON.stringify( s ) );
+          if ( s?.shown !== mode ) { await shut(); continue; }
+          await p.waitForTimeout( 800 );
+        }
+        if ( mode === 'mini' ) {
+          // the small window is dragged by its handle to the top right, where the menus open
+          const h = await p.locator( '#np-mini-move' ).boundingBox().catch( () => null ), w = await p.locator( '#np-mini' ).boundingBox().catch( () => null ), bar = await p.locator( '#np-bar' ).boundingBox();
+          if ( h && w ) {
+            const x0 = h.x + h.width / 2, y0 = h.y + h.height / 2;
+            await L.fingerPath( p, L.line( x0, y0, x0 + ( vp.width - 10 ) - ( w.x + w.width ), y0 + ( bar.y + bar.height + 10 ) - w.y, 16 ), 30, 250 );
+            await p.waitForTimeout( 500 );
+          }
+          const now = await p.locator( '#np-mini' ).boundingBox().catch( () => null );
+          t.ok( !! now && now.y < bar.y + bar.height + 40 && now.x + now.width > vp.width - 40, 'the small 3D window is dragged by its handle to the top right, under the menus', JSON.stringify( now ) );
+        }
+        let bar = true;
+        if ( mode === 'full' ) {
+          // the bar takes a touch in full screen at all (on live 9.26.2 it was switched off there)
+          bar = await tap( '.np-tool[data-tool="highlighter"]' ) && ( await state() )?.tool === 'highlighter';
+          t.ok( bar, where + ': the bar answers a tap (the highlighter becomes the tool)', JSON.stringify( await state() ) );
+          if ( bar ) {
+            t.ok( await tap( '.np-tool[data-tool="eraser"]' ) && ( await state() )?.tool === 'eraser', where + ': the eraser answers' );
+            const strip = await tap( '.np-tool[data-tool="eraser"]' ) && await p.waitForSelector( '#np-clear', { state: 'attached', timeout: 4000 } ).catch( () => null );
+            t.ok( !! strip && await p.locator( '#np-clear' ).isDisabled(), where + ': the eraser\'s "Clear page" is dimmed (the page cannot be seen)' );
+            await shut();
+            // the text tool: its row shows whole, the 3D's own buttons step down under it, and a menu still lies on top
+            t.ok( await tap( '.np-tool[data-tool="text"]' ) && ( await state() )?.tool === 'text', where + ': the text tool answers' );
+            await p.waitForTimeout( 400 );
+            const rowTop = await L.onTop( p, '#np-text-row' ), headTop = await L.onTop( p, '#np-full .np-full-head' );
+            t.ok( !! rowTop && rowTop.top === rowTop.points && !! headTop && headTop.top === headTop.points, where + ': the text row shows whole and the 3D\'s own buttons stand clear under it', JSON.stringify( { row: rowTop, head: headTop } ) );
+            await menu( MORE, where + ', text row showing' );
+            await t.shot( 'notesbar-full-text-row-menu' );
+            await shut();
+            const add = p.locator( '.np-tool[data-tool="add"]' ).first(), ab = await add.boundingBox();
+            await p.touchscreen.tap( ab.x + ab.width / 2, ab.y + ab.height / 2 ); await p.waitForTimeout( 500 );
+            t.ok( await add.isDisabled() && ! ( await state() )?.popup, where + ': Add is dimmed and opens nothing (it would add to the page that cannot be seen)' );
+          }
+        }
+        if ( ! bar ) continue;
+        // the pen is the tool in use (a second tap on it opens its strip)
+        if ( ( await state() )?.tool !== 'pen' ) t.ok( await tap( '.np-tool[data-tool="pen"]' ) && ( await state() )?.tool === 'pen', where + ': the pen answers' );
+        for ( const m of MENUS ) {
+          if ( mode === 'full' && m[ 1 ] === 'tap' && m[ 2 ].includes( 'add' ) ) continue;
+          await menu( m, where );
+          if ( m === MORE && mode === 'mini' ) await t.shot( 'notesbar-small-window-menu' );
+          if ( m === MENUS[ 0 ] && mode === 'full' ) await t.shot( 'notesbar-full-strip' );
+          await shut();
+        }
+        if ( mode === 'off' ) {
+          // with the text tool on, its row hangs under the bar where the menus open
+          t.ok( await tap( '.np-tool[data-tool="text"]' ) && await L.visible( p, '#np-text-row' ), 'the text tool shows its row under the bar' );
+          await menu( MORE, where + ', text row showing' );
+          await t.shot( 'notesbar-text-row-menu' );
+          await shut();
+          await tap( '.np-tool[data-tool="pen"]' );
+        }
+        if ( mode === 'split' ) await inkOn3d( where, 1 );
+        if ( mode === 'full' ) {
+          await inkOn3d( where, 2 );
+          // finger drawing off: one finger turns the model and draws nothing; and on again
+          const a = await state();
+          const off = await tap( '#np-finger' ) && ! ( await state() ).finger;
+          const cb = await p.locator( '#np-full .np-full-canvas' ).boundingBox();
+          await L.fingerPath( p, L.line( cb.x + cb.width * 0.35, cb.y + cb.height * 0.6, cb.x + cb.width * 0.65, cb.y + cb.height * 0.7 ), 30, 200 );
+          await p.waitForTimeout( 1500 );
+          const b = await state();
+          t.ok( off && b.cam !== a.cam && b.strokes === a.strokes, where + ': with finger drawing turned off by its button, one finger turns the model and draws nothing', JSON.stringify( { off, cam: [ a.cam, b.cam ], strokes: [ a.strokes, b.strokes ] } ) );
+          t.ok( await tap( '#np-finger' ) && ( await state() ).finger, where + ': finger drawing goes on again' );
+          // Escape: the open menu first, the full screen stays
+          await tap( '#np-more' );
+          const m0 = await state();
+          await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 600 );
+          const m1 = await state();
+          t.ok( !! m0?.popup && !! m1 && ! m1.popup && m1.shown === 'full', where + ': Escape closes the open menu first and the full screen stays', JSON.stringify( { before: m0, after: m1 } ) );
+          // the 3D button turns the 3D off
+          const offNow = await tap( '#np-3d' ) && ( await until( ( x ) => x.shown === 'off', 8000 ) )?.shown === 'off';
+          t.ok( offNow, where + ': a tap on the 3D button turns the 3D off' );
+          t.ok( ! await p.locator( '.np-tool[data-tool="add"]' ).first().isDisabled(), 'out of full screen Add answers again' );
+          // and Escape in full screen with nothing open leaves the full screen, not the page
+          const again = await hold( '#np-3d' ) && await tap( '#np-view-menu [data-mode="full"]' ) && ( await until( ( x ) => x.shown === 'full' && x.drawn, 40000 ) )?.shown === 'full';
+          await p.waitForTimeout( 600 );
+          await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 1500 );
+          const e = await state();
+          t.ok( again && !! e && e.shown !== 'full', where + ': Escape with nothing open leaves the full screen and the page stays open', JSON.stringify( e ) );
+        }
+      }
+      // leave and reload: every page and stroke is still there, and no page was made on the way
+      const kept = await L.notesStore( p ), had = await stored();
+      t.ok( had.strokes === drawn && had.pages === 1, 'every stroke drawn is in the store (' + drawn + ') on the one page', JSON.stringify( had ) );
+      if ( await state() ) await tap( '.np-back', 800 );
+      await p.reload(); await L.waitReady( p );
+      const after = await L.notesStore( p );
+      const lost = kept.blobs.filter( ( b ) => ! b.deleted && ! after.blobs.some( ( a ) => a.id === b.id && ! a.deleted ) );
+      const lostPages = kept.pages.filter( ( x ) => ! x.deleted && ! after.pages.some( ( a ) => a.id === x.id && ! a.deleted ) );
+      t.ok( ! lost.length && ! lostPages.length && after.pages.filter( ( x ) => ! x.deleted ).length === 1, 'after leaving and a reload every page, stroke and picture is still there', JSON.stringify( { lost, lostPages, pages: after.pages.length } ) );
     },
   },
   {
@@ -1321,6 +1641,179 @@ export const CHECKS = [
     },
   },
   {
+    // The part search (person, 2026-12-22: "I want to be able to search for acl without having to type everything
+    // out"). The matching and the short forms on the content files: tools/search/check.mjs. On the page: "acl"
+    // typed while only the leg's bones are shown offers the ligament under "in other layers" with its name in the
+    // page language alone; a tap opens the view with the ligaments, the ligament selected; there "pcl" and "dcct"
+    // each show the one ligament; from another region it stands under "in other regions"; a short form that is
+    // no first letters ("tmj") finds its joint. A short form that is also the first letters of a Vietnamese name
+    // ("mcl": mấu chuyển lớn, mào củ lớn) finds both on the Vietnamese page, the ligament first (coordinator,
+    // 2026-12-22): before the parts list when it is in a layer or region that is off, as the list's first row
+    // when the view holds it; a tap on it there opens it too.
+    id: 'search', title: 'Part search: short names (acl, dcct, tmj) find the part, also in layers and regions that are off', query: '?section=lower_limb&lang=vi',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const tool = path.join( repo, 'tools', 'search', 'check.mjs' );
+      const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
+      t.ok( r.status === 0, 'data: short forms sourced, the texts find their parts, nothing found before is lost (tools/search/check.mjs)', ( r.stdout || r.stderr || '' ).trim().split( '\n' ).slice( 0, 10 ).join( ' | ' ) );
+      const names = JSON.parse( fs.readFileSync( path.join( repo, 'content', 'index.json' ), 'utf8' ) ).entities;
+      const cap = ( s ) => s.charAt( 0 ).toUpperCase() + s.slice( 1 );
+      const ACL = 'lig.anterior_cruciate', PCL = 'lig.posterior_cruciate';
+      const MCL = 'lig.tibial_collateral', TROCH = 'femur.greater_trochanter', CREST = 'humerus.crest_of_greater_tubercle';   // "mcl", mấu chuyển lớn, mào củ lớn
+      const type = async ( p, text ) => {
+        if ( ! await L.visible( p, '#parts-search' ) ) { await p.evaluate( () => window.skullApp.setPartsOpen( true ) ); await p.waitForTimeout( 700 ); }
+        await p.fill( '#parts-search', text );
+        await p.waitForTimeout( 600 );
+      };
+      // what the lists show: the tree's part rows (with where each stands on the screen) and landmark rows, the
+      // hits outside the view under their headings (box: parts-first = before the tree, parts-other = under it)
+      const shown = ( p ) => p.evaluate( () => {
+        const seen = ( e ) => e.getClientRects().length > 0;
+        const top = ( e ) => Math.round( e.getBoundingClientRect().top );
+        const hits = [];
+        let head = '';
+        for ( const e of document.querySelectorAll( '#parts-drawer .other-head, #parts-drawer .other-hit' ) ) {
+          if ( e.classList.contains( 'other-head' ) ) { head = e.textContent; continue; }
+          hits.push( { id: e.dataset.id, head, layer: e.dataset.layer || '', name: e.querySelector( '.other-name' ).textContent, where: e.querySelector( '.other-where' ).textContent,
+            h: Math.round( e.getBoundingClientRect().height ), box: e.parentNode.id, y: top( e ) } );
+        }
+        const rows = [ ...document.querySelectorAll( '#parts-tree .tr-part' ) ].filter( seen );
+        return { rows: rows.map( ( e ) => e.querySelector( '.nm' ).textContent ), rowsY: rows.map( top ),
+          marks: [ ...document.querySelectorAll( '#parts-tree .tr-landmark' ) ].filter( seen ).map( ( e ) => e.textContent.trim() ),
+          hits, none: seen( document.getElementById( 'parts-none' ) ), scroll: document.getElementById( 'parts-tree' ).scrollTop };
+      } );
+      const hitOf = async ( p, id ) => {
+        await p.waitForFunction( ( x ) => !! document.querySelector( '#parts-drawer .other-hit[data-id="' + x + '"]' ), id, { timeout: 20000 } ).catch( () => {} );
+        return ( await shown( p ) ).hits.find( ( h ) => h.id === id );
+      };
+      // the boxes of the parts list, top to bottom
+      const boxes = ( p ) => p.evaluate( () => [ ...document.querySelectorAll( '#parts-tree > .tg' ) ].map( ( e ) => e.dataset.gid ) );
+      const marked = ( s ) => /[\u0300-\u036f]|[đĐ]/.test( s.normalize( 'NFD' ) );
+
+      // 1. only the leg's bones are shown: the ligament is offered under "in other layers", in Vietnamese alone
+      const p = t.page;
+      await L.dismissHints( p );
+      await type( p, 'acl' );
+      const near = await hitOf( p, ACL ), s1 = await shown( p );
+      t.ok( !! near && near.head === 'Ở lớp khác' && near.layer === 'ligament', 'leg bones, "acl": the anterior cruciate ligament is offered under "Ở lớp khác"', JSON.stringify( s1 ) );
+      t.ok( !! near && near.name === cap( names[ ACL ].vi ) && near.where === 'Dây chằng' && ! s1.hits.some( ( h ) => h.name === cap( names[ h.id ]?.en || '' ) ),
+        'its row: the Vietnamese name alone and the layer it is in', JSON.stringify( near ) );
+      t.ok( s1.hits.every( ( h ) => h.h >= 44 ) && ! s1.none, 'hits are 44 px rows or taller; no "nothing found" beside them', JSON.stringify( s1.hits.map( ( h ) => h.h ) ) );
+      await t.shot( 'search-acl-leg-bones' );
+      // 1b. "mcl" is the tibial collateral ligament and the first letters of mấu chuyển lớn: both are found; the
+      // ligament (in a layer that is off) stands before the parts list, the femur's landmark in it, and mào củ
+      // lớn of the arm under it
+      await type( p, 'mcl' );
+      const lead = await hitOf( p, MCL ), m1 = await shown( p ), crest = m1.hits.find( ( h ) => h.id === CREST );
+      t.ok( !! lead && lead.box === 'parts-first' && lead.head === 'Ở lớp khác' && lead.name === cap( names[ MCL ].vi ) && lead.y < m1.rowsY[ 0 ],
+        'leg bones, "mcl": the tibial collateral ligament comes first, before the parts list', JSON.stringify( m1 ) );
+      t.ok( m1.rows.length === 1 && m1.rows[ 0 ] === cap( names.femur.vi ) && m1.marks.includes( names[ TROCH ].vi ),
+        '"mcl": the parts list still shows mấu chuyển lớn of the femur', JSON.stringify( { rows: m1.rows, marks: m1.marks } ) );
+      t.ok( !! crest && crest.box === 'parts-other' && crest.head === 'Ở vùng khác' && crest.y > m1.rowsY[ 0 ] && ! m1.none,
+        '"mcl": mào củ lớn of the arm is listed under the parts list', JSON.stringify( m1.hits ) );
+      await t.shot( 'search-mcl-leg-bones' );
+      // (a bone is hidden first: adding a layer keeps the model as it stands, person 2026-12-19)
+      await p.evaluate( () => window.skullApp.viewer.hide( 'fibula_r' ) );
+      await type( p, 'acl' );
+      await hitOf( p, ACL );
+      // 2. a tap opens the view with the ligaments, the ligament selected
+      if ( near ) {
+        await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), p.locator( '#parts-other .other-hit[data-id="' + ACL + '"]' ).tap() ] );
+        await L.waitReady( p );
+        await p.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
+        const st = await p.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '',
+          hidden: [ ...( window.skullApp?.viewer?.parts || [] ) ].filter( ( [ , q ] ) => q.hidden && ! q.aux ).map( ( [ k ] ) => k ) } ) );
+        t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( ACL ) && st.card === cap( names[ ACL ].vi ),
+          'a tap on it opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        t.ok( st.hidden.join() === 'fibula_r', 'the bone hidden before the tap (the fibula) is still hidden, and nothing else is', JSON.stringify( st.hidden ) );
+        // 3. the ligaments are in the view: found in the parts list itself, one row each
+        await type( p, 'acl' );
+        const a = await shown( p );
+        t.ok( a.rows.length === 1 && a.rows[ 0 ] === cap( names[ ACL ].vi ) && ! a.hits.some( ( h ) => h.id === ACL ), 'with the ligaments shown, "acl": its one row in the parts list, not offered again below', JSON.stringify( a ) );
+        await t.shot( 'search-acl-leg-ligaments' );
+        await type( p, 'pcl' );
+        const b = await shown( p );
+        t.ok( b.rows.length === 1 && b.rows[ 0 ] === cap( names[ PCL ].vi ), '"pcl": the posterior cruciate ligament alone (not every plantar c… ligament)', JSON.stringify( b.rows ) );
+        await type( p, 'dcct' );
+        const c = await shown( p );
+        t.ok( c.rows.length === 1 && c.rows[ 0 ] === cap( names[ ACL ].vi ), '"dcct" (dây chằng chéo trước): the anterior cruciate ligament alone', JSON.stringify( c.rows ) );
+        // "mcl" with the ligament in the view: its row first in the parts list, the femur with mấu chuyển lớn
+        // after it; typed with the list scrolled down, what it finds still shows from its first row; the list
+        // is back in its own order when the search is cleared
+        await type( p, '' );
+        const built = await boxes( p );
+        const down = await p.evaluate( () => { const e = document.getElementById( 'parts-tree' ); e.scrollTop = e.scrollHeight; return e.scrollTop; } );
+        await type( p, 'mcl' );
+        const m = await shown( p ), led = await boxes( p );
+        t.ok( m.rows.length === 2 && m.rows[ 0 ] === cap( names[ MCL ].vi ) && m.rows[ 1 ] === cap( names.femur.vi ) && m.rowsY[ 0 ] < m.rowsY[ 1 ] && m.marks.includes( names[ TROCH ].vi )
+          && ! m.hits.some( ( h ) => h.box === 'parts-first' ),
+          'with the ligaments shown, "mcl": the tibial collateral ligament is the first row, the femur with mấu chuyển lớn follows', JSON.stringify( m ) );
+        t.ok( down > 0 && m.scroll === 0, 'typed with the parts list scrolled down: what is found shows from its first row', JSON.stringify( { down, scroll: m.scroll } ) );
+        await t.shot( 'search-mcl-leg-ligaments' );
+        await type( p, '' );
+        const back = await boxes( p );
+        t.ok( built.length > 1 && back.join() === built.join() && led.join() !== built.join(), 'the search cleared: the parts list is in its own order again', JSON.stringify( { built, led, back } ) );
+        await type( p, 'zzqxw' );
+        await p.waitForTimeout( 600 );
+        const z = await shown( p );
+        t.ok( ! z.rows.length && ! z.hits.length && z.none, 'a text that fits nothing: "nothing found"', JSON.stringify( z ) );
+      }
+      if ( t.orient !== 'portrait' ) return;
+      // 4. from another region, in English: under "In other regions" with its region and layer; no Vietnamese
+      {
+        const { ctx, page: q } = await t.open( '?lang=en' );
+        await L.dismissHints( q );
+        await type( q, 'acl' );
+        const far = await hitOf( q, ACL ), s = await shown( q );
+        t.ok( !! far && far.head === 'In other regions' && far.name === cap( names[ ACL ].en ) && far.where === 'Lower limb · ligaments', 'skull, English, "acl": under "In other regions" with its region and layer', JSON.stringify( s ) );
+        t.ok( ! s.hits.some( ( h ) => marked( h.name + h.where + h.head ) ), 'English page: no Vietnamese in the hits', JSON.stringify( s.hits ) );
+        await t.shot( 'search-acl-skull-en', q );
+        // a short form that is no first letters: the joint in the parts list, its ligaments under "In other layers"
+        await type( q, 'tmj' );
+        await q.waitForFunction( () => document.querySelectorAll( '#parts-other .other-hit' ).length > 0, null, { timeout: 20000 } ).catch( () => {} );
+        const j = await shown( q );
+        t.ok( j.marks.some( ( m ) => /temporomandibular joint/i.test( m ) ), '"tmj": the temporomandibular joint in the parts list', JSON.stringify( j.marks ) );
+        t.ok( j.hits.some( ( h ) => h.head === 'In other layers' && h.layer === 'ligament' ), '"tmj": its ligaments under "In other layers"', JSON.stringify( j.hits ) );
+        await t.shot( 'search-tmj-skull-en', q );
+        // the hits follow the page language
+        await q.locator( '#lang-seg button[data-lang="vi"]' ).tap();
+        await q.waitForFunction( () => document.querySelector( '#parts-other .other-head' )?.textContent === 'Ở lớp khác', null, { timeout: 20000 } ).catch( () => {} );
+        const v = await shown( q );
+        t.ok( v.hits.length > 0 && v.hits.every( ( h ) => h.name === cap( names[ h.id ]?.vi || '' ) ), 'switched to Vietnamese: the hits are in Vietnamese', JSON.stringify( v.hits ) );
+        // one list: the ligament first, then what shares the first letters
+        await type( q, 'mcl' );
+        await hitOf( q, MCL );
+        const k = ( await shown( q ) ).hits.map( ( h ) => h.id );
+        t.ok( k[ 0 ] === MCL && k.indexOf( TROCH ) > 0 && k.indexOf( CREST ) > 0, 'skull, Vietnamese, "mcl": the ligament first, then mào củ lớn and mấu chuyển lớn', JSON.stringify( k ) );
+        t.ok( ! q.problems.length, 'no errors on the skull page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      // 5. from the arm's bones: the ligament of another region stands before the parts list (which shows mào củ
+      // lớn of the humerus), mấu chuyển lớn of the leg under it; a tap on the ligament there opens it
+      {
+        const { ctx, page: q } = await t.open( '?section=upper_limb&lang=vi' );
+        await L.dismissHints( q );
+        await type( q, 'mcl' );
+        const first = await hitOf( q, MCL ), s = await shown( q ), troch = s.hits.find( ( h ) => h.id === TROCH );
+        t.ok( !! first && first.box === 'parts-first' && first.head === 'Ở vùng khác' && first.where === 'Chi dưới · dây chằng' && first.y < s.rowsY[ 0 ]
+          && s.rows.length === 1 && s.rows[ 0 ] === cap( names.humerus.vi ) && s.marks.includes( names[ CREST ].vi )
+          && !! troch && troch.box === 'parts-other' && troch.y > s.rowsY[ 0 ],
+          'arm bones, "mcl": the ligament of the leg first, the humerus with mào củ lớn in the parts list, mấu chuyển lớn under it', JSON.stringify( s ) );
+        await t.shot( 'search-mcl-arm-bones', q );
+        if ( first ) {
+          await Promise.all( [ q.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), q.locator( '#parts-first .other-hit[data-id="' + MCL + '"]' ).tap() ] );
+          await L.waitReady( q );
+          await q.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
+          const st = await q.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' } ) );
+          t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( MCL ) && st.card === cap( names[ MCL ].vi ),
+            'a tap on it there opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        }
+        t.ok( ! q.problems.length, 'no errors on the arm page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // The spread (person, 2026-12-17: "the spread is broken ... none of them are moving as a group"):
     // in every region, for a sample of parts (the skull's upper and lower teeth and cheekbone among
     // them), the selected part stays put and is not covered from where the camera looks, nothing is
@@ -1443,6 +1936,104 @@ export const CHECKS = [
         }
         await ctx.close();
       }
+    },
+  },
+  {
+    // (person, 2026-12-22: "the spread is broken if there are multiple regions toggled on") In a view of several
+    // regions what hangs together must go together, as it does in each region on its own: on 9.27.0 the forearm went
+    // and the hand stayed, half of the ribcage flew off, the scapula left the humerus. Every part of the body plans
+    // its spread (a sample in the large views) from the usual view and from the front, and the joints that open are
+    // counted: two parts that touch, neither of them selected, that go to different places. Next to it the same
+    // region on its own, planned from the same side. Then a real pick, and the spread kept, with a part selected and
+    // with none, while regions and layers are added and taken away.
+    id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, and it is kept when regions change', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, its regions, every nth part ]
+      const VIEWS = [
+        [ 'mix-skull-upper_limb--bone', [ 'skull', 'upper_limb' ], 4 ],
+        [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebral_column', 'thorax', 'upper_limb' ], 4 ],
+        [ 'leg_pelvis_view', [ 'pelvis', 'lower_limb' ], 2 ],
+        [ 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone', [ 'skull', 'vertebral_column', 'pelvis', 'thorax', 'upper_limb', 'lower_limb' ], 8 ],
+      ];
+      for ( const [ id, regions, nth ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        const r = await page.evaluate( async ( [ regions, nth ] ) => {
+          const app = window.skullApp, v = app.viewer;
+          if ( app.spreadReady ) await app.spreadReady;
+          const { SpreadWorld } = await import( new URL( 'js/spread.js', location.href ).href );
+          const W = v._world(), up = [ 0, 1, 0 ];
+          for ( const k of W.missing() ) W.solid( k );
+          const all = [ ...W.parts.keys() ], reg = new Map(), LAYER = Object.fromEntries( window.__skull.registry.regions.map( ( x ) => [ x.id, x.layer_of || [] ] ) );
+          for ( const m of v.manifest.members || [] ) { const of = LAYER[ m.id ] || [], home = of.find( ( x ) => regions.includes( x ) ) || m.id; for ( const k of m.parts ) if ( ! reg.has( k ) ) reg.set( k, home ); }
+          const lone = {};
+          const alone = async ( id ) => {
+            if ( lone[ id ] ) return lone[ id ];
+            const d = await ( await fetch( 'content/' + id + '_spread.json' ) ).json();
+            delete d.side; // (the mirror image of a limb is not drawn beside the other regions)
+            const A = lone[ id ] = new SpreadWorld( all.filter( ( k ) => reg.get( k ) === id ).map( ( k ) => W.parts.get( k ) ).map( ( q ) => ( { id: q.id, c: q.c, min: q.min, max: q.max } ) ), { ...d, rules: { aside: 1, ...d.rules } }, ( k ) => W.solid( k ), up );
+            for ( const k of A.missing() ) A.solid( k );
+            return A;
+          };
+          const pairs = []; for ( const a of all ) for ( const b of W.near( a ) ) if ( a < b ) pairs.push( [ a, b ] );
+          const open = ( to, a, b ) => { const x = to.get( a ) || [ 0, 0, 0 ], y = to.get( b ) || [ 0, 0, 0 ]; return Math.hypot( x[ 0 ] - y[ 0 ], x[ 1 ] - y[ 1 ], x[ 2 ] - y[ 2 ] ) > 0.0015; };
+          const limb = ( k ) => /_limb$/.test( reg.get( k ) );
+          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
+          for ( const id of regions ) { const A = await alone( id ), k = [ ...A.parts.keys() ][ 0 ], R = W.rulesOf ? W.rulesOf( k ) : W.R; if ( R.gapMax !== A.R.gapMax || R.railMax !== A.R.railMax ) out.rules.push( id ); }
+          for ( const e of [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ] ) {
+            W.look( e );
+            for ( let i = 0; i < all.length; i += nth ) {
+              const sel = all[ i ], mine = reg.get( sel ), A = await alone( mine ), P = W.planned( sel );
+              A.look( e );
+              const Q = A.planned( sel ), rest = pairs.filter( ( [ a, b ] ) => a !== sel && b !== sel );
+              const n = rest.filter( ( [ a, b ] ) => open( P.to, a, b ) ).length, was = rest.filter( ( [ a, b ] ) => A.parts.has( a ) && A.parts.has( b ) && open( Q.to, a, b ) ).length;
+              const arm = limb( sel ) ? [] : rest.filter( ( [ a, b ] ) => limb( a ) && limb( b ) && open( P.to, a, b ) );
+              out.n ++; out.more += Math.max( 0, n - was ); if ( n > was ) out.worst.push( [ n - was, sel ] );
+              if ( ! limb( sel ) ) { out.limbN ++; if ( arm.length ) out.limb.push( sel + ' (' + arm[ 0 ].join( ' / ' ) + ')' ); }
+              if ( P.left.length ) out.left.push( sel );
+              await new Promise( ( ok ) => setTimeout( ok, 0 ) );
+            }
+          }
+          if ( keep ) W.look( keep );
+          out.worst = out.worst.sort( ( a, b ) => b[ 0 ] - a[ 0 ] ).slice( 0, 6 ).map( ( x ) => x[ 1 ] + ' +' + x[ 0 ] );
+          return out;
+        }, [ regions, nth ] );
+        t.ok( ! r.rules.length, id + ': every region keeps its own spread distances', r.rules.join( ', ' ) );
+        t.ok( ! r.left.length, id + ': no two parts are left inside each other (' + r.n + ' spreads)', r.left.join( ', ' ) );
+        t.ok( r.more / r.n <= 6, id + ': few joints open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 6)', r.worst.join( ', ' ) );
+        if ( r.limbN ) t.ok( r.limb.length <= 0.15 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 85%)', r.limb.slice( 0, 6 ).join( ', ' ) );
+        await ctx.close();
+      }
+      // a real pick, then regions and layers added and taken away while spread
+      const { ctx, page: p } = await t.open( '?section=mix-thorax-upper_limb--bone' );
+      await L.dismissHints( p );
+      const still = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
+        await p.evaluate( async () => { const v = window.skullApp.viewer, t0 = performance.now(); let n = 0; while ( n < 4 && performance.now() - t0 < 120000 ) { await new Promise( ( ok ) => setTimeout( ok, 300 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._solidsBusy ? n + 1 : 0; } } ); };
+      const state = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( v._spreadKinds.size > 1 ? v._spreadKind( 'humerus_r' ) : null ), at = ( k ) => v._ap.to.get( k )?.toArray() || [ 0, 0, 0 ];
+        const arm = [ 'radius_r', 'ulna_r', 'lunate_r', 'capitate_r', 'metacarpal_3_r', 'distal_phalanx_hand_5_r' ], d = ( a, b ) => 1000 * Math.hypot( ...at( a ).map( ( x, i ) => x - at( b )[ i ] ) );
+        return { sec: window.skullApp.section.id, sel: v.selected, on: v.apart.on, humerus: Math.round( 1000 * Math.hypot( ...at( 'humerus_r' ) ) ), forearm: Math.round( 1000 * Math.hypot( ...at( 'ulna_r' ) ) ), handOff: Math.round( Math.max( ...arm.map( ( k ) => d( k, 'ulna_r' ) ) ) ), shoulder: Math.round( d( 'scapula_r', 'clavicle_r' ) ), parts: W.parts.size }; } );
+      const good = ( x, sel, what ) => {
+        t.ok( x.on && x.sel === sel, what + ': the spread stays, with ' + ( sel ? 'the same part' : 'no part' ) + ' selected (' + x.sec + ')', JSON.stringify( x ) );
+        t.ok( x.on && x.humerus === 0 && x.forearm >= 10, what + ': the forearm stands off the humerus, which stays put (' + x.forearm + ' mm)', JSON.stringify( x ) );
+        t.ok( x.on && x.handOff <= 1 && x.shoulder <= 1, what + ': the hand goes with the forearm, the scapula with the clavicle', JSON.stringify( x ) );
+      };
+      const change = async ( tap ) => { const id = await p.evaluate( () => window.skullApp.section.id ); await tap();
+        await p.waitForFunction( ( id ) => window.skullApp?.section?.id && window.skullApp.section.id !== id && window.skullApp.viewer?.parts?.size > 0, id, { timeout: 90000 } ).catch( () => {} ); await still(); };
+      const region = ( r ) => change( async () => { await p.tap( '#section-btn' ); await p.waitForTimeout( 800 ); await p.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await p.waitForTimeout( 400 ); await p.tap( '.picker-go' ); } );
+      const layer = () => change( () => p.evaluate( () => [ ...document.querySelectorAll( '#layer-bar button' ) ].find( ( b ) => b.getAttribute( 'aria-pressed' ) !== 'true' && ! b.disabled )?.click() ) );
+      await still();
+      await p.evaluate( async () => { window.skullApp.pickFromList( 'humerus_r' ); await new Promise( ( ok ) => setTimeout( ok, 1500 ) ); } );
+      await still();
+      good( await state(), 'humerus_r', 'humerus picked' ); await t.shot( 'spreadmix-picked', p );
+      await region( 'vertebral_column' );
+      good( await state(), 'humerus_r', 'a region added' ); await t.shot( 'spreadmix-region-added', p );
+      await p.evaluate( () => window.skullApp.viewer.select( null ) ); // (a tap beside the model)
+      await still();
+      good( await state(), null, 'nothing selected any more' );
+      await region( 'thorax' );
+      good( await state(), null, 'nothing selected, a region taken away' );
+      await layer();
+      good( await state(), null, 'nothing selected, a layer added' ); await t.shot( 'spreadmix-none-selected', p );
+      await ctx.close();
     },
   },
   {
@@ -1733,6 +2324,61 @@ export const CHECKS = [
         await ctx.close();
       }
       t.ok( points > 500, 'points of other layers on moving bones were looked at (' + points + ')' );
+    },
+  },
+  {
+    // (person 2026-12-18: "when playing animation on a part the view should rotate to the side where that part is", and the
+    // same day: "some buttons make the view switch angles too much") Play turns the view only when the muscle is hidden from
+    // where one looks (js/play_view.js); else the angle stays, and the view goes back only as far as the movement needs.
+    id: 'playview', title: 'Play turns the view only to a muscle that is hidden from it', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, muscle, looked at from (degrees round the body: 0 in front, 180 behind), does it turn ]
+      const VIEWS = [
+        [ 'mix-lower_limb--bone-muscle', [ [ 'muscle.gastrocnemius_r', 180, false ], [ 'muscle.gastrocnemius_r', 0, true ] ] ],
+        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ] ] ],
+        [ 'mix-vertebral_column--bone-muscle', [ [ 'muscle.latissimus_dorsi_r', 180, false ] ] ],
+      ];
+      for ( const [ sec, cases ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + sec );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        for ( const [ id, from, turns ] of cases ) {
+          const r = await page.evaluate( async ( [ id, from ] ) => {
+            const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) ), rad = Math.PI / 180;
+            const angle = ( a, b ) => Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) ) / rad;
+            const look = async ( theta, phi ) => { v.flyTo( { theta, phi, radius: 1.4, target: v.partCenter( id ) }, 0 ); await wait( 200 ); };
+            // (viewer._eyeDir: where the eye will stand when the flight that runs has ended)
+            const play = async () => { const a = v._eyeDir(), b = document.getElementById( 'motion-play' ); if ( ! b ) return null; b.click(); await wait( 100 ); const d = angle( a, v._eyeDir() ); document.getElementById( 'motion-play' ).click(); await wait( 100 ); return d; };
+            const rest = async () => { const g = document.getElementById( 'motion-range' ); g.value = '0'; g.dispatchEvent( new Event( 'input' ) ); await wait( 100 ); };
+            if ( v.selected !== id ) { window.skullApp.pickFromList( id ); await wait( 1500 ); }
+            if ( v.apartPending ) v.cancelApartSoon(); if ( v.apart?.on ) v.setApart( false, 0 );
+            await rest(); await look( from * rad, 85 * rad );
+            const first = await play(); await rest();
+            // turned a little by hand, then Play again: it stays there
+            const d = v._direction(); await look( d.theta + 20 * rad, d.phi );
+            const again = await play(); await rest();
+            return { first, again };
+          }, [ id, from ] );
+          if ( r.first === null ) { t.ok( false, sec + ': ' + id + ' has a Play' ); continue; }
+          t.ok( turns ? r.first > 20 : r.first < 1, id + ' seen from ' + ( from ? 'behind' : 'in front' ) + ': Play ' + ( turns ? 'turns the view to it' : 'keeps the angle' ), 'turned by ' + r.first.toFixed( 1 ) + ' degrees' );
+          t.ok( r.again < 1, id + ': turned a little by hand, the next Play keeps that angle', 'turned by ' + r.again.toFixed( 1 ) + ' degrees' );
+        }
+        if ( cases[ 0 ][ 0 ] === 'muscle.latissimus_dorsi_r' ) {
+          // the Play starts with the arm overhead: the whole arm is in the picture, down to the fingers, clear of the bars
+          const hand = await page.evaluate( async () => {
+            const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) ), g = document.getElementById( 'motion-range' );
+            for ( let w = 0; w < 50 && ( v.tween || v._offT ); w ++ ) await wait( 200 );
+            g.value = '0'; g.dispatchEvent( new Event( 'input' ) ); await wait( 800 );
+            const q = v.parts.get( 'distal_phalanx_hand_3_r' ), p = v.camera.position.clone().fromArray( q.def.center ).applyMatrix4( q.mesh.matrix ).applyMatrix4( v.root.matrixWorld ).project( v.camera );
+            const bar = document.getElementById( 'layer-bar' ).getBoundingClientRect().bottom, card = document.getElementById( 'card' ).getBoundingClientRect().top, y = ( 1 - p.y ) / 2 * v.height;
+            return { shown: q.mesh.visible, x: Math.round( ( p.x + 1 ) / 2 * v.width ), y: Math.round( y ), bar: Math.round( bar ), card: Math.round( card ), w: v.width };
+          } );
+          t.ok( hand.shown && hand.x > 0 && hand.x < hand.w && hand.y > hand.bar - 10 && hand.y < hand.card, 'the raised arm is in the picture down to the fingers', JSON.stringify( hand ) );
+        }
+        await t.shot( 'playview-' + sec.split( '--' )[ 0 ], page );
+        await ctx.close();
+      }
     },
   },
   {

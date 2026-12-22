@@ -10,6 +10,7 @@
 //  - a SENTENCE starts with a capital, so does every sentence after . ! ?; capitals inside only for proper names.
 //  - a FRAGMENT (a phrase glued to a name in the page) may start lower case; no capitals inside.
 // Every field holding {vi, en} text must have a rule here: a new kind of field fails until it is listed.
+// In every kind of text: no id or key where words should stand ("... vào cartilage.costal 5", "show_all").
 // Run: node tools/caps/check.mjs [--json]; exit 1 when anything is wrong. Part of the release gate.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,8 +93,23 @@ function sentenceStarts( s ) {
   return bad;
 }
 
+// An id or a key where words should stand: lower-case words joined by a dot or an underscore, with no space
+// ("chỗ bám bao cơ thẳng bụng vào cartilage.costal 5", "show_all"). 2026-12-22: a builder named 22 landmarks
+// after the id of a part it had no name for, they went live, and nothing here looked for it. The page's own
+// placeholders ({name}, ${ ... }) are not text; a few abbreviations are written with a dot.
+const ID_DOT = /(?<![\p{L}\p{N}_.])[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*(?![\p{L}\p{N}])/gu;
+const ID_UNDERSCORE = /(?<![\p{L}\p{N}_])[a-z][a-z0-9]*_[a-z0-9_]*[a-z0-9]/gu;
+const NOT_ID = new Set( [ 'e.g', 'i.e', 'v.v', 'a.m', 'p.m' ] );
+function rawIds( s ) {
+  const t = s.replace( /\$\{[^}]*\}|\{[a-z_0-9]+\}/g, ' ' );
+  return [ ...new Set( [ ...t.matchAll( ID_DOT ), ...t.matchAll( ID_UNDERSCORE ) ].map( ( m ) => m[ 0 ] ).filter( ( x ) => ! NOT_ID.has( x ) ) ) ];
+}
+
 function judge( rule, s, extra ) {
   const out = [];
+  // (a text of the code that is one word with no space is a key of its own, not something shown: 'origin_adapted')
+  const ids = rule === 'ui' && ! /\s/.test( s.trim() ) ? [] : rawIds( s );
+  if ( ids.length ) out.push( 'an id or a key where words should stand: ' + ids.join( ', ' ) + ' (give the part its real name; a builder must stop when it has none)' );
   const up = startsUpper( s );
   const fw = firstWord( s );
   const starts = s.trimStart();
