@@ -144,7 +144,12 @@ const SECTION_TEXT = {
   section_thorax: {"vi": "Lồng ngực", "en": "Thorax"},
   // the pelvis view (2026-12-17, tools/pelvis): the vi text is a draft for the Vietnamese reader (brief 13)
   section_pelvis: {"vi": "Khung chậu", "en": "Pelvis"},
-  section_bone_tissue: {"vi": "Cấu tạo xương", "en": "Inside bone"},
+  // the cut views (opened from a part's card with "See inside"; they are not in the region picker)
+  section_bone_tissue: {"vi": "Bên trong xương đùi", "en": "Inside the femur"},
+  section_cut_flat_bone: {"vi": "Bên trong xương đỉnh", "en": "Inside the parietal bone"},
+  see_inside: {"vi": "Xem bên trong", "en": "See inside"},
+  cut_back: {"vi": "Đóng", "en": "Close"},
+  cut_back_aria: {"vi": "Đóng hình cắt, về lại mô hình", "en": "Close the cut view, back to the model"},
   // brief 64 (the trunk view: the spine and the ribcage together): the vi text is a draft for the Vietnamese reader (brief 13)
   section_trunk_view: {"vi": "Thân mình (cột sống + lồng ngực)", "en": "Trunk (spine + ribcage)"},
   // its short name on the title button (the long one does not fit there on an iPad held upright)
