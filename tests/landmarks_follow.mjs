@@ -15,6 +15,8 @@ let bad = 0, n = 0;
 for (const id of ids) {
   const r = await p.evaluate(async (id) => {
     const app = window.skullApp, v = app.viewer, L = app.landmarks; app.pickFromList(id); await new Promise(r => setTimeout(r, 1500));
+    // (2026-12-22: the paint is bent only while it can be seen, on the card's landmarks)
+    document.getElementById('card-tab-landmarks')?.click(); await new Promise(r => setTimeout(r, 500));
     for (let w = 0; w < 50 && !(L?.pins?.byPart?.size || L?.regions?.byPart?.size); w++) await new Promise(r => setTimeout(r, 100));
     const rng = document.getElementById('motion-range'); if (!rng) return { id, norow: true };
     const part = v.parts.get(id), g = part.mesh.geometry, rest = g.getAttribute('position').array.slice();
