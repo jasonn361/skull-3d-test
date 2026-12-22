@@ -953,6 +953,8 @@ export class Viewer {
       const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
       ms.forEach( ( m ) => m.dispose() );
     } );
+    // (js/joined.js: the left twins of bones modelled on the right only)
+    const twins = [ ...this.parts ].filter( ( [ id, p ] ) => p.def.mirror_of && ! found.has( id ) && found.has( p.def.mirror_of ) );
     const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
     for ( const id of unknown ) { found.get( id ).dispose(); found.delete( id ); }
     // the baked shading attributes, on every mesh (no per-vertex work here)
@@ -967,6 +969,7 @@ export class Viewer {
       for ( const g of found.values() ) g.dispose();
       throw e;
     }
+    for ( const [ id, p ] of twins ) found.set( id, mirrorGeometry( found.get( p.def.mirror_of ) ) );
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
     // the parts with a window (manifest part "window": the triangles before it, per level): a twin geometry without it
     for ( const [ id, g ] of found ) {
@@ -1703,8 +1706,9 @@ export class Viewer {
     const r = this.canvas.getBoundingClientRect();
     this._ndc.set( ( ( clientX - r.left ) / r.width ) * 2 - 1, - ( ( clientY - r.top ) / r.height ) * 2 + 1 );
     this.raycaster.setFromCamera( this._ndc, this.camera );
-    const hits = this.raycaster.intersectObjects( this.pickables(), false );
-    return hits.length ? hits[ 0 ].object.userData.partId : null;
+    const id = this.raycaster.intersectObjects( this.pickables(), false )[ 0 ]?.object.userData.partId;
+    // (a bone that is only there for the Play, js/sections.js auxMembers, has no card in this view: a tap on it does nothing)
+    return id && ! this.parts.get( id )?.aux ? id : null;
   }
 
   // Screen position (client px) of a world point.
@@ -3454,6 +3458,22 @@ function disposeTwin( g ) {
   o.userData.twin = g.userData.twin = null;
   if ( o.boundsTree ) o.disposeBoundsTree();
   o.dispose();
+}
+
+// (2026-12-22) the mirror image of a geometry (left for right): its own points and normals the other way round in x, and
+// every triangle turned round so that its front stays its front
+function mirrorGeometry( g ) {
+  const o = new THREE.BufferGeometry();
+  for ( const k in g.attributes ) {
+    const a = g.attributes[ k ].clone();
+    if ( [ 'position', 'normal', 'snormal' ].includes( k ) ) for ( let i = 0; i < a.count; i ++ ) a.setX( i, - a.getX( i ) );
+    o.setAttribute( k, a );
+  }
+  const ix = g.index ? g.index.array.slice() : Uint32Array.from( { length: g.getAttribute( 'position' ).count }, ( _, i ) => i );
+  for ( let i = 0; i < ix.length; i += 3 ) { const t = ix[ i + 1 ]; ix[ i + 1 ] = ix[ i + 2 ]; ix[ i + 2 ] = t; }
+  o.setIndex( new THREE.BufferAttribute( ix, 1 ) );
+  o.computeBoundingBox(); o.computeBoundingSphere();
+  return o;
 }
 
 function prepGeometry( g ) {

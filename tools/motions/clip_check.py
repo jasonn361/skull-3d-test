@@ -25,14 +25,21 @@ GLBS = ['models/upper_limb/upper_limb_full.glb', 'models/lower_limb/lower_limb_f
         'models/pelvis/pelvis_full.glb', 'models/skull_full.glb']
 
 
-def load_bones():
-    out = {}
+def load_bones(twins=False):
+    """every bone where it lies at rest. twins: with the left arm's, the right one's mirror images (js/joined.js makes them
+    for the back's left muscles; registry "bones_mirror")"""
+    out, right = {}, []
     for f in GLBS:
         s = trimesh.load(os.path.join(ROOT, f))
         for n in s.graph.nodes_geometry:
             T, g = s.graph[n]
             m = s.geometry[g].copy(); m.apply_transform(T)
             out[n] = m
+            if f == GLBS[0] and n.endswith('_r'): right.append(n)
+    for n in right if twins else []:
+        k = n[:-2] + '_l'
+        if k in out: continue
+        out[k] = out[n].copy(); out[k].apply_transform(np.diag([-1.0, 1, 1, 1])); out[k].metadata['twin'] = True
     return out
 
 
@@ -173,7 +180,8 @@ def main():
     if '--muscle' in args:
         i = args.index('--muscle'); only = args[i + 1]; args = args[:i] + args[i + 2:]
     layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
-    bones = load_bones()
+    bones = load_bones(twins=True)
+    twins = {b for b, m in bones.items() if m.metadata.get('twin')}
     probe = Probe(bones)
     cart = Cartilages(bones)
     rest_box = boxes(bones, {})
@@ -201,13 +209,14 @@ def main():
             for k in range(STEPS + 1):
                 T = plan(data, mid, k / STEPS, sc)
                 if not T: break
+                near = [b for b in bones if b not in twins] if twins.isdisjoint(T) else list(bones)   # (the left arm is there only for the Plays that move it)
                 bent = {c: cart.mesh(c, T) for c in cart.active(T)}
                 world = lambda x: bent[x] if x in bent else None
                 bx = boxes({b: bones[b] for b in T if b in bones and b not in bent}, T)
                 for c, m in bent.items(): bx[c] = (m.bounds[0], m.bounds[1])
                 for a in list(T) + [c for c in bent if c not in T]:
                     if a not in bones: continue
-                    for b in bones:
+                    for b in near:
                         if b == a: continue
                         Tb = T.get(b, I)
                         if a not in bent and b not in bent and b in T and np.allclose(T[b], T[a], atol=1e-9): continue

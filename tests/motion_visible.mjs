@@ -45,8 +45,9 @@ for (const id of ids) {
     let whole = null, base = [], rests = false;
     for (const d of files) for (const mid of d.muscles?.[id] || []) {
       const m = d.motions?.[mid]; if (!m || m.kind === 'contract' || !m.joint) continue;
-      const own = J.joints?.[m.joint]?.bones; if (!own) continue;
-      const carried = m.moving || d.joints?.[m.joint]?.moving || J.joints[m.joint].moving || [];
+      // (the left shoulder's joints are only in the back's own file: they are the right ones' mirror images)
+      const own = J.joints?.[m.joint]?.bones || d.joints?.[m.joint]?.bones; if (!own) continue;
+      const carried = m.moving || d.joints?.[m.joint]?.moving || J.joints[m.joint]?.moving || [];
       const fixed = own.filter((b) => !carried.includes(b));
       base.push(...fixed);
       if (fixed.some((b) => a.has(b) && !moved.includes(b))) rests = true;

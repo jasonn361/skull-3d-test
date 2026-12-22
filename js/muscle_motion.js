@@ -78,6 +78,10 @@ export class MuscleMotion {
     this.saved = new Map(); // part id -> the rest geometry's points and normals
     this.lineRest = new Map(); // line geometry -> its parts' runs and their resting end points
     this.t = 0;
+    // (2026-12-22) a Play may start away from rest (the arm overhead): how far it is on its way there, 0 rest .. 1 there
+    this.lead = 1;
+    // ... and its muscles may have their own worked-out shapes (js/muscle_drape.js), set once their file is there
+    this.drape = null;
     this.plan = new Map();
   }
 
@@ -86,7 +90,7 @@ export class MuscleMotion {
   // the parts that others pull along by more than 1 mm at the full action
   get pulled() {
     if ( ! this._pulled ) {
-      const by = this.chain.some( ( j ) => j.lead.length ) ? [ ...this._plan( 1 ) ] : [];
+      const by = this.chain.some( ( j ) => j.lead.length ) ? [ ...this._planFull() ] : [];
       this._pulled = new Set( by.filter( ( [ id, e ] ) => ! this.shortening.has( id ) && ! this.stretched.has( id ) && e.pull?.some( ( q ) => q.led && q.by.some( ( d ) => d.length() > 0.001 ) ) ).map( ( [ id ] ) => id ) );
     }
     return this._pulled;
@@ -126,7 +130,7 @@ export class MuscleMotion {
     const j = this.data.joints[ m.joint ];
     // (a motion may turn about its own point: the jaw opens about the line through its two foramina)
     const p = new THREE.Vector3( ...( m.pivot || j.pivot ) ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
-    const at = ( ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t ) * ( this.scale ?? 1 );
+    const at = ( ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t ) * ( this.scale ?? 1 ) * this.lead;
     // a slide (the jaw pushed forward): no turn, the share `at` (0..1) of the way m.slide
     if ( m.slide ) return new THREE.Matrix4().makeTranslation( m.slide[ 0 ] * at, m.slide[ 1 ] * at, m.slide[ 2 ] * at );
     const deg = at;
@@ -165,6 +169,7 @@ export class MuscleMotion {
       const boxes = () => ( mvBoxes ||= ( moving || [] ).map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
       const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && boxes().some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
       for ( const [ id, part ] of this.v.parts ) {
+        if ( this.drape?.has( id ) ) continue;   // (its shape comes ready made, below)
         if ( carried( part ) ) {
           if ( ! part.mesh || ! nearMoving( part ) ) continue;
           const mv = moving || [];
@@ -222,6 +227,16 @@ export class MuscleMotion {
     const u = this.motions.length || this.contracts.length ? t : 0;
     for ( const id of this.shortening ) get( id ).k = THICKEN * u;
     for ( const id of this.stretched ) get( id ).k = - THIN * u;
+    if ( this.drape ) for ( const id of this.drape.parts.keys() ) if ( this.v.parts.has( id ) ) plan.set( id, { M: null, bends: [], k: 0, drape: this.drape } );
+    return plan;
+  }
+
+  // the plan at the full action, only to read from (whatever stands now, also on the way to a Play's start, stays)
+  _planFull() {
+    const lead = this.lead;
+    this.lead = 1;
+    const plan = this._plan( 1 );
+    this.lead = lead;
     return plan;
   }
 
@@ -365,6 +380,7 @@ export class MuscleMotion {
 
   // one resting point of a part to where it is drawn now, before its whole turn (the mesh's matrix)
   _bendPoint( part, e, R0, P ) {
+    if ( e.drape ) return e.drape.point( part.def.id, this._vx, R0, P );
     this._bendOwn( part, e, R0, P );
     if ( e.pull ) this._pulls( part, e, R0, P );
     if ( e.glide ) P.addScaledVector( this._glide( part, R0 ), e.glide );
@@ -807,17 +823,18 @@ export class MuscleMotion {
   set( t ) {
     this.t = t;
     const v = this.v;
+    this.drape?.pose( this.lead < 1 ? this.lead - 1 : t );
     const plan = this._plan( t );
     for ( const id of this.plan.keys() ) if ( ! plan.has( id ) ) this._reset( id );
     this.plan = plan;
-    if ( ! this._full && [ ...plan.values() ].some( ( e ) => e.glide ) ) { this._full = this._plan( 1 ); for ( const e of this._full.values() ) e.k = 0; }
+    if ( ! this._full && [ ...plan.values() ].some( ( e ) => e.glide ) ) { this._full = this._planFull(); for ( const e of this._full.values() ) e.k = 0; }
     for ( const [ id, e ] of plan ) {
       const part = v.parts.get( id );
       if ( ! part?.mesh ) continue;
       if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
       part.hullMesh.matrix.copy( part.mesh.matrix );
       part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide ) this._bendMesh( id, part, e );
+      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape ) this._bendMesh( id, part, e );
       else this._restoreMesh( id );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
@@ -830,7 +847,7 @@ export class MuscleMotion {
     const aux = new Set();
     const touch = ( id ) => { const q = v.parts.get( id ); if ( q?.aux ) aux.add( q.aux ); };
     for ( const [ id, e ] of plan ) if ( e.M ) touch( id );
-    for ( const m of this.motions ) for ( const b of this.data.joints[ m.joint ]?.bones || [] ) touch( b );
+    for ( const m of this.motions ) for ( const b of [ ...( this.data.joints[ m.joint ]?.bones || [] ), ...( m.rests_on || [] ) ] ) touch( b );
     const key = [ ...aux ].sort().join( ',' );
     if ( key !== ( v.auxOn ? [ ...v.auxOn ].sort().join( ',' ) : '' ) ) { v.auxOn = aux.size ? aux : null; v.applyVisibility?.(); }
     v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
@@ -887,7 +904,8 @@ export class MuscleMotion {
       return;
     }
     s.bent = true;
-    for ( let i = 0; i < pos.count; i ++ ) {
+    if ( e.drape ) e.drape.mesh( id, s.pos, s.nrm, pos.array, nrm?.array );
+    else for ( let i = 0; i < pos.count; i ++ ) {
       vx.i = i;
       R0.fromArray( s.pos, i * 3 );
       this._bendPoint( part, e, R0, P );

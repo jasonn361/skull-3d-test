@@ -80,7 +80,7 @@ def others(b):
     out = []
     if list_row(b): out.append((WPLIST, list_row(b)))
     L = layer_of(b)
-    for k in ([L] + (['trunk_back'] if L in ('back_muscles', 'thorax_muscles', 'pelvic_muscles') else [])  # (trunk_muscles before the split, PR 70)) if L else []:
+    for k in ([L] + (['trunk_back'] if L in ('back_muscles', 'thorax_muscles', 'pelvic_muscles') else [])) if L else []:  # (trunk_muscles before the split, PR 70)
         if os.path.exists(f'{CACHE}/alt/os_{OS[k][0]}.txt'): out.append((OS[k][1], open(f'{CACHE}/alt/os_{OS[k][0]}.txt').read().lower()))
     return out
 
