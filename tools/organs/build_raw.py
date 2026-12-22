@@ -9,7 +9,8 @@ pericardium.py, lungs.py, thymus.py, pleura.py). Here:
   - the four heart chambers lose the loose strands, pits and pinholes the source's open patches left (tidy.py);
   - the tricuspid and the mitral valve are put together from the leaflets the source has and the front one built here;
   - every piece is brought down to its triangle count in pieces.py (Blender's collapse decimate), except the lung
-    lobes, which stay exactly as lungs.py made them; the pleural sacs are moved off the lungs again after that
+    lobes, which stay exactly as lungs.py made them, and the oesophagus, whose long smooth triangles are then halved
+    until none is longer than 7.5 mm (its narrow places are painted on it); the pleural sacs are moved off the lungs again after that
     (pleura.py, cover), wherever a lung would show through the coarser surface.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/build_raw.py [WORK]
@@ -22,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import borders  # noqa: E402
 from gullet import through_the_hiatus  # noqa: E402
-from meshops import cut, decimate  # noqa: E402
+from meshops import cut, decimate, split_long  # noqa: E402
 from pleura import cover  # noqa: E402
 from pieces import of_member, AS_BUILT, VALVE_SHARES  # noqa: E402
 from sources import WORK as WORK_DEFAULT, LOBES, load_src, safe  # noqa: E402
@@ -89,7 +90,9 @@ def piece(row):
     share = VALVE_SHARES[name] if kind == 'valve' else [len(f) for _, f in parts]
     for (v, f), k in zip(parts, share):
         if pid not in AS_BUILT:
-            v, f = decimate(v, f, int(round(target * k / sum(share))))
+            v, f = decimate(v, f, int(round(target * k / sum(share) * (0.5 if kind == 'oesophagus' else 1))))
+        if kind == 'oesophagus':
+            v, f = split_long(v, f, 0.0075)
         moved = {}
         if kind == 'pleura':
             v, m = cover(v, f, lung_points(name))

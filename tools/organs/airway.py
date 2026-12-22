@@ -5,7 +5,8 @@ Geometry: BodyParts3D's trachea and bronchial tree (the real, branching tree of 
 trachea but redrew the bronchi as plain tubes). Names: Z-Anatomy's bronchus curves, one object per named bronchus
 down to the segmental bronchi (sources.BRONCHI). Every point of the tree's surface takes the name of the
 Z-Anatomy tube it lies on; the finer twigs beyond Z-Anatomy's tubes take the name of the branch they grow from
-(the nearest named point along the surface, not through the air). Those names are for the segmental bronchi.
+(the nearest named point along the surface, not through the air). Those names are for the segmental bronchi. The left
+medial basal segmental bronchus is in neither source: it is built along sources.LEFT_B7 and blended into its stem.
 
 Where one piece ends and the next begins is one straight cut (CUTS): at each branching the plane nearest the fork
 that cuts the branch's tube as one round ring, so each piece shown on its own has a clean end. The trachea keeps its
@@ -20,7 +21,7 @@ with a smooth boundary (sdf.py). The trachea starts under the cricotracheal liga
 thoracic aperture into its neck and chest part (borders.py). The pieces are built AT_ONCE at a time, each in a
 process of its own.
 
-Run: /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK]
+Run: /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK] [--only <piece>]     (--only: that piece again, the others kept)
 Out: WORK/airway.npz (<piece>__v, <piece>__f), WORK/airway_names.npz (the tree's surface with the Z-Anatomy
      object of every face, for the landmark step), WORK/airway_report.json"""
 import sys, os, json, time, subprocess
@@ -28,17 +29,20 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import trimesh
 from scipy import ndimage, sparse
+from scipy.interpolate import CubicSpline
 from scipy.sparse import csgraph
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sdf  # noqa: E402
 import borders  # noqa: E402
-from sources import BRONCHI, BP, WORK as WORK_DEFAULT, load_bp  # noqa: E402
+from meshops import tube_mesh  # noqa: E402
+from sources import BRONCHI, BP, LEFT_B7, WORK as WORK_DEFAULT, load_bp  # noqa: E402
 
 ARGS = sys.argv[1:]
 ONE = ARGS[ARGS.index('--piece') + 1] if '--piece' in ARGS else None      # (a call of this script by itself, for one piece)
-WORK = next((a for a in ARGS if not a.startswith('--') and a != ONE), WORK_DEFAULT)
+ONLY = ARGS[ARGS.index('--only') + 1] if '--only' in ARGS else None
+WORK = next((a for a in ARGS if not a.startswith('--') and a not in (ONE, ONLY)), WORK_DEFAULT)
 H = float(os.environ.get('AIRWAY_STEP', 0.0003))
 WALL = 0.0015
 SMOOTH = 0.0010
@@ -51,6 +55,7 @@ CUTS = [('right_main', 'Right main bronchus', 'trachea'), ('right_superior', 'Ri
 WEB = {'right_middle'}     # these two part in the plane through the web between them, not on a ring of their own
 TILT = 50                  # the cut may lean this many degrees against the tube's own cross-section
 ROUND_LOSS = 1.12          # the cut nearest the fork whose ring is at most this much larger than the smallest one
+BLEND = 0.0020             # the branch built here runs into its stem with a rounding of this size
 AT_ONCE = 4
 SEED = 0.0025              # a surface point this near a named tube carries its name
 t0 = time.time()
@@ -131,6 +136,24 @@ def names(V, F, curves, trachea_line, objects):
 
 def arc(a):
     return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1))])
+
+
+def left_b7():
+    """the middle lines of the branch built here: [[x, y, z, width], ...] every half millimetre"""
+    out = []
+    for line in LEFT_B7:
+        a = np.array(line) / 1000; s = arc(a)
+        out.append(CubicSpline(s, a, bc_type='natural')(np.linspace(0, s[-1], int(s[-1] / 0.0005) + 1)))
+    return out
+
+
+def tube_field(lines, P):
+    """the distance of the points P from the round tubes along the lines (below 0 inside one)"""
+    out = np.full(len(P), np.inf)
+    for l in lines:
+        d, i = cKDTree(l[:, :3]).query(P, k=3)
+        out = np.minimum(out, (d - l[i, 3] / 2).min(1))
+    return out
 
 
 def ring(mesh, q, n, least):
@@ -300,6 +323,14 @@ def build(key):
     bnd = sdf.band(inside, R)
     dd = grid.eval(sdf.distance(V, F), where=bnd, fill=(R + 1) * H)
     phi = np.where(inside, -dd, dd).astype(np.float32)
+    if key == 'left_inferior':                                              # the branch built here, blended into its stem
+        lines = left_b7(); q = np.concatenate(lines)[:, :3]
+        a, b = grid.index_of(np.stack([q.min(0) - 0.008, q.max(0) + 0.008])); box = tuple(slice(max(i, 0), j + 1) for i, j in zip(a, b))
+        P = np.stack(np.meshgrid(*[grid.lo[c] + np.arange(grid.n[c])[box[c]] * H for c in range(3)], indexing='ij'), -1)
+        t = tube_field(lines, P.reshape(-1, 3)).reshape(P.shape[:3]).astype(np.float32)
+        near = np.clip(BLEND - np.abs(phi[box] - t), 0, None) / BLEND
+        phi[box] = np.minimum(phi[box], t) - near ** 2 * np.float32(BLEND / 4)
+        inside |= phi < 0; bnd |= np.abs(phi) <= R * H
     psi = np.maximum(phi, -(phi + np.float32(WALL)))                        # the wall: hollow where a lumen fits
     nearest = sdf.nearest_face(V, F)
     lab = grid.eval(lambda P: fpart[nearest(P)], where=bnd, fill=255, dtype=np.uint8)
@@ -352,16 +383,28 @@ if __name__ == '__main__':
     fobj = names(V, F, curves, trachea_line, objects)
     V, F, fpart, was, cuts = cut_apart(V, F, body, curves, trachea_line)
     fobj = fobj[was]
-    np.savez_compressed(os.path.join(WORK, 'airway_names.npz'), v=V, f=F, face_object=fobj.astype(np.int16), face_part=fpart.astype(np.int16), parts=np.array(PARTS),
+    objects.append(('Medial basal segmental bronchus of left lung, built here', 'left_inferior', 'B7'))
+    nv, nf, no, np_ = [V], [F], [fobj], [fpart]
+    for line in left_b7():
+        v, f = tube_mesh(line)
+        f = f[sdf.winding(*solids[2])(v[f].mean(1)) < 0.5]                       # (where it has left its stem)
+        nf.append(f + sum(len(x) for x in nv)); nv.append(v)
+        no.append(np.full(len(f), len(objects) - 1)); np_.append(np.full(len(f), PARTS.index('left_inferior')))
+    np.savez_compressed(os.path.join(WORK, 'airway_names.npz'), v=np.concatenate(nv), f=np.concatenate(nf), face_object=np.concatenate(no).astype(np.int16),
+                        face_part=np.concatenate(np_).astype(np.int16), parts=np.array(PARTS),
                         objects=np.array([o[0] for o in objects]), numbers=np.array([o[2] or '' for o in objects]))
     log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
     np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)})
     a0, n0, _ = borders.inlet_plane()
     out = {}
+    if ONLY:
+        d = np.load(os.path.join(WORK, 'airway.npz')); out = {k: d[k] for k in d.files}
     report = {'step_mm': H * 1000, 'wall_mm': WALL * 1000, 'trachea_top_y': borders.trachea_top(), 'inlet_plane': {'point': a0.tolist(), 'normal': n0.tolist()}, 'cuts': cuts, 'pieces': {}}
     if '--cuts-only' not in ARGS:
         with ThreadPoolExecutor(AT_ONCE) as pool:
-            for o, rep in pool.map(in_its_own_process, PARTS):
+            if ONLY:
+                report['pieces'] = json.load(open(os.path.join(WORK, 'airway_report.json')))['pieces']
+            for o, rep in pool.map(in_its_own_process, [ONLY] if ONLY else PARTS):
                 out.update(o); report['pieces'].update(rep)
         np.savez_compressed(os.path.join(WORK, 'airway.npz'), **out)
         json.dump(report, open(os.path.join(WORK, 'airway_report.json'), 'w'), indent=1)

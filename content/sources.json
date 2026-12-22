@@ -13262,6 +13262,123 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "tma-heart-surfaces",
+   "title": "The Surfaces and Borders of the Heart (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/heart/borders-sinuses-sulci/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "yhn-phe-quan-phoi",
+   "title": "Phế quản chính, cuống phổi và phổi (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/phe-quan-chinh-cuong-phoi-va-phoi-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "yhn-thanh-quan-khi-quan",
+   "title": "Thanh quản, khí quản, tuyến giáp và tuyến cận giáp (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/thanh-quan-khi-quan-tuyen-giap-va-tuyen-can-giap",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "yhn-mieng-thuc-quan",
+   "title": "Miệng và thực quản (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/mieng-va-thuc-quan-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "wp-coronary-sulcus",
+   "title": "Coronary sulcus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coronary_sulcus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-interventricular-sulcus",
+   "title": "Anterior interventricular sulcus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_interventricular_sulcus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-crista-terminalis",
+   "title": "Crista terminalis (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crista_terminalis",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-chordae-tendineae",
+   "title": "Chordae tendineae (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chordae_tendineae",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-pericardial-sinus",
+   "title": "Pericardial sinus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pericardial_sinus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-root-of-the-lung",
+   "title": "Root of the lung (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Root_of_the_lung",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-bronchopulmonary-segment",
+   "title": "Bronchopulmonary segment (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bronchopulmonary_segment",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-thymus",
+   "title": "Thymus (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/thymus",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "umn-cardiac-valve-nomenclature",
+   "title": "Cardiac valve nomenclature (Atlas of Human Cardiac Anatomy, University of Minnesota)",
+   "publisher": "University of Minnesota",
+   "url": "https://www.vhlab.umn.edu/atlas/anatomy-tutorial/cardiac-valve-nomenclature.shtml",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

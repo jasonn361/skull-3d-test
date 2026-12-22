@@ -146,6 +146,20 @@ class Part:
         m = (np.isin(p, a) & np.isin(q, b)) | (np.isin(p, b) & np.isin(q, a))
         return self.v[e[m]].mean(1)
 
+    def level(self, x, step=0.0005):
+        """the line where the field x passes through 0, as points `step` apart or less"""
+        t = x[self.f]; cut = (t < 0).any(1) & (t >= 0).any(1)
+        f, t = self.f[cut], t[cut]; ends = []
+        odd = np.where((t < 0).sum(1) == 1, (t < 0).argmax(1), (t >= 0).argmax(1))    # (the corner that is alone on its side)
+        i = np.arange(len(f))
+        for k in (1, 2):
+            o = (odd + k) % 3
+            w = t[i, odd] / (t[i, odd] - t[i, o])
+            ends.append(self.v[f[i, odd]] * (1 - w)[:, None] + self.v[f[i, o]] * w[:, None])
+        n = np.maximum(np.ceil(np.linalg.norm(ends[1] - ends[0], axis=1) / step).astype(int), 1)
+        k = np.repeat(i, n + 1); s = np.concatenate([np.linspace(0, 1, m + 1) for m in n]) if len(n) else np.zeros(0)
+        return ends[0][k] * (1 - s)[:, None] + ends[1][k] * s[:, None]
+
 
 def unit(a):
     return a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-20)
@@ -339,58 +353,113 @@ class Round:
         return self.kept(('leaflets', pid), make)
 
     def sheet(self, pid):
-        """field: below 0 on an atrioventricular valve's sheets, above 0 on its tendinous cords. A place is sheet where the valve
-        lies round it evenly to all sides (within 2.5 mm), in patches of some size (a bundle of cords is a small one), and as far
-        as its own edge, 1.8 mm further"""
+        """field: below 0 on an atrioventricular valve's sheets, above 0 on its tendinous cords. Seen from inside the valve's own
+        flesh, a sheet goes on for some way to most sides (at its edge to half of them), a cord only along itself. Sheet
+        patches are of some size (where a bundle of cords runs together is a small one)"""
         def make():
-            p = self.part(pid)
-            rng = np.random.default_rng(3); a, b, c = (p.v[p.f[:, k]] for k in range(3))
-            ar = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2; ar = ar / ar.sum()
-            i = rng.choice(len(ar), 60000, p=ar); r, s = rng.random((2, 60000)); m = r + s > 1; r[m], s[m] = 1 - r[m], 1 - s[m]
-            pts = a[i] + r[:, None] * (b - a)[i] + s[:, None] * (c - a)[i]
-            t = cKDTree(pts); long = np.ones(len(p.v))
-            for k, near in enumerate(t.query_ball_point(p.v, 0.0025)):
-                if len(near) > 5:
-                    w = np.linalg.eigvalsh(np.cov(pts[near].T)); long[k] = (w[2] - w[1]) / w[2]
-            core = p.even(long, 0.0010) < 0.40
+            import trimesh
+            p = self.part(pid); ray = trimesh.Trimesh(p.v, p.f, process=False).ray
+            nn = unit(p.even(p.n, 0.0006))
+            def reach(o, d):                                                     # how far the flesh goes on from o along d
+                hit, i, _ = ray.intersects_location(o, d, multiple_hits=False)
+                out = np.full(len(o), 0.02); out[i] = np.linalg.norm(hit - o[i], axis=1)
+                return out
+            deep = np.clip(reach(p.v - 0.00005 * nn, -nn), 0.0002, 0.0016)
+            o = p.v - (0.00005 + deep / 2)[:, None] * nn
+            u = unit(np.cross(nn, np.where(np.abs(nn[:, :1]) < 0.8, [[1.0, 0, 0]], [[0, 1.0, 0]]))); w = np.cross(nn, u)
+            sides = np.stack([reach(o, np.cos(t) * u + np.sin(t) * w) > 0.0024 for t in np.arange(12) * np.pi / 6])
+            core = p.even((sides.sum(0) >= 5).astype(float), 0.0008) > 0.5
             lab = p.pieces(core); size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
-            core &= size[np.maximum(lab, 0)] > 0.00006
-            return p.even(np.minimum(p.way(core), 0.010), 0.0008) - 0.0018
+            core &= size[np.maximum(lab, 0)] > 0.00010
+            f = p.even(np.minimum(p.way(core), 0.010), 0.0008) - 0.0010
+            lab = p.pieces(f >= 0); size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
+            return np.where((lab >= 0) & (size[np.maximum(lab, 0)] < 0.00006), -0.001, f)    # (a corner of a sheet at the ring)
         return self.kept(('sheet', pid), make)
 
     # ---- the lungs
     SISTERS = {RS: (RM, RI), RM: (RS, RI), RI: (RS, RM), LS: (LI,), LI: (LS,)}
 
+    SIDES = {'W': ('ribs', 'costal cartilages', 'sternum', 'intercostal muscles', 'subcostal muscles', 'transversus thoracis', 'scalene muscles'),
+             'V': ('thoracic vertebrae', 'longus colli', 'vessel: Hemi-azygos', 'vessel: Accessory hemi-azygos'), 'D': ('diaphragm',),
+             'M': ('pericardium', 'oesophagus', 'trachea', 'vessel: ')}
+
+    def side(self, key):
+        """the lungs' firm neighbours on one side of them (neighbours.py), as a Firm of their own"""
+        def make():
+            from neighbours import Firm
+            f, out, n = self.firm, Firm(), 0
+            for v, t, g, w in zip(f._v, f._f, f._g, f._walls):
+                own = next(k for k in 'WVDM' if f.groups[g[0]].startswith(self.SIDES[k]))
+                if own == key:
+                    out.solid(f.groups[g[0]], v, t - n, w)
+                n += len(v)
+            return out
+        return self.kept(('side', key), make)
+
+    def beside_spine(self, P):
+        """which points lie at the side of the spine: no further out than the tips of the transverse processes at their height, no
+        further forward than the front of the vertebral bodies; and how far inside those tips each point is"""
+        def make():
+            import trimesh
+            g = trimesh.load(os.path.join(ROOT, 'models/vertebral_column/vertebral_column_full.glb'), process=False).geometry
+            at = []
+            for k in range(12, 0, -1):                                           # (from the lowest up)
+                v = np.asarray(g[f'vertebra_t{k}'].vertices); a, b = v[v[:, 0].argmin()], v[v[:, 0].argmax()]
+                front = v[v[:, 2].argmax()]
+                at.append([(a[1] + b[1]) / 2, (b[0] - a[0]) / 2, front[1], front[2]])
+            return np.array(at).T
+        y, out, yf, front = self.kept('transverse processes', make)
+        inside = np.interp(P[:, 1], y, out) - np.abs(P[:, 0])
+        return (inside > 0) & (P[:, 2] < np.interp(P[:, 1], yf, front)), inside
+
     def surfaces(self, pid):
         """the surface of a lobe or a sac each point belongs to: 'W' chest wall, 'M' mediastinum, 'D' diaphragm, and on a lobe
-        'F' another lobe, 'V' the spine -> (label, {surface: field}). The spine's side belongs to the medial surface (Võ Trường
-        Toản lecture, 8.2.5.2.2: its back part): it begins where the back of the lobe turns from facing outward to facing the
-        midline, the lobe's hindmost line, which is its posterior border"""
+        'F' another lobe, 'V' the spine -> (label, {surface: field}). Each point goes to the neighbour it lies on and faces.
+        The spine's side belongs to the medial surface (Võ Trường Toản lecture, 8.2.5.2.2: its back part) and reaches out to
+        the transverse processes, over which the posterior border runs (8.2.7.1.4; Y Hà Nội 2.5.1 says the same)"""
         def make():
-            p = self.part(pid); nn = unit(p.even(p.n, 0.003)); keys = ['W', 'M', 'D']
+            p = self.part(pid); nn = unit(p.even(p.n, 0.003)); lobe = pid in self.SISTERS
+            keys = ['W', 'M', 'D', 'V']
             cost = []
             for k in keys:
-                g = np.stack([self.room.at(k, p.v + e) - self.room.at(k, p.v - e) for e in np.eye(3) * 0.001], 1)
-                turn = 1 + (unit(g) * nn).sum(1)                                 # (0: the lobe faces the wall straight on)
-                cost.append(np.maximum(self.room.at(k, p.v), 0) + 0.006 * turn)
-            if pid in self.SISTERS:
+                gap, away, _ = self.side(k).at(p.v)
+                cost.append(np.maximum(gap, 0) + 0.006 * (1 + (away * nn).sum(1)))    # (the second: 0 where the lobe faces it straight on)
+            if lobe:
                 keys.append('F')
                 d = np.min([self.gap(pid, q) for q in self.SISTERS[pid]], axis=0)
                 cost.append(np.where(d < 0.003, d - 0.002, 1.0))
             cost = np.stack(cost); lab = cost.argmin(0)
-            if pid in self.SISTERS:
-                keys.append('V')
-                inward = self.facing(pid, 0.012)[:, 0] * (1 if pid in (RS, RM, RI) else -1)
-                behind = p.v[:, 2] < self.part('organ.right_main_bronchus').v[:, 2].mean() - 0.010
-                lab[(lab == 0) & (inward > 0) & behind] = len(keys) - 1
-            share = p.even(np.eye(len(keys))[lab], 0.0025)
-            lab = share.argmax(1)
-            field = {}
+            if lobe:
+                near, inside = self.beside_spine(p.v)
+                back = p.v[:, 2] < self.part('organ.right_main_bronchus').v[:, 2].mean() + 0.005
+                lab[(lab == 0) & (inside > 0) & back] = 1                        # (beside the heads and necks of the ribs the lobe faces the midline)
+                lab[(lab == 1) & near & (cost[1] > np.minimum(cost[0], cost[3]))] = 3
+                lab[(lab == 3) & ~near] = np.where(inside > 0, 1, 0)[(lab == 3) & ~near]
+            else:                                                                # (the costal pleura lines the spine's sides too)
+                lab[lab == 3] = 0
+            lab = p.even(np.eye(len(keys))[lab], 0.0040).argmax(1)
+            stray = np.zeros(len(lab), bool)                                     # each surface is one piece (a lobe may meet two others)
             for k, key in enumerate(keys):
-                other = np.delete(share, k, 1).max(1)
-                field[key] = (other - share[:, k]) * 0.0025
+                piece = p.pieces(lab == k); size = np.bincount(piece[piece >= 0], weights=p.area[piece >= 0])
+                stray |= (piece > 0) & (key != 'F' or size[np.maximum(piece, 0)] < 0.0005)
+            lab[stray] = lab[~stray][cKDTree(p.v[~stray]).query(p.v[stray])[1]]
+            share = p.even(np.eye(len(keys))[lab], 0.0040); lab = share.argmax(1)
+            field = {key: of_shares(share, k, 0.0040) for k, key in enumerate(keys)}
+            self._keep['shares', pid] = keys, share
             return np.array(keys)[lab], field
         return self.kept(('surfaces', pid), make)
+
+    def border(self, pid, one, others):
+        """the line where the surface `one` of a lobe or a sac meets one of `others`, as points"""
+        self.surfaces(pid)
+        keys, share = self._keep['shares', pid]; p = self.part(pid)
+        top = lambda ks: share[:, [keys.index(k) for k in ks]].max(1)            # noqa: E731
+        a, b, rest = top(one), top(others), [k for k in keys if k not in one + others]
+        line = p.level(b - a)
+        if len(rest) and len(line):
+            third = (top(rest) - np.maximum(a, b))[p.tree.query(line)[1]]
+            line = line[third < 0.05]
+        return line
 
     def patches(self, pid):
         """the source's segment patch of every point of a lobe (0 = the hilum) -> shares per patch"""
@@ -614,13 +683,18 @@ def pericardium_outside(R, pid):
 
 
 def transverse_sinus(R, pid):
-    p = R.part(pid)
-    c = R.curves
-    art = np.concatenate([dense(c['Ascending aorta'][0]), dense(c['Bifurcation of pulmonary trunk'][0])])
-    ven = np.concatenate([dense(c['Superior vena cava'][0])] + [dense(l) for n in ('Right superior pulmonary vein', 'Left superior pulmonary vein') for l in c[n][:1]])
-    da = (np.linalg.norm(p.v[:, None] - art[None, ::4, :3], axis=2) - art[None, ::4, 3] / 2).min(1)
-    dv = (np.linalg.norm(p.v[:, None] - ven[None, ::4, :3], axis=2) - ven[None, ::4, 3] / 2).min(1)
-    return both(np.abs(da - dv) - 0.004, np.maximum(da, dv) - 0.012)
+    """where the passage lies behind the sac's wall: along the seam between the great arteries in front (ascending aorta, pulmonary
+    trunk) and the superior vena cava and the left atrium with its upper left vein behind them, from its right mouth to its left"""
+    p = R.part(pid); c = R.curves
+    def tubes(lines):
+        l = np.concatenate([dense(x) for x in lines])
+        d, i = cKDTree(l[:, :3]).query(p.v, k=12)
+        return (d - l[i, 3] / 2).min(1)
+    art = tubes([c['Ascending aorta'][0], c['Bifurcation of pulmonary trunk'][0]])
+    ven = np.minimum(tubes([c['Superior vena cava'][0], *c['Left superior pulmonary vein'][:1]]), R.gap(pid, LA))
+    back = p.even(p.v[:, 2], 0.004) - (dense(c['Ascending aorta'][0])[:, 2].mean() + 0.004)          # (not the seam's end on the front)
+    f = both(np.abs(p.even(art - ven, 0.003)) - 0.0040, np.maximum(art, ven) - 0.016, back, p.v[:, 1] - p.v[:, 1].max() + 0.008)
+    return tidy(p, f, 0.00003)
 
 
 def oblique_sinus(R, pid):
@@ -663,8 +737,8 @@ def tube_frame(R, pid):
         out = p.even(out.astype(float), 0.001) > 0.5
         back = unit(r) @ np.array([0, 0, -1.0])
         smooth = p.even(p.v, 0.0035)
-        relief = ((p.v - smooth) * p.n).sum(1)
-        return out, back, relief, c
+        relief = ((p.v - smooth) * p.n).sum(1)                                   # (a round tube stands out of its smoothed self everywhere:
+        return out, back, relief - p.even(relief, 0.006), c                      # the rings are what stands out more than its surroundings)
     return R.kept(('tube', pid), make)
 
 
@@ -757,31 +831,33 @@ def above_first_rib(R, pid):
 
 
 def lung_apex(R, pid):
-    return above_first_rib(R, pid)
+    """the top: round the highest point, and all that rises over the first rib in front of it"""
+    p = R.part(pid); way = p.way(int(p.v[:, 1].argmax()))
+    f = p.even(either(both(above_first_rib(R, pid), way - 0.045), way - 0.020), 0.004)
+    return np.where(p.pieces(f < 0) > 0, 0.001, f)
 
 
 def lung_border(R, pid, which):
-    p = R.part(pid); lab, _ = R.surfaces(pid)
-    if which == 'low':
-        line = p.between(lab, 'D', ['W', 'M', 'V'])
-    elif which == 'back':
-        line = p.between(lab, 'W', 'V')
-    else:
-        line = p.between(lab, 'W', 'M')
-        line = line[line[:, 2] > p.v[:, 2].mean()]
-    return off(line, p.v) - 0.0028 if len(line) else None
+    p = R.part(pid)
+    line = {'low': lambda: R.border(pid, 'D', 'WMV'), 'back': lambda: R.border(pid, 'W', 'V'), 'front': lambda: front_line(R, pid)}[which]()
+    if which == 'back' and len(line):                                            # (its upright part: not the upper end of the spine's side)
+        t = cKDTree(line); up = []
+        for near in t.query_ball_point(line, 0.007):
+            up.append(abs(np.linalg.svd(line[near] - line[near].mean(0), full_matrices=False)[2][0, 1]) if len(near) > 3 else 0)
+        line = line[np.array(up) > 0.7]
+    return tidy(p, off(line, p.v) - 0.0030, 0.00006) if len(line) else None
 
 
 def fissure(R, pid, which):
-    p = R.part(pid); lab, _ = R.surfaces(pid)
+    p = R.part(pid)
     pairs = {'horizontal': {RS: (RM,), RM: (RS,)}, 'oblique': {RS: (RI,), RM: (RI,), RI: (RS, RM), LS: (LI,), LI: (LS,)}}[which]
     if pid not in pairs:
         return None
-    line = p.between(lab, 'F', ['W', 'M', 'D', 'V'])
+    line = R.border(pid, 'F', 'WMDV')
     sis = R.SISTERS[pid]
     near = np.stack([cKDTree(R.part(q).v).query(line)[0] for q in sis])
     mine = np.isin(near.argmin(0), [sis.index(q) for q in pairs[pid]])
-    return off(line[mine], p.v) - 0.0028 if mine.any() else None
+    return off(line[mine], p.v) - 0.0030 if mine.any() else None
 
 
 def patch(R, pid, k):
@@ -823,17 +899,20 @@ def pressed(R, pid, name):
     d = R.kept(('pressed', pid, name), lambda: sdf.distance(v, f)(p.v))
     if d.min() > PRESSED_FAR:
         return None
-    return both(p.even(d, 0.0015) - max(PRESSED.get(name, 0.0040), d.min() + 0.0025), -lung_surface(R, pid, 'F'))
+    f = both(p.even(d, 0.0015) - max(PRESSED.get((pid, name), PRESSED.get(name, 0.0040)), d.min() + 0.0025), -lung_surface(R, pid, 'F'), -lung_surface(R, pid, 'W'))
+    return tidy(p, f, 0.00005)
 
 
-PRESSED = {'pericardium': 0.0035, 'oesophagus': 0.0045}
+PRESSED = {'pericardium': 0.0035, 'oesophagus': 0.0045, (LS, 'brachiocephalic vein'): 0.0110}
 PRESSED_FAR = 0.0080
 
 
 def front_line(R, pid):
-    """the front border from its top down, as points"""
-    p = R.part(pid); lab, _ = R.surfaces(pid)
-    line = p.between(lab, 'W', 'M'); line = line[line[:, 2] > p.v[:, 2].mean()]
+    """the front border from the lung's highest point down, as points"""
+    p = R.part(pid); top = p.v[p.v[:, 1].argmax()]
+    line = R.border(pid, 'W', 'M')
+    ahead = p.v[:, 2].mean() if pid == RM else np.interp(line[:, 1], [top[1] - 0.060, top[1] - 0.004], [p.v[:, 2].mean(), top[2] + 0.004])
+    line = line[line[:, 2] > ahead]
     return line[np.argsort(-line[:, 1])]
 
 
@@ -862,11 +941,11 @@ def lingula(R, pid):
 
 # ---- pleura
 def pleura_surface(R, pid, key):
-    return both(R.surfaces(pid)[1][key], 0.001 - cupula(R, pid))
+    return both(R.surfaces(pid)[1][key], 0.0002 - cupula(R, pid))
 
 
 def cupula(R, pid):
-    return above_first_rib(R, pid)
+    return lung_apex(R, pid)
 
 
 def beyond_lung(R, pid):
@@ -903,12 +982,10 @@ def constriction(R, pid, which):
         g = trimesh.load(os.path.join(ROOT, 'models/thorax_muscles/muscles_full.glb'), process=False).geometry['muscle.diaphragm']
         y = mid[sdf.distance(g.vertices, g.faces)(mid).argmin(), 1]
         return np.abs(p.v[:, 1] - y) - 0.007
-    spots = []
-    for name in ('Aortic arch', 'Left main bronchus'):
-        l = dense(R.curves[name][0])
-        d = np.linalg.norm(mid[:, None] - l[None, :, :3], axis=2) - l[None, :, 3] / 2
-        spots.append(mid[np.unravel_index(d.argmin(), d.shape)[0], 1])
-    lo, hi = min(spots), max(spots)
+    l = dense(R.curves['Aortic arch'][0])                                        # (from where the left main bronchus crosses it up to the arch)
+    d = (np.linalg.norm(mid[:, None] - l[None, :, :3], axis=2) - l[None, :, 3] / 2).min(1)
+    hi = mid[d < d.min() + 0.001, 1].mean()
+    lo = p.v[R.gap(pid, 'organ.left_main_bronchus').argmin(), 1]
     return both(lo - 0.005 - p.v[:, 1], p.v[:, 1] - hi - 0.005)
 
 
@@ -949,6 +1026,17 @@ def levels(p, field):
     return out
 
 
+def scaled(p, by_level):
+    """the fields as SL.store takes them: it keeps a value up to 1 mm from the border, which on a triangle longer than that pulls the
+    border to the middle of its edge; only the ratio of the values counts, so they are shared out over the mesh's own edge length"""
+    out = {}
+    for lv, f in by_level.items():
+        m = SL.meshes(p.rid, lv)[p.id]
+        d = np.linalg.norm(m['v'][m['f'][:, 0]] - m['v'][m['f'][:, 1]], axis=1)
+        out[lv] = f / np.clip(np.quantile(d, 0.9) / MM, 1, 8)
+    return out
+
+
 def fields(member, only=None, trial=False):
     """every row's field on each of its parts: [(row, part, field), ...]"""
     rid = member + '_organs'
@@ -983,14 +1071,14 @@ def main(member, only=None, dump=None):
     reg = SL.REG[rid]; folder = os.path.dirname(reg['manifest']); man = SL.read(reg['manifest'])
     Cf = SL.read(f'content/{rid}/cards.json'); Cf['cards'] = [c for c in Cf['cards'] if c.get('source') != TAG]
     own = {c['id']: c for c in Cf['cards']}
-    facts = {f['id']: f for f in SL.read(f'content/{rid}/facts.json')['facts']}
+    facts = SL.read(f'content/{rid}/facts.json')['facts']                         # (their lines: landmark_facts.py)
     L = SL.read(os.path.join(folder, 'landmarks.json')); R = SL.read(os.path.join(folder, 'landmark_regions.json'))
     L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
     R['marks'] = {}
     cards, ci = {}, 0
     for row, p, f in found:
         cid, parts, vi, alt, en, en_alt, la, depth, rule, opt = row
-        mark, pn = SL.store(rid, p.id, levels(p, f), ci)
+        mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f)), ci)
         ci += 5
         if mark is None:
             raise SystemExit(f'{cid} on {p.id}: empty on a level')
@@ -1003,7 +1091,7 @@ def main(member, only=None, dump=None):
         L['landmarks'].append({'id': lid, 'card': cid, 'part': p.id, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
                                'p': SL.r5(pn[0]), 'n': [round(float(x), 3) for x in pn[1]], 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
         if cid not in cards:
-            fs = [facts[x] for x in (f'f.{cid}', f'f.{cid}.2') if x in facts]
+            fs = [x for x in facts if x['about'] == cid]
             entity = p.id[:-2] if opt.get('pair') else p.id
             card = {'id': cid, 'type': 'landmark', 'part': entity, 'kind': 'area', 'depth': depth, 'regions': own[entity].get('regions') or [],
                     'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': False},

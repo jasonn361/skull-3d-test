@@ -167,7 +167,7 @@ THORAX = [
     # ------------------------------------------------------------------ oesophagus, thymus
     ('organ.oesophagus_thoracic.aortic_constriction', OE, 'chỗ hẹp ngang cung động mạch chủ và phế quản chính trái', [], 'thoracic constriction of the oesophagus', ['aortobronchial constriction'],
      'Constrictio partis thoracicae', 'core', 'constriction:aorta', {}),
-    ('organ.oesophagus_thoracic.diaphragmatic_constriction', OE, 'chỗ hẹp ở gần tâm vị', ['chỗ hẹp ở lỗ thực quản của cơ hoành'], 'diaphragmatic constriction of the oesophagus', [],
+    ('organ.oesophagus_thoracic.diaphragmatic_constriction', OE, 'chỗ hẹp ở chỗ nối với tâm vị', ['chỗ hẹp ở nơi chui qua cơ hoành'], 'diaphragmatic constriction of the oesophagus', [],
      'Constrictio phrenica', 'core', 'constriction:hiatus', {}),
     ('organ.thymus.right_lobe', TH, 'thùy phải của tuyến ức', [], 'right lobe of the thymus', [], 'Lobus', 'core', 'thymus:right', {}),
     ('organ.thymus.left_lobe', TH, 'thùy trái của tuyến ức', [], 'left lobe of the thymus', [], 'Lobus', 'core', 'thymus:left', {}),

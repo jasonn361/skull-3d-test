@@ -57,7 +57,11 @@ MESHES['Left atrium'] = {'on': ('SUBSURF',)}
 MESHES.update({'Pleura': {'off': ('SOLIDIFY',)}, 'Trachea': {}, 'Pulmonary trunk': {}, 'Oesophagus': {},
                'Left lobe of thymus': {}, 'Right lobe of thymus': {}})
 
-# the bronchial tree as Z-Anatomy names it: (object, the part it belongs to, its number in the textbooks or None)
+# the bronchial tree as Z-Anatomy names it: (object, the part it belongs to, its number in the textbooks or None).
+# Two of its names in the left lower lobe do not fit where the branches go, so the number here is the segment they
+# reach (measured on Z-Anatomy's and BodyParts3D's own segment areas): what it calls the medial basal bronchus runs
+# down the back of the lobe beside the spine and ends in the posterior basal segment only (B10), what it calls the
+# anteromedial basal one runs down the outer front side (B8).
 BRONCHI = [
     ('Right main bronchus', 'right_main', None), ('Intermediate bronchus.r', 'right_main', None),
     ('Right superior lobar bronchus', 'right_superior', None),
@@ -81,11 +85,21 @@ BRONCHI = [
     ('Inferior lingular segmental bronchus of left lung (BV)', 'left_superior', 'B5'),
     ('Left inferior lobar bronchus', 'left_inferior', None),
     ('Superior segmental bronchus of left lung (BVI)', 'left_inferior', 'B6'),
-    ('Medial basal segmental bronchus of left lung (BVII)', 'left_inferior', 'B7'),
-    ('(Anteromedial basal segmental bronchus of left lung)', 'left_inferior', 'B7+8'),
+    ('Medial basal segmental bronchus of left lung (BVII)', 'left_inferior', 'B10'),
+    ('(Anteromedial basal segmental bronchus of left lung)', 'left_inferior', 'B8'),
     ('Anterior basal segmental bronchus of left lung (BVIII)', 'left_inferior', 'B8'),
     ('Lateral basal segmental bronchus of left lung (BIX)', 'left_inferior', 'B9'),
     ('Posterior basal segmental bronchus of left lung (BX)', 'left_inferior', 'B10'),
+]
+# The left medial basal segmental bronchus (B7), which neither source has: its middle lines [[x, y, z, width], ...] in
+# millimetres. It leaves a common stem with the anterior basal bronchus and goes down and inward into the base of the lobe
+# under the heart (Y Hà Nội 1.2: the lower lobe's front branch parts into the anterior and the medial basal bronchus);
+# as wide as the right one, one side branch like the right one's, everywhere 2.8 mm or more under the lobe's surface.
+LEFT_B7 = [
+    [[78.6, 1283.6, -13.6, 5.6], [76.1, 1278.5, -12.4, 5.3], [73.3, 1272.7, -11.4, 4.9], [70.8, 1267.8, -10.9, 4.7],
+     [67.5, 1262.2, -10.7, 4.3], [64.4, 1257.6, -10.6, 3.9], [60.1, 1252.7, -10.2, 3.4], [55.6, 1248.3, -9.6, 2.8]],
+    [[68.5, 1263.8, -10.7, 4.0], [70.0, 1261.4, -7.7, 3.9], [71.8, 1258.5, -4.2, 3.8], [73.2, 1256.2, -1.3, 3.6],
+     [74.7, 1253.5, 2.4, 3.4], [75.8, 1251.4, 5.6, 3.2], [77.0, 1249.0, 9.6, 3.0], [78.0, 1246.8, 13.6, 2.7]],
 ]
 HEART_VESSELS = ['Right coronary artery', 'Right inferolateral branch of right coronary artery', 'Left coronary artery',
                  'Anterior interventricular artery', 'Septal branches of anterior interventricular artery',

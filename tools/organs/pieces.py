@@ -24,7 +24,7 @@ PIECES = [
     ('organ.right_middle_lobar_bronchus', 'thorax', 'airway:right_middle', 3500),
     ('organ.right_inferior_lobar_bronchus', 'thorax', 'airway:right_inferior', 7500),
     ('organ.left_superior_lobar_bronchus', 'thorax', 'airway:left_superior', 7000),
-    ('organ.left_inferior_lobar_bronchus', 'thorax', 'airway:left_inferior', 8000),
+    ('organ.left_inferior_lobar_bronchus', 'thorax', 'airway:left_inferior', 8600),
     ('organ.right_lung_superior_lobe', 'thorax', 'lungs:Superior lobe of right lung', 11000),
     ('organ.right_lung_middle_lobe', 'thorax', 'lungs:Middle lobe of right lung', 11000),
     ('organ.right_lung_inferior_lobe', 'thorax', 'lungs:Inferior lobe of right lung', 11000),
@@ -47,7 +47,7 @@ VALVE_SHARES = {'tricuspid': (7000, 5100, 900), 'mitral': (5000, 5600, 900)}
 SOURCE_NOTE = {
     'heart': 'Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py)',
     'valve': 'BodyParts3D leaflets with their cords (posterior and septal of the tricuspid valve, posterior of the mitral valve); the anterior leaflet, which neither BodyParts3D nor Z-Anatomy has, and the cords to the papillary muscles without any built here on the bare part of the ring (tools/organs/heart.py, room.py, leaflets.py)',
-    'airway': 'BodyParts3D trachea and bronchial tree, named after Z-Anatomy\'s bronchus curves, given a wall and cut into the named pieces (tools/organs/airway.py)',
+    'airway': 'BodyParts3D trachea and bronchial tree, named after Z-Anatomy\'s bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py)',
     'pericardium': 'built around this heart and the roots of its great vessels (tools/organs/pericardium.py)',
     'lungs': 'Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py)',
     'pleura': 'built on this body\'s lungs, ribcage and diaphragm (tools/organs/pleura.py)',

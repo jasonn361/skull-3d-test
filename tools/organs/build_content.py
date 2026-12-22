@@ -11,16 +11,19 @@ region; never a region of its own in the picker)
   content/relation_types.json the organ ends of "branch_of" (a lobar bronchus is a branch of its main bronchus) and
   "continuation_of" (the two pieces of a tube split at the neck border).
 
-Names, groups, facts and relations: tools/organs/data.py (two sources for every fact). One card per organ, type
-"organ" (tools/layer_check.py reads the info block by card type: an organ's is its "function" fact). Idempotent."""
+Names, groups, facts and relations: tools/organs/data.py (two sources for every fact); the landmarks' lines:
+landmark_facts.py. One card per organ, type "organ" (tools/layer_check.py reads the info block by card type: an
+organ's is its "function" fact). Idempotent, but it writes cards.json without the landmarks' new text: run
+landmarks.py after it."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import data as D  # noqa: E402
+import landmark_data as LD  # noqa: E402
+import landmark_facts as LF  # noqa: E402
 
 KEYS = sys.argv[1:] or ['thorax', 'neck']
-TAG = 'made by tools/organs/landmarks.py'
 
 
 def read(p):
@@ -189,6 +192,13 @@ def build(key):
         cards.append({'id': gid, 'type': 'group', 'names': {'vi': cap(gvi), 'vi_alt': [], 'en': cap(gen), 'vi_draft': False},
                       'home': M['region_node'][0], 'also': [], 'text': {'core': [line(f)], 'extra': []}})
 
+    # the landmarks' lines (their cards come from tools/organs/landmarks.py, which reads these facts)
+    for row in LD.ROWS[key]:
+        if not LF.LINES.get(row[0]):
+            problems.append(f'{row[0]}: a landmark without a line')
+        for i, (vi_, en_, src, depth) in enumerate(LF.LINES.get(row[0], [])):
+            fact(f'f.{row[0]}.{"identity" if not i else "more" if i == 1 else f"more{i}"}', row[0], 'relation' if i else 'identity', vi_, en_, src, depth)
+
     # ---------------------------------------------------------------- models
     lv = report['levels']
     manifest = {
@@ -236,9 +246,7 @@ def build(key):
     keep = [c for c in old_cards if c.get('source') and c['id'] not in {x['id'] for x in cards}]   # landmark cards from the landmark tool
     write(C + 'tree.json', tree)
     write(C + 'cards.json', {'version': 1, 'cards': cards + keep})
-    old_facts = read(C + 'facts.json')['facts'] if exists(C + 'facts.json') else []
-    keep_f = [f for f in old_facts if f.get('by') == TAG and f['id'] not in {x['id'] for x in facts}]   # the landmark tool's facts
-    write(C + 'facts.json', {'version': 1, 'facts': facts + keep_f})
+    write(C + 'facts.json', {'version': 1, 'facts': facts})
     tips = {'version': 1, 'about': f'Memory tips for the {M["label"]["en"].lower()}. A tip needs a real source; where none was found the sources searched are listed under "checked".',
             'parts': {}, 'checked': {}}
     real = D.tips(MID, {f['id'] for f in facts}) if hasattr(D, 'tips') else {}
@@ -298,7 +306,7 @@ def build(key):
     S, put = shared('content/sources.json')
     have = {x['id'] for x in S['sources']}
     used = {x['ref'] for f in facts for x in f['sources']} | {x['ref'] for t in tips['parts'].values() for tip in t['tips'] for x in tip['origin']['sources']}
-    for s in D.SOURCES:
+    for s in D.SOURCES + LF.SOURCES:
         if s['id'] in used and s['id'] not in have:
             S['sources'].append({'id': s['id'], 'title': s['title'], 'publisher': s['publisher'], 'url': s['url'],
                                  'licence': 'CC BY-SA 4.0' if s['publisher'] == 'wikipedia' else 'not stated; read and cite only',

@@ -94,6 +94,37 @@ def tube_mesh(line, sides=20):
     return v, outward(v, f)
 
 
+def split_long(v, f, longest):
+    """the triangles with no edge longer than `longest`: long edges are halved, the longest ones first. The shape stays exactly as it
+    is; a painted mark needs points on both sides of its border"""
+    v, f = np.asarray(v, dtype=np.float64), np.asarray(f, dtype=np.int64)
+    while True:
+        e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1)
+        edge, of = np.unique(e, axis=0, return_inverse=True); of = of.reshape(3, -1)          # (the edge at each side of each triangle)
+        d = np.linalg.norm(v[edge[:, 0]] - v[edge[:, 1]], axis=1)
+        side = d[of].argmax(0); mine = of[side, np.arange(len(f))]                             # (each triangle's longest edge)
+        split = np.zeros(len(edge), bool); split[mine] = True; split &= d > longest
+        # an edge is halved in this round only where it is the longest one of every triangle it belongs to
+        other = np.zeros(len(edge), bool)
+        for k in range(3):
+            other[of[k][of[k] != mine]] = True
+        now = split & ~other
+        if not split.any():
+            return v, f
+        if not now.any():
+            now[np.flatnonzero(split)[d[split].argmax()]] = True
+        new = np.full(len(edge), -1); new[now] = len(v) + np.arange(int(now.sum()))
+        v = np.concatenate([v, v[edge[now]].mean(1)])
+        out = []
+        cut_ = new[of] >= 0; k = np.where(cut_.any(0), cut_.argmax(0), -1)
+        out.append(f[k < 0])
+        for s_ in range(3):
+            t = f[k == s_]; m = new[of[s_][k == s_]]
+            a, b, c = t[:, s_], t[:, (s_ + 1) % 3], t[:, (s_ + 2) % 3]
+            out += [np.stack([a, m, c], 1), np.stack([m, b, c], 1)]
+        f = np.concatenate(out)
+
+
 def decimate(v, f, target):
     """collapse decimate to about `target` triangles (never adds any)"""
     if target >= len(f):
