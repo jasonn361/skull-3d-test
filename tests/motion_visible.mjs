@@ -5,13 +5,14 @@
 // Last line: "MOTION VISIBLE: PASS|FAIL". Run it with tests/motion_attach.mjs for every muscle section before a merge:
 //   leg_muscles_view, arm_muscles_view, mix-skull--bone-muscle, mix-vertebral_column--bone-muscle (+ the trunk's)
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
-await p.waitForTimeout(2500);
-const ids = only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts].filter(([k, q]) => q.def.layer === 'muscle').map(([k]) => k));
+await p.waitForTimeout(2500); await noDraw(p);
+const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts].filter(([k, q]) => q.def.layer === 'muscle').map(([k]) => k)));
 let bad = 0;
 for (const id of ids) {
   const r = await p.evaluate(async (id) => {

@@ -4,12 +4,13 @@
 // points that end deeper than 12 mm inside a bone they were outside of fail too. Run it for every muscle layer
 // before asking for a merge (the release list in tools/layer_check.py points here).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
-await p.waitForTimeout(1500);
-const ids = only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.')));
+await p.waitForTimeout(1500); await noDraw(p);
+const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
 const rows = [];
 for (const id of ids) {
   const r = await p.evaluate(async (id) => {

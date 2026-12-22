@@ -1528,6 +1528,18 @@ export const CHECKS = [
       await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await p.waitForTimeout( 2500 );
       const cut = await look( p );
       t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) keeps the blue line on the selected part', JSON.stringify( cut ) );
+      // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
+      // (its still had none) and has its blue line again afterwards
+      const borrowed = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, mod = await import( new URL( map[ './js/pic_view.js' ] || './js/pic_view.js', location.href ).href );
+        const meta = mod.partMeta( app, v.selected ); delete meta.solo; delete meta.keep; meta.kind = 'view';
+        const c = document.createElement( 'canvas' ); c.width = c.height = 200; document.body.append( c );
+        const s = mod.openViewEdit( app, meta, c, 1, 200 ); await wait( 500 );
+        const hulls = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length; s?.close(); c.remove(); await wait( 300 );
+        return { opened: !! s, hulls }; } );
+      const after = await look( p );
+      t.ok( borrowed.opened && borrowed.hulls === 0, 'a picture of the cut view turned in 3D has no ink either', JSON.stringify( borrowed ) );
+      t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
       await ctx.close();
     },
   },

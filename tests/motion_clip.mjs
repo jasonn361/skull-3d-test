@@ -8,13 +8,14 @@
 // MAX_PTS points (default 40: a gross clip; js/muscle_motion.js _settle pushes the moved muscles out, but deep turns
 // at the shoulder still leave some 10 mm pockets).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3), MAX_PTS = +(process.env.MAX_PTS || 40);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 if (process.env.NOCORR) await p.addInitScript(() => { window.__noCorr = 1; });
 let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
-await p.waitForTimeout(1500);
-const ids = only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.')));
+await p.waitForTimeout(1500); await noDraw(p);
+const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
 let hooked = false, fails = 0; const rows = [];
 for (const id of ids) {
   if (!hooked) hooked = await p.evaluate(async () => { const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')); if (!src) return false;

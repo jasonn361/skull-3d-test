@@ -478,6 +478,7 @@ export class Viewer {
     this.lookMode = 'natural';
     this.theme = 'dark';
     this.outlines = true;
+    this.outlinesAsked = true;   // the user's own switch (setOutlines)
     this.selected = null;
     this.level = null;
     this.treesReady = false;
