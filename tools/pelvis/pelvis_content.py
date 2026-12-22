@@ -95,7 +95,7 @@ FACTS = [
          'Giữa hai mặt khớp của khớp mu có một đĩa sụn sợi.',
          'A disc of fibrocartilage lies between the two joint surfaces of the pubic symphysis.', [E1, E2, V6], depth='extra'),
     fact('f.joint.sacroiliac.identity', 'joint.sacroiliac', 'identity',
-         'Khớp cùng chậu là khớp giữa diện nhĩ của xương cùng và diện nhĩ của xương chậu, mỗi bên một khớp.',
+         'Khớp cùng chậu là khớp giữa diện tai của xương cùng và diện tai của xương chậu, mỗi bên một khớp.',
          'The sacroiliac joint joins the auricular surface of the sacrum to the auricular surface of the hip bone, one joint on each side.', [E1, E3, V3, V5]),
     fact('f.space.greater_sciatic_foramen.identity', 'space.greater_sciatic_foramen', 'identity',
          'Lỗ ngồi lớn là lỗ do khuyết ngồi lớn tạo nên, được dây chằng cùng gai và dây chằng cùng củ khép lại.',

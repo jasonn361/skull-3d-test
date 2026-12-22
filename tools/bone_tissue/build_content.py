@@ -91,9 +91,9 @@ PARTS = {
     'bc_posterior_atlantoaxial_membrane': ('màng đội – trục sau', 'posterior atlanto-axial membrane', [], ['posterior atlantoaxial ligament'], '#D6CBA4', '#C79BE8', 'spine', True),
     'bc_sacral_disc_remains': ('vết tích đĩa gian đốt sống', 'remains of the intervertebral discs', [], [], '#9FB2A6', '#B98FD6', 'spine', True),
     'bc_sacral_canal': ('ống cùng', 'sacral canal', ['ống xương cùng'], [], '#7FC6A0', '#F0A6C0', 'spine', False),
-    'bc_anterior_sacral_foramina': ('lỗ cùng trước', 'anterior sacral foramina', [], [], '#E8A86E', '#E8A86E', 'spine', False),
-    'bc_posterior_sacral_foramina': ('lỗ cùng sau', 'posterior sacral foramina', [], [], '#9C92E0', '#9C92E0', 'spine', False),
-    'bc_sacral_hiatus': ('khe cùng', 'sacral hiatus', [], [], '#E58FB8', '#6FB7A8', 'spine', False),
+    'bc_anterior_sacral_foramina': ('lỗ cùng chậu hông', 'anterior sacral foramina', ['lỗ cùng trước'], [], '#E8A86E', '#E8A86E', 'spine', False),
+    'bc_posterior_sacral_foramina': ('lỗ cùng lưng', 'posterior sacral foramina', ['lỗ cùng sau'], [], '#9C92E0', '#9C92E0', 'spine', False),
+    'bc_sacral_hiatus': ('lỗ cùng', 'sacral hiatus', ['khe cùng'], [], '#E58FB8', '#6FB7A8', 'spine', False),
     'bc_anulus_fibrosus': ('vòng sợi', 'anulus fibrosus', ['bao xơ', 'vòng xơ'], ['annulus fibrosus'], '#CDBE9E', '#E0A86A', 'spine', False),
     'bc_nucleus_pulposus': ('nhân tủy', 'nucleus pulposus', ['nhân nhầy', 'nhân keo'], [], '#A9C7C4', '#8FD0C0', 'spine', False),
     'bc_cartilage_end_plate': ('mâm sụn', 'cartilage end plate', ['tấm sụn tận cùng'], ['cartilaginous end plate'], '#8FC4DE', '#8F9FE0', 'spine', False),
@@ -256,7 +256,7 @@ def spine_note(cid, cfg, times):
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
         'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
         'bc_basivertebral_vein': {'vi': 'Trong hình, đường đi của các nhánh tĩnh mạch chỉ là gần đúng.', 'en': 'In this view, the course of the branches of the veins is approximate.'},
-        'bc_vertebral_canal': marked('ống sống', 'the canal is'), 'bc_sacral_canal': marked('ống cùng', 'the canal is'), 'bc_sacral_hiatus': marked('khe cùng', 'the hiatus is'),
+        'bc_vertebral_canal': marked('ống sống', 'the canal is'), 'bc_sacral_canal': marked('ống cùng', 'the canal is'), 'bc_sacral_hiatus': marked('lỗ cùng', 'the hiatus is'),
         'bc_anterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'), 'bc_posterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'),
         'bc_sacral_disc_remains': {'vi': 'Phần còn lại nhiều hay ít tùy từng người; trong hình, kích thước của nó chỉ là gần đúng.', 'en': 'How much is left differs from person to person; in this view the size is approximate.'},
         'bc_anulus_fibrosus': {'vi': 'Các lá sợi được vẽ dày hơn và ít hơn thực tế để dễ nhìn.', 'en': 'The layers are drawn thicker and fewer than real so that they can be seen.'},
@@ -269,7 +269,7 @@ def spine_note(cid, cfg, times):
         own['bc_nucleus_pulposus'] = {'vi': 'Trong hình, kích thước của nhân tủy chỉ là gần đúng.', 'en': 'In this view, the size of the nucleus is approximate.'}
     k = f'{times:g}' if times else ''
     if cfg['sec'] == 'cut_sacrum':
-        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đôi lỗ cùng đầu tiên, nhìn từ trên xuống.',
+        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đôi lỗ đầu tiên của xương cùng, nhìn từ trên xuống.',
                  'en': 'Left: cut lengthwise in the midline. Right: cut across through the first pair of sacral foramina, seen from above.'}
     elif cfg['sec'] == ATLAS:
         where = {'vi': 'Phía trên: cắt dọc ở đường giữa (trái) và cắt ngang qua răng đốt trục, nhìn từ trên xuống (phải). Phía dưới: cắt đứng ngang qua răng đốt trục, nhìn từ phía trước (trái), và phần giữa của mặt cắt ngang, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần (phải).',
