@@ -1614,27 +1614,28 @@ export const CHECKS = [
           const layer = new Map();
           for ( const x of window.skullApp.manifest.parts ) layer.set( x.id.replace( /_[rl]$/, '' ), x.layer || 'bone' );
           const names = Object.fromEntries( [ ...new Set( layer.values() ) ].map( ( l ) => [ l, f.layerLabel( l ) ] ) );
-          const wrong = [], rows = new Set(), shown = new Set();
+          const wrong = [], rows = new Set(), shown = new Set(), seen = new Set();
           for ( const g of document.querySelectorAll( '#part-pick .rv-pick-items' ) ) {
             let head = null;
-            const kinds = new Set();
+            const kinds = new Set(), heads = [];
             for ( const x of g.children ) {
-              if ( x.matches( '.rv-layer' ) ) { head = x.innerText.trim(); shown.add( head ); continue; }
+              if ( x.matches( '.rv-layer' ) ) { head = x.innerText.trim(); heads.push( head ); shown.add( head ); continue; }
               const id = x.querySelector( 'input' ).dataset.focus.replace( /^bone:/, '' );
               rows.add( id );
               const l = layer.get( id ) || layer.get( ( e.members.get( id ) || [] )[ 0 ] );
-              kinds.add( l );
+              kinds.add( l ); seen.add( l );
               if ( head && l && names[ l ] !== head ) wrong.push( id + ' under ' + head );
               if ( ! x.innerText.trim() || /_/.test( x.innerText ) ) wrong.push( id + ' reads "' + x.innerText.trim() + '"' );
             }
-            if ( kinds.size > 1 && ! head ) wrong.push( g.parentNode.dataset.region + ' mixes ' + [ ...kinds ].join( ', ' ) + ' without a heading' );
+            // two or more layers in a region: one heading for each; a region of one layer (the nerves) needs none
+            if ( heads.length !== ( kinds.size > 1 ? kinds.size : 0 ) ) wrong.push( g.parentNode.dataset.region + ' holds ' + [ ...kinds ].join( ', ' ) + ' under ' + ( heads.join( ', ' ) || 'no heading' ) );
           }
           const soft = e.order.filter( ( k ) => e.items.get( k ).type === 'part' );
-          return { wrong, names, shown: [ ...shown ], rows: rows.size, soft: soft.length, lost: soft.filter( ( k ) => ! rows.has( k ) ), layers: [ ...new Set( soft.map( ( k ) => layer.get( k ) ) ) ] };
+          return { wrong, names, shown: [ ...shown ], seen: [ ...seen ], rows: rows.size, soft: soft.length, lost: soft.filter( ( k ) => ! rows.has( k ) ), layers: [ ...new Set( soft.map( ( k ) => layer.get( k ) ) ) ] };
         } );
         t.ok( list.soft > 100 && ! list.lost.length, tag + 'the practice list holds every muscle, ligament and nerve of the view (' + list.soft + ' of ' + list.rows + ' rows)', list.lost.slice( 0, 8 ).join( ', ' ) );
         t.ok( ! list.wrong.length, tag + 'every part stands under the name of its own layer', list.wrong.slice( 0, 6 ).join( ' | ' ) );
-        t.ok( [ 'bone', 'muscle', 'ligament', 'nerve' ].every( ( l ) => list.names[ l ] && list.shown.includes( list.names[ l ] ) ), tag + 'the headings name the four layers (' + list.shown.join( ', ' ) + ')', JSON.stringify( list.names ) );
+        t.ok( [ 'bone', 'muscle', 'ligament', 'nerve' ].every( ( l ) => list.names[ l ] && list.seen.includes( l ) ) && list.shown.length > 1, tag + 'the list has rows of all four layers, under headings where a region mixes them (' + list.shown.join( ', ' ) + ')', JSON.stringify( list ).slice( 0, 400 ) );
         await t.shot( 'reach-list-' + lang, p );
         // the muscle with the most kinds of questions, one of them about the bone it comes from or goes to
         const pick = await p.evaluate( () => {
@@ -1645,7 +1646,7 @@ export const CHECKS = [
         t.ok( !! pick, tag + 'a muscle has a question about the bone at one of its ends', String( pick ) );
         if ( ! pick ) continue;
         const box = p.locator( `#part-pick input[data-focus="bone:${ pick }"]` );
-        await box.scrollIntoViewIfNeeded(); await box.tap(); await p.waitForTimeout( 500 );
+        await box.scrollIntoViewIfNeeded(); if ( ! await box.isChecked() ) await box.tap(); await p.waitForTimeout( 500 ); // (the pick is kept from one language to the other)
         t.ok( await p.locator( '#part-study' ).isEnabled(), tag + pick + ' ticked: "Study this part" is ready' );
         // every question about it is asked: the round is played with each of them in turn
         const round = await p.evaluate( async ( pick ) => {
@@ -1701,10 +1702,10 @@ export const CHECKS = [
         await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
         await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
         const tree = await p.evaluate( async () => {
-          for ( const d of document.querySelectorAll( '#dash-tree .dash-region' ) ) { d.open = true; await new Promise( ( ok ) => setTimeout( ok, 80 ) ); }
+          for ( const d of document.querySelectorAll( '#dash-tree .dash-region' ) ) { d.open = true; for ( let i = 0; i < 60 && ! d.dataset.filled; i ++ ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); }
           return { heads: [ ...new Set( [ ...document.querySelectorAll( '#dash-tree .rv-layer' ) ].map( ( x ) => x.textContent.trim() ) ) ], rows: document.querySelectorAll( '#dash-tree .dash-bone' ).length };
         } );
-        t.ok( tree.heads.length === 4 && tree.rows >= list.rows, tag + 'the progress list has the same parts under the same headings (' + tree.rows + ' rows, ' + tree.heads.join( ', ' ) + ')' );
+        t.ok( tree.heads.join() === list.shown.join() && tree.rows >= list.rows, tag + 'the progress list has the same parts under the same headings (' + tree.rows + ' rows, ' + tree.heads.join( ', ' ) + ')' );
         await t.shot( 'reach-progress-' + lang, p );
       }
     },
