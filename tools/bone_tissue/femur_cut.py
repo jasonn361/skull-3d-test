@@ -16,12 +16,46 @@ from shapely.affinity import scale as s_scale, translate as s_translate
 from shapely.geometry import LineString, MultiLineString, MultiPoint, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
-from cut_face import DEEP, fit_layers, marrow_spaces, on_the_bone, rims, strip
+from cut_face import DEEP, fitted, lined, marrow, on_the_bone, rims, strip, under, under_lining
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
+from strut_groups import between, group, rungs, stop_at
 
 # periosteum and endosteum are drawn thicker than real (real: about 0.1 mm; one cell layer) so they can be seen
 PERI, ENDO = 0.00035, 0.0003
+
+# The five groups of struts in the upper end, each as a few of its curves from one edge to the other: (x, y) in mm in the
+# frame of the cut (x toward the head, y up from the lower end; UPPER_HEAD, in m, is the head's centre there). Traced after
+# a coronal micro-CT section and the lines of load worked out for the same bone (Bishop et al., PeerJ 2018, figure 4), and
+# after the five groups' descriptions in facts_research_3.json, "femur_struts". Ward's triangle is the gap they leave.
+UPPER_HEAD = (0.0372, 0.4318)
+UPPER_GROUPS = {
+    # from the inner wall below the head, dense, fanning out to the top of the head
+    'principal compressive': [
+        [(39.5, 410.6), (43.2, 418.3), (47.6, 427), (52.3, 435.6), (58, 444.6)],
+        [(31, 404.3), (33.3, 415), (36, 427), (39, 440.5), (42.6, 455)],
+        [(20.9, 391), (23.6, 403), (25.2, 418), (24.6, 434), (21.6, 450.3)]],
+    # from the inner wall just below them, thin and wide apart, out to the notch and the greater trochanter
+    'secondary compressive': [
+        [(20, 389.6), (17.8, 398.5), (13.6, 407), (8, 415.5), (2.5, 422.3), (-1.5, 428)],
+        [(17.6, 385.8), (14.7, 395), (9.5, 404), (2.3, 413), (-6.5, 422.3), (-15.5, 433.5)],
+        [(15.2, 381.7), (11.5, 390.3), (5.5, 398.8), (-3, 407.3), (-13.5, 415), (-26.5, 422)],
+        [(13.3, 377.2), (8.8, 385), (2, 392.5), (-7, 399.8), (-16.5, 406), (-26, 410.7)],
+        [(12, 372), (6.5, 379), (-0.5, 385.5), (-8.5, 391.3), (-17.3, 396.6), (-27, 401.5)]],
+    # from the outer wall below the greater trochanter, in an arch through the neck to the lower part of the head
+    'principal tensile': [
+        [(-25.4, 399.3), (-20.5, 408.5), (-12, 417.3), (-1, 423.4), (10.5, 428.6), (22, 435.6), (34.5, 439.3), (48, 435.8), (59.6, 427.6)],
+        [(-22.5, 393.5), (-17.3, 403), (-9.5, 411), (0.5, 417), (11.8, 421.8), (23, 426.8), (34.5, 428.8), (45.5, 425.8), (55.5, 417)],
+        [(-19.2, 387), (-14.3, 397), (-6.5, 405.3), (3, 411.3), (13, 415.4), (23.3, 418.6), (33, 419.6), (41.3, 416.8), (47, 410.5)]],
+    # from the outer wall below those, in an arch to just past the middle of the bone
+    'secondary tensile': [
+        [(-18.7, 386), (-13, 394.5), (-5, 401.5), (4, 406), (14, 408.5)],
+        [(-14.6, 380), (-9.5, 388), (-2, 394.8), (6, 399), (18, 401.5)],
+        [(-10.7, 371.5), (-6.5, 379), (0, 385), (7, 388.5), (20.5, 390.5)]],
+    # from the outer wall below the greater trochanter up along its outer side to its top
+    'greater trochanter': [
+        [(-26.8, 404), (-23, 410.5), (-22, 417), (-20, 424.5), (-17.5, 433.5)],
+        [(-26.3, 401), (-20, 408.5), (-14.8, 415.5), (-11.5, 422), (-9.5, 430)]]}
 
 
 def read_part(path, name):
@@ -184,6 +218,18 @@ def trabecular_holes(region, spacing, strut, stretch, rng, quad=1):
     return unary_union(cells).intersection(keep)
 
 
+def meshes(region, levels, spacing, strut, stretch, rng):
+    """The struts of a network that fills the given levels of a region: [(from, to)], m. Only whole meshes are drawn, so that
+    it ends in the outline of the last ones, not in a line across the bone."""
+    over = spacing * stretch * 1.5
+    zone = region.intersection(unary_union([box(-1, a - over, 1, b + over) for a, b in levels]))
+    if zone.is_empty:
+        return Polygon()
+    holes = trabecular_holes(zone, spacing, strut, stretch, rng)
+    holes = [g for g in getattr(holes, 'geoms', [holes]) if any(a < g.centroid.y < b for a, b in levels)]
+    return unary_union([g.buffer(strut, join_style=1, quad_segs=1) for g in holes]).difference(unary_union(holes))
+
+
 def femur_cut(lv, rng, glb_path, half='back'):
     """half 'back': the posterior half, its cut face seen from the front. half 'front': the anterior half turned
     round (180 degrees about the bone's long axis), so its cut face faces the viewer too: the two halves lie side by
@@ -294,17 +340,12 @@ def femur_cut(lv, rng, glb_path, half='back'):
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     compact_face = outline.difference(inner)
 
-    # marrow cavity: the shaft's canal, ends ragged where the spongy bone of the metaphyses begins
+    # where the marrow cavity lies: the shaft's canal, its ends ragged where the spongy bone of the metaphyses begins (its
+    # outline comes from the spongy bone's last whole meshes: cut_face.py, marrow)
     xb = outline.bounds
     top_edge = [(x, y_s1 + 0.004 * math.sin(x * 420) + 0.002 * math.sin(x * 1300)) for x in np.linspace(xb[0], xb[2], 30)]
     bot_edge = [(x, y_s0 + 0.004 * math.sin(x * 380 + 1) + 0.002 * math.sin(x * 1100)) for x in np.linspace(xb[2], xb[0], 30)]
-    cav_box = Polygon(bot_edge[::-1] + top_edge[::-1]).buffer(0)
-    cav_box = Polygon(top_edge + [(xb[2], y_s0)] + bot_edge + [(xb[0], y_s1)]).buffer(0) if cav_box.is_empty else cav_box
-    cav_box = Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0)
-    cavity = inner.buffer(-ENDO, join_style=1).intersection(cav_box)
-    cavity = cavity.buffer(-0.002, join_style=1).buffer(0.002, join_style=1)
-    cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
-    endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
+    canal = inner.intersection(Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0))
 
     # epiphyseal lines (adult scars of the growth plates), drawn about 0.8 mm wide. Their places come from published
     # scans and X-rays (facts_research_3.json):
@@ -341,75 +382,44 @@ def femur_cut(lv, rng, glb_path, half='back'):
     xc_d = (xb[0] + xb[2]) / 2
     line_low = LineString(_spline(np.array(pts_low), 70)).buffer(0.0004, cap_style=2)
     eline = unary_union([line_head, line_tr, line_low]).intersection(inner)
-    spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline)
+    room = inner.difference(eline)
 
-    # trabeculae: the real proximal-femur systems (principal compressive and tensile, secondary compressive and
-    # tensile, greater-trochanter group, Ward's triangle left sparse between them), vertical plates with
-    # cross-ties in the lower end, and a sparse background network of cross-ties. Struts are drawn about 2.5 times
-    # thicker and further apart than real (real: about 0.2 mm thick, 0.6-0.8 mm apart) so they can be seen (about 3x).
+    # trabeculae: the five groups of the upper end (UPPER_GROUPS), vertical plates with cross-ties in the lower end, and a
+    # sparse network where no group runs. Struts are drawn about 3 times thicker and further apart than real (real: about
+    # 0.2 mm thick, 0.6-0.8 mm apart) so they can be seen.
     sp = lv['trab_sp']
     st = lv['trab_st']
-    curves = []
-    def inner_pts(x0, x1, y0, y1, n, side):
-        out = []
-        for yy in np.linspace(y0, y1, n):
-            row = inner.intersection(LineString([(x0, yy), (x1, yy)]))
-            if row.is_empty:
-                continue
-            bx = row.bounds
-            out.append(np.array([bx[2] if side > 0 else bx[0], yy]))
-        return out
-    def fan(starts, ends, bend):
-        for p0, p1 in zip(starts, ends):
-            mid = (p0 + p1) / 2 + bend(p0, p1)
-            curves.append(_spline([p0, mid, p1], 24)[:, :2])
-    hcv = np.array([hc[0], hc[1]])
-    # principal compressive: medial (lower) neck wall up to the upper dome of the head
-    y_lo, y_hi = 0.835 * L, hc[1] - hr * 0.55
-    ncomp = max(6, int((y_hi - y_lo) / sp * 0.9))
-    starts = inner_pts(hc[0] - 0.03, xb[2] + 0.01, y_lo, y_hi, ncomp, +1)
-    ends = [hcv + hr * 0.93 * np.array([math.cos(a), math.sin(a)]) for a in np.linspace(math.radians(40), math.radians(125), len(starts))]
-    fan(starts, ends, lambda a, b: np.array([0.002, 0.0]))
-    # principal tensile: lateral wall below the greater trochanter, arching over the upper neck to the lower head
-    ntens = max(5, int(0.045 / sp))
-    starts = inner_pts(xb[0] - 0.01, xc_d, 0.80 * L, 0.855 * L, ntens, -1)
-    ends = [hcv + hr * 0.85 * np.array([math.cos(a), math.sin(a)]) for a in np.linspace(math.radians(-75), math.radians(-10), len(starts))]
-    fan(starts, ends, lambda a, b: np.array([0.0, 0.018 + 0.1 * (b[0] - a[0]) * 0.0]))
-    # secondary compressive: medial wall at the lesser trochanter, fanning up and out to the greater trochanter
-    nsc = max(5, int(0.035 / sp))
-    starts = inner_pts(xc_d - 0.005, xb[2] + 0.01, 0.76 * L, 0.83 * L, nsc, +1)
-    ends = [np.array([x, y]) for x, y in zip(np.linspace(xb[0] + 0.006, xc_d - 0.004, len(starts)), np.linspace(0.90 * L, 0.875 * L, len(starts)))]
-    fan(starts, ends, lambda a, b: np.array([0.0, -0.004]))
-    # secondary tensile: lower lateral wall, arching up and medially, ending past the middle of the bone
-    nst = max(4, int(0.03 / sp))
-    starts = inner_pts(xb[0] - 0.01, xc_d, 0.72 * L, 0.79 * L, nst, -1)
-    ends = [np.array([x, y]) for x, y in zip(np.linspace(xc_d + 0.004, xc_d + 0.012, len(starts)), np.linspace(0.83 * L, 0.86 * L, len(starts)))]
-    fan(starts, ends, lambda a, b: np.array([-0.002, 0.006]))
-    # greater trochanter: thin lines up through the trochanter
-    for x in np.arange(xb[0] + 0.003, notch[0] - 0.002, sp * 1.3):
-        curves.append(np.array([[x + 0.002, 0.855 * L], [x + 0.001, 0.90 * L], [x - 0.001, L]]))
+    assert np.allclose(hc[:2], UPPER_HEAD, atol=0.001), hc          # (the groups were traced on this bone's own cut)
+    guides = {k: np.array(g) / 1000 for k, g in UPPER_GROUPS.items()}
+    gap = 2.5 * st
+    comp = group(guides['principal compressive'], sp, gap)
+    comp2 = group(guides['secondary compressive'], 2.5 * sp, gap, beside=comp)
+    tens = group(guides['principal tensile'], 1.25 * sp, gap)
+    tens2 = stop_at(group(guides['secondary tensile'], 1.7 * sp, gap, beside=tens), comp2[0])
+    troch = group(guides['greater trochanter'], 1.6 * sp, gap, beside=tens)
+    upper = [(comp, 1.9), (comp2, 2.6), (tens, 2.0), (tens2, 2.4), (troch, 2.4)]
+    curves = [c for g, _ in upper for c in g]
+    ties = []
+    for g, every in upper:
+        ties += rungs(g, [c for h, _ in upper if h is not g for c in h] + ties, room, every * sp, every * 1.2 * sp, rng)
+    ties = [LineString(c).buffer(st * 0.4, cap_style=2) for c in ties]
+    grouped = unary_union([between(g) for g, _ in upper])
     # lower end: vertical plates, square to the joint surface, fading out up into the shaft's canal
     for x in np.arange(xb[0] + sp * 0.5, xb[2], sp * 1.8):
         ytop = y_s0 + rng.uniform(-0.03, 0.05) * L
         curves.append(np.array([[x + rng.uniform(-0.0004, 0.0004), 0.0], [x, ytop * 0.5], [x + rng.uniform(-0.0006, 0.0006), ytop]]))
     struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
     # cross-ties and background network: a sparse Voronoi lattice of thinner struts
-    bg_zone = spongy.intersection(box(-1, y_s0 + 0.04 * L, 1, L + 0.1))
-    bg_holes = trabecular_holes(bg_zone, sp * 2.6, st * 0.7, 1.0, rng)
-    struts = unary_union([struts.intersection(spongy), bg_zone.difference(bg_holes)])
+    net = meshes(room, [(y_s0 - 0.02 * L, y_s0 + 0.04 * L), (y_s1 - 0.03 * L, L + 0.1)], sp * 2.6, st * 0.7, 1.0, rng).difference(grouped)
     # lower-end horizontal ties between the plates
-    ties = []
     for x in np.arange(xb[0] + sp * 0.5, xb[2] - sp, sp * 1.8):
         for yy in np.arange(0.004, y_s0 + 0.02 * L, sp * 2.2):
             if rng.uniform() < 0.6:
                 y0 = yy + rng.uniform(-0.6, 0.6) * sp
                 ties.append(LineString([(x, y0), (x + sp * 1.8, y0 + rng.uniform(-0.3, 0.3) * sp)]).buffer(st * 0.4, quad_segs=1))
-    if ties:
-        struts = unary_union([struts, unary_union(ties).intersection(spongy)])
-    struts = struts.intersection(spongy)
-    holes = spongy.difference(struts)
-    holes = unary_union([g for g in (holes.geoms if hasattr(holes, 'geoms') else [holes]) if g.area > (st * 0.8) ** 2])
-    spongy_face = spongy.difference(holes)
+    cavity, spaces = marrow(room, unary_union([struts, net] + ties), canal, st)
+    core, lining, rest = lined(cavity, ENDO, st)
+    spaces = unary_union([spaces, rest])
 
     # marrow in the spaces (adult): red in the neck and between the trochanters (proximal metaphysis);
     # yellow (fatty) in the head (epiphysis), the greater trochanter (apophysis), the shaft and the whole lower end.
@@ -418,19 +428,20 @@ def femur_cut(lv, rng, glb_path, half='back'):
     tr_side = Polygon([tuple(q) for q in pts_tr] + [(xb[0] - 0.02, y_tr - 0.0245), (xb[0] - 0.02, L + 0.02), (notch[0] + 0.001, L + 0.02)]).buffer(0)
     red_zone = box(-1, 0.70 * L, 1, L + 0.1).difference(head_side).difference(tr_side)
     tol = lv['tol'] * 0.5
-    fill = marrow_spaces(holes, inner, cavity, ENDO, tol)
-    red_holes = fill.intersection(red_zone)
-    yellow_holes = fill.difference(red_zone)
-    face, spongy_face, eline, endo, cavity_marrow = fit_layers(compact_face, spongy_face, eline, cavity, endo, tol)
+    drawn = fitted({'line': eline, 'wall': compact_face, 'core': core, 'lining': lining, 'spaces': spaces,
+                    'struts': room.difference(unary_union([core, lining, spaces]))}, min(tol, st * 0.3))
+    fill = under(drawn['spaces'], room, drawn['core'], tol * 1.2)
+    face = drawn['wall']
     cart_rim, peri_rim = rims(face, (cart_ring, peri_ring), (strip(pos, parts['bc_articular_cartilage'][0].pos, tri[art_t]),
                                                              strip(pos, parts['bc_periosteum'][0].pos, tri[~art_t & ~fov_t])), tol)
     for k, layers in on_the_bone(face, cut, cart_rim, peri_rim).items():
         parts[k] += layers
-    parts['bc_spongy_bone'] = [prism(spongy_face, -DEEP, 0.0)]
-    parts['bc_red_marrow'] = [prism(red_holes, -DEEP, -0.0006, walls=False)]
-    parts['bc_endosteum'] = [prism(endo, -DEEP, 0.0)]
-    parts['bc_yellow_marrow'] = [prism(cavity_marrow, -DEEP, -0.0002, walls=False), prism(yellow_holes, -DEEP, -0.0006, walls=False)]
-    parts['bc_epiphyseal_line'] = [prism(eline, -DEEP, 0.0)]
+    parts['bc_spongy_bone'] = [prism(drawn['struts'], -DEEP, 0.0)]
+    parts['bc_red_marrow'] = [prism(fill.intersection(red_zone), -DEEP, -0.0006, bottom=False, walls=False)]
+    parts['bc_endosteum'] = [prism(drawn['lining'], -DEEP, 0.0)]
+    parts['bc_yellow_marrow'] = [prism(under_lining(drawn['core'], face, drawn['spaces']), -DEEP, -0.0002, bottom=False, walls=False),
+                                 prism(fill.difference(red_zone), -DEEP, -0.0006, bottom=False, walls=False)]
+    parts['bc_epiphyseal_line'] = [prism(drawn['line'], -DEEP, 0.0)]
 
     if front:
         out = {k: merge(vv) for k, vv in parts.items()}
@@ -455,7 +466,7 @@ def femur_cut(lv, rng, glb_path, half='back'):
     ring = [f + fn * (PERI + 0.0003) + (u * math.cos(a) + v * math.sin(a) * 1.3) * 0.0008 for a in np.linspace(0, 2 * math.pi, lv['ring'] // 2)]
     ring.append(ring[0])
     parts['bc_nutrient_foramen'] = [tube(ring, 0.0003, lv['tsides'], caps=False)]
-    cav_x = cavity.intersection(box(-1, y_f + 0.012, 1, y_f + 0.0125)).centroid.x
+    cav_x = core.intersection(box(-1, y_f + 0.012, 1, y_f + 0.0125)).centroid.x
     entry = np.array([cav_x, y_f + 0.012, 0.0004])
     path = [f + fn * 0.03 + [0, -0.02, 0], f + fn * 0.012 + [0, -0.004, 0], f, f + (entry - f) * 0.5, entry]
     art = [tube(_spline(path, 28), 0.0008, lv['tsides'])]
@@ -465,7 +476,7 @@ def femur_cut(lv, rng, glb_path, half='back'):
     cb = cavity.bounds
     Z = 0.0004
     def row_at(yy):
-        r = cavity.intersection(box(-1, yy, 1, yy + 0.0005))
+        r = core.intersection(box(-1, yy, 1, yy + 0.0005))
         return None if r.is_empty else r.bounds
     for sgn in (1, -1):
         y_end = (cb[3] - 0.004) if sgn > 0 else (cb[1] + 0.004)

@@ -7,13 +7,12 @@
 import math
 
 import numpy as np
-from shapely import make_valid, set_precision
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
 
-from cut_face import DEEP, fit_layers, marrow_spaces, on_the_bone, rims, strip
-from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, read_part, section, skin, smooth_outline,
-                       trabecular_holes, vertex_normals)
+from cut_face import DEEP, fitted, lined, marrow, on_the_bone, rims, strip, under, under_lining
+from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, meshes, read_part, section, skin, smooth_outline,
+                       vertex_normals)
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
 from parietal_cut import refine
@@ -99,8 +98,9 @@ def frame(P, I, normal=(0.0, 0.0, 1.0), fit=False):
     return np.vstack([xax, dax, n]), org
 
 
-def cross_ties(curves, inner, y0, y1, sp, st, rng):
-    """Short struts between neighbouring plates (and between the outer plates and the wall), each fastened at both ends."""
+def cross_ties(curves, inner, y0, y1, sp, st, rng, sure=()):
+    """Short struts between neighbouring plates (and between the outer plates and the wall), each fastened at both ends.
+    sure: stretches (from, to) in which every two neighbours are tied, so that a marrow cavity that ends there is closed."""
     plates = [LineString(c) for c in curves if len(c) >= 2]
     h = sp * 0.55                                            # levels at which the plates' places are looked up
     n = int((y1 - y0) / h)
@@ -122,17 +122,35 @@ def cross_ties(curves, inner, y0, y1, sp, st, rng):
         return out
 
     rows = [places(y0 + i * h) for i in range(n + 1)]
-    ties = []
+    ties, tied = [], {}
+
+    def tie(i, a, xa, b, xb_, close=False):
+        j = min(max(i + int(rng.integers(-1, 2)), 0), n)       # the far end sits level, a little higher or a little lower
+        far = [x for r in rows[j] for name, x in r if name == b and abs(x - xb_) < sp * 1.5]
+        if not far:                                            # (into the wall a little: it may slope)
+            return False
+        line = LineString([(xa - st * 1.5 * (a == 'left'), y0 + i * h), (far[0] + st * 1.5 * (b == 'right'), y0 + j * h)])
+        if not close and any(line.distance(t) < st * 2 for _, t in tied.get((a, b), [])):
+            return False                                       # (two that cross or touch would run together into a lump)
+        ties.append(line.buffer(st * 0.4, quad_segs=1))
+        tied.setdefault((a, b), []).append((i, line))
+        return True
     for i in range(n):
         for row in rows[i]:
             for (a, xa), (b, xb_) in zip(row, row[1:]):
-                if not sp * 0.5 < xb_ - xa < sp * 4.0 or rng.uniform() > 0.16:
-                    continue
-                j = min(max(i + int(rng.integers(-1, 2)), 0), n)   # the far end sits level, a little higher or a little lower
-                far = [x for r in rows[j] for name, x in r if name == b and abs(x - xb_) < sp * 1.5]
-                if far:                                  # (into the wall a little: it may slope)
-                    ends = (xa - st * 1.5 * (a == 'left'), y0 + i * h), (far[0] + st * 1.5 * (b == 'right'), y0 + j * h)
-                    ties.append(LineString(ends).buffer(st * 0.4, quad_segs=1))
+                if sp * 0.5 < xb_ - xa < sp * 4.0 and rng.uniform() < 0.16:
+                    tie(i, a, xa, b, xb_)
+    for from_, to in sure:
+        levels = [i for i in range(n + 1) if from_ <= y0 + i * h <= to]
+        pairs = {}
+        for i in levels:
+            for row in rows[i]:
+                for (a, xa), (b, xb_) in zip(row, row[1:]):
+                    pairs.setdefault((a, b), []).append((i, a, xa, b, xb_))
+        for pair, places_ in pairs.items():
+            if not any(i in levels for i, _ in tied.get(pair, [])):
+                order = rng.permutation(len(places_))
+                any(tie(*places_[k]) for k in order) or any(tie(*places_[k], close=True) for k in order)
     return ties
 
 
@@ -254,39 +272,36 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     compact_face = outline.difference(inner)
 
-    # marrow cavity: the shaft's canal, its ends ragged where the spongy bone of the metaphyses begins
-    top_edge = [(x, y_s1 + 0.004 * math.sin(x * 420) + 0.002 * math.sin(x * 1300)) for x in np.linspace(xb[0], xb[2], 30)]
-    bot_edge = [(x, y_s0 + 0.004 * math.sin(x * 380 + 1) + 0.002 * math.sin(x * 1100)) for x in np.linspace(xb[2], xb[0], 30)]
-    cav_box = Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0)
-    cavity = inner.buffer(-ENDO, join_style=1).intersection(cav_box)
-    ro = 0.0012 if spec.get('trab', 1.0) >= 1.0 else 0.0004      # a thin bone's canal is narrow: it must stay in one piece
-    cavity = cavity.buffer(-ro, join_style=1).buffer(ro, join_style=1)
-    cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
+    # where the marrow cavity lies: the shaft's canal, its ends ragged where the spongy bone of the metaphyses begins (its
+    # outline comes from the spongy bone's last whole meshes: cut_face.py, marrow)
+    sp, st = lv['trab_sp'] * spec.get('trab', 1.0), lv['trab_st'] * spec.get('trab', 1.0)        # the struts' distance and width
+    lines = spec['elines'](ctx)
+    # (it ends at least 2.5 mm short of a growth line, with room for the struts that close it: y_c0 and y_c1 are the levels
+    # where these begin, y_m0 and y_m1 the furthest they may lie. In a small toe bone the shaft runs almost up to the line)
+    at = [LineString(l).intersection(outline).bounds for l in lines]
+    y_m0 = max([0.0] + [b[3] + 0.0025 for b in at if b[3] < L / 2])
+    y_m1 = min([L] + [b[1] - 0.0025 for b in at if b[1] > L / 2])
+    y_c0, y_c1 = max(y_s0, y_m0 + 1.5 * sp), min(y_s1, y_m1 - 1.5 * sp)
+    wave = min(0.004, 0.012 * L)
+    top_edge = [(x, y_c1 + wave * (math.sin(x * 420) + 0.5 * math.sin(x * 1300))) for x in np.linspace(xb[0], xb[2], 30)]
+    bot_edge = [(x, y_c0 + wave * (math.sin(x * 380 + 1) + 0.5 * math.sin(x * 1100))) for x in np.linspace(xb[2], xb[0], 30)]
+    canal = inner.intersection(Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0))
     if spec.get('cav_part'):
         # a tip bone's marrow cavity is small: a narrow space in the middle of its spongy bone
         mid_, wid_ = [], []
-        for yy in np.linspace(cavity.bounds[1], cavity.bounds[3], 24):
+        for yy in np.linspace(canal.bounds[1], canal.bounds[3], 24):
             b = inner.intersection(box(-1, yy - 0.0002, 1, yy + 0.0002)).bounds
             mid_.append(((b[0] + b[2]) / 2, yy))
             wid_.append((b[2] - b[0]) * spec['cav_part'] / 2)
-        band = Polygon([(m[0] - w, m[1]) for m, w in zip(mid_, wid_)] + [(m[0] + w, m[1]) for m, w in zip(mid_, wid_)][::-1])
-        cavity = cavity.intersection(band).buffer(-ro, join_style=1).buffer(ro, join_style=1)
-        cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
+        canal = canal.intersection(Polygon([(m[0] - w, m[1]) for m, w in zip(mid_, wid_)] + [(m[0] + w, m[1]) for m, w in zip(mid_, wid_)][::-1]))
     if spec.get('no_cavity'):
-        cavity = Polygon()
-    lines = spec['elines'](ctx)
+        canal = Polygon()
     eline = unary_union([LineString(l).buffer(spec.get('eline', 0.0004), cap_style=2) for l in lines]).intersection(inner)
-    if cavity.distance(eline) < 0.0015:                          # a short bone: the cavity's ragged end stops short of the growth line
-        cavity = cavity.difference(eline.buffer(0.0025)).buffer(-ro, join_style=1).buffer(ro, join_style=1)
-        cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
-    endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
-
-    spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline)
+    room = inner.difference(eline)
 
     # trabeculae: plates square to the joint surfaces at both ends, fading into the shaft's canal, with cross-ties and a
     # sparse network between them; any fans a bone has of its own come from its spec. Drawn about 3 times thicker and
     # further apart than real, as on the femur.
-    sp, st = lv['trab_sp'] * spec.get('trab', 1.0), lv['trab_st'] * spec.get('trab', 1.0)
     curves = [np.asarray(c) for c in spec.get('fans', lambda c_, i_: [])(ctx, inner)]
     # the plates rise from the shaft's wall and spread out under the whole joint surface (the wide end is carried on
     # the narrow shaft), so they lean outward toward the end
@@ -313,7 +328,7 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
         rows = [rows[min(max(i, i0), i1)] for i in range(30)]
         wmin = min(b - a for (a, b), yy in zip(rows, lv_y) if y_s0 < yy < y_s1)
         wmax = max(b - a for a, b in rows)
-        n = max(2, int(wmin / (sp * 1.5)))
+        n = max(3, int(wmin / (sp * 1.5)) | 1)           # (odd: the cavity lies between the two plates in the middle)
         for k in range(n + 1):
             u = 0.06 + 0.88 * k / n + rng.uniform(-0.02, 0.02)
             curves.append(np.array([(a + (b - a) * u, yy) for (a, b), yy in zip(rows, lv_y)]))
@@ -325,9 +340,10 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
                         cut_ = int(rng.integers(0, 4))
                         rr = list(zip(rows, lv_y))[e0_:e1_ - cut_] if e0_ == 0 else list(zip(rows, lv_y))[e0_ + cut_:e1_]
                         curves.append(np.array([(a + (b - a) * uu, yy) for (a, b), yy in rr]))
-    for y_w, y_e, y_j in () if through else ((y_s0, 0.0, -0.005), (y_s1, L, L + 0.005)):
+    for y_w, y_e, y_j in () if through else ((y_c0, 0.0, -0.005), (y_c1, L, L + 0.005)):
         a0, a1 = rowx(lies, y_w)
-        e0, e1 = rowx(lies, y_w + (y_e - y_w) * 0.75)
+        ew = [rowx(lies, y_w + (y_e - y_w) * k) for k in (0.6, 0.7, 0.8, 0.9)]          # (under the whole of the end, where it is widest)
+        e0, e1 = min(w[0] for w in ew), max(w[1] for w in ew)
         am = (a0 + a1) / 2
         n = max(4, int((e1 - e0) / (sp * 1.8)))
         for k in range(n + 1):
@@ -342,53 +358,40 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
                 c_, w_ = curves[-1], (e1 - e0) / n * 0.55
                 c_[:, 0] += mid_x(c_[:, 1]) + np.interp(np.linspace(0, 1, len(c_)), np.linspace(0, 1, 6), rng.uniform(-w_, w_, 6))
     struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
-    ends = ((0.004, L),) if through else ((0.004, y_s0 + 0.02 * L), (y_s1 - 0.02 * L, L))
-    ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng)]
-    # a sparse network where the plates give way to the canal; a bone without a canal has it all along its middle, wider.
-    # Only whole meshes of it are drawn: it ends in the outline of the last ones, not in a line across the bone
-    nets = [(y_s0 - 0.03 * L, y_s1 + 0.03 * L)] if curved else [(y_s0 - 0.03 * L, y_s0 + 0.06 * L), (y_s1 - 0.06 * L, y_s1 + 0.03 * L)]
+    # a sparse network where the plates give way to the canal; a bone without a canal has it all along its middle, wider
     wide, long_ = (sp * 3.4, 1.7) if curved else (sp * 2.6, 1.0)
-    over = wide * long_ * 1.5
-    zone = spongy.intersection(unary_union([box(-1, a - over, 1, b + over) for a, b in nets]))
-    if not through and not zone.is_empty:
-        mesh = trabecular_holes(bend(zone, -1) if curved else zone, wide, st * 0.7, long_, rng)
-        mesh = [g for g in getattr(mesh, 'geoms', [mesh]) if any(a < g.centroid.y < b for a, b in nets)]
-        net = unary_union([g.buffer(st * 0.7, join_style=1, quad_segs=1) for g in mesh]).difference(unary_union(mesh))
+    past = max(0.03 * L, wide * long_) + 1.5 * wave
+    ends = ((0.004, L),) if through else ((0.004, y_c0 + 0.02 * L), (y_c1 - 0.02 * L, L))
+    clear = 1.5 * wave + st                                      # (past the canal's uneven end)
+    shut = () if canal.is_empty else ((max(y_m0, y_c0 - past), y_c0 - clear), (y_c1 + clear, min(y_m1, y_c1 + past)))    # (where the cavity ends)
+    ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng, shut)]
+    if not through:
+        nets = [(y_s0 - 0.03 * L, y_s1 + 0.03 * L)] if curved else [(y_c0 - past, y_c0 + 0.06 * L), (y_c1 - 0.06 * L, y_c1 + past)]
+        net = meshes(bend(room, -1) if curved else room, nets, wide, st * 0.7, long_, rng)
         struts = unary_union([struts, bend(net, 1) if curved else net])
-    struts = unary_union([struts] + ties).intersection(spongy)
-    # the marrow spaces between the struts. A strut that ends free is only a slit in one of them: it is filled in
-    # (on a common grid of 0.1 um, and with 2 um to spare: edges that all but coincide trip the geometry library)
-    spongy, struts = set_precision(spongy, 1e-7), set_precision(struts, 1e-7)
-    holes = spongy.difference(struts)
-    holes = [g for g in getattr(holes, 'geoms', [holes]) if g.area > (st * 0.8) ** 2]
-    slits = [make_valid(g.buffer(st * 0.62, quad_segs=2).buffer(-st * 0.62, quad_segs=2)).difference(g.buffer(2e-6)) for g in holes]
-    slits = [q.buffer(4e-6) for s_ in slits for q in getattr(s_, 'geoms', [s_]) if q.area > 0.5 * st * st]
-    holes = unary_union(holes + slits)
-    # (and a bit of bone that marrow surrounds on all sides hangs on nothing: marrow takes its place)
-    holes = unary_union([Polygon(g.exterior) for g in getattr(holes, 'geoms', [holes]) if not g.is_empty]).intersection(spongy)
-    spongy_face = spongy.difference(holes)
-
+    cavity, spaces = marrow(room, unary_union([struts] + ties), canal, st)
+    core, lining, rest = lined(cavity, ENDO, st)
+    spaces = unary_union([spaces, rest])
     tol = lv['tol'] * 0.5
-    fill = marrow_spaces(holes, inner, cavity, ENDO, tol)
+    drawn = fitted({'line': eline, 'wall': compact_face, 'core': core, 'lining': lining, 'spaces': spaces,
+                    'struts': room.difference(unary_union([core, lining, spaces]))}, min(tol, st * 0.3))
+    fill = under(drawn['spaces'], room, drawn['core'], tol * 1.2)
     red_zone = spec.get('red', lambda c_: None)(ctx)
-    red_holes = fill.intersection(red_zone) if red_zone is not None else Polygon()
-    yellow_holes = fill.difference(red_zone) if red_zone is not None else fill
-    face, spongy_face, eline, endo, cavity_marrow = fit_layers(compact_face, spongy_face, eline, cavity, endo, tol)
+    red = Polygon() if red_zone is None else fill.intersection(red_zone)
+    yellow = fill if red_zone is None else fill.difference(red_zone)
+    face = drawn['wall']
     cart_rim, peri_rim = rims(face, (cart_ring, peri_ring), (strip(pos, parts['bc_articular_cartilage'][0].pos, tri[art_t]),
                                                              strip(pos, parts['bc_periosteum'][0].pos, tri[~art_t])), tol)
     for k, layers in on_the_bone(face, cut, cart_rim, peri_rim).items():
         parts[k] += layers
-    parts['bc_spongy_bone'] = [prism(spongy_face, -DEEP, 0.0)]
-    # (the marrow is a layer without sides: its colour marks it when it's picked, a line round it would show on one side only)
-    if not red_holes.is_empty:
-        parts['bc_red_marrow'] = [prism(red_holes, -DEEP, -0.0006, walls=False)]
-    parts['bc_yellow_marrow'] = [] if yellow_holes.is_empty else [prism(yellow_holes, -DEEP, -0.0006, walls=False)]
-    parts['bc_endosteum'], parts['bc_epiphyseal_line'] = [], []
+    parts['bc_spongy_bone'] = [prism(drawn['struts'], -DEEP, 0.0)]
+    if not red.is_empty:
+        parts['bc_red_marrow'] = [prism(red, -DEEP, -0.0006, bottom=False, walls=False)]
+    parts['bc_yellow_marrow'] = [] if yellow.is_empty else [prism(yellow, -DEEP, -0.0006, bottom=False, walls=False)]
+    parts['bc_endosteum'] = [] if cavity.is_empty else [prism(drawn['lining'], -DEEP, 0.0)]
     if not cavity.is_empty:
-        parts['bc_endosteum'] = [prism(endo, -DEEP, 0.0)]
-        parts['bc_yellow_marrow'].insert(0, prism(cavity_marrow, -DEEP, -0.0002, walls=False))
-    if not eline.is_empty:
-        parts['bc_epiphyseal_line'] = [prism(eline, -DEEP, 0.0)]
+        parts['bc_yellow_marrow'].insert(0, prism(under_lining(drawn['core'], face, drawn['spaces']), -DEEP, -0.0002, bottom=False, walls=False))
+    parts['bc_epiphyseal_line'] = [] if eline.is_empty else [prism(drawn['line'], -DEEP, 0.0)]
     cx = (xb[0] + xb[2]) / 2
 
     def finish(parts):
@@ -443,7 +446,7 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     # marrow cavity (in a bone without one: in the middle of its marrow, spec reach) into a branch up and one down
     if fo is not None:
         y_f, dr = fo['y'] * L, fo['dir']
-        way = cavity if not cavity.is_empty else inner.buffer(-ENDO).intersection(box(-1, fo['reach'][0] * L, 1, fo['reach'][1] * L))
+        way = core if not cavity.is_empty else inner.buffer(-ENDO).intersection(box(-1, fo['reach'][0] * L, 1, fo['reach'][1] * L))
         if fo.get('edge'):
             # the foramen lies on a surface that the cut passes through (spec edge: that surface's direction in the body):
             # the canal shows on the cut face itself
@@ -845,7 +848,7 @@ def _ray_bone(kind, n, foot, distal, toward):
     flat = {'prox': (0.06, 0.12, 0.2, 0.3), 'mid': (0.06, 0.12, 0.2, 0.3), 'dist': (0.65, 0.8, 0.88, 0.94)}.get(kind)
     return {'stand': _stand(np.asarray(distal, float), toward, flat), 'setup': setup, 'thick': lambda y, up: base_t if y > 0.5 else head_t, 'elines': elines,
             'shaft': shaft, 'wall': 0.0055, 'wall_part': WALL_PART[(foot, kind)][n - 1], 'shell': 0.0016, 'trab': 0.8, 'eline': 0.0007,
-            'cav_part': 0.36 if kind == 'dist' else None, 'no_cavity': block, 'foramen': None}
+            'cav_part': 0.24 if kind == 'dist' else None, 'no_cavity': block, 'foramen': None}
 
 
 def ray_cut(lv, rng, glb, n, foot, half='back'):
