@@ -10,6 +10,7 @@
 import json
 import os
 import re
+import numpy as np
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -483,8 +484,8 @@ def region(cfg, rep, facts, by_about):
         if c['id'] in lent or home(c['id']) != SEC:
             continue
         row = {'pack': SEC, 'layer': 'bone', 'vi': c['names']['vi'], 'en': c['names']['en'], 'in3d': c['type'] == 'part'}
-        if c['type'] == 'group':
-            row['group'] = True
+        if c['type'] == 'group':         # (the index stores a name lower case: the page capitalises it)
+            row.update({lang: row[lang][:1].lower() + row[lang][1:] for lang in ('vi', 'en')}, group=True)
         # an entry already there keeps its names as stored (tools/caps owns their case); only its pack follows
         idx['entities'][c['id']] = dict(idx['entities'][c['id']], pack=SEC) if c['id'] in idx['entities'] else row
     write_if_changed(idx, 'content', 'index.json')
@@ -522,8 +523,15 @@ def region(cfg, rep, facts, by_about):
                                  else {p: rep['full']['piece_box'] for p in ('bc_articular_cartilage', 'bc_periosteum', 'bc_spongy_bone', 'bc_epiphyseal_line', 'bc_endosteum') if p in ids} if rep['full'].get('piece_box') else {},
                       'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front', 'spine': 'front'}[v[6]]) for p, v in row_of.items() if p in ids}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
-    if spine:       # the thin end plates are framed on the cut disc; all else is framed whole
-        entry['view']['partBox'] = {'bc_cartilage_end_plate': rep['full']['disc_box']}
+    if spine:       # a picked part is framed on whole pieces, so that the picture stays put from part to part: on the two at the top,
+                    # the veins on the lengthwise one, the thin end plates on its disc; the parts of the enlarged rings on all three
+        bx, disc = {k: np.reshape(v, (2, 3)) for k, v in rep['full']['boxes'].items()}, np.reshape(rep['full']['disc_box'], (2, 3))
+        both = lambda *q: np.array([np.min([b[0] for b in q], 0), np.max([b[1] for b in q], 0)])
+        frame = {p: both(bx['half'], bx['across']) for p in ids}
+        frame.update(bc_basivertebral_vein=bx['half'], bc_cartilage_end_plate=disc + (disc[1] - disc[0]) * [[-0.15], [0.15]])
+        frame.update({p: both(*bx.values()) for p in ('bc_anulus_fibrosus', 'bc_nucleus_pulposus')})
+        entry['view']['partBox'] = {p: np.round(b, 4).ravel().tolist() for p, b in frame.items()}
+        entry['view']['focusSphereFill'] = 0.85
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
     reg['groups'] = [g for g in reg['groups'] if g != 'tissue']
