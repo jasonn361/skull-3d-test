@@ -644,6 +644,234 @@
     "=kh-sacroiliac-joint",
     "=wp-sacroiliac-joint"
    ]
+  },
+  {
+   "id": "f.bc_atlas_axis_model.ring",
+   "about": "bc_atlas_axis_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Đốt đội không có thân và không có mỏm gai; nó là một vòng xương gồm cung trước, cung sau và hai khối bên.",
+    "en": "The atlas has neither a body nor a spinous process; it is a ring made of an anterior arch, a posterior arch and two lateral masses."
+   },
+   "sources": [
+    "=tma-cervical-spine",
+    "=wp-atlas",
+    "=kh-atlas"
+   ]
+  },
+  {
+   "id": "f.bc_atlas_axis_model.pivot",
+   "about": "bc_atlas_axis_model",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Đốt đội và đầu quay quanh răng đốt trục.",
+    "en": "The atlas and the head turn around the dens of the axis."
+   },
+   "sources": [
+    "=wp-cervical-vertebrae",
+    "=kh-axis"
+   ]
+  },
+  {
+   "id": "f.bc_atlas_axis_model.no_disc",
+   "about": "bc_atlas_axis_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Giữa đốt đội và đốt trục không có đĩa gian đốt sống.",
+    "en": "There is no intervertebral disc between the atlas and the axis."
+   },
+   "sources": [
+    "statpearls-atlantoaxial",
+    "anatomyapp-atlantoaxial"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.dens",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Xương của răng đốt trục đặc chắc hơn xương ở thân đốt trục bên dưới.",
+    "en": "The bone of the dens is denser than that of the body of the axis below it."
+   },
+   "sources": [
+    "clin-orthop-2004-axis",
+    "calcif-2023-axis"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.dens_base",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Trong đốt trục, xương xốp thưa nhất ở chỗ răng đốt trục nối với thân.",
+    "en": "In the axis the spongy bone is loosest where the dens joins the body."
+   },
+   "sources": [
+    "heggeness-1993",
+    "gebauer-2006"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.dens_fracture",
+   "about": "bc_spongy_bone",
+   "kind": "clinical",
+   "depth": "extra",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Khi gãy, răng đốt trục hay gãy nhất ở nền, chỗ nối với thân (gãy loại II).",
+    "en": "When the dens breaks, it is most often at its base, where it joins the body (type II fracture)."
+   },
+   "sources": [
+    "obrien-2015",
+    "gebauer-2006"
+   ]
+  },
+  {
+   "id": "f.bc_vertebral_canal.atlas",
+   "about": "bc_vertebral_canal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Dây chằng ngang chia lỗ đốt sống của đốt đội: phần trước chứa răng đốt trục, phần sau chứa tủy sống.",
+    "en": "The transverse ligament divides the opening of the atlas: the front part holds the dens, the back part the spinal cord."
+   },
+   "sources": [
+    "=wp-atlas",
+    "=kh-atlas"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.atlas_axis",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Ở đây, sụn khớp phủ các mặt khớp giữa xương chẩm và đốt đội, và giữa đốt đội và đốt trục, kể cả khớp của răng đốt trục.",
+    "en": "Here it covers the joint surfaces between the occipital bone and the atlas, and between the atlas and the axis, those of the dens included."
+   },
+   "sources": [
+    "kh-atlanto-occipital",
+    "radiopaedia-atlas",
+    "kh-atlantoaxial",
+    "anatomyapp-atlantoaxial"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_atlantoaxial_membrane.identity",
+   "about": "bc_posterior_atlantoaxial_membrane",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Chỗ bám: màng đội – trục sau căng giữa cung sau đốt đội và hai mảnh cung đốt trục.",
+    "en": "Attachments: the posterior atlanto-axial membrane stretches between the posterior arch of the atlas and the laminae of the axis."
+   },
+   "sources": [
+    "kh-atlantoaxial",
+    "anatomyapp-posterior-membrane",
+    "gray-atlas-axis"
+   ]
+  },
+  {
+   "id": "f.bc_posterior_atlantoaxial_membrane.flava",
+   "about": "bc_posterior_atlantoaxial_membrane",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Màng là phần tiếp tục lên trên của các dây chằng vàng.",
+    "en": "It is the upward continuation of the yellow ligaments (ligamenta flava)."
+   },
+   "sources": [
+    "kh-atlantoaxial",
+    "radiopaedia-craniocervical"
+   ]
+  },
+  {
+   "id": "f.lgg.atlanto_axial_median.pivot",
+   "about": "lgg.atlanto_axial_median",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Đây là khớp trục: đầu xoay sang hai bên quanh răng đốt trục.",
+    "en": "This is a pivot joint: the head turns from side to side around the dens."
+   },
+   "sources": [
+    "=kh-atlas",
+    "=tma-cervical-spine",
+    "=wp-atlas"
+   ]
+  },
+  {
+   "id": "f.lgg.atlanto_axial_median.two",
+   "about": "lgg.atlanto_axial_median",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Răng đốt trục tạo khớp ở hai chỗ: phía trước với cung trước đốt đội, phía sau với dây chằng ngang.",
+    "en": "The dens forms a joint at two places: in front with the anterior arch of the atlas, behind with the transverse ligament."
+   },
+   "sources": [
+    "kh-atlantoaxial",
+    "elsevier-median-joint",
+    "gray-atlas-axis"
+   ]
+  },
+  {
+   "id": "f.lgg.atlanto_occipital.nodding",
+   "about": "lgg.atlanto_occipital",
+   "kind": "articulation",
+   "depth": "core",
+   "where": [
+    "cut_spine_c1_c2"
+   ],
+   "text": {
+    "vi": "Hai lồi cầu của xương chẩm khớp với hai mặt khớp trên của đốt đội; khớp này cho phép gật đầu.",
+    "en": "The two condyles of the occipital bone rest on the upper joint surfaces of the atlas; this joint allows nodding."
+   },
+   "sources": [
+    "=tma-cervical-spine",
+    "=kh-atlas",
+    "=wp-atlas"
+   ]
   }
  ],
  "not_in": {
@@ -660,6 +888,12 @@
     "cut_sacrum"
    ],
    "why": "the shell of a vertebral body is too thin to be built of packed osteons; no two sources state it for a vertebra"
+  },
+  "f.bc_articular_cartilage.facets": {
+   "views": [
+    "cut_spine_c1_c2"
+   ],
+   "why": "the joints between the skull, the atlas and the axis are not at the back; the view has its own fact"
   }
  },
  "sources": [
@@ -837,12 +1071,113 @@
    "publisher": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/Caudal_anaesthesia",
    "lang": "en"
+  },
+  {
+   "id": "kh-atlantoaxial",
+   "title": "Atlantoaxial joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlanto-occipital",
+   "title": "Atlantooccipital joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-atlantoaxial",
+   "title": "Atlanto-axial joint",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-axial-joint",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-posterior-membrane",
+   "title": "Posterior atlantoaxial membrane",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/article/joints-of-the-spine/posterior-atlantoaxial-membrane",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-atlas",
+   "title": "Atlas (C1)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/atlas-c1",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-craniocervical",
+   "title": "Craniocervical junction",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/craniocervical-junction",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-atlantoaxial",
+   "title": "Anatomy, head and neck: atlantoaxial joint",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/17949",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-median-joint",
+   "title": "Median atlantoaxial joint (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/median-atlantoaxial-joint/20308",
+   "lang": "en"
+  },
+  {
+   "id": "gray-atlas-axis",
+   "title": "Articulation of the atlas with the epistropheus or axis (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/articulation_of_the_atlas_with_the_epistropheus_or_axis.html",
+   "lang": "en"
+  },
+  {
+   "id": "heggeness-1993",
+   "title": "Heggeness and Doherty 1993: The trabecular anatomy of the axis (Spine 18:1945)",
+   "publisher": "spine (journal)",
+   "url": "https://doi.org/10.1097/00007632-199310001-00003",
+   "lang": "en"
+  },
+  {
+   "id": "gebauer-2006",
+   "title": "Gebauer et al. 2006: Subdental synchondrosis and anatomy of the axis in aging (European Spine Journal 15:292)",
+   "publisher": "european spine journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3489288",
+   "lang": "en"
+  },
+  {
+   "id": "obrien-2015",
+   "title": "O'Brien et al. 2015: The dens: normal development, developmental variants and anomalies, and traumatic injuries (Journal of Clinical Imaging Science 5:38)",
+   "publisher": "journal of clinical imaging science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4498315",
+   "lang": "en"
+  },
+  {
+   "id": "clin-orthop-2004-axis",
+   "title": "Structural properties of the axis studied in cadaveric specimens (Clinical Orthopaedics and Related Research, 2004)",
+   "publisher": "clinical orthopaedics (journal)",
+   "url": "https://ir.lib.uth.gr/xmlui/handle/11615/29657?show=full",
+   "lang": "en"
+  },
+  {
+   "id": "calcif-2023-axis",
+   "title": "Analysis of three-dimensional bone microarchitecture of the axis exposes pronounced regional heterogeneity associated with clinical fracture patterns (Calcified Tissue International, 2023)",
+   "publisher": "calcified tissue international",
+   "url": "https://link.springer.com/article/10.1007/s00223-023-01070-7",
+   "lang": "en"
   }
  ],
  "notes": [
   "Kind of the cartilage of the end plate: sources differ (hyaline: Kenhub, TeachMeAnatomy, Gray; hyaline and fibrocartilage: Radiopaedia, Wheeless), so no card states it.",
   "Number of rings of the anulus: sources differ (10-12, 10-20, 15-20, 15-25), so no card states a number; fewer and thicker ones are drawn, and the card says so.",
-  "The vein's plexuses are not drawn, so no card names them."
+  "The vein's plexuses are not drawn, so no card names them.",
+  "Rule of thirds (dens, cord and space each a third of the ring of the atlas): measured otherwise by Kelly 2014, so no card states it.",
+  "The dens as the body of the atlas: stated by Kenhub and Wikipedia, doubted by O'Rahilly (Dartmouth, chapter 39), so no card of this view states it.",
+  "How much of the neck's rotation happens between atlas and axis: ranges differ (30 to 49 degrees), so no card states a number."
  ],
  "measures": {
   "about": "What the drawing itself follows; mm unless stated. No card states these unless a fact above does.",
@@ -868,6 +1203,18 @@
    "auricular_cartilage": "1.8 on the sacrum (McLauchlan and Gardner 2002; Kampen and Tillmann 1998)",
    "cut_across": "square to the bone at 0.355 of the length of its front in the midline: there the model's first pair of foramina is open to the front, to the back and to the canal on both sides (sacrum_cut.FORAMINA)",
    "inside": "\"spongy bone inside a thin layer of compact bone\": only Gray says so of the sacrum directly, so no card states it. Nothing found on the inside of the coccyx: drawn like the small bones"
+  },
+  "atlas_axis": {
+   "pieces": "median half, cut across at y 1.5415 (both arches, transverse processes, dens, transverse ligament), frontal cut at z -0.0095 (dens, apical and alar ligaments, both pairs of lateral joints), the middle of the cut across 2.5 times enlarged (atlas_cut.py)",
+   "dens_wall": "tip 2.61, base 1.79, body 0.78 (28 axes, https://pmc.ncbi.nlm.nih.gov/articles/PMC10106346): spine_cut.DENS_WALL",
+   "atlas_wall": "no published thickness found for the atlas nor for the occipital condyles: drawn 0.9 to 1.3, the skull 1.1. The card says approximate",
+   "dens_joint": "joint surface on the atlas 46.5 mm2, on the front of the dens 49.3 mm2, 12.2 long (8.6-14.5) (Fahr, thesis Wuerzburg, https://opus.bibliothek.uni-wuerzburg.de/files/1563/Fahr.pdf): the ovals spine_cut.DENS; the source marks a band all round the dens and nothing on the atlas",
+   "cartilage": "0.9 a side between atlas and axis (Yoganandan 2003); none found between skull and atlas: the same. The card says approximate",
+   "ligaments": "transverse ligament 2.0 thick in the middle (https://pubmed.ncbi.nlm.nih.gov/8586911/); tectorial membrane 1.0, apical ligament thin and absent in up to 20 % (https://pmc.ncbi.nlm.nih.gov/articles/PMC8035576, https://pmc.ncbi.nlm.nih.gov/articles/PMC5265194). The membranes are drawn 0.8: no measure found, the cards say approximate",
+   "vein": "the basivertebral foramen of the axis at 30-44 % of its height (https://pubmed.ncbi.nlm.nih.gov/27591099/)",
+   "spongy_bone": "share of bone 0.60 at the tip of the dens to 0.45 at its base (Wang 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC7054950); least of all just below the dens (Heggeness 1993, Gebauer 2006): there two or three meshes are drawn as one (atlas_cut.LOOSE)",
+   "room": "the models' joints between skull, atlas and axis stand too close or run into each other (at most 1.5 mm a bone): both give way by half (spine_cut.joint_room)",
+   "posterior_membrane": "the model has it as the uppermost piece of the yellow ligaments; the app's card of these says \"from the axis down\", and textbooks give it its own name"
   }
  }
 }

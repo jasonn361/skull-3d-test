@@ -49,7 +49,7 @@ def half(lv, rng):
     frame, out = Frame(MEDIAN), Parts()
     body, arch = median_shapes('s1')
     S = Sacrum(body)
-    B = Bone('s1', None, frame, lv)
+    B = Bone('s1', [], frame, lv)
     out.put('bc_compact_bone', B.solid)
     out.put('bc_articular_cartilage', B.cartilage)
     P, I = surface(BONES, 'coccyx', lv['h'])
@@ -84,7 +84,7 @@ def across(lv, rng):
     """The sacrum cut across through its first foramina: what lies below the cut, seen from above."""
     out = Parts()
     f, b, frame = across_plane(Sacrum(median_shapes('s1')[0]))
-    B = Bone('s1', None, frame, lv)
+    B = Bone('s1', [], frame, lv)
     out.put('bc_compact_bone', B.solid)
     out.put('bc_articular_cartilage', B.cartilage)
     xy, on, t = along_cut(*B.on)

@@ -13424,6 +13424,132 @@
    "licence": "CC BY-SA 4.0; read and cite",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-kh-atlantoaxial",
+   "title": "Atlantoaxial joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-atlanto-occipital",
+   "title": "Atlantooccipital joint",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomyapp-atlantoaxial",
+   "title": "Atlanto-axial joint",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-axial-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomyapp-posterior-membrane",
+   "title": "Posterior atlantoaxial membrane",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/article/joints-of-the-spine/posterior-atlantoaxial-membrane",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-atlas",
+   "title": "Atlas (C1)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/atlas-c1",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-craniocervical",
+   "title": "Craniocervical junction",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/craniocervical-junction",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-atlantoaxial",
+   "title": "Anatomy, head and neck: atlantoaxial joint",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/17949",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-elsevier-median-joint",
+   "title": "Median atlantoaxial joint (Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/median-atlantoaxial-joint/20308",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-atlas-axis",
+   "title": "Articulation of the atlas with the epistropheus or axis (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://theodora.com/anatomy/articulation_of_the_atlas_with_the_epistropheus_or_axis.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-heggeness-1993",
+   "title": "Heggeness and Doherty 1993: The trabecular anatomy of the axis (Spine 18:1945)",
+   "publisher": "spine (journal)",
+   "url": "https://doi.org/10.1097/00007632-199310001-00003",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gebauer-2006",
+   "title": "Gebauer et al. 2006: Subdental synchondrosis and anatomy of the axis in aging (European Spine Journal 15:292)",
+   "publisher": "european spine journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3489288",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-obrien-2015",
+   "title": "O'Brien et al. 2015: The dens: normal development, developmental variants and anomalies, and traumatic injuries (Journal of Clinical Imaging Science 5:38)",
+   "publisher": "journal of clinical imaging science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4498315",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-clin-orthop-2004-axis",
+   "title": "Structural properties of the axis studied in cadaveric specimens (Clinical Orthopaedics and Related Research, 2004)",
+   "publisher": "clinical orthopaedics (journal)",
+   "url": "https://ir.lib.uth.gr/xmlui/handle/11615/29657?show=full",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-calcif-2023-axis",
+   "title": "Analysis of three-dimensional bone microarchitecture of the axis exposes pronounced regional heterogeneity associated with clinical fracture patterns (Calcified Tissue International, 2023)",
+   "publisher": "calcified tissue international",
+   "url": "https://link.springer.com/article/10.1007/s00223-023-01070-7",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

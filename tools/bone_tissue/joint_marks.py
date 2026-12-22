@@ -8,7 +8,8 @@
 # The spine: the facets of the joints between the vertebrae and those for the ribs. A few of its bones have fewer triangles in
 # the app than in the source: there a triangle is marked when most of it lies on marked faces. The source marks the ends of
 # the vertebral bodies too: those are left out here (no joint cartilage; the disc's cartilage end plates: spine_cut.py). It
-# leaves C7 bare: its facets are the faces that lie opposite the marked ones of C6 and T1.
+# leaves C7 bare: its facets are the faces that lie opposite the marked ones of C6 and T1. With them the occipital condyles.
+# (The joint of the dens is marked in spine_cut.py: the source has a band round the whole dens and nothing on the atlas.)
 # Filled in: the groove between the humerus' capitulum and trochlea, in which the rim of the radius' head runs (Gray's
 # Anatomy; Fornalski 2003, "a point of articulation for the rim of the radial head"); the source leaves it bare.
 #
@@ -25,6 +26,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(HERE, 'joint_marks.json')
 MODELS = ('models/lower_limb/lower_limb_full.glb', 'models/upper_limb/upper_limb_full.glb')
 SPINE = 'models/vertebral_column/vertebral_column_full.glb'
+SKULL = 'models/skull_full.glb'
 
 _MARKS = None
 
@@ -47,14 +49,14 @@ def parts_of(path):
 
 
 def spine(Z):
-    """The marks of the vertebrae and the sacrum: {part: true for each triangle that belongs to a joint facet}."""
+    """The marks of the vertebrae, the sacrum and the occipital bone: {part: true for each triangle that belongs to a joint facet}."""
     from femur_cut import read_part
     from joint_surface import Near, areas, dots, normals, pieces
-    names = {'atlas': 'Atlas (C1)', 'axis': 'Axis (C2)', 'sacrum': 'Sacrum'}
+    names = {'atlas': 'Atlas (C1)', 'axis': 'Axis (C2)', 'sacrum': 'Sacrum', 'occipital_bone': 'Occipital bone'}
     names.update({'vertebra_%s%d' % (r, i): 'Vertebra %s%d' % (r.upper(), i) for r, a, b in (('c', 3, 7), ('t', 1, 12), ('l', 1, 5)) for i in range(a, b + 1)})
     out, mesh = {}, {}
     for part, name in names.items():
-        P, I = mesh[part] = read_part(os.path.join(ROOT, SPINE), part)
+        P, I = mesh[part] = read_part(os.path.join(ROOT, SKULL if part == 'occipital_bone' else SPINE), part)
         v, f, c = Z[name + '__v'], Z[name + '__f'], Z[name + '__c'].astype(bool)
         v = np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1)                    # Blender's axes to the app's
         S, t = dots(v, f, 0.0009)
@@ -156,7 +158,7 @@ def main():
         if name in only or not only:
             bones.update(half(Z))
     new = {k: {'triangles': len(v), 'marked': int(v.sum()), 'on': base64.b64encode(np.packbits(v).tobytes()).decode()} for k, v in bones.items()}
-    out = {'about': 'Joint surfaces of the app\'s limb bones and vertebrae (full detail), one bit per triangle, first triangle first: tools/bone_tissue/joint_marks.py. '
+    out = {'about': 'Joint surfaces of the app\'s limb bones, vertebrae and occipital bone (full detail), one bit per triangle, first triangle first: tools/bone_tissue/joint_marks.py. '
                     'From Z-Anatomy (CC BY-SA 4.0): the faces that carry its "Cartilage" material.',
            'bones': dict(sorted({**old, **new}.items()))}
     with open(OUT, 'w', encoding='utf-8') as f:

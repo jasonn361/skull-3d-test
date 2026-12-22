@@ -83,9 +83,10 @@ def lined(cavity, t, st):
     return core, _area(own.difference(core)), MultiPolygon([g for g in _polys(rest) if g.area > (0.8 * st) ** 2])
 
 
-def fitted(layers, tol):
+def fitted(layers, tol, slit=None):
     """layers: {name: shape}, the first wins where two overlap. The same layers with fewer points; two that meet keep one
-    border between them."""
+    border between them. What is left free between layers that touch all round it is closed; slit: only where it is
+    narrower than this (m), a wider space stays open."""
     names = [k for k, g in layers.items() if not g.is_empty]
     shapes = [_area(set_precision(_area(layers[k]), GRID)) for k in names]
     faces = np.array(list(polygonize(unary_union([g.boundary for g in shapes]))), dtype=object)
@@ -95,7 +96,8 @@ def fitted(layers, tol):
         shapely.prepare(g)
         of[(of < 0) & shapely.contains(g, at)] = i
     # crumbs left by the rounding go to the layer they share the longest border with
-    crumbs = np.where((of < 0) | (shapely.area(faces) < (0.2 * tol) ** 2))[0]
+    free = np.zeros(len(faces), bool) if slit is None else (of < 0) & ~shapely.is_empty(shapely.buffer(faces, -slit / 2))
+    crumbs = np.where(((of < 0) | (shapely.area(faces) < (0.2 * tol) ** 2)) & ~free)[0]
     tree = shapely.STRtree(faces)
     for c in crumbs:
         near = [j for j in tree.query(faces[c], predicate='touches') if of[j] >= 0 and j not in crumbs]

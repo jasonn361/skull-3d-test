@@ -28,8 +28,9 @@ from strut_groups import joined, lines_through, rungs
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 BONES = os.path.join(ROOT, 'models', 'vertebral_column', 'vertebral_column_full.glb')
 LIGS = os.path.join(ROOT, 'models', 'vertebral_column_ligaments', 'ligaments_full.glb')
+SKULL = os.path.join(ROOT, 'models', 'skull_full.glb')
 COLUMN = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'] + ['t%d' % i for i in range(1, 13)] + ['l%d' % i for i in range(1, 6)] + ['s1']
-BONE = {'c1': 'atlas', 'c2': 'axis', 's1': 'sacrum'}
+BONE = {'c0': 'occipital_bone', 'c1': 'atlas', 'c2': 'axis', 's1': 'sacrum'}       # (c0: the skull's rim round the foramen magnum, over the atlas: atlas_cut.py)
 MEDIAN = np.array([[0, 0, -1.0], [0, 1.0, 0], [1.0, 0, 0]])         # the body's (x, y, z) to (u, v, w)
 
 # Measured thicknesses (m) and shares, by level: facts_research_5.json. Between the levels given, straight in between.
@@ -42,6 +43,10 @@ FLAVUM_BESIDE = 0.0015                                                # the two 
 
 def bone_id(k):
     return BONE.get(k, 'vertebra_' + k)
+
+
+def bone_file(k):
+    return SKULL if k == 'c0' else BONES
 
 
 def welded(P, I):
@@ -82,8 +87,8 @@ def pieces(I, n):
 def by_level(table, k):
     """A measured value at the level k; between two levels that were measured, straight in between."""
     at = [COLUMN.index(q) for q in table]
-    v = np.array(list(table.values()), float)
-    return np.array([np.interp(COLUMN.index(k), at, c) for c in v.reshape(len(at), -1).T]) if v.ndim > 1 else float(np.interp(COLUMN.index(k), at, v))
+    v, k = np.array(list(table.values()), float), COLUMN.index('c1' if k == 'c0' else k)
+    return np.array([np.interp(k, at, c) for c in v.reshape(len(at), -1).T]) if v.ndim > 1 else float(np.interp(k, at, v))
 
 
 def largest(g):
@@ -120,6 +125,19 @@ def surface(path, name, h=0.0):
         P, I = welded(P, I)
         _READ[name, h] = rounded(P, I, h) if h else (P, I)
     return _READ[name, h]
+
+
+RIM = 1.5735, -0.066                                                  # of the skull only the rim of the foramen magnum is drawn: the occipital bone below this height and in front of this depth
+
+
+def bone(k, h=0.0):
+    """The surface of a vertebra, as surface() gives it; or that of the skull's part over them, a little more than is drawn."""
+    if k != 'c0':
+        return surface(BONES, bone_id(k), h)
+    if (k, h) not in _READ:
+        P, I = between(*welded(*read_part(SKULL, bone_id(k))), ([0, RIM[0] + 0.01, 0], [0, 1, 0]), ([0, 0, RIM[1] - 0.01], [0, 0, -1]))
+        _READ[k, h] = rounded(P, I, h) if h else (P, I)
+    return _READ[k, h]
 
 
 def median(path, name, h=0.0):
@@ -260,19 +278,22 @@ ARCH_WALL = 0.0010                                                    # compact 
 
 
 def lined_in(g, thick):
-    """The room inside a bone's wall: thick(normals, points) gives the wall's thickness for the outward directions at its outline."""
-    line = LineString(shapely.get_coordinates(g.exterior)).segmentize(0.0003)
-    q = shapely.get_coordinates(line)[:-1]
-    d = np.roll(q, -2, axis=0) - np.roll(q, 2, axis=0)
-    out = np.column_stack([d[:, 1], -d[:, 0]]) / (np.linalg.norm(d, axis=1)[:, None] + 1e-15)
-    if not shapely.is_ccw(g.exterior):
-        out = -out
-    t = thick(out, q)
-    for _ in range(6):                                                # (no steps in the wall)
-        t = (np.roll(t, 1) + 2 * t + np.roll(t, -1)) / 4
-    spots = shapely.buffer(shapely.points(q), t, quad_segs=6)
-    wall = shapely.union_all(shapely.convex_hull(shapely.union(spots, np.roll(spots, -1))))
-    return unary_union([smooth_outline(q, 0.0003) for q in polys_of(g.difference(wall))])
+    """The room inside a bone's wall: thick(normals, points) gives the wall's thickness for the outward directions at its
+    outline (and at the outlines of the holes in it)."""
+    wall = []
+    for ring in (g.exterior, *g.interiors):
+        line = LineString(shapely.get_coordinates(ring)).segmentize(0.0003)
+        q = shapely.get_coordinates(line)[:-1]
+        d = np.roll(q, -2, axis=0) - np.roll(q, 2, axis=0)
+        out = np.column_stack([d[:, 1], -d[:, 0]]) / (np.linalg.norm(d, axis=1)[:, None] + 1e-15)
+        if shapely.is_ccw(ring) != (ring is g.exterior):
+            out = -out
+        t = thick(out, q)
+        for _ in range(6):                                            # (no steps in the wall)
+            t = (np.roll(t, 1) + 2 * t + np.roll(t, -1)) / 4
+        spots = shapely.buffer(shapely.points(q), t, quad_segs=6)
+        wall.append(shapely.union_all(shapely.convex_hull(shapely.union(spots, np.roll(spots, -1)))))
+    return unary_union([smooth_outline(q, 0.0003) for q in polys_of(g.difference(unary_union(wall)))])
 
 
 def body_room(g, k):
@@ -554,6 +575,12 @@ class Frame:
     def back(self, Q):
         return np.asarray(Q, float) @ self.R + self.o
 
+    def to(self, other):
+        """The matrix (4 x 4) that takes what is given in this frame to another one."""
+        m = np.eye(4)
+        m[:3, :3], m[:3, 3] = other.R @ self.R.T, other.R @ (self.o - other.o)
+        return m
+
 
 def cut_solid(P, I, frame, below=0.0):
     """A closed surface cut by a frame's plane. Returns its part behind the plane (below: and at least this far behind it), in
@@ -566,13 +593,50 @@ def cut_solid(P, I, frame, below=0.0):
     return Mesh(pos - [0, 0, below], nrm, tri), Polygon() if g is None else g
 
 
-def between(P, I, top, low):
-    """A closed surface between two planes, each given by a point and the direction that points out of what is kept."""
-    for o, d in (top, low):
-        d = np.asarray(d, float) / np.linalg.norm(d)
-        x = np.cross(d, [0, 0, 1.0] if abs(d[2]) < 0.8 else [1.0, 0, 0])
-        x /= np.linalg.norm(x)
-        f = Frame([x, np.cross(d, x), d], o)
+def plane(o, d):
+    """The frame of a plane that is given by a point and the direction that points out of what is kept."""
+    d = np.asarray(d, float) / np.linalg.norm(d)
+    x = np.cross(d, [0, 0, 1.0] if abs(d[2]) < 0.8 else [1.0, 0, 0])
+    x /= np.linalg.norm(x)
+    return Frame([x, np.cross(d, x), d], o)
+
+
+def within(g, frame, ends):
+    """A shape in a frame's plane, as far as other planes (ends) let it go; they are square to it (or level with it: then
+    they have no say)."""
+    for p in ends:
+        d, q = (frame.R @ p.R[2])[:2], frame(p.o)[:2]
+        if np.linalg.norm(d) > 0.5:
+            d = 3 * d                                                 # (3 m: more than the body reaches)
+            e = np.array([-d[1], d[0]])
+            g = g.intersection(Polygon([q + e, q - e, q - e - d, q + e - d]))
+    return g
+
+
+def ended(m, frame, ends):
+    """A mesh in a frame, as far as other planes (ends) let it go: it is open there (see faces_at)."""
+    for p in ends:
+        if len(m.tri):
+            q = m.transformed(frame.to(p))
+            pos, nrm, tri, _ = clip_back(q.pos, q.nrm, q.tri)
+            m = Mesh(pos, nrm, tri.reshape(-1, 3)).transformed(p.to(frame))
+    return m
+
+
+def faces_at(P, I, frame, ends):
+    """Where a closed surface, cut by a frame's plane, ends at other planes: [(plane, its section there)]."""
+    out = []
+    for p in ends:
+        g = section(p(P), I, 2, 0.0)
+        if g is not None:
+            out.append((p, within(g, p, [frame] + [q for q in ends if q is not p])))
+    return out
+
+
+def between(P, I, *planes):
+    """A closed surface between planes, each given by a point and the direction that points out of what is kept."""
+    for o, d in planes:
+        f = plane(o, d)
         m, g = cut_solid(P, I, f)
         cap = prism(g, 0.0, 0.0, bottom=False, walls=False)
         P, I = welded(f.back(np.vstack([m.pos, cap.pos])), np.vstack([m.tri, cap.tri + len(m.pos)]))
@@ -611,18 +675,60 @@ def pillow(shape, z0, z1, r, steps=3, frame=None, bottom=True):
 
 
 CART = {'c2': 0.0005, 'c7': 0.0005, 't1': 0.0006, 't11': 0.0006, 't12': 0.0008, 'l1': 0.0008, 'l2': 0.00085, 'l3': 0.00093, 'l4': 0.00096, 'l5': 0.0009, 's1': 0.0008}       # joint cartilage of the facets, the mean of a vertebra's upper and lower ones
+SACROILIAC = 0.0018                                                   # that of the sacrum's ear-shaped surfaces
+ATLAS = 0.0009                                                        # and of the joints above and below the atlas (measured between atlas and axis)
 _FACETS = {}
+
+
+def cartilage(k, P):
+    """How thick the joint cartilage of a vertebra is at its points P."""
+    t = np.full(len(P), by_level(CART, k))
+    if k == 's1':                                                     # (its ear-shaped surfaces, for the hip bones, are its outermost ones)
+        t[np.abs(P[:, 0]) > 0.036] = SACROILIAC
+    if k in ('c0', 'c1', 'c2'):                                       # (of the axis: not its joints with C3)
+        t[P[:, 1] > 1.526] = ATLAS
+    return t
+
+
+# The joint of the dens. The source marks a band all round the dens and nothing on the atlas; joint surface is only what lies
+# against the front arch of the atlas in front, and against the transverse ligament behind: three ovals, each given by its
+# middle, half its width and half its height, as large as measured (atlas 47 mm2, front of the dens 49 mm2)
+DENS = {('c1', -1): (1.5424, 0.0037, 0.0041), ('c2', 1): (1.5424, 0.0034, 0.0039), ('c2', -1): (1.5430, 0.0038, 0.0030)}
 
 
 def facets(k):
     """The joint surfaces of a vertebra."""
     if k not in _FACETS:
-        P, I = read_part(BONES, bone_id(k))
-        _FACETS[k] = JointSurface(P, I, marks(bone_id(k), len(I)))
+        P, I = read_part(bone_file(k), bone_id(k))
+        on = marks(bone_id(k), len(I))
+        if k in ('c1', 'c2'):
+            P, I, on = dens_joint(k, P, I, on)
+        _FACETS[k] = JointSurface(P, I, on)
     return _FACETS[k]
 
 
-SACROILIAC = 0.0018                                                   # that of the sacrum's ear-shaped surfaces
+def dens_joint(k, P, I, on):
+    """The surface of the atlas or the axis with the joint of the dens marked, its triangles there small enough for the ovals."""
+    n = len(I)
+    P, I = welded(P, I)
+    assert len(I) == n
+    near = lambda: (np.abs(P[I].mean(1) - [0, 1.5430, -0.0085]) < [0.0065, 0.0065, 0.0095]).all(1)
+    for _ in range(5):
+        e, s = sides(I)
+        cut = np.zeros(len(e), bool)
+        cut[s[near()]] = True
+        cut &= np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1) > 0.0009
+        if not cut.any():
+            break
+        P, (I, src) = np.vstack([P, P[e[cut]].mean(1)]), cut_sides(I, s, cut, len(P))
+        on = on[src]
+    c, n, here = P[I].mean(1), normals(P, I), near()
+    on = on & ~here & ((k == 'c1') | (c[:, 1] < 1.5365) | (np.abs(c[:, 0]) > 0.0085))       # (without the source's band)
+    for (b, way), (y, wide, high) in DENS.items():
+        if b == k:
+            on |= here & (n[:, 2] * way > 0.3) & ((c[:, 2] > -0.0085) == ((k, way) != ('c2', -1))) & ((c[:, 0] / wide) ** 2 + ((c[:, 1] - y) / high) ** 2 < 1)
+    return P, I, on
+
 SLIT = 0.0002                                                         # the space between the two sheets of cartilage of a joint
 _ROOM = {}
 
@@ -651,14 +757,17 @@ def joint_room(a, b):
     """The models' joint processes of two neighbours mostly stand so close that their cartilage has no room, in places they even
     run into each other (most between C6 and C7: 1 mm); at C2 and C3, C5 and C6, T4 and T5 they stand 1 to 2 mm too far apart. So
     both give way or come closer, half each, until two sheets of cartilage and a thin slit just fit between their joint faces.
+    (The same between the skull and the atlas, and between the atlas and the axis: there the front arch runs into the dens,
+    and as this joint lies in the midline, the bones give way there, too.)
     Returns for a and for b points of the bone and their ways."""
     if (a, b) not in _ROOM:
         P, I, on, beside, face = {}, {}, {}, {}, {k: facets(k).v[facets(k).phi > 0] for k in (a, b)}
+        mid = a in ('c0', 'c1')
         for k, o in ((a, b), (b, a)):
-            P[k], I[k] = surface(BONES, bone_id(k), 0.002)
+            P[k], I[k] = bone(k, 0.002)
             on[k] = nearest(P[k], face[k])[1] < 0.0015
-            beside[k] = (nearest(P[k], face[o][::4])[1] < 0.006) & (np.abs(P[k][:, 0]) > 0.004)
-        X, need = dict(P), by_level(CART, a) + by_level(CART, b) + SLIT
+            beside[k] = (nearest(P[k], face[o][::4])[1] < 0.006) & ((np.abs(P[k][:, 0]) > 0.004) | mid)
+        X, need = dict(P), (2 * ATLAS if mid else by_level(CART, a) + by_level(CART, b)) + SLIT
         for _ in range(10):
             new, most = {}, 0.0
             for k, o in ((a, b), (b, a)):
@@ -673,7 +782,7 @@ def joint_room(a, b):
                 f = ((N * n).sum(1) < -0.3) & (np.linalg.norm(v - gap[:, None] * n, axis=1) < 0.0015) & (np.abs(gap) < 0.004)
                 push = np.where(on[k][w], need, 2 * SLIT) - gap
                 push = np.maximum(push, np.where(on[k][w] & on[o][T].all(1)[t][j], -0.0024, 0))[f] / 2       # (only joint face to joint face)
-                side = np.clip((np.abs(P[k][:, :1]) - 0.002) / 0.004, 0, 1)               # (nothing moves in the midline)
+                side = 1.0 if mid else np.clip((np.abs(P[k][:, :1]) - 0.002) / 0.004, 0, 1)              # (nothing moves in the midline)
                 way = X[k] + eased(P[k], P[k][w][f], push[:, None] * n[f], 0.004, 0.010) * side - P[k]
                 new[k] = P[k] + way * np.minimum(1, 0.0015 / (np.linalg.norm(way, axis=1, keepdims=True) + 1e-12))
                 most = max(most, np.abs(push).max(initial=0))
@@ -685,28 +794,26 @@ def joint_room(a, b):
 
 
 class Bone:
-    """One vertebra of a pair (both; None: it stands alone) cut by a frame's plane: its surface behind it with the joint
-    cartilage on it, and the shape of the cut."""
+    """One vertebra cut by a frame's plane: its surface behind it with the joint cartilage on it, and the shape of the cut.
+    pairs: the pairs of neighbours, itself one of them, whose joints get their room (none: it stands alone); ends: other
+    planes that end it (faces: its sections there)."""
 
-    def __init__(self, k, both, frame, lv):
-        X, I = surface(BONES, bone_id(k), lv['h'])
+    def __init__(self, k, pairs, frame, lv, ends=()):
+        X, I = bone(k, lv['h'])
         P, N, I, inside, on = facets(k).cut(X, vertex_normals(X, I), X, I, lv['seam'])
-        if both:
-            P = P + eased(P, *joint_room(*both)[k], 0.002, 0.004, 0.001)
-        thick = by_level(CART, k)
-        if k == 's1':                                                 # (its ear-shaped surfaces, for the hip bones, are its outermost ones)
-            thick = np.where(np.abs(P[:, 0]) > 0.036, SACROILIAC, thick)
-        t = sheet(inside, thick, 0.00003)
+        P = P + sum(eased(P, *joint_room(*both)[k], 0.002, 0.004, 0.001) for both in pairs)
+        t = sheet(inside, cartilage(k, P), 0.00003)
         Q, N = frame(P), N @ frame.R.T
         g = section(Q, I, 2, 0.0) if Q[:, 2].max() > 0 else None
-        self.cut = Polygon() if g is None else g
+        self.cut = Polygon() if g is None else within(g, frame, ends)
+        self.faces = faces_at(P, I, frame, ends)
         pos, nrm, tri, src, t = clip_back(Q, N, I, t)
         on = on[src]
-        self.solid = Mesh(pos, nrm, tri)
+        self.solid = ended(Mesh(pos, nrm, tri), frame, ends)
         deep = 0.0009 * by_size(k)
         g = section(Q, I, 2, -deep)                                   # what still is bone as deep as the layers of the cut face reach
-        self.deep = Polygon() if g is None else g.buffer(-0.00015)
-        self.cartilage = skin(pos, nrm, tri[on], t)
+        self.deep = Polygon() if g is None else within(g.buffer(-0.00015), frame, ends)
+        self.cartilage = ended(skin(pos, nrm, tri[on], t), frame, ends)
         self.on = (pos, tri, on, t)
 
 
@@ -1054,7 +1161,7 @@ def median_half(lv, rng, a, b):
     rooms, spaces = [], []
     cut = []
     for k in (a, b):
-        B = Bone(k, (a, b), frame, lv)
+        B = Bone(k, [(a, b)], frame, lv)
         add('bc_compact_bone', B.solid)
         if len(B.cartilage.tri):
             add('bc_articular_cartilage', B.cartilage)
@@ -1134,7 +1241,7 @@ def across(lv, rng, a, b):
     st, deep = lv['st'] * q, 0.0008 * q
     bones, cut, rooms, spaces, cart = [], [], [], [], []
     for k in (a, b):
-        B = Bone(k, (a, b), frame, lv)
+        B = Bone(k, [(a, b)], frame, lv)
         if k == a:                                                    # (where the lip of the body above hangs down before the disc, the disc is shown)
             lip = plan.outline.buffer(0.001)
             B.cut = unary_union([g for g in polys_of(B.cut) if not lip.contains(g.centroid)])

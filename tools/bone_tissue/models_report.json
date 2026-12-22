@@ -36598,5 +36598,1114 @@
    },
    "triangles": 108210
   }
+ },
+ "cut_spine_c1_c2": {
+  "low": {
+   "bytes": 809220,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 38850,
+     "vertices": 51316,
+     "bbox": {
+      "min": [
+       -0.100703,
+       -0.069994,
+       -0.054171
+      ],
+      "max": [
+       0.100703,
+       0.069994,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 53928,
+     "vertices": 70368,
+     "bbox": {
+      "min": [
+       -0.099584,
+       -0.058964,
+       -0.053052
+      ],
+      "max": [
+       0.099504,
+       0.068475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4101,
+     "vertices": 4335,
+     "bbox": {
+      "min": [
+       -0.09968,
+       -0.059018,
+       -0.053134
+      ],
+      "max": [
+       0.099689,
+       0.068726,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_basivertebral_vein": {
+     "triangles": 1516,
+     "vertices": 1752,
+     "bbox": {
+      "min": [
+       -0.070942,
+       0.02302,
+       -0.0008
+      ],
+      "max": [
+       -0.059688,
+       0.03101,
+       0.0001
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_vertebral_canal": {
+     "triangles": 224,
+     "vertices": 172,
+     "bbox": {
+      "min": [
+       -0.055691,
+       0.028378,
+       -0.00036
+      ],
+      "max": [
+       0.059475,
+       0.046268,
+       0.00036
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.anterior_longitudinal": {
+     "triangles": 995,
+     "vertices": 1169,
+     "bbox": {
+      "min": [
+       -0.078019,
+       0.013394,
+       -0.023033
+      ],
+      "max": [
+       0.065603,
+       0.069805,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.posterior_longitudinal": {
+     "triangles": 616,
+     "vertices": 758,
+     "bbox": {
+      "min": [
+       -0.059647,
+       0.013479,
+       -0.023033
+      ],
+      "max": [
+       0.065976,
+       0.051307,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.tectorial": {
+     "triangles": 4204,
+     "vertices": 6531,
+     "bbox": {
+      "min": [
+       -0.068994,
+       -0.066813,
+       -0.019463
+      ],
+      "max": [
+       0.078627,
+       0.068475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.apical_dens": {
+     "triangles": 670,
+     "vertices": 1052,
+     "bbox": {
+      "min": [
+       -0.067816,
+       -0.028837,
+       -0.001385
+      ],
+      "max": [
+       -0.045023,
+       0.057716,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal",
+      "half"
+     ]
+    },
+    "lig.alar": {
+     "triangles": 1487,
+     "vertices": 2073,
+     "bbox": {
+      "min": [
+       -0.060532,
+       -0.032828,
+       -0.004486
+      ],
+      "max": [
+       -0.032532,
+       -0.021675,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.transverse_atlas": {
+     "triangles": 4196,
+     "vertices": 6016,
+     "bbox": {
+      "min": [
+       -0.067433,
+       -0.060231,
+       -0.011496
+      ],
+      "max": [
+       0.087065,
+       0.059017,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.anterior_atlanto_occipital": {
+     "triangles": 662,
+     "vertices": 926,
+     "bbox": {
+      "min": [
+       -0.074557,
+       0.040571,
+       -0.010944
+      ],
+      "max": [
+       -0.066825,
+       0.056307,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.posterior_atlanto_occipital": {
+     "triangles": 702,
+     "vertices": 946,
+     "bbox": {
+      "min": [
+       -0.046545,
+       0.036731,
+       -0.017453
+      ],
+      "max": [
+       -0.026357,
+       0.052797,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_posterior_atlantoaxial_membrane": {
+     "triangles": 742,
+     "vertices": 878,
+     "bbox": {
+      "min": [
+       -0.044211,
+       0.018886,
+       -0.017808
+      ],
+      "max": [
+       0.071187,
+       0.035959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 9457,
+     "vertices": 36897,
+     "bbox": {
+      "min": [
+       -0.076957,
+       -0.065396,
+       -0.030425
+      ],
+      "max": [
+       0.090171,
+       0.064641,
+       1.4e-05
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.nuchal": {
+     "triangles": 1291,
+     "vertices": 1813,
+     "bbox": {
+      "min": [
+       -0.029419,
+       0.00198,
+       -0.0327
+      ],
+      "max": [
+       0.058375,
+       0.057235,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0848,
+     0.0035,
+     -0.0542,
+     -0.0079,
+     0.0687,
+     0.0004
+    ],
+    "across": [
+     0.0146,
+     0.002,
+     -0.033,
+     0.1007,
+     0.07,
+     0.0004
+    ],
+    "frontal": [
+     -0.1007,
+     -0.07,
+     -0.0506,
+     0.0076,
+     -0.0049,
+     0.0
+    ],
+    "joint": [
+     0.0249,
+     -0.0668,
+     -0.0086,
+     0.0905,
+     -0.0082,
+     0.0
+    ]
+   },
+   "times": 2.5,
+   "triangles": 123641
+  },
+  "medium": {
+   "bytes": 1066940,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 51950,
+     "vertices": 77813,
+     "bbox": {
+      "min": [
+       -0.10065,
+       -0.069994,
+       -0.054118
+      ],
+      "max": [
+       0.100703,
+       0.069994,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 77006,
+     "vertices": 100086,
+     "bbox": {
+      "min": [
+       -0.099546,
+       -0.05896,
+       -0.053014
+      ],
+      "max": [
+       0.099504,
+       0.068475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4981,
+     "vertices": 5130,
+     "bbox": {
+      "min": [
+       -0.099551,
+       -0.05899,
+       -0.053023
+      ],
+      "max": [
+       0.099529,
+       0.068501,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_basivertebral_vein": {
+     "triangles": 1618,
+     "vertices": 1870,
+     "bbox": {
+      "min": [
+       -0.070849,
+       0.02257,
+       -0.0008
+      ],
+      "max": [
+       -0.059688,
+       0.031287,
+       0.0001
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_vertebral_canal": {
+     "triangles": 280,
+     "vertices": 212,
+     "bbox": {
+      "min": [
+       -0.055622,
+       0.028462,
+       -0.000342
+      ],
+      "max": [
+       0.059475,
+       0.046196,
+       0.000342
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.anterior_longitudinal": {
+     "triangles": 995,
+     "vertices": 1169,
+     "bbox": {
+      "min": [
+       -0.078019,
+       0.013394,
+       -0.023033
+      ],
+      "max": [
+       0.065603,
+       0.069805,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.posterior_longitudinal": {
+     "triangles": 652,
+     "vertices": 818,
+     "bbox": {
+      "min": [
+       -0.059647,
+       0.013479,
+       -0.023033
+      ],
+      "max": [
+       0.065976,
+       0.051307,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.tectorial": {
+     "triangles": 5182,
+     "vertices": 8189,
+     "bbox": {
+      "min": [
+       -0.068994,
+       -0.066803,
+       -0.019463
+      ],
+      "max": [
+       0.078642,
+       0.068475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.apical_dens": {
+     "triangles": 670,
+     "vertices": 1052,
+     "bbox": {
+      "min": [
+       -0.067816,
+       -0.028837,
+       -0.001385
+      ],
+      "max": [
+       -0.045023,
+       0.057716,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal",
+      "half"
+     ]
+    },
+    "lig.alar": {
+     "triangles": 1559,
+     "vertices": 2193,
+     "bbox": {
+      "min": [
+       -0.060532,
+       -0.032843,
+       -0.004486
+      ],
+      "max": [
+       -0.032532,
+       -0.021675,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.transverse_atlas": {
+     "triangles": 4390,
+     "vertices": 6319,
+     "bbox": {
+      "min": [
+       -0.067433,
+       -0.060325,
+       -0.011496
+      ],
+      "max": [
+       0.087047,
+       0.059017,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.anterior_atlanto_occipital": {
+     "triangles": 650,
+     "vertices": 908,
+     "bbox": {
+      "min": [
+       -0.074557,
+       0.040571,
+       -0.010944
+      ],
+      "max": [
+       -0.066825,
+       0.056307,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.posterior_atlanto_occipital": {
+     "triangles": 710,
+     "vertices": 952,
+     "bbox": {
+      "min": [
+       -0.046545,
+       0.036731,
+       -0.017453
+      ],
+      "max": [
+       -0.026357,
+       0.052797,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_posterior_atlantoaxial_membrane": {
+     "triangles": 796,
+     "vertices": 950,
+     "bbox": {
+      "min": [
+       -0.044211,
+       0.018875,
+       -0.017808
+      ],
+      "max": [
+       0.071187,
+       0.035959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 11290,
+     "vertices": 59299,
+     "bbox": {
+      "min": [
+       -0.076957,
+       -0.065402,
+       -0.030425
+      ],
+      "max": [
+       0.090171,
+       0.064641,
+       0.000501
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.nuchal": {
+     "triangles": 1295,
+     "vertices": 1819,
+     "bbox": {
+      "min": [
+       -0.029419,
+       0.00198,
+       -0.0327
+      ],
+      "max": [
+       0.058375,
+       0.057251,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0849,
+     0.0035,
+     -0.0541,
+     -0.0082,
+     0.0685,
+     0.0003
+    ],
+    "across": [
+     0.0146,
+     0.002,
+     -0.033,
+     0.1007,
+     0.07,
+     0.0003
+    ],
+    "frontal": [
+     -0.1006,
+     -0.07,
+     -0.0505,
+     0.0076,
+     -0.0049,
+     0.0005
+    ],
+    "joint": [
+     0.0252,
+     -0.0668,
+     -0.0086,
+     0.0903,
+     -0.0082,
+     0.0
+    ]
+   },
+   "times": 2.5,
+   "triangles": 164024
+  },
+  "full": {
+   "bytes": 1537956,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 79751,
+     "vertices": 129883,
+     "bbox": {
+      "min": [
+       -0.10074,
+       -0.069994,
+       -0.054208
+      ],
+      "max": [
+       0.100703,
+       0.069994,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 107922,
+     "vertices": 139884,
+     "bbox": {
+      "min": [
+       -0.099597,
+       -0.058991,
+       -0.053065
+      ],
+      "max": [
+       0.099552,
+       0.068487,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 16277,
+     "vertices": 22751,
+     "bbox": {
+      "min": [
+       -0.099572,
+       -0.058957,
+       -0.053059
+      ],
+      "max": [
+       0.099522,
+       0.068495,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_basivertebral_vein": {
+     "triangles": 1774,
+     "vertices": 2046,
+     "bbox": {
+      "min": [
+       -0.071028,
+       0.022745,
+       -0.0008
+      ],
+      "max": [
+       -0.059689,
+       0.031293,
+       0.0001
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_vertebral_canal": {
+     "triangles": 336,
+     "vertices": 252,
+     "bbox": {
+      "min": [
+       -0.055663,
+       0.028467,
+       -0.000312
+      ],
+      "max": [
+       0.059475,
+       0.046312,
+       0.000312
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.anterior_longitudinal": {
+     "triangles": 1141,
+     "vertices": 1295,
+     "bbox": {
+      "min": [
+       -0.078019,
+       0.013401,
+       -0.023033
+      ],
+      "max": [
+       0.065603,
+       0.069805,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.posterior_longitudinal": {
+     "triangles": 677,
+     "vertices": 839,
+     "bbox": {
+      "min": [
+       -0.059649,
+       0.013469,
+       -0.023033
+      ],
+      "max": [
+       0.065976,
+       0.051307,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.tectorial": {
+     "triangles": 6594,
+     "vertices": 10687,
+     "bbox": {
+      "min": [
+       -0.069097,
+       -0.066768,
+       -0.019463
+      ],
+      "max": [
+       0.078661,
+       0.068475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.apical_dens": {
+     "triangles": 707,
+     "vertices": 1113,
+     "bbox": {
+      "min": [
+       -0.067816,
+       -0.028837,
+       -0.001385
+      ],
+      "max": [
+       -0.045021,
+       0.057716,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal",
+      "half"
+     ]
+    },
+    "lig.alar": {
+     "triangles": 1502,
+     "vertices": 2095,
+     "bbox": {
+      "min": [
+       -0.061259,
+       -0.032841,
+       -0.004486
+      ],
+      "max": [
+       -0.032532,
+       -0.021675,
+       0.0
+      ]
+     },
+     "pieces": [
+      "frontal"
+     ]
+    },
+    "lig.transverse_atlas": {
+     "triangles": 5108,
+     "vertices": 7432,
+     "bbox": {
+      "min": [
+       -0.067433,
+       -0.06009,
+       -0.012004
+      ],
+      "max": [
+       0.087803,
+       0.059017,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.anterior_atlanto_occipital": {
+     "triangles": 666,
+     "vertices": 938,
+     "bbox": {
+      "min": [
+       -0.074557,
+       0.040571,
+       -0.010944
+      ],
+      "max": [
+       -0.066825,
+       0.056307,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.posterior_atlanto_occipital": {
+     "triangles": 840,
+     "vertices": 1113,
+     "bbox": {
+      "min": [
+       -0.046545,
+       0.036731,
+       -0.017457
+      ],
+      "max": [
+       -0.026357,
+       0.052797,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_posterior_atlantoaxial_membrane": {
+     "triangles": 907,
+     "vertices": 1029,
+     "bbox": {
+      "min": [
+       -0.044211,
+       0.018867,
+       -0.017808
+      ],
+      "max": [
+       0.071302,
+       0.035959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 15761,
+     "vertices": 106631,
+     "bbox": {
+      "min": [
+       -0.076959,
+       -0.065405,
+       -0.030427
+      ],
+      "max": [
+       0.090171,
+       0.064641,
+       0.000596
+      ]
+     },
+     "pieces": [
+      "across",
+      "frontal",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.nuchal": {
+     "triangles": 1307,
+     "vertices": 1837,
+     "bbox": {
+      "min": [
+       -0.029419,
+       0.00198,
+       -0.0327
+      ],
+      "max": [
+       0.058375,
+       0.057238,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0849,
+     0.0035,
+     -0.0542,
+     -0.0082,
+     0.0685,
+     0.0003
+    ],
+    "across": [
+     0.0146,
+     0.002,
+     -0.033,
+     0.1007,
+     0.07,
+     0.0003
+    ],
+    "frontal": [
+     -0.1007,
+     -0.07,
+     -0.0505,
+     0.0077,
+     -0.005,
+     0.0005
+    ],
+    "joint": [
+     0.0252,
+     -0.0668,
+     -0.0085,
+     0.0902,
+     -0.0082,
+     0.0006
+    ]
+   },
+   "times": 2.5,
+   "triangles": 241270
+  }
  }
 }

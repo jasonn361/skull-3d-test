@@ -269,6 +269,10 @@
   {
    "id": "cut_sacrum",
    "url": "content/cut_sacrum/pack.json"
+  },
+  {
+   "id": "cut_spine_c1_c2",
+   "url": "content/cut_spine_c1_c2/pack.json"
   }
  ]
 }

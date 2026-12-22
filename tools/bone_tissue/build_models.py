@@ -28,6 +28,7 @@ from shapely.geometry import Polygon, Point, LineString, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
+from atlas_cut import TIMES, atlas_view
 from femur_cut import femur_cut, trabecular_holes
 from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
@@ -529,14 +530,18 @@ SPINE = [(_a, _b) for _a, _b in zip(COLUMN, COLUMN[1:]) if _a != 'c1']
 SPINE_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_sacral_disc_remains', 'bc_vertebral_canal', 'bc_sacral_canal',
                'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus',
                'bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal',
+               'lig.tectorial', 'lig.apical_dens', 'lig.alar', 'lig.transverse_atlas', 'lig.anterior_atlanto_occipital', 'lig.posterior_atlanto_occipital', 'bc_posterior_atlantoaxial_membrane',
                'bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal', 'lig.sacrococcygeal']
 for _a, _b in SPINE:
     REGIONS[f'cut_spine_{_a}_{_b}'] = [(_p, lambda lv, rng, a=_a, b=_b, p=_p: spine_view(lv['spine'], rng, a, b, p), 31 + _i)
                                        for _i, _p in enumerate(('half', 'across', 'rings'))]
+# the atlas and the axis under the skull's rim: cut lengthwise in the middle, across and from side to side through the dens, and
+# the joint of the dens enlarged (atlas_cut.py)
+REGIONS['cut_spine_c1_c2'] = [(_p, lambda lv, rng, p=_p: atlas_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across', 'frontal', 'joint'))]
 # the sacrum with the coccyx: cut lengthwise in the middle, and across through its first foramina (sacrum_cut.py)
 REGIONS['cut_sacrum'] = [(_p, lambda lv, rng, p=_p: sacrum_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
 SPINAL = ('cut_spine', 'cut_sacrum')
-for _p in ('half', 'across', 'rings'):
+for _p in ('half', 'across', 'rings', 'frontal', 'joint'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
 PIECE_BOX = {}
@@ -596,7 +601,9 @@ def build_region(region):
         box_of = {k[2]: [round(float(v), 4) for v in np.concatenate(b)] for k, b in PIECE_BOX.items() if k[:2] == (level, region)}
         if region.startswith(SPINAL):
             rep['boxes'] = box_of
-            if region != 'cut_sacrum':
+            if region == 'cut_spine_c1_c2':
+                rep['times'] = TIMES
+            elif region != 'cut_sacrum':
                 rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
         elif box_of:
             rep['piece_box'] = next(iter(box_of.values()))
