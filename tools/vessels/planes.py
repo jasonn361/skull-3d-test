@@ -3,7 +3,7 @@
 Z-Anatomy's vessel lines and this model's muscles do not fit everywhere. In places a line runs a centimetre and more
 beside its textbook course: the anterior tibial artery through the middle of tibialis anterior instead of on the
 interosseous membrane, the deep femoral vein inside vastus medialis instead of beside its artery. In many more places it
-runs a few millimetres inside a muscle it only passes, or two vessels lie in one another. Two steps put that right,
+runs a few millimetres inside a muscle it only passes, or two vessels lie in one another. Three steps put that right,
 before anything is built from the lines:
 
 1. Routes (routes_<region>.py ROUTES). Where the books give a vessel another layer than the source has it in, the wrong
@@ -13,10 +13,14 @@ before anything is built from the lines:
    What the source lacks can be drawn there too (DRAWN: way points of whole lines, of an object of its own or as further
    lines of one the source has); its ends join what they touch.
 2. Settling. Every line is then moved, no further than needed, until its tube lies outside every bone, nerve and other
-   vessel and its centre line outside every muscle that the books do not have it enter (routes_<region>.py THROUGH).
+   vessel and its centre line outside every muscle and joint capsule that the books do not have it enter
+   (routes_<region>.py THROUGH).
    Between two muscles that touch, it comes to lie in the cleft between them. A branch follows the vessel it leaves, and
    a vein the vein it drains into, so every junction stays a junction. Thick vessels are settled first, arteries before
    veins; a later one gives way to those already in place.
+3. Smoothing. Pushed out of one thing after the other, a line gets bends no vessel has. Where it turns more than BEND
+   degrees within a centimetre, it is smoothed and settled again in turns until it runs gently. Bends Z-Anatomy's own
+   line has stay, and so do those that routes_<region>.py BENDS names (round the edge of a bone).
 
 The nerves (LAYER=nerve, tools/nerves) go the same way, with a routes_<region>.py of their own. They are built first and
 keep out of bones, muscles and one another; the vessels, built after them, give way to them.
@@ -24,9 +28,9 @@ keep out of bones, muscles and one another; the vessels, built after them, give 
 Used by build_paths.py:  za, report = planes.settled(za, objects, REGION, WORK)      (objects: clear.objects_of(PARTS))
 The check, on the lines that were built (WORK/lines.json), the ones drawn by built.py included:
     LAYER=vessel|nerve REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/planes.py [WORK]
-It fails when a vessel or nerve runs inside a muscle it only passes, inside a bone or in another vessel or nerve, or when
-one of the textbook relations in routes_<region>.py does not hold (BESIDE: runs with, ROWS: the order in which the
-structures of a place lie). EXCEPT there names what is accepted, with the reason."""
+It fails when a vessel or nerve runs inside a muscle or joint it only passes, inside a bone or in another vessel or
+nerve, when it has a sharp bend, or when one of the textbook relations in routes_<region>.py does not hold (BESIDE: runs with, ROWS: the
+order in which the structures of a place lie). EXCEPT there names what is accepted, with the reason."""
 import copy, hashlib, importlib.util, json, os, sys
 import numpy as np
 from scipy.spatial import cKDTree
@@ -43,6 +47,8 @@ KEY = {'lower_limb': 'leg', 'upper_limb': 'arm'}       # region -> routes_<key>.
 GAP = 0.0002          # tubes end up 0.2 mm apart
 SOFT = 0.0010         # a centre line comes to lie this far outside a muscle, where there is room
 STEP_MAX = 0.0008     # no point moves further than this in one round
+BEND = 35.0           # degrees a line may turn from the 6 mm before a point to the 6 mm after it (a bend of about 1 cm radius)
+SHARP = 15.0          # the check fails where it turns that much more than it may
 
 
 def routes_path(region):
@@ -119,11 +125,13 @@ class World:
         self.muscles = {k: None for k in self.m.g if k.startswith('muscle.') and own(k)}
         self.nerves = {k: None for k in self.m.g if k.startswith('nerve.') and own(k)}
         self.sheets = {k: None for k in self.m.g if k.startswith('lig.interosseous_membrane') and own(k)}
+        self.joints = {k: None for k in self.m.g if k.startswith('lig.') and own(k) and any(n in k for n in ('capsule', 'meniscus', 'labrum'))}
+        self.around = {**self.muscles, **self.joints}              # (what a line passes on the outside of, unless THROUGH names it)
         self.bone = {k: None for k in self.bones.m.g if own(k)}
         self.box = {k: (np.asarray(g.vertices).min(0), np.asarray(g.vertices).max(0)) for g_ in (self.m.g, self.bones.m.g) for k, g in g_.items()}
 
     def side(self, name):
-        for d in (self.muscles, self.nerves, self.sheets, self.bone):
+        for d in (self.muscles, self.nerves, self.sheets, self.joints, self.bone):
             if name in d:
                 if d[name] is None:
                     d[name] = Side((self.bones.m if d is self.bone else self.m)(name))
@@ -208,10 +216,16 @@ def through(routes, names, muscle, y):
     return out
 
 
-def eased(E, n):
+def eased(E, n, w=None):
+    """Values along a line, spread over their neighbours. The ends keep theirs; an end that joins nothing (w = 1 there)
+    goes along with the point next to it."""
     E = E.copy()
     for _ in range(n):
         E[1:-1] = 0.25 * E[:-2] + 0.5 * E[1:-1] + 0.25 * E[2:]
+        if w is not None and w[0] == 1:
+            E[0] = E[1]
+        if w is not None and w[-1] == 1:
+            E[-1] = E[-2]
     return E
 
 
@@ -220,8 +234,8 @@ class Keep:
     time (a point that lay 9 mm away and has moved 2 mm since need not be asked). A point that has moved 2 mm is also no
     more than 2 mm nearer or deeper than it was: that finds the few answers of Side.out with the wrong sign."""
 
-    def __init__(self, world, name, sel, clearance, weight, sheet=False):
-        self.side, self.sel, self.c, self.w, self.sheet = world.side(name), sel, clearance[sel], weight, sheet
+    def __init__(self, world, name, sel, clearance, weight):
+        self.side, self.sel, self.c, self.w = world.side(name), sel, clearance[sel], weight
         self.sd, self.at = np.zeros(len(sel)), None
 
     def need(self, P):
@@ -231,18 +245,14 @@ class Keep:
         ask = np.arange(len(p)) if first else np.where(self.sd - moved < self.c)[0]
         if not len(ask):
             return None
-        if self.sheet:                                    # (a membrane has two sides: away from it, on the side it is on)
-            q, d = self.side.s.closest(p[ask])
-            n = (p[ask] - q) / np.maximum(d, 1e-9)[:, None]
+        d, n = self.side.out(p[ask])
+        if first:                                         # (the first answer is the exact one)
+            wrong = np.where(signed(self.side.s, p) * d < 0)[0]
         else:
-            d, n = self.side.out(p[ask])
-            if first:                                     # (the first answer is the exact one)
-                wrong = np.where(signed(self.side.s, p) * d < 0)[0]
-            else:
-                was, m = self.sd[ask], moved[ask] + 3e-4
-                wrong = np.where((np.abs(d - was) > m) & (np.abs(-d - was) <= m))[0]
-            d[wrong] *= -1
-            n[wrong] *= -1
+            was, m = self.sd[ask], moved[ask] + 3e-4
+            wrong = np.where((np.abs(d - was) > m) & (np.abs(-d - was) <= m))[0]
+        d[wrong] *= -1
+        n[wrong] *= -1
         if first:
             self.at = p.copy()
         self.sd[ask], self.at[ask] = d, p[ask]
@@ -337,20 +347,85 @@ def laid(world, S, R, w, rule):
     hi = np.maximum(lo, hi)
     fit = lambda e: np.clip(e, lo, hi)
     E = fit(np.zeros(len(sel)))
+    ends = np.zeros(len(sel))                              # (only where the rule reaches a free end of the line)
+    ends[0], ends[-1] = w[0] * (sel[0] == 0), w[-1] * (sel[-1] == len(S) - 1)
     for _ in range(10):
-        E = fit(eased(E, 12))
+        E = fit(eased(E, 12, ends))
     out = S.copy()
-    out[sel] += (eased(E, 2) * w[sel])[:, None] * U
+    out[sel] += (eased(E, 2, ends) * w[sel])[:, None] * U
     return out
 
 
-def relax(world, S, R, w, soft, tubes, rounds=30):
-    """The line S moved until nothing it may not lie in holds it; the move is spread along the line."""
+def turns(P, reach=6):
+    """For every point, the angle in degrees between the `reach` mm of the line before it and the `reach` mm after it."""
+    i = np.arange(len(P))
+    a, b = P - P[np.maximum(i - reach, 0)], P[np.minimum(i + reach, len(P) - 1)] - P
+    c = (a * b).sum(1) / np.maximum(np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1), 1e-12)
+    out = np.degrees(np.arccos(np.clip(c, -1, 1)))
+    out[:3] = out[-3:] = 0
+    return out
+
+
+def around(v, n):
+    """The largest value within n points to either side."""
+    return np.array([v[max(0, i - n):i + n + 1].max() for i in range(len(v))])
+
+
+def fair(world, P, R, w, limit, soft, tubes, slack=0.0, tries=25):
+    """The line without kinks. Where it turns more sharply than `limit` allows (degrees, per point), the stretch around is
+    smoothed a little and what holds the line pushes it out again, until it turns gently enough or nothing changes.
+    slack: how far (metres) its centre line may then dip into a muscle it passes."""
+    P, i = P.copy(), 0
+    hot = turns(P) > limit
+    while i < len(P):
+        if not hot[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(P) and hot[j + 1:j + 26].any():
+            j += 1
+        a, b = max(0, i - 25), min(len(P), j + 26)                         # (a window of 25 mm to either side)
+        i = b
+        sel = slice(a, b)
+        n = np.arange(a, b)
+        free = w[sel] * (step01((n - a) / 8) if a else 1) * (step01((b - 1 - n) / 8) if b < len(P) else 1)
+        Q, best = P[sel].copy(), None
+        near = [(T, Rt, own[sel]) for T, Rt, own in tubes
+                if not (np.any(T.mins - 0.02 > Q.max(0)) or np.any(T.maxes + 0.02 < Q.min(0)))]
+        push = pusher(world, Q, R[sel], free, soft, near, slack)
+        for _ in range(tries):
+            over = np.clip(turns(Q) - limit[sel], 0, None)
+            if best is None or over.sum() < 0.98 * best[0]:
+                best = (over.sum(), Q.copy(), 0)
+            else:
+                best = (best[0], best[1], best[2] + 1)
+            if not over.any() or best[2] > 6:
+                break
+            k = eased(around(np.where(over > 0, np.clip(over / 15, 0.3, 1), 0), 9), 6) * free
+            Q = push(Q + k[:, None] * (eased(Q, 10) - Q), 8)
+        P[sel] = best[1]
+    return P
+
+
+def relax(world, S, R, w, soft, tubes, limit):
+    """The line S moved until nothing it may not lie in holds it, and until it runs without kinks."""
+    P = pusher(world, S, R, w, soft, tubes)(S, 30)
+    P = fair(world, P, R, w, limit, soft, tubes)
+    P = fair(world, P, R, w, limit, soft, tubes, slack=0.002)              # (a muscle's surface is not known to the millimetre)
+    return lift(world.bones, P, R, w)
+
+
+def pusher(world, S, R, w, soft, tubes, slack=0.0):
+    """push(S, rounds): the line S moved until nothing it may not lie in holds it; the move is spread along the line."""
     pad = 0.012                                           # (nothing further away than this is met)
-    keep = [Keep(world, k, sel, np.minimum(R, SOFT), 0.5) for k, sel in soft(world.near(world.muscles, S, pad))]
+    keep = [Keep(world, k, sel, np.minimum(R, SOFT) - slack, 0.5) for k, sel in soft(world.near(world.around, S, pad), S)]
     keep += [Keep(world, k, sel, R + GAP, 0.7) for k, sel in world.near(world.nerves, S, pad)]
-    keep += [Keep(world, k, sel, R, 0.5, sheet=True) for k, sel in world.near(world.sheets, S, pad)]
+    keep += [Keep(world, k, sel, R, 0.5) for k, sel in world.near(world.sheets, S, pad)]
     bones = [Keep(world, k, sel, R + GAP, 1.0) for k, sel in world.near(world.bone, S, pad)]
+    return lambda P, rounds: _push(P, R, w, keep, bones, tubes, rounds)
+
+
+def _push(S, R, w, keep, bones, tubes, rounds):
     E = np.zeros_like(S)
     for _ in range(rounds):
         P, D = S + E, np.zeros_like(S)
@@ -370,7 +445,7 @@ def relax(world, S, R, w, soft, tubes, rounds=30):
         D *= w[:, None]
         n = np.linalg.norm(D, axis=1)
         D *= np.minimum(1, STEP_MAX / np.maximum(n, 1e-12))[:, None]
-        new = eased(E + D, 1)
+        new = eased(E + D, 1, w)
         for k in bones:
             r = k.need(S + new)
             if r is not None:
@@ -379,7 +454,20 @@ def relax(world, S, R, w, soft, tubes, rounds=30):
         E = new
         if still:
             break
-    return lift(world.bones, S + eased(E, 2), R, w)
+    return S + eased(E, 2, w)
+
+
+def bends(routes, l, S):
+    """How sharply each point of the line S may turn: BEND, more where Z-Anatomy's own line turns more and was kept, and
+    where the routes file says that the structure bends (BENDS: line, height or place, degrees, reason)."""
+    limit = np.full(len(S), BEND)
+    if not l.get('drawn'):
+        own = around(turns(l['P0']), 6) * l['kept']
+        limit = np.maximum(limit, np.interp(np.arange(len(S)), l['map'], own) + 5)
+    for name, at, reach, most, _ in getattr(routes, 'BENDS', []):
+        if name in (l['obj'], f"{l['obj']}#{l['k']}"):
+            limit[np.linalg.norm(S - np.array(at), axis=1) < reach / 1000] = most
+    return limit
 
 
 def junctions(L):
@@ -433,7 +521,7 @@ def settle(za, objects, region, log=None):
     used = set()
     for l in L:
         name = f"{l['obj']}#{l['k']}"
-        l['on'], l['Q'], l['map'], widest = {}, l['P0'].copy(), np.arange(len(l['P0']), dtype=float), np.inf
+        l['on'], l['loose'], l['Q'], l['map'], widest = {}, set(), l['P0'].copy(), np.arange(len(l['P0']), dtype=float), np.inf
         for key in (name, name + '+'):                                   # ("<line>+": a second stretch of the same line)
             way = routes.ROUTES.get(key)
             if way:
@@ -443,10 +531,17 @@ def settle(za, objects, region, log=None):
                         l['ends'][0 if e == 'start' else len(l['P0']) - 1] = (number[p[0]], 0)
                         p = p[1]
                     l['on'][e] = np.array(p, float)
+                led = [p for p in way['way'] if not isinstance(p, str)]
+                for e, p in (('start', led[0]), ('end', led[-1])):       # (the way says where the line ends: it joins its
+                    if e in way['way'] and e not in l['on']:             #  parent there, or not at all)
+                        l['on'][e] = np.array(p, float)
+                        l['loose'].add(e)
                 l['Q'], step = routed(l['Q'], way['way'])
                 l['map'] = np.interp(l['map'], np.arange(len(step)), step)
                 widest = min(widest, way.get('r', np.inf))
         l['routed'] = name in used
+        i = np.round(np.clip(l['map'], 0, len(l['Q']) - 1)).astype(int)
+        l['kept'] = np.linalg.norm(l['Q'][i] - l['P0'], axis=1) < 5e-4      # (where the route left Z-Anatomy's line as it was)
         l['R'] = np.minimum(np.interp(np.arange(len(l['Q'])), l['map'], l['R0']), widest)
     missing = [n for n in routes.ROUTES if n not in used]
     if missing:
@@ -483,7 +578,10 @@ def settle(za, objects, region, log=None):
             hj = j if l.get('drawn') else float(o['map'][j])
             key = 'end' if last else 'start'
             if key in l['on']:
-                h = int(np.linalg.norm(host - l['on'][key], axis=1).argmin())
+                d = np.linalg.norm(host - l['on'][key], axis=1)
+                h = int(d.argmin())
+                if key in l['loose'] and d[h] > float(o['R'][min(h, len(o['R']) - 1)]) + 0.005:
+                    continue
                 target = host[h]
             else:
                 h = int(round(hj))
@@ -502,11 +600,11 @@ def settle(za, objects, region, log=None):
             R, w = np.interp(x, x0, R), np.interp(x, x0, w)
             l['map'] = l['map'] * (len(S) - 1) / max(n - 1, 1)
             l['R'] = R
-        name, ys = f"{l['obj']}#{l['k']}", S[:, 1]
+        name = f"{l['obj']}#{l['k']}"
 
-        def soft(near):                                                  # (the muscles it keeps out of, and where)
+        def soft(near, S, name=name):                                    # (the muscles it keeps out of, and where)
             for k, sel in near:
-                sel = sel[~through(routes, [name], short(k), ys[sel])]
+                sel = sel[~through(routes, [name], short(k), S[sel, 1])]
                 if len(sel):
                     yield k, sel
         tubes = []
@@ -531,12 +629,20 @@ def settle(za, objects, region, log=None):
         rule = routes.ORDER.get(f"{l['obj']}#{l['k']}", routes.ORDER.get(l['obj']))
         if rule:
             S = laid(world, S, R, w, rule)
-        l['P'] = relax(world, S, R, w, soft, tubes)
+        limit = bends(routes, l, S)
+        l['P'] = relax(world, S, R, w, soft, tubes, limit)
         moved = np.linalg.norm(l['P'][np.round(np.clip(l['map'], 0, len(l['P']) - 1)).astype(int)] - l['P0'], axis=1)
         if moved.max() > 1e-4:
             report.setdefault(l['obj'], {})[str(l['k'])] = {
                 'moved_mm': round(float(moved.max()) * 1000, 1), 'over_mm': int((moved > 5e-4).sum()), 'of_mm': int(round(l['len'] * 1000)),
                 'routed': l['routed']}
+        over = turns(l['P']) - limit                                     # (what is left; not where it turns into the vessel it joins)
+        for e in l['ends']:
+            over[np.linalg.norm(l['P'] - l['P'][0 if e == 0 else -1], axis=1) < 0.008] = 0
+        if over.max() > SHARP:
+            at = int(over.argmax())
+            report.setdefault(l['obj'], {}).setdefault(str(l['k']), {'moved_mm': 0.0, 'over_mm': 0, 'of_mm': int(round(l['len'] * 1000)), 'routed': l['routed']})['bend'] = {
+                'degrees': int(round(over[at] + limit[at])), 'allowed': int(round(limit[at])), 'at': np.round(l['P'][at], 4).tolist()}
         if log:
             log(f"{l['obj']}#{l['k']}: moved up to {moved.max() * 1000:.1f} mm")
     out = copy.deepcopy(za)
@@ -610,12 +716,18 @@ def check(region, work, log=print):
     world, lines, bad = World(region), _lines(work), []
     ok = lambda *k: any(all(a == b or a == '*' for a, b in zip(e[:len(k)], k)) for e in routes.EXCEPT)
 
+    kept = json.load(open(os.path.join(work, 'settled.json')))['report']
+    for obj, ks in kept.items():
+        for k, rec in ks.items():
+            b = rec.get('bend')
+            if b:
+                bad.append(f"{obj}#{k} turns {b['degrees']} degrees within a centimetre at {b['at']} ({b['allowed']} allowed)")
     for pid, ls in lines.items():
         for piece, P, R, source in ls:
             on_bone = np.zeros(len(P), bool)                               # (it rests on a bone: a muscle that reaches into that bone)
             for b, sel in world.near(world.bone, P, 0.006):
                 on_bone[sel] |= world.bones.m(b).closest(P[sel])[1] < R[sel] + 0.0010
-            for k, sel in world.near(world.muscles, P, 0.0):
+            for k, sel in world.near(world.around, P, 0.0):
                 sel = sel[~on_bone[sel] & ~through(routes, source, short(k), P[sel, 1])]
                 if not len(sel):
                     continue

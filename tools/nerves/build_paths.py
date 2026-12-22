@@ -53,8 +53,9 @@ PROFILE = {
     # femoral: 29.3 (BAE, inguinal) ~ 24.8 MRI / 26.3 US (RUSU, between psoas and iliacus) -> 27, from the psoas to the
     # inguinal ligament; it splits into its branches just below, so the stem tapers to Z-Anatomy's 2 mm there
     'Femoral nerve.r': [(1.060, None), (1.000, d_of(27)), (0.885, d_of(27)), (0.800, 2.0)],
-    # sural: distal leg 3.5 (CAR) ~ 3.3 distal calf / 3.8 ankle (BAE) -> 3.5
-    'Sural nerve.r': [(0.400, d_of(3.5)), (0.030, d_of(3.5))],
+    # sural: distal leg 3.5 (CAR) ~ 3.3 distal calf / 3.8 ankle (BAE) -> 3.5; along the outer border of the foot it narrows to
+    # its last branches
+    'Sural nerve.r': [(0.400, d_of(3.5)), (0.045, d_of(3.5)), (0.029, None)],
 }
 # Arm (male means, healthy adults): BAE21 Bae & An 2021, Medicine 100(18):e25812, upper-extremity nerve CSA (PMC8104199);
 #   LT24 Cross-sectional area and echogenicity reference values ... Lithuanian population, 2024 (PMC11241269, men).

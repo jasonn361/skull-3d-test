@@ -34,6 +34,9 @@ ROUTES = {
     # đùi và mạc đùi" to the skin. Z-Anatomy runs both up to 14 mm in front of the muscle and medial to the artery
     'Genitofemoral nerve.r#0': {'on': {'start': ('Iliohypogastric nerve.r#1', (-.0210, 1.1020, -.0285))}, 'way': [
         'start', (-.0210, 1.1020, -.0285), (-.0290, 1.0900, -.0250), (-.0355, 1.0750, -.0215), (-.0400, 1.0590, -.0130), (-.0415, 1.0400, .0030), (-.0415, 1.0270, .0125), (-.0420, 1.0150, .0155), 'end']},
+    # its second root, from L2 (it begins where the first line of the femoral nerve does)
+    'Genitofemoral nerve.r#1': {'on': {'start': ('Femoral nerve.r#0', (-.0140, 1.0680, -.0240)), 'end': ('Genitofemoral nerve.r#0', (-.0395, 1.0590, -.0120))}, 'way': [
+        'start', (-.0140, 1.0680, -.0240), (-.0240, 1.0665, -.0232), (-.0330, 1.0632, -.0190), (-.0395, 1.0590, -.0120), 'end']},
     'Femoral branch of genitofemoral nerve.r#0': {'on': {'start': (-.0420, 1.0150, .0155)}, 'way': [
         'start', (-.0420, 1.0150, .0155), (-.0445, .9950, .0178), (-.0470, .9800, .0186), (-.0505, .9650, .0190), (-.0545, .9500, .0192), (-.0585, .9350, .0222), (-.0600, .9200, .0290),
         (-.0598, .9000, .0375), (-.0588, .8850, .0405), (-.0582, .8750, .0440), (-.0590, .8650, .0480), (-.0598, .8550, .0530), (-.0602, .8450, .0585), (-.0600, .8320, .0590), (-.0565, .8150, .0570), (-.0520, .7980, .0540), 'end']},
@@ -153,8 +156,8 @@ ROUTES = {
     # soleus. (Between y .475 and .387 nerve, vein and artery were laid side by side together, tools/vessels/routes_leg.py)
     'Tibial nerve.r#0': {'way': [
         (-.0815, .5200, -.0405), (-.0845, .5050, -.0430), (-.0840, .4900, -.0495), (-.0808, .4750, -.0575), (-.0800, .4630, -.0623), (-.0795, .4510, -.0656), (-.0796, .4430, -.0669), (-.0795, .4350, -.0679),
-        (-.0783, .4270, -.0681), (-.0766, .4190, -.0669), (-.0754, .4110, -.0657), (-.0747, .4030, -.0638), (-.0745, .3950, -.0620), (-.0749, .3870, -.0602), (-.0825, .3780, -.0520), (-.0870, .3680, -.0490),
-        (-.0860, .3580, -.0480), (-.0835, .3460, -.0497), (-.0855, .3340, -.0517), (-.0905, .3200, -.0525), (-.0935, .3050, -.0495)]},
+        (-.0782, .4270, -.0678), (-.0772, .4190, -.0672), (-.0765, .4110, -.0662), (-.0761, .4030, -.0650), (-.0765, .3950, -.0630), (-.0781, .3870, -.0598), (-.0812, .3790, -.0548), (-.0860, .3710, -.0480),
+        (-.0887, .3630, -.0445), (-.0879, .3550, -.0449), (-.0862, .3470, -.0473), (-.0857, .3390, -.0498), (-.0869, .3310, -.0518), (-.0890, .3230, -.0527), (-.0912, .3150, -.0520), (-.0930, .3070, -.0501)]},
     # "sau mắt cá trong, dưới mạc giữ gân gấp": behind the vessels, in front of flexor hallucis longus
     'Tibial nerve.r#0+': {'way': [
         (-.0745, .1250, -.0600), (-.0718, .1100, -.0610), (-.0690, .1000, -.0620), (-.0668, .0900, -.0610), (-.0643, .0800, -.0610), (-.0612, .0700, -.0650), (-.0612, .0600, -.0672), (-.0605, .0500, -.0650), 'end']},
@@ -245,7 +248,10 @@ THROUGH = {
     'Anterior cutaneous branches of femoral nerve.r#1': (('sartorius', .840, .798),),
     'Superior gluteal nerve.r#2': (('tensor_fasciae_latae', .935, .915),),
     'Infrapatellar branch of saphenous nerve.r': ('sartorius',),
-    'Tibial nerve.r': (('soleus', .390, .374),),
+    'Tibial nerve.r': (('soleus', .390, .362),),
+    'Nerve to quadratus femoris muscle.r#1': ('hip_capsule',),                    # its branch to the hip joint
+    # it comes out beneath the lower border of gluteus maximus, which lies on the long head of biceps in this model
+    'Posterior femoral cutaneous nerve.r#0': (('gluteus_maximus', .805, .768),),
 }
 
 FRONT = (.55, 0.0, .83)      # the front of piriformis and of the sacrum beside it looks forward and inward
