@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_ligaments/ligaments_low.glb",
-   "triangles": 13320,
-   "vertices": 6896,
-   "bytes": 562712,
+   "triangles": 13332,
+   "vertices": 6904,
+   "bytes": 563264,
    "bbox": {
     "min": [
      -0.331105,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_ligaments/ligaments_medium.glb",
-   "triangles": 26872,
-   "vertices": 13672,
-   "bytes": 1050748,
+   "triangles": 26860,
+   "vertices": 13668,
+   "bytes": 1050436,
    "bbox": {
     "min": [
      -0.330949,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_ligaments/ligaments_full.glb",
-   "triangles": 42570,
-   "vertices": 21521,
-   "bytes": 1616140,
+   "triangles": 42574,
+   "vertices": 21525,
+   "bytes": 1616404,
    "bbox": {
     "min": [
      -0.330815,
@@ -473,25 +473,25 @@
    "source_object": "Articular capsule of glenohumeral joint.r",
    "triangles": {
     "low": 1288,
-    "medium": 2896,
+    "medium": 2888,
     "full": 4828
    },
    "bbox": {
     "min": [
      -0.186526,
-     1.350207,
+     1.3502,
      -0.051424
     ],
     "max": [
-     -0.139164,
+     -0.139104,
      1.407984,
-     -0.004453
+     -0.004684
     ]
    },
    "center": [
-    -0.162845,
-    1.379095,
-    -0.027938
+    -0.162815,
+    1.379092,
+    -0.028054
    ]
   },
   {
@@ -506,26 +506,26 @@
    "material": "ligament",
    "source_object": "Glenoid labrum.r",
    "triangles": {
-    "low": 204,
-    "medium": 460,
-    "full": 796
+    "low": 216,
+    "medium": 456,
+    "full": 800
    },
    "bbox": {
     "min": [
-     -0.158167,
-     1.360554,
-     -0.047995
+     -0.158237,
+     1.360461,
+     -0.047985
     ],
     "max": [
-     -0.140035,
-     1.395518,
-     -0.023648
+     -0.140005,
+     1.395523,
+     -0.023685
     ]
    },
    "center": [
-    -0.149101,
-    1.378036,
-    -0.035821
+    -0.149121,
+    1.377992,
+    -0.035835
    ]
   },
   {
@@ -580,20 +580,20 @@
    },
    "bbox": {
     "min": [
-     -0.168964,
+     -0.168965,
      1.366534,
      -0.032869
     ],
     "max": [
-     -0.137725,
+     -0.137728,
      1.404032,
-     -0.00393
+     -0.003972
     ]
    },
    "center": [
-    -0.153344,
+    -0.153346,
     1.385283,
-    -0.0184
+    -0.018421
    ]
   },
   {
