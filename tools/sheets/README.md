@@ -40,7 +40,7 @@ python3 -I tools/sheets/landmarks.py arm leg
 python3 tools/relations/painted.py; python3 tools/relations/muscles.py; python3 tools/relations/names.py
 node tools/relations/across.mjs
 python3 tools/latin_names/match.py <ta98.sqlite> .; python3 tools/latin_names/build.py <ta98.sqlite>
-python3 tools/soft_questions/build.py upper_limb_muscles lower_limb_muscles
+python3 tools/soft_questions/build.py --keep upper_limb_muscles lower_limb_muscles      # the old questions keep their choices
 ```
 
 `build.py` can run again on its own result: a sheet is laid afresh, and what was moved clear of it stays where it is. After
