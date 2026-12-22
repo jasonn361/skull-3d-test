@@ -1,0 +1,69 @@
+# Retinacula and aponeuroses of the arm and the leg
+
+Ten tendon sheets that Z-Anatomy lacks, laid over the app's own bones, tendons, ligaments, nerves and vessels. They are
+parts of the muscle layer (with `_r` in the models; the left side is mirrored by the app):
+
+| part | layer, region, place | VTT page |
+|---|---|---|
+| `muscle.bicipital_aponeurosis` | arm, after the biceps | 86 |
+| `muscle.palmar_aponeurosis` | hand, first | 92 |
+| `muscle.flexor_retinaculum_hand` | hand, second | 93 |
+| `muscle.extensor_retinaculum_hand` | hand, last | 95 |
+| `muscle.superior_extensor_retinaculum`, `muscle.inferior_extensor_retinaculum` | leg, with the front muscles | 124 |
+| `muscle.superior_fibular_retinaculum`, `muscle.inferior_fibular_retinaculum` | leg, with the outer muscles | 126 |
+| `muscle.flexor_retinaculum_foot` | leg, with the back muscles | 128 |
+| `muscle.plantar_aponeurosis` | foot, between the back of the foot and the sole | 129 |
+
+## Files
+
+| file | holds |
+|---|---|
+| `sheet_parts.py` | names, place in the parts tree, facts with their sources, relations, memory tips, landmarks (`MARKS`) |
+| `arm.py`, `leg.py` | the course of every sheet, and what lies under it |
+| `wrap.py`, `finish.py` | laying a sheet (rows pulled tight over what is under them) and giving it thickness, per level |
+| `build.py` | puts the sheets into the models and moves what runs on them clear; writes `laid.json` (their ends and middles) |
+| `content.py` | writes the packs, the shared files and the Latin names |
+| `landmarks.py` | paints the landmarks and writes their cards |
+| `palm_piece.npz` | the lower end of the palmaris longus, cut off by `build.py`: the middle of the palmar aponeurosis |
+
+## Order
+
+Run it after any rebuild of the muscles, ligaments, nerves or vessels of the arm or the leg, and after
+`tools/muscles/build_content.py`, `tools/muscles/build_motions.py` or `tools/arm_muscles/build_content.py`, which write
+the packs from their own tables and drop these parts. The models go first, one limb at a time:
+
+```
+python3 -I tools/sheets/build.py arm              # needs numpy, scipy, trimesh, embreex, shapely, manifold3d, mapbox_earcut
+python3 -I tools/sheets/build.py leg
+python3 tools/sheets/content.py
+python3 -I tools/sheets/landmarks.py arm leg
+python3 tools/relations/painted.py; python3 tools/relations/muscles.py; python3 tools/relations/names.py
+node tools/relations/across.mjs
+python3 tools/latin_names/match.py <ta98.sqlite> .; python3 tools/latin_names/build.py <ta98.sqlite>
+python3 tools/soft_questions/build.py upper_limb_muscles lower_limb_muscles
+```
+
+`build.py` can run again on its own result: a sheet is laid afresh, and what was moved clear of it stays where it is. After
+a change in `arm.py` or `leg.py` start from the models without the sheets, or the parts on them keep their old places.
+
+Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and vessels of both limbs),
+`tools/relations/check.mjs`, `tools/layer_check.py`, `tools/caps/check.mjs`, `tools/soft_landmarks/attach_names.py`, and
+`tests/motion_attach.mjs`, `motion_clip.mjs`, `motion_visible.mjs`, `layers_move.mjs` for the Plays.
+
+## Rules
+
+- A sheet lies on what the book says it covers and nothing cuts through it: `build.py` prints how far it had to be lifted.
+  A lift of more than about 4 mm means that something under it lies in the wrong place; look there first.
+- What runs over a strap (veins and skin nerves at the ankle, the ulnar nerve and the palmaris longus at the wrist, the
+  muscles that arise from the flexor retinaculum) is moved clear of it, never the other way round (`LIES_ON`, `THEN`).
+- The tendons of the abductor pollicis longus and the extensor pollicis brevis lay over the wrist extensors at the height
+  of the strap. They cross them 4 to 6 cm above the wrist and run side by side in the first compartment, so `arm.COURSE`
+  moves them (up to 1 cm). The table holds places, not shifts: a second run moves nothing.
+- Told on the card but not drawn: the fibres that part the two fibular tendons at the trochlea, the septa between the
+  compartments of the wrist and of the tarsal tunnel, the skin ligaments of palm and sole.
+- They have no Play of their own ("static" in motions.json, like the iliotibial tract) and go along in the Plays of what
+  they lie on.
+- A landmark is a place the book names: what the sheet is fixed to, the six compartments of the wrist, the limbs of the Y
+  at the ankle, the bands to the fingers and toes. `tools/soft_landmarks/build.py` leaves them alone (`attach_extra.json`).
+- A row "passes beneath" (`passes_under`) stands on the card of what runs there and on the strap's, there in the order of
+  the book. When the vessels of the arm come, add the brachial artery to the bicipital aponeurosis.

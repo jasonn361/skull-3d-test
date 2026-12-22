@@ -4,6 +4,7 @@
 
 1. The shapes (arm.py, leg.py) are laid once, over the detailed bones, tendons, ligaments, nerves and vessels.
 2. For each level finish.py clears them of that level's own parts and gives them thickness.
+   In the arm two tendons of the thumb are first moved to where the textbook has them (arm.COURSE).
 3. What runs ON a strap (LIES_ON) is moved up until it is clear of the strap's outer face; what it lies next to follows
    over a few mm. Only the points that move, and the normals around them, change in those parts.
 4. The parts are added to models/<region>_muscles (new nodes at the end), baked as tools/muscles/bake.py does, with the
@@ -36,7 +37,7 @@ LIMBS = {'arm': ('upper_limb', arm), 'leg': ('lower_limb', leg)}
 LAYERS = ('muscles', 'ligaments', 'nerves', 'vessels')
 LONGEST = {'full': 8 * MM, 'medium': 8 * MM, 'low': 12 * MM}      # what is bent over a strap has no longer edges there
 PALMARIS, PALM = 'muscle.palmaris_longus_r', 'muscle.palmar_aponeurosis_r'
-PIECE = os.path.join(HERE, 'palm_piece.npz')
+PIECE, LAID = os.path.join(HERE, 'palm_piece.npz'), os.path.join(HERE, 'laid.json')
 CLEAR = dict(gap=.15 * MM)                      # what crosses a strap runs so far above it
 ARISES = dict(gap=-.3 * MM, below=0, deep=0, tube=1.5 * MM, soft=2 * MM)      # what arises from it sits so deep in it
 DEEP = dict(gap=.15 * MM, below=9 * MM)         # the source model has this nerve of the skin under the tendons
@@ -247,13 +248,18 @@ def build(limb):
     region, mod = LIMBS[limb]; folder = os.path.join(ROOT, 'models', f'{region}_muscles'); marks = {k: Marks(os.path.join(ROOT, 'models', f'{region}_{k}')) for k in LAYERS}; L = {lv: Level(region, lv, marks) for lv in LEVELS}
     kept = dict(np.load(PIECE)) if os.path.exists(PIECE) else {}; P = {}; mine = set(mod.SHAPES)
     if limb == 'arm':
+        full = L['full'].shapes(); moves = {pid: f for pid in arm.COURSE if (f := arm.course(full, pid))}
+        for lv in LEVELS:
+            X = L[lv].files['muscles']
+            for pid, f in moves.items():
+                d = X['parts'][pid]; v = d['POSITION'].astype(float); shift(d, v + f(v)); X['new'].add(pid); print(f'{lv:6} {pid[7:-2]:34} moved by up to {np.linalg.norm(f(v), axis=1).max() * 1e3:.1f} mm')
         low = {lv: cut_palmaris(L[lv].files['muscles'], lv, kept, marks['muscles'].areas) for lv in LEVELS}
         np.savez_compressed(PIECE, **kept)
     for lv in LEVELS:
         P[lv] = L[lv].shapes(without=mine)
         if limb == 'arm':
             P[lv][arm.PIECE] = low[lv]
-    sheets = {pid: f(P['full']) for pid, f in mod.SHAPES.items()}; made = {}
+    sheets = {pid: f(P['full']) for pid, f in mod.SHAPES.items()}; made = {}; note(sheets)
     for lv in LEVELS:
         X = L[lv].files['muscles']
         for pid, q in sheets.items():
@@ -287,7 +293,15 @@ def build(limb):
     for k in {k for lv in LEVELS for k, F in L[lv].files.items() if F['new']}:
         enter(os.path.join(ROOT, 'models', f'{region}_{k}'), {lv: L[lv].files[k] for lv in LEVELS}, mod.SHAPES if k == 'muscles' else {})
     if limb == 'arm':
-        lines(folder, L['full'].files['muscles']['parts'], [PALMARIS, *mod.SHAPES])
+        lines(folder, L['full'].files['muscles']['parts'], [PALMARIS, *mod.SHAPES, *arm.COURSE])
+
+
+def note(sheets):
+    """the course of every sheet for landmarks.py: its two ends, across, and its middle, along (laid.json)"""
+    laid = json.load(open(LAID)) if os.path.exists(LAID) else {}; some = lambda x, n: np.round(x[np.linspace(0, len(x) - 1, n).round().astype(int)], 5).tolist()   # noqa: E731
+    for pid, q in sheets.items():
+        laid[pid[7:-2]] = [dict(start=some(s['S'][:, 0], 9), end=some(s['S'][:, -1], 9), middle=some(s['S'][len(s['S']) // 2], 30)) for s in q if 'S' in s]
+    json.dump(dict(sorted(laid.items())), open(LAID, 'w'), separators=(',', ':'))
 
 
 def enter(folder, F, new):

@@ -1,12 +1,28 @@
 """The retinacula and aponeuroses of the leg and foot, laid over the app's own bones, tendons, ligaments, nerves and vessels (right side).
+The sources of every course are in sheet_parts.py (`lines`).
 
 mạc giữ gân duỗi trên / superior extensor retinaculum (VTT p. 124, 132)
     from the front border of the fibula to the front border of the tibia, over tibialis anterior, extensor hallucis longus,
     extensor digitorum longus, fibularis tertius, the anterior tibial vessels and the deep fibular nerve. Thick from about
     3 cm above the tip of the lateral malleolus, thickest at 5 cm, gone at 9 cm (Abu-Hijleh and Harris).
+mạc giữ gân duỗi dưới / inferior extensor retinaculum (VTT p. 132-133)
+    a Y: the stem from the upper surface of the calcaneus over extensor digitorum longus and fibularis tertius, the upper
+    limb to the medial malleolus, the lower limb round the inner border of the foot towards the plantar aponeurosis.
+mạc giữ các cơ mác trên / superior fibular retinaculum (VTT p. 126)
+    from the ridge behind the lateral malleolus down and back to the outer wall of the calcaneus, over both fibular tendons.
+mạc giữ các cơ mác dưới / inferior fibular retinaculum (VTT p. 126)
+    in front one with the root of the inferior extensor retinaculum, over both fibular tendons, behind on the outer wall of
+    the calcaneus. The fibres that part the two tendons at the fibular trochlea are told on the card and not drawn.
+mạc giữ gân gấp / flexor retinaculum of the foot (VTT p. 128-129)
+    from the medial malleolus down and back to the inner side of the calcaneus: the roof of the tarsal tunnel over tibialis
+    posterior, flexor digitorum longus, the posterior tibial vessels, the tibial nerve and flexor hallucis longus.
+cân gan chân / plantar aponeurosis (VTT p. 129)
+    from the medial process of the calcaneal tuberosity forward under flexor digitorum brevis; from the middle of the
+    metatarsals on five bands, one to each toe, forked round its flexor tendons.
 """
 import numpy as np
 import trimesh
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter
 from wrap import MM, Under, above, branch, ends, grid_normals, laid, lift, line, mesh, onto, ramp, ribbon, section, strap, unit
 
@@ -30,15 +46,19 @@ def ankle_front(P):
     return [dict(S=S, T=.8 * MM * ramp(rows, .3, .3)[:, None] * np.interp(e, [0, 2.5 * MM], [.45, 1]), c0=c0, under=under, size=dict(full=(38, 44), medium=(13, 22), low=(6, 12)), seed=11, over=4 * MM)]
 
 
+# the Y of the inferior extensor retinaculum, a line across each place: where its stem starts, where the limbs part, where each limb ends
+STEM, PARTING, UPPER, LOWER = ([-.13, .0484, -.0380], [-.13, .0440, -.0285]), ([-.0885, .0905, -.0080], [-.0870, .0815, .0025]), ([-.0545, .0930, .02], [-.0525, .0825, .02]), ([-.02, .0560, -.0020], [-.02, .0465, .0080])
+
+
 def ankle_front_low(P):
     """a Y lying on its side: stem and upper limb are one sheet, stem and lower limb the other"""
     tendons = m('tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius'); vessels = there(P, 'artery.dorsalis_pedis', 'artery.anterior_tibial', 'vein.anterior_tibial', 'artery.lateral_tarsal', 'artery.medial_tarsal', 'artery.anterior_medial_malleolar')
     on = ['tibia_r', 'talus_r', 'navicular_r', 'medial_cuneiform_r', 'lig.deltoid_r', 'lig.talonavicular_r', 'nerve.deep_fibular_r'] + tendons + m('tibialis_posterior', 'extensor_digitorum_brevis', 'extensor_hallucis_brevis') + vessels      # what the strings pass over: the stem also covers where the short extensors arise
     under = on + ['calcaneus_r', 'cuboid_r', 'lig.dorsal_cuneonavicular_r', 'lig.bifurcate_r']
     lo, hi = (-.115, .035, -.045), (-.045, .11, .03); U, V = Under(P, under, lo, hi), Under(P, on, lo, hi); rows, cols = 40, 110; w = np.linspace(0, 1, 6)[:, None]; c0 = np.array([-.078, .055, -.030]); mix = lambda p, q: np.asarray(p) * (1 - w) + np.asarray(q) * w   # noqa: E731
-    A = onto(P, ['calcaneus_r'], mix([-.13, .0484, -.0380], [-.13, .0440, -.0285]), [1, 0, 0]); n = unit([-.1, .72, .69])
-    M = above(Under(P, tendons, (-.105, .07, -.03), (-.07, .11, .02)), mix([-.0885, .0905, -.0080], [-.0870, .0815, .0025]), n) + n * .4 * MM
-    B1 = onto(P, ['tibia_r'], mix([-.0545, .0930, .02], [-.0525, .0825, .02]), [0, 0, -1]); B2 = onto(P, ['navicular_r', 'medial_cuneiform_r'], mix([-.02, .0560, -.0020], [-.02, .0465, .0080]), [-1, 0, 0]); A, M, B1, B2 = (line(x, rows, 5) for x in (A, M, B1, B2))
+    A = onto(P, ['calcaneus_r'], mix(*STEM), [1, 0, 0]); n = unit([-.1, .72, .69])
+    M = above(Under(P, tendons, (-.105, .07, -.03), (-.07, .11, .02)), mix(*PARTING), n) + n * .4 * MM
+    B1 = onto(P, ['tibia_r'], mix(*UPPER), [0, 0, -1]); B2 = onto(P, ['navicular_r', 'medial_cuneiform_r'], mix(*LOWER), [-1, 0, 0]); A, M, B1, B2 = (line(x, rows, 5) for x in (A, M, B1, B2))
     limb = lambda B, o, bone: strap(V, A, B, [unit([-1, .1, .25]), unit(o)], .4 * MM, cols, (U.normal(A, ['calcaneus_r'])[0], bone), via=[M], floor=(-3 * MM, -3 * MM), reach=1 * MM, along=2.5)[0]   # noqa: E731
     size = dict(full=(24, 56), medium=(9, 28), low=(5, 15)); S = limb(B1, [.15, .45, .88], ['tibia_r']); free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, free=free)
     upper = dict(S=S, T=.8 * MM * ramp(rows, .3, .3)[:, None] * np.interp(e, [0, 2.5 * MM], [.45, 1]), c0=c0, under=under, size=size, seed=12, over=4 * MM)
@@ -58,9 +78,9 @@ def outer_high(P):
 
 
 def outer_low(P):
-    """from the root of the lower strap of the ankle's front down and back over both tendons to the outer wall of the calcaneus, and between the tendons to the fibular trochlea"""
+    """from the root of the lower strap of the ankle's front down and back over both tendons to the outer wall of the calcaneus"""
     fib = m('fibularis_longus', 'fibularis_brevis'); under = ['calcaneus_r'] + fib; U = Under(P, under, (-.115, .02, -.065), (-.085, .06, -.02)); rows, cols = 36, 60; c0 = np.array([-.075, .040, -.040]); w = np.linspace(0, 1, 6)[:, None]; mix = lambda p, q: np.asarray(p) * (1 - w) + np.asarray(q) * w   # noqa: E731
-    A = onto(P, ['calcaneus_r'], mix([-.13, .0484, -.0380], [-.13, .0440, -.0285]), [1, 0, 0]); B = onto(P, ['calcaneus_r'], mix([-.13, .0345, -.0530], [-.13, .0290, -.0405]), [1, 0, 0]); A, B = line(A, rows, 5), line(B, rows, 5)
+    A = onto(P, ['calcaneus_r'], mix(*STEM), [1, 0, 0]); B = onto(P, ['calcaneus_r'], mix([-.13, .0345, -.0530], [-.13, .0290, -.0405]), [1, 0, 0]); A, B = line(A, rows, 5), line(B, rows, 5)
     S, _ = strap(U, A, B, [-1, 0, 0], .4 * MM, cols, (['calcaneus_r'], ['calcaneus_r']), floor=(-3 * MM, -3 * MM), reach=1 * MM)
     free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, free=free)
     return [dict(S=S, T=.6 * MM * ramp(rows, .3, .3)[:, None] * np.interp(e, [0, 2.5 * MM], [.45, 1]), c0=c0, under=under, size=dict(full=(22, 26), medium=(9, 13), low=(5, 8)), seed=15, over=4 * MM)]
@@ -84,18 +104,23 @@ HALF = np.array([3.5, 3.3, 3.1, 2.7, 2.6]) * MM
 PART = .0300            # where the bands part
 
 
+def ray(P, k):
+    """the band to toe k + 1: its middle (x at a height z), the place where it forks round the flexor tendons, its end"""
+    tendon = m('flexor_hallucis_longus') if k == 0 else m('flexor_digitorum_brevis', 'flexor_digitorum_longus'); foot = P['proximal_phalanx_%d_r' % (k + 1)][0]; head = P['metatarsal_%d_r' % (k + 1)][0]; end = foot[:, 2].min() + 7 * MM; fork = head[:, 2].max() - 9 * MM
+
+    def middle(z):                                          # of the flexor tendons under the head and at the base of the toe
+        g = np.concatenate([trimesh.intersections.mesh_plane(mesh(P[n]), [0, 0, 1], [0, 0, z]).reshape(-1, 3) for n in tendon]); w = (foot[foot[:, 2] < foot[:, 2].min() + 9 * MM][:, 0]); g = g[(g[:, 0] > w.min() - 1 * MM) & (g[:, 0] < w.max() + 1 * MM)]; return (g[:, 0].min() + g[:, 0].max()) / 2
+    z0 = [z for z in Z if z < fork - 5 * MM]; return PchipInterpolator(np.r_[z0, fork, end], np.r_[MIDDLE[k][:len(z0)], middle(fork), middle(end)]), fork, end
+
+
 def sole(P):
     """from the medial process of the calcaneal tuberosity forward under flexor digitorum brevis; from the middle of the
     metatarsals on five bands, each forked round the flexor tendons at the base of its toe"""
-    from scipy.interpolate import PchipInterpolator
     under = m('flexor_digitorum_brevis', 'flexor_digitorum_longus', 'flexor_hallucis_longus', 'flexor_hallucis_brevis', 'lumbricals', 'adductor_hallucis', 'flexor_digiti_minimi_brevis', 'abductor_digiti_minimi', 'abductor_hallucis')
     under += ['calcaneus_r'] + ['metatarsal_%d_r' % i for i in range(1, 6)] + ['proximal_phalanx_%d_r' % i for i in range(1, 6)] + ['lig.mtp_plantar_r', 'lig.deep_transverse_metatarsal_r', 'nerve.medial_plantar_r', 'nerve.lateral_plantar_r'] + there(P, 'vein.plantar_metatarsal', 'vein.plantar_venous_arch', 'artery.plantar_metatarsal', 'artery.medial_plantar', 'artery.lateral_plantar')
     U = Under(P, under, (-.145, .0, -.08), (-.055, .035, .1)); per, cols = 8, 120; down = np.array([0, -1., 0]); c0 = np.array([-.095, .10, .01]); S, T, F = [], [], []
     for k in range(5):
-        tendon = m('flexor_hallucis_longus') if k == 0 else m('flexor_digitorum_brevis', 'flexor_digitorum_longus'); foot = P['proximal_phalanx_%d_r' % (k + 1)][0]; head = P['metatarsal_%d_r' % (k + 1)][0]; end = foot[:, 2].min() + 7 * MM; fork = head[:, 2].max() - 9 * MM
-        def middle(z):                                      # of the flexor tendons under the head and at the base of the toe
-            g = np.concatenate([trimesh.intersections.mesh_plane(mesh(P[n]), [0, 0, 1], [0, 0, z]).reshape(-1, 3) for n in tendon]); w = (foot[foot[:, 2] < foot[:, 2].min() + 9 * MM][:, 0]); g = g[(g[:, 0] > w.min() - 1 * MM) & (g[:, 0] < w.max() + 1 * MM)]; return (g[:, 0].min() + g[:, 0].max()) / 2
-        z0 = [z for z in Z if z < fork - 5 * MM]; x = PchipInterpolator(np.r_[z0, fork, end], np.r_[MIDDLE[k][:len(z0)], middle(fork), middle(end)]); step = PchipInterpolator(Z, np.abs(np.gradient(MIDDLE, axis=0)[k]))
+        x, fork, end = ray(P, k); step = PchipInterpolator(Z, np.abs(np.gradient(MIDDLE, axis=0)[k]))
         both = int(cols * .62); start = Z[0] - 2.5 * MM * (1 - ((k - 2) / 2.6) ** 2); z = np.r_[np.linspace(start, PART, both), np.linspace(PART, end, cols - both + 1)[1:]]      # the same heights for all bands as long as they are one sheet
         h = np.clip((z - PART) / (13 * MM), 0, 1); h = h * h * (3 - 2 * h); half = step(np.clip(z, Z[0], Z[-1])) / 2 * (1 - h) + HALF[k] * h; t = np.clip((z - fork) / (end - fork), 0, 1); t = t * t * (3 - 2 * t)
         u = 1 - (np.arange(per) + .5) / per * 2; G = np.zeros((per, cols, 3))

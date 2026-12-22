@@ -19,9 +19,15 @@ cân gan tay / palmar aponeurosis (VTT p. 92: the sheet of the palmaris longus c
     them, near the webs lie separate transverse bands, the superficial transverse metacarpal ligament)
     the model has the sheet as the lower end of its palmaris longus: it is cut off there as a part of its own; the ends
     of the four bands, the transverse bundles and the ligament at the webs are added.
+
+COURSE: abductor pollicis longus and extensor pollicis brevis cross the two radial extensors of the wrist about 4 cm above
+the dorsal tubercle of the radius (Radiopaedia "Proximal intersection syndrome"; StatPearls NBK430899: 4 to 6 cm) and then run
+side by side on the outer side of the styloid process, in the first compartment of the extensor retinaculum. The source
+model has them cross at the tubercle, under the strap; their tendons are moved to that place before the strap is laid.
 """
 import numpy as np
 import trimesh
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter
 from wrap import MM, Under, cast, ends, grid_normals, lift, line, mesh, onto, ramp, resample, ribbon, round_end, section, smooth_rows, strap, tight, unit
 
@@ -29,11 +35,33 @@ m = lambda *names: ['muscle.%s_r' % n for n in names]   # noqa: E731
 CARPALS = ['scaphoid_r', 'lunate_r', 'triquetrum_r', 'pisiform_r', 'capitate_r', 'hamate_r', 'trapezium_r', 'trapezoid_r']
 
 
+# where the middle of each tendon runs (height: x, z), and the heights where the move starts and ends
+COURSE = {
+    'muscle.extensor_pollicis_brevis_r': (.924, {.910: (-.2593, -.0077), .900: (-.2663, -.0079), .890: (-.2751, -.0055), .885: (-.2800, -.0023), .880: (-.2839, .0018),
+                                                 .875: (-.2868, .0052), .870: (-.2878, .0080), .863: (-.2880, .0092)}, .857),
+    'muscle.abductor_pollicis_longus_r': (.924, {.910: (-.2717, -.0099), .900: (-.2776, -.0070), .890: (-.2836, .0006), .885: (-.2855, .0040), .880: (-.2877, .0074),
+                                                 .875: (-.2897, .0103), .870: (-.2906, .0127), .863: (-.2908, .0146)}, .857),
+}
+
+
+def course(P, name):
+    """how far each point of a tendon moves, by its height: nothing once it runs where COURSE says"""
+    top, way, low = COURSE[name]; y = sorted(way); d = np.array([way[h] - section(P, [name], h).mean(0)[[0, 2]] for h in y])
+    if np.abs(d).max() < .01 * MM:
+        return None
+    f = PchipInterpolator([low, *y, top], np.concatenate([[[0, 0]], d, [[0, 0]]])); return lambda v: (lambda s: np.stack([s[:, 0], np.zeros(len(v)), s[:, 1]], 1))(f(np.clip(v[:, 1], low, top)))
+
+
+def radius_edge(P):
+    """the front edge of the radius down to its styloid process"""
+    return np.array([(lambda s: s[np.argmax(s @ [-.6, 0, .8])])(section(P, ['radius_r'], y)) for y in np.linspace(.8815, .8585, 7)])
+
+
 def wrist_back(P):
     under = ['radius_r', 'ulna_r'] + CARPALS + m('abductor_pollicis_longus', 'extensor_pollicis_brevis', 'extensor_carpi_radialis_longus', 'extensor_carpi_radialis_brevis', 'extensor_pollicis_longus', 'extensor_digitorum', 'extensor_indicis', 'extensor_digiti_minimi', 'extensor_carpi_ulnaris', 'brachioradialis')
     under += [k for k in P if k.startswith('lig.') and any(q in k for q in ('wrist_capsule', 'dorsal_radiocarpal', 'dorsal_intercarpal', 'collateral_wrist', 'dorsal_radioulnar', 'dorsal_carpometacarpal'))]
     U = Under(P, under, (-.30, .83, -.02), (-.23, .89, .045)); rows, cols = 56, 110
-    A = [(lambda s: s[np.argmax(s @ [-.6, 0, .8])])(section(P, ['radius_r'], y)) for y in np.linspace(.8815, .8585, 7)]       # the front edge of the radius down to its styloid process
+    A = radius_edge(P)
     yz = np.array([[.8545, .0200], [.8525, .0235], [.8495, .0268], [.8465, .0266], [.8435, .0248], [.8405, .0232]])             # beside the tendon of the flexor carpi ulnaris and the abductor of the little finger
     B = onto(P, ['triquetrum_r', 'pisiform_r', 'lig.ulnar_collateral_wrist_r'], np.c_[np.full(len(yz), -.225), yz], [-1, 0, 0])
     A, B = line(A, rows, 6), line(B, rows, 6); c0 = np.array([-.262, .86, .012])
@@ -55,9 +83,14 @@ def wrist_front(P):
     b = soft(np.where(ok, np.minimum(c, 3 * MM), 0)) / np.maximum(soft(ok.astype(float)), 1e-6); t = np.clip((e - 1.5 * MM) / (7 * MM), 0, 1); S = smooth_rows(S + N * (np.maximum(b - .1 * MM, 0) * t * t * (3 - 2 * t))[..., None], 1.5, 1.5); N = grid_normals(S, c0)
     main = dict(S=S, T=T, c0=c0, under=under, size=dict(full=(34, 40), medium=(12, 20), low=(6, 11)), seed=3, over=3 * MM)
     # the deep layer: behind the tendon of the flexor carpi radialis to the scaphoid's tubercle and the inner lip of the trapezium's groove
-    r2, c2 = 24, 34; ya = np.linspace(.8558, .8470, r2); A2 = onto(P, ['trapezium_r', 'scaphoid_r'], np.stack([np.full(r2, -.2690), ya, np.linspace(.0284, .0300, r2)], 1), [-1, 0, 0])
+    r2, c2 = 24, 34; ya = np.linspace(.8558, .8470, r2); groove = onto(P, ['trapezium_r', 'scaphoid_r'], np.stack([np.full(r2, -.2690), ya, np.linspace(.0284, .0300, r2)], 1), [-1, 0, 0]); high = ya > .8528
+    A2 = groove.copy(); A2[high] = onto(P, ['scaphoid_r'], np.stack([np.full(high.sum(), -.2768), ya[high], np.full(high.sum(), .04)], 1), [0, 0, -1]); A2 = line(A2, r2, 2)
     i = np.array([np.argmin(np.abs(S[:, cols // 2, 1] - y)) for y in np.linspace(.8535, .8465, r2)]); j = np.array([np.argmin(np.abs(S[k, :, 0] + .2640)) for k in i]); B2 = S[i, j] + N[i, j] * (T[i, j] * .5)[:, None]
     fcr = Under(P, m('flexor_carpi_radialis'), lo, hi); D = np.stack([resample(np.concatenate([[a + [-.5 * MM, 0, 0]], tight(fcr, a, b_, [0, 0, -1], .15 * MM, reach=.2 * MM, floor=(-.3 * MM, -.3 * MM))[0], [b_]]), c2) for a, b_ in zip(A2, B2)]); D = smooth_rows(D, 3, 1.5)
+    # and in front of the tendon of the flexor pollicis longus, in the tunnel
+    fpl = Under(P, m('flexor_pollicis_longus'), lo, hi); hold = np.interp(np.arange(c2), [0, 3, c2 - 7, c2 - 1], [0, 1, 1, 0])[None, :] * np.ones((r2, 1))
+    for _ in range(4):
+        D, _ = lift(D, np.array([-.268, .851, .0]), fpl, .6 * MM, free=hold); D, _ = lift(D, np.array([-.268, .851, .06]), fcr, .12 * MM, free=hold)
     # its thickness goes to the far side of the tendon: the grid is its front, turned round so that S is the face away from c0's side
     behind = np.array([-.268, .851, .06]); deep_sheet = dict(S=D, T=.42 * MM * ramp(r2, .15, .5)[:, None] * np.ones((1, c2)), c0=behind, under=m('flexor_carpi_radialis'), size=dict(full=(14, 14), medium=(7, 8), low=(4, 5)), seed=0, over=2 * MM, top=False)
     return [main, deep_sheet]
@@ -86,6 +119,11 @@ def cut_palm(P, below=True):
     v, f = P['muscle.palmaris_longus_r'][:2]; c = mesh((v, f)).slice_plane([0, PALM_CUT, 0], [0, -1 if below else 1, 0], cap=True); c.merge_vertices(); return np.asarray(c.vertices, float), np.asarray(c.faces, np.int64)
 
 
+def finger(P, n):
+    """the middle of the flexor tendon where the band to finger n ends (x)"""
+    x0, x1, _, y1, _ = BANDS[n]; t = section(P, m('flexor_digitorum_superficialis'), y1); t = t[np.abs(t[:, 0] - (x0 + x1) / 2) < 9 * MM]; return (t[:, 0].min() + t[:, 0].max()) / 2
+
+
 def palm(P):
     under = m('flexor_digitorum_superficialis', 'flexor_digitorum_profundus', 'lumbricals_hand', 'palmar_interossei', 'adductor_pollicis') + ['nerve.median_r', 'nerve.ulnar_r'] + ['metacarpal_%d_r' % i for i in range(2, 6)] + ['proximal_phalanx_hand_%d_r' % i for i in range(2, 6)] + ['lig.metacarpophalangeal_capsules_r', 'lig.deep_transverse_metacarpal_r']
     U = Under(P, under, (-.31, .74, .02), (-.225, .80, .07)); fan = mesh(cut_palm(P)); out, c0 = [dict(solid=cut_palm)], np.array([-.262, .78, -.1]); front = np.array([0, 0, 1.])
@@ -93,7 +131,7 @@ def palm(P):
         """just in front of the sheet's back at x, y (nearest place where there is any)"""
         g = trimesh.intersections.mesh_plane(fan, [0, 1, 0], [0, y, 0]).reshape(-1, 3); k = np.argsort(np.abs(g[:, 0] - x))[:10]; return np.array([x, y, g[k][:, 2].min() + up])
     for n, (x0, x1, y0, y1, half) in BANDS.items():         # a band's end: out of the sheet, over the flexor tendons to the base of the finger, forked there
-        rows, cols = 22, 30; w = np.linspace(-1, 1, rows); t = section(P, m('flexor_digitorum_superficialis'), y1); t = t[np.abs(t[:, 0] - (x0 + x1) / 2) < 9 * MM]; tx = (t[:, 0].min() + t[:, 0].max()) / 2
+        rows, cols = 22, 30; w = np.linspace(-1, 1, rows); tx = finger(P, n)
         A = np.array([on_fan(x, y0, 0) for x in np.linspace(x0, x1, rows)]); A[:, 2] = gaussian_filter(A[:, 2], 2, mode='nearest'); B = np.stack([tx + half * MM * w, np.full(rows, y1), np.full(rows, .1)], 1); B = onto(P, under, B, -front) + front * .3 * MM
         S, _ = strap(U, A, B, front, .35 * MM, cols, (under, under), sink=0, floor=(-2 * MM, -2 * MM), reach=.3 * MM, across=1.2, along=1.2, end=None); q = 1 - .34 * (1 - np.abs(w)) ** 1.1 - .10 * np.abs(w) ** 6
         S = np.stack([np.stack([np.interp(np.linspace(0, q[i], cols), np.linspace(0, 1, cols), S[i, :, k]) for k in range(3)], 1) for i in range(rows)]); free = np.interp(np.arange(cols), [0, 6], [0, 1])[None, :] * np.ones((rows, 1))
