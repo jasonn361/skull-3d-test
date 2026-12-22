@@ -1805,6 +1805,9 @@ function stepFrom( id, by, order = stepOrder() ) {
 function stepName( id ) {
   return tree?.rows.get( id )?.name.querySelector( '.nm' )?.textContent || '';
 }
+// The same name for the narrow "next part" pill: a word of 18 letters or more is wider than the pill, so it may
+// be divided where it is built from two, after the last "o" with six letters on each side ("metatarso-phalangeal").
+const stepWords = ( name ) => name.replace( /\p{L}{18,}/gu, ( w ) => w.replace( /^(.{5,}o)(?=.{6,}$)/, '$1\u00AD' ) );
 // Fills the stepper and the path for the selected part (none on a group's card, or before the
 // parts list is read). True when the stepper came or went (the card's head changed its height).
 function syncStep() {
@@ -1829,7 +1832,7 @@ function syncStep() {
     const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
     const count = { i: mates.indexOf( id ) + 1, n: mates.length }, name = $( 'step-next-name' );
     $( 'step-pos' ).textContent = fill( t( 'step_pos' ), count );
-    name.textContent = stepName( next );
+    name.textContent = stepWords( stepName( next ) );
     // a long name gets the room of the count's word ("22 / 23"): in Vietnamese "Thần kinh bì cẳng tay trong"
     // stood on three lines where the English name stood on two
     if ( name.offsetHeight > 2.5 * parseFloat( getComputedStyle( name ).lineHeight ) ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), count );

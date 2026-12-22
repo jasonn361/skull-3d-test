@@ -56,8 +56,7 @@ export async function runCases( app, { check, stage, out } ) {
     return root();
   };
   const rowsOf = ( group ) => {
-    const two = root().dataset.layout === 'two';
-    const box = two ? panel.querySelector( '.rel-right' ) : panel.querySelector( `.rel-grp[data-group="${ group }"]` );
+    const box = panel.querySelector( `.rel-grp[data-group="${ group }"]` );
     return box ? all( box, '.rel-row' ) : [];
   };
   const countOf = ( group ) => Number( panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-count` )?.textContent );
@@ -222,15 +221,16 @@ export async function runCases( app, { check, stage, out } ) {
     // ---- the groups: fixed order, closed, counts follow Core | All ----
     stage( 'relations: groups and counts' );
     await show( top.part );
-    const narrow = root().dataset.layout === 'one';
-    evidence.layout = root().dataset.layout;
-    const wide = matchMedia( app.WIDE ).matches;
-    test( 'relations: one accordion on a laptop or a lying iPad, two columns on an upright iPad',
-      root().dataset.layout === ( ! wide && $( 'app' ).clientWidth >= 700 ? 'two' : 'one' ) && !! panel.querySelector( '.rel-right' ) === ! narrow, { layout: root().dataset.layout, wide, width: $( 'app' ).clientWidth } );
     const order = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
     test( 'relations: the groups are always the same seven in the same order', order.join() === RELATION_GROUPS.join(), order );
-    if ( narrow ) test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
-    else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
+    test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
+    // (the rows once stood in a second column, past the screen's edge on an upright iPad)
+    const first = RELATION_GROUPS.find( ( group ) => countOf( group ) > 0 );
+    feature.toggleGroup( first );
+    const room = panel.getBoundingClientRect(), rowBoxes = rowsOf( first ).map( ( row ) => row.getBoundingClientRect() );
+    test( 'relations: a group opens under its own heading, its rows inside the card', rowBoxes.length === countOf( first ) && rowBoxes.every( ( r ) => r.width > 0 && r.left >= room.left - 1 && r.right <= Math.min( room.right, innerWidth ) + 1 ),
+      { group: first, room: [ Math.round( room.left ), Math.round( room.right ) ], rows: rowBoxes.map( ( r ) => [ Math.round( r.left ), Math.round( r.right ) ] ) } );
+    feature.toggleGroup( first );
     const depthBad = [];
     let withSwitch = 0, withoutSwitch = 0, fewerInCore = 0;
     for ( const card of cards.slice( 0, 6 ) ) {
@@ -247,7 +247,7 @@ export async function runCases( app, { check, stage, out } ) {
           if ( countOf( group ) !== counts[ group ] ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' count' );
           if ( ! counts[ group ] ) continue;
           feature.toggleGroup( group );
-          if ( root().dataset.layout === 'one' && ! panel.querySelector( `.rel-grp[data-group="${ group }"].open` ) ) feature.toggleGroup( group );
+          if ( ! panel.querySelector( `.rel-grp[data-group="${ group }"].open` ) ) feature.toggleGroup( group );
           const rows = rowsOf( group );
           const wantIds = index.relationsFor( card.id, depth ).filter( ( view ) => view.group === group ).map( ( view ) => view.rel.id ).sort().join();
           if ( rows.map( ( row ) => row.dataset.rel ).sort().join() !== wantIds ) depthBad.push( card.id + ' ' + depth + ' ' + group + ' rows' );
