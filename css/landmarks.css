@@ -120,16 +120,20 @@
   font-size: 13.5px;
 }
 
+/* its kind, its bone and its groups in one quiet line, as on a part's card (the word "Group" is for a screen reader) */
 .landmark-meta {
-  display: grid;
-  grid-template-columns: fit-content(40%) minmax(0, 1fr);
-  gap: 4px 12px;
-  margin: 8px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  position: relative;
+  margin: 0 0 10px;
   font-size: 13.5px;
+  color: var(--muted);
 }
 
-.landmark-meta dt { color: var(--muted); }
 .landmark-meta dd { margin: 0; }
+.landmark-meta dd::before { content: "·"; margin-right: 6px; opacity: 0.75; }
+.landmark-meta dt ~ dt { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .landmark-description { margin: 0 0 8px; }
 .landmark-typical {   /* brief 56: "the position varies": a dashed note like the area on the model */
@@ -159,11 +163,7 @@
   line-height: 1.25;
 }
 
-.landmark-action.landmark-back {
-  display: block;
-  margin: 0 0 8px;
-  text-align: left;
-}
+.landmark-action.landmark-back { margin: 0; text-align: left; }
 
 .landmark-action.landmark-show {
   background: var(--on-bg);
@@ -178,16 +178,17 @@
    chevron slot, the landmark's mark where a part has its dot, the two names. */
 #parts-tree .landmark-tree-row {
   gap: 0;
-  padding: 0 10px 0 calc(var(--lv, 0) * 12px);
+  padding: 0 4px 0 calc(var(--lv, 0) * 8px);
 }
 
 #parts-tree .landmark-tree-row .landmark-icon { margin: 0 6px 0 -3px; }
 
 #parts-tree .landmark-tree-row::before { content: none; }
 
+/* the open one: in the selection blue, lighter than the row of its part */
 #parts-tree .landmark-tree-row[aria-current="true"] {
-  background: var(--on-bg);
-  color: var(--on-text);
+  background: color-mix(in srgb, var(--hl) 14%, transparent);
+  color: var(--hl-ink);
 }
 
 #parts-tree .landmark-tree-row[aria-current="true"] .landmark-icon {

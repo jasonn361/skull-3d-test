@@ -4,6 +4,26 @@ import { renderAka, renderLatin } from './content.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
+// A name for a narrow place, as nodes. A word of `long` letters or more can be wider than its place, so it may be
+// divided where it is built from two, after the last "o" with six letters on each side ("metacarpo-phalangeal"; it
+// was cut anywhere). The hyphen is drawn by the style sheet (.soft): what the page says stays the name.
+export function softName( name, long = 18 ) {
+  const out = [];
+  let from = 0;
+  for ( const word of name.matchAll( /\p{L}+/gu ) ) {
+    const first = word[ 0 ].length >= long && word[ 0 ].match( /^.{5,}o(?=.{6,}$)/ );
+    if ( ! first ) continue;
+    const at = word.index + first[ 0 ].length, soft = document.createElement( 'span' );
+    soft.className = 'soft';
+    out.push( name.slice( from, at ), soft );
+    from = at;
+  }
+  return [ ...out, name.slice( from ) ];
+}
+export function writeName( box, name, long ) {
+  if ( box.textContent !== name ) box.replaceChildren( ...softName( name, long ) );
+}
+
 // Teeth in arch order as seen from the front: right side back-to-front, then left front-to-back.
 function toothRank( fdi ) {
   const q = Math.floor( fdi / 10 ), n = fdi % 10;

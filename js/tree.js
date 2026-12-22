@@ -7,7 +7,7 @@
 // no card and no tip, is drawn as that part's row. A missing or wrong file gives one region per
 // manifest class instead.
 import { t, nameOf, fill, getLang } from './i18n.js';
-import { orderedGroups } from './ui.js';
+import { orderedGroups, writeName } from './ui.js';
 import { modelPartId, contentPartId, loaded as contentLoaded } from './content.js';
 import { fold, record, plan, fitOf, wordsOf, leadPlan } from './search_match.js';
 
@@ -454,7 +454,7 @@ export class PartsTree {
       if ( child.render ) child.render( button );
       else {
         const names = el( 'span', 'names' ), nm = el( 'span', 'nm' );
-        nm.textContent = nameOf( child.names );
+        writeName( nm, nameOf( child.names ) );
         names.append( nm );
         button.append( names );
       }
@@ -570,7 +570,7 @@ export class PartsTree {
       }
       const label = this.labelIn( id, lang );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
-      if ( nm.textContent !== label ) nm.textContent = label;
+      writeName( nm, label );
       const subText = '';   // one language only: no second name
       if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
       r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
@@ -593,7 +593,7 @@ export class PartsTree {
     for ( const g of this.groups.values() ) {
       if ( g.node.kind === 'layer' ) g.names = this._layerNames( g.node.layer );
       const nm = nameOf( g.names );
-      if ( g.nm.textContent !== nm ) g.nm.textContent = nm;
+      writeName( g.nm, nm );
       const subText = '';   // one language only
       if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
       g.sub.hidden = ! subText || subText === nm;

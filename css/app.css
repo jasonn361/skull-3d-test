@@ -395,9 +395,13 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #step-prev, #card-close, #card-fold { width: 44px; padding: 0; display: inline-grid; place-items: center; }
 #step-next { flex: 0 1 auto; min-width: 44px; display: inline-flex; align-items: center; gap: 1px; padding: 6px 4px 6px 10px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: left; }
 /* (a name is never cut: a long one takes a second line) */
-/* (its words stay whole: "talocal-caneal" was; the one kind too long for the pill is divided by stepWords() in js/main.js) */
+/* (its words stay whole: "talocal-caneal" was; the one kind too long for the pill is divided by softName() in js/ui.js) */
 #step-next-name { min-width: 0; overflow-wrap: break-word; }
 #step-next svg { flex: none; }
+/* the longest names ("Collateral ligaments of the interphalangeal joints of the foot"): the count on a line of its own */
+#card-step.long { flex-wrap: wrap; row-gap: 2px; }
+#card-step.long #step-pos { flex-basis: 100%; margin: 0; }
+#card-step.long #step-next { flex: 1 1 0; justify-content: space-between; }
 @media (hover: hover) { #step-prev:hover, #step-next:hover, #card-close:hover, #card-fold:hover { background: var(--line); } }
 /* the fold chevron: points down while the card is open (it folds or lowers it), up while folded */
 .fold-chev { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--t); }
@@ -633,6 +637,8 @@ h3.sec-head { margin: 0; }
 .tr .num { flex: none; min-width: 26px; margin-right: 8px; padding: 1px 5px; border-radius: 7px; background: var(--hover); text-align: center; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .tr .names { flex: 1 1 auto; min-width: 0; padding: 5px 6px 5px 0; line-height: 1.25; overflow-wrap: break-word; text-align: left; }
 .tr .names .nm { display: block; font-size: 15px; }
+/* where a very long word may be divided (js/ui.js softName) */
+.soft::before { content: "\00AD"; }
 .tr .names .sub { display: block; font-size: 12px; color: var(--muted); }
 .tr-group .names { cursor: pointer; }
 .tr-group .nm { font-weight: 650; }
