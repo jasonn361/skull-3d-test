@@ -7,10 +7,13 @@ a rib. The lighter levels move every surface a little (fewer triangles), so each
 For every level (full, medium, low):
   1. closed: every piece is a closed surface (the thin sacs and the solid organs alike);
   2. inside: the points of each lobe lie in the pleural sac of its side, the points of the chambers and the
-     valves in the pericardium (INSIDE: how far a point may stand out);
+     valves in the pericardium (INSIDE: how far a point may stand out). The mouth of the inferior vena cava at the
+     right atrium passes through the sac's floor down to the diaphragm's caval opening, as in the body (CAVAL_MOUTH);
   3. apart: pieces that only touch in the body do not run into each other (APART: how deep a point of one may
      lie in the other). A lung's thin lower and front leaf may dip into the chest wall or the diaphragm by
-     lungs.py's DIP where their slit is pinched: LEAF allows for that.
+     lungs.py's DIP where their slit is pinched: LEAF allows for that. Past the lung's borders the pleural sac is
+     a sheet between the chest wall and the diaphragm (pleura.py, step 4), which touch there in this body: SHEET
+     allows for that sheet, for points farther than RECESS from every lobe of its side.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/check.py [level ...]
 Out: prints one line per finding, writes models/thorax_organs/fit_report.json; exit code 1 when a check fails."""
@@ -25,7 +28,11 @@ LEVELS = ('full', 'medium', 'low')
 INSIDE = {'full': 0.0002, 'medium': 0.0012, 'low': 0.0030}     # a point may stand this far out of its sac
 APART = {'full': 0.0003, 'medium': 0.0015, 'low': 0.0035}      # a point may lie this deep in a neighbour
 LEAF = 0.0012                                                  # ... more where a lung's leaf meets wall or diaphragm
+SHEET = 0.0030                                                 # ... more where the pleural sac is the recess's sheet
+RECESS = 0.003                                                 # the sac is that sheet farther than this from every lobe of its side
 FEW = 0.002                                                    # share of a piece's points that may break an allowance (stray corners)
+
+CAVAL_MOUTH = ('organ.right_atrium', (-0.0155, 0.0170), 0.020, 1.2580)      # part, (x, z) of the vein, radius, below this height
 
 LOBES_R = ['organ.right_lung_superior_lobe', 'organ.right_lung_middle_lobe', 'organ.right_lung_inferior_lobe']
 LOBES_L = ['organ.left_lung_superior_lobe', 'organ.left_lung_inferior_lobe']
@@ -83,6 +90,8 @@ def check(level):
     for a, b in INSIDE_OF:
         if a in org and b in org:
             P = points(*org[a])
+            if a == CAVAL_MOUTH[0]:
+                P = P[(P[:, 1] > CAVAL_MOUTH[3]) | (np.linalg.norm(P[:, [0, 2]] - CAVAL_MOUTH[1], axis=1) > CAVAL_MOUTH[2])]
             out = -depth(P, *org[b])
             n = int((out > INSIDE[level]).sum())
             row('inside', f'{a} in {b}', n <= FEW * len(P), points_out=n, furthest_out_mm=round(float(out.max()) * 1000, 2))
@@ -93,6 +102,11 @@ def check(level):
                 d = depth(P, *org[y])
                 n = int((d > APART[level]).sum())
                 row('apart', f'{x} in {y}', n <= FEW * len(P), points_in=n, deepest_mm=round(float(d.max()) * 1000, 2))
+    sheet = {}                                                                  # which points of a sac belong to the recess's sheet
+    for a, lobes in (('organ.pleura_r', LOBES_R), ('organ.pleura_l', LOBES_L)):
+        if a in org and all(n in org for n in lobes):
+            P = points(*org[a])
+            sheet[a] = np.min([np.sqrt(np.maximum(igl.point_mesh_squared_distance(P, *org[n])[0], 0)) for n in lobes], axis=0) > RECESS
     for path, starts, leaf in ROUND:
         path = os.path.join(ROOT, path.format(level=level))
         if not os.path.exists(path):
@@ -103,22 +117,26 @@ def check(level):
                 if a not in org:
                     continue
                 P = points(*org[a])
-                P = P[((P > lo) & (P < hi)).all(1)]
-                if not len(P):
+                near = ((P > lo) & (P < hi)).all(1)
+                if not near.any():
                     continue
-                d = depth(P, bv, bf)
-                allow = APART[level] + (leaf if a in LUNGS or a.startswith('organ.pleura') else 0.0)
+                d = depth(P[near], bv, bf)
+                allow = np.full(len(d), APART[level] + (leaf if a in LUNGS or a.startswith('organ.pleura') else 0.0))
+                if a in sheet and leaf:
+                    allow[sheet[a][near]] = APART[level] + SHEET
                 n = int((d > allow).sum())
                 if n or d.max() > 0:
-                    row('apart', f'{a} in {bname}', n <= FEW * len(points(*org[a])), points_in=n, deepest_mm=round(float(d.max()) * 1000, 2))
+                    row('apart', f'{a} in {bname}', n <= FEW * len(P), points_in=n, deepest_mm=round(float(d.max()) * 1000, 2))
     return rows, bad
 
 
 if __name__ == '__main__':
+    from multiprocessing import get_context
     levels = [a for a in sys.argv[1:] if a in LEVELS] or LEVELS
     report, failed = {}, 0
-    for level in levels:
-        rows, bad = check(level)
+    with get_context('spawn').Pool(min(3, len(levels))) as pool:                 # (one process per level)
+        done = pool.map(check, levels)
+    for level, (rows, bad) in zip(levels, done):
         report[level] = rows
         failed += bad
         worst_in = max((r.get('deepest_mm', 0) for r in rows if r['check'] == 'apart'), default=0)
