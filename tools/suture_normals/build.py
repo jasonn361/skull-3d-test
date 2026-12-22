@@ -6,8 +6,9 @@ side wall of the suture at once, so its ordinary normal leans sideways, and so d
 or dark streak away from the suture, like a pucker in cloth. Here _SNORMAL is averaged again, for the points within
 10 mm of an edge point, from clean directions:
   - an edge point (closer than 6 mm to another part: _AUX.z < 1; the two parietals leave each other out of _AUX.z,
-    so their distance to each other is measured here) counts with the direction of its largest faces (the largest face
-    around it and those within about 41 degrees of it), so the small faces of the side wall drop out;
+    so their distance to each other is measured here) counts with the direction of the outer or inner table there: its
+    largest face that looks away from or towards the braincase (the largest of all where none does), and those within
+    about 41 degrees of it. The faces of the side wall drop out;
   - every other point with its ordinary normal;
   - the same Gaussian as the skull files' own (sigma 5 mm, cut 10 mm), over neighbours that face the same way.
 Only _SNORMAL of the four bones of the vault changes (js/sections.js VAULT); every other byte of the files stays.
@@ -25,6 +26,8 @@ PAIR = {'parietal_bone_l': 'parietal_bone_r', 'parietal_bone_r': 'parietal_bone_
 EDGE = 0.006                     # metres: closer than this to another part, a point counts as being on an edge
 SIGMA, CUT = 0.005, 0.010        # metres, as the skull files' own average
 SAME, NEAR = 0.75, 0.3           # cosines: faces that count with the largest one; neighbours that face the same way
+BRAIN = np.array([0, 1.625, -0.025])         # the middle of the braincase, as in js/cel-material.js
+TABLE = 0.6                      # cosine: a face that looks this much away from or towards it belongs to a table
 TYPES = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 SIZE = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
@@ -55,7 +58,11 @@ def clean_directions(v, n, f, edge):
         t = t[size[t] > 0]
         if not len(t):
             continue
-        # the largest face with this very point as a corner, and those at the same place that look the same way
+        # the largest face with this very point as a corner that belongs to a table of the vault, and those at the same
+        # place that look the same way
+        r = v[i] - BRAIN
+        table = t[np.abs(c[t] @ r) > TABLE * size[t] * np.linalg.norm(r)]
+        t = table if len(table) else t
         best = t[np.argmax(size[t])]
         t = np.unique(here(w[i]))
         d = c[t[(c[t] @ c[best]) > SAME * size[t] * size[best]]].sum(0)
