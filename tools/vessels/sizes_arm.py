@@ -65,8 +65,8 @@ ALONG = {
     # radial artery, in the first space between the metacarpals
     'Deep palmar arch.r': [(0, 1.9), (0.28, 1.6), (0.76, 1.6), (0.86, 2.0), (1, None)],
     # 12 right, 11 left (V1) ~ 10.7 (V2) -> 11. Not drawn that wide: between artery, nerves and chest wall this model leaves it
-    # 8 to 9 mm in the armpit and 6 mm between the clavicle and the first rib
-    'Axillary vein.r': [(0, 7.0), (0.12, 8.4), (0.80, 8.4), (0.90, 7.6), (0.95, 6.2), (1, 5.8)],
+    # 8 to 9 mm in the armpit and 6 mm between the clavicle and the first rib. It starts as wide as the basilic vein it continues
+    'Axillary vein.r': [(0, 5.2), (0.04, 6.4), (0.12, 8.4), (0.80, 8.4), (0.90, 7.6), (0.95, 6.2), (1, 5.8)],
     # 2.9 and 3.2 (S1), one study
     'Subscapular vein.r#0': [(0, 2.9), (1, 3.1)],
     'Circumflex scapular vein.r': [(0, None), (1, 2.9)],

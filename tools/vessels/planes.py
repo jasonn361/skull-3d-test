@@ -583,7 +583,8 @@ def beside(world, A, RA, r, soft, tubes, sides=()):
 def bends(routes, l, S):
     """How sharply each point of the line S may turn: BEND, more where Z-Anatomy's own line turns more and was kept, and
     where the routes file says that the structure bends (BENDS: line, height or place, degrees, reason)."""
-    limit = np.full(len(S), getattr(routes, 'BEND', BEND))                # (a region's file may ask for gentler lines)
+    gentle = getattr(routes, 'GENTLE', {}).get(f"{l['obj']}#{l['k']}")
+    limit = np.full(len(S), gentle or getattr(routes, 'BEND', BEND))      # (a region's file may ask for gentler lines)
     if not l.get('drawn'):
         own = around(turns(l['P0']), 6) * l['kept']
         limit = np.maximum(limit, np.interp(np.arange(len(S)), l['map'], own) + 5)

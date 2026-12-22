@@ -52,7 +52,7 @@
       ]
      },
      {
-      "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
+      "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai ngực.",
       "en": "Pectoralis major is supplied with blood by the pectoral branch of the thoracoacromial artery.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.blood"
@@ -105,7 +105,7 @@
     ],
     "extra": [
      {
-      "vi": "Cơ ngực bé được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
+      "vi": "Cơ ngực bé được cấp máu bởi nhánh ngực của động mạch cùng vai ngực.",
       "en": "Pectoralis minor is supplied with blood by the pectoral branch of the thoracoacromial artery.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_minor.blood"
@@ -165,7 +165,7 @@
     ],
     "extra": [
      {
-      "vi": "Cơ dưới đòn được cấp máu bởi nhánh đòn của động mạch cùng vai – ngực.",
+      "vi": "Cơ dưới đòn được cấp máu bởi nhánh đòn của động mạch cùng vai ngực.",
       "en": "Subclavius is supplied with blood by the clavicular branch of the thoracoacromial artery.",
       "facts_in_text": [
        "f.upper_limb_muscles.subclavius.blood"

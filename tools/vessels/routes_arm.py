@@ -107,18 +107,18 @@ ROUTES = {
     # beneath brachioradialis on supinator, pronator teres, the flexors of thumb and fingers and the radius, the superficial
     # branch of the radial nerve on its outer side in the middle third; above the wrist only skin and fascia cover it
     'Radial artery.r#0': {'on': {'start': ('Brachial artery.r#0', FORK)}, 'way': [
-        'start', FORK, (-.2250, 1.0748, -.0178), (-.2280, 1.0735, -.0170), (-.2340, 1.0712, -.0158), (-.2375, 1.0690, -.0142), (-.2405, 1.0640, -.0108), (-.2428, 1.0600, -.0080), (-.2435, 1.0550, -.0075), (-.2445, 1.0500, -.0045),
-        (-.2495, 1.0400, .0005), (-.2520, 1.0300, .0010), (-.2540, 1.0200, -.0010), (-.2570, 1.0100, -.0020)]},
+        'start', FORK, (-.2250, 1.0748, -.0178), (-.2280, 1.0735, -.0170), (-.2340, 1.0712, -.0158), (-.2375, 1.0690, -.0142), (-.2405, 1.0640, -.0112), (-.2420, 1.0600, -.0095), (-.2432, 1.0540, -.0076), (-.2448, 1.0480, -.0050),
+        (-.2470, 1.0420, -.0024), (-.2493, 1.0360, -.0005), (-.2513, 1.0300, .0003), (-.2542, 1.0200, -.0003), (-.2570, 1.0100, -.0018)]},
     # obliquely down and inward behind pronator teres and flexor digitorum superficialis on brachialis and flexor digitorum
     # profundus; in the lower two thirds beneath flexor carpi ulnaris, the ulnar nerve on its inner side; in front of the
     # flexor retinaculum past the pisiform into the palm. Z-Anatomy runs it inside flexor digitorum profundus and through the
     # carpal tunnel
     'Ulnar artery.r#0': {'on': {'start': ('Brachial artery.r#0', FORK)}, 'way': [
-        'start', FORK, (-.2195, 1.0690, -.0178), (-.2215, 1.0620, -.0185), (-.2225, 1.0550, -.0212), (-.2220, 1.0480, -.0185), (-.2185, 1.0400, -.0155), (-.2160, 1.0300, -.0145), (-.2145, 1.0200, -.0165),
-        (-.2125, 1.0100, -.0190), (-.2150, 1.0000, -.0115), (-.2183, .9850, -.0075), (-.2220, .9700, -.0030), (-.2265, .9550, .0005), (-.2315, .9400, .0045), (-.2352, .9250, .0085), (-.2388, .9130, .0128),
+        'start', FORK, (-.2195, 1.0690, -.0178), (-.2215, 1.0620, -.0185), (-.2225, 1.0550, -.0212), (-.2220, 1.0480, -.0185), (-.2185, 1.0400, -.0155), (-.2162, 1.0300, -.0148), (-.2145, 1.0200, -.0148),
+        (-.2135, 1.0100, -.0141), (-.2143, 1.0000, -.0119), (-.2177, .9850, -.0077), (-.2220, .9700, -.0030), (-.2265, .9550, .0005), (-.2315, .9400, .0045), (-.2352, .9250, .0085), (-.2388, .9130, .0128),
         (-.2416, .9010, .0180), (-.2436, .8890, .0225), (-.2464, .8780, .0250), (-.2483, .8680, .0282), (-.2498, .8610, .0313), (-.2512, .8540, .0343), (-.2527, .8470, .0368), ARCH, 'end']},
     'Common interosseous artery.r#0': {'on': {'start': ('Ulnar artery.r#0', (-.2225, 1.0540, -.0212))}, 'way': [
-        'start', (-.2225, 1.0540, -.0212), (-.2280, 1.0480, -.0225), (-.2330, 1.0410, -.0255), INTEROSSEOUS, 'end']},
+        'start', (-.2220, 1.0532, -.0216), (-.2234, 1.0515, -.0232), (-.2272, 1.0480, -.0236), (-.2330, 1.0410, -.0255), INTEROSSEOUS, 'end']},
     # up between supinator and anconeus to the middle collateral artery. Z-Anatomy lets it start in front of the membrane
     'Recurrent interosseous artery.r#0': {'on': {'end': ('built:posterior_interosseous_artery#0', SUPINATOR)}, 'way': [
         (-.2350, 1.0550, -.0425), (-.2375, 1.0480, -.0405), (-.2375, 1.0410, -.0395), (-.2385, 1.0340, -.0378), (-.2400, 1.0270, -.0345), SUPINATOR, 'end']},
@@ -425,6 +425,7 @@ ORDER = {
 
 # these courses were read off sections: a small error of reading must not show as a wave (planes.smooth, planes.BEND)
 STIFF, BEND = 120, 30.0
+GENTLE = {n: 18.0 for n in ['Brachial artery.r#0', 'Brachial veins.r#0', 'Radial artery.r#0', 'Radial veins.r#0', 'Ulnar artery.r#0', 'Ulnar veins.r#0']}
 
 # Y Hà Nội 1.1 to 1.6 and VTT 7.2.3, unless said otherwise (that a deep vein runs with its artery is checked from its way)
 BESIDE = [
