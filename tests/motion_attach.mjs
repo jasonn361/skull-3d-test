@@ -1,7 +1,8 @@
 // Motion check (2026-12-18): every animated muscle of a section, at its full action, must stay on its bones.
 // usage: node tests/motion_attach.mjs URL_WITH_?section=ID [muscle ids...]   (NODE_PATH = where playwright is)
 // attached points (within 2.5 mm of a bone at rest) may drift at most 5 mm from that bone point as it moves;
-// points that end deeper than 12 mm inside a bone they were outside of fail too. Run it for every muscle layer
+// points that end deeper than 12 mm inside a bone they were outside of fail too. A Play that starts away from rest (the
+// arm raised, 2026-12-22) is measured at its start and half way as well. Run it for every muscle layer
 // before asking for a merge (the release list in tools/layer_check.py points here).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 const url = process.argv[2], only = process.argv.slice(3);
@@ -35,9 +36,24 @@ for (const id of ids) {
     const rest = pos.array.slice(); const M0 = part.mesh.matrix.clone();
     // attached points at rest: within 2.5 mm of a bone vertex
     const T = window.THREE || null;
-    const att = []; for (let i = 0; i < pos.count; i += 2) { const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
-    rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400));
-    const W = part.mesh.matrix.elements, ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+    // (2026-12-22) a muscle whose shapes are worked out beforehand (motions.json "drape") is a broad sheet that slides over
+    // the ribs and the shoulder blade under it: its painted origin and insertion are what has to stay on the bone
+    const own = await (async () => {
+      const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {};
+      for (const u of [].concat(reg.motions || [])) {
+        if (!(await (await fetch(u)).json()).drape?.[id]) continue;
+        const marks = (await (await fetch(u.replace(/^content\//, 'models/').replace('motions.json', 'landmark_regions.json'))).json()).marks;
+        const { decodeRuns } = await import(new URL('js/regions.js', location.href).href), base = id.replace(/_[rl]$/, ''), S = new Set();
+        for (const w of ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
+        return S;
+      }
+      return null;
+    })();
+    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
+    const slide = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); };
+    const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+    const measure = () => {
+    const W = part.mesh.matrix.elements;
     let drift = 0, bad = 0;
     for (const [i, bi, vi, o] of att) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
       const [bx, by, bz] = ap(bm, BP.getX(vi), BP.getY(vi), BP.getZ(vi));
@@ -79,14 +95,17 @@ for (const id of ids) {
       return -((x - h[2]) * nx + (y - h[3]) * ny + (z - h[4]) * nz); };
     let into = 0, intoDeep = 0; const restDeep = [];
     for (let i = 0; i < pos.count; i += 3) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const dpt = depth(x, y, z); if (dpt > 0.003) { into++; intoDeep = Math.max(intoDeep, dpt); } }
-    rng.value = '0'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 300));
+    return { drift, bad, inside, deep, into, intoDeep }; };
     // the same at rest (the models already touch: only the growth counts)
-    let into0 = 0, deep0 = 0;
-    { const MH0 = MH; MH0.clear(); NB.forEach(([k, q], qi) => { const P = q.mesh.geometry.getAttribute('position'), m = q.mesh.matrix.elements;
-      for (let i = 0; i < P.count; i++) { const [x, y, z] = ap(m, P.getX(i), P.getY(i), P.getZ(i)); const kk = mkey(x, y, z); (MH0.get(kk) || MH0.set(kk, []).get(kk)).push(qi, i, x, y, z); } });
-      const W0 = part.mesh.matrix.elements; for (let i = 0; i < pos.count; i += 3) { const [x, y, z] = ap(W0, pos.getX(i), pos.getY(i), pos.getZ(i)); const dpt = depth(x, y, z); if (dpt > 0.003) { into0++; deep0 = Math.max(deep0, dpt); } } }
+    const R0 = measure(), into0 = R0.into, deep0 = R0.intoDeep;
+    const at = () => [...v.parts.values()].some((x) => x.mesh && (x.def.layer || 'bone') === 'bone' && x.mesh.matrix.elements.some((e, i) => Math.abs(e - (i % 5 ? 0 : 1)) > 1e-3));
+    await slide(0); const away = at(); const list = away ? [measure()] : [];
+    if (away) { await slide(0.5); list.push(measure()); }
+    await slide(1); list.push(measure());
+    const top = (k) => Math.max(...list.map((x) => x[k])), drift = top('drift'), bad = top('bad'), inside = top('inside'), deep = top('deep'), into = top('into'), intoDeep = top('intoDeep');
+    await slide(0);
     const muscleInto = Math.max(0, intoDeep - deep0);
-    return { id, attached: att.length, drift_mm: +(drift * 1000).toFixed(1), detached: bad, inside, deep_mm: +(deep * 1000).toFixed(1), into_mm: +(intoDeep * 1000).toFixed(1), into_rest_mm: +(deep0 * 1000).toFixed(1), into_pts: into - into0, n: Math.ceil(pos.count / 3) };
+    return { id, ...(away ? { from_start: true } : {}), attached: att.length, drift_mm: +(drift * 1000).toFixed(1), detached: bad, inside, deep_mm: +(deep * 1000).toFixed(1), into_mm: +(intoDeep * 1000).toFixed(1), into_rest_mm: +(deep0 * 1000).toFixed(1), into_pts: into - into0, n: Math.ceil(pos.count / 3) };
   }, id);
   console.log(JSON.stringify(r)); rows.push(r);
 }

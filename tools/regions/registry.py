@@ -40,6 +40,7 @@ def main():
             if 'motions' in e: e['motions'] = f'content/{dst}/motions.json'
             e['layer_of'] = d['layer_of']
             if 'bones_with' in d: e['bones_with'] = d['bones_with']  # (the bones its muscles move or move on, outside its own region)
+            if 'bones_mirror' in d: e['bones_mirror'] = d['bones_mirror']  # (modelled on the right only: its left muscles get their mirror images, js/joined.js)
             if dst != src: e['was'] = sorted(set((e.get('was') or []) + [src]) - {dst})
             else: e.pop('was', None)
             new.append(e)
