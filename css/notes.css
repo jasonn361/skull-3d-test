@@ -819,6 +819,8 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 #np-full.split .np-full-head .np-mode::after { content: ""; position: absolute; inset: -3px 0; }
 /* the landmark levels are words: each as wide as its word needs (English "No landmarks" lay over the group's edge) */
 #np-full.split .np-full-head .np-lm .np-mode { flex: 1 1 auto; padding: 0 4px; }
+/* (an iPad 1024 px wide: the switch and its three English words get the head's own side room) */
+@media (max-width: 1060px) and (min-aspect-ratio: 1/1) { #np-full.split .np-full-head { left: 4px; right: 4px; padding: 5px; } }
 #np-full.split .np-full-pin { grid-column: 2; grid-row: 1; min-height: 0; padding: 0; justify-content: center; }
 #np-full.split .np-full-close { grid-column: 3; grid-row: 1; margin: 0; width: auto; height: auto; }
 #np-full.split .np-full-snap { grid-column: 2 / 4; grid-row: 2; min-height: 0; padding: 0 8px; justify-content: center; }

@@ -2653,7 +2653,11 @@ class NotePage {
         Object.assign( layer.style, { left: '0', right: '0', bottom: 'auto', height: h + 'px', width: '' } );
         this.wrap.style.marginTop = h + 'px';
       } else {
-        const w = Math.round( R.width * 0.5 );
+        // (redesign) half each; beside the rail an iPad's half is a little too narrow for a page and its scroll line
+        // (22 to 26 px from the edge), which then lay on the paper: the 3D gives way by what is missing. The same
+        // for every page of the book (an A-paper shape), so the 3D keeps its size as pages turn
+        const paper = BLANK_SHEET.w * ( R.height - barH ) / BLANK_SHEET.h, lacks = paper + 2 * 29 - R.width / 2;
+        const w = Math.round( R.width / 2 - ( lacks > 0 && lacks <= 48 ? lacks : 0 ) );
         Object.assign( layer.style, { left: '0', right: 'auto', bottom: '0', width: w + 'px', height: '' } );
         this.wrap.style.marginLeft = w + 'px';
       }
