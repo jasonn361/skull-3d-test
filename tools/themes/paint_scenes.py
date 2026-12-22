@@ -458,7 +458,6 @@ HILLS = {
         trunk='#6A4A30', path=['#F0E2B6', '#CDB98A'],
         wall=['#FBF3DF', '#CFC1A6'], roof=['#D4603C', '#A44A31'], window='#3B4A5E',
         flowers=[('#FFFFFF', '#F5C542'), ('#FBE25A', '#E99A2B'), ('#F8A9C9', '#F6D35A'), ('#EE5A44', '#4A2A22'), ('#8FB2F3', '#F7E38A')],
-        blade=0.0,
     ),
     'night': dict(
         sky=[(0.0, '#0B1230'), (0.3, '#14204A'), (0.55, '#223A6B'), (0.62, '#35557F'), (1.0, '#35557F')],
@@ -475,7 +474,6 @@ HILLS = {
         trunk='#1D1A1E', path=['#6F7E8E', '#4A5869'],
         wall=['#8E9BB0', '#566178'], roof=['#5A3A44', '#3A2833'], window='#FFD98A',
         flowers=[('#C9D6EA', '#C9B46A'), ('#B9B878', '#9A8440'), ('#A98BB0', '#B9A86A'), ('#8A4A58', '#2A1A22'), ('#6E86C2', '#A9A57A')],
-        blade=0.0,
     ),
 }
 

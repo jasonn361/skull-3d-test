@@ -128,6 +128,7 @@ export class Themes {
     this.thumbs = {}; // picture -> the address of its small copy (for the menu)
     this.lost = new Set(); // pictures that could not be brought back on this visit
     this.fetching = null;
+    this.both = null; // { scene, pics }: the day and the night picture of the scene that is on, held ready
     this.drawn = ''; // the pictures' tiles as last built
     this.ready = this._bring();
     this.apply();
@@ -154,7 +155,18 @@ export class Themes {
     set( 'data-calm', ( shown || scene ) && this.calm !== 'medium' ? this.calm : '' );
     if ( shown ) r.style.setProperty( '--bg-own', 'url("' + this.own.url + '")' ); else r.style.removeProperty( '--bg-own' );
     if ( this.coming ) this._fetch( this.picId );
+    this._both( scene );
     this.sync();
+  }
+
+  // a scene's day and night picture both, once the page is quiet: a change between the light and the dark
+  // look then swaps them at once, without the bare page showing until the other file has come
+  _both( scene ) {
+    if ( ! scene ) { this.both = null; return; }
+    if ( this.both && this.both.scene === scene ) return;
+    const both = this.both = { scene, pics: [] };
+    const go = () => { if ( this.both === both ) both.pics = [ 'day', 'night' ].map( ( when ) => { const im = new Image(); im.src = `themes/${ scene }_${ when }.jpg`; return im; } ); };
+    if ( document.readyState === 'complete' ) setTimeout( go, 300 ); else window.addEventListener( 'load', () => setTimeout( go, 3000 ), { once: true } );
   }
 
   _save( changes ) {

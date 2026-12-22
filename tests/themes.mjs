@@ -29,11 +29,16 @@
 //   plain    a page with no background chosen is untouched (no marks on <html>, the app's own background,
 //            no pictures' database)
 //   boot     the saved cats, and a saved scene at its strength, are on the page before the first paint;
+//            both pictures of the scene are fetched, so that a change of look swaps them at once;
 //            a change of region brings up the page's cover, opens the other region with the background
 //            on from the start, and the cover goes; the address's backdrop=... shows a background
 //            without saving it
 // usage: node tests/themes.mjs [--site DIR | --url URL] [--only tokens,layout,...] [--numbers]   -> "THEMES: PASS|FAIL"
+//        --fast   every part, side by side in browsers of their own (about a third of the time)
+//        --views skull,arm,...   of the parts model and notes only these views (see VIEWS)
+import os from 'node:os';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadPlaywright, serve, openApp, launchArgs, dismissHints, bonePoint } from './ipad/lib.mjs';
 
@@ -48,6 +53,34 @@ const MUSCLE_VIEW = 'mix-upper_limb--bone-muscle-ligament-nerve';
 // glance. Where today's own weaker look gives less than this (a dark muscle view on the dark page), nine
 // tenths of that is asked.
 const OWN_EDGE = 20;
+// where the model is measured: the section, how the iPad is held, outlines on or off, and whether the
+// hardest pictures a student could choose are tried there too
+const VIEWS = {
+  skull: [ 'skull', 'portrait', 1, true ], 'skull-wide': [ 'skull', 'landscape', 1, false ], 'skull-plain': [ 'skull', 'portrait', 0, true ],
+  arm: [ MUSCLE_VIEW, 'portrait', 1, true ], 'arm-wide': [ MUSCLE_VIEW, 'landscape', 0, false ]
+};
+const views = arg( '--views' ) ? arg( '--views' ).split( ',' ) : Object.keys( VIEWS );
+
+// --fast: each part (and each view) in a process of its own. A browser keeps one core busy (it draws in
+// software here), so as many run at once as there are cores, less one
+if ( args.includes( '--fast' ) ) {
+  const pick = [ '--only', '--views' ], rest = args.filter( ( a, i ) => a !== '--fast' && ! pick.includes( a ) && ! pick.includes( args[ i - 1 ] ) ); // it runs every part
+  const jobs = [ ...Object.keys( VIEWS ).filter( ( v ) => VIEWS[ v ][ 3 ] ).map( ( v ) => [ '--only', 'model,notes', '--views', v ] ), [ '--only', 'files,tokens,layout' ], [ '--only', 'own,plain,boot' ],
+    ...Object.keys( VIEWS ).filter( ( v ) => ! VIEWS[ v ][ 3 ] ).map( ( v ) => [ '--only', 'model,notes', '--views', v ] ) ]; // the long ones first
+  let bad = 0;
+  const one = ( job ) => new Promise( ( ok ) => {
+    const t0 = Date.now(), child = spawn( process.execPath, [ fileURLToPath( import.meta.url ), ...rest, ...job ] );
+    let out = ''; child.stdout.on( 'data', ( d ) => { out += d; } ); child.stderr.on( 'data', ( d ) => { out += d; } );
+    child.on( 'close', ( code ) => {
+      if ( code !== 0 ) bad ++;
+      console.log( out.trim().split( '\n' ).filter( ( l ) => ! l.startsWith( 'THEMES:' ) ).join( '\n' ) + `\n(${ job.slice( 1 ).join( ' ' ) }: ${ code === 0 ? 'passed' : 'FAILED' }, ${ Math.round( ( Date.now() - t0 ) / 1000 ) } s)` );
+      ok();
+    } );
+  } );
+  await Promise.all( Array.from( { length: Math.max( 1, Math.min( jobs.length, os.cpus().length - 1 ) ) }, async () => { while ( jobs.length ) await one( jobs.shift() ); } ) );
+  console.log( 'THEMES: ' + ( bad ? `FAIL (${ bad } of its runs)` : 'PASS' ) );
+  process.exit( bad ? 1 : 0 );
+}
 
 const { chromium } = loadPlaywright();
 const site = arg( '--url' ) ? null : await serve( arg( '--site' ) || path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..' ) );
@@ -389,8 +422,8 @@ if ( run( 'layout' ) ) {
 
 // ---- model and notes pictures -----------------------------------------------------------------------
 if ( run( 'model' ) || run( 'notes' ) ) {
-  const views = [ [ 'skull', 'portrait', 1, true ], [ 'skull', 'landscape', 1, false ], [ 'skull', 'portrait', 0, true ], [ MUSCLE_VIEW, 'portrait', 1, true ], [ MUSCLE_VIEW, 'landscape', 0, false ] ];
-  for ( const [ section, orient, outline, hard ] of views ) {
+  for ( const v of views ) if ( ! VIEWS[ v ] ) fail( 'model', `there is no view "${ v }" (${ Object.keys( VIEWS ).join( ', ' ) })` );
+  for ( const [ section, orient, outline, hard ] of views.map( ( v ) => VIEWS[ v ] ).filter( Boolean ) ) {
     const { ctx, page } = await open( `?section=${ section }&lang=vi&outline=${ outline }`, orient );
     const where = `${ section === 'skull' ? 'skull' : 'arm with muscles, ligaments, nerves' } ${ orient } outlines ${ outline ? 'on' : 'off' }`;
     const pics = run( 'notes' ) && section === 'skull' && !! outline, ref = { live: {}, pic: {} };
@@ -583,6 +616,9 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
       const at = await page.evaluate( () => window.__backdropAtStart ), want = [ back, calm, null ].join();
       if ( at !== want ) fail( 'boot', `the saved ${ back } was not on the page before the first paint ("${ at }", should be "${ want }")` );
     }
+    // both pictures of a scene are fetched soon after the start, so a change of look swaps them at once
+    const last = SCENES[ SCENES.length - 1 ];
+    if ( last && ! await page.waitForFunction( ( files ) => files.every( ( f ) => performance.getEntriesByType( 'resource' ).some( ( e ) => e.name.endsWith( f ) && e.responseEnd > 0 ) ), sceneFiles( last ), { timeout: 30000 } ).then( () => true, () => false ) ) fail( 'boot', `the ${ last }'s day and night picture are not both there after the start` );
     // a change of region goes through the page's own cover (index.html) and a new load: with a background
     // saved, the cover comes up, the other region opens, the cover goes, and the background was there from the start
     const from = await page.evaluate( () => window.skullApp.section.id );
