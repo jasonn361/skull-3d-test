@@ -226,6 +226,35 @@ export const LAYOUT_CHECKS = [
     },
   },
   {
+    id: 'besidelist', title: 'Upright, the parts list open: what is picked from it stands beside it, also when its layer was off and when a layer is added', orientations: [ 'portrait' ], query: '?section=upper_limb&lang=vi',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const calm = async () => { await p.waitForTimeout( 900 ); await p.waitForFunction( () => { const v = window.skullApp?.viewer, still = v?.level && ! v.moving && ! v._offT && ! v.tween && ! v._planJob && ! v._ap?.anim; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 90000, polling: 200 } ); };
+      const view = async ( layer ) => { await p.waitForFunction( ( l ) => window.skullApp?.section?.id?.includes( l ) && window.skullApp.viewer?.parts?.size > 0 && window.skullApp.viewer.level, layer, { timeout: 90000 } ); await L.waitReady( p ); await calm(); };
+      // the picked part's points on the screen, and the open list's right edge
+      const state = () => p.evaluate( () => {
+        const v = window.skullApp.viewer, x = v.parts.get( v.selected ), P = v.camera.position.clone(), at = x?.mesh.geometry.getAttribute( 'position' ), d = document.getElementById( 'parts-drawer' ); let l = 1e9, r = - 1e9, n = 0, under = 0;
+        if ( ! x ) return null;
+        const edge = d.hidden ? 0 : d.getBoundingClientRect().right;
+        v.camera.updateMatrixWorld(); x.mesh.updateWorldMatrix( true, false );
+        for ( let i = 0, k = Math.max( 1, Math.floor( at.count / 400 ) ); i < at.count; i += k ) { P.fromBufferAttribute( at, i ).applyMatrix4( x.mesh.matrixWorld ).project( v.camera ); const X = ( P.x + 1 ) / 2 * v.width; l = Math.min( l, X ); r = Math.max( r, X ); n ++; if ( X < edge ) under ++; }
+        return { id: v.selected, x: [ Math.round( l ), Math.round( r ) ], list: Math.round( edge ), under: Math.round( 100 * under / n ), off: Math.round( ( l + r ) / 2 - ( edge + v.width ) / 2 ), spread: v.apart.on };
+      } );
+      await L.setList( p, true );
+      await p.locator( '#parts-search' ).fill( 'cơ nhị đầu cánh tay' ); await p.waitForTimeout( 900 );
+      await p.locator( '#parts-other button' ).filter( { hasText: /^Cơ nhị đầu cánh tay/i } ).first().tap();
+      await view( 'muscle' ); let s = await state(); await t.shot( 'found' );
+      // (its middle at most 60 px off the middle of what the list leaves free: without the list counted it is about 160)
+      t.ok( s?.id === 'muscle.biceps_brachii_r' && s.list > 0 && s.under === 0 && Math.abs( s.off ) < 60, 'a muscle found in a layer that was off stands in the middle of the area beside the open list', j( s ) );
+      await p.evaluate( () => { const v = window.skullApp.viewer; if ( v.apart.on ) v.setApart( false, 0 ); } ); await calm();
+      s = await state(); t.ok( s.under === 0 && Math.abs( s.off ) < 60, 'put back: still beside the list', j( s ) );
+      await p.locator( '#layer-slot .layer-bar-chip' ).filter( { hasText: /^Thần kinh/i } ).tap();
+      await view( 'nerve' ); const n = await state(); await t.shot( 'layer-added' );
+      t.ok( n?.id === s.id && Math.abs( n.x[ 0 ] - s.x[ 0 ] ) <= 6 && Math.abs( n.x[ 1 ] - s.x[ 1 ] ) <= 6, 'the nerves added from the list: the muscle stays where it stood', j( [ s, n ] ) );
+    },
+  },
+  {
     id: 'round', title: 'A round of questions fills the screen; leaving it goes back to where it was started', query: '?lang=vi',
     async run( t ) {
       const p = t.page;

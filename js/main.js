@@ -1028,7 +1028,7 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
-      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1,
+      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, beside: uprightInset,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
@@ -2912,6 +2912,9 @@ function applyViewPresets() {
     // and brought into view like a pick from the list. carried: a layer or region alone, where the selection and the
     // camera stay as well)
     const kept = SELFTEST ? null : takeView(), carried = params.has( 'select' ) ? null : kept;
+    // (upright, the list open over the stage: the part it found in another layer or region is framed beside the list, and
+    // a view that stood beside it on the page before does so here: see framingStarts)
+    if ( ( kept?.beside || params.has( 'select' ) ) && drawerOpen() && ! isWide() && ! isPhone() ) { uprightInset = true; updateInsets( false, false ); }
     if ( kept ) {
       const there = kept.hidden.filter( ( k ) => viewer.parts.has( k ) );
       if ( kept.only && viewer.parts.has( kept.selected ) ) viewer.isolate( kept.selected );

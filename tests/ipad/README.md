@@ -36,6 +36,7 @@ landscape 1080x810), with touch only, and go through:
 | `rail` | a note page beside the rail: every place on the rail leaves it, and what was drawn stays |
 | `mynotes` | "My notes" stands in the card's place and gives it back |
 | `standwhole` | A model that stood whole on the screen stands whole beside the review's dashboard and My notes too, and goes back when they close |
+| `besidelist` | upright, with the parts list open over the model: a muscle found in a layer that was off stands in the middle of the area beside the list, and stays where it is when a layer is added from the list |
 | `round` | a round of questions fills the screen; leaving it goes back to where it was started |
 | `musclecard` | a muscle's card: Play can be tapped without scrolling, the button keeps its width while it plays; each fact stands under its label in a table and no label is said twice (muscles and ligaments, both languages) |
 | `phone` | a phone, upright (390x844) and on its side (844x390), by real taps: list, card, layers, look, language, turning it |
