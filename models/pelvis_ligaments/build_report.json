@@ -20,7 +20,7 @@
    "file": "models/pelvis_ligaments/ligaments_low.glb",
    "triangles": 4040,
    "vertices": 2040,
-   "bytes": 173048,
+   "bytes": 195872,
    "bbox": {
     "min": [
      -0.086832,
@@ -38,7 +38,7 @@
    "file": "models/pelvis_ligaments/ligaments_medium.glb",
    "triangles": 8074,
    "vertices": 4057,
-   "bytes": 318416,
+   "bytes": 357400,
    "bbox": {
     "min": [
      -0.086855,
@@ -56,7 +56,7 @@
    "file": "models/pelvis_ligaments/ligaments_full.glb",
    "triangles": 14122,
    "vertices": 7081,
-   "bytes": 536224,
+   "bytes": 599428,
    "bbox": {
     "min": [
      -0.086754,
