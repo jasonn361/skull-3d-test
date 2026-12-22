@@ -5,7 +5,7 @@
 // neither acts on, stretches, pulls nor carries them (no moving bone under them).
 // usage: NODE_PATH=$(npm root -g) node tests/motion_clip.mjs URL_WITH_?section=ID [muscle ids...]
 // FAIL when a Play moves an unrelated muscle by more than 2 mm (person 2026-12-18: the pelvic floor swung round with
-// the biceps), when a muscle ends with more than MAX_SHARE percent of its surface inside others (default 25: a gross
+// the biceps), when a muscle ends with more than MAX_SHARE percent of its surface inside others (default 20: a gross
 // clip; deep turns at the shoulder and the spine still leave pockets), or when the page throws.
 // Last lines: the view's sum in square centimetres, to hold against the live site's (it must not grow), and
 // "MOTION CLIP: PASS|FAIL".
@@ -13,7 +13,7 @@
 // the same overlap counted 5 points or 83)
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { noDraw, share } from './motion_opts.mjs';
-const url = new URL(process.argv[2]), only = process.argv.slice(3), MAX_SHARE = +(process.env.MAX_SHARE || 25);
+const url = new URL(process.argv[2]), only = process.argv.slice(3), MAX_SHARE = +(process.env.MAX_SHARE || 20);
 url.searchParams.set('level', process.env.LEVEL || 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));
