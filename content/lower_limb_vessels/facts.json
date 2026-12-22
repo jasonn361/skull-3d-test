@@ -3838,6 +3838,25 @@
    ]
   },
   {
+   "id": "f.lower_limb_vessels.artery_fibular.perforating_branch",
+   "about": "artery.fibular.perforating_branch",
+   "kind": "branch",
+   "text": {
+    "vi": "Nhánh xuyên của động mạch mác đi qua lỗ ở phần dưới màng gian cốt cẳng chân ra khu cẳng chân trước.",
+    "en": "The perforating branch of the fibular artery passes through the opening in the lower part of the interosseous membrane into the front of the leg."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-interosseous-membrane-leg"
+    }
+   ]
+  },
+  {
    "id": "f.lower_limb_vessels.artery_fibular.calcaneal_branches",
    "about": "artery.fibular.calcaneal_branches",
    "kind": "branch",

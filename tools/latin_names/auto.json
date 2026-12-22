@@ -1620,9 +1620,9 @@
 "ta_en": "sagittal suture"
 },
 "joint.spheno_occipital": {
-"la": "synchondrosis",
-"ta": "A03.0.00.016",
-"ta_en": "synchondrosis"
+"la": "synchondrosis sphenooccipitalis",
+"ta": "A03.1.05.002",
+"ta_en": "spheno-occipital synchondrosis"
 },
 "joint.sphenofrontal_suture": {
 "la": "sutura sphenofrontalis",
@@ -1673,6 +1673,16 @@
 "la": "articulatio temporomandibularis",
 "ta": "A03.1.07.001",
 "ta_en": "temporomandibular joint"
+},
+"joint.temporozygomatic_suture": {
+"la": "sutura temporozygomatica",
+"ta": "A03.1.02.024",
+"ta_en": "temporozygomatic suture"
+},
+"joint.transverse_palatine_suture": {
+"la": "sutura palatina transversa",
+"ta": "A03.1.02.033",
+"ta_en": "transverse palatine suture"
 },
 "joint.xiphisternal": {
 "la": "symphysis xiphosternalis",

@@ -211,6 +211,7 @@ BRANCHES = {
     'Descending branch of lateral circumflex femoral artery': ('descending_branch', 'nhánh xuống động mạch mũ đùi ngoài', 'descending branch of the lateral circumflex femoral artery'),
     'built:circumflex_fibular_branch': ('circumflex_fibular_branch', 'nhánh mũ mác', 'circumflex fibular branch'),
     'Calcaneal branches of posterior tibial artery.r': ('calcaneal_branches', 'các nhánh gót động mạch chày sau', 'calcaneal branches of the posterior tibial artery'),
+    'Fibular artery.r#1': ('perforating_branch', 'nhánh xuyên động mạch mác', 'perforating branch of the fibular artery'),
     'Calcaneal branches of fibular artery.r': ('calcaneal_branches', 'các nhánh gót động mạch mác', 'calcaneal branches of the fibular artery'),
     'Superficial branch of medial plantar artery.r': ('superficial_branch', 'nhánh nông động mạch gan chân trong', 'superficial branch of the medial plantar artery'),
     'Perforating branches of plantar metatarsal arteries.r': ('perforating_branches', 'các nhánh xuyên động mạch gan đốt bàn chân', 'perforating branches of the plantar metatarsal arteries'),
@@ -635,6 +636,10 @@ BRANCH_FACTS = {
     ('artery.posterior_tibial', 'calcaneal_branches'): (
         'Các nhánh gót của động mạch chày sau đi tới mặt trong của gót.',
         'The calcaneal branches of the posterior tibial artery run to the medial side of the heel.', [Y, 'wp-posterior-tibial-artery']),
+    ('artery.fibular', 'perforating_branch'): (
+        'Nhánh xuyên của động mạch mác đi qua lỗ ở phần dưới màng gian cốt cẳng chân ra khu cẳng chân trước.',
+        'The perforating branch of the fibular artery passes through the opening in the lower part of the interosseous membrane into the front of the leg.',
+        [Y, 'wp-interosseous-membrane-leg']),
     ('artery.fibular', 'calcaneal_branches'): (
         'Các nhánh gót của động mạch mác đi tới mặt ngoài của gót.',
         'The calcaneal branches of the fibular artery run to the lateral side of the heel.', [Y, 'wp-fibular-artery']),

@@ -33,16 +33,17 @@ ROUTES = {
     'Femoral artery.r#0+': {'way': [(-.0582, .5720, -.0064), (-.0600, .5627, -.0134), 'end']},
     'Popliteal artery.r#0': {'way': [
         'start', (-.0600, .5627, -.0134), (-.0618, .5550, -.0190), (-.0660, .5400, -.0262), (-.0715, .5200, -.0315),
-        (-.0742, .5000, -.0340), (-.0748, .4800, -.0390), (-.0750, .4700, -.0440), (-.0756, .4600, -.0508),
-        (-.0776, .4400, -.0580), (-.0785, .4300, -.0605), (-.0795, .4200, -.0618), (-.0812, .4100, -.0640),
-        (-.0825, .4000, -.0622), (-.0835, .3920, -.0597), (-.0848, .3882, -.0572), (-.0882, .3852, -.0518), (-.0922, .3820, -.0478),
+        (-.0742, .5000, -.0340), (-.0748, .4800, -.0390), (-.0758, .4700, -.0440), (-.0765, .4590, -.0498), (-.0769, .4510, -.0529),
+        (-.0775, .4430, -.0551), (-.0780, .4350, -.0567), (-.0787, .4270, -.0584), (-.0796, .4190, -.0602), (-.0811, .4110, -.0614),
+        (-.0831, .4030, -.0610), (-.0851, .3950, -.0594), (-.0868, .3880, -.0558), (-.0888, .3848, -.0514), (-.0922, .3820, -.0478),
         (-.0946, .3790, -.0478), (-.0950, .3744, -.0484), 'end']},
     # behind the artery, between it and the tibial nerve, a little lateral above the knee: "tĩnh mạch khoeo ở sau và ngoài
-    # động mạch, thần kinh chày ở sau và ngoài tĩnh mạch" (Y Hà Nội); medial to it at its beginning (Gray's)
+    # động mạch, thần kinh chày ở sau và ngoài tĩnh mạch" (Y Hà Nội); medial to it at its beginning (Gray's). At the joint
+    # line the three lie one behind the other between the heads of gastrocnemius; below it the nerve crosses to the inner side
     'Femoral vein.r#0': {'way': ['start', (-.0652, .5685, -.0140), (-.0655, .5800, -.0060)]},
     'Popliteal vein.r#0': {'way': [
-        'start', (-.0785, .4091, -.0694), (-.0795, .4200, -.0682), (-.0778, .4300, -.0667), (-.0768, .4400, -.0642),
-        (-.0780, .4600, -.0570), (-.0788, .4700, -.0498), (-.0790, .4800, -.0440), (-.0795, .5000, -.0380),
+        'start', (-.0808, .4091, -.0671), (-.0822, .4190, -.0655), (-.0818, .4270, -.0635), (-.0804, .4350, -.0621), (-.0793, .4430, -.0608),
+        (-.0783, .4510, -.0590), (-.0776, .4590, -.0564), (-.0779, .4670, -.0525), (-.0786, .4750, -.0480), (-.0790, .4830, -.0438), (-.0795, .5000, -.0380),
         (-.0775, .5200, -.0345), (-.0718, .5400, -.0295), (-.0664, .5550, -.0240), (-.0652, .5685, -.0140), 'end']},
     # "Động mạch đi xuống ... trên bề mặt của cơ lược và cơ khép ngắn ...; từ đây, nó đi xuống trong khe giữa cơ khép dài và
     # cơ khép lớn" (Y Hà Nội); its last branch pierces adductor magnus
@@ -82,8 +83,8 @@ ROUTES = {
     'Inferior lateral genicular artery.r#0': {'on': {'start': (-.0785, .4320, -.0600)}, 'way': [
         'start', (-.0785, .4320, -.0600), (-.0865, .4325, -.0580), (-.0960, .4305, -.0555), (-.1085, .4275, -.0480), (-.1150, .4268, -.0360),
         (-.1160, .4280, -.0230), (-.1135, .4315, -.0100), (-.1085, .4375, .0005)]},
-    'Genicular veins.r#1': {'way': ['start', (-.0772, .4460, -.0628), (-.0690, .4365, -.0620), (-.0590, .4235, -.0635), (-.0480, .4155, -.0565), (-.0405, .4115, -.0440), (-.0402, .4110, -.0310)]},
-    'Genicular veins.r#2': {'way': ['start', (-.0772, .4440, -.0632), (-.0870, .4378, -.0595), (-.0970, .4355, -.0570), (-.1095, .4325, -.0495), (-.1165, .4315, -.0370), (-.1178, .4322, -.0230), (-.1165, .4330, -.0090)]},
+    'Genicular veins.r#1': {'way': ['start', (-.0789, .4460, -.0602), (-.0690, .4365, -.0600), (-.0590, .4235, -.0635), (-.0480, .4155, -.0565), (-.0405, .4115, -.0440), (-.0402, .4110, -.0310)]},
+    'Genicular veins.r#2': {'way': ['start', (-.0792, .4440, -.0606), (-.0870, .4378, -.0595), (-.0970, .4355, -.0570), (-.1095, .4325, -.0495), (-.1165, .4315, -.0370), (-.1178, .4322, -.0230), (-.1165, .4330, -.0090)]},
     'Genicular veins.r#3': {'way': ['start', (-.0800, .5070, -.0365), (-.0880, .5030, -.0340), (-.0960, .4990, -.0325), (-.1060, .4945, -.0275)]},
     # ---------------------------------------------------------------- lower leg, front
     # on the front of the interosseous membrane beside the deep fibular nerve, between tibialis anterior and extensor
@@ -96,10 +97,10 @@ ROUTES = {
         (-.0962, .2700, -.0275), (-.0970, .2900, -.0265), (-.0975, .3100, -.0262), (-.0990, .3300, -.0268), (-.1010, .3450, -.0280),
         (-.1030, .3550, -.0292), (-.1042, .3640, -.0318), (-.1032, .3725, -.0362), (-.1000, .3780, -.0425), (-.0968, .3822, -.0465), (-.0910, .3850, -.0500), 'end']},
     'Anterior tibial veins.r#0': {'way': [
-        (-.0935, .1300, -.0262), (-.0988, .1500, -.0296), (-.1005, .1700, -.0325), (-.1002, .2000, -.0330), (-.1003, .2200, -.0312), (-.1030, .2500, -.0296),
-        (-.1045, .2700, -.0297), (-.1050, .2900, -.0300), (-.1050, .3100, -.0305), (-.1050, .3300, -.0308), (-.1048, .3450, -.0304), (-.1060, .3560, -.0318),
+        (-.0935, .1300, -.0262), (-.0988, .1500, -.0296), (-.1005, .1700, -.0325), (-.1002, .2000, -.0330), (-.1003, .2200, -.0312), (-.1008, .2500, -.0283),
+        (-.1003, .2700, -.0276), (-.1003, .2900, -.0280), (-.1012, .3100, -.0280), (-.1032, .3300, -.0288), (-.1045, .3450, -.0303), (-.1060, .3560, -.0318),
         (-.1032, .3665, -.0355), (-.0985, .3700, -.0412), (-.0948, .3744, -.0428), (-.0908, .3785, -.0442), (-.0868, .3820, -.0515),
-        (-.0815, .3855, -.0572), (-.0785, .3880, -.0592), (-.0772, .3920, -.0610), (-.0765, .4000, -.0632), (-.0785, .4091, -.0694), 'end']},
+        (-.0820, .3850, -.0568), (-.0808, .3900, -.0600), (-.0803, .3950, -.0628), (-.0801, .4030, -.0660), (-.0808, .4091, -.0671), 'end']},
     'Dorsalis pedis artery.r#0': {'way': [(-.0800, .0700, .0125), (-.0818, .0752, .0000), (-.0815, .0790, -.0080), (-.0800, .0850, -.0148), 'end']},
     # ---------------------------------------------------------------- lower leg, back
     # behind tibialis posterior, then flexor digitorum longus, in front of soleus, the tibial nerve lateral to it (Y Hà
@@ -236,13 +237,30 @@ BESIDE = [
     ('vein.popliteal', (.555, .400), 'artery.popliteal', 9.0, 'the vein lies on the artery'),
     ('vein.femoral', (.880, .570), 'artery.femoral', 16.0, 'the vein lies beside, then behind the artery'),
     ('vein.deep_femoral', (.815, .610), 'artery.deep_femoral', 12.0, 'a deep vein runs with the artery of its name'),
+    ('Great saphenous vein.r#0', (.360, .095), 'nerve.saphenous', 8.0, 'the saphenous nerve runs with it down the leg'),
+    ('vein.small_saphenous', (.260, .080), 'nerve.sural', 9.0, 'the sural nerve runs with it'),
 ]
 
-ROWS = []
+OUT, IN, AHEAD = (-1, 0, 0), (1, 0, 0), (0, 0, 1)
+ROWS = [
+    (('y', .845), IN, ['nerve.femoral', 'artery.femoral', 'vein.femoral'], 'in the femoral triangle, from the outer to the inner side: nerve, artery, vein'),
+    (('y', .780), IN, ['nerve.saphenous', 'artery.femoral'], 'the saphenous nerve enters the adductor canal on the outer side of the artery'),
+    (('y', .640), IN, ['artery.femoral', 'nerve.saphenous'], 'in the adductor canal the saphenous nerve crosses the artery to its inner side'),
+    (('y', .860), IN, ['nerve.sciatic', 'artery.inferior_gluteal'], 'the inferior gluteal vessels lie medial to the sciatic nerve'),
+    (('y', .500), (.6, 0, .8), ['nerve.tibial', 'vein.popliteal', 'artery.popliteal'], 'in the back of the knee, from the skin inwards: nerve, vein, artery'),
+    (('y', .443), AHEAD, ['nerve.tibial', 'vein.popliteal', 'artery.popliteal'], 'at the joint line the three lie one behind the other'),
+    (('y', .400), OUT, ['nerve.tibial', 'vein.popliteal', 'artery.popliteal'], 'below the joint the nerve has crossed to the inner side'),
+    (('y', .300), OUT, ['artery.posterior_tibial', 'nerve.tibial'], 'the tibial nerve has crossed the artery to its outer side'),
+    (('y', .090), OUT, ['muscle.flexor_digitorum_longus', 'artery.posterior_tibial', 'vein.posterior_tibial', 'nerve.tibial', 'muscle.flexor_hallucis_longus'],
+     'behind the medial malleolus: flexor digitorum longus, artery, vein, nerve, flexor hallucis longus'),
+    (('y', .300), OUT, ['artery.anterior_tibial', 'nerve.deep_fibular'], 'the deep fibular nerve lies on the outer side of the artery'),
+    (('z', .000), OUT, ['artery.dorsalis_pedis', 'nerve.deep_fibular'], 'on the foot the deep fibular nerve lies on the outer side of the artery'),
+    (('z', -.010), OUT, ['artery.medial_plantar', 'nerve.medial_plantar'], 'the medial plantar nerve lies on the outer side of its artery'),
+    (('z', -.018), OUT, ['nerve.lateral_plantar', 'artery.lateral_plantar'], 'the lateral plantar nerve lies on the inner side of its artery'),
+    (('y', .120), OUT, ['muscle.calcaneal_tendon', 'vein.small_saphenous'], 'the small saphenous vein ascends on the outer side of the calcaneal tendon'),
+    (('y', .085), AHEAD, ['tibia', 'vein.great_saphenous'], 'the great saphenous vein ascends in front of the medial malleolus'),
+]
 
 EXCEPT = [
-    # the nerve model's fault, not the vein's: it runs the saphenous nerve medial to the femoral vessels in the groin
-    ('vein.femoral', 'nerve.saphenous'),
-    # and the femoral nerve behind the femoral artery instead of lateral to it, where the deep femoral vein has to cross
-    ('vein.deep_femoral', 'nerve.femoral'), ('vein.medial_circumflex_femoral', 'nerve.femoral'),
+    ('vein.great_saphenous', 'cremaster'),      # the cord hangs down in front of the thigh and beside the vein, it is no muscle the vein runs on
 ]
