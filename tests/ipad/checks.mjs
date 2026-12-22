@@ -2137,18 +2137,18 @@ export const CHECKS = [
     // counted: two parts that touch, neither of them selected, that go to different places. Next to it the same
     // region on its own, planned from the same side. Then a real pick, and the spread kept, with a part selected and
     // with none, while regions and layers are added and taken away.
-    id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, and it is kept when regions change', orientations: [ 'portrait' ],
+    id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, a pick from the list keeps the angle, and it is kept when regions change', orientations: [ 'portrait' ],
     async run( t ) {
-      // [ view, its regions, every nth part ]
+      // [ view, its regions, every nth part, parts asked too ]
       const VIEWS = [
         [ 'mix-skull-upper_limb--bone', [ 'skull', 'upper_limb' ], 4 ],
-        [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebral_column', 'thorax', 'upper_limb' ], 4 ],
+        [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebral_column', 'thorax', 'upper_limb' ], 4, [ 'rib_3_r', 'rib_6_r', 'cartilage.costal_3_r' ] ],
         [ 'leg_pelvis_view', [ 'pelvis', 'lower_limb' ], 2 ],
         [ 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone', [ 'skull', 'vertebral_column', 'pelvis', 'thorax', 'upper_limb', 'lower_limb' ], 8 ],
       ];
-      for ( const [ id, regions, nth ] of VIEWS ) {
+      for ( const [ id, regions, nth, also = [] ] of VIEWS ) {
         const { ctx, page } = await t.open( '?section=' + id );
-        const r = await page.evaluate( async ( [ regions, nth ] ) => {
+        const r = await page.evaluate( async ( [ regions, nth, also ] ) => {
           const app = window.skullApp, v = app.viewer;
           if ( app.spreadReady ) await app.spreadReady;
           const { SpreadWorld } = await import( new URL( 'js/spread.js', location.href ).href );
@@ -2168,12 +2168,12 @@ export const CHECKS = [
           const pairs = []; for ( const a of all ) for ( const b of W.near( a ) ) if ( a < b ) pairs.push( [ a, b ] );
           const open = ( to, a, b ) => { const x = to.get( a ) || [ 0, 0, 0 ], y = to.get( b ) || [ 0, 0, 0 ]; return Math.hypot( x[ 0 ] - y[ 0 ], x[ 1 ] - y[ 1 ], x[ 2 ] - y[ 2 ] ) > 0.0015; };
           const limb = ( k ) => /_limb$/.test( reg.get( k ) );
-          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
+          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], into: [], over: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
           for ( const id of regions ) { const A = await alone( id ), k = [ ...A.parts.keys() ][ 0 ], R = W.rulesOf ? W.rulesOf( k ) : W.R; if ( R.gapMax !== A.R.gapMax || R.railMax !== A.R.railMax ) out.rules.push( id ); }
           for ( const e of [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ] ) {
             W.look( e );
-            for ( let i = 0; i < all.length; i += nth ) {
-              const sel = all[ i ], mine = reg.get( sel ), A = await alone( mine ), P = W.planned( sel );
+            for ( const sel of all.filter( ( k, i ) => i % nth === 0 || also.includes( k ) ) ) {
+              const mine = reg.get( sel ), A = await alone( mine ), P = W.planned( sel );
               A.look( e );
               const Q = A.planned( sel ), rest = pairs.filter( ( [ a, b ] ) => a !== sel && b !== sel );
               const n = rest.filter( ( [ a, b ] ) => open( P.to, a, b ) ).length, was = rest.filter( ( [ a, b ] ) => A.parts.has( a ) && A.parts.has( b ) && open( Q.to, a, b ) ).length;
@@ -2181,17 +2181,64 @@ export const CHECKS = [
               out.n ++; out.more += Math.max( 0, n - was ); if ( n > was ) out.worst.push( [ n - was, sel ] );
               if ( ! limb( sel ) ) { out.limbN ++; if ( arm.length ) out.limb.push( sel + ' (' + arm[ 0 ].join( ' / ' ) + ')' ); }
               if ( P.left.length ) out.left.push( sel );
+              // (asked of the places themselves, not of the plan: a rib beside the arm once stood in the scapula and the plan did not say so)
+              const at = ( k ) => P.to.get( k ) || [ 0, 0, 0 ], in_ = all.flatMap( ( a, x ) => ( a === sel ? [] : all.slice( x + 1 ).filter( ( b ) => b !== sel && open( P.to, a, b ) && W.hits( a, at( a ), b, at( b ) ) ).map( ( b ) => a + ' / ' + b ) ) );
+              if ( in_.length ) out.into.push( sel + ' (' + in_[ 0 ] + ')' );
+              const over = W.covered( sel, e, P.to ); if ( over > 0.2 ) out.over.push( sel + ' ' + Math.round( 100 * over ) + '%' );
               await new Promise( ( ok ) => setTimeout( ok, 0 ) );
             }
           }
           if ( keep ) W.look( keep );
           out.worst = out.worst.sort( ( a, b ) => b[ 0 ] - a[ 0 ] ).slice( 0, 6 ).map( ( x ) => x[ 1 ] + ' +' + x[ 0 ] );
           return out;
-        }, [ regions, nth ] );
+        }, [ regions, nth, also ] );
         t.ok( ! r.rules.length, id + ': every region keeps its own spread distances', r.rules.join( ', ' ) );
         t.ok( ! r.left.length, id + ': no two parts are left inside each other (' + r.n + ' spreads)', r.left.join( ', ' ) );
-        t.ok( r.more / r.n <= 6, id + ': few joints open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 6)', r.worst.join( ', ' ) );
+        t.ok( ! r.into.length, id + ': no part stands in another one', r.into.slice( 0, 6 ).join( ', ' ) );
+        t.ok( ! r.over.length, id + ': the selected part is seen, at most a fifth of it covered', r.over.slice( 0, 6 ).join( ', ' ) );
+        t.ok( r.more / r.n <= 3.5, id + ': few joints open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 3.5)', r.worst.join( ', ' ) );
         if ( r.limbN ) t.ok( r.limb.length <= 0.15 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 85%)', r.limb.slice( 0, 6 ).join( ', ' ) );
+        await ctx.close();
+      }
+      // a pick from the list: with several regions on the view keeps its angle and the part comes into view (the camera
+      // used to turn to the way from the middle of the whole view to the part: the jaw from behind and above, with the
+      // arm on); one region alone still turns to the part
+      for ( const [ id, sels, stays ] of [ [ 'mix-skull-upper_limb--bone', [ 'mandible', 'scapula_r', 'occipital_bone' ], true ], [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebra_t9', 'rib_6_l' ], true ], [ 'skull', [ 'occipital_bone' ], false ] ] ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        await L.dismissHints( page );
+        for ( const sel of sels ) {
+          const r = await page.evaluate( async ( sel ) => {
+            const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+            if ( app.spreadReady ) await app.spreadReady;
+            const calm = async () => { let n = 0; for ( let i = 0; i < 300 && n < 4; i ++ ) { await wait( 200 ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
+            await calm();
+            const a = v._eyeDir(); app.pickFromList( sel ); await wait( 1000 ); await calm();
+            const e = v._eyeDir(), W = v._world( v._spreadKinds.size > 1 ? v._spreadKind( sel ) : null ), pts = v._partPoints( sel ), q = v.controls.target.clone(), n = v.insets;
+            let out = 0, all = 0; v.camera.updateMatrixWorld();
+            for ( let i = 0; i < pts.length; i += 30 ) { q.set( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] ).applyMatrix4( v.root.matrixWorld ).project( v.camera ); const x = ( q.x + 1 ) / 2 * v.width, y = ( 1 - q.y ) / 2 * v.height; all ++; if ( x < n.left || x > v.width - n.right || y < n.top || y > v.height - n.bottom ) out ++; }
+            return { turn: Math.round( Math.acos( Math.min( 1, a[ 0 ] * e[ 0 ] + a[ 1 ] * e[ 1 ] + a[ 2 ] * e[ 2 ] ) ) * 180 / Math.PI ), out: out / all, over: W.covered( sel, e, new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) ) ), on: v.apart.on };
+          }, sel );
+          t.ok( stays ? r.turn <= 1 : r.turn >= 30, id + ': ' + sel + ' picked from the list ' + ( stays ? 'keeps the angle of the view' : 'turns the view to it' ) + ' (' + r.turn + ' degrees)' );
+          t.ok( r.on && r.out <= 0.02 && r.over <= 0.2, id + ': ' + sel + ' picked from the list is in the free part of the picture and seen', JSON.stringify( r ) );
+        }
+        await t.shot( 'spreadmix-list-' + id.replace( /--.*/, '' ), page );
+        await ctx.close();
+      }
+      // found by the search in a layer that is off: the layer is added and the part shown from the same angle
+      {
+        const { ctx, page } = await t.open( '?section=mix-pelvis-lower_limb--bone&lang=en' );
+        await L.dismissHints( page );
+        const dir = () => page.evaluate( async () => { const v = window.skullApp.viewer; let n = 0; for ( let i = 0; i < 200 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 200 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT ? n + 1 : 0; } return v._eyeDir(); } );
+        await page.evaluate( () => { const v = window.skullApp.viewer, d = v._direction(); v.flyTo( { theta: d.theta + 0.9, phi: d.phi - 0.2, radius: 1.2, target: v.controls.target.clone() }, 0 ); } );
+        const a = await dir();
+        await page.evaluate( () => window.skullApp.setPartsOpen( true ) ); await page.waitForTimeout( 700 );
+        await page.fill( '#parts-search', 'acl' );
+        const hit = '#parts-drawer .other-hit[data-id="lig.anterior_cruciate"]';
+        await page.waitForSelector( hit, { timeout: 20000 } );
+        await Promise.all( [ page.waitForNavigation( { timeout: 60000 } ), page.tap( hit ) ] );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && window.skullApp.viewer.selected, null, { timeout: 120000 } );
+        const e = await dir(), turn = Math.round( Math.acos( Math.min( 1, a[ 0 ] * e[ 0 ] + a[ 1 ] * e[ 1 ] + a[ 2 ] * e[ 2 ] ) ) * 180 / Math.PI ), sel = await page.evaluate( () => window.skullApp.viewer.selected );
+        t.ok( /cruciate/.test( sel ) && turn <= 1, 'pelvis + leg, "acl" found in a layer that is off: shown from the angle the view had (' + turn + ' degrees)', sel );
         await ctx.close();
       }
       // a real pick, then regions and layers added and taken away while spread
