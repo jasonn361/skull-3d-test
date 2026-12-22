@@ -334,13 +334,19 @@ def around(P, names, p, q, up, sides, step=.8 * MM, wide=60 * MM, where=None):
     return S, N, np.zeros(A.shape), ok, place
 
 
-def ride(v, f, straps, gap, below=2.5 * MM, deep=6 * MM, tube=None, soft=4 * MM, bell=1.2, way=None, rounds=25):
+def along(u, e, step):
+    """places on edges longer than `step`, that far apart: both ends of the edge and the share of the way"""
+    m = np.maximum(np.ceil(np.linalg.norm(u[e[:, 0]] - u[e[:, 1]], axis=1) / step).astype(int) - 1, 0); i, j = np.repeat(e, m, axis=0).T; first = np.repeat(np.cumsum(m) - m, m); return i, j, ((np.arange(len(i)) - first + 1) / np.repeat(m + 1, m))[:, None]
+
+
+def ride(v, f, straps, gap, below=2.5 * MM, deep=6 * MM, tube=None, soft=4 * MM, bell=1.2, way=None, follows=None, rounds=25):
     """how a nerve, vein or tendon that crosses straps runs over them: its points are moved until they are `gap` clear of
     the outer faces. straps: (S, N, T) grids, or the faces of other parts (`front`, `around`). A branch that runs
     deeper than `below` under a strap passes under it and stays; of the others, points up to `deep` further down are
     brought up too. What belongs to one ring of a branch (within `tube`; else its own width) moves together, and the step
     is spread along the branch (a bell of `soft`, or `bell` times its height), also into the branches that leave it.
-    way: one direction for all, else each strap's normals. Returns the moved points and the greatest move"""
+    way: one direction for all, else each strap's normals. follows: points that only go along with what they are joined to,
+    wherever they lie. Returns the moved points and the greatest move"""
     from scipy.sparse import coo_matrix, csr_matrix
     from scipy.sparse.csgraph import connected_components, dijkstra
     u, back = np.unique(np.round(v, 6), axis=0, return_inverse=True); back = back.ravel(); g = back[f]; n = len(u); u0 = u.copy(); outs = []
@@ -355,20 +361,26 @@ def ride(v, f, straps, gap, below=2.5 * MM, deep=6 * MM, tube=None, soft=4 * MM,
     nb, branch = connected_components(graph(np.stack([face[o[k]], face[o[k + 1]]], 1), np.ones(len(k)), len(g)), directed=False); lab = np.zeros(n, int); lab[g.ravel()] = np.repeat(branch, 3)
     if tube is None:                                        # a round branch: its width from its volume and its surface
         a, b, c = (u[g[:, k]] for k in range(3)); x = np.cross(b - a, c - a); vol = np.abs(np.bincount(branch, (a * x).sum(1) / 6, nb)); area = np.bincount(branch, np.linalg.norm(x, axis=1) / 2, nb); tube = np.clip(4.8 * vol / np.maximum(area, 1e-12), 1.2 * MM, 3.5 * MM)[lab]
-    t = cKDTree(u); links = t.query_pairs(1 * MM, output_type='ndarray'); links = links[lab[links[:, 0]] != lab[links[:, 1]]]; e = np.concatenate([e, links]); G = graph(e, np.linalg.norm(u[e[:, 0]] - u[e[:, 1]], axis=1) + 1e-9, n); rings = [[j for j in q if lab[j] == lab[i]] for i, q in enumerate(t.query_ball_point(u, np.broadcast_to(tube, n)))]
+    t = cKDTree(u); links = t.query_pairs(1 * MM, output_type='ndarray'); links = links[lab[links[:, 0]] != lab[links[:, 1]]]; i, j, at = along(u, e, 1 * MM); near, q = cKDTree(u[i] * (1 - at) + u[j] * at).query(u, k=40, distance_upper_bound=1.2 * MM); other = np.isfinite(near) & (lab[i][np.minimum(q, len(i) - 1)] != lab[:, None]); k = np.where(other.any(1))[0]; q = q[k, other[k].argmax(1)]      # (on the light levels a branch meets the middle of a long edge)
+    links = np.concatenate([links, np.stack([k, i[q]], 1), np.stack([k, j[q]], 1)]); own = len(e); e = np.concatenate([e, links]); G = graph(e, np.linalg.norm(u[e[:, 0]] - u[e[:, 1]], axis=1) + 1e-9, n); rings = [[j for j in q if lab[j] == lab[i]] for i, q in enumerate(t.query_ball_point(u, np.broadcast_to(tube, n)))]
 
-    def over(k):
+    i, j, at = along(u, e[:own], 2 * MM)
+
+    def over(k, p):
         """height above the outer face of strap k where a point lies over it (else nan), and the normals there"""
-        O, N, T, edge, tr, place = outs[k]; _, i = tr.query(place(u)); r = u - O[i]; h = (r * N[i]).sum(1); return np.where((np.linalg.norm(r - h[:, None] * N[i], axis=1) < 1 * MM) & ~edge[i], h, np.nan), N[i], T[i]
+        O, N, T, edge, tr, place = outs[k]; _, i = tr.query(place(p)); r = p - O[i]; h = (r * N[i]).sum(1); return np.where((np.linalg.norm(r - h[:, None] * N[i], axis=1) < 1 * MM) & ~edge[i], h, np.nan), N[i], T[i]
 
     def needed():
-        s = np.zeros(n); D = np.zeros((n, 3))
+        p = np.concatenate([u, u[i] * (1 - at) + u[j] * at]); s = np.zeros(len(p)); D = np.zeros((len(p), 3))
         for k in range(len(outs)):
-            h, N, T = over(k); W = N if way is None else np.broadcast_to(unit(way), N.shape); x = np.nan_to_num(np.where(on[k] & (h < gap) & (h > -(T + below + deep)), (gap - h) / np.clip((N * W).sum(1), .5, 1), 0)); w = x > s; s[w] = x[w]; D[w] = W[w]
-        top = np.array([q[np.argmax(s[q])] for q in rings]); return D[top] * s[top, None]
+            h, N, T = over(k, p); W = N if way is None else np.broadcast_to(unit(way), N.shape); x = np.nan_to_num(np.where(np.concatenate([on[k], on[k][i]]) & (h < gap) & (h > -(T + below + deep)), (gap - h) / np.clip((N * W).sum(1), .5, 1), 0)); w = x > s; s[w] = x[w]; D[w] = W[w]
+        k = np.arange(n, len(p)); to, of = np.concatenate([np.arange(n), i, j]), np.concatenate([np.arange(n), k, k]); o = np.argsort(s[of], kind='stable'); best = np.zeros(n, int); best[to[o]] = of[o]      # what lacks between two points, both have to give
+        s, D = s[best], D[best]; top = np.array([q[np.argmax(s[q])] for q in rings]); return D[top] * s[top, None]
     on = []
     for k in range(len(outs)):                              # which branches pass over it
-        h, _, T = over(k); on.append(np.array([(lambda x: len(x) > 0 and np.median(x) > -(T.max() + below))(h[(lab == b) & (h > -(T.max() + max(below, 10 * MM) + deep)) & (h < 8 * MM)]) for b in range(nb)])[lab])
+        h, _, T = over(k, u); on.append(np.array([(lambda x: len(x) > 0 and np.median(x) > -(T.max() + below))(h[(lab == b) & (h > -(T.max() + max(below, 10 * MM) + deep)) & (h < 8 * MM)]) for b in range(nb)])[lab])
+    if follows is not None:
+        no = np.zeros(n, bool); no[back[follows]] = True; on = [o & ~no for o in on]
     d = needed(); most = np.linalg.norm(d, axis=1).max()
     if most < .03 * MM:
         return v, 0.
