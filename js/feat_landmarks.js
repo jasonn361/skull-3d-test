@@ -381,7 +381,7 @@ class LandmarkFeature {
   }
 
   // What stays when other organs lie over a landmark, seen from this pose: all of them, or the largest of the part's
-  // groups in the list (the heart; one lung) that leaves four fifths of its paint in sight, or else half of it, or the
+  // groups in the list (the heart; one lung) that leaves four fifths of its paint in sight, or else three fifths, or the
   // part alone (the face a lobe turns to the next one). { ids, names }; null: all of them. The other layers do not
   // count: they fade beside a pick.
   organOf( entry, pose ) {
@@ -395,8 +395,8 @@ class LandmarkFeature {
       .map( ( g ) => ( { names: g.names, ids: g.parts.filter( ( id ) => drawn.includes( id ) ) } ) )
       .filter( ( g ) => g.ids.length > 1 && g.ids.length < drawn.length ).sort( ( a, b ) => b.ids.length - a.ids.length );
     for ( const g of groups ) if ( ( g.seen = inSight( g.ids ) ) >= 0.8 ) return g;
-    if ( all.seen >= 0.5 ) return null;
-    return groups.find( ( g ) => g.seen >= 0.5 ) || { ids: [ entry.part ], names: v.parts.get( entry.part ).def };
+    if ( all.seen >= 0.6 ) return null;
+    return groups.find( ( g ) => g.seen >= 0.6 ) || { ids: [ entry.part ], names: v.parts.get( entry.part ).def };
   }
 
   // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame

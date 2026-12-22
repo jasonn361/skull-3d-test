@@ -114,3 +114,33 @@ export const seenNamed = async ( { after = false } = {} ) => {
   } finally { f.unmark(); v.flyTo = fly; v.suspended = false; }
   return rows;
 };
+
+// Every landmark of these layers' parts opened from its card's list, as a tap on its row does it: how much of its paint
+// stands in sight (px2 of the screen, by rays to its points) with everything of its own layer before it (the other
+// layers are glass beside a pick), and how much without.
+//   lot, of: only every of-th landmark, from the lot-th on
+// Gives [ { id, seen, alone, parts } ]; parts, how many parts of that layer are left on the screen.
+export const seenOpened = async ( { layers, lot = 0, of = 1 } ) => {
+  const app = window.skullApp, v = app.viewer, lm = app.landmarks, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+  for ( let i = 0; i < 600 && ! ( v.treesReady && lm.byId.size ); i ++ ) await wait( 100 );
+  app.state.depth = 'all'; lm.sync();
+  const ids = [ ...lm.byId ].filter( ( [ , entry ] ) => layers.includes( v.parts.get( entry.part )?.def.layer ) ).map( ( [ id ] ) => id ).filter( ( id, i ) => i % of === lot );
+  const measure = ( id ) => {
+    const part = lm.byId.get( id ).part, own = v.parts.get( part ).mesh, eye = v.camera.position.clone(), kind = v._spreadKind( part );
+    const drawn = [ ...v.parts ].filter( ( [ other, q ] ) => q.mesh && ! q.hidden && v._spreadKind( other ) === kind ).map( ( [ , q ] ) => q.mesh );
+    const px = ( meshes ) => Math.round( lm.pins._shows( id, eye, meshes, own ) || 0 );
+    return { id, seen: px( drawn.filter( ( m ) => m !== own ) ), alone: px( [] ), parts: drawn.length };
+  };
+  const open = ( id ) => { v.showAll(); lm.select( id, { source: 'list', ms: 0 } ); }, rows = [];
+  v.suspended = true;
+  try { for ( const id of ids ) { open( id ); await wait( 0 ); rows.push( measure( id ) ); } } finally { v.suspended = false; }
+  // (one that is covered as it opens is looked at again at rest: the parts over it may have moved away)
+  for ( const [ i, row ] of rows.entries() ) {
+    if ( row.seen >= row.alone / 2 ) continue;
+    open( row.id ); await wait( 200 );
+    for ( let k = 0; k < 100 && ( v.moving || v._planJob ); k ++ ) await wait( 50 );
+    rows[ i ] = measure( row.id );
+  }
+  v.showAll();
+  return rows;
+};

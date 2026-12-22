@@ -2,7 +2,7 @@
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
 import { carriedCheck } from './layers_fn.mjs';
-import { seenAsked, seenNamed } from './seen_fn.mjs';
+import { seenAsked, seenNamed, seenOpened } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -3185,6 +3185,27 @@ export const CHECKS = [
       await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1200 ); s = await state();
       t.ok( s.name === 'Pleura and pericardium', 'the switch is named in English in the English view', String( s.name ) );
       await ctx.close();
+    },
+  },
+  {
+    // (2026-12-22: 100 of the 181 landmarks of the chest's organs lay behind another organ when they were opened from the
+    // list, the grooves of the heart behind the lungs, the face a lobe turns to the next one behind that lobe.) Each opens
+    // from the side that shows most of it, with the organs before it out of the way: half of its paint and more is in sight
+    // (150 px2: the thinnest twigs, the septal branches of the coronary arteries, have no more).
+    id: 'organplace', title: 'A landmark of an organ or of the heart\'s vessels opens in sight, whatever lies over it', orientations: [ 'portrait' ],
+    async run( t ) {
+      const rows = ( await Promise.all( [ 0, 1 ].map( async ( lot ) => {
+        const { ctx, page } = await t.open( '?section=mix-thorax--organ-vessel' );
+        await L.dismissHints( page );
+        const out = await page.evaluate( seenOpened, { layers: [ 'organ', 'vessel' ], lot, of: 2 } );
+        await ctx.close();
+        return out;
+      } ) ) ).flat();
+      const bad = rows.filter( ( r ) => r.seen < 150 || r.seen < r.alone / 2 ).sort( ( a, b ) => a.seen - b.seen );
+      t.ok( rows.length >= 200, 'the landmarks of the chest\'s organs and of the heart\'s vessels are opened (' + rows.length + ')' );
+      t.ok( ! bad.length, 'every one of them is in sight (least ' + Math.min( ...rows.map( ( r ) => r.seen ) ) + ' px2)', bad.length + ': ' + bad.slice( 0, 8 ).map( ( r ) => r.id + ' ' + r.seen + ' of ' + r.alone + ' px2' ).join( ' | ' ) );
+      const few = rows.filter( ( r ) => r.parts > 1 ).length;
+      t.ok( few > rows.length / 2, 'most of them keep the organ round them on the screen (' + few + ')' );
     },
   },
 ];
