@@ -310,13 +310,14 @@ export function fitAudit( opt ) {
     if ( b.e.matches( CHOSEN ) && F.id !== 'card-tabs' && ! F.classList.contains( 'dash-nav' ) && f.height < 90 && b.r.height < 90 && painted( b.e ) === 'fill' ) {
       const up = b.r.top - f.top - F.clientTop, down = f.bottom - b.r.bottom - ( f.height - F.clientHeight - F.clientTop );
       if ( up >= 0 && down >= 0 && Math.abs( up - down ) > 1.5 ) add( 'uneven', b.e, label( b.e ), b.r, { with: keyOf( F ), up: rnd( up ), down: rnd( down ) } );
-      // (a switch: two or more choices side by side straight in the track; its ends as far from the edge as its top)
+      // (a switch: two or more choices side by side straight in the track, filling it; its ends as far from the edge as its
+      // top. A bar across the window or a toolbar with room at its ends is no switch)
       const row = b.e.parentElement === F ? [ ...F.children ].filter( ( x ) => shown( x ) && x.matches( CONTROLS ) ) : [];
       if ( row.length > 1 && row.every( ( x ) => Math.abs( R( x ).top - b.r.top ) < 2 ) && F.scrollWidth <= F.clientWidth + 1 ) {
         const ls = row.map( ( x ) => R( x ) ), first = Math.min( ...ls.map( ( r ) => r.left ) ), last = Math.max( ...ls.map( ( r ) => r.right ) );
-        const ends = [];
-        if ( Math.abs( b.r.left - first ) < 1 ) ends.push( b.r.left - f.left - F.clientLeft );
-        if ( Math.abs( b.r.right - last ) < 1 && last - first > f.width * 0.8 ) ends.push( f.right - b.r.right - ( f.width - F.clientWidth - F.clientLeft ) );
+        const ends = [], isSwitch = f.width < W - 2 && f.width - ( last - first ) <= 24;
+        if ( isSwitch && Math.abs( b.r.left - first ) < 1 ) ends.push( b.r.left - f.left - F.clientLeft );
+        if ( isSwitch && Math.abs( b.r.right - last ) < 1 ) ends.push( f.right - b.r.right - ( f.width - F.clientWidth - F.clientLeft ) );
         const off = ends.find( ( g ) => Math.abs( g - up ) > 1.5 );
         if ( up >= 0 && off !== undefined ) add( 'uneven', b.e, label( b.e ), b.r, { with: keyOf( F ), up: rnd( up ), end: rnd( off ) } );
       }
@@ -343,8 +344,14 @@ export function fitAudit( opt ) {
     if ( v && ! e.closest( '.np-page, .np-paper, .nb-leaf' ) ) {
       const pic = own ? null : e.querySelector( 'svg, img, canvas' ), r = own ? R( e ) : pic && pic.getBoundingClientRect();
       if ( r && r.width > 6 && r.height > 6 ) {
-        const by = c.chain.find( ( q ) => ( q.x && ! q.sx && ! /auto|scroll/.test( cs( q.e ).overflowX ) && ( q.l - r.left > 1.5 || r.right - q.r > 1.5 ) ) || ( q.y && ! q.sy && ! /auto|scroll/.test( cs( q.e ).overflowY ) && ( q.t - r.top > 1.5 || r.bottom - q.b > 1.5 ) ) );
-        const win = ! by && ! c.chain.some( ( q ) => q.sx || q.sy ) && ( r.left < - 1.5 || r.right > W + 1.5 || r.top < - 1.5 || r.bottom > H + 1.5 );
+        // (from the inside out, each way only as far as the first box that scrolls that way: a row there is scrolled in and out)
+        let inX = true, inY = true, by = null;
+        for ( const q of c.chain ) {
+          if ( /auto|scroll/.test( cs( q.e ).overflowX ) ) inX = false;
+          if ( /auto|scroll/.test( cs( q.e ).overflowY ) ) inY = false;
+          if ( ! by && ( ( inX && q.x && ( q.l - r.left > 1.5 || r.right - q.r > 1.5 ) ) || ( inY && q.y && ( q.t - r.top > 1.5 || r.bottom - q.b > 1.5 ) ) ) ) by = q;
+        }
+        const win = ! by && ( ( inX && ( r.left < - 1.5 || r.right > W + 1.5 ) ) || ( inY && ( r.top < - 1.5 || r.bottom > H + 1.5 ) ) );
         if ( by || win ) add( 'button-cut', e, label( e ) || e.getAttribute( 'aria-label' ) || e.id, r, { by: by ? keyOf( by.e ) : 'the window' } );
       }
     }
@@ -374,7 +381,7 @@ export function fitAudit( opt ) {
       break;
     }
     // a picture button partly under a panel (the words' own test is above)
-    if ( A.words || A.e.closest( POPUPS ) || cs( A.e ).pointerEvents === 'none' ) continue;
+    if ( A.words || A.e.closest( POPUPS ) || cs( A.e ).pointerEvents === 'none' || A.v.b - A.v.t < 4 ) continue; // (4 px: a sliver at a list's edge)
     const v = A.v, mx = ( v.l + v.r ) / 2, my = ( v.t + v.b ) / 2;
     let off = 0, who = null;
     const pts = [ [ mx, my ], [ v.l + 2, my ], [ v.r - 2, my ], [ mx, v.t + 2 ], [ mx, v.b - 2 ] ].filter( ( [ x, y ] ) => x >= 0 && y >= 0 && x < W && y < H );
