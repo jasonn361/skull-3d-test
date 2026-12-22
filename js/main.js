@@ -14,7 +14,7 @@ import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './reg
 import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
 import { SectionCard } from './card.js';
-import { readJson, joinManifests, allUrls } from './joined.js';
+import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
@@ -963,7 +963,7 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
-      apart: !! v.apart?.on, scale: v.spreadScale || 1,
+      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
@@ -1356,7 +1356,7 @@ let uprightInset = false;
 // out, the midline). The page works without it: every part is then its own unit.
 function loadSpreadFile() {
   if ( ! section.spreadUrl ) return Promise.resolve( null );
-  return readJson( section.spreadUrl ).catch( () => null );
+  return readSpread( section ).catch( () => null );
 }
 
 function loadTreeFile() {
@@ -2387,6 +2387,8 @@ function applyViewPresets() {
       }
       window.__skull.carriedView = carried;   // (the checks read it)
     }
+    // (spread with no part selected, a tap beside the model after a pick: the same, from the camera put back above)
+    if ( carried?.apart && ! carried.selected && carried.around ) viewer.apartAround( carried.around );
     viewer.requestRender();
   } finally { applyingViewPresets = false; }
 }

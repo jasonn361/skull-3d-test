@@ -1755,6 +1755,104 @@ export const CHECKS = [
     },
   },
   {
+    // (person, 2026-12-22: "the spread is broken if there are multiple regions toggled on") In a view of several
+    // regions what hangs together must go together, as it does in each region on its own: on 9.27.0 the forearm went
+    // and the hand stayed, half of the ribcage flew off, the scapula left the humerus. Every part of the body plans
+    // its spread (a sample in the large views) from the usual view and from the front, and the joints that open are
+    // counted: two parts that touch, neither of them selected, that go to different places. Next to it the same
+    // region on its own, planned from the same side. Then a real pick, and the spread kept, with a part selected and
+    // with none, while regions and layers are added and taken away.
+    id: 'spreadmix', title: 'Spread with several regions on: what hangs together stays together, and it is kept when regions change', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, its regions, every nth part ]
+      const VIEWS = [
+        [ 'mix-skull-upper_limb--bone', [ 'skull', 'upper_limb' ], 4 ],
+        [ 'mix-vertebral_column-thorax-upper_limb--bone', [ 'vertebral_column', 'thorax', 'upper_limb' ], 4 ],
+        [ 'leg_pelvis_view', [ 'pelvis', 'lower_limb' ], 2 ],
+        [ 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone', [ 'skull', 'vertebral_column', 'pelvis', 'thorax', 'upper_limb', 'lower_limb' ], 8 ],
+      ];
+      for ( const [ id, regions, nth ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        const r = await page.evaluate( async ( [ regions, nth ] ) => {
+          const app = window.skullApp, v = app.viewer;
+          if ( app.spreadReady ) await app.spreadReady;
+          const { SpreadWorld } = await import( new URL( 'js/spread.js', location.href ).href );
+          const W = v._world(), up = [ 0, 1, 0 ];
+          for ( const k of W.missing() ) W.solid( k );
+          const all = [ ...W.parts.keys() ], reg = new Map(), LAYER = Object.fromEntries( window.__skull.registry.regions.map( ( x ) => [ x.id, x.layer_of || [] ] ) );
+          for ( const m of v.manifest.members || [] ) { const of = LAYER[ m.id ] || [], home = of.find( ( x ) => regions.includes( x ) ) || m.id; for ( const k of m.parts ) if ( ! reg.has( k ) ) reg.set( k, home ); }
+          const lone = {};
+          const alone = async ( id ) => {
+            if ( lone[ id ] ) return lone[ id ];
+            const d = await ( await fetch( 'content/' + id + '_spread.json' ) ).json();
+            delete d.side; // (the mirror image of a limb is not drawn beside the other regions)
+            const A = lone[ id ] = new SpreadWorld( all.filter( ( k ) => reg.get( k ) === id ).map( ( k ) => W.parts.get( k ) ).map( ( q ) => ( { id: q.id, c: q.c, min: q.min, max: q.max } ) ), { ...d, rules: { aside: 1, ...d.rules } }, ( k ) => W.solid( k ), up );
+            for ( const k of A.missing() ) A.solid( k );
+            return A;
+          };
+          const pairs = []; for ( const a of all ) for ( const b of W.near( a ) ) if ( a < b ) pairs.push( [ a, b ] );
+          const open = ( to, a, b ) => { const x = to.get( a ) || [ 0, 0, 0 ], y = to.get( b ) || [ 0, 0, 0 ]; return Math.hypot( x[ 0 ] - y[ 0 ], x[ 1 ] - y[ 1 ], x[ 2 ] - y[ 2 ] ) > 0.0015; };
+          const limb = ( k ) => /_limb$/.test( reg.get( k ) );
+          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
+          for ( const id of regions ) { const A = await alone( id ), k = [ ...A.parts.keys() ][ 0 ], R = W.rulesOf ? W.rulesOf( k ) : W.R; if ( R.gapMax !== A.R.gapMax || R.railMax !== A.R.railMax ) out.rules.push( id ); }
+          for ( const e of [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ] ) {
+            W.look( e );
+            for ( let i = 0; i < all.length; i += nth ) {
+              const sel = all[ i ], mine = reg.get( sel ), A = await alone( mine ), P = W.planned( sel );
+              A.look( e );
+              const Q = A.planned( sel ), rest = pairs.filter( ( [ a, b ] ) => a !== sel && b !== sel );
+              const n = rest.filter( ( [ a, b ] ) => open( P.to, a, b ) ).length, was = rest.filter( ( [ a, b ] ) => A.parts.has( a ) && A.parts.has( b ) && open( Q.to, a, b ) ).length;
+              const arm = limb( sel ) ? [] : rest.filter( ( [ a, b ] ) => limb( a ) && limb( b ) && open( P.to, a, b ) );
+              out.n ++; out.more += Math.max( 0, n - was ); if ( n > was ) out.worst.push( [ n - was, sel ] );
+              if ( ! limb( sel ) ) { out.limbN ++; if ( arm.length ) out.limb.push( sel + ' (' + arm[ 0 ].join( ' / ' ) + ')' ); }
+              if ( P.left.length ) out.left.push( sel );
+              await new Promise( ( ok ) => setTimeout( ok, 0 ) );
+            }
+          }
+          if ( keep ) W.look( keep );
+          out.worst = out.worst.sort( ( a, b ) => b[ 0 ] - a[ 0 ] ).slice( 0, 6 ).map( ( x ) => x[ 1 ] + ' +' + x[ 0 ] );
+          return out;
+        }, [ regions, nth ] );
+        t.ok( ! r.rules.length, id + ': every region keeps its own spread distances', r.rules.join( ', ' ) );
+        t.ok( ! r.left.length, id + ': no two parts are left inside each other (' + r.n + ' spreads)', r.left.join( ', ' ) );
+        t.ok( r.more / r.n <= 6, id + ': few joints open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 6)', r.worst.join( ', ' ) );
+        if ( r.limbN ) t.ok( r.limb.length <= 0.15 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 85%)', r.limb.slice( 0, 6 ).join( ', ' ) );
+        await ctx.close();
+      }
+      // a real pick, then regions and layers added and taken away while spread
+      const { ctx, page: p } = await t.open( '?section=mix-thorax-upper_limb--bone' );
+      await L.dismissHints( p );
+      const still = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
+        await p.evaluate( async () => { const v = window.skullApp.viewer, t0 = performance.now(); let n = 0; while ( n < 4 && performance.now() - t0 < 120000 ) { await new Promise( ( ok ) => setTimeout( ok, 300 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._solidsBusy ? n + 1 : 0; } } ); };
+      const state = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( v._spreadKinds.size > 1 ? v._spreadKind( 'humerus_r' ) : null ), at = ( k ) => v._ap.to.get( k )?.toArray() || [ 0, 0, 0 ];
+        const arm = [ 'radius_r', 'ulna_r', 'lunate_r', 'capitate_r', 'metacarpal_3_r', 'distal_phalanx_hand_5_r' ], d = ( a, b ) => 1000 * Math.hypot( ...at( a ).map( ( x, i ) => x - at( b )[ i ] ) );
+        return { sec: window.skullApp.section.id, sel: v.selected, on: v.apart.on, humerus: Math.round( 1000 * Math.hypot( ...at( 'humerus_r' ) ) ), forearm: Math.round( 1000 * Math.hypot( ...at( 'ulna_r' ) ) ), handOff: Math.round( Math.max( ...arm.map( ( k ) => d( k, 'ulna_r' ) ) ) ), shoulder: Math.round( d( 'scapula_r', 'clavicle_r' ) ), parts: W.parts.size }; } );
+      const good = ( x, sel, what ) => {
+        t.ok( x.on && x.sel === sel, what + ': the spread stays, with ' + ( sel ? 'the same part' : 'no part' ) + ' selected (' + x.sec + ')', JSON.stringify( x ) );
+        t.ok( x.on && x.humerus === 0 && x.forearm >= 10, what + ': the forearm stands off the humerus, which stays put (' + x.forearm + ' mm)', JSON.stringify( x ) );
+        t.ok( x.on && x.handOff <= 1 && x.shoulder <= 1, what + ': the hand goes with the forearm, the scapula with the clavicle', JSON.stringify( x ) );
+      };
+      const change = async ( tap ) => { const id = await p.evaluate( () => window.skullApp.section.id ); await tap();
+        await p.waitForFunction( ( id ) => window.skullApp?.section?.id && window.skullApp.section.id !== id && window.skullApp.viewer?.parts?.size > 0, id, { timeout: 90000 } ).catch( () => {} ); await still(); };
+      const region = ( r ) => change( async () => { await p.tap( '#section-btn' ); await p.waitForTimeout( 800 ); await p.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await p.waitForTimeout( 400 ); await p.tap( '.picker-go' ); } );
+      const layer = () => change( () => p.evaluate( () => [ ...document.querySelectorAll( '#layer-bar button' ) ].find( ( b ) => b.getAttribute( 'aria-pressed' ) !== 'true' && ! b.disabled )?.click() ) );
+      await still();
+      await p.evaluate( async () => { window.skullApp.pickFromList( 'humerus_r' ); await new Promise( ( ok ) => setTimeout( ok, 1500 ) ); } );
+      await still();
+      good( await state(), 'humerus_r', 'humerus picked' ); await t.shot( 'spreadmix-picked', p );
+      await region( 'vertebral_column' );
+      good( await state(), 'humerus_r', 'a region added' ); await t.shot( 'spreadmix-region-added', p );
+      await p.evaluate( () => window.skullApp.viewer.select( null ) ); // (a tap beside the model)
+      await still();
+      good( await state(), null, 'nothing selected any more' );
+      await region( 'thorax' );
+      good( await state(), null, 'nothing selected, a region taken away' );
+      await layer();
+      good( await state(), null, 'nothing selected, a layer added' ); await t.shot( 'spreadmix-none-selected', p );
+      await ctx.close();
+    },
+  },
+  {
     // the person (2026-12-18): "Add all joints to everything". Generic: every ready region. Every joint of
     // content/joints.json whose bones are in the view: each of its movements turns the bones past the joint
     // (and only keeps them whole: the joint's own centre stays within the joint), the joint's bone on the

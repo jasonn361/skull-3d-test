@@ -58,6 +58,35 @@ export async function readJson( url, init = { cache: 'no-cache' } ) {
 // the file beside each address of a list (a landmark file's areas)
 export const besideAll = ( url, name ) => ( Array.isArray( url ) ? url.map( ( u ) => u.replace( /[^/]+$/, name ) ) : url.replace( /[^/]+$/, name ) );
 
+// The members' descriptions for "Spread apart" (js/spread.js) as one. members: [ { id, layerOf } ] (the
+// sections of the list, in its order). Lists (groups, ways out, units, views) join as above. What a region says
+// of itself alone, how far things go around its parts (rules), its mirror plane and the side where its mirror
+// image is drawn, stays with it: homes: [ { members: [ id, ... ], rules, side, midline } ], a layer (the arm's
+// muscles) with the region it belongs to when that is in the view.
+export function joinSpread( list, members ) {
+  const out = joinJson( list );
+  if ( ! out ) return null;
+  const ids = members.map( ( m ) => m.id ), homes = new Map();
+  members.forEach( ( m, i ) => {
+    const of = m.layerOf || [], id = of.find( ( x ) => ids.includes( x ) ) || of[ 0 ] || m.id, d = list[ i ] || {};
+    const h = homes.get( id ) || { members: [], rules: {}, side: null, midline: null };
+    h.members.push( m.id );
+    h.rules = { ...d.rules, ...h.rules };
+    h.side = h.side || d.side || null;
+    h.midline = h.midline || ( d.midline && d.midline.axis ? d.midline : null );
+    homes.set( id, h );
+  } );
+  delete out.side;
+  out.homes = [ ...homes.values() ];
+  return out;
+}
+
+export async function readSpread( section ) {
+  const url = section.spreadUrl;
+  if ( ! Array.isArray( url ) ) return readJson( url );
+  return joinSpread( await Promise.all( url.map( ( u ) => readJson( u ) ) ), section.members );
+}
+
 // every address in a value that may be a list (the prefetch)
 export const allUrls = ( url ) => ( Array.isArray( url ) ? url : url ? [ url ] : [] );
 
