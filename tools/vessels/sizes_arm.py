@@ -1,0 +1,3 @@
+SIZES = {}
+CAP = {}
+REACH = {}
