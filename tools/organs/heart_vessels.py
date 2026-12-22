@@ -15,8 +15,12 @@ Courses: Z-Anatomy's curves, moved with the heart they lie on (room.py). What ha
   marginal artery, back and down in the coronary sulcus to the coronary sinus) and the veins in front of the right
   ventricle, tied together by a vein in the front of the sulcus. The books let the front ones open into the right
   atrium by themselves: each is led on over the right coronary artery to the atrium's wall, the tie is left out.
-- The posterior interventricular branch is missing in Z-Anatomy; BodyParts3D has it (FMA3840, the same body). Its middle
-  line is taken and tied to the right coronary artery at the crux.
+- Branches Z-Anatomy lacks and BodyParts3D has (the same body; middle lines of its tubes, limbs): the posterior interventricular
+  branch with its twigs and septal branches, tied to the right coronary artery at the crux (FMA3840, FMA71669); of the
+  anterior interventricular branch the first lateral ("diagonal") branch over the left ventricle and the twigs to the conus
+  arteriosus and near the apex (FMA3862).
+- Z-Anatomy's circumflex line runs on over the left ventricle's border: from where it leaves the coronary sulcus it is the
+  left marginal branch.
 - Built here, because no source has them: a branch to the right atrium (the sinuatrial nodal branch, from the first
   stretch of the right coronary artery up behind the auricle to the node at the root of the superior vena cava) and the
   oblique vein of the left atrium (down the back of the atrium, past the left pulmonary veins, to the coronary sinus).
@@ -64,6 +68,7 @@ MIN_W = 0.0007            # the thinnest twig drawn (its width)
 GAP = 0.00015             # two vessels keep this far apart
 SUNK, SUNK_MOST = 0.65, 0.0010    # a tube lies in the heart's wall with this share of its radius, but no deeper than that
 SAC_GAP = 0.00025         # ... and stays this far under the pericardium
+SKIN = 0.0007             # this much of the left auricle's wall stays over the vessels under it
 SLIDE = 0.004             # a branch may leave its stem this far from where the source has it
 # widths (mm) along the coronary sinus and the great cardiac vein, by the length (mm) from the opening. Measured: the sinus
 # 8.1 at its end, 8.5 where the middle cardiac vein joins, 6.7 at its beginning (90 hearts, Int J Anat Radiol Surg 2023); the great
@@ -340,32 +345,43 @@ def walk(heart, chamber, stops, width):
     return even(np.c_[p, w])
 
 
-def middle_line(v, f, start, step=0.002):
-    """the middle line of a branching tube's main stem, from the end nearest to `start`: at every step the cut across the stem that
-    lies nearest to where it was heading"""
-    import trimesh
-    m = trimesh.Trimesh(v, f, process=False)
-    p = v[np.linalg.norm(v - start, axis=1).argmin()].copy()
-    far = v[np.linalg.norm(v - p, axis=1).argmax()]
-    t = (far - p) / np.linalg.norm(far - p); out = []
-    q = p + t * step
-    for _ in range(400):
-        sec = m.section(plane_origin=q, plane_normal=t)
-        if sec is None:
-            break
-        rings = [(np.asarray(r)[:-1].mean(0), np.linalg.norm(np.diff(r, axis=0), axis=1).sum() / np.pi) for r in sec.discrete]
-        c, w = min(rings, key=lambda r: np.linalg.norm(r[0] - q))
-        if np.linalg.norm(c - q) > 0.003:
-            break
-        out.append([*c, min(w, 0.0035)])
-        if len(out) > 2:
-            back = np.asarray(out[-3])[:3]; t = c - back; t /= np.linalg.norm(t)
-        q = c + t * step
-    return np.asarray(out)
+def limbs(v, f, start, step=0.0012, least=0.009):
+    """the middle lines [[x, y, z, width], ...] of a branching tube, grown over its skin from the end nearest to `start`: the longest way
+    first, then every further limb of at least `least`, from the line it leaves"""
+    e = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0)
+    G = sparse.coo_matrix((np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1), (e[:, 0], e[:, 1])), shape=(len(v), len(v))).tocsr()
+    d = np.linalg.norm(v - start, axis=1); g = csgraph.dijkstra(G, directed=False, indices=np.flatnonzero(d < d.min() + 0.0008), min_only=True)
+    k = np.where(np.isfinite(g), np.floor(np.where(np.isfinite(g), g, 0) / step), -1).astype(int); same = k[e[:, 0]] == k[e[:, 1]]
+    n, c = csgraph.connected_components(sparse.coo_matrix((np.ones(same.sum()), (e[same, 0], e[same, 1])), shape=(len(v), len(v))), directed=False)
+    size = np.bincount(c, minlength=n); mid = np.stack([np.bincount(c, v[:, i], n) for i in range(3)], 1) / size[:, None]        # (one node per ring of the skin)
+    level = np.zeros(n, int); level[c] = k; votes = [{} for _ in range(n)]; up = np.full(n, -1)
+    for a, b in c[e[~same]]:
+        a, b = (a, b) if level[a] < level[b] else (b, a); votes[b][a] = votes[b].get(a, 0) + 1
+    for y in range(n):
+        if votes[y]:
+            up[y] = max(votes[y], key=lambda x: (level[x], votes[y][x]))
+    far, next_, kids = np.zeros(n), np.full(n, -1), [[] for _ in range(n)]
+    for y in np.argsort(-level):
+        if up[y] >= 0:
+            t = far[y] + np.linalg.norm(mid[y] - mid[up[y]]); kids[up[y]].append((t, y))
+            if t > far[up[y]]:
+                far[up[y]], next_[up[y]] = t, y
+    ahead = mid[np.where(next_ >= 0, next_, np.arange(n))] - mid[np.where(up >= 0, up, np.arange(n))]
+    ahead /= np.maximum(np.linalg.norm(ahead, axis=1), 1e-12)[:, None]; w = v - mid[c]; w -= (w * ahead[c]).sum(1)[:, None] * ahead[c]
+    width = 2 * np.bincount(c, np.linalg.norm(w, axis=1), n) / size
+    out, todo = [], [(far[y], y, []) for y in np.flatnonzero((up < 0) & (level == 0))]
+    while todo:
+        todo.sort(key=lambda r: -r[0]); t, y, way = todo.pop(0)
+        while y >= 0:
+            way = way + [y]; todo += [(s, z, [y]) for s, z in kids[y] if z != next_[y] and s > least]; y = next_[y]
+        if t > least:
+            out.append(np.c_[mid[way], width[way]])
+    return out
 
 
 def courses(work, heart, log):
-    """all lines, {(part, piece): Line}, and where the combined ones are cut: {(part, piece): [(part, piece, from, to), ...]}"""
+    """all lines, {(part, piece): Line}, and where the combined ones are cut: {(part, piece): [(part, piece, from, to), ...]}. A piece "x#n" is
+    a twig of the branch x"""
     fit = Fit(os.path.join(work, 'room.npz'))
     raw = json.load(open(os.path.join(work, 'src', '_curves.json')))
     find = lambda k: next(n for n in raw if n == k or n.startswith(k + ' ('))                     # noqa: E731
@@ -386,6 +402,16 @@ def courses(work, heart, log):
         if tie:
             L[(part, piece)].join = float(np.interp(tie[1], L[tie[0]].s, L[tie[0]].r))
 
+    def new(rows, stems, apart):
+        """of these lines the vessels that are not there yet: a line that keeps nearer than `apart` to one of the stems (its further part, on
+        average) is that one again, drawn a little differently"""
+        have = np.concatenate([L[k].a[:, :3] for k in stems]); kept = []
+        for a in rows:
+            q = a[int(0.4 * len(a)):, :3]; own = np.concatenate([have[:1] + 1] + [b[:, :3] for b in kept])
+            if cKDTree(have).query(q)[0].mean() > apart and cKDTree(own).query(q)[0].mean() > 0.0025:
+                kept.append(a)
+        return kept
+
     def branches(part, rows, stems, most=0.004, **kw):
         """the source's branches, the long ones first: each is tied to the line its beginning (or its end) lies nearest to"""
         for piece, a in sorted(rows, key=lambda r: -arc(r[1])[-1]):
@@ -403,25 +429,35 @@ def courses(work, heart, log):
 
     # ---- the right coronary artery
     part = 'artery.right_coronary'; rca = src(RCA, 0); add(part, 'trunk', rca, held=True); top = (part, 'trunk')
-    v, f = load_bp('FMA3840nsn')[:2]
-    piv = middle_line(np.asarray(v, dtype=np.float64), np.asarray(f, dtype=np.int64), np.array([0.0, 1.2535, 0.0245]))
-    piv = np.asarray(fit.warp_line(piv.tolist()), dtype=np.float64); s, off = nearest(rca, piv[0])
+    second = lambda fma, start: [even(fit.warp_line(a.tolist())) for a in limbs(*[np.asarray(x) for x in load_bp(fma)[:2]], np.array(start) * MM)]       # noqa: E731
+    piv, *twigs = second('FMA3840nsn', (0, 1253.5, 24.5)); s, off = nearest(rca, piv[0])
     log('posterior interventricular branch', round(arc(piv)[-1] * 1000, 1), 'mm, leaves the artery', round(s * 1000, 1), 'mm from its start,', round(off * 1000, 1), 'mm away')
     root = part_of(rca, max(s - 0.001, 0), s)[-1]
     piv[:, 3] = np.interp(arc(piv), [0, arc(piv)[-1]], [0.0020, 0.0009]); root[3] = 0.0020        # (BodyParts3D: about 2 mm at its start, 1 mm at its end)
-    add(part, 'posterior_interventricular', even(joined(root[None], piv)), (top, s))
+    behind = (part, 'posterior_interventricular'); add(*behind, even(joined(root[None], piv)), (top, s))
     add(part, 'sinuatrial_nodal', walk(heart, 'right_atrium', NODAL, (1.3, 0.8)), (top, 0.0125))
-    rows = [('marginal', src(RCA, 1)), ('marginal_2', src(RCA, 2)), ('marginal_3', src(RCA, 3))]
-    rows += [(f'ventricular_{i}', src(RCA, i)) for i in range(4, count(RCA))] + [(f'left_ventricular_{i}', src(INF, i)) for i in range(count(INF))]
+    rows = [('marginal', src(RCA, 1)), ('marginal#2', src(RCA, 2)), ('marginal#3', src(RCA, 3))]
+    rows += [(f'right_ventricular#{i}', src(RCA, i)) for i in range(4, count(RCA))] + [(f'left_ventricular#{i}', src(INF, i)) for i in range(count(INF))]
     branches(part, rows, [top])
+    branches(part, [(f'posterior_interventricular#{i}', a) for i, a in enumerate(new(twigs, [behind], 0.0025))], [behind])
+    branches(part, [(f'septal#{i}', a) for i, start in enumerate(((14, 1246, 29.4), (24.4, 1241.8, 34.5))) for a in second('FMA71669', start)[:1]], [behind], inside=True)
 
     # ---- the left coronary artery: its trunk and the anterior interventricular branch as one line
     part = 'artery.left_coronary'; trunk = src(LCA, 0); fork = arc(trunk)[-1]; top = (part, 'trunk')
-    add(part, 'trunk', even(joined(trunk, src(AIV, 0))), held=True); cut[top] = [(part, 'trunk', 0, fork), (part, 'anterior_interventricular', fork, None)]
-    add(part, 'circumflex', src(CX, 0), (top, fork))
-    branches(part, [(f'anterior_interventricular_{i}', src(AIV, i)) for i in range(1, count(AIV))], [top])
-    branches(part, [(f'circumflex_{i}', src(CX, i)) for i in range(1, count(CX))], [(part, 'circumflex')])
-    branches(part, [(f'septal_{i}', src(SEP, i)) for i in range(count(SEP))], [k for k in L if k[0] == part and 'circumflex' not in k[1]], inside=True)
+    add(part, 'trunk', even(joined(trunk, src(AIV, 0))), held=True); cut[top] = [(*top, 0, fork), (part, 'anterior_interventricular', fork, None)]
+    cx = src(CX, 0); round_ = (part, 'circumflex'); add(*round_, cx, (top, fork))
+    leaves = arc(cx)[np.flatnonzero(cKDTree(src(GCV, 0)[:, :3]).query(cx[:, :3])[0] < 0.008).max()]            # (there it leaves the sulcus and the vein in it)
+    log('the circumflex branch leaves the coronary sulcus', round(leaves * 1000, 1), 'mm from its start: the left marginal branch from there on')
+    cut[round_] = [(*round_, 0, leaves), (part, 'left_marginal', leaves, None)]
+
+    def side(a):
+        """a branch of the anterior interventricular one: to the left ventricle (lateral, "diagonal") or to the right one"""
+        return 'lateral' if a[-1, 0] > L[top].point(nearest(L[top].a, a[-1])[0])[0] else 'anterior_interventricular'
+    branches(part, [(f'{side(a)}#{i}', a) for i, a in ((i, src(AIV, i)) for i in range(1, count(AIV)))], [top])
+    have = [k for k in L if k[0] == part]
+    branches(part, [(f'{side(a)}#{10 + i}', a) for i, a in enumerate(new(second('FMA3862nsn', (33, 1326, 31)), have, 0.0055))], have)
+    branches(part, [(f'left_marginal#{i}', src(CX, i)) for i in range(1, count(CX))], [round_])
+    branches(part, [(f'septal#{i}', src(SEP, i)) for i in range(count(SEP))], [k for k in L if k[0] == part and k[1].startswith('anterior')] + [top], inside=True)
 
     # ---- the coronary sinus and the great cardiac vein as one line, from the opening in the right atrium
     cs = src(CS, 0); d = heart.wall['right_atrium'](cs[:, :3])[0]
@@ -431,7 +467,7 @@ def courses(work, heart, log):
     k = s < VEIN_WIDTH[-1][0]; a[k, 3] = np.interp(s[k], *np.array(VEIN_WIDTH).T) * MM
     a[~k, 3] = np.minimum(a[~k, 3], VEIN_WIDTH[-1][1] * MM); add(*stem, a, opens=(arc(cs)[np.flatnonzero(d < 0).max()] - opening))
     cut[stem] = [('vein.coronary_sinus', 'trunk', 0, SINUS), (*stem, SINUS, None)]
-    branches(stem[0], [(f'branch_{i}', src(GCV, i)) for i in range(1, count(GCV))] + [('left_marginal' if i == 2 else f'left_marginal_{i}', src(LMV, i)) for i in (0, 2, 3)], [stem])
+    branches(stem[0], [(f'branch#{i}', src(GCV, i)) for i in range(1, count(GCV))] + [(f'left_marginal#{i}', src(LMV, i)) for i in (2, 0, 3)], [stem])
 
     def led(on, stops, own, width):
         """the way from the sinus through the stops to the vein's own course"""
@@ -443,17 +479,17 @@ def courses(work, heart, log):
         log(part, 'joins', round((L[(part, 'trunk')].tie[1] - OPENING) * 1000, 1), 'mm from the opening')
     mcv = part_of(src(MCV, 0), 0.016)
     joins('vein.middle_cardiac', even(joined(led(MIDDLE_JOINS, MIDDLE_LEAD, mcv, 0.0032), mcv[9:])), MIDDLE_JOINS)
-    branches('vein.middle_cardiac', [(f'branch_{i}', src(MCV, i)) for i in range(1, count(MCV))], [('vein.middle_cardiac', 'trunk')])
+    branches('vein.middle_cardiac', [(f'branch#{i}', src(MCV, i)) for i in range(1, count(MCV))], [('vein.middle_cardiac', 'trunk')])
     joins('vein.posterior_of_left_ventricle', src(POST, 0))
-    branches('vein.posterior_of_left_ventricle', [(f'branch_{i}', src(POST, i)) for i in range(1, count(POST))] + [('branch_8', src(LMV, 1))], [('vein.posterior_of_left_ventricle', 'trunk')])
+    branches('vein.posterior_of_left_ventricle', [(f'branch#{i}', src(POST, i)) for i in range(1, count(POST))] + [('branch#8', src(LMV, 1))], [('vein.posterior_of_left_ventricle', 'trunk')])
 
     # ---- the unnamed object: the small cardiac vein, and the veins in front of the right ventricle
     u0, u2 = src(UNNAMED, 0), src(UNNAMED, 2); s, _ = nearest(u0, u2[0]); own = part_of(u0, 0.016, s)
     joins('vein.small_cardiac', even(joined(led(SMALL_JOINS, SMALL_LEAD, own, 0.0026), own[9:], u2)), SMALL_JOINS)
     part = 'vein.anterior_cardiac'; high = nearest(u0, [0.003, 1.3055, 0.066])[0]
-    for name, line in (('upper', part_of(u0, high)), ('lower', src(UNNAMED, 3))):                  # (from the sulcus onto the ventricle)
+    for name, line in (('trunk#0', part_of(u0, high)), ('trunk#1', src(UNNAMED, 3))):                  # (from the sulcus onto the ventricle)
         add(part, name, into_atrium(heart, line, rca), held=True)
-    branches(part, [('upper_2', src(UNNAMED, 1)), ('lower_2', src(UNNAMED, 4)), ('lower_3', src(UNNAMED, 5))], [(part, 'upper'), (part, 'lower')])
+    branches(part, [('branch#1', src(UNNAMED, 1)), ('branch#4', src(UNNAMED, 4)), ('branch#5', src(UNNAMED, 5))], [(part, 'trunk#0'), (part, 'trunk#1')])
 
     # ---- built here
     joins('vein.oblique_of_left_atrium', walk(heart, 'left_atrium', OBLIQUE, (1.8, 0.9)), SINUS - 0.001)
@@ -484,7 +520,7 @@ class Room:
 
     def __init__(self, path):
         d = np.load(path)
-        self.press = Shift(d['press_lo'], float(d['press_cell']), d['press']); self.line = d['groove']; self.tree = cKDTree(self.line[:, :3])
+        self.press = Shift(d['press_lo'], float(d['press_cell']), d['press']); self.line = d['groove']; self.tree, self.skin = cKDTree(self.line[:, :3]), cKDTree(d['skin'])
 
     def warp(self, p):
         """the points of any piece of the heart, moved in where a vessel would come too near the pericardium"""
@@ -493,7 +529,9 @@ class Room:
     def groove(self, p):
         """how far inside the groove for the vessels under the left auricle a point lies (below 0 outside it; after warp)"""
         d, i = self.tree.query(p, distance_upper_bound=0.004); far = ~np.isfinite(d)
-        return np.where(far, -0.002, self.line[np.where(far, 0, i), 3] - np.where(far, 0, d))
+        b = np.where(far, -0.002, self.line[np.where(far, 0, i), 3] - np.where(far, 0, d)); k = np.flatnonzero(b > -0.0010)
+        b[k] = np.minimum(b[k], self.skin.query(np.asarray(p)[k], distance_upper_bound=0.004)[0] - SKIN)        # (the auricle's outer face stays whole, its free border too)
+        return b
 
 
 def grooves(lines, heart, shift):
@@ -509,6 +547,17 @@ def grooves(lines, heart, shift):
         a = np.stack([np.interp(t, l.s, a[:, k]) for k in range(7)], 1); a = a[a[:, 3] > 0]
         out += [np.c_[a[:, :3] + k * 0.0008 * a[:, 4:], a[:, 3]] for k in range(4)]
     return np.concatenate(out)
+
+
+def skin(work, heart, shift):
+    """points of the left auricle's outer face, the one towards the pericardium"""
+    d = np.load(os.path.join(work, 'heart_fit.npz')); v, f = d['left_atrium__v'].astype(np.float64), d['left_atrium__f'].astype(np.int64)
+    n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    for k in range(3):
+        np.add.at(n, f[:, k], fn)
+    near = np.flatnonzero(heart.under(v) < 1); v, n = v[near], n[near] / np.maximum(np.linalg.norm(n[near], axis=1), 1e-12)[:, None]
+    s, out = heart.sac(v); v = v[((n * out).sum(1) > 0.4) & (s > -0.008)]
+    return v + shift.at(v)
 
 
 def press(lines, heart, log):
@@ -596,7 +645,8 @@ def build(lines, cuts, heart, shift, stem, log):
                 ends = [1 + sides * (int(np.abs(s[ring] - c).argmin()) + 1) for c in at_] + [len(v)]
             for name, x, y, i, j in zip(names, [0.0] + at_, at_ + [s[-1]], [0] + ends[:-1], ends):
                 mine = ((f >= i) & (f < j)).any(1) & (f.max(1) < j)
-                info.append({'object': name, 'vertices': int(j - i), 'triangles': int(mine.sum()), 'lines': 1}); out[part][name] = [np.round(part_of(a, x, y), 6).tolist()]
+                name = name.split('#')[0]                                          # (the twigs of a branch are the branch's)
+                info.append({'object': name, 'vertices': int(j - i), 'triangles': int(mine.sum()), 'lines': 1}); out[part].setdefault(name, []).append(np.round(part_of(a, x, y), 6).tolist())
             vs.append(v); fs.append(f + off); off += len(v)
         raw[part + '__v'], raw[part + '__f'], report[part] = np.concatenate(vs), np.concatenate(fs).astype(np.int32), info
     return raw, report, out
@@ -611,7 +661,7 @@ if __name__ == '__main__':
     look(lines, heart, print)
     shift = press(lines, heart, print)
     np.savez(os.path.join(WORK, 'heart_room.npz'), press_lo=shift.lo, press_cell=shift.cell, press=shift.field.astype(np.float32),
-             groove=grooves(lines, heart, shift).astype(np.float32))
+             groove=grooves(lines, heart, shift).astype(np.float32), skin=skin(WORK, heart, shift).astype(np.float32))
     raw, report, out = build(lines, cuts, heart, shift, ('vein.great_cardiac', 'trunk'), print)
     np.savez_compressed(os.path.join(OUT, 'raw.npz'), **raw)
     json.dump(report, open(os.path.join(OUT, 'raw_report.json'), 'w'), indent=1); json.dump(out, open(os.path.join(OUT, 'lines.json'), 'w'))

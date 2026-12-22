@@ -60,6 +60,8 @@ def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H, groove=None):
     r = int(np.ceil(max(thin, pit) / h)) + 2
     grid = sdf.Grid(v.min(0), v.max(0), h, pad=(r + 3) * h)
     field, _ = sdf.solid_field(grid, v, f, r=r)
+    if groove is not None:                                                       # (cut first, so what is left of a wall beside it is tidied too)
+        b = grid.eval(groove, where=field < 0.0010, fill=-1.0); field = np.maximum(field, b)
     field = stiffened(field, h)
     core, near = grown(field, grid, -thin, 1)                                    # the shrunk piece
     loose = strands(field, core, thin, even, h)
@@ -70,7 +72,6 @@ def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H, groove=None):
     new = np.where(near, np.minimum(out, pit + even - air), out).astype(np.float32)
     filled = ((out > 0) & (new < 0)).sum()
     if groove is not None:
-        b = grid.eval(groove, where=new < 0.0010, fill=-1.0)
         new = np.maximum(new, b) + np.float32(0.25 * EDGE) * np.clip(1 - np.abs(new - b) / EDGE, 0, None) ** 2
     w, g = sdf.mesh(new.astype(np.float32), grid)
     w, g, _ = sdf.keep_big(w, g, min_share=0.002)
