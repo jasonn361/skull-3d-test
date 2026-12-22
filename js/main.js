@@ -68,6 +68,7 @@ const prefs = ( () => {
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
     sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
+    sacsOpen: s.sacsOpen !== false, // the pleura and the pericardium away, so that the lungs and the heart show
     theme: s.theme === 'light' ? 'light' : 'dark',
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
     open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
@@ -108,6 +109,7 @@ const urlOverrides = {
   theme: oneOf( params.get( 'bg' ), [ 'dark', 'light' ] ),
   outlines: params.has( 'outline' ) ? params.get( 'outline' ) !== '0' : null,
   sheathOpen: params.has( 'sheath' ) ? params.get( 'sheath' ) !== 'closed' : null,
+  sacsOpen: params.has( 'sacs' ) ? params.get( 'sacs' ) !== 'closed' : null,
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
@@ -320,7 +322,7 @@ async function start() {
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
-      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen,
+      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen, sacsOpen: state.sacsOpen,
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -385,7 +387,7 @@ async function start() {
   viewer.on( 'select', onSelect );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
-  viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
+  viewer.on( 'visibility', () => { refreshTree(); layerBar?.sync(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
   // the marked view button (aria-pressed) follows the viewer
   viewer.on( 'viewname', syncViewMark );
   wireDetail();
@@ -957,6 +959,7 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
+      sacs: [ ...v.parts ].filter( ( [ k, p ] ) => p.def.sac && ! p.aux && ! p.hidden && k !== v._lent ).map( ( [ k ] ) => k ),
       apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
@@ -1032,10 +1035,16 @@ function wireLayerChips() {
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
-    // the rectus sheath (person, 2026-12-22 "Have both"): on = shut as on a body, off = its front cut away
-    cover: { shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
-      isOn: () => ! viewer?.windowOpen,
-      toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
+    covers: [
+      // the rectus sheath (person, 2026-12-22 "Have both"): on = shut as on a body, off = its front cut away
+      { id: 'sheath', shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
+        isOn: () => ! viewer?.windowOpen,
+        toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
+      // the sacs round the lungs and the heart, in the same way: on = over them as in the body, off = away
+      { id: 'sacs', shown: () => !! viewer?.hasSacs && loaded( 'organ' ) && ! viewer.layerOff.has( 'organ' ), name: () => t( 'organ_sacs' ),
+        isOn: () => !! viewer?.sacsShut,
+        toggle: () => { state.sacsOpen = viewer.sacsShut; blurSearch(); viewer.setSacsOpen( state.sacsOpen ); save( 'sacsOpen' ); } },
+    ],
     add: ( id ) => {
       const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
       const target = M?.resolve( REGISTRY, sel.regions, on );
@@ -1520,7 +1529,7 @@ function selectPart( id, { transient = false } = {} ) {
   const lock = window.skullApp?.partLock;
   if ( lock && ( Array.isArray( lock ) ? ! lock.includes( id ) : id !== lock ) ) { partLocked( lock ); return false; }
   if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
-  if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
+  viewer.bringBack( id );
   const prev = applyingViewPresets;
   if ( transient ) applyingViewPresets = true;
   try { viewer.select( id ); } finally { applyingViewPresets = prev; }
@@ -2297,7 +2306,8 @@ function applyViewPresets() {
     if ( params.get( 'spread' ) === 'button' || section.noSpread ) viewer.spreadOnSelect = false;
     const carried = params.has( 'select' ) || SELFTEST ? null : takeView();
     if ( carried ) {
-      const there = carried.hidden.filter( ( k ) => viewer.parts.has( k ) );
+      const there = carried.hidden.filter( ( k ) => viewer.parts.has( k ) ), sacs = ( carried.sacs || [] ).filter( ( k ) => viewer.parts.has( k ) );
+      if ( sacs.length ) viewer.setPartsHidden( sacs, false );
       if ( carried.only && viewer.parts.has( carried.selected ) ) viewer.isolate( carried.selected );
       else if ( there.length ) { for ( const k of there ) viewer.parts.get( k ).hidden = true; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
       if ( carried.scale !== 1 ) viewer.setSpreadScale?.( carried.scale );
@@ -2315,7 +2325,7 @@ function applyViewPresets() {
     }
     if ( sel && viewer.parts.has( sel ) ) {
       const p = viewer.parts.get( sel );
-      if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
+      viewer.bringBack( sel );
       // (a carried view: the selection does not spread by itself; spread is put back as it was, below)
       const spreads = viewer.spreadOnSelect;
       if ( carried ) viewer.spreadOnSelect = false;

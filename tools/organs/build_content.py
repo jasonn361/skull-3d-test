@@ -143,9 +143,10 @@ def build(key):
             continue
         _, vi, alt, en, alt_en, la = names[eid]
         natural, coded = LOOK[eid]
-        side = pid[-1].upper() if pid != eid else None
-        part = {'id': pid, 'class': 'organ', 'layer': 'organ', **({'side': side} if side else {}),
-                'en': cap(en) + ({'R': ' (right)', 'L': ' (left)'}.get(side, '')), 'vi': cap(vi) + ({'R': ' (phải)', 'L': ' (trái)'}.get(side, '')),
+        pair = pid[-1].upper() if pid != eid else None                          # (one name for both: the side behind it)
+        side = pair or D.side_of(eid)
+        part = {'id': pid, 'class': 'organ', 'layer': 'organ', **({'side': side} if side else {}), **({'sac': True} if eid in D.SACS else {}),
+                'en': cap(en) + ({'R': ' (right)', 'L': ' (left)'}.get(pair, '')), 'vi': cap(vi) + ({'R': ' (phải)', 'L': ' (trái)'}.get(pair, '')),
                 'color': coded, 'natural': natural, 'material': 'organ',
                 'source_object': '; '.join(re.sub(r'^built:', '', x) for x in p['source_objects']),
                 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}

@@ -29,6 +29,9 @@ const CREASE_DEG = {
 const MIN_RUN = { low: 0.006, medium: 0.005, full: 0.0045 };
 // muscles: only folds that run on (short dashes on a smoothly shaded belly or sheet read as dirt)
 const MIN_RUN_MUSCLE = 0.025;
+// organs have the outline alone: a lung, a sac or a heart chamber has no sharp fold of its own, and the rings of the
+// airway show in the shading (their many small folds came out as broken dashes)
+const NO_LINES = new Set( [ 'organ' ] );
 const LINE_VERT = /* glsl */`
 attribute vec3 aA;
 attribute vec3 aB;
@@ -322,7 +325,7 @@ export class InnerLines {
         if ( g.index ) r.setIndex( g.index );
         g = r;
       }
-      if ( g && g.getAttribute( 'position' ) ) {
+      if ( g && g.getAttribute( 'position' ) && ! NO_LINES.has( v.parts.get( this.ids[ job.i ] ).def.material ) ) {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
         // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
         // draws its grooves too, as before; the baked ones are for the light levels)

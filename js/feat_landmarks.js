@@ -319,7 +319,8 @@ class LandmarkFeature {
     if ( ! entry || ( source !== 'url' && ! this.entitled( entry ) ) ) return false;
     const bone = this.viewer.parts.get( entry.part );
     if ( ! bone?.mesh || bone.missing ) return false;
-    if ( bone.hidden ) this.viewer.setPartsHidden( [ entry.part ], false );
+    if ( bone.hidden && bone.def.sac ) this.viewer.bringBack( entry.part ); // (a sac that is away: it goes again with the pick)
+    else if ( bone.hidden ) this.viewer.setPartsHidden( [ entry.part ], false );
     if ( source === 'tree' ) this.host.startFraming?.();
 
     // Check the current transforms before a newly selected bone starts to

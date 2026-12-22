@@ -5,7 +5,8 @@ together: a lung lies in its pleural sac, the heart in the pericardium, and no o
 a rib. The lighter levels move every surface a little (fewer triangles), so each level has its own allowance.
 
 For every level (full, medium, low):
-  1. closed: every piece is a closed surface (the thin sacs and the solid organs alike);
+  1. closed: every piece is a closed surface, no edge with a face on one side only (the thin sacs and the solid organs
+     alike; an edge where the surface touches itself has four faces, which leaves no hole);
   2. inside: the points of each lobe lie in the pleural sac of its side, the points of the chambers and the
      valves in the pericardium (INSIDE: how far a point may stand out). The mouth of the inferior vena cava at the
      right atrium passes through the sac's floor down to the diaphragm's caval opening, as in the body (CAVAL_MOUTH);
@@ -13,7 +14,9 @@ For every level (full, medium, low):
      lie in the other). A lung's thin lower and front leaf may dip into the chest wall or the diaphragm by
      lungs.py's DIP where their slit is pinched: LEAF allows for that. Past the lung's borders the pleural sac is
      a sheet between the chest wall and the diaphragm (pleura.py, step 4), which touch there in this body: SHEET
-     allows for that sheet, for points farther than RECESS from every lobe of its side.
+     allows for that sheet, for points farther than RECESS from every lobe of its side;
+  4. branches: a lobar bronchus lies outside its lobe only where it begins, in the hilum: no branch farther out comes
+     through the lobe's surface (airway.py --ends).
 
 Run: /tmp/bvenv/bin/python -I tools/organs/check.py [level ...]
 Out: prints one line per finding, writes models/thorax_organs/fit_report.json; exit code 1 when a check fails."""
@@ -21,6 +24,8 @@ import sys, os, json
 import numpy as np
 import igl
 import trimesh
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -40,6 +45,10 @@ HEART = ['organ.right_atrium', 'organ.left_atrium', 'organ.right_ventricle', 'or
          'organ.mitral_valve', 'organ.pulmonary_valve', 'organ.aortic_valve']
 INSIDE_OF = [(n, 'organ.pleura_r') for n in LOBES_R] + [(n, 'organ.pleura_l') for n in LOBES_L] + [(n, 'organ.pericardium') for n in HEART]
 LUNGS = LOBES_R + LOBES_L
+# (a lobar bronchus, the lobe its branches end in, the main bronchus it begins at)
+BRANCHES = [(f'organ.{side}_{lobe}_lobar_bronchus', f'organ.{side}_lung_{lobe}_lobe', f'organ.{side}_main_bronchus')
+            for side, lobes in (('right', ('superior', 'middle', 'inferior')), ('left', ('superior', 'inferior'))) for lobe in lobes]
+BEGINS = 0.004                                                 # a bronchus begins within this of the one it grows from
 # (a, b): no point of a deeper than the allowance in b, and the other way round
 APART_PAIRS = ([(a, 'organ.pericardium') for a in LUNGS + ['organ.pleura_r', 'organ.pleura_l', 'organ.thymus', 'organ.oesophagus_thoracic', 'organ.trachea_thoracic']]
                + [(a, 'organ.thymus') for a in LUNGS + ['organ.pleura_r', 'organ.pleura_l']]
@@ -85,8 +94,8 @@ def check(level):
             print(f'  FAIL {level} {kind}: {what} {more}', flush=True)
 
     for name, (v, f) in org.items():
-        tm = trimesh.Trimesh(v, f, process=True)
-        row('closed', name, tm.is_watertight, triangles=int(len(f)))
+        faces = np.unique(np.sort(trimesh.Trimesh(v, f, process=True).edges, axis=1), axis=0, return_counts=True)[1]      # (of each edge)
+        row('closed', name, not (faces % 2).any(), triangles=int(len(f)), pinched_edges=int((faces > 2).sum()))
     for a, b in INSIDE_OF:
         if a in org and b in org:
             P = points(*org[a])
@@ -102,6 +111,17 @@ def check(level):
                 d = depth(P, *org[y])
                 n = int((d > APART[level]).sum())
                 row('apart', f'{x} in {y}', n <= FEW * len(P), points_in=n, deepest_mm=round(float(d.max()) * 1000, 2))
+    for a, lobe, stem in BRANCHES:
+        if a in org and lobe in org and stem in org:
+            tm = trimesh.Trimesh(*org[a], process=True)
+            P = np.ascontiguousarray(tm.vertices, dtype=np.float64)
+            out = -depth(P, *org[lobe])
+            e = tm.edges_unique[(out[tm.edges_unique] > APART[level]).all(1)]
+            lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(P),) * 2), directed=False)[1]
+            root = np.sqrt(np.maximum(igl.point_mesh_squared_distance(P, *org[stem])[0], 0)) < BEGINS
+            far = (out > APART[level]) & ~np.isin(lab, lab[root])
+            row('branches', f'{a} through the surface of {lobe}', far.sum() <= FEW * len(P), points_out=int(far.sum()),
+                furthest_out_mm=round(float(out[far].max()) * 1000, 2) if far.any() else 0.0)
     sheet = {}                                                                  # which points of a sac belong to the recess's sheet
     for a, lobes in (('organ.pleura_r', LOBES_R), ('organ.pleura_l', LOBES_L)):
         if a in org and all(n in org for n in lobes):

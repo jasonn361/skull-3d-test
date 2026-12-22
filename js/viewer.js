@@ -275,6 +275,7 @@ export class Viewer {
     this.opts = opts;
     this.layerOff = new Set( opts.layerOff || [] ); // the layers turned off (setLayerOff)
     this.windowOpen = opts.windowOpen !== false; // the front of the rectus sheath cut away (setWindowOpen)
+    this.sacsOpen = opts.sacsOpen !== false; // the pleura and the pericardium away from the lungs and the heart (setSacsOpen)
     this.section = opts.section || SKULL;
     const section = this.section;
     this.listeners = {};
@@ -577,7 +578,7 @@ export class Viewer {
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
       const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
-      this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
+      this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: this._away( def ) } );
     }
     // (2026-12-21, the person: "Only during Play") the bones of the regions a view's muscles move or move on
     // (js/sections.js auxMembers) are loaded hidden: not drawn, counted or picked until a Play shows them (auxOn)
@@ -1289,7 +1290,7 @@ export class Viewer {
       if ( show && ! faded && ! p.aux ) shown ++;
     }
     // every part back: nothing is kept any more
-    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
+    if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden || this._away( p.def ) ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
     this._shownCount = shown;
     // the selected part alone is drawn plain: when that flips, the colours follow
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
@@ -1390,6 +1391,7 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
+    if ( this._lent && this._lent !== id && ! this.keeping ) { this._sendAway(); this.emit( 'visibility' ); }
     if ( this.windowOpen ) this._windowApply(); // (a part with a window is whole while it is selected)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
@@ -1482,6 +1484,32 @@ export class Viewer {
     if ( any ) { this._fitPts = null; this.requestRender(); }
     return any;
   }
+  // The sacs round the lungs and the heart (manifest parts with "sac": the pleura, the pericardium). Open, they are
+  // away, so that the organs show as textbook figures draw them; shut, they lie over them as in the body. A sac that
+  // is away is hidden like any other part: its eye in the parts list, a pick from a list or a question brings it. But
+  // "Show all" and "Reset" leave it away, and one that came for a pick goes again with the pick (_lent).
+  get hasSacs() { for ( const p of this.parts.values() ) if ( p.def.sac && ! p.aux ) return true; return false; }
+  get sacsShut() { for ( const p of this.parts.values() ) if ( p.def.sac && ! p.aux && p.hidden ) return false; return true; }
+  _away( def ) { return !! def.sac && this.sacsOpen; }
+  setSacsOpen( open ) {
+    this.sacsOpen = !! open;
+    this._lent = null;
+    this.setPartsHidden( [ ...this.parts ].filter( ( [ , p ] ) => p.def.sac && ! p.aux ).map( ( [ id ] ) => id ), this.sacsOpen );
+  }
+  // a hidden part that is picked is shown again
+  bringBack( id ) {
+    const p = this.parts.get( id );
+    if ( ! p?.hidden ) return;
+    p.hidden = false;
+    if ( this._away( p.def ) ) this._lent = id;
+    this.applyVisibility();
+    this.emit( 'visibility' );
+  }
+  _sendAway() {
+    const p = this.parts.get( this._lent );
+    this._lent = null;
+    if ( p && this._away( p.def ) ) p.hidden = true;
+  }
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The
   // parts shown from now on are kept: a pick from the list adds to them (see frameShown).
@@ -1492,6 +1520,7 @@ export class Viewer {
     // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
     const kind = this._spreadKind( id );
     for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
+    if ( this._away( this.parts.get( id ).def ) ) this._lent = id;
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
     this.applyVisibility();
@@ -1504,7 +1533,8 @@ export class Viewer {
   showAll() {
     const from = this.keeping || !! this._soloPart();
     const dir = this._direction();
-    for ( const p of this.parts.values() ) p.hidden = false;
+    for ( const p of this.parts.values() ) if ( ! this._away( p.def ) ) p.hidden = false;
+    if ( this._lent && this._lent !== this.selected ) this._sendAway();
     this.keeping = false;
     this.framed = false;
     this._fadeKind = null;
@@ -1523,7 +1553,7 @@ export class Viewer {
     // a spread goes back (animated; at once with ms 0); the selection stays
     this._apartAim( null, ms > 0 ? this._apartMs( APART_MS ) : 0 );
     let any = false;
-    for ( const p of this.parts.values() ) if ( p.hidden ) { p.hidden = false; any = true; }
+    for ( const p of this.parts.values() ) if ( p.hidden && ! this._away( p.def ) ) { p.hidden = false; any = true; }
     this.keeping = false;
     this.framed = false;
     if ( any ) { this.applyVisibility(); this.emit( 'visibility' ); } else this._zoomLimit();
@@ -1650,7 +1680,7 @@ export class Viewer {
     return id;
   }
   // ids may also name a class of the manifest (cranial, facial, hyoid, teeth_upper, teeth_lower)
-  setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
+  setHidden( ids ) { for ( const [ k, p ] of this.parts ) p.hidden = ids.includes( k ) || ids.includes( p.def.class ) || this._away( p.def ); this.applyVisibility(); this.requestRender(); this.emit( 'visibility' ); }
   // Hide or show several parts in one batch (an eye in the parts tree): every part named is set,
   // visibility is applied once, one 'visibility' event, at most one re-framing (as hide(): only
   // while parts are kept and the camera still sits where a framing put it). A selected part that

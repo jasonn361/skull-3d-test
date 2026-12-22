@@ -46,6 +46,7 @@ why; most write a report (`*_report.json`) with what they measured.
     $P -I tools/organs/pericardium.py         # 5  the sac round the fitted heart and its vessel roots
     $P -I tools/organs/cavity.py              # 6  the lungs' room as three smooth walls (about 5 minutes)
     $P -I tools/organs/lungs.py               # 7  the five lobes fitted into that room (about 9 minutes)
+    $P -I tools/organs/airway.py --ends       #    the lobar bronchi again: twigs that would reach out of their lobe end inside it
     $P -I tools/organs/thymus.py              # 8  the thymus fitted between pericardium, lungs and breastbone
     $P -I tools/organs/pleura.py              # 9  one closed pleural sac per side, with its recesses
     $P -I tools/organs/build_raw.py           # 10 every piece at its triangle count -> the two members' raw.npz
@@ -61,6 +62,10 @@ why; most write a report (`*_report.json`) with what they measured.
   (Blender's collapse has to run alone in its process). `airway.py --only left_inferior,right_main` builds those pieces
   again and keeps the others.
 - build_content.py writes cards.json without the landmarks' texts, so landmarks.py runs after it every time.
+- After every build of these two members tools/outward/turn.py (`--check` must find 0): it turns surfaces that are wound
+  the wrong way round.
+- The app draws organs with their outline alone, no lines inside a part (js/inner-lines.js, NO_LINES): there is nothing to
+  bake for them with tools/baked_lines.
 - `landmarks.py thorax --only <text> --dump out.npz` is a trial: it writes the painted fields for a picture and
   nothing else.
 - Run the long steps (6, 7, 9) with their output sent to a log file: a foreground command is cut off after ten

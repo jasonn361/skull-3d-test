@@ -41,6 +41,7 @@ export class ReviewModel {
     this.saved = null;       // the view before the panel opened
     this.alone = null;       // parts hidden for one question (a covered landmark)
     this.shown = new Set();  // parts she had hidden that a question showed
+    this.sacs = [];          // the sacs (pleura, pericardium) taken off the organs while the panel is open
     this.noticed = false;
     this.ray = new THREE.Raycaster();
     this.ray.firstHitOnly = true;
@@ -49,8 +50,13 @@ export class ReviewModel {
   // ---- the view before and after the panel ----
   save() {
     const v = this.viewer;
+    const part = v.selected;
+    // the pleura and the pericardium would cover every question on the lungs and the heart: away, but for their own
+    const sacs = [ ...v.parts ].filter( ( [ , p ] ) => p.def.sac && ! p.hidden && ! p.aux ).map( ( [ id ] ) => id );
+    this.sacs = sacs.filter( ( id ) => id !== v._lent ); // (one that only came with its pick comes with it again)
+    if ( sacs.length ) v.setPartsHidden( sacs, true );
     this.saved = {
-      part: v.selected,
+      part,
       // the landmark she had open on its card (put back when the panel closes)
       landmark: this.app.landmarks && this.app.landmarks.active || null,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
@@ -73,10 +79,13 @@ export class ReviewModel {
     v.setTints( null );
     if ( this.shown.size ) v.setPartsHidden( [ ...this.shown ], true );
     this.shown = new Set();
+    if ( this.sacs.length ) v.setPartsHidden( this.sacs, false );
+    this.sacs = [];
     // the selection comes back without spreading by itself: the spread is put back below only if
     // it was on ("Put back" before the panel stays put back)
     if ( s.part !== v.selected ) {
-      if ( s.part && ! v.parts.get( s.part )?.hidden ) this.host.selectPart( s.part );
+      const p = v.parts.get( s.part );
+      if ( p && ( ! p.hidden || p.def.sac ) ) this.host.selectPart( s.part );
       else v.select( null );
     }
     v.spreadOnSelect = s.spreadOnSelect;
@@ -96,6 +105,9 @@ export class ReviewModel {
     const n = document.getElementById( 'notice' );
     if ( this.alone && n ) n.hidden = true;
     if ( this.alone ) { v.setPartsHidden( this.alone, false ); this.alone = null; }
+    // (a sac shown for its question goes at once: it would lie over the next one)
+    const sacs = [ ...this.shown ].filter( ( id ) => v.parts.get( id )?.def.sac );
+    if ( sacs.length ) { v.setPartsHidden( sacs, true ); for ( const id of sacs ) this.shown.delete( id ); }
   }
 
   // a part she had hidden is shown for the question (and hidden again when the panel closes)

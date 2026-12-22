@@ -64,6 +64,7 @@ WEB = {'right_middle'}     # these two part in the plane through the web between
 TILT = 50                  # the cut may lean this many degrees against the tube's own cross-section
 ROUND_LOSS = 1.12          # the cut nearest the fork whose ring is at most this much larger than the smallest one
 BLEND = 0.0020             # the branch built here runs into its stem with a rounding of this size
+SEAM, SEAM_SOFT = 0.003, 0.0009   # the source's two trees begin with a small step on the trachea: smoothed over the second, this far round it
 # the main bronchi's middle lines, from the fork outward; the trachea's own rings are 5.4 mm apart and 1.0 mm high
 RINGED = {'right_main': ('Right main bronchus', 'Intermediate bronchus.r'), 'left_main': ('Left main bronchus',)}
 RING_STEP, RING_HIGH = 0.0046, 0.0009
@@ -373,7 +374,7 @@ def cut_apart(V, F, body, curves, trachea_line):
         near = side & (np.linalg.norm(C - (q + 0.002 * n), axis=1) < reach + 0.002)
         branch = lab == np.bincount(lab[near]).argmax()
         label[mine[branch]] = PARTS.index(piece)
-        rows[piece]['faces'] = int(branch.sum())
+        rows[piece].update(reach=round(float(reach), 6), faces=int(branch.sum()))
         log('cut', piece, rows[piece])
     return V, F, label, was, rows
 
@@ -381,7 +382,8 @@ def cut_apart(V, F, body, curves, trachea_line):
 def ends(V, F, label):
     """the twigs' ends (--ends). Along the surface from where the lobar bronchus begins: a twig that has been deeper than
     DEEP under its lobe's surface and comes nearer to it than NEAREST later on is cut straight across where it leaves the
-    depth DEEP -> (points, faces, the piece of every face, ENDED beyond an end)"""
+    depth DEEP -> (points, faces, the piece of every face, ENDED beyond an end; the planes of the ends: point, direction, reach)"""
+    planes = []
     for piece in LOBES:
         k = PARTS.index(piece)
         used, g = np.unique(F[label == k], return_inverse=True); g = g.reshape(-1, 3); P = V[used]
@@ -434,14 +436,45 @@ def ends(V, F, label):
                 gone = ~np.isin(comp, comp[np.isin(F2[mine], used[root]).any(1)])            # (all that no longer hangs on the tree)
                 if gone[np.isin(F2[mine], used[o]).any(1)].all():
                     V, F, label = V2, F2, lab2
-                    label[mine[gone]] = ENDED; done += 1
+                    label[mine[gone]] = ENDED; done += 1; planes.append([*c, *n, reach])
                     break
             else:
                 log('NO END FOUND', piece, 'at', (c * 1000).round(1).tolist(), 'radius mm', round(r * 1000, 1))
         pts = V[np.unique(F[label == k])]; pd = depth(piece, pts); far = np.linalg.norm(pts - P[root].mean(0), axis=1) > 0.04
         log('ends', piece, done, 'of', len(tips), 'faces', share, '->', int((label == k).sum()), '| 4 cm and more from its beginning: the shallowest point',
             round(float(pd[far].min()) * 1000, 1), 'mm deep, at', (pts[far][pd[far].argmin()] * 1000).round(1).tolist())
-    return V, F, label
+    return V, F, label, planes
+
+
+def side_by_side(grid, V, F, fpart, lab, where, planes):
+    """the labels beside the straight cuts: a grid point next to one takes the piece of the nearest face on its own side of the
+    plane (next to two cuts: on its own side of both), so that the cut goes straight through the whole wall; the nearest face
+    of all may lie across a corner"""
+    C = V[F].mean(1)
+    at, cut, side = [], [], []
+    for j, (x, y, z, a, b, c, reach) in enumerate(planes):
+        q, n = np.array([x, y, z]), np.array([a, b, c])
+        lo, hi = grid.index_of(np.stack([q - reach - 0.005, q + reach + 0.005]))
+        if np.any(lo >= hi):
+            continue
+        I = np.indices(hi - lo + 1).reshape(3, -1).T + lo
+        I = I[where[I[:, 0], I[:, 1], I[:, 2]]]
+        P = grid.lo + I * grid.h - q; s = P @ n
+        m = (np.abs(s) < 0.004) & (np.linalg.norm(P - s[:, None] * n, axis=1) < reach + 0.0015)
+        at.append(np.ravel_multi_index(I[m].T, grid.n)); cut.append(np.full(int(m.sum()), j)); side.append(np.where(s[m] > 0, 1, -1))
+    if not at:
+        return
+    at, row = np.unique(np.concatenate(at), return_inverse=True)
+    M = np.zeros((len(at), len(planes)), np.int8); M[row, np.concatenate(cut)] = np.concatenate(side)
+    kinds, row = np.unique(M, axis=0, return_inverse=True)
+    for i, kind in enumerate(kinds):
+        ok = np.ones(len(F), bool)
+        for j in np.flatnonzero(kind):
+            q, n, reach = planes[j][:3], planes[j][3:6], planes[j][6]
+            ok &= (np.linalg.norm(C - q, axis=1) < reach + 0.012) & ((C - q) @ n * kind[j] > 0)
+        here, faces = at[row.reshape(-1) == i], np.flatnonzero(ok)
+        if len(faces):
+            lab.reshape(-1)[here] = fpart[faces[sdf.nearest_face(V, F[faces])(grid.points(here))]]
 
 
 def build(key):
@@ -467,12 +500,20 @@ def build(key):
         near = np.clip(BLEND - np.abs(phi[box] - t), 0, None) / BLEND
         phi[box] = np.minimum(phi[box], t) - near ** 2 * np.float32(BLEND / 4)
         inside |= phi < 0; bnd |= np.abs(phi) <= R * H
+    seam = d['seam'][np.all((d['seam'] > grid.lo - SEAM) & (d['seam'] < grid.lo + grid.n * H + SEAM), 1)]
+    if len(seam):
+        lo, hi = grid.index_of(np.stack([seam.min(0) - SEAM, seam.max(0) + SEAM])); box = tuple(slice(i, j + 1) for i, j in zip(lo, hi))
+        P = np.stack(np.meshgrid(*[grid.lo[c] + np.arange(grid.n[c])[box[c]] * H for c in range(3)], indexing='ij'), -1)
+        near = ease(-cKDTree(seam).query(P.reshape(-1, 3), distance_upper_bound=SEAM)[0].reshape(P.shape[:3]).clip(max=SEAM), -SEAM, -SEAM / 3).astype(np.float32)
+        phi[box] += near * (ndimage.gaussian_filter(phi[box], SEAM_SOFT / H) - phi[box])
+        inside = np.where(bnd, phi < 0, inside)
     outer = phi
     if key in RINGED:
         outer = phi - grid.eval(lambda P: ring_relief(key, P, pv, d['cut_' + key]), where=bnd & (np.abs(phi) < 0.0015), fill=0)
     psi = np.maximum(outer, -(phi + np.float32(WALL)))                      # the wall: hollow where a lumen fits
     nearest = sdf.nearest_face(V, F)
     lab = grid.eval(lambda P: fpart[nearest(P)], where=bnd, fill=255, dtype=np.uint8)
+    side_by_side(grid, V, F, fpart, lab, bnd, d['planes'])
     wall = bnd & inside
     share = sdf.spread_shares(lab, wall, [c for c in np.unique(lab[wall])], H, SMOOTH)
     if k not in share:
@@ -532,12 +573,17 @@ if __name__ == '__main__':
     np.savez_compressed(os.path.join(WORK, 'airway_names.npz'), v=np.concatenate(nv), f=np.concatenate(nf), face_object=np.concatenate(no).astype(np.int16),
                         face_part=np.concatenate(np_).astype(np.int16), parts=np.array(PARTS),
                         objects=np.array([o[0] for o in objects]), numbers=np.array([o[2] or '' for o in objects]))
+    planes = [[*c['at'], *c['away_from_the_fork'], c['reach']] for c in cuts.values()]
+    C, tree = V[F].mean(1), body[was] > 0
+    seam = C[tree][cKDTree(C[~tree]).query(C[tree], distance_upper_bound=0.0006)[0] < 0.0006]
+    log('where the trees begin on the trachea:', len(seam), 'faces, round', (seam.mean(0) * 1000).round(1).tolist())
     if ENDS:
-        V, F, fpart = ends(V, F, fpart)
+        V, F, fpart, more = ends(V, F, fpart)
+        planes += more
         ONLY = ONLY or ','.join(LOBES)
     log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
     np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)},
-             **{'cut_' + p: np.array([cuts[p]['at'], cuts[p]['away_from_the_fork']]) for p in RINGED})
+             planes=np.array(planes), seam=seam, **{'cut_' + p: np.array([cuts[p]['at'], cuts[p]['away_from_the_fork']]) for p in RINGED})
     a0, n0, _ = borders.inlet_plane()
     out = {}
     if ONLY:

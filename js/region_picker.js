@@ -294,7 +294,7 @@ export class LayerBar {
   build() {
     const box = this.box, ids = this.layers();
     box.textContent = '';
-    const cover = !! this.cover?.shown();
+    const covers = this.covers || [], cover = covers.some( ( c ) => c.shown() );
     box.hidden = ids.length < 2 && ! cover;
     if ( box.hidden ) return;
     if ( ids.length >= 2 ) box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
@@ -310,25 +310,28 @@ export class LayerBar {
       } );
       if ( ids.length >= 2 ) box.append( c );
     }
-    // one more switch, in the same style: a cover that opens (the rectus sheath over the abs)
-    if ( this.cover ) {
+    // more switches, in the same style: covers that open (the rectus sheath over the abs, the sacs round the lungs
+    // and the heart)
+    for ( const cover of covers ) {
       const c = el( 'button', 'layer-bar-cover' );
       c.type = 'button';
+      c.dataset.cover = cover.id;
       c.append( el( 'span', 'tick' ), el( 'span', 'name', '' ) );
-      c.addEventListener( 'click', () => { this.cover.toggle(); this.sync(); } );
+      c.addEventListener( 'click', () => { cover.toggle(); this.sync(); } );
       box.append( c );
     }
     this.sync();
   }
   sync() {
-    const cv = this.box.querySelector( '.layer-bar-cover' );
-    if ( cv ) {
-      const shown = this.cover.shown(), on = this.cover.isOn();
+    for ( const cover of this.covers || [] ) {
+      const cv = this.box.querySelector( `.layer-bar-cover[data-cover="${ cover.id }"]` );
+      if ( ! cv ) continue;
+      const shown = cover.shown(), on = cover.isOn();
       cv.hidden = ! shown;
       cv.classList.toggle( 'on', on );
       cv.setAttribute( 'aria-pressed', String( on ) );
       cv.querySelector( '.tick' ).textContent = on ? '✓' : '';
-      cv.querySelector( '.name' ).textContent = this.cover.name();
+      cv.querySelector( '.name' ).textContent = cover.name();
       if ( shown && this.box.hidden ) this.box.hidden = false;
     }
     for ( const c of this.box.querySelectorAll( '.layer-bar-chip' ) ) {

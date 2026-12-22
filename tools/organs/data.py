@@ -96,6 +96,26 @@ NAMES = {
     'organ.oesophagus_cervical': ('neck', 'phần cổ của thực quản', [], 'cervical part of the oesophagus', [], 'pars cervicalis'),
 }
 
+# ---------------------------------------------------------------- sides
+# the "Side" row of a card: a lung's lobes and the bronchi lie on one side of the body; the trachea, the oesophagus and the
+# thymus on the midline (no entry). The heart and its sac lie across the midline, more of it on the left, whatever the
+# "right" and "left" in the names of its chambers say: no side is given for them
+NO_SIDE = ['organ.right_ventricle', 'organ.left_ventricle', 'organ.right_atrium', 'organ.left_atrium', 'organ.tricuspid_valve',
+           'organ.pulmonary_valve', 'organ.mitral_valve', 'organ.aortic_valve', 'organ.pericardium']
+
+
+# the sacs over the lungs and the heart: the page opens without them, one switch in the layer row puts them on (manifest "sac")
+SACS = ['organ.pleura', 'organ.pericardium']
+
+
+def side_of(entity):
+    """'R' or 'L' for an organ of one side, 'none' for one without a side, None for one on the midline"""
+    if entity in NO_SIDE:
+        return 'none'
+    word = entity.split('.')[1].split('_')[0]
+    return {'right': 'R', 'left': 'L'}.get(word)
+
+
 # ---------------------------------------------------------------- groups (VTT's section titles)
 # (group id, member, vi, en, Latin or None, children: group ids or entities)
 GROUPS = [

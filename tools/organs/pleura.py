@@ -34,19 +34,26 @@ How, on a grid, per side:
    thick on the middle between the two smooth walls, whatever room they leave (so it lies up to a millimetre
    inside the diaphragm and the wall, where neither is seen), down to the line of reflection, or to the
    diaphragm's own edge if that comes first;
-5. what is not joined to the lung is dropped, hollows are filled, the field is smoothed lightly and the lung's
+5. in front and beside the spine the sheets' borders are rounded: seen from the front no corner is sharper than CORNER
+   (the line of reflection turns from the back of the sternum to the ribs in a bend, not in a right angle);
+6. what is not joined to the lung is dropped, hollows are filled, the field is smoothed lightly and the lung's
    cover (INSIDE) restored where the smoothing took it, a small tunnel is filled (lungs.py, mend; nothing is
    cut: the sac's sheets are thin);
-6. after the mesh is brought down to KEEP triangles, it is moved off the lung wherever the lung would show
+7. the surface is levelled (level): the walls come from a grid and leave steps of half a grid point in it, up to a
+   centimetre wide. Every point goes to where the surface smoothed over LEVEL lies; where that is much farther than
+   such a step (STEP) the surface has a real edge or groove, which stays;
+8. after the mesh is brought down to KEEP triangles, it is moved off the lung wherever the lung would show
    through (COVER).
 
 Run: /tmp/bvenv/bin/python -I tools/organs/pleura.py [WORK] [right|left]
 Out: WORK/pleura_<side>.npz (pleura__v, __f), WORK/pleura_<side>_report.json"""
 import sys, os, json, time
 import numpy as np
+import igl
 import trimesh
 from scipy import ndimage
 from scipy.interpolate import PchipInterpolator
+from scipy.sparse.linalg import splu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -77,6 +84,9 @@ SPINE = (0.001, 0.003)    # the chest wall counts as the ribs' (not the spine's)
 REACH = 5                 # grid steps the room below the lung is followed sideways under an overhang
 GUTTER = 0.020            # below the lung, a groove of the chest wall beside the spine narrower than twice this is no room of the chest
 PAD = 0.022               # the grid's margin round the lung
+CORNER = 0.010            # the borders of the sheets in front and beside the spine are rounded to this radius, seen from the front
+FACING_FRONT = (0.055, 0.070)  # ... as far from the midline as the first, fading out to the second (farther out the sheets turn to the side)
+LEVEL, STEP = 0.0035, 0.0006  # the surface's grid steps are smoothed out over the first; what stands out much farther than the second is no step
 SCAPULAR = 0.10           # the scapular line's distance from the midline (the model's inferior angle lies at 0.094)
 PARAVERTEBRAL = 0.035     # ... and the paravertebral line's
 t0 = time.time()
@@ -154,6 +164,37 @@ def close_groove(W, grid, top):
     out = W.copy()
     out[:, :j] = (part + t * (field - part)).astype(np.float32)
     return out
+
+
+def round_borders(sac, lung, grid, zc):
+    """The sac's sheets with rounded corners as seen from the front: its outline in front of the chest's middle and the one
+    behind it are each opened with a disc of CORNER, and what lies outside of the opened outline goes (not the lung's own
+    cover: the outline counts only farther than LUNG_GAP from the lung). `lung`: the distance from the lung."""
+    X = np.abs(grid.lo[0] + np.arange(grid.n[0]) * grid.h)[:, None]
+    k = int(np.clip(round((zc - grid.lo[2]) / grid.h), 1, grid.n[2] - 1))
+    for half in (slice(k, None), slice(None, k)):
+        seen = (sac[:, :, half] < 0).any(axis=2)
+        shrunk = ndimage.distance_transform_edt(seen, sampling=grid.h) > CORNER
+        opened = ndimage.distance_transform_edt(~shrunk, sampling=grid.h) <= CORNER
+        d = (ndimage.distance_transform_edt(~opened, sampling=grid.h) - ndimage.distance_transform_edt(opened, sampling=grid.h)).astype(np.float32)
+        d = ndimage.gaussian_filter(d, 1.5)                                      # below 0 inside the rounded outline
+        d = d - np.float32(0.05) * smoothstep((X - FACING_FRONT[0]) / (FACING_FRONT[1] - FACING_FRONT[0])).astype(np.float32)
+        sac[:, :, half] = np.maximum(sac[:, :, half], np.minimum(d[:, :, None], lung[:, :, half] - np.float32(LUNG_GAP)))
+    return sac
+
+
+def level(v, f, lung, rounds=2):
+    """the surface with its grid steps smoothed out: each point moved along its normal towards where the surface smoothed
+    over LEVEL (heat flow on the mesh) lies, the less the farther that is beyond STEP (the rim of a sheet, a groove), and
+    never nearer to the lung than twice INSIDE. `lung`: a function, the distance of points from the lung"""
+    v = np.asarray(v, dtype=np.float64).copy(); f = np.asarray(f, dtype=np.int64); start = v.copy()
+    for _ in range(rounds):
+        L, M = igl.cotmatrix(v, f), igl.massmatrix(v, f, igl.MASSMATRIX_TYPE_BARYCENTRIC)
+        s = splu((M - LEVEL ** 2 / 2 * L).tocsc()).solve(M @ v)
+        n = igl.per_vertex_normals(v, f)
+        d = ((s - v) * n).sum(1); d /= 1 + (d / STEP) ** 4
+        v += n * np.maximum(d, -np.maximum(lung(v) - 2 * INSIDE, 0))[:, None]
+    return v, float(np.linalg.norm(v - start, axis=1).max())
 
 
 def cover(pv, pf, lung_pts, tries=6):
@@ -285,7 +326,9 @@ def build(WORK, side):
     sac = np.minimum(sac, np.where(np.abs(lung) < 0.9, lung, 1.0) - INSIDE)      # (the lung always inside)
     del d_other, mid
 
-    # 5. joined to the lung, no hollows
+    # 5. rounded borders
+    sac = round_borders(sac, exact, grid, zc)
+    # 6. joined to the lung, no hollows
     lab, n = ndimage.label(sac < 0)
     keep = lab == np.bincount(lab[inside]).argmax()
     keep = ndimage.binary_fill_holes(keep)
@@ -300,6 +343,10 @@ def build(WORK, side):
     pv, pf, vols = sdf.keep_big(pv, pf, min_share=0.5)
     full = trimesh.Trimesh(pv, pf, process=False)
     log('sac', len(pf), 'triangles, watertight', full.is_watertight, 'volume cm3', round(abs(full.volume) * 1e6, 1), 'grid points at the grid faces', at_edge)
+    # 7. and 8. levelled, brought down, off the lung
+    mv = np.concatenate([v for v, f in mine]); at_ = np.cumsum([0] + [len(v) for v, f in mine])[:-1]
+    pv, levelled = level(pv, pf, sdf.distance(mv, np.concatenate([f + o for (v, f), o in zip(mine, at_)])))
+    log('levelled, no point moved farther than', round(levelled * 1000, 2), 'mm')
     pv, pf = decimate(pv, pf, KEEP)
     lung_pts = np.concatenate([np.concatenate([v, v[f].mean(1)]) for v, f in mine])
     pv, moved = cover(pv, pf, lung_pts)
