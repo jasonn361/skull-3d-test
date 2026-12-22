@@ -3044,9 +3044,10 @@ export class Viewer {
         phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
       }
       // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
-      // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind.
+      // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind. There
+      // it stays only for a part that cannot be seen from any side.
       const limb = Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
-      const seen = open && ! fixed && openSide( this, ids, limb ? null : { theta: flip * theta, phi } );
+      const seen = open && ! fixed && openSide( this, ids, { theta: flip * theta, phi }, ! limb );
       if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
