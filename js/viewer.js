@@ -2563,7 +2563,8 @@ export class Viewer {
   _updateMaxDistance() {
     if ( ! this.fitFromBounds ) return;
     const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
-    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor );
+    // (reach: how far back a Play had to go to hold the arm overhead, js/play_view.js)
+    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0 );
   }
 
   view( name, ms = 350 ) {
