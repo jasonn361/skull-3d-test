@@ -950,6 +950,8 @@ def check(region, work, log=print):
                 free = (sel > 4) & (sel < len(P) - 5)                      # (at its ends it joins another vessel)
                 for k, how, first, last in met:                            # (the whole muscle on the wrong side of it)
                     wrong = free & (np.isfinite(first) & (first > 0.0005) if how == 'over' else np.isfinite(last) & (last < -0.0005) if how == 'under' else False)
+                    if wrong.sum() >= 10:                                  # (in the skin of a muscle thicker than REACH: its other side is not seen)
+                        wrong[wrong] = signed(world.m(k), P[sel[wrong]]) > 0
                     if wrong.sum() >= 10 and not ok(pid[:-2], short(k)):   # (less: it touches the muscle's edge)
                         ys = P[sel[wrong]][:, 1]
                         bad.append(f'{pid} ({name}) runs {"beneath" if how == "over" else "on top of"} {short(k)} over {int(wrong.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')

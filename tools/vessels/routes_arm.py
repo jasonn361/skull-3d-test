@@ -22,6 +22,7 @@ INTEROSSEOUS = (-.2350, 1.0370, -.0262)                           # where the co
 SUPINATOR = (-.2408, 1.0180, -.0330)                              # the recurrent interosseous artery leaves at supinator's lower border
 ARCH = (-.2530, .8400, .0385)                                     # the ulnar artery turns into the superficial palmar arch
 SPACE = (-.2845, .8340, .0275)                                    # the radial artery comes into the palm through the first space
+THUMB = (-.2877, .8325, .0280)                                    # and the deep venous arch goes out through it as the radial veins
 INDEX = (-.2832, .8322, .0290)                                    # the radialis indicis leaves the radial artery as this comes into the palm
 BALL = (-.2859, .8284, .0300)                                     # the princeps pollicis turns into the ball of the thumb
 THUMB = (-.3055, .8110, .0425)                                    # the princeps pollicis divides
@@ -149,8 +150,8 @@ ROUTES = {
         'start', (-.2488, .7920, .0428), (-.2492, .7985, .0370), (-.2497, .8050, .0310), (-.2505, .8120, .0275), (-.2520, .8200, .0262), (-.2540, .8285, .0283), 'end']},
     'Palmar metacarpal arteries.r#1': {'on': {'start': ('Common palmar digital arteries.r#2', (-.2634, .7940, .0415)), 'end': ('Deep palmar arch.r#0', (-.2630, .8262, .0268))}, 'way': [
         'start', (-.2634, .7940, .0415), (-.2630, .8000, .0340), (-.2627, .8060, .0270), (-.2626, .8120, .0235), (-.2626, .8200, .0238), (-.2630, .8262, .0268), 'end']},
-    'Palmar metacarpal arteries.r#2': {'on': {'start': ('Common palmar digital arteries.r#1', (-.2815, .7930, .0415)), 'end': ('Deep palmar arch.r#0', (-.2740, .8275, .0300))}, 'way': [
-        'start', (-.2815, .7930, .0415), (-.2797, .7958, .0393), (-.2798, .7990, .0360), (-.2788, .8050, .0300), (-.2775, .8120, .0268), (-.2757, .8200, .0275), (-.2740, .8275, .0300), 'end']},
+    'Palmar metacarpal arteries.r#2': {'on': {'start': ('Common palmar digital arteries.r#1', (-.2806, .7960, .0411)), 'end': ('Deep palmar arch.r#0', (-.2740, .8275, .0300))}, 'way': [
+        'start', (-.2806, .7960, .0411), (-.2796, .7973, .0394), (-.2797, .7995, .0358), (-.2788, .8050, .0300), (-.2775, .8120, .0268), (-.2757, .8200, .0275), (-.2740, .8275, .0300), 'end']},
     # from the radial artery as it comes into the palm, between the first dorsal interosseous and adductor pollicis along the
     # thumb's metacarpal; near the thumb's base joint it divides, its outer branch passing behind the tendon of flexor pollicis
     # longus; the radialis indicis leaves the radial artery close beside it for the outer side of the index finger
@@ -219,13 +220,15 @@ ROUTES.update({
         (-.1757, 1.2150, -.0205), (-.1733, 1.2230, -.0213), (-.1712, 1.2310, -.0213), (-.1688, 1.2400, -.0200), (-.1650, 1.2480, -.0200), (-.1636, 1.2580, -.0190), (-.1624, 1.2660, -.0178),
         (-.1600, 1.2750, -.0176), 'end']},
     'Radial veins.r#0': {'on': {'end': ('Brachial veins.r#0', ELBOW)}, 'way': [
-        'start', beside((DEEP, SPACE, SNUFFBOX), (RADIAL, SNUFFBOX, (-.2405, 1.0560, -.0090))), (-.2335, 1.0625, -.0138), 'end']},
+        # (through the first space on the outer side of the artery, where the space is widest)
+        'start', THUMB, (-.2882, .8345, .0240), (-.2886, .8365, .0212), (-.2886, .8390, .0200),
+        beside((DEEP, (-.2876, .8405, .0178), SNUFFBOX), (RADIAL, SNUFFBOX, (-.2405, 1.0560, -.0090))), (-.2335, 1.0625, -.0138), 'end']},
     'Ulnar veins.r#0': {'on': {'end': ('Brachial veins.r#0', ELBOW)}, 'way': [
         'start', beside((ULNAR, ARCH, (-.2221, 1.0560, -.0199)), side=[((1.068, 1.045), (-1, 0, 0))]), (-.2282, 1.0610, -.0172), 'end']},
     'Superficial venous palmar arch.r#0': {'on': {'start': ('Ulnar veins.r#0', ARCH), 'end': ('Radial veins.r#0', (-.2800, .8710, .0215))}, 'way': [
         'start', beside((SUPERFICIAL, (-.2517, .8330, .0392), (-.2805, .8640, .0265))), 'end']},
-    'Deep venous palmar arch.r#0': {'on': {'start': ('Ulnar veins.r#0', (-.2526, .8460, .0370)), 'end': ('Radial veins.r#0', SPACE)}, 'way': [
-        'start', beside((DEEP, (-.2515, .8390, .0355), (-.2775, .8287, .0320))), (-.2826, .8272, .0318), (-.2856, .8281, .0322), (-.2876, .8300, .0308), 'end']},
+    'Deep venous palmar arch.r#0': {'on': {'start': ('Ulnar veins.r#0', (-.2526, .8460, .0370)), 'end': ('Radial veins.r#0', THUMB)}, 'way': [
+        'start', beside((DEEP, (-.2515, .8390, .0355), (-.2775, .8287, .0320))), (-.2826, .8272, .0318), (-.2856, .8281, .0322), (-.2874, .8300, .0306), 'end']},
     # the veins of two neighbouring fingers meet between their bases; from there one stem each beside the common palmar digital
     # arteries to the superficial arch, and one each for the outer sides of thumb, index and little finger
     'Palmar digital veins.r#0': {'on': {'end': ('Superficial venous palmar arch.r#0', (-.2805, .8180, .0385))}, 'way': [
@@ -366,7 +369,7 @@ DRAWN = {
     'Dorsal digital veins of hand.r': {'r': (.0004, .0008), 'lines': [[*lane(2, 'radial', 'dorsal vein')[::-1], (-.2965, .7880, .0245), (-.2950, .7980, .0180), (-.2915, .8080, .0145), (-.2900, .8150, .0127)]]},
     # between the heads of the metacarpals from the palm to the back of the hand
     'built:intercapitular_veins': {'r': .0006, 'lines': [
-        [(-.2840, .7840, .0405), (-.2832, .7815, .0340), WEB2], [BASE3, (-.2645, .7720, .0340), WEB3], [BASE4, (-.2471, .7740, .0450), (-.2462, .7765, .0400), WEB4]]},
+        [(-.2846, .7880, .0423), (-.2837, .7876, .0412), (-.2832, .7862, .0385), (-.2832, .7830, .0345), WEB2], [BASE3, (-.2640, .7706, .0378), (-.2633, .7715, .0348)], [BASE4, (-.2471, .7740, .0450), (-.2462, .7765, .0400), WEB4]]},
 }
 
 THROUGH = {

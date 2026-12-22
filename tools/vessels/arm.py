@@ -49,7 +49,7 @@ ARTERIES = [
     # (Z-Anatomy's object is the posterior one of the two)
     ('artery.ulnar_recurrent_r', ['(Ulnar recurrent artery).r', 'built:anterior_ulnar_recurrent_artery']),
     ('artery.common_interosseous_r', [R('Common interosseous artery')]),
-    ('artery.anterior_interosseous_r', ['built:anterior_interosseous_artery']),
+    ('artery.anterior_interosseous_r', ['built:anterior_interosseous_artery#0', 'built:anterior_interosseous_artery#1']),     # (#1: its branch through the membrane)
     # (Z-Anatomy's "Posterior interosseous artery" runs down in front of the interosseous membrane)
     ('artery.posterior_interosseous_r', ['built:posterior_interosseous_artery']),
     ('artery.recurrent_interosseous_r', [R('Recurrent interosseous artery')]),

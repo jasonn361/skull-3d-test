@@ -283,7 +283,7 @@ if __name__ == '__main__':
     for pid, pieces in PARTS:
         vs, fs, off, info, plines = [], [], 0, [], {}
         for name in pieces:
-            if name.startswith('built:') and name not in za:
+            if name.startswith('built:') and name.partition('#')[0] not in za:
                 ls = BUILT[name[6:]]
                 source = [[name]] * len(ls)
             elif any(c in name for c in '<>+'):
