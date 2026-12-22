@@ -28,13 +28,13 @@
    "check": "closed",
    "what": "organ.tricuspid_valve",
    "ok": true,
-   "triangles": 7000
+   "triangles": 13000
   },
   {
    "check": "closed",
    "what": "organ.mitral_valve",
    "ok": true,
-   "triangles": 5000
+   "triangles": 11494
   },
   {
    "check": "closed",
@@ -1079,164 +1079,164 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 3298
+   "triangles": 3472
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 2984
+   "triangles": 3142
   },
   {
    "check": "closed",
    "what": "organ.right_ventricle",
    "ok": true,
-   "triangles": 3680
+   "triangles": 3872
   },
   {
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 3734
+   "triangles": 3930
   },
   {
    "check": "closed",
    "what": "organ.tricuspid_valve",
    "ok": true,
-   "triangles": 932
+   "triangles": 1376
   },
   {
    "check": "closed",
    "what": "organ.mitral_valve",
    "ok": true,
-   "triangles": 856
+   "triangles": 1314
   },
   {
    "check": "closed",
    "what": "organ.pulmonary_valve",
    "ok": true,
-   "triangles": 1168
+   "triangles": 1230
   },
   {
    "check": "closed",
    "what": "organ.aortic_valve",
    "ok": true,
-   "triangles": 980
+   "triangles": 1032
   },
   {
    "check": "closed",
    "what": "organ.pericardium",
    "ok": true,
-   "triangles": 4560
+   "triangles": 4800
   },
   {
    "check": "closed",
    "what": "organ.trachea_thoracic",
    "ok": true,
-   "triangles": 1690
+   "triangles": 1778
   },
   {
    "check": "closed",
    "what": "organ.right_main_bronchus",
    "ok": true,
-   "triangles": 1200
+   "triangles": 1264
   },
   {
    "check": "closed",
    "what": "organ.left_main_bronchus",
    "ok": true,
-   "triangles": 1234
+   "triangles": 1300
   },
   {
    "check": "closed",
    "what": "organ.right_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 2472
+   "triangles": 2602
   },
   {
    "check": "closed",
    "what": "organ.right_middle_lobar_bronchus",
    "ok": true,
-   "triangles": 1840
+   "triangles": 1938
   },
   {
    "check": "closed",
    "what": "organ.right_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 3072
+   "triangles": 3234
   },
   {
    "check": "closed",
    "what": "organ.left_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 2946
+   "triangles": 3102
   },
   {
    "check": "closed",
    "what": "organ.left_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 3496
+   "triangles": 3680
   },
   {
    "check": "closed",
    "what": "organ.right_lung_superior_lobe",
    "ok": true,
-   "triangles": 5032
+   "triangles": 5296
   },
   {
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 4334
+   "triangles": 4562
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6084
+   "triangles": 6404
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 5760
+   "triangles": 6064
   },
   {
    "check": "closed",
    "what": "organ.left_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6290
+   "triangles": 6620
   },
   {
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 10160
+   "triangles": 10696
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 9980
+   "triangles": 10506
   },
   {
    "check": "closed",
    "what": "organ.oesophagus_thoracic",
    "ok": true,
-   "triangles": 2708
+   "triangles": 2852
   },
   {
    "check": "closed",
    "what": "organ.thymus",
    "ok": true,
-   "triangles": 966
+   "triangles": 1016
   },
   {
    "check": "inside",
    "what": "organ.right_lung_superior_lobe in organ.pleura_r",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -0.29
+   "furthest_out_mm": -0.3
   },
   {
    "check": "inside",
@@ -1264,7 +1264,7 @@
    "what": "organ.left_lung_inferior_lobe in organ.pleura_l",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -0.23
+   "furthest_out_mm": -0.26
   },
   {
    "check": "inside",
@@ -1299,21 +1299,21 @@
    "what": "organ.tricuspid_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -7.69
+   "furthest_out_mm": -7.76
   },
   {
    "check": "inside",
    "what": "organ.mitral_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -9.4
+   "furthest_out_mm": -9.31
   },
   {
    "check": "inside",
    "what": "organ.pulmonary_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -4.41
+   "furthest_out_mm": -4.42
   },
   {
    "check": "inside",
@@ -1355,7 +1355,7 @@
    "what": "organ.right_lung_inferior_lobe in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.48
+   "deepest_mm": -1.49
   },
   {
    "check": "apart",
@@ -1369,14 +1369,14 @@
    "what": "organ.left_lung_superior_lobe in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.8
+   "deepest_mm": -0.82
   },
   {
    "check": "apart",
    "what": "organ.pericardium in organ.left_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.79
+   "deepest_mm": -0.81
   },
   {
    "check": "apart",
@@ -1390,14 +1390,14 @@
    "what": "organ.pericardium in organ.left_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.45
+   "deepest_mm": -1.46
   },
   {
    "check": "apart",
    "what": "organ.pleura_r in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.72
+   "deepest_mm": -0.71
   },
   {
    "check": "apart",
@@ -1509,14 +1509,14 @@
    "what": "organ.left_lung_superior_lobe in organ.thymus",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.96
+   "deepest_mm": -1.01
   },
   {
    "check": "apart",
    "what": "organ.thymus in organ.left_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.97
+   "deepest_mm": -1.01
   },
   {
    "check": "apart",
@@ -1593,14 +1593,14 @@
    "what": "organ.right_lung_inferior_lobe in organ.oesophagus_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.86
+   "deepest_mm": -0.88
   },
   {
    "check": "apart",
    "what": "organ.oesophagus_thoracic in organ.right_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.87
+   "deepest_mm": -0.88
   },
   {
    "check": "apart",
@@ -1642,7 +1642,7 @@
    "what": "organ.oesophagus_thoracic in organ.pleura_r",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.08
+   "deepest_mm": -0.07
   },
   {
    "check": "apart",
@@ -1670,7 +1670,7 @@
    "what": "organ.oesophagus_thoracic in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.67
+   "deepest_mm": -0.6
   },
   {
    "check": "apart",
@@ -1691,14 +1691,14 @@
    "what": "organ.right_lung_middle_lobe in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -48.32
+   "deepest_mm": -48.27
   },
   {
    "check": "apart",
    "what": "organ.trachea_thoracic in organ.right_lung_middle_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -48.32
+   "deepest_mm": -48.27
   },
   {
    "check": "apart",
@@ -1733,14 +1733,14 @@
    "what": "organ.left_lung_inferior_lobe in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -31.45
+   "deepest_mm": -31.48
   },
   {
    "check": "apart",
    "what": "organ.trachea_thoracic in organ.left_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -31.45
+   "deepest_mm": -31.48
   },
   {
    "check": "apart",
@@ -1754,7 +1754,7 @@
    "what": "organ.trachea_thoracic in organ.pleura_r",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.3
+   "deepest_mm": -0.29
   },
   {
    "check": "apart",
@@ -1775,35 +1775,35 @@
    "what": "organ.pleura_r in organ.pleura_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -2.17
+   "deepest_mm": -2.16
   },
   {
    "check": "apart",
    "what": "organ.pleura_l in organ.pleura_r",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -2.17
+   "deepest_mm": -2.13
   },
   {
    "check": "apart",
    "what": "organ.right_lung_superior_lobe in organ.right_lung_middle_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.2
+   "deepest_mm": -0.22
   },
   {
    "check": "apart",
    "what": "organ.right_lung_middle_lobe in organ.right_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.2
+   "deepest_mm": -0.23
   },
   {
    "check": "apart",
    "what": "organ.right_lung_superior_lobe in organ.right_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.21
+   "deepest_mm": -0.25
   },
   {
    "check": "apart",
@@ -1859,14 +1859,14 @@
    "what": "organ.right_lung_superior_lobe in organ.left_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -42.45
+   "deepest_mm": -42.51
   },
   {
    "check": "apart",
    "what": "organ.left_lung_inferior_lobe in organ.right_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -42.49
+   "deepest_mm": -42.54
   },
   {
    "check": "apart",
@@ -2041,7 +2041,7 @@
    "what": "organ.pleura_l in cartilage.costal_9_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 2.64
+   "deepest_mm": 2.61
   },
   {
    "check": "apart",
@@ -2062,7 +2062,7 @@
    "what": "organ.pleura_r in muscle.innermost_intercostals_r",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 1.33
+   "deepest_mm": 1.39
   },
   {
    "check": "apart",
@@ -2090,21 +2090,21 @@
    "what": "organ.left_lung_inferior_lobe in muscle.transversus_thoracis_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 0.09
+   "deepest_mm": 0.37
   },
   {
    "check": "apart",
    "what": "organ.pleura_l in muscle.transversus_thoracis_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 0.93
+   "deepest_mm": 0.87
   },
   {
    "check": "apart",
    "what": "organ.right_lung_middle_lobe in muscle.diaphragm",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 0.36
+   "deepest_mm": 0.35
   },
   {
    "check": "apart",
@@ -2132,7 +2132,7 @@
    "what": "organ.pleura_r in muscle.diaphragm",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 2.86
+   "deepest_mm": 2.96
   },
   {
    "check": "apart",
@@ -2154,157 +2154,157 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 1318
+   "triangles": 1388
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 1194
+   "triangles": 1256
   },
   {
    "check": "closed",
    "what": "organ.right_ventricle",
    "ok": true,
-   "triangles": 1472
+   "triangles": 1548
   },
   {
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 1494
+   "triangles": 1572
   },
   {
    "check": "closed",
    "what": "organ.tricuspid_valve",
    "ok": true,
-   "triangles": 372
+   "triangles": 550
   },
   {
    "check": "closed",
    "what": "organ.mitral_valve",
    "ok": true,
-   "triangles": 342
+   "triangles": 524
   },
   {
    "check": "closed",
    "what": "organ.pulmonary_valve",
    "ok": true,
-   "triangles": 466
+   "triangles": 492
   },
   {
    "check": "closed",
    "what": "organ.aortic_valve",
    "ok": true,
-   "triangles": 392
+   "triangles": 412
   },
   {
    "check": "closed",
    "what": "organ.pericardium",
    "ok": true,
-   "triangles": 1824
+   "triangles": 1920
   },
   {
    "check": "closed",
    "what": "organ.trachea_thoracic",
    "ok": true,
-   "triangles": 676
+   "triangles": 710
   },
   {
    "check": "closed",
    "what": "organ.right_main_bronchus",
    "ok": true,
-   "triangles": 480
+   "triangles": 504
   },
   {
    "check": "closed",
    "what": "organ.left_main_bronchus",
    "ok": true,
-   "triangles": 494
+   "triangles": 520
   },
   {
    "check": "closed",
    "what": "organ.right_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 988
+   "triangles": 1040
   },
   {
    "check": "closed",
    "what": "organ.right_middle_lobar_bronchus",
    "ok": true,
-   "triangles": 736
+   "triangles": 774
   },
   {
    "check": "closed",
    "what": "organ.right_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 1228
+   "triangles": 1294
   },
   {
    "check": "closed",
    "what": "organ.left_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 1178
+   "triangles": 1240
   },
   {
    "check": "closed",
    "what": "organ.left_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 1398
+   "triangles": 1472
   },
   {
    "check": "closed",
    "what": "organ.right_lung_superior_lobe",
    "ok": true,
-   "triangles": 2012
+   "triangles": 2118
   },
   {
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 1734
+   "triangles": 1824
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 2432
+   "triangles": 2560
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 2304
+   "triangles": 2424
   },
   {
    "check": "closed",
    "what": "organ.left_lung_inferior_lobe",
    "ok": true,
-   "triangles": 2516
+   "triangles": 2648
   },
   {
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 4064
+   "triangles": 4278
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 3992
+   "triangles": 4202
   },
   {
    "check": "closed",
    "what": "organ.oesophagus_thoracic",
    "ok": true,
-   "triangles": 1082
+   "triangles": 1140
   },
   {
    "check": "closed",
    "what": "organ.thymus",
    "ok": true,
-   "triangles": 386
+   "triangles": 406
   },
   {
    "check": "inside",
@@ -2325,7 +2325,7 @@
    "what": "organ.right_lung_inferior_lobe in organ.pleura_r",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": 0.2
+   "furthest_out_mm": 0.07
   },
   {
    "check": "inside",
@@ -2339,7 +2339,7 @@
    "what": "organ.left_lung_inferior_lobe in organ.pleura_l",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": 0.03
+   "furthest_out_mm": 0.01
   },
   {
    "check": "inside",
@@ -2353,7 +2353,7 @@
    "what": "organ.left_atrium in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -0.97
+   "furthest_out_mm": -1.04
   },
   {
    "check": "inside",
@@ -2367,28 +2367,28 @@
    "what": "organ.left_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.04
+   "furthest_out_mm": -1.06
   },
   {
    "check": "inside",
    "what": "organ.tricuspid_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -7.68
+   "furthest_out_mm": -7.71
   },
   {
    "check": "inside",
    "what": "organ.mitral_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -9.39
+   "furthest_out_mm": -9.01
   },
   {
    "check": "inside",
    "what": "organ.pulmonary_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -4.4
+   "furthest_out_mm": -4.33
   },
   {
    "check": "inside",
@@ -2402,14 +2402,14 @@
    "what": "organ.right_lung_superior_lobe in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.36
+   "deepest_mm": -1.29
   },
   {
    "check": "apart",
    "what": "organ.pericardium in organ.right_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.15
+   "deepest_mm": -1.22
   },
   {
    "check": "apart",
@@ -2430,14 +2430,14 @@
    "what": "organ.right_lung_inferior_lobe in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.25
+   "deepest_mm": -1.39
   },
   {
    "check": "apart",
    "what": "organ.pericardium in organ.right_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.23
+   "deepest_mm": -1.34
   },
   {
    "check": "apart",
@@ -2472,14 +2472,14 @@
    "what": "organ.pleura_r in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.48
+   "deepest_mm": -0.56
   },
   {
    "check": "apart",
    "what": "organ.pericardium in organ.pleura_r",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.27
+   "deepest_mm": -0.38
   },
   {
    "check": "apart",
@@ -2493,7 +2493,7 @@
    "what": "organ.pericardium in organ.pleura_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.18
+   "deepest_mm": -0.19
   },
   {
    "check": "apart",
@@ -2514,14 +2514,14 @@
    "what": "organ.oesophagus_thoracic in organ.pericardium",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.11
+   "deepest_mm": -0.01
   },
   {
    "check": "apart",
    "what": "organ.pericardium in organ.oesophagus_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.07
+   "deepest_mm": -0.02
   },
   {
    "check": "apart",
@@ -2556,14 +2556,14 @@
    "what": "organ.right_lung_middle_lobe in organ.thymus",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -18.12
+   "deepest_mm": -17.94
   },
   {
    "check": "apart",
    "what": "organ.thymus in organ.right_lung_middle_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -18.12
+   "deepest_mm": -17.94
   },
   {
    "check": "apart",
@@ -2584,7 +2584,7 @@
    "what": "organ.left_lung_superior_lobe in organ.thymus",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.02
+   "deepest_mm": -1.03
   },
   {
    "check": "apart",
@@ -2598,14 +2598,14 @@
    "what": "organ.left_lung_inferior_lobe in organ.thymus",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -78.18
+   "deepest_mm": -78.17
   },
   {
    "check": "apart",
    "what": "organ.thymus in organ.left_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -78.18
+   "deepest_mm": -78.17
   },
   {
    "check": "apart",
@@ -2633,7 +2633,7 @@
    "what": "organ.thymus in organ.pleura_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 0.12
+   "deepest_mm": 0.11
   },
   {
    "check": "apart",
@@ -2752,14 +2752,14 @@
    "what": "organ.right_lung_superior_lobe in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.97
+   "deepest_mm": -1.93
   },
   {
    "check": "apart",
    "what": "organ.trachea_thoracic in organ.right_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -1.42
+   "deepest_mm": -1.46
   },
   {
    "check": "apart",
@@ -2794,28 +2794,28 @@
    "what": "organ.left_lung_superior_lobe in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -13.23
+   "deepest_mm": -13.13
   },
   {
    "check": "apart",
    "what": "organ.trachea_thoracic in organ.left_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -13.39
+   "deepest_mm": -13.2
   },
   {
    "check": "apart",
    "what": "organ.left_lung_inferior_lobe in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -31.58
+   "deepest_mm": -31.38
   },
   {
    "check": "apart",
    "what": "organ.trachea_thoracic in organ.left_lung_inferior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -31.58
+   "deepest_mm": -31.38
   },
   {
    "check": "apart",
@@ -2836,14 +2836,14 @@
    "what": "organ.pleura_l in organ.trachea_thoracic",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -5.21
+   "deepest_mm": -5.11
   },
   {
    "check": "apart",
    "what": "organ.trachea_thoracic in organ.pleura_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -5.27
+   "deepest_mm": -5.2
   },
   {
    "check": "apart",
@@ -2899,7 +2899,7 @@
    "what": "organ.right_lung_inferior_lobe in organ.right_lung_middle_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -0.16
+   "deepest_mm": -0.17
   },
   {
    "check": "apart",
@@ -2948,14 +2948,14 @@
    "what": "organ.right_lung_middle_lobe in organ.left_lung_superior_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -22.72
+   "deepest_mm": -22.61
   },
   {
    "check": "apart",
    "what": "organ.left_lung_superior_lobe in organ.right_lung_middle_lobe",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": -22.72
+   "deepest_mm": -22.61
   },
   {
    "check": "apart",
@@ -3172,14 +3172,14 @@
    "what": "organ.pleura_l in muscle.internal_intercostals_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 1.78
+   "deepest_mm": 1.7
   },
   {
    "check": "apart",
    "what": "organ.left_lung_superior_lobe in muscle.innermost_intercostals_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 3.24
+   "deepest_mm": 3.67
   },
   {
    "check": "apart",
@@ -3207,7 +3207,7 @@
    "what": "organ.pleura_l in muscle.transversus_thoracis_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 1.01
+   "deepest_mm": 0.99
   },
   {
    "check": "apart",

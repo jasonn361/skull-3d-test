@@ -12,8 +12,8 @@ PIECES = [
     ('organ.left_atrium', 'thorax', 'heart:left_atrium', 8000),
     ('organ.right_ventricle', 'thorax', 'heart:right_ventricle', 10000),
     ('organ.left_ventricle', 'thorax', 'heart:left_ventricle', 10000),
-    ('organ.tricuspid_valve', 'thorax', 'heart:tricuspid_valve', 7000),
-    ('organ.mitral_valve', 'thorax', 'heart:mitral_valve', 5000),
+    ('organ.tricuspid_valve', 'thorax', 'valve:tricuspid', 13000),
+    ('organ.mitral_valve', 'thorax', 'valve:mitral', 11500),
     ('organ.pulmonary_valve', 'thorax', 'heart:pulmonary_valve', 2400),
     ('organ.aortic_valve', 'thorax', 'heart:aortic_valve', 2400),
     ('organ.pericardium', 'thorax', 'pericardium:pericardium', 12000),
@@ -40,9 +40,13 @@ PIECES = [
 # kept exactly as built (their count above only stands in for the budgets of the lighter levels): the lobes'
 # triangles are cut along the borders of the segment areas (lungs.py), which a later collapse would blur
 AS_BUILT = {p[0] for p in PIECES if p[2].startswith('lungs:')}
+# how a valve's count is shared among what it is put together from: the leaflets the source has, the front leaflet with
+# its cords and the further cords built here (leaflets.py)
+VALVE_SHARES = {'tricuspid': (7000, 5100, 900), 'mitral': (5000, 5600, 900)}
 
 SOURCE_NOTE = {
-    'heart': 'Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; tricuspid and mitral valve with their cords and the anterior papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py)',
+    'heart': 'Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py)',
+    'valve': 'BodyParts3D leaflets with their cords (posterior and septal of the tricuspid valve, posterior of the mitral valve); the anterior leaflet, which neither BodyParts3D nor Z-Anatomy has, and the cords to the papillary muscles without any built here on the bare part of the ring (tools/organs/heart.py, room.py, leaflets.py)',
     'airway': 'BodyParts3D trachea and bronchial tree, named after Z-Anatomy\'s bronchus curves, given a wall and cut into the named pieces (tools/organs/airway.py)',
     'pericardium': 'built around this heart and the roots of its great vessels (tools/organs/pericardium.py)',
     'lungs': 'Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py)',

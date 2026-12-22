@@ -4,9 +4,9 @@ which BodyParts3D pieces are used beside them.
 Z-Anatomy (CC BY-SA 4.0) is built on BodyParts3D ((c) The Database Center for Life Science, CC BY-SA 2.1 Japan):
 its meshes are lighter, smoothed copies of the BodyParts3D pieces of the same body, enlarged 1.03154 times and
 shifted (BP_SCALE, BP_SHIFT below, found by fitting the heart wall; the leftover is about 0.1 mm). Where
-Z-Anatomy dropped a piece or replaced real geometry with a schematic tube (the bronchial tree, the front leaflets
-of both atrioventricular valves, the tendinous cords, one papillary muscle), the BodyParts3D piece is used, moved
-into the app's coordinates with that fit. BodyParts3D STL files: github.com/Kevin-Mattheus-Moerman/BodyParts3D
+Z-Anatomy dropped a piece or replaced real geometry with a schematic tube (the bronchial tree, the tendinous cords,
+one papillary muscle), the BodyParts3D piece is used, moved into the app's coordinates with that fit. What neither
+has is built by the steps here (the anterior leaflets of both atrioventricular valves, pericardium, pleura). BodyParts3D STL files: github.com/Kevin-Mattheus-Moerman/BodyParts3D
 (assets/BodyParts3D_data/stl/<FMA id>.stl, millimetres, +Z up, +Y posterior)."""
 import os
 import numpy as np

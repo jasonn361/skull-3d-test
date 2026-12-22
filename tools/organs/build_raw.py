@@ -1,12 +1,13 @@
 """Step 10: every piece of the organ layer, at its detailed level, in the form the shared model steps read
 (tools/muscles: WORK/raw.npz and raw_report.json for run_all.sh; one work folder per member).
 
-The pieces are made by the steps before this one (WORK/*.npz: heart.py + room.py, airway.py, pericardium.py,
-lungs.py, thymus.py, pleura.py). Here:
+The pieces are made by the steps before this one (WORK/*.npz: heart.py + room.py, leaflets.py, airway.py,
+pericardium.py, lungs.py, thymus.py, pleura.py). Here:
   - the oesophagus (Z-Anatomy's, its lower stretch led through the opening of the app's diaphragm and past the
     aorta by gullet.py) is cut under the cricoid cartilage (its start) and at the superior thoracic aperture into
     its neck and chest part (borders.py), each cut closed;
   - the four heart chambers lose the loose strands, pits and pinholes the source's open patches left (tidy.py);
+  - the tricuspid and the mitral valve are put together from the leaflets the source has and the front one built here;
   - every piece is brought down to its triangle count in pieces.py (Blender's collapse decimate), except the lung
     lobes, which stay exactly as lungs.py made them; the pleural sacs are moved off the lungs again after that
     (pleura.py, cover), wherever a lung would show through the coarser surface.
@@ -23,7 +24,7 @@ import borders  # noqa: E402
 from gullet import through_the_hiatus  # noqa: E402
 from meshops import cut, decimate  # noqa: E402
 from pleura import cover  # noqa: E402
-from pieces import of_member, AS_BUILT  # noqa: E402
+from pieces import of_member, AS_BUILT, VALVE_SHARES  # noqa: E402
 from sources import WORK as WORK_DEFAULT, LOBES, load_src, safe  # noqa: E402
 from tidy import tidy  # noqa: E402
 
@@ -75,18 +76,20 @@ def piece(row):
         parts = [take(stored('pleura_' + name), 'pleura')]
     elif kind == 'lungs':
         parts = [take(stored('lungs'), safe(name))]
+    elif kind == 'valve':
+        parts = [take(stored('heart_fit'), name + '_valve')] + [take(stored('leaflets'), name + k) for k in ('_anterior', '_cords')]
     else:
         d = stored(FILE.get(kind, kind))
         parts = [take(d, n) for n in name.split('+')]
-    total = sum(len(f) for _, f in parts)
     vs, fs, off, info = [], [], 0, []
     tidied = {}
     if kind == 'heart' and name in CHAMBERS:
         v, f, tidied = tidy(*parts[0])
-        parts, total = [(v, f)], len(f)
-    for v, f in parts:
+        parts = [(v, f)]
+    share = VALVE_SHARES[name] if kind == 'valve' else [len(f) for _, f in parts]
+    for (v, f), k in zip(parts, share):
         if pid not in AS_BUILT:
-            v, f = decimate(v, f, int(round(target * len(f) / total)))
+            v, f = decimate(v, f, int(round(target * k / sum(share))))
         moved = {}
         if kind == 'pleura':
             v, m = cover(v, f, lung_points(name))

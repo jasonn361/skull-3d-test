@@ -9,8 +9,8 @@ and around the valve openings without being joined. Here they become four closed
      surface midway between two chambers: through the middle of both septa and across the two atrioventricular
      rings. Each chamber piece is cut out with that smooth boundary and meshed (marching cubes, step H).
 The valves are separate pieces: the aortic and pulmonary valve from Z-Anatomy's three leaflets each; the tricuspid
-and mitral valve from BodyParts3D, which has every leaflet and the tendinous cords (Z-Anatomy dropped the anterior
-leaflets and the cords).
+and mitral valve from BodyParts3D, whose leaflets have the tendinous cords Z-Anatomy dropped. Neither has the anterior
+leaflet of the two atrioventricular valves: leaflets.py builds those.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/heart.py [WORK]
 Out: WORK/heart.npz (<piece>__v, <piece>__f in app coordinates), WORK/heart_report.json"""
