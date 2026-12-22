@@ -154,29 +154,41 @@ export class MuscleMotion {
     return { lo, hi };
   }
 
-  // What the Play's picture has to hold (js/play_view.js): the corners of the acting muscles' boxes, and of the moving
-  // bones' on their way, as points in the model's own frame
+  // What the Play's picture has to hold (js/play_view.js): points, the corners of the acting muscles' boxes, of the places
+  // they pull on and of the moving bones' on their way, in the model's own frame; and moves, the longest way (metres) that
+  // any of what they move goes
   extent() {
-    const out = [], c = new THREE.Vector3(), parts = this.v.parts, lead = this.lead;
+    const out = [], c = new THREE.Vector3(), parts = this.v.parts, lead = this.lead, first = new Map();
+    let moves = 0;
     this.lead = 1;
-    const corners = ( b, M ) => {
+    const corners = ( b, M, id ) => {
       for ( let k = 0; b && k < 8; k ++ ) {
         c.set( b[ k & 1 ? 'max' : 'min' ][ 0 ], b[ k & 2 ? 'max' : 'min' ][ 1 ], b[ k & 4 ? 'max' : 'min' ][ 2 ] );
         if ( M ) c.applyMatrix4( M );
         out.push( c.x, c.y, c.z );
+        if ( ! id ) continue;
+        const at = first.get( id + k );
+        if ( at ) moves = Math.max( moves, at.distanceTo( c ) ); else first.set( id + k, c.clone() );
       }
     };
     for ( const id of this.acting ) corners( parts.get( id )?.def.bbox );
+    // (the places it pulls on: the corner of the mouth, the eyebrow)
+    for ( const j of this.chain ) {
+      const ways = j.lead.filter( ( p ) => this.acting.has( p ) && j.move[ p ] ).map( ( p ) => j.move[ p ] );
+      if ( ! ways.length ) continue;
+      for ( const a of j.at ) corners( { min: [ a.x - 0.01, a.y - 0.01, a.z - 0.01 ], max: [ a.x + 0.01, a.y + 0.01, a.z + 0.01 ] } );
+      for ( const w of ways ) for ( const d of Array.isArray( w[ 0 ] ) ? w : [ w ] ) moves = Math.max( moves, Math.hypot( ...d ) );
+    }
     for ( const t of [ 0, 0.25, 0.5, 0.75, 1 ] ) {
       const at = new Map();
       for ( const m of this.motions ) {
         const M = this._turn( m, t );
         for ( const id of m.moving || this.data.joints[ m.joint ].moving || [] ) if ( parts.has( id ) ) at.set( id, at.has( id ) ? M.clone().multiply( at.get( id ) ) : M );
       }
-      for ( const [ id, M ] of at ) corners( parts.get( id ).def.bbox, M );
+      for ( const [ id, M ] of at ) corners( parts.get( id ).def.bbox, M, id );
     }
     this.lead = lead;
-    return new Float32Array( out );
+    return { points: new Float32Array( out ), moves };
   }
 
   // the plan at t: part id -> { M: its whole turn (or null), bends: [ { j, M, band } ], k: thicker (+) or thinner (-) }

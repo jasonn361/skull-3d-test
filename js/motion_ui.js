@@ -4,7 +4,7 @@
 // puts everything back at rest. Data: the section's motions file (registry "motions").
 import { MuscleMotion, SHORT_COLOUR, LONG_COLOUR } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
-import { playView } from './play_view.js';
+import { playView, ownSide, coversNow } from './play_view.js';
 import { getLang, t } from './i18n.js';
 import * as THREE from 'three';
 
@@ -62,11 +62,32 @@ export function mountMotion( viewer, card, url ) {
     return d;
   };
 
+  // (2026-12-22) the painted landmarks of the muscle that acts step back while its card shows it at work, so it turns red
+  // (js/feat_landmarks.js; the setting "Show on model" stays as it is)
+  const tell = () => { viewer.motionShown = !! motion && opts.highlight; viewer.emit( 'motion', { on: viewer.motionShown } ); };
+
+  // What lies in front of a deep muscle goes see-through while its Play runs (js/play_view.js): the muscles that work with it
+  // in a see-through red, those that are stretched in yellow, all else as the see-through layers are.
+  let deep = null; // { ids, aux, keep, eye: where the eye stood at the last look, at }
+  const seeThrough = ( parts ) => viewer.setSeeThrough( motion ? new Map( [ ...parts ].map( ( id ) => [ id, ! motion.highlight ? null : motion.shortening.has( id ) ? SHORT_COLOUR : motion.stretched.has( id ) ? LONG_COLOUR : null ] ) ) : null, parts.layers );
+  // she turned the model: what lies in front now (at most twice a second, once she has turned it by 12 degrees)
+  const lookAgain = ( now = performance.now() ) => {
+    if ( ! deep || ! motion || viewer.tween || now - deep.at < 500 ) return;
+    const eye = viewer._eyeDir();
+    if ( eye[ 0 ] * deep.eye[ 0 ] + eye[ 1 ] * deep.eye[ 1 ] + eye[ 2 ] * deep.eye[ 2 ] > 0.978 ) return;
+    deep.eye = eye; deep.at = now;
+    seeThrough( coversNow( viewer, deep.ids, deep.aux, deep.keep ) );
+  };
+  viewer.controls?.addEventListener?.( 'end', () => { if ( deep ) setTimeout( lookAgain, 520 ); } );
+
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
     raf = 0;
+    const was = motion;
     if ( motion ) motion.stop();
-    motion = null;
+    motion = deep = null;
+    viewer.setSeeThrough?.( null );
+    if ( was ) tell();
   };
   viewer.on( 'select', stop );
   // a group's card opened or closed: whatever played goes back to rest
@@ -87,6 +108,7 @@ export function mountMotion( viewer, card, url ) {
       Object.assign( motion, opts );
       const m = motion, d = drapeOf( ids );
       if ( d ) { m.drape = d.it; if ( ! d.it ) d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } ); }
+      tell();
     }
     // the spread would move the parts the motion turns: every part home first
     // (a spread still waiting for its preparation would start mid-motion; the card's button reads its state again)
@@ -100,6 +122,12 @@ export function mountMotion( viewer, card, url ) {
     if ( ! motion.framed ) {
       motion.framed = true;
       const m0 = motion.motions[ 0 ], f = m0?.frame, j = m0 && data.joints[ m0.joint ];
+      const dir = new THREE.Vector3(), to = { points: null, extent: () => motion.extent() }, aux = new Set(), keep = new Set( motion.acting );
+      for ( const m of motion.motions ) {
+        const moving = m.moving || data.joints[ m.joint ]?.moving || [];
+        for ( const b of moving ) keep.add( b );
+        for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...moving, ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
+      }
       if ( f && j ) {
         const W = viewer.root.matrixWorld;
         let radius = f.radius * 1.25; // (a little wider: the muscle belly and the joint both in view)
@@ -107,11 +135,9 @@ export function mountMotion( viewer, card, url ) {
         const a = new THREE.Vector3( ...( m0.axis || j.axis ) ).normalize(), pivot = new THREE.Vector3( ...j.pivot );
         const centre = new THREE.Vector3(); let n = 0;
         for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
-        const dir = new THREE.Vector3();
         // (2026-12-22) a Play put together from several turns (tools/motions/shoulder.py) says itself where it is seen best
         // from, and its picture holds the whole movement (the arm overhead)
-        let points = null;
-        if ( f.from ) { dir.fromArray( f.from ).normalize(); points = motion.extent(); }
+        if ( f.from ) { dir.fromArray( f.from ).normalize(); to.points = motion.extent().points; }
         else if ( n ) {
           const mid = centre.divideScalar( n ).clone(), off = centre.sub( pivot ), along = off.dot( a );
           // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
@@ -124,12 +150,20 @@ export function mountMotion( viewer, card, url ) {
           dir.copy( a ).multiplyScalar( side * Math.cos( TURN ) );
           if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
         }
-        radius *= W.getMaxScaleOnAxis(); target.applyMatrix4( W );
+        to.radius = radius * W.getMaxScaleOnAxis(); to.target = target.applyMatrix4( W );
+      } else {
+        // a muscle that moves no joint (the face's, the throat's): seen from the side that shows it best
+        dir.copy( ownSide( viewer, [ ...motion.acting ], aux ) );
+        to.closer = true;
+      }
+      if ( dir.lengthSq() > 1e-8 ) {
+        to.dir = dir;
         // (only when the muscle is hidden from where one looks: js/play_view.js)
-        const aux = new Set();
-        for ( const m of motion.motions ) for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...( m.moving || data.joints[ m.joint ]?.moving || [] ), ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
+        const seen = playView( viewer, ids, to, aux, keep );
         // (moved: the view stays on the joint, not glided back onto the muscle)
-        if ( dir.lengthSq() > 1e-8 && playView( viewer, ids, { dir: dir.transformDirection( W ), radius, target, points }, aux ) !== 'kept' ) viewer._pivotHold = viewer.selected;
+        if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
+        deep = seen.deep ? { ids, aux, keep, eye: viewer._eyeDir(), at: performance.now() } : null;
+        seeThrough( seen.through );
       }
     }
     return motion;
@@ -193,6 +227,7 @@ export function mountMotion( viewer, card, url ) {
         const k = ( ( now - t0 ) % PERIOD_MS ) / PERIOD_MS;
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k ); // rest -> full -> rest, eased
         m.set( u );
+        lookAgain( now );
         range.value = String( u );
         raf = requestAnimationFrame( step );
       };
@@ -216,7 +251,8 @@ export function mountMotion( viewer, card, url ) {
       input.addEventListener( 'change', () => {
         opts[ key ] = input.checked;
         if ( key === 'only' && input.checked && ! motion ) start( key, ids ).set( + range.value );
-        if ( motion ) { Object.assign( motion, opts ); motion.look(); }
+        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( deep ) seeThrough( coversNow( viewer, deep.ids, deep.aux, deep.keep ) ); }
+        tell();
       } );
       box.append( input, element( 'span', null, t( word ) ) );
       return box;

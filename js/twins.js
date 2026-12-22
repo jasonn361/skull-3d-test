@@ -125,8 +125,11 @@ export function installTwins( feature ) {
       const mesh = viewer.parts.get( twin.part ).mesh;
       if ( twin.curve ) paintCurve( twin, mesh ); else paintRegion( twin, mesh );
     }
+    stepBack();
     viewer.requestRender?.();
   };
+  // (they step back with the picked side's colours while the muscle plays in red: js/feat_landmarks.js)
+  const stepBack = () => { for ( const item of shown ) item.mesh.visible = ! regions.quiet; };
 
   // only when some card here lies on several parts: one item across several bones (card.whole), or the same
   // landmark on both sides of a pair of real parts
@@ -134,6 +137,8 @@ export function installTwins( feature ) {
   const setDisplay = regions.setDisplay.bind( regions );
   let last = null;
   regions.setDisplay = ( display ) => { setDisplay( display ); last = display; update( display ); };
+  const setQuiet = regions.setQuiet.bind( regions );
+  regions.setQuiet = ( on ) => { setQuiet( on ); stepBack(); };
   viewer.on( 'level', () => { current = null; update( last ); } );
   return { twinsOf, shown: () => shown.map( ( item ) => item.mesh.userData.landmarkTwin ) };
 }

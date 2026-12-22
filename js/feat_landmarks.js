@@ -195,6 +195,8 @@ class LandmarkFeature {
       this.sync();
     } );
 
+    this.viewer.on( 'motion', () => this.sync() );
+
     // select= names an entry, or a card (a part found from another region: index.json holds card ids)
     const asked = params.get( 'select' );
     const target = this.byId.has( asked ) ? asked : this.byCard.get( asked )?.[ 0 ]?.id || asked;
@@ -260,6 +262,12 @@ class LandmarkFeature {
     // while the Relations tab is shown it says what is painted: the attachment sites by kind,
     // or the one place of its open row (app.relations sets relationPaint and calls sync)
     const paint = this.relationPaint;
+    // (coordinator, 2026-12-22) the painted landmarks hid the red of the muscle that plays: they step back while it is red
+    // (js/motion_ui.js tells) and are back after. The switch stays as it is; a landmark she has open, the Landmarks tab and
+    // the places the Relations tab paints keep their colours
+    const quiet = !! this.viewer.motionShown && ! this.active && ! paint && this.card.active !== 'landmarks';
+    this.regions.setQuiet( quiet );
+    this.curves.setQuiet( quiet );
     // (free: the review's "tap it" candidates, painted on a bone that is not selected, without names)
     if ( paint && ( paint.part === part || paint.free ) ) {
       this.regions.setDisplay( { part: paint.part, ids: paint.ids, selected: paint.selected, lang: getLang(), colours: paint.colours, names: paint.names !== false } );
