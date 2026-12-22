@@ -657,7 +657,10 @@ export class EdgeInk {
     // the parts changed: a new batch once they have stayed the same a while
     const key = missing ? list.length + ':' + missing : '';
     if ( key !== this._batchKey ) { this._batchKey = key; this._batchSince = now; }
-    const want = missing || ( ! batch && list.length >= BATCH_FROM && this._batchTried !== list.length );
+    // (2026-12-22: with no batch every part counted as missing, so a view under BATCH_FROM parts asked
+    // for a batch, got none and asked again: a draw every 0.65 s for ever. A part is missing only from
+    // a batch that exists; with none, one is wanted only for enough parts, and tried once per count.)
+    const want = batch ? missing > 0 : list.length >= BATCH_FROM && this._batchTried !== list.length;
     if ( want && now - this._batchSince > BATCH_WAIT_MS && ! this._batchSoon ) {
       this._batchSoon = setTimeout( () => {
         this._batchSoon = 0;

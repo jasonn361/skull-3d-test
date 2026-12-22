@@ -200,6 +200,17 @@ export const CHECKS = [
         t.ok( slide.ratios.length <= 4 && slide.ratios.every( ( r ) => r >= 1 ), 'the slider keeps the picture at 1x or sharper, a few sizes at most (' + slide.ratios.join( ', ' ) + ')' );
       }
       await t.shot( 'spread-slider' );
+      // (2026-12-22, live 9.26.1) nothing touched, nothing drawn: a view with too few parts for the outlines'
+      // batch (under 64) kept asking for one, a draw every 0.65 s for ever (9 in 6 s on the skull and on the
+      // arm with the collarbone picked)
+      for ( const q of [ '?section=skull', '?section=upper_limb&select=clavicle_r' ] ) {
+        await p.goto( new URL( q, p.url() ).href ); await L.waitReady( p ); await L.dismissHints( p );
+        await p.waitForTimeout( 8000 );
+        const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+        await p.waitForTimeout( 6000 );
+        const still = await p.evaluate( ( f0 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f0, parts: v.parts.size, ink: v.ink.active }; }, f0 );
+        t.ok( still.ink && still.draws === 0, q + ' (' + still.parts + ' parts, outlines on): left alone for 6 s, the 3D view is not drawn again (' + still.draws + ' draws)' );
+      }
     },
   },
   {
@@ -215,7 +226,10 @@ export const CHECKS = [
       const t0 = await p.evaluate( () => performance.now() );
       await p.waitForTimeout( 20000 );
       const t1 = await p.evaluate( () => performance.now() );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
       await p.waitForTimeout( 10000 );
+      const still = await p.evaluate( ( f1 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f1, ink: v.ink.active }; }, f1 );
+      t.ok( still.ink && still.draws === 0, 'left alone from 20 to 30 s after opening, with outlines on, the whole body is not drawn again (' + still.draws + ' draws)' );
       const late = await p.evaluate( ( t1 ) => window.__lt.filter( ( x ) => x[ 0 ] > t1 ).reduce( ( a, x ) => a + x[ 1 ], 0 ), t1 );
       t.ok( late < 500, '20 to 30 s after opening the page is quiet (' + Math.round( late ) + ' ms of long tasks, budget 500)' );
       const r = await p.evaluate( async () => {
@@ -584,6 +598,103 @@ export const CHECKS = [
         await p.tap( '#card-close' ).catch( () => {} ); await p.waitForTimeout( 500 );
       }
       await p.locator( '#lang-seg button', { hasText: 'VI' } ).tap(); await p.waitForTimeout( 1200 );
+    },
+  },
+  {
+    // (2026-12-22) In the Light setting the "add to Home Screen" card could not be read: its fill is always dark
+    // and its text took the Light setting's dark colour (1.03:1). No check opened the app in the Light setting.
+    // Here every text of that card (each of its forms), of the messages and of the main screens is measured
+    // against what is painted behind it (lib.mjs textContrast), in the Light and in the Dark setting.
+    id: 'readable', title: 'Every text can be read in the Light and the Dark setting: hint card, messages, main screens', orientations: [ 'portrait' ],
+    async run( t ) {
+      // One page at a time: two open pages share the renderer, and every reading then takes five times as long.
+      // The Dark setting is read on the page the run opened; that page is closed before the Light setting's opens.
+      const dark = t.page;
+      for ( const look of [ 'dark', 'light' ] ) {
+        const name = look === 'light' ? 'Light' : 'Dark';
+        if ( look === 'light' ) {
+          const sofar = dark.problems.length;
+          await dark.context().close();
+          dark.problems.length = sofar; // requests cut off by the closing are not errors of the page
+          t.page = ( await t.open( SECTION + '&bg=light' ) ).page;
+        }
+        const p = t.page;
+        t.ok( ( await p.getAttribute( 'html', 'data-theme' ) ) === look, name + ' setting: the page opens in it' );
+        const bad = [];
+        let texts = 0, screens = 0;
+        // one screen: every text on it (inside: only the texts of that box, which must be there)
+        const read = async ( screen, inside, least = 1 ) => {
+          await L.atRest( p ); // a screen is read once nothing on it moves or changes colour any more
+          let rows = await L.textContrast( p );
+          if ( inside ) { rows = rows.filter( ( r ) => r.where.startsWith( inside ) ); if ( rows.length < least ) bad.push( screen + ': not on screen (' + rows.length + ' texts in ' + inside + ')' ); }
+          texts += rows.length; screens ++;
+          const weak = L.hardToRead( rows );
+          if ( weak.length ) bad.push( screen + ': ' + L.readingList( weak ) );
+        };
+        const told = ( what ) => { t.ok( ! bad.length, name + ' setting: ' + what + ' (' + screens + ' screens, ' + texts + ' texts)', bad.join( ' || ' ) ); bad.length = 0; texts = 0; screens = 0; };
+        const tap = async ( sel ) => { const e = await L.visible( p, sel ); if ( ! e ) throw new Error( 'not on screen: ' + sel ); await e.tap(); await p.waitForTimeout( 700 ); };
+        const step = async ( screen, go ) => { try { await go(); await read( screen ); } catch ( e ) { bad.push( screen + ': could not be opened (' + String( e.message || e ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
+
+        // the Home Screen hint card: as it comes up on a first visit, then each form it has for a device
+        await p.waitForSelector( '#install-hint', { timeout: 15000 } ).catch( () => {} );
+        await read( 'the hint card as it comes up', '#install-hint', 4 );
+        await t.shot( look + '-hint-card', p );
+        for ( const form of [ 'ios-safari', 'ios-chrome', 'ios-other', 'android', 'chrome', 'chrome+install', 'edge', 'mac-safari', 'other' ] ) {
+          await p.evaluate( async ( form ) => { const m = await import( './js/install_hint.js' ); m.showHint( { found: { kind: form.split( '+' )[ 0 ], ver: 0 }, prompt: form.includes( '+' ) ? { prompt() {} } : null } ); }, form );
+          await read( 'the hint card (' + form + ')', '#install-hint', 2 );
+        }
+        told( 'the Home Screen hint card in each of its forms' );
+        await L.dismissHints( p );
+
+        // messages: the first hint, a message, one with a button, one with a close button, the new version message
+        await p.evaluate( () => { const h = document.getElementById( 'hint' ); h.hidden = false; h.classList.remove( 'fade' ); } );
+        await read( 'the first hint', '#hint' );
+        await p.evaluate( () => { document.getElementById( 'hint' ).hidden = true; } );
+        const say = ( text, label, cls ) => p.evaluate( async ( [ text, label, cls ] ) => { const u = await import( './js/ui.js' ); u.notice( text, 0, label ? { label, cls: cls || undefined, fn: () => {} } : null ); }, [ text, label || '', cls || '' ] );
+        await say( 'Đã lưu tiến độ và ghi chú ra tệp.' ); await read( 'a message', '#notice' );
+        await say( 'Không tải được dữ liệu của vùng này.', 'Thử lại' ); await read( 'a message with a button', '#notice', 2 );
+        await say( 'Ghi chú này chưa lưu được.', '✕', 'notice-x' ); await read( 'a message with a close button', '#notice' );
+        await p.evaluate( async () => { const u = await import( './js/ui.js' ); u.notice( '', 1 ); } );
+        await p.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
+        await p.evaluate( () => window.skullApp.update.check() );
+        await read( 'the new version message', '#update-banner', 2 );
+        await t.shot( look + '-new-version', p );
+        await p.unroute( '**/index.html' );
+        await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
+        told( 'the first hint, messages and the new version message' );
+
+        // the main screens
+        await step( 'main view', async () => {} );
+        await step( 'region picker', () => tap( '#section-btn' ) );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        if ( ( await p.getAttribute( '#section-btn', 'aria-expanded' ) ) === 'true' ) await tap( '#section-btn' ).catch( () => {} );
+        await step( 'Display menu', () => tap( '#btn-display' ) );
+        await tap( '#btn-display' ).catch( () => {} );
+        await step( 'parts list', () => tap( '#parts-tab' ) );
+        await tap( '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'part card', async () => { const pt = await L.bonePoint( p, await freeBox( p ) ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); } );
+        await t.shot( look + '-card', p );
+        for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => tap( '#card-tab-' + tab ) );
+        await step( 'new page: kinds', () => tap( '#note-page-add' ) );
+        await step( 'note page', async () => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); await p.waitForTimeout( 1500 ); } );
+        await step( 'note page: add menu', async () => { await p.locator( '.np-tool[aria-label="Thêm"], .np-tool[aria-label="Add"]' ).first().tap(); await p.waitForTimeout( 600 ); } );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        await step( 'note page: more menu', () => tap( '#np-more' ) );
+        await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
+        if ( await L.visible( p, '.np-menu' ) ) await tap( '#np-more' ).catch( () => {} );
+        await tap( '.np-back' ).catch( () => {} );
+        await tap( '#card-close' ).catch( () => {} );
+        await step( 'My notes', () => tap( '#my-notes-quick' ) );
+        for ( const x of [ '.my-notes-close', '[aria-label="Đóng"]', '[aria-label="Close"]' ] ) { const e = await L.visible( p, x ); if ( e ) { await e.tap(); break; } }
+        await p.waitForTimeout( 500 ); await L.dismissHints( p );
+        await step( 'review: today', async () => { await tap( '#btn-review' ); await p.waitForTimeout( 800 ); } );
+        for ( const [ i, tab ] of [ [ 1, 'practice' ], [ 2, 'mock exam' ], [ 3, 'progress' ] ] ) await step( 'review: ' + tab, async () => { await p.locator( '.dash-nav-btn' ).nth( i ).tap(); await p.waitForTimeout( 600 ); } );
+        await step( 'review question', async () => { await p.locator( '.dash-nav-btn' ).nth( 0 ).tap(); await p.waitForTimeout( 500 ); await tap( '#review-start' ); await p.waitForTimeout( 1000 ); } );
+        await step( 'review question answered', async () => { if ( ! await L.answerStep( p, await freeBox( p ) ) ) throw new Error( 'no answer to give' ); await p.waitForTimeout( 600 ); } );
+        await t.shot( look + '-review', p );
+        told( 'the main screens' );
+        if ( p !== dark ) t.ok( ! p.problems.length, name + ' setting: no errors on the page', p.problems.slice( 0, 8 ).join( ' | ' ) );
+      }
     },
   },
   {
@@ -1132,6 +1243,175 @@ export const CHECKS = [
         t.ok( ! found.key.size, tag + ': every text key has its text', [ ...found.key ].slice( 0, 10 ).join( ' | ' ) );
         t.ok( ! found.lower.size, tag + ': every standalone name, title and button starts with a capital', [ ...found.lower ].slice( 0, 10 ).join( ' | ' ) );
         t.ok( ! found.title.size, tag + ': no Title Case or stray capitals in labels', [ ...found.title ].slice( 0, 10 ).join( ' | ' ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // The part search (person, 2026-12-22: "I want to be able to search for acl without having to type everything
+    // out"). The matching and the short forms on the content files: tools/search/check.mjs. On the page: "acl"
+    // typed while only the leg's bones are shown offers the ligament under "in other layers" with its name in the
+    // page language alone; a tap opens the view with the ligaments, the ligament selected; there "pcl" and "dcct"
+    // each show the one ligament; from another region it stands under "in other regions"; a short form that is
+    // no first letters ("tmj") finds its joint. A short form that is also the first letters of a Vietnamese name
+    // ("mcl": mấu chuyển lớn, mào củ lớn) finds both on the Vietnamese page, the ligament first (coordinator,
+    // 2026-12-22): before the parts list when it is in a layer or region that is off, as the list's first row
+    // when the view holds it; a tap on it there opens it too.
+    id: 'search', title: 'Part search: short names (acl, dcct, tmj) find the part, also in layers and regions that are off', query: '?section=lower_limb&lang=vi',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const tool = path.join( repo, 'tools', 'search', 'check.mjs' );
+      const r = spawnSync( process.execPath, [ tool ], { encoding: 'utf8' } );
+      t.ok( r.status === 0, 'data: short forms sourced, the texts find their parts, nothing found before is lost (tools/search/check.mjs)', ( r.stdout || r.stderr || '' ).trim().split( '\n' ).slice( 0, 10 ).join( ' | ' ) );
+      const names = JSON.parse( fs.readFileSync( path.join( repo, 'content', 'index.json' ), 'utf8' ) ).entities;
+      const cap = ( s ) => s.charAt( 0 ).toUpperCase() + s.slice( 1 );
+      const ACL = 'lig.anterior_cruciate', PCL = 'lig.posterior_cruciate';
+      const MCL = 'lig.tibial_collateral', TROCH = 'femur.greater_trochanter', CREST = 'humerus.crest_of_greater_tubercle';   // "mcl", mấu chuyển lớn, mào củ lớn
+      const type = async ( p, text ) => {
+        if ( ! await L.visible( p, '#parts-search' ) ) { await p.evaluate( () => window.skullApp.setPartsOpen( true ) ); await p.waitForTimeout( 700 ); }
+        await p.fill( '#parts-search', text );
+        await p.waitForTimeout( 600 );
+      };
+      // what the lists show: the tree's part rows (with where each stands on the screen) and landmark rows, the
+      // hits outside the view under their headings (box: parts-first = before the tree, parts-other = under it)
+      const shown = ( p ) => p.evaluate( () => {
+        const seen = ( e ) => e.getClientRects().length > 0;
+        const top = ( e ) => Math.round( e.getBoundingClientRect().top );
+        const hits = [];
+        let head = '';
+        for ( const e of document.querySelectorAll( '#parts-drawer .other-head, #parts-drawer .other-hit' ) ) {
+          if ( e.classList.contains( 'other-head' ) ) { head = e.textContent; continue; }
+          hits.push( { id: e.dataset.id, head, layer: e.dataset.layer || '', name: e.querySelector( '.other-name' ).textContent, where: e.querySelector( '.other-where' ).textContent,
+            h: Math.round( e.getBoundingClientRect().height ), box: e.parentNode.id, y: top( e ) } );
+        }
+        const rows = [ ...document.querySelectorAll( '#parts-tree .tr-part' ) ].filter( seen );
+        return { rows: rows.map( ( e ) => e.querySelector( '.nm' ).textContent ), rowsY: rows.map( top ),
+          marks: [ ...document.querySelectorAll( '#parts-tree .tr-landmark' ) ].filter( seen ).map( ( e ) => e.textContent.trim() ),
+          hits, none: seen( document.getElementById( 'parts-none' ) ), scroll: document.getElementById( 'parts-tree' ).scrollTop };
+      } );
+      const hitOf = async ( p, id ) => {
+        await p.waitForFunction( ( x ) => !! document.querySelector( '#parts-drawer .other-hit[data-id="' + x + '"]' ), id, { timeout: 20000 } ).catch( () => {} );
+        return ( await shown( p ) ).hits.find( ( h ) => h.id === id );
+      };
+      // the boxes of the parts list, top to bottom
+      const boxes = ( p ) => p.evaluate( () => [ ...document.querySelectorAll( '#parts-tree > .tg' ) ].map( ( e ) => e.dataset.gid ) );
+      const marked = ( s ) => /[\u0300-\u036f]|[đĐ]/.test( s.normalize( 'NFD' ) );
+
+      // 1. only the leg's bones are shown: the ligament is offered under "in other layers", in Vietnamese alone
+      const p = t.page;
+      await L.dismissHints( p );
+      await type( p, 'acl' );
+      const near = await hitOf( p, ACL ), s1 = await shown( p );
+      t.ok( !! near && near.head === 'Ở lớp khác' && near.layer === 'ligament', 'leg bones, "acl": the anterior cruciate ligament is offered under "Ở lớp khác"', JSON.stringify( s1 ) );
+      t.ok( !! near && near.name === cap( names[ ACL ].vi ) && near.where === 'Dây chằng' && ! s1.hits.some( ( h ) => h.name === cap( names[ h.id ]?.en || '' ) ),
+        'its row: the Vietnamese name alone and the layer it is in', JSON.stringify( near ) );
+      t.ok( s1.hits.every( ( h ) => h.h >= 44 ) && ! s1.none, 'hits are 44 px rows or taller; no "nothing found" beside them', JSON.stringify( s1.hits.map( ( h ) => h.h ) ) );
+      await t.shot( 'search-acl-leg-bones' );
+      // 1b. "mcl" is the tibial collateral ligament and the first letters of mấu chuyển lớn: both are found; the
+      // ligament (in a layer that is off) stands before the parts list, the femur's landmark in it, and mào củ
+      // lớn of the arm under it
+      await type( p, 'mcl' );
+      const lead = await hitOf( p, MCL ), m1 = await shown( p ), crest = m1.hits.find( ( h ) => h.id === CREST );
+      t.ok( !! lead && lead.box === 'parts-first' && lead.head === 'Ở lớp khác' && lead.name === cap( names[ MCL ].vi ) && lead.y < m1.rowsY[ 0 ],
+        'leg bones, "mcl": the tibial collateral ligament comes first, before the parts list', JSON.stringify( m1 ) );
+      t.ok( m1.rows.length === 1 && m1.rows[ 0 ] === cap( names.femur.vi ) && m1.marks.includes( names[ TROCH ].vi ),
+        '"mcl": the parts list still shows mấu chuyển lớn of the femur', JSON.stringify( { rows: m1.rows, marks: m1.marks } ) );
+      t.ok( !! crest && crest.box === 'parts-other' && crest.head === 'Ở vùng khác' && crest.y > m1.rowsY[ 0 ] && ! m1.none,
+        '"mcl": mào củ lớn of the arm is listed under the parts list', JSON.stringify( m1.hits ) );
+      await t.shot( 'search-mcl-leg-bones' );
+      await type( p, 'acl' );
+      await hitOf( p, ACL );
+      // 2. a tap opens the view with the ligaments, the ligament selected
+      if ( near ) {
+        await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), p.locator( '#parts-other .other-hit[data-id="' + ACL + '"]' ).tap() ] );
+        await L.waitReady( p );
+        await p.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
+        const st = await p.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' } ) );
+        t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( ACL ) && st.card === cap( names[ ACL ].vi ),
+          'a tap on it opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        // 3. the ligaments are in the view: found in the parts list itself, one row each
+        await type( p, 'acl' );
+        const a = await shown( p );
+        t.ok( a.rows.length === 1 && a.rows[ 0 ] === cap( names[ ACL ].vi ) && ! a.hits.some( ( h ) => h.id === ACL ), 'with the ligaments shown, "acl": its one row in the parts list, not offered again below', JSON.stringify( a ) );
+        await t.shot( 'search-acl-leg-ligaments' );
+        await type( p, 'pcl' );
+        const b = await shown( p );
+        t.ok( b.rows.length === 1 && b.rows[ 0 ] === cap( names[ PCL ].vi ), '"pcl": the posterior cruciate ligament alone (not every plantar c… ligament)', JSON.stringify( b.rows ) );
+        await type( p, 'dcct' );
+        const c = await shown( p );
+        t.ok( c.rows.length === 1 && c.rows[ 0 ] === cap( names[ ACL ].vi ), '"dcct" (dây chằng chéo trước): the anterior cruciate ligament alone', JSON.stringify( c.rows ) );
+        // "mcl" with the ligament in the view: its row first in the parts list, the femur with mấu chuyển lớn
+        // after it; typed with the list scrolled down, what it finds still shows from its first row; the list
+        // is back in its own order when the search is cleared
+        await type( p, '' );
+        const built = await boxes( p );
+        const down = await p.evaluate( () => { const e = document.getElementById( 'parts-tree' ); e.scrollTop = e.scrollHeight; return e.scrollTop; } );
+        await type( p, 'mcl' );
+        const m = await shown( p ), led = await boxes( p );
+        t.ok( m.rows.length === 2 && m.rows[ 0 ] === cap( names[ MCL ].vi ) && m.rows[ 1 ] === cap( names.femur.vi ) && m.rowsY[ 0 ] < m.rowsY[ 1 ] && m.marks.includes( names[ TROCH ].vi )
+          && ! m.hits.some( ( h ) => h.box === 'parts-first' ),
+          'with the ligaments shown, "mcl": the tibial collateral ligament is the first row, the femur with mấu chuyển lớn follows', JSON.stringify( m ) );
+        t.ok( down > 0 && m.scroll === 0, 'typed with the parts list scrolled down: what is found shows from its first row', JSON.stringify( { down, scroll: m.scroll } ) );
+        await t.shot( 'search-mcl-leg-ligaments' );
+        await type( p, '' );
+        const back = await boxes( p );
+        t.ok( built.length > 1 && back.join() === built.join() && led.join() !== built.join(), 'the search cleared: the parts list is in its own order again', JSON.stringify( { built, led, back } ) );
+        await type( p, 'zzqxw' );
+        await p.waitForTimeout( 600 );
+        const z = await shown( p );
+        t.ok( ! z.rows.length && ! z.hits.length && z.none, 'a text that fits nothing: "nothing found"', JSON.stringify( z ) );
+      }
+      if ( t.orient !== 'portrait' ) return;
+      // 4. from another region, in English: under "In other regions" with its region and layer; no Vietnamese
+      {
+        const { ctx, page: q } = await t.open( '?lang=en' );
+        await L.dismissHints( q );
+        await type( q, 'acl' );
+        const far = await hitOf( q, ACL ), s = await shown( q );
+        t.ok( !! far && far.head === 'In other regions' && far.name === cap( names[ ACL ].en ) && far.where === 'Lower limb · ligaments', 'skull, English, "acl": under "In other regions" with its region and layer', JSON.stringify( s ) );
+        t.ok( ! s.hits.some( ( h ) => marked( h.name + h.where + h.head ) ), 'English page: no Vietnamese in the hits', JSON.stringify( s.hits ) );
+        await t.shot( 'search-acl-skull-en', q );
+        // a short form that is no first letters: the joint in the parts list, its ligaments under "In other layers"
+        await type( q, 'tmj' );
+        await q.waitForFunction( () => document.querySelectorAll( '#parts-other .other-hit' ).length > 0, null, { timeout: 20000 } ).catch( () => {} );
+        const j = await shown( q );
+        t.ok( j.marks.some( ( m ) => /temporomandibular joint/i.test( m ) ), '"tmj": the temporomandibular joint in the parts list', JSON.stringify( j.marks ) );
+        t.ok( j.hits.some( ( h ) => h.head === 'In other layers' && h.layer === 'ligament' ), '"tmj": its ligaments under "In other layers"', JSON.stringify( j.hits ) );
+        await t.shot( 'search-tmj-skull-en', q );
+        // the hits follow the page language
+        await q.locator( '#lang-seg button[data-lang="vi"]' ).tap();
+        await q.waitForFunction( () => document.querySelector( '#parts-other .other-head' )?.textContent === 'Ở lớp khác', null, { timeout: 20000 } ).catch( () => {} );
+        const v = await shown( q );
+        t.ok( v.hits.length > 0 && v.hits.every( ( h ) => h.name === cap( names[ h.id ]?.vi || '' ) ), 'switched to Vietnamese: the hits are in Vietnamese', JSON.stringify( v.hits ) );
+        // one list: the ligament first, then what shares the first letters
+        await type( q, 'mcl' );
+        await hitOf( q, MCL );
+        const k = ( await shown( q ) ).hits.map( ( h ) => h.id );
+        t.ok( k[ 0 ] === MCL && k.indexOf( TROCH ) > 0 && k.indexOf( CREST ) > 0, 'skull, Vietnamese, "mcl": the ligament first, then mào củ lớn and mấu chuyển lớn', JSON.stringify( k ) );
+        t.ok( ! q.problems.length, 'no errors on the skull page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      // 5. from the arm's bones: the ligament of another region stands before the parts list (which shows mào củ
+      // lớn of the humerus), mấu chuyển lớn of the leg under it; a tap on the ligament there opens it
+      {
+        const { ctx, page: q } = await t.open( '?section=upper_limb&lang=vi' );
+        await L.dismissHints( q );
+        await type( q, 'mcl' );
+        const first = await hitOf( q, MCL ), s = await shown( q ), troch = s.hits.find( ( h ) => h.id === TROCH );
+        t.ok( !! first && first.box === 'parts-first' && first.head === 'Ở vùng khác' && first.where === 'Chi dưới · dây chằng' && first.y < s.rowsY[ 0 ]
+          && s.rows.length === 1 && s.rows[ 0 ] === cap( names.humerus.vi ) && s.marks.includes( names[ CREST ].vi )
+          && !! troch && troch.box === 'parts-other' && troch.y > s.rowsY[ 0 ],
+          'arm bones, "mcl": the ligament of the leg first, the humerus with mào củ lớn in the parts list, mấu chuyển lớn under it', JSON.stringify( s ) );
+        await t.shot( 'search-mcl-arm-bones', q );
+        if ( first ) {
+          await Promise.all( [ q.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), q.locator( '#parts-first .other-hit[data-id="' + MCL + '"]' ).tap() ] );
+          await L.waitReady( q );
+          await q.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
+          const st = await q.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' } ) );
+          t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( MCL ) && st.card === cap( names[ MCL ].vi ),
+            'a tap on it there opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        }
+        t.ok( ! q.problems.length, 'no errors on the arm page', q.problems.slice( 0, 6 ).join( ' | ' ) );
         await ctx.close();
       }
     },
