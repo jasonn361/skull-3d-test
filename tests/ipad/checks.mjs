@@ -1583,6 +1583,133 @@ export const CHECKS = [
     async run( t ) { await seenIn( t, true ); },
   },
   {
+    // (2026-12-22) The muscles, ligaments and nerves (476 parts) came up in tests only, never in the daily review nor
+    // under "Study this part", 211 of the skull's items never entered the daily review, and practising the true ribs asked
+    // about the group and none of its ribs. The data check lives a month through in every region (tools/review_reach/check.mjs).
+    // On the screen, in both languages: the practice list and the progress list hold every part of every layer that is on,
+    // under the name of its layer; a muscle ticked there is studied to the end with its own questions only, each answer is
+    // kept, and a wrong bone for a muscle's end is told what it is wrong about, in words of the open language.
+    id: 'reach', title: 'Every part of every layer comes up day by day and can be practised', orientations: [ 'portrait' ], query: '?section=mix-lower_limb--bone-muscle-ligament-nerve&lang=vi&level=low',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const r = spawnSync( process.execPath, [ path.join( repo, 'tools', 'review_reach', 'check.mjs' ) ], { encoding: 'utf8' } );
+      const lines = ( r.stdout + r.stderr ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: in every view every item comes up day by day, at the day\'s pace (tools/review_reach/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
+      const p = t.page;
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const tag = lang + ': ';
+        await L.dismissHints( p );
+        if ( lang === 'en' ) {
+          await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
+          await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1200 );
+        }
+        await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && window.skullApp.review.layerNames?.length && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
+        await p.locator( '.dash-nav-btn' ).nth( 1 ).tap(); await p.waitForTimeout( 500 );
+        await p.tap( '[data-scope="custom"]' ); await p.waitForTimeout( 700 );
+        // every group of the list opened, one after another (each tap draws the list again)
+        for ( let i = 0; i < 30 && await p.locator( '.rv-pick-more[aria-expanded="false"]' ).count(); i ++ ) { await p.evaluate( () => document.querySelector( '.rv-pick-more[aria-expanded="false"]' ).click() ); await p.waitForTimeout( 60 ); }
+        const list = await p.evaluate( () => {
+          const f = window.skullApp.review, e = f.engine;
+          const layer = new Map();
+          for ( const x of window.skullApp.manifest.parts ) layer.set( x.id.replace( /_[rl]$/, '' ), x.layer || 'bone' );
+          const names = Object.fromEntries( [ ...new Set( layer.values() ) ].map( ( l ) => [ l, f.layerLabel( l ) ] ) );
+          const wrong = [], rows = new Set(), shown = new Set();
+          for ( const g of document.querySelectorAll( '#part-pick .rv-pick-items' ) ) {
+            let head = null;
+            const kinds = new Set();
+            for ( const x of g.children ) {
+              if ( x.matches( '.rv-layer' ) ) { head = x.innerText.trim(); shown.add( head ); continue; }
+              const id = x.querySelector( 'input' ).dataset.focus.replace( /^bone:/, '' );
+              rows.add( id );
+              const l = layer.get( id ) || layer.get( ( e.members.get( id ) || [] )[ 0 ] );
+              kinds.add( l );
+              if ( head && l && names[ l ] !== head ) wrong.push( id + ' under ' + head );
+              if ( ! x.innerText.trim() || /_/.test( x.innerText ) ) wrong.push( id + ' reads "' + x.innerText.trim() + '"' );
+            }
+            if ( kinds.size > 1 && ! head ) wrong.push( g.parentNode.dataset.region + ' mixes ' + [ ...kinds ].join( ', ' ) + ' without a heading' );
+          }
+          const soft = e.order.filter( ( k ) => e.items.get( k ).type === 'part' );
+          return { wrong, names, shown: [ ...shown ], rows: rows.size, soft: soft.length, lost: soft.filter( ( k ) => ! rows.has( k ) ), layers: [ ...new Set( soft.map( ( k ) => layer.get( k ) ) ) ] };
+        } );
+        t.ok( list.soft > 100 && ! list.lost.length, tag + 'the practice list holds every muscle, ligament and nerve of the view (' + list.soft + ' of ' + list.rows + ' rows)', list.lost.slice( 0, 8 ).join( ', ' ) );
+        t.ok( ! list.wrong.length, tag + 'every part stands under the name of its own layer', list.wrong.slice( 0, 6 ).join( ' | ' ) );
+        t.ok( [ 'bone', 'muscle', 'ligament', 'nerve' ].every( ( l ) => list.names[ l ] && list.shown.includes( list.names[ l ] ) ), tag + 'the headings name the four layers (' + list.shown.join( ', ' ) + ')', JSON.stringify( list.names ) );
+        await t.shot( 'reach-list-' + lang, p );
+        // the muscle with the most kinds of questions, one of them about the bone it comes from or goes to
+        const pick = await p.evaluate( () => {
+          const e = window.skullApp.review.engine, by = new Map();
+          for ( const q of e.q.values() ) if ( q.template === 'origin' || q.template === 'insertion' ) by.set( q.item, new Set( e.questionsOf( q.item, 'all' ).map( ( x ) => x.kind + x.template ) ).size );
+          return [ ...by ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] || ( a[ 0 ] < b[ 0 ] ? -1 : 1 ) )[ 0 ]?.[ 0 ] || null;
+        } );
+        t.ok( !! pick, tag + 'a muscle has a question about the bone at one of its ends', String( pick ) );
+        if ( ! pick ) continue;
+        const box = p.locator( `#part-pick input[data-focus="bone:${ pick }"]` );
+        await box.scrollIntoViewIfNeeded(); await box.tap(); await p.waitForTimeout( 500 );
+        t.ok( await p.locator( '#part-study' ).isEnabled(), tag + pick + ' ticked: "Study this part" is ready' );
+        // every question about it is asked: the round is played with each of them in turn
+        const round = await p.evaluate( async ( pick ) => {
+          const f = window.skullApp.review, e = f.engine, panel = document.getElementById( 'review-panel' );
+          const until = async ( ok, ms = 6000 ) => { const end = performance.now() + ms; while ( ! ok() && performance.now() < end ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return !! ok(); };
+          const own = new Set( e.partItems( 'bone:' + pick ) );
+          const kept = () => [ ...own ].reduce( ( n, k ) => n + f.store.eventsOf()( k ).length, 0 );
+          const out = { own: own.size, asked: 0, others: [], said: 0, before: kept(), after: 0, done: false, kinds: [] };
+          document.getElementById( 'part-study' ).click();
+          await until( () => panel.querySelector( '.rv-q' ) );
+          for ( let i = 0; i < 40 && f.seq?.current() && panel.querySelector( '.rv-q' ); i ++ ) {
+            const v = f.seq.current(), q = e.question( v.qid ), box = panel.querySelector( '.rv-q' );
+            out.asked ++; out.kinds.push( v.kind );
+            if ( ! own.has( v.item ) ) out.others.push( v.item );
+            const right = ( key ) => e.judge( q, v.kind === 'true_false' ? { pick: key === 'true' } : { pick: key } ).ok;
+            const opts = [ ...box.querySelectorAll( '.rv-option' ) ];
+            if ( v.kind === 'choose_all' ) { for ( const b of opts ) if ( q.right.includes( b.dataset.key ) ) b.click(); box.querySelector( '.rv-check' ).click(); }
+            else if ( opts.length ) opts.find( ( b ) => right( b.dataset.key ) )?.click();
+            else ( box.querySelector( '.rv-dunno' ) || box.querySelector( '.rv-show' ) || box.querySelector( '.rv-check' ) )?.click();
+            if ( await until( () => box.querySelector( '.rv-verdict' )?.textContent && box.querySelector( '.rv-next' )?.offsetParent ) ) out.said ++;
+            await new Promise( ( ok ) => setTimeout( ok, 60 ) );
+            box.querySelector( '.rv-next' )?.click();
+            await until( () => panel.querySelector( '.rv-q' ) !== box );
+          }
+          out.done = !! panel.querySelector( '.rv-done' );
+          out.after = kept();
+          return out;
+        }, pick );
+        t.ok( round.asked >= round.own && ! round.others.length && round.own > 0, tag + 'studying ' + pick + ' asks about it and its places only (' + round.asked + ' questions, ' + [ ...new Set( round.kinds ) ].join( ', ' ) + ')', JSON.stringify( round ) );
+        t.ok( round.said === round.asked && round.done, tag + 'every question is answered and the round comes to its end', JSON.stringify( round ) );
+        t.ok( round.after - round.before === round.asked, tag + 'every answer is kept (' + ( round.after - round.before ) + ')', JSON.stringify( round ) );
+        // a wrong bone for the muscle's end: what the other bones have to do with it stands under "Why not"
+        const why = await p.evaluate( async ( pick ) => {
+          const f = window.skullApp.review, e = f.engine, panel = document.getElementById( 'review-panel' );
+          const until = async ( ok, ms = 6000 ) => { const end = performance.now() + ms; while ( ! ok() && performance.now() < end ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return !! ok(); };
+          const q = [ ...e.q.values() ].find( ( x ) => x.item === pick && x.kind === 'mcq' && ( x.template === 'origin' || x.template === 'insertion' ) );
+          f.beginExam( 1, null, { only: new Set( [ pick ] ), kind: 'quick', timed: false, label: '' } );
+          f.seq = new f.seq.constructor( f.runner, 'study', [ { id: pick, q } ], {} );
+          f.showCurrent();
+          await until( () => panel.querySelector( '.rv-option' ) );
+          const prompt = panel.querySelector( '.rv-prompt' )?.innerText.trim() || '';
+          const opts = [ ...panel.querySelectorAll( '.rv-option' ) ];
+          opts.find( ( b ) => ! e.judge( q, { pick: b.dataset.key } ).ok )?.click();
+          await until( () => panel.querySelector( '.rv-next' )?.offsetParent );
+          return { id: q.id, prompt, options: opts.map( ( b ) => b.innerText.trim() ), why: [ ...panel.querySelectorAll( '.rv-fact, .rv-why li' ) ].map( ( x ) => x.innerText.trim() ), right: panel.querySelectorAll( '.rv-option.right' ).length, wrong: panel.querySelectorAll( '.rv-option.wrong' ).length };
+        }, pick );
+        const VI = /[À-ỹ]/;
+        const words = [ why.prompt, ...why.options, ...why.why ];
+        t.ok( why.right === 1 && why.wrong === 1 && why.why.length > 0, tag + 'a wrong bone shows the right one and says why ("' + why.prompt + '")', JSON.stringify( why ) );
+        t.ok( lang === 'vi' ? VI.test( why.prompt ) && why.why.every( ( x ) => VI.test( x ) ) : words.every( ( x ) => ! VI.test( x ) ), tag + 'all of it in one language', words.join( ' | ' ) );
+        await t.shot( 'reach-why-' + lang, p );
+        // the progress list on the dashboard has the same headings
+        await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
+        const tree = await p.evaluate( async () => {
+          for ( const d of document.querySelectorAll( '#dash-tree .dash-region' ) ) { d.open = true; await new Promise( ( ok ) => setTimeout( ok, 80 ) ); }
+          return { heads: [ ...new Set( [ ...document.querySelectorAll( '#dash-tree .rv-layer' ) ].map( ( x ) => x.textContent.trim() ) ) ], rows: document.querySelectorAll( '#dash-tree .dash-bone' ).length };
+        } );
+        t.ok( tree.heads.length === 4 && tree.rows >= list.rows, tag + 'the progress list has the same parts under the same headings (' + tree.rows + ' rows, ' + tree.heads.join( ', ' ) + ')' );
+        await t.shot( 'reach-progress-' + lang, p );
+      }
+    },
+  },
+  {
     // (2026-12-19, person: "Pelvis and thorax shared same muscles ... why aren't we following the textbooks") Every layer
     // region belongs to the one existing region the textbooks teach it with (content/textbook_regions.json), and each
     // region shows only those parts: the trunk muscles had been one set on the spine, the thorax and the pelvis alike.
