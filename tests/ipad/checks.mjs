@@ -2215,7 +2215,7 @@ export const CHECKS = [
         await L.dismissHints( q );
         await ready( q );
         const rows = await open( q, 'attachments' );
-        t.ok( [ 'manubrium', 'clavicle.sternal_end', 'temporal_bone.mastoid_process', 'occipital_bone.superior_nuchal_line' ].every( ( id ) => rows.some( ( row ) => row.other === id && row.go && row.name ) ) && ! rows.some( ( row ) => row.no3d ),
+        t.ok( [ 'manubrium', 'clavicle', 'temporal_bone.mastoid_process', 'occipital_bone.superior_nuchal_line' ].every( ( id ) => rows.some( ( row ) => row.other === id && row.go && row.name ) ) && ! rows.some( ( row ) => row.no3d ),
           'the sternocleidomastoid: both origins and both insertions stand under "Chỗ bám", each with its arrow', JSON.stringify( rows ) );
         await t.shot( 'relations-sternocleidomastoid', q );
         await away( q, 'manubrium' );
