@@ -15,6 +15,9 @@ The fit, front to back only (so the gland keeps its outline seen from the front)
    so keeps its own surface wherever it has room and is moulded on its neighbours where it has not. Leaves
    thinner than THIN are dropped. In this body the outer lower part of the left lobe goes: the left lung lies
    on the pericardium there, with no room between them.
+4. The cuts leave the lower ends and the outer borders ragged, and the source has a deep pit in the right lobe. Pits
+   narrower than twice PIT are filled, and seen from the front each lobe keeps only what a disc of radius END fits
+   into, so its ends are round.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/thymus.py [WORK]
 Out: WORK/thymus.npz (thymus_r, thymus_l), WORK/thymus_report.json"""
@@ -39,6 +42,7 @@ ROOM_WALL = 0.0005        # ... from the sternum, the cartilages, the ribs and t
 OPEN = 0.0015             # a column with less room than this is closed
 THIN = 0.0012             # leaves thinner than this are dropped
 ROUND = 0.0006            # rounding of the edges where the gland is cut
+PIT, END = 0.0020, 0.0032
 LOBES_OF = (('thymus_r', 'Right lobe of thymus'), ('thymus_l', 'Left lobe of thymus'))
 ON = ['Ascending aorta', 'Aortic arch', 'Superior vena cava', 'Left brachiocephalic vein', 'Right brachiocephalic vein', 'Brachiocephalic trunk']
 WALL = [('models/thorax/thorax_full.glb', ('manubrium', 'sternum_body', 'cartilage.costal_', 'rib_')),
@@ -48,6 +52,22 @@ WALL = [('models/thorax/thorax_full.glb', ('manubrium', 'sternum_body', 'cartila
 
 def smax(a, b, k=ROUND):
     return 0.5 * (a + b + np.sqrt((a - b) ** 2 + k * k))
+
+
+def away(mask):
+    """distance (metres, below 0 inside) from the border of a mask on the step H"""
+    d = lambda m: ndimage.distance_transform_edt(m, sampling=H) - 0.5 * H       # noqa: E731
+    return np.where(mask, -d(mask), d(~mask))
+
+
+def rounded(inside, lim):
+    """the solid without pits and with round ends (4. above), as a field; lim: the room's limits"""
+    full = away(inside | ((away(away(inside) < PIT) + PIT < 0) & (lim < 0)))
+    lying = (full < 0).any(2)
+    outline = away(ndimage.distance_transform_edt(~(away(lying) < -END), sampling=H) < END - 0.5 * H)
+    outline = ndimage.gaussian_filter(outline, 0.0008 / H).astype(np.float32)
+    solid = ndimage.gaussian_filter(np.clip(full, -5 * H, 5 * H), 0.0006 / H).astype(np.float32)
+    return sdf.join(solid, np.broadcast_to(outline[:, :, None], solid.shape), 0.0012, 1)
 
 
 lobes = {k: load_src(n, WORK)[:2] for k, n in LOBES_OF}
@@ -141,9 +161,7 @@ for k, (v, f) in moved.items():
     lim = grid.eval(limits, where=cand, fill=1.0)
     field = np.where(cand, smax(phi, lim), phi).astype(np.float32)
     keep = ndimage.binary_opening(field < 0, ball)
-    field[(field < 0) & ~keep] = H
-    field = ndimage.gaussian_filter(np.clip(field, -3 * H, 3 * H), 0.7)
-    mv, mf = sdf.mesh(field, grid)
+    mv, mf = sdf.mesh(rounded((field < 0) & keep, lim), grid)
     mv, mf, vols = sdf.keep_big(mv, mf, min_share=0.05)
     tm = trimesh.Trimesh(mv, mf, process=False)
     src = trimesh.Trimesh(*lobes[k], process=False)

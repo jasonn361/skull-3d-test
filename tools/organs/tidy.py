@@ -54,12 +54,15 @@ def strands(field, core, thin, even, h):
     return slim & (ndimage.distance_transform_edt(~wall, sampling=h) > RIM) if wall.any() else slim
 
 
-def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H, groove=None):
-    """-> (vertices, faces, {'taken_off_mm3', 'filled_mm3'}). groove: points -> how far inside a groove they lie that is cut into the
+def tidy(v, f, thin=THIN, pit=PIT, even=EVEN, h=H, groove=None, share=None):
+    """-> (vertices, faces, {'taken_off_mm3', 'filled_mm3'}). share: (grid, field) -> the field with the wall between the heart's
+    two outlets shared anew (outlets.py). groove: points -> how far inside a groove they lie that is cut into the
     piece (heart_vessels.py, Room.groove), its rims rounded over EDGE"""
     r = int(np.ceil(max(thin, pit) / h)) + 2
     grid = sdf.Grid(v.min(0), v.max(0), h, pad=(r + 3) * h)
     field, _ = sdf.solid_field(grid, v, f, r=r)
+    if share is not None:
+        field = share(grid, field)
     if groove is not None:                                                       # (cut first, so what is left of a wall beside it is tidied too)
         b = grid.eval(groove, where=field < 0.0010, fill=-1.0); field = np.maximum(field, b)
     field = stiffened(field, h)

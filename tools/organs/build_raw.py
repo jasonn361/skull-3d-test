@@ -7,7 +7,8 @@ pericardium.py, lungs.py, thymus.py, pleura.py). Here:
     aorta by gullet.py) is cut under the cricoid cartilage (its start) and at the superior thoracic aperture into
     its neck and chest part (borders.py), each cut closed;
   - the heart's pieces make room for its own vessels (heart_vessels.py, Room), and the four chambers lose the loose
-    strands, pits and pinholes the source's open patches left (tidy.py);
+    strands, pits and pinholes the source's open patches left (tidy.py); the thin wall between the two outlets is
+    shared between the two ventricles anew (outlets.py);
   - the tricuspid and the mitral valve are put together from the leaflets the source has and the front one built here;
   - every piece is brought down to its triangle count in pieces.py (Blender's collapse decimate), except the lung
     lobes, which keep the shape lungs.py gave them; the pleural sacs are moved off the lungs again after that
@@ -27,6 +28,7 @@ import borders  # noqa: E402
 from gullet import through_the_hiatus  # noqa: E402
 from heart_vessels import Room  # noqa: E402
 from meshops import cut, decimate, no_specks, split_long  # noqa: E402
+from outlets import Shared  # noqa: E402
 from pleura import cover  # noqa: E402
 from pieces import of_member, AS_BUILT, VALVE_SHARES  # noqa: E402
 from sources import WORK as WORK_DEFAULT, LOBES, load_src, safe  # noqa: E402
@@ -71,6 +73,15 @@ def oesophagus(part):
     return cut(through_the_hiatus(v, WORK), f, a, n)
 
 
+def outlet_wall(d, room, name):
+    """for a ventricle: how the thin wall between the two outlets is shared (outlets.py)"""
+    if 'ventricle' not in name:
+        return None
+    pair = {side: (room.warp(v), f) for side in ('right', 'left') for v, f in [take(d, side + '_ventricle')]}
+    wall = Shared(pair['right'], pair['left'])
+    return lambda grid, field: wall.field(name.split('_')[0], grid, field)
+
+
 def piece(row):
     pid, _, src, target = row
     kind, name = src.split(':', 1)
@@ -90,7 +101,7 @@ def piece(row):
     if kind in ('heart', 'valve'):                    # (the heart gives way to its own vessels)
         room = Room(os.path.join(WORK, 'heart_room.npz')); parts = [(room.warp(v), f) for v, f in parts]
     if kind == 'heart' and name in CHAMBERS:
-        v, f, tidied = tidy(*parts[0], groove=room.groove if name == 'left_atrium' else None)
+        v, f, tidied = tidy(*parts[0], groove=room.groove if name == 'left_atrium' else None, share=outlet_wall(d, room, name))
         parts = [(v, f)]
     share = VALVE_SHARES[name] if kind == 'valve' else [len(f) for _, f in parts]
     for (v, f), k in zip(parts, share):

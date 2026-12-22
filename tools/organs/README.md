@@ -80,7 +80,8 @@ The heart's vessels are the vessel layer's member `heart_vessels` (tools/vessels
 
 Shared helpers: sdf.py (distance fields on a grid: solids from open or overlapping surfaces, smooth unions and
 cuts), meshops.py (Blender: plane cut with the cut closed, collapse decimate; long edges halved), tidy.py (loose
-strands, pits and pinholes of the source's open heart patches), neighbours.py (the firm neighbours of the lungs as one
+strands, pits and pinholes of the source's open heart patches), outlets.py (the thin wall between the heart's two outlets,
+shared between the two ventricles: the source leaves a 4 mm gap in each), neighbours.py (the firm neighbours of the lungs as one
 thing to ask distances of), borders.py (where the neck parts end, read from the app's own models), sources.py (object
 names, BodyParts3D ids, paths).
 
