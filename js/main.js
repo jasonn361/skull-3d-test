@@ -327,6 +327,7 @@ async function start() {
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
+    viewer.keepAngle = regionsOf( section.id ).length > 1; // (several regions on: a pick from the list keeps the angle)
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
@@ -378,7 +379,7 @@ async function start() {
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
   // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
-  viewer.setOutlines( state.outlines && ! section.cutOf );
+  viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
@@ -829,7 +830,7 @@ function setAuto( on ) {
 }
 
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
-function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
+function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines ); if ( persist ) save( 'outlines' ); syncControls(); }
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
 
 // ---- controls ----
@@ -1583,7 +1584,7 @@ function setSpeedOpen( open ) {
 // A pick from the parts list brings the part back if it was hidden and selects it. While parts
 // are kept ("Only this" was used) it joins them and all the parts shown are framed together
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
-// the whole skull in view.
+// the whole skull in view, or, with several regions on, brought into view from the angle as it is.
 function pickFromList( id ) {
   // a review or a test running: the model is part of the question, nothing is picked (feat_review.js)
   if ( featureAction( 'blockPartPick' ) ) return;
@@ -1816,7 +1817,7 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'display-menu', 'speed', 'topbar' ]
+  const boxes = [ 'parts-tab', 'parts-drawer', 'card', 'hint', 'notice', 'corner', 'display-menu', 'speed', 'topbar', 'layer-bar', 'cut-bar' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
@@ -2446,7 +2447,9 @@ function applyViewPresets() {
       if ( params.get( 'apart' ) === '1' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); viewer.setApart( true, 0 ); }
       else if ( params.get( 'apart' ) === '0' ) { viewer.cancelApartSoon(); viewer.setApart( false, 0 ); }
       // like picking from the list: turn the part towards the viewer (unless a view was asked for)
-      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0 ); }
+      // (several regions on: found by the search in a layer that was off, seen from the angle the view had before)
+      const from = viewer.keepAngle && kept?.cam ? viewer._toFrame( new THREE.Vector3( ...kept.cam.p ).sub( new THREE.Vector3( ...kept.cam.t ) ) ) : null;
+      if ( addressed && ! v && ! ( zoom > 0 ) && ! hasPan ) { updateInsets( false ); viewer.focusPart( sel, 0, from ); }
       if ( carried?.apart ) viewer.setApartSoon();
     }
     if ( carried?.cam ) {

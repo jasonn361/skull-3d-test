@@ -982,7 +982,10 @@ class RelationsFeature {
     // (a whole whose light Play took for its own colours is lit again when the motion is over)
     if ( key === this.painted && ! ( lit && ! this.viewer.tinted?.length ) ) return;
     this.painted = key;
-    this.viewer.setTints( tints );
+    // (only what it tinted itself is cleared: its first call, a moment after the page opens, took the red and amber off
+    // a muscle whose Play was already on)
+    if ( tints || this.tinting ) this.viewer.setTints( tints );
+    this.tinting = !! tints;
     this.paint = paint;
     const lm = this.landmarks;
     if ( lm ) { lm.relationPaint = paint; lm.sync(); }

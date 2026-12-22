@@ -478,6 +478,7 @@ export class Viewer {
     this.lookMode = 'natural';
     this.theme = 'dark';
     this.outlines = true;
+    this.outlinesAsked = true;   // the user's own switch (setOutlines)
     this.selected = null;
     this.level = null;
     this.treesReady = false;
@@ -534,6 +535,8 @@ export class Viewer {
     // the camera eases to keep the selected part and its arrows in view at the end of a spread
     // or a slide (keepInView; false: never, as some older test cases expect)
     this.keepView = true;
+    // a view of several regions (js/main.js): a part picked from the list does not turn the view, see _focusPart
+    this.keepAngle = false;
     this._fingers = new Set(); // pointers pressed anywhere on the page now (see keepInView)
     this._kivWant = false;
     {
@@ -563,8 +566,20 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
-      // muscles are shaded smoothly; ?smooth=all|none is a look preview for the other layers (not a setting)
-      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'all' ? 1 : sm === 'none' ? 0 : def.material === 'muscle' ? 1 : 0; }
+      // every layer is shaded smoothly (person, 2026-12-22); the cut views of "See inside" stay flat, as textbook
+      // diagrams of a cut are drawn. ?smooth=none shows the flat look (a look check, not a setting)
+      const flatLook = this.section.cutOf || new URLSearchParams( location.search ).get( 'smooth' ) === 'none';
+      mat.uniforms.uSmooth.value = flatLook ? 0 : 1;
+      if ( def.material !== 'muscle' ) {
+        // (all but muscles: a softer light, and the shade in the part's own warm tone)
+        mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 );
+        mat.uniforms.uSmoothWarm.value = 1;
+      }
+      // (bones and teeth: half of the shape normal, which evens out the facets of large triangles. Not the layers
+      // that bend in Play: muscle_motion.js turns their ordinary normal along, the shape normal stays as it was)
+      if ( isTooth || def.material === 'bone' ) mat.uniforms.uSmoothN.value = 0.5;
+      // (soft tissue: both faces of its thin sheets are lit; into a bone one looks through an opening, which stays deep)
+      else mat.uniforms.uBackLit.value = 1;
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
@@ -572,7 +587,7 @@ export class Viewer {
       if ( section.side.test( def.id ) ) mat.uniforms.uSide.value = 1;
       if ( def.id === section.sideFront ) mat.uniforms.uSideF.value = 1;
       mat.uniforms.uSutOffK.value = section.sutureOffset[ def.id ] ?? 1;
-      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
+      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = mat.uniforms.uSutN.value = 1;
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
@@ -1142,7 +1157,10 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this.requestRender(); }
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
+  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
+  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
     this.applyColours();
@@ -1245,7 +1263,7 @@ export class Viewer {
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
     // the blue outline and its rim go with the x-ray (they need its stencil marks)
     for ( const m of [ this.selRim, this.selLine ] ) {
-      m.visible = show;
+      m.visible = show && this.outlinesAsked !== false;
       m.matrix.copy( this.xray.matrix );
       m.matrixWorldNeedsUpdate = true;
       m.geometry = this.xray.geometry;
@@ -1300,9 +1318,9 @@ export class Viewer {
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
-      // the selected part keeps its outline even with outlines off (not when it is drawn plain; not in a cut view, where
+      // the selected part keeps its outline where the view itself draws none (not when the user turned outlines off; not when it is drawn plain; not in a cut view, where
       // dark ink round every fine strut would bury the part's own colours: the blue line alone marks it there)
-      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus ) );
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus && this.outlinesAsked !== false ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
@@ -1546,7 +1564,8 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     // a part is selected: the camera stays on it (the owner's wish), only the other parts come back
-    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected ); return; }
+    // (person, 2026-12-18: "some buttons make the view switch angles too much like show all": from the side it was seen from)
+    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected, 350, dir ); return; }
     if ( from && this.level && this.stressCount === 1 ) {
       const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
       if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
@@ -2861,13 +2880,17 @@ export class Viewer {
     return { radius: THREE.MathUtils.clamp( rf / Math.sin( half ), lo, hi ), target, r };
   }
 
-  // Turn the camera so the part faces the viewer.
-  focusPart( id, ms = 350 ) {
-    this._focusPart( id, ms );
+  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays and the
+  // camera only moves to the part: the spread clears what stands in front of it. (The way from the middle of the view
+  // to the part is no guide there: with the arm on, the jaw was looked at from behind and above.) Without the spread
+  // (a review question) the view turns to the part as before.
+  // side: { theta, phi } to look from (else the part's own side)
+  focusPart( id, ms = 350, side = null ) {
+    this._focusPart( id, ms, side );
     if ( id === this.selected ) this._apartLook();
   }
 
-  _focusPart( id, ms ) {
+  _focusPart( id, ms, side = null ) {
     const p = this.parts.get( id );
     if ( ! p ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
@@ -2877,9 +2900,11 @@ export class Viewer {
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const pc = this.partCenter( id );
     let theta, phi;
-    const fixed = this.section.partView[ id ];
+    const fixed = this.section.partView[ id ], stay = ! side && this.keepAngle && this.spreadOnSelect;
     const dir = pc.clone().sub( center );
-    if ( fixed || dir.length() < 0.018 ) {
+    if ( side ) ( { theta, phi } = side );
+    else if ( stay ) ( { theta, phi } = this._direction() );
+    else if ( fixed || dir.length() < 0.018 ) {
       const view = this.section.views[ fixed || 'front' ];
       theta = this._viewTheta( view );
       phi = view.phi;
@@ -2893,13 +2918,13 @@ export class Viewer {
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
     const sphere = this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
-    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target }, ms ); return; }
+    if ( sphere ) { this.flyTo( { theta, phi, radius: sphere.radius, target: sphere.target, keepRoll: stay }, ms ); return; }
     const small = this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = this.section.focusFrame === 'part' ? this._partPoints( id ) : null;
     const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
-    if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
-    this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) }, ms );
+    if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target, keepRoll: stay }, ms ); return; }
+    this.flyTo( { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ), keepRoll: stay }, ms );
   }
 
   // The camera's roll about its view axis (radians, -PI to PI): 0 upright (its up towards the

@@ -421,7 +421,12 @@ def build_content(landmark_ids):
     write({'version': 1, 'cards': cards}, 'content/pelvis/cards.json')
     write({'version': 1, 'facts': facts, 'muscles': muscles}, 'content/pelvis/facts.json')
     write(tips, 'content/pelvis/tips.json')
-    write({'version': 1, 'item_names': {}, 'questions': questions}, 'content/pelvis/questions.json')
+    # a bone outside this view that a question takes as its answer ("the acetabulum holds the head of the ____") has no card
+    # here: its names come along, or the answer reads as a raw id and typing its name is marked wrong
+    names = {c['id']: c['names'] for d in (leg, sp) for c in read(d, 'cards.json')['cards'] if c.get('names')}
+    outside = {k for q in questions for k in [q.get('answer'), *q.get('accept', []), *q.get('accept_also', [])] if k in names and k not in kept_ids}
+    item_names = {k: {x: names[k][x] for x in ('vi', 'vi_alt', 'en') if x in names[k]} for k in sorted(outside)}
+    write({'version': 1, 'item_names': item_names, 'questions': questions}, 'content/pelvis/questions.json')
     write({'version': 1, 'pack': 'pelvis', 'about': 'Copied from the home regions by tools/pelvis/build_pelvis.py: the rows about the hip bone, the sacrum and the coccyx.',
            'relations': rels, 'notes': []}, 'content/pelvis/relations.json')
     write({'version': 1, 'pack': 'pelvis', 'about': 'Copied from the home regions by tools/pelvis/build_pelvis.py: the things the copied relations name.',

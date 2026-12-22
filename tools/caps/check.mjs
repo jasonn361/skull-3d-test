@@ -41,6 +41,7 @@ const RULES = [
   [ /^manifest\.json:.+$/, 'label' ],
   [ /^pack\.json:label$/, 'label' ],
   [ /^questions\.json:<id>\/<id>$/, 'name' ],
+  [ /^questions\.json:item_names\/.+$/, 'name' ], // a part of another view, named as an answer (the femur in the pelvis view)
   [ /^questions\.json:option_names\/.+$/, 'option' ],
   [ /^questions\.json:questions\/prompt$/, 'sentence' ],
   [ /^questions\.json:questions\/text$/, 'sentence' ],

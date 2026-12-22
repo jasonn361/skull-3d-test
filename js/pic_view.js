@@ -49,7 +49,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     ratio: r.getPixelRatio(), w: size.x, h: size.y, vp: shared.uViewport.value.clone(),
     pos: cam.position.clone(), quat: cam.quaternion.clone(), up: cam.up.clone(), fov: cam.fov, aspect: cam.aspect, near: cam.near,
     view: cam.view && cam.view.enabled ? { ...cam.view } : null, target: ctl.target.clone(),
-    scene: currentView( app ), spread: v.spreadOnSelect, suspended: v.suspended, theme: v.theme, look: v.lookMode, outlines: v.outlines,
+    scene: currentView( app ), spread: v.spreadOnSelect, suspended: v.suspended, theme: v.theme, look: v.lookMode, outlines: v.outlines, asked: v.outlinesAsked !== false,
   };
   // the viewer's own frames stop (its orbit, pivot and damping would move this camera)
   v.suspended = true;
@@ -65,7 +65,8 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     finish();
     const look = meta.look || {};
     if ( look.mode && look.mode !== v.lookMode ) v.setLook( look.mode );
-    if ( typeof look.outlines === 'boolean' && look.outlines !== !! v.outlines ) v.setOutlines( look.outlines );
+    // (a picture's `outlines` is the user's switch when it was taken; a cut view draws no ink either way, as in js/main.js)
+    if ( typeof look.outlines === 'boolean' && look.outlines !== ( v.outlinesAsked !== false ) ) v.setOutlines( look.outlines && ! app.section.cutOf, look.outlines );
     if ( look.theme && look.theme !== v.theme ) v.setTheme( look.theme );
   } catch ( e ) { /* drawn as the scene is */ }
   // solo: that part alone (no other part, no selection outline or x-ray, no comparison model), as a
@@ -506,11 +507,12 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     turn, zoom, pan,
     redraw() { ask(); },
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
-    // the JPEG and lets the canvas go)
-    still( long, k ) {
+    // the JPEG and lets the canvas go). m: as this camera ({ p, t, up, fov }) sees it; the view itself stays
+    still( long, k, m = null ) {
       const w = aspect >= 1 ? long : Math.max( 24, Math.round( long * aspect ) ), h = aspect >= 1 ? Math.max( 24, Math.round( long / aspect ) ) : long;
-      const out = document.createElement( 'canvas' );
+      const out = document.createElement( 'canvas' ), own = { ...st };
       try {
+        if ( m ) Object.assign( st, { p: new THREE.Vector3().fromArray( m.p ), t: new THREE.Vector3().fromArray( m.t ), up: new THREE.Vector3().fromArray( m.up ).normalize(), fov: m.fov } );
         place( w, h, k );
         aim( w / h );
         v.renderNow();
@@ -519,7 +521,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         paint( x, out.width, out.height );
         x.drawImage( v.canvas, 0, 0, out.width, out.height );
         if ( opts.names ) drawNames( x, out.width, out.height, k, Math.min( w, h ) );
-      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { place( cw, ch, ratio ); }
+      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { Object.assign( st, own ); place( cw, ch, ratio ); }
       return out;
     },
     // the viewer as it was: camera, size, scene, look; its own frames again
@@ -546,7 +548,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         if ( ! meta.keep ) showView( app, { ...was.scene, cam: null, target: null, look: null } );
         finish();
         if ( was.look !== v.lookMode ) v.setLook( was.look );
-        if ( !! was.outlines !== !! v.outlines ) v.setOutlines( was.outlines );
+        if ( !! was.outlines !== !! v.outlines || was.asked !== ( v.outlinesAsked !== false ) ) v.setOutlines( was.outlines, was.asked );
         if ( was.theme !== v.theme ) v.setTheme( was.theme );
       } catch ( e ) { /* as much as could be put back */ } finally {
         v.spreadOnSelect = was.spread;
