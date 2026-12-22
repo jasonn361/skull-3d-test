@@ -58,8 +58,9 @@ LIKE = {
 # ... and by name: the coracobrachialis brings the arm forward and inward (its two movements above, together)
 WITH = {'across_gh': ['coracobrachialis']}
 RESTS_ON = {'across_sc': ['manubrium', 'sternum_body']}
-# where each is seen best from (js/motion_ui.js: the point looked at, how wide, and the direction the eye stands in): the lats
-# from behind and their own side, the pectoralis major from in front and a little above, the whole arm in the picture
+# where each is seen best from (js/motion_ui.js, js/play_view.js): the direction the eye stands in, taken only when the muscle
+# is hidden from where one looks; the picture is as wide as the movement needs (target, radius: only should that fail). The
+# lats from behind and their own side, the pectoralis major from in front and a little above
 FRAMES = {'pulldown_gh': {'target': [-0.2, 1.4, -0.03], 'radius': 1.7, 'view': 'back', 'from': [-0.4, 0.1, -1]},
           'across_hold_gh': {'target': [-0.25, 1.3, 0.05], 'radius': 1.5, 'view': 'front', 'from': [-0.15, 0.45, 1]}}
 # the forearm bent by the biceps and its helpers: from in front and the outer side, where the biceps lies open

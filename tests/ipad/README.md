@@ -17,6 +17,7 @@ landscape 1080x810), with touch only, and go through:
 | `flaky` | a server error (HTTP 503) on one file: passing errors are asked again and everything loads; a layer whose files stay missing (the larynx cartilages, the leg's muscles) is left out, the rest works, and a note in the page's language names the layer with a "Try again" (portrait) |
 | `regions` | every ready region opens with its model and no errors (portrait) |
 | `spreadmix` | several regions on (portrait): in the spread what hangs together goes together as it does in each region on its own (forearm and hand, ribs and spine), an arm or leg beside the selected part stays in one piece, and the spread is kept, with a part selected or none, when regions or layers are added or taken away |
+| `playview` | (portrait) Play turns the view only when its muscle is hidden from where one looks (the calf from in front, the biceps from behind); else the angle stays, also after a turn by hand |
 | `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest, one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.

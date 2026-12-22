@@ -107,6 +107,31 @@ export class MuscleMotion {
   }
 
   // the plan at t: part id -> { M: its whole turn (or null), bends: [ { j, M, band } ], k: thicker (+) or thinner (-) }
+  // What the Play's picture has to hold (js/play_view.js): the corners of the acting muscles' boxes, and of the moving
+  // bones' on their way, as points in the model's own frame
+  extent() {
+    const out = [], c = new THREE.Vector3(), parts = this.v.parts, lead = this.lead;
+    this.lead = 1;
+    const corners = ( b, M ) => {
+      for ( let k = 0; b && k < 8; k ++ ) {
+        c.set( b[ k & 1 ? 'max' : 'min' ][ 0 ], b[ k & 2 ? 'max' : 'min' ][ 1 ], b[ k & 4 ? 'max' : 'min' ][ 2 ] );
+        if ( M ) c.applyMatrix4( M );
+        out.push( c.x, c.y, c.z );
+      }
+    };
+    for ( const id of this.acting ) corners( parts.get( id )?.def.bbox );
+    for ( const t of [ 0, 0.25, 0.5, 0.75, 1 ] ) {
+      const at = new Map();
+      for ( const m of this.motions ) {
+        const M = this._turn( m, t );
+        for ( const id of m.moving || this.data.joints[ m.joint ].moving || [] ) if ( parts.has( id ) ) at.set( id, at.has( id ) ? M.clone().multiply( at.get( id ) ) : M );
+      }
+      for ( const [ id, M ] of at ) corners( parts.get( id ).def.bbox, M );
+    }
+    this.lead = lead;
+    return new Float32Array( out );
+  }
+
   _plan( t ) {
     const plan = new Map();
     const get = ( id ) => plan.get( id ) || plan.set( id, { M: null, bends: [], k: 0 } ).get( id );
