@@ -1367,7 +1367,10 @@ export const CHECKS = [
     async run( t ) {
       const { ctx, page: p } = await t.open( '?section=mix-upper_limb--bone-muscle' );
       await L.dismissHints( p );
-      const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 5000 ); };
+      const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 5000 );
+        // (2026-12-22: on the live site the card's text came late once, and the picture was measured during the 180 ms
+        // slide that makes room for the card) the slide and any move of the camera have ended, twice in a row
+        await p.waitForFunction( () => { const v = window.skullApp.viewer, still = ! v._offT && ! v.tween; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 20000, polling: 300 } ).catch( () => {} ); };
       const state = () => p.evaluate( () => { const v = window.skullApp.viewer, c = v.camera, q = v.parts.get( 'humerus_r' ), W = v.width, H = v.height;
         let scr = null; if ( q?.mesh ) { const bb = q.def.bbox, V = c.position.clone().set( ( bb.min[ 0 ] + bb.max[ 0 ] ) / 2, ( bb.min[ 1 ] + bb.max[ 1 ] ) / 2, ( bb.min[ 2 ] + bb.max[ 2 ] ) / 2 ).project( c ); scr = [ Math.round( ( V.x + 1 ) * W / 2 ), Math.round( ( 1 - V.y ) * H / 2 ) ]; }
         const mine = [ ...v.parts ].filter( ( [ k, x ] ) => ! x.aux && ( x.def.layer || 'bone' ) === 'bone' );
