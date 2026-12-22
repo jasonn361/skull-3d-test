@@ -115,15 +115,14 @@ for _b, (_vi, _en, _home) in LONG.items():
                         'card': 'bc_long_bone_model', 'cut_of': [_b + '_r', _b + '_l'], 'home': _home, 'group': 'limbs', 'find': []})
 # the rays of the hand and foot: a metacarpal or metatarsal with its finger's or toe's bones in one view, opened from
 # each of those bones (names as the hand and foot regions have them)
-_ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth']
 _ROM = ['', 'I', 'II', 'III', 'IV', 'V']
-for _limb, _meta, _ph, _home, _vm, _vd, _em, _ed in (
-        ('hand', 'metacarpal', 'phalanx_hand', 'upper_limb', 'xương đốt bàn tay', 'ngón tay', 'metacarpal', ['', 'thumb', '2nd finger', '3rd finger', '4th finger', '5th finger']),
-        ('foot', 'metatarsal', 'phalanx', 'lower_limb', 'xương đốt bàn chân', 'ngón chân', 'metatarsal', ['', '1st toe', '2nd toe', '3rd toe', '4th toe', '5th toe'])):
+for _limb, _meta, _ph, _home, _vd, _em, _ed in (
+        ('hand', 'metacarpal', 'phalanx_hand', 'upper_limb', 'ngón tay', 'metacarpal', ['', 'thumb', '2nd finger', '3rd finger', '4th finger', '5th finger']),
+        ('foot', 'metatarsal', 'phalanx', 'lower_limb', 'ngón chân', 'metatarsal', ['', '1st toe', '2nd toe', '3rd toe', '4th toe', '5th toe'])):
     for _n in range(1, 6):
         if os.path.exists(J('models', f'cut_{_limb}_{_n}')):
             _ids = [f'{_meta}_{_n}'] + [f'{_r}_{_ph}_{_n}' for _r in ('proximal', 'middle', 'distal') if not (_n == 1 and _r == 'middle')]
-            REGIONS.append({'sec': f'cut_{_limb}_{_n}', 'label': {'vi': f'Bên trong {_vm} {_ROM[_n]} và {_vd} {_ROM[_n]}', 'en': f'Inside the {_ORD[_n]} {_em} and the {_ed[_n]}'},
+            REGIONS.append({'sec': f'cut_{_limb}_{_n}', 'label': {'vi': f'Bên trong đốt bàn và {_vd} {_ROM[_n]}', 'en': f'Inside the {_ed[_n]} and its {_em}'},      # (short: two lines on the title button in portrait)
                             'groups': [], 'shared': True, 'ray': True, 'card': 'bc_long_bone_model',
                             'cut_of': [f'{i}_{sd}' for i in _ids for sd in 'rl'], 'home': _home, 'group': 'limbs', 'find': []})
 # research facts not used, and why (owner's rules)
@@ -143,6 +142,10 @@ PIECE_NOTE = {'vi': 'Mẩu xương bên cạnh là một phần của chính m�
               'en': 'The piece beside the halves is part of this same cut, drawn about 10 times larger than real.'}
 SPONGY_HERE = {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
                'en': 'The trabeculae are drawn about 3 times thicker and further apart than real so that they can be seen.'}
+# the finger and toe bones are themselves drawn 3 times larger, so their trabeculae come out about as thick as real ones
+# (0.16 mm; measured 0.11-0.19 mm) but about 3 times further apart (1.3 mm; measured about 2.4 per mm): facts_research_4.json
+SPONGY_RAY = {'vi': 'Các bè xương được vẽ thưa hơn thực tế khoảng 3 lần để dễ nhìn.',
+              'en': 'The trabeculae are drawn about 3 times further apart than real so that they can be seen.'}
 RAY_NOTE = {'vi': 'Các xương trong hình được vẽ lớn hơn thực tế khoảng 3 lần và tách rời nhau.',
             'en': 'The bones in this view are drawn about 3 times larger than real and set apart from one another.'}
 END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 3 lần.',
@@ -239,7 +242,7 @@ def region(cfg, rep, facts, by_about):
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
         if cfg.get('shared'):
-            note = SPONGY_HERE if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
+            note = (SPONGY_RAY if cfg.get('ray') else SPONGY_HERE) if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
             if cfg.get('ray'):                   # small bones, drawn enlarged: every card says so
                 note = {k: ((note[k] + ' ') if note else '') + RAY_NOTE[k] for k in ('vi', 'en')}
             if rep['full'].get('piece_box'):     # a thin bone: every card says that the end beside the halves is enlarged

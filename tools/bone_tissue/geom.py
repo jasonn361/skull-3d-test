@@ -335,20 +335,12 @@ def write_glb(path, parts, copyright_text):
         views[v]['byteStride'] = 12
         accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
         attrs['NORMAL'] = len(accessors) - 1
-        col = np.full((n, 4), 65535, np.uint16)
-        v = view(col.tobytes(), 34962)
-        views[v]['byteStride'] = 8
-        accessors.append({'bufferView': v, 'componentType': 5123, 'count': n, 'type': 'VEC4', 'normalized': True})
-        attrs['COLOR_0'] = len(accessors) - 1
-        v = view(nrm.tobytes(), 34962)
-        views[v]['byteStride'] = 12
-        accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
-        attrs['_SNORMAL'] = len(accessors) - 1
-        aux = np.ones((n, 4), np.float32)
-        v = view(aux.tobytes(), 34962)
-        views[v]['byteStride'] = 16
-        accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC4'})
-        attrs['_AUX'] = len(accessors) - 1
+        attrs['_SNORMAL'] = attrs['NORMAL']        # the shape normal is the surface normal here: stored once
+        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both
+        v = view(np.full((n, 4), 255, np.uint8).tobytes(), 34962)
+        views[v]['byteStride'] = 4
+        accessors.append({'bufferView': v, 'componentType': 5121, 'count': n, 'type': 'VEC4', 'normalized': True})
+        attrs['COLOR_0'] = attrs['_AUX'] = len(accessors) - 1
         idx = m.tri.reshape(-1)
         if n < 65536:
             data, ct = idx.astype(np.uint16).tobytes(), 5123

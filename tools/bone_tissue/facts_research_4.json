@@ -1,5 +1,5 @@
 {
- "about": "Facts shown only in the finger and toe cut views (where: region ids). Read 2026-12-22.",
+ "about": "Facts shown only in the finger and toe cut views (where: region ids), and what these drawings follow (measures). Read 2026-12-22.",
  "facts": [
   {
    "id": "f.bc_epiphysis.hand_2_5",
@@ -87,15 +87,15 @@
    "where": [
     "cut_foot_2",
     "cut_foot_3",
-    "cut_foot_4",
-    "cut_foot_5"
+    "cut_foot_4"
    ],
    "text": {
-    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
-    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head."
+    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón chân cũng chỉ có một, ở phía nền.",
+    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head; the toe bones also have only one, at the base."
    },
    "sources": [
     "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
     "gray-phalanges-foot"
    ]
   },
@@ -107,15 +107,15 @@
    "where": [
     "cut_foot_2",
     "cut_foot_3",
-    "cut_foot_4",
-    "cut_foot_5"
+    "cut_foot_4"
    ],
    "text": {
-    "vi": "Ở xương đốt bàn chân II đến V, đường đầu xương nằm gần chỏm.",
-    "en": "In the second to fifth metatarsals the epiphyseal line lies near the head."
+    "vi": "Đường đầu xương nằm gần chỏm của xương đốt bàn chân II đến V và gần nền của các đốt ngón chân.",
+    "en": "The epiphyseal line lies near the head of the second to fifth metatarsals and near the base of the toe bones."
    },
    "sources": [
     "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
     "gray-phalanges-foot"
    ]
   },
@@ -128,11 +128,12 @@
     "cut_foot_1"
    ],
    "text": {
-    "vi": "Xương đốt bàn chân I có đầu xương phát triển riêng ở phía nền.",
-    "en": "The first metatarsal has its separately forming epiphysis at the base."
+    "vi": "Xương đốt bàn chân I và các đốt ngón chân cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "en": "The first metatarsal and the bones of the big toe have only one epiphysis that forms separately, at the base."
    },
    "sources": [
     "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
     "gray-phalanges-foot"
    ]
   },
@@ -145,8 +146,43 @@
     "cut_foot_1"
    ],
    "text": {
-    "vi": "Ở xương đốt bàn chân I, đường đầu xương nằm gần nền.",
-    "en": "In the first metatarsal the epiphyseal line lies near the base."
+    "vi": "Đường đầu xương nằm gần nền của xương đốt bàn chân I và gần nền của các đốt ngón chân cái.",
+    "en": "The epiphyseal line lies near the base of the first metatarsal and near the base of the bones of the big toe."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.foot_5",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_5"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
+    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.foot_5",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_5"
+   ],
+   "text": {
+    "vi": "Ở xương đốt bàn chân II đến V, đường đầu xương nằm gần chỏm.",
+    "en": "In the second to fifth metatarsals the epiphyseal line lies near the head."
    },
    "sources": [
     "radiopaedia-metatarsal",
@@ -189,11 +225,29 @@
    "publisher": "grays-anatomy-1918",
    "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_foot.html",
    "lang": "en"
+  },
+  {
+   "id": "radiopaedia-phalanges-foot",
+   "title": "Phalanges of the feet",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-feet",
+   "lang": "en"
   }
  ],
  "notes": [
-  "Toe phalanges: epiphysis at the base is stated by Gray only so far (theodora.com copy); drawn there, not written on a card.",
   "Metatarsal growth plates distal except the first, proximal: also Mathis, Frame & Smith 1989 (cited on Wikipedia, Metatarsal bones).",
   "Clavicle: its sternal joint surface is covered by fibrocartilage (TeachMeAnatomy, Radiopaedia, GPnotebook)."
- ]
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (no card states these). wall = compact bone on one side as a part of the bone's width at its narrowest (long_cut.WALL_PART).",
+  "metacarpals": "Mid-shaft canal / wall in mm, men: 1st 5.92/1.74, 2nd 3.24/2.57, 3rd 3.32/2.29, 4th 2.90/1.86, 5th 3.84/1.66 (PMC11436343, table 4); narrowest canal side to side: index 3.1, middle 3.1, ring 2.6, little 3.7 (PMC9274869, CT of 108 hands).",
+  "finger_bones": "Narrowest canal, front view: first bones from 2.9 (little finger) to 4.8 (thumb), middle bones 2.5 (ring) to 3.4 (middle finger) (Hand 2026, doi 10.1177/15589447261453557, read as an abstract at globalresearchspace.com). Index, middle and ring first bones are set between these.",
+  "tip_bones": "The marrow cavity of the distal phalanx is small (ESSR 2017 poster P-0253, epos.myesr.org); that it has a canal: J Hand Surg 2015, 'Determining canal diameter of the distal phalanx' (pubmed 26026352, title only read). Same poster: marrow of hands and feet is fatty from about the first year.",
+  "metatarsals": "1st and 2nd at mid-shaft: canal 12.3 of 15.6 mm and 8.0 of 12.5 mm (PMC2899242, table 1, control feet); 5th at its narrowest: canal 4.22 of 9.08 mm (PMC10784331), 4.3 (doaj 389bed0ccd564ed89767c66aba57c478). The 3rd and 4th are set between the 2nd and the 5th.",
+  "toe_bones": "First bones, canal side to side: 7.83, 3.08, 2.47, 2.33, 2.62 mm for toes 1-5 (ACFAS 2018 SCI-506; doaj acd61f3d21c54801a8f9e12a7ecfc1fc, the same specimens). Big toe: little compact bone in both bones; lesser toes: narrow cavity in the first bones, thin walls in the tip bones, little toe's middle bone nearly square (J Am Podiatr Med Assoc 2015;105:141, mdpi.com/1930-8264/105/2/141). Middle bones 2-4: that they have a canal, from an implant technique guide (Zimmer Biomet Nextra); its width is an estimate.",
+  "little_toe_middle": "Growth end: two centres (Elsevier, citing Standring 2016) against 'always missing in the 5th toe' (PMC6132864): sources differ, none drawn. No source for a marrow cavity: drawn spongy throughout.",
+  "fifth_metatarsal_base": "Triangular surface cut obliquely for the cuboid, medial surface for the fourth, tuberosity on the lateral side (Gray via Wikipedia); cuboid facet, fourth metatarsal facet and tuberosity (Elsevier 16674).",
+  "trabeculae": "Thickness 0.16 mm, 0.13-0.19 (third metacarpal head, 10 people, PMC3828321), 0.19 (PMC5835784); finger joints 0.11-0.13 mm, 2.3-2.5 per mm (s13075-022-02907-6, table 2).",
+  "estimates": "Heights of the growth lines, where the shaft begins and ends, the thickness of the joint cartilage and the roll given to each toe are read off the model or estimated; no source gives them."
+ }
 }

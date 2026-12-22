@@ -13010,6 +13010,60 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "vi"
+  },
+  {
+   "id": "bt-radiopaedia-metacarpal",
+   "title": "Metacarpal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metacarpal",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-metatarsal",
+   "title": "Metatarsal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metatarsal",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-phalanges-hand",
+   "title": "Phalanges of the hands",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-hands",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-phalanges-hand",
+   "title": "The phalanges of the hand (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_hand.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-phalanges-foot",
+   "title": "The phalanges of the foot (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_foot.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-phalanges-foot",
+   "title": "Phalanges of the feet",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-feet",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

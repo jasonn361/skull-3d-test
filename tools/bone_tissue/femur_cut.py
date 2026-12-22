@@ -52,7 +52,9 @@ def section(P, I, axis, val):
             q = P[a_] + (P[b_] - P[a_]) * u
             cache[k] = (q[oth[0]], q[oth[1]])
         return cache[k]
-    for t in I:
+    I = np.asarray(I)
+    neg = sd[I] < 0
+    for t in I[neg.any(1) & ~neg.all(1)]:        # only the triangles the level passes through
         pts = [ep(t[i], t[(i + 1) % 3]) for i in range(3) if (sd[t[i]] < 0) != (sd[t[(i + 1) % 3]] < 0)]
         if len(pts) == 2:
             segs.append(pts)

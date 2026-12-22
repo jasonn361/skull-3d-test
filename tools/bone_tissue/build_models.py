@@ -32,10 +32,11 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEVELS = {
     # turn segments, profile step (m), spongy hole spacing (m), hole sides, tube sides
     # tol: polygons simplified to this (m); inner: turn segments of parts hidden inside the bone
+    # round: the small bones' facets longer than this are split and rounded (m, at their drawn size)
     # trab, strut: spongy bone's spaces (Voronoi seed spacing) and strut width, m
-    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
-    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
-    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
+    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, round=0.012, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
+    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, round=0.009, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
+    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, round=0.006, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
 }
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
