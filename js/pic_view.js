@@ -232,7 +232,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     const fs = Math.round( 12.5 * k ), padX = Math.round( 6 * k ), boxH = Math.round( fs * 1.55 ), gap = Math.round( 4 * k ), edge = Math.round( 6 * k );
     const maxW = Math.round( W * 0.34 );
     ctx.save();
-    ctx.font = '600 ' + fs + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    ctx.font = '600 ' + fs + 'px ' + getComputedStyle( document.body ).fontFamily;
     ctx.textBaseline = 'middle';
     // a name too long for its column loses its words in brackets (an other name), then takes as many lines as it
     // needs (person, 2026-12-22: the text fits its box): the fewest that fit, about equally long; it is never cut
@@ -294,20 +294,21 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       }
       col.forEach( ( q ) => {
         const text = q.text, tw = q.w, bh = q.h, bx = q.lx, by = Math.round( q.ey - bh / 2 ), ax = q.ex, ay = q.ey;
-        // the line (a dark edge under it, so it shows on the bone and on the background)
+        // the line (a thin dark edge under it, so a pale colour shows on the bone and on a light page too)
         ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo( ax, ay ); ctx.lineTo( q.x, q.y );
-        ctx.strokeStyle = 'rgba(10,14,20,0.75)'; ctx.lineWidth = 3.2 * k; ctx.stroke();
+        ctx.strokeStyle = 'rgba(30,27,36,0.6)'; ctx.lineWidth = 2.8 * k; ctx.stroke();
         ctx.strokeStyle = q.colour; ctx.lineWidth = 1.6 * k; ctx.stroke();
+        // the mark and the name as on the main model (css/landmarks.css .lm-label), in the light and in the dark look
+        ctx.beginPath(); ctx.arc( q.x, q.y, 4.5 * k, 0, Math.PI * 2 ); ctx.fillStyle = 'rgba(30,27,36,0.55)'; ctx.fill();
         ctx.beginPath(); ctx.arc( q.x, q.y, 3.6 * k, 0, Math.PI * 2 );
         ctx.fillStyle = q.colour; ctx.fill(); ctx.lineWidth = 1.4 * k; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-        // the name: light words on a dark pill, its edge in the landmark's colour
-        const r = boxH / 2;
-        ctx.beginPath();
-        if ( ctx.roundRect ) ctx.roundRect( bx, by, tw, bh, Math.min( r, bh / 2 ) ); else ctx.rect( bx, by, tw, bh );
-        ctx.fillStyle = 'rgba(17,21,27,0.88)'; ctx.fill();
-        ctx.lineWidth = 1.4 * k; ctx.strokeStyle = q.colour; ctx.stroke();
-        ctx.fillStyle = '#f4f6fa'; ctx.textAlign = 'left';
+        const pill = ( y ) => { ctx.beginPath(); if ( ctx.roundRect ) ctx.roundRect( bx, y, tw, bh, Math.min( boxH, bh ) / 2 ); else ctx.rect( bx, y, tw, bh ); };
+        pill( by + 1.5 * k ); ctx.fillStyle = 'rgba(30,27,36,0.14)'; ctx.fill(); // (its shadow, without a blur: this is drawn at every turn)
+        pill( by ); ctx.fillStyle = '#ffffff'; ctx.fill();
+        if ( ! q.core ) ctx.setLineDash( [ 3.6 * k, 2.6 * k ] );
+        ctx.lineWidth = 1.5 * k; ctx.strokeStyle = q.colour; ctx.lineCap = 'butt'; ctx.stroke(); ctx.setLineDash( [] );
+        ctx.fillStyle = '#1e1b24'; ctx.textAlign = 'left';
         text.forEach( ( line, i ) => ctx.fillText( line, bx + padX, by + boxH / 2 + i * lineH + 0.5 * k ) );
       } );
     }

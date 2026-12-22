@@ -457,15 +457,15 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 /* "Spread apart" on: "Put back", drawn in the selection colour */
 #btn-apart[aria-pressed="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); box-shadow: inset 0 0 0 1.5px var(--hl); }
 /* the jump chips: one tap opens a section of the card and brings it into view */
-/* (a chip is never squeezed under its own words and never cut at the row's end: chips that do not fit the
-   row go on to a second one. The relations' count stands at the section's own head, not in its chip: with it
-   the four English words did not fit the 340 px card) */
+/* (they share the whole row, so each word has the same room at its sides: 10 px like a layer's chip from the 356 px
+   card on (js/main.js cardWidth), with the words at 13 px, 14 px where the card or the phone is wider. The relations'
+   count stands at the section's own head, not in its chip) */
 #card-tabs { flex: none; display: flex; flex-wrap: wrap; gap: 8px 4px; margin-top: 12px; padding-bottom: 10px; }
 #card-tabs .tab-count { display: none; }
 #card-tabs[hidden] { display: none; }
 #card-tabs button {
-  flex: 0 0 auto; position: relative; min-width: 44px; min-height: 36px; padding: 0 11px; border-radius: 18px;
-  font-size: 13px; font-weight: 650; white-space: nowrap; background: transparent; box-shadow: inset 0 0 0 1px var(--line);
+  flex: 1 1 auto; position: relative; min-width: 44px; min-height: 36px; padding: 0 6px; border-radius: 18px;
+  font-size: clamp(13px, calc(13px + (var(--card-w, 356px) - 356px) / 16), 14px); font-weight: 650; white-space: nowrap; background: transparent; box-shadow: inset 0 0 0 1px var(--line);
 }
 /* 44 px to the finger */
 #card-tabs button::after { content: ""; position: absolute; inset: -4px 0; }
@@ -936,6 +936,8 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
   #card:not(.peek) #card-tabs { top: calc(var(--sh-handle, 24px) + var(--sh-head, 0px)); margin-top: 0; padding-top: 12px; }
   /* a sheet at least 700 px wide: the overview on the left, the other sections on the right (the
      first of them open); no chips, the sections' own headings do their job */
+  /* (the sheet is as wide as the window) */
+  #card-tabs button { font-size: clamp(13px, calc(13px + (100vw - 360px) / 15), 14px); }
   #card.two-col #card-tabs { display: none; }
   #card.two-col #card-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: stretch; margin: 12px -16px 0; padding: 0; }
   #card.two-col .card-main { padding: 12px 16px 0; }
@@ -1430,6 +1432,11 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
      with both there was no room left for the model. It is back once the list closes */
   body.list-open :is(#card, #my-notes, #review-panel) { display: none; }
 }
+/* the 320 px card of a phone on its side: the four English section names in one row, 7 px beside each word */
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 480px) {
+  #card-tabs { column-gap: 3px; }
+  #card-tabs button { font-size: 12.5px; }
+}
 /* a low window: what a search finds is one list that scrolls as one under the search field (the parts list and the
    hits outside the view, each a box of its own, showed half a row each) */
 @media (max-height: 480px) {
@@ -1451,6 +1458,8 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   #stage-foot #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
   #stage-foot .spread-amount-word { display: none; }
   .card-actions button svg { display: none; }
+  /* the card's section names in two rows of two */
+  #card-tabs button { flex: 1 1 40%; font-size: 14px; }
   #parts-tab { width: 46px; padding: 0; }
   #parts-tab > span, #step-next-name { display: none; }
   #step-next { width: 44px; padding: 0; justify-content: center; }

@@ -2282,9 +2282,10 @@ function ownWidth( b ) {
   word.textContent = was;
   return Math.max( w, w2 );
 }
-// the side card's width: 340 px on an iPad sideways (1080), at most 420; at least 338, so that its four chips stand in
-// one row in English too (320 on a phone on its side, where they are smaller)
-const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( W < 900 ? 320 : 338, 0.315 * W ) ) );
+// the side card's width: a little under a third of the window, at most 420 px; at least 356 (an iPad sideways, 1080), so
+// that its four section names stand in one row in English too, with room beside each word (320 on a phone on its side,
+// where they are smaller)
+const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( W < 900 ? 320 : 356, 0.315 * W ) ) );
 // the rail's width while it is a column at the left edge (0: no rail there)
 const railWidth = () => { const r = $( 'rail' ); return r && r.getClientRects().length && r.offsetHeight > r.offsetWidth ? r.offsetLeft + r.offsetWidth : 0; };
 // the sheet in two columns (the overview left, the other sections right): upright, a sheet at least 700 px wide
