@@ -57,7 +57,8 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
       if ( inside ) { all ++; if ( off ) hidden ++; else if ( on ) own ++; }
       if ( on && ! off ) seen ++;
     }
-    return { item: view.item, px: seen * S * S, share: shape ? ( all ? own / all : 0 ) : null, under: all ? hidden / all : 0 };
+    // (a nerve so thin that no point of the small picture is all its own has no share: its marked area alone counts)
+    return { item: view.item, px: seen * S * S, share: shape ? ( all ? own / all : seen ? 1 : 0 ) : null, under: all ? hidden / all : 0 };
   };
   if ( now ) { const view = f.currentView(); const out = view?.mark ? [ measure( view ) ] : []; small.dispose(); return out; }
   const fly = v.flyTo, rows = [], done = new Set(), layerOf = ( id ) => v.parts.get( id )?.def.layer || 'bone';
