@@ -1433,8 +1433,11 @@ export const CHECKS = [
             const buttons = box ? [ ...box.querySelectorAll( '.joint-move' ) ] : [];
             const moving = v.parts.get( j.moving.find( ( b ) => v.parts.get( b )?.mesh ) );
             const before = moving.mesh.matrix.toArray();
+            // (it starts within a frame or two; a busy machine without a GPU needs up to a second for one)
+            const still = () => before.every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-9 );
             buttons[ 0 ]?.click(); await wait( 900 );
-            const moved = ! before.every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-9 );
+            for ( let i = 0; i < 50 && still(); i ++ ) await wait( 100 );
+            const moved = ! still();
             const text = box?.innerText || '';
             v.select( null ); await wait( 300 );
             // (at rest and not spread: the part's own place, whatever the spread had done before the movement)
