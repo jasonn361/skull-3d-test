@@ -1,0 +1,303 @@
+"""The chest organ layer's names, groups, facts and relations (tools/organs/build_content.py writes the content
+from this; tools/organs/landmarks.py holds the landmarks).
+
+Names and groups follow the VTT lecture (Bài giảng Giải phẫu, ĐH Võ Trường Toản, 2026): chapter VII (tim, p.151-167),
+chapter VIII (khí quản p.195, phổi p.197, màng phổi p.205) and chapter IX (thực quản p.218). VTT has no section on the
+thymus; its name and place follow the Y Hà Nội lessons. A group carries VTT's section title as it stands; a section
+that holds one part alone is that part's own row (coordinator, 2026-12-22). The trachea and the oesophagus are split
+at the neck border (person, 2026-12-22): the neck parts are member neck_organs, a layer of the head and neck region.
+
+Every fact names two sources or more that say it (content/sources.json ids). Nothing here is copied text."""
+
+MEMBERS = {
+    'thorax': {'id': 'thorax_organs', 'bone_region': 'thorax', 'group': 'trunk', 'home': 'thoracic_cage',
+               'label': {'vi': 'Tạng và tuyến của lồng ngực', 'en': 'Organs and glands of the thorax'},
+               'region_node': ('o_thorax', {'vi': 'Ngực', 'en': 'Thorax'}),
+               'after': ('thorax_muscles', 'thorax_ligaments', 'thorax_nerves', 'thorax'),
+               'textbook': 'VTT chapters VII (tim), VIII (khí quản, phổi, màng phổi) and IX (thực quản); thymus after Y Hà Nội'},
+    'neck': {'id': 'neck_organs', 'bone_region': 'skull', 'group': 'head', 'home': 'neck_viscera',
+             'label': {'vi': 'Tạng và tuyến của cổ', 'en': 'Organs and glands of the neck'},
+             'region_node': ('o_neck', {'vi': 'Cổ', 'en': 'Neck'}),
+             'after': ('larynx_ligaments', 'larynx_cartilages', 'neck_muscles'),
+             'textbook': 'VTT 8.2.4 (khí quản: phần cổ) and 9.2 (thực quản); the split at the neck border after Y Hà Nội'},
+}
+
+# ---------------------------------------------------------------- sources
+T = 'teachmeanatomy'
+W = 'wikipedia'
+Y = 'testyhoc.vn'
+SOURCES = [
+    {'id': 'tma-heart-chambers', 'title': 'The Chambers of the Heart (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/heart/atria-ventricles/'},
+    {'id': 'tma-heart-valves', 'title': 'The Valves of the Heart (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/heart/heart-valves/'},
+    {'id': 'tma-heart-surfaces', 'title': 'The Surfaces and Borders of the Heart (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/heart/borders-sinuses-sulci/'},
+    {'id': 'tma-heart-conducting-system', 'title': 'The Conducting System of the Heart (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/heart/conducting-system/'},
+    {'id': 'tma-pericardium', 'title': 'The Pericardium (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/heart/pericardium/'},
+    {'id': 'tma-tracheobronchial-tree', 'title': 'The Tracheobronchial Tree (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/tracheobronchial-tree/'},
+    {'id': 'tma-lungs', 'title': 'The Lungs (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/lungs/'},
+    {'id': 'tma-pleurae', 'title': 'The Pleurae (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/pleurae/'},
+    {'id': 'tma-thymus', 'title': 'The Thymus Gland (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/thorax/organs/thymus/'},
+    {'id': 'tma-oesophagus', 'title': 'The Oesophagus (TeachMeAnatomy)', 'publisher': T, 'url': 'https://teachmeanatomy.info/abdomen/gi-tract/oesophagus/'},
+    {'id': 'wp-atrium-heart', 'title': 'Atrium (heart) (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Atrium_(heart)'},
+    {'id': 'wp-ventricle-heart', 'title': 'Ventricle (heart) (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Ventricle_(heart)'},
+    {'id': 'wp-heart-valve', 'title': 'Heart valve (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Heart_valve'},
+    {'id': 'wp-tricuspid-valve', 'title': 'Tricuspid valve (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Tricuspid_valve'},
+    {'id': 'wp-mitral-valve', 'title': 'Mitral valve (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Mitral_valve'},
+    {'id': 'wp-pulmonary-valve', 'title': 'Pulmonary valve (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Pulmonary_valve'},
+    {'id': 'wp-aortic-valve', 'title': 'Aortic valve (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Aortic_valve'},
+    {'id': 'wp-pericardium', 'title': 'Pericardium (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Pericardium'},
+    {'id': 'wp-trachea', 'title': 'Trachea (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Trachea'},
+    {'id': 'wp-bronchus', 'title': 'Bronchus (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Bronchus'},
+    {'id': 'wp-lung', 'title': 'Lung (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Lung'},
+    {'id': 'wp-pleura', 'title': 'Pleura (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Pleura'},
+    {'id': 'wp-esophagus', 'title': 'Esophagus (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Esophagus'},
+    {'id': 'wp-thymus', 'title': 'Thymus (Wikipedia)', 'publisher': W, 'url': 'https://en.wikipedia.org/wiki/Thymus'},
+    {'id': 'yhn-tim-he-bach-huyet', 'title': 'Tim và hệ bạch huyết (Giải phẫu Y Hà Nội)', 'publisher': Y, 'url': 'https://testyhoc.vn/tim-va-he-bach-huyet-giai-phau-y-ha-noi', 'lang': 'vi'},
+    {'id': 'yhn-phe-quan-phoi', 'title': 'Phế quản chính, cuống phổi và phổi (Giải phẫu Y Hà Nội)', 'publisher': Y, 'url': 'https://testyhoc.vn/phe-quan-chinh-cuong-phoi-va-phoi-giai-phau-y-ha-noi', 'lang': 'vi'},
+    {'id': 'yhn-thanh-quan-khi-quan', 'title': 'Thanh quản, khí quản, tuyến giáp và tuyến cận giáp (Giải phẫu Y Hà Nội)', 'publisher': Y, 'url': 'https://testyhoc.vn/thanh-quan-khi-quan-tuyen-giap-va-tuyen-can-giap', 'lang': 'vi'},
+    {'id': 'yhn-mieng-thuc-quan', 'title': 'Miệng và thực quản (Giải phẫu Y Hà Nội)', 'publisher': Y, 'url': 'https://testyhoc.vn/mieng-va-thuc-quan-giai-phau-y-ha-noi', 'lang': 'vi'},
+    {'id': 'yhn-trung-that', 'title': 'Trung thất (Giải phẫu Y Hà Nội)', 'publisher': Y, 'url': 'https://testyhoc.vn/trung-that-giai-phau-y-ha-noi', 'lang': 'vi'},
+    {'id': 'yhn-he-noi-tiet', 'title': 'Hệ nội tiết (Giải phẫu Y Hà Nội)', 'publisher': Y, 'url': 'https://testyhoc.vn/he-noi-tiet-giai-phau-y-ha-noi', 'lang': 'vi'},
+]
+VTT = 'vtt-bai-giang-giai-phau-2026'
+CH, VA, SU, CO, PE = 'tma-heart-chambers', 'tma-heart-valves', 'tma-heart-surfaces', 'tma-heart-conducting-system', 'tma-pericardium'
+TB, LU, PL, TH, OE = 'tma-tracheobronchial-tree', 'tma-lungs', 'tma-pleurae', 'tma-thymus', 'tma-oesophagus'
+YT, YP, YK, YO, YM, YN = ('yhn-tim-he-bach-huyet', 'yhn-phe-quan-phoi', 'yhn-thanh-quan-khi-quan', 'yhn-mieng-thuc-quan',
+                          'yhn-trung-that', 'yhn-he-noi-tiet')
+
+# ---------------------------------------------------------------- names
+# entity: (member, vi, [còn gọi], en, [English alternates], Latin)
+NAMES = {
+    'organ.right_ventricle': ('thorax', 'tâm thất phải', [], 'right ventricle', [], 'ventriculus dexter'),
+    'organ.left_ventricle': ('thorax', 'tâm thất trái', [], 'left ventricle', [], 'ventriculus sinister'),
+    'organ.right_atrium': ('thorax', 'tâm nhĩ phải', [], 'right atrium', [], 'atrium dextrum'),
+    'organ.left_atrium': ('thorax', 'tâm nhĩ trái', [], 'left atrium', [], 'atrium sinistrum'),
+    'organ.tricuspid_valve': ('thorax', 'van ba lá', ['van nhĩ thất phải'], 'tricuspid valve', ['right atrioventricular valve'], 'valva atrioventricularis dextra'),
+    'organ.pulmonary_valve': ('thorax', 'van thân động mạch phổi', ['van động mạch phổi'], 'pulmonary valve', [], 'valva trunci pulmonalis'),
+    'organ.mitral_valve': ('thorax', 'van hai lá', ['van nhĩ thất trái'], 'mitral valve', ['left atrioventricular valve', 'bicuspid valve'], 'valva atrioventricularis sinistra'),
+    'organ.aortic_valve': ('thorax', 'van động mạch chủ', [], 'aortic valve', [], 'valva aortae'),
+    'organ.pericardium': ('thorax', 'ngoại tâm mạc', ['màng ngoài tim'], 'pericardium', [], 'pericardium'),
+    'organ.trachea_thoracic': ('thorax', 'phần ngực của khí quản', [], 'thoracic part of the trachea', [], 'pars thoracica tracheae'),
+    'organ.right_lung_superior_lobe': ('thorax', 'thùy trên phổi phải', [], 'superior lobe of the right lung', ['upper lobe of the right lung'], 'lobus superior pulmonis dextri'),
+    'organ.right_lung_middle_lobe': ('thorax', 'thùy giữa phổi phải', [], 'middle lobe of the right lung', [], 'lobus medius pulmonis dextri'),
+    'organ.right_lung_inferior_lobe': ('thorax', 'thùy dưới phổi phải', [], 'inferior lobe of the right lung', ['lower lobe of the right lung'], 'lobus inferior pulmonis dextri'),
+    'organ.left_lung_superior_lobe': ('thorax', 'thùy trên phổi trái', [], 'superior lobe of the left lung', ['upper lobe of the left lung'], 'lobus superior pulmonis sinistri'),
+    'organ.left_lung_inferior_lobe': ('thorax', 'thùy dưới phổi trái', [], 'inferior lobe of the left lung', ['lower lobe of the left lung'], 'lobus inferior pulmonis sinistri'),
+    'organ.right_main_bronchus': ('thorax', 'phế quản chính phải', [], 'right main bronchus', ['right primary bronchus'], 'bronchus principalis dexter'),
+    'organ.right_superior_lobar_bronchus': ('thorax', 'phế quản thùy trên phải', [], 'right superior lobar bronchus', [], 'bronchus lobaris superior dexter'),
+    'organ.right_middle_lobar_bronchus': ('thorax', 'phế quản thùy giữa phải', [], 'right middle lobar bronchus', [], 'bronchus lobaris medius'),
+    'organ.right_inferior_lobar_bronchus': ('thorax', 'phế quản thùy dưới phải', [], 'right inferior lobar bronchus', [], 'bronchus lobaris inferior dexter'),
+    'organ.left_main_bronchus': ('thorax', 'phế quản chính trái', [], 'left main bronchus', ['left primary bronchus'], 'bronchus principalis sinister'),
+    'organ.left_superior_lobar_bronchus': ('thorax', 'phế quản thùy trên trái', [], 'left superior lobar bronchus', [], 'bronchus lobaris superior sinister'),
+    'organ.left_inferior_lobar_bronchus': ('thorax', 'phế quản thùy dưới trái', [], 'left inferior lobar bronchus', [], 'bronchus lobaris inferior sinister'),
+    'organ.pleura': ('thorax', 'màng phổi', [], 'pleura', [], 'pleura'),
+    'organ.oesophagus_thoracic': ('thorax', 'phần ngực của thực quản', [], 'thoracic part of the oesophagus', [], 'pars thoracica oesophagi'),
+    'organ.thymus': ('thorax', 'tuyến ức', [], 'thymus', [], 'thymus'),
+    'organ.trachea_cervical': ('neck', 'phần cổ của khí quản', [], 'cervical part of the trachea', [], 'pars cervicalis tracheae'),
+    'organ.oesophagus_cervical': ('neck', 'phần cổ của thực quản', [], 'cervical part of the oesophagus', [], 'pars cervicalis oesophagi'),
+}
+
+# ---------------------------------------------------------------- groups (VTT's section titles)
+# (group id, member, vi, en, Latin or None, children: group ids or entities)
+GROUPS = [
+    ('o_heart', 'thorax', 'tim', 'heart', 'cor', ['o_ventricles', 'o_atria', 'o_valve_orifices', 'organ.pericardium']),
+    ('o_ventricles', 'thorax', 'các tâm thất', 'ventricles', 'ventriculi cordis', ['organ.right_ventricle', 'organ.left_ventricle']),
+    ('o_atria', 'thorax', 'các tâm nhĩ', 'atria', 'atria cordis', ['organ.right_atrium', 'organ.left_atrium']),
+    ('o_valve_orifices', 'thorax', 'các lỗ van tim', 'valve orifices of the heart', None,
+     ['organ.tricuspid_valve', 'organ.pulmonary_valve', 'organ.mitral_valve', 'organ.aortic_valve']),
+    ('o_lungs', 'thorax', 'phổi', 'lungs', 'pulmones', ['o_right_lung', 'o_left_lung', 'o_bronchial_tree']),
+    ('o_right_lung', 'thorax', 'phổi phải', 'right lung', 'pulmo dexter',
+     ['organ.right_lung_superior_lobe', 'organ.right_lung_middle_lobe', 'organ.right_lung_inferior_lobe']),
+    ('o_left_lung', 'thorax', 'phổi trái', 'left lung', 'pulmo sinister', ['organ.left_lung_superior_lobe', 'organ.left_lung_inferior_lobe']),
+    ('o_bronchial_tree', 'thorax', 'cây phế quản', 'bronchial tree', 'arbor bronchialis', ['o_right_bronchi', 'o_left_bronchi']),
+    ('o_right_bronchi', 'thorax', 'phế quản chính phải', 'right main bronchus', None,
+     ['organ.right_main_bronchus', 'organ.right_superior_lobar_bronchus', 'organ.right_middle_lobar_bronchus', 'organ.right_inferior_lobar_bronchus']),
+    ('o_left_bronchi', 'thorax', 'phế quản chính trái', 'left main bronchus', None,
+     ['organ.left_main_bronchus', 'organ.left_superior_lobar_bronchus', 'organ.left_inferior_lobar_bronchus']),
+]
+# the rows of each member's layer, in the textbook's order (a group id or an entity)
+TOP = {
+    'thorax': ['o_heart', 'organ.trachea_thoracic', 'o_lungs', 'organ.pleura', 'organ.oesophagus_thoracic', 'organ.thymus'],
+    'neck': ['organ.trachea_cervical', 'organ.oesophagus_cervical'],
+}
+
+
+def F(vi, en, *sources, depth='core'):
+    return (vi, en, list(sources), depth)
+
+
+# ---------------------------------------------------------------- what each organ does (the info block; kind "function")
+FUNCTION = {
+    'organ.right_atrium': F(
+        'Tâm nhĩ phải nhận máu ít oxy từ tĩnh mạch chủ trên, tĩnh mạch chủ dưới và xoang tĩnh mạch vành, rồi đẩy máu qua lỗ nhĩ thất phải (có van ba lá) xuống tâm thất phải.',
+        'The right atrium receives oxygen-poor blood from the superior vena cava, the inferior vena cava and the coronary sinus, and passes it through the right atrioventricular orifice (guarded by the tricuspid valve) into the right ventricle.',
+        CH, 'wp-atrium-heart'),
+    'organ.left_atrium': F(
+        'Tâm nhĩ trái nhận máu giàu oxy từ bốn tĩnh mạch phổi, rồi đẩy máu qua lỗ nhĩ thất trái (có van hai lá) xuống tâm thất trái.',
+        'The left atrium receives oxygen-rich blood from the four pulmonary veins and passes it through the left atrioventricular orifice (guarded by the mitral valve) into the left ventricle.',
+        CH, 'wp-atrium-heart', VTT),
+    'organ.right_ventricle': F(
+        'Tâm thất phải nhận máu từ tâm nhĩ phải rồi bơm máu qua lỗ động mạch phổi (có van thân động mạch phổi) vào thân động mạch phổi để lên phổi.',
+        'The right ventricle receives blood from the right atrium and pumps it through the pulmonary orifice (guarded by the pulmonary valve) into the pulmonary trunk, on its way to the lungs.',
+        CH, 'wp-ventricle-heart'),
+    'organ.left_ventricle': F(
+        'Tâm thất trái nhận máu giàu oxy từ tâm nhĩ trái rồi bơm máu qua lỗ động mạch chủ (có van động mạch chủ) vào động mạch chủ để đi nuôi cơ thể.',
+        'The left ventricle receives oxygen-rich blood from the left atrium and pumps it through the aortic orifice (guarded by the aortic valve) into the aorta, which carries it to the body.',
+        CH, 'wp-ventricle-heart'),
+    'organ.tricuspid_valve': F(
+        'Van ba lá đậy lỗ nhĩ thất phải: van mở cho máu từ tâm nhĩ phải xuống tâm thất phải và đóng lại khi tâm thất co, không cho máu trào ngược lên tâm nhĩ phải.',
+        'The tricuspid valve guards the right atrioventricular orifice: it opens to let blood pass from the right atrium into the right ventricle and closes when the ventricle contracts, so that blood cannot flow back into the right atrium.',
+        'wp-tricuspid-valve', VA, 'wp-heart-valve'),
+    'organ.mitral_valve': F(
+        'Van hai lá đậy lỗ nhĩ thất trái: van mở cho máu từ tâm nhĩ trái xuống tâm thất trái và đóng lại khi tâm thất co, không cho máu trào ngược lên tâm nhĩ trái.',
+        'The mitral valve guards the left atrioventricular orifice: it opens to let blood pass from the left atrium into the left ventricle and closes when the ventricle contracts, so that blood cannot flow back into the left atrium.',
+        'wp-mitral-valve', VA, 'wp-heart-valve'),
+    'organ.pulmonary_valve': F(
+        'Van thân động mạch phổi nằm ở lỗ động mạch phổi, giữa tâm thất phải và thân động mạch phổi: van mở khi tâm thất phải co và đóng lại khi tâm thất giãn, không cho máu chảy ngược về tâm thất.',
+        'The pulmonary valve lies at the pulmonary orifice, between the right ventricle and the pulmonary trunk: it opens when the right ventricle contracts and closes when the ventricle relaxes, so that blood cannot flow back into the ventricle.',
+        'wp-pulmonary-valve', VA, 'wp-heart-valve'),
+    'organ.aortic_valve': F(
+        'Van động mạch chủ nằm ở lỗ động mạch chủ, giữa tâm thất trái và động mạch chủ lên: van mở khi tâm thất trái co và đóng lại khi tâm thất giãn, không cho máu chảy ngược về tâm thất.',
+        'The aortic valve lies at the aortic orifice, between the left ventricle and the ascending aorta: it opens when the left ventricle contracts and closes when the ventricle relaxes, so that blood cannot flow back into the ventricle.',
+        'wp-aortic-valve', VA, 'wp-heart-valve'),
+    'organ.pericardium': F(
+        'Ngoại tâm mạc là túi sợi và thanh mạc bọc quanh tim và gốc các mạch máu lớn; nó giữ tim tại chỗ trong trung thất, không cho tim giãn quá mức, và lớp dịch mỏng trong túi giúp tim co bóp trơn tru.',
+        'The pericardium is a fibrous and serous sac around the heart and the roots of the great vessels; it holds the heart in place in the mediastinum, keeps it from overfilling, and the thin film of fluid inside lets the heart beat with little friction.',
+        PE, 'wp-pericardium'),
+    'organ.trachea_thoracic': F(
+        'Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần ngực của khí quản đi trong trung thất trên và tận cùng bằng cách chia đôi thành phế quản chính phải và phế quản chính trái.',
+        'The trachea is the airway that joins the larynx to the two main bronchi; its thoracic part runs through the superior mediastinum and ends by dividing into the right and left main bronchi.',
+        TB, 'wp-trachea'),
+    'organ.trachea_cervical': F(
+        'Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần cổ của khí quản bắt đầu ở bờ dưới sụn nhẫn, ngang mức đốt sống cổ VI.',
+        'The trachea is the airway that joins the larynx to the two main bronchi; its cervical part begins at the lower border of the cricoid cartilage, at the level of the sixth cervical vertebra.',
+        'wp-trachea', TB, VTT),
+    'organ.right_main_bronchus': F(
+        'Phế quản chính phải dẫn khí từ khí quản vào phổi phải; nó ngắn hơn, rộng hơn và đi dốc hơn phế quản chính trái.',
+        'The right main bronchus carries air from the trachea to the right lung; it is shorter, wider and more vertical than the left main bronchus.',
+        TB, 'wp-bronchus'),
+    'organ.left_main_bronchus': F(
+        'Phế quản chính trái dẫn khí từ khí quản vào phổi trái; nó dài hơn, hẹp hơn và nằm ngang hơn phế quản chính phải.',
+        'The left main bronchus carries air from the trachea to the left lung; it is longer, narrower and less vertical than the right main bronchus.',
+        TB, 'wp-bronchus'),
+    'organ.pleura': F(
+        'Màng phổi là thanh mạc gồm hai lá: màng phổi tạng bọc sát mặt phổi và lách vào các khe gian thùy, màng phổi thành lót mặt trong lồng ngực, cơ hoành và trung thất. Giữa hai lá là ổ màng phổi, có một lớp dịch mỏng giúp hai lá trượt lên nhau khi thở.',
+        'The pleura is a serous membrane with two layers: the visceral pleura covers the lung and dips into its fissures, and the parietal pleura lines the inside of the chest wall, the diaphragm and the mediastinum. Between them is the pleural cavity, whose thin film of fluid lets the two layers slide over each other during breathing.',
+        PL, 'wp-pleura'),
+    'organ.oesophagus_thoracic': F(
+        'Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần ngực của thực quản đi xuống trong trung thất, sau khí quản và tim, rồi chui qua cơ hoành ngang mức đốt sống ngực X.',
+        'The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its thoracic part runs down through the mediastinum behind the trachea and the heart, and passes through the diaphragm at the level of the tenth thoracic vertebra.',
+        OE, 'wp-esophagus'),
+    'organ.oesophagus_cervical': F(
+        'Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần cổ của thực quản tiếp theo hầu ở ngang mức sụn nhẫn (đốt sống cổ VI) và nằm sau khí quản.',
+        'The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its cervical part continues the pharynx at the level of the cricoid cartilage (sixth cervical vertebra) and lies behind the trachea.',
+        OE, 'wp-esophagus', VTT),
+    'organ.thymus': F(
+        'Tuyến ức là cơ quan bạch huyết, nơi các tế bào lympho T trưởng thành; tuyến lớn dần cho đến tuổi dậy thì, sau đó teo dần và được thay bằng mô mỡ.',
+        'The thymus is a lymphoid organ in which T lymphocytes mature; it grows until puberty, then shrinks and is replaced by fat.',
+        'wp-thymus', TH, YN, YM),
+}
+# a lobar bronchus and a lobe say the same thing of each lobe: (bronchus, lobe, its main bronchus, side, lobes on that side)
+LOBES = [
+    ('organ.right_superior_lobar_bronchus', 'organ.right_lung_superior_lobe', 'organ.right_main_bronchus', 'phải', 'right', ('ba', 'three')),
+    ('organ.right_middle_lobar_bronchus', 'organ.right_lung_middle_lobe', 'organ.right_main_bronchus', 'phải', 'right', ('ba', 'three')),
+    ('organ.right_inferior_lobar_bronchus', 'organ.right_lung_inferior_lobe', 'organ.right_main_bronchus', 'phải', 'right', ('ba', 'three')),
+    ('organ.left_superior_lobar_bronchus', 'organ.left_lung_superior_lobe', 'organ.left_main_bronchus', 'trái', 'left', ('hai', 'two')),
+    ('organ.left_inferior_lobar_bronchus', 'organ.left_lung_inferior_lobe', 'organ.left_main_bronchus', 'trái', 'left', ('hai', 'two')),
+]
+
+
+def cap(s):
+    return s[0].upper() + s[1:]
+
+
+for _b, _l, _m, _svi, _sen, (_nvi, _nen) in LOBES:
+    _bvi, _ben = NAMES[_b][1], NAMES[_b][3]
+    _lvi, _len = NAMES[_l][1], NAMES[_l][3]
+    _mvi, _men = NAMES[_m][1], NAMES[_m][3]
+    FUNCTION[_b] = F(f'{cap(_bvi)} là nhánh của {_mvi}, dẫn khí cho {_lvi}.',
+                     f'The {_ben} is a branch of the {_men} and carries air to the {_len}.', 'wp-bronchus', TB)
+    FUNCTION[_l] = F(f'{cap(_lvi)} là một trong {_nvi} thùy của phổi {_svi}; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.',
+                     f'The {_len} is one of the {_nen} lobes of the {_sen} lung; gas exchange takes place in its alveoli: oxygen passes into the blood and carbon dioxide out of it.',
+                     'wp-lung', LU)
+
+# ---------------------------------------------------------------- more lines on the cards (kind "identity")
+# entity: [(key, vi, en, sources, depth)]
+MORE = {
+    'organ.left_ventricle': [('wall', *F(
+        'Thành tâm thất trái dày hơn thành tâm thất phải.',
+        'The wall of the left ventricle is thicker than that of the right ventricle.', VTT, YT, CH, 'wp-ventricle-heart'))],
+    'organ.tricuspid_valve': [('cusps', *F(
+        'Van ba lá có ba lá van: lá trước, lá sau và lá vách.',
+        'The tricuspid valve has three cusps: anterior, posterior and septal.', VTT, VA))],
+    'organ.mitral_valve': [('cusps', *F(
+        'Van hai lá có hai lá van: lá trước và lá sau.',
+        'The mitral valve has two cusps: anterior and posterior.', VTT, VA))],
+    'organ.pulmonary_valve': [('cusps', *F(
+        'Van gồm ba van bán nguyệt: trước, phải và trái.',
+        'It is made of three semilunar cusps: anterior, right and left.', VTT, VA))],
+    'organ.aortic_valve': [('cusps', *F(
+        'Van gồm ba van bán nguyệt: sau, phải và trái.',
+        'It is made of three semilunar cusps: posterior, right and left.', VTT, VA))],
+    'organ.right_lung_superior_lobe': [('fissures', *F(
+        'Khe ngang ngăn cách thùy trên với thùy giữa; khe chếch ngăn cách thùy trên với thùy dưới.',
+        'The horizontal fissure separates the superior lobe from the middle lobe; the oblique fissure separates it from the inferior lobe.', 'wp-lung', LU))],
+    'organ.right_lung_middle_lobe': [('fissures', *F(
+        'Khe ngang ngăn cách thùy giữa với thùy trên; khe chếch ngăn cách thùy giữa với thùy dưới.',
+        'The horizontal fissure separates the middle lobe from the superior lobe; the oblique fissure separates it from the inferior lobe.', 'wp-lung', LU))],
+    'organ.right_lung_inferior_lobe': [('fissures', *F(
+        'Khe chếch ngăn cách thùy dưới với thùy giữa và thùy trên.',
+        'The oblique fissure separates the inferior lobe from the middle and superior lobes.', 'wp-lung', LU))],
+    'organ.left_lung_superior_lobe': [('fissures', *F(
+        'Khe chếch ngăn cách thùy trên với thùy dưới của phổi trái.',
+        'The oblique fissure separates the superior lobe of the left lung from the inferior lobe.', 'wp-lung', LU))],
+    'organ.left_lung_inferior_lobe': [('fissures', *F(
+        'Khe chếch ngăn cách thùy dưới với thùy trên của phổi trái.',
+        'The oblique fissure separates the inferior lobe of the left lung from the superior lobe.', 'wp-lung', LU))],
+}
+
+# ---------------------------------------------------------------- the textbook headings' cards (kind "identity")
+GROUP_FACTS = {
+    'o_heart': F('Tim có bốn buồng: hai tâm nhĩ nhận máu về tim và hai tâm thất bơm máu vào động mạch chủ và thân động mạch phổi.',
+                 'The heart has four chambers: two atria that receive the blood returning to the heart and two ventricles that pump it into the aorta and the pulmonary trunk.',
+                 CH, 'wp-atrium-heart', 'wp-ventricle-heart'),
+    'o_ventricles': F('Các tâm thất nhận máu từ các tâm nhĩ và bơm máu vào các động mạch lớn: tâm thất trái vào động mạch chủ, tâm thất phải vào thân động mạch phổi.',
+                      'The ventricles receive blood from the atria and pump it into the great arteries: the left ventricle into the aorta, the right ventricle into the pulmonary trunk.',
+                      CH, 'wp-ventricle-heart'),
+    'o_atria': F('Các tâm nhĩ nhận máu trở về tim rồi đẩy máu xuống các tâm thất.',
+                 'The atria receive the blood returning to the heart and pass it on to the ventricles.', CH, 'wp-atrium-heart'),
+    'o_valve_orifices': F('Tim có bốn van giữ cho máu chỉ chảy theo một chiều: hai van nhĩ thất (van ba lá, van hai lá) và hai van ở gốc động mạch (van thân động mạch phổi, van động mạch chủ).',
+                          'The heart has four valves that keep the blood flowing in one direction only: two atrioventricular valves (tricuspid and mitral) and two valves at the roots of the arteries (pulmonary and aortic).',
+                          VA, 'wp-heart-valve'),
+    'o_lungs': F('Phổi phải có ba thùy và phổi trái có hai thùy.', 'The right lung has three lobes and the left lung has two.', LU, 'wp-lung', VTT),
+    'o_right_lung': F('Phổi phải có ba thùy: thùy trên, thùy giữa và thùy dưới, ngăn cách nhau bởi khe ngang và khe chếch.',
+                      'The right lung has three lobes, superior, middle and inferior, separated by the horizontal and the oblique fissure.', LU, 'wp-lung'),
+    'o_left_lung': F('Phổi trái có hai thùy: thùy trên và thùy dưới, ngăn cách nhau bởi khe chếch.',
+                     'The left lung has two lobes, superior and inferior, separated by the oblique fissure.', LU, 'wp-lung'),
+    'o_bronchial_tree': F('Mỗi phế quản chính chia thành các phế quản thùy, mỗi phế quản thùy lại chia thành các phế quản phân thùy.',
+                          'Each main bronchus divides into lobar bronchi, and each lobar bronchus divides into segmental bronchi.', 'wp-bronchus', TB),
+    'o_right_bronchi': F('Phế quản chính phải chia thành ba phế quản thùy: trên, giữa và dưới.',
+                         'The right main bronchus divides into three lobar bronchi: superior, middle and inferior.', 'wp-bronchus', TB, VTT),
+    'o_left_bronchi': F('Phế quản chính trái chia thành hai phế quản thùy: trên và dưới.',
+                        'The left main bronchus divides into two lobar bronchi: superior and inferior.', 'wp-bronchus', TB, VTT),
+}
+
+# ---------------------------------------------------------------- relations between the organs
+# organ -> organ (a, type, b): the fact is a's function fact, which says it
+LINKS = [(b, 'branch_of', m) for b, _, m, *_ in LOBES] + [
+    ('organ.right_main_bronchus', 'branch_of', 'organ.trachea_thoracic'),
+    ('organ.left_main_bronchus', 'branch_of', 'organ.trachea_thoracic'),
+]
+# what lies next to what (type "borders"): (a, b, key, vi, en, sources); b may be a part of another layer
+BORDERS = [
+    ('organ.left_atrium', 'organ.oesophagus_thoracic', 'oesophagus',
+     'Thực quản nằm ngay sau tâm nhĩ trái.', 'The oesophagus lies directly behind the left atrium.', (VTT, 'wp-esophagus')),
+    ('organ.trachea_thoracic', 'organ.oesophagus_thoracic', 'oesophagus',
+     'Thực quản nằm sau khí quản.', 'The oesophagus lies behind the trachea.', (VTT, OE, 'wp-esophagus')),
+    ('organ.trachea_cervical', 'organ.oesophagus_cervical', 'oesophagus',
+     'Thực quản nằm sau khí quản.', 'The oesophagus lies behind the trachea.', (VTT, OE, 'wp-esophagus')),
+]
+# the two pieces of a tube split at the neck border: (lower piece, upper piece)
+CONTINUES = [('organ.trachea_thoracic', 'organ.trachea_cervical'), ('organ.oesophagus_thoracic', 'organ.oesophagus_cervical')]
+
+# ---------------------------------------------------------------- memory tips: the sources looked through for each part
+TIPS_CHECKED = ['tma', 'wikipedia', 'yhn', 'vtt']

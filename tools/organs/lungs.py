@@ -23,7 +23,8 @@ walls (cavity.py: chest wall, mediastinum, diaphragm), the way a lung fills its 
 3. As a safeguard it keeps HARD from every firm neighbour itself, outside those narrow slits (this only bites
    where a neighbour stands out of its smooth wall).
 4. Two lobes of one lung keep FISSURE between them (where the source lets them overlap, each keeps its half).
-5. The surface is meshed and brought down to about KEEP triangles.
+5. The surface is meshed and brought down to about KEEP triangles. A lobe is one body without handles: a tunnel
+   or a strand a few millimetres across that the steps above leave (in a crease at the hilum) is filled or cut first.
 
 The segment patches (Z-Anatomy paints each bronchopulmonary segment as a material on the lobe) are carried over:
 every new triangle takes the material of the nearest source triangle that faces the same way, and the triangles a
@@ -60,6 +61,7 @@ REACH = 0.0030            # a gap up to this wide between the source surface and
 ROUND = 0.0010            # rounding of the edge where a lobe starts to give way to a wall
 FISSURE = 0.0003          # the gap between two lobes of one lung
 KEEP = 10000              # triangles per lobe before its patch borders are cut in
+MEND = 0.0015             # a tunnel or a strand up to twice this across that makes a handle in a lobe is closed or cut
 LABEL_TURN = 0.003        # a source triangle facing the other way counts as this much further off (patches)
 t0 = time.time()
 
@@ -158,6 +160,101 @@ def patches_of(v, f, mi):
     tree = cKDTree(np.c_[pts, LABEL_TURN * np.repeat(fn, len(w), axis=0)])
     lab = np.repeat(mi, len(w))
     return lambda p, n: lab[tree.query(np.c_[p, LABEL_TURN * n], workers=-1)[1]]
+
+
+def handle_loops(v, f):
+    """A closed surface's handles: two loops for each (tree and cotree: every edge left over by a spanning tree of the
+    points and a spanning tree of the faces closes a loop that runs round or through a handle). Shortest first."""
+    from collections import deque
+    edges = {}
+    for fi, t in enumerate(f):
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            edges.setdefault((min(a, b), max(a, b)), []).append(fi)
+    adj = [[] for _ in range(len(v))]
+    for a, b in edges:
+        adj[a].append(b); adj[b].append(a)
+    par = np.full(len(v), -1); tree = set()
+    for root in range(len(v)):
+        if par[root] >= 0:
+            continue
+        par[root] = root; q = deque([root])
+        while q:
+            u = q.popleft()
+            for w in adj[u]:
+                if par[w] < 0:
+                    par[w] = u; tree.add((min(u, w), max(u, w))); q.append(w)
+    fadj = [[] for _ in range(len(f))]
+    for e, fs in edges.items():
+        if e not in tree and len(fs) == 2:
+            fadj[fs[0]].append((fs[1], e)); fadj[fs[1]].append((fs[0], e))
+    seen = np.zeros(len(f), dtype=bool); cotree = set()
+    for root in range(len(f)):
+        if seen[root]:
+            continue
+        seen[root] = True; q = deque([root])
+        while q:
+            u = q.popleft()
+            for w, e in fadj[u]:
+                if not seen[w]:
+                    seen[w] = True; cotree.add(e); q.append(w)
+
+    def up(x):
+        out = [x]
+        while par[x] != x:
+            x = par[x]; out.append(x)
+        return out
+    loops = []
+    for a, b in edges:
+        if (a, b) in tree or (a, b) in cotree:
+            continue
+        pa, pb = up(a), up(b)
+        at = {x: i for i, x in enumerate(pb)}
+        i = next((i for i, x in enumerate(pa) if x in at), None)
+        if i is None:
+            continue
+        pts = v[pa[:i + 1] + pb[:at[pa[i]]][::-1]]
+        loops.append((float(np.linalg.norm(np.diff(np.vstack([pts, pts[:1]]), axis=0), axis=1).sum()), pts.mean(0)))
+    return sorted(loops, key=lambda x: x[0])
+
+
+def mend(full, grid, allowed, tries=4):
+    """A lobe is one closed body without handles. Where the field leaves a tunnel through it, or a strand of it,
+    a few millimetres across, the tunnel is filled (closing by MEND) or the strand cut (opening by MEND), only
+    within the short loop found round that handle, and only where `allowed` (clear of the walls). In place.
+    Returns what was done."""
+    done = []
+    for attempt in range(tries):
+        mv, mf = sdf.mesh(full, grid)
+        mv, mf, _ = sdf.keep_big(mv, mf, min_share=0.5)
+        genus = 1 - trimesh.Trimesh(mv, mf, process=False).euler_number // 2
+        if genus <= 0:
+            break
+        loops = [x for x in handle_loops(mv, mf) if x[0] < 0.040][:genus * 2]
+        if not loops:
+            break
+        for length, centre in loops:
+            rad = length / (2 * np.pi) + 2 * MEND
+            a = np.maximum(grid.index_of(centre - rad - 2 * MEND), 0); b = np.minimum(grid.index_of(centre + rad + 2 * MEND) + 1, grid.n)
+            sub = full[a[0]:b[0], a[1]:b[1], a[2]:b[2]]
+            inside = sub < 0
+            ijk = np.stack(np.meshgrid(*[np.arange(a[k], b[k]) for k in range(3)], indexing='ij'), -1)
+            ball = np.linalg.norm(grid.lo + ijk * grid.h - centre, axis=-1) <= rad
+            ok = ball & allowed[a[0]:b[0], a[1]:b[1], a[2]:b[2]]
+            if attempt % 2 == 0:                                                             # fill a tunnel
+                grown = ndimage.distance_transform_edt(~inside, sampling=grid.h) <= MEND
+                closed = ndimage.distance_transform_edt(grown, sampling=grid.h) > MEND
+                change = closed & ~inside & ok
+                sub[change] = -0.5 * grid.h
+            else:                                                                            # cut a strand
+                shrunk = ndimage.distance_transform_edt(inside, sampling=grid.h) > MEND
+                opened = ndimage.distance_transform_edt(~shrunk, sampling=grid.h) <= MEND
+                change = inside & ~opened & ok
+                sub[change] = 0.5 * grid.h
+            if change.any():
+                sub[...] = np.where(ndimage.binary_dilation(change, iterations=2), ndimage.gaussian_filter(sub, 0.7), sub)
+            done.append({'what': 'filled' if attempt % 2 == 0 else 'cut', 'grid_points': int(change.sum()), 'loop_mm': round(length * 1000, 1),
+                         'at': [round(float(x), 4) for x in centre]})
+    return done
 
 
 def cut_in(v, f, label):
@@ -269,8 +366,11 @@ if __name__ == '__main__':
         full = grid.full(3 * H)
         full.reshape(-1)[flat] = np.clip(field, -3 * H, 3 * H)
         full = ndimage.gaussian_filter(full, 0.7)
+        allowed = grid.full(False, dtype=bool)
+        allowed.reshape(-1)[flat] = least > CLEAR + MEND
+        mended = mend(full, grid, allowed)
         mv, mf = sdf.mesh(full, grid)
-        del full
+        del full, allowed
         mv, mf, vols = sdf.keep_big(mv, mf, min_share=0.5)
         whole = trimesh.Trimesh(mv, mf, process=False)
         mv, mf = decimate(mv, mf, KEEP)
@@ -287,7 +387,7 @@ if __name__ == '__main__':
         rise = (lowest(nv, centre) - lowest(v, centre)) * 1000                               # the lower border against the source's
         rep = {'triangles': int(len(nf)), 'watertight': bool(tm.is_watertight), 'handles': int(1 - tm.euler_number // 2), 'pieces_dropped': int((vols < 0.5 * vols.max()).sum()),
                'volume_cm3': round(abs(whole.volume) * 1e6, 1), 'source_volume_cm3': round(abs(sdf.signed_volume(v, f)) * 1e6, 1), 'added_to_the_source_cm3': round(added, 1),
-               'taken_from_the_source_cm3': round(taken, 1), 'source_triangles': int(len(f)), 'grid_points_the_safeguard_cut': bites,
+               'taken_from_the_source_cm3': round(taken, 1), 'source_triangles': int(len(f)), 'grid_points_the_safeguard_cut': bites, 'handles_mended': mended,
                'nearest_neighbour_outside_slits_mm': round(float(S[~slit].min()) * 1000, 2),
                'in_narrow_slits': {'share_of_surface': round(float(slit.mean()), 3), 'nearest_neighbour_mm': round(float(S[slit].min()) * 1000, 2) if slit.any() else None,
                                    'places_inside_a_neighbour': int((S[slit] < 0).sum())},
