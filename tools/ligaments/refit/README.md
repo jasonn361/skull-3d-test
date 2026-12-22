@@ -7,6 +7,9 @@ its own attachments (2026-12-22, thread "Fix overlapping ligaments").
 
     bone < cartilage to come < menisci, discs, labrum < capsule < ligaments on the capsule < muscles and tendons
 
+A part covers no bone that its own card does not name. The joint capsules are drawn in a darker tone than the ligaments on
+them (`tools/ligaments/tones.py`).
+
 `shapes/<region>.npz` holds the result for the app's three detail levels, and the model build uses it:
 
 | file | what it does |
@@ -53,7 +56,8 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    parts; both ends run into the bone or end on a smooth line on it. A few bands whose source is broken are rebuilt from their own fibres (`ruled.py`),
    the yellow ligaments from the laminae they join (`flava.py`), the plates in the midline from the spinous processes (`midline.py`). Where the source draws a row of
    small ligaments as loose tiles over the joint line (the carpometacarpal ones), each becomes one strap from bone to bone (`STRAPS` in `fit_wrist.py`);
-   the radial collateral ligament of the wrist, three sheets joined along one line in the source, is a strap to the trapezium over a slip to the scaphoid (`radial`). Pieces of one ligament
+   the radial collateral ligament of the wrist, three sheets joined along one line in the source, is a strap to the trapezium over a slip to the scaphoid (`radial`). The wrist's capsule, in the
+   source a bag over the whole carpus down to the metacarpal bones that hides every ligament there, ends at the first carpal row and at the ulna's head, 3 mm past the joint surfaces (`ends`). Pieces of one ligament
    that cross each other keep the source's order (`check_order.py`). The rim of the shoulder socket has one even inner edge (`even_rim` in `fit_shoulder.py`), and the capsule of the sternoclavicular joint
    ends along a smooth line inside the trunk's bones, which are not there when the arm is shown alone (`even_end` in `fit_sc.py`). A free edge that runs towards the bone gets no flap down to it (`side=True`: the membranes between the front ribs).
 5. **Levels** (`World.level` in `world.py`). The app shows one detail level for the whole view, so the order must hold inside each level: every outer face is reduced and then laid again

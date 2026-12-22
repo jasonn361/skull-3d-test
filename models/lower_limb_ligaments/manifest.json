@@ -94,7 +94,7 @@
    "en": "Articular capsule of the hip joint",
    "vi": "Bao khớp hông",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsule of hip joint.r, Frenula capsulae.r",
    "triangles": {
@@ -366,7 +366,7 @@
    "en": "Articular capsule of the knee joint",
    "vi": "Bao khớp gối",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsule of knee joint.r",
    "triangles": {
@@ -876,7 +876,7 @@
    "en": "Articular capsule of the superior tibiofibular joint",
    "vi": "Bao khớp chày mác trên",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsule of superior tibiofibular joint.r",
    "triangles": {
@@ -2100,7 +2100,7 @@
    "en": "Articular capsules of the metatarsophalangeal joints",
    "vi": "Bao các khớp đốt bàn chân – đốt ngón chân",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsules of metatarsophalangeal joints.r",
    "triangles": {
@@ -2236,7 +2236,7 @@
    "en": "Articular capsules of the interphalangeal joints of the foot",
    "vi": "Bao các khớp gian đốt ngón chân",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsules of proximal interphalangeal joints of foot.r, Articular capsules of distal interphalangeal joints of foot.r, Articular capsule of interphalangeal joint of great toe.r",
    "triangles": {
