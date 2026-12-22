@@ -2979,6 +2979,106 @@ export const CHECKS = [
     },
   },
   {
+    // (person 2026-12-22 on 10.3.0: "If a region is off the parts list should reflect that") What is turned off is not
+    // in the parts list: a layer switched off leaves it with its rows, headings and counts, as a region taken away in
+    // the picker does; it comes back as it was; the search still finds its parts, under "Ở lớp khác", and a tap there
+    // turns the layer on where it is.
+    id: 'listlayers', title: 'The parts list holds only what is on: layers switched off and regions taken away leave it',
+    async run( t ) {
+      const { ctx, page: p } = await t.open( '?section=mix-lower_limb--bone-muscle&lang=vi' );
+      await L.dismissHints( p );
+      const list = async ( q = p ) => { await q.evaluate( () => window.skullApp.setPartsOpen( true ) ); await q.waitForTimeout( 700 ); };
+      // the list as it is seen: part rows, headings with their counts, the count of the whole list, the line for "every layer is off"
+      const read = ( q = p ) => q.evaluate( () => {
+        const root = document.getElementById( 'parts-tree' ), v = window.skullApp.viewer, there = ( e ) => ! e.closest( '[hidden]' ), seen = ( e ) => e.getClientRects().length > 0;
+        const layer = ( id ) => { const d = v.parts.get( id )?.def; return d?.layer && d.layer !== 'cartilage' ? d.layer : 'bone'; };
+        const rows = [ ...root.querySelectorAll( '.tr-part' ) ].filter( ( e ) => ! e.hidden && [ ...root.querySelectorAll( '.tg' ) ].every( ( g ) => ! g.contains( e ) || ! g.hidden ) );
+        const by = {}; for ( const e of rows ) by[ layer( e.dataset.id ) ] = ( by[ layer( e.dataset.id ) ] || 0 ) + 1;
+        const drawn = {}; for ( const [ id, x ] of v.parts ) if ( ! x.aux && x.mesh?.visible ) drawn[ layer( id ) ] = ( drawn[ layer( id ) ] || 0 ) + 1;
+        const line = document.getElementById( 'parts-off' );
+        return { by, drawn, ids: rows.map( ( e ) => e.dataset.id ), shown: rows.filter( seen ).map( ( e ) => e.dataset.id ),
+          heads: [ ...root.querySelectorAll( '.tr-group' ) ].filter( seen ).map( ( e ) => e.querySelector( '.nm' ).textContent + ' ' + ( e.querySelector( '.cnt' )?.textContent || '' ) ),
+          count: document.getElementById( 'parts-count' ).textContent, line: !! line && there( line ) && seen( line ) ? line.textContent : '',
+          hits: [ ...document.querySelectorAll( '#parts-drawer .other-hit' ) ].filter( seen ).map( ( e ) => e.dataset.id ), head: document.querySelector( '#parts-drawer .other-head' )?.textContent || '', selected: v.selected, off: [ ...v.layerOff ] };
+      } );
+      // a real tap on the layer's button, wherever the page has it
+      const layer = async ( id, q = p ) => {
+        const at = await q.evaluate( ( id ) => { for ( const e of document.querySelectorAll( '.layer-chip[data-layer="' + id + '"], .layer-bar-chip[data-layer="' + id + '"]' ) ) { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if ( r.width && e.contains( document.elementFromPoint( x, y ) ) ) return [ x, y ]; } return null; }, id );
+        if ( at ) await q.touchscreen.tap( ...at );
+        await q.waitForTimeout( 700 );
+        return !! at;
+      };
+      const type = async ( text, q = p ) => { await q.fill( '#parts-search', text ); await q.waitForTimeout( 900 ); };
+      await list();
+      await p.evaluate( () => { for ( const e of [ ...document.querySelectorAll( '#parts-tree > .tg > .tr-group' ) ].slice( 1, 4 ) ) e.querySelector( '.nm' ).click(); } );
+      await p.waitForTimeout( 400 );
+      // 1. bones and muscles, then each off in turn
+      const both = await read(), B = both.by.bone, M = both.by.muscle;
+      t.ok( B > 20 && M > 40 && both.count === String( B + M ) && ! both.line, 'leg, bones and muscles on: both in the list', JSON.stringify( { by: both.by, count: both.count } ) );
+      await p.evaluate( () => { window.__same = true; } );
+      t.ok( await layer( 'muscle' ), 'the muscles\' button can be tapped beside the open list' );
+      const bones = await read();
+      await t.shot( 'muscles-off', p );
+      t.ok( ! bones.by.muscle && bones.by.bone === B && ! bones.drawn.muscle, 'muscles off: no muscle in the list, every bone still', JSON.stringify( bones.by ) );
+      t.ok( bones.count === String( B ) && ! bones.heads.some( ( h ) => /^(Cơ|Các cơ|Xương) /.test( h + ' ' ) && ! /^Xương [a-zà-ỹ]/.test( h ) ), 'muscles off: the count is the bones\', no heading of muscles and none over the one layer left', JSON.stringify( { count: bones.count, heads: bones.heads } ) );
+      await type( 'co may' );
+      const find = await read();
+      t.ok( find.head === 'Ở lớp khác' && find.hits.some( ( h ) => h.startsWith( 'muscle.sartorius' ) ) && ! find.ids.some( ( id ) => id.startsWith( 'muscle.' ) ), 'muscles off, "co may": the sartorius under "Ở lớp khác", not as a row of the list', JSON.stringify( find.hits ) + ' ' + find.head );
+      await t.shot( 'search-muscles-off', p );
+      await type( '' );
+      await layer( 'bone' );
+      const none = await read();
+      t.ok( ! none.ids.length && ! none.heads.length && none.count === '0' && none.line === 'Mọi lớp đang tắt. Hãy bật một lớp để xem các phần.', 'both off: an empty list that says why', JSON.stringify( none ) );
+      await t.shot( 'both-off', p );
+      await layer( 'muscle' );
+      const muscles = await read();
+      t.ok( ! muscles.by.bone && muscles.by.muscle === M && muscles.count === String( M ) && ! muscles.line, 'bones off: only the muscles', JSON.stringify( { by: muscles.by, count: muscles.count } ) );
+      // 2. a landmark of a bone that is off: found, and a tap brings the bones back on the same page
+      await type( 'mau chuyen lon' );
+      const mark = await read();
+      t.ok( mark.hits.includes( 'femur.greater_trochanter' ) && ! mark.shown.length, 'bones off, "mau chuyen lon": the femur\'s landmark under "Ở lớp khác"', JSON.stringify( mark.hits ) );
+      await p.locator( '#parts-drawer .other-hit[data-id="femur.greater_trochanter"]' ).tap().catch( () => {} );
+      await p.waitForFunction( () => window.skullApp.viewer.selected, null, { timeout: 15000 } ).catch( () => {} );
+      await p.waitForTimeout( 1500 );
+      const got = await read();
+      t.ok( String( got.selected ).startsWith( 'femur' ) && ! got.off.length && await p.evaluate( () => !! window.__same ), 'a tap on it turns the bones on where they are and opens it (the page is not loaded again)', JSON.stringify( { selected: got.selected, off: got.off } ) );
+      // 3. everything on again: the list as it was, what was open included
+      await p.evaluate( () => { window.skullApp.viewer.select( null ); window.skullApp.viewer.showAll(); } );
+      await list(); await type( '' );
+      const again = await read();
+      t.ok( again.ids.join() === both.ids.join() && again.count === both.count && both.heads.every( ( h ) => again.heads.includes( h ) ) && both.shown.every( ( id ) => again.shown.includes( id ) ), 'all on again: the same list, with what was open still open', JSON.stringify( { count: again.count, heads: again.heads, was: both.heads } ) );
+      t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 6 ).join( ' | ' ) );
+      await ctx.close();
+      if ( t.orient !== 'portrait' ) return;
+      // 4. opened with a layer off (as the picker leaves it), in English; the teeth go with the bones
+      {
+        const { ctx, page: q } = await t.open( '?section=mix-skull--bone-muscle&lang=en&off=bone' );
+        await L.dismissHints( q ); await list( q );
+        const a = await read( q );
+        t.ok( ! a.by.bone && ! a.ids.some( ( id ) => id.startsWith( 'tooth_' ) ) && a.by.muscle > 0 && a.count === String( a.by.muscle ), 'skull opened with the bones off: no bones or teeth in the list', JSON.stringify( { by: a.by, count: a.count } ) );
+        await type( 'mandible', q );
+        const b = await read( q );
+        t.ok( b.head === 'In other layers' && b.hits.includes( 'mandible' ), '"mandible" there: under "In other layers"', JSON.stringify( b.hits ) );
+        await t.shot( 'skull-bones-off-en', q );
+        await ctx.close();
+      }
+      // 5. a region taken away in the picker leaves the list too
+      {
+        const { ctx, page: q } = await t.open( '?section=mix-vertebral_column-thorax--bone-muscle&lang=vi' );
+        await L.dismissHints( q ); await list( q );
+        const a = await read( q );
+        await q.tap( '#section-btn' ); await q.waitForTimeout( 800 );
+        await q.tap( '.picker-list .picker-row[data-region="vertebral_column"]' ); await q.waitForTimeout( 400 );
+        await Promise.all( [ q.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), q.tap( '.picker-go' ) ] );
+        await L.waitReady( q ); await list( q );
+        const b = await read( q );
+        t.ok( a.ids.includes( 'vertebra_t6' ) && ! b.ids.some( ( id ) => /^(vertebra_|atlas|axis|sacrum|coccyx)/.test( id ) ) && b.ids.includes( 'rib_6_r' ) && b.count === String( b.ids.length ), 'the spine taken away: no vertebra in the list, the thorax still', JSON.stringify( { was: a.count, count: b.count, heads: b.heads } ) );
+        await t.shot( 'spine-away', q );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (person 2026-12-19, again 2026-12-22 on 9.24.0: "when loading new regions the view resets and the selected part
     // get unselected please fix"; "whatever model state is (hide, only this, put back/spread, show all) should be
     // remembered when add more regions removing regions adding layers") Adding or removing a region in the picker, or

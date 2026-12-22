@@ -406,9 +406,10 @@ export class OtherRegions {
   // box: #parts-other; none: #parts-none; drawer: #parts-drawer; index: the FindIndex; view: { packs, regions }
   // (what the page has loaded and the regions it shows); regions: the registry's regions; layerName( id ): a
   // layer's name in the page language; needLayers(): a promise, kept when those names are in; onGo( hit ):
-  // open the view that shows the hit, with it selected
-  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit = 8 } ) {
-    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit } );
+  // open the view that shows the hit, with it selected; notShown(): what is loaded but turned off, { off, marks }
+  // (js/find_index.js find): it is not in the parts list, so it is listed here
+  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, notShown, limit = 8 } ) {
+    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, notShown, limit } );
     this.token = 0;
     this.text = '';
     this.sure = false;
@@ -429,7 +430,7 @@ export class OtherRegions {
     if ( wordsOf( text ).join( '' ).length < 2 ) { this.show( { near: [], far: [] } ); return; }
     if ( ! this.index.entries ) await this.index.load();
     if ( token !== this.token ) return;
-    const found = this.index.find( text, this.view, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en' } );
+    const found = this.index.find( text, { ...this.view, ...this.notShown?.() }, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en' } );
     // a hit in a layer says which: the layers' names are asked for first
     if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' ) ) await this.needLayers?.();
     if ( token !== this.token ) return;

@@ -888,7 +888,8 @@ function wireSectionControls() {
     index: new FindIndex( { registry: REGISTRY, read: ( what ) => ( what === 'alt' ? loadAltNames() : what === 'latin' ? loadLatinNames() : what === 'short' ? loadShort() : readJson( findFile[ what ] ) ) } ),
     view: { packs: new Set( [ section.id, ...( section.members || [] ).map( ( m ) => m.id ) ] ),
       regions: window.SkullMix?.selectionOf( REGISTRY, section.id )?.regions || [ section.id ] },
-    regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound } );
+    regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound,
+    notShown: () => ( viewer?.layerOff.size && tree ? { off: viewer.layerOff, marks: tree.offMarks() } : null ) } );
   wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
   // the spine's ghost is its neighbouring bones: named so, and no side to choose
@@ -1004,13 +1005,27 @@ function switchSection( entry, select = null, extra = null ) {
 // another region that region is opened, with its layer when the thing is not of the bones' model.
 // (hit.whole: the thing is the first part of this whole, which the new view opens; hit.side: the side of the part
 // whose row leads to it, '_l' or '_r': js/feat_relations.js)
+// A layer that is in the view and only turned off comes back on where it is, and the thing opens as from the parts list.
 function openFound( hit ) {
+  const held = viewer && others.view.packs.has( hit.pack ) ? partFor( hit.part || hit.id ) : null;
+  if ( held && viewer.parts.has( held ) ) { openTurnedOff( hit, held ); return; }
   const extra = { whole: hit.whole || null, side: hit.side === '_l' ? 'l' : null };
   if ( hit.near && addLayer?.( hit.layer, hit.id, extra ) ) return;
   const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
   const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
   const entry = id && sectionById( id );
   if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? extra : { off: offFor( id, layers ), ...extra } );
+}
+
+function openTurnedOff( hit, part ) {
+  // (a review runs, or a note page holds the model to its own part: a tap picks nothing, so it turns nothing on)
+  if ( featureAction( 'blockPartPick' ) || window.skullApp?.partLock ) { pickFromTree( part ); return; }
+  for ( const layer of viewer.layersOffOf( part ) ) viewer.setLayerOff( layer, false );
+  if ( hit.pick ) { hit.pick(); return; }
+  const lm = hit.landmark && window.skullApp?.landmarks, entry = lm && ( lm.byId.get( hit.id ) || lm.byCard.get( hit.id )?.[ 0 ] );
+  // (a landmark that Core leaves out opens too, as one of another region does: "url")
+  if ( entry ) lm.select( entry.id, { source: lm.entitled( entry ) ? 'tree' : 'url' } );
+  else pickFromTree( part );
 }
 
 // A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as
@@ -1423,6 +1438,7 @@ function buildTree( data ) {
       hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
       groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
       onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
+      allOff: $( 'parts-off' ),
       short: () => findLoaded.short,
       onFilter: ( text, n, sure, follows ) => others?.update( text, sure, follows ),
       onGroupOpen: ( id, ids ) => {
@@ -1447,7 +1463,7 @@ function needTree() {
 
 // names, counts and eyes of the tree, and the count on the tab ("51", or "3/51")
 function refreshTree() {
-  const total = manifest.parts.length, shown = ui.shownParts( manifest, viewer );
+  const { n: shown, total } = ui.partCounts( manifest, viewer );
   const text = shown >= total ? String( total ) : shown + '/' + total;
   if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).textContent = text;
   if ( tree ) tree.refresh();
