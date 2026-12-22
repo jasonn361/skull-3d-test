@@ -369,8 +369,16 @@ export async function runCases( app, { check, stage, out } ) {
 
     // ---- rows whose far end is not in the 3D model ----
     stage( 'relations: not in 3D' );
+    // (the list of what the app has outside this page is read first: an arrow or a mark waits for it)
+    const unloaded = ( id ) => host.findUnloaded?.( id, null );
+    unloaded( top.id );
+    const listRead = await until( () => unloaded( top.id ) !== undefined, 15000 );
+    // a far end that the app shows in 3D: a part of this page's model, or a thing of a layer or a region that
+    // is not loaded (the list of the part search)
+    const inPage = ( end ) => { const part = modelPartId( index.boneOf( end ) || end, viewer.parts ); return !! part && ! viewer.parts.get( part )?.missing; };
+    const away = ( end ) => [ end, index.entity( end ) ? index.boneOf( end ) : null ].some( ( id ) => { const hit = id && unloaded( id ); return !! hit && ! hit.held; } );
     const bad3d = [];
-    let no3d = 0, arrows = 0;
+    let no3d = 0, arrows = 0, far = 0;
     for ( const card of cards.slice( 0, 4 ) ) {
       for ( const group of RELATION_GROUPS ) {
         if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
@@ -379,27 +387,34 @@ export async function runCases( app, { check, stage, out } ) {
           const go = row.querySelector( '.rel-go' ), mark = row.querySelector( '.rel-no3d' );
           if ( go ) {
             arrows ++;
-            if ( ! viewer.parts.has( go.dataset.to ) || go.dataset.to === card.part || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
+            // to a part of the model that is not the card's own, or to a thing that is not loaded (never both)
+            const here = !! go.dataset.to && viewer.parts.has( go.dataset.to ) && go.dataset.to !== card.part && ! go.dataset.found;
+            const there = ! go.dataset.to && !! unloaded( go.dataset.found ) && ! unloaded( go.dataset.found ).held && go.dataset.where === ( unloaded( go.dataset.found ).near ? 'layer' : 'region' );
+            if ( there ) far ++;
+            if ( ! ( here || there ) || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
           }
           if ( mark ) {
             no3d ++;
             const view = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
             const ends = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
-            const inModel = ends.some( ( end ) => { const bone = index.boneOf( end ); return bone && modelPartId( bone, viewer.parts ); } );
-            if ( go || inModel || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
+            // the mark is only for what the app does not have: not for a part of the model (of any layer, shown
+            // or switched off) and not for a part of a layer or a region that is not loaded
+            if ( go || ends.some( inPage ) || ends.some( away ) || row.dataset.no3d !== '1' || mark.textContent !== t( 'rel_no3d' ) || mark.matches( 'button, a, [tabindex]' ) ) bad3d.push( row.dataset.rel + ' mark' );
           }
         }
       }
     }
     evidence.no3d = no3d;
     evidence.arrows = arrows;
-    test( 'relations: a row whose far end is not in 3D says so and has no arrow; an arrow always leads to a part of the model', ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows } );
+    evidence.far = far;
+    test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model or to a part that is not loaded',
+      listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, listRead } );
 
     // ---- jump and back ----
     stage( 'relations: jump and back' );
     let hop = null;
     for ( const card of cards ) {
-      const view = card.views.find( ( item ) => item.group === 'joints' && feature.target( ( feature.cardId = card.id, item ) ) );
+      const view = card.views.find( ( item ) => item.group === 'joints' && feature.target( ( feature.cardId = card.id, item ) )?.part );
       if ( view ) { hop = { card, view }; break; }
     }
     evidence.jump = hop ? hop.view.rel.id : null;

@@ -441,7 +441,7 @@ async function start() {
   syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
 
-  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo,
+  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, findUnloaded, openFound,
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
@@ -1014,6 +1014,17 @@ function openFound( hit ) {
   const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
   const entry = id && sectionById( id );
   if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? null : { off: offFor( id, layers ) } );
+}
+
+// A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as
+// the part search lists it (js/find_index.js hit: held is true when a pack of this page has it), so the row
+// opens it the way a hit of the search opens (openFound). Null when the app has none. Undefined when that is
+// not known: the list is being read (again() is called once it is in) or it could not be read.
+function findUnloaded( id, again ) {
+  const index = others?.index;
+  if ( ! index ) return null;
+  if ( ! index.entries ) { const read = index.load(); if ( again ) read.then( again, () => {} ); return undefined; }
+  return index.entries.length ? index.hit( id, others.view ) : undefined;
 }
 
 // content/layers.json, once: the names of the layers (tree headings, picker rows, layer buttons)

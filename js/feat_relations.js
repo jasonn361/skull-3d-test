@@ -68,6 +68,7 @@ class RelationsFeature {
     this.active = false;   // plain card only: the Relations tab is the one shown
     this.painted = '';
     this.lastPart = null;
+    this.finding = false;  // the list of what the page has not loaded was asked for (foundOf)
   }
 
   get depth() { return this.app.state.depth === 'all' ? 'all' : 'core'; }
@@ -189,6 +190,13 @@ class RelationsFeature {
     return part && ! this.viewer.parts.get( part )?.missing ? part : null;
   }
 
+  // the name of what a row's arrow opens: the part, or the thing found in a layer or a region that is not loaded
+  // (a far end that this page's packs do not name is called by the part's own name)
+  targetName( target, lang = getLang() ) {
+    if ( target.found ) return ( lang === 'en' ? target.found.en : target.found.vi ) || this.entityName( target.id, lang );
+    return this.index.entity( target.id ) ? this.partName( target.id, lang ) : this.entityName( contentPartId( target.part ), lang );
+  }
+
   // a group's heading on the card that is drawn
   groupName( group ) { return t( groupKey( group, this.index.entity( this.cardId )?.layer ) ); }
 
@@ -249,23 +257,61 @@ class RelationsFeature {
     return text.replace( /\{\w+\}/g, '' ).replace( /\s+/g, ' ' ).replace( /[:\s]+$/, '' ).trim();
   }
 
-  // the part a row's arrow goes to: the far end's bone (for a joint, the first facing bone in 3D)
-  target( view ) {
-    const ids = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
-    for ( const id of ids ) {
-      const part = this.partOf( id );
-      if ( part && contentPartId( part ) !== this.cardId ) return { id, part };
+  // A far end that the app has in 3D but the page has not loaded: a part of a layer of the view's regions that
+  // is not in the view, or a part of another region. It is the thing as the part search lists it (the page's
+  // findUnloaded, js/find_index.js) and opens the way a hit of the search opens: the view with its layer added,
+  // or its region, with the thing selected (coordinator, 2026-12-22: such a row does not say "not in 3D").
+  // The far end itself where the search lists it (a place on a bone opens selected on its bone), else the part
+  // it is on. Null: the app has no such thing. Undefined: not known (the list is being read: the card is drawn
+  // again, once, when it is in; or it cannot be read).
+  foundOf( id ) {
+    const entity = this.index.entity( id );
+    if ( entity?.layer === 'joint' || ! this.host.findUnloaded ) return null;
+    const on = entity ? this.index.boneOf( id ) : null;
+    for ( const key of on && on !== id ? [ id, on ] : [ id ] ) {
+      const hit = this.host.findUnloaded( key, this.finding ? null : () => { if ( this.shown() ) this.host.refreshCard(); } );
+      if ( hit === undefined ) { this.finding = true; return undefined; }
+      if ( hit ) return hit;
     }
     return null;
   }
 
-  // a row whose far end is a thing with no 3D yet (a muscle, a nerve, a bone of another region)
+  // Where a far end can be reached: { part } a part of the page's model (the far end, the bone a place is on);
+  // { found } a thing of a layer or a region that is not loaded (foundOf); null: nowhere, the app does not have
+  // it in 3D; undefined: not known yet.
+  reach( id ) {
+    const part = this.partOf( id );
+    if ( part ) return { part };
+    const found = this.foundOf( id );
+    if ( ! found ) return found;
+    // (a bone that two regions hold, the hip bone of the pelvis and of the lower limb: the one of this view)
+    const here = modelPartId( found.part || found.id, this.viewer.parts );
+    if ( here && ! this.viewer.parts.get( here )?.missing ) return { part: here };
+    return found.held ? null : { found };
+  }
+
+  // the far ends a row can lead to: the far end itself, for a joint row of a bone the bones that face it
+  farEnds( view ) { return view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ]; }
+
+  // What a row's arrow goes to: { id, part } a part the page has loaded (for a joint the first facing bone in
+  // 3D): a jump inside the page; else { id, found } a thing the app has in a layer or a region that is not loaded.
+  target( view ) {
+    let far = null;
+    for ( const id of this.farEnds( view ) ) {
+      const at = this.reach( id );
+      if ( at?.part && contentPartId( at.part ) !== this.cardId ) return { id, part: at.part };
+      if ( at?.found && ! far ) far = { id, found: at.found };
+    }
+    return far;
+  }
+
+  // a row whose far end the app does not have in 3D (a nerve or a vessel that is not drawn yet, a space). Not
+  // said while it is not known yet.
   notIn3d( view ) {
     if ( view.rel.type === 'clinical' ) return false;
-    if ( view.rel.type === 'articulates_at' && view.side === 'a' ) return view.others.length > 0 && ! view.others.some( ( id ) => this.partOf( id ) );
-    const layer = this.index.entity( view.other ).layer;
-    if ( layer === 'joint' ) return false;
-    return ! this.partOf( view.other );
+    const joint = view.rel.type === 'articulates_at' && view.side === 'a';
+    if ( joint ? ! view.others.length : this.index.entity( view.other ).layer === 'joint' ) return false;
+    return this.farEnds( view ).every( ( id ) => this.reach( id ) === null );
   }
 
   // ---- drawing ----
@@ -489,11 +535,13 @@ class RelationsFeature {
     item.append( main );
     const target = this.target( view );
     if ( target ) {
-      const name = this.partName( target.id );
+      const name = this.targetName( target );
       const go = button( '→', 'rel-go', () => this.jump( view, target ) );
       go.setAttribute( 'aria-label', fill( t( 'rel_go' ), { name } ) );
       go.title = go.getAttribute( 'aria-label' );
-      go.dataset.to = target.part;
+      // (to: a part of the page's model; found: a thing in a layer ("layer") or a region ("region") that is not loaded)
+      if ( target.part ) go.dataset.to = target.part;
+      else { go.dataset.found = target.found.id; go.dataset.where = target.found.near ? 'layer' : 'region'; }
       item.append( go );
     } else if ( this.notIn3d( view ) ) {
       item.dataset.no3d = '1';
@@ -529,13 +577,14 @@ class RelationsFeature {
     const whole = ! view.places?.length && ! view.place && this.index.entity( this.cardId )?.layer !== 'bone';
     if ( ! whole ) pair( 'rel_where', where.charAt( 0 ).toLocaleUpperCase( lang ) + where.slice( 1 ) ); // a name that opens the line starts with a capital
     const ends = [];
-    const jumps = new Map();
-    const far = new Set(); // the parts that are the row's far end itself (the rest are that thing's other ends)
+    const jumps = new Map(); // what the buttons open: a part of the page's model, or 'found:<id>' (a thing not loaded)
+    const far = new Set(); // the ones that are the row's far end itself (the rest are that thing's other ends)
     const note = ( id, own = false ) => {
-      const part = this.partOf( id );
-      if ( ! part || contentPartId( part ) === this.cardId ) return;
-      if ( ! jumps.has( part ) ) jumps.set( part, id );
-      if ( own ) far.add( part );
+      const at = this.reach( id );
+      if ( ! at || ( at.part && contentPartId( at.part ) === this.cardId ) ) return;
+      const key = at.part || 'found:' + at.found.id;
+      if ( ! jumps.has( key ) ) jumps.set( key, { id, ...at } );
+      if ( own ) far.add( key );
     };
     if ( rel.type === 'articulates_at' && view.side === 'a' ) for ( const id of view.others ) note( id );
     else if ( rel.type !== 'clinical' ) {
@@ -595,13 +644,14 @@ class RelationsFeature {
       show.dataset.show = shown;
       actions.append( show );
     }
-    for ( const [ part, id ] of jumps ) {
-      const name = capital( this.partName( id, lang ), lang );
+    for ( const [ key, target ] of jumps ) {
+      const name = capital( this.targetName( target, lang ), lang );
       // "(other end)" is said of the far thing's other ends only (a muscle's origin when this is its insertion),
       // never of the far thing itself (the muscle, now that it is a part of the model)
-      const key = rel.type === 'articulates_at' || rel.type === 'clinical' || far.has( part ) ? 'rel_jump' : 'rel_jump_other';
-      const go = button( fill( t( key ), { name } ), 'rel-action rel-jump', () => this.jump( view, { id, part } ) );
-      go.dataset.to = part;
+      const label = rel.type === 'articulates_at' || rel.type === 'clinical' || far.has( key ) ? 'rel_jump' : 'rel_jump_other';
+      const go = button( fill( t( label ), { name } ), 'rel-action rel-jump', () => this.jump( view, target ) );
+      if ( target.part ) go.dataset.to = target.part;
+      else { go.dataset.found = target.found.id; go.dataset.where = target.found.near ? 'layer' : 'region'; }
       actions.append( go );
     }
     if ( actions.childNodes.length ) box.append( actions );
@@ -685,6 +735,8 @@ class RelationsFeature {
   // go to the other part and open its Relations tab on the matching row
   jump( view, target ) {
     const from = this.cardId;
+    // a thing the page has not loaded: the view that shows it is opened with it selected, as the part search does
+    if ( target.found ) { this.host.openFound?.( target.found ); return !! this.host.openFound; }
     // a part of a layer that is turned off: its layer comes back on with it, as the layer's own button would do
     // (coordinator, 2026-12-22: such a row has the arrow like any other, it does not say "not in 3D")
     for ( const layer of this.viewer.layersOffOf?.( target.part ) || [] ) this.viewer.setLayerOff( layer, false );
