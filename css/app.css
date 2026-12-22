@@ -986,20 +986,21 @@ html.no3d #section-list { display: none; }
 .picker-hint { margin: 8px 0 0; min-height: 2.7em; font-size: 13px; line-height: 1.35; text-align: center; color: var(--muted); }
 .picker-hint.said { color: var(--text); font-weight: 600; }
 .picker-male { margin: 6px 0 0; font-size: 13px; line-height: 1.35; text-align: center; color: var(--muted); }
-.picker-list { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.picker-list { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin-right: 4px; } /* (the chosen row ends where the line and the button under it end) */
 .picker-group { margin: 10px 8px 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
 .picker-group:first-child { margin-top: 2px; }
 .picker-row {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 4px 12px; border-radius: 14px;
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 5px 12px; border-radius: 14px;
   text-align: left; font-size: 16px; background: transparent; color: var(--text);
 }
 @media (hover: hover) { .picker-row:not(.cur):not(.soon):hover { background: var(--hover); } }
 .picker-row.cur { background: color-mix(in srgb, var(--hl) 12%, var(--panel-solid)); color: var(--hl-ink); font-weight: 650; box-shadow: inset 0 0 0 1.5px var(--hl); }
 .picker-row.soon { color: var(--muted); cursor: default; }
 .picker-row.said .picker-tag.soon { border-style: solid; color: var(--text); }
-.picker-name { flex: 1 1 auto; min-width: 0; }
-.picker-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: none; }
-.picker-tag { padding: 2px 8px; border-radius: 99px; font-size: 12.5px; font-weight: 500; color: var(--muted); background: var(--hover); }
+/* the name keeps its line; the layers of a region that has many share two */
+.picker-name { flex: none; }
+.picker-tags { flex: 1 1 0; min-width: 0; margin: 0 -2px; line-height: 1; text-align: right; text-wrap: balance; }
+.picker-tag { display: inline-block; vertical-align: middle; margin: 2px; padding: 2px 8px; border-radius: 99px; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--muted); background: var(--hover); }
 .picker-row.cur .picker-tag { color: inherit; background: color-mix(in srgb, var(--hl) 14%, transparent); }
 .picker-tag.soon { background: transparent; border: 1px dashed var(--line); }
 .picker-check { flex: none; width: 18px; text-align: right; }
@@ -1027,9 +1028,10 @@ html.no3d #section-list { display: none; }
   .picker-body { grid-template-columns: minmax(0, 1fr); }
   .picker-svg { width: 96px; }
   .picker-hint { min-height: 0; }
+  .picker-list { margin-left: 4px; }
   .picker-row { flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; }
   .picker-name { flex: 1 1 calc(100% - 40px); }
-  .picker-tags { flex: 1 1 100%; justify-content: flex-start; padding-left: 30px; }
+  .picker-tags { flex: 1 1 100%; text-align: left; text-wrap: wrap; padding-left: 30px; }
 }
 /* search results in the other regions, under the tree (which then takes only its own height); #parts-first: those
    of them that go before the tree (what a typed short form stands for, when the tree's rows only share its letters) */

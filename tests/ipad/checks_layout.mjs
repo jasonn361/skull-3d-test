@@ -404,7 +404,10 @@ export const LAYOUT_CHECKS = [
         if ( await L.visible( p, '#btn-lang' ) ) { await go( 'languages', () => click( p, '#btn-lang' ) ); await p.keyboard.press( 'Escape' ); }
         if ( await L.visible( p, '#btn-layers' ) ) { await go( 'layers', () => click( p, '#btn-layers' ) ); await p.keyboard.press( 'Escape' ); }
         await go( 'list', () => L.setList( p, true ) );
-        await go( 'regions', async () => { await click( p, '#section-btn' ); await p.waitForTimeout( 500 ); } ); await p.keyboard.press( 'Escape' );
+        await go( 'regions', async () => { await click( p, '#section-btn' ); await p.waitForTimeout( 500 );
+          // (a region with many layers beside its name: the name keeps one line, the layers share two)
+          const two = await p.$$eval( '#section-list .picker-name', ( es ) => es.filter( ( e ) => { const r = document.createRange(); r.selectNodeContents( e ); return new Set( [ ...r.getClientRects() ].map( ( c ) => Math.round( c.top ) ) ).size > 1; } ).map( ( e ) => e.textContent ) );
+          for ( const n of two ) found.push( 'regions: "' + n + '" stands on two lines beside its layers' ); } ); await p.keyboard.press( 'Escape' );
         if ( size !== 'landscape' ) await L.setList( p, false ).catch( () => {} );
         await go( 'my notes', () => click( p, '#my-notes-quick' ) );
         await go( 'review', async () => { await click( p, '#btn-review' ); await p.waitForTimeout( 900 ); } );
