@@ -12974,6 +12974,42 @@
    "lang": "en",
    "use": "cite",
    "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-tendinous-intersection",
+   "title": "Tendinous intersection (Wikipedia; text of Gray's Anatomy, 20th ed.)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tendinous_intersection",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-anterior-abdominal-muscles",
+   "title": "Anterior abdominal muscles",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/anterior-abdominal-muscles",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wpvi-co-thang-bung",
+   "title": "Cơ thẳng bụng",
+   "publisher": "wikipediavi",
+   "url": "https://vi.wikipedia.org/wiki/Cơ_thẳng_bụng",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "yct-co-thanh-bung",
+   "title": "Cơ thành bụng - Y Cần Thơ",
+   "publisher": "y-can-tho",
+   "url": "https://ycantho.com/content/2/2/1812/7/co-thanh-bung.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
   }
  ]
 }

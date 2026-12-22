@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/lower_limb_muscles/muscles_full.glb",
-   "triangles": 67958,
-   "vertices": 33952,
-   "bytes": 2516064,
+   "triangles": 149347,
+   "vertices": 74691,
+   "bytes": 5452384,
    "bbox": {
     "min": [
      -0.161127,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 444,
     "medium": 1232,
-    "full": 2530
+    "full": 3326
    },
    "bbox": {
     "min": [
@@ -132,7 +132,7 @@
    "triangles": {
     "low": 308,
     "medium": 858,
-    "full": 1762
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -165,7 +165,7 @@
    "triangles": {
     "low": 216,
     "medium": 602,
-    "full": 1236
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -198,7 +198,7 @@
    "triangles": {
     "low": 174,
     "medium": 482,
-    "full": 992
+    "full": 1862
    },
    "bbox": {
     "min": [
@@ -231,7 +231,7 @@
    "triangles": {
     "low": 512,
     "medium": 1426,
-    "full": 2928
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -264,7 +264,7 @@
    "triangles": {
     "low": 202,
     "medium": 400,
-    "full": 820
+    "full": 1500
    },
    "bbox": {
     "min": [
@@ -330,7 +330,7 @@
    "triangles": {
     "low": 150,
     "medium": 260,
-    "full": 420
+    "full": 976
    },
    "bbox": {
     "min": [
@@ -363,7 +363,7 @@
    "triangles": {
     "low": 156,
     "medium": 436,
-    "full": 896
+    "full": 3760
    },
    "bbox": {
     "min": [
@@ -396,7 +396,7 @@
    "triangles": {
     "low": 202,
     "medium": 350,
-    "full": 718
+    "full": 1156
    },
    "bbox": {
     "min": [
@@ -429,7 +429,7 @@
    "triangles": {
     "low": 150,
     "medium": 292,
-    "full": 600
+    "full": 1646
    },
    "bbox": {
     "min": [
@@ -462,7 +462,7 @@
    "triangles": {
     "low": 282,
     "medium": 786,
-    "full": 1616
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -495,7 +495,7 @@
    "triangles": {
     "low": 326,
     "medium": 910,
-    "full": 1868
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -528,7 +528,7 @@
    "triangles": {
     "low": 320,
     "medium": 894,
-    "full": 1834
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -561,7 +561,7 @@
    "triangles": {
     "low": 426,
     "medium": 1188,
-    "full": 2438
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -594,7 +594,7 @@
    "triangles": {
     "low": 460,
     "medium": 1282,
-    "full": 2634
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -627,7 +627,7 @@
    "triangles": {
     "low": 366,
     "medium": 1016,
-    "full": 2086
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -660,7 +660,7 @@
    "triangles": {
     "low": 362,
     "medium": 1008,
-    "full": 2068
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -693,7 +693,7 @@
    "triangles": {
     "low": 178,
     "medium": 496,
-    "full": 1020
+    "full": 1952
    },
    "bbox": {
     "min": [
@@ -726,7 +726,7 @@
    "triangles": {
     "low": 266,
     "medium": 738,
-    "full": 1516
+    "full": 3714
    },
    "bbox": {
     "min": [
@@ -759,7 +759,7 @@
    "triangles": {
     "low": 186,
     "medium": 518,
-    "full": 1062
+    "full": 2132
    },
    "bbox": {
     "min": [
@@ -792,7 +792,7 @@
    "triangles": {
     "low": 456,
     "medium": 1272,
-    "full": 2610
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -825,7 +825,7 @@
    "triangles": {
     "low": 308,
     "medium": 856,
-    "full": 1758
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -858,7 +858,7 @@
    "triangles": {
     "low": 392,
     "medium": 1090,
-    "full": 2238
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -891,7 +891,7 @@
    "triangles": {
     "low": 208,
     "medium": 582,
-    "full": 1196
+    "full": 2476
    },
    "bbox": {
     "min": [
@@ -924,7 +924,7 @@
    "triangles": {
     "low": 286,
     "medium": 798,
-    "full": 1640
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -957,7 +957,7 @@
    "triangles": {
     "low": 394,
     "medium": 1096,
-    "full": 2250
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -990,7 +990,7 @@
    "triangles": {
     "low": 254,
     "medium": 710,
-    "full": 1458
+    "full": 3526
    },
    "bbox": {
     "min": [
@@ -1023,7 +1023,7 @@
    "triangles": {
     "low": 360,
     "medium": 652,
-    "full": 1340
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1056,7 +1056,7 @@
    "triangles": {
     "low": 148,
     "medium": 334,
-    "full": 688
+    "full": 2362
    },
    "bbox": {
     "min": [
@@ -1089,7 +1089,7 @@
    "triangles": {
     "low": 150,
     "medium": 260,
-    "full": 420
+    "full": 586
    },
    "bbox": {
     "min": [
@@ -1122,7 +1122,7 @@
    "triangles": {
     "low": 216,
     "medium": 602,
-    "full": 1236
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1155,7 +1155,7 @@
    "triangles": {
     "low": 152,
     "medium": 422,
-    "full": 868
+    "full": 3446
    },
    "bbox": {
     "min": [
@@ -1188,7 +1188,7 @@
    "triangles": {
     "low": 506,
     "medium": 1408,
-    "full": 2890
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1221,7 +1221,7 @@
    "triangles": {
     "low": 374,
     "medium": 1040,
-    "full": 2136
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1254,7 +1254,7 @@
    "triangles": {
     "low": 202,
     "medium": 512,
-    "full": 1050
+    "full": 3957
    },
    "bbox": {
     "min": [
@@ -1287,7 +1287,7 @@
    "triangles": {
     "low": 184,
     "medium": 514,
-    "full": 1054
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1320,7 +1320,7 @@
    "triangles": {
     "low": 150,
     "medium": 346,
-    "full": 710
+    "full": 1132
    },
    "bbox": {
     "min": [
@@ -1353,7 +1353,7 @@
    "triangles": {
     "low": 216,
     "medium": 602,
-    "full": 1238
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1386,7 +1386,7 @@
    "triangles": {
     "low": 232,
     "medium": 648,
-    "full": 1330
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1419,7 +1419,7 @@
    "triangles": {
     "low": 214,
     "medium": 598,
-    "full": 1230
+    "full": 3956
    },
    "bbox": {
     "min": [
@@ -1452,7 +1452,7 @@
    "triangles": {
     "low": 254,
     "medium": 442,
-    "full": 820
+    "full": 3184
    },
    "bbox": {
     "min": [
@@ -1485,7 +1485,7 @@
    "triangles": {
     "low": 150,
     "medium": 260,
-    "full": 428
+    "full": 1118
    },
    "bbox": {
     "min": [
@@ -1518,7 +1518,7 @@
    "triangles": {
     "low": 202,
     "medium": 350,
-    "full": 566
+    "full": 1688
    },
    "bbox": {
     "min": [
@@ -1551,7 +1551,7 @@
    "triangles": {
     "low": 150,
     "medium": 416,
-    "full": 854
+    "full": 3224
    },
    "bbox": {
     "min": [
@@ -1584,7 +1584,7 @@
    "triangles": {
     "low": 150,
     "medium": 260,
-    "full": 488
+    "full": 1280
    },
    "bbox": {
     "min": [
@@ -1617,7 +1617,7 @@
    "triangles": {
     "low": 150,
     "medium": 260,
-    "full": 462
+    "full": 1176
    },
    "bbox": {
     "min": [
@@ -1683,7 +1683,7 @@
    "triangles": {
     "low": 202,
     "medium": 350,
-    "full": 574
+    "full": 1480
    },
    "bbox": {
     "min": [
@@ -1716,7 +1716,7 @@
    "triangles": {
     "low": 202,
     "medium": 350,
-    "full": 566
+    "full": 1270
    },
    "bbox": {
     "min": [
@@ -1782,7 +1782,7 @@
    "triangles": {
     "low": 308,
     "medium": 532,
-    "full": 860
+    "full": 1946
    },
    "bbox": {
     "min": [
@@ -1815,7 +1815,7 @@
    "triangles": {
     "low": 254,
     "medium": 442,
-    "full": 714
+    "full": 1242
    },
    "bbox": {
     "min": [
@@ -1839,7 +1839,7 @@
  "vertex_data": {
   "POSITION": "vec3 f32",
   "NORMAL": "vec3 f32 smooth",
-  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1; alpha 1 = muscle belly, 0 = tendon or aponeurosis (tools/tendons)",
   "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
   "_AUX": "vec4 f32: x fine AO vs all muscles + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
  },
