@@ -16,6 +16,8 @@
 //   box-overlap   two painted siblings (rows, chips, sections, highlights) overlap
 //   box-spill     a painted box sticks out of the painted box it sits in
 //   uneven        a chosen item's highlight is not centred in its track (top and bottom gaps differ)
+//   button-over   two buttons are drawn over each other (their shapes, pictures or words)
+//   run-on        the words of two neighbouring buttons stand so close that they read as one
 // It also counts the lines of every control's label, to compare Vietnamese with English (checks_layout.mjs "fit").
 export function fitAudit( opt ) {
   opt = opt || {};
@@ -288,7 +290,63 @@ export function fitAudit( opt ) {
     }
   }
 
-  // ---- 4. the lines of every control's label (Vietnamese is compared with English outside)
+  // ---- 4. buttons, the ones without words too: drawn over each other, partly under a panel, or their words run together
+  const drawn = []; // { e, v: what of the button is drawn: its own shape, or its pictures and words }
+  for ( const e of document.querySelectorAll( 'button, a[href], input, textarea, [role="tab"], [role="button"], [role="switch"]' ) ) {
+    if ( ! shown( e ) || e.closest( '[inert], [aria-hidden="true"], #landmark-labels, #selftest' ) ) continue;
+    const c = clipOf( containing( e ) );
+    let v = null, words = false;
+    const grow = ( l, t, r, b ) => {
+      l = Math.max( l, c.l ); t = Math.max( t, c.t ); r = Math.min( r, c.r ); b = Math.min( b, c.b );
+      if ( r - l > 1 && b - t > 1 ) v = v ? { l: Math.min( v.l, l ), t: Math.min( v.t, t ), r: Math.max( v.r, r ), b: Math.max( v.b, b ) } : { l, t, r, b };
+    };
+    for ( const L of lines ) if ( e.contains( L.el ) ) { words = true; grow( L.v.l, L.v.t, L.v.r, L.v.b ); }
+    const own = painted( e );
+    if ( own ) { const r = R( e ); grow( r.left, r.top, r.right, r.bottom ); }
+    // (a picture is drawn a little smaller than its box)
+    else for ( const p of e.querySelectorAll( 'svg, img, canvas' ) ) if ( shown( p ) ) { const r = p.getBoundingClientRect(), dx = r.width * 0.12, dy = r.height * 0.12; grow( r.left + dx, r.top + dy, r.right - dx, r.bottom - dy ); }
+    if ( v ) drawn.push( { e, v, own, words } );
+  }
+  drawn.sort( ( a, b ) => a.v.t - b.v.t );
+  const named = ( e ) => label( e ) || e.getAttribute( 'aria-label' ) || e.id;
+  const side = ( v ) => ( { left: v.l, top: v.t, right: v.r, bottom: v.b } );
+  for ( let i = 0; i < drawn.length; i ++ ) {
+    const A = drawn[ i ];
+    for ( let j = i + 1; j < drawn.length; j ++ ) {
+      const B = drawn[ j ];
+      if ( B.v.t >= A.v.b - 1 ) break;
+      if ( related( A.e, B.e ) || A.e.closest( POPUPS ) !== B.e.closest( POPUPS ) ) continue;
+      const w = Math.min( A.v.r, B.v.r ) - Math.max( A.v.l, B.v.l ), h = Math.min( A.v.b, B.v.b ) - Math.max( A.v.t, B.v.t );
+      if ( w <= 1.5 || h <= 1.5 ) continue;
+      const top = lca( A.e, B.e );
+      if ( between( A.e.parentElement, top ) || between( B.e.parentElement, top ) ) continue; // one lies on a panel of its own
+      if ( [ A.e, B.e ].some( ( e ) => { for ( let x = e; x && x !== top; x = x.parentElement ) if ( cs( x ).position === 'sticky' ) return true; return false; } ) ) continue; // a list scrolled under its own header
+      add( 'button-over', A.e, named( A.e ), side( A.v ), { with: keyOf( B.e ), text2: named( B.e ).slice( 0, 40 ), px: rnd( Math.min( w, h ) ), box2: boxOf( side( B.v ) ) } );
+    }
+    // a picture button partly under a panel (the words' own test is above)
+    if ( A.words || A.e.closest( POPUPS ) || cs( A.e ).pointerEvents === 'none' ) continue;
+    const v = A.v, mx = ( v.l + v.r ) / 2, my = ( v.t + v.b ) / 2;
+    let off = 0, who = null;
+    const pts = [ [ mx, my ], [ v.l + 2, my ], [ v.r - 2, my ], [ mx, v.t + 2 ], [ mx, v.b - 2 ] ].filter( ( [ x, y ] ) => x >= 0 && y >= 0 && x < W && y < H );
+    for ( const [ x, y ] of pts ) { const top = document.elementFromPoint( x, y ); if ( top && ! related( top, A.e ) ) { off ++; who = who || top; } }
+    if ( ! off || off === pts.length || who.closest( POPUPS ) || ! between( who, lca( who, A.e ) ) ) continue;
+    { let sticky = false; for ( let x = who, top = lca( who, A.e ); x && x !== top; x = x.parentElement ) if ( cs( x ).position === 'sticky' ) sticky = true; if ( sticky ) continue; }
+    add( 'covered', A.e, named( A.e ), side( v ), { with: keyOf( who ), share: off + ' of ' + pts.length } );
+  }
+  for ( let i = 0; i < lines.length; i ++ ) {
+    const A = lines[ i ], CA = A.el.closest( CONTROLS );
+    if ( ! CA || painted( CA ) ) continue;
+    for ( let j = i + 1; j < lines.length; j ++ ) {
+      const B = lines[ j ];
+      if ( B.v.t - A.v.t > 3 ) break;
+      const CB = B.el.closest( CONTROLS );
+      if ( ! CB || CB === CA || CB.parentElement !== CA.parentElement || painted( CB ) ) continue;
+      const gap = Math.max( B.l - A.r, A.l - B.r );
+      if ( gap > - 1 && gap < 5 ) add( 'run-on', A.el, A.text, { left: A.l, top: A.t, right: A.r, bottom: A.b }, { with: keyOf( CB ), text2: B.text.slice( 0, 40 ), px: rnd( gap ) } );
+    }
+  }
+
+  // ---- 5. the lines of every control's label (Vietnamese is compared with English outside)
   const count = {};
   const byCtl = new Map();
   for ( const L of lines ) { const C = L.el.closest( CONTROLS + ', h1, h2, h3, h4, legend, th, dt' ); if ( ! C ) continue; if ( ! byCtl.has( C ) ) byCtl.set( C, [] ); byCtl.get( C ).push( L ); }

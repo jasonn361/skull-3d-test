@@ -1381,6 +1381,11 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
 /* the narrowest windows (320 px: an iPad's slide-over, a small phone): the list's button and "next" are their
    pictures alone, the card's buttons their words alone */
 @media (max-width: 359px) {
+  /* the six views take the whole row (beside Reset their words ran together); Reset and the spread's slider stand over it */
+  #stage-foot #views { width: 100%; position: relative; }
+  #stage-foot .reset { position: absolute; right: 0; bottom: calc(100% + 8px); }
+  #stage-foot #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
+  #stage-foot .spread-amount-word { display: none; }
   .card-actions button svg { display: none; }
   #parts-tab { width: 46px; padding: 0; }
   #parts-tab > span, #step-next-name { display: none; }

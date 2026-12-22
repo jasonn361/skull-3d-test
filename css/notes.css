@@ -685,7 +685,7 @@ html.np-split #parts-tab { visibility: hidden; }
 .np-full-pin { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 650; border: 1.5px solid var(--hl); color: var(--hl-ink); }
 .np-full-pin[aria-pressed="true"] { background: var(--hl); color: #fff; }
 /* (a phone: "Chụp vào trang" broke over two lines in half the row; each takes the width its words need) */
-@media (max-width: 599px) {
+@media (max-width: 743px) {
   #np-full:not(.split) .np-full-words { flex: 1 1 calc(100% - 60px); }
   #np-full:not(.split) :is(.np-full-pin, .np-full-snap) { flex: 1 1 auto; padding: 0 10px; gap: 6px; white-space: nowrap; }
 }
@@ -707,7 +707,13 @@ html.np-split #title, html.np-split .app-title { display: none; }
 html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap; } html.np-split #card-tabs button { flex: 1 1 40%; font-size: 14px; }
 /* the full view's head: switch, name and close on top; Pin and Snapshot share a second row when narrow */
 .np-full-head > .np-modes { order: 1; } .np-full-words { order: 2; } .np-full-close { order: 3; } .np-full-pin { order: 4; } .np-full-snap { order: 5; }
-@media (max-width: 1064px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
+@media (max-width: 743px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
+/* an iPad: two rows. The sizes, the landmark switch and the close button at the end; under them the name beside its two
+   buttons (as they came, Snapshot stood alone in a row of its own and the close button in the middle) */
+@media (min-width: 744px) and (max-width: 1263px) {
+  #np-full:not(.split) .np-full-close { order: 2; margin-left: auto; }
+  #np-full:not(.split) .np-full-words { order: 3; flex: 1 1 calc(100% - 370px); }
+}
 
 /* 2026-12-17 (his ask): a preset group's own notes, on the group's card */
 .group-notes { margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -903,7 +909,24 @@ html #note-page #np-side { grid-column: 3; grid-row: 1; }
 html #note-page #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); }
 html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }
 @media (max-width: 767px) { html #note-page #np-pagehead { margin: 0; padding: 0 0 0 4px; } }
-@media (max-width: 700px) { html #note-page #np-pagehead .np-title { display: none; } }
+@media (max-width: 700px) { html #note-page #np-pagehead .np-title { display: none; } html #note-page #np-pagehead .np-name { max-width: 100%; } }
+/* (a phone leaves the name no room: the band above the page says whose page it is) */
+@media (max-width: 479px) { html #note-page #np-pagehead { display: none; } }
+/* the tool row is wider than such a window: it scrolls sideways from the pen on, the colours past its edge (centred, it
+   had the pen, the highlighter and the eraser off the screen with no way to them); where it fits it stands in the middle */
+@media (max-width: 679px) {
+  html #note-page #np-tools { justify-content: flex-start; margin: 0 -8px; padding: 0 6px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x; scrollbar-width: none; }
+  html #note-page #np-tools::-webkit-scrollbar { display: none; }
+  html #note-page #np-tools > :first-child { margin-left: auto; }
+  html #note-page #np-tools > :last-child { margin-right: auto; }
+  html #note-page #np-tools .np-tool { width: 40px; min-width: 40px; }
+}
+/* the narrowest windows (320 px): the row's eight buttons stand side by side, none over another */
+@media (max-width: 359px) {
+  html #note-page #np-bar { padding-left: 4px; padding-right: 4px; }
+  html #note-page :is(#np-head, #np-side) { gap: 0; }
+  html #note-page :is(#np-head, #np-side) > button { width: 38px; min-width: 38px; margin: 0; padding: 0; justify-content: center; }
+}
 
 /* ==== a phone (js/main.js PHONE, the same string): My notes is a page over the model, down to the bar; a note page
    takes the whole window (its own button goes back) ==== */
