@@ -23,7 +23,8 @@ Rebuild (leg):
     LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/landmarks.py lower_limb_vessels
                                                                            # after build_content (it rewrites cards.json)
     python3 tools/soft_questions/build.py lower_limb_vessels
-    python3 tools/layer_check.py
+    python3 tools/relations/names.py && node tools/relations/across.mjs    # the rows on the cards of other packs and regions
+    python3 tools/layer_check.py && node tools/relations/check.mjs
 
 Files:
 - leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").

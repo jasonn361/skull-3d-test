@@ -171,6 +171,10 @@ const SECTION_TEXT = {
   // brief 64 fix: the hyoid's main region (its card's "home" is "hyoid"; the tree has no region by that id).
   // The vi text is a draft for the Vietnamese reader (brief 13).
   region_hyoid: {"vi": "Xương móng", "en": "Hyoid bone"},
+  // (the same for the muscles of the head and neck in the skull's views, whose list has them under one heading: the
+  // words are those of their own list, content/head_muscles/tree.json)
+  region_head_face: {"vi": "Đầu mặt", "en": "Head and face"},
+  region_neck: {"vi": "Cổ", "en": "Neck"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
   tab_landmarks: {"vi": "Mốc", "en": "Landmarks"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},

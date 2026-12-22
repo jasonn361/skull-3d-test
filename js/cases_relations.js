@@ -252,8 +252,12 @@ export async function runCases( app, { check, stage, out } ) {
     else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
     const depthBad = [];
     let withSwitch = 0, withoutSwitch = 0, fewerInCore = 0;
-    for ( const card of cards.slice( 0, 6 ) ) {
-      const twin = index.counts( card.id, 'core' ).total === index.counts( card.id, 'all' ).total;
+    // six cards, one of them with more rows in All than in Core (where the view has one)
+    const differs = ( card ) => index.counts( card.id, 'core' ).total < index.counts( card.id, 'all' ).total;
+    const some = cards.slice( 0, 6 );
+    if ( ! some.some( differs ) ) some.push( ...cards.filter( differs ).slice( 0, 1 ) );
+    for ( const card of some ) {
+      const twin = ! differs( card );
       for ( const depth of [ 'core', 'all' ] ) {
         setDepth( depth );
         await show( card.part );
@@ -278,7 +282,7 @@ export async function runCases( app, { check, stage, out } ) {
     }
     evidence.depthSwitch = { withSwitch, withoutSwitch, fewerInCore };
     test( 'relations: the counts and the rows of every group follow Core | All', ! depthBad.length, depthBad.slice( 0, 8 ) );
-    test( 'relations: a bone whose Core and All differ has the switch and Core lists fewer rows (and one with the same has none)', withSwitch > 0 && fewerInCore === withSwitch, evidence.depthSwitch );
+    test( 'relations: a bone whose Core and All differ has the switch and Core lists fewer rows (and one with the same has none)', ( withSwitch > 0 || ! cards.some( differs ) ) && fewerInCore === withSwitch, evidence.depthSwitch );
     // the first card with extra rows: a tap on All switches the depth of the whole card
     const rich = cards.find( ( card ) => index.counts( card.id, 'core' ).total < index.counts( card.id, 'all' ).total ) || top;
     setDepth( 'core' );
@@ -314,7 +318,7 @@ export async function runCases( app, { check, stage, out } ) {
     // raw id ("vertebrae", "thoracic_cage"): one part for every distinct home of the cards, in vi and en
     {
       const content = feature.card?.content, groups = feature.card?.groups;
-      const byHome = new Map();
+      const byHome = new Map(), bones = cards.some( ( card ) => index.entity( card.id )?.layer === 'bone' );
       for ( const part of viewer.parts.keys() ) {
         if ( viewer.parts.get( part )?.missing ) continue;
         const card = content?.cardForPart( contentPartId( part ), groups );
@@ -332,7 +336,8 @@ export async function runCases( app, { check, stage, out } ) {
           const texts = line ? [ line.querySelector( '.rel-region-home' )?.textContent || '', ...all( line, '.rel-region' ).map( ( chip ) => chip.textContent ) ] : [];
           const word = ( texts[ 0 ] || '' ).replace( /^[^:]*:\s*/, '' );
           seen.push( lang + ' ' + home + ': ' + ( texts[ 0 ] || '(hidden)' ) );
-          if ( ! line ) bad.push( lang + ' ' + home + ': no main-region line' );
+          // (the nerves or the vessels without the bones: their list names the limb, not its regions; no line then)
+          if ( ! line ) { if ( bones ) bad.push( lang + ' ' + home + ': no main-region line' ); }
           else if ( ! word.trim() || texts.some( idLike ) ) bad.push( lang + ' ' + home + ': ' + texts.join( ' | ' ) );
         }
       }
@@ -527,7 +532,8 @@ export async function runCases( app, { check, stage, out } ) {
       if ( view ) { hop = { card, view }; break; }
     }
     evidence.jump = hop ? hop.view.rel.id : null;
-    test( 'relations: some row can jump to another part of the model', !! hop );
+    // (muscles without the bones: every row leads out of the view, to its layer or its region)
+    test( 'relations: some row can jump to another part of the model', !! hop || ! cards.some( ( card ) => index.entity( card.id )?.layer === 'bone' ) );
     if ( hop ) {
       viewer.select( null );
       await until( () => ! $( 'card-back' ) || $( 'card-back' ).hidden );

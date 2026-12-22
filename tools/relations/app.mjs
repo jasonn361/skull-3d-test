@@ -1,0 +1,62 @@
+// The whole app as one region: every model, every pack, read with the app's own code (js/content.js) and no page.
+// Used by check.mjs and across.mjs.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { RelationIndex, contentPartId, joinPacks } from '../../js/content.js';
+
+export const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+export const read = ( p ) => JSON.parse( fs.readFileSync( path.join( ROOT, p ), 'utf8' ) );
+export const has = ( p ) => fs.existsSync( path.join( ROOT, p ) );
+export const listOf = ( doc, key ) => ( Array.isArray( doc?.[ key ] ) ? doc[ key ] : Object.values( doc?.[ key ] || {} ) );
+
+export const reg = JSON.parse( fs.readFileSync( path.join( ROOT, 'index.html' ), 'utf8' ).match( /var REG = (\{.*?\}); \/\/ registry/ )[ 1 ] );
+export const regionOf = ( id ) => reg.regions.find( ( region ) => region.id === id );
+export const defs = [], parts = new Map();   // part id without its side -> the regions whose model has it
+export const cards = new Map(), facts = new Map(), groups = new Map();   // group card id -> { region, names, parts }
+// { id, entities, relations, cards, facts, tips, defs }: one of each region with rows, as js/content.js reads them
+export const packs = [];
+export const painted = new Map();   // a landmark card (a place, a joint, a space) -> the regions whose bones it is painted on
+// (in the order of content/packs.json, as the page reads them: of two rows that say the same, the first one leads)
+const order = read( 'content/packs.json' ).packs.map( ( entry ) => entry.id );
+const place = ( id ) => ( order.includes( id ) ? order.indexOf( id ) : order.length );
+for ( const region of [ ...reg.regions ].sort( ( a, b ) => place( a.id ) - place( b.id ) ) ) {
+  if ( region.members || ! region.pack || ! has( region.pack ) ) continue;
+  const pack = read( region.pack ), dir = path.posix.dirname( region.pack ) + '/';
+  const file = ( name ) => ( pack.files?.[ name ] && has( dir + pack.files[ name ] ) ? read( dir + pack.files[ name ] ) : null );
+  const manifest = read( region.manifest || pack.models?.manifest );
+  for ( const def of manifest.parts ) {
+    if ( def.aux ) continue;   // (another region's bones, shown only while a motion plays)
+    defs.push( def );
+    const id = contentPartId( def.id );
+    if ( ! parts.has( id ) ) parts.set( id, new Set() );
+    parts.get( id ).add( region.id );
+  }
+  const own = listOf( file( 'cards' ), 'cards' ), said = listOf( file( 'facts' ), 'facts' );
+  for ( const card of own ) if ( ! cards.has( card.id ) ) cards.set( card.id, card );
+  for ( const fact of said ) facts.set( fact.id, fact );
+  if ( pack.models?.landmarks && has( pack.models.landmarks ) ) {
+    const drawn = new Set( manifest.parts.filter( ( def ) => ! def.aux ).map( ( def ) => def.id ) );
+    for ( const row of read( pack.models.landmarks ).landmarks ) {
+      if ( ! drawn.has( row.part ) ) continue;
+      const id = row.card || row.id;
+      if ( ! painted.has( id ) ) painted.set( id, new Set() );
+      painted.get( id ).add( region.id );
+    }
+  }
+  if ( pack.features?.relations === true ) {
+    const named = listOf( file( 'entities' ), 'entities' ), rows = listOf( file( 'relations' ), 'relations' );
+    packs.push( { id: region.id, entities: named, relations: rows, cards: own, facts: said, tips: file( 'tips' )?.parts || {}, defs: manifest.parts.filter( ( def ) => ! def.aux ) } );
+  }
+  // the groups of the parts list, with their parts
+  const walk = ( node ) => {
+    const ids = ( node.children || [] ).flatMap( ( child ) => ( typeof child === 'string' ? [ contentPartId( child ) ] : child.part ? [ contentPartId( child.part ) ] : walk( child ) ) );
+    const card = node.card || node.id;
+    if ( node.kind !== 'layer' && node.id && ! groups.has( card ) ) groups.set( card, { region: region.id, names: node.label || node.names || {}, parts: new Set( ids ) } );
+    return ids;
+  };
+  const tree = file( 'tree' );
+  for ( const node of tree?.nodes || [] ) walk( node );
+}
+export const types = read( 'content/relation_types.json' );
+export const index = new RelationIndex( { types, cards, facts, parts: defs, ...joinPacks( packs ), tips: packs.map( ( pack ) => pack.tips ) } );

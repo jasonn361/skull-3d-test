@@ -518,11 +518,13 @@ class RelationsFeature {
       const key = 'region_' + id, word = t( key );
       if ( word !== key ) return word;
       let names = null;
-      try { names = this.app.tree?.ui?.groups?.get( id )?.names || null; } catch { names = null; }
+      // (in a view of a layer without the bones the heading is that layer's own: "m_hip" of the leg's muscles)
+      const heads = this.app.tree?.ui?.groups, own = ( [ key, row ] ) => row.node?.kind === 'region' && key.replace( /^[a-z]+_/, '' ) === id;
+      try { names = ( heads?.get( id ) || [ ...( heads || [] ) ].find( own )?.[ 1 ] )?.names || null; } catch { names = null; }
       names = names || this.card.content.cards.get( id )?.names || null;
       const name = names?.[ getLang() ] || names?.en || '';
       // (with its capital, as the page's own region words have it: "Main region: Facial skeleton")
-      return name && name !== id ? capital( name, getLang() ) : null;
+      return name ? capital( name, getLang() ) : null;
     };
     const home = regionName( card.home );
     if ( ! home ) return null;

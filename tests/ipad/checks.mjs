@@ -1472,51 +1472,53 @@ export const CHECKS = [
         await until( p, () => !! window.skullApp?.relations );
       };
 
-      // 1. the femur, only the leg's bones loaded: a row for every muscle, ligament and bone, each with its arrow
-      const p = t.page;
-      await L.dismissHints( p );
-      await ready( p );
-      await p.locator( '#rel-depth [data-depth="all"]' ).tap();
-      const bare = [];
-      let seen = 0;
-      for ( const group of ( await groups( p ) ).filter( ( g ) => g.rows && g.id !== 'clinical' ) ) {
-        for ( const row of await open( p, group.id ) ) { seen ++; if ( ! row.go || row.no3d ) bare.push( group.id + ' ' + row.other ); }
-      }
-      t.ok( seen > 25 && ! bare.length, 'femur, only bones loaded: every row leads to its part, also to muscles and ligaments that are not in the view', JSON.stringify( { seen, bare } ) );
-      await t.shot( 'relations-femur' );
-      // 2. to another bone of the model, and back
-      await open( p, 'joints' );
-      await go( p, 'joint.hip' );
-      await until( p, () => window.skullApp.viewer.selected === 'hip_bone_r' );
-      const hip = await state( p );
-      t.ok( hip.selected === 'hip_bone_r' && hip.tab === 'relations' && hip.back, 'the hip joint\'s row goes to the hip bone, with a way back', JSON.stringify( hip ) );
-      await p.locator( '#card-back' ).tap();
-      await until( p, () => window.skullApp.viewer.selected === 'femur_r' );
-      const femur = await state( p );
-      t.ok( femur.selected === 'femur_r' && femur.tab === 'relations' && femur.open === 'joints' && ! femur.back, 'back: the femur, its Relations tab and its open group', JSON.stringify( femur ) );
-      // 3. to a space painted on the bone, and back
-      await open( p, 'spaces' );
-      await go( p, 'space.popliteal_fossa' );
-      await until( p, () => !! window.skullApp.landmarks?.active );
-      const fossa = await state( p );
-      t.ok( String( fossa.place ).startsWith( 'space.popliteal_fossa' ) && fossa.tab === 'landmarks' && fossa.back, 'the popliteal fossa\'s row opens the fossa where it is painted', JSON.stringify( fossa ) );
-      await t.shot( 'relations-popliteal-fossa' );
-      await p.locator( '#card-back' ).tap();
-      await until( p, () => ! window.skullApp.landmarks?.active );
-      const again = await state( p );
-      t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place, 'back from the fossa: the femur\'s Relations tab again', JSON.stringify( again ) );
-      // 4. to a whole of a layer that is not loaded: the iliopsoas is two muscles, both lit
-      await open( p, 'muscles' );
-      await away( p, 'muscle.iliopsoas' );
-      await until( p, () => ( window.skullApp.viewer._tints?.size || 0 ) > 0 );
-      const psoas = await state( p );
-      t.ok( psoas.section === 'leg_muscles_view' && psoas.whole === 'm_iliopsoas' && ! psoas.selected && psoas.lit.join() === 'muscle.iliacus_r,muscle.psoas_major_r' && psoas.title === 'Cơ thắt lưng chậu',
-        'the iliopsoas\' row opens the leg with its muscles: the card of the whole, both its muscles lit', JSON.stringify( psoas ) );
-      await t.shot( 'relations-iliopsoas' );
-      t.ok( ! p.problems.length, 'no errors on the way', p.problems.slice( 0, 6 ).join( ' | ' ) );
+      const bones = async () => {
+        // 1. the femur, only the leg's bones loaded: a row for every muscle, ligament and bone, each with its arrow
+        const p = t.page;
+        await L.dismissHints( p );
+        await ready( p );
+        await p.locator( '#rel-depth [data-depth="all"]' ).tap();
+        const bare = [];
+        let seen = 0;
+        for ( const group of ( await groups( p ) ).filter( ( g ) => g.rows && g.id !== 'clinical' ) ) {
+          for ( const row of await open( p, group.id ) ) { seen ++; if ( ! row.go || row.no3d ) bare.push( group.id + ' ' + row.other ); }
+        }
+        t.ok( seen > 25 && ! bare.length, 'femur, only bones loaded: every row leads to its part, also to muscles and ligaments that are not in the view', JSON.stringify( { seen, bare } ) );
+        await t.shot( 'relations-femur' );
+        // 2. to another bone of the model, and back
+        await open( p, 'joints' );
+        await go( p, 'joint.hip' );
+        await until( p, () => window.skullApp.viewer.selected === 'hip_bone_r' );
+        const hip = await state( p );
+        t.ok( hip.selected === 'hip_bone_r' && hip.tab === 'relations' && hip.back, 'the hip joint\'s row goes to the hip bone, with a way back', JSON.stringify( hip ) );
+        await p.locator( '#card-back' ).tap();
+        await until( p, () => window.skullApp.viewer.selected === 'femur_r' );
+        const femur = await state( p );
+        t.ok( femur.selected === 'femur_r' && femur.tab === 'relations' && femur.open === 'joints' && ! femur.back, 'back: the femur, its Relations tab and its open group', JSON.stringify( femur ) );
+        // 3. to a space painted on the bone, and back
+        await open( p, 'spaces' );
+        await go( p, 'space.popliteal_fossa' );
+        await until( p, () => !! window.skullApp.landmarks?.active );
+        const fossa = await state( p );
+        t.ok( String( fossa.place ).startsWith( 'space.popliteal_fossa' ) && fossa.tab === 'landmarks' && fossa.back, 'the popliteal fossa\'s row opens the fossa where it is painted', JSON.stringify( fossa ) );
+        await t.shot( 'relations-popliteal-fossa' );
+        await p.locator( '#card-back' ).tap();
+        await until( p, () => ! window.skullApp.landmarks?.active );
+        const again = await state( p );
+        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place, 'back from the fossa: the femur\'s Relations tab again', JSON.stringify( again ) );
+        // 4. to a whole of a layer that is not loaded: the iliopsoas is two muscles, both lit
+        await open( p, 'muscles' );
+        await away( p, 'muscle.iliopsoas' );
+        await until( p, () => ( window.skullApp.viewer._tints?.size || 0 ) > 0 );
+        const psoas = await state( p );
+        t.ok( psoas.section === 'leg_muscles_view' && psoas.whole === 'm_iliopsoas' && ! psoas.selected && psoas.lit.join() === 'muscle.iliacus_r,muscle.psoas_major_r' && psoas.title === 'Cơ thắt lưng chậu',
+          'the iliopsoas\' row opens the leg with its muscles: the card of the whole, both its muscles lit', JSON.stringify( psoas ) );
+        await t.shot( 'relations-iliopsoas' );
+        t.ok( ! p.problems.length, 'no errors on the way', p.problems.slice( 0, 6 ).join( ' | ' ) );
+      };
 
       // 5. an artery, the muscles loaded but switched off: they are "supplied", not "attached", and the tap turns them on
-      {
+      const artery = async () => {
         const { ctx, page: q } = await t.open( '?section=mix-lower_limb--bone-muscle-vessel&lang=vi&off=muscle&select=artery.superior_gluteal_r&tab=relations' );
         await L.dismissHints( q );
         await ready( q );
@@ -1529,11 +1531,19 @@ export const CHECKS = [
         const on = await state( q );
         t.ok( on.selected === 'muscle.gluteus_maximus_r' && ! on.off.includes( 'muscle' ) && on.back, 'a tap turns the muscles on and selects the gluteus maximus', JSON.stringify( on ) );
         await t.shot( 'relations-layer-on', q );
+        // (its nerve is said by the nerves' pack, its origins on the sacrum and the coccyx by the pelvis's: listed all the same)
+        const lacks = [];
+        await q.locator( '#rel-depth [data-depth="all"]' ).tap();
+        for ( const [ group, ids ] of [ [ 'nerves', [ 'nerve.inferior_gluteal' ] ], [ 'attachments', [ 'sacrum', 'coccyx', 'femur.gluteal_tuberosity' ] ] ] ) {
+          const list = await open( q, group );
+          for ( const id of ids ) if ( ! list.some( ( row ) => row.other === id && row.go && row.name ) ) lacks.push( group + ' ' + id );
+        }
+        t.ok( ! lacks.length, 'the gluteus maximus lists its nerve, though the nerves are not in the view, and its origins on bones of another region', JSON.stringify( lacks ) );
         t.ok( ! q.problems.length, 'no errors on the artery\'s page', q.problems.slice( 0, 6 ).join( ' | ' ) );
         await ctx.close();
-      }
+      };
       // 6. a muscle of the neck: its origins are bones of other regions, listed as its attachments all the same
-      {
+      const neck = async () => {
         const { ctx, page: q } = await t.open( '?section=mix-skull--bone-muscle&lang=vi&select=muscle.sternocleidomastoid_r&tab=relations' );
         await L.dismissHints( q );
         await ready( q );
@@ -1545,9 +1555,16 @@ export const CHECKS = [
         await until( q, () => window.skullApp.viewer.selected === 'manubrium' );
         const chest = await state( q );
         t.ok( chest.section === 'thorax' && chest.selected === 'manubrium', 'the manubrium\'s row opens the rib cage with the manubrium selected', JSON.stringify( chest ) );
+        await q.locator( '#card-tab-relations' ).tap();
+        await ready( q );
+        const muscles = ( await groups( q ) ).some( ( g ) => g.id === 'muscles' && g.rows ) ? await open( q, 'muscles' ) : [];
+        t.ok( muscles.some( ( row ) => row.other === 'muscle.sternocleidomastoid' && row.go && row.name ), 'the manubrium, only the rib cage loaded, lists the sternocleidomastoid too', JSON.stringify( muscles ) );
         t.ok( ! q.problems.length, 'no errors on the muscle\'s page', q.problems.slice( 0, 6 ).join( ' | ' ) );
         await ctx.close();
-      }
+      };
+      // (each in a page of its own, side by side: one after the other they take three minutes)
+      const broken = ( await Promise.allSettled( [ bones(), artery(), neck() ] ) ).find( ( r ) => r.status === 'rejected' );
+      if ( broken ) throw broken.reason;
     },
   },
   {

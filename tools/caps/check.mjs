@@ -225,7 +225,8 @@ for ( const e of fs.readdirSync( path.join( ROOT, 'models' ), { withFileTypes: t
   if ( f && fs.existsSync( f ) ) files.push( f );
 }
 for ( const f of files ) {
-  if ( /_spread\.json$|sources\.json$|renames\.json$|latin_names\.json$/.test( f ) ) continue;
+  // (relations_across.json: copies of what the packs say, which are read here: tools/relations/across.mjs)
+  if ( /_spread\.json$|sources\.json$|renames\.json$|latin_names\.json$|relations_across\.json$/.test( f ) ) continue;
   if ( path.basename( f ) === 'cards.json' ) scanCards( f ); else scanFile( f );
 }
 

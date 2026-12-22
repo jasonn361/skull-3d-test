@@ -9,10 +9,25 @@ node tools/relations/check.mjs             # every row of every pack; last line 
 node tools/relations/check.mjs -v          # also lists what the app does not have in 3D yet
 python3 tools/relations/painted.py         # after a tool that paints landmarks or writes content/index.json
 python3 tools/relations/names.py           # after a tool that writes relations.json, entities.json or cards.json
+node tools/relations/across.mjs            # last: after any tool that writes a pack (relations, names, facts, tips, cards)
 ```
 
-`check.mjs` runs the two Python tools with `--check` too, so it says when one of them has something to write. The
-iPad check `relations` runs `check.mjs` and taps one arrow of each kind.
+`check.mjs` runs the other three with `--check` too, so it says when one of them has something to write. The iPad
+check `relations` runs `check.mjs` and taps one arrow of each kind. `app.mjs` reads the whole app's packs as one
+region, for the tools here.
+
+## The same rows in every view
+
+A card lists the same rows whatever the view has loaded: the gluteus maximus has its nerve and its origin on the
+sacrum also in a view of the leg's muscles alone. The rows are read apart from the models (js/content.js
+`loadRelations`):
+
+1. the packs of the view, and the other layers' packs of its regions (`near`: their rows, names, facts and tips);
+2. `content/relations_across.json`: what a card of these regions has in the packs of another region (the leg's muscles
+   on the sacrum, the neck's on the manubrium). `across.mjs` writes it from the packs, so that no page has to read
+   another region's packs. It is a copy: change the pack, then run the tool.
+
+`check.mjs` loads 32 views the way the page does and compares every card with the whole app's.
 
 ## Where an arrow goes (js/feat_relations.js `reach`, `target`)
 

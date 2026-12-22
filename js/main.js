@@ -459,7 +459,8 @@ async function start() {
       if ( ! viewer.firstFrameAt ) await new Promise( ( resolve ) => viewer.on( 'firstframe', resolve ) );
       const content = await contentReady;
       if ( SELFTEST && params.get( 'packs' ) ) section.packsUrl = 'test-assets/' + params.get( 'packs' ).replace( /[^\w-]/g, '' ) + '/packs.json';
-      const index = await loadRelations( section, { content, parts: manifest.parts } );
+      const near = window.SkullMix?.membersOf( REGISTRY, regionsOf( section.id ), window.SkullMix.LAYERS ) || [];
+      const index = await loadRelations( section, { content, parts: manifest.parts, near } );
       if ( ! index ) return null;
       await app.featuresReady;
       const { mountRelations } = await import( './feat_relations.js' );
