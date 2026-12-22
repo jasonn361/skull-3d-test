@@ -56,24 +56,27 @@ from sources import WORK as WORK_DEFAULT, load_bp  # noqa: E402
 OUT = '/tmp/heart_vessels_build'
 MM = 0.001
 CHAMBERS = ('right_atrium', 'left_atrium', 'right_ventricle', 'left_ventricle')
-SINUS = 0.035             # the coronary sinus: this much of the vein from its opening in the right atrium on
+OPENING = 0.0128          # along the line of the great cardiac vein and the sinus: the middle of the right atrium's wall, its opening there
+SINUS = OPENING + 0.027   # up to here the vein is the coronary sinus (about 2.5 cm of it on the outside)
+MIDDLE_JOINS, SMALL_JOINS = OPENING + 0.007, OPENING + 0.003      # where they reach the sinus (measured: the middle one 7 mm from the opening)
 STEP = 0.0005             # points along a line
 MIN_W = 0.0007            # the thinnest twig drawn (its width)
 GAP = 0.00015             # two vessels keep this far apart
 SUNK, SUNK_MOST = 0.65, 0.0010    # a tube lies in the heart's wall with this share of its radius, but no deeper than that
 SAC_GAP = 0.00025         # ... and stays this far under the pericardium
+SLIDE = 0.004             # a branch may leave its stem this far from where the source has it
 # widths (mm) along the coronary sinus and the great cardiac vein, by the length (mm) from the opening. Measured: the sinus
 # 8.1 at its end, 8.5 where the middle cardiac vein joins, 6.7 at its beginning (90 hearts, Int J Anat Radiol Surg 2023); the great
 # cardiac vein 6.0 near its end (40 hearts, PMC4800504), 2.8 in front, where it leaves the coronary sulcus (52 hearts, PMC8948444)
-VEIN_WIDTH = [(0, 8.4), (9, 8.4), (35, 6.4), (60, 5.2), (85, 4.0), (106, 2.9), (118, 2.6)]
+VEIN_WIDTH = [(0, 8.2), (7, 8.4), (27, 6.7), (32, 6.0), (48, 5.2), (72, 4.0), (93, 2.9), (105, 2.6)]
 RANK = {'artery.right_coronary': 0, 'artery.left_coronary': 0, 'vein.great_cardiac': 1, 'vein.middle_cardiac': 2, 'vein.small_cardiac': 2,
         'vein.posterior_of_left_ventricle': 3, 'vein.anterior_cardiac': 3, 'vein.oblique_of_left_atrium': 3}     # (the lower gives no way)
 AURICLE = np.array([0.026, 1.302, 0.002])                                     # left of, above and in front of this lies the left auricle
-# what is built here (mm): the branch to the sinuatrial node and the oblique vein, over the atria's outer faces; where the small
-# cardiac vein joins the sinus (from the opening), and its way there from the sulcus
+# what is built here (mm): the branch to the sinuatrial node and the oblique vein, over the atria's outer faces; the last stretch of the
+# middle and the small cardiac vein, from their sulcus back to the sinus (their own ends lie inside the atrium)
 NODAL = [(4, 1332, 44), (-4, 1336, 32), (-17, 1337, 31), (-28, 1333, 24)]
-OBLIQUE = [(19, 1267, -4), (29, 1280, -20), (38, 1286, -20), (43, 1290, -14), (41, 1303, -6)]
-SMALL_JOINS, SMALL_LEAD = 0.0055, [(1.0, 1267, 14.0), (1.3, 1262, 15.5), (2.2, 1257.5, 19.5)]
+OBLIQUE = [(24, 1267.5, -9), (31, 1278, -20), (38, 1286, -20), (43, 1290, -14), (41, 1303, -6)]
+MIDDLE_LEAD, SMALL_LEAD = [(8.5, 1257.5, 11), (6.6, 1255.2, 16)], [(4.5, 1257.5, 10.5), (2.6, 1254.3, 14.5), (2.2, 1253.7, 19)]
 
 
 # ------------------------------------------------------------------ lines: arrays [[x, y, z, width], ...]
@@ -129,10 +132,13 @@ class Field:
         d, _ = sdf.solid_field(self.grid, v, f, far=self.FAR, r=int(self.FAR / h))
         self.d = ndimage.gaussian_filter(np.clip(d, -self.FAR, self.FAR), 0.5); self.g = np.stack(np.gradient(self.d, h))
 
+    def dist(self, P):
+        return ndimage.map_coordinates(self.d, ((np.asarray(P, dtype=np.float64) - self.grid.lo) / self.grid.h).T, order=1, mode='nearest').astype(np.float64)
+
     def __call__(self, P):
         c = ((np.asarray(P, dtype=np.float64) - self.grid.lo) / self.grid.h).T
         n = np.stack([ndimage.map_coordinates(g, c, order=1, mode='nearest') for g in self.g], 1)
-        return ndimage.map_coordinates(self.d, c, order=1, mode='nearest').astype(np.float64), n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+        return self.dist(P), n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
 
 
 class Body(Field):
@@ -171,16 +177,22 @@ class Heart:
         """0 for what lies under the left auricle, which gives way to the vessels there (groove), 1 elsewhere, evenly in between"""
         return 1 - np.clip(((P - AURICLE) / 0.004).min(1), 0, 1)
 
-    def at(self, line):
-        """at a line's points: (the distance from the nearest wall, below 0 inside it; the direction out of the heart, away from all walls
-        near, each the more the nearer it is)"""
-        P = line.p; least, n = np.full(len(P), 1.0), np.zeros((len(P), 3))
+    def heed(self, line, k):
+        """how much a line heeds the wall of chamber k along its way: not that of the left atrium under its auricle, nor that of the right
+        one where it opens into it"""
+        return self.under(line.p) if k == 'left_atrium' else line.opens if k == 'right_atrium' else 1.0
+
+    def dist(self, line):
+        """at a line's points: the distance from the nearest wall, below 0 inside it"""
+        return np.min([self.wall[k].dist(line.p) + (1 - self.heed(line, k)) * 0.010 for k in CHAMBERS], axis=0)
+
+    def out(self, line):
+        """... and the direction out of the heart: away from all walls near, each the more the nearer it is"""
+        n = np.zeros((len(line.p), 3))
         for k in CHAMBERS:
-            d, g = self.wall[k](P)
-            heed = self.under(P) if k == 'left_atrium' else line.opens if k == 'right_atrium' else np.ones(len(P))
-            least = np.minimum(least, d + (1 - heed) * 0.010); n += g * (np.exp(-np.maximum(d, 0) / 0.002) * heed)[:, None]
+            d, g = self.wall[k](line.p); n += g * (np.exp(-np.maximum(d, 0) / 0.002) * self.heed(line, k))[:, None]
         n = gaussian_filter1d(n, 0.003 / STEP, axis=0, mode='nearest')
-        return least, n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
+        return n / np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]
 
 
 # ------------------------------------------------------------------ the courses
@@ -190,7 +202,7 @@ class Line:
 
     def __init__(self, a, tie=None, rank=0, inside=False, held=False, opens=0.0):
         self.a, self.r, self.s = a, a[:, 3] / 2, arc(a); self.opens = np.clip((self.s - opens) / 0.004, 0, 1) if opens else np.ones(len(a))
-        self.u = np.zeros((len(a), 3)); self.tie, self.rank, self.inside, self.held = tie, rank, inside, held
+        self.u = np.zeros((len(a), 3)); self.tie, self.rank, self.inside, self.held = tie, rank, inside, held; self.first = tie[1] if tie else 0.0
         self.sunk = np.minimum(SUNK * self.r, SUNK_MOST); self.join = 0.0          # join: how much of it lies in what it leaves
         d = self.s[:, None] - self.s[None]                                          # (how far a move carries the line with it)
         self.wide = {w: np.exp(-(d / np.maximum(least, x * self.r)) ** 2 / 2) for w, least, x in (('wall', 0.0025, 1.6), ('other', 0.004, 2.5))}
@@ -216,6 +228,13 @@ class Line:
         t = o.point(s + 0.001) - o.point(s - 0.001); t /= max(np.linalg.norm(t), 1e-12)
         w = self.point(min(1.5 * r + 0.003, self.s[-1])) - at; w -= (w @ t) * t
         return at + w / max(np.linalg.norm(w), 1e-12) * min(0.6 * r, 0.8 * np.sqrt(max(r ** 2 - self.r[0] ** 2, 0)))
+
+    def slide(self, need, way, lines):
+        """a branch that is in another vessel's way right where it begins (its first 6 mm) begins further up or down its stem, by at most SLIDE"""
+        i = int(need[:int(0.006 / STEP)].argmax())
+        if self.tie and need[i] > 0.00002:
+            q, s = self.tie; o = lines[q]; t = o.point(s + 0.001) - o.point(s - 0.001); t /= max(np.linalg.norm(t), 1e-12)
+            self.tie = (q, float(np.clip(s + need[i] * (way[i] @ t), max(self.first - SLIDE, 0.0), min(self.first + SLIDE, o.s[-1]))))
 
     def round_off(self, most=26, over=18):
         """opens a bend that turns more than `most` degrees over 2 mm (`over`: how much more it takes to open it at the full rate)"""
@@ -257,7 +276,7 @@ def settle(lines, heart, log, rounds=140):
         t = cKDTree(l.a[:, :3])
         before[k] = [q for q, o in lines.items() if q != k and not o.inside and not l.inside and (o.rank, -o.r.max()) < (l.rank, -l.r.max())
                      and t.query(o.a[:, :3], distance_upper_bound=0.012)[0].min() < 0.012]
-    order = sorted(lines, key=lambda k: (lines[k].rank, -lines[k].r.max()))
+    order = sorted(lines, key=lambda k: (lines[k].rank, -lines[k].r.max())); tree = {}                    # (the others' points, as they lie now)
     for i in range(rounds):
         worst = {'wall': (0, ''), 'others': (0, '')}
         for k in order:
@@ -268,10 +287,10 @@ def settle(lines, heart, log, rounds=140):
             if l.inside:
                 continue
             l.round_off()
-            p = l.p; up = heart.at(l)[1]; t = np.gradient(p, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]
+            p = l.p; up = heart.out(l); t = np.gradient(p, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]
             need, way = np.zeros(len(p)), np.zeros((len(p), 3))
             for q in before[k]:
-                o = lines[q]; d, j = cKDTree(o.p).query(p)
+                o = lines[q]; d, j = tree[q].query(p)
                 n = np.maximum((l.r + o.r[j]) + GAP - d, 0) * l.free(o, lines)
                 if n.max() <= 0:
                     continue
@@ -280,15 +299,15 @@ def settle(lines, heart, log, rounds=140):
                 m = n > need; need[m] = n[m]; way[m] = (w / np.linalg.norm(w, axis=1)[:, None])[m]
             if need.max() > worst['others'][0]:
                 worst['others'] = (need.max(), k)
-            l.move(0.7 * need, way, 'other')
+            l.slide(need, way, lines); l.move(0.7 * need, way, 'other')
             ramp = np.clip((l.s - l.join) / 0.004, 0, 1) if l.tie or l.held else 1
             give = 1 - heart.under(l.p)                                             # (under the left auricle: out of it as far as the ventricles let it)
             if give.max() > 0:
                 d, n = heart.auricle(l.p); l.move(np.maximum(l.r + GAP - d, 0) * give * ramp * 0.35 * np.clip((0.9 * rounds - i) / 10, 0, 1), n, 'wall')
-            need = np.maximum(l.r - l.sunk - heart.at(l)[0], 0) * ramp
+            need = np.maximum(l.r - l.sunk - heart.dist(l), 0) * ramp
             if need.max() > worst['wall'][0]:
                 worst['wall'] = (need.max(), k)
-            l.move(0.7 * need, up, 'wall')
+            l.move(0.7 * need, up, 'wall'); tree[k] = cKDTree(l.p)
         if i % 20 == 19:
             log('  round', i + 1, {w: (round(float(x) * 1000, 2), n) for w, (x, n) in worst.items()})
     for l in lines.values():
@@ -408,27 +427,29 @@ def courses(work, heart, log):
     cs = src(CS, 0); d = heart.wall['right_atrium'](cs[:, :3])[0]
     opening = arc(cs)[np.flatnonzero(d < 0).min()]; way = part_of(cs, opening); stem = ('vein.great_cardiac', 'trunk')
     log('coronary sinus: the opening', round(opening * 1000, 1), 'mm from the start of its line; out of the wall', round((arc(cs)[np.flatnonzero(d < 0).max()] - opening) * 1000, 1), 'mm on')
-    a = even(joined(way, src(GCV, 0))); s = arc(a) / MM
+    a = even(joined(way, src(GCV, 0))); s = (arc(a) - OPENING) / MM
     k = s < VEIN_WIDTH[-1][0]; a[k, 3] = np.interp(s[k], *np.array(VEIN_WIDTH).T) * MM
     a[~k, 3] = np.minimum(a[~k, 3], VEIN_WIDTH[-1][1] * MM); add(*stem, a, opens=(arc(cs)[np.flatnonzero(d < 0).max()] - opening))
     cut[stem] = [('vein.coronary_sinus', 'trunk', 0, SINUS), (*stem, SINUS, None)]
     branches(stem[0], [(f'branch_{i}', src(GCV, i)) for i in range(1, count(GCV))] + [('left_marginal' if i == 2 else f'left_marginal_{i}', src(LMV, i)) for i in (0, 2, 3)], [stem])
 
+    def led(on, stops, own, width):
+        """the way from the sinus through the stops to the vein's own course"""
+        return through(np.vstack([L[stem].point(on), np.array(stops) * MM, own[0, :3], own[8, :3]]), (width, own[0, 3]))
+
     def joins(part, a, on=None):
-        """a vein that opens into the coronary sinus (where its own line meets it, or `on` this far from the opening)"""
+        """a vein that opens into the coronary sinus: where its own line meets it, or `on` its line"""
         add(part, 'trunk', a, (stem, nearest(L[stem].a, a[0])[0] if on is None else on))
-        log(part, 'joins', round(L[(part, 'trunk')].tie[1] * 1000, 1), 'mm from the opening')
-    joins('vein.middle_cardiac', src(MCV, 0))
+        log(part, 'joins', round((L[(part, 'trunk')].tie[1] - OPENING) * 1000, 1), 'mm from the opening')
+    mcv = part_of(src(MCV, 0), 0.016)
+    joins('vein.middle_cardiac', even(joined(led(MIDDLE_JOINS, MIDDLE_LEAD, mcv, 0.0032), mcv[9:])), MIDDLE_JOINS)
     branches('vein.middle_cardiac', [(f'branch_{i}', src(MCV, i)) for i in range(1, count(MCV))], [('vein.middle_cardiac', 'trunk')])
     joins('vein.posterior_of_left_ventricle', src(POST, 0))
     branches('vein.posterior_of_left_ventricle', [(f'branch_{i}', src(POST, i)) for i in range(1, count(POST))] + [('branch_8', src(LMV, 1))], [('vein.posterior_of_left_ventricle', 'trunk')])
 
-    # ---- the unnamed object: the small cardiac vein (led over the right coronary artery to the sinus, before the middle cardiac
-    #      vein), and the veins in front of the right ventricle
-    u0, u2 = src(UNNAMED, 0), src(UNNAMED, 2); mouth = L[stem].point(SMALL_JOINS)
-    s, _ = nearest(u0, u2[0]); own = part_of(u0, 0.013, s)
-    lead = through(np.vstack([mouth, np.array(SMALL_LEAD) * MM, own[0, :3], own[8, :3]]), (0.0026, own[0, 3]))
-    joins('vein.small_cardiac', even(joined(lead, own[9:], u2)), SMALL_JOINS)
+    # ---- the unnamed object: the small cardiac vein, and the veins in front of the right ventricle
+    u0, u2 = src(UNNAMED, 0), src(UNNAMED, 2); s, _ = nearest(u0, u2[0]); own = part_of(u0, 0.016, s)
+    joins('vein.small_cardiac', even(joined(led(SMALL_JOINS, SMALL_LEAD, own, 0.0026), own[9:], u2)), SMALL_JOINS)
     part = 'vein.anterior_cardiac'; high = nearest(u0, [0.003, 1.3055, 0.066])[0]
     for name, line in (('upper', part_of(u0, high)), ('lower', src(UNNAMED, 3))):                  # (from the sulcus onto the ventricle)
         add(part, name, into_atrium(heart, line, rca), held=True)
@@ -447,7 +468,7 @@ def into_atrium(heart, a, artery):
     a = a[clear.min():] if clear.min() < len(a) - 10 else a                                        # (what runs beside the artery in the sulcus is left out)
     p = a[0, :3]; k = int(t.query(p)[1]); q = artery[k]
     r = (q[3] + a[0, 3]) / 2 + 0.0002
-    top = q[:3] + heart.at(Line(np.repeat(q[None], 2, 0)))[1][0] * r
+    top = q[:3] + heart.out(Line(np.repeat(q[None], 2, 0)))[0] * r
     v, _ = heart.shape['right_atrium']
     ahead = (q[:3] - p) / np.linalg.norm(q[:3] - p); s = (v - q[:3]) @ ahead
     ok = np.flatnonzero((s > r) & (s < 0.010) & (np.linalg.norm(np.cross(v - q[:3], ahead), axis=1) < 0.006))
@@ -508,7 +529,7 @@ def look(lines, heart, log):
     for k, l in lines.items():
         if l.inside:
             continue
-        r = {}; p = l.p; e = l.r - l.sunk - heart.at(l)[0]; on = l.s > (l.join + 0.004 if l.tie or l.held else 0)
+        r = {}; p = l.p; e = l.r - l.sunk - heart.dist(l); on = l.s > (l.join + 0.004 if l.tie or l.held else 0)
         if (e * on).max() > 0.0002:
             r['too deep in the wall by mm'] = round(float((e * on).max()) * 1000, 2)
         s = -heart.sac(p)[0] - l.r
@@ -531,45 +552,52 @@ def look(lines, heart, log):
 
 
 # ------------------------------------------------------------------ the tubes
-def rings(a):
-    """the line's points a tube takes a ring at: about its radius apart, the last one always"""
-    keep, s = [0], arc(a)
+def rings(a, cuts=()):
+    """which of a line's points a tube takes a ring at: about its width apart, closer in a bend; always the last one and the ones nearest
+    to `cuts` (lengths along the line)"""
+    s = arc(a); t = np.gradient(a[:, :3], axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]
+    must = sorted({int(np.abs(s - c).argmin()) for c in cuts} | {len(a) - 1}); keep = [0]
     for i in range(1, len(a)):
-        if s[i] - s[keep[-1]] >= np.clip(2.2 * a[i, 3], 0.0012, 0.004):
+        far = s[i] - s[keep[-1]]
+        if i in must:
+            keep[len(keep) - int(len(keep) > 1 and far < 0.0006 and keep[-1] not in must):] = [i]
+        elif far >= np.clip(2.2 * a[i, 3], 0.0012, 0.004) or far >= 0.0006 and t[i] @ t[keep[-1]] < 0.97:      # (0.97: 14 degrees)
             keep.append(i)
-    if keep[-1] != len(a) - 1:
-        keep[-1 if len(keep) > 1 and s[-1] - s[keep[-1]] < 0.0008 else len(keep):] = [len(a) - 1]
-    return a[keep]
+    return np.array(keep)
 
 
-def in_the_wall(lines, heart, stem):
-    """the middle of the right atrium's wall where the coronary sinus passes it: (the length along the sinus, the place, the way out of
+def in_the_wall(line, heart):
+    """the middle of the right atrium's wall where the coronary sinus passes it: (the length along its line, the place, the way out of
     the atrium)"""
-    l = lines[stem]; d = heart.wall['right_atrium'](l.p)[0]; through = np.flatnonzero((d < 0) & (l.s < 0.030)); a, b = through[0], through[-1]
-    n = heart.wall['right_atrium'](l.p[b:b + 5])[1].mean(0)
-    return 0.5 * (l.s[a] + l.s[b]), 0.5 * (l.p[a] + l.p[b]), n / np.linalg.norm(n)
+    inside = heart.wall['right_atrium'](line.p)[0] < 0; a = int(np.argmax(inside)); b = a + int(np.argmin(inside[a:])) - 1
+    n = heart.wall['right_atrium'](line.p[b:b + 5])[1].mean(0)
+    return 0.5 * (line.s[a] + line.s[b]), 0.5 * (line.p[a] + line.p[b]), n / np.linalg.norm(n)
 
 
 def build(lines, cuts, heart, shift, stem, log):
     """-> (raw, report, lines) as the vessel layer's steps read them"""
-    raw, report, out = {}, {}, {}; at, place, way = in_the_wall(lines, heart, stem)
-    log('the sinus passes the wall of the right atrium', round(at * 1000, 1), 'mm from its opening, at', (place * 1000).round(1).tolist(), 'way out', way.round(2).tolist())
-    rows = []
+    raw, report, out = {}, {}, {}; at, place, way = in_the_wall(lines[stem], heart)
+    log('the sinus passes the wall of the right atrium', round((at - OPENING) * 1000, 1), 'mm from where it was expected, at', (place * 1000).round(1).tolist(), 'way out', way.round(2).tolist())
+    pieces = {}                                                                     # {part: [(piece names, tube line, cut lengths)]}
     for k, l in lines.items():
-        a = np.c_[l.p + shift.at(l.p), l.r]; start = 0.0
-        if l.tie and l.tie[0] == stem and l.tie[1] < 0.015:                                        # (it joins the sinus inside the wall)
-            behind = np.flatnonzero(((l.p - place) @ way < 0) & (l.s < 0.015))
-            start = float(l.s[behind.max()]) if len(behind) else 0.0
-            log(*k, 'begins in the wall', round(start * 1000, 1), 'mm from the middle of the sinus')
-        rows += [(part, piece, part_of(a, max(x, start), y)) for part, piece, x, y in cuts.get(k, [(*k, 0, None)])]
-    for part in dict.fromkeys(r[0] for r in rows):
+        a = np.c_[l.p + shift.at(l.p), l.r]; rows = cuts.get(k, [(*k, 0.0, None)])
+        for part in dict.fromkeys(r[0] for r in rows):                              # (what belongs to one part stays one tube)
+            own = [r for r in rows if r[0] == part]
+            pieces.setdefault(part, []).append(([r[1] for r in own], part_of(a, own[0][2], own[-1][3]), [r[2] - own[0][2] for r in own[1:]]))
+    for part, tubes in pieces.items():
         vs, fs, info, off = [], [], [], 0; out[part] = {}
-        for _, piece, a in (r for r in rows if r[0] == part):
-            w = a[:, 3].max(); v, f = tube_mesh(rings(a) * [1, 1, 1, 2], 8 if w < 0.001 else 12 if w < 0.003 else 16)
+        for names, a, at_ in tubes:
+            w = a[:, 3].max(); sides = 8 if w < 0.001 else 12 if w < 0.003 else 16; ring = rings(a, at_); s = arc(a)
+            v, f = tube_mesh(a[ring] * [1, 1, 1, 2], sides); n = len(ring) * sides
             if part == 'vein.coronary_sinus':
-                v, f = cut(v, f, place + shift.at(place[None])[0], -way)
+                v, f = cut(v, f, place + shift.at(place[None])[0], -way); ends = [len(v)]
+            else:                                                                   # (the middle of the first end comes first, so every piece's points stand together)
+                v = np.r_[v[n:n + 1], v[:n], v[n + 1:]]; f = np.where(f < n, f + 1, np.where(f == n, 0, f))
+                ends = [1 + sides * (int(np.abs(s[ring] - c).argmin()) + 1) for c in at_] + [len(v)]
+            for name, x, y, i, j in zip(names, [0.0] + at_, at_ + [s[-1]], [0] + ends[:-1], ends):
+                mine = ((f >= i) & (f < j)).any(1) & (f.max(1) < j)
+                info.append({'object': name, 'vertices': int(j - i), 'triangles': int(mine.sum()), 'lines': 1}); out[part][name] = [np.round(part_of(a, x, y), 6).tolist()]
             vs.append(v); fs.append(f + off); off += len(v)
-            info.append({'object': piece, 'vertices': len(v), 'triangles': len(f), 'lines': 1}); out[part][piece] = [np.round(a, 6).tolist()]
         raw[part + '__v'], raw[part + '__f'], report[part] = np.concatenate(vs), np.concatenate(fs).astype(np.int32), info
     return raw, report, out
 
