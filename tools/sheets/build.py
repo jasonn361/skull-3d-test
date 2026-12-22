@@ -45,12 +45,13 @@ SKIN = dict(gap=.15 * MM, below=.8 * MM, deep=2 * MM)
 FOOT = dict(gap=.2 * MM, below=20 * MM, deep=20 * MM, soft=6 * MM, bell=0)      # what lies under the skin of the back of the foot; the source has much of it among the tendons
 m = lambda how, *names: {'muscle.%s_r' % n: how for n in names}   # noqa: E731
 BACK_VEINS = ('vein.small_saphenous_r', 'vein.great_saphenous_r', 'vein.dorsal_venous_arch_foot_r', 'vein.dorsal_metatarsal_r')      # one net: they move together
-FOLLOWS = {BACK_VEINS: ('vein.intercapitular_foot_r', 'vein.dorsal_digital_foot_r')}      # what only goes along: they come up from the sole and from the toes
+BESIDE = (*BACK_VEINS, 'nerve.saphenous_r')     # the nerve runs beside the great saphenous vein, in touch with it
+FOLLOWS = dict.fromkeys((BACK_VEINS, BESIDE), ('vein.intercapitular_foot_r', 'vein.dorsal_digital_foot_r'))      # what only goes along: they come up from the sole and from the toes
 LIES_ON = {
     'muscle.extensor_retinaculum_hand_r': {'nerve.radial_r': CLEAR, 'nerve.ulnar_r': CLEAR},
     'muscle.flexor_retinaculum_hand_r': {'nerve.ulnar_r': CLEAR, 'nerve.median_r': CLEAR, **m(dict(CLEAR, tube=4 * MM), 'palmaris_longus'), **m(ARISES, 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi')},
-    'muscle.superior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': CLEAR, 'nerve.saphenous_r': CLEAR, BACK_VEINS: CLEAR},
-    'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.saphenous_r': CLEAR, 'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
+    'muscle.superior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': CLEAR, BESIDE: CLEAR},
+    'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.sural_r': CLEAR, BESIDE: CLEAR},
     'muscle.superior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
     'muscle.inferior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
 }
@@ -59,11 +60,14 @@ WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns d
 BACK = [*m(0, 'tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius', 'extensor_digitorum_brevis', 'extensor_hallucis_brevis', 'dorsal_interossei', 'inferior_extensor_retinaculum'), *['metatarsal_%d_r' % i for i in range(1, 6)], 'cuboid_r', 'navicular_r', 'medial_cuneiform_r', 'intermediate_cuneiform_r', 'lateral_cuneiform_r', 'talus_r', 'calcaneus_r']
 BEFORE_TOES = lambda S: S[..., 2] < np.maximum(.060 + .42 * (S[..., 0] + .095), .059)   # noqa: E731    behind the heads of the metatarsals
 FOOT_ROUND = dict(p=(-.082, .040, -.035), q=(-.095, -.012, .072), up=(0, 1, 0), sides=(-70, 105), wide=80 * MM, where=BEFORE_TOES)      # positive: the outer side
+STRAPS = m(0, 'superior_extensor_retinaculum', 'inferior_extensor_retinaculum', 'superior_fibular_retinaculum', 'inferior_fibular_retinaculum')
+ANKLE_ROUND = dict(p=(-.083, .045, -.035), q=(-.083, .135, -.032), up=(0, 0, 1), sides=(-175, 175), wide=70 * MM)
+NEXT = dict(gap=.1 * MM, below=1.2 * MM, deep=1.5 * MM, soft=3 * MM)      # a vein or a small artery beside a nerve that was moved clear of a strap
 PALM_BOX = dict(lo=(-.295, .762, .03), hi=(-.235, .842, .075), n=(0, 0, 1))
 THEN = {'arm': [(m(0, 'lumbricals_hand', 'flexor_digitorum_superficialis', 'flexor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_digiti_minimi_brevis_hand', 'abductor_digiti_minimi_hand', 'opponens_digiti_minimi'), front, PALM_BOX, {PALM: dict(gap=.05 * MM, below=2 * MM, deep=2 * MM, soft=2.5 * MM, bell=0)}),
                 ((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
                 (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)})],
-        'leg': [(BACK, around, FOOT_ROUND, {'nerve.superficial_fibular_r': FOOT}), (BACK + ['nerve.superficial_fibular_r', 'nerve.sural_r'], around, FOOT_ROUND, {BACK_VEINS: FOOT})]}
+        'leg': [((*STRAPS, 'nerve.sural_r', 'nerve.superficial_fibular_r'), around, ANKLE_ROUND, {BACK_VEINS: NEXT, 'artery.fibular_r': NEXT})]}
 
 
 def bones(path):
