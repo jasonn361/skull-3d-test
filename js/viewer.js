@@ -274,6 +274,7 @@ export class Viewer {
     this.look = manifest.anime_look;
     this.opts = opts;
     this.layerOff = new Set( opts.layerOff || [] ); // the layers turned off (setLayerOff)
+    this.windowOpen = opts.windowOpen !== false; // the front of the rectus sheath cut away (setWindowOpen)
     this.section = opts.section || SKULL;
     const section = this.section;
     this.listeners = {};
@@ -561,6 +562,8 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
+      // muscles are shaded smoothly; ?smooth=all|none is a look preview for the other layers (not a setting)
+      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'all' ? 1 : sm === 'none' ? 0 : def.material === 'muscle' ? 1 : 0; }
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
@@ -915,6 +918,7 @@ export class Viewer {
 
   _disposeSet( set ) {
     for ( const g of set.geoms.values() ) {
+      disposeTwin( g );
       if ( g.boundsTree ) g.disposeBoundsTree();
       g.dispose();
     }
@@ -963,6 +967,11 @@ export class Viewer {
       throw e;
     }
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
+    // the parts with a window (manifest part "window": the triangles before it, per level): a twin geometry without it
+    for ( const [ id, g ] of found ) {
+      const n = this.parts.get( id )?.def.window?.[ name ];
+      if ( n && g.index && n * 3 < g.index.count ) { const o = windowTwin( g, n ); if ( this._windowWant( id ) ) found.set( id, o ); }
+    }
     let triangles = 0;
     const missing = [];
     for ( const id of this.parts.keys() ) {
@@ -1014,6 +1023,7 @@ export class Viewer {
       }
       if ( dispose ) {
         for ( const g of old ) {
+          disposeTwin( g );
           if ( g.boundsTree ) g.disposeBoundsTree();
           g.dispose();
         }
@@ -1380,6 +1390,7 @@ export class Viewer {
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
     this.selected = id;
+    if ( this.windowOpen ) this._windowApply(); // (a part with a window is whole while it is selected)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
     if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
@@ -1436,6 +1447,40 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     this.emit( 'layers', [ ...this.layerOff ] );
+  }
+  // The window in the front of the rectus sheath (person, 2026-12-22: "Have both"): open, the parts over the
+  // rectus abdominis are drawn without their window triangles (the six-pack shows, as textbook figures draw it);
+  // shut, whole (as on a body). Same points either way, so selection, hidden parts, landmark paint, the camera
+  // and a motion that is playing stay as they are; the geometry is put like a change of level.
+  get hasWindow() { for ( const p of this.parts.values() ) if ( p.def.window && ! p.aux ) return true; return false; }
+  setWindowOpen( open ) {
+    open = !! open;
+    if ( open === this.windowOpen ) return;
+    this.windowOpen = open;
+    if ( this._windowApply() ) this.emit( 'level', { level: this.level } );
+    this.emit( 'window', open );
+  }
+  // A part that is selected, or whose landmark is being pointed at (windowWhole: review questions), is shown whole
+  // even while the window is open (person: anything a card refers to must be visible on the model).
+  setWindowWhole( ids ) { this.windowWhole = new Set( ids || [] ); if ( this._windowApply() ) this.requestRender(); }
+  _windowWant( id ) { return this.windowOpen && id !== this.selected && ! this.windowWhole?.has( id ); }
+  _windowApply() {
+    let any = false;
+    for ( const set of this.kept.values() ) for ( const [ id, g ] of set.geoms ) {
+      const tw = g.userData.twin;
+      if ( tw && g.userData.windowOpen !== this._windowWant( id ) ) set.geoms.set( id, tw );
+    }
+    for ( const [ id, p ] of this.parts ) {
+      if ( ! p.mesh || p.missing ) continue;
+      const g = p.mesh.geometry, tw = g.userData.twin;
+      if ( ! tw || g.userData.windowOpen === this._windowWant( id ) ) continue;
+      // (a few thousand triangles: its search tree at once, so that picking and the spread need not wait)
+      if ( ! tw.boundsTree && g.boundsTree ) tw.computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
+      p.mesh.geometry = p.hullMesh.geometry = tw;
+      any = true;
+    }
+    if ( any ) { this._fitPts = null; this.requestRender(); }
+    return any;
   }
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The
@@ -3358,6 +3403,27 @@ export class Viewer {
 // The baked attributes come from GLTFLoader as '_snormal' and '_aux' (glTF custom
 // attributes, lower-cased); they are renamed (no copy) to plain shader names. COLOR_0
 // ('color', grey AO) stays for the fallback toon material. Nothing is computed per vertex.
+// The twin of a geometry with a window: the same points, the index without the window's triangles (they are the
+// last ones, so the triangle numbers of the landmark areas hold in both)
+function windowTwin( g, n ) {
+  const o = new THREE.BufferGeometry();
+  for ( const k in g.attributes ) o.setAttribute( k, g.attributes[ k ] );
+  o.setIndex( new THREE.BufferAttribute( g.index.array.slice( 0, n * 3 ), 1 ) );
+  o.boundingBox = g.boundingBox.clone();
+  o.boundingSphere = g.boundingSphere.clone();
+  o.userData = { ...g.userData, twin: g, windowOpen: true };
+  g.userData.twin = o;
+  g.userData.windowOpen = false;
+  return o;
+}
+function disposeTwin( g ) {
+  const o = g.userData.twin;
+  if ( ! o ) return;
+  o.userData.twin = g.userData.twin = null;
+  if ( o.boundsTree ) o.disposeBoundsTree();
+  o.dispose();
+}
+
 function prepGeometry( g ) {
   for ( const [ from, to ] of [ [ '_snormal', 'snormal' ], [ '_aux', 'aux' ] ] ) {
     const a = g.getAttribute( from );

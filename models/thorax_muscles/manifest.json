@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 13210,
+   "triangles": 14970,
    "vertices": 6465,
-   "bytes": 509804,
+   "bytes": 575116,
    "bbox": {
     "min": [
      -0.140861,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 33836,
+   "triangles": 37258,
    "vertices": 16778,
-   "bytes": 1252568,
+   "bytes": 1377736,
    "bbox": {
     "min": [
      -0.140861,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 73984,
-   "vertices": 36852,
-   "bytes": 2698136,
+   "triangles": 156807,
+   "vertices": 74837,
+   "bytes": 5700568,
    "bbox": {
     "min": [
      -0.140861,
@@ -99,7 +99,7 @@
    "triangles": {
     "low": 1110,
     "medium": 2626,
-    "full": 4544
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -132,7 +132,7 @@
    "triangles": {
     "low": 586,
     "medium": 1170,
-    "full": 2982
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -165,7 +165,7 @@
    "triangles": {
     "low": 718,
     "medium": 1260,
-    "full": 2738
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -198,7 +198,7 @@
    "triangles": {
     "low": 514,
     "medium": 1020,
-    "full": 2628
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -264,7 +264,7 @@
    "triangles": {
     "low": 122,
     "medium": 288,
-    "full": 744
+    "full": 1670
    },
    "bbox": {
     "min": [
@@ -297,7 +297,7 @@
    "triangles": {
     "low": 218,
     "medium": 796,
-    "full": 2050
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -328,9 +328,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.r",
    "triangles": {
-    "low": 1264,
-    "medium": 2990,
-    "full": 5174
+    "low": 1738,
+    "medium": 3696,
+    "full": 6076
    },
    "bbox": {
     "min": [
@@ -348,7 +348,26 @@
     -0.042383,
     1.054647,
     0.082905
-   ]
+   ],
+   "window": {
+    "full": 3189,
+    "medium": 1989,
+    "low": 957
+   },
+   "window_split": {
+    "full": [
+     6076,
+     3189
+    ],
+    "medium": [
+     3696,
+     1989
+    ],
+    "low": [
+     1738,
+     957
+    ]
+   }
   },
   {
    "id": "muscle.pyramidalis_r",
@@ -363,7 +382,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1112
    },
    "bbox": {
     "min": [
@@ -394,9 +413,9 @@
    "material": "muscle",
    "source_object": "External abdominal oblique muscle.r",
    "triangles": {
-    "low": 386,
-    "medium": 1410,
-    "full": 3636
+    "low": 482,
+    "medium": 1648,
+    "full": 7798
    },
    "bbox": {
     "min": [
@@ -414,7 +433,26 @@
     -0.072882,
     1.070886,
     0.035159
-   ]
+   ],
+   "window": {
+    "full": 3159,
+    "medium": 817,
+    "low": 240
+   },
+   "window_split": {
+    "full": [
+     7798,
+     3159
+    ],
+    "medium": [
+     1648,
+     817
+    ],
+    "low": [
+     482,
+     240
+    ]
+   }
   },
   {
    "id": "muscle.inguinal_ligament_r",
@@ -429,7 +467,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1056
    },
    "bbox": {
     "min": [
@@ -460,9 +498,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.r",
    "triangles": {
-    "low": 342,
-    "medium": 1246,
-    "full": 3210
+    "low": 470,
+    "medium": 1584,
+    "full": 8293
    },
    "bbox": {
     "min": [
@@ -480,7 +518,26 @@
     -0.064896,
     1.045593,
     0.034327
-   ]
+   ],
+   "window": {
+    "full": 2724,
+    "medium": 659,
+    "low": 226
+   },
+   "window_split": {
+    "full": [
+     8293,
+     2724
+    ],
+    "medium": [
+     1584,
+     659
+    ],
+    "low": [
+     470,
+     226
+    ]
+   }
   },
   {
    "id": "muscle.cremaster_r",
@@ -526,9 +583,9 @@
    "material": "muscle",
    "source_object": "Transversus abdominis muscle.r",
    "triangles": {
-    "low": 374,
-    "medium": 1366,
-    "full": 3520
+    "low": 562,
+    "medium": 1788,
+    "full": 8478
    },
    "bbox": {
     "min": [
@@ -546,7 +603,26 @@
     -0.068201,
     1.051766,
     0.020376
-   ]
+   ],
+   "window": {
+    "full": 5471,
+    "medium": 1237,
+    "low": 384
+   },
+   "window_split": {
+    "full": [
+     8478,
+     5471
+    ],
+    "medium": [
+     1788,
+     1237
+    ],
+    "low": [
+     562,
+     384
+    ]
+   }
   },
   {
    "id": "muscle.quadratus_lumborum_r",
@@ -561,7 +637,7 @@
    "triangles": {
     "low": 108,
     "medium": 384,
-    "full": 992
+    "full": 2832
    },
    "bbox": {
     "min": [
@@ -594,7 +670,7 @@
    "triangles": {
     "low": 1110,
     "medium": 2626,
-    "full": 4544
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -627,7 +703,7 @@
    "triangles": {
     "low": 586,
     "medium": 1170,
-    "full": 2982
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -660,7 +736,7 @@
    "triangles": {
     "low": 706,
     "medium": 1260,
-    "full": 2738
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -693,7 +769,7 @@
    "triangles": {
     "low": 514,
     "medium": 1020,
-    "full": 2628
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -759,7 +835,7 @@
    "triangles": {
     "low": 122,
     "medium": 288,
-    "full": 744
+    "full": 1670
    },
    "bbox": {
     "min": [
@@ -792,7 +868,7 @@
    "triangles": {
     "low": 218,
     "medium": 796,
-    "full": 2050
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -823,9 +899,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.l",
    "triangles": {
-    "low": 1264,
-    "medium": 2990,
-    "full": 5174
+    "low": 1732,
+    "medium": 3708,
+    "full": 6030
    },
    "bbox": {
     "min": [
@@ -843,7 +919,26 @@
     0.042488,
     1.054668,
     0.082915
-   ]
+   ],
+   "window": {
+    "full": 3142,
+    "medium": 1963,
+    "low": 954
+   },
+   "window_split": {
+    "full": [
+     6030,
+     3142
+    ],
+    "medium": [
+     3708,
+     1963
+    ],
+    "low": [
+     1732,
+     954
+    ]
+   }
   },
   {
    "id": "muscle.pyramidalis_l",
@@ -858,7 +953,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1112
    },
    "bbox": {
     "min": [
@@ -889,9 +984,9 @@
    "material": "muscle",
    "source_object": "External abdominal oblique muscle.l",
    "triangles": {
-    "low": 386,
-    "medium": 1410,
-    "full": 3636
+    "low": 482,
+    "medium": 1662,
+    "full": 7788
    },
    "bbox": {
     "min": [
@@ -909,7 +1004,26 @@
     0.072882,
     1.070886,
     0.035158
-   ]
+   ],
+   "window": {
+    "full": 3126,
+    "medium": 828,
+    "low": 240
+   },
+   "window_split": {
+    "full": [
+     7788,
+     3126
+    ],
+    "medium": [
+     1662,
+     828
+    ],
+    "low": [
+     482,
+     240
+    ]
+   }
   },
   {
    "id": "muscle.inguinal_ligament_l",
@@ -924,7 +1038,7 @@
    "triangles": {
     "low": 110,
     "medium": 260,
-    "full": 450
+    "full": 1056
    },
    "bbox": {
     "min": [
@@ -955,9 +1069,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.l",
    "triangles": {
-    "low": 342,
-    "medium": 1246,
-    "full": 3210
+    "low": 464,
+    "medium": 1566,
+    "full": 8188
    },
    "bbox": {
     "min": [
@@ -975,7 +1089,26 @@
     0.064896,
     1.045593,
     0.034327
-   ]
+   ],
+   "window": {
+    "full": 2618,
+    "medium": 648,
+    "low": 225
+   },
+   "window_split": {
+    "full": [
+     8188,
+     2618
+    ],
+    "medium": [
+     1566,
+     648
+    ],
+    "low": [
+     464,
+     225
+    ]
+   }
   },
   {
    "id": "muscle.cremaster_l",
@@ -1021,9 +1154,9 @@
    "material": "muscle",
    "source_object": "Transversus abdominis muscle.l",
    "triangles": {
-    "low": 374,
-    "medium": 1366,
-    "full": 3520
+    "low": 562,
+    "medium": 1794,
+    "full": 8498
    },
    "bbox": {
     "min": [
@@ -1041,7 +1174,26 @@
     0.068201,
     1.051766,
     0.020376
-   ]
+   ],
+   "window": {
+    "full": 5499,
+    "medium": 1236,
+    "low": 384
+   },
+   "window_split": {
+    "full": [
+     8498,
+     5499
+    ],
+    "medium": [
+     1794,
+     1236
+    ],
+    "low": [
+     562,
+     384
+    ]
+   }
   },
   {
    "id": "muscle.quadratus_lumborum_l",
@@ -1056,7 +1208,7 @@
    "triangles": {
     "low": 108,
     "medium": 384,
-    "full": 992
+    "full": 2832
    },
    "bbox": {
     "min": [
@@ -1088,7 +1240,7 @@
    "triangles": {
     "low": 516,
     "medium": 1882,
-    "full": 4850
+    "full": 7220
    },
    "bbox": {
     "min": [
@@ -1144,7 +1296,7 @@
  "vertex_data": {
   "POSITION": "vec3 f32",
   "NORMAL": "vec3 f32 smooth",
-  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1; alpha 1 = muscle belly, 0 = tendon or aponeurosis (tools/tendons)",
   "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
   "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
  },
@@ -1153,5 +1305,9 @@
  "landmarks": {
   "file": "models/thorax_muscles/landmarks.json",
   "count": 69
+ },
+ "window": {
+  "id": "rectus_sheath",
+  "about": "the front of the rectus sheath: the listed parts' \"window\" triangles (the last of their index) are left out while it is open (tools/trunk_muscles/sheath_window.py)"
  }
 }

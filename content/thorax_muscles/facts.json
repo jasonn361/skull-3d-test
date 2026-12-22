@@ -2121,6 +2121,34 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.rectus_abdominis.tendinous_intersections",
+   "about": "muscle.rectus_abdominis",
+   "kind": "structure",
+   "relation": "tendinous_intersections",
+   "object": {
+    "vi": "cơ thẳng bụng",
+    "en": "rectus abdominis"
+   },
+   "bones": [
+    "xiphoid_process"
+   ],
+   "text": {
+    "vi": "Ba trẽ gân ngang chia cơ thẳng bụng thành nhiều múi: một ngang mức rốn, một ngang đầu mỏm mũi kiếm và một ở khoảng giữa; chúng dính chặt vào lá trước bao cơ thẳng bụng.",
+    "en": "Three tendinous intersections divide rectus abdominis into bellies: one at the level of the umbilicus, one at the tip of the xiphoid process and one about midway between; they are fused to the anterior layer of the rectus sheath."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-tendinous-intersection"
+    },
+    {
+     "ref": "kh-anterior-abdominal-muscles"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

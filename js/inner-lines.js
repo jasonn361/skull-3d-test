@@ -22,9 +22,13 @@ import { readJson } from './joined.js';
 const CREASE_DEG = {
   bone: { low: [ 50, 70 ], medium: [ 46, 66 ], full: [ 42, 62 ] },
   tooth: { low: [ 70, 90 ], medium: [ 66, 90 ], full: [ 62, 90 ] },
+  // muscles are shaded smoothly, which shows their bellies and fibres: lines only at real sharp folds
+  muscle: { low: [ 80, 100 ], medium: [ 78, 100 ], full: [ 76, 100 ] },
 };
 // a run of joined crease edges shorter than this (metres) is dropped: kinks of a bumpy surface
 const MIN_RUN = { low: 0.006, medium: 0.005, full: 0.0045 };
+// muscles: only folds that run on (short dashes on a smoothly shaded belly or sheet read as dirt)
+const MIN_RUN_MUSCLE = 0.025;
 // (2026-12-22, asked: thin vessels looked nearly black, "red and blue should stay readable") a nerve
 // or a vessel is a smooth tube: the edges between its facets are no folds. Drawn as lines, three or
 // four of them ran along a branch two pixels wide and left nothing of its colour. They take none.
@@ -130,6 +134,9 @@ export function findCreases( g, cosT, cosC, minRun ) {
       for ( let k = j + 1; k < start[ v + 1 ]; k ++ ) if ( ! used[ k ] && hi[ k ] === hi[ j ] ) { pair = k; break; }
       const f1 = face[ j ];
       let f2 = f1;
+      // (a sheet drawn without its window, the rectus sheath open: no lines; what is left of it runs under the
+      // muscle in places, and a line there would show through it. Its outline is drawn as ever.)
+      if ( g.userData.windowOpen ) continue;
       if ( pair >= 0 ) {
         used[ pair ] = 1;
         f2 = face[ pair ];
@@ -325,10 +332,11 @@ export class InnerLines {
         // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
         // draws its grooves too, as before; the baked ones are for the light levels)
         const material = v.parts.get( this.ids[ job.i ] ).def.material;
-        const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && this.baked.get( this.ids[ job.i ] );
+        // (muscles: no baked lines, they were baked at the old flat look's angles; only their sharp folds are drawn)
+        const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && material !== 'muscle' && this.baked.get( this.ids[ job.i ] );
         if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
         if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
-        job.found.push( [ job.i, SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+        job.found.push( [ job.i, SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
       job.i ++;
     }

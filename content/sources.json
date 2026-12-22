@@ -12976,6 +12976,42 @@
    "licence": "CC BY-SA 4.0"
   },
   {
+   "id": "wp-tendinous-intersection",
+   "title": "Tendinous intersection (Wikipedia; text of Gray's Anatomy, 20th ed.)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tendinous_intersection",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-anterior-abdominal-muscles",
+   "title": "Anterior abdominal muscles",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/anterior-abdominal-muscles",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wpvi-co-thang-bung",
+   "title": "Cơ thẳng bụng",
+   "publisher": "wikipediavi",
+   "url": "https://vi.wikipedia.org/wiki/Cơ_thẳng_bụng",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "yct-co-thanh-bung",
+   "title": "Cơ thành bụng - Y Cần Thơ",
+   "publisher": "y-can-tho",
+   "url": "https://ycantho.com/content/2/2/1812/7/co-thanh-bung.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
    "id": "tyh-mach-mau-chi",
    "title": "Mạch máu chi trên và mạch máu chi dưới (Giải phẫu Y Hà Nội)",
    "publisher": "testyhoc.vn",
@@ -13111,10 +13147,64 @@
    "lang": "en"
   },
   {
+   "id": "els-anterior-lateral-malleolar-artery",
+   "title": "Anterior lateral malleolar artery (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-lateral-malleolar-artery-left/19537",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-tarsal-arteries",
+   "title": "Medial tarsal arteries (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/medial-tarsal-arteries-left/23189",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-circumflex-iliac-vein",
+   "title": "Superficial circumflex iliac vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/superficial-circumflex-iliac-vein/20241",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-perforating-femoral-arteries",
+   "title": "Perforating femoral arteries (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-femoral-arteries/17942",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "kh-veins-lower-limb",
    "title": "Veins of the lower limb (Kenhub)",
    "publisher": "Kenhub",
    "url": "https://www.kenhub.com/en/library/anatomy/veins-of-the-lower-limb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-superficial-epigastric-vein",
+   "title": "Superficial epigastric vein",
+   "publisher": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/superficial-epigastric-vein",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-adductor-canal",
+   "title": "The Adductor Canal",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/areas/adductor-canal/",
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
@@ -13192,6 +13282,15 @@
    "lang": "en"
   },
   {
+   "id": "wp-descending-genicular-artery",
+   "title": "Descending genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Descending_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "wp-medial-superior-genicular-artery",
    "title": "Medial superior genicular artery (Wikipedia)",
    "publisher": "wikipedia",
@@ -13214,6 +13313,15 @@
    "title": "Middle genicular artery (Wikipedia)",
    "publisher": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/Middle_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-sural-arteries",
+   "title": "Sural arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sural_arteries",
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
@@ -13516,60 +13624,6 @@
    "lang": "en"
   },
   {
-   "id": "wp-descending-genicular-artery",
-   "title": "Descending genicular artery (Wikipedia)",
-   "publisher": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Descending_genicular_artery",
-   "licence": "CC BY-SA 4.0",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "wp-sural-arteries",
-   "title": "Sural arteries (Wikipedia)",
-   "publisher": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Sural_arteries",
-   "licence": "CC BY-SA 4.0",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "els-anterior-lateral-malleolar-artery",
-   "title": "Anterior lateral malleolar artery (Elsevier Complete Anatomy)",
-   "publisher": "Elsevier",
-   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-lateral-malleolar-artery-left/19537",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "els-medial-tarsal-arteries",
-   "title": "Medial tarsal arteries (Elsevier Complete Anatomy)",
-   "publisher": "Elsevier",
-   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/medial-tarsal-arteries-left/23189",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "els-superficial-circumflex-iliac-vein",
-   "title": "Superficial circumflex iliac vein (Elsevier Complete Anatomy)",
-   "publisher": "Elsevier",
-   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/superficial-circumflex-iliac-vein/20241",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "els-perforating-femoral-arteries",
-   "title": "Perforating femoral arteries (Elsevier Complete Anatomy)",
-   "publisher": "Elsevier",
-   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-femoral-arteries/17942",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
    "id": "wp-superficial-circumflex-iliac-artery",
    "title": "Superficial circumflex iliac artery (Wikipedia)",
    "publisher": "wikipedia",
@@ -13638,24 +13692,6 @@
    "publisher": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/Circumflex_fibular_artery",
    "licence": "CC BY-SA 4.0",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "rp-superficial-epigastric-vein",
-   "title": "Superficial epigastric vein",
-   "publisher": "Radiopaedia",
-   "url": "https://radiopaedia.org/articles/superficial-epigastric-vein",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
-   "id": "tma-adductor-canal",
-   "title": "The Adductor Canal",
-   "publisher": "teachmeanatomy",
-   "url": "https://teachmeanatomy.info/lower-limb/areas/adductor-canal/",
-   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   }

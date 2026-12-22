@@ -3769,6 +3769,11 @@
 "ta": "A04.5.01.001",
 "ta_en": "rectus abdominis"
 },
+"muscle.rectus_abdominis.tendinous_intersections": {
+"la": "intersectiones tendineae",
+"ta": "A04.5.01.002",
+"ta_en": "tendinous intersections"
+},
 "muscle.rectus_capitis_anterior": {
 "la": "m. rectus capitis anterior",
 "ta": "A04.2.02.002",
