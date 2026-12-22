@@ -203,6 +203,11 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
                       'color': CODED[(gi * 3 + i // 2) % len(CODED)], 'material': 'muscle', 'source_object': ', '.join(p['source_objects']),
                       'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
 
+    # The sources stand for a whole group of muscles (data.py GROUPS). Three ends the textbook (VTT) words otherwise, so it
+    # is no source of the card's line there (read 2026-12-22): p. 32 the outer rim of the orbit and the zygomatic bone,
+    # p. 36 the skin below the chin alone, p. 36 the spine "of the atlas", which has none (the axis is meant).
+    VTT_SAYS_OTHERWISE = {('levator_labii_superioris', 'origin'), ('platysma', 'insertion'), ('obliquus_capitis_inferior', 'origin')}
+
     # muscle cards, facts, relations
     for m in MUSCLES:
         if MEMBER[m['group']] != MID:
@@ -213,8 +218,9 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
 
         def fact(key, kind, rel, vi, en, about=eid, bones=None, sources=None, status='cross_checked'):
             fid = f'f.{eid}.{key}'
+            mine = [s for s in src if not (s['ref'].startswith('vtt-') and (m['name'], key) in VTT_SAYS_OTHERWISE)]
             f = {'id': fid, 'about': about, 'kind': kind, 'relation': rel, 'object': {'vi': m['vi'], 'en': m['en']},
-                 'text': {'vi': vi, 'en': en}, 'depth': 'core' if m['core'] else 'extra', 'status': status, 'sources': sources or src}
+                 'text': {'vi': vi, 'en': en}, 'depth': 'core' if m['core'] else 'extra', 'status': status, 'sources': sources or mine}
             if status != 'cross_checked':      # (shown nowhere: the sources name different things)
                 facts.append(f)
                 return fid
@@ -333,7 +339,9 @@ for MID, REGION in (('head_muscles', 'head'), ('neck_muscles', 'neck'), ('larynx
     if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):           # (the question tool owns this once it runs)
         write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
     write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': ('Laryngeal cartilages' if REGION == 'larynx' else 'Muscles no other pack names') + ': tools/head_neck/build_content.py', 'entities': ents})
-    write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origin/insertion rows (tools/head_neck/data.py)', 'relations': rels, 'notes': []})
+    # (the origins, insertions and nerves of this file are completed by tools/relations/muscles.py: run it after this tool,
+    # then names.py, across.mjs and tools/soft_questions/build.py; see tools/relations/README.md)
+    write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'origins, insertions and nerves of the muscles that no bone or nerve pack says (table: tools/relations/muscle_ends.py, written by muscles.py)', 'relations': rels, 'notes': []})
     write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': LABEL[MID],
                             'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                             'features': {'relations': True},

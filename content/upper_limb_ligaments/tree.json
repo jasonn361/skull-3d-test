@@ -24,7 +24,7 @@
        "kind": "group",
        "id": "lgg_sternoclavicular",
        "label": {
-        "vi": "Khớp ức–đòn",
+        "vi": "Khớp ức – đòn",
         "en": "Sternoclavicular joint"
        },
        "card": "lgg.sternoclavicular",
@@ -41,7 +41,7 @@
        "kind": "group",
        "id": "lgg_acromioclavicular",
        "label": {
-        "vi": "Khớp cùng vai–đòn",
+        "vi": "Khớp cùng vai – đòn",
         "en": "Acromioclavicular joint"
        },
        "card": "lgg.acromioclavicular",
@@ -110,7 +110,7 @@
        "kind": "group",
        "id": "lgg_distal_radioulnar",
        "label": {
-        "vi": "Khớp quay–trụ dưới",
+        "vi": "Khớp quay – trụ dưới",
         "en": "Distal radioulnar joint"
        },
        "card": "lgg.distal_radioulnar",
@@ -140,7 +140,7 @@
        "kind": "group",
        "id": "lgg_radiocarpal",
        "label": {
-        "vi": "Khớp quay–cổ tay",
+        "vi": "Khớp quay – cổ tay",
         "en": "Radiocarpal joint"
        },
        "card": "lgg.radiocarpal",
@@ -189,7 +189,7 @@
        "kind": "group",
        "id": "lgg_carpometacarpal",
        "label": {
-        "vi": "Khớp cổ tay–bàn tay",
+        "vi": "Khớp cổ tay – bàn tay",
         "en": "Carpometacarpal joints"
        },
        "card": "lgg.carpometacarpal",
@@ -216,7 +216,7 @@
        "kind": "group",
        "id": "lgg_metacarpophalangeal",
        "label": {
-        "vi": "Khớp đốt bàn–đốt ngón tay",
+        "vi": "Khớp đốt bàn – đốt ngón tay",
         "en": "Metacarpophalangeal joints"
        },
        "card": "lgg.metacarpophalangeal",

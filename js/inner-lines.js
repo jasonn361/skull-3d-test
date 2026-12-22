@@ -29,9 +29,12 @@ const CREASE_DEG = {
 const MIN_RUN = { low: 0.006, medium: 0.005, full: 0.0045 };
 // muscles: only folds that run on (short dashes on a smoothly shaded belly or sheet read as dirt)
 const MIN_RUN_MUSCLE = 0.025;
-// organs have the outline alone: a lung, a sac or a heart chamber has no sharp fold of its own, and the rings of the
-// airway show in the shading (their many small folds came out as broken dashes)
-const SMOOTH = new Set( [ 'organ' ] );
+// (2026-12-22, asked: thin vessels looked nearly black, "red and blue should stay readable") a nerve
+// or a vessel is a smooth tube: the edges between its facets are no folds. Drawn as lines, three or
+// four of them ran along a branch two pixels wide and left nothing of its colour. They take none.
+// Organs too have the outline alone: a lung, a sac or a heart chamber has no sharp fold of its own, and the rings of
+// the airway show in the shading (their many small folds came out as broken dashes).
+const SMOOTH = new Set( [ 'nerve', 'vessel', 'organ' ] );
 const NO_LINES = { n: 0, a: new Float32Array( 0 ), b: new Float32Array( 0 ), n1: new Float32Array( 0 ), n2: new Float32Array( 0 ) };
 // The table of the parts, a float texture: a column for each part, rows of PART_COLS parts, two texels
 // each (its offset and 1 = drawn; below it its ink). A view may hold any number of parts. (2026-12-22:

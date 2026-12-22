@@ -876,6 +876,8 @@ body:has(#parts-drawer:not([hidden])) #cut-bar { left: min(calc(var(--safe-l) + 
    does not scroll (the strip under a sheet dragged up must show). ---- */
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
   #card:not(.peek):not(.measuring):not(.dragging) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+  /* (where it stands is set by the app: Chromium, unlike an iPad, would move it when the way back appears above the name) */
+  #card { overflow-anchor: none; }
   /* (2026-12-21, person: "you remove the blue highlight". A solid sheet that scrolls made Chromium count the 3D
      picture above it as covered and leave its top undrawn after a pick: the picked bone and its blue outline
      vanished. A sheet a hair short of solid (0.4%, the same colour to the eye), and its sticky top rows, are not counted as covering.) */

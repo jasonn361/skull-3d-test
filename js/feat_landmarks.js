@@ -1,6 +1,6 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { $, notice } from './ui.js';
+import { $, cardScroll, leadCard, notice, scrollCard } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
@@ -199,9 +199,11 @@ class LandmarkFeature {
       this.sync();
     } );
 
-    // select= names an entry, or a card (a part found from another region: index.json holds card ids)
-    const asked = params.get( 'select' );
-    const target = this.byId.has( asked ) ? asked : this.byCard.get( asked )?.[ 0 ]?.id || asked;
+    // select= names an entry, or a card (a part found from another region: index.json holds card ids; side=l: its
+    // entry on the bone of the left side, where the model has one)
+    const asked = params.get( 'select' ), cards = this.byCard.get( asked ) || [];
+    const left = params.get( 'side' ) === 'l' ? cards.find( ( entry ) => entry.part.endsWith( '_l' ) ) : null;
+    const target = left?.id || ( this.byId.has( asked ) ? asked : cards[ 0 ]?.id || asked );
     if ( ! this.select( target, { source: 'url', ms: 0 } ) && params.get( 'tab' ) === 'landmarks' ) {
       this.card.showTab( 'landmarks' );
     }
@@ -341,6 +343,9 @@ class LandmarkFeature {
     const covered = organ ? !! beside : probing && ! whole && this.pins.covered( id, probing );
     if ( covered ) this.viewer.isolate( entry.part, beside?.ids );
 
+    // where the tab's list stands, for the way back to it (opened from another landmark of it: as it was)
+    if ( this.viewer.selected !== entry.part || this.card.active !== 'landmarks' ) this.listAt = null;
+    else if ( ! this.active ) this.listAt = cardScroll();
     const previousAddress = this.addressed;
     this.addressed = ( source === 'url' && entry.card.depth !== 'core' ) || previousAddress === id ? id : null;
     this.active = id;
@@ -353,7 +358,7 @@ class LandmarkFeature {
     this.card.showTab( 'landmarks' );
     if ( needsRefresh ) this.host.refreshCard();
     this.host.revealCard();
-    this.card.body.scrollTop = 0;
+    leadCard( this.panel.querySelector( '.landmark-card' ) ); // (upright the tab's switches go up under the tabs)
     if ( previousAddress !== this.addressed ) this.refreshTree();
     this.app.tree.ui.revealChild( entry.part, id, ! $( 'parts-drawer' ).hidden );
     this.markTreeSelection();
@@ -455,8 +460,9 @@ class LandmarkFeature {
   }
 
   closeLandmark() {
-    if ( this.card.active !== 'landmarks' || this.card.group || this.card.card.hidden ) return false;
-    return this.beforePartPick();
+    if ( this.card.active !== 'landmarks' || this.card.group || this.card.card.hidden || ! this.beforePartPick() ) return false;
+    scrollCard( this.listAt || undefined );
+    return true;
   }
 
   beforePartPick() {

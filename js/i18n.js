@@ -171,6 +171,10 @@ const SECTION_TEXT = {
   // brief 64 fix: the hyoid's main region (its card's "home" is "hyoid"; the tree has no region by that id).
   // The vi text is a draft for the Vietnamese reader (brief 13).
   region_hyoid: {"vi": "Xương móng", "en": "Hyoid bone"},
+  // (the same for the muscles of the head and neck in the skull's views, whose list has them under one heading: the
+  // words are those of their own list, content/head_muscles/tree.json)
+  region_head_face: {"vi": "Đầu mặt", "en": "Head and face"},
+  region_neck: {"vi": "Cổ", "en": "Neck"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
   tab_landmarks: {"vi": "Mốc", "en": "Landmarks"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},
@@ -266,6 +270,7 @@ const SECTION_TEXT = {
   q_name_it_muscle: {"vi": "Cơ được tô sáng là cơ nào?", "en": "Which muscle is highlighted?"},
   q_name_it_ligament: {"vi": "Dây chằng được tô sáng là dây chằng nào?", "en": "Which ligament is highlighted?"},
   q_name_it_nerve: {"vi": "Dây thần kinh được tô sáng là dây thần kinh nào?", "en": "Which nerve is highlighted?"},
+  q_name_it_vessel: {"vi": "Mạch máu được tô sáng là mạch máu nào?", "en": "Which blood vessel is highlighted?"},
   q_name_it_part: {"vi": "Phần được tô sáng là phần nào?", "en": "Which part is highlighted?"},
   q_name_it_parts: {"vi": "Những phần được tô sáng là phần nào?", "en": "Which parts are highlighted?"},
   q_right: {"vi": "Đúng", "en": "Correct"},
@@ -538,6 +543,9 @@ const SECTION_TEXT = {
   rel_group_joints: {"vi": "Khớp và xương kề bên", "en": "Joints and neighbouring bones"},
   rel_group_ligaments: {"vi": "Dây chằng", "en": "Ligaments"},
   rel_group_muscles: {"vi": "Cơ bám", "en": "Muscles attached"},
+  // on a nerve's and a vessel's card: the muscles it supplies (VTT's words: "chi phối", "cấp máu cho")
+  rel_group_muscles_nerve: {"vi": "Cơ được chi phối", "en": "Muscles supplied"},
+  rel_group_muscles_vessel: {"vi": "Cơ được cấp máu", "en": "Muscles supplied"},
   rel_group_nerves: {"vi": "Thần kinh", "en": "Nerves"},
   rel_group_vessels: {"vi": "Mạch máu", "en": "Vessels"},
   rel_group_spaces: {"vi": "Khoang, hố, tuyến", "en": "Spaces and glands"},
@@ -994,7 +1002,7 @@ export function whyLine( name, text ) {
 const PROPER_START = /^(Angle|Sharpey|Havers|Haversian|Volkmann|Gerdy|Spee|Wilson|Lister|Luschka|Chassaignac|Highmore|Spix|Achilles|Frankfurt|Palmer|Universal|Safari|Chrome|Edge|Apple|Pencil|Cornell|Latin|English|Vietnamese|iPad)\b/u;
 export function inSentence( value, before ) {
   const v = String( value );
-  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
+  if ( ! before || /[.!?:;“"'‘(\[«—–\-•·/…>+=›‹←→\n]\s*$/.test( before ) || ! /\S/.test( before ) ) return v;
   const m = v.match( /^(\p{Lu})(\p{Ll}[\p{L}\p{M}]*)/u );
   if ( ! m || PROPER_START.test( v ) ) return v;
   return v.charAt( 0 ).toLocaleLowerCase( lang ) + v.slice( 1 );

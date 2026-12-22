@@ -113,7 +113,7 @@ INFO = {
         'o': ('the lumbar vertebrae (bodies and transverse processes) and T12', 'các đốt sống thắt lưng (thân và mỏm ngang) và đốt sống ngực XII', [X, W]),
         'i': ('the lesser trochanter of the femur, with iliacus', 'mấu chuyển bé xương đùi, cùng cơ chậu', [AT, W]),
         'a': ('flexes the thigh at the hip', 'gấp đùi tại khớp hông', [AT, X]),
-        'n': ('anterior rami of the lumbar nerves (L1-L3)', 'nhánh trước các thần kinh thắt lưng (L1-L3)', [AT, W]),
+        'n': ('anterior rami of the lumbar nerves (L1–L3)', 'nhánh trước các thần kinh thắt lưng (L1–L3)', [AT, W]),
         'b': ('mainly the iliolumbar artery', 'chủ yếu động mạch chậu thắt lưng', ['kh-iliopsoas-muscle', W])},
     # anterior thigh
     'sartorius': {
@@ -286,8 +286,8 @@ INFO = {
     # foot, dorsum
     'extensor_digitorum_brevis': {
         'o': ('the calcaneus and the inferior extensor retinaculum', 'xương gót và mạc giữ gân duỗi dưới', [FT, X, W]),
-        'i': ('the long extensor tendons of toes 2-4', 'các gân duỗi dài của ngón chân II-IV', [FT, W]),
-        'a': ('extends toes 2-4', 'duỗi các ngón chân II-IV', [FT, X]),
+        'i': ('the long extensor tendons of toes 2–4', 'các gân duỗi dài của ngón chân II–IV', [FT, W]),
+        'a': ('extends toes 2–4', 'duỗi các ngón chân II–IV', [FT, X]),
         'n': ('deep fibular nerve', 'thần kinh mác sâu', [FT, W]),
         'b': ('dorsalis pedis artery', 'động mạch mu chân', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'extensor_hallucis_brevis': {
@@ -336,7 +336,7 @@ INFO = {
         'n': ('medial plantar nerve', 'thần kinh gan chân trong', [FT, W]),
         'b': ('medial plantar artery', 'động mạch gan chân trong', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'adductor_hallucis': {
-        'o': ('oblique head: bases of metatarsals 2-4; transverse head: the ligaments of the metatarsophalangeal joints', 'đầu chéo: nền xương đốt bàn chân II-IV; đầu ngang: dây chằng các khớp bàn ngón', [FT, X, W]),
+        'o': ('oblique head: bases of metatarsals 2–4; transverse head: the ligaments of the metatarsophalangeal joints', 'đầu chéo: nền xương đốt bàn chân II–IV; đầu ngang: dây chằng các khớp bàn ngón', [FT, X, W]),
         'i': ('the lateral side of the base of the proximal phalanx of the big toe', 'mặt ngoài nền đốt gần ngón chân cái', [FT, W]),
         'a': ('adducts the big toe and supports the transverse arch', 'khép ngón chân cái và đỡ vòm ngang gan chân', [FT, X]),
         'n': ('deep branch of the lateral plantar nerve', 'nhánh sâu thần kinh gan chân ngoài', [FT, W]),
@@ -349,15 +349,15 @@ INFO = {
         'b': ('lateral plantar artery', 'động mạch gan chân ngoài', ['sp-foot-muscles', 'rp-fdmb-foot', 'kh-fdmb-foot'])},
     # layer 4
     'plantar_interossei': {
-        'o': ('the medial sides of metatarsals 3-5', 'mặt trong xương đốt bàn chân III-V', [FT, X]),
-        'i': ('the medial sides of the proximal phalanges of toes 3-5', 'mặt trong đốt gần ngón chân III-V', [FT, W]),
-        'a': ('adduct toes 3-5 and flex them at the metatarsophalangeal joints', 'khép các ngón chân III-V và gấp ở khớp bàn ngón', [FT, W, X]),
+        'o': ('the medial sides of metatarsals 3–5', 'mặt trong xương đốt bàn chân III–V', [FT, X]),
+        'i': ('the medial sides of the proximal phalanges of toes 3–5', 'mặt trong đốt gần ngón chân III–V', [FT, W]),
+        'a': ('adduct toes 3–5 and flex them at the metatarsophalangeal joints', 'khép các ngón chân III–V và gấp ở khớp bàn ngón', [FT, W, X]),
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
         'b': ('plantar metatarsal arteries', 'các động mạch gan đốt bàn chân', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'dorsal_interossei': {
         'o': ('the facing sides of neighbouring metatarsals (each from two)', 'mặt đối diện của hai xương đốt bàn chân kề nhau (mỗi cơ từ hai xương)', [FT, X, W]),
-        'i': ('the proximal phalanges of toes 2-4', 'đốt gần các ngón chân II-IV', [FT, W]),
-        'a': ('abduct toes 2-4 and flex them at the metatarsophalangeal joints', 'dạng các ngón chân II-IV và gấp ở khớp bàn ngón', [FT, X]),
+        'i': ('the proximal phalanges of toes 2–4', 'đốt gần các ngón chân II–IV', [FT, W]),
+        'a': ('abduct toes 2–4 and flex them at the metatarsophalangeal joints', 'dạng các ngón chân II–IV và gấp ở khớp bàn ngón', [FT, X]),
         'n': ('lateral plantar nerve', 'thần kinh gan chân ngoài', [FT, W]),
         'b': ('dorsal metatarsal arteries', 'các động mạch mu đốt bàn chân', ['ttuhsc-leg-foot', 'kh-dorsal-interossei-foot'])},
     # tendon and fascia: attachments and function only (no nerve or vessels of their own)

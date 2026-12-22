@@ -2217,6 +2217,15 @@
    "lang": "en"
   },
   {
+   "id": "kh-adductor-hallucis",
+   "title": "Adductor hallucis muscle",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/adductor-hallucis-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "kh-flexor-hallucis-longus",
    "title": "Flexor hallucis longus muscle",
    "publisher": "kenhub",
@@ -13010,6 +13019,870 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "vi"
+  },
+  {
+   "id": "tyh-mach-mau-chi",
+   "title": "Mạch máu chi trên và mạch máu chi dưới (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/mach-mau-chi-tren-va-mach-mau-chi-duoi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "tma-lower-limb-arteries",
+   "title": "Arterial Supply to the Lower Limb",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/vessels/arterial-supply/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-lower-limb-veins",
+   "title": "Venous Drainage of the Lower Limb",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/vessels/venous-drainage/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-circulatory-pathways",
+   "title": "Anatomy and Physiology 2e, 20.5 Circulatory pathways (OpenStax)",
+   "publisher": "OpenStax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways",
+   "licence": "CC BY 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-arteries-lower-limb",
+   "title": "Arteries of the lower limb (anatomy tables)",
+   "publisher": "University of Arkansas for Medical Sciences",
+   "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-lower-limb/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-veins-lower-limb",
+   "title": "Selected veins of the lower limb (anatomy tables)",
+   "publisher": "University of Arkansas for Medical Sciences",
+   "url": "https://medicine.uams.edu/neurobiology/education/medical-school-courses/human-structure-module/anatomy-tables/vein-tables/selected-veins-of-the-lower-limb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-venous-drainage-foot",
+   "title": "Venous drainage of the foot",
+   "publisher": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/venous-drainage-of-the-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-genicular-veins",
+   "title": "Genicular veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/genicular-veins-left/24538",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intercapitular-veins-foot",
+   "title": "Intercapitular veins of foot (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/intercapitular-veins-of-foot-left/23350",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-external-pudendal-veins",
+   "title": "External pudendal veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/external-pudendal-veins/25232",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-circumflex-femoral-veins",
+   "title": "Lateral circumflex femoral veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://elsevier.com/resources/anatomy/cardiovascular-system/veins/lateral-circumflex-femoral-veins-right/19295",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-digital-arteries",
+   "title": "Plantar digital arteries (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/plantar-digital-arteries/22589",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "imaios-common-plantar-digital-arteries",
+   "title": "Common plantar digital arteries (IMAIOS e-Anatomy)",
+   "publisher": "IMAIOS",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/common-plantar-digital-arteries-116806088",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-circumflex-femoral-veins",
+   "title": "Medial circumflex femoral veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/medial-circumflex-femoral-veins-right/17427",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-digital-veins",
+   "title": "Plantar digital veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://elsevier.com/resources/anatomy/cardiovascular-system/veins/plantar-digital-veins-right/18730",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-lateral-malleolar-artery",
+   "title": "Anterior lateral malleolar artery (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-lateral-malleolar-artery-left/19537",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-medial-tarsal-arteries",
+   "title": "Medial tarsal arteries (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/medial-tarsal-arteries-left/23189",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-circumflex-iliac-vein",
+   "title": "Superficial circumflex iliac vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/superficial-circumflex-iliac-vein/20241",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-perforating-femoral-arteries",
+   "title": "Perforating femoral arteries (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-femoral-arteries/17942",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-veins-lower-limb",
+   "title": "Veins of the lower limb (Kenhub)",
+   "publisher": "Kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/veins-of-the-lower-limb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-superficial-epigastric-vein",
+   "title": "Superficial epigastric vein",
+   "publisher": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/superficial-epigastric-vein",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-adductor-canal",
+   "title": "The Adductor Canal",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/areas/adductor-canal/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-femoral-artery",
+   "title": "Femoral artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Femoral_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-epigastric-artery",
+   "title": "Superficial epigastric artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_epigastric_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-external-pudendal-artery",
+   "title": "Superficial external pudendal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_external_pudendal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-external-pudendal-artery",
+   "title": "Deep external pudendal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_external_pudendal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-femoral-artery",
+   "title": "Deep femoral artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_femoral_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-circumflex-femoral-artery",
+   "title": "Lateral circumflex femoral artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_circumflex_femoral_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-perforating-arteries",
+   "title": "Perforating arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Perforating_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-popliteal-artery",
+   "title": "Popliteal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Popliteal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-descending-genicular-artery",
+   "title": "Descending genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Descending_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-superior-genicular-artery",
+   "title": "Medial superior genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_superior_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-superior-genicular-artery",
+   "title": "Lateral superior genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_superior_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-middle-genicular-artery",
+   "title": "Middle genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Middle_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-sural-arteries",
+   "title": "Sural arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sural_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-inferior-genicular-artery",
+   "title": "Medial inferior genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_inferior_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-inferior-genicular-artery",
+   "title": "Lateral inferior genicular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_inferior_genicular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-patellar-network",
+   "title": "Patellar network (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Patellar_network",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-tibial-artery",
+   "title": "Anterior tibial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_tibial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsalis-pedis-artery",
+   "title": "Dorsalis pedis artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsalis_pedis_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-tarsal-artery",
+   "title": "Lateral tarsal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_tarsal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-arcuate-artery-of-the-foot",
+   "title": "Arcuate artery of the foot (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arcuate_artery_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-metatarsal-arteries",
+   "title": "Dorsal metatarsal arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_metatarsal_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-digital-arteries-of-foot",
+   "title": "Dorsal digital arteries of foot (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_digital_arteries_of_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-plantar-artery",
+   "title": "Deep plantar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_plantar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-tibial-artery",
+   "title": "Posterior tibial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_tibial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-fibular-artery",
+   "title": "Fibular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fibular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-plantar-artery",
+   "title": "Medial plantar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_plantar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-plantar-artery",
+   "title": "Lateral plantar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_plantar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-arch",
+   "title": "Plantar arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-metatarsal-arteries",
+   "title": "Plantar metatarsal arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_metatarsal_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-gluteal-artery",
+   "title": "Superior gluteal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_gluteal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-gluteal-artery",
+   "title": "Inferior gluteal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_gluteal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-obturator-artery",
+   "title": "Obturator artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Obturator_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-femoral-vein",
+   "title": "Femoral vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Femoral_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-femoral-vein",
+   "title": "Deep femoral vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_femoral_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-popliteal-vein",
+   "title": "Popliteal vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Popliteal_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-tibial-vein",
+   "title": "Anterior tibial vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_tibial_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-tibial-vein",
+   "title": "Posterior tibial vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_tibial_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-fibular-veins",
+   "title": "Fibular veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fibular_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-venous-arch",
+   "title": "Plantar venous arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_venous_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-metatarsal-veins",
+   "title": "Plantar metatarsal veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_metatarsal_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-digital-veins",
+   "title": "Plantar digital veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_digital_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-gluteal-veins",
+   "title": "Superior gluteal veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_gluteal_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-gluteal-veins",
+   "title": "Inferior gluteal veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_gluteal_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-digital-veins-of-the-foot",
+   "title": "Dorsal digital veins of the foot (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_digital_veins_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-great-saphenous-vein",
+   "title": "Great saphenous vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_saphenous_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-small-saphenous-vein",
+   "title": "Small saphenous vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Small_saphenous_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-circumflex-iliac-artery",
+   "title": "Superficial circumflex iliac artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_circumflex_iliac_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-circumflex-iliac-vein",
+   "title": "Superficial circumflex iliac vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_circumflex_iliac_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-tibial-recurrent-artery",
+   "title": "Anterior tibial recurrent artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_tibial_recurrent_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-tibial-recurrent-artery",
+   "title": "Posterior tibial recurrent artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_tibial_recurrent_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-medial-malleolar-artery",
+   "title": "Anterior medial malleolar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_medial_malleolar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-lateral-malleolar-artery",
+   "title": "Anterior lateral malleolar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_lateral_malleolar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-tarsal-arteries",
+   "title": "Medial tarsal arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_tarsal_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-circumflex-fibular-artery",
+   "title": "Circumflex fibular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Circumflex_fibular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-costochondral-joint",
+   "title": "Costochondral joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Costochondral_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-costochondral-joint",
+   "title": "Costochondral joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/costochondral-joint-junction",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-costochondral-joint",
+   "title": "Costochondral joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/50869",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-midcarpal-joint",
+   "title": "Midcarpal joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Midcarpal_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intercarpal-joints",
+   "title": "Intercarpal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intercarpal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intermetacarpal-joints",
+   "title": "Intermetacarpal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intermetacarpal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-intrinsic-back-muscles",
+   "title": "Intrinsic back muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/intrinsic-back-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-serratus-posterior",
+   "title": "Serratus posterior muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/serratus-posterior-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-quadratus-lumborum",
+   "title": "Quadratus lumborum muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/quadratus-lumborum-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-psoas-major",
+   "title": "Psoas major muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/psoas-major-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-ischiocavernosus",
+   "title": "Ischiocavernosus muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/ischiocavernosus-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-interspinales",
+   "title": "Interspinales muscles (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/interspinales-muscles",
+   "licence": "CC BY-NC-SA 3.0; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-multifidus",
+   "title": "Multifidus muscles (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/muscular-system/muscles-of-back/multifidus-muscles/18007",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyzone-multifidus",
+   "title": "Multifidus (AnatomyZone)",
+   "publisher": "anatomyzone",
+   "url": "https://anatomyzone.com/back/muscles/multifidus/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-longus-colli",
+   "title": "Longus colli muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Longus_colli_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-extensor-indicis",
+   "title": "Extensor indicis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extensor_indicis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-pollicis-brevis",
+   "title": "Flexor pollicis brevis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_pollicis_brevis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lumbricals-foot",
+   "title": "Lumbricals of the foot (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbricals_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lumbricals-hand",
+   "title": "Lumbricals of the hand (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lumbricals_of_the_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "kh-flexor-digitorum-superficialis",
+   "title": "Flexor digitorum superficialis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/flexor-digitorum-superficialis-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
   },
   {
    "id": "tma-heart-chambers",

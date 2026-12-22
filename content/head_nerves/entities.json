@@ -186,6 +186,198 @@
     ]
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "ethmoid_bone.cribriform_plate",
+   "layer": "bone",
+   "external": true,
+   "part": "ethmoid_bone",
+   "names": {
+    "vi": "mảnh sàng",
+    "en": "cribriform plate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ethmoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sàng",
+    "en": "ethmoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.optic_canal",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "ống thị giác",
+    "en": "optic canal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bướm",
+    "en": "sphenoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.superior_orbital_fissure",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "khe ổ mắt trên",
+    "en": "superior orbital fissure"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.foramen_rotundum",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "lỗ tròn",
+    "en": "foramen rotundum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.infraorbital_foramen",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "lỗ dưới ổ mắt",
+    "en": "infraorbital foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm trên",
+    "en": "maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.foramen_ovale",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "lỗ bầu dục",
+    "en": "foramen ovale"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.mandibular_foramen",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "lỗ hàm dưới",
+    "en": "mandibular foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm dưới",
+    "en": "mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.mental_foramen",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "lỗ cằm",
+    "en": "mental foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.internal_acoustic_meatus",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "lỗ ống tai trong",
+    "en": "internal acoustic meatus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.stylomastoid_foramen",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "lỗ trâm – chũm",
+    "en": "stylomastoid foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "jugular_foramen",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "lỗ tĩnh mạch cảnh",
+    "en": "jugular foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.hypoglossal_canal",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "ống thần kinh hạ thiệt",
+    "en": "hypoglossal canal"
+   },
+   "vi_status": "checked"
   }
  ]
 }

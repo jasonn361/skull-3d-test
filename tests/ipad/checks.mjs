@@ -1468,6 +1468,32 @@ export const CHECKS = [
           t.ok( ok, lang + ': ' + sel + ' scrolls into reach inside the card' );
         }
         await t.shot( 'cardtext-' + lang, page );
+        if ( lang === 'vi' ) {
+          // (since 9.20.7 the whole sheet scrolls: a card opened from low in the one before stayed scrolled down, its
+          // first lines out of sight above the tabs) with the card at its buttons: a tab, a landmark low in the list,
+          // another part each start at their top
+          const low = () => page.evaluate( () => { const c = document.getElementById( 'card' ); c.scrollTop = c.scrollHeight; return c.scrollTop; } );
+          const start = () => page.evaluate( () => { const tabs = document.getElementById( 'card-tabs' ).getBoundingClientRect(), panel = [ ...document.querySelectorAll( '#card-body > [role=tabpanel]' ) ].find( ( e ) => ! e.hidden );
+            // (a landmark's own card comes first, the tab's switches above it are scrolled up)
+            return { tab: panel.id, above: Math.round( tabs.bottom - ( panel.querySelector( '.landmark-card' ) || panel ).getBoundingClientRect().top ), selected: window.skullApp.viewer.selected, landmark: window.skullApp.landmarks?.active || null }; } );
+          const from = [ await low() ];
+          await page.locator( '#card-tab-landmarks' ).tap(); await page.waitForTimeout( 500 );
+          const tab = await start();
+          const row = page.locator( '#card-panel-landmarks .landmark-row' ).last();
+          await row.evaluate( ( e ) => e.scrollIntoView( { block: 'end' } ) );
+          from.push( await page.evaluate( () => document.getElementById( 'card' ).scrollTop ) );
+          await row.tap(); await page.waitForTimeout( 800 );
+          const place = await start();
+          await page.locator( '.landmark-back' ).tap(); await page.waitForTimeout( 500 );
+          const list = await page.evaluate( () => document.getElementById( 'card' ).scrollTop );
+          await row.tap(); await page.waitForTimeout( 500 );
+          from.push( await low() );
+          await page.evaluate( () => { const v = window.skullApp.viewer; v.select( [ ...v.parts.keys() ].find( ( id ) => id !== v.selected && ! v.parts.get( id ).hidden && /_r$/.test( id ) ) ); } );
+          await page.waitForTimeout( 800 );
+          const part = await start();
+          t.ok( from.every( ( y ) => y > 60 ) && tab.tab === 'card-panel-landmarks' && !! place.landmark && part.selected !== tab.selected && [ tab, place, part ].every( ( s ) => Math.abs( s.above ) <= 1 ) && Math.abs( list - from[ 1 ] ) <= 1,
+            'a tab, a landmark and another part opened from low in the card start at their first line, and "‹ Mốc" goes back to the same place of the list', JSON.stringify( { from, tab, place, list, part } ) );
+        }
         await ctx.close();
       }
     },
@@ -1689,7 +1715,7 @@ export const CHECKS = [
   {
     // (2026-12-22) The review asked "Which bone is highlighted?" about a cartilage of the larynx, the rib
     // cartilages, a muscle, a ligament and a nerve. A "name it" names the kind of thing it asks about: a bone
-    // only for a bone, a tooth for a tooth, a cartilage, muscle, ligament or nerve for those, and "which part"
+    // only for a bone, a tooth for a tooth, a cartilage, muscle, ligament, nerve or blood vessel for those, and "which part"
     // for a part with no kind (a joint capsule among the ligaments, a tendon among the muscles).
     // On the engine: every question's wording against what the model's own manifest says the part is (its
     // layer; a tooth by its material), with every member of a group counted. On the screen, in Vietnamese and
@@ -1700,12 +1726,14 @@ export const CHECKS = [
     async run( t ) {
       // how the prompt of each kind reads: [ Vietnamese, English ]
       const SAYS = { bone: [ /^(Những )?xương /i, /\bbones?\b/i ], tooth: [ /^(Những )?răng /i, /\b(tooth|teeth)\b/i ], cartilage: [ /^(Những )?sụn /i, /\bcartilages?\b/i ],
-        muscle: [ /^Cơ /, /\bmuscle\b/i ], ligament: [ /^Dây chằng /, /\bligament\b/i ], nerve: [ /^Dây thần kinh /, /\bnerve\b/i ], part: [ /^(Những )?phần /i, /\bparts?\b/i ] };
+        muscle: [ /^Cơ /, /\bmuscle\b/i ], ligament: [ /^Dây chằng /, /\bligament\b/i ], nerve: [ /^Dây thần kinh /, /\bnerve\b/i ], vessel: [ /^Mạch máu /, /\bblood vessel\b/i ], part: [ /^(Những )?phần /i, /\bparts?\b/i ] };
       const BONE = [ /xương/i, /\bbones?\b/i ];
       // the kinds each view must have questions of (a view that lost them cannot pass): the skull with the
       // larynx's cartilages and the teeth; the thorax with every soft layer and the rib cartilages (asked as
-      // "which parts": their other choices are groups of ribs, so "which cartilages" would give the answer away)
-      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'part' ] ] ];
+      // "which parts": their other choices are groups of ribs, so "which cartilages" would give the answer away); the leg
+      // with its arteries and veins
+      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'part' ] ],
+        [ 'mix-lower_limb--bone-vessel', [ 'bone', 'vessel' ] ] ];
       const ready = ( p ) => p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
       for ( const [ id, need ] of VIEWS ) {
         const { ctx, page: p } = await t.open( '?section=' + id + '&lang=vi' );
@@ -1721,7 +1749,7 @@ export const CHECKS = [
             const f = window.skullApp.review, e = f?.engine;
             if ( ! e ) return null;
             const KIND = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
-              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_part: 'part', q_name_it_parts: 'part' };
+              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part' };
             const isA = new Map();
             for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.layer || 'bone' ); }
             const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
@@ -2070,6 +2098,140 @@ export const CHECKS = [
         t.ok( ! found.title.size, tag + ': no Title Case or stray capitals in labels', [ ...found.title ].slice( 0, 10 ).join( ' | ' ) );
         await ctx.close();
       }
+    },
+  },
+  {
+    // The rows of the Relations tab (coordinator, 2026-12-22: "Add a check that no Relations row says 'not in 3D'
+    // for a part the app has"). First the data of every pack (tools/relations/check.mjs), then one tap on each
+    // kind of arrow: to a part of the model, to a place painted on it, to a whole of another view, to a part of a
+    // layer that is off, to a part of a region that is not loaded.
+    id: 'relations', title: 'Relations tab: every row opens the part it names, none says "not in 3D" for a part the app has', orientations: [ 'portrait' ],
+    query: '?section=lower_limb&lang=vi&select=femur_r&tab=relations',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const r = spawnSync( process.execPath, [ path.join( repo, 'tools', 'relations', 'check.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( r.status === 0, 'data: every row of every pack is listed, under its heading, once, and leads to what it names when the app has it (tools/relations/check.mjs)',
+        ( r.stdout || r.stderr || '' ).trim().split( '\n' ).slice( 0, 10 ).join( ' | ' ) );
+      const tab = '#card-panel-relations';
+      // (an arrow or "Chưa có 3D" is drawn once the list of what the page has not loaded is read)
+      const ready = ( p ) => p.waitForFunction( () => { const f = window.skullApp?.relations; return !! f && !! document.querySelector( '#card-panel-relations .rel-grp' ) && f.host.findUnloaded( 'femur', null ) !== undefined; }, null, { timeout: 60000 } );
+      const open = async ( p, group ) => {
+        const head = p.locator( `${ tab } .rel-grp[data-group="${ group }"] .rel-grp-head` );
+        if ( await head.getAttribute( 'aria-expanded' ) !== 'true' ) { await head.tap(); await p.waitForTimeout( 400 ); }
+        return p.evaluate( () => [ ...document.querySelectorAll( '#card-panel-relations .rel-row' ) ].map( ( row ) => ( { other: row.dataset.other, name: row.querySelector( '.rel-row-name' )?.textContent.trim() || '',
+          go: !! row.querySelector( '.rel-go' ), no3d: !! row.querySelector( '.rel-no3d' ), ...row.querySelector( '.rel-go' )?.dataset } ) ) );
+      };
+      const go = ( p, other ) => p.locator( `${ tab } .rel-row[data-other="${ other }"] .rel-go` ).first().tap();
+      const groups = ( p ) => p.evaluate( () => [ ...document.querySelectorAll( '#card-panel-relations .rel-grp' ) ].map( ( box ) => ( { id: box.dataset.group, name: box.querySelector( '.rel-grp-name' ).textContent.trim(), rows: ! box.classList.contains( 'empty' ) } ) ) );
+      const state = ( p ) => p.evaluate( () => { const a = window.skullApp, v = a.viewer, back = document.getElementById( 'card-back' );
+        return { section: a.section.id, selected: v.selected || null, tab: a.sectionCard?.active || null, open: a.relations.current || null, whole: a.sectionCard?.group || null, place: a.landmarks?.active || null,
+          lit: v._tints ? [ ...v._tints.keys() ].sort() : [], back: !! back && ! back.hidden && back.getBoundingClientRect().height >= 40, off: [ ...v.layerOff ],
+          title: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' }; } );
+      const until = ( p, fn, arg ) => p.waitForFunction( fn, arg, { timeout: 30000 } ).catch( () => {} );
+      // what of these the card shows: its middle is not scrolled out, nor under the card's top rows
+      const inSight = ( p, list ) => p.evaluate( ( list ) => list.map( ( sel ) => { const e = document.querySelector( sel ), r = e?.getBoundingClientRect(), top = r?.height ? document.elementFromPoint( r.left + Math.min( 20, r.width / 2 ), r.top + r.height / 2 ) : null; return !! top && ( e === top || e.contains( top ) ); } ), list );
+      const away = async ( p, other ) => {
+        await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), go( p, other ) ] );
+        await L.waitReady( p );
+        await until( p, () => !! window.skullApp?.relations );
+      };
+
+      const bones = async () => {
+        // 1. the femur, only the leg's bones loaded: a row for every muscle, ligament and bone, each with its arrow
+        const p = t.page;
+        await L.dismissHints( p );
+        await ready( p );
+        await p.locator( '#rel-depth [data-depth="all"]' ).tap();
+        const bare = [];
+        let seen = 0;
+        for ( const group of ( await groups( p ) ).filter( ( g ) => g.rows && g.id !== 'clinical' ) ) {
+          for ( const row of await open( p, group.id ) ) { seen ++; if ( ! row.go || row.no3d ) bare.push( group.id + ' ' + row.other ); }
+        }
+        t.ok( seen > 25 && ! bare.length, 'femur, only bones loaded: every row leads to its part, also to muscles and ligaments that are not in the view', JSON.stringify( { seen, bare } ) );
+        await t.shot( 'relations-femur' );
+        // 2. to another bone of the model, and back
+        await open( p, 'joints' );
+        await go( p, 'joint.hip' );
+        await until( p, () => window.skullApp.viewer.selected === 'hip_bone_r' );
+        const hip = await state( p );
+        t.ok( hip.selected === 'hip_bone_r' && hip.tab === 'relations' && hip.back, 'the hip joint\'s row goes to the hip bone, with a way back', JSON.stringify( hip ) );
+        await p.locator( '#card-back' ).tap();
+        await until( p, () => window.skullApp.viewer.selected === 'femur_r' );
+        const femur = await state( p );
+        t.ok( femur.selected === 'femur_r' && femur.tab === 'relations' && femur.open === 'joints' && ! femur.back, 'back: the femur, its Relations tab and its open group', JSON.stringify( femur ) );
+        // 3. to a space painted on the bone, and back
+        await open( p, 'spaces' );
+        await go( p, 'space.popliteal_fossa' );
+        await until( p, () => !! window.skullApp.landmarks?.active );
+        const fossa = await state( p );
+        t.ok( String( fossa.place ).startsWith( 'space.popliteal_fossa' ) && fossa.tab === 'landmarks' && fossa.back, 'the popliteal fossa\'s row opens the fossa where it is painted', JSON.stringify( fossa ) );
+        const top = await inSight( p, [ '#card-back', '#card .card-head h2', '#card-panel-landmarks .landmark-card' ] );
+        t.ok( top.every( Boolean ), 'its card starts at the top: the way back, the bone and the fossa are in sight', JSON.stringify( top ) );
+        await t.shot( 'relations-popliteal-fossa' );
+        await p.locator( '#card-back' ).tap();
+        await until( p, () => ! window.skullApp.landmarks?.active );
+        const again = await state( p );
+        const row = await inSight( p, [ `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go`, `${ tab } .rel-grp[data-group="spaces"] .rel-grp-head` ] );
+        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place && row.every( Boolean ), 'back from the fossa: the femur\'s Relations tab again, scrolled to where it was', JSON.stringify( { ...again, row } ) );
+        // 4. to a whole of a layer that is not loaded: the iliopsoas is two muscles, both lit
+        await open( p, 'muscles' );
+        await away( p, 'muscle.iliopsoas' );
+        await until( p, () => ( window.skullApp.viewer._tints?.size || 0 ) > 0 );
+        const psoas = await state( p );
+        t.ok( psoas.section === 'leg_muscles_view' && psoas.whole === 'm_iliopsoas' && ! psoas.selected && psoas.lit.join() === 'muscle.iliacus_r,muscle.psoas_major_r' && psoas.title === 'Cơ thắt lưng chậu',
+          'the iliopsoas\' row opens the leg with its muscles: the card of the whole, both its muscles lit', JSON.stringify( psoas ) );
+        await t.shot( 'relations-iliopsoas' );
+        t.ok( ! p.problems.length, 'no errors on the way', p.problems.slice( 0, 6 ).join( ' | ' ) );
+      };
+
+      // 5. an artery, the muscles loaded but switched off: they are "supplied", not "attached", and the tap turns them on
+      const artery = async () => {
+        const { ctx, page: q } = await t.open( '?section=mix-lower_limb--bone-muscle-vessel&lang=vi&off=muscle&select=artery.superior_gluteal_r&tab=relations' );
+        await L.dismissHints( q );
+        await ready( q );
+        const heads = await groups( q ), said = heads.find( ( g ) => g.id === 'muscles' );
+        t.ok( said?.name === 'Cơ được cấp máu' && ! heads.some( ( g ) => g.id === 'attachments' ), 'an artery\'s muscles stand under "Cơ được cấp máu"; it has no "Chỗ bám"', JSON.stringify( heads ) );
+        const rows = await open( q, 'muscles' ), was = await state( q );
+        t.ok( rows.length > 1 && rows.every( ( row ) => row.go && ! row.no3d ) && was.off.includes( 'muscle' ), 'the muscles are off, and every one has its arrow', JSON.stringify( { rows, off: was.off } ) );
+        await go( q, 'muscle.gluteus_maximus' );
+        await until( q, () => window.skullApp.viewer.selected === 'muscle.gluteus_maximus_r' );
+        const on = await state( q );
+        t.ok( on.selected === 'muscle.gluteus_maximus_r' && ! on.off.includes( 'muscle' ) && on.back, 'a tap turns the muscles on and selects the gluteus maximus', JSON.stringify( on ) );
+        await t.shot( 'relations-layer-on', q );
+        // (its nerve is said by the nerves' pack, its origins on the sacrum and the coccyx by the pelvis's: listed all the
+        // same, and at once: a muscle's own attachments are Core on its card, though they are extra rows on the bones')
+        const lacks = [], core = await q.locator( '#rel-depth [data-depth="core"]' ).getAttribute( 'aria-pressed' );
+        for ( const [ group, ids ] of [ [ 'nerves', [ 'nerve.inferior_gluteal' ] ], [ 'attachments', [ 'sacrum', 'coccyx', 'femur.gluteal_tuberosity' ] ] ] ) {
+          const list = await open( q, group );
+          for ( const id of ids ) if ( ! list.some( ( row ) => row.other === id && row.go && row.name ) ) lacks.push( group + ' ' + id );
+        }
+        t.ok( ! lacks.length && core === 'true', 'the gluteus maximus lists its nerve, though the nerves are not in the view, and its origins on bones of another region, all before "Đầy đủ" is asked for', JSON.stringify( { core, lacks } ) );
+        t.ok( ! q.problems.length, 'no errors on the artery\'s page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      };
+      // 6. a muscle of the neck: its origins are bones of other regions, listed as its attachments all the same
+      const neck = async () => {
+        const { ctx, page: q } = await t.open( '?section=mix-skull--bone-muscle&lang=vi&select=muscle.sternocleidomastoid_r&tab=relations' );
+        await L.dismissHints( q );
+        await ready( q );
+        const rows = await open( q, 'attachments' );
+        t.ok( [ 'manubrium', 'clavicle', 'temporal_bone.mastoid_process', 'occipital_bone.superior_nuchal_line' ].every( ( id ) => rows.some( ( row ) => row.other === id && row.go && row.name ) ) && ! rows.some( ( row ) => row.no3d ),
+          'the sternocleidomastoid: both origins and both insertions stand under "Chỗ bám", each with its arrow', JSON.stringify( rows ) );
+        await t.shot( 'relations-sternocleidomastoid', q );
+        await away( q, 'manubrium' );
+        await until( q, () => window.skullApp.viewer.selected === 'manubrium' );
+        const chest = await state( q );
+        t.ok( chest.section === 'thorax' && chest.selected === 'manubrium', 'the manubrium\'s row opens the rib cage with the manubrium selected', JSON.stringify( chest ) );
+        await q.locator( '#card-tab-relations' ).tap();
+        await ready( q );
+        const muscles = ( await groups( q ) ).some( ( g ) => g.id === 'muscles' && g.rows ) ? await open( q, 'muscles' ) : [];
+        t.ok( muscles.some( ( row ) => row.other === 'muscle.sternocleidomastoid' && row.go && row.name ), 'the manubrium, only the rib cage loaded, lists the sternocleidomastoid too', JSON.stringify( muscles ) );
+        t.ok( ! q.problems.length, 'no errors on the muscle\'s page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      };
+      // (each in a page of its own, side by side: one after the other they take three minutes)
+      const broken = ( await Promise.allSettled( [ bones(), artery(), neck() ] ) ).find( ( r ) => r.status === 'rejected' );
+      if ( broken ) throw broken.reason;
     },
   },
   {

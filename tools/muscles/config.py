@@ -31,7 +31,7 @@ DIR = f'{REGION}_{PLURAL}'
 STEM = PLURAL
 MAT = LAYER
 COLLECTION = {'muscle': '4: Muscular system', 'ligament': '3: Joints', 'nerve': '7: Nervous system & Sense organs',
-              'vessel': '6: Cardiovascular system', 'organ': 'organs',
+              'vessel': '5: Cardiovascular system', 'organ': 'organs',
               'cartilage': '3: Joints'}[LAYER]
 
 
