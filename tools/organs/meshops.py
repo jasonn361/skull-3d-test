@@ -38,6 +38,62 @@ def cut(v, f, point, normal):
     return v, outward(v, f)
 
 
+def capped(v, f):
+    """the mesh with its open rims closed, each one on its own by a fan of triangles round the rim's middle (flat
+    for a flat rim such as the cut end of a tube)"""
+    v = np.asarray(v, dtype=np.float64); f = np.asarray(f, dtype=np.int64)
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    key = np.sort(e, axis=1)
+    _, inv, count = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+    nxt = {int(a): int(b) for a, b in e[count[inv.ravel()] == 1]}          # rim edges, in their triangle's direction
+    extra_v, extra_f = [], []
+    while nxt:
+        a, b = nxt.popitem(); loop = [a]
+        while b != a and b in nxt:
+            loop.append(b); b = nxt.pop(b)
+        if b != a or len(loop) < 3:
+            continue
+        mid = len(v) + len(extra_v); extra_v.append(v[loop].mean(0))
+        extra_f += [(loop[(i + 1) % len(loop)], loop[i], mid) for i in range(len(loop))]     # (against the rim's direction)
+    if extra_f:
+        v = np.vstack([v, np.asarray(extra_v)]); f = np.vstack([f, np.asarray(extra_f, dtype=np.int64)])
+    return v, outward(v, f)
+
+
+def tube_mesh(line, sides=20):
+    """a closed tube round a line [[x, y, z, width], ...]: (vertices, faces pointing out). Its flat sides lie on
+    or outside the round tube (never inside it), so nothing kept clear of the mesh touches the tube."""
+    a = np.asarray(line, dtype=np.float64)
+    keep = np.r_[True, np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1) > 1e-7]
+    p, r = a[keep, :3], a[keep, 3] / 2 / np.cos(np.pi / sides)
+    n = len(p)
+    if n < 2:
+        return np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64)
+    t = np.gradient(p, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]
+    u = np.cross(t[0], [1.0, 0, 0]) if abs(t[0][0]) < 0.9 else np.cross(t[0], [0, 1.0, 0])
+    ang = np.linspace(0, 2 * np.pi, sides, endpoint=False)
+    rings = []
+    for i in range(n):
+        if i:                                                # (the ring's frame is carried along the line without twist)
+            ax = np.cross(t[i - 1], t[i]); sn = np.linalg.norm(ax); cs = float(t[i - 1] @ t[i])
+            if sn > 1e-9:
+                ax /= sn
+                u = u * cs + np.cross(ax, u) * sn + ax * float(ax @ u) * (1 - cs)
+        u = u - t[i] * float(u @ t[i]); u /= max(np.linalg.norm(u), 1e-12)
+        w = np.cross(t[i], u)
+        rings.append(p[i] + r[i] * (np.cos(ang)[:, None] * u + np.sin(ang)[:, None] * w))
+    v = np.vstack(rings + [p[:1], p[-1:]])
+    j = np.arange(sides); j1 = (j + 1) % sides
+    f = []
+    for i in range(n - 1):
+        a0, b0 = i * sides, (i + 1) * sides
+        f.append(np.stack([a0 + j, a0 + j1, b0 + j1], 1)); f.append(np.stack([a0 + j, b0 + j1, b0 + j], 1))
+    f.append(np.stack([np.full(sides, n * sides), j1, j], 1))                                   # the two ends, closed flat
+    f.append(np.stack([np.full(sides, n * sides + 1), (n - 1) * sides + j, (n - 1) * sides + j1], 1))
+    f = np.vstack(f).astype(np.int64)
+    return v, outward(v, f)
+
+
 def decimate(v, f, target):
     """collapse decimate to about `target` triangles (never adds any)"""
     if target >= len(f):

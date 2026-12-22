@@ -56,7 +56,7 @@ p = np.load(os.path.join(WORK, 'pericardium.npz'))
 sac = (np.ascontiguousarray(p['pericardium__v'], dtype=np.float64), np.ascontiguousarray(p['pericardium__f'], dtype=np.int64))
 curves = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
 tubes = [np.asarray(l, dtype=np.float64) for n in ON for l in curves[n]['lines']]
-st = np.load(os.path.join(WORK, 'settled.npz'))
+st = np.load(os.path.join(WORK, 'lungs.npz'))                  # the lobes as lungs.py fitted them
 lungs = [(np.ascontiguousarray(st[safe(n) + '__v'], dtype=np.float64), np.ascontiguousarray(st[safe(n) + '__f'], dtype=np.int64)) for n in LOBES]
 wall = []
 for path, starts in WALL:

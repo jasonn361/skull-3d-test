@@ -189,6 +189,14 @@ def bodies(v, f, min_tris=100):
     return out
 
 
+def join(a, b, k, sign):
+    """The smaller (sign -1: a union) or the larger (sign +1: a cut) of two fields, with the edge where they meet
+    rounded over k. Further than k apart the result is exactly the smaller (larger) one, so a field leaves no
+    mark on the other from a distance; at the edge the cut takes k / 4 more, the union adds k / 4."""
+    h = np.clip(0.5 + 0.5 * sign * (a - b) / k, 0, 1)
+    return (b + (a - b) * h + sign * k * h * (1 - h)).astype(np.float32)
+
+
 def signed_closest(V, F):
     """P -> (signed distance to the closed surface, below 0 inside; the unit direction pointing away from it at
     the nearest surface point)"""

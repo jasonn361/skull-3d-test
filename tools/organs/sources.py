@@ -13,6 +13,8 @@ import numpy as np
 
 WORK = os.environ.get('ORGANS_WORK') or '/tmp/organs_build'
 BP3D = os.environ.get('BP3D') or '/tmp/bp3d/repo/assets/BodyParts3D_data/stl'
+# every Z-Anatomy vessel curve with its radius, as the vessel layer's first step writes it (tools/vessels/dump_za.py)
+VESSELS = os.environ.get('VESSELS_ZA') or '/tmp/vessels_za_lines.json'
 BP_SCALE = 1.03154
 BP_SHIFT = np.array([0.000773, 0.015006, -0.100624])   # metres, app coordinates
 
