@@ -735,6 +735,63 @@
    ]
   },
   {
+   "id": "f.thorax_organs.organ_right_atrium.next_to_right_lung",
+   "about": "organ.right_atrium",
+   "kind": "relation",
+   "text": {
+    "vi": "Tâm nhĩ phải áp vào mặt trung thất của phổi phải.",
+    "en": "The right atrium lies against the mediastinal surface of the right lung."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_organs.organ_thymus.next_to_sternum",
+   "about": "organ.thymus",
+   "kind": "relation",
+   "text": {
+    "vi": "Tuyến ức nằm sau xương ức.",
+    "en": "The thymus lies behind the sternum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thymus"
+    },
+    {
+     "ref": "wp-thymus"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_organs.organ_thymus.next_to_pericardium",
+   "about": "organ.thymus",
+   "kind": "relation",
+   "text": {
+    "vi": "Phần dưới của tuyến ức nằm trước ngoại tâm mạc.",
+    "en": "The lower part of the thymus lies in front of the pericardium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thymus"
+    },
+    {
+     "ref": "wp-thymus"
+    }
+   ]
+  },
+  {
    "id": "f.thorax_organs.o_heart",
    "about": "o_heart",
    "kind": "identity",

@@ -295,6 +295,56 @@ BORDERS = [
      'Thực quản nằm sau khí quản.', 'The oesophagus lies behind the trachea.', (VTT, OE, 'wp-esophagus')),
     ('organ.trachea_cervical', 'organ.oesophagus_cervical', 'oesophagus',
      'Thực quản nằm sau khí quản.', 'The oesophagus lies behind the trachea.', (VTT, OE, 'wp-esophagus')),
+    ('organ.right_atrium', 'organ.right_lung_middle_lobe', 'right_lung',
+     'Tâm nhĩ phải áp vào mặt trung thất của phổi phải.', 'The right atrium lies against the mediastinal surface of the right lung.', ('yhn-tim-he-bach-huyet', 'tma-heart-surfaces')),
+    ('organ.thymus', 'manubrium', 'sternum',
+     'Tuyến ức nằm sau xương ức.', 'The thymus lies behind the sternum.', ('tma-thymus', 'wp-thymus')),
+    ('organ.thymus', 'organ.pericardium', 'pericardium',
+     'Phần dưới của tuyến ức nằm trước ngoại tâm mạc.', 'The lower part of the thymus lies in front of the pericardium.', ('tma-thymus', 'wp-thymus')),
+]
+
+
+def _of(entity, what='function'):
+    """the id of a part's own fact, for RELATED"""
+    return f'f.{MEMBERS[NAMES[entity][0]]["id"]}.{entity.replace(".", "_")}.{what}'
+
+
+def _on(landmark, what='identity'):
+    """the id of a landmark's fact (tools/organs/landmark_facts.py), for RELATED"""
+    return f'f.organ.{landmark}.{what}'
+
+
+_CHAMBERS = ['organ.right_atrium', 'organ.left_atrium', 'organ.right_ventricle', 'organ.left_ventricle']
+# what a card's own facts already say about another part: (a, type, b, the fact that says it)
+RELATED = [
+    ('organ.right_atrium', 'opens_into', 'organ.right_ventricle', _of('organ.right_atrium')),
+    ('organ.left_atrium', 'opens_into', 'organ.left_ventricle', _of('organ.left_atrium')),
+    ('organ.tricuspid_valve', 'borders', 'organ.right_atrium', _of('organ.tricuspid_valve')),
+    ('organ.tricuspid_valve', 'borders', 'organ.right_ventricle', _of('organ.tricuspid_valve')),
+    ('organ.mitral_valve', 'borders', 'organ.left_atrium', _of('organ.mitral_valve')),
+    ('organ.mitral_valve', 'borders', 'organ.left_ventricle', _of('organ.mitral_valve')),
+    ('organ.pulmonary_valve', 'borders', 'organ.right_ventricle', _of('organ.pulmonary_valve')),
+    ('organ.aortic_valve', 'borders', 'organ.left_ventricle', _of('organ.aortic_valve')),
+    ('organ.right_atrium', 'borders', 'organ.left_atrium', _on('heart.interatrial_sulcus')),
+    ('organ.right_ventricle', 'borders', 'organ.left_ventricle', _on('heart.anterior_interventricular_sulcus')),
+    ('organ.right_ventricle', 'borders', 'sternum_body', _on('heart.sternocostal_surface')),
+    ('organ.right_ventricle', 'borders', 'muscle.diaphragm', _on('heart.diaphragmatic_surface')),
+    ('organ.left_ventricle', 'borders', 'muscle.diaphragm', _on('heart.diaphragmatic_surface')),
+    ('organ.left_ventricle', 'borders', 'organ.left_lung_superior_lobe', _on('heart.left_pulmonary_surface')),
+    *[('organ.pericardium', 'covers', c, _of('organ.pericardium')) for c in _CHAMBERS],
+    ('organ.pericardium', 'borders', 'muscle.diaphragm', _on('pericardium.fibrous_pericardium')),
+    *[('organ.pleura', 'covers', lobe, _of('organ.pleura')) for _, lobe, *_ in LOBES],
+    ('organ.pleura', 'borders', 'muscle.diaphragm', _on('pleura.diaphragmatic')),
+    *[(b, 'ventilates', lobe, _of(b)) for b, lobe, *_ in LOBES],
+    ('organ.right_lung_superior_lobe', 'borders', 'organ.right_lung_middle_lobe', _of('organ.right_lung_superior_lobe', 'fissures')),
+    ('organ.right_lung_superior_lobe', 'borders', 'organ.right_lung_inferior_lobe', _of('organ.right_lung_superior_lobe', 'fissures')),
+    ('organ.right_lung_middle_lobe', 'borders', 'organ.right_lung_inferior_lobe', _of('organ.right_lung_middle_lobe', 'fissures')),
+    ('organ.left_lung_superior_lobe', 'borders', 'organ.left_lung_inferior_lobe', _of('organ.left_lung_superior_lobe', 'fissures')),
+    ('organ.right_lung_inferior_lobe', 'borders', 'muscle.diaphragm', _on('lung.diaphragmatic_surface')),
+    ('organ.left_lung_inferior_lobe', 'borders', 'muscle.diaphragm', _on('lung.diaphragmatic_surface')),
+    ('organ.right_lung_inferior_lobe', 'borders', 'organ.oesophagus_thoracic', _on('right_lung.groove_oesophagus')),
+    ('organ.oesophagus_thoracic', 'passes_through', 'muscle.diaphragm', _on('oesophagus_thoracic.diaphragmatic_constriction')),
+    ('organ.oesophagus_thoracic', 'borders', 'organ.left_main_bronchus', _on('oesophagus_thoracic.aortic_constriction')),
 ]
 # the two pieces of a tube split at the neck border: (lower piece, upper piece)
 CONTINUES = [('organ.trachea_thoracic', 'organ.trachea_cervical'), ('organ.oesophagus_thoracic', 'organ.oesophagus_cervical')]

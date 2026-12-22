@@ -17,6 +17,10 @@ leave it at the same height: the middle lobar bronchus in front, the inferior lo
 segmental bronchus of the inferior lobe at the back. Beyond that ring the middle and the inferior lobar bronchus part
 in the plane through the web between them (WEB). Everything beyond a cut belongs to the branch.
 
+The source's tree is a little larger than the lungs that were fitted to this body: its finest twigs would come out of
+the lungs' surface. So after lungs.py this step runs once more (--ends): the five lobar bronchi are built again, every
+twig that would reach the surface of its own lobe cut straight across just under it (DEEP).
+
 The three BodyParts3D bodies (trachea, right tree, left tree) are joined, given a wall WALL thick (the tubes are
 solid in the source; a lumen appears wherever a tube is wider than twice the wall) and cut into the named pieces
 with a smooth boundary (sdf.py). The trachea starts under the cricotracheal ligament and is cut by the superior
@@ -24,6 +28,7 @@ thoracic aperture into its neck and chest part (borders.py). The pieces are buil
 process of its own.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK] [--only <piece>,<piece>]     (--only: these again, the others kept)
+     /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK] --ends                        (after lungs.py, see above)
 Out: WORK/airway.npz (<piece>__v, <piece>__f), WORK/airway_names.npz (the tree's surface with the Z-Anatomy
      object of every face, for the landmark step), WORK/airway_report.json"""
 import sys, os, json, time, subprocess
@@ -44,6 +49,7 @@ from sources import BRONCHI, BP, LEFT_B7, WORK as WORK_DEFAULT, load_bp  # noqa:
 ARGS = sys.argv[1:]
 ONE = ARGS[ARGS.index('--piece') + 1] if '--piece' in ARGS else None      # (a call of this script by itself, for one piece)
 ONLY = ARGS[ARGS.index('--only') + 1] if '--only' in ARGS else None
+ENDS = '--ends' in ARGS
 WORK = next((a for a in ARGS if not a.startswith('--') and a not in (ONE, ONLY)), WORK_DEFAULT)
 H = float(os.environ.get('AIRWAY_STEP', 0.0003))
 WALL = 0.0015
@@ -62,6 +68,12 @@ BLEND = 0.0020             # the branch built here runs into its stem with a rou
 RINGED = {'right_main': ('Right main bronchus', 'Intermediate bronchus.r'), 'left_main': ('Left main bronchus',)}
 RING_STEP, RING_HIGH = 0.0046, 0.0009
 RING_ENDS = (50, 65)       # degrees from straight back: between these a ring runs out into the membranous wall
+# the lobe each lobar bronchus and its branches lie in (lungs.py); a twig ends DEEP under the surface of its lobe when it
+# would come nearer to it than NEAREST
+LOBES = {'right_superior': 'Superior_lobe_of_right_lung', 'right_middle': 'Middle_lobe_of_right_lung', 'right_inferior': 'Inferior_lobe_of_right_lung',
+         'left_superior': 'Superior_lobe_of_left_lung', 'left_inferior': 'Inferior_lobe_of_left_lung'}
+DEEP, NEAREST = 0.005, 0.0035
+ENDED = len(PARTS)         # the label of what lies beyond such an end
 AT_ONCE = 4
 SEED = 0.0025              # a surface point this near a named tube carries its name
 t0 = time.time()
@@ -149,8 +161,19 @@ def left_b7():
     out = []
     for line in LEFT_B7:
         a = np.array(line) / 1000; s = arc(a)
-        out.append(CubicSpline(s, a, bc_type='natural')(np.linspace(0, s[-1], int(s[-1] / 0.0005) + 1)))
+        a = CubicSpline(s, a, bc_type='natural')(np.linspace(0, s[-1], int(s[-1] / 0.0005) + 1))
+        if ENDS:                                                                 # (it ends as the source's twigs do)
+            room = depth('left_inferior', a[:, :3]) - a[:, 3] / 2 - DEEP
+            out_again = np.flatnonzero((room < 0) & (np.maximum.accumulate(room) > 0))
+            a = a[:out_again[0]] if len(out_again) else a
+        out.append(a)
     return out
+
+
+def depth(piece, P):
+    """how deep the points P lie in the lobe of this lobar bronchus (below 0: outside it)"""
+    d = np.load(os.path.join(WORK, 'lungs.npz')); v, f = d[LOBES[piece] + '__v'], d[LOBES[piece] + '__f']
+    return np.where(sdf.winding(v, f)(P) > 0.5, 1, -1) * sdf.distance(v, f)(P)
 
 
 def tube_field(lines, P):
@@ -355,6 +378,72 @@ def cut_apart(V, F, body, curves, trachea_line):
     return V, F, label, was, rows
 
 
+def ends(V, F, label):
+    """the twigs' ends (--ends). Along the surface from where the lobar bronchus begins: a twig that has been deeper than
+    DEEP under its lobe's surface and comes nearer to it than NEAREST later on is cut straight across where it leaves the
+    depth DEEP -> (points, faces, the piece of every face, ENDED beyond an end)"""
+    for piece in LOBES:
+        k = PARTS.index(piece)
+        used, g = np.unique(F[label == k], return_inverse=True); g = g.reshape(-1, 3); P = V[used]
+        e = np.concatenate([g[:, [0, 1]], g[:, [1, 2]], g[:, [2, 0]]])
+        G = sparse.coo_matrix((np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), (e[:, 0], e[:, 1])), shape=(len(P),) * 2).tocsr(); G = G.maximum(G.T)
+        root = np.flatnonzero(np.isin(used, F[(label != k) & (label != ENDED)]))
+        way, before, _ = csgraph.dijkstra(G, directed=False, indices=root, min_only=True, return_predecessors=True)
+        deep = depth(piece, P); been = np.zeros(len(P), bool); out = np.zeros(len(P), bool)
+        for i in np.argsort(way):
+            if before[i] >= 0:
+                been[i], out[i] = been[before[i]], out[before[i]]
+            been[i] |= deep[i] > DEEP + 0.001
+            out[i] |= been[i] and deep[i] < DEEP
+        lab = csgraph.connected_components(G[out][:, out], directed=False)[1]; at = np.flatnonzero(out)
+        tips = [at[lab == c] for c in np.unique(lab)]
+        tips = sorted((t for t in tips if deep[t].min() < NEAREST), key=lambda t: way[t].min())
+        share, done = int((label == k).sum()), 0
+        for tip in tips:
+            left = np.isin(used[tip], F[label == k])
+            if not left.any():                                                   # (beyond an end already made)
+                continue
+            o = tip[left][way[tip[left]].argmin()]                               # the first point that comes too near
+            mine = np.flatnonzero(label == k)
+            for limit in (0.006, 0.009, 0.014):                                  # the twig's direction there, from the way to it
+                ball = np.flatnonzero(csgraph.dijkstra(G, directed=False, indices=o, limit=limit) < limit)
+                ball = ball[way[ball] < way[o] + 0.002]
+                if len(ball) > 9:
+                    break
+            n = np.linalg.lstsq(P[ball] - P[ball].mean(0), way[ball] - way[ball].mean(), rcond=None)[0]; n /= np.linalg.norm(n)
+            q = P[o] - 0.0004 * n                                                # its cross-section just before that point
+            seg = trimesh.intersections.mesh_plane(trimesh.Trimesh(V, F[mine[np.linalg.norm(V[F[mine]] - q, axis=2).min(1) < 0.012]], process=False), n, q)
+            _, end = np.unique((seg.reshape(-1, 3) * 1e7).round(), axis=0, return_inverse=True); end = end.reshape(-1, 2)
+            part = csgraph.connected_components(sparse.coo_matrix((np.ones(len(end)), (end[:, 0], end[:, 1])), shape=(end.max() + 1,) * 2), directed=False)[1][end[:, 0]]
+            gap = np.linalg.norm(seg - P[o], axis=2).min(1)
+            for wide in (0, 0, 0.003, 0.005):                                    # (then all that is cut there: a twig whose wall is folded)
+                ring_at = seg[(part == part[gap.argmin()]) | (gap < wide)].reshape(-1, 3)
+                c = (ring_at.min(0) + ring_at.max(0)) / 2; c = c - ((c - q) @ n) * n
+                r = np.linalg.norm(ring_at - c, axis=1).max(); reach = r + (0.0006 if wide == 0 else 0.0015)
+                mine = np.flatnonzero(label == k)
+                far = V[F[mine]] - c; far = np.linalg.norm(far - (far @ n)[:, :, None] * n, axis=2).min(1)
+                V2, F2, was = split_along(V, F, mine[far < reach + 0.006], c, n)
+                lab2 = label[was]
+                mine = np.flatnonzero(lab2 == k)
+                mesh = trimesh.Trimesh(V2, F2[mine], process=False)
+                adj = mesh.face_adjacency; mid = V2[mesh.face_adjacency_edges].mean(1) - c
+                side = (V2[F2[mine]].mean(1) - c) @ n >= 0
+                across = np.linalg.norm(mid - (mid @ n)[:, None] * n, axis=1) < reach
+                keep = ~((side[adj[:, 0]] != side[adj[:, 1]]) & across)
+                comp = csgraph.connected_components(sparse.coo_matrix((np.ones(int(keep.sum())), (adj[keep, 0], adj[keep, 1])), shape=(len(mine),) * 2), directed=False)[1]
+                gone = ~np.isin(comp, comp[np.isin(F2[mine], used[root]).any(1)])            # (all that no longer hangs on the tree)
+                if gone[np.isin(F2[mine], used[o]).any(1)].all():
+                    V, F, label = V2, F2, lab2
+                    label[mine[gone]] = ENDED; done += 1
+                    break
+            else:
+                log('NO END FOUND', piece, 'at', (c * 1000).round(1).tolist(), 'radius mm', round(r * 1000, 1))
+        pts = V[np.unique(F[label == k])]; pd = depth(piece, pts); far = np.linalg.norm(pts - P[root].mean(0), axis=1) > 0.04
+        log('ends', piece, done, 'of', len(tips), 'faces', share, '->', int((label == k).sum()), '| 4 cm and more from its beginning: the shallowest point',
+            round(float(pd[far].min()) * 1000, 1), 'mm deep, at', (pts[far][pd[far].argmin()] * 1000).round(1).tolist())
+    return V, F, label
+
+
 def build(key):
     """one piece as a closed solid with its wall (PIECES/<key>.npz)"""
     d = np.load(os.path.join(PIECES, '_surface.npz'))
@@ -411,7 +500,7 @@ def build(key):
 
 
 def in_its_own_process(key):
-    r = subprocess.run([sys.executable, '-I', os.path.abspath(__file__), WORK, '--piece', key], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-I', os.path.abspath(__file__), WORK, '--piece', key] + ['--ends'] * ENDS, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(f'{key}: {r.stderr[-2000:]}')
     d = np.load(os.path.join(PIECES, key + '.npz'))
@@ -443,6 +532,9 @@ if __name__ == '__main__':
     np.savez_compressed(os.path.join(WORK, 'airway_names.npz'), v=np.concatenate(nv), f=np.concatenate(nf), face_object=np.concatenate(no).astype(np.int16),
                         face_part=np.concatenate(np_).astype(np.int16), parts=np.array(PARTS),
                         objects=np.array([o[0] for o in objects]), numbers=np.array([o[2] or '' for o in objects]))
+    if ENDS:
+        V, F, fpart = ends(V, F, fpart)
+        ONLY = ONLY or ','.join(LOBES)
     log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
     np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)},
              **{'cut_' + p: np.array([cuts[p]['at'], cuts[p]['away_from_the_fork']]) for p in RINGED})

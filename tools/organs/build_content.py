@@ -8,8 +8,7 @@ region; never a region of its own in the picker)
 - its registry entry in index.html / test.html, content/packs.json, content/index.json (for tools/latin_names),
   content/textbook_regions.json (the "textbook" gate), the new sources in content/sources.json, the "còn gọi" and
   English alternates in content/alt_names.json, the Latin in tools/latin_names/manual.json, and in
-  content/relation_types.json the organ ends of "branch_of" (a lobar bronchus is a branch of its main bronchus) and
-  "continuation_of" (the two pieces of a tube split at the neck border).
+  content/relation_types.json the relation types of organs (ORGAN_TYPES).
 
 Names, groups, facts and relations: tools/organs/data.py (two sources for every fact); the landmarks' lines:
 landmark_facts.py. One card per organ, type "organ" (tools/layer_check.py reads the info block by card type: an
@@ -100,8 +99,13 @@ LOOK = {
     'organ.oesophagus_thoracic': ('#C98B79', '#B08968'), 'organ.oesophagus_cervical': ('#C98B79', '#B08968'),
     'organ.thymus': ('#E3C6A8', '#DDB892'),
 }
-# organ -> organ relation types: the organ ends this layer adds to the shared list
+# relation types: the organ ends this layer adds to the shared list, and the three types only organs have
 ORGAN_TYPES = {
+    'passes_through': {'a': ['nerve', 'vessel', 'muscle', 'organ'], 'b': ['bone', 'space', 'muscle'], 'phrase_a': {'vi': 'đi qua {b}', 'en': 'passes through {b}'},
+                       'phrase_b': {'vi': 'đi qua', 'en': 'passes through'}},
+    'opens_into': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'thông với {b}', 'en': 'opens into {b}'}, 'phrase_b': {'vi': 'thông vào đây', 'en': 'opens here'}},
+    'ventilates': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'dẫn khí vào {b}', 'en': 'carries air to {b}'}, 'phrase_b': {'vi': 'dẫn khí vào đây', 'en': 'carries air here'}},
+    'covers': {'a': ['organ'], 'b': ['organ'], 'phrase_a': {'vi': 'bọc {b}', 'en': 'covers {b}'}, 'phrase_b': {'vi': 'được bọc bởi {a}', 'en': 'covered by {a}'}},
     'branch_of': {'a': ['nerve', 'vessel', 'organ'], 'b': ['nerve', 'vessel', 'organ'], 'phrase_a': {'vi': 'nhánh của {b}', 'en': 'branch of {b}'},
                   'phrase_b': {'vi': 'cho nhánh {a}', 'en': 'gives off {a}'}},
     'continuation_of': {'a': ['vessel', 'organ'], 'b': ['vessel', 'organ'], 'phrase_a': {'vi': 'chạy tiếp theo {b}', 'en': 'continuation of {b}'},
@@ -184,6 +188,10 @@ def build(key):
                 _, vi, alt, en, alt_en, la = D.NAMES[up]
                 entities.append({'id': up, 'layer': 'organ', 'names': {'vi': vi, 'en': en}, 'vi_status': 'checked'})
 
+    for a, typ, b, fid in D.RELATED:     # what the facts above and the landmarks' facts already say about another part
+        if a in seen:
+            relations.append({'id': f'r.{a}.{typ}.{b}', 'type': typ, 'a': a, 'b': b, 'depth': 'core', 'fact': fid})
+
     # the textbook headings' cards
     groups = {g[0]: g for g in D.GROUPS if g[1] == key}
     for gid, _, gvi, gen, gla, members in groups.values():
@@ -262,7 +270,7 @@ def build(key):
         write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
     write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': f'The {M["label"]["en"].lower()} (tools/organs/build_content.py {key}).', 'entities': entities})
     write(C + 'relations.json', {'version': 1, 'pack': MID,
-                                 'about': 'organ -> organ (branch_of: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; borders); facts in facts.json',
+                                 'about': 'organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json',
                                  'relations': relations, 'notes': []})
     write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
                             'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
@@ -324,6 +332,11 @@ def build(key):
     for cid, on, vi, alt, en, alt_en, la, *_ in LD.ROWS[key]:                      # the landmarks have Latin names and "còn gọi" too
         I['entities'][cid] = {'pack': MID, 'layer': 'organ', 'vi': vi, 'en': en, 'in3d': True, 'part': entity_of(on if isinstance(on, str) else on[0]), 'region': True}
     put(I)
+    have = {f['id'] for f in facts}
+    for r in relations:                                                          # (both ends known by name, the fact one of ours)
+        problems += [f'{r["id"]}: {x} is not in content/index.json' for x in (r['a'], r['b']) if x not in I['entities']]
+        if r['fact'] not in have:
+            problems.append(f'{r["id"]}: no fact {r["fact"]}')
     A, put = shared('content/alt_names.json')
     for eid, alt, alt_en in [(e, v[2], v[4]) for e, v in names.items()] + [(r[0], r[3], r[5]) for r in LD.ROWS[key]]:
         row = {**A['names'].get(eid, {}), **({'vi': alt} if alt else {}), **({'en': alt_en} if alt_en else {})}
