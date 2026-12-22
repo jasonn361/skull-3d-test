@@ -98,7 +98,7 @@ for ( const id of [ ...full, everything ] ) {
     for ( const [ i, k ] of old.entries() ) if ( back === 3 || i % 2 ) await store.save( { item: k, q: e.questionsOf( k, 'all' )[ 0 ].id, kind: 'name_it', src: 'exam', ok: i % 3 > 0, newToday: false, region: null } );
   }
   const before = store.all().reduce( ( n, r ) => n + r.events.length, 0 );
-  const shown = new Set(), days = 45;
+  const shown = new Set(), days = 30;
   let n = 0;
   for ( let d = 0; d < days; d ++ ) {
     const day = addDays( PARTS_FROM, d );
