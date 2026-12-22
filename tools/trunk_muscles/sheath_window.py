@@ -30,6 +30,7 @@ XIPHOID_TIP = 1.2209      # (content fact, tools/trunk_muscles/data.py levels)
 # sheath in front of the muscle, and the external oblique aponeurosis (the outermost layer of the front of the sheath)
 # in front of the muscle and of the other three sheets.
 LIFT = {'rectus_sheath': 0.0008, 'external_oblique': 0.0016}
+LIFT_K = {'full': 1.0, 'medium': 2.5, 'low': 4.0}      # (the lighter levels' larger triangles cut corners: more room)
 
 
 class Window:
@@ -120,12 +121,12 @@ def split(d, g, extra):
     return nd, ne, len(out)
 
 
-def lift(d, w, name, n_out):
+def lift(d, w, name, n_out, level):
     """bring the window's points forward (see LIFT); the step is spread over 8 mm around (largest nearby, then
     averaged), so that the sheet stays smooth. The window's points are then added to what later sheets must clear."""
     ids = np.unique(np.asarray(d['indices'])[n_out:]); p = np.asarray(d['POSITION'], dtype=np.float64).copy()
     if len(ids) and name in LIFT:
-        q = p[ids]; need = np.maximum(w.front(q) + LIFT[name] - q[:, 2], 0.0)
+        q = p[ids]; need = np.maximum(w.front(q) + LIFT[name] * LIFT_K[level] - q[:, 2], 0.0)
         # (by x, y only: a sheet is a thin shell, and its outer and inner face must step forward together, or the
         # inner face would come through the outer one)
         kd = cKDTree(q[:, :2]); mx = lambda a, r: np.array([a[ii].max() for ii in kd.query_ball_point(q[:, :2], r)])   # noqa: E731
@@ -150,7 +151,7 @@ def main():
             for name in NAMES:
                 pid = f'muscle.{name}_{s}'; d = P[pid]
                 if done.get(pid, {}).get(level, [0, 0])[0] == len(d['indices']):     # split already
-                    counts.setdefault(pid, {})[level] = tuple(done[pid][level]); new[pid] = lift(d, win[s], name, done[pid][level][1]); continue
+                    counts.setdefault(pid, {})[level] = tuple(done[pid][level]); new[pid] = lift(d, win[s], name, done[pid][level][1], level); continue
                 g = win[s].g(d['POSITION'].astype(np.float64), name == 'rectus_sheath')
                 fields = {}
                 for mid, mark in regions['marks'].items():
@@ -164,7 +165,7 @@ def main():
                         regions['marks'][mid][level] = reg
                     else:
                         regions['marks'][mid].pop(level, None)
-                new[pid] = lift(nd, win[s], name, n_out); counts.setdefault(pid, {})[level] = (len(nd['indices']), n_out)
+                new[pid] = lift(nd, win[s], name, n_out, level); counts.setdefault(pid, {})[level] = (len(nd['indices']), n_out)
         write_glb(path, j, b, new)
         man['levels'][level]['triangles'] = int(sum(len(d['indices']) for d in parts_of(*read_glb(path)).values()))
         man['levels'][level]['bytes'] = os.path.getsize(path)

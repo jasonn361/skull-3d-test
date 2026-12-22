@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 15008,
+   "triangles": 14970,
    "vertices": 6465,
-   "bytes": 576480,
+   "bytes": 575116,
    "bbox": {
     "min": [
      -0.140861,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 37320,
+   "triangles": 37258,
    "vertices": 16778,
-   "bytes": 1379972,
+   "bytes": 1377736,
    "bbox": {
     "min": [
      -0.140861,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 157063,
+   "triangles": 156807,
    "vertices": 74837,
-   "bytes": 5709784,
+   "bytes": 5700568,
    "bbox": {
     "min": [
      -0.140861,
@@ -328,9 +328,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.r",
    "triangles": {
-    "low": 1758,
-    "medium": 3704,
-    "full": 6094
+    "low": 1738,
+    "medium": 3696,
+    "full": 6076
    },
    "bbox": {
     "min": [
@@ -350,22 +350,22 @@
     0.082905
    ],
    "window": {
-    "full": 3238,
-    "medium": 2019,
-    "low": 979
+    "full": 3189,
+    "medium": 1989,
+    "low": 957
    },
    "window_split": {
     "full": [
-     6094,
-     3238
+     6076,
+     3189
     ],
     "medium": [
-     3704,
-     2019
+     3696,
+     1989
     ],
     "low": [
-     1758,
-     979
+     1738,
+     957
     ]
    }
   },
@@ -413,9 +413,9 @@
    "material": "muscle",
    "source_object": "External abdominal oblique muscle.r",
    "triangles": {
-    "low": 492,
-    "medium": 1664,
-    "full": 7848
+    "low": 482,
+    "medium": 1648,
+    "full": 7798
    },
    "bbox": {
     "min": [
@@ -435,22 +435,22 @@
     0.035159
    ],
    "window": {
-    "full": 3226,
-    "medium": 833,
-    "low": 245
+    "full": 3159,
+    "medium": 817,
+    "low": 240
    },
    "window_split": {
     "full": [
-     7848,
-     3226
+     7798,
+     3159
     ],
     "medium": [
-     1664,
-     833
+     1648,
+     817
     ],
     "low": [
-     492,
-     245
+     482,
+     240
     ]
    }
   },
@@ -498,9 +498,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.r",
    "triangles": {
-    "low": 468,
-    "medium": 1592,
-    "full": 8321
+    "low": 470,
+    "medium": 1584,
+    "full": 8293
    },
    "bbox": {
     "min": [
@@ -520,22 +520,22 @@
     0.034327
    ],
    "window": {
-    "full": 2766,
-    "medium": 669,
-    "low": 227
+    "full": 2724,
+    "medium": 659,
+    "low": 226
    },
    "window_split": {
     "full": [
-     8321,
-     2766
+     8293,
+     2724
     ],
     "medium": [
-     1592,
-     669
+     1584,
+     659
     ],
     "low": [
-     468,
-     227
+     470,
+     226
     ]
    }
   },
@@ -583,9 +583,9 @@
    "material": "muscle",
    "source_object": "Transversus abdominis muscle.r",
    "triangles": {
-    "low": 560,
-    "medium": 1792,
-    "full": 8516
+    "low": 562,
+    "medium": 1788,
+    "full": 8478
    },
    "bbox": {
     "min": [
@@ -605,22 +605,22 @@
     0.020376
    ],
    "window": {
-    "full": 5518,
-    "medium": 1243,
-    "low": 385
+    "full": 5471,
+    "medium": 1237,
+    "low": 384
    },
    "window_split": {
     "full": [
-     8516,
-     5518
+     8478,
+     5471
     ],
     "medium": [
-     1792,
-     1243
+     1788,
+     1237
     ],
     "low": [
-     560,
-     385
+     562,
+     384
     ]
    }
   },
@@ -899,9 +899,9 @@
    "material": "muscle",
    "source_object": "Rectus sheath.l",
    "triangles": {
-    "low": 1738,
-    "medium": 3706,
-    "full": 6044
+    "low": 1732,
+    "medium": 3708,
+    "full": 6030
    },
    "bbox": {
     "min": [
@@ -921,22 +921,22 @@
     0.082915
    ],
    "window": {
-    "full": 3187,
-    "medium": 1988,
-    "low": 969
+    "full": 3142,
+    "medium": 1963,
+    "low": 954
    },
    "window_split": {
     "full": [
-     6044,
-     3187
+     6030,
+     3142
     ],
     "medium": [
-     3706,
-     1988
+     3708,
+     1963
     ],
     "low": [
-     1738,
-     969
+     1732,
+     954
     ]
    }
   },
@@ -984,9 +984,9 @@
    "material": "muscle",
    "source_object": "External abdominal oblique muscle.l",
    "triangles": {
-    "low": 492,
-    "medium": 1678,
-    "full": 7842
+    "low": 482,
+    "medium": 1662,
+    "full": 7788
    },
    "bbox": {
     "min": [
@@ -1006,22 +1006,22 @@
     0.035158
    ],
    "window": {
-    "full": 3197,
-    "medium": 844,
-    "low": 245
+    "full": 3126,
+    "medium": 828,
+    "low": 240
    },
    "window_split": {
     "full": [
-     7842,
-     3197
+     7788,
+     3126
     ],
     "medium": [
-     1678,
-     844
+     1662,
+     828
     ],
     "low": [
-     492,
-     245
+     482,
+     240
     ]
    }
   },
@@ -1069,9 +1069,9 @@
    "material": "muscle",
    "source_object": "Internal abdominal oblique muscle.l",
    "triangles": {
-    "low": 462,
-    "medium": 1574,
-    "full": 8200
+    "low": 464,
+    "medium": 1566,
+    "full": 8188
    },
    "bbox": {
     "min": [
@@ -1091,22 +1091,22 @@
     0.034327
    ],
    "window": {
-    "full": 2648,
-    "medium": 658,
-    "low": 226
+    "full": 2618,
+    "medium": 648,
+    "low": 225
    },
    "window_split": {
     "full": [
-     8200,
-     2648
+     8188,
+     2618
     ],
     "medium": [
-     1574,
-     658
+     1566,
+     648
     ],
     "low": [
-     462,
-     226
+     464,
+     225
     ]
    }
   },
@@ -1154,9 +1154,9 @@
    "material": "muscle",
    "source_object": "Transversus abdominis muscle.l",
    "triangles": {
-    "low": 560,
-    "medium": 1798,
-    "full": 8540
+    "low": 562,
+    "medium": 1794,
+    "full": 8498
    },
    "bbox": {
     "min": [
@@ -1176,22 +1176,22 @@
     0.020376
    ],
    "window": {
-    "full": 5546,
-    "medium": 1242,
-    "low": 385
+    "full": 5499,
+    "medium": 1236,
+    "low": 384
    },
    "window_split": {
     "full": [
-     8540,
-     5546
+     8498,
+     5499
     ],
     "medium": [
-     1798,
-     1242
+     1794,
+     1236
     ],
     "low": [
-     560,
-     385
+     562,
+     384
     ]
    }
   },
