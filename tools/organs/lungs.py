@@ -18,8 +18,9 @@ walls (cavity.py: chest wall, mediastinum, diaphragm), the way a lung fills its 
    Where the slit is pinched narrower than that (a spot less than PINCH across), the leaf dips into the walls'
    own thickness (at most DIP) rather than tear. Where the two walls close on each other for good (the heart
    against the front of the chest, the diaphragm's origin on the lower cartilages) the leaf thins out and the
-   lobe ends: a lung has no room there. Between the diaphragm and the mediastinum a lobe has no such leaf: its
-   border there is blunt, and it ends where the two leave it no room.
+   lobe ends: a lung has no room there. Between the diaphragm and the mediastinum a lobe has no such leaf. In the corner
+   the diaphragm makes with the spine and the mediastinum a lower lobe ends, blunt and in one even line, where the room
+   is ENDS wide (corner()): as a leaf it ran into the corner beside the spine as a knife's edge with a ragged border.
 3. As a safeguard it keeps HARD from every firm neighbour itself, outside those narrow slits (this only bites
    where a neighbour stands out of its smooth wall).
 4. Two lobes of one lung keep FISSURE between them (where the source lets them overlap, each keeps its half).
@@ -65,6 +66,10 @@ MEND = 0.0015             # a tunnel or a strand up to twice this across that ma
 APEX = 0.014              # the lung's top is rounded with a ball of this radius (what sticks out narrower than that goes)
 SOFT = 0.0025             # ... and its ridges are softened over this width
 TOP = 0.045               # both over this much of a lung's height, below its summit
+ENDS = 0.0065             # a lower lobe ends where the corner between diaphragm and spine or mediastinum is this wide
+BESIDE = (0.022, 0.040)   # ... up to the first from the mediastinum's wall, fading out to the second (the slit at the ribs keeps its leaf)
+EVEN = 0.004              # the corner's width is averaged over this distance (so the border runs evenly past every bulge)
+BLUNT = 0.004             # and the border is rounded over this width
 LABEL_TURN = 0.003        # a source triangle facing the other way counts as this much further off (patches)
 t0 = time.time()
 
@@ -282,6 +287,19 @@ def dome(full, grid):
     return round(float(top), 4)
 
 
+def corner(room, v, P, h=0.001):
+    """How far each point of P lies beyond the line where a lower lobe (points v) ends in the corner between the diaphragm and
+    the spine or the mediastinum (below 0: before it): where the room between them, averaged over EVEN, is ENDS wide."""
+    grid = sdf.Grid(v.min(0), v.max(0), h, pad=0.012)
+    at = {k: room.at(k, grid.points(np.arange(grid.size))).reshape(grid.n) for k in 'WMD'}
+    free = np.minimum(np.minimum(at['W'], at['M']), at['D']) > 0
+    share = ndimage.gaussian_filter(free.astype(np.float32), EVEN / h)
+    wide = ndimage.gaussian_filter(np.where(free, at['D'] + np.minimum(at['M'], at['W']), 0).astype(np.float32), EVEN / h) / np.maximum(share, 1e-3)
+    beyond = ENDS * (1 - smoothstep((at['M'] - BESIDE[0]) / (BESIDE[1] - BESIDE[0]))) - wide
+    beyond /= np.maximum(np.sqrt(sum(a ** 2 for a in np.gradient(beyond, h))), 0.12)          # (a width -> a distance)
+    return ndimage.map_coordinates(beyond, ((P - grid.lo) / h).T, order=1, mode='nearest').astype(np.float32)
+
+
 def cut_in(v, f, label):
     """Split the triangles a patch border runs through along it. label(points, normals) -> patch.
     Returns (vertices, faces, the patch of each face)."""
@@ -380,6 +398,11 @@ if __name__ == '__main__':
         # 2. the walls
         for k in 'WMD':
             field = join(field, c[k] - R[k], ROUND)
+        ends = 0.0
+        if 'Inferior' in name:
+            was = field < 0
+            field = join(field, corner(room, v, P), BLUNT)
+            ends = float((was & (field >= 0)).sum()) * H ** 3 * 1e6
         # 3. the safeguard
         guard = (field < 2 * H) & (least < CLEAR + 0.003) & (c_least > SLIT - 1e-5)
         d = firm.signed(P[guard])
@@ -414,7 +437,7 @@ if __name__ == '__main__':
         rise = (lowest(nv, centre) - lowest(v, centre)) * 1000                               # the lower border against the source's
         rep = {'triangles': int(len(nf)), 'watertight': bool(tm.is_watertight), 'handles': int(1 - tm.euler_number // 2), 'pieces_dropped': int((vols < 0.5 * vols.max()).sum()),
                'volume_cm3': round(abs(whole.volume) * 1e6, 1), 'source_volume_cm3': round(abs(sdf.signed_volume(v, f)) * 1e6, 1), 'added_to_the_source_cm3': round(added, 1),
-               'taken_from_the_source_cm3': round(taken, 1), 'source_triangles': int(len(f)), 'grid_points_the_safeguard_cut': bites, 'handles_mended': mended,
+               'taken_from_the_source_cm3': round(taken, 1), 'source_triangles': int(len(f)), 'grid_points_the_safeguard_cut': bites, 'handles_mended': mended, 'ends_before_the_corner_beside_the_spine_cm3': round(ends, 1),
                'nearest_neighbour_outside_slits_mm': round(float(S[~slit].min()) * 1000, 2),
                'in_narrow_slits': {'share_of_surface': round(float(slit.mean()), 3), 'nearest_neighbour_mm': round(float(S[slit].min()) * 1000, 2) if slit.any() else None,
                                    'places_inside_a_neighbour': int((S[slit] < 0).sum())},

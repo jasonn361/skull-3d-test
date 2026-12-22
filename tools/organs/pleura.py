@@ -53,7 +53,7 @@ import sys, os, json, time
 import numpy as np
 import igl
 import trimesh
-from scipy import ndimage
+from scipy import ndimage, sparse
 from scipy.interpolate import PchipInterpolator
 from scipy.sparse.linalg import splu
 
@@ -89,8 +89,9 @@ PAD = 0.022               # the grid's margin round the lung
 CORNER = 0.010            # the borders of the sheets in front and beside the spine are rounded to this radius, seen from the front
 FACING_FRONT = (0.055, 0.070)  # ... as far from the midline as the first, fading out to the second (farther out the sheets turn to the side)
 LEVEL, STEP = 0.0035, 0.0006  # the surface's grid steps are smoothed out over the first; what stands out much farther than the second is no step
-BORDER, HOLD, LAST = 0.0025, 0.0008, 0.0014  # the sheets' borders are drawn smooth over the first, the surface held this far off the lung meanwhile, then smoothed once more over the last
+BORDER, HOLD, LAST = 0.0025, 0.0009, 0.0007  # the sheets' borders are drawn smooth over the first, the surface held this far off the lung meanwhile, then smoothed once more over the last
 FINE = 240000             # triangles while the surface is smoothed
+BACK = 0.0027             # a border draws back by this much while it is smoothed, so it is built this much farther out
 SCAPULAR = 0.10           # the scapular line's distance from the midline (the model's inferior angle lies at 0.094)
 PARAVERTEBRAL = 0.035     # ... and the paravertebral line's
 t0 = time.time()
@@ -187,38 +188,58 @@ def round_borders(sac, lung, grid, zc):
     return sac
 
 
+def heat(v, f, over):
+    """the points as the heat flow on the mesh over `over` leaves them. Only weights above 0 count, and a triangle without area (the
+    collapse leaves a few) has none: so no point can leave the span of its neighbours"""
+    M = igl.massmatrix(v, f, igl.MASSMATRIX_TYPE_BARYCENTRIC).diagonal()
+    M = sparse.diags(np.maximum(np.nan_to_num(M), 1e-3 * np.median(M)))
+    L = igl.cotmatrix(v, f).tocsr()
+    L.setdiag(0)
+    L.data = np.clip(np.nan_to_num(L.data, nan=0.0, posinf=0.0, neginf=0.0), 0, 50)
+    L = L - sparse.diags(np.asarray(L.sum(1)).ravel())
+    return splu((M - over ** 2 / 2 * L).tocsc()).solve(M @ v)
+
+
 def level(v, f, lung, rounds=2):
     """the surface with its grid steps smoothed out: each point moved along its normal towards where the surface smoothed
     over LEVEL (heat flow on the mesh) lies, the less the farther that is beyond STEP (the rim of a sheet, a groove), and
     never nearer to the lung than twice INSIDE. `lung`: a function, the distance of points from the lung"""
     v = np.asarray(v, dtype=np.float64).copy(); f = np.asarray(f, dtype=np.int64); start = v.copy()
     for _ in range(rounds):
-        L, M = igl.cotmatrix(v, f), igl.massmatrix(v, f, igl.MASSMATRIX_TYPE_BARYCENTRIC)
-        s = splu((M - LEVEL ** 2 / 2 * L).tocsc()).solve(M @ v)
+        s = heat(v, f, LEVEL)
         n = igl.per_vertex_normals(v, f)
         d = ((s - v) * n).sum(1); d /= 1 + (d / STEP) ** 4
         v += n * np.maximum(d, -np.maximum(lung(v) - 2 * INSIDE, 0))[:, None]
     return v, float(np.linalg.norm(v - start, axis=1).max())
 
 
-def even(v, f, lung, rounds=3):
+def even(v, f, lung, beside, rounds=10):
     """the whole surface smoothed over BORDER, its edges too: each point goes to where the heat flow on the mesh takes it (not
-    only along its normal, which frays an edge). What comes nearer to the lung than HOLD goes back out to there; a last, lighter
-    smoothing (LAST) takes the seams between the held and the free places away. `lung`: a function, points -> their signed distance
-    from the lung and the direction away from it"""
+    only along its normal, which frays an edge). What comes nearer to the lung than HOLD goes back out to there, after every one
+    of many small steps: in fewer, larger ones the sac's edge would draw back past a thin edge of the lung, which then stood out
+    of it. What comes into a neighbour that lies free beside the sac (the thymus) goes back too. A last, lighter smoothing (LAST)
+    takes the seams between the held and the free places away. `lung`, `beside`: functions, points -> their signed distance from
+    the lung (the neighbours) and the direction away from it"""
     v = np.asarray(v, dtype=np.float64).copy(); f = np.asarray(f, dtype=np.int64); start = v.copy()
-
-    def heat(v, over):
-        L, M = igl.cotmatrix(v, f), igl.massmatrix(v, f, igl.MASSMATRIX_TYPE_BARYCENTRIC)
-        return splu((M - over ** 2 / 2 * L).tocsc()).solve(M @ v)
-
     for _ in range(rounds):
-        v = heat(v, BORDER / np.sqrt(rounds))
-        for _ in range(2):
-            d, n = lung(v)
-            v = v + n * np.maximum(HOLD - d, 0)[:, None]
-    v = heat(v, LAST)
+        v = heat(v, f, BORDER / np.sqrt(rounds))
+        for near, gap in ((beside, WALL_GAP), (lung, HOLD)):
+            d, n = near(v)
+            v = v + n * np.maximum(gap - d, 0)[:, None]
+    v = heat(v, f, LAST)
     return v, float(np.linalg.norm(v - start, axis=1).max())
+
+
+def lighter(v, f, target):
+    """brought down to about `target` triangles and still one closed surface of the same kind (another count is tried where the
+    collapse pinches it)"""
+    want = trimesh.Trimesh(v, f, process=False).euler_number
+    for share in (1, 0.97, 1.03, 0.94, 1.06, 0.9, 1.1):
+        nv, nf = decimate(v, f, int(target * share))
+        tm = trimesh.Trimesh(nv, nf, process=False)
+        if tm.is_watertight and tm.euler_number == want:
+            break
+    return nv, nf
 
 
 def cover(pv, pf, lung_pts, tries=6):
@@ -253,7 +274,7 @@ def build(WORK, side):
 
     allv = np.concatenate([v for v, f in mine])
     lo = allv.min(0) - PAD; hi = allv.max(0) + PAD
-    lo[1] = float(line(np.linspace(0, 180, 181)).min()) - 0.004
+    lo[1] = float(line(np.linspace(0, 180, 181)).min()) - BACK - 0.004
     grid = sdf.Grid(lo, hi, H)
     log(side, 'grid', grid.n.tolist(), grid.size)
     X = (grid.lo[0] + np.arange(grid.n[0]) * H)[:, None, None]
@@ -288,7 +309,7 @@ def build(WORK, side):
     sac = np.minimum(sac, np.where(closed, 1.0, (c_d + np.maximum(least, 0) - reach) / 2)).astype(np.float32)
     del above, reach
     # 3. the recess: the slit between diaphragm and chest wall, down to the line of reflection
-    floor = (line(np.degrees(np.arctan2(np.abs(X), Z - zc))) - Y).astype(np.float32)      # above 0 below the line of reflection
+    floor = (line(np.degrees(np.arctan2(np.abs(X), Z - zc))) - BACK - Y).astype(np.float32)      # above 0 below the line of reflection
     between = facing(R['W'], R['D'])                                             # 1 between the chest wall and the diaphragm's side that faces it
     between = ndimage.gaussian_filter(ndimage.maximum_filter(between, size=7), 1.0)      # ... and a little round it (the wall's field turns at the rim of a pit)
     ribs = smoothstep((R['M'] - R['W'] - SPINE[0]) / (SPINE[1] - SPINE[0]))      # 1 where the chest wall is the ribs', 0 where it is the spine's (the mediastinum's wall too)
@@ -331,7 +352,7 @@ def build(WORK, side):
         del cab, w
     del between
     w = R['D'] + R['M']                                                          # diaphragm on mediastinum (the crus on the spine): no leaf, the sac ends
-    end = facing(R['D'], R['M']) * (1 - smoothstep((w - END[0]) / (END[1] - END[0]))) * smoothstep((exact - 0.0008) / 0.0015) * (1 - ribs)
+    end = facing(R['D'], R['M']) * (1 - smoothstep((w - END[0]) / (END[1] - END[0]))) * smoothstep((exact - 0.0008 - BACK) / 0.0015) * (1 - ribs)
     for k in 'DM':
         c[k] = c[k] + end * np.maximum(w / 2 + H - c[k], 0)
     del w, end, ribs
@@ -368,13 +389,14 @@ def build(WORK, side):
     full = trimesh.Trimesh(pv, pf, process=False)
     log('sac', len(pf), 'triangles, watertight', full.is_watertight, 'volume cm3', round(abs(full.volume) * 1e6, 1), 'grid points at the grid faces', at_edge)
     # 7. and 8. levelled, its borders smooth, brought down, off the lung
-    mv = np.concatenate([v for v, f in mine]); at_ = np.cumsum([0] + [len(v) for v, f in mine])[:-1]
-    mf = np.concatenate([f + o for (v, f), o in zip(mine, at_)])
-    pv, pf = decimate(pv, pf, FINE)
-    pv, levelled = level(pv, pf, sdf.distance(mv, mf))
-    pv, evened = even(pv, pf, sdf.signed_closest(mv, mf))
+    one = lambda ms: (np.concatenate([v for v, _ in ms]), np.concatenate([f + sum(len(q) for q, _ in ms[:i]) for i, (_, f) in enumerate(ms)]))   # noqa: E731
+    pv, pf = lighter(pv, pf, FINE)
+    pv, levelled = level(pv, pf, sdf.distance(*one(mine)))
+    pv, evened = even(pv, pf, sdf.signed_closest(*one(mine)), sdf.signed_closest(*one(thymus)))
     log('levelled, no point moved farther than', round(levelled * 1000, 2), 'mm; borders smoothed, no point moved farther than', round(evened * 1000, 2), 'mm')
-    pv, pf = decimate(pv, pf, KEEP)
+    if max(levelled, evened) > 0.010:
+        raise SystemExit(f'{side} pleura: the smoothing threw a point {max(levelled, evened) * 1000:.0f} mm away')
+    pv, pf = lighter(pv, pf, KEEP)
     lung_pts = np.concatenate([np.concatenate([v, v[f].mean(1)]) for v, f in mine])
     pv, moved = cover(pv, pf, lung_pts)
     tm = trimesh.Trimesh(pv, pf, process=False)

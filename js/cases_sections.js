@@ -128,7 +128,7 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
         && [ 'atlas', 'axis', 'sacrum' ].every( ( id ) => rows.filter( ( r ) => r === id ).length === 1 ) );
     }
     verify( 'section without tree data uses its flat tree', !! section.treeUrl || app.tree.data.fallback === true );
-    verify( 'section model starts with all parts shown', viewer.shownCount() === ids.length );
+    verify( 'section model starts with all parts shown, but for the sacs round the lungs and the heart while their switch is off', viewer.shownCount() === withoutSacs( viewer ) );
     for ( const name of [ 'front', 'back', 'right', 'left', 'top', 'below' ] ) {
       viewer.view( name, 0 );
       verify( 'section view ' + name + ' is marked', viewer.viewName() === name
@@ -156,6 +156,9 @@ export async function runSectionCases( app, { check, stage, out, readFrame } ) {
   verify( 'section at rest draws no frames and has no render timer', rested && beforeCount === viewer.frameCount && quiet(), result.atRest );
 }
 
+// the parts a section shows when nothing is hidden by hand: a pleura or a pericardium only when its switch is on
+const withoutSacs = ( viewer ) => [ ...viewer.parts.values() ].filter( ( p ) => ! viewer._away( p.def ) ).length;
+
 function runDisplayCases( app, id, verify ) {
   const { viewer } = app;
   if ( ! id ) return;
@@ -175,7 +178,7 @@ function runDisplayCases( app, id, verify ) {
   $( 'btn-isolate' ).click();
   verify( 'section Only this leaves the selected part visible', viewer.shownCount() === 1 && viewer._soloPart() === id );
   $( 'btn-showall' ).click();
-  verify( 'section Show all restores all parts', viewer.shownCount() === viewer.parts.size );
+  verify( 'section Show all restores all parts, the sacs as their switch says', viewer.shownCount() === withoutSacs( viewer ) );
   viewer.select( null );
   app.setLook( look );
 }

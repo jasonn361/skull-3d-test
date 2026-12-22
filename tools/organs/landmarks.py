@@ -55,8 +55,8 @@ def log(*a):
 class Part:
     """A part at its detailed level; its fields live on the welded points (v, n), `corner` leads back to the model's"""
 
-    def __init__(self, rid, pid):
-        m = SL.meshes(rid, 'full')[pid]
+    def __init__(self, rid, pid, shape=None):
+        m = SL.meshes(rid, 'full')[pid] if shape is None else dict(zip('vf', shape))
         self.rid, self.id = rid, pid
         _, first, self.corner = np.unique(m['v'].round(6), axis=0, return_index=True, return_inverse=True)
         self.corner = self.corner.reshape(-1)
@@ -914,6 +914,14 @@ def front_line(R, pid):
     ahead = p.v[:, 2].mean() if pid == RM else np.interp(line[:, 1], [top[1] - 0.060, top[1] - 0.004], [p.v[:, 2].mean(), top[2] + 0.004])
     line = line[line[:, 2] > ahead]
     return line[np.argsort(-line[:, 1])]
+
+
+def lobe_lines(shapes):
+    """the lines painted as narrow bands on the lobes (their fissures and borders), for lobes given as {id: (points, triangles)}
+    -> {id: points}. build_raw.py makes the triangles beside them small enough for a band to be drawn without gaps"""
+    R = Round('thorax_organs')
+    R._part.update({pid: Part(R.rid, pid, s) for pid, s in shapes.items()})
+    return {pid: np.concatenate([R.border(pid, *k) for k in (('F', 'WMDV'), ('D', 'WMV'), ('W', 'V'), ('W', 'M'))]) for pid in shapes}
 
 
 def notch_ends(R):

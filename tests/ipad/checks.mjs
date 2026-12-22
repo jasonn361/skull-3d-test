@@ -1644,4 +1644,42 @@ export const CHECKS = [
       }
     },
   },
+  {
+    // The organs of the chest open as textbook figures draw them: the lungs and the heart bare. The sacs over them
+    // (manifest "sac": pleura, pericardium) have one switch in the layer row, like the abs' rectus sheath.
+    id: 'sacs', title: 'Pleura and pericardium: away at first, one tap shows them, a picked one shows, the setting is kept', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { ctx, page: p } = await t.open( '?section=mix-thorax--organ' );
+      const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 3000 ); };
+      const CHIP = '#layer-bar .layer-bar-cover[data-cover="sacs"]';
+      const state = () => p.evaluate( ( CHIP ) => { const v = window.skullApp.viewer, c = document.querySelector( CHIP ), at = c?.getBoundingClientRect();
+        const sacs = [ ...v.parts ].filter( ( [ , q ] ) => q.def.sac && ! q.aux ), others = [ ...v.parts ].filter( ( [ , q ] ) => ! q.def.sac && ! q.aux );
+        return { sacs: sacs.length, shown: sacs.filter( ( [ , q ] ) => ! q.hidden ).map( ( [ k ] ) => k ), othersHidden: others.filter( ( [ , q ] ) => q.hidden ).length, sel: v.selected,
+          chip: !! c && ! c.hidden, on: c?.getAttribute( 'aria-pressed' ), name: c?.textContent.replace( '✓', '' ).trim(), inPage: !! at && at.left >= 0 && at.right <= innerWidth && at.height >= 36 }; }, CHIP );
+      const tap = async () => { await p.tap( CHIP ); await p.waitForTimeout( 900 ); };
+      const click = async ( id ) => { await p.evaluate( ( id ) => document.getElementById( id )?.click(), id ); await p.waitForTimeout( 1200 ); };
+      await ready(); await L.dismissHints( p );
+      let s = await state();
+      t.ok( s.sacs === 3 && ! s.shown.length && ! s.othersHidden, 'the lungs and the heart are bare at first', JSON.stringify( s ) );
+      t.ok( s.chip && s.on === 'false' && s.inPage && s.name === 'Màng phổi và ngoại tâm mạc', 'the switch is in the layer row, off, named in Vietnamese', JSON.stringify( s ) );
+      await t.shot( 'sacs-away', p );
+      await tap(); s = await state();
+      t.ok( s.shown.length === 3 && s.on === 'true', 'one tap lays the pleura and the pericardium over them', JSON.stringify( s ) );
+      await t.shot( 'sacs-on', p );
+      await p.reload(); await ready(); s = await state();
+      t.ok( s.shown.length === 3 && s.on === 'true', 'the setting is kept after a reload', JSON.stringify( s ) );
+      await tap(); s = await state();
+      t.ok( ! s.shown.length && s.on === 'false', 'another tap takes them away', JSON.stringify( s ) );
+      // a sac picked from the list comes, and goes again with the next pick; a lung picked brings none
+      await p.evaluate( () => window.skullApp.pickFromList( 'organ.pericardium' ) ); await p.waitForTimeout( 4000 ); s = await state();
+      t.ok( s.sel === 'organ.pericardium' && s.shown.join() === 'organ.pericardium', 'a sac picked from the list shows', JSON.stringify( s ) );
+      await p.evaluate( () => window.skullApp.pickFromList( 'organ.left_ventricle' ) ); await p.waitForTimeout( 4000 ); s = await state();
+      t.ok( s.sel === 'organ.left_ventricle' && ! s.shown.length, 'it goes again when another organ is picked', JSON.stringify( s ) );
+      await click( 'btn-isolate' ); await click( 'btn-showall' ); s = await state();
+      t.ok( ! s.shown.length && ! s.othersHidden, 'Show all brings every organ back and leaves the sacs as the switch says', JSON.stringify( s ) );
+      await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1200 ); s = await state();
+      t.ok( s.name === 'Pleura and pericardium', 'the switch is named in English in the English view', String( s.name ) );
+      await ctx.close();
+    },
+  },
 ];

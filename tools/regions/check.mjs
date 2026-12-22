@@ -6,6 +6,8 @@
 //   - a member's model (manifest) or its parts tree holds a part the list does not, or misses one
 //   - one part is in two members of the same region and layer (it would load twice)
 //   - a member is missing from the list, or the list names one the registry does not have
+//   - a region's parts tree nests its groups deeper than the parts list reads (js/tree.js GROUPS_DEEP): the page then
+//     falls back to one flat list without a word (the arm's nerves were live like that until 2026-12-22)
 //     node tools/regions/check.mjs        exit 0 pass / 1 fail; last line "TEXTBOOK REGIONS: PASS|FAIL"
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,6 +60,16 @@ for ( const r of members ) {
   }
 }
 for ( const id of Object.keys( book ) ) if ( ! members.some( ( r ) => r.id === id ) ) bad( `content/textbook_regions.json names ${ id }, which the registry does not have` );
+
+// (2026-12-22) no group deeper than the page's parts list reads
+const DEEP = Number( fs.readFileSync( path.join( ROOT, 'js/tree.js' ), 'utf8' ).match( /GROUPS_DEEP = (\d+)/ )[ 1 ] );
+const deepest = ( n, d ) => { const k = d + ( n?.kind === 'group' ? 1 : 0 ); return Math.max( k, ...( n?.children || [] ).map( ( c ) => deepest( c, k ) ) ); };
+for ( const r of reg.regions ) {
+  const f = `content/${ r.id }/tree.json`;
+  if ( ! fs.existsSync( path.join( ROOT, f ) ) ) continue;
+  const d = Math.max( 0, ...( read( f ).nodes || [] ).map( ( n ) => deepest( n, 0 ) ) );
+  if ( d > DEEP ) bad( `${ r.id } parts tree: ${ d } groups inside one another, the parts list reads ${ DEEP }` );
+}
 
 // (2026-12-21) A part's group ("Nhóm" on its card) is its class's name in the manifest. A joined view (any mix of
 // regions and layers) joins the members' class lists key by key and keeps the FIRST member's name, so two regions
