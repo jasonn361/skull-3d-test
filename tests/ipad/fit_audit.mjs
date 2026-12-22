@@ -15,7 +15,9 @@
 //   label-under   a name on the model is partly under a panel or a button
 //   box-overlap   two painted siblings (rows, chips, sections, highlights) overlap
 //   box-spill     a painted box sticks out of the painted box it sits in
-//   uneven        a chosen item's highlight is not centred in its track (top and bottom gaps differ)
+//   uneven        a chosen item's highlight is not centred in its track (top and bottom gaps differ; for the first and the
+//                 last item of a switch also the gap to that end)
+//   button-cut    a button (or its picture) is cut by a box that does not scroll, or by the window's edge
 //   button-over   two buttons are drawn over each other (their shapes, pictures or words)
 //   tap-taken     a tap on the middle of a button reaches another one (its see-through tap area lies over it)
 //   run-on        the words of two neighbouring buttons stand so close that they read as one
@@ -308,6 +310,16 @@ export function fitAudit( opt ) {
     if ( b.e.matches( CHOSEN ) && F.id !== 'card-tabs' && ! F.classList.contains( 'dash-nav' ) && f.height < 90 && b.r.height < 90 && painted( b.e ) === 'fill' ) {
       const up = b.r.top - f.top - F.clientTop, down = f.bottom - b.r.bottom - ( f.height - F.clientHeight - F.clientTop );
       if ( up >= 0 && down >= 0 && Math.abs( up - down ) > 1.5 ) add( 'uneven', b.e, label( b.e ), b.r, { with: keyOf( F ), up: rnd( up ), down: rnd( down ) } );
+      // (a switch: two or more choices side by side straight in the track; its ends as far from the edge as its top)
+      const row = b.e.parentElement === F ? [ ...F.children ].filter( ( x ) => shown( x ) && x.matches( CONTROLS ) ) : [];
+      if ( row.length > 1 && row.every( ( x ) => Math.abs( R( x ).top - b.r.top ) < 2 ) && F.scrollWidth <= F.clientWidth + 1 ) {
+        const ls = row.map( ( x ) => R( x ) ), first = Math.min( ...ls.map( ( r ) => r.left ) ), last = Math.max( ...ls.map( ( r ) => r.right ) );
+        const ends = [];
+        if ( Math.abs( b.r.left - first ) < 1 ) ends.push( b.r.left - f.left - F.clientLeft );
+        if ( Math.abs( b.r.right - last ) < 1 && last - first > f.width * 0.8 ) ends.push( f.right - b.r.right - ( f.width - F.clientWidth - F.clientLeft ) );
+        const off = ends.find( ( g ) => Math.abs( g - up ) > 1.5 );
+        if ( up >= 0 && off !== undefined ) add( 'uneven', b.e, label( b.e ), b.r, { with: keyOf( F ), up: rnd( up ), end: rnd( off ) } );
+      }
     }
   }
 
@@ -327,6 +339,15 @@ export function fitAudit( opt ) {
     // (a picture is drawn a little smaller than its box)
     else for ( const p of e.querySelectorAll( 'svg, img, canvas' ) ) if ( shown( p ) ) { const r = p.getBoundingClientRect(), dx = r.width * 0.12, dy = r.height * 0.12; grow( r.left + dx, r.top + dy, r.right - dx, r.bottom - dy ); }
     if ( v ) drawn.push( { e, v, own, words } );
+    // cut at a side by a box that is no scrolling row or list (its words are looked at above; here its shape or its picture)
+    if ( v && ! e.closest( '.np-page, .np-paper, .nb-leaf' ) ) {
+      const pic = own ? null : e.querySelector( 'svg, img, canvas' ), r = own ? R( e ) : pic && pic.getBoundingClientRect();
+      if ( r && r.width > 6 && r.height > 6 ) {
+        const by = c.chain.find( ( q ) => ( q.x && ! q.sx && ! /auto|scroll/.test( cs( q.e ).overflowX ) && ( q.l - r.left > 1.5 || r.right - q.r > 1.5 ) ) || ( q.y && ! q.sy && ! /auto|scroll/.test( cs( q.e ).overflowY ) && ( q.t - r.top > 1.5 || r.bottom - q.b > 1.5 ) ) );
+        const win = ! by && ! c.chain.some( ( q ) => q.sx || q.sy ) && ( r.left < - 1.5 || r.right > W + 1.5 || r.top < - 1.5 || r.bottom > H + 1.5 );
+        if ( by || win ) add( 'button-cut', e, label( e ) || e.getAttribute( 'aria-label' ) || e.id, r, { by: by ? keyOf( by.e ) : 'the window' } );
+      }
+    }
   }
   drawn.sort( ( a, b ) => a.v.t - b.v.t );
   const named = ( e ) => label( e ) || e.getAttribute( 'aria-label' ) || e.id;

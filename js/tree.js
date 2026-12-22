@@ -792,6 +792,13 @@ export class PartsTree {
   scrollTo( id ) {
     this._scrollRow( this.rows.get( id )?.el );
   }
+  // the middle of a part's row stands inside the list's window now
+  inView( id ) {
+    const row = this.rows.get( id )?.el;
+    if ( ! row?.getClientRects().length ) return false;
+    const r = row.getBoundingClientRect(), box = this.root.getBoundingClientRect(), mid = ( r.top + r.bottom ) / 2;
+    return mid > box.top && mid < box.bottom;
+  }
 
   _scrollRow( row ) {
     const box = this.root;

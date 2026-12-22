@@ -147,6 +147,7 @@ export class SectionCard {
   toggleSection( id ) {
     if ( this.group ) return;
     if ( this.active !== id ) { this.showTab( id ); return; }
+    this.endTail();
     this.active = 'overview';
     this.refresh();
     this.onLayout?.();
@@ -171,22 +172,48 @@ export class SectionCard {
   scrollToTab( id ) {
     const entry = this.tabs.get( id );
     if ( ! entry || this.card.hidden || entry.box.hidden ) return;
+    this.endTail();
     const scroller = this.scroller();
     if ( id === 'overview' ) { scroller.scrollTop = 0; return; }
-    let stay = 0;
-    if ( scroller === this.card ) {
-      for ( const el of [ $( 'sheet-handle' ), this.card.querySelector( '.card-head' ), this.tabList ] ) {
-        if ( el && getComputedStyle( el ).position === 'sticky' ) stay += el.offsetHeight;
-      }
-    }
+    const stays = scroller === this.card
+      ? [ $( 'sheet-handle' ), this.card.querySelector( '.card-head' ), this.tabList ].filter( ( el ) => el && getComputedStyle( el ).position === 'sticky' ) : [];
+    const stay = () => stays.reduce( ( sum, el ) => sum + el.offsetHeight, 0 );
     const view = scroller.getBoundingClientRect(), head = entry.head.getBoundingClientRect();
-    if ( this.card.classList.contains( 'two-col' ) && head.top >= view.top + stay - 1 && head.bottom <= view.bottom + 1 ) return;
+    if ( this.card.classList.contains( 'two-col' ) && head.top >= view.top + stay() - 1 && head.bottom <= view.bottom + 1 ) return;
     // (one pixel further: the rule above the section goes out of sight)
-    scroller.scrollTop = Math.max( 0, Math.round( entry.box.getBoundingClientRect().top - view.top + scroller.scrollTop - stay ) + 1 );
+    const place = () => Math.max( 0, Math.round( entry.box.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - stay() ) + 1 );
+    // One of the last sections ends before its heading can stand at the top: the room it lacks is left free under it.
+    // What comes into the section later (the notes, read from the device) takes that room, and nothing moves.
+    let tail = 0;
+    const fill = () => {
+      if ( this.card.hidden || entry.panel.hidden || this.scroller() !== scroller ) return this.endTail();
+      for ( let i = 0; i < 2; i ++ ) { // (the second time: a card shorter than its window)
+        const lacks = place() - ( scroller.scrollHeight - scroller.clientHeight );
+        const next = Math.max( 0, tail + lacks );
+        if ( Math.abs( next - tail ) < 1 ) return;
+        this.side.style.setProperty( '--tail', ( tail = next ) + 'px' );
+      }
+    };
+    // (the browser scrolls back while the section is emptied and filled again: until the student scrolls, the heading goes up again)
+    let own = false;
+    const moves = [ 'pointerdown', 'wheel', 'keydown' ], touched = () => { own = true; };
+    const up = () => { fill(); if ( ! own && this.tail ) scroller.scrollTop = place(); };
+    for ( const name of moves ) scroller.addEventListener( name, touched, { capture: true, passive: true } );
+    this.untouch = () => { for ( const name of moves ) scroller.removeEventListener( name, touched, { capture: true } ); };
+    this.tail = new ResizeObserver( up );
+    up();
+    this.tail?.observe( entry.panel );
+  }
+  endTail() {
+    this.tail?.disconnect();
+    this.untouch?.();
+    this.tail = this.untouch = null;
+    this.side.style.removeProperty( '--tail' );
   }
 
   // a new part's card starts at its top
   toTop() {
+    this.endTail();
     this.body.scrollTop = 0;
     if ( this.scroller() === this.card ) this.card.scrollTop = 0;
   }

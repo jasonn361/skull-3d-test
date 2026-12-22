@@ -1662,8 +1662,10 @@ export async function runSelfTest( app ) {
             r.openStates.push( f );
             await wait( 450 ); // the menu's swallowing of the next click ends (400 ms after the press)
           }
-          check( 'with the drawer or the Display menu open: Escape ends the selection after closing them, one per press',
-            r.openStates.every( ( f ) => f.esc.presses === 1 + f.drawer + f.menu && f.esc.selected === null && f.esc.cardHidden && ! f.esc.drawer && ! f.esc.menu ), JSON.stringify( r.openStates.map( ( f ) => f.esc ) ) );
+          // (beside the rail the list is part of the page: Escape leaves it as it is; upright it lies over the stage and closes)
+          const beside = matchMedia( app.WIDE ).matches;
+          check( 'with the drawer or the Display menu open: Escape ends the selection after closing them, one per press (a list beside the rail stays)',
+            r.openStates.every( ( f ) => f.esc.presses === 1 + ( f.drawer && ! beside ) + f.menu && f.esc.selected === null && f.esc.cardHidden && f.esc.drawer === ( f.drawer && beside ) && ! f.esc.menu ), JSON.stringify( r.openStates.map( ( f ) => f.esc ) ) );
           check( 'with the drawer or the Display menu open: the card\'s X and "Hide" on the selected part close the card; the drawer stays as it was',
             r.openStates.every( ( f ) => f.x.selected === null && f.x.cardHidden && f.x.drawer === f.drawer && f.hide.selected === null && f.hide.cardHidden && f.hide.hidden && f.hide.drawer === f.drawer ), JSON.stringify( r.openStates.map( ( f ) => [ f.x, f.hide ] ) ) );
           check( 'with the drawer or the Display menu open: a tap on the selected part keeps it and its card',

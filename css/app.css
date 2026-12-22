@@ -455,7 +455,8 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #card-body, #display-menu, #parts-tree, .my-notes-body, #speed { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
 /* the overview, then the other sections (side by side on a wide sheet: see upright) */
 .card-main, .card-side { min-width: 0; }
-.card-side { margin: 0 calc(-1 * var(--card-pad)); padding: 0 var(--card-pad); border-top: 1px solid var(--line); }
+/* (--tail: the room left free under the last sections, so that each heading can come up to the top: card.js scrollToTab) */
+.card-side { margin: 0 calc(-1 * var(--card-pad)); padding: 0 var(--card-pad) var(--tail, 0px); border-top: 1px solid var(--line); }
 .card-side:empty { display: none; }
 .card-sec { margin: 0 calc(-1 * var(--card-pad)); padding: 0 var(--card-pad); }
 .card-sec + .card-sec { border-top: 1px solid var(--line); }
@@ -688,7 +689,7 @@ h3.sec-head { margin: 0; }
   position: relative; width: 30px; min-width: 0; height: 30px; margin: 7px 0 7px 2px; padding: 0; gap: 0; justify-content: center;
   border: 0; border-radius: 9px; color: var(--muted); font-size: 12px;
 }
-.tr .tr-gnotes::after { content: ""; position: absolute; inset: -7px -2px; }
+.tr .tr-gnotes::after { content: ""; position: absolute; inset: -7px -2px -7px -12px; } /* (44 px to the finger: the rest over the count beside it) */
 .tr .tr-gnotes.has { width: auto; padding: 0 6px; gap: 2px; color: var(--hl-ink); background: color-mix(in srgb, var(--hl) 12%, transparent); }
 .tr-group:not(:has(.chev[aria-expanded="true"])) .tr-gnotes:not(.has) { display: none; }
 .tr-part.on { background: var(--hl); color: #fff; }
@@ -868,6 +869,7 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
   /* sizes for the heights are read with the body at its natural size */
   #card.measuring { height: auto !important; }
   #card.measuring #card-body { flex: none; overflow: visible; }
+  #card.measuring .card-side { padding-bottom: 0; }
   /* while it is dragged up, the sheet's colour reaches down to its resting bottom */
   #card::after { content: ""; display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--panel-solid); pointer-events: none; }
   #card.dragging.drag-up::after { display: block; height: var(--sheet-under, 0px); }

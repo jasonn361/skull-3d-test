@@ -1569,7 +1569,12 @@ function readProgress() {
   try { next = window.skullApp?.review?.partStates?.() || null; } catch ( e ) { next = null; }
   partProgress = next && next.size ? next : null;
   const legend = $( 'tree-legend' );
-  if ( legend && legend.hidden === !! partProgress ) legend.hidden = ! partProgress;
+  if ( legend && legend.hidden === !! partProgress ) {
+    // (it takes a line of the list: the chosen part, if it stood in view, still does)
+    const id = drawerOpen() && viewer?.selected, seen = id && tree?.inView( id );
+    legend.hidden = ! partProgress;
+    if ( seen ) tree.scrollTo( id );
+  }
   refreshTree();
   readHomeData();
 }
@@ -2059,15 +2064,17 @@ function syncApart() {
   if ( w.dataset.t !== key || w.textContent !== t( key ) ) { w.dataset.t = key; w.textContent = t( key ); }
   const amt = $( 'spread-amount' );
   if ( amt ) {
-    const show = !! viewer.apart.on;
-    if ( amt.hidden === show ) amt.hidden = ! show;
+    const show = !! viewer.apart.on, turns = amt.hidden === show;
+    if ( turns ) amt.hidden = ! show;
     const out = $( 'spread-value' ), txt = '×' + viewer.spreadScale.toLocaleString( state.lang === 'en' ? 'en' : 'vi' );
     if ( out.textContent !== txt ) out.textContent = txt;
     const r = $( 'spread-range' );
     r.setAttribute( 'aria-label', t( 'spread_amount' ) );
     if ( + r.value !== viewer.spreadScale ) r.value = String( viewer.spreadScale );
+    // (measured only when the slider comes or goes: in the middle of a click a measurement costs a forced layout)
+    if ( turns ) placeFootBoxes();
   }
-  placeFootBoxes(); placePutBack();
+  placePutBack();
 }
 
 // The floating "Put back" (owner, 2026-12-07): shown while any part is off its home and the card
@@ -2080,9 +2087,9 @@ const PUTBACK_GAP = 12;
 // The spread's slider (and Reset, where it stands over the row of views) lies on the model's free area: it comes and
 // goes, so the area does not count it. The names on the model keep clear of it.
 let footBoxes = [];
-function placeFootBoxes() {
+function placeFootBoxes( app = $( 'app' ).getBoundingClientRect() ) {
   const shown = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0;
-  const app = $( 'app' ).getBoundingClientRect(), views = $( 'views' ), row = views.querySelector( '.views-six' );
+  const views = $( 'views' ), row = views.querySelector( '.views-six' );
   const top = shown( row ) ? row.getBoundingClientRect().top : Infinity;
   const now = [ $( 'spread-amount' ), views.querySelector( '.reset' ) ].filter( shown ).map( ( el ) => el.getBoundingClientRect() )
     .filter( ( r ) => r.height > 0 && r.bottom <= top + 1 ).map( ( r ) => ( { l: r.left - app.left - 4, t: r.top - app.top - 4, r: r.right - app.left + 4, b: r.bottom - app.top + 4 } ) );
@@ -2712,7 +2719,7 @@ function updateInsets( animate = true, framing = true ) {
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
   // the list lies over it); the floating "Put back" first (the arrows keep clear of it)
-  placeFootBoxes(); placePutBack();
+  placeFootBoxes( app ); placePutBack();
   if ( railArrows ) railArrows.layout();
   for ( const feature of featureHandles ) feature.sync?.();
 }

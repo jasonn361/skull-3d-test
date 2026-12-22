@@ -57,7 +57,7 @@ function camDepth( cam, p ) {
   const f = camAxis( cam );
   return f ? ( p[ 0 ] - cam.p[ 0 ] ) * f[ 0 ] + ( p[ 1 ] - cam.p[ 1 ] ) * f[ 1 ] + ( p[ 2 ] - cam.p[ 2 ] ) * f[ 2 ] : 0;
 }
-const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_POS_KEY = 'skull.notes.miniPos', MINI_MIN = 140;
+const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_POS_KEY = 'skull.notes.miniPos', MINI_MIN = 184; // (its row of buttons fits from here on)
 // 2026-12-17 (his ask): the notes' 3D window is off until she turns it on (the 3D button of the bar: a tap
 // turns it on or off, a hold picks Mini, Split or Full); then it stays as she left it, page after page
 const VIEW_KEY = 'skull.notes.view3d', VIEW_LAST = 'skull.notes.view3dLast', VIEW_BACK = 'skull.notes.view3dBack';
@@ -2338,7 +2338,7 @@ class NotePage {
   }
   syncModes( only ) {
     const now = this.modeNow(), can = this.canSplit();
-    const all = only ? [ only ] : document.querySelectorAll( '.np-modes' );
+    const all = only ? [ only ] : document.querySelectorAll( '.np-modes:not(.np-lm)' ); // (the landmark levels beside it mark their own choice)
     for ( const g of all ) for ( const b of g.querySelectorAll( '.np-mode' ) ) {
       b.setAttribute( 'aria-pressed', String( b.dataset.mode === now ) );
       if ( b.dataset.mode === 'split' ) b.hidden = ! can;

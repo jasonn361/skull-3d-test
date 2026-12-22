@@ -669,6 +669,7 @@ html.np-split #parts-tab { visibility: hidden; }
 .np-full-old.gone { opacity: 0; }
 #np-3d[aria-pressed="true"] { background: var(--hl); color: #fff; }
 .np-full-canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.np-full-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .np-full-head { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px; border-radius: 16px;
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .np-full-words { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -736,10 +737,10 @@ html.np-split.np-split-v #card.two-col #card-body { display: block; }
 html.np-split.np-split-v #card .card-actions { grid-template-columns: 1fr 1fr; }
 html.np-split.np-split-v #card.folded { bottom: auto; }
 /* the corner model's row: modes, camera and hide all fit at its smallest size */
-.np-mini-row { gap: 2px; }
+.np-mini-row { gap: 2px; padding: 4px 3px; }
 .np-mini-row .np-modes.small { padding: 2px; gap: 0; }
 .np-mini-row .np-mode { min-width: 32px; height: 32px; padding: 0 4px; }
-.np-mini-row .np-mini-btn { width: 32px; height: 32px; flex: none; }
+.np-mini-row .np-mini-btn { width: 36px; min-width: 36px; height: 36px; flex: none; }
 /* 2026-12-17: the table of contents of the note page */
 /* 2026-12-18 (his ask): the contents rebuilt: area > region > layer tabs > group > part > page pictures */
 .np-toc-panel { display: flex; flex-direction: column; width: min(440px, calc(100% - 16px)); max-height: calc(100% - 150px); padding: 12px 0 6px; z-index: 6; }
@@ -811,7 +812,9 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 #np-full.split .np-full-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, auto) minmax(80px, auto); grid-auto-rows: 44px; align-items: stretch; gap: 6px; padding: 6px; }
 #np-full.split .np-full-head > .np-modes:not(.np-lm) { grid-column: 1; grid-row: 1; display: flex; padding: 3px; }
 #np-full.split .np-full-head > .np-lm { grid-column: 1; grid-row: 2; display: flex; padding: 3px; }
-#np-full.split .np-full-head .np-mode { flex: 1 1 0; height: auto; min-width: 0; font-size: 15px; }
+/* (the chosen one stands 3 px inside its track on every side, as in the full view; the see-through edge keeps 44 px for the finger) */
+#np-full.split .np-full-head .np-mode { position: relative; flex: 1 1 0; height: 38px; min-width: 0; min-height: 0; font-size: 15px; }
+#np-full.split .np-full-head .np-mode::after { content: ""; position: absolute; inset: -3px 0; }
 /* the landmark levels are words: each as wide as its word needs (English "No landmarks" lay over the group's edge) */
 #np-full.split .np-full-head .np-lm .np-mode { flex: 1 1 auto; padding: 0 4px; }
 #np-full.split .np-full-pin { grid-column: 2; grid-row: 1; min-height: 0; padding: 0; justify-content: center; }
