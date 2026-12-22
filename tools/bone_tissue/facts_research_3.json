@@ -1,0 +1,21 @@
+{
+ "about": "What the long-bone cut specs in long_cut.py rest on (model accuracy; the cards' own facts are in facts_research.json and facts_research_2.json). Each point has two independent sources that agree.",
+ "points": [
+  {"bone": "all", "point": "The nutrient canal slants away from the bone's growing end: toward the elbow in the arm (down in the humerus, up in radius and ulna), away from the knee in the leg (down in tibia and fibula).",
+   "sources": ["https://en.wikipedia.org/wiki/Nutrient_canal (citing Sobotta, Atlas and textbook of human anatomy)", "https://en.wikipedia.org/wiki/Tibia, /Fibula, /Humerus, /Radius_(bone), /Ulna (Gray's Anatomy 1918 text: direction of each bone's canal)"]},
+  {"bone": "tibia", "point": "Nutrient foramen on the posterior surface just below the soleal line, canal directed downward.",
+   "sources": ["https://en.wikipedia.org/wiki/Tibia", "https://teachmeanatomy.info/lower-limb/bones/tibia/"]},
+  {"bone": "tibia", "point": "Cartilage on the upper surfaces of both condyles (not on the intercondylar area), on the inferior articular surface and on the lateral face of the medial malleolus; the tuberosity belongs to the upper epiphysis.",
+   "sources": ["https://en.wikipedia.org/wiki/Tibia (Gray's Anatomy for Students 2010, pp. 558-560)", "https://teachmeanatomy.info/lower-limb/bones/tibia/"]},
+  {"bone": "fibula", "point": "Nutrient foramen near the middle of the posterior surface, directed downward; facet on the head faces up, forward and medially; facet on the lateral malleolus faces medially.",
+   "sources": ["https://en.wikipedia.org/wiki/Fibula", "https://en.wikipedia.org/wiki/Nutrient_canal (direction rule)"]},
+  {"bone": "humerus", "point": "Nutrient foramen on the anteromedial surface a little below the middle of the shaft (foraminal index about 44-56 %), directed downward.",
+   "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9867830 (Kumar et al. 2022, Cureus)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4917311", "https://en.wikipedia.org/wiki/Humerus"]},
+  {"bone": "humerus", "point": "Cartilage on the half-ball head and on the capitulum and trochlea, none on the epicondyles; adult red marrow may stay in the upper end.",
+   "sources": ["https://en.wikipedia.org/wiki/Humerus", "https://en.wikipedia.org/wiki/Bone_marrow (Chan et al. 2016, RadioGraphics)", "https://radiopaedia.org/articles/bone-marrow"]},
+  {"bone": "radius, ulna", "point": "Nutrient foramen on the anterior surface at the junction of the upper and middle thirds, directed upward. Radius: cartilage on the head's cup and rim, the carpal surface and the ulnar notch. Ulna: cartilage in the trochlear notch, the radial notch and on the head.",
+   "sources": ["https://en.wikipedia.org/wiki/Radius_(bone)", "https://en.wikipedia.org/wiki/Ulna", "https://en.wikipedia.org/wiki/Nutrient_canal (direction rule)"]},
+  {"bone": "tibia, fibula, radius, ulna", "point": "Adult marrow is yellow throughout (marrow turns yellow from the hands and feet toward the trunk; by about 25 years red marrow is left in the axial skeleton and, variably, the upper ends of femur and humerus).",
+   "sources": ["https://radiopaedia.org/articles/bone-marrow", "https://en.wikipedia.org/wiki/Bone_marrow (Chan et al. 2016, RadioGraphics)"]}
+ ]
+}

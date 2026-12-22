@@ -308,6 +308,8 @@ function joinedSection( region, regions ) {
   section.titleKey = section.labelKey + '_short'; // the title button's short name (js/i18n.js)
   // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers
   if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.label ); }
+  // a cut view ("See inside") is named by its registry label, so that a new cut needs no line in js/i18n.js
+  if ( region.cut_of && region.label && typeof region.label === 'object' ) { addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.label ); }
   return section;
 }
 
