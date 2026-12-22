@@ -74,7 +74,7 @@ const SEL_PULSE_PX = 1.5;
 // gaps between them).
 // the soft tissue layers: spread apart on their own, apart from the bones (Viewer._spreadKind)
 const DYN_STEPS = 3; // the moving picture's steps between sharp and 1x (Viewer.lowRatio)
-const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel' ] );
+const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ] );
 const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it

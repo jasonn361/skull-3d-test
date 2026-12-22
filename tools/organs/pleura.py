@@ -15,15 +15,30 @@ How, on a grid, per side:
 1. the lung (lungs.py), its fissures and notches narrower than 2 x CLOSE bridged, with LUNG_GAP round it;
 2. plus the room between the lung and the walls of its room (cavity.py) wherever that room is narrower than
    BRIDGE: there the sac lies on the chest wall, on the diaphragm, on the mediastinum, not on the lung. This
-   also takes the sac up to BRIDGE past the lung's borders into the slits there (the costomediastinal recess);
-3. plus the costodiaphragmatic recess: the slit between the diaphragm and the chest wall (narrower than SLIT)
-   down to the line of reflection;
+   also takes the sac up to BRIDGE past the lung's borders into the slits there (the costomediastinal recess).
+   Over the lung's rounded top (lungs.py, TOP) and above the superior thoracic aperture the sac lies on the
+   lung itself: the cupula is the dome over the apex, not a cast of the first ribs and the scalene muscles;
+3. plus the costodiaphragmatic recess: the slit between the diaphragm and the ribs' part of the chest wall
+   (narrower than SLIT) down to the line of reflection, and the room straight below the lung and that slit down
+   to the same line, followed REACH steps sideways under an overhang. Beside the spine the pits behind the necks
+   of the lowest ribs are closed first (close_groove): in the body ligaments and deep back muscles fill them.
+   In front the left recess starts at the margin of the sternum (behind the sternum lies the heart there);
 4. the whole kept WALL_GAP inside the three smooth walls and off the thymus, and on its own side of the middle
-   between the two lungs. In a slit between the chest wall and the diaphragm or the mediastinum the sac is a
-   leaf like the lung's there (lungs.py): LEAF_MIN thick at least, passing a pinched spot by dipping into the
-   walls, and ending where the two walls shut on each other for good. So a recess is one unbroken sheet down
-   to the line of reflection, or to where the diaphragm meets the wall if that comes first;
-5. what is not joined to the lung is dropped, hollows are filled.
+   between the two lungs. In a slit between the chest wall and the mediastinum the sac is a leaf like the
+   lung's there (lungs.py): LEAF_MIN thick at least, passing a pinched spot by dipping into the walls, and
+   ending where the two walls shut on each other for good. Between the diaphragm and the mediastinum (the crus
+   on the spine) it ends where their slit gets narrower than END: no loose strand is left there. Between the
+   chest wall and the diaphragm it does not end: below the lung's border the diaphragm lies against the chest
+   wall all the way down (in this body over some ten centimetres at the side), and the recess is the space
+   between the two, shut but lined by pleura, down to the line of reflection. There the sac is a sheet LEAF_MIN
+   thick on the middle between the two smooth walls, whatever room they leave (so it lies up to a millimetre
+   inside the diaphragm and the wall, where neither is seen), down to the line of reflection, or to the
+   diaphragm's own edge if that comes first;
+5. what is not joined to the lung is dropped, hollows are filled, the field is smoothed lightly and the lung's
+   cover (INSIDE) restored where the smoothing took it, a small tunnel is filled (lungs.py, mend; nothing is
+   cut: the sac's sheets are thin);
+6. after the mesh is brought down to KEEP triangles, it is moved off the lung wherever the lung would show
+   through (COVER).
 
 Run: /tmp/bvenv/bin/python -I tools/organs/pleura.py [WORK] [right|left]
 Out: WORK/pleura_<side>.npz (pleura__v, __f), WORK/pleura_<side>_report.json"""
@@ -40,8 +55,9 @@ import sdf  # noqa: E402
 from meshops import decimate  # noqa: E402
 from neighbours import chest  # noqa: E402
 from cavity import Room  # noqa: E402
-from lungs import SHUT, PINCH, DIP  # noqa: E402
+from lungs import SHUT, PINCH, DIP, TOP, mend, handle_loops  # noqa: E402
 from sources import WORK as WORK_DEFAULT, safe, LOBES  # noqa: E402
+import borders  # noqa: E402
 
 H = 0.00075               # grid step
 LUNG_GAP = 0.0008         # the sac's distance from the lung where it does not lie on a wall
@@ -49,11 +65,18 @@ WALL_GAP = 0.0004         # ... and from the smooth walls of the room (lungs.py 
 INSIDE = 0.0003           # the lung lies at least this deep in its sac
 CLOSE = 0.004             # fissures and notches of the lung narrower than twice this are bridged
 BRIDGE = 0.010            # room between lung and walls narrower than this belongs to the sac
+CUPULA = LUNG_GAP         # ... over the lung's rounded top (lungs.py, TOP): no recess there, the sac is the dome over the apex
 SLIT = 0.012              # the costodiaphragmatic recess: where diaphragm and chest wall are less than this apart
 LEAF_MIN = 0.0020         # the least thickness of the sac's leaf in a slit
 ROUND = 0.0010            # rounding where the sac starts to follow a wall
 MIDDLE = 0.0006           # the two sacs keep this between them where they meet behind the sternum
 KEEP = 40000              # triangles kept (build_raw.py brings it down to the part's count)
+COVER = 0.0003            # the least depth of the lung under the finished surface
+END = (0.0050, 0.0070)    # between the diaphragm and the mediastinum the sac ends where their slit gets narrower than this
+SPINE = (0.001, 0.003)    # the chest wall counts as the ribs' (not the spine's) where the mediastinum's wall is this much farther
+REACH = 5                 # grid steps the room below the lung is followed sideways under an overhang
+GUTTER = 0.020            # below the lung, a groove of the chest wall beside the spine narrower than twice this is no room of the chest
+PAD = 0.022               # the grid's margin round the lung
 SCAPULAR = 0.10           # the scapular line's distance from the midline (the model's inferior angle lies at 0.094)
 PARAVERTEBRAL = 0.035     # ... and the paravertebral line's
 t0 = time.time()
@@ -84,6 +107,7 @@ def reflection_line():
 
     sb = np.asarray(T['sternum_body'].vertices)
     y0 = float(sb[:, 1].min())                                                   # the xiphisternal joint
+    margin = float(np.abs(sb[sb[:, 1] < y0 + 0.02][:, 0]).max())                  # the margin of the sternum's lower end
     y1, a1 = middle(['rib_8_r', 'cartilage.costal_8_r'], lambda v: (np.abs(np.abs(v[:, 0]) - x_mcl) < 0.004) & (v[:, 2] > zc))
     y2, a2 = middle(['rib_10_r'], lambda v: np.abs(v[:, 2] - zc) < 0.004)
     y3, a3 = middle(['rib_11_r'], lambda v: (np.abs(np.abs(v[:, 0]) - SCAPULAR) < 0.004) & (v[:, 2] < zc))
@@ -95,7 +119,7 @@ def reflection_line():
     pts = [(0.0, y0), (8.0, y0), (a1, y1), (a2, y2), (a3, y3), (a4, y4), (180.0, y4)]
     line = PchipInterpolator([p[0] for p in pts], [p[1] for p in pts])
     return zc, line, {'xiphisternal_joint': round(y0, 4), 'midclavicular_rib_8': [round(a1, 1), round(y1, 4)], 'midaxillary_rib_10': [round(a2, 1), round(y2, 4)],
-                      'scapular_rib_11': [round(a3, 1), round(y3, 4)], 'paravertebral_t12_l1': [round(a4, 1), round(y4, 4)], 'midclavicular_x': round(x_mcl, 4)}
+                      'scapular_rib_11': [round(a3, 1), round(y3, 4)], 'paravertebral_t12_l1': [round(a4, 1), round(y4, 4)], 'midclavicular_x': round(x_mcl, 4), 'sternal_margin_x': round(margin, 4)}
 
 
 def smoothstep(t):
@@ -113,6 +137,45 @@ def facing(A, B):
     return smoothstep((-dot / np.maximum(np.sqrt(na * nb), 1e-12) - 0.2) / 0.4)
 
 
+def close_groove(W, grid, top):
+    """The chest wall's field with the grooves narrower than 2 x GUTTER closed below the height `top`. Beside the spine
+    the necks of the lowest ribs stand off the vertebrae and leave pits behind them that go down out of the chest. In
+    the body the ligaments between rib and vertebra and the deep muscles of the back fill them and the pleura passes
+    in front; the app has neither, so the wall's field is closed there (over the last centimetre below `top` gradually)."""
+    j = min(grid.n[1], int(np.ceil((top + 2 * GUTTER - grid.lo[1]) / grid.h)))
+    part = W[:, :j]
+    solid = part < 0
+    grown = ndimage.distance_transform_edt(~solid, sampling=grid.h) <= GUTTER
+    shut = (ndimage.distance_transform_edt(grown, sampling=grid.h) > GUTTER) | solid
+    field = np.where(shut, -ndimage.distance_transform_edt(shut, sampling=grid.h) + grid.h / 2, ndimage.distance_transform_edt(~shut, sampling=grid.h) - grid.h / 2)
+    field = np.minimum(part, ndimage.gaussian_filter(field.astype(np.float32), 1.5))
+    y = grid.lo[1] + np.arange(j) * grid.h
+    t = smoothstep((top - y) / 0.010)[None, :, None]
+    out = W.copy()
+    out[:, :j] = (part + t * (field - part)).astype(np.float32)
+    return out
+
+
+def cover(pv, pf, lung_pts, tries=6):
+    """The finished surface moved off the lung where the lung would show through: every lung point less than
+    COVER under it pushes the surface's nearest points out along their normals by what is missing."""
+    from scipy.spatial import cKDTree
+    pv = pv.copy(); moved = {'passes': 0, 'points_moved': 0, 'most_mm': 0.0}
+    for _ in range(tries):
+        s = sdf.signed_closest(pv, pf)(lung_pts)[0]                              # below 0 inside the sac
+        bad = np.flatnonzero(s > -COVER)
+        if not len(bad):
+            break
+        tm = trimesh.Trimesh(pv, pf, process=False)
+        n = np.asarray(tm.vertex_normals)
+        d, idx = cKDTree(pv).query(lung_pts[bad], k=3)
+        push = np.zeros(len(pv))
+        np.maximum.at(push, idx.ravel(), np.repeat(s[bad] + COVER + 0.0001, 3))
+        pv += n * push[:, None]
+        moved['passes'] += 1; moved['points_moved'] = max(moved['points_moved'], int((push > 0).sum())); moved['most_mm'] = max(moved['most_mm'], round(float(push.max()) * 1000, 2))
+    return pv, moved
+
+
 def build(WORK, side):
     L = np.load(os.path.join(WORK, 'lungs.npz'))
     mine = [(L[safe(n) + '__v'].astype(np.float64), L[safe(n) + '__f'].astype(np.int64)) for n in LOBES if side in n]
@@ -124,7 +187,7 @@ def build(WORK, side):
     log('line of reflection', json.dumps(marks))
 
     allv = np.concatenate([v for v, f in mine])
-    lo = allv.min(0) - 0.014; hi = allv.max(0) + 0.014
+    lo = allv.min(0) - PAD; hi = allv.max(0) + PAD
     lo[1] = float(line(np.linspace(0, 180, 181)).min()) - 0.004
     grid = sdf.Grid(lo, hi, H)
     log(side, 'grid', grid.n.tolist(), grid.size)
@@ -132,6 +195,8 @@ def build(WORK, side):
     Y = (grid.lo[1] + np.arange(grid.n[1]) * H)[None, :, None]
     Z = (grid.lo[2] + np.arange(grid.n[2]) * H)[None, None, :]
     R = {k: grid.eval(lambda P, k=k: room.at(k, P), fill=1.0) for k in 'WMD'}
+    beside = (np.abs(allv[:, 0]) < 0.05) & (allv[:, 2] < zc - 0.02)
+    R['W'] = close_groove(R['W'], grid, float(allv[beside, 1].min()) + 0.010)
     least = np.minimum(np.minimum(R['W'], R['M']), R['D'])
 
     # 1. the lung, bridged, with its gap
@@ -151,24 +216,60 @@ def build(WORK, side):
     log('lung on the grid, bridged')
 
     # 2. the room between the lung and the walls
-    sac = np.minimum(sac, np.where(closed, 1.0, (c_d + np.maximum(least, 0) - BRIDGE) / 2)).astype(np.float32)
+    a0, up, _ = borders.inlet_plane()
+    above = smoothstep(((X - a0[0]) * up[0] + (Y - a0[1]) * up[1] + (Z - a0[2]) * up[2] + 0.010) / 0.012)      # 0 in the chest .. 1 over the superior thoracic aperture
+    above = np.maximum(above, smoothstep((Y - float(allv[:, 1].max()) + TOP) / 0.015))      # ... and over the rounded top of the lung
+    reach = BRIDGE + above * (CUPULA - BRIDGE)
+    sac = np.minimum(sac, np.where(closed, 1.0, (c_d + np.maximum(least, 0) - reach) / 2)).astype(np.float32)
+    del above, reach
     # 3. the recess: the slit between diaphragm and chest wall, down to the line of reflection
     floor = (line(np.degrees(np.arctan2(np.abs(X), Z - zc))) - Y).astype(np.float32)      # above 0 below the line of reflection
-    low = (Y < float(allv[:, 1].min()) + 0.09) & ~closed
-    slit = np.where(low, np.maximum((R['D'] + R['W'] - SLIT) / 2, floor), 1.0).astype(np.float32)
+    between = facing(R['W'], R['D'])                                             # 1 between the chest wall and the diaphragm's side that faces it
+    between = ndimage.gaussian_filter(ndimage.maximum_filter(between, size=7), 1.0)      # ... and a little round it (the wall's field turns at the rim of a pit)
+    ribs = smoothstep((R['M'] - R['W'] - SPINE[0]) / (SPINE[1] - SPINE[0]))      # 1 where the chest wall is the ribs', 0 where it is the spine's (the mediastinum's wall too)
+    between *= ribs
+    own = (X < -MIDDLE / 2) if side == 'right' else (X > MIDDLE / 2)             # (a recess does not cross the midline)
+    if side == 'left':                                                           # ... and in front the left one ends at the sternum's margin (the heart lies on the sternum there)
+        own = own & ((X > marks['sternal_margin_x']) | (Z < zc))
+    zone = (Y < float(allv[:, 1].min()) + 0.10) & own
+    low = zone & ~closed
+    slit = np.where(low, np.maximum(np.maximum((R['D'] + R['W'] - SLIT) / 2, floor), (0.5 - between) * SLIT), 1.0).astype(np.float32)
     log('recess slit found:', int((slit < 0).sum()), 'grid points')
     sac = np.minimum(sac, slit)
-    del slit, low, floor, c_d
+    #    ... and the room straight below the lung and the recess, wide enough for a leaf, down to the same line
+    free = (least > WALL_GAP + LEAF_MIN / 2) & zone & (floor < 0)
+    below = sac < 0
+    before = int(below.sum())
+    for turn in range(3):
+        for j in range(grid.n[1] - 2, -1, -1):
+            below[:, j, :] |= below[:, j + 1, :] & free[:, j, :]
+        if turn < 2:
+            below = ndimage.binary_dilation(below, iterations=REACH, mask=free & ~below) | below
+    log('room below the lung:', int(below.sum()) - before, 'grid points')
+    near = ndimage.distance_transform_edt(~below, sampling=H).astype(np.float32) - (WALL_GAP + LEAF_MIN / 2 + H)      # (out to the walls again; step 4 keeps it off them)
+    sac = np.minimum(sac, np.where(zone, np.maximum(floor, near), 1.0)).astype(np.float32)
+    del near
+    del slit, low, floor, c_d, free, below, zone
     # 4. inside the walls (a leaf in their slits), off the thymus, on its own side of the middle between the two lungs
     c = {k: np.full(grid.n, WALL_GAP, dtype=np.float32) for k in 'WMD'}
     size = int(round(PINCH / H)) + 1
     for a, b in (('W', 'D'), ('W', 'M')):
         w = R[a] + R[b]                                                          # the slit's width
-        wide = ndimage.minimum_filter(ndimage.maximum_filter(w, size=size), size=size)      # ... with its pinches levelled
-        leaf = LEAF_MIN * smoothstep((wide - SHUT[0]) / (SHUT[1] - SHUT[0]))
-        cab = WALL_GAP + facing(R[a], R[b]) * (np.maximum(np.minimum(WALL_GAP, (w - leaf) / 2), -DIP - INSIDE) - WALL_GAP)
+        if b == 'D':                                                             # the recess: a sheet on the middle, whatever the room
+            cab = WALL_GAP + between * (np.minimum(WALL_GAP, (w - LEAF_MIN) / 2) - WALL_GAP)
+        else:
+            wide = ndimage.minimum_filter(ndimage.maximum_filter(w, size=size), size=size)      # ... with its pinches levelled
+            leaf = LEAF_MIN * smoothstep((wide - SHUT[0]) / (SHUT[1] - SHUT[0]))
+            cab = WALL_GAP + facing(R[a], R[b]) * (np.maximum(np.minimum(WALL_GAP, (w - leaf) / 2), -DIP - INSIDE) - WALL_GAP)
+            del wide, leaf
         c[a] = np.minimum(c[a], cab); c[b] = np.minimum(c[b], cab)
-        del cab, w, wide, leaf
+        del cab, w
+    del between
+    w = R['D'] + R['M']                                                          # diaphragm on mediastinum (the crus on the spine): no leaf, the sac ends
+    end = facing(R['D'], R['M']) * (1 - smoothstep((w - END[0]) / (END[1] - END[0]))) * smoothstep((exact - 0.0008) / 0.0015) * (1 - ribs)
+    for k in 'DM':
+        c[k] = c[k] + end * np.maximum(w / 2 + H - c[k], 0)
+    del w, end, ribs
     for k in 'WMD':
         sac = join(sac, c[k] - R[k], ROUND, 1)
     del c
@@ -191,11 +292,17 @@ def build(WORK, side):
     sac = np.where(keep, np.minimum(sac, -1e-5), np.maximum(sac, H)).astype(np.float32)
     del lab, keep
     sac = ndimage.gaussian_filter(np.clip(sac, -3 * H, 3 * H), 0.7)
+    sac = np.minimum(sac, np.where(np.abs(lung) < 0.9, lung, 1.0) - INSIDE).astype(np.float32)      # (the smoothing draws a sharp border back; not off the lung)
+    edge = np.ones(grid.n, dtype=bool); edge[1:-1, 1:-1, 1:-1] = False
+    at_edge = int((edge & (sac < 0)).sum())                                      # (the sac must not reach the grid's faces)
+    mended = mend(sac, grid, np.ones(grid.n, dtype=bool), tries=1)               # (a tunnel is filled; nothing is cut: the sac's sheets are thin)
     pv, pf = sdf.mesh(sac, grid)
     pv, pf, vols = sdf.keep_big(pv, pf, min_share=0.5)
     full = trimesh.Trimesh(pv, pf, process=False)
-    log('sac', len(pf), 'triangles, watertight', full.is_watertight, 'volume cm3', round(abs(full.volume) * 1e6, 1))
+    log('sac', len(pf), 'triangles, watertight', full.is_watertight, 'volume cm3', round(abs(full.volume) * 1e6, 1), 'grid points at the grid faces', at_edge)
     pv, pf = decimate(pv, pf, KEEP)
+    lung_pts = np.concatenate([np.concatenate([v, v[f].mean(1)]) for v, f in mine])
+    pv, moved = cover(pv, pf, lung_pts)
     tm = trimesh.Trimesh(pv, pf, process=False)
 
     # how it sits
@@ -212,6 +319,8 @@ def build(WORK, side):
     lowest = {f'{k}-{k + 30}': round(float(pv[(a >= k) & (a < k + 30), 1].min()), 4) for k in range(0, 180, 30) if ((a >= k) & (a < k + 30)).any()}
     wanted = {f'{k}-{k + 30}': round(float(line(np.linspace(k, k + 30, 31)).min()), 4) for k in range(0, 180, 30)}
     report = {'side': side, 'grid_step_mm': H * 1000, 'triangles': int(len(pf)), 'watertight': bool(tm.is_watertight), 'handles': int(1 - tm.euler_number // 2),
+              'handles_mended': mended, 'moved_off_the_lung': moved, 'grid_points_at_the_grid_faces': at_edge,
+              'handle_loops_mm_and_place': [[round(l * 1000, 1), [round(float(x), 4) for x in c]] for l, c in (handle_loops(pv, pf) if tm.euler_number != 2 else [])],
               'volume_cm3': round(abs(full.volume) * 1e6, 1), 'pieces_dropped': int((vols < 0.5 * vols.max()).sum()),
               'line_of_reflection': marks, 'lowest_point_by_sector_of_30_degrees_front_to_back': lowest, 'line_of_reflection_lowest_by_sector': wanted,
               'lung_points_outside': int((s_l > 0).sum()), 'lung_least_depth_mm': round(float(-s_l.max()) * 1000, 2),

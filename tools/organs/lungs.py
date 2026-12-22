@@ -62,6 +62,9 @@ ROUND = 0.0010            # rounding of the edge where a lobe starts to give way
 FISSURE = 0.0003          # the gap between two lobes of one lung
 KEEP = 10000              # triangles per lobe before its patch borders are cut in
 MEND = 0.0015             # a tunnel or a strand up to twice this across that makes a handle in a lobe is closed or cut
+APEX = 0.014              # the lung's top is rounded with a ball of this radius (what sticks out narrower than that goes)
+SOFT = 0.0025             # ... and its ridges are softened over this width
+TOP = 0.045               # both over this much of a lung's height, below its summit
 LABEL_TURN = 0.003        # a source triangle facing the other way counts as this much further off (patches)
 t0 = time.time()
 
@@ -257,6 +260,28 @@ def mend(full, grid, allowed, tries=4):
     return done
 
 
+def dome(full, grid):
+    """The top of a lung as a rounded dome (đỉnh phổi). Cut against the vessels, the scalene muscles and the first rib one
+    by one, the summit is left with stubs and sharp ridges between the grooves; in the body it is a smooth dome with
+    shallow grooves. So over the highest TOP of the lobe the field is opened with a ball of APEX and smoothed over SOFT.
+    Both only ever take away, so the lobe stays off its neighbours."""
+    ys = np.flatnonzero((full < 0).any(axis=(0, 2)))
+    top = grid.lo[1] + ys[-1] * H
+    j = max(0, int((top - TOP - 0.004 - 2 * APEX - grid.lo[1]) / H))
+    part = full[:, j:]
+    solid = part < 0
+    depth = ndimage.distance_transform_edt(solid, sampling=H).astype(np.float32)
+    core = depth > APEX
+    opened = ndimage.distance_transform_edt(~core, sampling=H).astype(np.float32) - APEX if core.any() else np.full(part.shape, 1.0, dtype=np.float32)
+    opened = np.maximum(opened, np.where(solid, H / 2 - depth, H / 2))
+    signed = np.where(solid, H / 2 - depth, ndimage.distance_transform_edt(~solid, sampling=H).astype(np.float32) - H / 2)
+    soft = ndimage.gaussian_filter(np.maximum(signed, np.minimum(opened, 0.004)).astype(np.float32), SOFT / H)
+    y = grid.lo[1] + (j + np.arange(part.shape[1])) * H
+    t = smoothstep((y - (top - TOP)) / 0.015)[None, :, None]
+    full[:, j:] = part + t * np.maximum(np.clip(soft, -3 * H, 3 * H) - part, 0)
+    return round(float(top), 4)
+
+
 def cut_in(v, f, label):
     """Split the triangles a patch border runs through along it. label(points, normals) -> patch.
     Returns (vertices, faces, the patch of each face)."""
@@ -368,6 +393,8 @@ if __name__ == '__main__':
         full = ndimage.gaussian_filter(full, 0.7)
         allowed = grid.full(False, dtype=bool)
         allowed.reshape(-1)[flat] = least > CLEAR + MEND
+        if 'Superior' in name:
+            dome(full, grid)
         mended = mend(full, grid, allowed)
         mv, mf = sdf.mesh(full, grid)
         del full, allowed
