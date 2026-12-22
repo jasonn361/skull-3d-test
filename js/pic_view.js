@@ -499,6 +499,9 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   draw();
   // the landmark's patches come in once they are built: a few more frames at the start
   const later = [ 120, 400, 900, 1600 ].map( ( ms ) => setTimeout( () => { if ( ! closed ) ask(); }, ms ) );
+  // (redesign) light or dark is switched beside the page: the background and the see-through parts follow at once
+  const lookWatch = new MutationObserver( ask );
+  lookWatch.observe( document.documentElement, { attributes: true, attributeFilter: [ 'data-theme' ] } );
   return {
     get frames() { return frames; },
     get closed() { return closed; },
@@ -532,6 +535,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       closed = true;
       if ( raf ) cancelAnimationFrame( raf );
       for ( const t of later ) clearTimeout( t );
+      lookWatch.disconnect();
       if ( lmWas ) { try { regions.setDisplay( lmWas ); } catch ( e ) { /* the next sync puts it right */ } }
       for ( let i = solo.length - 1; i >= 0; i -- ) solo[ i ][ 0 ].visible = solo[ i ][ 1 ];
       if ( soloWas ) { v.ghostOn = soloWas.ghost; shared.uIso.value = soloWas.iso; v._viewName = soloWas.viewName; }
@@ -551,7 +555,8 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         finish();
         if ( was.look !== v.lookMode ) v.setLook( was.look );
         if ( !! was.outlines !== !! v.outlines || was.asked !== ( v.outlinesAsked !== false ) ) v.setOutlines( was.outlines, was.asked );
-        if ( was.theme !== v.theme ) v.setTheme( was.theme );
+        const theme = app.state?.theme || was.theme; // (switched meanwhile: the view is drawn for the page's look)
+        if ( theme !== v.theme ) v.setTheme( theme );
       } catch ( e ) { /* as much as could be put back */ } finally {
         v.spreadOnSelect = was.spread;
         v.suspended = was.suspended;

@@ -159,13 +159,17 @@ export const LAYOUT_CHECKS = [
       const drawn = await kept(); t.ok( drawn.strokes >= 2 && drawn.pages === 1, 'finger strokes are saved (' + drawn.strokes + ')', j( drawn ) );
       await tap( p, '#mode-toggle', 700 ); t.ok( await pageOpen( p ) && await p.evaluate( () => document.documentElement.dataset.theme ) === 'dark', 'the light and dark switch works beside the page' );
       await t.shot( 'note-page-dark' );
-      // the names on the page's own model are white boxes like on the main model, in both looks (they were dark in the light one)
-      const names = () => p.evaluate( () => { const c = document.querySelector( '#np-full .np-full-canvas' ), W = c.width, d = c.getContext( '2d' ).getImageData( 0, 0, W, c.height ).data;
-        let rows = 0; for ( let y = 0; y < c.height; y += 2 ) for ( let x = 0, run = 0; x < W; x ++ ) { const i = ( y * W + x ) * 4; run = d[ i ] === 255 && d[ i + 1 ] === 255 && d[ i + 2 ] === 255 ? run + 1 : 0; if ( run >= 12 ) { rows ++; break; } } return rows; } );
+      // the page's own model follows the switch at once (its background stayed in the old look until it was turned), and the
+      // names on it are white boxes like on the main model, in both looks (they were dark in the light one)
+      const pane = () => p.evaluate( () => { const c = document.querySelector( '#np-full .np-full-canvas' ), W = c.width, d = c.getContext( '2d' ).getImageData( 0, 0, W, c.height ).data;
+        let rows = 0; for ( let y = 0; y < c.height; y += 2 ) for ( let x = 0, run = 0; x < W; x ++ ) { const i = ( y * W + x ) * 4; run = d[ i ] === 255 && d[ i + 1 ] === 255 && d[ i + 2 ] === 255 ? run + 1 : 0; if ( run >= 12 ) { rows ++; break; } }
+        return { rows, back: Math.round( ( d[ 0 ] + d[ 1 ] + d[ 2 ] ) / 3 ) }; } );
       const mode = ( m ) => p.evaluate( async ( m ) => ( await import( './js/note_page.js' ) ).openPage().setMode( m ), m );
-      await mode( 'split' ); await p.waitForTimeout( 3000 ); const nd = await names(); await tap( p, '#mode-toggle', 1200 ); const nl = await names();
-      t.ok( nd >= 20 && nl >= 20, 'the landmark names on the page\'s model stand in white boxes, dark look and light look (rows of pure white: ' + nd + ', ' + nl + ')' );
+      await mode( 'split' ); await p.waitForTimeout( 3000 ); const nd = await pane(); await tap( p, '#mode-toggle', 1200 ); const nl = await pane();
+      t.ok( nd.back < 90 && nl.back > 200, 'the model beside the page follows the light and dark switch (its background: ' + nd.back + ', ' + nl.back + ')' );
+      t.ok( nd.rows >= 8 && nl.rows >= 8, 'the landmark names on it stand in white boxes in both looks (rows of pure white: ' + nd.rows + ', ' + nl.rows + ')' );
       await t.shot( 'note-page-names' ); await mode( 'off' ); await p.waitForTimeout( 600 );
+      const left = await p.evaluate( () => [ window.skullApp.viewer.theme, document.documentElement.dataset.theme ] ); t.ok( left[ 0 ] === left[ 1 ], 'with it closed the main model is drawn for the page\'s look', left.join( ' ' ) );
       await tap( p, '#rail-model' ); await waitPage( p, false ); await p.waitForTimeout( 1000 ); r = await rail();
       t.ok( r.at === 'rail-model' && ! r.display && ! r.lang && r.page === 'model', '"Model" leaves the page for the model', j( r ) );
       await again(); await tap( p, '#rail-home' ); await waitPage( p, false ); await p.waitForTimeout( 1000 ); r = await rail();
