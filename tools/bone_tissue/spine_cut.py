@@ -14,8 +14,9 @@ import os
 import numpy as np
 import shapely
 from shapely import make_valid
+from shapely.affinity import rotate
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import unary_union
+from shapely.ops import split, unary_union
 
 from cut_face import _area, _filled, fitted, marrow, under
 from femur_cut import _spline, clip_back, read_part, section, skin, smooth_outline, trabecular_holes, vertex_normals
@@ -177,13 +178,13 @@ class Disc:
     """The disc in the median plane, with places in it given as (x, t): x from 0 at its front rim to 1 at its back rim,
     t from 0 at the end plate of the vertebra above to 1 at that of the vertebra below."""
 
-    def __init__(self, upper, lower, model, ring):
-        (_, _, af, ab), e, _ = corners(upper)
-        (bf, bb, _, _), e2, _ = corners(lower)
+    def __init__(self, upper, lower, rims, model, ring):
+        (*a, af, ab), e, _ = rims[0]
+        (bf, bb, *b), e2, _ = rims[1]
         self.e = (e + e2) / np.linalg.norm(e + e2)
         self.n = np.array([-self.e[1], self.e[0]])
-        self.top = LineString(edge(upper, af, ab, corners(upper)[0][:2]))
-        self.low = LineString(edge(lower, bf, bb, corners(lower)[0][2:]))
+        self.top = LineString(edge(upper, af, ab, a))
+        self.low = LineString(edge(lower, bf, bb, b))
         self.length = (self.top.length + self.low.length) / 2
         self.rims = (af, ab, bf, bb)
         # how far the model's disc bulges beyond the line between the rims, in front and behind
@@ -326,17 +327,106 @@ def _dense(p, step):
     return shapely.get_coordinates(shapely.line_interpolate_point(line, np.linspace(0, 1, max(2, int(line.length / step))), normalized=True))
 
 
+# ------------------------------------------------------------------ the sacrum: five vertebrae grown together
+MEET = 0.310, 0.529, 0.706, 0.862                                     # where its bodies meet, as shares of the length of the front of the model's sacrum in the midline: at the four low ridges that stand out there (the transverse ridges)
+REMAINS = (0.60, 0.0030), (0.55, 0.0017), (0.50, 0.0013), (0.45, 0.0010)           # what is left of the discs between them (approximate): its share of the depth, its height
+SACRUM_FRONT = (0, 0.15, 0.4, 1), (0.0018, 0.0020, 0.0015, 0.0010)    # compact bone in front, from the base to the apex (measured in the first vertebra),
+SACRUM_BACK = (0, 1), (0.0010, 0.0007)                                # behind (the same),
+SACRUM_ENDS = 0.0006                                                  # and at the two ends
+
+
+def square_to(front, back, t, w=0.008):
+    """The line across a curved column through the place t (a share) of its front that stands at the same angle to its front
+    and to its back: its two ends."""
+    at = lambda line, s: shapely.get_coordinates(line.interpolate(float(np.clip(s, 0, line.length))))[0]
+
+    def run(line, s):
+        d = at(line, s + w) - at(line, s - w)
+        return d / np.linalg.norm(d)
+    f, r = at(front, t * front.length), run(front, t * front.length)
+    s = np.linspace(max(0, t - 0.3), min(1, t + 0.2), 400) * back.length
+    b = np.array([at(back, q) for q in s])
+    way = (b - f) / np.linalg.norm(b - f, axis=1, keepdims=True)
+    return f, b[np.argmin(np.abs((way * (r + np.array([run(back, q) for q in s]))).sum(1)))]
+
+
+class Sacrum:
+    """The bodies of the five vertebrae of the model's sacrum in the median plane: one curved column, its base at the upper end.
+    Where they meet, bone joins them all round and something is left of the discs in the middle (Gray's figure 99)."""
+
+    def __init__(self, g):
+        p = shapely.get_coordinates(g.exterior)[:-1]
+        rim = lambda a, b: p[np.argmax(p @ np.array([a, b]))]
+        bf, bb, af, ab = rim(-1.2, 0.55), rim(0.5, 1.6), rim(-0.5, -1.0), rim(0.5, -1.0)              # of the base and of the apex
+        self.outline = g
+        self.edges = [LineString(edge(g, *q)) for q in ((bf, af, (bb, ab)), (bb, ab, (bf, af)), (bf, bb, (af, ab)), (af, ab, (bf, bb)))]    # front, back, base, apex
+        self.lines = [square_to(*self.edges[:2], t) for t in MEET]
+        c = [bf, bb, *self.lines[0]]
+        e = (c[1] - c[0]) / np.linalg.norm(c[1] - c[0]) + (c[3] - c[2]) / np.linalg.norm(c[3] - c[2])
+        e /= np.linalg.norm(e)
+        self.rims = c, e, np.array([-e[1], e[0]])                     # (of the first body: as corners() gives them)
+        # the five bodies, and how far each is tilted
+        self.bodies, rest, ends = [], g, [(bf, bb), *self.lines, (af, ab)]
+        for (f, b), (f1, b1) in zip(ends, ends[1:]):
+            d = (b1 - f1) / np.linalg.norm(b1 - f1) * 0.003
+            both = sorted(split(rest, LineString([f1 - d, b1 + d])).geoms, key=lambda q: -q.area)[:2]
+            body = min(both, key=lambda q: q.distance(Point((f + b) / 2)))
+            self.bodies.append((body, math.degrees(math.atan2(*((b - f) / np.linalg.norm(b - f) + d / 0.003)[::-1]))))
+            rest = max(both, key=lambda q: q.distance(Point((f + b) / 2)))
+        # what is left of the discs: lenses in the middle of the lines, a little uneven
+        self.remains = []
+        for i, ((f, b), (share, high)) in enumerate(zip(self.lines, REMAINS)):
+            a = np.linspace(0, 2 * math.pi, 48, endpoint=False)
+            x, y = (np.sign(q) * np.abs(q) ** 0.8 for q in (np.cos(a), np.sin(a)))
+            y = y * (1 + 0.14 * np.sin(3 * a + i) + 0.10 * np.cos(5 * a + 2 * i))
+            d = (b - f) / 2 * share
+            self.remains.append(Polygon((f + b) / 2 + x[:, None] * d + y[:, None] * high / 2 * np.array([-d[1], d[0]]) / np.linalg.norm(d)))
+
+    def canal(self, wall):
+        """The sacral canal behind the second body: from there to its back wall, a little short of both."""
+        p = shapely.get_coordinates(self.edges[1].interpolate(self.edges[1].project(Point((self.lines[0][1] + self.lines[1][1]) / 2))))[0]
+        q = shapely.get_coordinates(shapely.shortest_line(Point(p), wall))[1]
+        d = (q - p) / np.linalg.norm(q - p) * 0.0008
+        return p + d, q - d
+
+    def wall(self, o, q):
+        """How thick the compact bone is at the points q of the outline."""
+        at = shapely.points(q)
+        side = np.argmin([shapely.distance(at, k) for k in self.edges], axis=0)
+        front, back = (np.interp(shapely.line_locate_point(k, at, normalized=True), *v) for k, v in zip(self.edges, (SACRUM_FRONT, SACRUM_BACK)))
+        return np.choose(side, [front, back, np.full(len(q), SACRUM_ENDS), np.full(len(q), SACRUM_ENDS)])
+
+    def inside(self, deep, rng, sp, st):
+        """The room inside the wall and the struts in it (deep: what is still bone below the cut face): in each body from end to
+        end, as in every vertebra; a thin plate of bone lies round what is left of a disc and marks where two bodies grew together."""
+        room = unary_union(lined_in(self.outline, self.wall)).intersection(deep).difference(unary_union([q.buffer(0.00045) for q in self.remains]))
+        out = []
+        for (f, b), q in zip(self.lines, self.remains):
+            out.append(LineString([f, b]).difference(q).buffer(0.45 * st, cap_style=2))
+        for body, tilt in self.bodies:
+            for g in polys_of(room.intersection(body)):
+                if g.area > 4 * sp * sp:
+                    c = g.centroid
+                    s = body_struts(rotate(g, -tilt, c), 's1', rng, sp, st, least=3)
+                    out.append(rotate(s, tilt, c))
+        return room, unary_union(out).intersection(room)
+
+
+def median_shapes(k):
+    """A vertebra in the median plane: its body, and its arch with the spinous process (the two largest pieces of the section)."""
+    g = sorted(sorted(polys_of(median(BONES, bone_id(k), 0.002)), key=lambda q: -q.area)[:2], key=lambda q: q.bounds[0])
+    return smooth_outline(g[0], 0.0005), smooth_outline(g[1], 0.0005 if k != 's1' else 0.0002)         # (the sacrum's back wall is thin)
+
+
 class MedianCut:
     """The layers of two neighbouring vertebrae a (above) and b (below) in the median plane, as shapes of the cut face."""
 
     def __init__(self, a, b):
         self.a, self.b = a, b
-        # the body and the arch with its spinous process: the two largest pieces of each section
-        cut = {k: sorted(sorted(getattr(g, 'geoms', [g]), key=lambda q: -q.area)[:2], key=lambda q: q.bounds[0])
-               for k, g in ((k, median(BONES, bone_id(k), 0.002)) for k in (a, b))}
-        self.body = {k: smooth_outline(v[0], 0.0005) for k, v in cut.items()}
-        self.arch = {k: smooth_outline(v[1], 0.0005) for k, v in cut.items()}
-        self.disc = Disc(self.body[a], self.body[b], median(LIGS, 'lig.intervertebral_disc_%s_%s' % (a, b)), by_level(RING, a))
+        self.body, self.arch = ({k: median_shapes(k)[i] for k in (a, b)} for i in (0, 1))
+        self.sacrum = Sacrum(self.body[b]) if b == 's1' else None
+        self.rims = {k: self.sacrum.rims if k == 's1' else corners(self.body[k]) for k in (a, b)}
+        self.disc = Disc(self.body[a], self.body[b], (self.rims[a], self.rims[b]), median(LIGS, 'lig.intervertebral_disc_%s_%s' % (a, b)), by_level(RING, a))
         self.disc_area = self.disc.area()
         self.bones = unary_union(list(self.body.values()) + list(self.arch.values()))
         self.column = unary_union(list(self.body.values()) + [self.disc_area])
@@ -360,8 +450,8 @@ class MedianCut:
     def ligaments(self):
         a, b = self.a, self.b
         out = {}
-        (af, ab, *_), ea, _ = corners(self.body[a])
-        (_, _, bf, bb), eb, _ = corners(self.body[b])
+        (af, ab, *_), ea, _ = self.rims[a]
+        (_, _, bf, bb), eb, _ = self.rims[b]
         up_ = lambda e: np.array([-e[1], e[0]])
         self.ends = {'lig.anterior_longitudinal': ((af, up_(ea)), (bf, -up_(eb))), 'lig.posterior_longitudinal': ((ab, up_(ea)), (bb, -up_(eb)))}
         v = np.arange(min(bf[1], bb[1]) - 0.004, max(af[1], ab[1]) + 0.004, 0.0004)
@@ -370,7 +460,8 @@ class MedianCut:
         m = median(LIGS, 'lig.anterior_longitudinal')
         line, wall = reach(m, v, -1), reach(self.column, v, -1)
         wall = np.where(np.isnan(wall), np.interp(v, v[~np.isnan(wall)], wall[~np.isnan(wall)]), wall)
-        line = soft(np.minimum(np.where(np.isnan(line), 9, line), soft(wall) - 0.0008))
+        lean = np.minimum(np.hypot(1, np.gradient(soft(wall), v)), 3)   # (its thickness is measured square to the bone, which leans far over on the sacrum)
+        line = soft(np.minimum(np.where(np.isnan(line), 9, line), soft(wall) - 0.0008 * lean))
         strip = Polygon(np.vstack([np.column_stack([line, v]), np.column_stack([line + 0.006, v])[::-1]]))
         strip = make_valid(strip).intersection(self.between(af, bf, ea, eb)).difference(self.column)
         out['lig.anterior_longitudinal'] = largest(strip)
@@ -388,12 +479,14 @@ class MedianCut:
         inn = np.where(line - 0.0010 - wall < 0.0006, wall - 0.001, line - 0.0010)
         inn = np.minimum(soft(inn), line - 0.0009)
         strip = Polygon(np.vstack([np.column_stack([line, v]), np.column_stack([inn, v])[::-1]]))
-        strip = make_valid(strip).intersection(self.between(ab, bb, ea, eb)).intersection(box(-9, -9, 9, m.bounds[3]))        # (it ends on the axis)
+        strip = make_valid(strip).intersection(self.between(ab, bb, ea, eb)).intersection(box(-9, m.bounds[1], 9, m.bounds[3]))        # (it ends on the axis and on the sacrum)
         out['lig.posterior_longitudinal'] = largest(strip.difference(self.column))
         self.canal_front = (v, line)
         # between the arches: the yellow ligament from the lower part of the front of the lamina above to the upper margin of the
         # lamina below, as thick as measured; behind it the interspinous ligament, and the supraspinous over the tips
         up, low = self.arch[a], self.arch[b]
+        if b == 's1':                                                 # (of the sacrum's crest as much as the model's supraspinous ligament reaches)
+            low = largest(low.intersection(box(-9, median(LIGS, 'lig.supraspinous').bounds[1], 9, 9)))
         thick = by_level(FLAVUM, a)
         fu, fl = (g.bounds for g in (up, low))
         lf = shapely.get_coordinates(low.exterior)
@@ -517,7 +610,7 @@ def pillow(shape, z0, z1, r, steps=3, frame=None, bottom=True):
     return out.oriented()
 
 
-CART = {'c1': 0.0006, 'c7': 0.0006, 't1': 0.0006, 't12': 0.0008, 'l1': 0.0009, 's1': 0.0010}       # joint cartilage of the facets (approximate: no two studies agree)
+CART = {'c2': 0.0005, 'c7': 0.0005, 't1': 0.0006, 't11': 0.0006, 't12': 0.0008, 'l1': 0.0008, 'l2': 0.00085, 'l3': 0.00093, 'l4': 0.00096, 'l5': 0.0009, 's1': 0.0008}       # joint cartilage of the facets, the mean of a vertebra's upper and lower ones
 _FACETS = {}
 
 
@@ -529,6 +622,7 @@ def facets(k):
     return _FACETS[k]
 
 
+SACROILIAC = 0.0018                                                   # that of the sacrum's ear-shaped surfaces
 SLIT = 0.0002                                                         # the space between the two sheets of cartilage of a joint
 _ROOM = {}
 
@@ -536,10 +630,12 @@ _ROOM = {}
 def eased(P, S, U, near, far, r=0.002):
     """The ways U of the points S carried over to the points P: evened out over r, whole up to `near` from the nearest of S and
     nothing from `far` on."""
-    out = np.zeros_like(P)
-    if not len(S):
+    out, go = np.zeros_like(P), np.abs(U).max(1, initial=0) > 1e-7
+    if not go.any():
         return out
-    on = np.flatnonzero(((P > S.min(0) - far) & (P < S.max(0) + far)).all(1))
+    lo, hi = S[go].min(0) - 0.010, S[go].max(0) + 0.010               # (farther from every point that moves, nothing moves)
+    on, near_ = (np.flatnonzero(((q > lo - m) & (q < hi + m)).all(1)) for q, m in ((P, 0), (S, far)))
+    S, U = S[near_], U[near_]
     s2 = (S ** 2).sum(1)
     for i in range(0, len(on), 500):
         p = P[on[i:i + 500]]
@@ -589,14 +685,18 @@ def joint_room(a, b):
 
 
 class Bone:
-    """One vertebra of a pair cut by a frame's plane: its surface behind it with the joint cartilage on it, and the shape of
-    the cut."""
+    """One vertebra of a pair (both; None: it stands alone) cut by a frame's plane: its surface behind it with the joint
+    cartilage on it, and the shape of the cut."""
 
     def __init__(self, k, both, frame, lv):
         X, I = surface(BONES, bone_id(k), lv['h'])
         P, N, I, inside, on = facets(k).cut(X, vertex_normals(X, I), X, I, lv['seam'])
-        P = P + eased(P, *joint_room(*both)[k], 0.002, 0.004, 0.001)
-        t = sheet(inside, by_level(CART, k), 0.00003)
+        if both:
+            P = P + eased(P, *joint_room(*both)[k], 0.002, 0.004, 0.001)
+        thick = by_level(CART, k)
+        if k == 's1':                                                 # (its ear-shaped surfaces, for the hip bones, are its outermost ones)
+            thick = np.where(np.abs(P[:, 0]) > 0.036, SACROILIAC, thick)
+        t = sheet(inside, thick, 0.00003)
         Q, N = frame(P), N @ frame.R.T
         g = section(Q, I, 2, 0.0) if Q[:, 2].max() > 0 else None
         self.cut = Polygon() if g is None else g
@@ -610,10 +710,10 @@ class Bone:
         self.on = (pos, tri, on, t)
 
 
-def body_struts(g, k, rng, sp, st):
-    """The struts of a vertebral body: columns from end plate to end plate, side by side along the walls, and shorter, thinner
-    ones across that tie them together."""
-    n = max(5, int(round((g.bounds[2] - g.bounds[0]) / sp)))
+def body_struts(g, k, rng, sp, st, least=5):
+    """The struts of a vertebral body: columns from end plate to end plate (at least so many), side by side along the walls, and
+    shorter, thinner ones across that tie them together."""
+    n = max(least, int(round((g.bounds[2] - g.bounds[0]) / sp)))
     levels = np.sort(np.clip((np.arange(n) + 0.5 + rng.uniform(-0.24, 0.24, n)) / n, 0.01, 0.99))
     curves = lines_through(g, levels, h=3e-4, step=4e-4, near=0.003, above=0.5 if k != 'c2' else 0.9)    # (in the axis up into the tip of the dens)
     sway = []
@@ -846,13 +946,13 @@ def arch_wall(k, g):
     return min(by_level({'c1': 0.0007, 'c7': 0.0007, 't1': 0.0008, 't12': 0.0010, 's1': 0.0010}, k), 0.55 * g.area / g.length)
 
 
-def small_face(g, k, lv, rng, deep):
+def small_face(g, k, lv, rng, deep, wall=None):
     """The cut face of an arch or a process: the room inside its wall and the marrow between the struts there (deep: what is
-    still bone below the cut face)."""
+    still bone below the cut face; wall: how thick the compact bone is, if not as in an arch: see lined_in)."""
     q = by_size(k)
     sp, st = lv['sp'] * q, lv['st'] * q
-    wall = arch_wall(k, g)
-    rooms = [q for q in polys_of(lined_in(g, lambda o, _: np.full(len(o), wall)).intersection(deep)) if q.area > 4 * sp * sp]
+    thick = arch_wall(k, g)
+    rooms = [q for q in polys_of(lined_in(g, wall or (lambda o, _: np.full(len(o), thick))).intersection(deep)) if q.area > 4 * sp * sp]
     if not rooms:                                                     # (too slender for spongy bone)
         return Polygon(), Polygon()
     return unary_union(rooms), unary_union([_area(trabecular_holes(q, sp * 1.15, st, 1.0, rng)) for q in rooms])
@@ -922,6 +1022,24 @@ def heights(Q, I, at, side, flat=0.0):
     return z * side
 
 
+class Parts(dict):
+    """The parts of one piece of a view: what is put under one name becomes one mesh."""
+
+    def put(self, k, *meshes):
+        for m in meshes:
+            self[k] = self[k].add(m) if k in self else merge([m])
+
+    def bone(self, drawn, rooms, cut, deep, tol, inside=()):
+        """The cut faces of the bones as they are drawn: the wall, the struts, and behind these the marrow. What the true
+        section (cut) has more than the drawn layers is closed a hair behind them. inside: the other layers inside the bone."""
+        own = 'wall', 'struts', 'spaces', *inside
+        skirt = unary_union(cut).difference(_filled(unary_union([drawn[k] for k in own])))
+        skirt = _area(skirt.difference(unary_union([g for k, g in drawn.items() if k not in own])))
+        self.put('bc_compact_bone', prism(drawn['wall'], -deep, 0.0, bottom=False, outer=False), prism(skirt, 0.0, -0.00005, bottom=False, walls=False))
+        self.put('bc_spongy_bone', prism(drawn['struts'], -deep, 0.0))
+        self.put('bc_red_marrow', prism(under(drawn['spaces'], rooms, Polygon(), tol), -deep, -0.75 * deep, bottom=False, walls=False))
+
+
 SIDE = {'lig.interspinous': 0.0008, 'lig.supraspinous': 0.00275, 'lig.nuchal': 0.0007}       # half the breadth of the ligaments that lie in the median plane
 
 
@@ -929,14 +1047,11 @@ def median_half(lv, rng, a, b):
     """The right half of two neighbouring vertebrae with their disc and ligaments, cut in the median plane."""
     M, plan = pair(a, b)
     frame = Frame(MEDIAN)
-    out = {}
-
-    def add(k, *m):
-        for q in m:
-            out[k] = out[k].add(q) if k in out else merge([q])
+    out = Parts()
+    add = out.put
     # the bones with their joint cartilage, and what their cut faces show
     layers, st = {}, lv['st'] * by_size(a)
-    walls, rooms, spaces, ways = [], [], [], []
+    rooms, spaces = [], []
     cut = []
     for k in (a, b):
         B = Bone(k, (a, b), frame, lv)
@@ -945,9 +1060,12 @@ def median_half(lv, rng, a, b):
             add('bc_articular_cartilage', B.cartilage)
         cut.append(B.cut)
         g = M.body[k]
-        room = largest(body_room(g, k).intersection(B.deep))
-        way, canal = vein(g, k, rng)
-        s = body_struts(room, k, rng, lv['sp'] * by_size(k), st)
+        if k == 's1':                                                 # (no source describes the veins inside the sacrum)
+            (room, s), canal = M.sacrum.inside(B.deep, rng, lv['sp'], st), Polygon()
+        else:
+            room = largest(body_room(g, k).intersection(B.deep))
+            canal = vein(g, k, rng)[1]
+            s = body_struts(room, k, rng, lv['sp'] * by_size(k), st)
         rest = room.difference(canal)
         cells = marrow(rest, unary_union([s, canal.buffer(0.5 * st)]).difference(canal), Polygon(), st)[1]
         layers['vein_' + k] = canal.intersection(g)
@@ -961,7 +1079,8 @@ def median_half(lv, rng, a, b):
     rooms = unary_union(rooms).difference(veins)
     spaces = unary_union(spaces)
     D = M.disc
-    faces = {'vein': veins, 'wall': M.bones.difference(rooms).difference(veins), 'spaces': spaces, 'struts': rooms.difference(spaces),
+    left = unary_union(M.sacrum.remains) if M.sacrum else Polygon()
+    faces = {'vein': veins, 'left': left, 'wall': M.bones.difference(unary_union([rooms, veins, left])), 'spaces': spaces, 'struts': rooms.difference(spaces),
              'plates': unary_union(D.plates()), 'nucleus': D.nucleus()}
     rings = [unary_union([p, q]) for p, q in zip(D.rings(0, plan.n), D.rings(1, plan.n))]
     faces.update({'ring%d' % i: g for i, g in enumerate(rings)})
@@ -969,12 +1088,10 @@ def median_half(lv, rng, a, b):
     faces.update(M.lig)
     drawn = fitted(faces, min(lv['tol'], 0.3 * st))
     deep = 0.0008 * by_size(a)
-    skirt = _area(unary_union(cut).difference(_filled(unary_union([drawn[k] for k in ('wall', 'struts', 'spaces', 'vein')]))))
-    add('bc_compact_bone', prism(drawn['wall'], -deep, 0.0, bottom=False, outer=False), prism(skirt.difference(unary_union([drawn[k] for k in drawn if k not in ('wall', 'struts', 'spaces', 'vein')])), 0.0, -0.00005, bottom=False, walls=False))
-    add('bc_spongy_bone', prism(drawn['struts'], -deep, 0.0))
-    tol = lv['tol'] * 1.2
-    add('bc_red_marrow', prism(under(drawn['spaces'], rooms, Polygon(), tol), -deep, -0.75 * deep, bottom=False, walls=False))
+    out.bone(drawn, rooms, cut, deep, lv['tol'] * 1.2, ('vein', 'left'))
     add('bc_basivertebral_vein', pillow(drawn['vein'], -deep, 0.0001, 0.00035 * by_size(a)))
+    if M.sacrum:
+        add('bc_sacral_disc_remains', pillow(drawn['left'], -deep, 0.0001, 0.0003))
     add('bc_cartilage_end_plate', prism(drawn['plates'], -deep, 0.0), end_plates(M, plan, lv, frame))
     add('bc_nucleus_pulposus', pillow(drawn['nucleus'], -deep, 0.0004, 0.0005))
     ring = shapely.get_coordinates(shapely.line_interpolate_point(D.nucleus().exterior, np.linspace(0, 1, 49)[:-1], normalized=True))
@@ -1000,6 +1117,10 @@ def median_half(lv, rng, a, b):
     r = 0.00042 * by_size(a)
     p = M.canal(a)
     add('bc_vertebral_canal', span([*p[0], 0], [*p[1], 0], r, [0, 1, 0], lv['tsides']))
+    if M.sacrum:
+        p, q = M.sacrum.canal(M.arch[b])
+        d = (q - p) / np.linalg.norm(q - p)
+        add('bc_sacral_canal', span([*p, 0], [*q, 0], r, [-d[1], d[0], 0], lv['tsides']))
     return out
 
 
@@ -1007,11 +1128,8 @@ def across(lv, rng, a, b):
     """The same two vertebrae cut across through the middle of the disc, seen from above: what lies below the cut."""
     M, plan = pair(a, b)
     frame = plan.frame
-    out = {}
-
-    def add(k, *m):
-        for q in m:
-            out[k] = out[k].add(q) if k in out else merge([q])
+    out = Parts()
+    add = out.put
     q = by_size(a)
     st, deep = lv['st'] * q, 0.0008 * q
     bones, cut, rooms, spaces, cart = [], [], [], [], []
@@ -1063,10 +1181,7 @@ def across(lv, rng, a, b):
             g = _area(unary_union([g, unary_union([g, hard]).buffer(0.0003).buffer(-0.0003).difference(hard).intersection(g.buffer(0.0009))]))
         faces[k] = g
     drawn = fitted(faces, min(lv['tol'], 0.3 * st))
-    skirt = _area(unary_union(cut).difference(_filled(bones)).difference(unary_union([drawn[k] for k in drawn])))
-    add('bc_compact_bone', prism(drawn['wall'], -deep, 0.0, bottom=False, outer=False), prism(skirt, 0.0, -0.00005, bottom=False, walls=False))
-    add('bc_spongy_bone', prism(drawn['struts'], -deep, 0.0))
-    add('bc_red_marrow', prism(under(drawn['spaces'], rooms, Polygon(), lv['tol'] * 1.2), -deep, -0.75 * deep, bottom=False, walls=False))
+    out.bone(drawn, rooms, cut, deep, lv['tol'] * 1.2)
     if not drawn['cartilage'].is_empty:
         add('bc_articular_cartilage', prism(drawn['cartilage'], -deep, 0.0))
     add('bc_nucleus_pulposus', pillow(drawn['nucleus'], -deep, 0.0004, 0.0005))
@@ -1225,7 +1340,8 @@ _LAYOUTS = {}
 
 def layout(a, b):
     """Where the pieces of a view stand: the lengthwise cut at the upper left, the cut across at the right of it, and under
-    the two the disc's rings enlarged, tipped so that they show from above and in front. The view's middle is the origin.
+    the two (beside the long sacrum: under the cut across) the disc's rings enlarged, tipped so that they show from above and
+    in front. The view's middle is the origin.
     The same at every level of detail. Returns the placements (4 x 4) of the pieces 'half', 'across' and 'rings', and how
     many times larger than real the rings are."""
     if (a, b) in _LAYOUTS:
@@ -1240,15 +1356,19 @@ def layout(a, b):
         boxes.append((q.min(0), q.max(0)))
     (l0, l1), (r0, r1) = boxes
     wide = (l1 - l0)[0] + GAP + (r1 - r0)[0]
-    times = max(1.5, round(2 * 0.62 * wide / plan.wide) / 2)
+    times = max(1.5, round(2 * 0.62 * wide / plan.wide) / 2) if b != 's1' else 2.0
     rings = merge(list(peeled(dict(h=0.004), None, a, b, times).values())).transformed(rot_x(TIP))
     d0, d1 = rings.pos.min(0), rings.pos.max(0)
     row = max((l1 - l0)[1], (r1 - r0)[1])
     tall = row + GAP + (d1 - d0)[1]
-    y = tall / 2 - row / 2                                            # the middle of the upper row
-    _LAYOUTS[a, b] = {'half': translate(-wide / 2 - l0[0], y - (l0 + l1)[1] / 2, 0.0),
-                      'across': translate(wide / 2 - r1[0], y - (r0 + r1)[1] / 2, 0.0),
-                      'rings': translate(-(d0 + d1)[0] / 2, -tall / 2 - d0[1], -d1[2]) @ rot_x(TIP)}, times
+    y, x = tall / 2 - row / 2, 0.0                                    # the middle of the upper row, and that of the rings
+    y0 = y1 = y
+    if b == 's1':                                                     # (beside the long sacrum the two others stand one above the other)
+        tall = max((l1 - l0)[1], (r1 - r0)[1] + GAP + (d1 - d0)[1])
+        y0, y1, x = 0.0, tall / 2 - (r1 - r0)[1] / 2, wide / 2 - (r1 - r0)[0] / 2
+    _LAYOUTS[a, b] = {'half': translate(-wide / 2 - l0[0], y0 - (l0 + l1)[1] / 2, 0.0),
+                      'across': translate(wide / 2 - r1[0], y1 - (r0 + r1)[1] / 2, 0.0),
+                      'rings': translate(x - (d0 + d1)[0] / 2, -tall / 2 - d0[1], -d1[2]) @ rot_x(TIP)}, times
     return _LAYOUTS[a, b]
 
 

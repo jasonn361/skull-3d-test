@@ -88,6 +88,11 @@ PARTS = {
     'bc_dura_mater': ('màng não cứng', 'dura mater', ['màng cứng'], [], '#D9D3C7', '#A8B8C8', 'flat', False),
     'bc_basivertebral_vein': ('tĩnh mạch nền đốt sống', 'basivertebral veins', [], ['basivertebral vein'], '#4A5E9A', '#4A5E9A', 'spine', False),
     'bc_vertebral_canal': ('ống sống', 'vertebral canal', [], ['spinal canal'], '#7FC6A0', '#E58FB8', 'spine', False),
+    'bc_sacral_disc_remains': ('vết tích đĩa gian đốt sống', 'remains of the intervertebral discs', [], [], '#9FB2A6', '#B98FD6', 'spine', True),
+    'bc_sacral_canal': ('ống cùng', 'sacral canal', ['ống xương cùng'], [], '#7FC6A0', '#F0A6C0', 'spine', False),
+    'bc_anterior_sacral_foramina': ('lỗ cùng trước', 'anterior sacral foramina', [], [], '#E8A86E', '#E8A86E', 'spine', False),
+    'bc_posterior_sacral_foramina': ('lỗ cùng sau', 'posterior sacral foramina', [], [], '#9C92E0', '#9C92E0', 'spine', False),
+    'bc_sacral_hiatus': ('khe cùng', 'sacral hiatus', [], [], '#E58FB8', '#6FB7A8', 'spine', False),
     'bc_anulus_fibrosus': ('vòng sợi', 'anulus fibrosus', ['bao xơ', 'vòng xơ'], ['annulus fibrosus'], '#CDBE9E', '#E0A86A', 'spine', False),
     'bc_nucleus_pulposus': ('nhân tủy', 'nucleus pulposus', ['nhân nhầy', 'nhân keo'], [], '#A9C7C4', '#8FD0C0', 'spine', False),
     'bc_cartilage_end_plate': ('mâm sụn', 'cartilage end plate', ['tấm sụn tận cùng'], ['cartilaginous end plate'], '#8FC4DE', '#8F9FE0', 'spine', False),
@@ -136,10 +141,16 @@ for _limb, _meta, _ph, _home, _vd, _em, _ed in (
 # the upper one and from the disc's
 SPINE = ['c%d' % i for i in range(1, 8)] + ['t%d' % i for i in range(1, 13)] + ['l%d' % i for i in range(1, 6)] + ['s1']
 SPINE_HOME = 'cut_spine_l3_l4'          # the home of the cards that only the spine's views have
+SACRUM_ONLY = {'bc_sacral_disc_remains', 'bc_sacral_canal', 'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus', 'bc_sacrum_model'}      # (and of those that only the sacrum has: its own view)
 SPINE_GROUPS = [                        # as the ligament layer groups the joints of the spine, and before them the bone itself
-    ('bc_vertebra_model', ('Đốt sống', 'Vertebra'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_vertebral_canal']),
+    ('bc_vertebra_model', ('Đốt sống', 'Vertebra'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_sacral_disc_remains', 'bc_vertebral_canal', 'bc_sacral_canal']),
     ('lg_vertebral_bodies', None, ['bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal']),
     ('lg_vertebral_arches', None, ['bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal']),
+]
+SACRUM_GROUPS = [
+    ('bc_sacrum_model', ('Xương cùng và xương cụt', 'Sacrum and coccyx'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_articular_cartilage', 'bc_sacral_disc_remains', 'bc_sacral_canal',
+                                                                          'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus']),
+    ('lgg.sacrococcygeal', None, ['lig.sacrococcygeal']),
 ]
 for _a, _b in zip(SPINE, SPINE[1:]):
     if os.path.exists(J('models', f'cut_spine_{_a}_{_b}')):
@@ -147,9 +158,12 @@ for _a, _b in zip(SPINE, SPINE[1:]):
         REGIONS.append({'sec': f'cut_spine_{_a}_{_b}', 'label': {'vi': f'Bên trong cột sống {_n}', 'en': f'Inside the spine at {_n}'}, 'groups': [], 'shared': True, 'spine': (_a, _b),
                         'card': None, 'cut_of': [{'c1': 'atlas', 'c2': 'axis'}.get(_a, 'vertebra_' + _a)] + ([f'lig.intervertebral_disc_{_a}_{_b}'] if _a != 'c1' else []),
                         'home': 'vertebral_column', 'group': 'trunk', 'find': []})
+# the sacrum with the coccyx (tools/bone_tissue/sacrum_cut.py), opened from both and from the disc between them
+REGIONS.append({'sec': 'cut_sacrum', 'label': {'vi': 'Bên trong xương cùng cụt', 'en': 'Inside the sacrum and coccyx'}, 'groups': [], 'shared': True, 'spine': ('s1', None),
+                'card': None, 'cut_of': ['sacrum', 'coccyx', 'lig.sacrococcygeal'], 'home': 'vertebral_column', 'group': 'trunk', 'find': []})
 # the ligaments of the spine's views are the ligament layer's own parts: their cards and facts are copied from there at every
 # build, so that both places say the same; their rows in the index and their other names stay the layer's
-LIGAMENTS = 'vertebral_column_ligaments'
+LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments'}
 YELLOW = {'lig.ligamenta_flava': '#DDC57A'}     # (its colour in life; the ligament layer draws all ligaments in one tone)
 # research facts not used, and why (owner's rules)
 SKIP_FACTS = {
@@ -224,21 +238,31 @@ def approx(cid, cfg):
 # real or only approximately (facts_research_5.json, "measures")
 def spine_note(cid, cfg, times):
     upper = SPINE.index(cfg['spine'][0])
+    marked = lambda nvi, nen: {'vi': f'Trong hình, {nvi} được đánh dấu bằng đường kẻ có vạch ở hai đầu.', 'en': f'In this view {nen} marked by a line with a bar at each end.'}
     rough = {'vi': 'Trong hình, độ dày của dây chằng chỉ là gần đúng.', 'en': 'In this view, the thickness of the ligament is approximate.'}
     own = {
         'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
         'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
         'bc_basivertebral_vein': {'vi': 'Trong hình, đường đi của các nhánh tĩnh mạch chỉ là gần đúng.', 'en': 'In this view, the course of the branches of the veins is approximate.'},
-        'bc_vertebral_canal': {'vi': 'Trong hình, ống sống được đánh dấu bằng đường kẻ có vạch ở hai đầu.', 'en': 'In this view the canal is marked by a line with a bar at each end.'},
+        'bc_vertebral_canal': marked('ống sống', 'the canal is'), 'bc_sacral_canal': marked('ống cùng', 'the canal is'), 'bc_sacral_hiatus': marked('khe cùng', 'the hiatus is'),
+        'bc_anterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'), 'bc_posterior_sacral_foramina': marked('mỗi lỗ', 'each opening is'),
+        'bc_sacral_disc_remains': {'vi': 'Phần còn lại nhiều hay ít tùy từng người; trong hình, kích thước của nó chỉ là gần đúng.', 'en': 'How much is left differs from person to person; in this view the size is approximate.'},
         'bc_anulus_fibrosus': {'vi': 'Các lá sợi được vẽ dày hơn và ít hơn thực tế để dễ nhìn.', 'en': 'The layers are drawn thicker and fewer than real so that they can be seen.'},
         'bc_articular_cartilage': CART_APPROX,
         'lig.anterior_longitudinal': rough, 'lig.posterior_longitudinal': rough, 'lig.interspinous': rough, 'lig.nuchal': rough,
     }
     if upper < SPINE.index('l1'):               # (measured in the lumbar spine only)
         own['bc_nucleus_pulposus'] = {'vi': 'Trong hình, kích thước của nhân tủy chỉ là gần đúng.', 'en': 'In this view, the size of the nucleus is approximate.'}
-    k = f'{times:g}'
-    where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đĩa, nhìn từ trên xuống. Phía dưới: vòng sợi ở phần trước của đĩa, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần.',
-             'en': f"Left: cut lengthwise in the midline. Right: cut across through the disc, seen from above. Below: the front part of the disc's rings, drawn about {k} times larger than real."}
+    k = f'{times:g}' if times else ''
+    if cfg['sec'] == 'cut_sacrum':
+        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đôi lỗ cùng đầu tiên, nhìn từ trên xuống.',
+                 'en': 'Left: cut lengthwise in the midline. Right: cut across through the first pair of sacral foramina, seen from above.'}
+    elif cfg['spine'][1] == 's1':               # (the sacrum is long: the enlarged piece stands under the cut across)
+        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải, ở trên: cắt ngang qua đĩa, nhìn từ trên xuống; ở dưới: vòng sợi ở phần trước của đĩa, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần.',
+                 'en': f"Left: cut lengthwise in the midline. Right, at the top: cut across through the disc, seen from above; below it, the front part of the disc's rings, drawn about {k} times larger than real."}
+    else:
+        where = {'vi': 'Bên trái: cắt dọc ở đường giữa. Bên phải: cắt ngang qua đĩa, nhìn từ trên xuống. Phía dưới: vòng sợi ở phần trước của đĩa, vẽ lớn hơn thực tế khoảng ' + k.replace('.', ',') + ' lần.',
+                 'en': f"Left: cut lengthwise in the midline. Right: cut across through the disc, seen from above. Below: the front part of the disc's rings, drawn about {k} times larger than real."}
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
@@ -324,27 +348,29 @@ def region(cfg, rep, facts, by_about):
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
     spine = cfg.get('spine')
     if spine:                                    # (the parts of the ligament layer keep their own home)
-        home = lambda cid: SPINE_HOME if cid == 'bc_vertebra_model' or PARTS.get(cid, [None] * 7)[6] == 'spine' else 'bone_tissue' if cid in PARTS else LIGAMENTS
+        layer, groups_here = LIGAMENTS['cut_sacrum' if SEC == 'cut_sacrum' else 'cut_spine'], SACRUM_GROUPS if SEC == 'cut_sacrum' else SPINE_GROUPS
+        times = rep['full'].get('times')
+        home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' or PARTS.get(cid, [None] * 7)[6] == 'spine' else 'bone_tissue' if cid in PARTS else layer
     else:
         home = lambda cid: 'bone_tissue' if cfg.get('shared') else HOME.get(cid, SEC)
     ids = list(rep['full']['parts'])
     row_of = dict(PARTS)
     lent = {}
     if spine:
-        lent = {c['id']: c for c in read('content', LIGAMENTS, 'cards.json')['cards']}
-        for q in read('models', LIGAMENTS, 'manifest.json')['parts']:
+        lent = {c['id']: c for c in read('content', layer, 'cards.json')['cards']}
+        for q in read('models', layer, 'manifest.json')['parts']:
             if q['id'] not in ids:
                 continue
             n = lent[q['id']]['names']
             row_of[q['id']] = (n['vi'], n['en'], n['vi_alt'], [], YELLOW.get(q['id'], q['natural']), q['color'], 'spine', n['vi_draft'])
-        lent_facts = read('content', LIGAMENTS, 'facts.json')['facts']
+        lent_facts = read('content', layer, 'facts.json')['facts']
     # ---------------- cards
     def card(cid, ctype, names):
         if cid in lent:                          # a part or a group of the ligament layer: its own card, with what is said here only
             out = json.loads(json.dumps(lent[cid]))
             for f in by_about.get(cid, []):
                 out['text'][f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-            out['scale_note'] = spine_note(cid, cfg, rep['full']['times'])
+            out['scale_note'] = spine_note(cid, cfg, times)
             return out
         names = dict(names)  # stored lower case like every other name; the page capitalises it where it stands alone (tools/caps)
         fs = by_about.get(cid, [])
@@ -358,7 +384,7 @@ def region(cfg, rep, facts, by_about):
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
         if spine:
-            note = spine_note(cid, cfg, rep['full']['times'])
+            note = spine_note(cid, cfg, times)
         elif cfg.get('shared'):
             note = (SPONGY_RAY if cfg.get('ray') else SPONGY_HERE) if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
             rough = approx(cid, cfg)
@@ -384,7 +410,7 @@ def region(cfg, rep, facts, by_about):
     for g, cid, _label, (nvi, nen) in GROUPS:
         if g in cfg['groups'] or cid == REGION_CARD:
             cards.append(card(cid, 'group', {'vi': nvi[:1].upper() + nvi[1:], 'en': nen[:1].upper() + nen[1:], 'vi_draft': False}))  # a group's name stands alone: capital
-    own_groups = [(cid, dict(zip(('vi', 'en'), label or (lent[cid]['names']['vi'], lent[cid]['names']['en']))), [p for p in gids if p in ids]) for cid, label, gids in SPINE_GROUPS] if spine else []
+    own_groups = [(cid, dict(zip(('vi', 'en'), label or (lent[cid]['names']['vi'], lent[cid]['names']['en']))), [p for p in gids if p in ids]) for cid, label, gids in groups_here] if spine else []
     own_groups = [g for g in own_groups if g[2]]
     assert not spine or sorted(p for g in own_groups for p in g[2]) == sorted(ids), ids
     for cid, label, _g in own_groups:
@@ -400,7 +426,7 @@ def region(cfg, rep, facts, by_about):
             continue
         for i, pid in enumerate(gids):
             opts = [pid] + [gids[(i + k) % len(gids)] for k in (1, 3, 5)][:3]
-            opts = list(dict.fromkeys(opts))[:4]
+            opts = list(dict.fromkeys(opts if len(gids) > 1 else [pid, *ids[-4:]]))[:4]       # (a group of one: options from the rest of the view)
             questions.append({'item': pid, 'depth': 'core', 'id': f'point_it.identity:{pid}', 'kind': 'point_it', 'template': 'identity', 'facts': []})
             questions.append({'item': pid, 'depth': 'core', 'id': f'name_it.identity:{pid}', 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': opts})
 
@@ -449,6 +475,9 @@ def region(cfg, rep, facts, by_about):
     if spine:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/spine_cut.py): two neighbouring vertebrae with their disc and ligaments, '
                          'cut lengthwise in the median plane and across through the disc, and the front of the disc\'s rings enlarged.')
+    if SEC == 'cut_sacrum':
+        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/sacrum_cut.py): the sacrum and the coccyx with the disc between them, '
+                         'cut lengthwise in the median plane, and the sacrum cut across through its first foramina.')
     write(m, 'models', SEC, 'manifest.json')
 
     pack = {'version': 1, 'id': SEC, 'section': SEC, 'label': LABEL,
@@ -526,11 +555,17 @@ def region(cfg, rep, facts, by_about):
              'review': {'skip_kinds': [], 'skip_ids': []}}
     if spine:       # a picked part is framed on whole pieces, so that the picture stays put from part to part: on the two at the top,
                     # the veins on the lengthwise one, the thin end plates on its disc; the parts of the enlarged rings on all three
-        bx, disc = {k: np.reshape(v, (2, 3)) for k, v in rep['full']['boxes'].items()}, np.reshape(rep['full']['disc_box'], (2, 3))
+        bx = {k: np.reshape(v, (2, 3)) for k, v in rep['full']['boxes'].items()}
         both = lambda *q: np.array([np.min([b[0] for b in q], 0), np.max([b[1] for b in q], 0)])
         frame = {p: both(bx['half'], bx['across']) for p in ids}
-        frame.update(bc_basivertebral_vein=bx['half'], bc_cartilage_end_plate=disc + (disc[1] - disc[0]) * [[-0.15], [0.15]])
-        frame.update({p: both(*bx.values()) for p in ('bc_anulus_fibrosus', 'bc_nucleus_pulposus')})
+        if SEC == 'cut_sacrum':      # what only the one of its two cuts shows, on that one; the disc and the hiatus on its lower end
+            end = bx['half'].copy()
+            end[1, 1] = end[0, 1] + 0.45 * (end[1, 1] - end[0, 1])
+            frame.update({'bc_sacral_disc_remains': bx['half'], 'bc_sacral_hiatus': end, 'lig.sacrococcygeal': end, 'bc_anterior_sacral_foramina': bx['across'], 'bc_posterior_sacral_foramina': bx['across']})
+        else:
+            disc = np.reshape(rep['full']['disc_box'], (2, 3))
+            frame.update(bc_basivertebral_vein=bx['half'], bc_cartilage_end_plate=disc + (disc[1] - disc[0]) * [[-0.15], [0.15]])
+            frame.update({p: both(*bx.values()) for p in ('bc_anulus_fibrosus', 'bc_nucleus_pulposus')})
         entry['view']['partBox'] = {p: np.round(b, 4).ravel().tolist() for p, b in frame.items()}
         entry['view']['focusSphereFill'] = 0.85
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]

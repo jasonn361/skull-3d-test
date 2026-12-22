@@ -96,6 +96,8 @@ function fadeMaterial( hex ) {
   return m;
 }
 
+const isRed = ( hex ) => { const c = new THREE.Color( hex ).getHSL( {} ); return c.s > 0.4 && ( c.h < 0.04 || c.h > 0.94 ); };
+
 function naturalTones( material ) {
   if ( material === 'tooth' ) {
     return tones( '#FBF9F3', '#FBF9F3', '#D9D6CC', '#B9B4A8', '#6B6358', '#3A332D' );
@@ -564,10 +566,11 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
-      // every layer is shaded smoothly (person, 2026-12-22); the cut views of "See inside" stay flat, as textbook
-      // diagrams of a cut are drawn. ?smooth=none shows the flat look (a look check, not a setting)
-      const flatLook = this.section.cutOf || new URLSearchParams( location.search ).get( 'smooth' ) === 'none';
-      mat.uniforms.uSmooth.value = flatLook ? 0 : 1;
+      // every layer is shaded smoothly (person, 2026-12-22). ?smooth=none shows the flat look (a look check, not a setting)
+      mat.uniforms.uSmooth.value = new URLSearchParams( location.search ).get( 'smooth' ) === 'none' ? 0 : 1;
+      // the cut views of "See inside": the cut's own faces keep the plain tones of a textbook's diagram, and the fibres
+      // drawn on a disc's rings their crisp lines
+      if ( this.section.cutOf ) { mat.uniforms.uCutView.value = 1; mat.uniforms.uHollowSoft.value = 0.02; }
       if ( def.material !== 'muscle' ) {
         // (all but muscles: a softer light, and the shade in the part's own warm tone)
         mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 );
@@ -589,7 +592,9 @@ export class Viewer {
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
-      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
+      // (the arteries and the red marrow of a cut view stay red in the shade: the usual step towards a cool shade makes it purple)
+      const red = this.section.cutOf && def.natural && isRed( def.natural );
+      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY, ...( red ? { shadeHue: 4 } : {} ) } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
       const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: false } );
     }

@@ -261,6 +261,14 @@
   {
    "id": "cut_spine_l4_l5",
    "url": "content/cut_spine_l4_l5/pack.json"
+  },
+  {
+   "id": "cut_spine_l5_s1",
+   "url": "content/cut_spine_l5_s1/pack.json"
+  },
+  {
+   "id": "cut_sacrum",
+   "url": "content/cut_sacrum/pack.json"
   }
  ]
 }

@@ -36,6 +36,11 @@ class Mesh:
         self.line = np.concatenate([self.line, other.line])
         return self
 
+    def box(self):
+        """The two corners of the box round it (round its triangles: what was cut away leaves points behind)."""
+        p = self.pos[np.unique(self.tri)]
+        return p.min(0), p.max(0)
+
     def transformed(self, m4):
         m4 = np.asarray(m4, float)
         p = self.pos @ m4[:3, :3].T + m4[:3, 3]

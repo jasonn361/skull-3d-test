@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
 from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
+from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
@@ -524,13 +525,17 @@ for _limb, _g, _foot in (('hand', ARM_GLB, False), ('foot', GLB, True)):
                                 (_k + '_front', lambda lv, rng, g=_g, n=_n, f=_foot: ray_cut(lv, rng, g, n, f, 'front'), 29)]
 # the spine: two neighbouring vertebrae with their disc, cut lengthwise in the middle and across through the disc, and the
 # disc's rings enlarged (tools/bone_tissue/spine_cut.py): region cut_spine_<upper>_<lower>; its pieces come already in place
-SPINE = [(_a, _b) for _a, _b in zip(COLUMN, COLUMN[1:]) if _a != 'c1' and _b != 's1']
-SPINE_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_vertebral_canal',
+SPINE = [(_a, _b) for _a, _b in zip(COLUMN, COLUMN[1:]) if _a != 'c1']
+SPINE_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_basivertebral_vein', 'bc_sacral_disc_remains', 'bc_vertebral_canal', 'bc_sacral_canal',
+               'bc_anterior_sacral_foramina', 'bc_posterior_sacral_foramina', 'bc_sacral_hiatus',
                'bc_anulus_fibrosus', 'bc_nucleus_pulposus', 'bc_cartilage_end_plate', 'lig.anterior_longitudinal', 'lig.posterior_longitudinal',
-               'bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal']
+               'bc_articular_cartilage', 'lig.ligamenta_flava', 'lig.interspinous', 'lig.supraspinous', 'lig.nuchal', 'lig.sacrococcygeal']
 for _a, _b in SPINE:
     REGIONS[f'cut_spine_{_a}_{_b}'] = [(_p, lambda lv, rng, a=_a, b=_b, p=_p: spine_view(lv['spine'], rng, a, b, p), 31 + _i)
                                        for _i, _p in enumerate(('half', 'across', 'rings'))]
+# the sacrum with the coccyx: cut lengthwise in the middle, and across through its first foramina (sacrum_cut.py)
+REGIONS['cut_sacrum'] = [(_p, lambda lv, rng, p=_p: sacrum_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
+SPINAL = ('cut_spine', 'cut_sacrum')
 for _p in ('half', 'across', 'rings'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
@@ -545,9 +550,10 @@ def build(level, region):
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])
             key = JOIN.get(pid, pid)
-            if piece.endswith('_piece') or region.startswith('cut_spine'):      # a piece's box: parts can be framed on it (build_content.py)
-                bx = PIECE_BOX.setdefault((level, region, piece), [m.pos.min(0), m.pos.max(0)])
-                bx[0], bx[1] = np.minimum(bx[0], m.pos.min(0)), np.maximum(bx[1], m.pos.max(0))
+            if piece.endswith('_piece') or region.startswith(SPINAL):      # a piece's box: parts can be framed on it (build_content.py)
+                lo, hi = m.box()
+                bx = PIECE_BOX.setdefault((level, region, piece), [lo, hi])
+                bx[0], bx[1] = np.minimum(bx[0], lo), np.maximum(bx[1], hi)
             PIECE_OF.setdefault((region, key), set()).add(piece)
             out[key] = out[key].add(m) if key in out else m
     return out
@@ -576,7 +582,7 @@ def build_region(region):
     rep_all, paths = {}, {}
     for level in LEVELS:
         parts = build(level, region)
-        order = ORDER.get(region) or [p for p in (SPINE_ORDER if region.startswith('cut_spine') else LONG_ORDER) if p in parts]
+        order = ORDER.get(region) or [p for p in (SPINE_ORDER if region.startswith(SPINAL) else LONG_ORDER) if p in parts]
         missing = set(order) ^ set(parts)
         assert not missing, (region, missing)
         rows = [(pid, parts[pid]) for pid in order]
@@ -585,11 +591,13 @@ def build_region(region):
         rep = rep_all[level] = {'bytes': 0, 'parts': {}}
         for pid, m in rows:
             rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
-                                 'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
+                                 'bbox': {k: [round(float(v), 6) for v in q] for k, q in zip(('min', 'max'), m.box())},
                                  'pieces': sorted(PIECE_OF.get((region, pid), []))}
         box_of = {k[2]: [round(float(v), 4) for v in np.concatenate(b)] for k, b in PIECE_BOX.items() if k[:2] == (level, region)}
-        if region.startswith('cut_spine'):
-            rep['boxes'], rep['times'], rep['disc_box'] = box_of, layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
+        if region.startswith(SPINAL):
+            rep['boxes'] = box_of
+            if region != 'cut_sacrum':
+                rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
         elif box_of:
             rep['piece_box'] = next(iter(box_of.values()))
         rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
