@@ -1,7 +1,7 @@
 {
  "bone_tissue": {
   "low": {
-   "bytes": 2417568,
+   "bytes": 633840,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2641,
@@ -568,7 +568,7 @@
    "triangles": 70068
   },
   "medium": {
-   "bytes": 3137260,
+   "bytes": 792360,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2990,
@@ -1135,7 +1135,7 @@
    "triangles": 92619
   },
   "full": {
-   "bytes": 5062056,
+   "bytes": 1251080,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3384,
@@ -1704,7 +1704,7 @@
  },
  "cut_flat_bone": {
   "low": {
-   "bytes": 3401140,
+   "bytes": 397912,
    "parts": {
     "bc_periosteum": {
      "triangles": 8300,
@@ -1857,7 +1857,7 @@
    "triangles": 59375
   },
   "medium": {
-   "bytes": 3401140,
+   "bytes": 397912,
    "parts": {
     "bc_periosteum": {
      "triangles": 8300,
@@ -2010,7 +2010,7 @@
    "triangles": 59375
   },
   "full": {
-   "bytes": 3401140,
+   "bytes": 397912,
    "parts": {
     "bc_periosteum": {
      "triangles": 8300,
@@ -2165,7 +2165,7 @@
  },
  "cut_tibia": {
   "low": {
-   "bytes": 804380,
+   "bytes": 195068,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1431,
@@ -2425,7 +2425,7 @@
    "triangles": 25012
   },
   "medium": {
-   "bytes": 981076,
+   "bytes": 226232,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1740,
@@ -2685,7 +2685,7 @@
    "triangles": 30662
   },
   "full": {
-   "bytes": 1332428,
+   "bytes": 294056,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2043,
@@ -2947,7 +2947,7 @@
  },
  "cut_fibula": {
   "low": {
-   "bytes": 763528,
+   "bytes": 183708,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 664,
@@ -3222,7 +3222,7 @@
    "triangles": 23744
   },
   "medium": {
-   "bytes": 958580,
+   "bytes": 216732,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 733,
@@ -3497,7 +3497,7 @@
    "triangles": 29260
   },
   "full": {
-   "bytes": 1186820,
+   "bytes": 262664,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 784,
@@ -3774,7 +3774,7 @@
  },
  "cut_humerus": {
   "low": {
-   "bytes": 1007912,
+   "bytes": 243412,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2142,
@@ -4054,7 +4054,7 @@
    "triangles": 32851
   },
   "medium": {
-   "bytes": 1228476,
+   "bytes": 282976,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2295,
@@ -4334,7 +4334,7 @@
    "triangles": 39301
   },
   "full": {
-   "bytes": 1599548,
+   "bytes": 351124,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2510,
@@ -4616,7 +4616,7 @@
  },
  "cut_radius": {
   "low": {
-   "bytes": 628124,
+   "bytes": 154408,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1115,
@@ -4891,7 +4891,7 @@
    "triangles": 19161
   },
   "medium": {
-   "bytes": 781420,
+   "bytes": 180072,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1217,
@@ -5166,7 +5166,7 @@
    "triangles": 23557
   },
   "full": {
-   "bytes": 1009648,
+   "bytes": 225508,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1324,
@@ -5443,7 +5443,7 @@
  },
  "cut_ulna": {
   "low": {
-   "bytes": 697536,
+   "bytes": 173628,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1283,
@@ -5718,7 +5718,7 @@
    "triangles": 21662
   },
   "medium": {
-   "bytes": 876948,
+   "bytes": 205056,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1399,
@@ -5993,7 +5993,7 @@
    "triangles": 26838
   },
   "full": {
-   "bytes": 1103912,
+   "bytes": 251312,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1531,
@@ -6270,7 +6270,7 @@
  },
  "cut_hand_3": {
   "low": {
-   "bytes": 1656368,
+   "bytes": 371324,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2578,
@@ -6492,7 +6492,7 @@
    "triangles": 50786
   },
   "medium": {
-   "bytes": 2231344,
+   "bytes": 491940,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3631,
@@ -6714,7 +6714,7 @@
    "triangles": 69205
   },
   "full": {
-   "bytes": 3265848,
+   "bytes": 710760,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5499,
@@ -6938,7 +6938,7 @@
  },
  "cut_hand_1": {
   "low": {
-   "bytes": 1296944,
+   "bytes": 283256,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2001,
@@ -7160,7 +7160,7 @@
    "triangles": 38549
   },
   "medium": {
-   "bytes": 1654396,
+   "bytes": 355848,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2644,
@@ -7382,7 +7382,7 @@
    "triangles": 50282
   },
   "full": {
-   "bytes": 2384376,
+   "bytes": 505928,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4136,
@@ -7606,7 +7606,7 @@
  },
  "cut_foot_1": {
   "low": {
-   "bytes": 1814296,
+   "bytes": 393488,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2868,
@@ -7828,7 +7828,7 @@
    "triangles": 54540
   },
   "medium": {
-   "bytes": 2381112,
+   "bytes": 509848,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3978,
@@ -8050,7 +8050,7 @@
    "triangles": 72791
   },
   "full": {
-   "bytes": 3602808,
+   "bytes": 761636,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 6636,
@@ -8274,7 +8274,7 @@
  },
  "cut_foot_3": {
   "low": {
-   "bytes": 1278616,
+   "bytes": 287136,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2235,
@@ -8496,7 +8496,7 @@
    "triangles": 39035
   },
   "medium": {
-   "bytes": 1664684,
+   "bytes": 365816,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2867,
@@ -8718,7 +8718,7 @@
    "triangles": 51446
   },
   "full": {
-   "bytes": 2495040,
+   "bytes": 536888,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4502,
@@ -8942,7 +8942,7 @@
  },
  "cut_hand_2": {
   "low": {
-   "bytes": 1614656,
+   "bytes": 363780,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2409,
@@ -9164,7 +9164,7 @@
    "triangles": 48903
   },
   "medium": {
-   "bytes": 2111080,
+   "bytes": 467132,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3396,
@@ -9386,7 +9386,7 @@
    "triangles": 65350
   },
   "full": {
-   "bytes": 3171412,
+   "bytes": 691064,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5169,
@@ -9610,7 +9610,7 @@
  },
  "cut_foot_2": {
   "low": {
-   "bytes": 1388816,
+   "bytes": 309400,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2483,
@@ -9832,7 +9832,7 @@
    "triangles": 42361
   },
   "medium": {
-   "bytes": 1740464,
+   "bytes": 381132,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3444,
@@ -10054,7 +10054,7 @@
    "triangles": 54061
   },
   "full": {
-   "bytes": 2583560,
+   "bytes": 554392,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5196,
@@ -10278,7 +10278,7 @@
  },
  "cut_hand_4": {
   "low": {
-   "bytes": 1438756,
+   "bytes": 316776,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2317,
@@ -10500,7 +10500,7 @@
    "triangles": 43824
   },
   "medium": {
-   "bytes": 1917300,
+   "bytes": 414572,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3188,
@@ -10722,7 +10722,7 @@
    "triangles": 59509
   },
   "full": {
-   "bytes": 2838792,
+   "bytes": 606300,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4913,
@@ -10946,7 +10946,7 @@
  },
  "cut_foot_4": {
   "low": {
-   "bytes": 1269908,
+   "bytes": 289204,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2546,
@@ -11168,7 +11168,7 @@
    "triangles": 39627
   },
   "medium": {
-   "bytes": 1693876,
+   "bytes": 374872,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3218,
@@ -11390,7 +11390,7 @@
    "triangles": 53152
   },
   "full": {
-   "bytes": 2423112,
+   "bytes": 527408,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4913,
@@ -11614,7 +11614,7 @@
  },
  "cut_hand_5": {
   "low": {
-   "bytes": 1302588,
+   "bytes": 289372,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2038,
@@ -11836,7 +11836,7 @@
    "triangles": 39587
   },
   "medium": {
-   "bytes": 1735524,
+   "bytes": 375484,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2759,
@@ -12058,7 +12058,7 @@
    "triangles": 53280
   },
   "full": {
-   "bytes": 2488384,
+   "bytes": 533080,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4040,
@@ -12282,7 +12282,7 @@
  },
  "cut_foot_5": {
   "low": {
-   "bytes": 1297444,
+   "bytes": 289040,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2171,
@@ -12504,7 +12504,7 @@
    "triangles": 39766
   },
   "medium": {
-   "bytes": 1678516,
+   "bytes": 366588,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2997,
@@ -12726,7 +12726,7 @@
    "triangles": 52231
   },
   "full": {
-   "bytes": 2537044,
+   "bytes": 542380,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4344,
@@ -12950,7 +12950,7 @@
  },
  "cut_clavicle": {
   "low": {
-   "bytes": 710672,
+   "bytes": 165080,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 779,
@@ -13114,7 +13114,7 @@
    "triangles": 21757
   },
   "medium": {
-   "bytes": 957548,
+   "bytes": 210976,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 901,
@@ -13278,7 +13278,7 @@
    "triangles": 29463
   },
   "full": {
-   "bytes": 1240952,
+   "bytes": 268936,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1023,

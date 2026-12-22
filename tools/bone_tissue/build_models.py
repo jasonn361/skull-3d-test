@@ -9,11 +9,13 @@
 #      lamellae, osteocytes in their lacunae, periosteum with Sharpey's fibres, endosteum, trabeculae.
 #   3. a slice of the skull vault, a flat bone (spec model 3): outer table, diploe (red marrow in its spaces),
 #      inner table, periosteum (pericranium).
-# Run: python3 tools/bone_tissue/build_models.py   (needs numpy, shapely, mapbox_earcut). Deterministic (seeded).
+# Run: python3 tools/bone_tissue/build_models.py   (needs numpy, shapely, mapbox_earcut; node with meshoptimizer for
+# pack.mjs, which packs each file to about a fifth: npm i --prefix /tmp/gt meshoptimizer). Deterministic (seeded).
 # Writes the three files and tools/bone_tissue/models_report.json (triangles, bbox per part and level).
 import json
 import math
 import os
+import subprocess
 import sys
 
 os.environ.setdefault('OMP_NUM_THREADS', '1')          # four regions are built at once: numpy must not split each further
@@ -554,16 +556,16 @@ ORDER = {
 def build_region(region):
     out_dir = os.path.join(ROOT, 'models', region)
     os.makedirs(out_dir, exist_ok=True)
-    rep_all = {}
+    rep_all, paths = {}, {}
     for level in LEVELS:
         parts = build(level, region)
         order = ORDER.get(region) or [p for p in LONG_ORDER if p in parts]
         missing = set(order) ^ set(parts)
         assert not missing, (region, missing)
         rows = [(pid, parts[pid]) for pid in order]
-        path = os.path.join(out_dir, f'{region}_{level}.glb')
-        size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
-        rep = rep_all[level] = {'bytes': size, 'parts': {}}
+        path = paths[level] = os.path.join(out_dir, f'{region}_{level}.glb')
+        write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
+        rep = rep_all[level] = {'bytes': 0, 'parts': {}}
         for pid, m in rows:
             rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
                                  'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
@@ -571,7 +573,10 @@ def build_region(region):
         if (level, region) in PIECE_BOX:
             rep['piece_box'] = [round(float(v), 4) for v in np.concatenate(PIECE_BOX[(level, region)])]
         rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
-        print(region, level, rep['triangles'], 'triangles', size, 'bytes')
+    subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack.mjs'), *paths.values()], check=True, stdout=subprocess.DEVNULL)
+    for level, path in paths.items():
+        rep_all[level]['bytes'] = os.path.getsize(path)
+        print(region, level, rep_all[level]['triangles'], 'triangles', rep_all[level]['bytes'], 'bytes')
     return rep_all
 
 
