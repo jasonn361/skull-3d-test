@@ -1,21 +1,146 @@
 {
  "about": "What the long-bone cut specs in long_cut.py rest on (model accuracy; the cards' own facts are in facts_research.json and facts_research_2.json). Each point has two independent sources that agree.",
  "points": [
-  {"bone": "all", "point": "The nutrient canal slants away from the bone's growing end: toward the elbow in the arm (down in the humerus, up in radius and ulna), away from the knee in the leg (down in tibia and fibula).",
-   "sources": ["https://en.wikipedia.org/wiki/Nutrient_canal (citing Sobotta, Atlas and textbook of human anatomy)", "https://en.wikipedia.org/wiki/Tibia, /Fibula, /Humerus, /Radius_(bone), /Ulna (Gray's Anatomy 1918 text: direction of each bone's canal)"]},
-  {"bone": "tibia", "point": "Nutrient foramen on the posterior surface just below the soleal line, canal directed downward.",
-   "sources": ["https://en.wikipedia.org/wiki/Tibia", "https://teachmeanatomy.info/lower-limb/bones/tibia/"]},
-  {"bone": "tibia", "point": "Cartilage on the upper surfaces of both condyles (not on the intercondylar area), on the inferior articular surface and on the lateral face of the medial malleolus; the tuberosity belongs to the upper epiphysis.",
-   "sources": ["https://en.wikipedia.org/wiki/Tibia (Gray's Anatomy for Students 2010, pp. 558-560)", "https://teachmeanatomy.info/lower-limb/bones/tibia/"]},
-  {"bone": "fibula", "point": "Nutrient foramen near the middle of the posterior surface, directed downward; facet on the head faces up, forward and medially; facet on the lateral malleolus faces medially.",
-   "sources": ["https://en.wikipedia.org/wiki/Fibula", "https://en.wikipedia.org/wiki/Nutrient_canal (direction rule)"]},
-  {"bone": "humerus", "point": "Nutrient foramen on the anteromedial surface a little below the middle of the shaft (foraminal index about 44-56 %), directed downward.",
-   "sources": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC9867830 (Kumar et al. 2022, Cureus)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4917311", "https://en.wikipedia.org/wiki/Humerus"]},
-  {"bone": "humerus", "point": "Cartilage on the half-ball head and on the capitulum and trochlea, none on the epicondyles; adult red marrow may stay in the upper end.",
-   "sources": ["https://en.wikipedia.org/wiki/Humerus", "https://en.wikipedia.org/wiki/Bone_marrow (Chan et al. 2016, RadioGraphics)", "https://radiopaedia.org/articles/bone-marrow"]},
-  {"bone": "radius, ulna", "point": "Nutrient foramen on the anterior surface at the junction of the upper and middle thirds, directed upward. Radius: cartilage on the head's cup and rim, the carpal surface and the ulnar notch. Ulna: cartilage in the trochlear notch, the radial notch and on the head.",
-   "sources": ["https://en.wikipedia.org/wiki/Radius_(bone)", "https://en.wikipedia.org/wiki/Ulna", "https://en.wikipedia.org/wiki/Nutrient_canal (direction rule)"]},
-  {"bone": "tibia, fibula, radius, ulna", "point": "Adult marrow is yellow throughout (marrow turns yellow from the hands and feet toward the trunk; by about 25 years red marrow is left in the axial skeleton and, variably, the upper ends of femur and humerus).",
-   "sources": ["https://radiopaedia.org/articles/bone-marrow", "https://en.wikipedia.org/wiki/Bone_marrow (Chan et al. 2016, RadioGraphics)"]}
- ]
+  {
+   "bone": "all",
+   "point": "The nutrient canal slants away from the bone's growing end: toward the elbow in the arm (down in the humerus, up in radius and ulna), away from the knee in the leg (down in tibia and fibula).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nutrient_canal (citing Sobotta, Atlas and textbook of human anatomy)",
+    "https://en.wikipedia.org/wiki/Tibia, /Fibula, /Humerus, /Radius_(bone), /Ulna (Gray's Anatomy 1918 text: direction of each bone's canal)"
+   ]
+  },
+  {
+   "bone": "tibia",
+   "point": "Nutrient foramen on the posterior surface just below the soleal line, canal directed downward.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tibia",
+    "https://teachmeanatomy.info/lower-limb/bones/tibia/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3562873 (foraminal index 32.5)",
+    "https://radiopaedia.org/articles/tibia (at the level of the soleal line)"
+   ]
+  },
+  {
+   "bone": "tibia",
+   "point": "Cartilage on the upper surfaces of both condyles (not on the intercondylar area), on the inferior articular surface and on the lateral face of the medial malleolus; the tuberosity belongs to the upper epiphysis.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tibia (Gray's Anatomy for Students 2010, pp. 558-560)",
+    "https://teachmeanatomy.info/lower-limb/bones/tibia/",
+    "https://theodora.com/anatomy/the_tibia.html (Gray: the inferior articular surface is smooth for the talus and continuous with that on the medial malleolus)"
+   ]
+  },
+  {
+   "bone": "fibula",
+   "point": "Nutrient foramen near the middle of the posterior surface, directed downward (foraminal index about 49).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fibula",
+    "https://en.wikipedia.org/wiki/Nutrient_canal (direction rule)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3562873 (index 49.2)",
+    "https://theodora.com/anatomy/the_fibula.html (Gray: near the middle of the posterior surface, directed downward)",
+    "https://www.kenhub.com/en/library/anatomy/fibula (posterior surface)"
+   ]
+  },
+  {
+   "bone": "fibula",
+   "point": "Facet on the head faces up, forward and medially, for the lateral condyle of the tibia; facet on the lateral malleolus faces medially, for the talus.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fibula",
+    "https://theodora.com/anatomy/the_fibula.html (Gray)",
+    "https://www.kenhub.com/en/library/anatomy/fibula (medial part of the head; malleolus meets the talus)"
+   ]
+  },
+  {
+   "bone": "humerus",
+   "point": "Nutrient foramen on the anteromedial surface a little below the middle of the shaft (foraminal index about 44-56 %), directed downward.",
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9867830 (Kumar et al. 2022, Cureus)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4917311",
+    "https://en.wikipedia.org/wiki/Humerus",
+    "https://www.nepjol.info (Nepal Med Coll J, article 58733: anteromedial in 81.8 %, index 57.3)"
+   ]
+  },
+  {
+   "bone": "humerus",
+   "point": "Cartilage on the half-ball head and on the capitulum and trochlea, none on the epicondyles; adult red marrow may stay in the upper end.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Humerus",
+    "https://en.wikipedia.org/wiki/Bone_marrow (Chan et al. 2016, RadioGraphics)",
+    "https://radiopaedia.org/articles/bone-marrow"
+   ]
+  },
+  {
+   "bone": "radius, ulna",
+   "point": "Nutrient foramen on the anterior surface at the junction of the upper and middle thirds, directed upward. Radius: cartilage on the head's cup and rim, the carpal surface and the ulnar notch. Ulna: cartilage in the trochlear notch, the radial notch and on the head.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Radius_(bone)",
+    "https://en.wikipedia.org/wiki/Ulna",
+    "https://en.wikipedia.org/wiki/Nutrient_canal (direction rule)",
+    "https://www.nepjol.info (Nepal Med Coll J, article 58733: index 34.8 radius, 39.3 ulna)"
+   ]
+  },
+  {
+   "bone": "tibia, fibula, radius, ulna",
+   "point": "Adult marrow is yellow throughout (marrow turns yellow from the hands and feet toward the trunk; by about 25 years red marrow is left in the axial skeleton and, variably, the upper ends of femur and humerus).",
+   "sources": [
+    "https://radiopaedia.org/articles/bone-marrow",
+    "https://en.wikipedia.org/wiki/Bone_marrow (Chan et al. 2016, RadioGraphics)"
+   ]
+  },
+  {
+   "bone": "humerus",
+   "point": "The groove between capitulum and trochlea is a joint surface too (for the rim of the radial head), so the cartilage runs on across it.",
+   "sources": [
+    "https://theodora.com/anatomy/the_humerus.html (Gray)",
+    "Fornalski, Gupta & Lee 2003, Anatomy and biomechanics of the elbow joint (read at courses.washington.edu/bioen520/notes): the trochleocapitellar groove is a point of articulation for the rim of the radial head"
+   ]
+  },
+  {
+   "bone": "ulna",
+   "point": "Spongy bone of the upper end: the coronoid process' struts stand square to its joint surface; from the bare area at the bottom of the trochlear notch groups of struts spread to the front and the back of the bone.",
+   "sources": [
+    "https://dx.doi.org/10.1007/s00402-021-04023-7 (micro-CT of the upper ulna)"
+   ],
+   "note": "One study only: the drawing follows it, no card states it."
+  },
+  {
+   "bone": "metacarpals 2-5, metatarsals 2-5",
+   "point": "Side facets of the bases. Hand: 2nd with 3rd one facet each, 3rd with 4th two small oval facets each, 4th with 5th one each. Foot: 2nd with 3rd two each, separated by rough bone, 3rd with 4th one each (on the third at the dorsal angle of the base), 4th with 5th one each; the first has none as a rule.",
+   "sources": [
+    "https://theodora.com/anatomy/the_metacarpus.html (Gray)",
+    "https://theodora.com/anatomy/the_metatarsus.html (Gray)",
+    "https://www.kenhub.com/en/library/anatomy/the-metacarpal-bones",
+    "https://www.kenhub.com/en/library/anatomy/metatarsal-bones"
+   ]
+  }
+ ],
+ "measures": {
+  "about": "What the drawing itself follows; the cards say that these places and sizes are approximate and state no numbers.",
+  "joint_surfaces": "Where the cartilage lies: the faces that Z-Anatomy marks as cartilage on these same bones (joint_marks.py), the border smoothed (joint_surface.py).",
+  "cartilage_thickness_mm": {
+   "femoral head 1.4": "1.3 (Adam et al. 1998, J Anat 193:203); 1.35-2.0 (Shepherd & Seedhom 1999, Ann Rheum Dis 58:27)",
+   "femoral condyles 2.1": "2.15 (Shepherd & Seedhom 1999); 2.08 (Cohen et al. 1999, quoted in doi 10.3389/fmed.2024.1337993)",
+   "tibial plateau 2.2": "2.01 and 2.59 (Shepherd & Seedhom 1999); 2.32 (Cohen et al. 1999)",
+   "ankle 1.1": "1.0 (Adam et al. 1998); 1.0-1.62 (Shepherd & Seedhom 1999)",
+   "humeral head 1.4": "1.42, and 1.2-1.74 in the studies collected there (PMC6055107)",
+   "elbow 1.0": "1.00, 0.62-1.83 (Giannicola 2016, Musculoskelet Surg 100 Suppl 1:89); 0.4-1.8 (Giannicola 2017, J Shoulder Elbow Surg 26:e128); a cadaver study gives more, 2.2-2.5 (Adams 2024, JSES Int 8:1157)",
+   "none found": "head of the fibula, wrist ends of radius and ulna (drawn 1.0): the cards of the fibula, radius and ulna say that the thickness is approximate"
+  },
+  "growth_lines": {
+   "about": "Heights read off published scans and X-rays; scars of the growth plates stay visible in many adults (eprints.whiterose.ac.uk 89099).",
+   "femur, head": "PMC6077912 (fig. 7C; table A1: head 45 mm across at 15 y, the plate cupped 7 mm above and 6.5 mm below); X-rays PMC4189656 fig. 1-2, also for the greater trochanter",
+   "femur, lower end": "PMC4486502; An anatomic study of the distal femoral epiphysis (pure.psu.edu); notch to scar 18.55 mm in men (mdedge 038090442); joint surface to plate 26.5 (medial) and 22.4 mm (lateral) (PMC11873472; PMC9118894: 25.5 and 22.3)",
+   "tibia, upper end": "16.5 mm under the area between the joint surfaces (PMC4954551), 18.7 (jposna 489); X-rays PMC8023889 fig. 1b, PMC11188726 fig. 11A, PMC10615600 fig. 1",
+   "tibia, lower end": "scar 10.1 mm above the joint surface, 6.6-19.9, on 97 CT scans (ACFAS SCI-913)",
+   "fibula": "upper: PMC8023889; lower: level with the tibia's lower joint surface (PMC8335959, PMC9944561)",
+   "humerus": "upper: PMC6135469 fig. 1-2, PMC10473910 fig. 3; lower: PMC6132339 fig. 1, PMC3435948 fig. 4, Gray (the medial epicondyle has its own)",
+   "radius, ulna": "PMC8428268, PMC5721346, PMC5662865 fig. 5, PMC8935328"
+  },
+  "walls_mm": {
+   "tibia 5.1, canal 8.9": "5.1 at 57 % of the length; canal 13.4 at 64 % (PMC8396369)",
+   "humerus 4.5, canal 10-13": "3.5-4.8; 9.3-12.5 (PMC7141300)",
+   "fibula canal 2.8": "3.2, SD 1.2 (read.qxmd.com 30993418)",
+   "radius canal 5.6": "5.17 (scholar.sun.ac.za, forearm canals)",
+   "ulna canal 3.9": "4.2, SD 1.1, 141 mm below the top (PMC7241821); 4.80, SD 1.30 (scholar.sun.ac.za, forearm canals)"
+  },
+  "estimates": "Where the shaft, the metaphyses and the marrow cavity begin and end: read off the model; the sources give no levels."
+ }
 }

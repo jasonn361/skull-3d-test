@@ -11,7 +11,9 @@
 # Two rows of small joints the source leaves out on one side or on both: the facets by which the bases of the
 # metacarpals 2-5 and of the metatarsals 2-5 meet each other. Where the source marks one bone's facet, the neighbour's
 # lies opposite it; where it marks neither, the facets are the parts of the two bases that lie against each other (of the
-# third and fourth metatarsals' bases only the upper part, where Gray's Anatomy puts that facet).
+# third and fourth metatarsals' bases only the upper part: "at the dorsal angle of the base", Gray's Anatomy). Two of
+# these joints are made by two small facets with rough bone between them: third with fourth metacarpal, second with third
+# metatarsal (Gray's Anatomy; Kenhub).
 import math
 
 import numpy as np
@@ -27,6 +29,7 @@ ROUND = 0.007                     # the grid covers the joint surfaces and this 
 TOUCH = 0.0014                    # two bases lie against each other where they are nearer than this (m)
 FACE = 0.0030                     # a facet opposite a marked one: at most this far from it
 DEEP = 0.0085                     # and the facets reach at most this far down from the base's own joint surface
+ROUGH = 0.0027                    # the rough strip between two facets of one joint (m)
 
 
 def sides(F):
@@ -198,8 +201,9 @@ def dots(V, F, step):
 
 class JointSurface:
     """The joint surfaces of one bone. P, I: the app's bone; on: its marked triangles; neighbours: other bones it meets by
-    side facets, as (their points, triangles, marked triangles); end: the direction of the bases' joint end; back: where
-    given, two bases that lie against each other have their facet only on the side of them that faces this way."""
+    side facets, as (their points, triangles, marked triangles, whether by two facets); end: the direction of the bases'
+    joint end; back: where given, two bases that lie against each other have their facet only on the side of them that
+    faces this way."""
 
     def __init__(self, P, I, on, neighbours=(), end=None, back=None):
         _, one, w = np.unique(np.round(P * 1e6).astype(np.int64), axis=0, return_index=True, return_inverse=True)
@@ -209,7 +213,7 @@ class JointSurface:
         spots = []
         if neighbours:
             reach = lambda X, T, m: (X[T[m]].mean(1) @ end).max()            # how far up the bone's marked base goes
-            for Q, K, m in neighbours:
+            for Q, K, m, two in neighbours:
                 top = min(reach(V, F, on), reach(Q, K, m)) - DEEP            # the facets lie beside the shorter base's end
                 S2, t2 = dots(V, F, 0.0012)
                 k = S2 @ end > top
@@ -223,7 +227,7 @@ class JointSurface:
                 Sn = normals(Q, K)[t]
                 j = Near(S2, FACE)(S)[0]                   # does the source mark the neighbour's facet for this bone?
                 opp = m[t] & (j >= 0) & ((Sn * normals(V, F)[t2][j]).sum(1) < -0.5)
-                spots.append((S2[w], find, Sn, opp, opp.sum() * areas(Q, K).sum() / len(k) > 10e-6, top))
+                spots.append((S2[w], find, Sn, opp, opp.sum() * areas(Q, K).sum() / len(k) > 10e-6, top, S[opp] if two else None))
         for _ in range(3):                                                  # and what lies round them
             v = np.zeros(len(V), bool)
             v[F[near]] = True
@@ -251,7 +255,7 @@ class JointSurface:
         ta = areas(v, f)
         on_f, side = on[par].copy(), src[par]
         c, n = v[f].mean(1), normals(v, f)
-        for S, find, Sn, Sm, marked, top in spots:
+        for S, find, Sn, Sm, marked, top, two in spots:
             i, d = find(c)
             facing = (i >= 0) & ((n * Sn[i]).sum(1) < -0.5)
             if marked:
@@ -268,6 +272,19 @@ class JointSurface:
                     add[lab == k] = False
             on_f |= add
             side = np.where(add, 0.0022, side)
+            if two is not None:                            # two facets: rough bone across the middle of the contact
+                spot = on_f & facing & (c @ end > top)
+                x = c[spot] - c[spot].mean(0)
+                x -= np.outer(x @ end, end)
+                axis = np.linalg.svd(x, full_matrices=False)[2][0]                      # along the contact, from the back of the bone to its sole or palm
+                t = np.sort(c[spot] @ axis)
+                mid = (t[int(0.02 * len(t))] + t[int(0.98 * len(t))]) / 2
+                if marked:                                 # where the neighbour's two marked facets part
+                    q = np.sort(two @ axis)
+                    j = int(np.argmax(np.diff(q)))
+                    mid = (q[j] + q[j + 1]) / 2 if q[j + 1] - q[j] > ROUGH / 2 else mid
+                rough = spot & (np.abs(c @ axis - mid) < ROUGH / 2)
+                on_f &= ~rough
         lab = pieces(f, on_f)
         for k in range(lab.max() + 1):                                      # specks
             if ta[lab == k].sum() < 4e-6:
@@ -430,6 +447,7 @@ def cut_ring(outline, xy, on, t, edge):
 
 # the bases that meet side by side: metacarpals 2-5, metatarsals 2-5
 _ROW = {'%s_%d_r' % (k, i): ['%s_%d_r' % (k, j) for j in (i - 1, i + 1) if 2 <= j <= 5] for k in ('metacarpal', 'metatarsal') for i in range(2, 6)}
+_TWO = [{'metacarpal_3_r', 'metacarpal_4_r'}, {'metatarsal_2_r', 'metatarsal_3_r'}]             # by two facets each
 _DONE = {}
 
 
@@ -441,7 +459,7 @@ def joint_surface(path, part):
         near, end, back = [], None, None
         for other in _ROW.get(part, ()):
             Q, K = read_part(path, other)
-            near.append((Q, K, marks(other, len(K))))
+            near.append((Q, K, marks(other, len(K)), {part, other} in _TWO))
         if near:
             hand = part.startswith('metacarpal')
             end = np.array([0.0, 1.0, 0.0]) if hand else np.array([0.0, 0.0, -1.0])            # the bases: up in the hand, back in the foot

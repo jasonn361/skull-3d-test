@@ -6270,11 +6270,11 @@
  },
  "cut_hand_3": {
   "low": {
-   "bytes": 1593068,
+   "bytes": 1593952,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 2879,
-     "vertices": 9177,
+     "triangles": 2863,
+     "vertices": 9174,
      "bbox": {
       "min": [
        -0.024989,
@@ -6293,8 +6293,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 7949,
-     "vertices": 11577,
+     "triangles": 7977,
+     "vertices": 11598,
      "bbox": {
       "min": [
        -0.024989,
@@ -6313,8 +6313,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 9996,
-     "vertices": 11193,
+     "triangles": 10024,
+     "vertices": 11214,
      "bbox": {
       "min": [
        -0.024646,
@@ -6489,14 +6489,14 @@
      ]
     }
    },
-   "triangles": 46570
+   "triangles": 46610
   },
   "medium": {
-   "bytes": 2066744,
+   "bytes": 2067652,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 4145,
-     "vertices": 13742,
+     "triangles": 4112,
+     "vertices": 13752,
      "bbox": {
       "min": [
        -0.024873,
@@ -6515,8 +6515,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 11943,
-     "vertices": 17072,
+     "triangles": 11987,
+     "vertices": 17094,
      "bbox": {
       "min": [
        -0.024873,
@@ -6535,8 +6535,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 14984,
-     "vertices": 16652,
+     "triangles": 15003,
+     "vertices": 16674,
      "bbox": {
       "min": [
        -0.024528,
@@ -6711,14 +6711,14 @@
      ]
     }
    },
-   "triangles": 62312
+   "triangles": 62342
   },
   "full": {
-   "bytes": 2840368,
+   "bytes": 2841532,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 6221,
-     "vertices": 24035,
+     "triangles": 6197,
+     "vertices": 24072,
      "bbox": {
       "min": [
        -0.025194,
@@ -6737,8 +6737,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 21758,
-     "vertices": 31625,
+     "triangles": 21815,
+     "vertices": 31644,
      "bbox": {
       "min": [
        -0.025194,
@@ -6757,8 +6757,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 26063,
-     "vertices": 28385,
+     "triangles": 26084,
+     "vertices": 28416,
      "bbox": {
       "min": [
        -0.024845,
@@ -6933,7 +6933,7 @@
      ]
     }
    },
-   "triangles": 91268
+   "triangles": 91322
   }
  },
  "cut_hand_1": {
@@ -8274,11 +8274,11 @@
  },
  "cut_foot_3": {
   "low": {
-   "bytes": 1305812,
+   "bytes": 1305540,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2418,
-     "vertices": 7286,
+     "vertices": 7275,
      "bbox": {
       "min": [
        -0.025161,
@@ -8297,8 +8297,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 6687,
-     "vertices": 10430,
+     "triangles": 6683,
+     "vertices": 10419,
      "bbox": {
       "min": [
        -0.025161,
@@ -8317,8 +8317,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 8289,
-     "vertices": 9434,
+     "triangles": 8285,
+     "vertices": 9423,
      "bbox": {
       "min": [
        -0.024814,
@@ -8493,14 +8493,14 @@
      ]
     }
    },
-   "triangles": 38020
+   "triangles": 38012
   },
   "medium": {
-   "bytes": 1600436,
+   "bytes": 1599148,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 3241,
-     "vertices": 10154,
+     "triangles": 3233,
+     "vertices": 10122,
      "bbox": {
       "min": [
        -0.025271,
@@ -8519,8 +8519,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 9067,
-     "vertices": 13706,
+     "triangles": 9047,
+     "vertices": 13674,
      "bbox": {
       "min": [
        -0.025271,
@@ -8539,8 +8539,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 11328,
-     "vertices": 12752,
+     "triangles": 11300,
+     "vertices": 12720,
      "bbox": {
       "min": [
        -0.024922,
@@ -8715,14 +8715,14 @@
      ]
     }
    },
-   "triangles": 47832
+   "triangles": 47776
   },
   "full": {
-   "bytes": 2223640,
+   "bytes": 2222508,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 5153,
-     "vertices": 17602,
+     "triangles": 5136,
+     "vertices": 17580,
      "bbox": {
       "min": [
        -0.025211,
@@ -8731,7 +8731,7 @@
       ],
       "max": [
        0.135211,
-       0.425616,
+       0.425617,
        0.033034
       ]
      },
@@ -8741,8 +8741,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 15260,
-     "vertices": 21838,
+     "triangles": 15259,
+     "vertices": 21786,
      "bbox": {
       "min": [
        -0.025211,
@@ -8761,8 +8761,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 19261,
-     "vertices": 21310,
+     "triangles": 19263,
+     "vertices": 21294,
      "bbox": {
       "min": [
        -0.024862,
@@ -8937,7 +8937,7 @@
      ]
     }
    },
-   "triangles": 70282
+   "triangles": 70266
   }
  },
  "cut_hand_2": {
@@ -9610,19 +9610,19 @@
  },
  "cut_foot_2": {
   "low": {
-   "bytes": 1352844,
+   "bytes": 1354528,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2812,
-     "vertices": 7956,
+     "vertices": 7974,
      "bbox": {
       "min": [
-       -0.026677,
+       -0.026676,
        -0.000347,
        -0.0334
       ],
       "max": [
-       0.136677,
+       0.136676,
        0.452499,
        0.0334
       ]
@@ -9633,8 +9633,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 6774,
-     "vertices": 10542,
+     "triangles": 6806,
+     "vertices": 10584,
      "bbox": {
       "min": [
        -0.025298,
@@ -9653,8 +9653,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 8746,
-     "vertices": 9888,
+     "triangles": 8766,
+     "vertices": 9906,
      "bbox": {
       "min": [
        -0.024955,
@@ -9829,22 +9829,22 @@
      ]
     }
    },
-   "triangles": 39522
+   "triangles": 39574
   },
   "medium": {
-   "bytes": 1721444,
+   "bytes": 1723348,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 3941,
-     "vertices": 11344,
+     "triangles": 3958,
+     "vertices": 11385,
      "bbox": {
       "min": [
-       -0.025808,
+       -0.025807,
        -0.000346,
        -0.037128
       ],
       "max": [
-       0.135808,
+       0.135807,
        0.452523,
        0.037128
       ]
@@ -9855,8 +9855,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 9772,
-     "vertices": 15712,
+     "triangles": 9797,
+     "vertices": 15753,
      "bbox": {
       "min": [
        -0.024653,
@@ -9875,8 +9875,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 12313,
-     "vertices": 13834,
+     "triangles": 12355,
+     "vertices": 13875,
      "bbox": {
       "min": [
        -0.024343,
@@ -10051,22 +10051,22 @@
      ]
     }
    },
-   "triangles": 51558
+   "triangles": 51642
   },
   "full": {
-   "bytes": 2318044,
+   "bytes": 2318068,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 5905,
-     "vertices": 18908,
+     "triangles": 5896,
+     "vertices": 18897,
      "bbox": {
       "min": [
-       -0.02605,
+       -0.026049,
        -0.000346,
        -0.037184
       ],
       "max": [
-       0.13605,
+       0.136049,
        0.453268,
        0.037184
       ]
@@ -10077,8 +10077,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 16195,
-     "vertices": 24236,
+     "triangles": 16204,
+     "vertices": 24225,
      "bbox": {
       "min": [
        -0.024863,
@@ -10098,7 +10098,7 @@
     },
     "bc_compact_bone": {
      "triangles": 20500,
-     "vertices": 22652,
+     "vertices": 22641,
      "bbox": {
       "min": [
        -0.024549,
@@ -10278,11 +10278,11 @@
  },
  "cut_hand_4": {
   "low": {
-   "bytes": 1407040,
+   "bytes": 1408872,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 2647,
-     "vertices": 7775,
+     "triangles": 2637,
+     "vertices": 7780,
      "bbox": {
       "min": [
        -0.021364,
@@ -10301,8 +10301,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 6785,
-     "vertices": 10721,
+     "triangles": 6837,
+     "vertices": 10762,
      "bbox": {
       "min": [
        -0.021364,
@@ -10321,8 +10321,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 8432,
-     "vertices": 9521,
+     "triangles": 8490,
+     "vertices": 9562,
      "bbox": {
       "min": [
        -0.021015,
@@ -10497,14 +10497,14 @@
      ]
     }
    },
-   "triangles": 40556
+   "triangles": 40656
   },
   "medium": {
-   "bytes": 1843600,
+   "bytes": 1845980,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 3734,
-     "vertices": 11696,
+     "triangles": 3724,
+     "vertices": 11722,
      "bbox": {
       "min": [
        -0.022168,
@@ -10513,7 +10513,7 @@
       ],
       "max": [
        0.132168,
-       0.496541,
+       0.496526,
        0.021908
       ]
      },
@@ -10523,8 +10523,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 10422,
-     "vertices": 16304,
+     "triangles": 10493,
+     "vertices": 16390,
      "bbox": {
       "min": [
        -0.022168,
@@ -10543,8 +10543,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 12728,
-     "vertices": 14276,
+     "triangles": 12829,
+     "vertices": 14374,
      "bbox": {
       "min": [
        -0.021819,
@@ -10719,14 +10719,14 @@
      ]
     }
    },
-   "triangles": 54662
+   "triangles": 54824
   },
   "full": {
-   "bytes": 2508284,
+   "bytes": 2508124,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 5751,
-     "vertices": 20110,
+     "triangles": 5703,
+     "vertices": 20133,
      "bbox": {
       "min": [
        -0.02215,
@@ -10735,7 +10735,7 @@
       ],
       "max": [
        0.13215,
-       0.497289,
+       0.497288,
        0.021669
       ]
      },
@@ -10745,8 +10745,8 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 17523,
-     "vertices": 25930,
+     "triangles": 17591,
+     "vertices": 25839,
      "bbox": {
       "min": [
        -0.02215,
@@ -10765,8 +10765,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 21414,
-     "vertices": 23446,
+     "triangles": 21502,
+     "vertices": 23535,
      "bbox": {
       "min": [
        -0.021802,
@@ -10941,7 +10941,7 @@
      ]
     }
    },
-   "triangles": 78792
+   "triangles": 78900
   }
  },
  "cut_foot_4": {

@@ -248,6 +248,9 @@
   "little_toe_middle": "Growth end: two centres (Elsevier, citing Standring 2016) against 'always missing in the 5th toe' (PMC6132864): sources differ, none drawn. No source for a marrow cavity: drawn spongy throughout.",
   "fifth_metatarsal_base": "Triangular surface cut obliquely for the cuboid, medial surface for the fourth, tuberosity on the lateral side (Gray via Wikipedia); cuboid facet, fourth metatarsal facet and tuberosity (Elsevier 16674).",
   "trabeculae": "Thickness 0.16 mm, 0.13-0.19 (third metacarpal head, 10 people, PMC3828321), 0.19 (PMC5835784); finger joints 0.11-0.13 mm, 2.3-2.5 per mm (s13075-022-02907-6, table 2).",
-  "estimates": "Heights of the growth lines, where the shaft begins and ends, the thickness of the joint cartilage and the roll given to each toe are read off the model or estimated; no source gives them."
+  "estimates": "Where the shaft and the marrow cavity begin and end, the walls and cavities of the tip bones and of the lesser toes' middle bones, and the roll given to each toe are read off the model or estimated; no source gives numbers. The cards say so (build_content.approx).",
+  "growth_lines": "Heights as parts of each bone's length, measured on X-rays of growing hands and feet: PMC5662865, PMC12862513, PMC13123376 (hand), PMC6701449, PMC6132864, PMC13272110 (foot) (values in long_cut.LINE_PART). Averages of a few people: the cards say that the place is approximate.",
+  "cartilage_mm": "Middle finger joint 0.40 (base of the middle bone, PMC6696865) and 0.43 (head of the first bone); metacarpal heads 0.41-1.10 in men, 0.36-1.03 in women (179 people, pubmed 33666159); third toe 0.26 and 0.28, 0.20 (read.qxmd.com 22051232); second metatarsal with the cuneiform 0.61 (scholars.uthscsa.edu, Human articular cartilage biomechanics of the second metatarsal). By MRI more: 0.8 for the finger joints, 1.2 for the knuckle (PMC10707289, table 3). None found for the big toe's first joint and the other small joints of the foot. The cards say that the thickness is approximate.",
+  "side_facets": "Between the bases of the metacarpals and of the metatarsals 2-5: facts_research_3.json, last points."
  }
 }
