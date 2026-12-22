@@ -23,7 +23,7 @@
   function byId( reg, id ) { var rs = regions( reg ); for ( var i = 0; i < rs.length; i ++ ) if ( rs[ i ].id === id ) return rs[ i ]; return null; }
   function isBase( r ) { return !! r && r.status === 'ready' && ! ( r.members && r.members.length ) && ! r.mix; }
   // a region shown only on its own (the inside of bone: its layers are tissues, not body parts)
-  function alone( r ) { return !! r && r.group === 'tissue'; }
+  function alone( r ) { return !! r && ( r.group === 'tissue' || !! r.cut_of ); }
   // The order of the regions in a mix id and its members: the registry's "mix_order" (the order the
   // regions had when mix ids were first made, 2026-12-19), then any later region in the registry's order.
   // The registry's own order is the one shown, head to toe; a mix id must not change with it, or old
