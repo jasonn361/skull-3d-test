@@ -1021,6 +1021,128 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-22) The review asked "Which bone is highlighted?" about a cartilage of the larynx, the rib
+    // cartilages, a muscle, a ligament and a nerve. A "name it" names the kind of thing it asks about: a bone
+    // only for a bone, a tooth for a tooth, a cartilage, muscle, ligament or nerve for those, and "which part"
+    // for a part with no kind (a joint capsule among the ligaments, a tendon among the muscles).
+    // On the engine: every question's wording against what the model's own manifest says the part is (its
+    // layer; a tooth by its material), with every member of a group counted. On the screen, in Vietnamese and
+    // English: "study this part" (the daily review's questions), one question of each kind in a quiz, the list
+    // of misses at its end and the answer review say the same words: the kind's own word, and no "bone" for a
+    // part that is not one.
+    id: 'askedas', title: 'Review wording: a question names the right kind of part, never "bone" for a non-bone', orientations: [ 'portrait' ],
+    async run( t ) {
+      // how the prompt of each kind reads: [ Vietnamese, English ]
+      const SAYS = { bone: [ /^(Những )?xương /i, /\bbones?\b/i ], tooth: [ /^(Những )?răng /i, /\b(tooth|teeth)\b/i ], cartilage: [ /^(Những )?sụn /i, /\bcartilages?\b/i ],
+        muscle: [ /^Cơ /, /\bmuscle\b/i ], ligament: [ /^Dây chằng /, /\bligament\b/i ], nerve: [ /^Dây thần kinh /, /\bnerve\b/i ], part: [ /^(Những )?phần /i, /\bparts?\b/i ] };
+      const BONE = [ /xương/i, /\bbones?\b/i ];
+      // the kinds each view must have questions of (a view that lost them cannot pass): the skull with the
+      // larynx's cartilages and the teeth; the thorax with every soft layer and the rib cartilages (asked as
+      // "which parts": their other choices are groups of ribs, so "which cartilages" would give the answer away)
+      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'part' ] ] ];
+      const ready = ( p ) => p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
+      for ( const [ id, need ] of VIEWS ) {
+        const { ctx, page: p } = await t.open( '?section=' + id + '&lang=vi' );
+        for ( const lang of [ 'vi', 'en' ] ) {
+          const at = lang === 'vi' ? 0 : 1, tag = id + ' ' + lang + ': ';
+          if ( lang === 'en' ) {
+            await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
+            await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1500 );
+          }
+          await ready( p );
+          await L.dismissHints( p );
+          const r = await p.evaluate( () => {
+            const f = window.skullApp.review, e = f?.engine;
+            if ( ! e ) return null;
+            const KIND = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
+              q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_part: 'part', q_name_it_parts: 'part' };
+            const isA = new Map();
+            for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.layer || 'bone' ); }
+            const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
+            const wrong = [], alone = [], unknown = [], used = {}, sample = {};
+            for ( const q of e.q.values() ) {
+              const v = e.view( q, {} );
+              if ( ! v || ! /^q_name_it_/.test( v.prompt || '' ) ) continue;
+              const kind = KIND[ v.prompt ];
+              if ( ! kind ) { unknown.push( v.prompt ); continue; }
+              used[ kind ] = ( used[ kind ] || 0 ) + 1;
+              const group = ( e.cards.get( q.item ) || {} ).type === 'group';
+              const parts = group ? ( e.groups[ q.item ]?.parts || [] ) : [ q.item ];
+              // a part with no kind may be anything; a named kind must be what the model says the part is
+              if ( kind !== 'part' && ! v.promptText && ( ! parts.length || parts.some( ( x ) => partIs( x ) !== kind ) ) ) wrong.push( q.id + ' asked as ' + kind );
+              // and the wording never singles out the answer: with choices, another one is of the named kind too
+              if ( kind !== 'part' && ! v.promptText && ( v.options || [] ).length > 1 && ! v.options.some( ( o ) => o.key !== q.item && e.kind( o.key ) === kind ) ) alone.push( q.id + ' the only ' + kind );
+              // with one proposed answer (true or false), that answer is of the named kind
+              if ( kind !== 'part' && ! v.promptText && v.kind === 'true_false' && e.kind( v.claim ) !== kind ) alone.push( q.id + ' ' + kind + ' or ' + v.claim );
+              // one single part and one group of each kind to show on the screen (a "name it" with options to pick from)
+              const key = group ? kind + ' group' : kind;
+              if ( q.kind === 'name_it' && ! v.promptText && ! sample[ key ] && ( v.options || [] ).length > 1 ) sample[ key ] = q.item;
+            }
+            // the rib cartilages are no bones: their group is not asked as bones
+            const ribs = [ ...e.q.values() ].filter( ( q ) => q.item === 'costal_cartilages' && q.kind === 'name_it' ).map( ( q ) => e.view( q, {} )?.prompt );
+            return { wrong, alone, ribs, unknown: [ ...new Set( unknown ) ], used, sample, n: e.q.size, lang: document.documentElement.lang };
+          } );
+          t.ok( !! r && r.n > 0 && r.lang === lang, tag + 'the review has its questions' + ( r ? ' (' + r.n + ')' : '' ) );
+          if ( ! r ) continue;
+          t.ok( ! r.wrong.length, tag + 'no part is asked as a kind the model says it is not (a bone only for a bone)', r.wrong.slice( 0, 6 ).join( ' | ' ) );
+          t.ok( ! r.alone.length, tag + 'the wording never gives the answer away (a named kind has another choice of that kind)', r.alone.slice( 0, 6 ).join( ' | ' ) );
+          if ( id.includes( 'thorax' ) ) t.ok( r.ribs.length > 0 && r.ribs.every( ( k ) => k === 'q_name_it_parts' || k === 'q_name_it_cartilages' ), tag + 'the rib cartilages are not asked as bones', r.ribs.join( ' ' ) );
+          t.ok( ! r.unknown.length, tag + 'every name-it prompt is one the check knows', r.unknown.join( ' ' ) );
+          const missing = need.filter( ( k ) => ! r.used[ k ] );
+          t.ok( ! missing.length, tag + 'questions of every kind of this view are asked (' + need.map( ( k ) => k + ' ' + ( r.used[ k ] || 0 ) ).join( ', ' ) + ')', missing.join( ', ' ) );
+          await p.evaluate( () => document.getElementById( 'btn-review' ).click() ); await p.waitForTimeout( 900 );
+          // "study this part" (the daily review's own questions), before any answer is stored: a cartilage of the larynx
+          if ( lang === 'vi' && r.sample.cartilage ) {
+            const study = await p.evaluate( async ( item ) => {
+              const f = window.skullApp.review;
+              if ( ! f.engine.partItems( 'bone:' + item ).length ) return null;
+              f.beginStudy( 'bone:' + item );
+              await new Promise( ( ok ) => setTimeout( ok, 900 ) );
+              const v = f.seq?.current();
+              const said = ( [ ...document.querySelectorAll( '#review-panel .rv-prompt' ) ].find( ( x ) => x.offsetParent )?.innerText || '' ).trim();
+              return { said, kind: v?.kind, item: v?.item };
+            }, r.sample.cartilage );
+            t.ok( !! study && study.kind === 'name_it' && study.item === r.sample.cartilage && SAYS.cartilage[ at ].test( study.said ) && ! BONE[ at ].test( study.said ),
+              tag + '"study this part" asks a cartilage as a cartilage ("' + ( study?.said || '' ) + '")', JSON.stringify( study ) );
+            await t.shot( 'askedas-study-' + lang, p );
+            await p.evaluate( () => { document.querySelector( '#review-panel .rv-x' )?.click(); } ); await p.waitForTimeout( 400 );
+            await p.evaluate( () => document.getElementById( 'btn-review' ).click() ); await p.waitForTimeout( 900 );
+          }
+          for ( const [ k, item ] of Object.entries( r.sample ).filter( ( [ k ] ) => need.includes( k.replace( / group$/, '' ) ) ) ) {
+            const kind = k.replace( / group$/, '' );
+            const said = await p.evaluate( async ( item ) => {
+              const until = async ( ok, ms = 5000 ) => { const end = performance.now() + ms; while ( ! ok() && performance.now() < end ) await new Promise( ( r ) => setTimeout( r, 60 ) ); return !! ok(); };
+              const f = window.skullApp.review, panel = document.getElementById( 'review-panel' );
+              const prompt = () => ( [ ...panel.querySelectorAll( '.rv-prompt' ) ].find( ( x ) => x.offsetParent )?.innerText || '' ).trim();
+              const kinds = f.saved.kinds;
+              f.saved.kinds = [ 'name_it' ];
+              f.beginExam( 1, null, { only: new Set( [ item ] ), kind: 'quick', timed: false, label: '' } );
+              f.saved.kinds = kinds;
+              await until( () => panel.querySelector( '.rv-option' ) && prompt() );
+              const out = { quiz: prompt(), miss: '', answers: '' };
+              // a wrong pick, so that the question is listed at the end
+              [ ...panel.querySelectorAll( '.rv-option' ) ].find( ( b ) => b.dataset.key !== item )?.click();
+              await until( () => panel.querySelector( '.rv-next' ) );
+              panel.querySelector( '.rv-next' )?.click();
+              await until( () => panel.querySelector( '.rv-miss-q' ) );
+              out.miss = ( panel.querySelector( '.rv-miss-q' )?.innerText || '' ).trim();
+              document.getElementById( 'exam-review' )?.click();
+              await until( () => ! panel.querySelector( '.rv-miss-q' ) && prompt() );
+              out.answers = prompt();
+              ( document.getElementById( 'areview-dash' ) || panel.querySelector( '.rv-dash-back' ) )?.click();
+              await until( () => ! prompt() );
+              return out;
+            }, item );
+            const ok = SAYS[ kind ][ at ].test( said.quiz ) && ( kind === 'bone' || ! BONE[ at ].test( said.quiz ) );
+            t.ok( ok, tag + 'a quiz asks a ' + k + ' by that kind ("' + said.quiz + '")', item );
+            t.ok( !! said.quiz && said.miss === said.quiz && said.answers === said.quiz, tag + 'the list of misses and the answer review repeat the same words (' + k + ')', JSON.stringify( said ) );
+          }
+        }
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (2026-12-19, person: "Pelvis and thorax shared same muscles ... why aren't we following the textbooks") Every layer
     // region belongs to the one existing region the textbooks teach it with (content/textbook_regions.json), and each
     // region shows only those parts: the trunk muscles had been one set on the spine, the thorax and the pelvis alike.
