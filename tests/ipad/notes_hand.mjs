@@ -47,6 +47,7 @@ export function noteHand( p ) {
         await L.fingerPath( p, pts );
         await wait( 120 );
       }
+      await wait( 350 ); // (the test browser gives no click to a tap that comes within 0.3 s of a stroke's end)
       const s = await until( ( x ) => Object.keys( x.strokes ).length >= Object.keys( had.strokes ).length + list.length, 4000 );
       return Object.keys( s.strokes ).filter( ( id ) => ! had.strokes[ id ] );
     },
