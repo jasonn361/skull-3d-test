@@ -2110,8 +2110,11 @@ export const CHECKS = [
             const buttons = box ? [ ...box.querySelectorAll( '.joint-move' ) ] : [];
             const moving = v.parts.get( j.moving.find( ( b ) => v.parts.get( b )?.mesh ) );
             const before = moving.mesh.matrix.toArray();
+            // (it starts within a frame or two; a busy machine without a GPU needs up to a second for one)
+            const still = () => before.every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-9 );
             buttons[ 0 ]?.click(); await wait( 900 );
-            const moved = ! before.every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-9 );
+            for ( let i = 0; i < 50 && still(); i ++ ) await wait( 100 );
+            const moved = ! still();
             const text = box?.innerText || '';
             v.select( null ); await wait( 300 );
             // (at rest and not spread: the part's own place, whatever the spread had done before the movement)
@@ -2324,6 +2327,83 @@ export const CHECKS = [
         await ctx.close();
       }
       t.ok( points > 500, 'points of other layers on moving bones were looked at (' + points + ')' );
+    },
+  },
+  {
+    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
+    // With the Outlines switch off a selected bone and a selected muscle have no ink and no blue line (the see-through
+    // overlay still marks them); switched on again both are back; a cut view keeps its blue line.
+    id: 'outlinesoff', title: 'Outlines off: a selected part has no outline either', orientations: [ 'portrait' ],
+    async run( t ) {
+      const look = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, q = v.parts.get( v.selected ); return { sel: v.selected, line: v.selLine.visible, rim: v.selRim.visible, xray: v.xray.visible, hull: !! q?.hullMesh.visible, hulls: [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length }; } );
+      const ready = ( p ) => p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
+      // (which parts turn see-through, and so lose their ink, is only settled once the others have moved apart: on a busy
+      // machine that came after a fixed wait, and the count of outlines before and after differed)
+      const still = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        await wait( 1500 ); for ( let w = 0, n = 0; w < 160 && n < 6; w ++ ) { await wait( 150 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending ? n + 1 : 0; } } );
+      for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'mix-upper_limb--bone-muscle', 'muscle.biceps_brachii_r' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec );
+        await ready( p ); await L.dismissHints( p );
+        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await still( p );
+        const on = await look( p );
+        t.ok( on.sel === id && on.line && on.hull, sec + ': with outlines on the selected part has its outline and blue line', JSON.stringify( on ) );
+        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
+        const off = await look( p );
+        t.ok( ! off.line && ! off.rim && ! off.hull && off.hulls === 0, sec + ': with outlines off no part has an outline, the selected one included', JSON.stringify( off ) );
+        t.ok( off.sel === id && off.xray, sec + ': the selection still shows (its see-through overlay)', JSON.stringify( off ) );
+        await t.shot( 'outlinesoff-' + sec.replace( /[^a-z]+/g, '-' ), p );
+        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
+        const back = await look( p );
+        t.ok( back.line && back.hull && back.hulls === on.hulls, sec + ': switched on again, the outlines are back', JSON.stringify( { before: on.hulls, back } ) );
+        await ctx.close();
+      }
+      const { ctx, page: p } = await t.open( '?section=bone_tissue' );
+      await ready( p ); await L.dismissHints( p );
+      await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await still( p );
+      const cut = await look( p );
+      t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) keeps the blue line on the selected part', JSON.stringify( cut ) );
+      // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
+      // (its still had none) and has its blue line again afterwards
+      const borrowed = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, mod = await import( new URL( map[ './js/pic_view.js' ] || './js/pic_view.js', location.href ).href );
+        const meta = mod.partMeta( app, v.selected ); delete meta.solo; delete meta.keep; meta.kind = 'view';
+        const c = document.createElement( 'canvas' ); c.width = c.height = 200; document.body.append( c );
+        const s = mod.openViewEdit( app, meta, c, 1, 200 ); await wait( 500 );
+        const hulls = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length; s?.close(); c.remove(); await wait( 300 );
+        return { opened: !! s, hulls }; } );
+      const after = await look( p );
+      t.ok( borrowed.opened && borrowed.hulls === 0, 'a picture of the cut view turned in 3D has no ink either', JSON.stringify( borrowed ) );
+      t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
+      await ctx.close();
+    },
+  },
+  {
+    // (person 2026-12-18: "some buttons make the view switch angles too much like show all") The view is turned by hand,
+    // then the card's buttons are tapped: they may move nearer or further, but look from the same side.
+    id: 'keepangle', title: "The card's buttons keep the angle of view", orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'leg_muscles_view', 'muscle.soleus_r' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec );
+        await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } ); await L.dismissHints( p );
+        const rows = await p.evaluate( async ( id ) => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+          v.renderer.render = () => {};   // (only the camera is read: no pictures drawn)
+          const settle = async () => { await wait( 700 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } };
+          const side = () => v.camera.position.clone().sub( v.controls.target ).normalize();
+          app.pickFromList( id ); await settle();
+          const c = v.controls.target, r = v.camera.position.distanceTo( c );
+          v.camera.position.set( c.x + r * 0.62, c.y + r * 0.35, c.z - r * 0.7 ); v.camera.lookAt( c ); v.controls.update(); v.framed = false; await settle();
+          const out = [];
+          for ( const b of [ 'btn-isolate', 'btn-showall', 'btn-apart', 'btn-apart', 'btn-hide', 'btn-showall' ] ) {
+            const a = side(), e = document.getElementById( b );
+            if ( e.disabled || e.hidden ) { out.push( [ b, null ] ); continue; }
+            e.click(); await settle();
+            out.push( [ b, + ( Math.acos( Math.min( 1, a.dot( side() ) ) ) * 180 / Math.PI ).toFixed( 1 ), v.shownCount() ] );
+          }
+          return out; }, id );
+        t.ok( rows.length === 6 && rows.every( ( [ , deg ] ) => deg !== null && deg < 3 ), sec + ' (' + id + '): "Only this", "Show all", "Hide" and the spread keep the angle', JSON.stringify( rows ) );
+        await ctx.close();
+      }
     },
   },
   {

@@ -478,6 +478,7 @@ export class Viewer {
     this.lookMode = 'natural';
     this.theme = 'dark';
     this.outlines = true;
+    this.outlinesAsked = true;   // the user's own switch (setOutlines)
     this.selected = null;
     this.level = null;
     this.treesReady = false;
@@ -1153,7 +1154,10 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this.requestRender(); }
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
+  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
+  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
     this.applyColours();
@@ -1256,7 +1260,7 @@ export class Viewer {
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
     // the blue outline and its rim go with the x-ray (they need its stencil marks)
     for ( const m of [ this.selRim, this.selLine ] ) {
-      m.visible = show;
+      m.visible = show && this.outlinesAsked !== false;
       m.matrix.copy( this.xray.matrix );
       m.matrixWorldNeedsUpdate = true;
       m.geometry = this.xray.geometry;
@@ -1310,9 +1314,9 @@ export class Viewer {
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
-      // the selected part keeps its outline even with outlines off (not when it is drawn plain; not in a cut view, where
+      // the selected part keeps its outline where the view itself draws none (not when the user turned outlines off; not when it is drawn plain; not in a cut view, where
       // dark ink round every fine strut would bury the part's own colours: the blue line alone marks it there)
-      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus ) );
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus && this.outlinesAsked !== false ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
@@ -1527,7 +1531,8 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     // a part is selected: the camera stays on it (the owner's wish), only the other parts come back
-    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected ); return; }
+    // (person, 2026-12-18: "some buttons make the view switch angles too much like show all": from the side it was seen from)
+    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected, 350, dir ); return; }
     if ( from && this.level && this.stressCount === 1 ) {
       const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
       if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
@@ -2840,12 +2845,13 @@ export class Viewer {
   }
 
   // Turn the camera so the part faces the viewer.
-  focusPart( id, ms = 350 ) {
-    this._focusPart( id, ms );
+  // side: { theta, phi } to look from (else the part's own side)
+  focusPart( id, ms = 350, side = null ) {
+    this._focusPart( id, ms, side );
     if ( id === this.selected ) this._apartLook();
   }
 
-  _focusPart( id, ms ) {
+  _focusPart( id, ms, side = null ) {
     const p = this.parts.get( id );
     if ( ! p ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
@@ -2857,7 +2863,8 @@ export class Viewer {
     let theta, phi;
     const fixed = this.section.partView[ id ];
     const dir = pc.clone().sub( center );
-    if ( fixed || dir.length() < 0.018 ) {
+    if ( side ) ( { theta, phi } = side );
+    else if ( fixed || dir.length() < 0.018 ) {
       const view = this.section.views[ fixed || 'front' ];
       theta = this._viewTheta( view );
       phi = view.phi;

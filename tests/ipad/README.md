@@ -23,6 +23,11 @@ landscape 1080x810), with touch only, and go through:
 | `spreadmix` | several regions on (portrait): in the spread what hangs together goes together as it does in each region on its own (forearm and hand, ribs and spine), an arm or leg beside the selected part stays in one piece, and the spread is kept, with a part selected or none, when regions or layers are added or taken away |
 | `playview` | (portrait) Play turns the view only when its muscle is hidden from where one looks (the calf from in front, the biceps from behind); else the angle stays, also after a turn by hand |
 | `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
+| `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
+| `inview` | after a change to other regions something of the model is always in the picture (portrait) |
+| `layersmove` | in a muscle's Play the ligaments and nerves at the moving bones go along with them (portrait) |
+| `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
+| `outlinesoff` | with Outlines off nothing has an outline: a selected bone, muscle or landmark, a note picture; switched on again it is all back (portrait) |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 
