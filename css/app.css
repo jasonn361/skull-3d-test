@@ -287,21 +287,33 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 .layer-bar-k { display: none; font-size: 12.5px; font-weight: 650; color: var(--muted); }
 #layer-slot .layer-bar-k { display: block; width: 100%; margin: 0 4px 0; }
 .layer-bar-chip, .layer-bar-cover {
-  position: relative; display: inline-flex; align-items: center; gap: 7px; min-width: 44px; min-height: 40px; padding: 0 12px;
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 40px; padding: 0 9px;
   border-radius: 20px; border: 1.5px solid var(--line); background: var(--panel-solid); color: var(--text);
-  font: inherit; font-size: 14.5px; cursor: pointer; box-shadow: var(--shadow-s);
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-s);
 }
+.layer-bar-cover[hidden] { display: none; }
 /* 44 px to the finger */
 .layer-bar-chip::after, .layer-bar-cover::after { content: ""; position: absolute; inset: -3px 0; }
-.layer-bar-chip::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--layer-c, var(--muted)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
 .layer-bar-chip .name, .layer-bar-cover .name { opacity: 0.8; }
-.layer-bar-chip.on, .layer-bar-cover.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); font-weight: 600; }
+.layer-bar-chip.on, .layer-bar-cover.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); }
 .layer-bar-chip.on .name, .layer-bar-cover.on .name { opacity: 1; }
-.layer-bar-chip .tick, .layer-bar-cover .tick { order: 3; font-size: 12px; font-weight: 800; color: var(--hl-ink); }
-.layer-bar-chip .tick:empty, .layer-bar-cover .tick:empty, .layer-bar-cover[hidden] { display: none; }
+/* a layer's mark on its button (here, on the Study page, in the region picker): a dot in the layer's colour, and while
+   the layer is on a larger one with a tick. Its box is the same either way and so is the name's weight: a button never
+   changes its size, so none moves to another row under the finger. */
+.layer-mark {
+  position: relative; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--layer-c, var(--muted));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); transform: scale(0.72); transition: transform 0.16s var(--ease-out);
+}
+.on > .layer-mark { transform: none; }
+.layer-mark::after {
+  content: ""; position: absolute; left: 5px; top: 2.5px; box-sizing: border-box; width: 4px; height: 7.5px; opacity: 0; transform: rotate(42deg);
+  border: solid var(--layer-tick, var(--panel-solid)); border-width: 0 2px 2px 0;
+}
+.on > .layer-mark::after { opacity: 1; }
+/* one more switch after the layers, a cover that opens (the rectus sheath over the abs): no layer, so a ring stands for the dot */
+.layer-bar-cover .layer-mark { background: transparent; box-shadow: inset 0 0 0 2px var(--muted); }
+.layer-bar-cover.on .layer-mark { --layer-tick: #fff; background: var(--hl); box-shadow: none; }
 #topbar .layer-bar-chip, #topbar .layer-bar-cover { box-shadow: var(--shadow); }
-/* one more switch after the layers, a cover that opens (the rectus sheath over the abs): a dashed edge sets it apart */
-.layer-bar-cover:not(.on) { border-style: dashed; }
 /* a cut view ("See inside"): the way back to the model */
 #cut-bar { flex: none; display: flex; align-items: center; }
 #cut-bar[hidden] { display: none; }
@@ -986,7 +998,6 @@ html.no3d #section-list { display: none; }
 .picker-layers-head { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
 .picker-layer-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .picker-layer-soon::before { content: '· '; }
-.picker-layer-tick:empty { display: none; }
 .picker-layer-note { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
 .picker-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 4px 2px; }
 .picker-sum { font-size: 14px; color: var(--muted); }
@@ -1235,23 +1246,21 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   .home-region-pic { width: 52px; height: 80px; }
   .home-region .home-bar { margin-top: 7px; }
 }
-/* the layer chips: the layer's colour, its name, a tick while it is on */
+/* the layer chips: the layer's mark (its colour, a tick while it is on) and its name */
 .home-layers { display: flex; flex-wrap: wrap; gap: 8px; }
 /* (the same in the region picker of the parts list) */
 :is(.home-layers, .picker-layer-chips) .picker-layer {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 22px; border: 0;
-  background: var(--panel-solid); color: var(--text); font-size: 15px; font-weight: 500; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 22px; border: 0;
+  background: var(--panel-solid); color: var(--text); font-size: 15px; font-weight: 600; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
 }
-:is(.home-layers, .picker-layer-chips) .picker-layer::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--layer-c, currentColor); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
-:is(.home-layers, .picker-layer-chips) .picker-layer-tick { order: 3; font-size: 13px; font-weight: 700; }
 :is(.home-layers, .picker-layer-chips) .picker-layer-soon { margin-left: -4px; }
 :is(.home-layers, .picker-layer-chips) .picker-layer.on {
-  background: color-mix(in srgb, var(--hl) 13%, var(--panel-solid)); color: var(--hl-ink); font-weight: 600;
+  background: color-mix(in srgb, var(--hl) 13%, var(--panel-solid)); color: var(--hl-ink);
   box-shadow: inset 0 0 0 1.5px var(--hl);
 }
 :is(.home-layers, .picker-layer-chips) .picker-layer.off { opacity: 0.55; }
 :is(.home-layers, .picker-layer-chips) .picker-layer.soon { background: var(--panel-solid); border: 0; color: var(--muted); opacity: 0.85; cursor: default; }
-:is(.home-layers, .picker-layer-chips) .picker-layer.soon::before { background: color-mix(in srgb, var(--muted) 70%, transparent); box-shadow: none; }
+:is(.home-layers, .picker-layer-chips) .picker-layer.soon .layer-mark { background: color-mix(in srgb, var(--muted) 70%, transparent); box-shadow: none; }
 @media (hover: hover) { :is(.home-layers, .picker-layer-chips) .picker-layer:not(.soon):not(.on):hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px color-mix(in srgb, var(--hl) 55%, var(--line)); } }
 .home-layer-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
 

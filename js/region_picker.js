@@ -42,6 +42,17 @@ export function layerOf( part ) {
   return part?.layer || ( part?.material === 'tooth' ? 'tooth' : 'bone' );
 }
 
+// A layer's button carries the layer's own colour (its mark, css/app.css .layer-mark: a dot, a tick on it while the
+// layer is on). The tick is dark on a light colour and white on a dark one.
+function markLayer( button, colour ) {
+  const style = button.style;
+  if ( ! /^#[0-9a-f]{6}$/i.test( colour || '' ) ) { style.removeProperty( '--layer-c' ); style.removeProperty( '--layer-tick' ); return; }
+  if ( style.getPropertyValue( '--layer-c' ) === colour ) return;
+  const bright = [ 0.2126, 0.7152, 0.0722 ].reduce( ( sum, share, i ) => sum + share * ( parseInt( colour.slice( 1 + 2 * i, 3 + 2 * i ), 16 ) / 255 ) ** 2.2, 0 );
+  style.setProperty( '--layer-c', colour );
+  style.setProperty( '--layer-tick', bright > 0.3 ? '#15181d' : '#fff' );
+}
+
 // The region and layer picker (person, 2026-12-17; mockups approved the same day): the student ticks one or
 // more regions (rows or figure shapes) and, apart from them, the layers to show; "Show" opens that choice
 // (js/mix.js names it: a registry entry when one is exactly that choice, else a joined view made in the page).
@@ -239,19 +250,19 @@ export class RegionPicker {
       if ( ! anywhere.has( id ) ) {
         c.classList.add( 'soon' );
         c.setAttribute( 'aria-disabled', 'true' );
-        c.append( el( 'span', 'picker-layer-name', name ), el( 'span', 'picker-layer-soon', t( 'picker_soon' ).toLowerCase() ) );
+        c.append( el( 'span', 'layer-mark' ), el( 'span', 'picker-layer-name', name ), el( 'span', 'picker-layer-soon', t( 'picker_soon' ).toLowerCase() ) );
         c.addEventListener( 'click', () => this.say( fill( t( 'picker_soon_said' ), { name } ) ) );
       } else {
         const on = this.layersOn.has( id ), usable = have.has( id );
         c.classList.toggle( 'on', on && usable );
         c.classList.toggle( 'off', ! usable );
         c.setAttribute( 'aria-pressed', String( on && usable ) );
-        c.append( el( 'span', 'picker-layer-tick', on && usable ? '✓' : '' ), el( 'span', 'picker-layer-name', name ) );
+        c.append( el( 'span', 'layer-mark' ), el( 'span', 'picker-layer-name', name ) );
         c.addEventListener( 'click', () => this.toggleLayer( id ) );
         if ( ! usable || ( on && this.ticked.size && [ ...this.ticked ].some( ( r ) => ! ( MIX()?.layersOf( this.registry, r ) || [] ).includes( id ) ) ) )
           notes.push( fill( t( 'picker_layer_only' ), { layer: name, regions: anywhere.get( id ).map( ( r ) => nameOf( r.label ).toLowerCase() ).join( ', ' ) } ) );
       }
-      c.style.setProperty( '--layer-c', this.extra.colour?.( id ) || 'currentColor' ); // each layer's own colour beside its name
+      markLayer( c, this.extra.colour?.( id ) );
       this.layerBox.append( c );
     }
     this.layerNote.textContent = notes.join( ' ' );
@@ -311,7 +322,7 @@ export class LayerBar {
       const c = el( 'button', 'layer-bar-chip' );
       c.type = 'button';
       c.dataset.layer = id;
-      c.append( el( 'span', 'tick' ), el( 'span', 'name', this.layerName( id ) || '' ) );
+      c.append( el( 'span', 'layer-mark' ), el( 'span', 'name', this.layerName( id ) || '' ) );
       c.addEventListener( 'click', () => {
         if ( ! this.loaded( id ) ) { this.add( id ); return; }
         this.setOff( id, ! this.isOff( id ) );
@@ -323,7 +334,7 @@ export class LayerBar {
     if ( this.cover ) {
       const c = el( 'button', 'layer-bar-cover' );
       c.type = 'button';
-      c.append( el( 'span', 'tick' ), el( 'span', 'name', '' ) );
+      c.append( el( 'span', 'layer-mark' ), el( 'span', 'name', '' ) );
       c.addEventListener( 'click', () => { this.cover.toggle(); this.sync(); } );
       box.append( c );
     }
@@ -336,7 +347,6 @@ export class LayerBar {
       cv.hidden = ! shown;
       cv.classList.toggle( 'on', on );
       cv.setAttribute( 'aria-pressed', String( on ) );
-      cv.querySelector( '.tick' ).textContent = on ? '✓' : '';
       cv.querySelector( '.name' ).textContent = this.cover.name();
       if ( shown && this.box.hidden ) this.box.hidden = false;
     }
@@ -344,11 +354,9 @@ export class LayerBar {
       const id = c.dataset.layer, on = this.loaded( id ) && ! this.isOff( id );
       c.classList.toggle( 'on', on );
       c.setAttribute( 'aria-pressed', String( on ) );
-      c.querySelector( '.tick' ).textContent = on ? '✓' : '';
       const n = this.layerName( id );
       if ( n ) c.querySelector( '.name' ).textContent = n;
-      const colour = this.colour?.( id ) || '';
-      if ( ( c.style.getPropertyValue( '--layer-c' ) || '' ) !== colour ) { if ( colour ) c.style.setProperty( '--layer-c', colour ); else c.style.removeProperty( '--layer-c' ); }
+      markLayer( c, this.colour?.( id ) );
     }
     this.onSync?.();
   }
