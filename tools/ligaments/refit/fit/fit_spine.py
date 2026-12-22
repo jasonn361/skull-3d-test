@@ -22,6 +22,23 @@ def low_edge(v, f, at=0.75, slope=0.35):
     return lambda p: at + slope * t.query(p)[0]
 
 
+def on_disc(S, v, f, at=0.8, slope=0.35):
+    """upper limit over the discs: a long ligament is grown to the ring of each disc, so straight behind (in front of) one it lies on it; the limit rises towards the middle of the vertebral bodies"""
+    n = fnormals(v, f)
+    N = np.zeros_like(v)
+    np.add.at(N, f.ravel(), np.repeat(n[0] * n[1][:, None], 3, 0))
+    N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
+    t = cKDTree(v)
+
+    def hi(p):
+        d = S.near(p)[2] - p
+        q = N[t.query(p)[1]]
+        o = np.linalg.norm(d - (d * q).sum(1)[:, None] * q, axis=1)
+        return np.where(o < 6, np.hypot(o, at + slope * o), 1e3)
+
+    return hi
+
+
 def apart(v):
     """right and left keep to their own side of the midline"""
     sg = np.sign(np.median(v[:, 0]))
@@ -35,6 +52,7 @@ def fit(W, only=None):
     B = "bone:" + "+".join(V_ + D + ["occipital_bone"])
     W.B = B
     W.solid(B)
+    DB = "bone:" + "+".join(D)
     W.say("bones and discs ready", len(D))
     go = lambda k: only is None or k in only
     if go("all"):
@@ -42,7 +60,7 @@ def fit(W, only=None):
         W.band(
             "anterior_longitudinal",
             B,
-            on=[(B, 0.45, low_edge(*a))],
+            on=[(B, 0.45, low_edge(*a)), (DB, 0.45, on_disc(W.solid(DB), *a, 0.9))],
             src=a,
             faces=lambda v, f: [(v, f)],
             m=0.45,
@@ -59,7 +77,7 @@ def fit(W, only=None):
         W.band(
             "posterior_longitudinal",
             B,
-            on=[(B, 0.45, low_edge(*a, 0.7, 0.3))],
+            on=[(B, 0.45, low_edge(*a, 0.7, 0.3)), (DB, 0.45, on_disc(W.solid(DB), *a))],
             src=a,
             faces=lambda v, f: [(v, f)],
             m=0.45,
@@ -71,6 +89,11 @@ def fit(W, only=None):
             relax=8,
             n=60,
         )
+    for k in ("anterior_longitudinal", "posterior_longitudinal"):
+        for q in (W.parts[k]["skins"] if k in W.parts else ()):
+            q["con"] = q["con"][
+                :2
+            ]  # (the limit over the discs is for the accurate face alone: large triangles cannot follow a hollow disc)
     if go("flava"):
         F = flava.sheets(W, V_, log=True)
         E = cKDTree(np.vstack([x[2] for x in F]))

@@ -14,67 +14,67 @@
  "bbox": {
   "min": [
    -0.050052,
-   0.929346,
+   0.929362,
    -0.101754
   ],
   "max": [
    0.050049,
    1.584565,
-   0.020032
+   0.019965
   ]
  },
  "levels": {
   "low": {
    "file": "models/vertebral_column_ligaments/ligaments_low.glb",
-   "triangles": 9661,
-   "vertices": 5161,
-   "bytes": 418132,
+   "triangles": 9717,
+   "vertices": 5197,
+   "bytes": 420628,
    "bbox": {
     "min": [
      -0.050052,
-     0.929346,
+     0.929362,
      -0.101754
     ],
     "max": [
      0.050049,
      1.584565,
-     0.020032
+     0.019965
     ]
    }
   },
   "medium": {
    "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
-   "triangles": 20077,
-   "vertices": 10373,
-   "bytes": 793660,
+   "triangles": 20091,
+   "vertices": 10384,
+   "bytes": 794408,
    "bbox": {
     "min": [
      -0.050052,
-     0.929346,
+     0.929362,
      -0.101754
     ],
     "max": [
      0.050049,
      1.584565,
-     0.020032
+     0.019965
     ]
    }
   },
   "full": {
    "file": "models/vertebral_column_ligaments/ligaments_full.glb",
-   "triangles": 40096,
-   "vertices": 20383,
-   "bytes": 1514520,
+   "triangles": 40120,
+   "vertices": 20399,
+   "bytes": 1515624,
    "bbox": {
     "min": [
      -0.050052,
-     0.929346,
+     0.929362,
      -0.101754
     ],
     "max": [
      0.050049,
      1.584565,
-     0.020032
+     0.019965
     ]
    }
   }
@@ -1118,26 +1118,26 @@
    "material": "ligament",
    "source_object": "Anterior longitudinal ligament",
    "triangles": {
-    "low": 1208,
-    "medium": 2268,
-    "full": 4852
+    "low": 1180,
+    "medium": 2244,
+    "full": 4796
    },
    "bbox": {
     "min": [
-     -0.01823,
-     0.929346,
-     -0.045327
+     -0.018053,
+     0.929362,
+     -0.045485
     ],
     "max": [
-     0.018384,
-     1.540647,
-     0.020032
+     0.01803,
+     1.540654,
+     0.019965
     ]
    },
    "center": [
-    7.7e-05,
-    1.234997,
-    -0.012647
+    -1.2e-05,
+    1.235008,
+    -0.01276
    ]
   },
   {
@@ -1152,26 +1152,26 @@
    "material": "ligament",
    "source_object": "Posterior longitudinal ligament",
    "triangles": {
-    "low": 816,
-    "medium": 1512,
-    "full": 3224
+    "low": 856,
+    "medium": 1504,
+    "full": 3168
    },
    "bbox": {
     "min": [
-     -0.01323,
-     0.958031,
-     -0.068355
+     -0.013198,
+     0.958164,
+     -0.068439
     ],
     "max": [
-     0.013218,
-     1.527829,
-     -0.014776
+     0.013195,
+     1.527793,
+     -0.014764
     ]
    },
    "center": [
-    -6e-06,
-    1.24293,
-    -0.041566
+    -2e-06,
+    1.242979,
+    -0.041601
    ]
   },
   {
@@ -1220,26 +1220,26 @@
    "material": "ligament",
    "source_object": "Interspinous ligaments",
    "triangles": {
-    "low": 326,
-    "medium": 748,
-    "full": 1316
+    "low": 374,
+    "medium": 794,
+    "full": 1452
    },
    "bbox": {
     "min": [
-     -0.000816,
-     0.946035,
-     -0.100972
+     -0.0008,
+     0.956306,
+     -0.100969
     ],
     "max": [
-     0.000823,
-     1.539413,
-     -0.031777
+     0.000802,
+     1.537878,
+     -0.033077
     ]
    },
    "center": [
-    3e-06,
-    1.242724,
-    -0.066374
+    1e-06,
+    1.247092,
+    -0.067023
    ]
   },
   {
@@ -1254,7 +1254,7 @@
    "material": "ligament",
    "source_object": "Supraspinous ligament",
    "triangles": {
-    "low": 1236,
+    "low": 1232,
     "medium": 1326,
     "full": 2518
    },

@@ -141,13 +141,40 @@ class Mid:
         s.areas = [round(float(a), 1) for a in A if a > area]
         return g
 
+    def clean(s, g, hard, close=2.4, open_=2.0, r=0.9, area=80.0):
+        """one even outline: notches narrower than twice `close` are filled as far as `hard` allows, spikes and films narrower than twice `open_` go, and so do crumbs below `area` mm2 (left where a yellow ligament ends at the bone, or inside the sacral canal)"""
+
+        def disk(q):
+            k = int(np.ceil(q / s.h))
+            yy, xx = np.mgrid[-k : k + 1, -k : k + 1]
+            return (xx**2 + yy**2) * s.h**2 <= q * q + 1e-6
+
+        m = ndi.binary_closing(np.pad(g > 0, 20), structure=disk(close))[20:-20, 20:-20] & (hard > 0)
+        m = ndi.binary_opening(m, structure=disk(open_))
+        lb, n = ndi.label(m)
+        A = ndi.sum(m, lb, range(1, n + 1)) * s.h**2
+        m = np.isin(lb, [i + 1 for i in range(n) if A[i] > area])
+        s.areas = [round(float(a), 1) for a in A if a > area]
+        return ndi.gaussian_filter(np.clip((ndi.distance_transform_edt(m) - ndi.distance_transform_edt(~m)) * s.h, -4, 4), r / s.h)
+
     def between(s):
         """the plates between the spinous processes"""
         neck = s.Y > 1449.0
         back = np.where(neck, 0.7 - s.line, np.where((s.band_l < 2.5) & (s.band > -9), -s.band - 0.5, np.where(s.band > 0, -1, 4.0)))
-        front = np.minimum(np.where((s.flava_l < 2.0) & (s.flava > -6), -s.flava - 0.45, 4.0), s.wall - 0.4)
+        fl = (s.flava_l < 2.0) & (s.flava > -6)
+        front = np.minimum(np.where(fl, -s.flava - 0.45, 4.0), s.wall - 0.4)
         g = np.minimum.reduce([s.bone + 1.4, back, front, 1541.0 - s.Y, s.Y - 946.0])
-        g = s.smooth(g)
+        hard = np.minimum.reduce(
+            [
+                s.bone + 1.4,
+                np.where(neck, 1.5 - s.line, back + 0.2),
+                np.where(fl, -s.flava - 0.3, 4.0),
+                s.wall - 0.1,
+                1541.0 - s.Y,
+                s.Y - 946.0,
+            ]
+        )
+        g = s.clean(g, hard)
         w = 0.45 + 0.15 * ss((1440 - s.Y) / 40) + 0.2 * ss((1130 - s.Y) / 60)
         return plate(g, w, s.Z, s.Y)
 
