@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
 from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
-from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
+from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEVELS = {
@@ -498,6 +498,9 @@ for _bone, _spec in SPECS.items():
     _glb = ARM_GLB if _spec['limb'] == 'upper' else GLB
     PLACE[_bone] = translate(0.0, 0.0, 0.0)
     PLACE[_bone + '_front'] = translate(_spec['gap'], 0.0, 0.0)
+    if _spec.get('lying'):       # the clavicle lies as in the body, sternal end on the right: its lower half below, front edge down, and the upper half opened up above it, as if hinged at the back
+        PLACE[_bone] = rot_z(-math.pi / 2)
+        PLACE[_bone + '_front'] = rot_z(-math.pi / 2) @ translate(-_spec['gap'], 0.0, 0.0)
     REGIONS['cut_' + _bone] = [
         (_bone, lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s), 23),
         (_bone + '_front', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, half='front'), 23)]

@@ -432,7 +432,7 @@ def along_cut(pos, tri, on, t):
 
 
 def cut_ring(outline, xy, on, t, edge):
-    """The cartilage on the cut face, round the outline of the cut bone, and the stretches of the outline it covers."""
+    """The cartilage on the cut face, round the outline of the cut bone, and where the periosteum gives way to it."""
     q = np.array(LineString(np.array(outline.exterior.coords)).segmentize(0.0005).coords)
     i, d = nearest(q, xy)
     g = on[i] & (d < 0.004)
@@ -441,8 +441,15 @@ def cut_ring(outline, xy, on, t, edge):
         return Polygon(), Polygon()
     c = shapely.buffer(shapely.points(q), t[i], quad_segs=4)
     lens = shapely.convex_hull(shapely.union(c[w], c[w + 1]))
-    path = shapely.linestrings(np.stack([q[w], q[w + 1]], 1))
-    return unary_union(lens).difference(outline), unary_union(shapely.buffer(path, edge * 1.6, cap_style='flat'))
+    ring = unary_union(lens).difference(outline)
+    # the stretches it covers, each as one line, whole round its corners (square at its ends)
+    n = len(q) - 1                                        # (the outline closes: its last point is its first)
+    k = 0 if g.all() else int(np.argmin(g[:n]))
+    q, g = np.roll(q[:n], -k, axis=0), np.roll(g[:n], -k)
+    q, g = np.vstack([q, q[:1]]), np.append(g, g[0])
+    edges = np.flatnonzero(np.diff(np.concatenate([[False], g, [False]]).astype(int)))
+    runs = [LineString(q[a:b]) for a, b in edges.reshape(-1, 2) if b - a > 1]
+    return ring, unary_union([ring] + [r.buffer(edge * 1.6, cap_style='flat', join_style='round') for r in runs])
 
 
 # the bases that meet side by side: metacarpals 2-5, metatarsals 2-5

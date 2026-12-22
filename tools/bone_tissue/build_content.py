@@ -108,7 +108,7 @@ REGIONS = [
 # stays the femur's view)
 LONG = {'tibia': ('xương chày', 'tibia', 'lower_limb'), 'fibula': ('xương mác', 'fibula', 'lower_limb'),
         'humerus': ('xương cánh tay', 'humerus', 'upper_limb'), 'radius': ('xương quay', 'radius', 'upper_limb'),
-        'ulna': ('xương trụ', 'ulna', 'upper_limb')}
+        'ulna': ('xương trụ', 'ulna', 'upper_limb'), 'clavicle': ('xương đòn', 'clavicle', 'upper_limb')}
 for _b, (_vi, _en, _home) in LONG.items():
     if os.path.exists(J('models', 'cut_' + _b)):
         REGIONS.append({'sec': 'cut_' + _b, 'label': {'vi': 'Bên trong ' + _vi, 'en': 'Inside the ' + _en}, 'groups': [], 'shared': True,
@@ -150,6 +150,9 @@ RAY_NOTE = {'vi': 'Các xương trong hình được vẽ lớn hơn thực tế
             'en': 'The bones in this view are drawn about 3 times larger than real and set apart from one another.'}
 END_NOTE = {'vi': 'Đầu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 3 lần.',
             'en': 'The bone end beside the halves is part of this same cut, drawn about 3 times larger than real.'}
+# the clavicle is cut in the plane of its S-curve, unlike the other long bones: every card says which half is which
+HALVES_NOTE = {'vi': 'Xương đòn được cắt dọc theo chiều cong chữ S của nó: nửa trên của xương nằm ở phía trên hình, nửa dưới nằm ở phía dưới.',
+               'en': 'The clavicle is cut lengthwise along its S-curve: the upper half of the bone is at the top of the picture, the lower half at the bottom.'}
 BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
          'en': 'The compact bone block is drawn about 90 times larger than real.'}
 SCALE_NOTE = {
@@ -184,8 +187,10 @@ def approx(cid, cfg):
                 bones = ('đốt xa', 'distal phalanx')
             return {'vi': f'Trong hình, chiều dài của ổ tủy và độ rộng của nó ở {bones[0]} chỉ là gần đúng.',
                     'en': f'In this view, the length of the marrow cavity, and its width in the {bones[1]}, are approximate.'}
-    if cid == 'bc_articular_cartilage' and (cfg.get('ray') or cfg['sec'] in ('cut_fibula', 'cut_radius', 'cut_ulna')):
+    if cid == 'bc_articular_cartilage' and (cfg.get('ray') or cfg['sec'] in ('cut_fibula', 'cut_radius', 'cut_ulna', 'cut_clavicle')):
         return CART_APPROX
+    if cid == 'bc_compact_bone' and cfg['sec'] == 'cut_clavicle':
+        return {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'}
     return APPROX.get(cid)
 
 
@@ -216,11 +221,14 @@ def main():
     for f in R2['facts']:
         f = dict(f, sources=[ren.get(q, q) for q in f['sources']], text=dict(f['text'], vi=f['text']['vi'].replace('Tĩnh mạch lõi xốp', 'Tĩnh mạch tủy xương sọ')))
         R['facts'].append(f)
-    # facts shown only in some views ("where": region ids): the finger and toe views
+    # facts shown only in some views ("where": region ids): the finger and toe views, the clavicle's; and shared facts that
+    # a view leaves out ("not_in", with the reason)
     R4 = json.load(open(os.path.join(HERE, 'facts_research_4.json'), encoding='utf-8'))
     R['sources'] += R4['sources']
     R['facts'] += R4['facts']
     only_in = {f['id']: f['where'] for f in R4['facts']}
+    not_in = {k: v['views'] for k, v in R4['not_in'].items()}
+    assert not set(not_in) - {f['id'] for f in R['facts']}, not_in
     pub = {s['id']: s['publisher'] for s in R['sources']}
 
     # ---------------- facts (two publishers or more)
@@ -245,7 +253,7 @@ def main():
     SOURCES = R['sources']
     rep_all = json.load(open(os.path.join(HERE, 'models_report.json')))
     for cfg in REGIONS:
-        here = [f for f in facts if cfg['sec'] in only_in.get(f['id'], [cfg['sec']])]
+        here = [f for f in facts if cfg['sec'] in only_in.get(f['id'], [cfg['sec']]) and cfg['sec'] not in not_in.get(f['id'], [])]
         region(cfg, rep_all[cfg['sec']], here, {k: [f for f in v if f in here] for k, v in by_about.items()})
 
 
@@ -279,6 +287,8 @@ def region(cfg, rep, facts, by_about):
                 note = {k: ((note[k] + ' ') if note else '') + rough[k] for k in ('vi', 'en')}
             if cfg.get('ray'):                   # small bones, drawn enlarged: every card says so
                 note = {k: ((note[k] + ' ') if note else '') + RAY_NOTE[k] for k in ('vi', 'en')}
+            if SEC == 'cut_clavicle':
+                note = {k: ((note[k] + ' ') if note else '') + HALVES_NOTE[k] for k in ('vi', 'en')}
             if rep['full'].get('piece_box'):     # a thin bone: every card says that the end beside the halves is enlarged
                 note = {k: ((note[k] + ' ') if note else '') + END_NOTE[k] for k in ('vi', 'en')}
         elif SEC == 'bone_tissue' and cid in APPROX:

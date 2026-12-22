@@ -169,6 +169,10 @@
   {
    "id": "cut_foot_5",
    "url": "content/cut_foot_5/pack.json"
+  },
+  {
+   "id": "cut_clavicle",
+   "url": "content/cut_clavicle/pack.json"
   }
  ]
 }

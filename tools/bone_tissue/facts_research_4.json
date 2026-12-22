@@ -1,5 +1,5 @@
 {
- "about": "Facts shown only in the finger and toe cut views (where: region ids), and what these drawings follow (measures). Read 2026-12-22.",
+ "about": "Facts shown only in some cut views (where: region ids; not_in: facts of the shared cards that a view leaves out, and why), and what these drawings follow (measures). Read 2026-12-22.",
  "facts": [
   {
    "id": "f.bc_epiphysis.hand_2_5",
@@ -188,8 +188,153 @@
     "radiopaedia-metatarsal",
     "gray-phalanges-foot"
    ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.clavicle",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Sụn khớp phủ hai mặt khớp của xương đòn: diện khớp ức ở đầu trong và diện khớp cùng vai ở đầu ngoài.",
+    "en": "Articular cartilage covers the clavicle's two joint surfaces: the sternal articular surface at its inner end and the acromial facet at its outer end."
+   },
+   "sources": [
+    "wp-sternoclavicular",
+    "tma-sternoclavicular",
+    "tma-acromioclavicular",
+    "radiopaedia-acromioclavicular"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.clavicle_function",
+   "about": "bc_articular_cartilage",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Sụn khớp làm mặt khớp trơn nhẵn, giảm ma sát khi xương đòn cử động.",
+    "en": "Articular cartilage makes the joint surfaces smooth and cuts friction when the clavicle moves."
+   },
+   "sources": [
+    "tma-synovial-joint",
+    "tyh-khop"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.clavicle",
+   "about": "bc_compact_bone",
+   "kind": "shape",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Lớp xương đặc của xương đòn dày ở phần giữa và mỏng dần về hai đầu.",
+    "en": "The clavicle's compact bone is thick in the middle of the bone and gets thinner toward both ends."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-morphometry-2016",
+    "clavicle-distal-2019"
+   ]
+  },
+  {
+   "id": "f.bc_red_marrow.clavicle",
+   "about": "bc_red_marrow",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Xương đòn là một trong những xương vẫn còn tủy đỏ ở người trưởng thành.",
+    "en": "The clavicle is one of the bones that still contain red marrow in adults."
+   },
+   "sources": [
+    "kh-redmarrow",
+    "hwang-2007"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.clavicle",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Đường đầu xương của xương đòn nằm ở đầu ức.",
+    "en": "The epiphyseal line of the clavicle lies at its sternal end."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-physis-2020"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.clavicle_age",
+   "about": "bc_epiphyseal_line",
+   "kind": "development",
+   "depth": "extra",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Sụn đầu xương ở đầu ức của xương đòn thuộc loại đóng muộn nhất cơ thể, vào khoảng 25 tuổi.",
+    "en": "The growth plate at the sternal end of the clavicle is among the last in the body to close, at about 25 years of age."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-physis-2020",
+    "radiopaedia-clavicle",
+    "wp-clavicle"
+   ]
+  },
+  {
+   "id": "f.bc_nutrient_foramen.clavicle",
+   "about": "bc_nutrient_foramen",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Trên xương đòn, lỗ nuôi xương hay gặp nhất ở mặt sau, đoạn giữa xương; ống nuôi xương chạy chếch về phía đầu cùng vai.",
+    "en": "On the clavicle the nutrient foramen is most often on the posterior surface, in the middle third of the bone; its canal slants toward the acromial end."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-foramen-2021",
+    "clavicle-foramen-2024"
+   ]
   }
  ],
+ "not_in": {
+  "f.bc_articular_cartilage.identity": {
+   "views": [
+    "cut_clavicle"
+   ],
+   "why": "it says hyaline cartilage; for the clavicle's two joints the sources differ (fibrocartilage: TeachMeAnatomy, Kenhub; hyaline: Radiopaedia, World J Orthop 2017;8:536; both: Clin Anat, PMC12522086)"
+  },
+  "f.bc_articular_cartilage.avascular": {
+   "views": [
+    "cut_clavicle"
+   ],
+   "why": "vessels were found at the joint surfaces of the sternoclavicular joint (Barbaix 2000, cited in PMC12522086)"
+  },
+  "f.bc_nutrient_artery.branches": {
+   "views": [
+    "cut_clavicle"
+   ],
+   "why": "it names the marrow cavity; whether the clavicle has one is disputed (Standring 2016: in its medial two thirds; Moore, Gray: spongy bone in a compact shell), so none is drawn"
+  }
+ },
  "sources": [
   {
    "id": "radiopaedia-metacarpal",
@@ -232,11 +377,116 @@
    "publisher": "radiopaedia",
    "url": "https://radiopaedia.org/articles/phalanges-of-the-feet",
    "lang": "en"
+  },
+  {
+   "id": "gray-clavicle",
+   "title": "The clavicle (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_clavicle.html",
+   "lang": "en"
+  },
+  {
+   "id": "wp-clavicle",
+   "title": "Clavicle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Clavicle",
+   "lang": "en"
+  },
+  {
+   "id": "wp-sternoclavicular",
+   "title": "Sternoclavicular joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sternoclavicular_joint",
+   "lang": "en"
+  },
+  {
+   "id": "tma-sternoclavicular",
+   "title": "The sternoclavicular joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/joints/sternoclavicular/",
+   "lang": "en"
+  },
+  {
+   "id": "tma-acromioclavicular",
+   "title": "The acromioclavicular joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/joints/acromioclavicular/",
+   "lang": "en"
+  },
+  {
+   "id": "tma-synovial-joint",
+   "title": "Synovial joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/the-basics/joints-basic/synovial-joint/",
+   "lang": "en"
+  },
+  {
+   "id": "tyh-khop",
+   "title": "Đại cương về hệ khớp - Giải phẫu Y Hà Nội",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/dai-cuong-ve-he-khop-giai-phau-y-ha-noi",
+   "lang": "vi"
+  },
+  {
+   "id": "radiopaedia-acromioclavicular",
+   "title": "Acromioclavicular joint",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/acromioclavicular-joint-1",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-clavicle",
+   "title": "Clavicle",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/clavicle",
+   "lang": "en"
+  },
+  {
+   "id": "hwang-2007",
+   "title": "Magnetic resonance imaging of bone marrow in oncology, Part 1. Skeletal Radiology 2007",
+   "publisher": "skeletal-radiology",
+   "url": "https://link.springer.com/article/10.1007/s00256-007-0309-3",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-physis-2020",
+   "title": "Hughes JL et al. The Clavicle Continues to Grow During Adolescence and Early Adulthood. HSS Journal 2020",
+   "publisher": "hss-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7749897/",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-morphometry-2016",
+   "title": "Qiu X et al. Anatomical Study of the Clavicles in a Chinese Population. BioMed Research International 2016",
+   "publisher": "biomed-research-international",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4819086/",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-distal-2019",
+   "title": "Chen RE et al. What Regions of the Distal Clavicle Have the Greatest Bone Mineral Density and Cortical Thickness? A Cadaveric Study. Clinical Orthopaedics and Related Research 2019",
+   "publisher": "clinical-orthopaedics-and-related-research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6907295/",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-foramen-2021",
+   "title": "Variations in nutrient foramina of clavicle: a descriptive study. National Journal of Clinical Anatomy 2021",
+   "publisher": "national-journal-of-clinical-anatomy",
+   "url": "https://doaj.org/article/21c87dec4bec44bb852baa23a45d6fe2",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-foramen-2024",
+   "title": "Morphological and topographical anatomy of the nutrient foramen in the clavicle. International Journal of Anatomy, Radiology and Surgery 2024",
+   "publisher": "ijars",
+   "url": "https://doaj.org/article/4ff12fb464f44e3da31fc0bd286f4369",
+   "lang": "en"
   }
  ],
  "notes": [
   "Metatarsal growth plates distal except the first, proximal: also Mathis, Frame & Smith 1989 (cited on Wikipedia, Metatarsal bones).",
-  "Clavicle: its sternal joint surface is covered by fibrocartilage (TeachMeAnatomy, Radiopaedia, GPnotebook)."
+  "Clavicle: the kind of its joint cartilage and a marrow cavity are disputed, so no card states either (not_in)."
  ],
  "measures": {
   "about": "What the drawing itself follows (no card states these). wall = compact bone on one side as a part of the bone's width at its narrowest (long_cut.WALL_PART).",
@@ -251,6 +501,14 @@
   "estimates": "Where the shaft and the marrow cavity begin and end, the walls and cavities of the tip bones and of the lesser toes' middle bones, and the roll given to each toe are read off the model or estimated; no source gives numbers. The cards say so (build_content.approx).",
   "growth_lines": "Heights as parts of each bone's length, measured on X-rays of growing hands and feet: PMC5662865, PMC12862513, PMC13123376 (hand), PMC6701449, PMC6132864, PMC13272110 (foot) (values in long_cut.LINE_PART). Averages of a few people: the cards say that the place is approximate.",
   "cartilage_mm": "Middle finger joint 0.40 (base of the middle bone, PMC6696865) and 0.43 (head of the first bone); metacarpal heads 0.41-1.10 in men, 0.36-1.03 in women (179 people, pubmed 33666159); third toe 0.26 and 0.28, 0.20 (read.qxmd.com 22051232); second metatarsal with the cuneiform 0.61 (scholars.uthscsa.edu, Human articular cartilage biomechanics of the second metatarsal). By MRI more: 0.8 for the finger joints, 1.2 for the knuckle (PMC10707289, table 3). None found for the big toe's first joint and the other small joints of the foot. The cards say that the thickness is approximate.",
-  "side_facets": "Between the bases of the metacarpals and of the metatarsals 2-5: facts_research_3.json, last points."
+  "side_facets": "Between the bases of the metacarpals and of the metatarsals 2-5: facts_research_3.json, last points.",
+  "clavicle": {
+   "wall": "CT of 104 clavicles (PMC4819086, table 2, men), cut at eighths of the length from the sternal end: canal / whole section 220/364, 96/208, 68/168, 46/146, 55/155, 81/197, 132/259 mm2; on the app's bone this gives walls of 1.9, 2.3, 2.2, 2.4, 2.3, 2.4, 2.1 mm, while the same paper's figure 6 shows only about 0.8 and 0.9 mm at the first and last eighth. Share of bone at 30, 50 and 70% of the length 67, 75 and 78% (PMC6794202): 2.9, 2.7 and 3.3 mm. Near the acromial end 0.2-0.3 mm, at the conoid tubercle 0.7-0.9 mm (micro-CT, donors about 63 years old, 8 of 10 women: PMC6907295). Drawn between these (long_cut.CLAVICLE walls); the card says that the thickness is approximate.",
+   "spongy_bone": "Spongy bone in a compact shell, the shell much thicker in the middle (Gray); in the shaft 'the total amount of trabecular bone was minimal' (PMC6794202); canal narrowest in the middle (PMC4819086, PMC7609512). Drawn: plates at both ends, a sparse network in the middle, no marrow cavity as a part.",
+   "red_marrow": "Kenhub and Skeletal Radiology 2007 name the clavicle among the bones that keep red marrow; conversion to yellow marrow there 'was never complete' up to 37 years (Radiology 1993;188:159). Where in the bone it stays: no source, so it is drawn throughout.",
+   "growth_line": "Only at the sternal end; about 3.5 mm under the joint surface and parallel to it, read off CT and MRI of closing plates (PMC4999394 fig. 1, PMC10085911 fig. 2). The card says that the place is approximate.",
+   "foramen": "Posterior surface in 53% and 84%, middle third in 68% and 70% of clavicles, all directed to the acromial end (doaj 21c87dec4bec44bb852baa23a45d6fe2, 4ff12fb464f44e3da31fc0bd286f4369); 53% of the length from the sternal end (Surg Radiol Anat 2019, s00276-018-2169-z). Drawn at 50%.",
+   "cartilage": "No measured thickness found for either joint of the clavicle: 1 mm, as in the app's own cartilage layer. The card says that it is approximate."
+  }
  }
 }

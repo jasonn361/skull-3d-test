@@ -84,6 +84,13 @@ def rot_x(a):
     return m
 
 
+def rot_z(a):
+    c, s = math.cos(a), math.sin(a)
+    m = np.eye(4)
+    m[0, 0], m[0, 1], m[1, 0], m[1, 1] = c, -s, s, c
+    return m
+
+
 def scale(k):
     m = np.eye(4)
     m[0, 0] = m[1, 1] = m[2, 2] = k
