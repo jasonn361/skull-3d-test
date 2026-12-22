@@ -19,7 +19,7 @@ body.reviewing.rv-card-front #card { visibility: visible; }
 body.reviewing.rv-card-front #review-panel { display: none; }
 /* the asked landmark is painted on its bone without its name (the name would be the answer) */
 body.reviewing:not(.rv-card-front) #landmark-labels, body.rv-hide-names #landmark-labels { display: none; }
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (max-width: 599px), (max-width: 899px) and (min-height: 481px), (max-aspect-ratio: 999/1000) and (min-height: 481px) {
   /* a sheet at the bottom beside the rail, where the card's sheet is */
   #review-panel {
     left: calc(var(--safe-l) + var(--rail-w, 0px)); right: 0; width: auto; top: auto; bottom: 0;
@@ -476,6 +476,12 @@ body.rv-focus #views .rv-apart[aria-pressed="true"] { background: color-mix(in s
   body.rv-focus .rv-foot:not(:has(.rv-acts > button:not([hidden]))) { position: static; margin-top: 4px; box-shadow: none; }
   body.rv-focus .rv-foot:not(:has(.rv-acts > button:not([hidden])))::before { display: none; }
   body.rv-focus .rv-foot:has(.rv-acts > button:not([hidden])) .rv-lock { display: none; }
+}
+/* on its side: "Tách ra" over the views' row, as above */
+@media (min-width: 600px) and (max-height: 480px) {
+  body.rv-focus #views { position: relative; }
+  body.rv-focus .rv-apart { position: absolute; right: 0; bottom: calc(100% + 8px); }
+  body.rv-focus #stage-foot.views-own .rv-apart { right: 54px; }
 }
 @media (max-width: 359px) {
   /* (320 px: the six views take a row of their own, "Tách ra" and Reset the one above) */

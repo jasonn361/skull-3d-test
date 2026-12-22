@@ -806,7 +806,7 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
   const c = clock();
   const mem = await openStore( { backend: 'memory', now: c.now } );
   f.useStore( mem, { now: c.now } );
-  const wide = matchMedia( '(min-width: 900px) and (min-aspect-ratio: 1/1)' ).matches;
+  const wide = matchMedia( app.WIDE ).matches;
   try {
     if ( ! f.open ) f.openPanel();
     f.renderStart();

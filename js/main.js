@@ -386,7 +386,7 @@ async function start() {
     // (another module's opening or closing of the parts list is not the student's own choice: it is not remembered)
     showHome: () => setPage( 'home' ),
     setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
-    restoreParts: () => setPartsOpen( isWide() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
+    restoreParts: () => setPartsOpen( listStays() && ! state.listFolded, { remember: false } ), openGroupCard, menu, sectionMenu, treeReady, WIDE, switchUrl, endCover, prefetch,
     switchSection, regions: () => ( { picker, chips, others } ),
     // (redesign) a feature's own button stands in the side rail, above the gap ("Ôn tập": feat_review.js)
     topbar: { addButton: ( button ) => $( 'rail-gap' ).before( button ) },
@@ -949,7 +949,7 @@ function wireSectionControls() {
     if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); setPage( 'model' ); return; }
     const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ), carry: true } );
   };
-  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
+  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, extra: { colour: layerColour }, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: pickRegion, onClose: () => sectionMenu.close() } );
   // the Study page: the same choice as cards, with today's review, the part last studied and the numbers
   home = new Home( { box: $( 'home' ), registry: REGISTRY, current: section.id, hasReview: !! section.questionsUrl,
@@ -1155,9 +1155,9 @@ function watchLayerBar() {
   } );
   layerBarWatch.observe( $( 'layer-bar' ) );
 }
-function placeLayerBar( listed, phone ) {
+function placeLayerBar( listed, few ) {
   watchLayerBar();
-  const bar = $( 'layer-bar' ), slot = listed ? $( 'layer-slot' ) : phone ? $( 'layer-pop' ) : null;
+  const bar = $( 'layer-bar' ), slot = listed ? $( 'layer-slot' ) : few ? $( 'layer-pop' ) : null;
   if ( slot ) { if ( bar.parentNode !== slot ) { layerMenu?.close(); slot.append( bar ); } }
   else if ( bar.parentNode !== $( 'topbar' ) ) { layerMenu?.close(); $( 'parts-tab' ).after( bar ); }
 }
@@ -1565,7 +1565,7 @@ function readHomeData( done = false ) {
 let booting = true; // until the page's first layout: the list then waits for the tree's file rather than build a stand-in
 function setPartsOpen( open, { remember = true, layout = true } = {} ) {
   open = !! open;
-  if ( remember && isWide() && state.listFolded !== ! open ) { state.listFolded = ! open; save( 'listFolded' ); }
+  if ( remember && listStays() && state.listFolded !== ! open ) { state.listFolded = ! open; save( 'listFolded' ); }
   if ( open === drawerOpen() ) return;
   const field = $( 'parts-search' ), drawer = $( 'parts-drawer' );
   // focus inside the closing list would be lost: it goes to the chip that opens it
@@ -1597,15 +1597,21 @@ function lowerSheetForDrawer() {
 }
 
 // ---- the parts drawer: tab, tree, eyes, search (tree.js holds the tree itself) ----
-// The two layouts: wide is this media query (the style sheet uses the same string), upright is
-// every other window.
-const WIDE = '(min-width: 900px) and (min-aspect-ratio: 1/1)';
+// The two layouts: wide is this media query (a low window, a phone on its side, is wide too: a sheet of a third of
+// its height would show the card's name and little else), upright is every other window. The style sheets use the
+// same string, and for "upright" its opposite.
+const WIDE = '(min-width: 900px) and (min-aspect-ratio: 1/1), (min-width: 600px) and (max-height: 480px)';
 // (2026-12-17: the notes split upright puts the card at the right of the 3D view, as when wide: js/note_page.js)
 const isWide = () => matchMedia( WIDE ).matches || document.documentElement.classList.contains( 'np-split-v' );
 // (redesign) a phone, or an iPad's slide-over and narrow split (the style sheets use the same string): the rail is a bar
 // at the window's foot, the parts list, the notes list and the review's dashboard are pages over the stage, the layers
 // open from a button of the top strip, and the card stays a sheet, above the bar
 const PHONE = '(max-width: 599px)';
+// the windows whose top strip has no room for the layers' buttons: they open from one button there (css/app.css)
+const FEW = '(max-width: 599px), (max-height: 480px)';
+// the parts list stands open beside the stage by itself: wide, but not on a phone's side, where list, model and card
+// do not fit side by side (it is opened for a pick there, and closes with it)
+const listStays = () => isWide() && ! matchMedia( FEW ).matches;
 const isPhone = () => matchMedia( PHONE ).matches;
 // that bar's height (0: the rail is a column, or is put away)
 const barHeight = () => { const r = $( 'rail' ); return r && r.getClientRects().length && r.offsetWidth > r.offsetHeight ? r.offsetHeight : 0; };
@@ -1725,7 +1731,7 @@ function pickFromTree( id ) {
   pickFromList( id );
 }
 // a phone: the list is a page over the model, so a row that opens something on the model closes it
-function leaveListPage() { if ( isPhone() && drawerOpen() ) setPartsOpen( false ); }
+function leaveListPage() { if ( matchMedia( FEW ).matches && drawerOpen() ) setPartsOpen( false ); }
 
 // An eye: shows or hides the part (or the group) without selecting it, in one batch. Hiding the
 // selected part closes its card (the viewer deselects it, as Hide does). The viewer refuses a
@@ -1844,9 +1850,10 @@ function stepFrom( id, by, order = stepOrder() ) {
 function stepName( id ) {
   return tree?.rows.get( id )?.name.querySelector( '.nm' )?.textContent || '';
 }
-// The same name for the narrow "next part" pill: a word of 18 letters or more is wider than the pill, so it may
-// be divided where it is built from two, after the last "o" with six letters on each side ("metatarso-phalangeal").
-const stepWords = ( name ) => name.replace( /\p{L}{18,}/gu, ( w ) => w.replace( /^(.{5,}o)(?=.{6,}$)/, '$1\u00AD' ) );
+// The same name for the narrow "next part" pill: a word of 15 letters or more can be wider than the pill (on a
+// phone), so it may be divided where it is built from two, after the last "o" with six letters on each side
+// ("metatarso-phalangeal").
+const stepWords = ( name ) => name.replace( /\p{L}{15,}/gu, ( w ) => w.replace( /^(.{5,}o)(?=.{6,}$)/, '$1\u00AD' ) );
 // Fills the stepper and the path for the selected part (none on a group's card, or before the
 // parts list is read). True when the stepper came or went (the card's head changed its height).
 function syncStep() {
@@ -2100,25 +2107,34 @@ const cardState = {
 };
 // The six views in the width the stage's foot has: as they are, closer together (English on a small iPad with the list
 // and a card open), or, beside the list open on an upright screen, away until it closes: never squeezed so that one
-// word lies over the next. Their widths are measured once for each language (and again when the font has come).
+// word lies over the next. On a phone's side beside the card, where they stay: as close as they go, and when that is
+// still too wide Reset stands over the row's end. Their widths are measured once for each language (and again when the
+// font has come).
 const viewsWidth = new Map();
+const VIEWS_FIT = [ 'views-tight', 'views-least', 'views-own', 'views-gone' ];
 function fitViews( width, mayGo ) {
   const foot = $( 'stage-foot' ), six = $( 'views' ).querySelector( '.views-six' ), reset = $( 'views' ).querySelector( '.reset' );
-  const own = $( 'review-apart' ), more = own && own.getClientRects().length ? 1 : 0; // ("Spread apart" of a review question)
-  if ( ! six || ! reset || $( 'app' ).clientWidth < 600 ) { foot.classList.remove( 'views-tight', 'views-gone' ); return; } // (a phone: css/app.css)
+  const own = $( 'review-apart' ), more = own && own.getClientRects().length && getComputedStyle( own ).position !== 'absolute' ? 1 : 0; // ("Spread apart" of a review question; on a phone it stands over the row)
+  if ( ! six || ! reset || $( 'app' ).clientWidth < 600 ) { foot.classList.remove( ...VIEWS_FIT ); return; } // (a phone: css/app.css)
   const key = ( document.fonts?.status || '' ) + six.textContent + more;
   let w = viewsWidth.get( key );
   if ( ! w ) {
-    foot.classList.remove( 'views-tight', 'views-gone' );
+    foot.classList.remove( ...VIEWS_FIT );
     // (its longer word, whichever it shows)
     const side = () => reset.offsetWidth + 8 + ( more ? ownWidth( own ) + 8 : 0 ), full = six.offsetWidth, w0 = full + side();
     foot.classList.add( 'views-tight' );
-    w = { full: w0, tight: six.offsetWidth + side() };
+    const tight = six.offsetWidth + side();
+    foot.classList.add( 'views-least' );
+    six.style.flex = 'none';
+    w = { full: w0, tight, least: six.offsetWidth + side() };
+    six.style.flex = '';
     if ( full ) viewsWidth.set( key, w ); // (0: the stage is not shown yet)
   }
-  const tight = w.full > width - 24;
+  const tight = w.full > width - 24, over = tight && w.tight > width - 12;
   foot.classList.toggle( 'views-tight', tight );
-  foot.classList.toggle( 'views-gone', mayGo && tight && w.tight > width - 12 );
+  foot.classList.toggle( 'views-gone', mayGo && over );
+  foot.classList.toggle( 'views-least', ! mayGo && over );
+  foot.classList.toggle( 'views-own', ! mayGo && over && w.least > width - 12 );
 }
 // the width of a button that says one of two words ("Spread apart" / "Put back"), with the longer of them
 function ownWidth( b ) {
@@ -2546,7 +2562,7 @@ function updateInsets( animate = true, framing = true ) {
   if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
   const wide = isWide(), phone = isPhone(), root = document.documentElement.style;
   // the layout turned: the parts list takes the new layout's own state (see setPartsOpen)
-  if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( wide && ! state.listFolded, { remember: false, layout: false } ); }
+  if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( listStays() && ! state.listFolded, { remember: false, layout: false } ); }
   lastWide = wide;
   placeSettings( phone );
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
@@ -2562,7 +2578,7 @@ function updateInsets( animate = true, framing = true ) {
   root.setProperty( '--card-w', cardWidth( W ) + 'px' );
   root.setProperty( '--stage-l', stageL + 'px' );
   // the layers' buttons stand in the open list (upright it would cover them on the stage)
-  placeLayerBar( drawerOpen(), phone );
+  placeLayerBar( drawerOpen(), matchMedia( FEW ).matches );
   // upright, the open list lies over the stage: the stage's foot (the views, the spread's slider) moves
   // beside the list. With hardly any room there (a phone) it stays where it is, under the list
   let footL = stageL, footUnder = false;
@@ -2713,7 +2729,7 @@ function applyPanelPresets() {
   // panel=parts or drawer=1 in the address opens it, drawer=0 closes it (none of them is remembered)
   const asked = params.get( 'panel' ) === 'parts' || params.get( 'drawer' ) === '1' ? true : params.get( 'drawer' ) === '0' ? false : null;
   lastWide = isWide();
-  setPartsOpen( asked ?? ( lastWide && ! state.listFolded ), { remember: false, layout: false } );
+  setPartsOpen( asked ?? ( listStays() && ! state.listFolded ), { remember: false, layout: false } );
   // find=<text>: the Parts search text carried over from the other section
   const find = params.get( 'find' );
   if ( find && drawerOpen() ) treeReady.then( () => setSearch( find.slice( 0, 80 ) ) );

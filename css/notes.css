@@ -77,6 +77,11 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 #card-tabs button:first-child:nth-last-child(n+4), #card-tabs button:first-child:nth-last-child(n+4) ~ button {
   flex: 0 0 auto; padding: 4px 5px; font-size: 14px; white-space: nowrap;
 }
+/* (the 320 px card of a phone on its side: the four English words in one row) */
+@media (min-width: 600px) and (max-height: 480px) {
+  #card-tabs { column-gap: 3px; }
+  #card-tabs button:first-child:nth-last-child(n+4), #card-tabs button:first-child:nth-last-child(n+4) ~ button { font-size: 13px; }
+}
 
 /* the background chooser of "+ Trang": a small menu at the button */
 #note-bg-menu {
@@ -329,6 +334,8 @@ button.np-go { cursor: pointer; }
 .np-go-end.first { background: none; border: 0; box-shadow: none; }
 .np-go-first { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .np-go-first .nb-join-head { font-size: 16px; }
+/* (a phone: the longest name takes three lines, and the band is 84 px high) */
+@media (max-width: 599px) { .np-go-first { gap: 2px; } .np-go-first .nb-join-head { font-size: 13.5px; line-height: 1.25; padding: 5px 14px; } }
 .np-go-new { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; background: var(--hover); font-size: 14px; font-weight: 600; }
 .np-go-prev .np-go-end { padding-right: 18px; }
 @media (hover: hover) { button.np-go:hover { border-color: var(--muted); } .np-go-new:hover { background: var(--line); } }
@@ -450,7 +457,7 @@ html.np-open #notice {
 html.np-open #hint { display: none; }
 
 /* upright: My notes is a sheet at the bottom, where the card's sheet is */
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (max-width: 599px), (max-width: 899px) and (min-height: 481px), (max-aspect-ratio: 999/1000) and (min-height: 481px) {
   #my-notes {
     left: calc(var(--safe-l) + var(--rail-w, 0px)); right: 0; width: auto; top: auto; bottom: 0;
     height: min(58%, calc(100% - var(--bar-b, 62px) - 150px));
@@ -885,7 +892,7 @@ html #note-page #np-pagehead .np-title { flex: 0 1 11em; min-width: 106px; heigh
 html #note-page #np-pagehead .np-name { flex: 0 0 auto; max-width: calc(100% - 122px); }
 /* (redesign) a long name takes up to three lines of the 64 px row before anything is cut off it */
 html #note-page #np-pagehead .np-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; line-height: 1.18; text-align: center; text-wrap: balance; }
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) { html #note-page #np-pagehead .np-name.long { -webkit-line-clamp: 4; font-size: 13px; line-height: 1.16; } } /* (the ligaments of over 48 letters) */
+@media (max-width: 599px), (max-width: 899px) and (min-height: 481px), (max-aspect-ratio: 999/1000) and (min-height: 481px) { html #note-page #np-pagehead .np-name.long { -webkit-line-clamp: 4; font-size: 13px; line-height: 1.16; } } /* (the ligaments of over 48 letters) */
 html #note-page #np-side { grid-column: 3; grid-row: 1; }
 html #note-page #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); }
 html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }

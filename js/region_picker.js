@@ -250,6 +250,7 @@ export class RegionPicker {
         if ( ! usable || ( on && this.ticked.size && [ ...this.ticked ].some( ( r ) => ! ( MIX()?.layersOf( this.registry, r ) || [] ).includes( id ) ) ) )
           notes.push( fill( t( 'picker_layer_only' ), { layer: name, regions: anywhere.get( id ).map( ( r ) => nameOf( r.label ).toLowerCase() ).join( ', ' ) } ) );
       }
+      c.style.setProperty( '--layer-c', this.extra.colour?.( id ) || 'currentColor' ); // each layer's own colour beside its name
       this.layerBox.append( c );
     }
     this.layerNote.textContent = notes.join( ' ' );

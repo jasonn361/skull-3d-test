@@ -153,11 +153,6 @@ class HomePicker extends RegionPicker {
     return b;
   }
 
-  sync() {
-    super.sync();
-    // each layer's own colour beside its name
-    for ( const c of this.layerBox.children ) c.style.setProperty( '--layer-c', this.extra.colour?.( c.dataset.layer ) || 'currentColor' );
-  }
 }
 
 // ---- the page ----

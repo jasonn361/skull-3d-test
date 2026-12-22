@@ -99,7 +99,9 @@ export function renderCard( manifest, part, side = part?.side ) {
     const dt = document.createElement( 'dt' ); dt.textContent = k;
     if ( quiet ) dt.className = 'quiet';
     const dd = document.createElement( 'dd' ); dd.textContent = v;
-    dl.append( dt, dd );
+    // (a pair of its own: a tooth's sign never stands on the next line without its name)
+    const pair = document.createElement( 'div' ); pair.append( dt, dd );
+    dl.append( pair );
   }
   // the memory tip is drawn by the section card (js/tips_view.js); #card-tip only keeps the bulb
   $( 'card-tip' ).hidden = true;

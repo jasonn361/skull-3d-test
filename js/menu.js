@@ -79,16 +79,20 @@ export class DisplayMenu {
     const fit = ( x ) => Math.max( 8, Math.min( x, W - 8 - w ) );
     // an open card under it (the sheet, upright): the menu ends 8 px above it and scrolls, rather
     // than hang over the card (audit row 7); with under 240 px left it may still reach down
-    let floor = H - 8;
-    const card = document.getElementById( 'card' );
-    if ( card && ! card.hidden ) {
+    // (a phone: the rail is a bar at the window's foot, and a menu ends above it)
+    const foot = document.getElementById( 'rail' );
+    const bar = foot && foot.offsetWidth > foot.offsetHeight ? foot.getBoundingClientRect() : null;
+    const low = ( bar ? bar.top - ar.top : H ) - 8;
+    let floor = low;
+    // (on a phone the parts list is a page over the card: a menu of the list has the whole page)
+    const card = document.getElementById( 'card' ), page = el.closest( '#parts-drawer' );
+    if ( card && ! card.hidden && ! ( page && page.offsetWidth >= W - 1 ) ) {
       const cr = card.getBoundingClientRect();
       if ( cr.left - ar.left < W / 2 && cr.right - ar.left > W / 2 && cr.top - ar.top - 8 - 8 >= 240 ) floor = cr.top - ar.top - 8;
     }
     const style = { width: w + 'px', right: 'auto', left: '', top: 'auto', bottom: 'auto', maxHeight: '' };
-    const rail = side === 'beside' ? el.closest( '#rail' ) : null, bar = rail && rail.offsetWidth > rail.offsetHeight ? rail.getBoundingClientRect() : null;
-    if ( bar ) {
-      const wide = Math.min( 440, W - 16 ), bottom = Math.round( ar.bottom - bar.top + 8 ), left = ( W - wide ) / 2;
+    if ( bar && side === 'beside' && foot.contains( el ) ) {
+      const wide = Math.min( 440, W - 16 ), bottom = Math.round( H - low ), left = ( W - wide ) / 2;
       Object.assign( this.menu.style, style, { width: wide + 'px', left: left + 'px', bottom: bottom + 'px', maxHeight: Math.max( 120, H - bottom - 8 ) + 'px' } );
       this.menu.style.setProperty( '--pop-o', Math.round( ( br.left + br.right ) / 2 - ar.left - left ) + 'px 100%' );
       return;
@@ -114,7 +118,7 @@ export class DisplayMenu {
       style.left = fit( this.align === 'left' ? br.left - ar.left : br.right - ar.left - w ) + 'px';
       const top = br.bottom - ar.top + 8;
       style.top = top + 'px';
-      style.maxHeight = Math.max( 120, ( floor - top >= 240 ? floor : H - 8 ) - top ) + 'px';
+      style.maxHeight = Math.max( 120, ( floor - top >= 240 ? floor : low ) - top ) + 'px';
     }
     Object.assign( this.menu.style, style );
     // the corner it grows out of when it opens (css/app.css pop-in): the one at its button
