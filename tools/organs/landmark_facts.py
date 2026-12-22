@@ -286,6 +286,13 @@ LINES['organ.trachea_thoracic.carina'] = [F(
     'Cựa khí quản là gờ nằm giữa lỗ của hai phế quản chính, ở nơi khí quản chia đôi.',
     'The carina is the ridge between the openings of the two main bronchi, where the trachea divides.', VTT, TB)]
 
+for _b in ('right', 'left'):
+    LINES[f'organ.{_b}_main_bronchus.cartilages'] = [F(
+        'Ở phế quản chính, sụn xếp thành vòng như ở khí quản.',
+        'In the main bronchus the cartilages form rings, like those of the trachea.', TB, 'wp-bronchus'), F(
+        'Các sụn giữ cho phế quản luôn mở.',
+        'The cartilages keep the bronchus open.', TB, YP)]
+
 # ---------------------------------------------------------------- segmental bronchi and the segments they supply
 # (lobar bronchus and lobe, their names, then per segment: bronchus card, segment card, number, vi, en)
 _BASAL = [('medial_basal', 7, 'đáy giữa', 'medial basal'), ('anterior_basal', 8, 'đáy trước', 'anterior basal'),

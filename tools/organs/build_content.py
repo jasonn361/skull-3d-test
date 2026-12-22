@@ -321,9 +321,11 @@ def build(key):
     for e in entities:
         if e['id'] in seen:
             I['entities'][e['id']] = {'pack': MID, 'layer': 'organ', 'vi': e['names']['vi'], 'en': e['names']['en'], 'in3d': True}
+    for cid, on, vi, alt, en, alt_en, la, *_ in LD.ROWS[key]:                      # the landmarks have Latin names and "còn gọi" too
+        I['entities'][cid] = {'pack': MID, 'layer': 'organ', 'vi': vi, 'en': en, 'in3d': True, 'part': entity_of(on if isinstance(on, str) else on[0]), 'region': True}
     put(I)
     A, put = shared('content/alt_names.json')
-    for eid, (_, vi, alt, en, alt_en, la) in names.items():
+    for eid, alt, alt_en in [(e, v[2], v[4]) for e, v in names.items()] + [(r[0], r[3], r[5]) for r in LD.ROWS[key]]:
         row = {**A['names'].get(eid, {}), **({'vi': alt} if alt else {}), **({'en': alt_en} if alt_en else {})}
         if row: A['names'][eid] = row
     put(A)
@@ -332,6 +334,8 @@ def build(key):
         man_la[eid] = la
     for gid, _, gvi, gen, gla, members in groups.values():
         man_la[gid] = gla
+    for row in LD.ROWS[key]:
+        man_la[row[0]] = row[6]
     write_manual('tools/latin_names/manual.json', dict(sorted(man_la.items())))
     print(MID, 'parts', len(parts), '| facts', len(facts), '| relations', len(relations), '| cards', len(cards))
     return problems

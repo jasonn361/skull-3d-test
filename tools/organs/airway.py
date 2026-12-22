@@ -7,6 +7,8 @@ down to the segmental bronchi (sources.BRONCHI). Every point of the tree's surfa
 Z-Anatomy tube it lies on; the finer twigs beyond Z-Anatomy's tubes take the name of the branch they grow from
 (the nearest named point along the surface, not through the air). Those names are for the segmental bronchi. The left
 medial basal segmental bronchus is in neither source: it is built along sources.LEFT_B7 and blended into its stem.
+The source draws the cartilage rings on the trachea only; the two main bronchi get theirs here (RINGED), open at the
+back like the trachea's, as every textbook figure shows them (Võ Trường Toản, figures 8.11 and 8.14).
 
 Where one piece ends and the next begins is one straight cut (CUTS): at each branching the plane nearest the fork
 that cuts the branch's tube as one round ring, so each piece shown on its own has a clean end. The trachea keeps its
@@ -21,7 +23,7 @@ with a smooth boundary (sdf.py). The trachea starts under the cricotracheal liga
 thoracic aperture into its neck and chest part (borders.py). The pieces are built AT_ONCE at a time, each in a
 process of its own.
 
-Run: /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK] [--only <piece>]     (--only: that piece again, the others kept)
+Run: /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK] [--only <piece>,<piece>]     (--only: these again, the others kept)
 Out: WORK/airway.npz (<piece>__v, <piece>__f), WORK/airway_names.npz (the tree's surface with the Z-Anatomy
      object of every face, for the landmark step), WORK/airway_report.json"""
 import sys, os, json, time, subprocess
@@ -56,6 +58,10 @@ WEB = {'right_middle'}     # these two part in the plane through the web between
 TILT = 50                  # the cut may lean this many degrees against the tube's own cross-section
 ROUND_LOSS = 1.12          # the cut nearest the fork whose ring is at most this much larger than the smallest one
 BLEND = 0.0020             # the branch built here runs into its stem with a rounding of this size
+# the main bronchi's middle lines, from the fork outward; the trachea's own rings are 5.4 mm apart and 1.0 mm high
+RINGED = {'right_main': ('Right main bronchus', 'Intermediate bronchus.r'), 'left_main': ('Left main bronchus',)}
+RING_STEP, RING_HIGH = 0.0046, 0.0009
+RING_ENDS = (50, 65)       # degrees from straight back: between these a ring runs out into the membranous wall
 AT_ONCE = 4
 SEED = 0.0025              # a surface point this near a named tube carries its name
 t0 = time.time()
@@ -154,6 +160,47 @@ def tube_field(lines, P):
         d, i = cKDTree(l[:, :3]).query(P, k=3)
         out = np.minimum(out, (d - l[i, 3] / 2).min(1))
     return out
+
+
+def ease(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def ring_relief(key, P, pts, cut):
+    """how far the wall of a main bronchus stands out (+, a ring) or lies in (-, the band between two rings) at the points
+    P. `pts`: the points of its smooth surface, `cut`: (point, direction) where the piece begins, in a band."""
+    curves = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
+    line, end = [], np.array(curves[RINGED['right_main'][0]]['lines'][0][-1][:3])                      # (the fork)
+    for c in RINGED[key]:
+        l = np.array(curves[c]['lines'][0], dtype=float)[:, :3]
+        l = l if np.linalg.norm(l[0] - end) < np.linalg.norm(l[-1] - end) else l[::-1]
+        line.append(l); end = l[-1]
+    line = np.concatenate(line); keep = np.r_[True, np.linalg.norm(np.diff(line, axis=0), axis=1) > 1e-4]; line = line[keep]
+    s = arc(line); t = np.arange(0, s[-1], 0.0005)
+    a = ndimage.gaussian_filter1d(np.stack([np.interp(t, s, line[:, k]) for k in range(3)], 1), 5, axis=0, mode='nearest')
+    others = [np.array(l, dtype=float) for c, p, _ in BRONCHI if p != key and p.split('_')[0] == key.split('_')[0] for l in curves[c]['lines']]
+    others = [np.stack([np.interp(np.arange(0, arc(l)[-1], 0.0005), arc(l), l[:, k]) for k in range(4)], 1) for l in others]
+    pts = pts[tube_field(others, pts) > 0.001]                                   # (the tube's own wall, clear of its branches)
+    unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)                  # noqa: E731
+    for _ in range(3):                                                           # the line drawn into the middle of the tube
+        tan = unit(np.gradient(a, axis=0)); u = unit(np.cross(tan, [0, 0, 1.0])); w = np.cross(tan, u)
+        at, off = [], []
+        for i in range(0, len(a), 4):
+            d = pts - a[i]; m = (np.abs(d @ tan[i]) < 0.0012) & (np.linalg.norm(d, axis=1) < 0.014)
+            x, y = d[m] @ u[i], d[m] @ w[i]
+            if m.sum() > 12 and len(np.unique(np.floor(np.arctan2(y, x) / (np.pi / 4)))) == 8:         # (seen all round)
+                at.append(i); off.append((x.min() + x.max()) / 2 * u[i] + (y.min() + y.max()) / 2 * w[i])
+        off = np.stack([np.interp(np.arange(len(a)), at, np.array(off)[:, k]) for k in range(3)], 1)
+        a = a + ndimage.gaussian_filter1d(off, 6, axis=0, mode='nearest')
+    tan = unit(np.gradient(a, axis=0))
+    first = np.flatnonzero((a - cut[0]) @ cut[1] > 0)[0] * 0.0005
+    _, i = cKDTree(a).query(P)
+    d = P - a[i]; along = (d * tan[i]).sum(1)
+    back = unit(np.array([0, 0, -1.0]) + tan[i] * tan[i][:, 2:3])                                      # straight back, across the tube
+    turn = np.degrees(np.arccos(np.clip((unit(d - along[:, None] * tan[i]) * back).sum(1), -1, 1)))
+    wave = 0.5 - 0.5 * np.cos(2 * np.pi * (i * 0.0005 + along - first) / RING_STEP)                    # (0 in the bands)
+    return RING_HIGH * (ease(wave, 0.2, 0.7) - 0.5) * ease(turn, *RING_ENDS) * ease(tube_field(others, P), 0.0, 0.0025)
 
 
 def ring(mesh, q, n, least):
@@ -331,7 +378,10 @@ def build(key):
         near = np.clip(BLEND - np.abs(phi[box] - t), 0, None) / BLEND
         phi[box] = np.minimum(phi[box], t) - near ** 2 * np.float32(BLEND / 4)
         inside |= phi < 0; bnd |= np.abs(phi) <= R * H
-    psi = np.maximum(phi, -(phi + np.float32(WALL)))                        # the wall: hollow where a lumen fits
+    outer = phi
+    if key in RINGED:
+        outer = phi - grid.eval(lambda P: ring_relief(key, P, pv, d['cut_' + key]), where=bnd & (np.abs(phi) < 0.0015), fill=0)
+    psi = np.maximum(outer, -(phi + np.float32(WALL)))                      # the wall: hollow where a lumen fits
     nearest = sdf.nearest_face(V, F)
     lab = grid.eval(lambda P: fpart[nearest(P)], where=bnd, fill=255, dtype=np.uint8)
     wall = bnd & inside
@@ -341,7 +391,7 @@ def build(key):
     others = np.maximum.reduce([share[c] for c in share if c != k]) if len(share) > 1 else np.zeros(grid.n, np.float32)
     g = np.where(bnd, (others - share[k]) * np.float32(1.25 * SMOOTH), np.float32(4 * H)).astype(np.float32)
     field = np.maximum(psi, g)
-    del share, others, g, lab, dd, phi, psi
+    del share, others, g, lab, dd, phi, outer, psi
     cuts = {key: field}
     if key == 'trachea':
         ii = np.indices(grid.n, sparse=True)
@@ -394,7 +444,8 @@ if __name__ == '__main__':
                         face_part=np.concatenate(np_).astype(np.int16), parts=np.array(PARTS),
                         objects=np.array([o[0] for o in objects]), numbers=np.array([o[2] or '' for o in objects]))
     log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
-    np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)})
+    np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)},
+             **{'cut_' + p: np.array([cuts[p]['at'], cuts[p]['away_from_the_fork']]) for p in RINGED})
     a0, n0, _ = borders.inlet_plane()
     out = {}
     if ONLY:
@@ -404,7 +455,7 @@ if __name__ == '__main__':
         with ThreadPoolExecutor(AT_ONCE) as pool:
             if ONLY:
                 report['pieces'] = json.load(open(os.path.join(WORK, 'airway_report.json')))['pieces']
-            for o, rep in pool.map(in_its_own_process, [ONLY] if ONLY else PARTS):
+            for o, rep in pool.map(in_its_own_process, ONLY.split(',') if ONLY else PARTS):
                 out.update(o); report['pieces'].update(rep)
         np.savez_compressed(os.path.join(WORK, 'airway.npz'), **out)
         json.dump(report, open(os.path.join(WORK, 'airway_report.json'), 'w'), indent=1)

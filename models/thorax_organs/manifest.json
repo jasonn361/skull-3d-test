@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_organs/organs_low.glb",
-   "triangles": 38924,
-   "vertices": 19372,
-   "bytes": 1430696,
+   "triangles": 39640,
+   "vertices": 19716,
+   "bytes": 1455640,
    "bbox": {
     "min": [
      -0.131331,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_organs/organs_medium.glb",
-   "triangles": 97356,
-   "vertices": 48588,
-   "bytes": 3534480,
+   "triangles": 99152,
+   "vertices": 49472,
+   "bytes": 3598300,
    "bbox": {
     "min": [
      -0.131293,
@@ -56,15 +56,15 @@
     "max": [
      0.131169,
      1.434273,
-     0.1007
+     0.10073
     ]
    }
   },
   "full": {
    "file": "models/thorax_organs/organs_full.glb",
-   "triangles": 219128,
-   "vertices": 109474,
-   "bytes": 7918388,
+   "triangles": 223122,
+   "vertices": 111457,
+   "bytes": 8061336,
    "bbox": {
     "min": [
      -0.131293,
@@ -97,8 +97,8 @@
    "material": "organ",
    "source_object": "right_atrium (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))",
    "triangles": {
-    "low": 1392,
-    "medium": 3480,
+    "low": 1416,
+    "medium": 3540,
     "full": 7990
    },
    "bbox": {
@@ -130,8 +130,8 @@
    "material": "organ",
    "source_object": "left_atrium (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))",
    "triangles": {
-    "low": 1258,
-    "medium": 3148,
+    "low": 1280,
+    "medium": 3204,
     "full": 7996
    },
    "bbox": {
@@ -163,8 +163,8 @@
    "material": "organ",
    "source_object": "right_ventricle (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))",
    "triangles": {
-    "low": 1552,
-    "medium": 3882,
+    "low": 1580,
+    "medium": 3950,
     "full": 9992
    },
    "bbox": {
@@ -196,8 +196,8 @@
    "material": "organ",
    "source_object": "left_ventricle (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))",
    "triangles": {
-    "low": 1574,
-    "medium": 3938,
+    "low": 1602,
+    "medium": 4008,
     "full": 9996
    },
    "bbox": {
@@ -229,8 +229,8 @@
    "material": "organ",
    "source_object": "tricuspid (BodyParts3D leaflets with their cords (posterior and septal of the tricuspid valve, posterior of the mitral valve); the anterior leaflet, which neither BodyParts3D nor Z-Anatomy has, and the cords to the papillary muscles without any built here on the bare part of the ring (tools/organs/heart.py, room.py, leaflets.py))",
    "triangles": {
-    "low": 552,
-    "medium": 1380,
+    "low": 560,
+    "medium": 1404,
     "full": 13000
    },
    "bbox": {
@@ -262,8 +262,8 @@
    "material": "organ",
    "source_object": "mitral (BodyParts3D leaflets with their cords (posterior and septal of the tricuspid valve, posterior of the mitral valve); the anterior leaflet, which neither BodyParts3D nor Z-Anatomy has, and the cords to the papillary muscles without any built here on the bare part of the ring (tools/organs/heart.py, room.py, leaflets.py))",
    "triangles": {
-    "low": 526,
-    "medium": 1316,
+    "low": 536,
+    "medium": 1340,
     "full": 11494
    },
    "bbox": {
@@ -295,8 +295,8 @@
    "material": "organ",
    "source_object": "pulmonary_valve (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))",
    "triangles": {
-    "low": 492,
-    "medium": 1232,
+    "low": 500,
+    "medium": 1254,
     "full": 2404
    },
    "bbox": {
@@ -328,8 +328,8 @@
    "material": "organ",
    "source_object": "aortic_valve (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))",
    "triangles": {
-    "low": 414,
-    "medium": 1034,
+    "low": 420,
+    "medium": 1052,
     "full": 2148
    },
    "bbox": {
@@ -361,8 +361,8 @@
    "material": "organ",
    "source_object": "pericardium (built around this heart and the roots of its great vessels (tools/organs/pericardium.py))",
    "triangles": {
-    "low": 1924,
-    "medium": 4810,
+    "low": 1958,
+    "medium": 4894,
     "full": 12000
    },
    "bbox": {
@@ -394,8 +394,8 @@
    "material": "organ",
    "source_object": "trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 712,
-    "medium": 1782,
+    "low": 724,
+    "medium": 1814,
     "full": 5996
    },
    "bbox": {
@@ -427,26 +427,26 @@
    "material": "organ",
    "source_object": "right_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 506,
-    "medium": 1266,
-    "full": 2500
+    "low": 532,
+    "medium": 1332,
+    "full": 4494
    },
    "bbox": {
     "min": [
      -0.036265,
-     1.309272,
-     -0.029119
+     1.308972,
+     -0.029114
     ],
     "max": [
      0.001314,
-     1.365769,
-     -0.006144
+     1.36587,
+     -0.005915
     ]
    },
    "center": [
     -0.017475,
-    1.337521,
-    -0.017632
+    1.337421,
+    -0.017515
    ]
   },
   {
@@ -460,26 +460,26 @@
    "material": "organ",
    "source_object": "left_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 520,
-    "medium": 1302,
-    "full": 2500
+    "low": 546,
+    "medium": 1366,
+    "full": 4500
    },
    "bbox": {
     "min": [
-     0.000893,
-     1.310969,
+     0.001172,
+     1.310981,
      -0.02669
     ],
     "max": [
-     0.057117,
-     1.363016,
-     -0.006087
+     0.057057,
+     1.363102,
+     -0.005412
     ]
    },
    "center": [
-    0.029005,
-    1.336992,
-    -0.016388
+    0.029115,
+    1.337041,
+    -0.016051
    ]
   },
   {
@@ -493,8 +493,8 @@
    "material": "organ",
    "source_object": "right_superior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 1042,
-    "medium": 2608,
+    "low": 1060,
+    "medium": 2654,
     "full": 5500
    },
    "bbox": {
@@ -526,8 +526,8 @@
    "material": "organ",
    "source_object": "right_middle (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 776,
-    "medium": 1942,
+    "low": 790,
+    "medium": 1976,
     "full": 3500
    },
    "bbox": {
@@ -559,8 +559,8 @@
    "material": "organ",
    "source_object": "right_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 1296,
-    "medium": 3242,
+    "low": 1318,
+    "medium": 3298,
     "full": 7500
    },
    "bbox": {
@@ -592,8 +592,8 @@
    "material": "organ",
    "source_object": "left_superior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 1242,
-    "medium": 3108,
+    "low": 1264,
+    "medium": 3162,
     "full": 6996
    },
    "bbox": {
@@ -625,8 +625,8 @@
    "material": "organ",
    "source_object": "left_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
    "triangles": {
-    "low": 1502,
-    "medium": 3758,
+    "low": 1528,
+    "medium": 3824,
     "full": 8598
    },
    "bbox": {
@@ -658,8 +658,8 @@
    "material": "organ",
    "source_object": "Superior lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
-    "low": 2122,
-    "medium": 5308,
+    "low": 2160,
+    "medium": 5402,
     "full": 10846
    },
    "bbox": {
@@ -691,8 +691,8 @@
    "material": "organ",
    "source_object": "Middle lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
-    "low": 1828,
-    "medium": 4572,
+    "low": 1860,
+    "medium": 4652,
     "full": 10812
    },
    "bbox": {
@@ -724,8 +724,8 @@
    "material": "organ",
    "source_object": "Inferior lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
-    "low": 2566,
-    "medium": 6416,
+    "low": 2612,
+    "medium": 6530,
     "full": 11392
    },
    "bbox": {
@@ -757,8 +757,8 @@
    "material": "organ",
    "source_object": "Superior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
-    "low": 2430,
-    "medium": 6076,
+    "low": 2472,
+    "medium": 6182,
     "full": 11394
    },
    "bbox": {
@@ -790,8 +790,8 @@
    "material": "organ",
    "source_object": "Inferior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
    "triangles": {
-    "low": 2654,
-    "medium": 6636,
+    "low": 2700,
+    "medium": 6752,
     "full": 11120
    },
    "bbox": {
@@ -824,8 +824,8 @@
    "material": "organ",
    "source_object": "right (built on this body's lungs, ribcage and diaphragm (tools/organs/pleura.py))",
    "triangles": {
-    "low": 4286,
-    "medium": 10718,
+    "low": 4362,
+    "medium": 10906,
     "full": 16000
    },
    "bbox": {
@@ -858,8 +858,8 @@
    "material": "organ",
    "source_object": "left (built on this body's lungs, ribcage and diaphragm (tools/organs/pleura.py))",
    "triangles": {
-    "low": 4210,
-    "medium": 10526,
+    "low": 4284,
+    "medium": 10712,
     "full": 16000
    },
    "bbox": {
@@ -891,8 +891,8 @@
    "material": "organ",
    "source_object": "thoracic (Z-Anatomy Oesophagus, cut under the cricoid cartilage and at the superior thoracic aperture (tools/organs/build_raw.py))",
    "triangles": {
-    "low": 1142,
-    "medium": 2858,
+    "low": 1162,
+    "medium": 2908,
     "full": 6454
    },
    "bbox": {
@@ -924,8 +924,8 @@
    "material": "organ",
    "source_object": "thymus_r+thymus_l (Z-Anatomy thymus lobes, moved onto the pericardium and cut to the room between it, the lungs and the breastbone (tools/organs/thymus.py))",
    "triangles": {
-    "low": 406,
-    "medium": 1018,
+    "low": 414,
+    "medium": 1036,
     "full": 5000
    },
    "bbox": {
@@ -958,6 +958,6 @@
  "source": "Z-Anatomy Startup.blend (CC BY-SA 4.0): heart wall, aortic and pulmonary valve, lungs, oesophagus, thymus. BodyParts3D (CC BY-SA 2.1 Japan), the same body: trachea, bronchial tree, tricuspid and mitral valve. Pericardium and pleura built on these (tools/organs).",
  "landmarks": {
   "file": "models/thorax_organs/landmarks.json",
-  "count": 0
+  "count": 181
  }
 }

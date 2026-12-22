@@ -76,7 +76,7 @@ NAMES = {
     'organ.mitral_valve': ('thorax', 'van hai lá', ['van nhĩ thất trái'], 'mitral valve', ['left atrioventricular valve', 'bicuspid valve'], 'valva atrioventricularis sinistra'),
     'organ.aortic_valve': ('thorax', 'van động mạch chủ', [], 'aortic valve', [], 'valva aortae'),
     'organ.pericardium': ('thorax', 'ngoại tâm mạc', ['màng ngoài tim'], 'pericardium', [], 'pericardium'),
-    'organ.trachea_thoracic': ('thorax', 'phần ngực của khí quản', [], 'thoracic part of the trachea', [], 'pars thoracica tracheae'),
+    'organ.trachea_thoracic': ('thorax', 'phần ngực của khí quản', [], 'thoracic part of the trachea', [], 'pars thoracica'),
     'organ.right_lung_superior_lobe': ('thorax', 'thùy trên phổi phải', [], 'superior lobe of the right lung', ['upper lobe of the right lung'], 'lobus superior pulmonis dextri'),
     'organ.right_lung_middle_lobe': ('thorax', 'thùy giữa phổi phải', [], 'middle lobe of the right lung', [], 'lobus medius pulmonis dextri'),
     'organ.right_lung_inferior_lobe': ('thorax', 'thùy dưới phổi phải', [], 'inferior lobe of the right lung', ['lower lobe of the right lung'], 'lobus inferior pulmonis dextri'),
@@ -90,10 +90,10 @@ NAMES = {
     'organ.left_superior_lobar_bronchus': ('thorax', 'phế quản thùy trên trái', [], 'left superior lobar bronchus', [], 'bronchus lobaris superior sinister'),
     'organ.left_inferior_lobar_bronchus': ('thorax', 'phế quản thùy dưới trái', [], 'left inferior lobar bronchus', [], 'bronchus lobaris inferior sinister'),
     'organ.pleura': ('thorax', 'màng phổi', [], 'pleura', [], 'pleura'),
-    'organ.oesophagus_thoracic': ('thorax', 'phần ngực của thực quản', [], 'thoracic part of the oesophagus', [], 'pars thoracica oesophagi'),
+    'organ.oesophagus_thoracic': ('thorax', 'phần ngực của thực quản', [], 'thoracic part of the oesophagus', [], 'pars thoracica'),
     'organ.thymus': ('thorax', 'tuyến ức', [], 'thymus', [], 'thymus'),
-    'organ.trachea_cervical': ('neck', 'phần cổ của khí quản', [], 'cervical part of the trachea', [], 'pars cervicalis tracheae'),
-    'organ.oesophagus_cervical': ('neck', 'phần cổ của thực quản', [], 'cervical part of the oesophagus', [], 'pars cervicalis oesophagi'),
+    'organ.trachea_cervical': ('neck', 'phần cổ của khí quản', [], 'cervical part of the trachea', [], 'pars cervicalis'),
+    'organ.oesophagus_cervical': ('neck', 'phần cổ của thực quản', [], 'cervical part of the oesophagus', [], 'pars cervicalis'),
 }
 
 # ---------------------------------------------------------------- groups (VTT's section titles)

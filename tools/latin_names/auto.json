@@ -3574,6 +3574,11 @@
 "ta": "A04.5.01.001",
 "ta_en": "rectus abdominis"
 },
+"muscle.rectus_abdominis.tendinous_intersections": {
+"la": "intersectiones tendineae",
+"ta": "A04.5.01.002",
+"ta_en": "tendinous intersections"
+},
 "muscle.rectus_capitis_anterior": {
 "la": "m. rectus capitis anterior",
 "ta": "A04.2.02.002",
@@ -4318,6 +4323,531 @@
 "la": "margo orbitalis",
 "ta": "A02.1.00.070",
 "ta_en": "orbital margin"
+},
+"organ.aortic_valve": {
+"la": "valva aortae",
+"ta": "A12.1.04.012",
+"ta_en": "aortic valve"
+},
+"organ.aortic_valve.left_cusp": {
+"la": "valvula semilunaris sinistra",
+"ta": "A12.1.04.014",
+"ta_en": "left semilunar cusp"
+},
+"organ.aortic_valve.posterior_cusp": {
+"la": "valvula semilunaris posterior",
+"ta": "A12.1.04.015",
+"ta_en": "posterior semilunar cusp"
+},
+"organ.aortic_valve.right_cusp": {
+"la": "valvula semilunaris dextra",
+"ta": "A12.1.04.013",
+"ta_en": "right semilunar cusp"
+},
+"organ.heart.anterior_interventricular_sulcus": {
+"la": "sulcus interventricularis anterior",
+"ta": "A12.1.00.009",
+"ta_en": "anterior interventricular sulcus"
+},
+"organ.heart.apex": {
+"la": "apex cordis",
+"ta": "A12.1.00.007",
+"ta_en": "apex of heart"
+},
+"organ.heart.apical_notch": {
+"la": "incisura apicis cordis",
+"ta": "A12.1.00.008",
+"ta_en": "notch of cardiac apex"
+},
+"organ.heart.base": {
+"la": "basis cordis",
+"ta": "A12.1.00.002",
+"ta_en": "base of heart"
+},
+"organ.heart.coronary_sulcus": {
+"la": "sulcus coronarius",
+"ta": "A12.1.00.011",
+"ta_en": "coronary sulcus"
+},
+"organ.heart.diaphragmatic_surface": {
+"la": "facies diaphragmatica",
+"ta": "A12.1.00.004",
+"ta_en": "diaphragmatic surface"
+},
+"organ.heart.posterior_interventricular_sulcus": {
+"la": "sulcus interventricularis posterior",
+"ta": "A12.1.00.010",
+"ta_en": "posterior interventricular sulcus"
+},
+"organ.heart.semilunar_nodules": {
+"la": "noduli valvularum semilunarium",
+"ta": "A12.1.02.014",
+"ta_en": "nodules of semilunar cusps"
+},
+"organ.heart.tendinous_cords": {
+"la": "chordae tendineae",
+"ta": "A12.1.00.023",
+"ta_en": "chordae tendineae"
+},
+"organ.left_atrium": {
+"la": "atrium sinistrum",
+"ta": "A12.1.03.001",
+"ta_en": "left atrium"
+},
+"organ.left_atrium.auricle": {
+"la": "auricula sinistra",
+"ta": "A12.1.03.002",
+"ta_en": "left auricle"
+},
+"organ.left_atrium.openings_pulmonary_veins": {
+"la": "ostia venarum pulmonalium",
+"ta": "A12.1.03.004",
+"ta_en": "openings of pulmonary veins"
+},
+"organ.left_inferior_lobar_bronchus": {
+"la": "bronchus lobaris inferior sinister",
+"ta": "A06.4.02.020",
+"ta_en": "left inferior lobar bronchus"
+},
+"organ.left_inferior_lobar_bronchus.anterior_basal": {
+"la": "bronchus segmentalis basalis anterior [B VIII]",
+"ta": "A06.4.02.012",
+"ta_en": "anterior basal segmental bronchus [B VIII]"
+},
+"organ.left_inferior_lobar_bronchus.lateral_basal": {
+"la": "bronchus segmentalis basalis lateralis [B IX]",
+"ta": "A06.4.02.013",
+"ta_en": "lateral basal segmental bronchus [B IX]"
+},
+"organ.left_inferior_lobar_bronchus.medial_basal": {
+"la": "bronchus segmentalis basalis medialis",
+"ta": "A06.4.02.011",
+"ta_en": "medial basal segmental bronchus [B VII]"
+},
+"organ.left_inferior_lobar_bronchus.posterior_basal": {
+"la": "bronchus segmentalis basalis posterior [B X]",
+"ta": "A06.4.02.014",
+"ta_en": "posterior basal segmental bronchus [B X]"
+},
+"organ.left_inferior_lobar_bronchus.superior": {
+"la": "bronchus segmentalis superior [B VI]",
+"ta": "A06.4.02.010",
+"ta_en": "superior segmental bronchus [B VI]"
+},
+"organ.left_lung.cardiac_notch": {
+"la": "incisura cardiaca pulmonis sinistri",
+"ta": "A06.5.01.013",
+"ta_en": "cardiac notch of left lung"
+},
+"organ.left_lung.lingula": {
+"la": "lingula pulmonis sinistri",
+"ta": "A06.5.01.018",
+"ta_en": "lingula of left lung"
+},
+"organ.left_lung_inferior_lobe": {
+"la": "lobus inferior pulmonis sinistri",
+"ta": "A06.5.02.020",
+"ta_en": "inferior lobe of left lung"
+},
+"organ.left_lung_inferior_lobe.anterior_basal_segment": {
+"la": "segmentum basale anterius [S VIII]",
+"ta": "A06.5.02.012",
+"ta_en": "anterior basal segment [S VIII]"
+},
+"organ.left_lung_inferior_lobe.lateral_basal_segment": {
+"la": "segmentum basale laterale [S IX]",
+"ta": "A06.5.02.013",
+"ta_en": "lateral basal segment [S IX]"
+},
+"organ.left_lung_inferior_lobe.medial_basal_segment": {
+"la": "segmentum basale mediale",
+"ta": "A06.5.02.011",
+"ta_en": "medial basal segment [S VII]"
+},
+"organ.left_lung_inferior_lobe.posterior_basal_segment": {
+"la": "segmentum basale posterius [S X]",
+"ta": "A06.5.02.014",
+"ta_en": "posterior basal segment [S X]"
+},
+"organ.left_lung_superior_lobe": {
+"la": "lobus superior pulmonis sinistri",
+"ta": "A06.5.02.015",
+"ta_en": "superior lobe of left lung"
+},
+"organ.left_lung_superior_lobe.apicoposterior_segment": {
+"la": "segmentum apicoposterius [S I+II]",
+"ta": "A06.5.02.016",
+"ta_en": "apicoposterior segment [S I+II]"
+},
+"organ.left_lung_superior_lobe.inferior_lingular_segment": {
+"la": "segmentum lingulare inferius [S V]",
+"ta": "A06.5.02.019",
+"ta_en": "inferior lingular segment [S V]"
+},
+"organ.left_lung_superior_lobe.superior_lingular_segment": {
+"la": "segmentum lingulare superius [S IV]",
+"ta": "A06.5.02.018",
+"ta_en": "superior lingular segment [S IV]"
+},
+"organ.left_main_bronchus": {
+"la": "bronchus principalis sinister",
+"ta": "A06.4.01.004",
+"ta_en": "left main bronchus"
+},
+"organ.left_superior_lobar_bronchus": {
+"la": "bronchus lobaris superior sinister",
+"ta": "A06.4.02.015",
+"ta_en": "left superior lobar bronchus"
+},
+"organ.left_superior_lobar_bronchus.anterior": {
+"la": "bronchus segmentalis anterior [B III]",
+"ta": "A06.4.02.005",
+"ta_en": "anterior segmental bronchus [B III]"
+},
+"organ.left_superior_lobar_bronchus.apicoposterior": {
+"la": "bronchus segmentalis apicoposterior [B I+II]",
+"ta": "A06.4.02.016",
+"ta_en": "apicoposterior segmental bronchus [B I+II]"
+},
+"organ.left_superior_lobar_bronchus.inferior_lingular": {
+"la": "bronchus lingularis inferior [B V]",
+"ta": "A06.4.02.019",
+"ta_en": "inferior lingular bronchus [B V]"
+},
+"organ.left_superior_lobar_bronchus.superior_lingular": {
+"la": "bronchus lingularis superior [B IV]",
+"ta": "A06.4.02.018",
+"ta_en": "superior lingular bronchus [B IV]"
+},
+"organ.left_ventricle": {
+"la": "ventriculus sinister",
+"ta": "A12.1.04.001",
+"ta_en": "left ventricle"
+},
+"organ.left_ventricle.aortic_orifice": {
+"la": "ostium aortae",
+"ta": "A12.1.04.010",
+"ta_en": "aortic orifice"
+},
+"organ.left_ventricle.left_atrioventricular_orifice": {
+"la": "ostium atrioventriculare sinistrum",
+"ta": "A12.1.04.002",
+"ta_en": "left atrioventricular orifice"
+},
+"organ.lung.apex": {
+"la": "apex pulmonis",
+"ta": "A06.5.01.005",
+"ta_en": "apex of lung"
+},
+"organ.lung.groove_subclavian_artery": {
+"la": "sulcus arteriae subclaviae",
+"ta": "A02.3.02.016",
+"ta_en": "groove for subclavian artery"
+},
+"organ.lung.hilum": {
+"la": "hilum pulmonis",
+"ta": "A06.5.01.015",
+"ta_en": "hilum of lung"
+},
+"organ.lung.pulmonary_ligament": {
+"la": "lig. pulmonale",
+"ta": "A07.1.02.017",
+"ta_en": "pulmonary ligament"
+},
+"organ.mitral_valve": {
+"la": "valva atrioventricularis sinistra",
+"ta": "A12.1.04.003",
+"ta_en": "mitral valve"
+},
+"organ.oesophagus_cervical": {
+"la": "pars cervicalis",
+"ta": "A05.4.01.002",
+"ta_en": "cervical part"
+},
+"organ.oesophagus_cervical.cricoid_constriction": {
+"la": "constrictio pharyngooesophagealis",
+"ta": "A05.3.01.026",
+"ta_en": "pharyngo-oesophageal constriction"
+},
+"organ.oesophagus_thoracic": {
+"la": "pars thoracica",
+"ta": "A05.4.01.003",
+"ta_en": "thoracic part"
+},
+"organ.oesophagus_thoracic.aortic_constriction": {
+"la": "constrictio partis thoracicae",
+"ta": "A05.4.01.004",
+"ta_en": "thoracic constriction"
+},
+"organ.oesophagus_thoracic.diaphragmatic_constriction": {
+"la": "constrictio phrenica",
+"ta": "A05.4.01.005",
+"ta_en": "diaphragmatic constriction"
+},
+"organ.pericardium": {
+"la": "pericardium",
+"ta": "A12.1.08.001",
+"ta_en": "pericardium"
+},
+"organ.pericardium.fibrous_pericardium": {
+"la": "pericardium fibrosum",
+"ta": "A12.1.08.002",
+"ta_en": "fibrous pericardium"
+},
+"organ.pericardium.oblique_sinus": {
+"la": "sinus obliquus pericardii",
+"ta": "A12.1.07.002",
+"ta_en": "oblique pericardial sinus"
+},
+"organ.pericardium.transverse_sinus": {
+"la": "sinus transversus pericardii",
+"ta": "A12.1.07.001",
+"ta_en": "transverse pericardial sinus"
+},
+"organ.pleura": {
+"la": "pleura",
+"ta": "A07.1.02.001",
+"ta_en": "pleura"
+},
+"organ.pleura.costodiaphragmatic_recess": {
+"la": "recessus costodiaphragmaticus",
+"ta": "A07.1.02.013",
+"ta_en": "costodiaphragmatic recess"
+},
+"organ.pleura.costomediastinal_recess": {
+"la": "recessus costomediastinalis",
+"ta": "A07.1.02.014",
+"ta_en": "costomediastinal recess"
+},
+"organ.pleura.cupula": {
+"la": "cupula pleurae",
+"ta": "A07.1.02.006",
+"ta_en": "cervical pleura"
+},
+"organ.pulmonary_valve": {
+"la": "valva trunci pulmonalis",
+"ta": "A12.1.02.010",
+"ta_en": "pulmonary valve"
+},
+"organ.pulmonary_valve.anterior_cusp": {
+"la": "valvula semilunaris anterior",
+"ta": "A12.1.02.013",
+"ta_en": "anterior semilunar cusp"
+},
+"organ.pulmonary_valve.left_cusp": {
+"la": "valvula semilunaris sinistra",
+"ta": "A12.1.02.012",
+"ta_en": "left semilunar cusp"
+},
+"organ.pulmonary_valve.right_cusp": {
+"la": "valvula semilunaris dextra",
+"ta": "A12.1.02.011",
+"ta_en": "right semilunar cusp"
+},
+"organ.right_atrium": {
+"la": "atrium dextrum",
+"ta": "A12.1.01.001",
+"ta_en": "right atrium"
+},
+"organ.right_atrium.auricle": {
+"la": "auricula dextra",
+"ta": "A12.1.01.002",
+"ta_en": "right auricle"
+},
+"organ.right_atrium.opening_inferior_vena_cava": {
+"la": "ostium venae cavae inferioris",
+"ta": "A12.1.01.010",
+"ta_en": "opening of inferior vena cava"
+},
+"organ.right_atrium.opening_superior_vena_cava": {
+"la": "ostium venae cavae superioris",
+"ta": "A12.1.01.011",
+"ta_en": "opening of superior vena cava"
+},
+"organ.right_inferior_lobar_bronchus": {
+"la": "bronchus lobaris inferior dexter",
+"ta": "A06.4.02.009",
+"ta_en": "right inferior lobar bronchus"
+},
+"organ.right_inferior_lobar_bronchus.anterior_basal": {
+"la": "bronchus segmentalis basalis anterior [B VIII]",
+"ta": "A06.4.02.012",
+"ta_en": "anterior basal segmental bronchus [B VIII]"
+},
+"organ.right_inferior_lobar_bronchus.lateral_basal": {
+"la": "bronchus segmentalis basalis lateralis [B IX]",
+"ta": "A06.4.02.013",
+"ta_en": "lateral basal segmental bronchus [B IX]"
+},
+"organ.right_inferior_lobar_bronchus.medial_basal": {
+"la": "bronchus segmentalis basalis medialis",
+"ta": "A06.4.02.011",
+"ta_en": "medial basal segmental bronchus [B VII]"
+},
+"organ.right_inferior_lobar_bronchus.posterior_basal": {
+"la": "bronchus segmentalis basalis posterior [B X]",
+"ta": "A06.4.02.014",
+"ta_en": "posterior basal segmental bronchus [B X]"
+},
+"organ.right_inferior_lobar_bronchus.superior": {
+"la": "bronchus segmentalis superior [B VI]",
+"ta": "A06.4.02.010",
+"ta_en": "superior segmental bronchus [B VI]"
+},
+"organ.right_lung.horizontal_fissure": {
+"la": "fissura horizontalis pulmonis dextri",
+"ta": "A06.5.01.022",
+"ta_en": "horizontal fissure of right lung"
+},
+"organ.right_lung_inferior_lobe": {
+"la": "lobus inferior pulmonis dextri",
+"ta": "A06.5.02.009",
+"ta_en": "inferior lobe of right lung"
+},
+"organ.right_lung_inferior_lobe.anterior_basal_segment": {
+"la": "segmentum basale anterius [S VIII]",
+"ta": "A06.5.02.012",
+"ta_en": "anterior basal segment [S VIII]"
+},
+"organ.right_lung_inferior_lobe.lateral_basal_segment": {
+"la": "segmentum basale laterale [S IX]",
+"ta": "A06.5.02.013",
+"ta_en": "lateral basal segment [S IX]"
+},
+"organ.right_lung_inferior_lobe.medial_basal_segment": {
+"la": "segmentum basale mediale",
+"ta": "A06.5.02.011",
+"ta_en": "medial basal segment [S VII]"
+},
+"organ.right_lung_inferior_lobe.posterior_basal_segment": {
+"la": "segmentum basale posterius [S X]",
+"ta": "A06.5.02.014",
+"ta_en": "posterior basal segment [S X]"
+},
+"organ.right_lung_middle_lobe": {
+"la": "lobus medius pulmonis dextri",
+"ta": "A06.5.01.019",
+"ta_en": "middle lobe of right lung"
+},
+"organ.right_lung_middle_lobe.lateral_segment": {
+"la": "segmentum laterale [S IV]",
+"ta": "A06.5.02.007",
+"ta_en": "lateral segment [S IV]"
+},
+"organ.right_lung_middle_lobe.medial_segment": {
+"la": "segmentum mediale [S V]",
+"ta": "A06.5.02.008",
+"ta_en": "medial segment [S V]"
+},
+"organ.right_lung_superior_lobe": {
+"la": "lobus superior pulmonis dextri",
+"ta": "A06.5.02.002",
+"ta_en": "superior lobe of right lung"
+},
+"organ.right_lung_superior_lobe.apical_segment": {
+"la": "segmentum apicale [S I]",
+"ta": "A06.5.02.003",
+"ta_en": "apical segment [S I]"
+},
+"organ.right_main_bronchus": {
+"la": "bronchus principalis dexter",
+"ta": "A06.4.01.003",
+"ta_en": "right main bronchus"
+},
+"organ.right_middle_lobar_bronchus.lateral": {
+"la": "bronchus segmentalis lateralis [B IV]",
+"ta": "A06.4.02.007",
+"ta_en": "lateral segmental bronchus [B IV]"
+},
+"organ.right_middle_lobar_bronchus.medial": {
+"la": "bronchus segmentalis medialis [B V]",
+"ta": "A06.4.02.008",
+"ta_en": "medial segmental bronchus [B V]"
+},
+"organ.right_superior_lobar_bronchus": {
+"la": "bronchus lobaris superior dexter",
+"ta": "A06.4.02.002",
+"ta_en": "right superior lobar bronchus"
+},
+"organ.right_superior_lobar_bronchus.anterior": {
+"la": "bronchus segmentalis anterior [B III]",
+"ta": "A06.4.02.005",
+"ta_en": "anterior segmental bronchus [B III]"
+},
+"organ.right_superior_lobar_bronchus.apical": {
+"la": "bronchus segmentalis apicalis [B I]",
+"ta": "A06.4.02.003",
+"ta_en": "apical segmental bronchus [B I]"
+},
+"organ.right_superior_lobar_bronchus.posterior": {
+"la": "bronchus segmentalis posterior [B II]",
+"ta": "A06.4.02.004",
+"ta_en": "posterior segmental bronchus [B II]"
+},
+"organ.right_ventricle": {
+"la": "ventriculus dexter",
+"ta": "A12.1.02.001",
+"ta_en": "right ventricle"
+},
+"organ.right_ventricle.conus_arteriosus": {
+"la": "conus arteriosus",
+"ta": "A12.1.02.008",
+"ta_en": "conus arteriosus"
+},
+"organ.right_ventricle.opening_pulmonary_trunk": {
+"la": "ostium trunci pulmonalis",
+"ta": "A12.1.02.009",
+"ta_en": "opening of pulmonary trunk"
+},
+"organ.right_ventricle.right_atrioventricular_orifice": {
+"la": "ostium atrioventriculare dextrum",
+"ta": "A12.1.02.002",
+"ta_en": "right atrioventricular orifice"
+},
+"organ.thymus": {
+"la": "thymus",
+"ta": "A13.1.02.001",
+"ta_en": "thymus"
+},
+"organ.trachea_cervical": {
+"la": "pars cervicalis",
+"ta": "A06.3.01.002",
+"ta_en": "cervical part"
+},
+"organ.trachea_cervical.cartilages": {
+"la": "cartilagines tracheales",
+"ta": "A06.3.01.004",
+"ta_en": "tracheal cartilages"
+},
+"organ.trachea_cervical.membranous_wall": {
+"la": "paries membranaceus",
+"ta": "A06.3.01.007",
+"ta_en": "membranous wall"
+},
+"organ.trachea_thoracic": {
+"la": "pars thoracica",
+"ta": "A06.3.01.003",
+"ta_en": "thoracic part"
+},
+"organ.trachea_thoracic.carina": {
+"la": "carina tracheae",
+"ta": "A06.3.01.009",
+"ta_en": "carina of trachea"
+},
+"organ.trachea_thoracic.cartilages": {
+"la": "cartilagines tracheales",
+"ta": "A06.3.01.004",
+"ta_en": "tracheal cartilages"
+},
+"organ.trachea_thoracic.membranous_wall": {
+"la": "paries membranaceus",
+"ta": "A06.3.01.007",
+"ta_en": "membranous wall"
+},
+"organ.tricuspid_valve": {
+"la": "valva atrioventricularis dextra",
+"ta": "A12.1.02.003",
+"ta_en": "tricuspid valve"
 },
 "palatine_bone": {
 "la": "os palatinum",

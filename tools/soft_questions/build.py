@@ -2,7 +2,8 @@
 practice questions included). One general rule for every region and layer:
 
   every part (muscle, tendon, ligament, ...):  "name it" (4 choices: the nearest other parts of its own layer and
-                                                region) and "tap it"
+                                                region; a layer with fewer than 4 parts there borrows the nearest
+                                                parts of the region's other layers) and "tap it"
   every landmark of a part (tools/soft_landmarks: origin, insertion, heads, attachments):
                                                "tap it", and "which one is highlighted" (mcq, 4 choices: the
                                                part's other landmarks first, then the same kind on the nearest parts)
@@ -91,14 +92,35 @@ def build(rid):
     def nearest(e, pool, k):
         return sorted([x for x in pool if x != e], key=lambda x: (float(np.linalg.norm(centre[x] - centre[e])), x))[:k]
 
+    borrowed = []                                  # the parts of the region's other layers: (id, names, centre)
+    def borrow(e, k):
+        if not borrowed:
+            home = set(reg.get('layer_of') or [])
+            for o, r in REG.items():
+                if o != rid and r.get('status') == 'member' and home & set(r.get('layer_of') or []):
+                    oc = {c['id']: c for c in read(f'content/{o}/cards.json')['cards']}
+                    for p in read(r['manifest'])['parts']:
+                        c = oc.get(content_id(p['id']))
+                        if c and c.get('type') != 'landmark':
+                            borrowed.append((c['id'], {x: c['names'][x] for x in ('vi', 'en')}, np.array(p['center'])))
+        got, names = {}, {C[x]['names']['vi'] for x in ents}
+        for x, n, c in sorted(borrowed, key=lambda b: (float(np.linalg.norm(b[2] - centre[e])), b[0])):
+            if len(got) == k:
+                break
+            if x not in got and n['vi'] not in names:
+                got[x] = n
+                names.add(n['vi'])
+        return got
+
     for e in ents:
         layer = C[e].get('type')
         kin = {'muscle', 'aponeurosis'} if layer in ('muscle', 'aponeurosis') else {layer}   # an aponeurosis is asked among the muscles it sits with
         pool = [x for x in ents if C[x].get('type') in kin and C[x]['names']['vi'] != C[e]['names']['vi']]
         opts = nearest(e, pool, 3)
-        if len(opts) == 3:
+        more = borrow(e, 3 - len(opts)) if len(opts) < 3 else {}
+        if len(opts) + len(more) == 3:
             add({'item': e, 'depth': 'core', 'id': 'name_it.identity:' + e, 'kind': 'name_it', 'template': 'identity', 'facts': [],
-                 'options': [e] + seeded(e, opts)})
+                 'options': [e] + seeded(e, opts + list(more)), **({'option_names': more} if more else {})})
         add({'item': e, 'depth': 'core', 'id': 'point_it.identity:' + e, 'kind': 'point_it', 'template': 'identity', 'facts': []})
         for l in lm.get(e, []):
             add({'item': l, 'depth': C[l].get('depth', 'core'), 'id': 'point_it.identity:' + l, 'kind': 'point_it', 'template': 'identity', 'facts': []})

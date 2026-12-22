@@ -1884,6 +1884,82 @@
    ]
   },
   {
+   "id": "f.organ.right_main_bronchus.cartilages.identity",
+   "about": "organ.right_main_bronchus.cartilages",
+   "kind": "identity",
+   "text": {
+    "vi": "Ở phế quản chính, sụn xếp thành vòng như ở khí quản.",
+    "en": "In the main bronchus the cartilages form rings, like those of the trachea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "wp-bronchus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_main_bronchus.cartilages.more",
+   "about": "organ.right_main_bronchus.cartilages",
+   "kind": "relation",
+   "text": {
+    "vi": "Các sụn giữ cho phế quản luôn mở.",
+    "en": "The cartilages keep the bronchus open."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "yhn-phe-quan-phoi"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.left_main_bronchus.cartilages.identity",
+   "about": "organ.left_main_bronchus.cartilages",
+   "kind": "identity",
+   "text": {
+    "vi": "Ở phế quản chính, sụn xếp thành vòng như ở khí quản.",
+    "en": "In the main bronchus the cartilages form rings, like those of the trachea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "wp-bronchus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.left_main_bronchus.cartilages.more",
+   "about": "organ.left_main_bronchus.cartilages",
+   "kind": "relation",
+   "text": {
+    "vi": "Các sụn giữ cho phế quản luôn mở.",
+    "en": "The cartilages keep the bronchus open."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "yhn-phe-quan-phoi"
+    }
+   ]
+  },
+  {
    "id": "f.organ.right_superior_lobar_bronchus.apical.identity",
    "about": "organ.right_superior_lobar_bronchus.apical",
    "kind": "identity",

@@ -164,6 +164,6 @@
  "source": "BodyParts3D (CC BY-SA 2.1 Japan): trachea. Z-Anatomy Startup.blend (CC BY-SA 4.0): oesophagus. Cut at the superior thoracic aperture (tools/organs).",
  "landmarks": {
   "file": "models/neck_organs/landmarks.json",
-  "count": 0
+  "count": 4
  }
 }

@@ -10,7 +10,7 @@ presses on it, the valve that opens there, the source's own segment patches and 
               auricle's root. Openings = the rims at the vessels' ends, at the valves, at the atria.
   valves      each point goes to the nearest leaflet of the Z-Anatomy valve (moved with the heart, room.py), on the
               atrioventricular valves also to the front leaflet built here (leaflets.py); cords = what lies beyond the sheets
-  airway      rings and the bands between them = the relief of the front and side walls; the bronchi by the names
+  airway      rings (trachea, main bronchi) and the bands between them = the relief of the front and side walls; the bronchi by the names
               Z-Anatomy gives the tree's surface (airway.py)
   lungs       a surface = the wall of its room it lies on (cavity.py: chest wall, mediastinum, diaphragm) or the other
               lobe; borders where two surfaces meet; the hilum and the segments = the source's patches; the hollows =
@@ -759,9 +759,9 @@ def between_rings(R, pid):
 
 
 def fork(R, pid):
-    """below 0 on the trachea above its fork"""
+    """below 0 on the trachea above its fork, and on all of a main bronchus"""
     p = R.part(pid)
-    if pid.endswith('cervical'):
+    if not pid.endswith('trachea_thoracic'):
         return np.full(len(p.v), -0.01)
     return CARINA_RINGS + p.v[:, 1].min() - p.v[:, 1]
 
