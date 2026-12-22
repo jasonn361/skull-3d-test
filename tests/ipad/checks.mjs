@@ -2076,8 +2076,9 @@ export const CHECKS = [
         t.ok( got.length > 500 && ! wrong.length, 'whole body: every part\'s group is its own region\'s (' + got.length + ' parts)', wrong.slice( 0, 8 ).join( '; ' ) );
         await L.dismissHints( p );
         await p.evaluate( () => window.skullApp.pickFromList( 'femur_r' ) ); await p.waitForTimeout( 2000 );
-        const card = await p.evaluate( () => document.querySelector( '#card' )?.innerText || document.body.innerText );
-        t.ok( /Nhóm\s*:?\s*\n?\s*Xương/.test( card ) && ! /Nhóm\s*:?\s*\n?\s*Sụn/.test( card ), 'whole body: the femur card says Nhóm: Xương', card.slice( 0, 160 ).replace( /\n/g, ' | ' ) );
+        // (the redesign: place, kind and side are one line under the name, without the word "Nhóm")
+        const card = await p.evaluate( () => ( document.querySelector( '#card-place' )?.innerText || '' ).replace( /\s+/g, ' ' ).trim() );
+        t.ok( /(^| )Xương( |$)/.test( card ) && ! /Sụn/.test( card ), 'whole body: the femur card says that it is a bone (Xương)', card );
         await t.shot( 'textbook-whole-body-femur-group', p );
         await ctx.close();
       }
