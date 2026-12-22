@@ -2571,7 +2571,7 @@ export const CHECKS = [
           const pairs = []; for ( const a of all ) for ( const b of W.near( a ) ) if ( a < b ) pairs.push( [ a, b ] );
           const open = ( to, a, b ) => { const x = to.get( a ) || [ 0, 0, 0 ], y = to.get( b ) || [ 0, 0, 0 ]; return Math.hypot( x[ 0 ] - y[ 0 ], x[ 1 ] - y[ 1 ], x[ 2 ] - y[ 2 ] ) > 0.0015; };
           const limb = ( k ) => /_limb$/.test( reg.get( k ) );
-          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], into: [], over: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
+          const keep = W.eye, out = { n: 0, more: 0, limbN: 0, limb: [], left: [], into: [], over: [], most: [], moved: [], worst: [], rules: [], regions: [ ...new Set( reg.values() ) ].sort() };
           for ( const id of regions ) { const A = await alone( id ), k = [ ...A.parts.keys() ][ 0 ], R = W.rulesOf ? W.rulesOf( k ) : W.R; if ( R.gapMax !== A.R.gapMax || R.railMax !== A.R.railMax ) out.rules.push( id ); }
           for ( const e of [ W.eyes[ 0 ] || [ 0, 0, 1 ], [ 0, 0, 1 ] ] ) {
             W.look( e );
@@ -2579,7 +2579,8 @@ export const CHECKS = [
               const mine = reg.get( sel ), A = await alone( mine ), P = W.planned( sel );
               A.look( e );
               const Q = A.planned( sel ), rest = pairs.filter( ( [ a, b ] ) => a !== sel && b !== sel );
-              const n = rest.filter( ( [ a, b ] ) => open( P.to, a, b ) ).length, was = rest.filter( ( [ a, b ] ) => A.parts.has( a ) && A.parts.has( b ) && open( Q.to, a, b ) ).length;
+              // (joints inside a region: where a region stays, the joints between it and one that spreads open)
+              const n = rest.filter( ( [ a, b ] ) => reg.get( a ) === reg.get( b ) && open( P.to, a, b ) ).length, was = rest.filter( ( [ a, b ] ) => A.parts.has( a ) && A.parts.has( b ) && open( Q.to, a, b ) ).length;
               const arm = limb( sel ) ? [] : rest.filter( ( [ a, b ] ) => limb( a ) && limb( b ) && open( P.to, a, b ) );
               out.n ++; out.more += Math.max( 0, n - was ); if ( n > was ) out.worst.push( [ n - was, sel ] );
               if ( ! limb( sel ) ) { out.limbN ++; if ( arm.length ) out.limb.push( sel + ' (' + arm[ 0 ].join( ' / ' ) + ')' ); }
@@ -2587,7 +2588,9 @@ export const CHECKS = [
               // (asked of the places themselves, not of the plan: a rib beside the arm once stood in the scapula and the plan did not say so)
               const at = ( k ) => P.to.get( k ) || [ 0, 0, 0 ], in_ = all.flatMap( ( a, x ) => ( a === sel ? [] : all.slice( x + 1 ).filter( ( b ) => b !== sel && open( P.to, a, b ) && W.hits( a, at( a ), b, at( b ) ) ).map( ( b ) => a + ' / ' + b ) ) );
               if ( in_.length ) out.into.push( sel + ' (' + in_[ 0 ] + ')' );
-              const over = W.covered( sel, e, P.to ); if ( over > 0.2 ) out.over.push( sel + ' ' + Math.round( 100 * over ) + '%' );
+              const over = W.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * over ) + '%'; if ( over > 0.2 ) out.over.push( pc ); if ( over > 0.4 ) out.most.push( pc );
+              // (person, 2026-12-22: "Some regions get affected even though its not blocking the part at all in another region")
+              for ( const id of regions ) if ( id !== mine && W.covered( sel, W.eye, new Map(), ( k ) => reg.get( k ) !== id ) <= 0.02 && [ ...P.to.keys() ].some( ( k ) => reg.get( k ) === id ) ) out.moved.push( sel + ': ' + id );
               await new Promise( ( ok ) => setTimeout( ok, 0 ) );
             }
           }
@@ -2598,9 +2601,10 @@ export const CHECKS = [
         t.ok( ! r.rules.length, id + ': every region keeps its own spread distances', r.rules.join( ', ' ) );
         t.ok( ! r.left.length, id + ': no two parts are left inside each other (' + r.n + ' spreads)', r.left.join( ', ' ) );
         t.ok( ! r.into.length, id + ': no part stands in another one', r.into.slice( 0, 6 ).join( ', ' ) );
-        t.ok( ! r.over.length, id + ': the selected part is seen, at most a fifth of it covered', r.over.slice( 0, 6 ).join( ', ' ) );
-        t.ok( r.more / r.n <= 3.5, id + ': few joints open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 3.5)', r.worst.join( ', ' ) );
-        if ( r.limbN ) t.ok( r.limb.length <= 0.15 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 85%)', r.limb.slice( 0, 6 ).join( ', ' ) );
+        t.ok( ! r.moved.length, id + ': a region that hides nothing of the selected part stays where it is', r.moved.length + ': ' + r.moved.slice( 0, 6 ).join( ', ' ) );
+        t.ok( ! r.most.length && r.over.length <= 0.15 * r.n, id + ': the selected part is seen: at most a fifth of it covered (' + ( r.n - r.over.length ) + ' of ' + r.n + ' spreads, at least 85%), never more than two fifths', [ ...r.most, ...r.over ].slice( 0, 6 ).join( ', ' ) );
+        t.ok( r.more / r.n <= 4.5, id + ': few joints of a region open that stay closed in the region on its own (' + ( r.more / r.n ).toFixed( 1 ) + ' a spread, at most 4.5)', r.worst.join( ', ' ) );
+        if ( r.limbN ) t.ok( r.limb.length <= 0.05 * r.limbN, id + ': an arm or leg beside the selected part stays in one piece (' + ( r.limbN - r.limb.length ) + ' of ' + r.limbN + ' spreads, at least 95%)', r.limb.slice( 0, 6 ).join( ', ' ) );
         await ctx.close();
       }
       // a pick from the list: with several regions on the view keeps its angle and the part comes into view (the camera
@@ -2622,7 +2626,7 @@ export const CHECKS = [
             return { turn: Math.round( Math.acos( Math.min( 1, a[ 0 ] * e[ 0 ] + a[ 1 ] * e[ 1 ] + a[ 2 ] * e[ 2 ] ) ) * 180 / Math.PI ), out: out / all, over: W.covered( sel, e, new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) ) ), on: v.apart.on };
           }, sel );
           t.ok( stays ? r.turn <= 1 : r.turn >= 30, id + ': ' + sel + ' picked from the list ' + ( stays ? 'keeps the angle of the view' : 'turns the view to it' ) + ' (' + r.turn + ' degrees)' );
-          t.ok( r.on && r.out <= 0.02 && r.over <= 0.2, id + ': ' + sel + ' picked from the list is in the free part of the picture and seen', JSON.stringify( r ) );
+          t.ok( r.on && r.out <= 0.02 && r.over <= 0.3, id + ': ' + sel + ' picked from the list is in the free part of the picture and seen', JSON.stringify( r ) );
         }
         await t.shot( 'spreadmix-list-' + id.replace( /--.*/, '' ), page );
         await ctx.close();

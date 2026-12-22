@@ -252,7 +252,13 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   seeHang: 0.02,
   // seeFar: a part of another region this far from the selected part or further only goes along
   // with what it hangs on, as long as it does not cover the selected part (see aside, idle)
-  seeFar: 0.2 };
+  seeFar: 0.2,
+  // calmTouch, calmLeft: in the still plan (see _aside) the parts that touch the selected one stay as long as they
+  // hide less than this share of it all together, and those that do not touch it as long as they hide less than
+  // calmLeft more; calmHold: with one that could only leave far away. calmPart, calmFar, calmOver: what a part that
+  // goes, the way (squared, in these metres) and all of the selected part hidden count against a plan, an open joint
+  // being 1; calmGood: a still plan that counts no more than this is taken without asking for the other
+  calmTouch: 0.25, calmLeft: 0.08, calmPart: 0.5, calmFar: 0.028, calmHold: 0.35, calmOver: 60, calmGood: 45 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -553,7 +559,35 @@ export class SpreadWorld {
 
   // aside as steps (perf, 2026-12-19): a generator that yields between units, so that the viewer can work a
   // large world's plan out over many frames (plannedSteps) without freezing the page; its value is the plan
+  //
+  // In a view of several regions (person, 2026-12-22: "Some regions get affected even though its not blocking the
+  // part at all in another region") a region of which nothing stands in front of the selected part stays where it
+  // is, and the others go round it. In the skull and the limbs there is room for that. Between the vertebrae and
+  // the ribs there is not always: everything around a vertebra holds together, and went far to get out of the way.
+  // Where the plan sends anything far, or moves another region, a second one is made in which only what stands
+  // in front of the selected part, and what hangs on nothing but it, moves at all (still); the calmer one is taken.
   *_aside( sel, from = this.eye ) {
+    if ( this.homes.length < 2 || ! ( this.R.seePieces > 0 ) || ! this.solid( sel ) ) return yield* this._goAside( sel, from );
+    const R = this.rulesOf( sel ), me = this.homeOf( sel ), far = ( P ) => Math.max( 0, ...[ ...P.to.values() ].map( len ) );
+    // (how much a plan upsets the view: its open joints, the parts that go, how far, and what is left in front of the
+    // selected part)
+    const cost = ( P ) => {
+      const v = ( k ) => P.to.get( k ) || [ 0, 0, 0 ];
+      let n = 0;
+      for ( const a of this.parts.keys() ) if ( a !== sel ) for ( const b of this.near( a ) ) if ( a < b && b !== sel && len( sub( v( a ), v( b ) ) ) > 1e-4 ) n ++;
+      return n + P.to.size * R.calmPart + ( far( P ) / R.calmFar ) ** 2 + P.over * R.calmOver + 100 * P.left.length;
+    };
+    // (the still plan is made quickly: alone, where another region has to go and little is upset by it)
+    const eye = from || this.eyes[ 0 ] || [ 0, 0, 1 ], other = this.homes.some( ( h ) => h !== me && this.covered( sel, eye, new Map(), ( k ) => this.homeOf( k ) !== h ) > R.seeLeft );
+    const few = other ? yield* this._goAside( sel, from, true ) : null;
+    if ( few && cost( few ) <= R.calmGood ) return few;
+    const all = yield* this._goAside( sel, from );
+    if ( ! few && far( all ) <= R.seeGapMax + R.seeFurther ) return all;
+    const calm = few || ( yield* this._goAside( sel, from, true ) );
+    return cost( calm ) < cost( all ) ? calm : all;
+  }
+
+  *_goAside( sel, from, calm = false ) {
     const t0 = now(), S = this.parts.get( sel ), A = this.solid( sel ), zero = [ 0, 0, 0 ], R = this.rulesOf( sel ), mid = this.onMid( sel );
     const none = { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, shift: null, pull: 0, aside: true, ms: { near: 0, way: 0, ripple: 0, rails: 0 } };
     if ( ! A ) return none;
@@ -579,7 +613,9 @@ export class SpreadWorld {
       return { e, u, w, axes, grid, u0, u1, w0, w1, W, most: Math.max( 2, Math.floor( R.seeLeft * own.n ) ) };
     } );
     // the parts ids, moved by v, cover more than a trace of the selected part
+    const stay = new Set(), slight = new Set(); // (the parts that may stay at home though they hide a little of it, see _aside; those that do when they cannot leave but far)
     const covers = ( ids, v, share = 1 ) => {
+      if ( stay.size && still( v ) ) { ids = ids.filter( ( k ) => ! stay.has( k ) ); if ( ! ids.length ) return false; }
       for ( const V of views ) {
         const P = this._seen( ids, V.e, V.axes ), du = Math.round( dot( v, V.u ) / R.seeCell ), dw = Math.round( dot( v, V.w ) / R.seeCell ), dd = dot( v, V.e );
         let n = 0;
@@ -650,6 +686,33 @@ export class SpreadWorld {
     const unitOf = new Map();
     for ( const U of units ) for ( const k of U.ids ) unitOf.set( k, U );
     const placed = [], step = R.seeStep;
+    // (several regions: the regions that stay, and in the still plan the parts that do, see _aside. fixed: it stays;
+    // held: it stays unless what it hangs on takes it along, see _rejoin)
+    if ( this.homes.length > 1 ) {
+      const hides = ( has ) => this.covered( sel, eye, new Map(), ( k ) => ! has( k ) );
+      const keep = ( U, as ) => { U[ as ] = U.done = true; U.touch = as === 'held' && U.ids.some( ( k ) => near.includes( k ) ); placed.push( U ); };
+      for ( const h of this.homes ) if ( h !== this.homeOf( sel ) && ! ( hides( ( k ) => this.homeOf( k ) === h ) > R.seeLeft ) ) for ( const U of units ) if ( this.homeOf( U.key ) === h ) keep( U, 'fixed' );
+      if ( calm ) {
+        // what hangs together without the selected part; the rest of the body is where something stays, else the largest
+        const pool = units.slice(), sets = [];
+        while ( pool.length ) {
+          const g = [ pool.shift() ];
+          for ( let i = 0; i < g.length; i ++ ) { const n = new Set( g[ i ].ids.flatMap( ( k ) => this.near( k ) ) ); for ( let j = pool.length - 1; j >= 0; j -- ) if ( pool[ j ].ids.some( ( k ) => n.has( k ) ) ) g.push( pool.splice( j, 1 )[ 0 ] ); }
+          sets.push( g );
+        }
+        const most = Math.max( ...sets.map( ( g ) => g.length ) ), any = units.some( ( U ) => U.fixed );
+        const rest = sets.filter( ( g ) => ( any ? g.some( ( U ) => U.fixed ) : g.length === most ) || ! g.some( ( U ) => U.ids.some( ( k ) => near.includes( k ) ) ) ).flat().filter( ( U ) => ! U.fixed && ! U.row );
+        const by = new Map( rest.map( ( U ) => [ U, hides( ( k ) => U.ids.includes( k ) ) ] ) );
+        rest.sort( ( P, Q ) => by.get( P ) - by.get( Q ) );
+        const may = ( U ) => { for ( const k of U.ids ) stay.add( k ); };
+        // (the least first, as long as they hide no more than most all together)
+        const fill = ( list, most_ ) => { for ( const U of list ) { may( U ); if ( by.get( U ) > 0 && hides( ( k ) => stay.has( k ) ) > most_ ) { for ( const k of U.ids ) stay.delete( k ); break; } } };
+        const touch = ( U ) => U.ids.some( ( k ) => near.includes( k ) );
+        fill( rest.filter( touch ), R.calmTouch );
+        fill( rest.filter( ( U ) => ! touch( U ) ), hides( ( k ) => stay.has( k ) ) + R.calmLeft );
+        for ( const U of rest ) if ( stay.has( U.key ) ) keep( U, 'held' ); else if ( touch( U ) ) slight.add( U );
+      }
+    }
     const inSel = ( U, v ) => U.ids.some( ( k ) => this.hits( k, v, sel, zero ) );
     // the straight way from home to v (the animation's) does not pass through the selected part:
     // asked every cube's length on the way
@@ -695,7 +758,7 @@ export class SpreadWorld {
         // tooth, lets it go by drawing back along that way)
         if ( touch && selOut ) { const d = flat( mul( selOut, - 1 ) ); if ( d && ! ways.some( ( y ) => dot( y, d ) > 0.995 ) ) ways.push( d ); }
         ways.sort( ( a, b ) => cost( a ) - cost( b ) );
-        let best = null;
+        let best = null, further = null;
         // A part moves to its place on a straight line from home (the animation): first only the
         // ways on which it never passes through the selected part on the way (a jaw does not
         // slide through its tooth, nor the teeth through their jaw); only when there is none, as
@@ -742,11 +805,18 @@ export class SpreadWorld {
               if ( units.some( ( Q ) => ! Q.done && Q !== U && Q !== pair && this.unitsHit( U, v, Q, zero ) ) ) push += step;
             }
           }
+          // (several regions: what holds the selected part may have to go a long way along its line to get round a
+          // region that stays, the jaw round the neck; another way is taken then, where one is much shorter)
+          if ( best && inCone && this.homes.length > 1 && len( best.v ) > R.seeGapMax + 2 * R.seeFurther ) { further = further || best; best = null; continue; }
           if ( best ) break;
         }
-        U.lead = sock || ahead || null; if ( pair ) pair.lead = U.lead && this.mirror( U.lead );
+        const turned = further && best && len( best.v ) < 0.6 * len( further.v );
+        if ( further && ! turned ) best = further;
+        // (the still plan: the vertebra above, held by the ribs and the rest of the spine, could only leave far away: it stays)
+        if ( best && slight.has( U ) && len( best.v ) > R.seeGapMax + 2 * R.seeFurther && this.covered( sel, eye, new Map(), ( k ) => ! stay.has( k ) && ! U.ids.includes( k ) ) <= R.calmHold ) { best = null; for ( const X of pair ? [ U, pair ] : [ U ] ) { X.held = true; X.gap = 0; for ( const k of X.ids ) stay.add( k ); } }
+        U.lead = ! turned && ! U.held && ( sock || ahead ) || null; if ( pair ) pair.lead = U.lead && this.mirror( U.lead );
         if ( best ) { U.v = best.v; U.kind = touch ? 'near' : 'out'; }
-        else if ( gap > 0 && ! inSel( U, mul( own, gap ) ) && free( U, mul( own, gap ) ) ) { U.v = mul( own, gap ); U.kind = 'near'; }
+        else if ( ! U.held && gap > 0 && ! inSel( U, mul( own, gap ) ) && free( U, mul( own, gap ) ) ) { U.v = mul( own, gap ); U.kind = 'near'; }
       }
       U.done = true; placed.push( U );
       if ( pair && ! pair.done ) { pair.v = still( U.v ) ? zero : this.mirror( U.v ); pair.kind = U.kind; pair.done = true; placed.push( pair ); }
@@ -836,7 +906,7 @@ export class SpreadWorld {
       const meets = ( P, Q ) => P.ids.some( ( k ) => this.near( k ).some( ( n ) => Q.ids.includes( n ) ) );
       for ( let again = true, n = 0; again && n < 100; n ++ ) {
         again = false;
-        const all = [ ...new Set( blockOf.values() ) ], home = units.filter( ( U ) => still( U.v ) );
+        const all = [ ...new Set( blockOf.values() ) ], home = units.filter( ( U ) => still( U.v ) && ! U.fixed );
         while ( home.length ) {
           const us = [ home.shift() ];
           for ( let i = 0; i < us.length; i ++ ) for ( let j = home.length - 1; j >= 0; j -- ) if ( meets( us[ i ], home[ j ] ) ) us.push( home.splice( j, 1 )[ 0 ] );
@@ -919,6 +989,8 @@ export class SpreadWorld {
     };
     const placed = [], done = new Set();
     for ( const U of units ) if ( U.row ) { placed.push( { us: [ U ], v: U.v } ); done.add( U ); }
+    const stays = units.filter( ( U ) => U.fixed || U.held );
+    if ( stays.length ) { placed.push( { us: stays, v: zero } ); for ( const U of stays ) done.add( U ); }
     const hitsPlaced = ( us, v ) => placed.some( ( P ) => us.some( ( U ) => P.us.some( ( Q ) => this.unitsHit( U, v, Q, P.v ) || Q.row && ! still( v ) && this.unitsHit( U, short( v ), Q, P.v ) ) ) );
     // the piece us (and its mirror image ms, moved by the mirror) by v: clear of everything
     const clear = ( us, v ) => {
@@ -1055,7 +1127,7 @@ export class SpreadWorld {
       && ! placed.some( ( X ) => X.us.some( ( Y ) => ! skip.includes( Y ) && ( this.unitsHit( U, v, Y, X.v ) || Y.row && ! still( v ) && this.unitsHit( U, short( v ), Y, X.v ) ) ) );
     for ( let again = true, n = 0; again && n < 200; n ++ ) {
       again = false;
-      const list = units.filter( ( U ) => ! U.row && ! U.lead && ! U.idle ).sort( ( a, b ) => sizeOfP( pieceOf( a ) ) - sizeOfP( pieceOf( b ) ) || size.get( a ) - size.get( b ) );
+      const list = units.filter( ( U ) => ! U.row && ! U.lead && ! U.idle && ! U.fixed && ! U.held ).sort( ( a, b ) => sizeOfP( pieceOf( a ) ) - sizeOfP( pieceOf( b ) ) || size.get( a ) - size.get( b ) );
       for ( const U of list ) {
         yield;
         const P = pieceOf( U ), M = mate( U ), twin = M !== U && ! M.lead ? M : null, PM = twin && pieceOf( twin );
@@ -1082,7 +1154,7 @@ export class SpreadWorld {
     // All of them at once, one hangs on another; one that is not clear stays, with what hangs on it and its
     // mirror image, and the rest is asked again. What hangs on the selected part keeps its own place.
     let hang = this.hanging().map( ( H ) => ( { ...H, us: units.filter( ( U ) => H.ids.includes( U.key ) ) } ) )
-      .filter( ( H ) => H.on !== sel && ! H.ids.includes( sel ) && H.us.length && ! H.us.some( ( U ) => U.touch || U.row || U.lead ) );
+      .filter( ( H ) => H.on !== sel && ! H.ids.includes( sel ) && H.us.length && ! H.us.some( ( U ) => U.touch || U.row || U.lead || U.fixed ) );
     while ( hang.length ) {
       yield;
       const at = new Map();
@@ -1119,7 +1191,7 @@ export class SpreadWorld {
     const mayGo = new Map(), runs = new Map();
     const may = ( i, a ) => {
       const k = i * 1024 + a; let r = mayGo.get( k );
-      if ( r === undefined ) { const U = units[ i ], v = spots[ a ]; mayGo.set( k, r = ! U.row && ! U.lead && ! ( U.touch && len( v ) < ( U.gap || 0 ) - 1e-9 ) && ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v ) && path( U, v ) ); }
+      if ( r === undefined ) { const U = units[ i ], v = spots[ a ]; mayGo.set( k, r = ! U.row && ! U.lead && ! U.fixed && ! ( U.touch && len( v ) < ( U.gap || 0 ) - 1e-9 ) && ! this.crosses( U.ids, v ) && ! inSel( U, v ) && out( U, v ) && ! covers( U.ids, v ) && path( U, v ) ); }
       return r;
     };
     const hit = ( i, a, j, b ) => {
