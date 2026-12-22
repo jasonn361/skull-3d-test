@@ -12,6 +12,11 @@ Z-Anatomy has the roots, the three trunks and their six divisions, the posterior
 roots behind scalenus medius, lets the lateral and the medial cord shrink to a point behind the clavicle, starts the median
 nerve on the posterior cord, gives it no medial root and starts the musculocutaneous nerve loose in the arm."""
 
+import os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vessels'))
+from fingers import lane  # noqa: E402
+
 # points several lines share
 UP, MID, LOW = (-.0440, 1.4515, -.0030), (-.0440, 1.4435, -.0022), (-.0450, 1.4350, -.0015)       # where the trunks begin
 UP2, MID2, LOW2 = (-.0830, 1.4180, -.0112), (-.0829, 1.4160, -.0075), (-.0819, 1.4142, -.0050)   # where each divides
@@ -252,6 +257,28 @@ ROUTES = {
         'start', (-.1205, 1.3795, -.0100), (-.1225, 1.3700, -.0145), (-.1270, 1.3580, -.0160), (-.1325, 1.3450, -.0172), (-.1378, 1.3300, -.0190), (-.1432, 1.3150, -.0206), (-.1482, 1.3000, -.0216),
         (-.1535, 1.2850, -.0220), (-.1588, 1.2700, -.0205), (-.1628, 1.2560, -.0185), (-.1642, 1.2450, -.0208), (-.1655, 1.2350, -.0265), (-.1672, 1.2250, -.0340), (-.1690, 1.2130, -.0430), (-.1708, 1.2000, -.0525)]},
 }
+
+# The fingers. In front: level with the flexor tendons, in front of the arteries, to the finger tip ("tại bờ các ngón tay, các
+# thần kinh ngón tay riêng nằm trước các động mạch", Y Hà Nội; so Gray's and eMedicine, see tools/vessels/fingers.py). At the
+# back: the nerves end where the palmar ones take over the back of the finger, past its middle joint, in the thumb at the root of
+# the nail, in the little finger at the last joint ("trừ ngón cái, các thần kinh mu ngón tay chỉ chi phối cho phần gần của mu các
+# ngón tay", Y Hà Nội; Gray's). Z-Anatomy leads all of them to the nail.
+# object -> the finger (1 = thumb) and the side of it that each of its lines runs along
+PALMAR = {
+    'Proper palmar digital branches of median nerve.r': [(2, 'radial'), (1, 'radial'), (1, 'ulnar'), (2, 'ulnar'), (3, 'radial'), (3, 'ulnar'), (4, 'radial')],
+    'Proper palmar digital branches of ulnar nerve.r': [(5, 'radial'), (5, 'ulnar'), (4, 'ulnar')],
+}
+DORSAL = {
+    'Dorsal digital branches of radial nerve.r': [(1, 'ulnar'), (2, 'radial'), (2, 'ulnar'), (3, 'radial'), (3, 'ulnar'), (4, 'radial'), (1, 'radial')],
+    'Dorsal digital branches of ulnar nerve.r': [(5, 'radial'), (5, 'ulnar'), (4, 'ulnar')],
+}
+for group, what in ((PALMAR, 'nerve'), (DORSAL, 'dorsal nerve')):
+    for obj, lines in group.items():
+        for k, (digit, side) in enumerate(lines):
+            first = 1 if (digit, side, what) == (1, 'radial', 'nerve') else 0          # (it crosses the thumb's tendon first)
+            last = {'nerve': None, 'dorsal nerve': 7 if digit == 5 else 5}[what]
+            line = f'{obj}#{k}'
+            ROUTES[line + '+' if line in ROUTES else line] = {'way': lane(digit, side, what, first, last) + ['end']}
 
 DRAWN = {
     # the anterior divisions of the superior and middle trunk joined: above pectoralis minor and behind it on the outer side of
