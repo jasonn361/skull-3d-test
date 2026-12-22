@@ -7,6 +7,7 @@
 import math
 
 import numpy as np
+from shapely import make_valid, set_precision
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -95,6 +96,42 @@ def frame(P, I, normal=(0.0, 0.0, 1.0), fit=False):
     n /= np.linalg.norm(n)
     xax = np.cross(dax, n)
     return np.vstack([xax, dax, n]), org
+
+
+def cross_ties(curves, inner, y0, y1, sp, st, rng):
+    """Short struts between neighbouring plates (and between the outer plates and the wall), each fastened at both ends."""
+    plates = [LineString(c) for c in curves if len(c) >= 2]
+    h = sp * 0.55                                            # levels at which the plates' places are looked up
+    n = int((y1 - y0) / h)
+
+    def places(yy):
+        """The walls and plates along a level, left to right: [(name, x)], one list per stretch of bone."""
+        level = LineString([(-1.0, yy), (1.0, yy)])
+        out = []
+        for g in getattr(inner.intersection(level), 'geoms', [inner.intersection(level)]):
+            if g.is_empty or g.length < sp * 0.5:
+                continue
+            xa, _, xe, _ = g.bounds
+            at = []
+            for i, p in enumerate(plates):
+                q = p.intersection(g)
+                if not q.is_empty:
+                    at.append((i, q.centroid.x))
+            out.append([('left', xa)] + sorted(at, key=lambda a: a[1]) + [('right', xe)])
+        return out
+
+    rows = [places(y0 + i * h) for i in range(n + 1)]
+    ties = []
+    for i in range(n):
+        for row in rows[i]:
+            for (a, xa), (b, xb_) in zip(row, row[1:]):
+                if not sp * 0.5 < xb_ - xa < sp * 4.0 or rng.uniform() > 0.16:
+                    continue
+                j = min(max(i + int(rng.integers(-1, 2)), 0), n)   # the far end sits level, a little higher or a little lower
+                far = [x for r in rows[j] for name, x in r if name == b and abs(x - xb_) < sp * 1.5]
+                if far:
+                    ties.append(LineString([(xa, y0 + i * h), (far[0], y0 + j * h)]).buffer(st * 0.4, quad_segs=1))
+    return ties
 
 
 def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
@@ -270,20 +307,21 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
             pts = [[xw, yw], [xw + (xe - xw) * 0.35, yw + (y_e - yw) * 0.45], [xe, y_w + (y_e - y_w) * 0.8], [xe, y_j]]
             curves.append(_spline([np.array(p + [0.0]) for p in pts], 16)[:, :2])
     struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
-    ties = []
-    for x in np.arange(xb[0] + sp * 0.5, xb[2] - sp, sp * 1.8):
-        for y0_, y1_ in ((0.004, L),) if through else ((0.004, y_s0 + 0.02 * L), (y_s1 - 0.02 * L, L)):
-            for yy in np.arange(y0_, y1_, sp * 2.2):
-                if rng.uniform() < 0.6:
-                    ya = yy + rng.uniform(-0.6, 0.6) * sp
-                    ties.append(LineString([(x, ya), (x + sp * 1.8, ya + rng.uniform(-0.3, 0.3) * sp)]).buffer(st * 0.4, quad_segs=1))
+    ends = ((0.004, L),) if through else ((0.004, y_s0 + 0.02 * L), (y_s1 - 0.02 * L, L))
+    ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng)]
     bg_zone = spongy.intersection(unary_union([box(-1, y_s0 - 0.03 * L, 1, y_s0 + 0.06 * L), box(-1, y_s1 - 0.06 * L, 1, y_s1 + 0.03 * L)]))
     bg_holes = trabecular_holes(bg_zone, sp * 2.6, st * 0.7, 1.0, rng) if not bg_zone.is_empty else Polygon()
     e_ = st * 0.43                  # (its zone's own border is left out: a straight line there would read as a growth line)
     bg_in = unary_union([box(-1, y_s0 - 0.03 * L + e_, 1, y_s0 + 0.06 * L - e_), box(-1, y_s1 - 0.06 * L + e_, 1, y_s1 + 0.03 * L - e_)])
     struts = unary_union([struts] + ([] if through else [bg_zone.difference(bg_holes).intersection(bg_in)]) + ([unary_union(ties)] if ties else [])).intersection(spongy)
+    # the marrow spaces between the struts. A strut that ends free is only a slit in one of them: it is filled in
+    # (on a common grid of 0.1 um, and with 2 um to spare: edges that all but coincide trip the geometry library)
+    spongy, struts = set_precision(spongy, 1e-7), set_precision(struts, 1e-7)
     holes = spongy.difference(struts)
-    holes = unary_union([g for g in (holes.geoms if hasattr(holes, 'geoms') else [holes]) if g.area > (st * 0.8) ** 2])
+    holes = [g for g in getattr(holes, 'geoms', [holes]) if g.area > (st * 0.8) ** 2]
+    slits = [make_valid(g.buffer(st * 0.62, quad_segs=2).buffer(-st * 0.62, quad_segs=2)).difference(g.buffer(2e-6)) for g in holes]
+    slits = [q.buffer(4e-6) for s_ in slits for q in getattr(s_, 'geoms', [s_]) if q.area > 0.5 * st * st]
+    holes = unary_union(holes + slits).intersection(spongy)
     spongy_face = spongy.difference(holes)
 
     red_zone = spec.get('red', lambda c_: None)(ctx)
@@ -561,8 +599,35 @@ def _ulna_elines(c):
     return [_scar(c, 'top', [(0.02, 0.0036), (0.5, 0.0078), (0.98, 0.0114)], BACK), _level_line(c, c['y_d'], 0.0003)]
 
 
+def _ulna_fans(c, inner):
+    """Upper end, as on micro-CT (facts_research_3.json): the coronoid process' struts run square to its joint surface, and
+    from the bottom of the trochlear notch struts spread to the front and the back of the bone."""
+    s = 1.0 if c['ant'][0] > 0 else -1.0                     # the side of the drawing on which the front of the bone lies
+    q = np.array(inner.exterior.coords)[:-1]
+    f, L = q[:, 0] * s, c['L']
+    tip = int(np.argmax(np.where(q[:, 1] > 0.7 * L, f, -1)))                              # the coronoid process' tip
+    beak = int(np.argmax(np.where(q[:, 1] > q[tip, 1] + 0.012, f, -1)))                   # the olecranon's beak
+    way = [(tip + k) % len(q) for k in range((beak - tip) % len(q) + 1)]                  # the notch between the two, the way
+    back = [(tip - k) % len(q) for k in range((tip - beak) % len(q) + 1)]                 # round that stays in front
+    notch = q[min(way, back, key=len)]
+    low = int(np.argmin(notch[:, 0] * s))
+    shelf = LineString(notch[:low + 1])
+    out = []
+    for d in np.arange(0.0035, shelf.length - 0.001, 0.0030):
+        a, b = (np.array(shelf.interpolate(d + e).coords[0]) for e in (-0.003, 0.003))
+        n = np.array([-(b - a)[1], (b - a)[0]])
+        n *= -np.sign(n[1]) / np.linalg.norm(n)              # into the bone: down
+        p = np.array(shelf.interpolate(d).coords[0])
+        out.append(np.array([p - n * 0.001, p + n * 0.05]))
+    for a in (-0.15, -0.6, -1.05):
+        out.append(np.array([notch[low], notch[low] + 0.04 * np.array([-s * math.cos(a), math.sin(a)])]))
+    ray = [LineString(o).intersection(inner) for o in out]
+    ray = [min(getattr(r, 'geoms', [r]), key=lambda g, o=o: g.distance(Point(o[0]))) for r, o in zip(ray, out)]     # as far as the wall
+    return [np.array(r.coords) for r in ray if r.length > 0.002]
+
+
 ULNA = {'limb': 'upper', 'gap': 0.06, 'normal': (1.0, 0.0, 0.0), 'window': ('top', 0.07, 3.0), 'piece_x': 0.15, 'setup': _ulna_setup,
-        'thick': lambda y, up: 0.0010, 'elines': _ulna_elines,
+        'thick': lambda y, up: 0.0010, 'elines': _ulna_elines, 'fans': _ulna_fans,
         'shaft': (0.14, 0.80), 'wall': 0.0021, 'trab': 0.6, 'art_r': 0.6, 'art_out': 0.3, 'for_r': 0.0006,
         'foramen': {'y': 0.66, 'dir': 1, 'side': 'back', 'edge': (0, 0, 1)}}
 

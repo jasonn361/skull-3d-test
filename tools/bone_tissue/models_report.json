@@ -2165,7 +2165,7 @@
  },
  "cut_tibia": {
   "low": {
-   "bytes": 862752,
+   "bytes": 776036,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1472,
@@ -2228,8 +2228,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 5242,
-     "vertices": 8630,
+     "triangles": 3774,
+     "vertices": 6010,
      "bbox": {
       "min": [
        -0.036647,
@@ -2288,8 +2288,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5538,
-     "vertices": 6202,
+     "triangles": 5452,
+     "vertices": 6088,
      "bbox": {
       "min": [
        -0.036873,
@@ -2422,10 +2422,10 @@
      ]
     }
    },
-   "triangles": 25212
+   "triangles": 23658
   },
   "medium": {
-   "bytes": 1049836,
+   "bytes": 932792,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1825,
@@ -2488,8 +2488,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 7264,
-     "vertices": 12060,
+     "triangles": 5608,
+     "vertices": 8800,
      "bbox": {
       "min": [
        -0.036806,
@@ -2498,7 +2498,7 @@
       ],
       "max": [
        0.141806,
-       0.355711,
+       0.355432,
        0.0
       ]
      },
@@ -2548,8 +2548,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 6268,
-     "vertices": 6998,
+     "triangles": 5696,
+     "vertices": 6574,
      "bbox": {
       "min": [
        -0.036873,
@@ -2682,10 +2682,10 @@
      ]
     }
    },
-   "triangles": 30426
+   "triangles": 28198
   },
   "full": {
-   "bytes": 1306576,
+   "bytes": 1107440,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2290,
@@ -2748,16 +2748,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10010,
-     "vertices": 16540,
+     "triangles": 7136,
+     "vertices": 11140,
      "bbox": {
       "min": [
-       -0.036839,
-       0.004897,
+       -0.036928,
+       0.004884,
        -0.0018
       ],
       "max": [
-       0.141839,
+       0.141928,
        0.355789,
        0.0
       ]
@@ -2808,8 +2808,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 7290,
-     "vertices": 8224,
+     "triangles": 6376,
+     "vertices": 7444,
      "bbox": {
       "min": [
        -0.036869,
@@ -2942,12 +2942,12 @@
      ]
     }
    },
-   "triangles": 37698
+   "triangles": 33910
   }
  },
  "cut_fibula": {
   "low": {
-   "bytes": 768464,
+   "bytes": 708308,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 664,
@@ -3013,17 +3013,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 4458,
-     "vertices": 7499,
+     "triangles": 3659,
+     "vertices": 5865,
      "bbox": {
       "min": [
-       -0.012077,
+       -0.011593,
        0.003195,
        -0.0054
       ],
       "max": [
-       0.169345,
-       0.358246,
+       0.171149,
+       0.358247,
        0.0
       ]
      },
@@ -3076,8 +3076,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5013,
-     "vertices": 5607,
+     "triangles": 4648,
+     "vertices": 5296,
      "bbox": {
       "min": [
        -0.012434,
@@ -3219,10 +3219,10 @@
     0.2949,
     0.0005
    ],
-   "triangles": 22249
+   "triangles": 21085
   },
   "medium": {
-   "bytes": 952872,
+   "bytes": 838820,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 756,
@@ -3288,16 +3288,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 6388,
-     "vertices": 10844,
+     "triangles": 4854,
+     "vertices": 7910,
      "bbox": {
       "min": [
-       -0.012389,
-       0.003124,
+       -0.012449,
+       0.003125,
        -0.0054
       ],
       "max": [
-       0.170855,
+       0.17184,
        0.35875,
        0.0
       ]
@@ -3351,8 +3351,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5618,
-     "vertices": 6374,
+     "triangles": 4949,
+     "vertices": 5769,
      "bbox": {
       "min": [
        -0.012455,
@@ -3494,10 +3494,10 @@
     0.2949,
     0.0003
    ],
-   "triangles": 26760
+   "triangles": 24557
   },
   "full": {
-   "bytes": 1184968,
+   "bytes": 993936,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 909,
@@ -3563,16 +3563,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 8943,
-     "vertices": 15139,
+     "triangles": 6117,
+     "vertices": 9795,
      "bbox": {
       "min": [
-       -0.012341,
+       -0.011177,
        0.003152,
        -0.0054
       ],
       "max": [
-       0.171778,
+       0.16915,
        0.35853,
        0.0
       ]
@@ -3626,8 +3626,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 6399,
-     "vertices": 7281,
+     "triangles": 5592,
+     "vertices": 6606,
      "bbox": {
       "min": [
        -0.012455,
@@ -3769,12 +3769,12 @@
     0.2949,
     0.0003
    ],
-   "triangles": 32910
+   "triangles": 29277
   }
  },
  "cut_humerus": {
   "low": {
-   "bytes": 1018852,
+   "bytes": 908380,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2232,
@@ -3837,16 +3837,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 5408,
-     "vertices": 8960,
+     "triangles": 3814,
+     "vertices": 6120,
      "bbox": {
       "min": [
-       -0.029767,
+       -0.030605,
        0.001167,
        -0.0018
       ],
       "max": [
-       0.124767,
+       0.125605,
        0.319251,
        0.0
       ]
@@ -3857,8 +3857,8 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1688,
-     "vertices": 1876,
+     "triangles": 1438,
+     "vertices": 1594,
      "bbox": {
       "min": [
        -0.020753,
@@ -3917,8 +3917,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 3994,
-     "vertices": 4466,
+     "triangles": 3724,
+     "vertices": 4218,
      "bbox": {
       "min": [
        -0.031,
@@ -4051,10 +4051,10 @@
      ]
     }
    },
-   "triangles": 31598
+   "triangles": 29484
   },
   "medium": {
-   "bytes": 1186724,
+   "bytes": 1051772,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2493,
@@ -4117,16 +4117,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 7034,
-     "vertices": 11760,
+     "triangles": 5100,
+     "vertices": 8100,
      "bbox": {
       "min": [
-       -0.029702,
-       0.000795,
+       -0.029665,
+       0.000821,
        -0.0018
       ],
       "max": [
-       0.124702,
+       0.124665,
        0.319051,
        0.0
       ]
@@ -4137,12 +4137,12 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 1850,
-     "vertices": 2026,
+     "triangles": 1502,
+     "vertices": 1714,
      "bbox": {
       "min": [
        -0.020753,
-       0.240183,
+       0.240182,
        -0.0006
       ],
       "max": [
@@ -4197,8 +4197,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 4432,
-     "vertices": 5016,
+     "triangles": 4142,
+     "vertices": 4770,
      "bbox": {
       "min": [
        -0.030969,
@@ -4207,7 +4207,7 @@
       ],
       "max": [
        0.125969,
-       0.31927,
+       0.319269,
        -0.0002
       ]
      },
@@ -4331,10 +4331,10 @@
      ]
     }
    },
-   "triangles": 35984
+   "triangles": 33412
   },
   "full": {
-   "bytes": 1459096,
+   "bytes": 1244240,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2784,
@@ -4397,16 +4397,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 9766,
-     "vertices": 16250,
+     "triangles": 6766,
+     "vertices": 10670,
      "bbox": {
       "min": [
-       -0.030382,
+       -0.030565,
        0.001005,
        -0.0018
       ],
       "max": [
-       0.125382,
+       0.125565,
        0.319161,
        0.0
       ]
@@ -4417,16 +4417,16 @@
      ]
     },
     "bc_red_marrow": {
-     "triangles": 2208,
-     "vertices": 2468,
+     "triangles": 1880,
+     "vertices": 2202,
      "bbox": {
       "min": [
-       -0.020771,
-       0.240127,
+       -0.020784,
+       0.24054,
        -0.0006
       ],
       "max": [
-       0.115771,
+       0.115784,
        0.304901,
        -0.0006
       ]
@@ -4477,8 +4477,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5118,
-     "vertices": 5846,
+     "triangles": 4270,
+     "vertices": 5014,
      "bbox": {
       "min": [
        -0.030969,
@@ -4487,7 +4487,7 @@
       ],
       "max": [
        0.125969,
-       0.31927,
+       0.319269,
        -0.0002
       ]
      },
@@ -4611,12 +4611,12 @@
      ]
     }
    },
-   "triangles": 43496
+   "triangles": 39320
   }
  },
  "cut_radius": {
   "low": {
-   "bytes": 681200,
+   "bytes": 638936,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1155,
@@ -4682,8 +4682,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 3720,
-     "vertices": 6330,
+     "triangles": 3231,
+     "vertices": 5270,
      "bbox": {
       "min": [
        -0.01435,
@@ -4691,7 +4691,7 @@
        -0.0054
       ],
       "max": [
-       0.190058,
+       0.193009,
        0.244774,
        0.0
       ]
@@ -4745,11 +4745,11 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5019,
-     "vertices": 5513,
+     "triangles": 4746,
+     "vertices": 5326,
      "bbox": {
       "min": [
-       -0.014424,
+       -0.014425,
        0.001334,
        -0.0054
       ],
@@ -4888,10 +4888,10 @@
     0.2144,
     0.0
    ],
-   "triangles": 19329
+   "triangles": 18567
   },
   "medium": {
-   "bytes": 837388,
+   "bytes": 743868,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1360,
@@ -4957,17 +4957,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 5487,
-     "vertices": 9285,
+     "triangles": 3981,
+     "vertices": 6495,
      "bbox": {
       "min": [
        -0.01425,
-       0.001317,
+       0.001325,
        -0.0054
       ],
       "max": [
-       0.192738,
-       0.244777,
+       0.192028,
+       0.244782,
        0.0
       ]
      },
@@ -5020,8 +5020,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5530,
-     "vertices": 6182,
+     "triangles": 5286,
+     "vertices": 6020,
      "bbox": {
       "min": [
        -0.01442,
@@ -5163,10 +5163,10 @@
     0.2144,
     0.0
    ],
-   "triangles": 23305
+   "triangles": 21555
   },
   "full": {
-   "bytes": 1064992,
+   "bytes": 865248,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1569,
@@ -5232,8 +5232,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 8158,
-     "vertices": 13850,
+     "triangles": 5039,
+     "vertices": 8105,
      "bbox": {
       "min": [
        -0.014281,
@@ -5241,8 +5241,8 @@
        -0.0054
       ],
       "max": [
-       0.19262,
-       0.245036,
+       0.188068,
+       0.245003,
        0.0
       ]
      },
@@ -5295,8 +5295,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 6223,
-     "vertices": 6949,
+     "triangles": 5347,
+     "vertices": 6213,
      "bbox": {
       "min": [
        -0.014435,
@@ -5438,12 +5438,12 @@
     0.2144,
     0.0
    ],
-   "triangles": 29449
+   "triangles": 25454
   }
  },
  "cut_ulna": {
   "low": {
-   "bytes": 761028,
+   "bytes": 782664,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1399,
@@ -5509,17 +5509,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 4284,
-     "vertices": 7202,
+     "triangles": 4803,
+     "vertices": 7440,
      "bbox": {
       "min": [
-       -0.009911,
+       -0.014379,
        0.00606,
        -0.0054
       ],
       "max": [
-       0.202271,
-       0.262766,
+       0.202275,
+       0.262753,
        0.0
       ]
      },
@@ -5572,8 +5572,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5164,
-     "vertices": 5662,
+     "triangles": 5231,
+     "vertices": 6071,
      "bbox": {
       "min": [
        -0.016635,
@@ -5715,10 +5715,10 @@
     0.238,
     0.0016
    ],
-   "triangles": 21778
+   "triangles": 22364
   },
   "medium": {
-   "bytes": 847376,
+   "bytes": 849072,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1597,
@@ -5784,16 +5784,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 5099,
-     "vertices": 8445,
+     "triangles": 5500,
+     "vertices": 8540,
      "bbox": {
       "min": [
-       -0.014194,
+       -0.016627,
        0.006043,
        -0.0054
       ],
       "max": [
-       0.202216,
+       0.202219,
        0.262729,
        0.0
       ]
@@ -5847,12 +5847,12 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 5349,
-     "vertices": 5919,
+     "triangles": 5040,
+     "vertices": 5985,
      "bbox": {
       "min": [
        -0.016669,
-       0.005844,
+       0.005843,
        -0.0054
       ],
       "max": [
@@ -5990,10 +5990,10 @@
     0.238,
     0.0016
    ],
-   "triangles": 24112
+   "triangles": 24204
   },
   "full": {
-   "bytes": 1097820,
+   "bytes": 1000828,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 1863,
@@ -6059,16 +6059,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 7684,
-     "vertices": 13050,
+     "triangles": 6361,
+     "vertices": 9905,
      "bbox": {
       "min": [
-       -0.016478,
+       -0.0144,
        0.006047,
        -0.0054
       ],
       "max": [
-       0.202215,
+       0.202219,
        0.262723,
        0.0
       ]
@@ -6122,8 +6122,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 6250,
-     "vertices": 6814,
+     "triangles": 5952,
+     "vertices": 7015,
      "bbox": {
       "min": [
        -0.016669,
@@ -6265,12 +6265,12 @@
     0.238,
     0.0016
    ],
-   "triangles": 30848
+   "triangles": 29227
   }
  },
  "cut_hand_3": {
   "low": {
-   "bytes": 1710472,
+   "bytes": 1593068,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2879,
@@ -6333,17 +6333,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 9216,
-     "vertices": 15730,
+     "triangles": 7244,
+     "vertices": 11820,
      "bbox": {
       "min": [
-       -0.022063,
-       0.001738,
+       -0.02207,
+       0.001753,
        -0.0018
       ],
       "max": [
-       0.132063,
-       0.529751,
+       0.13207,
+       0.526583,
        0.0
       ]
      },
@@ -6393,12 +6393,12 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13904,
-     "vertices": 15270,
+     "triangles": 13726,
+     "vertices": 15144,
      "bbox": {
       "min": [
        -0.022443,
-       0.001738,
+       0.001753,
        -0.0018
       ],
       "max": [
@@ -6489,10 +6489,10 @@
      ]
     }
    },
-   "triangles": 48720
+   "triangles": 46570
   },
   "medium": {
-   "bytes": 2322700,
+   "bytes": 2066744,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4145,
@@ -6555,17 +6555,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14114,
-     "vertices": 24160,
+     "triangles": 10070,
+     "vertices": 16290,
      "bbox": {
       "min": [
-       -0.022304,
-       0.001723,
+       -0.022079,
+       0.001739,
        -0.0018
       ],
       "max": [
-       0.132304,
-       0.530403,
+       0.132079,
+       0.528176,
        0.0
       ]
      },
@@ -6615,8 +6615,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 15972,
-     "vertices": 17402,
+     "triangles": 15194,
+     "vertices": 17018,
      "bbox": {
       "min": [
        -0.022608,
@@ -6711,10 +6711,10 @@
      ]
     }
    },
-   "triangles": 67134
+   "triangles": 62312
   },
   "full": {
-   "bytes": 3209544,
+   "bytes": 2840368,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 6221,
@@ -6777,17 +6777,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 18346,
-     "vertices": 31320,
+     "triangles": 12746,
+     "vertices": 20510,
      "bbox": {
       "min": [
-       -0.022452,
+       -0.022015,
        0.001716,
        -0.0018
       ],
       "max": [
-       0.132452,
-       0.528343,
+       0.132015,
+       0.528425,
        0.0
       ]
      },
@@ -6837,8 +6837,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 18080,
-     "vertices": 19796,
+     "triangles": 16704,
+     "vertices": 18920,
      "bbox": {
       "min": [
        -0.022639,
@@ -6933,12 +6933,12 @@
      ]
     }
    },
-   "triangles": 98244
+   "triangles": 91268
   }
  },
  "cut_hand_1": {
   "low": {
-   "bytes": 1249672,
+   "bytes": 1170332,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2179,
@@ -7001,17 +7001,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 6386,
-     "vertices": 11030,
+     "triangles": 5454,
+     "vertices": 9090,
      "bbox": {
       "min": [
-       -0.022143,
+       -0.022154,
        0.002202,
        -0.0018
       ],
       "max": [
-       0.132143,
-       0.338358,
+       0.132154,
+       0.338391,
        0.0
       ]
      },
@@ -7061,12 +7061,12 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 10576,
-     "vertices": 11586,
+     "triangles": 9924,
+     "vertices": 10974,
      "bbox": {
       "min": [
        -0.022157,
-       0.002192,
+       0.002191,
        -0.0018
       ],
       "max": [
@@ -7157,10 +7157,10 @@
      ]
     }
    },
-   "triangles": 34722
+   "triangles": 33138
   },
   "medium": {
-   "bytes": 1680644,
+   "bytes": 1491756,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2986,
@@ -7223,17 +7223,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10492,
-     "vertices": 18040,
+     "triangles": 7374,
+     "vertices": 12100,
      "bbox": {
       "min": [
-       -0.022559,
-       0.002189,
+       -0.02194,
+       0.002192,
        -0.0018
       ],
       "max": [
-       0.132559,
-       0.338854,
+       0.13194,
+       0.338829,
        0.0
       ]
      },
@@ -7283,8 +7283,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 11882,
-     "vertices": 13032,
+     "triangles": 11398,
+     "vertices": 12760,
      "bbox": {
       "min": [
        -0.022567,
@@ -7379,10 +7379,10 @@
      ]
     }
    },
-   "triangles": 47508
+   "triangles": 43906
   },
   "full": {
-   "bytes": 2321916,
+   "bytes": 2056840,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4576,
@@ -7445,17 +7445,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14514,
-     "vertices": 24560,
+     "triangles": 10164,
+     "vertices": 16440,
      "bbox": {
       "min": [
-       -0.022497,
-       0.002127,
+       -0.022286,
+       0.002128,
        -0.0018
       ],
       "max": [
-       0.132497,
-       0.339086,
+       0.132286,
+       0.339082,
        0.0
       ]
      },
@@ -7505,8 +7505,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13386,
-     "vertices": 14846,
+     "triangles": 12906,
+     "vertices": 14642,
      "bbox": {
       "min": [
        -0.022552,
@@ -7601,12 +7601,12 @@
      ]
     }
    },
-   "triangles": 68202
+   "triangles": 63372
   }
  },
  "cut_foot_1": {
   "low": {
-   "bytes": 1779752,
+   "bytes": 1646528,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3029,
@@ -7669,16 +7669,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10894,
-     "vertices": 18260,
+     "triangles": 9150,
+     "vertices": 14500,
      "bbox": {
       "min": [
-       -0.027795,
+       -0.028092,
        0.002315,
        -0.0018
       ],
       "max": [
-       0.137795,
+       0.138092,
        0.400087,
        0.0
       ]
@@ -7729,16 +7729,16 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 14944,
-     "vertices": 16294,
+     "triangles": 14122,
+     "vertices": 15784,
      "bbox": {
       "min": [
-       -0.028095,
+       -0.028092,
        0.001971,
        -0.0018
       ],
       "max": [
-       0.138095,
+       0.138092,
        0.400134,
        -0.0002
       ]
@@ -7825,10 +7825,10 @@
      ]
     }
    },
-   "triangles": 50216
+   "triangles": 47650
   },
   "medium": {
-   "bytes": 2401488,
+   "bytes": 2050108,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4356,
@@ -7891,16 +7891,16 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 17130,
-     "vertices": 28680,
+     "triangles": 11892,
+     "vertices": 18680,
      "bbox": {
       "min": [
-       -0.027941,
+       -0.027801,
        0.002195,
        -0.0018
       ],
       "max": [
-       0.137941,
+       0.137801,
        0.400004,
        0.0
       ]
@@ -7951,8 +7951,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 16344,
-     "vertices": 17860,
+     "triangles": 14820,
+     "vertices": 16834,
      "bbox": {
       "min": [
        -0.028241,
@@ -8047,10 +8047,10 @@
      ]
     }
    },
-   "triangles": 68436
+   "triangles": 61674
   },
   "full": {
-   "bytes": 3326808,
+   "bytes": 2866344,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 7146,
@@ -8113,17 +8113,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 22644,
-     "vertices": 37990,
+     "triangles": 15906,
+     "vertices": 24920,
      "bbox": {
       "min": [
-       -0.028249,
+       -0.02811,
        0.002023,
        -0.0018
       ],
       "max": [
-       0.138249,
-       0.40069,
+       0.13811,
+       0.400688,
        0.0
       ]
      },
@@ -8173,17 +8173,17 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 18882,
-     "vertices": 20694,
+     "triangles": 16692,
+     "vertices": 19276,
      "bbox": {
       "min": [
        -0.028282,
-       0.001996,
+       0.001997,
        -0.0018
       ],
       "max": [
        0.138282,
-       0.400687,
+       0.400688,
        -0.0002
       ]
      },
@@ -8269,12 +8269,12 @@
      ]
     }
    },
-   "triangles": 100956
+   "triangles": 92028
   }
  },
  "cut_foot_3": {
   "low": {
-   "bytes": 1351416,
+   "bytes": 1305812,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2418,
@@ -8337,17 +8337,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 6310,
-     "vertices": 10890,
+     "triangles": 5458,
+     "vertices": 8990,
      "bbox": {
       "min": [
-       -0.020143,
-       0.003069,
+       -0.02009,
+       0.003024,
        -0.0018
       ],
       "max": [
-       0.130143,
-       0.421444,
+       0.13009,
+       0.421446,
        0.0
       ]
      },
@@ -8397,8 +8397,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 10602,
-     "vertices": 11642,
+     "triangles": 10816,
+     "vertices": 11910,
      "bbox": {
       "min": [
        -0.020486,
@@ -8493,10 +8493,10 @@
      ]
     }
    },
-   "triangles": 38658
+   "triangles": 38020
   },
   "medium": {
-   "bytes": 1761876,
+   "bytes": 1600436,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3241,
@@ -8559,17 +8559,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 9744,
-     "vertices": 16770,
+     "triangles": 7132,
+     "vertices": 11740,
      "bbox": {
       "min": [
-       -0.019932,
+       -0.019858,
        0.003034,
        -0.0018
       ],
       "max": [
-       0.129932,
-       0.421968,
+       0.129858,
+       0.421964,
        0.0
       ]
      },
@@ -8619,16 +8619,16 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 11974,
-     "vertices": 13148,
+     "triangles": 11648,
+     "vertices": 13018,
      "bbox": {
       "min": [
-       -0.020727,
+       -0.020726,
        0.00297,
        -0.0018
       ],
       "max": [
-       0.130727,
+       0.130726,
        0.421986,
        -0.0002
       ]
@@ -8715,10 +8715,10 @@
      ]
     }
    },
-   "triangles": 50770
+   "triangles": 47832
   },
   "full": {
-   "bytes": 2445812,
+   "bytes": 2223640,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5153,
@@ -8781,17 +8781,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13862,
-     "vertices": 23520,
+     "triangles": 10020,
+     "vertices": 16240,
      "bbox": {
       "min": [
-       -0.02052,
-       0.002679,
+       -0.020479,
+       0.002754,
        -0.0018
       ],
       "max": [
-       0.13052,
-       0.422125,
+       0.130479,
+       0.422111,
        0.0
       ]
      },
@@ -8841,8 +8841,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13600,
-     "vertices": 15256,
+     "triangles": 13388,
+     "vertices": 15206,
      "bbox": {
       "min": [
        -0.020669,
@@ -8937,12 +8937,12 @@
      ]
     }
    },
-   "triangles": 74336
+   "triangles": 70282
   }
  },
  "cut_hand_2": {
   "low": {
-   "bytes": 1626032,
+   "bytes": 1536664,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2562,
@@ -9005,17 +9005,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 8988,
-     "vertices": 15340,
+     "triangles": 7824,
+     "vertices": 12880,
      "bbox": {
       "min": [
-       -0.021972,
-       0.002376,
+       -0.021954,
+       0.002769,
        -0.0018
       ],
       "max": [
-       0.131972,
-       0.512551,
+       0.131954,
+       0.512358,
        0.0
       ]
      },
@@ -9065,12 +9065,12 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13066,
-     "vertices": 14612,
+     "triangles": 12496,
+     "vertices": 13910,
      "bbox": {
       "min": [
        -0.023115,
-       0.002667,
+       0.002375,
        -0.0018
       ],
       "max": [
@@ -9161,10 +9161,10 @@
      ]
     }
    },
-   "triangles": 45886
+   "triangles": 44152
   },
   "medium": {
-   "bytes": 2201208,
+   "bytes": 1973184,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3755,
@@ -9227,17 +9227,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13756,
-     "vertices": 23440,
+     "triangles": 10186,
+     "vertices": 16510,
      "bbox": {
       "min": [
-       -0.023083,
-       0.002509,
+       -0.022146,
+       0.002754,
        -0.0018
       ],
       "max": [
-       0.133083,
-       0.513127,
+       0.132146,
+       0.512896,
        0.0
       ]
      },
@@ -9287,8 +9287,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 14826,
-     "vertices": 16440,
+     "triangles": 14132,
+     "vertices": 15912,
      "bbox": {
       "min": [
        -0.023179,
@@ -9383,10 +9383,10 @@
      ]
     }
    },
-   "triangles": 62910
+   "triangles": 58646
   },
   "full": {
-   "bytes": 2993564,
+   "bytes": 2690504,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5753,
@@ -9449,17 +9449,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 18152,
-     "vertices": 30740,
+     "triangles": 13600,
+     "vertices": 21920,
      "bbox": {
       "min": [
-       -0.023283,
+       -0.022519,
        0.002631,
        -0.0018
       ],
       "max": [
-       0.133283,
-       0.513583,
+       0.132519,
+       0.513564,
        0.0
       ]
      },
@@ -9509,8 +9509,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 16502,
-     "vertices": 18434,
+     "triangles": 15382,
+     "vertices": 17558,
      "bbox": {
       "min": [
        -0.023365,
@@ -9605,12 +9605,12 @@
      ]
     }
    },
-   "triangles": 90918
+   "triangles": 85246
   }
  },
  "cut_foot_2": {
   "low": {
-   "bytes": 1454320,
+   "bytes": 1352844,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2812,
@@ -9673,17 +9673,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 6962,
-     "vertices": 12150,
+     "triangles": 5316,
+     "vertices": 8940,
      "bbox": {
       "min": [
-       -0.0177,
-       0.001764,
+       -0.018044,
+       0.001761,
        -0.0018
       ],
       "max": [
-       0.1277,
-       0.443663,
+       0.128044,
+       0.44378,
        0.0
       ]
      },
@@ -9733,8 +9733,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 11572,
-     "vertices": 12616,
+     "triangles": 11258,
+     "vertices": 12390,
      "bbox": {
       "min": [
        -0.018299,
@@ -9829,10 +9829,10 @@
      ]
     }
    },
-   "triangles": 41482
+   "triangles": 39522
   },
   "medium": {
-   "bytes": 1919268,
+   "bytes": 1721444,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3941,
@@ -9895,17 +9895,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10382,
-     "vertices": 17720,
+     "triangles": 7054,
+     "vertices": 11620,
      "bbox": {
       "min": [
-       -0.018838,
+       -0.018832,
        0.001866,
        -0.0018
       ],
       "max": [
-       0.128838,
-       0.445917,
+       0.128832,
+       0.445421,
        0.0
       ]
      },
@@ -9955,8 +9955,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13166,
-     "vertices": 14550,
+     "triangles": 12774,
+     "vertices": 14168,
      "bbox": {
       "min": [
        -0.018979,
@@ -10051,10 +10051,10 @@
      ]
     }
    },
-   "triangles": 55278
+   "triangles": 51558
   },
   "full": {
-   "bytes": 2605520,
+   "bytes": 2318044,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5905,
@@ -10117,17 +10117,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14084,
-     "vertices": 23960,
+     "triangles": 9446,
+     "vertices": 15310,
      "bbox": {
       "min": [
-       -0.019166,
+       -0.019101,
        0.001868,
        -0.0018
       ],
       "max": [
-       0.129166,
-       0.448795,
+       0.129101,
+       0.448914,
        0.0
       ]
      },
@@ -10177,8 +10177,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 15002,
-     "vertices": 16562,
+     "triangles": 14194,
+     "vertices": 15978,
      "bbox": {
       "min": [
        -0.019259,
@@ -10273,12 +10273,12 @@
      ]
     }
    },
-   "triangles": 79198
+   "triangles": 73752
   }
  },
  "cut_hand_4": {
   "low": {
-   "bytes": 1530764,
+   "bytes": 1407040,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2647,
@@ -10341,17 +10341,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 8274,
-     "vertices": 14210,
+     "triangles": 6444,
+     "vertices": 10620,
      "bbox": {
       "min": [
-       -0.019383,
+       -0.019328,
        0.002091,
        -0.0018
       ],
       "max": [
-       0.129383,
-       0.490272,
+       0.129328,
+       0.490256,
        0.0
       ]
      },
@@ -10401,17 +10401,17 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 12482,
-     "vertices": 13744,
+     "triangles": 11808,
+     "vertices": 13058,
      "bbox": {
       "min": [
-       -0.019337,
+       -0.019383,
        0.001969,
        -0.0018
       ],
       "max": [
-       0.129337,
-       0.49032,
+       0.129383,
+       0.490256,
        -0.0002
       ]
      },
@@ -10497,10 +10497,10 @@
      ]
     }
    },
-   "triangles": 43060
+   "triangles": 40556
   },
   "medium": {
-   "bytes": 2046884,
+   "bytes": 1843600,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3734,
@@ -10563,17 +10563,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 12028,
-     "vertices": 20500,
+     "triangles": 8778,
+     "vertices": 14240,
      "bbox": {
       "min": [
-       -0.019265,
-       0.002081,
+       -0.019333,
+       0.002088,
        -0.0018
       ],
       "max": [
-       0.129265,
-       0.491175,
+       0.129333,
+       0.491176,
        0.0
       ]
      },
@@ -10623,8 +10623,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13978,
-     "vertices": 15318,
+     "triangles": 13336,
+     "vertices": 14912,
      "bbox": {
       "min": [
        -0.019759,
@@ -10633,7 +10633,7 @@
       ],
       "max": [
        0.129759,
-       0.49118,
+       0.491179,
        -0.0002
       ]
      },
@@ -10719,10 +10719,10 @@
      ]
     }
    },
-   "triangles": 58554
+   "triangles": 54662
   },
   "full": {
-   "bytes": 2803852,
+   "bytes": 2508284,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5751,
@@ -10785,17 +10785,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 16574,
-     "vertices": 27940,
+     "triangles": 11938,
+     "vertices": 19210,
      "bbox": {
       "min": [
-       -0.019766,
+       -0.019568,
        0.002115,
        -0.0018
       ],
       "max": [
-       0.129766,
-       0.49182,
+       0.129568,
+       0.491822,
        0.0
       ]
      },
@@ -10845,8 +10845,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 16030,
-     "vertices": 17886,
+     "triangles": 14982,
+     "vertices": 17010,
      "bbox": {
       "min": [
        -0.019879,
@@ -10941,12 +10941,12 @@
      ]
     }
    },
-   "triangles": 84476
+   "triangles": 78792
   }
  },
  "cut_foot_4": {
   "low": {
-   "bytes": 1389936,
+   "bytes": 1309844,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2685,
@@ -11009,17 +11009,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 6598,
-     "vertices": 11340,
+     "triangles": 5164,
+     "vertices": 8420,
      "bbox": {
       "min": [
-       -0.021869,
+       -0.021996,
        0.005987,
        -0.0018
       ],
       "max": [
-       0.131869,
-       0.398766,
+       0.131996,
+       0.39864,
        0.0
       ]
      },
@@ -11069,8 +11069,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 10760,
-     "vertices": 11816,
+     "triangles": 10616,
+     "vertices": 11740,
      "bbox": {
       "min": [
        -0.022022,
@@ -11165,10 +11165,10 @@
      ]
     }
    },
-   "triangles": 40382
+   "triangles": 38804
   },
   "medium": {
-   "bytes": 1808692,
+   "bytes": 1625012,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3536,
@@ -11231,17 +11231,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10186,
-     "vertices": 17300,
+     "triangles": 7108,
+     "vertices": 11680,
      "bbox": {
       "min": [
-       -0.022403,
+       -0.02243,
        0.005405,
        -0.0018
       ],
       "max": [
-       0.132403,
-       0.399781,
+       0.13243,
+       0.399842,
        0.0
       ]
      },
@@ -11291,8 +11291,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 11914,
-     "vertices": 13300,
+     "triangles": 11464,
+     "vertices": 12850,
      "bbox": {
       "min": [
        -0.022533,
@@ -11387,10 +11387,10 @@
      ]
     }
    },
-   "triangles": 52796
+   "triangles": 49268
   },
   "full": {
-   "bytes": 2424648,
+   "bytes": 2178736,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 5437,
@@ -11453,17 +11453,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13238,
-     "vertices": 22510,
+     "triangles": 9334,
+     "vertices": 15180,
      "bbox": {
       "min": [
-       -0.022502,
+       -0.022504,
        0.004585,
        -0.0018
       ],
       "max": [
-       0.132502,
-       0.400043,
+       0.132504,
+       0.400062,
        0.0
       ]
      },
@@ -11513,8 +11513,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13512,
-     "vertices": 14938,
+     "triangles": 12822,
+     "vertices": 14526,
      "bbox": {
       "min": [
        -0.022519,
@@ -11523,7 +11523,7 @@
       ],
       "max": [
        0.132519,
-       0.400043,
+       0.400057,
        -0.0002
       ]
      },
@@ -11609,12 +11609,12 @@
      ]
     }
    },
-   "triangles": 74020
+   "triangles": 69426
   }
  },
  "cut_hand_5": {
   "low": {
-   "bytes": 1426860,
+   "bytes": 1348972,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2208,
@@ -11677,17 +11677,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 7204,
-     "vertices": 12440,
+     "triangles": 5840,
+     "vertices": 9700,
      "bbox": {
       "min": [
-       -0.018352,
-       0.003787,
+       -0.019185,
+       0.003744,
        -0.0018
       ],
       "max": [
-       0.128352,
-       0.432529,
+       0.129185,
+       0.432526,
        0.0
       ]
      },
@@ -11737,16 +11737,16 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 11952,
-     "vertices": 13144,
+     "triangles": 11946,
+     "vertices": 13112,
      "bbox": {
       "min": [
-       -0.019248,
+       -0.019224,
        0.003266,
        -0.0018
       ],
       "max": [
-       0.129248,
+       0.129224,
        0.432549,
        -0.0002
       ]
@@ -11833,10 +11833,10 @@
      ]
     }
    },
-   "triangles": 40106
+   "triangles": 38736
   },
   "medium": {
-   "bytes": 1843252,
+   "bytes": 1689704,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3111,
@@ -11899,8 +11899,8 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10594,
-     "vertices": 18170,
+     "triangles": 7934,
+     "vertices": 13090,
      "bbox": {
       "min": [
        -0.018767,
@@ -11909,7 +11909,7 @@
       ],
       "max": [
        0.128767,
-       0.432627,
+       0.432626,
        0.0
       ]
      },
@@ -11959,8 +11959,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 13322,
-     "vertices": 14694,
+     "triangles": 13202,
+     "vertices": 14698,
      "bbox": {
       "min": [
        -0.019361,
@@ -11969,7 +11969,7 @@
       ],
       "max": [
        0.129361,
-       0.432554,
+       0.432639,
        -0.0002
       ]
      },
@@ -12055,10 +12055,10 @@
      ]
     }
    },
-   "triangles": 52596
+   "triangles": 49816
   },
   "full": {
-   "bytes": 2523080,
+   "bytes": 2293064,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4543,
@@ -12121,17 +12121,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 14446,
-     "vertices": 24460,
+     "triangles": 10458,
+     "vertices": 17090,
      "bbox": {
       "min": [
-       -0.018954,
+       -0.019542,
        0.003104,
        -0.0018
       ],
       "max": [
-       0.128954,
-       0.432981,
+       0.129542,
+       0.432958,
        0.0
       ]
      },
@@ -12181,17 +12181,17 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 15238,
-     "vertices": 17104,
+     "triangles": 15022,
+     "vertices": 16868,
      "bbox": {
       "min": [
-       -0.019559,
+       -0.019546,
        0.002934,
        -0.0018
       ],
       "max": [
-       0.129559,
-       0.432976,
+       0.129546,
+       0.432958,
        -0.0002
       ]
      },
@@ -12277,12 +12277,12 @@
      ]
     }
    },
-   "triangles": 75674
+   "triangles": 71470
   }
  },
  "cut_foot_5": {
   "low": {
-   "bytes": 1288160,
+   "bytes": 1214340,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 2328,
@@ -12345,17 +12345,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 6464,
-     "vertices": 10970,
+     "triangles": 5128,
+     "vertices": 8300,
      "bbox": {
       "min": [
-       -0.030861,
+       -0.030993,
        0.001754,
        -0.0018
       ],
       "max": [
-       0.140861,
-       0.394457,
+       0.140993,
+       0.394267,
        0.0
       ]
      },
@@ -12405,8 +12405,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 9956,
-     "vertices": 10924,
+     "triangles": 10096,
+     "vertices": 11100,
      "bbox": {
       "min": [
        -0.031004,
@@ -12501,10 +12501,10 @@
      ]
     }
    },
-   "triangles": 37090
+   "triangles": 35894
   },
   "medium": {
-   "bytes": 1693336,
+   "bytes": 1480300,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 3265,
@@ -12567,17 +12567,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 10152,
-     "vertices": 17180,
+     "triangles": 6624,
+     "vertices": 10720,
      "bbox": {
       "min": [
-       -0.030568,
+       -0.028785,
        0.00182,
        -0.0018
       ],
       "max": [
-       0.140568,
-       0.394407,
+       0.138785,
+       0.394406,
        0.0
       ]
      },
@@ -12627,8 +12627,8 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 10742,
-     "vertices": 11876,
+     "triangles": 10424,
+     "vertices": 11570,
      "bbox": {
       "min": [
        -0.031373,
@@ -12723,10 +12723,10 @@
      ]
     }
    },
-   "triangles": 49200
+   "triangles": 45354
   },
   "full": {
-   "bytes": 2318044,
+   "bytes": 2052796,
    "parts": {
     "bc_articular_cartilage": {
      "triangles": 4815,
@@ -12789,17 +12789,17 @@
      ]
     },
     "bc_spongy_bone": {
-     "triangles": 13358,
-     "vertices": 22580,
+     "triangles": 9266,
+     "vertices": 14800,
      "bbox": {
       "min": [
-       -0.031083,
+       -0.03067,
        0.001746,
        -0.0018
       ],
       "max": [
-       0.141083,
-       0.394551,
+       0.14067,
+       0.394515,
        0.0
       ]
      },
@@ -12849,16 +12849,16 @@
      ]
     },
     "bc_yellow_marrow": {
-     "triangles": 12180,
-     "vertices": 13552,
+     "triangles": 11274,
+     "vertices": 12844,
      "bbox": {
       "min": [
-       -0.03146,
+       -0.031461,
        0.001746,
        -0.0018
       ],
       "max": [
-       0.14146,
+       0.141461,
        0.394597,
        -0.0002
       ]
@@ -12945,7 +12945,7 @@
      ]
     }
    },
-   "triangles": 71820
+   "triangles": 66822
   }
  }
 }
