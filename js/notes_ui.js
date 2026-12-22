@@ -1147,9 +1147,12 @@ class NotesFeature {
     const body = el( 'div', 'my-notes-body' );
     panel.append( head, find, body );
     $( 'app' ).append( panel );
-    // (redesign) it stands in the card's place: the card is hidden meanwhile, and the stage ends at it
+    // (redesign) it stands in the card's place: the card is hidden meanwhile, and the stage ends at it. A model that stood
+    // whole on the screen stands whole in what is left of it too, and goes back when My notes closes (if it was not moved)
+    const v = this.viewer, was = v.isWhole() ? { pose: v.poseNow(), far: v.controls.maxDistance, insets: { ...v.insets } } : null;
     document.body.classList.add( 'my-notes-open' );
     this.host.layout?.();
+    this.myView = was && v.areaMoved( was.insets ) && v.frameWhole() ? was : null;
     const key = ( e ) => {
       if ( e.key !== 'Escape' || openPage() ) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -1173,7 +1176,11 @@ class NotesFeature {
     m.off();
     m.el.remove();
     document.body.classList.remove( 'my-notes-open' );
-    this.host.layout?.();
+    const v = this.viewer, was = this.myView, goBack = was && v.framed === 'whole';
+    this.myView = null;
+    this.host.layout?.( true, ! goBack );
+    if ( was ) v.controls.maxDistance = was.far;
+    if ( goBack ) { v.framed = false; v.flyTo( was.pose ); }
     this.myBtn.setAttribute( 'aria-expanded', 'false' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'false' );
     const back = m.from && m.from.offsetParent ? m.from : this.myBtn;

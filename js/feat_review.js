@@ -497,6 +497,7 @@ class ReviewFeature {
     this.result = null;
     this.areview = null;
     this.renderStart();
+    this.model.standWhole();
     this.body.scrollTop = 0;
     this.body.onscroll?.();
     this.refreshDot();
@@ -614,6 +615,7 @@ class ReviewFeature {
     this.renderStart();
     this.syncPartButton();
     this.host.layout?.( true, true );
+    this.model.standWhole();
     // kept events are written and another tab's answers read; the page never waits for it (note 6)
     // (only while the dashboard is what shows: a round's last page stays)
     this.store.flush().then( () => { if ( this.open && ! this.top ) this.renderStart(); this.refreshDot(); }, () => {} );
@@ -661,6 +663,7 @@ class ReviewFeature {
     if ( on === was && page === old ) return;
     if ( on && ! was ) this.host.closeMenus?.();
     this.panel.dataset.page = page;
+    if ( on && this.viewer.framed === 'whole' ) this.viewer.framed = false; // (the round frames what it asks about)
     document.body.classList.toggle( 'rv-focus', on );
     this.host.layout?.( true, true );
   }

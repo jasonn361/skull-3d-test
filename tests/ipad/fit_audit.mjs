@@ -163,7 +163,9 @@ export function fitAudit( opt ) {
         const out = Math.max( f.left - v.l, v.r - f.right, f.top - v.t, v.b - f.bottom );
         if ( out > TOL ) add( 'spill', el, text, rect, { with: keyOf( F ), px: rnd( out ), box2: boxOf( f ) } );
         else {
-          const gap = Math.min( row.l - f.left, f.right - row.r ), rad = parseFloat( cs( F ).borderTopLeftRadius ) || 0;
+          // (a box that is only a line at one side, as a list's bracket, has no other side to touch)
+          const line = painted( F ) === 'border', drawn = ( side ) => ! line || parseFloat( cs( F )[ 'border' + side + 'Width' ] ) >= 0.5;
+          const gap = Math.min( drawn( 'Left' ) ? row.l - f.left : Infinity, drawn( 'Right' ) ? f.right - row.r : Infinity ), rad = parseFloat( cs( F ).borderTopLeftRadius ) || 0;
           if ( gap < 2 && ( rad >= 4 || F.matches( CONTROLS ) ) && f.width < 420 ) add( 'tight', el, text, rect, { with: keyOf( F ), px: rnd( gap ) } );
         }
       }

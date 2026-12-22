@@ -188,6 +188,44 @@ export const LAYOUT_CHECKS = [
     },
   },
   {
+    // (redesign, 2026-12-22: upright, the review's dashboard and My notes take the lower half of the screen; the top of the
+    // head stood past the screen's edge behind the layer buttons)
+    id: 'standwhole', title: 'A model that stood whole on the screen stands whole beside the review\'s dashboard and My notes, and goes back', query: '?section=mix-skull--bone-muscle',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      await p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.viewer.treesReady, null, { timeout: 90000 } );
+      const calm = async () => { await p.waitForTimeout( 700 ); await p.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } ).catch( () => {} ); };
+      // every part's points on the screen, against the model's free area
+      const state = () => p.evaluate( () => {
+        const v = window.skullApp.viewer, c = v.canvas.getBoundingClientRect(), ins = v.insets, q = v.poseNow(), P = v.camera.position.clone(); let l = 1e9, t = 1e9, r = - 1e9, b = - 1e9;
+        v.camera.updateMatrixWorld();
+        for ( const [ , x ] of v.parts ) { if ( ! x.mesh?.visible ) continue; const at = x.mesh.geometry.getAttribute( 'position' ); x.mesh.updateWorldMatrix( true, false );
+          for ( let i = 0, n = Math.max( 1, Math.floor( at.count / 80 ) ); i < at.count; i += n ) { P.fromBufferAttribute( at, i ).applyMatrix4( x.mesh.matrixWorld ).project( v.camera ); const X = ( P.x + 1 ) / 2 * c.width, Y = ( 1 - P.y ) / 2 * c.height; l = Math.min( l, X ); r = Math.max( r, X ); t = Math.min( t, Y ); b = Math.max( b, Y ); } }
+        return { box: [ l, t, r, b ].map( Math.round ), free: [ ins.left, ins.top, v.width - ins.right, v.height - ins.bottom ].map( Math.round ), pose: [ q.theta, q.phi, q.radius, ...q.target.toArray() ].map( ( x ) => + x.toFixed( 3 ) ), far: + v.controls.maxDistance.toFixed( 3 ) };
+      } );
+      const whole = ( s ) => s.box[ 0 ] >= s.free[ 0 ] - 2 && s.box[ 1 ] >= s.free[ 1 ] - 2 && s.box[ 2 ] <= s.free[ 2 ] + 2 && s.box[ 3 ] <= s.free[ 3 ] + 2;
+      const back = ( a, b ) => a.far === b.far && a.pose.every( ( x, i ) => Math.abs( x - b.pose[ i ] ) < 0.004 );
+      await calm(); const a = await state(); let s;
+      t.ok( whole( a ), 'the model opens whole', j( a ) );
+      await tap( p, '#btn-review', 900 ); await calm(); s = await state();
+      t.ok( whole( s ), 'the dashboard open: the whole model in the area left free', j( s ) );
+      await t.shot( 'dashboard' );
+      await p.evaluate( () => window.skullApp.review.begin() ); await calm(); await p.evaluate( () => window.skullApp.review.backToDash() ); await calm(); s = await state();
+      t.ok( whole( s ), 'back from a round of questions: whole again', j( s ) );
+      await L.closeReview( p ); await calm(); s = await state();
+      t.ok( back( a, s ), 'the review closed: the view is the one before it', j( [ a, s ] ) );
+      await tap( p, '#my-notes-quick', 900 ); await calm(); s = await state();
+      t.ok( whole( s ), 'My notes open: the whole model in the area left free', j( s ) );
+      await tap( p, '#my-notes-quick', 900 ); await calm(); s = await state();
+      t.ok( back( a, s ), 'My notes closed: the view is the one before it', j( [ a, s ] ) );
+      // come closer to something: the view is the student's own, no panel changes its distance
+      await p.evaluate( () => { const v = window.skullApp.viewer, q = v.poseNow(); v.flyTo( { ...q, radius: q.radius * 0.5 }, 0 ); } ); await calm(); const near = await state();
+      await tap( p, '#my-notes-quick', 900 ); await calm(); s = await state();
+      t.ok( Math.abs( s.pose[ 2 ] - near.pose[ 2 ] ) < 0.004, 'a view come closer to keeps its distance beside My notes', j( [ near.pose, s.pose ] ) );
+    },
+  },
+  {
     id: 'round', title: 'A round of questions fills the screen; leaving it goes back to where it was started', query: '?lang=vi',
     async run( t ) {
       const p = t.page;
@@ -222,7 +260,8 @@ export const LAYOUT_CHECKS = [
       await tap( p, '#review-exit', 900 ); s = await state(); t.ok( ! s.round && s.card, 'leaving goes back to that card', j( s ) );
       // a test asks once before it is given up
       await p.evaluate( () => window.skullApp.review.openPanel() ); await p.evaluate( () => window.skullApp.review.beginExam( 10 ) ); await p.waitForTimeout( 1200 );
-      const exit = ( await state() ).exit; await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 );
+      const exit = ( await state() ).exit; // (one question answered: which kind it is depends on the day)
+      for ( let i = 0; i < 4 && ! await L.visible( p, '#review-panel .rv-next' ); i ++ ) { await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 ); }
       await tap( p, '#review-exit', 300 ); s = await state(); t.ok( s.round && s.exit !== exit, 'leaving a running test asks once (' + s.exit.trim() + ')', j( s ) );
       await p.waitForTimeout( 4600 ); t.ok( ( await state() ).exit === exit, 'and stops asking after a few seconds' );
     },
@@ -317,7 +356,7 @@ export const LAYOUT_CHECKS = [
         await go( 'review', async () => { await click( p, '#btn-review' ); await p.waitForTimeout( 900 ); } );
         for ( const i of [ 1, 2, 3 ] ) await go( 'review ' + ( i + 1 ), () => p.evaluate( ( i ) => document.querySelectorAll( '.dash-nav-btn' )[ i ].click(), i ) );
         await go( 'question', async () => { await p.evaluate( () => { document.querySelectorAll( '.dash-nav-btn' )[ 0 ].click(); document.getElementById( 'review-start' ).click(); } ); await p.waitForTimeout( 900 ); } );
-        await go( 'answered', async () => { await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 ); } );
+        await go( 'answered', async () => { for ( let i = 0; i < 4 && ! await L.visible( p, '#review-panel .rv-next' ); i ++ ) { await L.answerStep( p, null ).catch( () => {} ); await p.waitForTimeout( 500 ); } } );
         await go( 'back on the card', async () => { await click( p, '#review-exit' ); await p.waitForTimeout( 400 ); await p.evaluate( () => { window.skullApp.review.close?.(); window.skullApp.pickFromList( 'clavicle_r' ); } ); await p.waitForTimeout( 1200 ); } );
         await go( 'new page', async () => { await click( p, '#card-tab-notes' ); await p.waitForTimeout( 400 ); await click( p, '#note-page-add' ); } );
         await go( 'note page', async () => { await p.evaluate( () => document.querySelectorAll( '.note-bg-row' )[ 3 ].click() ); await p.waitForSelector( '#np-more', { state: 'visible' } ); await p.waitForTimeout( 1000 ); } );

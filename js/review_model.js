@@ -61,6 +61,7 @@ export class ReviewModel {
   save() {
     const v = this.viewer;
     this.saved = {
+      whole: v.isWhole(), insets: { ...v.insets }, framed: v.framed, far: v.controls.maxDistance,
       part: v.selected,
       // the landmark she had open on its card (put back when the panel closes)
       landmark: this.app.landmarks && this.app.landmarks.active || null,
@@ -97,8 +98,16 @@ export class ReviewModel {
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
     v._pivotHold = s.hold;
+    v.framed = s.framed;
+    v.controls.maxDistance = s.far;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
     v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone() }, 0 );
+  }
+  // The dashboard: a model that stood whole on the screen stands whole in the part the panel leaves free too, from the
+  // side it was seen from. (Where the panel covers the whole screen, a phone, nothing moves.)
+  standWhole() {
+    const s = this.saved, v = this.viewer;
+    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( v._toFrame( s.pos.clone().sub( s.target ) ) );
   }
 
   // parts shown for one question are hidden again when it ends
@@ -186,6 +195,7 @@ export class ReviewModel {
     }
     if ( ball && this.clearOfBars( pose, ball ) ) v._pivotHold = entry.part;
     v.focusId = null;
+    if ( v.framed === 'whole' ) v.framed = false;
     v.flyTo( pose, ms );
   }
 
@@ -207,7 +217,10 @@ export class ReviewModel {
     const px = v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ); // CSS px of a metre seen from a metre
     const midX = ( ins.left + v.width - ins.right ) / 2, midY = ( ins.top + v.height - ins.bottom ) / 2;
     const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), p = new THREE.Vector3();
-    let changed = false;
+    // (a flight stops at the view's farthest distance: the pose is moved over for where it ends)
+    const most = v.controls.maxDistance;
+    let changed = pose.radius > most;
+    if ( changed ) pose.radius = most;
     for ( let pass = 0; pass < 4 && points.length; pass ++ ) {
       const eye = v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
       new THREE.Matrix4().lookAt( eye, pose.target, v.section.frame ).extractBasis( x, y, z ); // (a flight ends upright)
@@ -218,7 +231,7 @@ export class ReviewModel {
         left = Math.min( left, sx ); right = Math.max( right, sx ); top = Math.min( top, sy ); bottom = Math.max( bottom, sy ); far = Math.max( far, d );
       }
       const size = Math.max( ( right - left ) / ( free.right - free.left ), ( bottom - top ) / ( free.bottom - free.top ) );
-      if ( size > 1.001 ) { pose.radius *= size; changed = true; continue; } // (measured again from there)
+      if ( size > 1.001 && pose.radius < most ) { pose.radius = Math.min( most, pose.radius * size ); changed = true; continue; } // (measured again from there)
       const over = ( a, b, from, to ) => ( a < from ? from - a : b > to ? to - b : 0 );
       const dx = over( left, right, free.left, free.right ), dy = over( top, bottom, free.top, free.bottom );
       if ( Math.abs( dx ) < 0.5 && Math.abs( dy ) < 0.5 ) break;
@@ -301,6 +314,7 @@ export class ReviewModel {
     }
     this.lastFrame = { theta: pose.theta, phi: pose.phi, share: best.share };
     v.focusId = null;
+    if ( v.framed === 'whole' ) v.framed = false;
     v.flyTo( pose, ms );
     // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
     // there when something covers the asked part

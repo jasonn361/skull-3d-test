@@ -1663,7 +1663,36 @@ export class Viewer {
   reframe( ms = 350 ) {
     if ( ! this.framed || ! this.level || ! this.shownCount() ) return false;
     const d = this._direction();
+    if ( this.framed === 'whole' ) return this.frameWhole( d, ms );
     return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+
+  // ---- (redesign) a panel takes part of the screen for a while: My notes, the review's dashboard ----
+  // The whole model stands on the screen (no part framed or shown alone): as far away as the home view would be from this
+  // side, or farther.
+  isWhole() {
+    if ( this.framed || this.focusId || this.keeping || ! this.level || this.stressCount !== 1 || this._soloPart() ) return false;
+    const pose = this.poseNow(), fit = this.fitOutline( pose.theta, pose.phi, this.section.homeFill );
+    return !! fit && pose.radius > 0.95 * fit.radius;
+  }
+  // The whole model in the free area as it is now, from the side given (else the one it is seen from). Upright a panel leaves
+  // half of the screen: the top of a head stood past its edge. That can be farther back than a pinch goes: the limit follows.
+  frameWhole( dir = this._direction(), ms = 350 ) {
+    const { theta, phi } = dir, fit = this.fitOutline( theta, phi, Math.max( this.section.homeFill, 0.92 ) ); // (little room: smaller margins than the home view's)
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = 'whole';
+    this.controls.maxDistance = Math.max( this.controls.maxDistance, fit.radius );
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms );
+    return true;
+  }
+  // the free area is another one than it was then
+  areaMoved( then ) { return [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( then[ k ] || 0 ) - ( this.insets[ k ] || 0 ) ) > 0.5 ); }
+  // where the camera is, or where a flight in progress will end
+  poseNow() {
+    if ( this.tween ) { const b = this.tween.b; return { theta: b.theta, phi: b.phi, radius: b.radius, target: b.target.clone() }; }
+    const c = this.controls, s = this._toFrame( this.camera.position.clone().sub( c.target ) );
+    return { theta: s.theta, phi: s.phi, radius: s.radius, target: c.target.clone() };
   }
   // The gesture that has just ended was a tap (main.js, wirePointer: at most 8 px within 300 ms)
   // that went down at ( x, y ). It picks what was under the pointer when it LANDED, seen from the
