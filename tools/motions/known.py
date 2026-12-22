@@ -217,18 +217,20 @@ FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': 
 BEHIND, SOLE, ASIDE = [-0.45, 0.15, -0.88], [0.25, -0.85, 0.46], [-1, 0, 0]
 SEEN_FROM = {
     BACK: dict.fromkeys(['splenius_capitis', 'splenius_cervicis', 'iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'interspinales',
-                         'rhomboid_major', 'rhomboid_minor', 'serratus_posterior_superior', 'serratus_posterior_inferior'], [*BEHIND, 0]),
+                         'rhomboid_major', 'rhomboid_minor', 'serratus_posterior_superior', 'serratus_posterior_inferior'], [*BEHIND, 0.5]),
     LEG: {**dict.fromkeys(['piriformis', 'superior_gemellus', 'inferior_gemellus', 'quadratus_femoris', 'obturator_externus'], BEHIND), 'tibialis_posterior': [0.4, 0.1, -0.91], 'flexor_hallucis_longus': [0.8, 0.05, -0.6],
-          'popliteus': [*BEHIND, 0],
+          'popliteus': [*BEHIND, 0.5],
           'gluteus_maximus': [-0.9, 0.1, -0.45, 0.75],   # (from behind the raised thigh points away: a buttock with a foot under it)
           **dict.fromkeys(['abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi', 'quadratus_plantae', 'lumbricals', 'flexor_hallucis_brevis',
                            'adductor_hallucis', 'flexor_digiti_minimi_brevis', 'plantar_interossei'], SOLE)},
     # the voice box and the throat: the side where the fewest parts lie before them (from behind, as some atlases draw them,
-    # stands the whole nape, whose tendons and bones stay solid); the neck's short muscles from behind
+    # stands the whole nape, whose tendons and bones stay solid); the neck's short muscles from behind, the scalenes and the
+    # omohyoid from the side (the page took a look from below, up through the open chest, where no more than they lie)
     NECK: {'cricothyroid': [-0.8, 0.1, 0.6], 'oblique_arytenoid': [-0.8, 0.1, 0.6], 'transverse_arytenoid': [0, 0, 1],
            **dict.fromkeys(['posterior_crico_arytenoid', 'lateral_crico_arytenoid', 'thyro_arytenoid'], ASIDE),
            **dict.fromkeys([f'{x}_pharyngeal_constrictor' for x in ('superior', 'middle', 'inferior')], ASIDE),
-           **dict.fromkeys(['rectus_capitis_posterior_major', 'rectus_capitis_posterior_minor', 'obliquus_capitis_superior', 'obliquus_capitis_inferior'], [*BEHIND, 0]),
+           **dict.fromkeys(['rectus_capitis_posterior_major', 'rectus_capitis_posterior_minor', 'obliquus_capitis_superior', 'obliquus_capitis_inferior'], [*BEHIND, 0.5]),
+           **dict.fromkeys(['omohyoid', 'scalenus_anterior', 'scalenus_medius', 'scalenus_posterior'], ASIDE), 'longus_colli': [-0.7, -0.45, 0.55],
            'sternothyroid': [-0.4, 0, 0.92]},   # (from the front, through the sternohyoid)
     SKULL: {'geniohyoid': [-0.9, 0, 0.45, 0.5],   # (it draws the hyoid forwards: seen from the side)
             'medial_pterygoid': ASIDE},   # (on the inner side of the jaw's angle)
