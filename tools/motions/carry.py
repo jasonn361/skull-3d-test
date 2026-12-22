@@ -76,7 +76,7 @@ OVER = {'muscle.platysma': [['mandible'], ['clavicle', 'manubrium', 'scapula']]}
 # (found with tests/motion_clip.mjs: the levator scapulae and the rhomboids came off it into their neighbours; the trapezius at 2
 # let the upper corner of the shoulder blade through; the platysma a little sooner than evenly, like the straps under it)
 POWER = {'muscle.levator_scapulae': 2, 'muscle.rhomboid_major': 2, 'muscle.rhomboid_minor': 2, 'muscle.trapezius': 1.5, 'muscle.platysma': 0.8}
-SLIPS = {'muscle.serratus_anterior_r': range(1, 10)}   # (the ribs of its origin, as on its card)
+SLIPS = {'muscle.serratus_anterior_r': range(1, 10)}   # (the ribs its slips lie on in the model; its card names the first eight, its fact's bones only rib 1)
 
 
 def thin(P, step):
