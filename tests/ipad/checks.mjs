@@ -1529,9 +1529,11 @@ export const CHECKS = [
             const kinds = f.saved.kinds;
             f.saved.kinds = [ 'point_it' ];
             f.saved.scope = 'custom'; f.saved.focus = 'bone:humerus';
-            f.beginQuiz( 'quick' );
+            // (one of its 24 "tap it" questions asks for the whole bone: a quiz that happens to open with that one is
+            // drawn again, 2026-12-22; until then this check failed by chance about once in 24 runs)
+            let v = null;
+            for ( let i = 0; i < 9 && v?.mark?.type !== 'landmark'; i ++ ) { f.beginQuiz( 'quick' ); v = f.seq?.current(); }
             f.saved.kinds = kinds;
-            const v = f.seq?.current();
             await new Promise( ( ok ) => setTimeout( ok, 1500 ) );
             const d = lm.regions.display;
             return { kind: v?.kind, type: v?.mark?.type, ids: d.ids.length, names: d.names, part: d.part };
