@@ -2834,9 +2834,10 @@ class NotePage {
       // (a picture of the part whose view is not read yet is not one more to make)
       for ( const b of [ ...this.boxes.values() ] ) if ( b.pic && ! this.picViews.has( b.pic.id ) ) await this.picUrl( b.pic.id );
       if ( ! pic && ! this.closed ) pic = this.pinPicFor( f );
-      if ( ! pic && ! this.closed ) {
+      const first = waiting()[ 0 ];   // (none: undone meanwhile)
+      if ( ! pic && ! this.closed && first ) {
         show();
-        const tool = this.ink.tool, made = await this.snapFull( true, waiting()[ 0 ].cam );
+        const tool = this.ink.tool, made = await this.snapFull( true, first.cam );
         // the new picture lands chosen (which takes the text tool): the pen in use stays
         if ( ! this.closed && this.ink.tool !== tool ) { this.closePopup && this.closePopup(); this.dev.tool = tool; this.ink.setTool( { tool } ); this.saveDevice(); this.syncTools(); }
         if ( made && made !== true ) { pic = made; f.pinPic = pic.hlc; }
