@@ -1599,13 +1599,14 @@ export class Viewer {
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The
   // parts shown from now on are kept: a pick from the list adds to them (see frameShown).
-  isolate( id ) {
+  // (ids: the parts that stay with it, a landmark's organ)
+  isolate( id, ids = [ id ] ) {
     if ( ! this.parts.has( id ) ) return;
     const dir = this._direction();
     // (person, 2026-12-17: in a view with layers, "only this" hides only the other parts of the part's own
     // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
     const kind = this._spreadKind( id );
-    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
+    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = ! ids.includes( k );
     if ( this._away( this.parts.get( id ).def ) ) this._lent = id;
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;

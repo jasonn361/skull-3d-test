@@ -1037,10 +1037,9 @@ def scaled(p, by_level):
     return out
 
 
-def fields(member, only=None, trial=False, shapes=None):
-    """every row's field on each of its parts: [(row, part, field), ...] (shapes: {part: (points, triangles)} in place of the built models)"""
-    rid = member + '_organs'
-    R, out = Round(rid, shapes), []
+def fields(R, member, only=None, trial=False):
+    """every row's field on each of its parts: [(row, part, field), ...]"""
+    out = []
     for row in ROWS[member]:
         if only and only not in row[0]:
             continue
@@ -1081,9 +1080,56 @@ def colours(found):
     return out
 
 
+# What stands round a landmark when it is looked at: the rest of its organ (the page takes the other organs away when they lie
+# over it, js/feat_landmarks.js organOf)
+BRONCHI = tuple(dict.fromkeys(r[1] for r in ROWS['thorax'] if 'bronchus' in r[1]))
+ORGANS = ((RA, LA, RV, LV), (TV, MV, PV, AV), (RS, RM, RI), (LS, LI), BRONCHI)
+WAYS = unit(np.array([w for w in np.ndindex(3, 3, 3) if w != (1, 1, 1)], dtype=float) - 1)
+STRAIGHT = 1.2                                       # front, back, the sides, above and below count this much more: the views of the books
+
+
+def seen_from(R, p, field):
+    """(point, direction) for the record of a painted place. The page looks at a landmark along the record's direction and writes its
+    name at the record's point: the direction is the one of WAYS from which most of the paint shows with the rest of the organ in
+    place (when none shows a fair part of it, with the part alone), the point the middle of what shows from there"""
+    import trimesh
+    inside = (field[p.f] < 0).all(1) if (field[p.f] < 0).all(1).any() else (field[p.f] < 0).any(1)
+    a, b, c = (p.v[p.f[inside, k]] for k in range(3))
+    n = np.cross(b - a, c - a); area = np.linalg.norm(n, axis=1) / 2; mid = (a + b + c) / 3
+    ok = area > 0; n, area, mid = n[ok] / (2 * area[ok, None]), area[ok], mid[ok]
+    if len(mid) > 900:                                                                          # (evenly over the area, always the same ones)
+        i = np.searchsorted(np.cumsum(area) / area.sum(), (np.arange(900) + 0.5) / 900)
+        n, mid, area = n[i], mid[i], np.full(len(i), area.sum() / len(i))
+    company = next((o for o in ORGANS if p.id in o), (p.id,))
+
+    def shown(parts):
+        def make():
+            vs, fs, k = [], [], 0
+            for q in parts:
+                vs.append(R.part(q).v); fs.append(R.part(q).f + k); k += len(vs[-1])
+            return trimesh.Trimesh(np.concatenate(vs), np.concatenate(fs), process=False)
+        mesh = R.kept(('company', parts), make)
+        faces = np.clip(n @ WAYS.T, 0, None)
+        i, w = np.nonzero(faces > 0.05)
+        free = np.zeros(faces.shape, bool)
+        free[i, w] = ~mesh.ray.intersects_any(mid[i] + 0.0003 * n[i], WAYS[w])
+        return free, (faces * free * area[:, None]).sum(0)
+    free, much = shown(company)
+    alone, most = shown((p.id,)) if company != (p.id,) else (free, much)
+    if much.max() < 0.3 * most.max():
+        free, much = alone, most
+    w = int((much * np.where(np.abs(WAYS).max(1) > 0.99, STRAIGHT, 1)).argmax()); d = WAYS[w]
+    m = free[:, w]
+    if not m.any():
+        return None
+    middle = np.average(mid[m], axis=0, weights=area[m]); off_ = mid[m] - middle; off_ -= np.outer(off_ @ d, d)
+    return mid[m][np.linalg.norm(off_, axis=1).argmin()], d
+
+
 def main(member, only=None, dump=None):
     rid = member + '_organs'
-    found = fields(member, only, trial=bool(only or dump))
+    R = Round(rid)
+    found = fields(R, member, only, trial=bool(only or dump))
     if dump:
         np.savez_compressed(dump, **{f'{row[0]}@{p.id}': f[p.corner].astype(np.float32) for row, p, f in found})
     if only or dump:
@@ -1092,21 +1138,23 @@ def main(member, only=None, dump=None):
     Cf = SL.read(f'content/{rid}/cards.json'); Cf['cards'] = [c for c in Cf['cards'] if c.get('source') != TAG]
     own = {c['id']: c for c in Cf['cards']}
     facts = SL.read(f'content/{rid}/facts.json')['facts']                         # (their lines: landmark_facts.py)
-    L = SL.read(os.path.join(folder, 'landmarks.json')); R = SL.read(os.path.join(folder, 'landmark_regions.json'))
+    L = SL.read(os.path.join(folder, 'landmarks.json')); G = SL.read(os.path.join(folder, 'landmark_regions.json'))
     L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
-    R['marks'] = {}
+    G['marks'] = {}
     cards = {}
     for (row, p, f), colour in zip(found, colours(found)):
         cid, parts, vi, alt, en, en_alt, la, depth, rule, opt = row
         mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f)), colour)
         if mark is None:
             raise SystemExit(f'{cid} on {p.id}: empty on a level')
+        pn = seen_from(R, p, f) or pn
+        mark['a'] = [[*SL.r5(pn[0]), *[round(float(x), 3) for x in pn[1]]]]
         if opt.get('zone'):
             mark['k'], mark['z'] = 0, 0.2
         several = not isinstance(parts, str)
         first = not any(l['card'] == cid for l in L['landmarks'])
         lid = cid if not several or (opt.get('pair') and first) else f'{cid}@{p.id}'
-        R['marks'][lid] = mark
+        G['marks'][lid] = mark
         L['landmarks'].append({'id': lid, 'card': cid, 'part': p.id, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
                                'p': SL.r5(pn[0]), 'n': [round(float(x), 3) for x in pn[1]], 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
         if cid not in cards:
@@ -1122,10 +1170,10 @@ def main(member, only=None, dump=None):
             cards[cid] = card
     Cf['cards'] += list(cards.values())
     SL.write_landmarks(L, os.path.join(folder, 'landmarks.json'))
-    SL.write(R, os.path.join(folder, 'landmark_regions.json'))
+    SL.write(G, os.path.join(folder, 'landmark_regions.json'))
     if member == 'neck':                                                         # (the skull reads one regions file per level; its layers' members too)
         for lv in SL.LEVELS:
-            SL.write(dict(R, level=lv), os.path.join(folder, f'landmark_regions_{lv}.json'))
+            SL.write(dict(G, level=lv), os.path.join(folder, f'landmark_regions_{lv}.json'))
     SL.write(Cf, f'content/{rid}/cards.json')
     man['landmarks']['count'] = len(L['landmarks'])
     SL.write_pretty(man, reg['manifest'])

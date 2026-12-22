@@ -332,9 +332,14 @@ class LandmarkFeature {
     // a pelvis-wide item (card.whole: the inlet, the outlet, a joint between two bones) is shown on the whole
     // model: nothing spreads, no bone is left alone, and the view frames every bone from the item's side
     const whole = entry.card.whole === true;
+    // (an organ's landmark keeps the rest of its organ round it: the whole heart, without the lungs that lie over it; one
+    // that runs over several of its parts is looked at with them put together)
+    const organ = bone.def.layer === 'organ';
+    if ( organ && whole && this.viewer.apart.on ) this.viewer.setApart( false, 0 );
     const probing = source !== 'pin' && this.pins.focusPose( id );
-    const covered = probing && ! whole && this.pins.covered( id, probing );
-    if ( covered ) this.viewer.isolate( entry.part );
+    const beside = organ && probing ? this.organOf( entry, probing ) : null;
+    const covered = organ ? !! beside : probing && ! whole && this.pins.covered( id, probing );
+    if ( covered ) this.viewer.isolate( entry.part, beside?.ids );
 
     const previousAddress = this.addressed;
     this.addressed = ( source === 'url' && entry.card.depth !== 'core' ) || previousAddress === id ? id : null;
@@ -363,10 +368,30 @@ class LandmarkFeature {
     }
     if ( covered && ! this.noticed ) {
       this.noticed = true;
-      notice( () => fill( t( wordsFor( 'landmark_alone', bone.def ) ), { name: nameOf( bone.def ) } ), 12000 );
+      notice( () => beside?.ids.length > 1 ? fill( t( 'landmark_organ' ), { name: nameOf( beside.names ).toLocaleLowerCase( getLang() ) } )
+        : fill( t( wordsFor( 'landmark_alone', bone.def ) ), { name: nameOf( bone.def ) } ), 12000 );
     }
     this.sync();
     return true;
+  }
+
+  // What stays when other organs lie over a landmark, seen from this pose: all of them, or the largest of the part's
+  // groups in the list (the heart; one lung) that leaves four fifths of its paint in sight, or else half of it, or the
+  // part alone (the face a lobe turns to the next one). { ids, names }; null: all of them. The other layers do not
+  // count: they fade beside a pick.
+  organOf( entry, pose ) {
+    const v = this.viewer, kind = v._spreadKind( entry.part );
+    const drawn = [ ...v.parts ].filter( ( [ id, p ] ) => p.mesh && ! p.hidden && v._spreadKind( id ) === kind ).map( ( [ id ] ) => id );
+    const inSight = ( ids ) => { const x = this.pins.shown( entry.id, pose, ids.map( ( id ) => v.parts.get( id ).mesh ) ); return x && x.all !== null ? ( x.own ? x.all / x.own : 1 ) : null; };
+    const all = { ids: drawn, seen: inSight( drawn ) };
+    if ( all.seen === null ) return this.pins.covered( entry.id, pose ) ? { ids: [ entry.part ], names: v.parts.get( entry.part ).def } : null;
+    if ( all.seen >= 0.8 ) return null;
+    const groups = [ ...this.app.tree.ui.groups.values() ].filter( ( g ) => g.names && g.parts.includes( entry.part ) )
+      .map( ( g ) => ( { names: g.names, ids: g.parts.filter( ( id ) => drawn.includes( id ) ) } ) )
+      .filter( ( g ) => g.ids.length > 1 && g.ids.length < drawn.length ).sort( ( a, b ) => b.ids.length - a.ids.length );
+    for ( const g of groups ) if ( ( g.seen = inSight( g.ids ) ) >= 0.8 ) return g;
+    if ( all.seen >= 0.5 ) return null;
+    return groups.find( ( g ) => g.seen >= 0.5 ) || { ids: [ entry.part ], names: v.parts.get( entry.part ).def };
   }
 
   // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame

@@ -161,7 +161,11 @@ export class ReviewModel {
     const beside = others.filter( ( [ , p ] ) => layer( p.def ) === layer( def ) ), left = known && beside.length < others.length && pins.shown( id, pose, drawn( beside ) );
     let keep = left && clear( left ) ? beside : [];
     if ( keep.length ) elsewhere( left, beside );
-    else if ( turn ) {
+    else if ( def.layer === 'organ' ) {   // (the rest of its organ stays round it: the heart without the lungs)
+      const organ = this.app.landmarks.organOf( entry, pose )?.ids || [];
+      keep = beside.filter( ( [ part ] ) => organ.includes( part ) );
+    }
+    if ( ! keep.length && turn ) {
       const near = this.beside( entry.part );
       this.way = pins.wayPast( id, pose, drawn( beside ), { near, closest: closest( near ) } );
       if ( this.way ) keep = beside;

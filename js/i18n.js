@@ -219,6 +219,7 @@ const SECTION_TEXT = {
   landmark_none_part: {"vi": "Phần này chưa có mốc nào được đặt tên.", "en": "This part has no named landmarks yet."},
   landmark_none_core_part: {"vi": "Phần này không có mốc cốt lõi; chọn Đầy đủ để xem các mốc mở rộng.", "en": "This part has no core landmarks; choose Full detail to see the extra ones."},
   landmark_alone_part: {"vi": "Phần bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring part covers this landmark, so {name} is shown alone."},
+  landmark_organ: {"vi": "Phần khác che mốc này, nên đang chỉ hiện {name}.", "en": "Other parts cover this landmark. Shown now: {name}."},
   landmark_no_extra: {"vi": "Xương này không có mốc mở rộng: Đầy đủ cũng chính là Cốt lõi.", "en": "This bone has no extra landmarks: Full detail shows the same as Core."},
   mirror: {"vi": "Đối xứng", "en": "Mirror"},
   mirror_faint: {"vi": "Mờ", "en": "Faint"},

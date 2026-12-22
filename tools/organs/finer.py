@@ -25,7 +25,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-from landmarks import fields, log  # noqa: E402
+from landmarks import Round, fields, log  # noqa: E402
 from meshops import halve  # noqa: E402
 
 COLUMNS = (('POSITION', np.float32, 3), ('NORMAL', np.float32, 3), ('COLOR_0', np.uint16, 4), ('_SNORMAL', np.float32, 3), ('_AUX', np.float32, 4))
@@ -71,8 +71,8 @@ def write_bake(work, shapes, meta):
 
 def painted(member, shapes):
     """{part: (its fields as columns, one row per point; the points of the borders they draw)}"""
-    out = {}
-    for _, p, field in fields(member, shapes={pid: (v[:, :3], f) for pid, (v, f) in shapes.items()}):
+    out, R = {}, Round(member + '_organs', {pid: (v[:, :3], f) for pid, (v, f) in shapes.items()})
+    for _, p, field in fields(R, member):
         x, line = out.setdefault(p.id, ([], []))
         x.append(field[p.corner]); line.append(p.level(field))
     return {pid: (np.stack(x, 1), np.concatenate(line)) for pid, (x, line) in out.items()}
