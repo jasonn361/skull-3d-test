@@ -1527,6 +1527,58 @@ export const CHECKS = [
     },
   },
   {
+    // Narrow windows (found 2026-12-22 on 9.27.0): an iPad app in Split View or Slide Over, and a phone. The view row is a
+    // second row there and lay over the layer buttons and over Close of "See inside": neither could be tapped.
+    id: 'narrow', title: 'Narrow windows (Split View, phone): the layer buttons and Close of See inside can be tapped', query: '?section=mix-thorax--bone-muscle', orientations: [ 'portrait' ],
+    async run( t ) {
+      const p = t.page;
+      // half and two thirds of the iPads' screens, Slide Over (320, 375), phones
+      const SIZES = [ [ 678, 980 ], [ 639, 1322 ], [ 584, 776 ], [ 490, 1136 ], [ 430, 932 ], [ 375, 812 ], [ 320, 568 ] ];
+      const size = async ( page, w, h ) => { await page.setViewportSize( { width: w, height: h } ); await page.waitForTimeout( 400 ); };
+      // what a finger at the middle of each button reaches, and whether its text stands in one line inside the window
+      const reach = ( page, sel ) => page.evaluate( ( sel ) => [ ...document.querySelectorAll( sel ) ].filter( ( b ) => b.getClientRects().length ).map( ( b ) => {
+        const r = b.getBoundingClientRect(), hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+        const inside = r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+        return { name: b.textContent.trim() || b.id, ok: !! hit && b.contains( hit ) && inside && r.height <= 48, at: [ r.left, r.top, r.right, r.bottom ].map( Math.round ).join( ',' ), under: hit && ! b.contains( hit ) ? ( hit.id || hit.className || hit.tagName ) : '' };
+      } ), sel );
+      const bad = ( list ) => list.filter( ( b ) => ! b.ok ).map( ( b ) => b.name + ' at ' + b.at + ( b.under ? ' under ' + b.under : '' ) ).join( ' | ' );
+      await L.dismissHints( p );
+      for ( const lang of [ 'vi', 'en' ] ) {
+        if ( lang === 'en' ) { await p.setViewportSize( { width: 810, height: 1080 } ); await p.evaluate( () => [ ...document.querySelectorAll( 'button' ) ].find( ( b ) => b.textContent.trim() === 'EN' )?.click() ); await p.waitForTimeout( 600 ); }
+        for ( const [ w, h ] of SIZES ) {
+          await size( p, w, h );
+          const chips = await reach( p, '#layer-bar button' ), views = await reach( p, '#views button' );
+          t.ok( chips.length >= 5 && chips.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every layer button can be tapped (' + chips.length + ')', bad( chips ) );
+          t.ok( views.length >= 7 && views.every( ( b ) => b.ok ), lang + ' ' + w + ' x ' + h + ': every view button can be tapped', bad( views ) );
+          if ( w === 584 || w === 375 ) await t.shot( lang + '-' + w );
+        }
+      }
+      // and real taps: the muscles go off and come back, the sheath closes and opens
+      for ( const [ w, h ] of [ [ 584, 776 ], [ 375, 812 ] ] ) {
+        await size( p, w, h );
+        for ( const sel of [ '.layer-bar-chip[data-layer="muscle"]', '.layer-bar-cover' ] ) {
+          const pressed = () => p.locator( '#layer-bar ' + sel ).getAttribute( 'aria-pressed' );
+          const before = await pressed();
+          await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
+          const once = await pressed();
+          await p.tap( '#layer-bar ' + sel, { timeout: 5000 } ).catch( () => {} ); await p.waitForTimeout( 500 );
+          t.ok( once !== before && await pressed() === before, w + ' x ' + h + ': a tap on ' + sel + ' switches it, a second one switches it back', before + ', then ' + once );
+        }
+      }
+      // See inside: Close in reach at every size, and it goes back to the model
+      const { ctx, page } = await t.open( '?section=cut_tibia' );
+      await L.dismissHints( page );
+      for ( const [ w, h ] of SIZES ) { await size( page, w, h ); const c = await reach( page, '#cut-back' ); t.ok( c.length === 1 && c[ 0 ].ok, 'See inside, ' + w + ' x ' + h + ': Close can be tapped', bad( c ) ); }
+      await size( page, 375, 812 ); await t.shot( 'inside-375', page );
+      await page.tap( '#cut-back', { timeout: 5000 } ).catch( () => {} );
+      await page.waitForFunction( () => window.skullApp?.section?.id && window.skullApp.section.id !== 'cut_tibia', null, { timeout: 30000 } ).catch( () => {} );
+      const sec = await page.evaluate( () => window.skullApp?.section?.id );
+      t.ok( sec && sec !== 'cut_tibia', 'See inside, 375 x 812: a tap on Close goes back to the model', String( sec ) );
+      t.ok( ! page.problems.length, 'See inside: no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+      await ctx.close();
+    },
+  },
+  {
     // (person 2026-12-19, again 2026-12-22 on 9.24.0: "when loading new regions the view resets and the selected part
     // get unselected please fix"; "whatever model state is (hide, only this, put back/spread, show all) should be
     // remembered when add more regions removing regions adding layers") Adding or removing a region in the picker, or
