@@ -3154,8 +3154,8 @@ class NotePage {
     const w = Math.min( 220, sheet.w - 16 );
     const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
     const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
-    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - STICKY_H - 8 ) ) ), w, STICKY_H + 16 );
-    const box = { hlc: null, prev: null, x, y, w, text: '', colour: 0, size, note: 1, h: STICKY_H, clash: false, el: null };
+    const at = this.freeSpot( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - STICKY_H - 8 ) ) ), w, STICKY_H );
+    const box = { hlc: null, prev: null, ...at, w, text: '', colour: 0, size, note: 1, h: STICKY_H, clash: false, el: null };
     this.makeBox( box );
     this.openEdit( box );
     // it is new: undo takes it away (not back to an empty note)
@@ -3172,6 +3172,19 @@ class NotePage {
       y = Math.round( hit[ 3 ] + 12 );
     }
     return Math.min( y, Math.max( 8, max ) );
+  }
+  // 2026-12-22 (a new note landed on top of what was written there): that place as long as nothing lies there,
+  // else the free place nearest to it (room: with this much height below its top, for a list to grow, where the
+  // page has that), brought to where new notes come up on the screen (clear of the keyboard). A page with no free
+  // place takes the note there all the same.
+  freeSpot( x, y, w, h, room = h ) {
+    const want = { x, y: this.freeY( x, y, w, h + 16 ), w, h }, on = ( at ) => !! at && at.x === want.x && at.y === want.y;
+    const find = ( h, boxes ) => freePlace( { sheet: this.page.sheet, want: { ...want, h }, ...this.lying( boxes ), least: 1 } );
+    const over = ( r ) => r[ 0 ] < x + w && r[ 2 ] > x && r[ 1 ] < want.y + h && r[ 3 ] > want.y;
+    if ( ! this.shownBoxes().some( ( b ) => b.el && ! b.el.hidden && over( this.boxRect( b ) ) ) && on( find( h, false ) ) ) return { x, y: want.y };
+    const at = find( room, true ) || find( h, true ) || want, v = this.ink.getView(), W = this.area.clientWidth, l = v.ox + at.x * v.scale;
+    if ( ! on( at ) ) { this.ink.setView( { scale: v.scale, ox: l < 0 || l + w * v.scale > W ? W / 2 - ( at.x + w / 2 ) * v.scale : v.ox, oy: this.area.clientHeight / 3 - at.y * v.scale } ); this.ink.settleView(); }
+    return { x: at.x, y: at.y };
   }
   saveTitle() {
     if ( ! this.titleIn || ! this.stored || this.headless || this.closed ) return;
@@ -3190,8 +3203,8 @@ class NotePage {
     const w = Math.min( 320, sheet.w - 16 );
     const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
     const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
-    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size + 16 );
-    const box = { hlc: null, prev: null, x, y, w, text: '', colour: this.darkSheet ? WHITE : 0, size, clash: false, el: null };
+    const at = this.freeSpot( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size, 5 * boxLine( size, this.ruled ) + 2 * BOX_PAD.y );
+    const box = { hlc: null, prev: null, ...at, w, text: '', colour: this.darkSheet ? WHITE : 0, size, clash: false, el: null };
     this.makeBox( box );
     this.openEdit( box );
     const e = this.edit;
@@ -3887,12 +3900,16 @@ class NotePage {
     // about half the page's width, never more than 60 % of its height (a long bone stands narrow)
     const w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
     const want = { x: Math.round( mid( ( this.area.clientWidth / 2 - ( v.ox || 0 ) ) / s, w, sheet.w - w ) ), y: Math.round( mid( ( this.area.clientHeight / 2 - ( v.oy || 0 ) ) / s, h, sheet.h - h ) * 4 ) / 4, w, h };
-    const ink = this.ink.recs.filter( ( r ) => ! r.erased ), solid = ink.filter( ( r ) => r.tape ).map( ( r ) => [ r.x0, r.y0, r.x1, r.y1 ] );
-    for ( const b of this.boxes.values() ) if ( b.el && ( ! b.el.hidden || ( this.edit && this.edit.box === b ) ) ) solid.push( this.boxRect( b ) );
-    if ( this.label ) solid.push( ...this.printed() );
     // around it: its trash over the corner and "Đổi góc nhìn" under it (placePicSel)
-    const at = freePlace( { sheet, want, solid, ink: ink.filter( ( r ) => ! r.tape ), least: ( least || Math.max( PIC_MIN_W, w / 2 ) ) / w, around: { t: 24 / s, r: 24 / s, b: 54 / s, l: 0 } } );
+    const at = freePlace( { sheet, want, ...this.lying(), least: ( least || Math.max( PIC_MIN_W, w / 2 ) ) / w, around: { t: 24 / s, r: 24 / s, b: 54 / s, l: 0 } } );
     return at && { ...at, moved: at.x !== want.x || at.y !== want.y || at.w !== want.w };
+  }
+  // what lies on the page, for freePlace: the strokes, and what fills its whole box (boxes false: no boxes)
+  lying( boxes = true ) {
+    const ink = this.ink.recs.filter( ( r ) => ! r.erased ), solid = ink.filter( ( r ) => r.tape ).map( ( r ) => [ r.x0, r.y0, r.x1, r.y1 ] );
+    if ( boxes ) for ( const b of this.boxes.values() ) if ( b.el && ( ! b.el.hidden || ( this.edit && this.edit.box === b ) ) ) solid.push( this.boxRect( b ) );
+    if ( this.label ) solid.push( ...this.printed() );
+    return { ink: ink.filter( ( r ) => ! r.tape ), solid };
   }
   // what a label page has printed on it: the title, the figures with their tags, names and small bearings, the lines
   printed() {

@@ -483,12 +483,13 @@ export const CHECKS = [
     // And every stroke inside a picture's frame went along when it was moved, made smaller or turned, and was erased
     // with it: also writing that was there before the picture.
     // Here by real touches: with writing in the middle, a stroke on the split 3D, the small window's camera and a
-    // photo each bring a picture to a free place; an empty page still gets it in the middle. A picture dragged over
+    // photo each bring a picture to a free place (so do a new sticky note and a new checklist, which had the same
+    // fault); an empty page still gets it in the middle. A picture dragged over
     // writing, then moved, made smaller, turned and deleted takes only what was drawn on it, and Undo puts everything
     // back. A page written full takes no picture: the stroke stays on the 3D, a message says why, and its button
     // brings a new page that takes the stroke. (Where the free place is: node tests/page_room.mjs. Pages made on the
     // live version: notes_gate.mjs.)
-    id: 'picroom', title: 'Notes: a new picture goes where the page is free, and writing that was there first is never taken along or erased with it',
+    id: 'picroom', title: 'Notes: a new picture or note goes where the page is free, and writing that was there first is never taken along or erased with it',
     async run( t ) {
       const p = t.page, J = JSON.stringify, h = noteHand( p ), ok = ( c, what, more ) => t.ok( c, what, more );
       if ( ! await openNotePage( t, rx( 'kẻ dòng', 'lined' ) ) ) return;
@@ -521,6 +522,21 @@ export const CHECKS = [
       for ( const y of [ 520, 560, 600 ] ) for ( const x of [ 180, 330, 480 ] ) rows.push( [ x, y, 110 ] );
       const older = await h.write( rows );
       t.ok( older.length === rows.length, 'nine words written with a finger in the middle of the page', older.length );
+      // a sticky note and a checklist from the Add menu: on free paper too
+      for ( const [ what, id ] of [ [ 'a sticky note', '#np-add-sticky' ], [ 'a checklist', '#np-add-checklist' ] ] ) {
+        const had = await h.read();
+        await h.tap( '.np-tool[data-tool="add"]' ); await h.tap( id, 600 );
+        await p.keyboard.type( 'Ôn lại' ); await h.wait( 300 );
+        const typing = await L.onTop( p, '.np-box-edit' ), others = typing && Object.keys( typing.cover ).filter( ( x ) => ! /^\.np-box-(grip|del)/.test( x ) ); // (its own grips stand on its edges)
+        await p.touchscreen.tap( 30, p.viewportSize().height - 30 ); await h.wait( 500 );
+        const now = await h.read(), box = Object.keys( now.boxes ).filter( ( x ) => ! had.boxes[ x ] ).map( ( x ) => now.boxes[ x ].rect )[ 0 ];
+        const hit = box ? Object.values( had.strokes ).filter( ( r ) => over( r, box ) ).length : - 1;
+        t.ok( !! box && ! hit && Object.keys( had.strokes ).every( ( x ) => J( had.strokes[ x ] ) === J( now.strokes[ x ] ) ), what + ' lies on free paper, the writing is where it was', J( { box, onStrokes: hit } ) );
+        t.ok( !! typing && ! others.length && typing.box[ 1 ] > 100 && typing.box[ 1 ] + typing.box[ 3 ] < p.viewportSize().height, what + ' is typed in where it shows', J( typing ) );
+        if ( id === '#np-add-sticky' ) await t.shot( 'picroom-sticky' );
+        await h.undo();
+        t.ok( J( ( await h.read() ).boxes ) === J( had.boxes ), 'Undo takes ' + what + ' off again' );
+      }
       t.ok( await h.mode( 'split' ), 'the split 3D opens' );
       let a = await h.read();
       await h.on3d( 0.42, 0.42, 0.58, 0.5 );
