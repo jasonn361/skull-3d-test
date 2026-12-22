@@ -9,7 +9,7 @@
 import { t, nameOf, fill, getLang } from './i18n.js';
 import { orderedGroups } from './ui.js';
 import { modelPartId, contentPartId, loaded as contentLoaded } from './content.js';
-import { fold, record, plan, fitOf, wordsOf } from './search_match.js';
+import { fold, record, plan, fitOf, wordsOf, leadPlan } from './search_match.js';
 
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
@@ -148,7 +148,9 @@ export class PartsTree {
     this.userOpen = new Set();
     this.autoOpen = new Set(); // rows opened for a selection (not remembered)
     this.filter = ''; // the words of the search (tone marks, case and punctuation left out), joined by one space
-    this.found = { plan: null, sure: true, made: null, stamp: 0 }; // the search in use (js/search_match.js) and what the records were made of
+    this.found = { plan: null, sure: true, made: null, stamp: 0, follows: false }; // the search in use (js/search_match.js) and what the records were made of
+    this.built = new Map(); // box (the tree itself, a group's rows) -> { head, units }: what it holds, in the order it was built in (_order)
+    this.moved = false; // a search has put what leads first in some box
     this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay (its record), intro, lv }
     this.rows = new Map(); // part id -> { el, name, eye, parent, said (its own names), rec, num, find, short, part, node }
     this.provider = null;
@@ -207,6 +209,19 @@ export class PartsTree {
       return ids;
     };
     for ( const n of tree.nodes ) add( n, this.root, null, 0, null );
+    // What every box holds, in the order it was built in: a search may list what leads first (_order). A unit
+    // is the box of a region, group or layer, or a part's row with its landmark rows under it; what stands
+    // before the first unit (a group's own cards) stays on top.
+    this.built = new Map();
+    this.moved = false;
+    for ( const box of [ this.root, ...[ ...this.groups.values() ].map( ( g ) => g.kids ) ] ) {
+      const head = [], units = [];
+      for ( const e of box.children ) {
+        if ( e.classList.contains( 'tg' ) || e.classList.contains( 'tr-part' ) ) units.push( [ e ] );
+        else ( units.length ? units[ units.length - 1 ] : head ).push( e );
+      }
+      if ( units.length > 1 ) this.built.set( box, { head, units } );
+    }
     this.userOpen = new Set( keepOpen.filter( ( id ) => this.groups.has( id ) || this.branches.has( id )
       || ( id[ 0 ] === '-' && this.groups.get( id.slice( 1 ) )?.node.kind === 'layer' ) ) );
     this.autoOpen = new Set( [ ...this.autoOpen ].filter( ( id ) => this.groups.has( id ) ) );
@@ -609,6 +624,8 @@ export class PartsTree {
     const was = this.filter;
     this.filter = f;
     const n = this._applyFilter();
+    // a new text: what it finds is shown from its first row (the list may have been scrolled before it was typed)
+    if ( f && f !== was ) this.root.scrollTop = 0;
     // cleared: the remembered open rows again, and the selected part's rows opened
     if ( was && ! f ) {
       const sel = this.o.viewer()?.selected;
@@ -618,8 +635,9 @@ export class PartsTree {
       if ( sel ) this.scrollTo( sel );
     }
     // the search in the other regions and layers (region_picker.js OtherRegions) follows every new text;
-    // it guesses only when nothing here fits the text surely
-    this.o.onFilter?.( text, n, n > 0 && this.found.sure );
+    // it guesses only when nothing here fits the text surely, and its lists go first when the rows here only
+    // share a typed short form's first letters (found.follows)
+    this.o.onFilter?.( text, n, n > 0 && this.found.sure, this.found.follows );
     return n;
   }
 
@@ -634,6 +652,8 @@ export class PartsTree {
       }
       this.found.plan = null;
       this.found.sure = true;
+      this.found.follows = false;
+      this._order( null );
       this._applyOpen();
       this._counts();
       if ( this.o.none ) this.o.none.hidden = true;
@@ -660,6 +680,10 @@ export class PartsTree {
   // the rows that fit the search shown, the rest hidden; returns the number of parts shown
   _showFound( words ) {
     const p = this.found.plan, sure = this.found.sure;
+    // A typed short form that is also Vietnamese first letters ("mcl"): the rows the short form itself stands for
+    // lead, the rows found by the first letters alone follow (js/search_match.js leadPlan; null: nothing follows)
+    const first = sure ? leadPlan( p ) : null;
+    const led = new Set(); // the rows that lead and every box they stand in
     let count = 0;
     const partMatch = ( r ) => {
       const rec = this._recOf( r );
@@ -670,6 +694,8 @@ export class PartsTree {
     const matched = new Set();
     for ( const g of this.groups.values() ) if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g );
     const underMatch = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) ) return true; return false; };
+    const leads = ( rec, r ) => words.every( ( w, i ) => DIGITS.test( w ) ? !! r && ( r.num.includes( w ) || r.find.includes( w ) ) : fitOf( first, i, rec, true ) > 0 );
+    const underLead = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) && leads( x.hay, null ) ) return true; return false; };
     // the first bone (tree order) of each matching item over several bones: the one row that lists it
     this.wholeHome = new Map();
     for ( const [ id ] of this.rows ) {
@@ -683,7 +709,14 @@ export class PartsTree {
       const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
       r.el.hidden = ! show;
       if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }
+      if ( show && first && ( leads( this._recOf( r ), r ) || underLead( r.parent )
+        || branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child ) && this._firstOfWhole( child, id ) && leads( this._childRec( child ), null ) ) ) ) {
+        led.add( r.el );
+        for ( let g = r.parent; g; g = g.parent ) led.add( g.el );
+      }
     }
+    this.found.follows = !! first && count > 0 && ! led.size;
+    this._order( led.size ? led : null );
     for ( const g of this.groups.values() ) {
       g.el.hidden = ! vis.has( g );
       g.kids.hidden = false;
@@ -693,6 +726,23 @@ export class PartsTree {
       if ( g.intro ) g.intro.box.hidden = true;
     }
     return count;
+  }
+
+  // Every box's rows in the order they were built in, or (led: a search where a typed short form is also read
+  // as Vietnamese first letters; the rows that the short form itself stands for and the boxes they stand in)
+  // in each box what leads first and the rest after it, each in the built order. So the first row of the list
+  // is what the short form stands for ("mcl": Gối with the ligament, then Đùi with mấu chuyển lớn).
+  _order( led ) {
+    if ( ! led && ! this.moved ) return;
+    this.moved = false;
+    for ( const [ box, { head, units } ] of this.built ) {
+      const up = led ? units.filter( ( u ) => led.has( u[ 0 ] ) ) : [];
+      const want = up.length && up.length < units.length ? [ ...up, ...units.filter( ( u ) => ! led.has( u[ 0 ] ) ) ] : units;
+      if ( want !== units ) this.moved = true;
+      const all = [ ...head, ...want.flat() ], now = [ ...box.children ];
+      // (a box that holds something else than what was built is left alone)
+      if ( now.length === all.length && all.some( ( e, i ) => now[ i ] !== e ) ) box.append( ...all );
+    }
   }
 
   // the row on screen (its rows above open, not filtered out)

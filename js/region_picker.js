@@ -412,16 +412,20 @@ export class OtherRegions {
     this.token = 0;
     this.text = '';
     this.sure = false;
+    this.follows = false;
     this.found = { near: [], far: [] };
     this.hits = [];
+    this.first = null; // a second box, before the tree (#parts-first, made when first needed): see show()
   }
 
   // the tree's filter changed: text as typed; sure: the tree itself shows what fits the text surely (then
-  // nothing is guessed here)
-  async update( text, sure = this.sure ) {
+  // nothing is guessed here); follows: the tree shows only rows that share a typed short form's first letters
+  // ("mcl": mấu chuyển lớn), so the hits here that the short form itself stands for go before the tree
+  async update( text, sure = this.sure, follows = this.follows ) {
     const token = ++ this.token;
     this.text = text;
     this.sure = !! sure;
+    this.follows = !! follows;
     if ( wordsOf( text ).join( '' ).length < 2 ) { this.show( { near: [], far: [] } ); return; }
     if ( ! this.index.entries ) await this.index.load();
     if ( token !== this.token ) return;
@@ -435,12 +439,28 @@ export class OtherRegions {
   show( found ) {
     this.found = found;
     this.hits = [ ...found.near, ...found.far ];
-    const box = this.box;
-    box.textContent = '';
-    box.hidden = ! this.hits.length;
     this.drawer?.classList.toggle( 'has-other', !! this.hits.length );
-    if ( ! this.hits.length ) return;
-    for ( const [ key, list ] of [ [ 'picker_other_layers', found.near ], [ 'picker_other', found.far ] ] ) {
+    // The lists stand under the tree. But what a typed short form itself stands for goes before the tree when
+    // the tree's own rows only share its first letters ("mcl" on the Vietnamese page with the ligaments off:
+    // the ligament, then the tree's mấu chuyển lớn, then mào củ lớn of another region). The panel is read in
+    // that order too, so those hits get a box of their own before the tree.
+    const tree = this.drawer?.querySelector( '#parts-tree' );
+    const up = tree && this.follows ? this.hits.filter( ( h ) => h.lead ) : [];
+    if ( up.length && ! this.first ) {
+      this.first = el( 'div' );
+      this.first.id = 'parts-first';
+      tree.before( this.first );
+    }
+    if ( this.first ) this.fill( this.first, up );
+    this.fill( this.box, this.hits.filter( ( h ) => ! up.includes( h ) ) );
+    if ( this.hits.length && this.none ) this.none.hidden = true;
+  }
+
+  // a box with its hits under their headings: other layers of the view's regions, then other regions
+  fill( box, hits ) {
+    box.textContent = '';
+    box.hidden = ! hits.length;
+    for ( const [ key, list ] of [ [ 'picker_other_layers', hits.filter( ( h ) => h.near ) ], [ 'picker_other', hits.filter( ( h ) => ! h.near ) ] ] ) {
       if ( ! list.length ) continue;
       const head = el( 'div', 'other-head', t( key ) );
       head.setAttribute( 'role', 'heading' );
@@ -468,6 +488,5 @@ export class OtherRegions {
         box.append( b );
       }
     }
-    if ( this.none ) this.none.hidden = true;
   }
 }

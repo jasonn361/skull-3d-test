@@ -7,6 +7,8 @@
 //     part that must stay out comes up ("pcl" is not every plantar c… ligament, "asis" not every Latin "basis")
 //   - a part of a layer that is off is not offered as near, or a part the view holds is offered again
 //   - a short form typed on the English page also brings up parts by the first letters of their Vietnamese names
+//   - a short form that is also the first letters of a Vietnamese name ("mcl": mấu chuyển lớn) does not find
+//     both on the Vietnamese page, or what the short form itself stands for does not come first
 //   - a name typed as before is not found any more: every name's own words, the start and the inside of each
 //     word still fit surely (the old search looked for the letters anywhere in a name)
 //     node tools/search/check.mjs        exit 0 pass / 1 fail; last line "PART SEARCH: PASS|FAIL"
@@ -124,6 +126,39 @@ for ( const [ text, want ] of GOLD ) {
   const en = ( text ) => index.find( text, nowhere, { limit: 1e6, vi: false } ).far.map( ( h ) => h.id );
   if ( en( 'mcl' ).join() !== 'lig.tibial_collateral' ) bad( 'English page, "mcl": only the tibial collateral ligament should be found (got ' + en( 'mcl' ).join( ', ' ) + ')' );
   if ( en( 'dcct' )[ 0 ] !== acl || en( 'day chang cheo truoc' )[ 0 ] !== acl ) bad( 'English page: "dcct" and "day chang cheo truoc" should still find the ligament' );
+}
+
+// ---- a short form that is also the first letters of a Vietnamese name: on the Vietnamese page both are found,
+// and what the short form itself stands for leads (coordinator, 2026-12-22, on "mcl": "keep both results with
+// the ligament first"). A hit says which it is (lead); a list never has a hit that leads after one that follows.
+{
+  const MCL = 'lig.tibial_collateral', SAME = [ 'femur.greater_trochanter', 'humerus.crest_of_greater_tubercle' ];   // mấu chuyển lớn, mào củ lớn
+  const mcl = all( 'mcl', true ).far;
+  const at = ( id ) => mcl.find( ( h ) => h.id === id );
+  if ( at( MCL )?.lead !== true ) bad( 'Vietnamese page, "mcl": the tibial collateral ligament should lead (it is what the short form stands for)' );
+  for ( const id of SAME ) if ( at( id )?.lead !== false ) bad( 'Vietnamese page, "mcl": ' + id + ' should be found and follow the ligament (found by its first letters alone); got ' + JSON.stringify( at( id )?.lead ) );
+  let follows = 0;
+  for ( const row of rows ) {
+    if ( typeof row?.a !== 'string' ) continue;
+    const r = all( row.a, true ).far, cut = r.findIndex( ( h ) => ! h.lead );
+    if ( cut < 0 ) continue;
+    follows ++;
+    if ( cut === 0 ) bad( 'Vietnamese page, "' + row.a + '": nothing the short form stands for comes first (first: ' + r[ 0 ].id + ')' );
+    const late = r.slice( cut ).find( ( h ) => h.lead );
+    if ( late ) bad( 'Vietnamese page, "' + row.a + '": ' + late.id + ' leads but stands after ' + r[ cut ].id + ', which only shares the first letters' );
+  }
+  if ( ! follows ) bad( 'no short form is also the first letters of a Vietnamese name any more ("mcl" was): this part of the check tests nothing, look at it again' );
+  // a view of the leg's bones: the ligament under "in other layers" leads, mào củ lớn of the arm follows
+  const leg = index.find( 'mcl', { packs: new Set( [ 'lower_limb' ] ), regions: [ 'lower_limb' ] }, { sureOnly: true } );
+  if ( leg.near[ 0 ]?.id !== MCL || leg.near[ 0 ].lead !== true ) bad( 'leg bones only, "mcl": the ligament should lead the hits "in other layers"' );
+  if ( ! leg.far.some( ( h ) => h.id === SAME[ 1 ] ) || leg.far.some( ( h ) => h.lead ) ) bad( 'leg bones only, "mcl": mào củ lớn of the arm should follow under "in other regions" (got ' + leg.far.map( ( h ) => h.id + ':' + h.lead ).join( ', ' ) + ')' );
+  // nothing follows where no short form was typed, nor on the English page
+  for ( const text of [ 'dcct', 'xuong chay', 'mau chuyen lon', 'trochanter' ] ) {
+    const r = all( text ).far;
+    if ( ! r.length || r.some( ( h ) => h.lead !== true ) ) bad( '"' + text + '": every hit should lead (no short form was typed); got ' + r.filter( ( h ) => h.lead !== true ).length + ' of ' + r.length + ' that do not' );
+  }
+  const enHits = index.find( 'mcl', nowhere, { limit: 1e6, vi: false } ).far;
+  if ( enHits.some( ( h ) => h.lead !== true ) ) bad( 'English page, "mcl": a hit that follows (the first letters of Vietnamese names are not read there)' );
 }
 
 // ---- nothing that was found before is lost: the old search wanted every typed word somewhere in a name

@@ -1238,7 +1238,10 @@ export const CHECKS = [
     // typed while only the leg's bones are shown offers the ligament under "in other layers" with its name in the
     // page language alone; a tap opens the view with the ligaments, the ligament selected; there "pcl" and "dcct"
     // each show the one ligament; from another region it stands under "in other regions"; a short form that is
-    // no first letters ("tmj") finds its joint.
+    // no first letters ("tmj") finds its joint. A short form that is also the first letters of a Vietnamese name
+    // ("mcl": mấu chuyển lớn, mào củ lớn) finds both on the Vietnamese page, the ligament first (coordinator,
+    // 2026-12-22): before the parts list when it is in a layer or region that is off, as the list's first row
+    // when the view holds it; a tap on it there opens it too.
     id: 'search', title: 'Part search: short names (acl, dcct, tmj) find the part, also in layers and regions that are off', query: '?section=lower_limb&lang=vi',
     async run( t ) {
       const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
@@ -1248,28 +1251,35 @@ export const CHECKS = [
       const names = JSON.parse( fs.readFileSync( path.join( repo, 'content', 'index.json' ), 'utf8' ) ).entities;
       const cap = ( s ) => s.charAt( 0 ).toUpperCase() + s.slice( 1 );
       const ACL = 'lig.anterior_cruciate', PCL = 'lig.posterior_cruciate';
+      const MCL = 'lig.tibial_collateral', TROCH = 'femur.greater_trochanter', CREST = 'humerus.crest_of_greater_tubercle';   // "mcl", mấu chuyển lớn, mào củ lớn
       const type = async ( p, text ) => {
         if ( ! await L.visible( p, '#parts-search' ) ) { await p.evaluate( () => window.skullApp.setPartsOpen( true ) ); await p.waitForTimeout( 700 ); }
         await p.fill( '#parts-search', text );
         await p.waitForTimeout( 600 );
       };
-      // what the two lists show: the tree's part rows and landmark rows, the hits outside the view under their headings
+      // what the lists show: the tree's part rows (with where each stands on the screen) and landmark rows, the
+      // hits outside the view under their headings (box: parts-first = before the tree, parts-other = under it)
       const shown = ( p ) => p.evaluate( () => {
         const seen = ( e ) => e.getClientRects().length > 0;
+        const top = ( e ) => Math.round( e.getBoundingClientRect().top );
         const hits = [];
         let head = '';
-        for ( const e of document.querySelectorAll( '#parts-other .other-head, #parts-other .other-hit' ) ) {
+        for ( const e of document.querySelectorAll( '#parts-drawer .other-head, #parts-drawer .other-hit' ) ) {
           if ( e.classList.contains( 'other-head' ) ) { head = e.textContent; continue; }
-          hits.push( { id: e.dataset.id, head, layer: e.dataset.layer || '', name: e.querySelector( '.other-name' ).textContent, where: e.querySelector( '.other-where' ).textContent, h: Math.round( e.getBoundingClientRect().height ) } );
+          hits.push( { id: e.dataset.id, head, layer: e.dataset.layer || '', name: e.querySelector( '.other-name' ).textContent, where: e.querySelector( '.other-where' ).textContent,
+            h: Math.round( e.getBoundingClientRect().height ), box: e.parentNode.id, y: top( e ) } );
         }
-        return { rows: [ ...document.querySelectorAll( '#parts-tree .tr-part' ) ].filter( seen ).map( ( e ) => e.querySelector( '.nm' ).textContent ),
+        const rows = [ ...document.querySelectorAll( '#parts-tree .tr-part' ) ].filter( seen );
+        return { rows: rows.map( ( e ) => e.querySelector( '.nm' ).textContent ), rowsY: rows.map( top ),
           marks: [ ...document.querySelectorAll( '#parts-tree .tr-landmark' ) ].filter( seen ).map( ( e ) => e.textContent.trim() ),
-          hits, none: seen( document.getElementById( 'parts-none' ) ) };
+          hits, none: seen( document.getElementById( 'parts-none' ) ), scroll: document.getElementById( 'parts-tree' ).scrollTop };
       } );
       const hitOf = async ( p, id ) => {
-        await p.waitForFunction( ( x ) => !! document.querySelector( '#parts-other .other-hit[data-id="' + x + '"]' ), id, { timeout: 20000 } ).catch( () => {} );
+        await p.waitForFunction( ( x ) => !! document.querySelector( '#parts-drawer .other-hit[data-id="' + x + '"]' ), id, { timeout: 20000 } ).catch( () => {} );
         return ( await shown( p ) ).hits.find( ( h ) => h.id === id );
       };
+      // the boxes of the parts list, top to bottom
+      const boxes = ( p ) => p.evaluate( () => [ ...document.querySelectorAll( '#parts-tree > .tg' ) ].map( ( e ) => e.dataset.gid ) );
       const marked = ( s ) => /[\u0300-\u036f]|[đĐ]/.test( s.normalize( 'NFD' ) );
 
       // 1. only the leg's bones are shown: the ligament is offered under "in other layers", in Vietnamese alone
@@ -1282,6 +1292,20 @@ export const CHECKS = [
         'its row: the Vietnamese name alone and the layer it is in', JSON.stringify( near ) );
       t.ok( s1.hits.every( ( h ) => h.h >= 44 ) && ! s1.none, 'hits are 44 px rows or taller; no "nothing found" beside them', JSON.stringify( s1.hits.map( ( h ) => h.h ) ) );
       await t.shot( 'search-acl-leg-bones' );
+      // 1b. "mcl" is the tibial collateral ligament and the first letters of mấu chuyển lớn: both are found; the
+      // ligament (in a layer that is off) stands before the parts list, the femur's landmark in it, and mào củ
+      // lớn of the arm under it
+      await type( p, 'mcl' );
+      const lead = await hitOf( p, MCL ), m1 = await shown( p ), crest = m1.hits.find( ( h ) => h.id === CREST );
+      t.ok( !! lead && lead.box === 'parts-first' && lead.head === 'Ở lớp khác' && lead.name === cap( names[ MCL ].vi ) && lead.y < m1.rowsY[ 0 ],
+        'leg bones, "mcl": the tibial collateral ligament comes first, before the parts list', JSON.stringify( m1 ) );
+      t.ok( m1.rows.length === 1 && m1.rows[ 0 ] === cap( names.femur.vi ) && m1.marks.includes( names[ TROCH ].vi ),
+        '"mcl": the parts list still shows mấu chuyển lớn of the femur', JSON.stringify( { rows: m1.rows, marks: m1.marks } ) );
+      t.ok( !! crest && crest.box === 'parts-other' && crest.head === 'Ở vùng khác' && crest.y > m1.rowsY[ 0 ] && ! m1.none,
+        '"mcl": mào củ lớn of the arm is listed under the parts list', JSON.stringify( m1.hits ) );
+      await t.shot( 'search-mcl-leg-bones' );
+      await type( p, 'acl' );
+      await hitOf( p, ACL );
       // 2. a tap opens the view with the ligaments, the ligament selected
       if ( near ) {
         await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), p.locator( '#parts-other .other-hit[data-id="' + ACL + '"]' ).tap() ] );
@@ -1301,6 +1325,22 @@ export const CHECKS = [
         await type( p, 'dcct' );
         const c = await shown( p );
         t.ok( c.rows.length === 1 && c.rows[ 0 ] === cap( names[ ACL ].vi ), '"dcct" (dây chằng chéo trước): the anterior cruciate ligament alone', JSON.stringify( c.rows ) );
+        // "mcl" with the ligament in the view: its row first in the parts list, the femur with mấu chuyển lớn
+        // after it; typed with the list scrolled down, what it finds still shows from its first row; the list
+        // is back in its own order when the search is cleared
+        await type( p, '' );
+        const built = await boxes( p );
+        const down = await p.evaluate( () => { const e = document.getElementById( 'parts-tree' ); e.scrollTop = e.scrollHeight; return e.scrollTop; } );
+        await type( p, 'mcl' );
+        const m = await shown( p ), led = await boxes( p );
+        t.ok( m.rows.length === 2 && m.rows[ 0 ] === cap( names[ MCL ].vi ) && m.rows[ 1 ] === cap( names.femur.vi ) && m.rowsY[ 0 ] < m.rowsY[ 1 ] && m.marks.includes( names[ TROCH ].vi )
+          && ! m.hits.some( ( h ) => h.box === 'parts-first' ),
+          'with the ligaments shown, "mcl": the tibial collateral ligament is the first row, the femur with mấu chuyển lớn follows', JSON.stringify( m ) );
+        t.ok( down > 0 && m.scroll === 0, 'typed with the parts list scrolled down: what is found shows from its first row', JSON.stringify( { down, scroll: m.scroll } ) );
+        await t.shot( 'search-mcl-leg-ligaments' );
+        await type( p, '' );
+        const back = await boxes( p );
+        t.ok( built.length > 1 && back.join() === built.join() && led.join() !== built.join(), 'the search cleared: the parts list is in its own order again', JSON.stringify( { built, led, back } ) );
         await type( p, 'zzqxw' );
         await p.waitForTimeout( 600 );
         const z = await shown( p );
@@ -1328,7 +1368,35 @@ export const CHECKS = [
         await q.waitForFunction( () => document.querySelector( '#parts-other .other-head' )?.textContent === 'Ở lớp khác', null, { timeout: 20000 } ).catch( () => {} );
         const v = await shown( q );
         t.ok( v.hits.length > 0 && v.hits.every( ( h ) => h.name === cap( names[ h.id ]?.vi || '' ) ), 'switched to Vietnamese: the hits are in Vietnamese', JSON.stringify( v.hits ) );
+        // one list: the ligament first, then what shares the first letters
+        await type( q, 'mcl' );
+        await hitOf( q, MCL );
+        const k = ( await shown( q ) ).hits.map( ( h ) => h.id );
+        t.ok( k[ 0 ] === MCL && k.indexOf( TROCH ) > 0 && k.indexOf( CREST ) > 0, 'skull, Vietnamese, "mcl": the ligament first, then mào củ lớn and mấu chuyển lớn', JSON.stringify( k ) );
         t.ok( ! q.problems.length, 'no errors on the skull page', q.problems.slice( 0, 6 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      // 5. from the arm's bones: the ligament of another region stands before the parts list (which shows mào củ
+      // lớn of the humerus), mấu chuyển lớn of the leg under it; a tap on the ligament there opens it
+      {
+        const { ctx, page: q } = await t.open( '?section=upper_limb&lang=vi' );
+        await L.dismissHints( q );
+        await type( q, 'mcl' );
+        const first = await hitOf( q, MCL ), s = await shown( q ), troch = s.hits.find( ( h ) => h.id === TROCH );
+        t.ok( !! first && first.box === 'parts-first' && first.head === 'Ở vùng khác' && first.where === 'Chi dưới · dây chằng' && first.y < s.rowsY[ 0 ]
+          && s.rows.length === 1 && s.rows[ 0 ] === cap( names.humerus.vi ) && s.marks.includes( names[ CREST ].vi )
+          && !! troch && troch.box === 'parts-other' && troch.y > s.rowsY[ 0 ],
+          'arm bones, "mcl": the ligament of the leg first, the humerus with mào củ lớn in the parts list, mấu chuyển lớn under it', JSON.stringify( s ) );
+        await t.shot( 'search-mcl-arm-bones', q );
+        if ( first ) {
+          await Promise.all( [ q.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), q.locator( '#parts-first .other-hit[data-id="' + MCL + '"]' ).tap() ] );
+          await L.waitReady( q );
+          await q.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
+          const st = await q.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' } ) );
+          t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( MCL ) && st.card === cap( names[ MCL ].vi ),
+            'a tap on it there opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        }
+        t.ok( ! q.problems.length, 'no errors on the arm page', q.problems.slice( 0, 6 ).join( ' | ' ) );
         await ctx.close();
       }
     },

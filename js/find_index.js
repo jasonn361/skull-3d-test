@@ -94,15 +94,16 @@ export class FindIndex {
   // The hits for a text, best first. view: { packs: the packs the page has loaded (a Set; their things are in
   // its own list), regions: the regions of the view }. A hit is an entry with its score and near (true: in a
   // region of the view, in a layer that is not loaded). Two lists, each at most `limit` long: near, then far.
-  // Within a list: how well the text fits, a part before a landmark, head to toe, then the file's order.
+  // Within a list: what a typed short form itself stands for before what only shares its first letters (lead,
+  // js/search_match.js leadPlan), how well the text fits, a part before a landmark, head to toe, then the file's order.
   // sureOnly: no guesses (the page's own list already found what fits surely); vi: the page shows Vietnamese.
   find( text, view, { limit = 8, sureOnly = false, vi = true } = {} ) {
     if ( ! this.entries ) return { near: [], far: [], sure: true };
     const packs = view?.packs || new Set(), regions = new Set( view?.regions || [] );
     const pool = this.entries.filter( ( x ) => ! packs.has( x.pack ) );
     const r = search( text, pool, ( x ) => x.rec, this.short, sureOnly, vi );
-    const hits = r.hits.map( ( { item, score } ) => ( { ...item, score, near: regions.has( item.region ) } ) )
-      .sort( ( a, b ) => weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
+    const hits = r.hits.map( ( { item, score, lead } ) => ( { ...item, score, lead, near: regions.has( item.region ) } ) )
+      .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
         || this.rank( a.region ) - this.rank( b.region ) || a.order - b.order );
     return { near: hits.filter( ( h ) => h.near ).slice( 0, limit ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
   }

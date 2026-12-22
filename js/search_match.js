@@ -136,6 +136,13 @@ export function plan( text, short = null, vi = true ) {
   return { words, short, vi: !! vi, taken: words.map( ( w ) => !! short?.has( w ) ) };
 }
 
+// A typed short form that is also the first letters of a Vietnamese name finds both on the Vietnamese page
+// ("mcl": the tibial collateral ligament by the short form, mấu chuyển lớn by its first letters), and what the
+// short form itself stands for leads (coordinator, 2026-12-22: "keep both results with the ligament first").
+// The plan without the first-letters reading: a thing that fits it surely leads, the rest follows. null when
+// the text has no such word: then nothing follows.
+export const leadPlan = ( p ) => ( p?.vi && p.taken.some( Boolean ) ? { ...p, vi: false } : null );
+
 // how well word i of a plan fits a record (a FIT value); sure: a guess counts as no fit
 const NO_LETTERS = [];
 export function fitOf( p, i, rec, sure = false ) {
@@ -165,15 +172,17 @@ export const weakest = ( s ) => Math.floor( s / 1000 );
 // The one rule every list follows: the things that fit the text surely and, only when there are none, the
 // things that fit it by a guess. items: any list; recOf( item ): its record; sureOnly: never guess (a list
 // beside one that already found sure fits); vi: the page shows Vietnamese names. Returns
-// { hits: [ { item, score } ], sure } in the list's own order (a list that ranks sorts by score).
+// { hits: [ { item, score, lead } ], sure } in the list's own order (a list that ranks puts the hits that lead
+// first, see leadPlan, then sorts by score).
 export function search( text, items, recOf, short = null, sureOnly = false, vi = true ) {
   const p = plan( text, short, vi );
   if ( ! p.words.length ) return { hits: [], sure: true };
   for ( const sure of sureOnly ? [ true ] : [ true, false ] ) {
+    const first = sure ? leadPlan( p ) : null;
     const hits = [];
     for ( const item of items ) {
-      const s = score( p, recOf( item ), sure );
-      if ( s ) hits.push( { item, score: s } );
+      const rec = recOf( item ), s = score( p, rec, sure );
+      if ( s ) hits.push( { item, score: s, lead: ! first || score( first, rec, true ) > 0 } );
     }
     if ( hits.length ) return { hits, sure };
   }

@@ -1350,7 +1350,7 @@ function buildTree( data ) {
       groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
       onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
       short: () => findLoaded.short,
-      onFilter: ( text, n, sure ) => others?.update( text, sure ),
+      onFilter: ( text, n, sure, follows ) => others?.update( text, sure, follows ),
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );
