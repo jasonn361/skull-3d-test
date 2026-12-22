@@ -939,8 +939,9 @@ function switchUrl( entry, select = null, extra = null ) {
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
   // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
-  // (whole: a row of the Relations tab that names a whole of the other view, js/feat_relations.js openAsked)
-  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel', 'whole' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
+  // (whole: a row of the Relations tab that names a whole of the other view, js/feat_relations.js openAsked; side:
+  // the side of the part whose row it is, see partFor)
+  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel', 'whole', 'side' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -1010,14 +1011,15 @@ function switchSection( entry, select = null, extra = null ) {
 // A thing the search found that this page has not loaded (js/find_index.js): the view that shows it, opened with
 // it selected. In a region of the view, its layer is added to the view (as the layer's own button does); in
 // another region that region is opened, with its layer when the thing is not of the bones' model.
-// (hit.whole: the thing is the first part of this whole, which the new view opens: js/feat_relations.js)
+// (hit.whole: the thing is the first part of this whole, which the new view opens; hit.side: the side of the part
+// whose row leads to it, '_l' or '_r': js/feat_relations.js)
 function openFound( hit ) {
-  const whole = hit.whole || null;
-  if ( hit.near && addLayer?.( hit.layer, hit.id, whole ) ) return;
+  const extra = { whole: hit.whole || null, side: hit.side === '_l' ? 'l' : null };
+  if ( hit.near && addLayer?.( hit.layer, hit.id, extra ) ) return;
   const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
   const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
   const entry = id && sectionById( id );
-  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? ( whole && { whole } ) : { off: offFor( id, layers ), whole } );
+  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? extra : { off: offFor( id, layers ), ...extra } );
 }
 
 // A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as
@@ -1078,7 +1080,7 @@ const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers :
 // The layer buttons of the Parts panel and the layer bar in the view (two layers or more): a layer on or off
 // (person, 2026-12-17: only these toggles hide a layer, "Show all" does not bring it back)
 let layerBar = null;
-let addLayer = null; // ( layer, select, whole ): the view with that layer added, opened (with a part selected, or a whole opened); false when there is none
+let addLayer = null; // ( layer, select, extra ): the view with that layer added, opened (with a part selected, or a whole opened); false when there is none
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
   const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
@@ -1093,14 +1095,14 @@ function wireLayerChips() {
   for ( const l of section.layers || [] ) offered.add( l );
   const loaded = ( id ) => partsOf( id ).length > 0;
   // (select: a part found by the search in a layer that is not in the view, opened in the new one with that part
-  // selected and in view; whole: the whole it stands for, opened there: openAsked in js/feat_relations.js. Either way
-  // the view as it stands goes along: carry, see carryView)
-  addLayer = ( id, select = null, whole = null ) => {
+  // selected and in view; extra: { whole, side }, the whole it stands for, opened there, and the side it is opened
+  // on: see openFound. Either way the view as it stands goes along: carry, see carryView)
+  addLayer = ( id, select = null, extra = null ) => {
     const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
     const target = M?.resolve( REGISTRY, sel.regions, on );
     const entry = target && sectionById( target );
     if ( ! entry || entry === section ) return false;
-    switchSection( entry, select, { off: offFor( target, on ), carry: true, whole } );
+    switchSection( entry, select, { off: offFor( target, on ), carry: true, ...extra } );
     return true;
   };
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
@@ -2478,12 +2480,13 @@ function applyViewPresets() {
 }
 
 // A select= id as a model part: the part itself, else the part of that entity id (a pair: the right
-// one, as the leg is the right leg), else a landmark's bone (<part>.<landmark>; feat_landmarks.js
-// then opens the landmark itself)
+// one, as the leg is the right leg; side=l: the left one, where the model has it), else a landmark's bone
+// (<part>.<landmark>; feat_landmarks.js then opens the landmark itself)
 function partFor( id ) {
   if ( ! id || viewer.parts.has( id ) ) return id;
+  const sides = params.get( 'side' ) === 'l' ? [ '_l', '_r' ] : [ '_r', '_l' ];
   for ( const base of [ id, id.split( '.' )[ 0 ] ] ) {
-    for ( const c of [ base, base + '_r', base + '_l' ] ) if ( viewer.parts.has( c ) ) return c;
+    for ( const c of [ base, ...sides.map( ( side ) => base + side ) ] ) if ( viewer.parts.has( c ) ) return c;
   }
   return id;
 }

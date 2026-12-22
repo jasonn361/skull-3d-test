@@ -20,6 +20,8 @@
 //   - a joint that is Core on a bone's card names a bone it joins only under "Đầy đủ" (T8 with rib IX, without rib VIII)
 //   - a joint is on the card of one of its bones only: the first metacarpal meets the trapezium, whose card says nothing
 //     of it (rows that only one vertebra of a kind had, as a model for the others, left the others without)
+//   - a joint that is painted on a bone is not on that bone's card (23 were not: the joint of a rib with its cartilage,
+//     the joints within the wrist, those of the toes, seven in the skull)
 //   - a card lists the same two things twice, or painted.py --check or names.py --check finds something to write
 //   - a card's rows depend on what the view shows (a muscle without its nerve while the nerves are off): read as the
 //     page reads them (js/content.js loadRelations), each view of each region must give a card the rows that the
@@ -31,7 +33,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { RelationIndex, contentPartId, loadRelations, loadSectionContent } from '../../js/content.js';
 import { FindIndex } from '../../js/find_index.js';
-import { ROOT, read, has, reg, regionOf, defs, parts, cards, groups, packs, painted, types, index } from './app.mjs';
+import { ROOT, read, has, reg, regionOf, defs, parts, cards, groups, packs, painted, paintedOn, types, index } from './app.mjs';
 import { FILE, across, bases, membersOf, saidWith, textOf } from './across.mjs';
 
 const problems = [];
@@ -41,6 +43,17 @@ const bad = ( s ) => problems.push( s );
 // not the same.
 const NOT_THE_SAME = {
 };
+
+// A painted joint that a bone's card names in another way: joint -> bone -> the joint of its row. The first metacarpal's
+// joint with the wrist is the thumb's own; the first sacral vertebra meets L5 at the lumbosacral joint (its disc and its
+// two facet joints).
+const CALLED = {
+  'joint.carpometacarpal': { metacarpal_1: 'joint.carpometacarpal_thumb' },
+  'joint.intervertebral': { sacrum: 'joint.lumbosacral' },
+  'joint.facet': { sacrum: 'joint.lumbosacral' },
+};
+// Painted as the joints are, and none: the cleft between the petrous part of the temporal bone and the occipital bone.
+const NO_JOINT = new Set( [ 'joint.petro_occipital_fissure' ] );
 
 // ---- what the page knows of the parts it has not loaded: the part search's list
 const tableOf = ( file ) => new Map( Object.entries( read( file ).names || {} ) );
@@ -117,6 +130,13 @@ for ( const part of parts.keys() ) {
   }
 }
 if ( asked < 1000 ) bad( 'only ' + asked + ' rows read (are the packs and their relations found?)' );
+// (the joints painted on the bones)
+for ( const [ joint, bones ] of paintedOn ) {
+  if ( ! joint.startsWith( 'joint.' ) || NO_JOINT.has( joint ) ) continue;
+  const off = [ ...bones ].filter( ( bone ) => ! index.relationsFor( bone, 'all' ).some( ( view ) => view.rel.type === 'articulates_at' && view.other === ( CALLED[ joint ]?.[ bone ] || joint ) ) );
+  if ( off.length ) bad( joint + ' is painted on ' + bones.size + ' bone(s), and it is not on the card of ' + off.join( ', ' ) );
+}
+for ( const joint of [ ...NO_JOINT, ...Object.keys( CALLED ) ] ) if ( ! paintedOn.has( joint ) ) bad( joint + ': listed as painted in this check, and no region paints it any more' );
 for ( const [ id, n ] of unlisted ) {
   const on = things( id ).filter( shown ), paint = on.some( ( x ) => ! parts.has( x ) );
   bad( id + ' is in 3D (' + ( paint ? 'painted in: ' + [ ...new Set( on.flatMap( ( x ) => [ ...( painted.get( x ) || [] ) ] ) ) ].join( ', ' ) : on.join( ', ' ) ) + ') but not in content/index.json'

@@ -42,6 +42,8 @@ function button( text, className, run ) {
 }
 
 const capital = ( text, lang ) => text ? text.charAt( 0 ).toLocaleUpperCase( lang ) + text.slice( 1 ) : '';
+// the side a part of the model is on: '_r', '_l', or '' for a part in the middle
+const sideOf = ( part ) => /_[rl]$/.exec( part || '' )?.[ 0 ] || '';
 
 function bulb() {
   const icon = document.getElementById( 'card-tip' )?.querySelector( '.bulb' );
@@ -207,9 +209,12 @@ class RelationsFeature {
     return !! part && ! part.missing && ! part.aux;
   }
 
-  // the part of the model with this id, or its right or left one
+  // The part of the model with this id, or its right or left one: the one on the side of the selected part (the left
+  // parietal bone joins the left temporal bone, a muscle of the left side reaches the left ribs), else the right one.
+  // (2026-12-22: the right one always, so the rows and the tints of every left part led across the body.)
   inModel( id ) {
-    const key = modelPartId( id, this.viewer.parts );
+    const own = id + sideOf( this.viewer.selected );
+    const key = own !== id && ! this.viewer.parts.has( id ) && this.drawn( own ) ? own : modelPartId( id, this.viewer.parts );
     return this.drawn( key ) ? key : null;
   }
 
@@ -335,7 +340,7 @@ class RelationsFeature {
   // bone): the landmark that opens it, on the card's own bone where it has a piece there, else on a bone of the
   // same side. Null: the page's model does not show it.
   markOf( id ) {
-    const own = this.viewer.selected || '', side = own.match( /_[rl]$/ )?.[ 0 ] || '';
+    const own = this.viewer.selected || '', side = sideOf( own );
     const list = ( this.landmarks?.byCard.get( id ) || [] ).filter( ( { part } ) => this.drawn( part ) );
     return list.find( ( { part } ) => part === own ) || list.find( ( { part } ) => side && part.endsWith( side ) ) || list[ 0 ] || null;
   }
@@ -867,7 +872,12 @@ class RelationsFeature {
   jump( view, target ) {
     const from = this.cardId;
     // a thing the page has not loaded: the view that shows it is opened with it selected, as the part search does
-    if ( target.found ) { this.host.openFound?.( target.whole ? { ...target.found, whole: target.id } : target.found ); return !! this.host.openFound; }
+    // (the one of this part's side, where that view has both)
+    if ( target.found ) {
+      const hit = { ...target.found, side: sideOf( this.viewer.selected ) };
+      this.host.openFound?.( target.whole ? { ...hit, whole: target.id } : hit );
+      return !! this.host.openFound;
+    }
     if ( target.card ) return this.openWhole( target );
     if ( target.mark ) {
       // (a place that Core leaves out: All shows it, as for a row that Core leaves out below)
@@ -899,12 +909,17 @@ class RelationsFeature {
     return true;
   }
 
-  // the model parts that share a joint with this card
+  // The model parts that share a joint with this card. A part of one side joins the parts of its own side, and at a
+  // joint between the two the one of the other side (the parietal bones at the sagittal suture); a part in the middle
+  // joins both of a pair (the fifth thoracic vertebra, the ribs of both sides).
   joining( id ) {
-    const out = new Map();
-    for ( const bone of this.index.articulating( id, this.depth ) ) {
-      const part = this.inModel( bone );
-      if ( part && part !== this.viewer.selected ) out.set( part, RELATION_COLOURS.joins );
+    const out = new Map(), own = this.viewer.selected, side = sideOf( own );
+    const pair = side && this.index.relationsFor( id, this.depth ).some( ( { rel } ) => rel.type === 'articulates_at' && this.index.entity( rel.b )?.paired );
+    for ( const bone of [ ...this.index.articulating( id, this.depth ), ...( pair ? [ id ] : [] ) ] ) {
+      for ( const part of this.modelParts( bone ) ) {
+        if ( part === own || ( side && bone !== id && sideOf( part ) && sideOf( part ) !== side ) ) continue;
+        out.set( part, RELATION_COLOURS.joins );
+      }
     }
     return out;
   }

@@ -10,8 +10,8 @@ Run it after a tool that paints landmarks or writes a pack's names into the inde
 tab (js/find_index.js) read the file: a painted thing that it calls "not in 3D" is not found from another region, and a
 row that names it says "Chưa có 3D". On 2026-12-22 that was so for 45 things of the skull (its sutures, the cranial
 fossae, the maxillary sinus, the jugular foramen, the zygomatic arch), the joint between the skull and the atlas was
-filed under the skull while it is painted on the atlas, and 26 painted joints had no name in the index (their relation
-rows call them by their bones): they get the name of their landmark card.
+filed under the skull while it is painted on the atlas, and 26 painted joints had no name in the index. A painted joint
+or space has the name of its landmark card there: five joints of the toes were all "khớp đốt bàn chân – đốt ngón chân".
 """
 import json
 import os
@@ -66,7 +66,7 @@ def main():
             want['pack'] = next(iter(at))
         if at[want['pack']]:
             want['region'] = True
-        if not (row.get('vi') or row.get('en')):
+        if card.split('.')[0] in ('joint', 'space') or not (row.get('vi') or row.get('en')):
             want.update({k: names[card][k] for k in ('vi', 'en') if names.get(card, {}).get(k)})
         if want != row:
             changed.append((card, row['pack'], want['pack']))

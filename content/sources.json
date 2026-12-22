@@ -13694,6 +13694,60 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "wp-costochondral-joint",
+   "title": "Costochondral joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Costochondral_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-costochondral-joint",
+   "title": "Costochondral joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/costochondral-joint-junction",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-costochondral-joint",
+   "title": "Costochondral joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/50869",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-midcarpal-joint",
+   "title": "Midcarpal joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Midcarpal_joint",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intercarpal-joints",
+   "title": "Intercarpal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intercarpal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intermetacarpal-joints",
+   "title": "Intermetacarpal joints (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intermetacarpal_joints",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

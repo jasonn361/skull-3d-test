@@ -195,9 +195,11 @@ class LandmarkFeature {
       this.sync();
     } );
 
-    // select= names an entry, or a card (a part found from another region: index.json holds card ids)
-    const asked = params.get( 'select' );
-    const target = this.byId.has( asked ) ? asked : this.byCard.get( asked )?.[ 0 ]?.id || asked;
+    // select= names an entry, or a card (a part found from another region: index.json holds card ids; side=l: its
+    // entry on the bone of the left side, where the model has one)
+    const asked = params.get( 'select' ), cards = this.byCard.get( asked ) || [];
+    const left = params.get( 'side' ) === 'l' ? cards.find( ( entry ) => entry.part.endsWith( '_l' ) ) : null;
+    const target = left?.id || ( this.byId.has( asked ) ? asked : cards[ 0 ]?.id || asked );
     if ( ! this.select( target, { source: 'url', ms: 0 } ) && params.get( 'tab' ) === 'landmarks' ) {
       this.card.showTab( 'landmarks' );
     }

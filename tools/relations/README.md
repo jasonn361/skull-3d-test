@@ -45,6 +45,11 @@ ligament itself its own attachments are always Core, for that is the first thing
 4. A thing the page has not loaded: found in the part search's list (js/find_index.js, `content/index.json` and
    `content/textbook_regions.json`) and opened the way a hit of the search is opened, with its layer or region.
 
+A part of the left side leads to the left side (`inModel`; `side=l` in the address of another view), and the bones
+that "Show on model" tints are those that really join the selected one (`joining`): of its own side, of both sides for
+a bone in the middle (a vertebra and its ribs), and the one of the other side at a joint between the two (the two
+parietal bones).
+
 ## Wholes (`content/relation_types.json`, `wholes`)
 
 A row may name something that the app shows as several parts (the quadriceps: four heads) or under another id. Each
@@ -56,6 +61,9 @@ is made for a row: without a group in the parts list the row opens the first par
 
 - A joint that more than two bones share needs `with` on each row, else the card names every bone of it ("rib V
   joins rib I"). `with: []` and `paired` on the joint's entity: it joins the bone with the one of the other side.
+- A joint that the app paints (`tools/joint_marks`, `tools/joints/cards.py`) is on the card of every bone it is painted
+  on, by the name of its landmark card. `check.mjs` lists the few that a bone's card names in another way (the first
+  metacarpal: the thumb's own joint).
 - An origin, an insertion, an attachment, a joint or a neighbour is said of one bone, not of a group card: what is
   said of a group stands on the card of every member.
 - Both ends need a name in the pack itself. `names.py` adds what is missing: things of other packs as

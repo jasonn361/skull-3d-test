@@ -17,6 +17,7 @@ export const cards = new Map(), facts = new Map(), groups = new Map();   // grou
 // { id, entities, relations, cards, facts, tips, defs }: one of each region with rows, as js/content.js reads them
 export const packs = [];
 export const painted = new Map();   // a landmark card (a place, a joint, a space) -> the regions whose bones it is painted on
+export const paintedOn = new Map();   // the same card -> the parts it is painted on (ids without their side)
 // (in the order of content/packs.json, as the page reads them: of two rows that say the same, the first one leads)
 const order = read( 'content/packs.json' ).packs.map( ( entry ) => entry.id );
 const place = ( id ) => ( order.includes( id ) ? order.indexOf( id ) : order.length );
@@ -40,8 +41,9 @@ for ( const region of [ ...reg.regions ].sort( ( a, b ) => place( a.id ) - place
     for ( const row of read( pack.models.landmarks ).landmarks ) {
       if ( ! drawn.has( row.part ) ) continue;
       const id = row.card || row.id;
-      if ( ! painted.has( id ) ) painted.set( id, new Set() );
+      if ( ! painted.has( id ) ) { painted.set( id, new Set() ); paintedOn.set( id, new Set() ); }
       painted.get( id ).add( region.id );
+      paintedOn.get( id ).add( contentPartId( row.part ) );
     }
   }
   if ( pack.features?.relations === true ) {

@@ -13,6 +13,8 @@ off. So a pack names each end that it does not have itself:
     vertebra of that part of the spine, with this vertebra's own name in it ("thân đốt sống cổ V")
   - a muscle, ligament, nerve or vessel of the pack's own model that no row of the pack files: a row with its layer
     (without one the page takes it for a bone, and its rows stand under "Khớp và xương kề bên")
+  - a joint or a space that is painted on the bones has the name of its landmark card. 29 joints had none in their rows,
+    from the time before the cards ("unnamed": the row was headed by the bone on the other side), and nine had another
 
     python3 tools/relations/names.py            writes what is missing or no longer true, says what it wrote
     python3 tools/relations/names.py --check    changes nothing; exit 1 when something would be written
@@ -159,6 +161,13 @@ def main():
         rows, wrote = [], []
         for row in doc['entities']:
             new = want.pop(row['id'], None)
+            card = pack['cards'].get(row['id'], {})
+            if row['id'].split('.')[0] in ('joint', 'space') and card.get('type') == 'landmark' and not row.get('external'):
+                said = {k: card['names'][k] for k in ('vi', 'en')}
+                if row.get('unnamed') or {k: row['names'].get(k) for k in said} != said:
+                    wrote.append('~ ' + row['id'])
+                    row = {k: v for k, v in row.items() if k != 'unnamed'}
+                    row['names'] = {**row['names'], **said}
             if row.get('external') and row['id'] not in used:
                 wrote.append('- ' + row['id'])   # no row names it any more
                 continue

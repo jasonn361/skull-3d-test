@@ -64,7 +64,9 @@ export async function runCases( app, { check, stage, out } ) {
 
   // a part of this model, not a bone of another region that only the movements need
   const drawn = ( part ) => !! part && viewer.parts.has( part ) && ! viewer.parts.get( part ).missing && ! viewer.parts.get( part ).aux;
-  const seenPart = ( bone ) => { const part = modelPartId( bone, viewer.parts ); return drawn( part ) ? part : null; };
+  // what an entity is in this model: a part, or the right and the left one; and the side a part is on
+  const sidesOf = ( id ) => [ id, id + '_r', id + '_l' ].filter( drawn );
+  const sideOf = ( part ) => part.match( /_[rl]$/ )?.[ 0 ] || '';
   // the parts of this model that have rows, richest first
   const cards = [ ...viewer.parts.keys() ]
     .map( ( part ) => ( { part, id: contentPartId( part ), views: index.relationsFor( contentPartId( part ), 'all' ) } ) )
@@ -454,6 +456,28 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model, to a whole of it, to a place painted on it or to a part that is not loaded',
       listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, wholes, places, listRead } );
 
+    // ---- a part of one side (the left parietal bone joins the left temporal bone) ----
+    stage( 'relations: sides' );
+    const across = [], sided = {};
+    for ( const side of [ '_l', '_r' ] ) {
+      const some = cards.filter( ( card ) => sideOf( card.part ) === side && card.views.some( ( view ) => feature.farEnds( view ).some( ( id ) => sidesOf( index.boneOf( id ) || id ).length > 1 ) ) );
+      sided[ side ] = 0;
+      for ( const card of some.slice( 0, 3 ) ) {
+        for ( const group of RELATION_GROUPS ) {
+          if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
+          await show( card.part, group );
+          for ( const go of all( panel, '.rel-row .rel-go[data-to]' ) ) {
+            const { to } = go.dataset;
+            if ( sidesOf( contentPartId( to ) ).length < 2 ) continue;
+            sided[ side ] ++;
+            if ( sideOf( to ) !== side ) across.push( card.part + ' > ' + to );
+          }
+        }
+      }
+    }
+    evidence.sided = sided;
+    test( 'relations: a row of a part of one side leads to the part of the same side, where the model has both', ! across.length, { across: across.slice( 0, 8 ), sided } );
+
     // ---- a row that names a space or a joint painted on the bones (the popliteal fossa, the pubic symphysis) ----
     stage( 'relations: a painted place' );
     let spotted = null;
@@ -570,12 +594,29 @@ export async function runCases( app, { check, stage, out } ) {
     // ---- show on model ----
     stage( 'relations: show on model' );
     setDepth( 'all' );
-    const jointed = cards.find( ( card ) => { feature.cardId = card.id; return index.articulating( card.id, 'all' ).some( seenPart ); } );
+    // the parts that join a part: of its own side, of both sides for a part in the middle (a vertebra and its ribs),
+    // and the one of the other side at a joint between the two (the sagittal suture)
+    const joins = ( card ) => {
+      const side = sideOf( card.part ), out = new Set( index.articulating( card.id, 'all' ).flatMap( sidesOf ).filter( ( part ) => ! side || ! sideOf( part ) || sideOf( part ) === side ) );
+      if ( side && card.views.some( ( { rel } ) => rel.type === 'articulates_at' && index.entity( rel.b )?.paired ) ) for ( const part of sidesOf( card.id ) ) out.add( part );
+      out.delete( card.part );
+      return [ ...out ].sort();
+    };
+    const tinted = () => ( viewer._tints ? [ ...viewer._tints.keys() ].sort() : [] );
+    const jointed = cards.find( ( card ) => joins( card ).length );
     if ( jointed ) {
       setOnModel( true );
+      const wrong = [], tried = {};
+      for ( const side of [ '', '_l', '_r' ] ) {
+        for ( const card of cards.filter( ( item ) => sideOf( item.part ) === side && joins( item ).length ).slice( 0, 3 ) ) {
+          await show( card.part, 'joints' );
+          tried[ card.part ] = tinted().length;
+          if ( tinted().join() !== joins( card ).join() ) wrong.push( { part: card.part, tints: tinted(), want: joins( card ) } );
+        }
+      }
+      test( 'relations: Show on model tints the parts of the same side, both of a pair for a part in the middle, and the other one of a pair at a joint between the two', ! wrong.length, { wrong: wrong.slice( 0, 3 ), tried } );
       await show( jointed.part, 'joints' );
-      const wantTints = index.articulating( jointed.id, 'all' ).map( seenPart ).filter( ( part ) => part && part !== jointed.part ).sort();
-      const tints = viewer._tints ? [ ...viewer._tints.keys() ].sort() : [];
+      const wantTints = joins( jointed ), tints = tinted();
       const colours = viewer._tints ? [ ...new Set( [ ...viewer._tints.values() ].map( ( tone ) => '#' + ( tone?.base?.getHex ? tone.base.getHex() : Number( tone?.base ?? tone ) ).toString( 16 ).padStart( 6, '0' ).toUpperCase() ) ) ] : [];
       evidence.tinted = tints.length;
       test( 'relations: Show on model tints the bones that join the selected one, in one colour, and the legend says which',
