@@ -38,6 +38,10 @@ CORNER_LINE = [[-0.0272, 1.5440, 0.0728], CORNER, [-0.0296, 1.5252, 0.0690]]   #
 UPPER = [[-0.0240, 1.5382, 0.0787], [-0.0170, 1.5419, 0.0862], [-0.0070, 1.5444, 0.0888]]   # along the middle of the upper lip
 LOWER = [[-0.0240, 1.5241, 0.0755], [-0.0170, 1.5200, 0.0814], [-0.0070, 1.5181, 0.0865]]   # along the middle of the lower lip
 LIP = {'core': 0.0105, 'reach': 0.021}         # a lip goes whole (it is 19 mm high), the other lip stays
+# where the lips meet, and the eyelids (a little above the lower lid's edge: the upper lid does most of the way, 11.5 mm in
+# the model's eye, 11.5 mm measured in S3), read off the edges of the two openings
+LIPS_MEET = [[-0.0236, 1.5291, 0.0775], [-0.0180, 1.5299, 0.0855], [-0.0100, 1.5300, 0.0902], [0, 1.5300, 0.0917], [0.0100, 1.5300, 0.0902], [0.0180, 1.5299, 0.0855], [0.0236, 1.5291, 0.0775]]
+LIDS_MEET = [[-0.0435, 1.5892, 0.0690], [-0.0390, 1.5880, 0.0748], [-0.0350, 1.5871, 0.0768], [-0.0310, 1.5866, 0.0781], [-0.0270, 1.5867, 0.0783], [-0.0230, 1.5878, 0.0776], [-0.0190, 1.5888, 0.0763], [-0.0155, 1.5889, 0.0752]]
 
 # origins (the middle of the patch on the bone)
 ORIGIN = {
@@ -74,7 +78,7 @@ def build():
         'depressor_labii_inferioris': 5 * line('depressor_labii_inferioris', mid(LOWER)),
         'platysma': 5 * u(line('depressor_labii_inferioris', mid(LOWER)) + plat),
     }
-    J, M = {}, {}
+    J, M, H = {}, {}, {}
     for s in 'rl':
         f = (lambda v: R5(v)) if s == 'r' else (lambda v: R5([-v[0], v[1], v[2]]))
         p = lambda k: f'muscle.{k}_{s}'
@@ -85,18 +89,23 @@ def build():
             'parts': {**{p(k): fx(k) for k in ('zygomaticus_major', 'levator_anguli_oris', 'risorius', 'depressor_anguli_oris')}, p('buccinator'): {}, **lips({'reach': 0.045}), p('platysma'): {'reach': 0}},
             'move': mv(corner)}
         J[f'upper_lip_{s}'] = {'at': [f(x) for x in UPPER],
-            'parts': {**{p(k): fx(k) for k in upper}, **lips(LIP)}, 'move': mv(upper)}
+            'parts': {**{p(k): {**fx(k), 'core': LIP['core']} for k in upper}, **lips(LIP)}, 'move': mv(upper)}
         J[f'lower_lip_{s}'] = {'at': [f(x) for x in LOWER],
-            'parts': {p('depressor_labii_inferioris'): fx('depressor_labii_inferioris'), **lips(LIP), p('platysma'): {'reach': 0}}, 'move': mv(lower)}
+            'parts': {p('depressor_labii_inferioris'): {**fx('depressor_labii_inferioris'), 'core': LIP['core']}, **lips(LIP), p('platysma'): {'reach': 0}}, 'move': mv(lower)}
+        # VTT p. 37: the platysma works with the depressors of the lower lip and of the corner of the mouth
+        for k in ('depressor_anguli_oris', 'depressor_labii_inferioris'): H.setdefault(p(k), []).append(f'contract.platysma_{s}')
         for k in ORIGIN:
             at = CORNER if k in corner else mid(UPPER) if k in upper else mid(LOWER)
             M[f'contract.{k}_{s}'] = {'fixed': f(ORIGIN[k]), 'axis': f(-line(k, at))}
-    return J, M
+        M[f'contract.platysma_{s}'] = {'amount': 0.12, 'over': True}
+        M[f'contract.orbicularis_oris_{s}'] = {'slit': [f(x) for x in LIPS_MEET][:: 1 if s == 'r' else -1], 'reach': 0.021, 'fixed': [0, 1.53, 0.0917]}
+        M[f'contract.orbicularis_oculi_{s}'] = {'slit': [f(x) for x in LIDS_MEET], 'reach': 0.021, 'fixed': f(LIDS_MEET[3])}
+    return J, M, H
 
 
 if __name__ == '__main__':
-    J, M = build()
+    J, M, H = build()
     if '--out' in sys.argv:
-        json.dump({'joins': J, 'motions': M}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
+        json.dump({'joins': J, 'motions': M, 'helps': H}, open(sys.argv[sys.argv.index('--out') + 1], 'w'), indent=1)
         print('trial written')
         sys.exit()

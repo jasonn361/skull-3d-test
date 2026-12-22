@@ -220,7 +220,11 @@ export class MuscleMotion {
         else get( id ).bends.push( { j, M, band: j.band || 0.02 } );
       }
     }
-    for ( const c of this.contracts ) get( c.muscle ).contract = { c, t: this._share( c, t ) };
+    for ( const c of this.contracts ) {
+      const e = get( c.muscle );
+      e.contract = { c, t: this._share( c, t ) };
+      if ( c.over ) e.glide = Math.abs( e.contract.t );   // (a sheet that slides over the muscles under it: the platysma)
+    }
     // a muscle across two joints or more (the back's long muscles along the spine, a sheet between the ribs, the
     // trapezius over the clavicle's two joints): each point follows the bones nearest to it (blended), not the cut
     // of one joint plane after another (which tore a broad sheet such as the trapezius)
@@ -291,7 +295,7 @@ export class MuscleMotion {
         for ( const id of from ) {
           const c = plan.get( id )?.contract?.c, mv = j.move[ id ], d = new THREE.Vector3(), done = c ? this._share( c, t ) : t;
           if ( mv && this.acting.has( id ) ) d.set( ...( Array.isArray( mv[ 0 ] ) ? mv[ i ] : mv ) ).multiplyScalar( done );
-          else if ( c && this.acting.has( id ) ) {
+          else if ( c && ! c.slit && this.acting.has( id ) ) {
             d.set( ...c.fixed ).sub( J );
             if ( ! c.radial ) { const ax = _v1.set( ...( c.axis || this._axisFrom( this.v.parts.get( id ), _v2.set( ...c.fixed ) ) ) ).normalize(); d.copy( ax.multiplyScalar( d.dot( ax ) ) ); }
             d.multiplyScalar( ( c.amount ?? 0.2 ) * done );
@@ -444,19 +448,56 @@ export class MuscleMotion {
     }
     _gl.set( 0, 0, 0 );
     const e = this._full?.get( part.def.id );
-    if ( e ) {
-      this._bendOwn( part, e, R0, _gp );
-      if ( e.pull ) this._pulls( part, e, R0, _gp );
-      if ( _gp.distanceTo( R0 ) > 0.0003 ) {
-        const h0 = this._height( part, R0, _v1 );
-        if ( h0 ) { const h1 = this._height( part, _gp, _gl ); if ( h1 ) _gl.multiplyScalar( ( h0.h - h1.h ) * ( 1 - smooth( 0.007, GLIDE, h0.d ) ) * ( 1 - smooth( 0.007, GLIDE, h1.d ) ) ); else _gl.set( 0, 0, 0 ); }
+    if ( e?.glide ) {
+      const own = ( P ) => { this._bendOwn( part, e, R0, P ); if ( e.pull ) this._pulls( part, e, R0, P ); return P; };
+      if ( own( _gp ).distanceTo( R0 ) > 0.0003 ) {
+        this._glideAt( R0, _gl );
         // (a thin muscle that lies on the bone: once more by the bone's own small bumps, outwards only, or they show through it)
         const f0 = this._height( part, R0, _v1, 4e-6 );
-        if ( f0 && f0.d < 0.004 ) { const f1 = this._height( part, _gp.add( _gl ), _v1, 4e-6 ), up = f1 ? Math.min( 0.002, f0.h - f1.h ) : 0; if ( up > 0 && f1.d < 0.004 ) _gl.addScaledVector( _v1, up ); }
+        if ( f0 && f0.d < 0.004 ) { const f1 = this._height( part, own( _gp ).add( _gl ), _v1, 4e-6 ), up = f1 ? Math.min( 0.002, f0.h - f1.h ) : 0; if ( up > 0 && f1.d < 0.004 ) _gl.addScaledVector( _v1, up ); }
       }
     }
     if ( a ) _gl.toArray( a, vx.i * 3 );
     return _gl;
+  }
+
+  // The way out for the height, evened out over about 5 mm and the same for all the parts there: two muscles that touch
+  // stay together (worked out point by point, the lip and the tip of the muscle on it came up to 5 mm apart).
+  _glideAt( X, out ) {
+    const H = 0.004, key = ( x, y, z ) => ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
+    if ( ! this._glideMap ) {
+      const map = this._glideMap = new Map(), was = this._vx, R0 = new THREE.Vector3(), P = new THREE.Vector3(), n = new THREE.Vector3();
+      this._vx = null;
+      for ( const [ id, e ] of this._full ) {
+        const part = e.glide && this.v.parts.get( id );
+        if ( ! part?.mesh ) continue;
+        const r = this._restOf( part ), step = 3 * Math.max( 1, Math.ceil( r.length / 1800 ) );
+        for ( let i = 0; i < r.length; i += step ) {
+          R0.set( r[ i ], r[ i + 1 ], r[ i + 2 ] );
+          this._bendOwn( part, e, R0, P );
+          if ( e.pull ) this._pulls( part, e, R0, P );
+          let k = 0;
+          if ( P.distanceTo( R0 ) > 0.0003 ) {
+            const h0 = this._height( part, R0, n ), h1 = h0 && this._height( part, P, n );
+            if ( h1 ) k = ( h0.h - h1.h ) * ( 1 - smooth( 0.007, GLIDE, h0.d ) ) * ( 1 - smooth( 0.007, GLIDE, h1.d ) );
+          }
+          const c = key( r[ i ], r[ i + 1 ], r[ i + 2 ] );
+          let m = map.get( c );
+          if ( ! m ) map.set( c, m = new Float64Array( 7 ) );   // (the samples' middle, their sum, how many)
+          m[ 0 ] += r[ i ]; m[ 1 ] += r[ i + 1 ]; m[ 2 ] += r[ i + 2 ]; m[ 6 ] ++;
+          if ( k ) { m[ 3 ] += n.x * k; m[ 4 ] += n.y * k; m[ 5 ] += n.z * k; }
+        }
+      }
+      this._vx = was;
+    }
+    let W = 0, x = 0, y = 0, z = 0;
+    for ( let a = - 2; a <= 2; a ++ ) for ( let b = - 2; b <= 2; b ++ ) for ( let c = - 2; c <= 2; c ++ ) {
+      const m = this._glideMap.get( key( X.x + a * H, X.y + b * H, X.z + c * H ) );
+      if ( ! m ) continue;
+      const q = m[ 6 ], w = Math.exp( - ( ( m[ 0 ] / q - X.x ) ** 2 + ( m[ 1 ] / q - X.y ) ** 2 + ( m[ 2 ] / q - X.z ) ** 2 ) / 3.2e-5 );
+      W += w * q; x += w * m[ 3 ]; y += w * m[ 4 ]; z += w * m[ 5 ];
+    }
+    return W > 0 ? out.set( x / W, y / W, z / W ) : out.set( 0, 0, 0 );
   }
 
   // how high a point lies above the bones and teeth near it (h; d: how far the nearest of their points is), and the way
@@ -464,9 +505,9 @@ export class MuscleMotion {
   _height( part, X, n, wide = 3.2e-5 ) {
     const H = GLIDE / 2, key = ( x, y, z ) => ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
     if ( ! part._hard ) {
-      const hash = part._hard = new Map(), b = part.def.bbox, pad = 0.04, mine = new Set( this.chain.flatMap( ( j ) => j.parts.map( ( [ p ] ) => p ) ) );
+      const hash = part._hard = new Map(), b = part.def.bbox, pad = 0.04, over = this.contracts.some( ( c ) => c.over && c.muscle === part.def.id ), twin = part.def.id.replace( /_([rl])$/, ( m, x ) => ( x === 'r' ? '_l' : '_r' ) ), mine = new Set( this.chain.flatMap( ( j ) => j.parts.map( ( [ p ] ) => p ) ) );
       for ( const [ id, q ] of this.v.parts ) {
-        if ( ! q.mesh || ! q.def.bbox || q.aux || mine.has( id ) || q.def.layer === 'muscle' || carried( q ) ) continue;
+        if ( ! q.mesh || ! q.def.bbox || q.aux || mine.has( id ) || ( q.def.layer === 'muscle' && ( ! over || q === part || id === twin ) ) || carried( q ) ) continue;
         const c = q.def.bbox;
         if ( [ 0, 1, 2 ].some( ( k ) => c.min[ k ] > b.max[ k ] + pad || c.max[ k ] < b.min[ k ] - pad ) ) continue;
         const P = this._restOf( q ), N = q.mesh.geometry.getAttribute( 'normal' )?.array;
@@ -565,7 +606,7 @@ export class MuscleMotion {
     const vx = this._vx, ix = vx && this._ix( part, vx );
     let a = null;
     if ( ix ) { a = ix.slit ||= new Float32Array( vx.n * 3 ).fill( NaN ); if ( ! Number.isNaN( a[ vx.i * 3 ] ) ) return out.fromArray( a, vx.i * 3 ); }
-    const line = c.slit, N = 16;
+    const line = c.slit, N = 48;
     const near = ( x, y, z ) => {
       let best = Infinity, s = 0, q = null;
       for ( let k = 0; k < line.length - 1; k ++ ) {
@@ -576,15 +617,21 @@ export class MuscleMotion {
       }
       return { q, d: best, s, up: y >= q[ 1 ] ? 0 : 1 };
     };
-    let e = part._slit;   // the opening's half width, above and below, along the line
+    let e = part._slit;   // the opening's half width, above and below, along the line: the inner rim of the part's surface
     if ( ! e ) {
       e = part._slit = [ 0, 1 ].map( () => new Float32Array( N + 1 ).fill( Infinity ) );
-      const r = this._restOf( part );
-      for ( let i = 0; i < r.length; i += 3 ) { const n = near( r[ i ], r[ i + 1 ], r[ i + 2 ] ), f = n.s * N; for ( const b of [ Math.floor( f ), Math.ceil( f ) ] ) e[ n.up ][ b ] = Math.min( e[ n.up ][ b ], n.d ); }
+      const r = this._restOf( part ), ix = part.mesh.geometry.index?.array, m = ix ? ix.length : r.length / 3, at = [];
+      for ( let i = 0; i < r.length; i += 3 ) at.push( near( r[ i ], r[ i + 1 ], r[ i + 2 ] ) );
+      for ( let i = 0; i < m; i ++ ) {   // (each side of each triangle, read at every step of the line it spans)
+        const j = i % 3 < 2 ? i + 1 : i - 2, A = at[ ix ? ix[ i ] : i ], B = at[ ix ? ix[ j ] : j ];
+        if ( A.up !== B.up ) continue;
+        const [ a, b ] = A.s < B.s ? [ A, B ] : [ B, A ], w = b.s - a.s;
+        for ( let k = Math.ceil( a.s * N ); k <= Math.floor( b.s * N ); k ++ ) e[ a.up ][ k ] = Math.min( e[ a.up ][ k ], w > 1e-9 ? a.d + ( b.d - a.d ) * ( k / N - a.s ) / w : Math.min( a.d, b.d ) );
+      }
       for ( const l of e ) for ( let i = 0; i <= N; i ++ ) if ( l[ i ] === Infinity ) l[ i ] = 0;
     }
     const n = near( R0.x, R0.y, R0.z ), f = n.s * N, i = Math.min( N - 1, Math.floor( f ) ), edge = e[ n.up ][ i ] * ( 1 - f + i ) + e[ n.up ][ i + 1 ] * ( f - i );
-    const w = n.d < 1e-6 ? 0 : Math.min( edge, n.d ) / n.d * Math.max( 0, 1 - Math.max( 0, n.d - edge ) / Math.max( 1e-6, ( c.reach ?? 0.02 ) - edge ) );
+    const w = n.d < 1e-6 ? 0 : Math.min( edge * 1.06, n.d ) / n.d * Math.max( 0, 1 - Math.max( 0, n.d - edge ) / Math.max( 1e-6, ( c.reach ?? 0.02 ) - edge ) );
     out.set( n.q[ 0 ] - R0.x, n.q[ 1 ] - R0.y, n.q[ 2 ] - R0.z ).multiplyScalar( w );
     if ( a ) out.toArray( a, vx.i * 3 );
     return out;
@@ -1020,7 +1067,7 @@ export class MuscleMotion {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
     for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._skinW = part._boneHash = part._freeW = part._touch = part._near = part._ixs = part._muscleHash = part._roomW = part._hard = null; }
-    this._full = this._glides = null;
+    this._full = this._glides = this._glideMap = null;
     this.plan = new Map();
     this.set( this.t );
   }
