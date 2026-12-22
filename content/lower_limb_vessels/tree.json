@@ -56,9 +56,9 @@
          },
          "children": [
           "artery.popliteal",
+          "artery.sural",
           "artery.superior_medial_genicular",
           "artery.superior_lateral_genicular",
-          "artery.middle_genicular",
           "artery.inferior_medial_genicular",
           "artery.inferior_lateral_genicular",
           "artery.genicular_anastomosis"

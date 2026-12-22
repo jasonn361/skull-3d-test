@@ -385,6 +385,44 @@
    ]
   },
   {
+   "id": "f.lower_limb_vessels.artery_sural.origin",
+   "about": "artery.sural",
+   "kind": "origin",
+   "text": {
+    "vi": "Các động mạch cơ bụng chân là hai nhánh lớn của động mạch khoeo.",
+    "en": "The sural arteries are two large branches of the popliteal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-sural-arteries"
+    }
+   ]
+  },
+  {
+   "id": "f.lower_limb_vessels.artery_sural.function",
+   "about": "artery.sural",
+   "kind": "function",
+   "text": {
+    "vi": "Các động mạch cơ bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
+    "en": "The sural arteries run to the heads of gastrocnemius and supply this muscle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-mach-mau-chi"
+    },
+    {
+     "ref": "wp-sural-arteries"
+    }
+   ]
+  },
+  {
    "id": "f.lower_limb_vessels.artery_superior_medial_genicular.origin",
    "about": "artery.superior_medial_genicular",
    "kind": "origin",
@@ -457,44 +495,6 @@
     },
     {
      "ref": "wp-lateral-superior-genicular-artery"
-    }
-   ]
-  },
-  {
-   "id": "f.lower_limb_vessels.artery_middle_genicular.origin",
-   "about": "artery.middle_genicular",
-   "kind": "origin",
-   "text": {
-    "vi": "Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.",
-    "en": "The middle genicular artery is a small branch of the popliteal artery."
-   },
-   "depth": "core",
-   "status": "cross_checked",
-   "sources": [
-    {
-     "ref": "tyh-mach-mau-chi"
-    },
-    {
-     "ref": "wp-middle-genicular-artery"
-    }
-   ]
-  },
-  {
-   "id": "f.lower_limb_vessels.artery_middle_genicular.function",
-   "about": "artery.middle_genicular",
-   "kind": "function",
-   "text": {
-    "vi": "Động mạch gối giữa xuyên qua mặt sau bao khớp gối để cấp máu cho các cấu trúc bên trong khớp, trong đó có các dây chằng chéo.",
-    "en": "The middle genicular artery pierces the back of the knee joint capsule to supply the structures inside the joint, including the cruciate ligaments."
-   },
-   "depth": "core",
-   "status": "cross_checked",
-   "sources": [
-    {
-     "ref": "tyh-mach-mau-chi"
-    },
-    {
-     "ref": "wp-middle-genicular-artery"
     }
    ]
   },
@@ -2920,6 +2920,69 @@
     }
    ],
    "muscle": "muscle.fibularis_brevis"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.gastrocnemius.sural",
+   "about": "artery.sural",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch cơ bụng chân cấp máu cho cơ bụng chân.",
+    "en": "The sural arteries supply gastrocnemius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-gastrocnemius-muscle"
+    }
+   ],
+   "muscle": "muscle.gastrocnemius"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.plantaris.sural",
+   "about": "artery.sural",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch cơ bụng chân cấp máu cho cơ gan chân.",
+    "en": "The sural arteries supply plantaris."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-plantaris-muscle"
+    }
+   ],
+   "muscle": "muscle.plantaris"
+  },
+  {
+   "id": "f.lower_limb_vessels.supply.soleus.sural",
+   "about": "artery.sural",
+   "kind": "supply",
+   "text": {
+    "vi": "Các động mạch cơ bụng chân cấp máu cho cơ dép.",
+    "en": "The sural arteries supply soleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-list-skeletal-muscles"
+    },
+    {
+     "ref": "kh-soleus-muscle"
+    },
+    {
+     "ref": "tma-posterior-compartment-leg"
+    }
+   ],
+   "muscle": "muscle.soleus"
   },
   {
    "id": "f.lower_limb_vessels.supply.soleus.posterior_tibial",

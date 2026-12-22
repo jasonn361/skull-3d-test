@@ -393,6 +393,59 @@
    }
   },
   {
+   "id": "artery.sural",
+   "type": "vessel",
+   "names": {
+    "vi": "các động mạch cơ bụng chân",
+    "vi_alt": [],
+    "en": "sural arteries",
+    "vi_draft": false
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Các động mạch cơ bụng chân là hai nhánh lớn của động mạch khoeo.",
+      "en": "The sural arteries are two large branches of the popliteal artery.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_sural.origin"
+      ]
+     },
+     {
+      "vi": "Các động mạch cơ bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
+      "en": "The sural arteries run to the heads of gastrocnemius and supply this muscle.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.artery_sural.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Các động mạch cơ bụng chân cấp máu cho cơ bụng chân.",
+      "en": "The sural arteries supply gastrocnemius.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.supply.gastrocnemius.sural"
+      ]
+     },
+     {
+      "vi": "Các động mạch cơ bụng chân cấp máu cho cơ gan chân.",
+      "en": "The sural arteries supply plantaris.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.supply.plantaris.sural"
+      ]
+     },
+     {
+      "vi": "Các động mạch cơ bụng chân cấp máu cho cơ dép.",
+      "en": "The sural arteries supply soleus.",
+      "facts_in_text": [
+       "f.lower_limb_vessels.supply.soleus.sural"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "artery.superior_medial_genicular",
    "type": "vessel",
    "names": {
@@ -448,37 +501,6 @@
       "en": "The superior lateral genicular artery winds around the femur above the lateral condyle to the front of the knee and joins the genicular anastomosis.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_superior_lateral_genicular.function"
-      ]
-     }
-    ],
-    "extra": []
-   }
-  },
-  {
-   "id": "artery.middle_genicular",
-   "type": "vessel",
-   "names": {
-    "vi": "động mạch gối giữa",
-    "vi_alt": [],
-    "en": "middle genicular artery",
-    "vi_draft": false
-   },
-   "home": "knee",
-   "also": [],
-   "text": {
-    "core": [
-     {
-      "vi": "Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.",
-      "en": "The middle genicular artery is a small branch of the popliteal artery.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.artery_middle_genicular.origin"
-      ]
-     },
-     {
-      "vi": "Động mạch gối giữa xuyên qua mặt sau bao khớp gối để cấp máu cho các cấu trúc bên trong khớp, trong đó có các dây chằng chéo.",
-      "en": "The middle genicular artery pierces the back of the knee joint capsule to supply the structures inside the joint, including the cruciate ligaments.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.artery_middle_genicular.function"
       ]
      }
     ],

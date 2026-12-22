@@ -94,6 +94,15 @@
    "vi_status": "checked"
   },
   {
+   "id": "artery.sural",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch cơ bụng chân",
+    "en": "sural arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "artery.superior_medial_genicular",
    "layer": "vessel",
    "names": {
@@ -108,15 +117,6 @@
    "names": {
     "vi": "động mạch gối trên ngoài",
     "en": "superior lateral genicular artery"
-   },
-   "vi_status": "checked"
-  },
-  {
-   "id": "artery.middle_genicular",
-   "layer": "vessel",
-   "names": {
-    "vi": "động mạch gối giữa",
-    "en": "middle genicular artery"
    },
    "vi_status": "checked"
   },

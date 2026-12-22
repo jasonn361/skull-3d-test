@@ -23,6 +23,15 @@ sys.path.insert(0, HERE)
 import importlib
 REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm | trunk | head (tools/vessels/data_<key>.py)
 D = importlib.import_module('data_' + REGION_KEY)
+# data ready, curve not in the model yet (see data_<region>.LATER): left out of everything until it is a part
+LATER = set(getattr(D, 'LATER', ()))
+if LATER:
+    D.NAMES = {k: v for k, v in D.NAMES.items() if k not in LATER}
+    D.ORIGIN = {k: v for k, v in D.ORIGIN.items() if k not in LATER}
+    D.FUNCTION = {k: v for k, v in D.FUNCTION.items() if k not in LATER}
+    D.LINKS = [r for r in D.LINKS if r[0] not in LATER and r[2] not in LATER]
+    D.GROUPS = [(g, vi, en, la, [m for m in members if m not in LATER]) for g, vi, en, la, members in D.GROUPS]
+    D.SUPPLY = [(m, a) for m, a in D.SUPPLY if 'artery.' + a not in LATER]
 MID = D.MID
 
 
@@ -118,7 +127,7 @@ for p in report['parts']:
     vi, alt, en, alt_en, la, home, draft = D.NAMES[eid]
     parts.append({'id': pid, 'class': kind, 'layer': 'vessel', 'side': pid[-1].upper(), 'en': cap(en), 'vi': cap(vi),
                   'color': CODED[kind][order[eid] % len(CODED[kind])], 'natural': NATURAL[kind], 'material': 'vessel',
-                  'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
+                  'source_object': ', '.join(dict.fromkeys(o.split('#')[0].split('<')[0].split('>')[0] for x in p['source_objects'] for o in x.split('+'))), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
     if eid in seen:          # (both sides real: one card, one set of facts)
         continue
     seen.add(eid)

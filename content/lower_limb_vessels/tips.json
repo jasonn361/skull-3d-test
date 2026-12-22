@@ -53,17 +53,17 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
+  "artery.sural": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
   "artery.superior_medial_genicular": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
   "artery.superior_lateral_genicular": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
-  "artery.middle_genicular": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"

@@ -24,10 +24,17 @@ ARTERIES = [
     #  adductor hiatus, down through vastus medialis to the medial side of the knee)
     ('artery.descending_genicular_r', ['Superior medial genicular artery.r#0,1']),
     # 2.1.2 động mạch khoeo
-    ('artery.popliteal_r', ['Popliteal artery.r']),
+    # (the popliteal artery ends at the lower border of popliteus, where the anterior tibial artery leaves it; Z-Anatomy's
+    #  line runs 13 mm further, to where the fibular artery leaves: that stretch is the start of the posterior tibial
+    #  artery, as the textbook has the fibular artery arise from the posterior tibial artery below popliteus)
+    ('artery.popliteal_r', ['Popliteal artery.r#0<Anterior tibial artery.r']),
+    # (Z-Anatomy calls this object "Middle genicular artery", but it is two large branches that leave the popliteal
+    #  artery behind the knee and run to the medial head of gastrocnemius and to plantaris and the lateral head: the
+    #  textbook's sural arteries. No line of it pierces the capsule to the cruciate ligaments, so the middle genicular
+    #  artery is one the source lacks: data_leg.LATER)
+    ('artery.sural_r', ['Middle genicular artery.r']),
     ('artery.superior_medial_genicular_r', ['Superior medial genicular artery.r#2']),
     ('artery.superior_lateral_genicular_r', ['Superior lateral genicular artery.r']),
-    ('artery.middle_genicular_r', ['Middle genicular artery.r']),
     ('artery.inferior_medial_genicular_r', ['Inferior medial genicular artery.r']),
     ('artery.inferior_lateral_genicular_r', ['Inferior lateral genicular artery.r']),
     ('artery.genicular_anastomosis_r', ['Patellar anastomosis.r']),
@@ -40,7 +47,8 @@ ARTERIES = [
     ('artery.dorsal_digital_foot_r', ['Dorsal digital arteries of foot.r']),
     ('artery.deep_plantar_r', ['Deep plantar artery.r']),
     # 2.1.5 động mạch chày sau
-    ('artery.posterior_tibial_r', ['Posterior tibial artery.r', 'Calcaneal branches of posterior tibial artery.r']),
+    ('artery.posterior_tibial_r', ['Popliteal artery.r#0>Anterior tibial artery.r+Posterior tibial artery.r',
+                                   'Calcaneal branches of posterior tibial artery.r']),
     ('artery.fibular_r', ['Fibular artery.r', 'Calcaneal branches of fibular artery.r']),
     # 2.1.6 các động mạch gan chân
     ('artery.medial_plantar_r', ['Medial plantar artery.r', 'Superficial branch of medial plantar artery.r']),
@@ -62,9 +70,11 @@ VEINS = [
     ('vein.lateral_circumflex_femoral_r', ['Lateral circumflex femoral veins.r']),
     ('vein.medial_circumflex_femoral_r', ['Medial circumflex femoral veins.r']),
     ('vein.perforating_r', ['Perforating veins.r']),
-    ('vein.popliteal_r', ['Popliteal vein.r']),
+    # (the popliteal vein begins where the anterior and posterior tibial veins unite, at the lower border of popliteus;
+    #  Z-Anatomy's "Anterior tibial veins" line runs on 37 mm above that union before its "Popliteal vein" starts)
+    ('vein.popliteal_r', ['Anterior tibial veins.r#0>Posterior tibial veins.r+Popliteal vein.r']),
     ('vein.genicular_r', ['Genicular veins.r']),
-    ('vein.anterior_tibial_r', ['Anterior tibial veins.r']),
+    ('vein.anterior_tibial_r', ['Anterior tibial veins.r#0<Posterior tibial veins.r']),
     ('vein.posterior_tibial_r', ['Posterior tibial veins.r']),
     ('vein.fibular_r', ['Fibular veins.r']),
     ('vein.medial_plantar_r', ['Medial plantar veins.r']),

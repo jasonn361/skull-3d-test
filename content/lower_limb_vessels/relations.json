@@ -100,12 +100,12 @@
    "fact": "f.lower_limb_vessels.artery_superior_lateral_genicular.origin"
   },
   {
-   "id": "r.artery.middle_genicular.branch_of.artery.popliteal",
+   "id": "r.artery.sural.branch_of.artery.popliteal",
    "type": "branch_of",
-   "a": "artery.middle_genicular",
+   "a": "artery.sural",
    "b": "artery.popliteal",
    "depth": "core",
-   "fact": "f.lower_limb_vessels.artery_middle_genicular.origin"
+   "fact": "f.lower_limb_vessels.artery_sural.origin"
   },
   {
    "id": "r.artery.inferior_medial_genicular.branch_of.artery.popliteal",
@@ -706,6 +706,30 @@
    "b": "artery.fibular",
    "depth": "core",
    "fact": "f.lower_limb_vessels.supply.fibularis_brevis.fibular"
+  },
+  {
+   "id": "r.muscle.gastrocnemius.supplied_by.artery.sural",
+   "type": "supplied_by",
+   "a": "muscle.gastrocnemius",
+   "b": "artery.sural",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.gastrocnemius.sural"
+  },
+  {
+   "id": "r.muscle.plantaris.supplied_by.artery.sural",
+   "type": "supplied_by",
+   "a": "muscle.plantaris",
+   "b": "artery.sural",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.plantaris.sural"
+  },
+  {
+   "id": "r.muscle.soleus.supplied_by.artery.sural",
+   "type": "supplied_by",
+   "a": "muscle.soleus",
+   "b": "artery.sural",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.soleus.sural"
   },
   {
    "id": "r.muscle.soleus.supplied_by.artery.posterior_tibial",

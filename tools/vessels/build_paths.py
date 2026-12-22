@@ -1,9 +1,14 @@
 """Step 2: vessel centre lines -> tubes, written as tools/muscles' raw.npz so the shared steps (decimate, bake, GLBs,
 checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRACT is set).
 
-1. Paths: Z-Anatomy's own centre lines (tools/vessels/dump_za.py), as drawn there. A piece "<object>#0,1" takes only
-   those lines of the object: Z-Anatomy's "Superior medial genicular artery" also holds the descending genicular
-   artery (its two lines that leave the femoral artery at the adductor hiatus and descend in vastus medialis).
+1. Paths: Z-Anatomy's own centre lines (tools/vessels/dump_za.py), as drawn there. Where Z-Anatomy's object does not
+   end where the textbook's vessel ends, a piece names the stretch it means (nothing is redrawn):
+   - "<object>#0,1" = only those lines of the object. Z-Anatomy's "Superior medial genicular artery" also holds the
+     descending genicular artery (its two lines that leave the femoral artery at the adductor hiatus);
+   - "<object>#0<Other" = line 0 from its start to where the object Other meets it, "<object>#0>Other" = from there to
+     its end. Z-Anatomy's "Popliteal artery" runs on past the origin of the anterior tibial artery, to where the
+     fibular artery leaves: that last stretch is the posterior tibial artery;
+   - "a+b" = the stretches end to end, drawn as one tube.
 2. Thickness: Z-Anatomy gives every vessel its own radius along its length. It is kept, except
    - where two independent measurement studies agree on a vessel's diameter at a level (SIZES in sizes.py, sources
      beside each entry): there the tube gets that diameter, interpolated along the height between levels;
@@ -128,6 +133,47 @@ def tube(a):
     return V, np.array(F, int)
 
 
+def meeting(line, other):
+    """Index of the point of `line` that an end of the object `other` (or of its lines "#k,...") lies on."""
+    obj, _, pick = other.partition('#')
+    src = za[obj]['lines']
+    ends = np.array([src[int(k)][i][:3] for k in (pick.split(',') if pick else range(len(src))) for i in (0, -1)], float)
+    d = np.linalg.norm(np.asarray(line, float)[:, None, :3] - ends[None], axis=2)
+    if d.min() > 0.003:
+        raise SystemExit(f'{other} does not meet the line it should cut (nearest end {d.min() * 1000:.1f} mm away)')
+    return int(d.min(axis=1).argmin())
+
+
+def stretch(spec):
+    """One line of an object, whole or cut at the point where another object meets it (see the top of this file)."""
+    op = next((c for c in '<>' if c in spec), None)
+    head, other = spec.split(op, 1) if op else (spec, None)
+    obj, _, pick = head.partition('#')
+    line = np.asarray(za[obj]['lines'][int(pick or 0)], float)
+    if op:
+        i = meeting(line, other)
+        line = line[:i + 1] if op == '<' else line[i:]
+    if len(line) < 2:
+        raise SystemExit(f'{spec}: nothing left of the line')
+    return line
+
+
+def joined(spec):
+    """"a+b+...": the stretches end to end as one line; a stretch is turned round where that is how it connects."""
+    out = None
+    for part in spec.split('+'):
+        nxt = stretch(part)
+        if out is None:
+            out = nxt
+            continue
+        ways = [(out, nxt), (out, nxt[::-1]), (out[::-1], nxt), (out[::-1], nxt[::-1])]
+        gap, a, b = min(((np.linalg.norm(a[-1, :3] - b[0, :3]), a, b) for a, b in ways), key=lambda w: w[0])
+        if gap > 0.002:
+            raise SystemExit(f'{spec}: {part} does not continue the line (gap {gap * 1000:.1f} mm)')
+        out = np.vstack([a, b[1:] if gap < 1e-4 else b])
+    return out
+
+
 if any(x.startswith('built:') for _, pieces in PARTS for x in pieces):
     import built
     BUILT = built.lines(za, REGION, sized, spline)
@@ -141,6 +187,8 @@ if __name__ == '__main__':
         for name in pieces:
             if name.startswith('built:'):
                 ls = BUILT[name[6:]]
+            elif any(c in name for c in '<>+'):
+                ls = [sized(name, joined(name), 0)]
             else:
                 # "<object>#1,2": only those lines of the object (Z-Anatomy's order), where one object holds two vessels
                 obj, _, pick = name.partition('#')

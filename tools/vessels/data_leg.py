@@ -40,7 +40,7 @@ GROUPS = [
       'artery.deep_femoral', 'artery.lateral_circumflex_femoral', 'artery.medial_circumflex_femoral', 'artery.perforating',
       'artery.descending_genicular']),
     ('v_ll_popliteal', 'động mạch khoeo và các nhánh', 'popliteal artery and its branches', None,
-     ['artery.popliteal', 'artery.superior_medial_genicular', 'artery.superior_lateral_genicular', 'artery.middle_genicular',
+     ['artery.popliteal', 'artery.sural', 'artery.superior_medial_genicular', 'artery.superior_lateral_genicular', 'artery.middle_genicular',
       'artery.inferior_medial_genicular', 'artery.inferior_lateral_genicular', 'artery.genicular_anastomosis']),
     ('v_ll_anterior_tibial', 'động mạch chày trước và các nhánh', 'anterior tibial artery and its branches', None, ['artery.anterior_tibial']),
     ('v_ll_dorsalis_pedis', 'động mạch mu chân và các nhánh', 'dorsalis pedis artery and its branches', None,
@@ -99,6 +99,7 @@ NAMES = {
     'artery.popliteal': ('động mạch khoeo', [], 'popliteal artery', [], 'arteria poplitea', 'knee', False),
     'artery.superior_medial_genicular': ('động mạch gối trên trong', [], 'superior medial genicular artery', [], 'a. superior medialis genus', 'knee', False),
     'artery.superior_lateral_genicular': ('động mạch gối trên ngoài', [], 'superior lateral genicular artery', [], 'a. superior lateralis genus', 'knee', False),
+    'artery.sural': ('các động mạch cơ bụng chân', [], 'sural arteries', [], 'aa. surales', 'knee', False),
     'artery.middle_genicular': ('động mạch gối giữa', [], 'middle genicular artery', [], 'a. media genus', 'knee', False),
     'artery.inferior_medial_genicular': ('động mạch gối dưới trong', [], 'inferior medial genicular artery', [], 'a. inferior medialis genus', 'knee', False),
     'artery.inferior_lateral_genicular': ('động mạch gối dưới ngoài', [], 'inferior lateral genicular artery', [], 'a. inferior lateralis genus', 'knee', False),
@@ -182,6 +183,7 @@ LINKS = [
     ('artery.popliteal', 'continuation_of', 'artery.femoral'),
     ('artery.superior_medial_genicular', 'branch_of', 'artery.popliteal'),
     ('artery.superior_lateral_genicular', 'branch_of', 'artery.popliteal'),
+    ('artery.sural', 'branch_of', 'artery.popliteal'),
     ('artery.middle_genicular', 'branch_of', 'artery.popliteal'),
     ('artery.inferior_medial_genicular', 'branch_of', 'artery.popliteal'),
     ('artery.inferior_lateral_genicular', 'branch_of', 'artery.popliteal'),
@@ -253,6 +255,8 @@ ORIGIN = {
                                          'The superior medial genicular artery is a branch of the popliteal artery.', [Y, UA]),
     'artery.superior_lateral_genicular': ('Động mạch gối trên ngoài là một nhánh của động mạch khoeo.',
                                           'The superior lateral genicular artery is a branch of the popliteal artery.', [Y, UA]),
+    'artery.sural': ('Các động mạch cơ bụng chân là hai nhánh lớn của động mạch khoeo.',
+                     'The sural arteries are two large branches of the popliteal artery.', [Y, 'wp-sural-arteries']),
     'artery.middle_genicular': ('Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.',
                                 'The middle genicular artery is a small branch of the popliteal artery.', [Y, 'wp-middle-genicular-artery']),
     'artery.inferior_medial_genicular': ('Động mạch gối dưới trong là một nhánh của động mạch khoeo.',
@@ -375,6 +379,8 @@ FUNCTION = {
                                          'The superior medial genicular artery winds around the femur above the medial condyle to the front of the knee and joins the genicular anastomosis.', [Y, 'wp-medial-superior-genicular-artery']),
     'artery.superior_lateral_genicular': ('Động mạch gối trên ngoài vòng quanh xương đùi ở trên lồi cầu ngoài ra mặt trước khớp gối và tham gia mạng mạch khớp gối.',
                                           'The superior lateral genicular artery winds around the femur above the lateral condyle to the front of the knee and joins the genicular anastomosis.', [Y, 'wp-lateral-superior-genicular-artery']),
+    'artery.sural': ('Các động mạch cơ bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.',
+                     'The sural arteries run to the heads of gastrocnemius and supply this muscle.', [Y, 'wp-sural-arteries']),
     'artery.middle_genicular': ('Động mạch gối giữa xuyên qua mặt sau bao khớp gối để cấp máu cho các cấu trúc bên trong khớp, trong đó có các dây chằng chéo.',
                                 'The middle genicular artery pierces the back of the knee joint capsule to supply the structures inside the joint, including the cruciate ligaments.', [Y, 'wp-middle-genicular-artery']),
     'artery.inferior_medial_genicular': ('Động mạch gối dưới trong vòng quanh đầu trên xương chày, dưới lồi cầu trong, ra mặt trước khớp gối và tham gia mạng mạch khớp gối.',
@@ -473,6 +479,12 @@ FUNCTION = {
 
 # muscle -> artery (relation supplied_by): from the muscles' own cross-checked blood-supply facts
 # (content/lower_limb_muscles/facts.json f.m.<muscle>.b; the builder takes that fact's sources)
+# Vessels whose names and facts are ready but whose curve is not in the model yet: Z-Anatomy has no such curve and
+# tools/vessels/built.py has not drawn it. The content builder leaves them out everywhere until they are a part.
+#   artery.middle_genicular: Z-Anatomy's object of that name is two large branches from the popliteal artery to the
+#   heads of gastrocnemius (and plantaris) = the sural arteries; none of its lines enters the intercondylar fossa.
+LATER = {'artery.middle_genicular'}
+
 SUPPLY = [
     ('gluteus_maximus', 'superior_gluteal'), ('gluteus_maximus', 'inferior_gluteal'), ('gluteus_medius', 'superior_gluteal'),
     ('gluteus_minimus', 'superior_gluteal'), ('tensor_fasciae_latae', 'superior_gluteal'), ('piriformis', 'superior_gluteal'),
@@ -484,6 +496,7 @@ SUPPLY = [
     ('semitendinosus', 'inferior_gluteal'), ('semitendinosus', 'perforating'), ('semimembranosus', 'perforating'),
     ('tibialis_anterior', 'anterior_tibial'), ('extensor_digitorum_longus', 'anterior_tibial'), ('extensor_hallucis_longus', 'anterior_tibial'),
     ('fibularis_tertius', 'anterior_tibial'), ('fibularis_longus', 'fibular'), ('fibularis_brevis', 'fibular'),
+    ('gastrocnemius', 'sural'), ('plantaris', 'sural'), ('soleus', 'sural'),
     ('soleus', 'posterior_tibial'), ('popliteus', 'popliteal'), ('tibialis_posterior', 'posterior_tibial'),
     ('flexor_digitorum_longus', 'posterior_tibial'), ('flexor_hallucis_longus', 'fibular'),
     ('extensor_digitorum_brevis', 'dorsalis_pedis'), ('extensor_hallucis_brevis', 'dorsalis_pedis'),
@@ -535,7 +548,7 @@ WP = {
     'wp-deep-external-pudendal-artery': 'Deep external pudendal artery', 'wp-deep-femoral-artery': 'Deep femoral artery',
     'wp-lateral-circumflex-femoral-artery': 'Lateral circumflex femoral artery', 'wp-perforating-arteries': 'Perforating arteries',
     'wp-popliteal-artery': 'Popliteal artery', 'wp-descending-genicular-artery': 'Descending genicular artery', 'wp-medial-superior-genicular-artery': 'Medial superior genicular artery',
-    'wp-lateral-superior-genicular-artery': 'Lateral superior genicular artery', 'wp-middle-genicular-artery': 'Middle genicular artery',
+    'wp-lateral-superior-genicular-artery': 'Lateral superior genicular artery', 'wp-middle-genicular-artery': 'Middle genicular artery', 'wp-sural-arteries': 'Sural arteries',
     'wp-medial-inferior-genicular-artery': 'Medial inferior genicular artery',
     'wp-lateral-inferior-genicular-artery': 'Lateral inferior genicular artery', 'wp-patellar-network': 'Patellar network',
     'wp-anterior-tibial-artery': 'Anterior tibial artery', 'wp-dorsalis-pedis-artery': 'Dorsalis pedis artery',
