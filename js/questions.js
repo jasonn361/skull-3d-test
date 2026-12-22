@@ -118,8 +118,9 @@ export function treeForEngine( tree ) {
 // partKinds: what each part of the model is, by its id without the side ('bone', 'tooth',
 // 'cartilage', 'muscle', 'ligament', 'nerve', or null for a part with no kind); progress.js
 // partKindsOf makes it from the manifest. Without it a bone card is a bone, as before.
-export function makeEngine( { tree, cards, facts, questions, partNames, partKinds, derive } ) {
+export function makeEngine( { tree, cards, facts, questions, partNames, partKinds, derive, otherNames } ) {
   const e = new Engine( tree, cards, facts, questions, partNames, partKinds );
+  if ( typeof otherNames === 'function' ) e.otherNames = otherNames;
   if ( derive ) e.derive();
   return e;
 }
@@ -596,11 +597,12 @@ export class Engine {
   }
   // A typed answer is right when it is a name of one of the keys or one of the question's
   // accept_text forms (the short name of B4, the Arabic and ordinal forms of B6), compared
-  // folded, or folded without a leading "the" on both sides.
+  // folded, or folded without a leading "the" on both sides. The names the card shows as "còn gọi" /
+  // "also called" are right too (otherNames: id -> [ names ], from the page).
   _typedRight( q, raw, keys ) {
     const typed = fold( raw ), b = bare( raw );
     const forms = Array.isArray( q.accept_text ) ? q.accept_text.slice() : [];
-    for ( const key of keys ) forms.push( ...this._forms( key ) );
+    for ( const key of keys ) forms.push( ...this._forms( key ), ...( this.otherNames ? this.otherNames( key ) : [] ) );
     return forms.some( ( x ) => typeof x === 'string' && ( fold( x ) === typed || ( !! bare( x ) && bare( x ) === b ) ) );
   }
 

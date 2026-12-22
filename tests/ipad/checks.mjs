@@ -511,6 +511,17 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
+      await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size, null, { timeout: 60000 } ).catch( () => {} );
+      const others = await p.evaluate( async () => {
+        const table = await ( await import( './js/content.js' ) ).loadAltNames(), e = window.skullApp.review.engine;
+        const wrong = []; let count = 0;
+        for ( const q of e.q.values() ) {
+          const row = q.kind === 'name_it' && table?.get( q.item );
+          for ( const name of row ? [ ...row.vi, ...row.en ] : [] ) { count ++; if ( ! e.judge( q, { typed: name } ).ok ) wrong.push( q.item + ' "' + name + '"' ); }
+        }
+        return { count, wrong };
+      } ).catch( ( e ) => ( { count: 0, wrong: [ e.message ] } ) );
+      t.ok( others.count > 0 && ! others.wrong.length, 'every name a card shows as "còn gọi" / "also called" is a right typed answer (' + others.count + ')', others.wrong.slice( 0, 5 ).join( ', ' ) );
       await p.tap( '#btn-review' ); await p.waitForTimeout( 1500 );
       const start = await L.visible( p, '#review-start' );
       t.ok( !! start, 'the dashboard offers today\'s review' );
