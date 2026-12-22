@@ -203,6 +203,9 @@
     var mot = [];
     for ( i = 0; i < members.length; i ++ ) { m = byId( reg, members[ i ] ); if ( m && m.motions && mot.indexOf( m.motions ) < 0 ) mot.push( m.motions ); }
     if ( mot.length ) region.motions = mot.length === 1 ? mot[ 0 ] : mot;
+    // (2026-12-22) muscles without the bones layer: what that layer would have brought (the bones, the voice box's cartilages),
+    // for their Plays (js/sections.js)
+    if ( mot.length && ! bones.length ) region.play_bones = membersOf( reg, ids, [ 'bone' ] );
     return region;
   }
 

@@ -266,9 +266,15 @@ function joinedSection( region, regions ) {
   // whole arm moved as one block. (2026-12-21, the person: "Only during Play") those bones are models only: they load
   // hidden (not drawn, counted, picked, framed, listed; none of their cards, questions, landmarks or spread joins the
   // view) and a muscle's Play shows the ones it moves or moves on (js/muscle_motion.js), so the view looks as before
-  const ids = [ ...region.members ], auxIds = [];
-  const hasBones = ids.some( ( id ) => ( regions.find( ( r ) => r.id === id ) || {} ).status === 'ready' );
-  for ( const id of hasBones ? [ ...ids ] : [] ) for ( const w of ( regions.find( ( r ) => r.id === id ) || {} ).bones_with || [] ) {
+  // (2026-12-22) Muscles shown without the bones layer turn on the same bones. Without them the biceps took the whole leg
+  // along where arm and leg were both shown, and the ligaments, nerves and vessels stood still. Those bones (js/mix.js
+  // play_bones) load too, but only the Play knows them (js/joined.js playParts): they are never drawn and are no part of the
+  // view, so its lists, notes, search, relations and review are what they were
+  const ids = [ ...region.members ], entry = ( id ) => regions.find( ( r ) => r.id === id ) || {};
+  const hasBones = ids.some( ( id ) => entry( id ).status === 'ready' );
+  const playBones = ! hasBones && ids.some( ( id ) => entry( id ).motions ) ? ( region.play_bones || [] ).filter( ( id ) => ! ids.includes( id ) ) : [];
+  const auxIds = [ ...playBones ], plays = hasBones || playBones.length > 0;
+  for ( const id of plays ? [ ...ids ] : [] ) for ( const w of entry( id ).bones_with || [] ) {
     const b = regions.find( ( r ) => r.id === w );
     if ( b && b.status === 'ready' && ! b.members && ! ids.includes( w ) && ! auxIds.includes( w ) ) auxIds.push( w );
   }
@@ -283,9 +289,10 @@ function joinedSection( region, regions ) {
   options.manifestUrl = [ ...members, ...aux ].map( ( s ) => s.manifestUrl );
   options.levelUrl = ( level ) => [ ...members, ...aux ].map( ( s ) => s.levelUrl( level ) );
   if ( aux.length ) options.auxMembers = aux;
+  if ( playBones.length ) options.playBones = playBones;
   // (2026-12-22) registry "bones_mirror": regions modelled on the right side only, whose bones the layer's left muscles
   // move too (the back's left muscles and the arm): their left twins are made from the right ones (js/joined.js)
-  const twins = [ ...new Set( ( hasBones ? ids : [] ).flatMap( ( id ) => ( regions.find( ( r ) => r.id === id ) || {} ).bones_mirror || [] ) ) ].filter( ( id ) => [ ...members, ...aux ].some( ( s ) => s.id === id ) );
+  const twins = [ ...new Set( ( plays ? ids : [] ).flatMap( ( id ) => entry( id ).bones_mirror || [] ) ) ].filter( ( id ) => [ ...members, ...aux ].some( ( s ) => s.id === id ) );
   if ( twins.length ) options.auxMirror = twins;
   for ( const key of [ 'treeUrl', 'tipsUrl', 'cardsUrl', 'factsUrl', 'questionsUrl', 'spreadUrl', 'landmarksUrl' ] ) options[ key ] = all( key );
   // the leg + pelvis view (2026-12-17): the named lines of the members that have them; the leg's own texts; and
@@ -304,7 +311,7 @@ function joinedSection( region, regions ) {
   // of its part" with several regions picked) the members' own colours and shading rules come along: the skull's
   // "colour by bone" palette, its teeth colours, its suture shading; a view of several regions drew the skull with the
   // raw model colours and no suture rule, so it looked like another skull. Every one of these is keyed by part id.
-  const own = [ ...members, ...aux ].filter( ( s ) => s.toothPalette || Object.keys( s.palette || {} ).length );
+  const own = [ ...members, ...( hasBones ? aux : [] ) ].filter( ( s ) => s.toothPalette || Object.keys( s.palette || {} ).length );
   if ( own.length ) {
     options.palette = Object.assign( {}, ...own.map( ( s ) => s.palette ) );
     options.toothPalette = own.find( ( s ) => s.toothPalette )?.toothPalette || null;
@@ -313,7 +320,7 @@ function joinedSection( region, regions ) {
     if ( nm.length ) options.noMidtone = new RegExp( nm.map( ( r ) => '(?:' + r.source + ')' ).join( '|' ) );
     options.sutK = Math.max( ...own.map( ( s ) => s.sutK || 0 ) );
   }
-  options.packed = [ ...members, ...aux ].every( ( s ) => s.packed );
+  options.packed = [ ...members, ...( hasBones ? aux : [] ) ].every( ( s ) => s.packed );
   options.features = [ ...( region.features || [] ) ];
   options.featureModules = options.features.map( ( name ) => FEATURE_MODULES[ name ] ).filter( Boolean );
   options.caseModules = ( region.cases || [] ).map( ( name ) => CASE_MODULES[ name ] ).filter( Boolean );
