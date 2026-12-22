@@ -125,6 +125,7 @@ const GHOST_OPACITY = 0.25;
 const APART_MS = 280;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
+const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -805,7 +806,7 @@ export class Viewer {
   async download( name, onProgress, early, plain ) {
     // brief 64: a region made of other regions has one file per member at each level (joined manifest)
     const files = this.manifest.levels[ name ].files;
-    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain );
+    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain, early );
     // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
     const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
     const url = packed ? packedName( file ) : file;
@@ -850,7 +851,7 @@ export class Viewer {
   }
 
   // every member's file of a level, at once; the progress counts the bytes of them all
-  async _downloadAll( name, files, onProgress, plain ) {
+  async _downloadAll( name, files, onProgress, plain, early ) {
     const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
     // (2026-12-22: the bones that only a Play needs, js/joined.js playParts: each packed or not by itself)
@@ -865,7 +866,9 @@ export class Viewer {
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
       const n = ( this.section.members || [] ).length, optional = ( n > 1 && members[ i ]?.status === 'member' ) || i >= n;  // (the hidden bones a Play needs; a view's only layer is not optional)
-      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
+      // (the inline script's request, for a region that brings member regions with it: the skull)
+      const begun = early?.level === name && early.url === url ? early.response : null;
+      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); }, begun ); } catch ( e ) {
         if ( ! optional ) throw e;
         console.warn( 'layer left out:', members[ i ].id, e.message );
         if ( ! forPlay( i ) ) skipped.push( members[ i ].id );   // (nothing of the view is missing without those)
@@ -878,8 +881,8 @@ export class Viewer {
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
-  async _getOne( url, onBytes ) {
-    const res = await fetchRetry( url );
+  async _getOne( url, onBytes, begun = null ) {
+    const res = begun ? await begun.then( ( r ) => ( r.ok ? r : fetchRetry( url ) ), () => fetchRetry( url ) ) : await fetchRetry( url );
     if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
     if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); onBytes( b.byteLength ); return b; }
     const reader = res.body.getReader(), chunks = [];
@@ -2038,10 +2041,12 @@ export class Viewer {
   // plan of a large world (more than PLAN_STEPS_FROM parts) is worked out over many short turns of at most
   // PLAN_SLICE_MS (its solids, then SpreadWorld.plannedSteps), between which the page draws and takes touches;
   // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
+  // (2026-12-22: so are those of the ribcage and the spine, SpreadWorld.many, small as their worlds are: several plans
+  // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
   // True while it is on its way (the aim waits for it); false when it can be made at once.
   _planLater( id, ms, keep ) {
     const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
-    if ( ! W || W.parts.size <= PLAN_STEPS_FROM || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many ) || ( ! W.missing().length && W.ready( id ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
     const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
@@ -2050,7 +2055,7 @@ export class Viewer {
       const t = performance.now();
       try {
         let miss = job.g ? [] : W.missing();
-        while ( performance.now() - t < PLAN_SLICE_MS ) {
+        while ( performance.now() - t < ( W.parts.size > PLAN_STEPS_FROM ? PLAN_SLICE_MS : PLAN_SLICE_FEW ) ) {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
           // (the view turned meanwhile: the plan is made for the new one)
           if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
@@ -3055,6 +3060,11 @@ export class Viewer {
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
     const sphere = one && this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
     if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target };
+    // a part of a few millimetres deep in the head (the ear bones: manifest "close", the share of the free area it
+    // takes) is looked at from close by, with the bone round it; the whole skull would leave it a dot. Shown
+    // on its own it fills the view as any part does
+    const near = one && p.def.close && this.stressCount === 1 && ! this.keeping && ! this._soloPart() ? this.fitOutline( theta, phi, p.def.close, this._partPoints( id ) ) : null;
+    if ( near ) return { theta, phi, radius: near.radius, target: near.target };
     const small = one && this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = all || ( this.section.focusFrame === 'part' ? this._partPoints( id ) : null );

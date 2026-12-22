@@ -45,8 +45,9 @@ export function wideDiagram( h ) {
 // tree and notes but no entry of their own in the region list
 export function noteRegions() {
   const out = [];
-  for ( const s of SECTIONS.filter( ( x ) => ! x.members ) ) {
-    out.push( s );
+  for ( const s of SECTIONS.filter( ( x ) => ! x.members || x.base ) ) {
+    // (the skull brings the ear bones with it: here each has its own notes list)
+    out.push( s.base ? sectionFromRegion( REGISTRY.regions.find( ( r ) => r.id === s.id ), REGISTRY.regions, true ) : s );
     for ( const r of REGISTRY.regions || [] ) {
       if ( r.status !== 'member' || ! Array.isArray( r.layer_of ) || r.layer_of[ 0 ] !== s.id || r.members ) continue;
       let m = null;

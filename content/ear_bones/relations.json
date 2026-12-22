@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "pack": "ear_bones",
+ "about": "the joints of the ear bones (their checked facts)",
+ "relations": [
+  {
+   "id": "r.malleus.head.articulates_at.joint.incudomallear",
+   "type": "articulates_at",
+   "a": "malleus.head",
+   "b": "joint.incudomallear",
+   "text": {
+    "vi": "Khớp đe – búa là khớp hoạt dịch giữa chỏm xương búa và thân xương đe.",
+    "en": "The incudomallear joint is the synovial joint between the head of the malleus and the body of the incus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.incus.body.articulates_at.joint.incudomallear",
+   "type": "articulates_at",
+   "a": "incus.body",
+   "b": "joint.incudomallear",
+   "text": {
+    "vi": "Khớp đe – búa là khớp hoạt dịch giữa chỏm xương búa và thân xương đe.",
+    "en": "The incudomallear joint is the synovial joint between the head of the malleus and the body of the incus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.incus.lenticular_process.articulates_at.joint.incudostapedial",
+   "type": "articulates_at",
+   "a": "incus.lenticular_process",
+   "b": "joint.incudostapedial",
+   "text": {
+    "vi": "Khớp đe – bàn đạp là khớp hoạt dịch giữa mỏm đậu của xương đe và chỏm xương bàn đạp.",
+    "en": "The incudostapedial joint is the synovial joint between the lenticular process of the incus and the head of the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.stapes.head.articulates_at.joint.incudostapedial",
+   "type": "articulates_at",
+   "a": "stapes.head",
+   "b": "joint.incudostapedial",
+   "text": {
+    "vi": "Khớp đe – bàn đạp là khớp hoạt dịch giữa mỏm đậu của xương đe và chỏm xương bàn đạp.",
+    "en": "The incudostapedial joint is the synovial joint between the lenticular process of the incus and the head of the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.stapes.base.articulates_at.joint.tympanostapedial",
+   "type": "articulates_at",
+   "a": "stapes.base",
+   "b": "joint.tympanostapedial",
+   "text": {
+    "vi": "Ở khớp nhĩ – bàn đạp, dây chằng vòng nối bờ của nền xương bàn đạp với bờ cửa sổ bầu dục.",
+    "en": "At the tympanostapedial syndesmosis the annular ligament ties the edge of the base of the stapes to the edge of the oval window."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.temporal_bone.petrous_part.articulates_at.joint.tympanostapedial",
+   "type": "articulates_at",
+   "a": "temporal_bone.petrous_part",
+   "b": "joint.tympanostapedial",
+   "text": {
+    "vi": "Ở khớp nhĩ – bàn đạp, dây chằng vòng nối bờ của nền xương bàn đạp với bờ cửa sổ bầu dục.",
+    "en": "At the tympanostapedial syndesmosis the annular ligament ties the edge of the base of the stapes to the edge of the oval window."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.muscle.tensor_tympani.insertion.malleus.handle",
+   "type": "insertion",
+   "a": "muscle.tensor_tympani",
+   "b": "malleus.handle",
+   "text": {
+    "vi": "Cơ căng màng nhĩ bám vào phần trên của cán búa; nó kéo cán vào trong và làm căng màng nhĩ. Cơ này do một nhánh của thần kinh hàm dưới chi phối.",
+    "en": "The tensor tympani inserts on the upper part of the handle; it pulls the handle inward and tenses the eardrum. A branch of the mandibular nerve supplies it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.muscle.tensor_tympani.innervated_by.nerve.mandibular",
+   "type": "innervated_by",
+   "a": "muscle.tensor_tympani",
+   "b": "nerve.mandibular",
+   "text": {
+    "vi": "Cơ căng màng nhĩ bám vào phần trên của cán búa; nó kéo cán vào trong và làm căng màng nhĩ. Cơ này do một nhánh của thần kinh hàm dưới chi phối.",
+    "en": "The tensor tympani inserts on the upper part of the handle; it pulls the handle inward and tenses the eardrum. A branch of the mandibular nerve supplies it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "r.muscle.stapedius.insertion.stapes.neck",
+   "type": "insertion",
+   "a": "muscle.stapedius",
+   "b": "stapes.neck",
+   "text": {
+    "vi": "Cơ bàn đạp bám vào cổ xương bàn đạp và do thần kinh mặt chi phối.",
+    "en": "The stapedius inserts on the neck of the stapes and is supplied by the facial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "wp-stapes"
+    }
+   ]
+  },
+  {
+   "id": "r.muscle.stapedius.innervated_by.nerve.facial",
+   "type": "innervated_by",
+   "a": "muscle.stapedius",
+   "b": "nerve.facial",
+   "text": {
+    "vi": "Cơ bàn đạp bám vào cổ xương bàn đạp và do thần kinh mặt chi phối.",
+    "en": "The stapedius inserts on the neck of the stapes and is supplied by the facial nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "wp-stapes"
+    }
+   ]
+  }
+ ],
+ "notes": []
+}
