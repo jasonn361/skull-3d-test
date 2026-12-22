@@ -5,13 +5,14 @@
 // (within 2.5 mm at rest) must end within 5 mm of where that bone carried it.
 // usage: NODE_PATH=$(npm root -g) node tests/layers_move.mjs "URL?section=ID" [muscle ids]  -> "LAYERS MOVE: PASS|FAIL"
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { noDraw, share } from './motion_opts.mjs';
 import { carriedCheck } from './ipad/layers_fn.mjs';
 const [url, ...only] = process.argv.slice(2);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 810, height: 1080 } });
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')) && window.skullApp.viewer.level, null, { timeout: 240000 });
-await p.waitForTimeout(2500);
-const ids = only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.')));
+await p.waitForTimeout(2500); await noDraw(p);
+const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
 let bad = 0, n = 0, seen = 0;
 for (const id of ids) {
   const r = await p.evaluate(carriedCheck, id);
