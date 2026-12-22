@@ -1667,7 +1667,11 @@ function syncBack() {
     back.type = 'button';
     back.id = 'card-back';
     back.addEventListener( 'click', goBack );
-    $( 'card' ).querySelector( '.card-head' ).before( back );
+    // (above the name, in the card's head: upright the head stays on top while the sheet scrolls)
+    const row = document.createElement( 'div' );
+    row.className = 'card-back-row';
+    row.append( back );
+    $( 'card' ).querySelector( '.card-head' ).prepend( row );
   }
   const text = fill( t( 'rel_back' ), { name: nameCap( viewer.parts.get( step.part )?.def ) } );
   if ( back.textContent !== text ) back.textContent = text;
@@ -1850,7 +1854,7 @@ function cardSelected() {
   if ( ! cardState.first ) cardState.want = null;
   cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
   cardState.first = false;
-  $( 'card-body' ).scrollTop = 0;
+  ui.scrollCard();
 }
 
 // The heights a sheet can take now; while the drawer is open the sheet goes no higher than half.

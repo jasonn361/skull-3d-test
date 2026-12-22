@@ -1106,6 +1106,32 @@ export const CHECKS = [
           t.ok( ok, lang + ': ' + sel + ' scrolls into reach inside the card' );
         }
         await t.shot( 'cardtext-' + lang, page );
+        if ( lang === 'vi' ) {
+          // (since 9.20.7 the whole sheet scrolls: a card opened from low in the one before stayed scrolled down, its
+          // first lines out of sight above the tabs) with the card at its buttons: a tab, a landmark low in the list,
+          // another part each start at their top
+          const low = () => page.evaluate( () => { const c = document.getElementById( 'card' ); c.scrollTop = c.scrollHeight; return c.scrollTop; } );
+          const start = () => page.evaluate( () => { const tabs = document.getElementById( 'card-tabs' ).getBoundingClientRect(), panel = [ ...document.querySelectorAll( '#card-body > [role=tabpanel]' ) ].find( ( e ) => ! e.hidden );
+            // (a landmark's own card comes first, the tab's switches above it are scrolled up)
+            return { tab: panel.id, above: Math.round( tabs.bottom - ( panel.querySelector( '.landmark-card' ) || panel ).getBoundingClientRect().top ), selected: window.skullApp.viewer.selected, landmark: window.skullApp.landmarks?.active || null }; } );
+          const from = [ await low() ];
+          await page.locator( '#card-tab-landmarks' ).tap(); await page.waitForTimeout( 500 );
+          const tab = await start();
+          const row = page.locator( '#card-panel-landmarks .landmark-row' ).last();
+          await row.evaluate( ( e ) => e.scrollIntoView( { block: 'end' } ) );
+          from.push( await page.evaluate( () => document.getElementById( 'card' ).scrollTop ) );
+          await row.tap(); await page.waitForTimeout( 800 );
+          const place = await start();
+          await page.locator( '.landmark-back' ).tap(); await page.waitForTimeout( 500 );
+          const list = await page.evaluate( () => document.getElementById( 'card' ).scrollTop );
+          await row.tap(); await page.waitForTimeout( 500 );
+          from.push( await low() );
+          await page.evaluate( () => { const v = window.skullApp.viewer; v.select( [ ...v.parts.keys() ].find( ( id ) => id !== v.selected && ! v.parts.get( id ).hidden && /_r$/.test( id ) ) ); } );
+          await page.waitForTimeout( 800 );
+          const part = await start();
+          t.ok( from.every( ( y ) => y > 60 ) && tab.tab === 'card-panel-landmarks' && !! place.landmark && part.selected !== tab.selected && [ tab, place, part ].every( ( s ) => Math.abs( s.above ) <= 1 ) && Math.abs( list - from[ 1 ] ) <= 1,
+            'a tab, a landmark and another part opened from low in the card start at their first line, and "‹ Mốc" goes back to the same place of the list', JSON.stringify( { from, tab, place, list, part } ) );
+        }
         await ctx.close();
       }
     },
@@ -1466,6 +1492,8 @@ export const CHECKS = [
           lit: v._tints ? [ ...v._tints.keys() ].sort() : [], back: !! back && ! back.hidden && back.getBoundingClientRect().height >= 40, off: [ ...v.layerOff ],
           title: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' }; } );
       const until = ( p, fn, arg ) => p.waitForFunction( fn, arg, { timeout: 30000 } ).catch( () => {} );
+      // what of these the card shows: its middle is not scrolled out, nor under the card's top rows
+      const inSight = ( p, list ) => p.evaluate( ( list ) => list.map( ( sel ) => { const e = document.querySelector( sel ), r = e?.getBoundingClientRect(), top = r?.height ? document.elementFromPoint( r.left + Math.min( 20, r.width / 2 ), r.top + r.height / 2 ) : null; return !! top && ( e === top || e.contains( top ) ); } ), list );
       const away = async ( p, other ) => {
         await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), go( p, other ) ] );
         await L.waitReady( p );
@@ -1501,11 +1529,14 @@ export const CHECKS = [
         await until( p, () => !! window.skullApp.landmarks?.active );
         const fossa = await state( p );
         t.ok( String( fossa.place ).startsWith( 'space.popliteal_fossa' ) && fossa.tab === 'landmarks' && fossa.back, 'the popliteal fossa\'s row opens the fossa where it is painted', JSON.stringify( fossa ) );
+        const top = await inSight( p, [ '#card-back', '#card .card-head h2', '#card-panel-landmarks .landmark-card' ] );
+        t.ok( top.every( Boolean ), 'its card starts at the top: the way back, the bone and the fossa are in sight', JSON.stringify( top ) );
         await t.shot( 'relations-popliteal-fossa' );
         await p.locator( '#card-back' ).tap();
         await until( p, () => ! window.skullApp.landmarks?.active );
         const again = await state( p );
-        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place, 'back from the fossa: the femur\'s Relations tab again', JSON.stringify( again ) );
+        const row = await inSight( p, [ `${ tab } .rel-row[data-other="space.popliteal_fossa"] .rel-go`, `${ tab } .rel-grp[data-group="spaces"] .rel-grp-head` ] );
+        t.ok( again.selected === 'femur_r' && again.tab === 'relations' && again.open === 'spaces' && ! again.place && row.every( Boolean ), 'back from the fossa: the femur\'s Relations tab again, scrolled to where it was', JSON.stringify( { ...again, row } ) );
         // 4. to a whole of a layer that is not loaded: the iliopsoas is two muscles, both lit
         await open( p, 'muscles' );
         await away( p, 'muscle.iliopsoas' );

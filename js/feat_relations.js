@@ -5,7 +5,7 @@
 // The content is a pack's entities.json and relations.json (js/content.js, RelationIndex); a
 // section gets the tab when content/packs.json lists it, with no code of its own.
 import { fill, getLang, t, textIn } from './i18n.js';
-import { $ } from './ui.js';
+import { $, cardScroll, scrollCard } from './ui.js';
 import { RELATION_GROUPS, contentPartId, modelPartId } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { BLUE, ReviewModel } from './review_model.js'; // a whole is shown as the review shows a group of parts
@@ -818,7 +818,7 @@ class RelationsFeature {
   }
 
   // the state a "back" returns to
-  snapshot() { return { open: this.open, row: this.row, shown: this.shown() }; }
+  snapshot() { return { open: this.open, row: this.row, shown: this.shown(), scroll: cardScroll() }; }
 
   restore( state ) {
     this.open = state?.open || null;
@@ -826,6 +826,7 @@ class RelationsFeature {
     this.lastPart = this.viewer.selected;
     if ( state?.shown ) this.showTab();
     this.host.refreshCard();
+    if ( state?.scroll ) scrollCard( state.scroll );
     this.rowNode( this.row )?.scrollIntoView( { block: 'nearest' } );
   }
 

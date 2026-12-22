@@ -1,6 +1,6 @@
 // The landmark feature uses the existing card, parts tree and Display menu.
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { $, notice } from './ui.js';
+import { $, cardScroll, leadCard, notice, scrollCard } from './ui.js';
 import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
@@ -331,6 +331,9 @@ class LandmarkFeature {
     const covered = probing && ! whole && this.pins.covered( id, probing );
     if ( covered ) this.viewer.isolate( entry.part );
 
+    // where the tab's list stands, for the way back to it (opened from another landmark of it: as it was)
+    if ( this.viewer.selected !== entry.part || this.card.active !== 'landmarks' ) this.listAt = null;
+    else if ( ! this.active ) this.listAt = cardScroll();
     const previousAddress = this.addressed;
     this.addressed = ( source === 'url' && entry.card.depth !== 'core' ) || previousAddress === id ? id : null;
     this.active = id;
@@ -343,7 +346,7 @@ class LandmarkFeature {
     this.card.showTab( 'landmarks' );
     if ( needsRefresh ) this.host.refreshCard();
     this.host.revealCard();
-    this.card.body.scrollTop = 0;
+    leadCard( this.panel.querySelector( '.landmark-card' ) ); // (upright the tab's switches go up under the tabs)
     if ( previousAddress !== this.addressed ) this.refreshTree();
     this.app.tree.ui.revealChild( entry.part, id, ! $( 'parts-drawer' ).hidden );
     this.markTreeSelection();
@@ -425,8 +428,9 @@ class LandmarkFeature {
   }
 
   closeLandmark() {
-    if ( this.card.active !== 'landmarks' || this.card.group || this.card.card.hidden ) return false;
-    return this.beforePartPick();
+    if ( this.card.active !== 'landmarks' || this.card.group || this.card.card.hidden || ! this.beforePartPick() ) return false;
+    scrollCard( this.listAt || undefined );
+    return true;
   }
 
   beforePartPick() {

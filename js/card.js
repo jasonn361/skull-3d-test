@@ -1,6 +1,6 @@
 // The section card reuses the original card frame and part actions.
 import { getLang, nameCap, nameOf, t } from './i18n.js';
-import { $, renderCard } from './ui.js';
+import { $, cardScroll, renderCard, scrollCard } from './ui.js';
 import { renderLatin } from './content.js';
 import { renderAka } from './content.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
@@ -91,7 +91,7 @@ export class SectionCard {
     if ( this.group || this.active === id || ! this.tabs.has( id ) ) return;
     this.active = id;
     this.refresh();
-    this.body.scrollTop = 0;
+    scrollCard();
     this.onLayout?.();
   }
 
@@ -102,7 +102,7 @@ export class SectionCard {
     this.group = id;
     this.groupNames = card.names || names || null;
     this.render( manifest, this.context?.part, state, this.context?.side );
-    this.body.scrollTop = 0;
+    scrollCard();
     return true;
   }
 
@@ -120,7 +120,7 @@ export class SectionCard {
   }
 
   render( manifest, part, state, side = part?.side ) {
-    const scroll = this.body.scrollTop;
+    const scroll = cardScroll();
     this.context = { manifest, part, state, side };
     const group = this.group && this.content?.cards.get( this.group );
     renderCard( manifest, part, side );
@@ -171,7 +171,7 @@ export class SectionCard {
     if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     // a group of muscles: its action played on the model (js/motion_ui.js)
     if ( group && this.motionGroupRow ) { try { this.motionGroupRow( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
-    this.body.scrollTop = scroll;
+    scrollCard( scroll );
   }
 
   changeSetting( key, value ) {
