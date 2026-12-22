@@ -754,7 +754,7 @@ html.t-wait [data-t] { visibility: hidden; }
 @media (max-width: 600px) { #hint.under-views { font-size: 17px; padding: 12px 18px 12px 14px; } #hint.under-views::before { width: 28px; height: 28px; } }
 #hint.under-views:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
 #notice.has-action { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; }
-#notice.has-action button { background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
+#notice.has-action button { flex: none; white-space: nowrap; background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
 .loading {
   /* in the middle of the stage */
   position: absolute; left: calc((var(--stage-l, 64px) + 100% - var(--stage-r, 0px)) / 2); top: 50%; transform: translate(-50%, -50%); z-index: 5;

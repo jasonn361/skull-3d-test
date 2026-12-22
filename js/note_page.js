@@ -5,6 +5,7 @@ import { SECTIONS } from './sections.js';
 import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, PAPERS, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
+import { freePlace } from './page_room.js';
 import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOrder, pagePlace, okPicView, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { fold } from './tree.js';
@@ -122,6 +123,8 @@ function markClashes( list ) {
   for ( const b of list ) if ( b.prev ) n.set( b.prev, ( n.get( b.prev ) || 0 ) + 1 );
   for ( const b of list ) b.clash = !! b.prev && n.get( b.prev ) > 1;
 }
+// how tall a stored box can be at most: a picture's height; a text's when every letter is as wide as it is high
+const boxMost = ( b ) => ( b.pic ? b.w * b.pic.ar : Math.max( b.h || 0, 3 * b.size, 2 * BOX_PAD.y + Math.max( INK.RULE_STEP, b.size * 1.4 ) * b.text.split( '\n' ).reduce( ( n, s ) => n + 1 + Math.floor( s.length * b.size / Math.max( 20, b.w - 2 * BOX_PAD.x ) ), 0 ) ) );
 // the boxes into a picture of the page (the thumbnail, Share): under the ink, as on the page
 // 2026-12-17 (his ask): a box's text style (fmt bits: 1 bold, 2 italic, 4 underline, 8 struck through)
 export const boxFont = ( b ) => ( ( b.fmt & 2 ) ? 'italic ' : '' ) + ( ( b.fmt & 1 ) ? '700 ' : '400 ' ) + b.size + 'px ' + BOX_FONT;
@@ -1153,6 +1156,30 @@ let miniCarry = null;
 // the split or full 3D handed on the same way: { el, session, part, kind, lease }
 let fullCarry = null;
 const undoLists = new Map(); // page id -> the undo list of this visit (3.8: the host's)
+// 2026-12-22: what was drawn on the split / full 3D and lies on no picture yet, by page: while its picture is being
+// made, or because the page takes none (no free room, three pictures already). Such a stroke stays on that page's
+// 3D, also after a reload, until a picture takes it: on this page once there is room, or on the new page the writer
+// goes on to. { part, section: the 3D it was drawn on, hl, colour, width, pts: [ [ x, y, t ] ], W, H: that 3D's size then
+// (CSS px), cam: its camera, a: the spot of the model under the stroke's middle (cx, cy) }; off: undone; step: it has its
+// own undo step
+const KEPT_KEY = 'skull.notes.kept3d', KEPT_MAX = 300000; // characters: the notes' own journal needs the room more
+const kept3d = new Map();
+const keptRead = () => { try { return JSON.parse( localStorage.getItem( KEPT_KEY ) ) || {}; } catch ( e ) { return {}; } };
+const okKept = ( k ) => !! k && !! k.part && Array.isArray( k.pts ) && k.pts.length > 0 && k.pts.every( ( q ) => Array.isArray( q ) && q.length === 3 && q.every( isFinite ) ) && k.W > 0 && k.H > 0 && !! k.cam && Array.isArray( k.cam.p );
+function keptOf( id ) {
+  if ( ! kept3d.has( id ) ) { const l = keptRead()[ id ]; kept3d.set( id, Array.isArray( l ) ? l.filter( okKept ) : [] ); }
+  return kept3d.get( id );
+}
+function keepKept( id ) {
+  try {
+    const all = keptRead(), list = keptOf( id ).filter( ( k ) => ! k.off );
+    if ( list.length ) all[ id ] = list.map( ( { step, off, ...k } ) => ( { ...k, pts: k.pts.map( ( q ) => q.map( ( v ) => Math.round( v * 100 ) / 100 ) ) } ) ); else delete all[ id ];
+    const text = JSON.stringify( all );
+    if ( text === '{}' ) localStorage.removeItem( KEPT_KEY ); else if ( text.length < KEPT_MAX ) localStorage.setItem( KEPT_KEY, text );
+  } catch ( e ) { /* this visit only */ }
+}
+// those of a page that belong on this 3D (as its pictures do: fullFits)
+const keptOn = ( id, f, section ) => keptOf( id ).filter( ( k ) => ! k.off && k.part === f.meta.part && k.section === section );
 export function openPage() { return current; }
 // the pointers of the bar's tools on the split / full 3D (2026-12-17): the pen and the highlighter draw
 // (a pencil, a mouse, or a finger while "draw with finger" is on); the text tool's tap pins a note.
@@ -2674,7 +2701,9 @@ class NotePage {
     else { f.inkKey = null; this.fullInk( f ); } // (this page's own strokes on it)
     f.adopted = false;
     this.syncModes();
+    if ( this.keptHere( f ).length ) this.landKept( f );
   }
+  keptHere( f = this.full ) { return f ? keptOn( this.page.id, f, this.app.section.id ) : []; }
   adoptFull( c ) {
     const f = this.full = { el: c.el, session: c.session, lease: null, meta: c.meta, off: [], kind: c.kind, part: c.part, ink: c.el.querySelector( '.np-full-ink' ), adopted: true };
     c.el.id = 'np-full';
@@ -2731,7 +2760,7 @@ class NotePage {
     for ( const b of this.boxes.values() ) {
       if ( ! this.fullFits( f, b ) ) continue;
       const meta = this.picView( b ), top = b.top ?? b.y, H = b.w * b.pic.ar, pc = { ...meta.cam, aspect: 1 / b.pic.ar };
-      for ( const rec of this.ink.insideRecs( [ b.x, top, b.x + b.w, top + H ] ) ) {
+      for ( const rec of this.ink.insideRecs( [ b.x, top, b.x + b.w, top + H ], this.inkOf( b ) ) ) {
         const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
         let a = null;
         try { a = sess.anchorFor( pc, ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
@@ -2739,6 +2768,11 @@ class NotePage {
         if ( ! a || z0 <= 0 ) continue;
         out.push( { rec, cx, cy, a, P: H / ( 2 * z0 * Math.tan( ( pc.fov || 30 ) * Math.PI / 360 ) ) } );
       }
+    }
+    // and what was drawn here that lies on no picture yet, as large as it was drawn
+    for ( const k of this.keptHere( f ) ) {
+      const z0 = k.a ? camDepth( k.cam, k.a.p ) : 0;
+      if ( z0 > 0 ) out.push( { rec: this.ink.looseRec( k.pts.map( ( [ x, y, t ] ) => ( { x, y, t } ) ), k ), cx: k.cx, cy: k.cy, a: k.a, P: k.H / ( 2 * z0 * Math.tan( ( k.cam.fov || 30 ) * Math.PI / 360 ) ) } );
     }
     return out;
   }
@@ -2778,28 +2812,62 @@ class NotePage {
     }
   }
   // a stroke drawn on the full / split 3D (canvas CSS px): onto the page's 3D picture of the part
-  async fullStroke( f, L ) {
+  fullStroke( f, L ) {
     const sess = f.session, c = f.ink;
     if ( ! sess || ! c || ! L.pts.length ) return;
-    const W = c.clientWidth, H = c.clientHeight;
+    const W = c.clientWidth, H = c.clientHeight, pen = this.ink.penNow( L.hl );
     let x0 = 1e9, y0 = 1e9, x1 = - 1e9, y1 = - 1e9;
     for ( const q of L.pts ) { x0 = Math.min( x0, q.x ); y0 = Math.min( y0, q.y ); x1 = Math.max( x1, q.x ); y1 = Math.max( y1, q.y ); }
-    const Cx = ( x0 + x1 ) / 2, Cy = ( y0 + y1 ) / 2, cam = sess.cam;
+    const cx = ( x0 + x1 ) / 2, cy = ( y0 + y1 ) / 2;
     let a = null;
-    try { a = sess.anchorAt( Cx / W, Cy / H ); } catch ( e ) { a = null; }
-    let pic = this.pinPicFor( f );
-    if ( ! pic ) {
-      const tool = this.ink.tool;
-      const made = await this.snapFull( true );
-      // the new picture lands chosen (which takes the text tool): the pen she was drawing with stays
-      if ( this.ink.tool !== tool ) { this.closePopup && this.closePopup(); this.dev.tool = tool; this.ink.setTool( { tool } ); this.saveDevice(); this.syncTools(); }
-      if ( ! made || made === true || this.full !== f ) return;
-      pic = made; f.pinPic = pic.hlc;
-    }
+    try { a = sess.anchorAt( cx / W, cy / H ); } catch ( e ) { a = null; }
+    // kept on the 3D until it lies on the picture, so that none is lost: the next one drawn while the first one's
+    // picture is still being made, or any on a page that takes no picture
+    keptOf( this.page.id ).push( { part: f.meta.part, section: this.app.section.id, hl: L.hl ? 1 : 0, colour: pen.colour, width: pen.width, pts: L.pts.map( ( q ) => [ q.x, q.y, q.t ] ), W, H, cam: sess.cam, a, cx, cy } );
+    f.inkKey = null;
+    return this.landKept( f );
+  }
+  // the strokes kept on the 3D go onto the page's 3D picture of the part (pic, when it is known). A page without one
+  // gets it now, as the first of them was drawn. When the page takes none they stay on the 3D, each with an undo step
+  async landKept( f, pic = null ) {
+    const id = this.page.id, list = keptOf( id ), section = this.app.section.id, waiting = () => keptOn( id, f, section );
+    const show = () => { if ( this.full ) { this.full.inkKey = null; this.fullInk( this.full ); } };
+    if ( this.landing || ! waiting().length ) { show(); return; }
+    this.landing = true;
+    try {
+      // (a picture of the part whose view is not read yet is not one more to make)
+      for ( const b of [ ...this.boxes.values() ] ) if ( b.pic && ! this.picViews.has( b.pic.id ) ) await this.picUrl( b.pic.id );
+      if ( ! pic && ! this.closed ) pic = this.pinPicFor( f );
+      const first = waiting()[ 0 ];   // (none: undone meanwhile)
+      if ( ! pic && ! this.closed && first ) {
+        show();
+        const tool = this.ink.tool, made = await this.snapFull( true, first.cam );
+        // the new picture lands chosen (which takes the text tool): the pen in use stays
+        if ( ! this.closed && this.ink.tool !== tool ) { this.closePopup && this.closePopup(); this.dev.tool = tool; this.ink.setTool( { tool } ); this.saveDevice(); this.syncTools(); }
+        if ( made && made !== true ) { pic = made; f.pinPic = pic.hlc; }
+      }
+    } finally { this.landing = false; }
+    if ( this.closed ) { keepKept( id ); return; }
+    const mine = waiting(), rest = mine.filter( ( k ) => ! pic || ! this.putStroke( pic, k ) );
+    list.splice( 0, list.length, ...list.filter( ( k ) => ! mine.includes( k ) || rest.includes( k ) ) );
+    if ( pic ) { this.keptSteps( list ); if ( ! rest.length && $( 'notice' ).querySelector( '.np-to-new' ) ) notice( '', 1 ); }   // (there is room again)
+    if ( pic && rest.length ) this.syncLines( true );   // (the page holds no more strokes)
+    for ( const k of rest ) if ( ! k.step ) { k.step = true; this.ink.boxAction( { on: [], off: [], kept: k } ); }
+    if ( rest.length || keptRead()[ id ] ) keepKept( id );
+    this.syncTools();
+    show();
+  }
+  // the undo steps of the strokes that are kept no more go (list: those still kept)
+  keptSteps( list, id = this.page.id ) {
+    const h = undoLists.get( id );
+    if ( h ) for ( const x of [ 'done', 'redo' ] ) h[ x ] = h[ x ].filter( ( a ) => ! a.box || ! a.box.kept || list.includes( a.box.kept ) );
+  }
+  // one stroke of the 3D put on its picture: at the spot of the model it was drawn on, as large as it was there
+  putStroke( pic, L ) {
     const meta = this.picView( pic );
-    if ( ! meta ) return;
-    const top = pic.top ?? pic.y, Hh = pic.w * pic.pic.ar, pc = { ...meta.cam, aspect: 1 / pic.pic.ar };
-    let sx = Cx / W, sy = Cy / H, k = H / Hh;
+    if ( ! meta ) return null;
+    const { W, H, cam, a, cx, cy } = L, top = pic.top ?? pic.y, Hh = pic.w * pic.pic.ar, pc = { ...meta.cam, aspect: 1 / pic.pic.ar };
+    let sx = cx / W, sy = cy / H, k = H / Hh;
     const z1 = a ? camDepth( cam, a.p ) : 0, z0 = a ? camDepth( pc, a.p ) : 0, sp = a && camSpot( pc, a.p, a.n );
     if ( sp && z0 > 0 && z1 > 0 ) {
       sx = sp.x; sy = sp.y;
@@ -2807,11 +2875,19 @@ class NotePage {
       k = Math.max( 0.05, Math.min( 40, Pf / P ) );
     }
     const px = pic.x + sx * pic.w, py = top + sy * Hh;
-    const pts = L.pts.map( ( q ) => ( { x: px + ( q.x - Cx ) / k, y: py + ( q.y - Cy ) / k, t: q.t } ) );
-    this.ink.addStroke( pts, L.hl );
-    f.inkKey = null;
-    this.syncTools();
-    this.fullInk( f );
+    return this.ink.addStroke( L.pts.map( ( [ x, y, t ] ) => ( { x: px + ( x - cx ) / k, y: py + ( y - cy ) / k, t } ) ), L.hl, L );
+  }
+  // what was drawn on the 3D (f) of the page before and found no room there: this new page takes it
+  takeKept( from, f ) {
+    const list = keptOn( from, f, this.app.section.id );
+    if ( ! list.length || this.closed || from === this.page.id ) return;
+    keptOf( this.page.id ).push( ...list.map( ( { step, ...k } ) => k ) );
+    keepKept( this.page.id );
+    const left = keptOf( from ).filter( ( k ) => ! list.includes( k ) );
+    kept3d.set( from, left );
+    keepKept( from );
+    this.keptSteps( left, from );
+    if ( this.full && this.full.session ) this.landKept( this.full );   // (else as soon as its 3D is up: holdFull)
   }
   // stay: only the 3D goes (the page is laid out again, or another mode follows)
   closeFull( stay = false ) {
@@ -2836,7 +2912,7 @@ class NotePage {
   async snapMini() {
     const m = this.mini;
     if ( ! m || ! m.session || m.snapping || this.closed ) return false;
-    if ( this.picCount() >= PIC_PER_PAGE ) { notice( () => fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    if ( this.picCount() >= PIC_PER_PAGE ) { this.tellNoPlace( 'np_pic_max' ); return false; }
     m.snapping = true;
     let shot = null;
     try {
@@ -2848,15 +2924,21 @@ class NotePage {
     if ( ! shot ) { notice( t( 'np_pic_failed' ), 4000 ); return false; }
     return this.addPicture( 'part', shot );
   }
-  async snapFull( stay = false ) {
+  // cam: seen as this camera of an earlier moment sees it (else as the 3D stands now)
+  async snapFull( stay = false, cam = null ) {
     const f = this.full;
     if ( ! f || ! f.session || f.snapping ) return false;
+    // (no room for it on the page: the 3D stays as it is)
+    const why = this.noPlace( f.ink.clientHeight / f.ink.clientWidth );
+    if ( why ) { this.tellNoPlace( why ); return false; }
     f.snapping = true;
     let shot = null;
     try {
-      const c = f.session.still( PIC_LONG, PIC_RATIO );
+      const now = f.session.cam;
+      if ( cam && JSON.stringify( { ...cam, aspect: 0 } ) === JSON.stringify( { ...now, aspect: 0 } ) ) cam = null;
+      const c = f.session.still( PIC_LONG, PIC_RATIO, cam );
       if ( c ) { shot = canvasJpeg( c ); c.width = 1; c.height = 1; }
-      if ( shot ) shot.view = { ...f.meta, cam: f.session.cam };
+      if ( shot ) shot.view = { ...f.meta, cam: { ...( cam || now ), aspect: now.aspect } };
     } catch ( e ) { shot = null; }
     f.snapping = false;
     if ( ! shot ) { notice( t( 'np_pic_failed' ), 4000 ); return false; }
@@ -2865,6 +2947,7 @@ class NotePage {
     // the picture lands chosen (moved by a drag, its handle and Delete), as any new picture does
     const ok = await this.addPicture( 'part', shot );
     const pic = ok && this.picSel ? this.picSel.box : null;
+    if ( pic ) this.landKept( f, pic );   // (what waited on the 3D for a picture; nothing while landKept itself asked)
     return pic || ok;
   }
   rootOf( h ) {
@@ -2969,9 +3052,26 @@ class NotePage {
     const list = this.shownBoxes();
     for ( let i = list.length - 1; i >= 0; i -- ) {
       const b = list[ i ], r = this.boxRect( b ), m = 4;
-      if ( b.el && ! b.el.hidden && x >= r[ 0 ] - m && x <= r[ 2 ] + m && y >= r[ 1 ] - m && y <= r[ 3 ] + m ) return { id: b.hlc, b: r };
+      if ( b.el && ! b.el.hidden && x >= r[ 0 ] - m && x <= r[ 2 ] + m && y >= r[ 1 ] - m && y <= r[ 3 ] + m ) return { id: b.hlc, b: r, own: this.inkOf( b ) };
     }
     return null;
+  }
+  // 2026-12-22 (a picture moved or deleted took the writing along that was there before it): which strokes belong
+  // to a box: those written on it. What was on the page before the box, or lay wholly beside the place the box had
+  // when it was written, stays where it is when the box is moved, sized, turned or deleted. The stored stamps tell
+  // which came first (a stroke and a version of a box are never changed). Where they cannot (a version is missing,
+  // two devices changed the box at once, a pinned note goes where its model goes) the stroke goes along, as before.
+  // Answers the test for a stroke that lies inside the box as it is now.
+  inkOf( b ) {
+    const now = b.hlc, clash = b.clash;
+    let line = null, whole = false;
+    return ( rec ) => {
+      if ( ! now ) return false;   // a box not stored yet: all that is on the page was there before it
+      if ( ! line ) { line = []; for ( let v = this.boxAll.get( now ); v && line.length < 10000; v = this.boxAll.get( v.prev ) ) { line.push( v ); whole = ! v.prev; } }
+      const v = clash ? line[ 0 ] : line.find( ( x ) => compareHlc( x.hlc, rec.hlc ) < 0 );   // the box as it was then
+      if ( ! v ) return ! whole;
+      return v === line[ 0 ] || !! v.at || ( rec.x1 > v.x && rec.x0 < v.x + v.w && rec.y1 > v.y && rec.y0 < v.y + boxMost( v ) );
+    };
   }
   boxesIn( inside ) {
     const out = [];
@@ -3059,8 +3159,8 @@ class NotePage {
     const w = Math.min( 220, sheet.w - 16 );
     const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
     const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
-    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - STICKY_H - 8 ) ) ), w, STICKY_H + 16 );
-    const box = { hlc: null, prev: null, x, y, w, text: '', colour: 0, size, note: 1, h: STICKY_H, clash: false, el: null };
+    const at = this.freeSpot( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - STICKY_H - 8 ) ) ), w, STICKY_H );
+    const box = { hlc: null, prev: null, ...at, w, text: '', colour: 0, size, note: 1, h: STICKY_H, clash: false, el: null };
     this.makeBox( box );
     this.openEdit( box );
     // it is new: undo takes it away (not back to an empty note)
@@ -3077,6 +3177,19 @@ class NotePage {
       y = Math.round( hit[ 3 ] + 12 );
     }
     return Math.min( y, Math.max( 8, max ) );
+  }
+  // 2026-12-22 (a new note landed on top of what was written there): that place as long as nothing lies there,
+  // else the free place nearest to it (room: with this much height below its top, for a list to grow, where the
+  // page has that), brought to where new notes come up on the screen (clear of the keyboard). A page with no free
+  // place takes the note there all the same.
+  freeSpot( x, y, w, h, room = h ) {
+    const want = { x, y: this.freeY( x, y, w, h + 16 ), w, h }, on = ( at ) => !! at && at.x === want.x && at.y === want.y;
+    const find = ( h, boxes ) => freePlace( { sheet: this.page.sheet, want: { ...want, h }, ...this.lying( boxes ), least: 1 } );
+    const over = ( r ) => r[ 0 ] < x + w && r[ 2 ] > x && r[ 1 ] < want.y + h && r[ 3 ] > want.y;
+    if ( ! this.shownBoxes().some( ( b ) => b.el && ! b.el.hidden && over( this.boxRect( b ) ) ) && on( find( h, false ) ) ) return { x, y: want.y };
+    const at = find( room, true ) || find( h, true ) || want, v = this.ink.getView(), W = this.area.clientWidth, l = v.ox + at.x * v.scale;
+    if ( ! on( at ) ) { this.ink.setView( { scale: v.scale, ox: l < 0 || l + w * v.scale > W ? W / 2 - ( at.x + w / 2 ) * v.scale : v.ox, oy: this.area.clientHeight / 3 - at.y * v.scale } ); this.ink.settleView(); }
+    return { x: at.x, y: at.y };
   }
   saveTitle() {
     if ( ! this.titleIn || ! this.stored || this.headless || this.closed ) return;
@@ -3095,8 +3208,8 @@ class NotePage {
     const w = Math.min( 320, sheet.w - 16 );
     const cx = ( this.area.clientWidth / 2 - v.ox ) / v.scale, cy = ( this.area.clientHeight / 3 - v.oy ) / v.scale;
     const x = Math.round( Math.max( 8, Math.min( cx - w / 2, sheet.w - w - 8 ) ) );
-    const y = this.freeY( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size + 16 );
-    const box = { hlc: null, prev: null, x, y, w, text: '', colour: this.darkSheet ? WHITE : 0, size, clash: false, el: null };
+    const at = this.freeSpot( x, Math.round( Math.max( 8, Math.min( cy, sheet.h - 80 ) ) ), w, 3 * size, 5 * boxLine( size, this.ruled ) + 2 * BOX_PAD.y );
+    const box = { hlc: null, prev: null, ...at, w, text: '', colour: this.darkSheet ? WHITE : 0, size, clash: false, el: null };
     this.makeBox( box );
     this.openEdit( box );
     const e = this.edit;
@@ -3226,7 +3339,7 @@ class NotePage {
         stop( ev );
         this.keepT = performance.now() + 60000;
         const b = edit.box, w0 = edit.ta.offsetWidth || b.w, h0 = edit.ta.offsetHeight || ( b.h || 0 );
-        drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, w0, h0, w: b.w, h: b.h || 0, s: this.ink.getView().scale || 1,
+        drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, w0, h0, w: b.w, h: b.h || 0, s: this.ink.getView().scale || 1, own: this.inkOf( b ),
           from: [ b.lx ?? b.x, b.top ?? b.y, ( b.lx ?? b.x ) + w0, ( b.top ?? b.y ) + h0 ] };
         try { g.setPointerCapture( ev.pointerId ); } catch ( err ) { /* the moves still come while over the handle */ }
         g.classList.add( 'on' );
@@ -3264,7 +3377,7 @@ class NotePage {
         this.growEdit();
         // the ink inside the box: stretched to its new size
         const to = [ d.from[ 0 ], d.from[ 1 ], d.from[ 0 ] + edit.ta.offsetWidth, d.from[ 1 ] + edit.ta.offsetHeight ];
-        if ( ( f.w || f.h ) && this.ink.reshape ) this.ink.reshape( d.from, to );
+        if ( ( f.w || f.h ) && this.ink.reshape ) this.ink.reshape( d.from, to, null, d.own );
         try { edit.ta.focus( { preventScroll: true } ); } catch ( err ) { /* stays */ }
       };
       g.addEventListener( 'pointerup', end );
@@ -3747,7 +3860,7 @@ class NotePage {
     this.closePopup();
     if ( this.edit ) this.endEdit();
     this.cancelShape();
-    if ( this.picCount() >= PIC_PER_PAGE ) { notice( () => fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    if ( this.picCount() >= PIC_PER_PAGE ) { this.tellNoPlace( 'np_pic_max' ); return false; }
     let shot = given;
     if ( ! shot ) {
       try { shot = kind === 'view' ? viewPicture( this.app, this.viewSize ) : partPicture( this.app, this.page.part, this.viewSize ); } catch ( e ) { shot = null; }
@@ -3756,26 +3869,18 @@ class NotePage {
     }
     if ( ! shot ) { notice( () => t( 'np_pic_failed' ), 3500 ); return false; }
     if ( this.picBusy ) return false;
+    // (a photo just taken is made as small as the room asks: it may be nowhere else)
+    const ar = Math.round( shot.h / shot.w * 1e4 ) / 1e4, least = kind === 'photo' ? PIC_MIN_W / 2 : 0, place = wide ? null : this.picPlace( ar, least );
+    if ( ! wide && ! place ) { this.tellNoPlace( 'np_pic_no_room' ); return false; }
     this.picBusy = true;
     let r;
     try { r = await this.notes.writePic( this.page, shot ); } finally { this.picBusy = false; }
     if ( this.closed ) return false;
     if ( ! r || ! r.stored ) { notice( () => t( r && r.space ? 'notes_space_low' : 'np_pic_failed' ), 4000 ); this.syncLines(); return false; }
-    // about half the page's width, never more than 60 % of its height (a long bone stands narrow)
-    const sheet = this.page.sheet, ar = Math.round( shot.h / shot.w * 1e4 ) / 1e4;
-    let w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
-    const v = this.ink.getView(), s = v.scale || 1;
-    const cx = ( this.area.clientWidth / 2 - ( v.ox || 0 ) ) / s, cy = ( this.area.clientHeight / 2 - ( v.oy || 0 ) ) / s;
-    let x = Math.round( Math.max( 0, Math.min( sheet.w - w, cx - w / 2 ) ) ), y = Math.round( Math.max( 0, Math.min( sheet.h - h, cy - h / 2 ) ) * 4 ) / 4;
-    // a 3D page's own picture: page-wide at the top (two thirds of the page at most)
-    if ( wide ) { w = Math.round( Math.min( sheet.w - 48, sheet.h * 0.66 / ar ) ); h = w * ar; x = Math.round( ( sheet.w - w ) / 2 ); y = 24; }
-    // a new picture never lands right on top of one already there: step it down and right (back to the corner at the edge)
-    const near = () => [ ...this.boxes.values() ].some( o => o.pic && ! o.erased && Math.abs( o.x - x ) < 24 && Math.abs( o.y - y ) < 24 );
-    for ( let i = 0; i < 8 && near(); i++ ) {
-      x += 40; y += 40;
-      if ( x > sheet.w - w ) x = 0;
-      if ( y > sheet.h - h ) y = 0;
-    }
+    // a 3D page's own picture: page-wide at the top (two thirds of the page at most); any other: where the page is
+    // free (looked at again: more may have been written while it was stored)
+    const sheet = this.page.sheet, W = wide ? Math.round( Math.min( sheet.w - 48, sheet.h * 0.66 / ar ) ) : 0;
+    const { x, y, w, moved } = wide ? { x: Math.round( ( sheet.w - W ) / 2 ), y: 24, w: W } : this.picPlace( ar, least ) || place;
     this.picViews.set( r.id, okPicView( shot.view ) ? shot.view : null );
     const res = this.boxStored( this.notes.addBox( this.page, { x, y, w, text: '', colour: 0, size: 16, pic: { id: r.id, ar } } ) );
     if ( ! res.box || ! res.box.pic ) return false;
@@ -3788,12 +3893,71 @@ class NotePage {
     if ( this.ink.tool !== 'text' ) { this.toolBack = this.ink.tool; this.ink.setTool( { tool: 'text' } ); }
     this.choosePic( b );
     this.syncTools();
+    if ( moved ) this.showPic( b );
     return true;
+  }
+  // 2026-12-22 (a new picture landed on top of what was written there): where a new picture goes, by its shape
+  // (ar: height over width). Its usual place is the middle of what shows; when something lies there, the free
+  // place nearest to it, smaller where room is tight (js/page_room.js). Nothing on the page moves for it.
+  // least: the narrowest it may get (half its usual width when not given). Answers { x, y, w, moved }, or null.
+  picPlace( ar, least = 0 ) {
+    const sheet = this.page.sheet, v = this.ink.getView(), s = v.scale || 1, mid = ( a, b, most ) => Math.max( 0, Math.min( most, a - b / 2 ) );
+    // about half the page's width, never more than 60 % of its height (a long bone stands narrow)
+    const w = Math.round( Math.max( PIC_MIN_W, Math.min( 360, sheet.w * 0.5, sheet.h * 0.6 / ar ) ) ), h = w * ar;
+    const want = { x: Math.round( mid( ( this.area.clientWidth / 2 - ( v.ox || 0 ) ) / s, w, sheet.w - w ) ), y: Math.round( mid( ( this.area.clientHeight / 2 - ( v.oy || 0 ) ) / s, h, sheet.h - h ) * 4 ) / 4, w, h };
+    // around it: its trash over the corner and "Đổi góc nhìn" under it (placePicSel)
+    const at = freePlace( { sheet, want, ...this.lying(), least: ( least || Math.max( PIC_MIN_W, w / 2 ) ) / w, around: { t: 24 / s, r: 24 / s, b: 54 / s, l: 0 } } );
+    return at && { ...at, moved: at.x !== want.x || at.y !== want.y || at.w !== want.w };
+  }
+  // what lies on the page, for freePlace: the strokes, and what fills its whole box (boxes false: no boxes)
+  lying( boxes = true ) {
+    const ink = this.ink.recs.filter( ( r ) => ! r.erased ), solid = ink.filter( ( r ) => r.tape ).map( ( r ) => [ r.x0, r.y0, r.x1, r.y1 ] );
+    if ( boxes ) for ( const b of this.boxes.values() ) if ( b.el && ( ! b.el.hidden || ( this.edit && this.edit.box === b ) ) ) solid.push( this.boxRect( b ) );
+    if ( this.label ) solid.push( ...this.printed() );
+    return { ink: ink.filter( ( r ) => ! r.tape ), solid };
+  }
+  // what a label page has printed on it: the title, the figures with their tags, names and small bearings, the lines
+  printed() {
+    const L = this.label, W = this.page.sheet.w, out = [ [ 40, 50, W - 40, 110 ] ];
+    for ( const f of L.figs || [ L ] ) {
+      out.push( [ f.pic.x - TAG_GUTTER, f.pic.y - FIG_CAP, f.pic.x + f.pic.w + TAG_GUTTER, f.pic.y + f.pic.h ] );
+      if ( f.inset ) out.push( [ f.inset.x, f.inset.y, f.inset.x + f.inset.s, f.inset.y + f.inset.s ] );
+    }
+    for ( const r of L.rows ) out.push( [ r.x, r.y, r.x + r.w, r.y + 40 ] );
+    return out;
+  }
+  // why the page takes no new picture of this shape (one of the page's words), or null
+  noPlace( ar, least ) { return this.picCount() >= PIC_PER_PAGE ? 'np_pic_max' : this.picPlace( ar, least ) ? null : 'np_pic_no_room'; }
+  // ... told, with the way on: a new page, by the bar's own button and its choice of paper
+  tellNoPlace( key ) {
+    const drawn = this.keptHere().length > 0;
+    notice( () => { const why = fill( t( key ), { n: PIC_PER_PAGE } ); return drawn ? why.replace( /\.?$/, '. ' ) + t( 'np_drawn_kept' ) : why; }, 9000, { label: () => t( 'np_new' ), cls: 'np-to-new', fn: () => { notice( '', 1 ); if ( ! this.closed ) this.newPage(); } } );
+  }
+  // a new picture that went elsewhere than the middle of what shows: the page slides until all of it shows
+  showPic( b ) {
+    const v = this.ink.getView(), s = v.scale || 1, m = 16;
+    const off = ( at, long, room ) => ( at < m || long > room - 2 * m ? m - at : Math.min( 0, room - m - long - at ) );
+    const dx = off( v.ox + b.x * s, b.w * s, this.area.clientWidth ), dy = off( v.oy + ( b.top ?? b.y ) * s, b.w * b.pic.ar * s, this.area.clientHeight );
+    if ( ! dx && ! dy ) return;
+    const t0 = performance.now(), ms = reduceMotion() ? 0 : 320;
+    let done = 0, last = null;
+    const step = () => {
+      const now = this.closed ? null : this.ink.getView();
+      // (the page was moved by hand meanwhile: it stays where it was put)
+      if ( ! now || ( last && ( now.scale !== last.scale || now.ox !== last.ox || now.oy !== last.oy ) ) ) return;
+      const k = ms ? Math.min( 1, ( performance.now() - t0 ) / ms ) : 1, e = 1 - ( 1 - k ) ** 3;
+      this.ink.panBy( dx * ( e - done ), dy * ( e - done ) );
+      done = e; last = this.ink.getView();
+      if ( k < 1 ) requestAnimationFrame( step ); else this.ink.settleView();
+    };
+    step();
   }
   // a photo: the system's own chooser (on the iPad: Take Photo, Photo Library or Choose File)
   addPhoto() {
     this.closePopup();
-    if ( this.picCount() >= PIC_PER_PAGE ) { notice( () => fill( t( 'np_pic_max' ), { n: PIC_PER_PAGE } ), 3500 ); return false; }
+    // (asked before a photo is taken: one of any shape fits where one of 4 to 3 does, made smaller)
+    const why = this.noPlace( 0.75 );
+    if ( why ) { this.tellNoPlace( why ); return false; }
     const input = document.createElement( 'input' );
     input.type = 'file';
     input.accept = 'image/*';
@@ -3856,12 +4020,12 @@ class NotePage {
       p = this.notes.readBlob( id ).then( ( r ) => {
         if ( ! r || ! ( r.jpeg instanceof Uint8Array ) ) return null;
         this.picViews.set( id, okPicView( r.view ) ? r.view : null );
+        if ( this.closed ) return null;   // (the page was closed while it was read)
         if ( this.keptUrl( id ) ) return PIC_KEEP.get( id ).url;
         const url = bytesUrl( r.jpeg ), img = new Image();
         img.src = url;
         img.dataset.url = url;
         this.picImgs.set( id, img );
-        if ( this.closed ) { URL.revokeObjectURL( url ); return null; }
         keepPic( id, img, url, this.picViews.get( id ) );
         return url;
       }, () => null );
@@ -3984,17 +4148,17 @@ class NotePage {
   resizePic( b, w ) {
     if ( this.closed ) return;
     if ( w === b.w || ! b.hlc ) { this.drawBoxes(); return; }
-    const old = b.hlc, top = b.top ?? b.y, from = [ b.x, top, b.x + b.w, top + b.w * b.pic.ar ];
+    const old = b.hlc, own = this.inkOf( b ), top = b.top ?? b.y, from = [ b.x, top, b.x + b.w, top + b.w * b.pic.ar ];
     this.adopt( b, this.boxStored( this.notes.editBox( this.page, b.hlc, { w } ) ).box );
     // 2026-12-17: the ink written on the picture is stretched with it (in the same undo step)
     const act = { on: [ b.hlc ], off: [ old ] };
-    if ( this.ink.reshape ) this.ink.reshape( from, [ b.x, top, b.x + w, top + w * b.pic.ar ], act ); else this.ink.boxAction( act );
+    if ( this.ink.reshape ) this.ink.reshape( from, [ b.x, top, b.x + w, top + w * b.pic.ar ], act, own ); else this.ink.boxAction( act );
     this.drawBoxes();
     if ( this.picSel && this.picSel.box === b ) this.placePicSel();
   }
   deletePic( b ) {
     if ( this.closed || ! b.hlc ) return;
-    const old = b.hlc;
+    const old = b.hlc, own = this.inkOf( b );
     // 2026-12-17 (his ask): the notes pinned on a 3D picture belong to it and go with it (one undo step)
     const pins = this.pinsOf( b ), ptop = b.top ?? b.y, rect = [ b.x, ptop, b.x + b.w, ptop + b.w * b.pic.ar ];
     if ( this.edit && pins.includes( this.edit.box ) ) this.endEdit();
@@ -4012,8 +4176,8 @@ class NotePage {
       if ( q.dot ) q.dot.remove();
       gone.push( q.hlc );
     }
-    // what was drawn on it goes with it too
-    if ( this.ink.eraseIn ) this.ink.eraseIn( rect, { on: [], off: gone } ); else this.ink.boxAction( { on: [], off: gone } );
+    // what was drawn on it goes with it too (not what was there before it)
+    if ( this.ink.eraseIn ) this.ink.eraseIn( rect, { on: [], off: gone }, own ); else this.ink.boxAction( { on: [], off: gone } );
     this.drawBoxes();
     this.syncTools();
   }
@@ -4145,7 +4309,7 @@ class NotePage {
   liftRiders( ed, layer, s ) {
     const b = ed.box, top = b.top ?? b.y, H = b.w * b.pic.ar, sess = ed.session;
     if ( ! this.ink.lift || ! sess || ! sess.anchorAt ) return;
-    const recs = this.ink.lift( [ b.x, top, b.x + b.w, top + H ] );
+    const recs = this.ink.lift( [ b.x, top, b.x + b.w, top + H ], this.inkOf( b ) );
     if ( ! recs.length ) return;
     const cam = sess.cam, f = camAxis( cam );
     ed.riders = recs.map( ( rec ) => {
@@ -4273,6 +4437,7 @@ class NotePage {
   // undo (and redo) of a step with boxes: act.on were shown by the step, act.off hidden by it
   onBoxAct( act, undo ) {
     if ( this.edit ) this.endEdit();
+    if ( act.kept ) { act.kept.off = undo; keepKept( this.page.id ); if ( this.full ) this.full.inkKey = null; return; }   // a stroke kept on the 3D
     const hide = undo ? act.on : act.off, show = undo ? act.off : act.on;
     for ( const h of hide ) {
       const x = this.boxes.get( h );
@@ -4895,7 +5060,7 @@ class NotePage {
   // of the book does (it stays on the screen until the new page is over it), never the 3D view between
   async makePage( kind ) {
     if ( this.closed || this.going ) return null;
-    const o = this.o, order = this.nextOrder(), old = this.root;
+    const o = this.o, order = this.nextOrder(), old = this.root, full = this.full;
     this.going = true;
     this.handoff = true;
     let opened = null;
@@ -4905,6 +5070,7 @@ class NotePage {
       // this page (still covered by it) before the new page takes it
       if ( kind === 'view' || kind === 'label' ) { $( 'view' ).hidden = false; this.app.viewer.resize(); }
       opened = o.newPageOf ? await o.newPageOf( { bg: kind, order, enter: 'next' } ) : null;
+      if ( opened && full ) opened.takeKept( this.page.id, full );   // what was drawn on the 3D and this page had no room for
     } finally {
       if ( old ) old.remove();
       if ( ! openPage() ) { this.endHandoff(); this.o.onClose?.( { pageId: this.page.id, stored: this.stored, thumb: null, handoff: false } ); }
