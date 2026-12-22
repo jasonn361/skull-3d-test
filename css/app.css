@@ -6,8 +6,10 @@
 :root {
   /* the stage (behind the model): painted once, on the body */
   --bg1: #232A36; --bg2: #12151B;
-  /* a soft light patch behind the model so its dark outline still reads */
-  --bg-spot: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(120, 136, 160, 0.32), rgba(120, 136, 160, 0) 70%);
+  /* a soft light patch behind the model so its dark outline still reads; its middle is the free stage's (the edges are
+     main.js's: beside an open list or card, above an upright sheet) */
+  --spot-at: calc(var(--stage-l, 0px) + (100% - var(--stage-l, 0px) - var(--stage-r, 0px)) / 2) calc((100% - var(--stage-b, 0px)) * 0.48);
+  --bg-spot: radial-gradient(ellipse 60% 55% at var(--spot-at), rgba(120, 136, 160, 0.32), rgba(120, 136, 160, 0) 70%);
   /* the frame around the stage: the rail, the parts list, the Home page */
   --chrome: #161A21;
   /* --panel: what floats over the model; --panel-solid: the card, the menus, the tiles on the frame */
@@ -37,7 +39,7 @@
   --hl-ink: #1f56c4;
   --bg1: #F4F6F9; --bg2: #DDE3EA;
   /* a soft cool grey patch behind the model, so the cream bone does not sit on near-white */
-  --bg-spot: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(150, 165, 188, 0.26), rgba(150, 165, 188, 0) 72%);
+  --bg-spot: radial-gradient(ellipse 60% 55% at var(--spot-at), rgba(150, 165, 188, 0.26), rgba(150, 165, 188, 0) 72%);
   --chrome: #F6F2EA;
   --panel: rgba(255, 255, 255, 0.94);
   --panel-solid: #FFFFFF;
@@ -260,7 +262,9 @@ html.no3d #fps { display: none; }
 #topbar {
   position: absolute; z-index: 9;
   top: calc(var(--stage-t, 0px) + var(--safe-t) + 10px);
-  left: calc(var(--stage-l, 64px) + 12px); right: calc(max(var(--top-r, 0px), var(--safe-r)) + 12px);
+  /* (--foot-l: upright, the open list lies over the stage's left part; the strip then begins beside it, so that Close of
+     "See inside" can always be tapped) */
+  left: calc(var(--foot-l, var(--stage-l, 64px)) + 12px); right: calc(max(var(--top-r, 0px), var(--safe-r)) + 12px);
   display: flex; align-items: flex-start; gap: 8px; pointer-events: none;
 }
 #topbar > * { pointer-events: auto; }
