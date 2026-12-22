@@ -14,6 +14,7 @@ export const LABEL_GAP = 7;       // CSS px between a region's centre mark and i
 export const LABEL_MIN_CORE = 12; // a region smaller than this on screen (CSS px) gets no name
 export const LABEL_MIN_EXTRA = 24;
 const OCCLUSION_MARGIN = 0.0015;
+const PAINT_POINTS = 160;          // points tried on a landmark's triangles to tell how much of its paint shows
 const OCCLUSION_EVERY = 140;      // ms between cover checks while the picture moves
 const PALE = '#EDE5D6';
 // brief 56: a typical area (its place varies from person to person) is drawn from its patch,
@@ -26,13 +27,16 @@ const VERTEX = /* glsl */ `
 attribute float g;
 attribute vec2 mark;
 attribute vec3 tint;
+attribute float deep;
 varying float vG;
+varying float vDeep;
 varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
 varying vec3 vP;
 void main() {
   vG = g;
+  vDeep = deep;
   vMark = mark;
   vTint = tint;
   vP = position;
@@ -46,6 +50,7 @@ uniform float uPx;
 uniform vec3 uLight;
 uniform vec3 uPale;
 varying float vG;
+varying float vDeep;                         // how deep the middle of the paint lies inside its edge (see depthOf)
 varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
@@ -68,7 +73,7 @@ void main() {
   float lit = step( 0.05, dot( normalize( vN ), uLight ) );
   c *= mix( 0.87, 1.0, lit );                // two flat tones, as the bone's own shading
   if ( uSel >= 0.0 ) c = sel ? mix( c, vec3( 1.0 ), 0.10 ) : mix( c, uPale, 0.4 );
-  float lw = ( sel ? 2.0 : 1.1 ) * uPx;
+  float lw = min( ( sel ? 2.0 : 1.1 ) * uPx, 0.35 * vDeep / w );   // (a thin line from far off keeps its colour: not all ink)
   float ink = 1.0 - smoothstep( lw - 0.5, lw + 0.5, px );
   vec3 inkColour = sel ? vec3( 0.015, 0.012, 0.02 ) : vTint * 0.5;
   c = mix( c, inkColour, ink * ( sel ? 1.0 : ( uSel >= 0.0 ? 0.35 : 0.8 ) ) );
@@ -209,6 +214,16 @@ export function ribbonOf( packed ) {
   return { P: Float32Array.from( P ), N: Float32Array.from( N ), G: Float32Array.from( G ), count: G.length };
 }
 
+// How deep the middle of a landmark's paint lies inside its edge, in the value the edge is cut from (half the width of a
+// line): the middle one of what its triangles reach.
+export function depthOf( cut ) {
+  if ( cut.deep ) return cut.deep;
+  const g = cut.ribbon ? cut.ribbon.G : cut.g, deep = [];
+  for ( let i = 0; i + 2 < g.length; i += 3 ) { const d = - Math.min( g[ i ], g[ i + 1 ], g[ i + 2 ] ); if ( d > 0 ) deep.push( d ); }
+  deep.sort( ( a, b ) => a - b );
+  return cut.deep = deep.length ? deep[ deep.length >> 1 ] : 1;
+}
+
 export function decodeBytes( text ) {
   const raw = atob( text );
   const out = new Int8Array( raw.length );
@@ -342,8 +357,56 @@ export class LandmarkRegions {
     let m = this._cuts.get( geometry );
     if ( ! m ) { m = new Map(); this._cuts.set( geometry, m ); }
     const key = record.id + '|' + level;
-    if ( ! m.has( key ) ) m.set( key, this._cutNow( record, level, geometry ) );
+    if ( ! m.has( key ) ) {
+      const cut = this._cutNow( record, level, geometry );
+      if ( ! cut ) return null;   // (this level's paint is not loaded yet: asked again later)
+      m.set( key, cut );
+    }
     return m.get( key );
+  }
+
+  // Where a landmark's paint lies on the level shown: points spread evenly over it, each with its normal, and the area
+  // (mm2) that each stands for, in the bone's own frame on its resting shape. null: this level's paint is not loaded, or
+  // the landmark is a canal drawn through the bone (seen from every side).
+  paintOf( id ) {
+    const record = this.byId.get( id ), level = this.viewer.level;
+    const geometry = record && level && this.viewer.parts.get( record.part )?.mesh?.geometry;
+    const cut = geometry && this._cut( record, level, geometry );
+    if ( ! cut ) return null;
+    if ( cut.paint ) return cut.paint;
+    // its triangles: corners, normals and the value that is below 0 where the paint is
+    const soft = record.soft && this.patches[ id ] ? this._softGeometry( record, level ) : null, r = cut.ribbon;
+    const P = ( soft || geometry ).getAttribute( 'position' ), N = soft ? null : geometry.getAttribute( 'normal' );
+    const count = soft ? soft.index.count : r ? r.count : cut.corners.length;
+    const corner = ( i, at, n ) => {
+      const v = soft ? soft.index.getX( i ) : cut.corners[ i ];
+      if ( r ) { at.fromArray( r.P, i * 3 ); n.fromArray( r.N, i * 3 ); return r.G[ i ]; }
+      at.fromBufferAttribute( P, v );
+      if ( soft ) n.copy( soft.userData.n ); else if ( N ) n.fromBufferAttribute( N, v ); else n.set( 0, 0, 0 );
+      return soft ? - 1 : cut.g[ i ];
+    };
+    const at = [ 0, 1, 2 ].map( () => new THREE.Vector3() ), n = [ 0, 1, 2 ].map( () => new THREE.Vector3() ), g = [ 0, 0, 0 ];
+    const read = ( t ) => { for ( let k = 0; k < 3; k ++ ) g[ k ] = corner( t * 3 + k, at[ k ], n[ k ] ); };
+    const face = new THREE.Vector3(), side = new THREE.Vector3(), sums = new Float64Array( count / 3 );
+    let whole = 0;
+    for ( let t = 0; t < sums.length; t ++ ) {
+      read( t );
+      if ( Math.min( ...g ) < 0 ) whole += face.subVectors( at[ 1 ], at[ 0 ] ).cross( side.subVectors( at[ 2 ], at[ 0 ] ) ).length() / 2;
+      sums[ t ] = whole;
+    }
+    const points = [];
+    for ( let k = 0, t = 0; whole > 0 && k < PAINT_POINTS; k ++ ) {
+      while ( sums[ t ] < ( k + 0.5 ) / PAINT_POINTS * whole ) t ++;
+      read( t );
+      let u = ( 0.5 + k * 0.7548776662466927 ) % 1, v = ( 0.5 + k * 0.5698402909980532 ) % 1;
+      if ( u + v > 1 ) { u = 1 - u; v = 1 - v; }
+      const w = 1 - u - v;
+      if ( w * g[ 0 ] + u * g[ 1 ] + v * g[ 2 ] >= 0 ) continue;
+      face.subVectors( at[ 1 ], at[ 0 ] ).cross( side.subVectors( at[ 2 ], at[ 0 ] ) ).normalize();
+      if ( face.dot( side.copy( n[ 0 ] ).add( n[ 1 ] ).add( n[ 2 ] ) ) < 0 ) face.negate();
+      points.push( { at: new THREE.Vector3().addScaledVector( at[ 0 ], w ).addScaledVector( at[ 1 ], u ).addScaledVector( at[ 2 ], v ), normal: face.clone() } );
+    }
+    return cut.paint = points.length ? { points, area: whole * 1e6 / PAINT_POINTS } : null;
   }
   _cutNow( record, level, geometry ) {
     const packed = record.mark[ level ];
@@ -399,7 +462,7 @@ export class LandmarkRegions {
     }
     if ( ! cuts.size ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
-    const G = new Float32Array( total ), M = new Float32Array( total * 2 );
+    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), D = new Float32Array( total );
     // (person 2026-12-19: "all landmarks should move with the animation") each overlay point keeps the bone's point it
     // sits on (a ribbon point: the nearest one) and its offset from it, so a bent muscle carries its landmarks along
     const SRC = new Int32Array( total ).fill( - 1 );
@@ -412,6 +475,7 @@ export class LandmarkRegions {
       colour.set( this.display.colours?.get( record.id ) || record.colour );
       index.set( record.id, n );
       starts.set( record.id, o );
+      D.fill( depthOf( cut ), o, o + ( cut.ribbon ? cut.ribbon.count : cut.corners.length ) );
       // a drawn landmark: its own triangles (a ribbon on the surface), not the bone's
       for ( let i = 0; cut.ribbon && i < cut.ribbon.count; i++, o++ ) {
         P.set( cut.ribbon.P.subarray( i * 3, i * 3 + 3 ), o * 3 );
@@ -436,6 +500,7 @@ export class LandmarkRegions {
     overlay.setAttribute( 'tint', new THREE.BufferAttribute( C, 3 ) );
     overlay.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
     overlay.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
+    overlay.setAttribute( 'deep', new THREE.BufferAttribute( D, 1 ) );
     const paint = new THREE.Mesh( overlay, [ this.material ] );   // groups, so the selected region can be drawn last (see _order)
     paint.renderOrder = 6;
     paint.raycast = noRaycast;

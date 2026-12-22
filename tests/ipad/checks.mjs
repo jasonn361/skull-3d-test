@@ -2,6 +2,7 @@
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
 import { carriedCheck } from './layers_fn.mjs';
+import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +49,71 @@ async function openNotePage( t, kind ) {
   await p.locator( '.note-bg-row', { hasText: kind } ).first().tap();
   await p.waitForTimeout( 1500 );
   return true;
+}
+
+// Every question that highlights something, measured (seen_fn.mjs), in every region with all its layers (where most is
+// covered) and, for the parts, in every cut view (where only the area counts: a cut view shows each part as its builder
+// set it, a thin shell of bone with an enlarged piece beside it). What lies under a bar or the panel does not count.
+const SEEN_PART = 0.25, SEEN_PART_PX = 250, SEEN_PLACE_PX = 200;
+async function seenIn( t, places ) {
+  const views = await t.page.evaluate( () => {
+    const all = window.__skull?.registry?.regions || [], ORDER = [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
+    const soft = ( id ) => ORDER.filter( ( l ) => all.some( ( r ) => r.status === 'member' && ( r.layer_of || [] ).includes( id ) && ( r.layers || [] ).includes( l ) ) );
+    const own = all.filter( ( r ) => r.status === 'ready' && ! r.members?.length && ! r.mix );
+    return { regions: own.filter( ( r ) => ! r.cut_of ).map( ( r ) => 'mix-' + r.id + '--' + [ 'bone', ...soft( r.id ) ].join( '-' ) ), cuts: own.filter( ( r ) => r.cut_of ).map( ( r ) => r.id ) };
+  } );
+  t.ok( views.regions.length >= 6 && views.cuts.length >= 7, 'the regions and the cut views are listed (' + views.regions.length + ', ' + views.cuts.length + ')' );
+  const small = ( r, cut = false ) => ( places ? r.px < SEEN_PLACE_PX : r.px < SEEN_PART_PX || ! cut && r.share < SEEN_PART );
+  const list = ( rows ) => rows.slice( 0, 8 ).map( ( r ) => r.item + ' ' + r.px + ' px2' + ( r.share === null ? '' : ' ' + Math.round( r.share * 100 ) + '%' ) ).join( ' | ' );
+  const one = async ( id ) => {
+    const { ctx, page } = await t.open( '?section=' + id );
+    await L.dismissHints( page );
+    await page.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && window.skullApp.viewer.treesReady, null, { timeout: 90000 } ).catch( () => {} );
+    await page.evaluate( () => document.getElementById( 'btn-review' ).click() ); await page.waitForTimeout( 900 );
+    const rows = await page.evaluate( seenAsked, { places } );
+    t.ok( rows.length > 0, id + ': its ' + ( places ? 'landmarks' : 'parts' ) + ' are asked by name (' + rows.length + ')' );
+    const bad = rows.filter( ( r ) => small( r, views.cuts.includes( id ) ) );
+    t.ok( ! bad.length, id + ': enough of every one shows' + ( rows.length ? ' (least ' + Math.min( ...rows.map( ( r ) => r.px ) ) + ' px2' + ( places ? '' : ', ' + Math.round( 100 * Math.min( ...rows.map( ( r ) => r.share ) ) ) + '%' ) + ')' : '' ), bad.length + ': ' + list( bad.sort( ( a, b ) => a.px - b.px ) ) );
+    // a part that a question names ("which bone does the sartorius insert on?") is in view, all of it (2026-12-22: the
+    // view stayed where the question before had left it)
+    if ( ! places && views.regions.includes( id ) ) {
+      for ( const after of [ false, true ] ) {
+        const named = await page.evaluate( seenNamed, { after } ), out = named.filter( ( r ) => r.share < 0.95 );
+        t.ok( ! out.length, id + ': a part ' + ( after ? 'looked at after a test or from the lists' : 'that a question names' ) + ' is in view (' + named.length + ')', out.length + ': ' + out.slice( 0, 8 ).map( ( r ) => r.item + ' ' + Math.round( 100 * r.share ) + '%' ).join( ' | ' ) );
+      }
+    }
+    if ( ! places && id === views.regions.find( ( x ) => x.includes( 'skull' ) ) ) {
+      // in a test only what a question calls highlighted is marked: the number of "the highlighted tooth" is asked too
+      // (2026-12-22: 270 such questions had nothing highlighted)
+      await page.evaluate( () => {
+        const f = window.skullApp.review, q = [ ...f.engine.q.values() ].find( ( x ) => x.item === 'tooth_47' && x.kind === 'mcq' && x.template === 'number' );
+        f.beginExam( 1, null, { only: new Set( [ q.item ] ), kind: 'quick', timed: false, label: '' } );
+        f.seq = new f.seq.constructor( f.runner, 'exam', [ { id: q.item, q } ], {} ); f.showCurrent();
+      } );
+      await page.waitForTimeout( 1500 );
+      const [ tooth ] = await page.evaluate( seenAsked, { now: true } );
+      t.ok( tooth?.item === 'tooth_47' && ! small( tooth ), id + ': a test marks the highlighted tooth whose number it asks', JSON.stringify( tooth || null ) );
+      await t.shot( 'tooth-in-a-test', page );
+    }
+    if ( id === views.regions.find( ( x ) => x.includes( 'lower_limb' ) ) ) {
+      // a layer switched off: its parts are still asked, and each is shown for its own question
+      if ( ! places ) for ( const layer of [ 'ligament', 'nerve' ] ) {
+        const less = await page.evaluate( seenAsked, { layer } ), lost = less.filter( ( r ) => small( r ) );
+        t.ok( less.length > 0 && ! lost.length, id + ': the ' + layer + ' layer switched off: a part of it is shown for its question (' + less.length + ')', lost.length + ': ' + list( lost ) );
+      }
+      // one question as she meets it: opened, turned to, at rest
+      const item = places ? 'femur.fovea' : 'lig.anterior_cruciate';
+      await page.evaluate( ( item ) => { const f = window.skullApp.review, kinds = f.saved.kinds; f.saved.kinds = [ 'name_it' ]; f.beginExam( 1, null, { only: new Set( [ item ] ), kind: 'quick', timed: false, label: '' } ); f.saved.kinds = kinds; }, item );
+      await page.waitForTimeout( 3500 );
+      const [ met ] = await page.evaluate( seenAsked, { places, now: true } );
+      t.ok( met?.item === item && ! small( met ), id + ': a question opened in the review shows it too (' + item + ')', JSON.stringify( met || null ) );
+      await t.shot( 'question', page );
+    }
+    await ctx.close();
+  };
+  // two views at a time: without a graphics card the skull alone takes over two minutes
+  const queue = [ ...views.regions, ...( places ? [] : views.cuts ) ];
+  await Promise.all( [ 1, 2 ].map( async () => { while ( queue.length ) await one( queue.shift() ); } ) );
 }
 
 export const CHECKS = [
@@ -300,6 +366,21 @@ export const CHECKS = [
         return { on: +med( on ).toFixed( 1 ), off: +med( off ).toFixed( 1 ) };
       } );
       t.ok( inkMs.on - inkMs.off < Math.max( 2, inkMs.off * 0.6 ), 'outlines add ' + ( inkMs.on - inkMs.off ).toFixed( 1 ) + ' ms to a frame\'s own work of ' + inkMs.off + ' ms (they added about 3 ms, as much as 80% again, before)' );
+      // (2026-12-22) A part's fine lines go by its own number: from the 257th part on they followed another part, so the lines of
+      // hidden ribs and vertebrae hung in the air as loose strokes, and a spread part's lines stayed behind
+      const own = await p.evaluate( () => {
+        const v = window.skullApp.viewer, I = v.innerLines, g = I.mesh.geometry, S = g.getAttribute( 'aPart' ), ends = [ g.getAttribute( 'aA' ), g.getAttribute( 'aB' ) ], near = 0.0045, seen = new Set(), off = new Set();
+        for ( let i = 0; i < g.instanceCount; i ++ ) {
+          const id = I.ids[ S.getX( i ) ], shape = v.parts.get( id )?.mesh?.geometry;
+          seen.add( id );
+          if ( ! shape ) { off.add( id ); continue; }
+          if ( ! shape.boundingBox ) shape.computeBoundingBox();
+          const b = shape.boundingBox;
+          for ( const e of ends ) if ( e.getX( i ) < b.min.x - near || e.getX( i ) > b.max.x + near || e.getY( i ) < b.min.y - near || e.getY( i ) > b.max.y + near || e.getZ( i ) < b.min.z - near || e.getZ( i ) > b.max.z + near ) off.add( id );
+        }
+        return { shown: I.mesh.visible, parts: I.ids.length, seen: seen.size, late: [ ...seen ].filter( ( id ) => I.slot.get( id ) > 255 ).length, off: [ ...off ].slice( 0, 6 ) };
+      } );
+      t.ok( own.shown && own.late > 20 && own.off.length === 0, 'the fine lines of ' + own.seen + ' of the ' + own.parts + ' parts lie on their own part (' + own.late + ' of them after the 256th)', JSON.stringify( own ) );
       // (person, 2026-12-19: "when selecting a part with a lot of layer on, the spread ... lags and freezes for 10s+";
       // it was 30 to 67 s here.) Picking a bone and a muscle: the pick itself is quick, the page never stops for
       // long while the spread is worked out, and the spread comes, with no two parts left inside each other.
@@ -343,6 +424,20 @@ export const CHECKS = [
       // the outlines' picture again with the last part picked and spread (other layers see-through, parts moved)
       const ink1 = await inkCheck();
       t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ')' );
+      // (2026-12-22) What this browser lets pass and a tablet does not: a shader may take 1024 uniform vectors there (WebGL 2
+      // promises 256). The fine lines' shader took two for every part, 1744 with every layer on, so on an iPad the whole body
+      // lost its outlines, tendons and smooth shading (the plain look a failed shader falls back to). Asked last, so that the
+      // shaders of a picked part and its spread are there too.
+      const most = await p.evaluate( () => {
+        const R = window.skullApp.viewer.renderer, gl = R.getContext(), out = { vectors: 0, name: '' };
+        for ( const x of R.info.programs ) {
+          let n = 0;
+          for ( let i = 0; i < gl.getProgramParameter( x.program, gl.ACTIVE_UNIFORMS ); i ++ ) { const u = gl.getActiveUniform( x.program, i ); n += u.size * ( u.type === gl.FLOAT_MAT4 ? 4 : u.type === gl.FLOAT_MAT3 ? 3 : 1 ); }
+          if ( n > out.vectors ) { out.vectors = n; out.name = x.name; }
+        }
+        return out;
+      } );
+      t.ok( most.vectors > 0 && most.vectors <= 256, 'every shader of the whole body fits a tablet: the largest (' + most.name + ') takes ' + most.vectors + ' uniform vectors of the 256 every device has' );
     },
   },
   {
@@ -997,6 +1092,52 @@ export const CHECKS = [
         await t.shot( 'muscle-layer-503-note-en', page );
         await ctx.close();
       }
+    },
+  },
+  {
+    // 2026-12-22 (found by the notes' own tests on the skull): a page on a nerve did not open from My notes while the
+    // nerves were off: the address named the nerves' own region, which the app does not open by itself
+    id: 'layernotes', title: 'A note on a part of a layer that is off opens from My notes, with that layer switched on', orientations: [ 'portrait' ],
+    query: '?section=skull',
+    async run( t ) {
+      const p = t.page, A = 'nerve.olfactory_r', B = 'nerve.optic_r', TEXT = 'thử ghi chú';
+      await L.dismissHints( p );
+      await p.waitForFunction( () => window.skullApp?.notes?.notes, null, { timeout: 120000 } );
+      // a page on one nerve, a typed note on another, written as the app writes them
+      const page = await p.evaluate( async ( { A, B, TEXT } ) => {
+        const { packPoints } = await import( './js/notes_pack.js' ), notes = window.skullApp.notes.notes, id = 'page:' + notes.dev + '-' + Date.now() + '-ln1', name = { vi: 'x', en: 'x' };
+        await notes.writeStroke( { id, part: A, sec: 'head_nerves', name, tags: [], bg: { kind: 'lined' }, sheet: { w: 810, h: 1146 } },
+          { hlc: notes.stamp(), tool: 0, colour: 0, width: 1, smooth: 1, press: false, n: 2, pts: packPoints( [ { x: 120, y: 140, p: 0.5, t: 0 }, { x: 300, y: 180, p: 0.5, t: 16 } ] ) } );
+        await notes.writeText( B, TEXT, null, [], { name, sec: 'head_nerves' } );
+        return id;
+      }, { A, B, TEXT } );
+      const tapRow = async ( part ) => {
+        await L.waitReady( p ); await L.dismissHints( p );
+        await p.waitForFunction( () => window.skullApp?.notes?.notes, null, { timeout: 120000 } );
+        await p.evaluate( () => document.getElementById( 'my-notes-quick' ).click() );
+        await p.waitForFunction( ( part ) => document.querySelector( '#my-notes .my-notes-row[data-part="' + part + '"]' ), part, { timeout: 20000 } );
+        await p.evaluate( ( part ) => document.querySelector( '#my-notes .my-notes-row[data-part="' + part + '"]' ).click(), part ).catch( () => {} ); // (the tap may load another view)
+      };
+      // (asked again and again from here: the page may be loading another view meanwhile)
+      const until = async ( fn, arg ) => { for ( const end = Date.now() + 45000; Date.now() < end; await p.waitForTimeout( 300 ) ) if ( await p.evaluate( fn, arg ).catch( () => false ) ) return true; return false; };
+      const now = () => p.evaluate( async () => { const a = window.skullApp, o = ( await import( './js/note_page.js' ) ).openPage(); return JSON.stringify( { section: a?.section?.id, page: o && o.page.id, selected: a?.viewer?.selected } ); } );
+      await tapRow( A );
+      let ok = await until( async ( [ id, A ] ) => !! window.skullApp?.viewer?.parts.has( A ) && ( await import( './js/note_page.js' ) ).openPage()?.page.id === id && !! document.getElementById( 'np-more' )?.getClientRects().length, [ page, A ] );
+      t.ok( ok, 'with only the bones on, the page on a nerve opens from My notes', await now() );
+      const parts = () => p.evaluate( ( A ) => { const v = window.skullApp.viewer; return { nerve: v.parts.has( A ), bone: v.parts.has( 'mandible' ), muscle: [ ...v.parts.keys() ].some( ( id ) => id.startsWith( 'muscle.' ) ) }; }, A );
+      const a = await parts();
+      t.ok( a.nerve && a.bone, 'the nerves are on, the bones too', JSON.stringify( a ) );
+      await t.shot( 'layernotes-page' );
+      await p.evaluate( async () => { await ( await import( './js/note_page.js' ) ).openPage()?.close(); } );
+      ok = await until( ( A ) => window.skullApp.viewer.selected === A, A );
+      t.ok( ok, 'the page closed, its nerve is the part chosen', await now() );
+      // a typed note, from the skull with its muscles: the muscles stay
+      await p.goto( new URL( '?section=mix-skull--bone-muscle&lang=vi', p.url() ).href );
+      await tapRow( B );
+      ok = await until( ( [ B, TEXT ] ) => window.skullApp?.viewer?.selected === B && [ ...document.querySelectorAll( '#card textarea' ) ].some( ( e ) => e.value === TEXT ), [ B, TEXT ] );
+      t.ok( ok, 'a typed note on a nerve opens on its card', await now() );
+      const b = await parts();
+      t.ok( b.nerve && b.bone && b.muscle, 'the layers that were on stay on', JSON.stringify( b ) );
     },
   },
   {
@@ -1664,6 +1805,154 @@ export const CHECKS = [
           }
         }
         await ctx.close();
+      }
+    },
+  },
+  {
+    // (2026-12-22, found on live: a cruciate ligament was asked by name while the capsule of its joint hid it; one part
+    // question in four showed less than a quarter of the part, flat ligaments were seen on edge, and the parts of a layer
+    // switched off were asked without being drawn.) Every question that highlights a part shows enough of it.
+    id: 'seenasked', title: 'Every question that highlights a part shows enough of it, whatever covers it', orientations: [ 'portrait' ],
+    async run( t ) { await seenIn( t, false ); },
+  },
+  {
+    // (the same for the landmarks: a tendon over the place, a place on the far side of its own bone, a pit of 3 mm on a
+    // thigh bone seen whole)
+    id: 'seenplace', title: 'Every question that highlights a landmark shows enough of it, from a side where it is in sight', orientations: [ 'portrait' ],
+    async run( t ) { await seenIn( t, true ); },
+  },
+  {
+    // (2026-12-22) The muscles, ligaments and nerves (476 parts) came up in tests only, never in the daily review nor
+    // under "Study this part", 211 of the skull's items never entered the daily review, and practising the true ribs asked
+    // about the group and none of its ribs. The data check lives a month through in every region (tools/review_reach/check.mjs).
+    // On the screen, in both languages: the practice list and the progress list hold every part of every layer that is on,
+    // under the name of its layer; a muscle ticked there is studied to the end with its own questions only, each answer is
+    // kept, and a wrong bone for a muscle's end is told what it is wrong about, in words of the open language.
+    id: 'reach', title: 'Every part of every layer comes up day by day and can be practised', orientations: [ 'portrait' ], query: '?section=mix-lower_limb--bone-muscle-ligament-nerve&lang=vi&level=low',
+    async run( t ) {
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const r = spawnSync( process.execPath, [ path.join( repo, 'tools', 'review_reach', 'check.mjs' ) ], { encoding: 'utf8' } );
+      const lines = ( r.stdout + r.stderr ).trim().split( '\n' );
+      t.ok( r.status === 0, 'data: in every view every item comes up day by day, at the day\'s pace (tools/review_reach/check.mjs)', lines.slice( 0, 8 ).join( ' | ' ) );
+      const p = t.page;
+      for ( const lang of [ 'vi', 'en' ] ) {
+        const tag = lang + ': ';
+        await L.dismissHints( p );
+        if ( lang === 'en' ) {
+          await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
+          await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1200 );
+        }
+        await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && window.skullApp.review.layerNames?.length && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
+        await p.locator( '.dash-nav-btn' ).nth( 1 ).tap(); await p.waitForTimeout( 500 );
+        await p.tap( '[data-scope="custom"]' ); await p.waitForTimeout( 700 );
+        // every group of the list opened, one after another (each tap draws the list again)
+        for ( let i = 0; i < 30 && await p.locator( '.rv-pick-more[aria-expanded="false"]' ).count(); i ++ ) { await p.evaluate( () => document.querySelector( '.rv-pick-more[aria-expanded="false"]' ).click() ); await p.waitForTimeout( 60 ); }
+        const list = await p.evaluate( () => {
+          const f = window.skullApp.review, e = f.engine;
+          const layer = new Map();
+          for ( const x of window.skullApp.manifest.parts ) layer.set( x.id.replace( /_[rl]$/, '' ), x.layer || 'bone' );
+          const names = Object.fromEntries( [ ...new Set( layer.values() ) ].map( ( l ) => [ l, f.layerLabel( l ) ] ) );
+          const wrong = [], rows = new Set(), shown = new Set(), seen = new Set();
+          for ( const g of document.querySelectorAll( '#part-pick .rv-pick-items' ) ) {
+            let head = null;
+            const kinds = new Set(), heads = [];
+            for ( const x of g.children ) {
+              if ( x.matches( '.rv-layer' ) ) { head = x.innerText.trim(); heads.push( head ); shown.add( head ); continue; }
+              const id = x.querySelector( 'input' ).dataset.focus.replace( /^bone:/, '' );
+              rows.add( id );
+              const l = layer.get( id ) || layer.get( ( e.members.get( id ) || [] )[ 0 ] );
+              kinds.add( l ); seen.add( l );
+              if ( head && l && names[ l ] !== head ) wrong.push( id + ' under ' + head );
+              if ( ! x.innerText.trim() || /_/.test( x.innerText ) ) wrong.push( id + ' reads "' + x.innerText.trim() + '"' );
+            }
+            // two or more layers in a region: one heading for each; a region of one layer (the nerves) needs none
+            if ( heads.length !== ( kinds.size > 1 ? kinds.size : 0 ) ) wrong.push( g.parentNode.dataset.region + ' holds ' + [ ...kinds ].join( ', ' ) + ' under ' + ( heads.join( ', ' ) || 'no heading' ) );
+          }
+          const soft = e.order.filter( ( k ) => e.items.get( k ).type === 'part' );
+          return { wrong, names, shown: [ ...shown ], seen: [ ...seen ], rows: rows.size, soft: soft.length, lost: soft.filter( ( k ) => ! rows.has( k ) ), layers: [ ...new Set( soft.map( ( k ) => layer.get( k ) ) ) ] };
+        } );
+        t.ok( list.soft > 100 && ! list.lost.length, tag + 'the practice list holds every muscle, ligament and nerve of the view (' + list.soft + ' of ' + list.rows + ' rows)', list.lost.slice( 0, 8 ).join( ', ' ) );
+        t.ok( ! list.wrong.length, tag + 'every part stands under the name of its own layer', list.wrong.slice( 0, 6 ).join( ' | ' ) );
+        t.ok( [ 'bone', 'muscle', 'ligament', 'nerve' ].every( ( l ) => list.names[ l ] && list.seen.includes( l ) ) && list.shown.length > 1, tag + 'the list has rows of all four layers, under headings where a region mixes them (' + list.shown.join( ', ' ) + ')', JSON.stringify( list ).slice( 0, 400 ) );
+        await t.shot( 'reach-list-' + lang, p );
+        // the muscle with the most kinds of questions, one of them about the bone it comes from or goes to
+        const pick = await p.evaluate( () => {
+          const e = window.skullApp.review.engine, by = new Map();
+          for ( const q of e.q.values() ) if ( q.template === 'origin' || q.template === 'insertion' ) by.set( q.item, new Set( e.questionsOf( q.item, 'all' ).map( ( x ) => x.kind + x.template ) ).size );
+          return [ ...by ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] || ( a[ 0 ] < b[ 0 ] ? -1 : 1 ) )[ 0 ]?.[ 0 ] || null;
+        } );
+        t.ok( !! pick, tag + 'a muscle has a question about the bone at one of its ends', String( pick ) );
+        if ( ! pick ) continue;
+        const box = p.locator( `#part-pick input[data-focus="bone:${ pick }"]` );
+        await box.scrollIntoViewIfNeeded(); if ( ! await box.isChecked() ) await box.tap(); await p.waitForTimeout( 500 ); // (the pick is kept from one language to the other)
+        t.ok( await p.locator( '#part-study' ).isEnabled(), tag + pick + ' ticked: "Study this part" is ready' );
+        // every question about it is asked: the round is played with each of them in turn
+        const round = await p.evaluate( async ( pick ) => {
+          const f = window.skullApp.review, e = f.engine, panel = document.getElementById( 'review-panel' );
+          const until = async ( ok, ms = 6000 ) => { const end = performance.now() + ms; while ( ! ok() && performance.now() < end ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return !! ok(); };
+          const own = new Set( e.partItems( 'bone:' + pick ) );
+          const kept = () => [ ...own ].reduce( ( n, k ) => n + f.store.eventsOf()( k ).length, 0 );
+          const out = { own: own.size, asked: 0, others: [], said: 0, before: kept(), after: 0, done: false, kinds: [] };
+          document.getElementById( 'part-study' ).click();
+          await until( () => panel.querySelector( '.rv-q' ) );
+          for ( let i = 0; i < 40 && f.seq?.current() && panel.querySelector( '.rv-q' ); i ++ ) {
+            const v = f.seq.current(), q = e.question( v.qid ), box = panel.querySelector( '.rv-q' );
+            out.asked ++; out.kinds.push( v.kind );
+            if ( ! own.has( v.item ) ) out.others.push( v.item );
+            const right = ( key ) => e.judge( q, v.kind === 'true_false' ? { pick: key === 'true' } : { pick: key } ).ok;
+            const opts = [ ...box.querySelectorAll( '.rv-option' ) ];
+            if ( v.kind === 'choose_all' ) { for ( const b of opts ) if ( q.right.includes( b.dataset.key ) ) b.click(); box.querySelector( '.rv-check' ).click(); }
+            else if ( opts.length ) opts.find( ( b ) => right( b.dataset.key ) )?.click();
+            else ( box.querySelector( '.rv-dunno' ) || box.querySelector( '.rv-show' ) || box.querySelector( '.rv-check' ) )?.click();
+            if ( await until( () => box.querySelector( '.rv-verdict' )?.textContent && box.querySelector( '.rv-next' )?.offsetParent ) ) out.said ++;
+            await new Promise( ( ok ) => setTimeout( ok, 60 ) );
+            box.querySelector( '.rv-next' )?.click();
+            await until( () => panel.querySelector( '.rv-q' ) !== box );
+          }
+          out.done = !! panel.querySelector( '.rv-done' );
+          out.after = kept();
+          return out;
+        }, pick );
+        t.ok( round.asked >= round.own && ! round.others.length && round.own > 0, tag + 'studying ' + pick + ' asks about it and its places only (' + round.asked + ' questions, ' + [ ...new Set( round.kinds ) ].join( ', ' ) + ')', JSON.stringify( round ) );
+        t.ok( round.said === round.asked && round.done, tag + 'every question is answered and the round comes to its end', JSON.stringify( round ) );
+        t.ok( round.after - round.before === round.asked, tag + 'every answer is kept (' + ( round.after - round.before ) + ')', JSON.stringify( round ) );
+        // a wrong bone for the muscle's end: what the other bones have to do with it stands under "Why not"
+        const why = await p.evaluate( async ( pick ) => {
+          const f = window.skullApp.review, e = f.engine, panel = document.getElementById( 'review-panel' );
+          const until = async ( ok, ms = 6000 ) => { const end = performance.now() + ms; while ( ! ok() && performance.now() < end ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); return !! ok(); };
+          const q = [ ...e.q.values() ].find( ( x ) => x.item === pick && x.kind === 'mcq' && ( x.template === 'origin' || x.template === 'insertion' ) );
+          f.beginExam( 1, null, { only: new Set( [ pick ] ), kind: 'quick', timed: false, label: '' } );
+          f.seq = new f.seq.constructor( f.runner, 'study', [ { id: pick, q } ], {} );
+          f.showCurrent();
+          await until( () => panel.querySelector( '.rv-option' ) );
+          const prompt = panel.querySelector( '.rv-prompt' )?.innerText.trim() || '';
+          const opts = [ ...panel.querySelectorAll( '.rv-option' ) ];
+          opts.find( ( b ) => ! e.judge( q, { pick: b.dataset.key } ).ok )?.click();
+          await until( () => panel.querySelector( '.rv-next' )?.offsetParent );
+          return { id: q.id, prompt, options: opts.map( ( b ) => b.innerText.trim() ), why: [ ...panel.querySelectorAll( '.rv-fact, .rv-why li' ) ].map( ( x ) => x.innerText.trim() ), right: panel.querySelectorAll( '.rv-option.right' ).length, wrong: panel.querySelectorAll( '.rv-option.wrong' ).length };
+        }, pick );
+        const VI = /[À-ỹ]/;
+        const words = [ why.prompt, ...why.options, ...why.why ];
+        t.ok( why.right === 1 && why.wrong === 1 && why.why.length > 0, tag + 'a wrong bone shows the right one and says why ("' + why.prompt + '")', JSON.stringify( why ) );
+        t.ok( lang === 'vi' ? VI.test( why.prompt ) && why.why.every( ( x ) => VI.test( x ) ) : words.every( ( x ) => ! VI.test( x ) ), tag + 'all of it in one language', words.join( ' | ' ) );
+        await t.shot( 'reach-why-' + lang, p );
+        // the progress list on the dashboard has the same headings
+        await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
+        await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
+        const tree = await p.evaluate( async () => {
+          // (the dashboard draws itself again once the kept answers are written: what was opened before is shut again)
+          const end = performance.now() + 12000;
+          for ( ;; ) {
+            const all = [ ...document.querySelectorAll( '#dash-tree .dash-region' ) ], shut = all.filter( ( d ) => ! d.dataset.filled );
+            if ( ( all.length && ! shut.length ) || performance.now() > end ) break;
+            for ( const d of shut ) d.open = true;
+            await new Promise( ( ok ) => setTimeout( ok, 400 ) );
+          }
+          return { heads: [ ...new Set( [ ...document.querySelectorAll( '#dash-tree .rv-layer' ) ].map( ( x ) => x.textContent.trim() ) ) ], rows: document.querySelectorAll( '#dash-tree .dash-bone' ).length };
+        } );
+        t.ok( tree.heads.join() === list.shown.join() && tree.rows >= list.rows, tag + 'the progress list has the same parts under the same headings (' + tree.rows + ' rows, ' + tree.heads.join( ', ' ) + ')' );
+        await t.shot( 'reach-progress-' + lang, p );
       }
     },
   },
