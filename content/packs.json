@@ -173,6 +173,10 @@
   {
    "id": "cut_clavicle",
    "url": "content/cut_clavicle/pack.json"
+  },
+  {
+   "id": "cut_spine_l3_l4",
+   "url": "content/cut_spine_l3_l4/pack.json"
   }
  ]
 }

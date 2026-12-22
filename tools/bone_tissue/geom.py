@@ -18,12 +18,14 @@ from shapely.geometry.polygon import orient
 
 
 class Mesh:
-    def __init__(self, pos=None, nrm=None, tri=None, pale=False):
+    def __init__(self, pos=None, nrm=None, tri=None, pale=False, line=0.0):
         self.pos = np.zeros((0, 3)) if pos is None else np.asarray(pos, float)
         self.nrm = np.zeros((0, 3)) if nrm is None else np.asarray(nrm, float)
         self.tri = np.zeros((0, 3), np.int64) if tri is None else np.asarray(tri, np.int64)
         # which corners the app draws in its pale tone (js/cel-material.js: tendon, COLOR_0 alpha 0): every other ring of a disc
         self.pale = np.broadcast_to(np.asarray(pale, bool), (len(self.pos),)).copy()
+        # drawn lines (a ring's fibres), one tone darker than the part whatever the light: 1 on a line, 0 halfway to the next one
+        self.line = np.broadcast_to(np.asarray(line, float), (len(self.pos),)).copy()
 
     def add(self, other):
         n = len(self.pos)
@@ -31,6 +33,7 @@ class Mesh:
         self.nrm = np.vstack([self.nrm, other.nrm])
         self.tri = np.vstack([self.tri, other.tri + n])
         self.pale = np.concatenate([self.pale, other.pale])
+        self.line = np.concatenate([self.line, other.line])
         return self
 
     def transformed(self, m4):
@@ -39,7 +42,7 @@ class Mesh:
         nm = np.linalg.inv(m4[:3, :3]).T
         n = self.nrm @ nm.T
         n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-        out = Mesh(p, n, self.tri.copy(), self.pale)
+        out = Mesh(p, n, self.tri.copy(), self.pale, self.line)
         if np.linalg.det(m4[:3, :3]) < 0:
             out.tri = out.tri[:, [0, 2, 1]]
         return out
@@ -301,14 +304,19 @@ def weld(m, tol=1e-7):
     used = np.unique(m.tri.reshape(-1))
     remap = np.full(len(m.pos), -1)
     remap[used] = np.arange(len(used))
-    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri], m.pale[used])
-    key = np.round(np.hstack([m.pos / tol, m.nrm * 1000] + ([m.pale[:, None]] if m.pale.any() else [])))
+    m = Mesh(m.pos[used], m.nrm[used], remap[m.tri], m.pale[used], m.line[used])
+    key = np.round(np.hstack([m.pos / tol, m.nrm * 1000] + ([m.pale[:, None], m.line[:, None]] if m.pale.any() or m.line.any() else [])))
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     inv = inv.reshape(-1)
-    return Mesh(m.pos[first], m.nrm[first], inv[m.tri], m.pale[first])
+    return Mesh(m.pos[first], m.nrm[first], inv[m.tri], m.pale[first], m.line[first])
 
 
 # ------------------------------------------------------------------ file
+# what a drawn line writes: the app draws pale where COLOR_0's alpha is under 0.5 and one tone darker where _AUX's y is under
+# 0.72 (a hollow), so with these two a line is as broad in both: a good fifth of the way to the middle between two lines
+LINE_ALPHA, LINE_AUX = 0.64, 0.64
+
+
 def write_glb(path, parts, copyright_text):
     """parts: list of (id, Mesh). Writes one node per part with extras.part_id and the region attributes."""
     blobs = []
@@ -347,11 +355,11 @@ def write_glb(path, parts, copyright_text):
         accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
         attrs['NORMAL'] = len(accessors) - 1
         attrs['_SNORMAL'] = attrs['NORMAL']        # the shape normal is the surface normal here: stored once
-        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both (but for the pale corners)
-        for names, pale in ((('COLOR_0', '_AUX'), None),) + ((('COLOR_0',), m.pale),) * bool(m.pale.any()):
-            c = np.full((n, 4), 255, np.uint8)
-            if pale is not None:
-                c[pale, 3] = 0
+        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both (but for pale corners and lines)
+        tone, dark = np.full((n, 4), 255, np.uint8), np.full((n, 4), 255, np.uint8)
+        tone[m.pale, 3] = np.round(255 * LINE_ALPHA * m.line[m.pale])
+        dark[:, 1] = np.round(255 * (1 - (1 - LINE_AUX) * m.line))
+        for names, c in ((('COLOR_0',), tone), (('_AUX',), dark)) if m.pale.any() or m.line.any() else ((('COLOR_0', '_AUX'), tone),):
             v = view(c.tobytes(), 34962)
             views[v]['byteStride'] = 4
             accessors.append({'bufferView': v, 'componentType': 5121, 'count': n, 'type': 'VEC4', 'normalized': True})

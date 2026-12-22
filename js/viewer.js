@@ -66,6 +66,7 @@ const SEL_WIDTH = 2.5;
 const SEL_RIM = 1;
 const SEL_XRAY_ALPHA = 0.28;
 const SEL_XRAY_FOCUS_ALPHA = 0.12; // selectFocus sections: the rest is greyed, so a fainter see-through layer
+const TENDON_K = 0.86; // how far a tendon or a part's pale layers go towards the pale tone (js/cel-material.js)
 const SEL_PULSE_MS = 650;
 const SEL_PULSE_PX = 1.5;
 
@@ -1224,6 +1225,8 @@ export class Viewer {
       u.uCavity.value.copy( src.cavity );
       u.uLine.value.copy( src.line );
       u.uFx.value = 1;
+      // the pale layers of a part (a disc's rings) step back with it; elsewhere a tendon keeps its tone
+      if ( this.section.selectFocus ) u.uTendonK.value = src === this._dim ? 0.2 : TENDON_K;
       // a tissue's mottle (manifest part mottle: { color, k, scale }), on its own natural tones only
       const mo = p.def.mottle;
       u.uMottle.value = mo && src === p.natural ? mo.k : 0;

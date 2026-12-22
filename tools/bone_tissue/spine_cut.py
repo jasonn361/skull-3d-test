@@ -19,7 +19,7 @@ from shapely.ops import unary_union
 
 from cut_face import _area, _filled, fitted, marrow, under
 from femur_cut import _spline, clip_back, read_part, section, skin, smooth_outline, trabecular_holes, vertex_normals
-from geom import Mesh, _ring_normals, merge, polys_of, prism, translate, triangulate, tube
+from geom import Mesh, merge, polys_of, prism, rot_x, translate, triangulate, tube
 from joint_marks import marks
 from joint_surface import JointSurface, along_cut, cut_ring, cut_sides, dots, nearest, sheet, sides
 from strut_groups import joined, lines_through, rungs
@@ -938,17 +938,45 @@ def span(p, q, r, up, nsides):
 LEAN = math.radians(30)                                               # how far the fibres of the anulus lean from the plane of the disc
 
 
-def peeled(lv, rng, a, b, wide=0.105):
-    """The front of the same disc, enlarged: the rings of the anulus cut away one after the other from the body's right to its
-    left, so that each shows its fibres, which run slantwise, in every ring against those of the next. In a frame with x to
-    the viewer's right, y up and the front of the disc toward the viewer. Returns the parts and how many times larger it is."""
+def slanted(wide, lean, pitch, steps):
+    """A strip (0 to wide, 0 to 1) under lines side by side, each running over by `lean` from the lower edge to the upper one, so
+    many steps high. Returns the corners' place along the strip and up it, 1 where a corner lies on a line down to 0 in the
+    middle between two, and the triangles."""
+    P, T = [], []
+    t = np.linspace(0, 1, steps)
+    first = math.floor((min(0, -lean)) / pitch) - 1
+    for j in range(first, math.ceil((wide + max(0, -lean)) / pitch) + 1):
+        for half in (0, 1):
+            for k in range(steps - 1):
+                q = [(pitch * (j + (half + e) / 2) + lean * t[k + f], t[k + f], float(half == e)) for f, e in ((0, 0), (0, 1), (1, 1), (1, 0))]
+                for edge, sign in ((0.0, 1), (wide, -1)):              # cut off at the strip's two ends
+                    kept = []
+                    for a, b in zip(q, q[1:] + q[:1]):
+                        da, db = sign * (a[0] - edge), sign * (b[0] - edge)
+                        if da >= 0:
+                            kept.append(a)
+                        if (da > 0 > db) or (da < 0 < db):
+                            kept.append(tuple(np.asarray(a) + (np.asarray(b) - a) * da / (da - db)))
+                    q = kept
+                if len(q) > 2:
+                    T += [(len(P), len(P) + m, len(P) + m + 1) for m in range(1, len(q) - 1)]
+                    P += q
+    P = np.array(P)
+    return P[:, 0], P[:, 1], P[:, 2], np.array(T)
+
+
+def peeled(lv, rng, a, b, times):
+    """The front of the same disc, drawn so many times larger: the rings of the anulus cut away one after the other from the
+    body's right to its left, so that each shows its fibres, which run slantwise, in every ring against those of the next. In
+    a frame with x to the viewer's right, y up and the front of the disc toward the viewer."""
     M, plan = pair(a, b)
     n, m = plan.n, 97
-    times = round(2 * wide / plan.wide) / 2
     ang = np.radians(np.linspace(180, 0, m))                          # from the one side over the front to the other
     c = np.array(plan.core.centroid.coords[0])
     way = np.column_stack([np.cos(ang), np.sin(ang)])
     far = [shapely.length(shapely.intersection(shapely.linestrings(np.stack([np.tile(c, (m, 1)), c + way * 0.1], 1)), g)) for g in (plan.core, plan.outline)]
+    # (the outline without the corners of its polygon)
+    far = [np.convolve(np.pad(q, 6, mode='reflect', reflect_type='odd'), np.hanning(15)[1:-1] / 7, 'valid') for q in far]
     curve = lambda k: c + way * (far[0] * (1 - k) + far[1] * k)[:, None]
     # between the bones: as high as the disc is at each place
     bones = [(plan.frame(P), I) for P, I in (surface(BONES, bone_id(k), 0.002) for k in (a, b))]
@@ -992,49 +1020,69 @@ def peeled(lv, rng, a, b, wide=0.105):
         if i == 0:                                                    # toward the nucleus
             P = np.vstack([spot(k0, q, np.full(len(q), t)) for t in h])
             put(*grid(P, 7, len(q)), np.tile(-np.column_stack([np.cos(q), np.sin(q), 0 * q]), (7, 1)), pale)
-        # its outer side, where the next ring is gone: cords side by side, leaning to the one side and in the next ring to the other
+        # its outer side, where the next ring is gone: its fibres as lines side by side, leaning to the one side and in the next
+        # ring to the other
         q0, q1 = (ends[i + 1] if i + 1 < n else ang[0]), ends[i]
         fine = np.linspace(q0, q1, 60)
         s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(spot(k1, fine, np.zeros(60))[:, :2], axis=0), axis=1))])
         tall = float(np.interp(-(q0 + q1) / 2, -ang, top - low))
-        reach_ = tall / math.tan(LEAN)
-        thick = 0.00062 / math.sin(LEAN)
-        side = 1 if i % 2 else -1
-        t = np.linspace(0, 1, step)
-        for u in np.arange(-reach_ - thick, s[-1] + reach_ + thick, thick):
-            rows, bump = [], []
-            for v, lift in ((0.0, 0.0), (0.5, 0.00016), (1.0, 0.0)):
-                x = u + v * thick + side * t * reach_
-                w = np.interp(np.clip(x, 0, s[-1]), s, fine)
-                p = spot(k1, w, t)
-                rows.append(p + np.column_stack([np.cos(w), np.sin(w), 0 * w]) * (lift - 0.00008))
-            P = np.vstack(rows)
-            if (np.ptp(P.reshape(3, step, 3), axis=0).max() < 1e-7):
-                continue
-            w = np.array([math.cos((q0 + q1) / 2), math.sin((q0 + q1) / 2), 0])
-            put(*grid(P, 3, step), w, pale)
-    # the nucleus in the middle: its front half
-    g = plan.core.buffer(-0.0002).intersection(box(-1, c[1], 1, 1))
-    mid = float(np.median(top - low))
-    nuc = merge([pillow(g, 0.0, 0.5 * mid + 0.0002, 0.0008, bottom=False), pillow(g, 0.0, 0.5 * mid - 0.0002, 0.0008, frame=np.diag([1, 1, -1.0, 1]), bottom=False)])
-    nuc.pos[:, 2] += float(np.median(top + low)) / 2
+        w, t, line, T = slanted(s[-1], (1 if i % 2 else -1) * tall / math.tan(LEAN), 0.0005 / math.sin(LEAN), step)
+        w = np.interp(w, s, fine)
+        out.add(Mesh(spot(k1, w, t), np.column_stack([np.cos(w), np.sin(w), 0 * w]), T, pale, line).oriented())
+    # the nucleus in the middle: its front half, up against the innermost ring and a hair higher than that
+    g = plan.core.buffer(0.00025).intersection(box(-1, c[1], 1, 1))
+    nuc = merge([pillow(g, 0.0, 0.5, 0.0002, bottom=False), pillow(g, 0.0, 0.5, 0.0002, frame=np.diag([1, 1, -1.0, 1]), bottom=False)])
+    x, y, z = nuc.pos.T
+    q = np.arctan2(np.maximum(y - c[1], 0), x - c[0])
+    z0, z1 = np.interp(-q, -ang, low) - 0.0002, np.interp(-q, -ang, top) + 0.0002
+    nuc.pos[:, 2] = np.where(z > 0.4, z1 - (0.5 - z), np.where(z < -0.4, z0 + (0.5 + z), (z0 + z1) / 2))
     place = np.diag([times] * 3 + [1.0]) @ np.array([[1.0, 0, 0, 0], [0, 0, 1.0, 0], [0, -1.0, 0, 0], [0, 0, 0, 1.0]]) @ translate(0, -c[1], 0)
     turn = np.diag([-1.0, 1, -1.0, 1])                                # (the front of the disc toward the viewer)
-    return {'bc_anulus_fibrosus': out.transformed(turn @ place), 'bc_nucleus_pulposus': nuc.transformed(turn @ place)}, times
+    return {'bc_anulus_fibrosus': out.transformed(turn @ place), 'bc_nucleus_pulposus': nuc.transformed(turn @ place)}
 
 
 GAP = 0.007                                                           # room between the pieces of a view
+TIP = math.radians(38)                                                # how far the enlarged rings are tipped toward the viewer
+_LAYOUTS = {}
 
 
 def layout(a, b):
-    """Where the pieces of a view stand: the lengthwise cut at the upper left, the cut across at the right, and under the first
-    the disc's rings enlarged, tipped so that they show from above and in front. The view's middle is the origin. Worked out
-    from what is the same at every level of detail."""
+    """Where the pieces of a view stand: the lengthwise cut at the upper left, the cut across at the right of it, and under
+    the two the disc's rings enlarged, tipped so that they show from above and in front. The view's middle is the origin.
+    The same at every level of detail. Returns the placements (4 x 4) of the pieces 'half', 'across' and 'rings', and how
+    many times larger than real the rings are."""
+    if (a, b) in _LAYOUTS:
+        return _LAYOUTS[a, b]
     M, plan = pair(a, b)
     P = np.vstack([surface(BONES, bone_id(k), 0.002)[0] for k in (a, b)])
-    out = []
+    boxes = []
     for f in (Frame(MEDIAN), plan.frame):
         q = f(P)
         q = q[q[:, 2] <= 0][:, :2]
-        out.append((*q.min(0), *q.max(0)))
-    return out
+        boxes.append((q.min(0), q.max(0)))
+    (l0, l1), (r0, r1) = boxes
+    wide = (l1 - l0)[0] + GAP + (r1 - r0)[0]
+    times = max(1.5, round(2 * 0.62 * wide / plan.wide) / 2)
+    rings = merge(list(peeled(dict(h=0.004), None, a, b, times).values())).transformed(rot_x(TIP))
+    d0, d1 = rings.pos.min(0), rings.pos.max(0)
+    row = max((l1 - l0)[1], (r1 - r0)[1])
+    tall = row + GAP + (d1 - d0)[1]
+    y = tall / 2 - row / 2                                            # the middle of the upper row
+    _LAYOUTS[a, b] = {'half': translate(-wide / 2 - l0[0], y - (l0 + l1)[1] / 2, 0.0),
+                      'across': translate(wide / 2 - r1[0], y - (r0 + r1)[1] / 2, 0.0),
+                      'rings': translate(-(d0 + d1)[0] / 2, -tall / 2 - d0[1], -d1[2]) @ rot_x(TIP)}, times
+    return _LAYOUTS[a, b]
+
+
+def spine_view(lv, rng, a, b, piece):
+    """One piece of the view of two neighbouring vertebrae, where it stands."""
+    place, times = layout(a, b)
+    parts = {'half': median_half, 'across': across, 'rings': peeled}[piece](lv, rng, a, b, *([times] if piece == 'rings' else []))
+    return {k: m.transformed(place[piece]) for k, m in parts.items()}
+
+
+def disc_box(a, b):
+    """Where the cut disc stands on the lengthwise cut of the view: its thin layers are framed on it."""
+    x0, y0, x1, y1 = pair(a, b)[0].disc_area.bounds
+    dx, dy, _ = layout(a, b)[0]['half'][:3, 3]
+    return [round(float(v), 4) for v in (x0 + dx - 0.002, y0 + dy - 0.002, -0.002, x1 + dx + 0.002, y1 + dy + 0.002, 0.001)]

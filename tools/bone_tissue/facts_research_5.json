@@ -1,0 +1,491 @@
+{
+ "about": "The spine's cut views (cut_spine_*): their facts, and what the drawing follows (measures). \"where\" and \"views\" may end in * (all views whose id begins so); a source id with = in front is one the app already has (content/sources.json). Read 2026-12-22.",
+ "facts": [
+  {
+   "id": "f.bc_vertebra_model.body",
+   "about": "bc_vertebra_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Thân đốt sống chủ yếu là xương xốp, bên ngoài được bọc bởi một lớp xương đặc mỏng.",
+    "en": "The body of a vertebra is mainly spongy bone, covered by a thin layer of compact bone."
+   },
+   "sources": [
+    "gray-vertebra",
+    "bogduk-lumbar",
+    "=wp-vertebra"
+   ]
+  },
+  {
+   "id": "f.bc_vertebra_model.arch",
+   "about": "bc_vertebra_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Cung đốt sống và các mỏm có lớp xương đặc dày hơn thân đốt sống.",
+    "en": "The vertebral arch and its processes have a thicker covering of compact bone than the body."
+   },
+   "sources": [
+    "gray-vertebra",
+    "=wp-vertebra"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.vertebral_body",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Ở thân đốt sống, lớp xương đặc rất mỏng, trung bình chưa tới 1 mm.",
+    "en": "In a vertebral body the compact bone is very thin, on average less than 1 mm."
+   },
+   "sources": [
+    "ritzel-1998",
+    "silva-1994",
+    "edwards-2001"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.vertebral_body",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Trong thân đốt sống, các bè xương xếp thành những cột đứng, nối với nhau bằng các bè xương ngang.",
+    "en": "In a vertebral body the trabeculae form upright columns joined to one another by cross struts."
+   },
+   "sources": [
+    "bogduk-lumbar",
+    "gray-vertebra",
+    "anatomynote-lumbar"
+   ]
+  },
+  {
+   "id": "f.bc_basivertebral_vein.identity",
+   "about": "bc_basivertebral_vein",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Các tĩnh mạch nền đốt sống là những tĩnh mạch lớn, ngoằn ngoèo, chạy trong phần xương xốp của thân đốt sống.",
+    "en": "The basivertebral veins are large, winding veins that run in the spongy bone of the vertebral body."
+   },
+   "sources": [
+    "w-basivertebral",
+    "kh-spine-veins"
+   ]
+  },
+  {
+   "id": "f.bc_basivertebral_vein.exit",
+   "about": "bc_basivertebral_vein",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Phần lớn các tĩnh mạch này ra khỏi xương ở mặt sau thân đốt sống, thường qua một lỗ lớn.",
+    "en": "Most of them leave the bone at the back of the vertebral body, usually through one large opening."
+   },
+   "sources": [
+    "gray-vertebra",
+    "kh-spine-veins",
+    "w-basivertebral"
+   ]
+  },
+  {
+   "id": "f.bc_vertebral_canal.identity",
+   "about": "bc_vertebral_canal",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Lỗ đốt sống của các đốt sống chồng lên nhau tạo nên ống sống, chứa và bảo vệ tủy sống.",
+    "en": "The vertebral foramina of the stacked vertebrae line up to form the vertebral canal, which holds and protects the spinal cord."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=kh-vertebral-column"
+   ]
+  },
+  {
+   "id": "f.bc_vertebral_canal.cauda",
+   "about": "bc_vertebral_canal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_spine_l1_l2",
+    "cut_spine_l2_l3",
+    "cut_spine_l3_l4",
+    "cut_spine_l4_l5",
+    "cut_spine_l5_s1"
+   ],
+   "text": {
+    "vi": "Tủy sống thường tận cùng quanh mức L1–L2; bên dưới, ống sống chứa chùm rễ thần kinh gọi là đuôi ngựa.",
+    "en": "The spinal cord usually ends around L1 to L2; below that the canal holds a bundle of nerve roots, the cauda equina."
+   },
+   "sources": [
+    "=tma-lumbar-spine",
+    "=wp-spinal-column",
+    "=kh-vertebral-column"
+   ]
+  },
+  {
+   "id": "f.bc_anulus_fibrosus.identity",
+   "about": "bc_anulus_fibrosus",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Vòng sợi là phần sợi sụn chắc ở phía ngoài đĩa gian đốt sống, bao quanh nhân tủy.",
+    "en": "The anulus fibrosus is the tough outer ring of fibrocartilage of an intervertebral disc, around the nucleus pulposus."
+   },
+   "sources": [
+    "kh-discs",
+    "=openstax-ap2e-vertebral-column",
+    "=wp-intervertebral-disc"
+   ]
+  },
+  {
+   "id": "f.bc_anulus_fibrosus.layers",
+   "about": "bc_anulus_fibrosus",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Vòng sợi gồm nhiều lá sợi xếp đồng tâm. Trong mỗi lá, các sợi collagen chạy chếch và song song với nhau; ở hai lá kề nhau, chúng chếch ngược chiều nên bắt chéo nhau.",
+    "en": "It is made of many concentric layers (lamellae). Within a layer the collagen fibres run parallel and slanting; in neighbouring layers they slant opposite ways, so they cross."
+   },
+   "sources": [
+    "kh-discs",
+    "wheeless-discs",
+    "gray-column-joints"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.identity",
+   "about": "bc_nucleus_pulposus",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Nhân tủy là phần lõi mềm, giống như thạch, ở giữa đĩa gian đốt sống.",
+    "en": "The nucleus pulposus is the soft, gel-like core of an intervertebral disc."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=tma-vertebral-column",
+    "kh-discs"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.water",
+   "about": "bc_nucleus_pulposus",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Nhân tủy chứa nhiều nước, nhờ vậy chịu được lực nén khi cột sống mang trọng lượng cơ thể.",
+    "en": "It holds a lot of water, which lets it resist compression when the spine carries the weight of the body."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=wp-intervertebral-disc",
+    "wheeless-discs"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.age",
+   "about": "bc_nucleus_pulposus",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Càng lớn tuổi, lượng nước trong nhân tủy càng giảm, làm đĩa gian đốt sống mỏng đi.",
+    "en": "With increasing age the nucleus loses water, which makes the disc thinner."
+   },
+   "sources": [
+    "=openstax-ap2e-vertebral-column",
+    "=wp-intervertebral-disc"
+   ]
+  },
+  {
+   "id": "f.bc_nucleus_pulposus.herniation",
+   "about": "bc_nucleus_pulposus",
+   "kind": "clinical",
+   "depth": "extra",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Khi vòng sợi bị rách, nhân tủy có thể bị đẩy ra ngoài, thường về phía sau bên: đó là thoát vị đĩa đệm. Ở vùng thắt lưng, hay gặp nhất là đĩa L4–L5 và L5–S1.",
+    "en": "If the anulus tears, the nucleus can be pushed out, usually backwards and to one side: a herniated disc. In the lumbar region the L4–L5 and L5–S1 discs are affected most often."
+   },
+   "sources": [
+    "w-herniation",
+    "=openstax-ap2e-vertebral-column",
+    "=tma-vertebral-column"
+   ]
+  },
+  {
+   "id": "f.bc_cartilage_end_plate.identity",
+   "about": "bc_cartilage_end_plate",
+   "kind": "identity",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Mâm sụn là lớp sụn mỏng, thường dày chưa tới 1 mm, nằm giữa đĩa gian đốt sống và thân đốt sống ở cả phía trên và phía dưới đĩa.",
+    "en": "The cartilage end plate is a thin layer of cartilage, usually less than 1 mm thick, between the disc and the vertebral body both above and below it."
+   },
+   "sources": [
+    "kh-discs",
+    "wheeless-discs",
+    "ta-disc"
+   ]
+  },
+  {
+   "id": "f.bc_cartilage_end_plate.nutrition",
+   "about": "bc_cartilage_end_plate",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Đĩa gian đốt sống ở người trưởng thành hầu như không có mạch máu; chất dinh dưỡng khuếch tán vào đĩa chủ yếu qua mâm sụn.",
+    "en": "An adult disc has almost no blood vessels; its nutrients diffuse into it mainly through the cartilage end plates."
+   },
+   "sources": [
+    "wheeless-discs",
+    "radiopaedia-disc",
+    "vm-disc"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.facets",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Ở cột sống, sụn khớp phủ mặt khớp của các mỏm khớp, nơi hai đốt sống kề nhau khớp với nhau ở phía sau.",
+    "en": "In the spine it covers the joint surfaces of the articular processes, where neighbouring vertebrae meet at the back."
+   },
+   "sources": [
+    "kh-facet-joints",
+    "longchau-facet-joints"
+   ]
+  },
+  {
+   "id": "f.lig.ligamenta_flava.colour",
+   "about": "lig.ligamenta_flava",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_spine_*"
+   ],
+   "text": {
+    "vi": "Dây chằng có màu vàng vì chứa rất nhiều sợi đàn hồi.",
+    "en": "It is yellow because it is rich in elastic fibres."
+   },
+   "sources": [
+    "gray-column-joints",
+    "w-flava"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_spine_*"
+   ],
+   "why": "it is about the long bones"
+  },
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_spine_*"
+   ],
+   "why": "the shell of a vertebral body is too thin to be built of packed osteons; no two sources state it for a vertebra"
+  }
+ },
+ "sources": [
+  {
+   "id": "gray-vertebra",
+   "title": "General characteristics of a vertebra (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/general_characteristics_of_a_vertebra.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-column-joints",
+   "title": "Articulations of the vertebral column (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/articulations_of_the_vertebral_column.html",
+   "lang": "en"
+  },
+  {
+   "id": "bogduk-lumbar",
+   "title": "The lumbar vertebrae (Bogduk, Clinical and Radiological Anatomy of the Lumbar Spine)",
+   "publisher": "bogduk",
+   "url": "https://clinicalgate.com/the-lumbar-vertebrae/",
+   "lang": "en"
+  },
+  {
+   "id": "anatomynote-lumbar",
+   "title": "Lumbar vertebra: sagittal section, trabeculae",
+   "publisher": "anatomynote",
+   "url": "https://www.anatomynote.com/lumbar-vertebra-sagittal-section-trabeculae/",
+   "lang": "en"
+  },
+  {
+   "id": "ritzel-1998",
+   "title": "Quantitative morphology of the vertebral body cortex (Radiologe 1998;38:315-320)",
+   "publisher": "radiologe",
+   "url": "https://link.springer.com/article/10.1007/s001170050360",
+   "lang": "en"
+  },
+  {
+   "id": "silva-1994",
+   "title": "Direct and computed tomography thickness measurements of the human, lumbar vertebral shell and endplate (Bone 1994;15:409-414)",
+   "publisher": "bone (journal)",
+   "url": "https://profiles.wustl.edu/en/publications/direct-and-computed-tomography-thickness-measurements-of-the-huma/",
+   "lang": "en"
+  },
+  {
+   "id": "edwards-2001",
+   "title": "Structural features and thickness of the vertebral cortex in the thoracolumbar spine (Spine 2001;26:218-225)",
+   "publisher": "spine (journal)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11154545",
+   "lang": "en"
+  },
+  {
+   "id": "w-basivertebral",
+   "title": "Basivertebral veins",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basivertebral_veins",
+   "lang": "en"
+  },
+  {
+   "id": "kh-spine-veins",
+   "title": "Veins of the vertebral column",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/veins-of-the-vertebral-column",
+   "lang": "en"
+  },
+  {
+   "id": "kh-discs",
+   "title": "Intervertebral discs",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-intervertebral-discs",
+   "lang": "en"
+  },
+  {
+   "id": "wheeless-discs",
+   "title": "Lumbar intervertebral discs: anatomy (ISSLS, Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/issls/lumbar-intervertebral-discs-anatomy/",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-disc",
+   "title": "Intervertebral disc",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/intervertebral-disc",
+   "lang": "en"
+  },
+  {
+   "id": "ta-disc",
+   "title": "Đĩa đệm",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/co-the-nguoi/dia-dem/",
+   "lang": "vi"
+  },
+  {
+   "id": "vm-disc",
+   "title": "Chức năng của đĩa đệm",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/co-the-nguoi/dia-dem-105",
+   "lang": "vi"
+  },
+  {
+   "id": "w-herniation",
+   "title": "Disc herniation",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Disc_herniation",
+   "lang": "en"
+  },
+  {
+   "id": "w-flava",
+   "title": "Ligamenta flava",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ligamenta_flava",
+   "lang": "en"
+  },
+  {
+   "id": "kh-facet-joints",
+   "title": "Zygapophyseal joints",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/zygapophyseal-joints",
+   "lang": "en"
+  },
+  {
+   "id": "longchau-facet-joints",
+   "title": "Giải phẫu khớp liên mấu là gì?",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-khop-lien-mau-la-gi.html",
+   "lang": "vi"
+  }
+ ],
+ "notes": [
+  "Kind of the cartilage of the end plate: sources differ (hyaline: Kenhub, TeachMeAnatomy, Gray; hyaline and fibrocartilage: Radiopaedia, Wheeless), so no card states it.",
+  "Number of rings of the anulus: sources differ (10-12, 10-20, 15-20, 15-25), so no card states a number; fewer and thicker ones are drawn, and the card says so.",
+  "The vein's plexuses are not drawn, so no card names them."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows; mm unless stated. No card states these unless a fact above does.",
+  "body_wall": {
+   "mean": "cervical 0.285, thoracic 0.244, lumbar 0.290, the front thicker than the back (Ritzel 1998); L1 shell and ends about 0.35 (Silva 1994); 0.64 with sd 0.41, front thicker than back (Edwards 2001). Drawn: 0.30-0.60 (spine_cut.WALLS), between these values, so that it can be seen"
+  },
+  "arch_wall": {
+   "lumbar": "lamina 1.2, inferior articular process 1.18, spinous process 1.04, pedicle 0.94, superior articular process 0.93, transverse process 0.68, body 0.78 (CT, https://pmc.ncbi.nlm.nih.gov/articles/PMC7734267, fig 6A). Drawn: 1.0, less where the bone is slender (arch_wall)"
+  },
+  "struts": "upright columns from end plate to end plate and cross struts (Bogduk; Sobotta's section at anatomynote.com; Gray: plates more pronounced at right angles to the upper and lower surfaces). Drawn thicker and further apart than real: the card says so",
+  "vein": "opening in the back wall 9.2 (sd 2.5) high, canal 4.4 (sd 1.6) deep, triangular in 65 %, nearer to the upper end plate (https://pmc.ncbi.nlm.nih.gov/articles/PMC10070850; also https://pmc.ncbi.nlm.nih.gov/articles/PMC10768310). Its branches are drawn from textbook pictures: approximate, the card says so",
+  "end_plate": "0.6-1 (Tâm Anh; Physiopedia), 0.74 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5882595), 0.62 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7765737), 0.85 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5720932); it leaves the bony rims free. Drawn 0.7",
+  "disc": "share of the anulus in front of and behind the nucleus: lumbar https://pmc.ncbi.nlm.nih.gov/articles/PMC4603132, cervical https://pmc.ncbi.nlm.nih.gov/articles/PMC2078298 (spine_cut.RING); the nucleus about 40 % of a lumbar disc's area (Wheeless). None found for the chest: straight in between, the card says approximate",
+  "fibres": "65 degrees from the vertical (Wheeless), 60 (Kenhub): drawn 60",
+  "flavum": "cervical 2.4 (C6-C7 2.67; https://pmc.ncbi.nlm.nih.gov/articles/PMC3854599), thoracic T10-T11 3.27 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5821932), lumbar 2.66-3.85 by level (https://pmc.ncbi.nlm.nih.gov/articles/PMC4444243), 3.4-3.8 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4404540)",
+  "other_ligaments": "anterior longitudinal: narrower and thicker over the bodies than over the discs (Gray, Wheeless), as thick as the space the model leaves; supraspinous: 5-6 wide and 3-4 thick (Wheeless; https://pmc.ncbi.nlm.nih.gov/articles/PMC4130951); posterior longitudinal and interspinous: no thickness found, the card says approximate",
+  "facet_cartilage": "no usable mean found: the 1.56 of https://pmc.ncbi.nlm.nih.gov/articles/PMC3011863 is bone under the cartilage; drawn 0.6 (neck) to 1.0 (sacrum), limited by the model's joint spaces, the card says approximate"
+ }
+}

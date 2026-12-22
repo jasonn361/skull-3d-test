@@ -13199,6 +13199,168 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-gray-vertebra",
+   "title": "General characteristics of a vertebra (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/general_characteristics_of_a_vertebra.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-column-joints",
+   "title": "Articulations of the vertebral column (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/articulations_of_the_vertebral_column.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-bogduk-lumbar",
+   "title": "The lumbar vertebrae (Bogduk, Clinical and Radiological Anatomy of the Lumbar Spine)",
+   "publisher": "bogduk",
+   "url": "https://clinicalgate.com/the-lumbar-vertebrae/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomynote-lumbar",
+   "title": "Lumbar vertebra: sagittal section, trabeculae",
+   "publisher": "anatomynote",
+   "url": "https://www.anatomynote.com/lumbar-vertebra-sagittal-section-trabeculae/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ritzel-1998",
+   "title": "Quantitative morphology of the vertebral body cortex (Radiologe 1998;38:315-320)",
+   "publisher": "radiologe",
+   "url": "https://link.springer.com/article/10.1007/s001170050360",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-silva-1994",
+   "title": "Direct and computed tomography thickness measurements of the human, lumbar vertebral shell and endplate (Bone 1994;15:409-414)",
+   "publisher": "bone (journal)",
+   "url": "https://profiles.wustl.edu/en/publications/direct-and-computed-tomography-thickness-measurements-of-the-huma/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-edwards-2001",
+   "title": "Structural features and thickness of the vertebral cortex in the thoracolumbar spine (Spine 2001;26:218-225)",
+   "publisher": "spine (journal)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11154545",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-w-basivertebral",
+   "title": "Basivertebral veins",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basivertebral_veins",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-spine-veins",
+   "title": "Veins of the vertebral column",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/veins-of-the-vertebral-column",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-discs",
+   "title": "Intervertebral discs",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-intervertebral-discs",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wheeless-discs",
+   "title": "Lumbar intervertebral discs: anatomy (ISSLS, Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/issls/lumbar-intervertebral-discs-anatomy/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-radiopaedia-disc",
+   "title": "Intervertebral disc",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/intervertebral-disc",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ta-disc",
+   "title": "Đĩa đệm",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/co-the-nguoi/dia-dem/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-vm-disc",
+   "title": "Chức năng của đĩa đệm",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/co-the-nguoi/dia-dem-105",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "bt-w-herniation",
+   "title": "Disc herniation",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Disc_herniation",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-w-flava",
+   "title": "Ligamenta flava",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ligamenta_flava",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-facet-joints",
+   "title": "Zygapophyseal joints",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/zygapophyseal-joints",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-longchau-facet-joints",
+   "title": "Giải phẫu khớp liên mấu là gì?",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-khop-lien-mau-la-gi.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
   }
  ]
 }
