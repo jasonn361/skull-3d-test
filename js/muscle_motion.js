@@ -136,8 +136,9 @@ export class MuscleMotion {
         // (person 2026-12-18: "some animations move entire muscle sections that aren't used or affected") only the
         // muscles that act, are stretched, or ride on a moving bone move; the rest stay put whichever side of the
         // joint's plane they lie (the serratus and the pectoralis minor went round with the arm)
-        // (a view without its bones gives no bone to ride on: there the side of the joint's plane decides, as before)
-        if ( touch.size && ! onMoving && ! this.shortening.has( id ) && ! this.stretched.has( id ) ) continue;
+        // (a view without any bones gives no bone to ride on: there the side of the joint's plane decides, as before.
+        // With bones in the view a muscle on no bone at all, the bulbospongiosus, stays still: it swung round with the back)
+        if ( ( touch.size || ( this._bonesShown ??= [ ...this.v.parts.values() ].some( ( q ) => isBone( q ) && q.mesh ) ) ) && ! onMoving && ! this.shortening.has( id ) && ! this.stretched.has( id ) ) continue;
         if ( hi <= 0 && ! onMoving ) continue;
         if ( lo >= 0 && ! onStill ) whole( id );
         else get( id ).bends.push( { j, M, band: j.band || 0.02 } );
