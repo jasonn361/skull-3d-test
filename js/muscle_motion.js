@@ -133,6 +133,11 @@ export class MuscleMotion {
         // side: a short hip rotator lies wholly below the hip's centre yet starts on the pelvis, so it bends too
         const touch = this._touching( id, part ), mv = moving || [];
         const onMoving = [ ...touch ].some( ( b ) => mv.includes( b ) ), onStill = [ ...touch ].some( ( b ) => ! mv.includes( b ) );
+        // (person 2026-12-18: "some animations move entire muscle sections that aren't used or affected") only the
+        // muscles that act, are stretched, or ride on a moving bone move; the rest stay put whichever side of the
+        // joint's plane they lie (the serratus and the pectoralis minor went round with the arm)
+        // (a view without its bones gives no bone to ride on: there the side of the joint's plane decides, as before)
+        if ( touch.size && ! onMoving && ! this.shortening.has( id ) && ! this.stretched.has( id ) ) continue;
         if ( hi <= 0 && ! onMoving ) continue;
         if ( lo >= 0 && ! onStill ) whole( id );
         else get( id ).bends.push( { j, M, band: j.band || 0.02 } );
