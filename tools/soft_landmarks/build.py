@@ -365,8 +365,7 @@ def said(f):
     return {'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]}
 
 
-def lower_first(s):
-    return s[0].lower() + s[1:] if s else s
+lower_first = attach_names.lower_first
 
 
 # ---------------------------------------------------------------- one region
