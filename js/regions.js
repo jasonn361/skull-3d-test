@@ -28,18 +28,19 @@ attribute float g;
 attribute vec2 mark;
 attribute vec3 tint;
 attribute float deep;
+attribute float band;
 varying float vG;
 varying float vDeep;
 varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
-varying vec3 vP;
+varying float vBand;
 void main() {
   vG = g;
   vDeep = deep;
   vMark = mark;
   vTint = tint;
-  vP = position;
+  vBand = band;
   vN = normalMatrix * normal;
   gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
 }`;
@@ -54,7 +55,7 @@ varying float vDeep;                         // how deep the middle of the paint
 varying vec2 vMark;
 varying vec3 vTint;
 varying vec3 vN;
-varying vec3 vP;
+varying float vBand;                         // where the point lies across its landmark's stripes (see bandOf)
 void main() {
   float w = max( fwidth( vG ), 1e-6 );
   float px = - vG / w;                       // device pixels inside the region's edge
@@ -67,7 +68,7 @@ void main() {
   bool zone = kind > 1.5;
   if ( zone ) kind -= 2.0;
   if ( kind > 0.5 ) {                        // an extra (not core) landmark: pale stripes
-    float s = step( 0.5, fract( ( vP.x + vP.y + vP.z ) / 0.0044 ) );
+    float s = step( 0.5, fract( vBand ) );
     c = mix( c, mix( c, vec3( 1.0 ), 0.62 ), s );
   }
   float lit = step( 0.05, dot( normalize( vN ), uLight ) );
@@ -222,6 +223,26 @@ export function depthOf( cut ) {
   for ( let i = 0; i + 2 < g.length; i += 3 ) { const d = - Math.min( g[ i ], g[ i + 1 ], g[ i + 2 ] ); if ( d > 0 ) deep.push( d ); }
   deep.sort( ( a, b ) => a - b );
   return cut.deep = deep.length ? deep[ deep.length >> 1 ] : 1;
+}
+
+// The stripes of an extra landmark, 2.2 mm each: where every point of its triangles lies across them. They are counted
+// along the model's diagonal, unless much of the landmark's surface looks that way: there the stripes would follow
+// every bump of it, like the rings in wood. Then the other diagonals and the axes are tried, for one it does not face.
+const BAND = 0.0044, WAYS = [ [ 1, 1, 1 ], [ - 1, 1, 1 ], [ 1, 1, - 1 ], [ 1, - 1, 1 ], [ 0, 1, 1 ], [ 0, 1, - 1 ], [ 1, 1, 0 ], [ 1, - 1, 0 ],
+  [ 1, 0, 1 ], [ 1, 0, - 1 ], [ 0, 1, 0 ], [ 1, 0, 0 ], [ 0, 0, 1 ] ];
+export function bandOf( P, from, to, out ) {
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const ways = WAYS.map( ( w ) => new THREE.Vector3( ...w ).normalize() ), facing = ways.map( () => 0 );
+  let area = 0;
+  for ( let i = from; i + 2 < to; i += 3 ) {
+    a.fromArray( P, i * 3 ); b.fromArray( P, i * 3 + 3 ).sub( a ); c.fromArray( P, i * 3 + 6 ).sub( a );
+    const size = b.cross( c ).length();
+    area += size;
+    for ( let k = 0; k < ways.length; k ++ ) if ( Math.abs( b.dot( ways[ k ] ) ) > size * 0.85 ) facing[ k ] += size;
+  }
+  const least = Math.max( area * 0.05, Math.min( ...facing ) );
+  const way = ways[ facing.findIndex( ( x ) => x <= least ) ];
+  for ( let i = from; i < to; i ++ ) out[ i ] = ( P[ i * 3 ] * way.x + P[ i * 3 + 1 ] * way.y + P[ i * 3 + 2 ] * way.z ) * Math.sqrt( 3 ) / BAND;
 }
 
 export function decodeBytes( text ) {
@@ -462,7 +483,7 @@ export class LandmarkRegions {
     }
     if ( ! cuts.size ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
-    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), D = new Float32Array( total );
+    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), D = new Float32Array( total ), B = new Float32Array( total );
     // (person 2026-12-19: "all landmarks should move with the animation") each overlay point keeps the bone's point it
     // sits on (a ribbon point: the nearest one) and its offset from it, so a bent muscle carries its landmarks along
     const SRC = new Int32Array( total ).fill( - 1 );
@@ -492,6 +513,7 @@ export class LandmarkRegions {
         G[ o ] = cut.g[ i ];
         M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 ) + ( record.soft ? 4 : 0 );
       }
+      if ( record.extra ) bandOf( P, starts.get( record.id ), o, B );
       n ++;
     }
     const overlay = new THREE.BufferGeometry();
@@ -501,6 +523,7 @@ export class LandmarkRegions {
     overlay.setAttribute( 'g', new THREE.BufferAttribute( G, 1 ) );
     overlay.setAttribute( 'mark', new THREE.BufferAttribute( M, 2 ) );
     overlay.setAttribute( 'deep', new THREE.BufferAttribute( D, 1 ) );
+    overlay.setAttribute( 'band', new THREE.BufferAttribute( B, 1 ) );
     const paint = new THREE.Mesh( overlay, [ this.material ] );   // groups, so the selected region can be drawn last (see _order)
     paint.renderOrder = 6;
     paint.raycast = noRaycast;
