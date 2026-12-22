@@ -29,13 +29,13 @@ from landmarks import Round, fields, log  # noqa: E402
 from meshops import halve  # noqa: E402
 
 COLUMNS = (('POSITION', np.float32, 3), ('NORMAL', np.float32, 3), ('COLOR_0', np.uint16, 4), ('_SNORMAL', np.float32, 3), ('_AUX', np.float32, 4))
-# (longest edge beside a border, how far off the drawn border may be), metres; the second pair for the parts as wide as the chest
-FINE, AIM = 0.0025, 0.00015
-WIDE_PARTS, WIDE_FINE, WIDE_AIM = ('lung', 'pleura', 'pericardium'), 0.0040, 0.00030
+# (longest edge beside a border, how far off the drawn border may be), metres: the parts as wide as the chest, the valves (two
+# to four centimetres wide, looked at from close by, with nodules of 3 mm), and all others
+WIDE, SMALL, OTHERS = (0.0040, 0.00030), (0.0012, 0.00006), (0.0025, 0.00015)
 
 
 def aims(pid):
-    return (WIDE_FINE, WIDE_AIM) if any(w in pid for w in WIDE_PARTS) else (FINE, AIM)
+    return WIDE if any(w in pid for w in ('lung', 'pleura', 'pericardium')) else SMALL if 'valve' in pid else OTHERS
 
 
 def read_bake(work, name):

@@ -4,9 +4,9 @@
   "units": "m",
   "frame": "manifest",
   "landmarks": [
-    {"id": "organ.trachea_cervical.cartilages", "card": "organ.trachea_cervical.cartilages", "part": "organ.trachea_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [-0.00068, 1.4394, 0.01593], "n": [-0.041, -0.476, 0.879], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
-    {"id": "organ.trachea_cervical.annular_ligaments", "card": "organ.trachea_cervical.annular_ligaments", "part": "organ.trachea_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.0003, 1.4384, 0.01516], "n": [0.027, -0.251, 0.968], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
-    {"id": "organ.trachea_cervical.membranous_wall", "card": "organ.trachea_cervical.membranous_wall", "part": "organ.trachea_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00303, 1.43992, 0.00146], "n": [-0.16, 0.204, -0.966], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
-    {"id": "organ.oesophagus_cervical.cricoid_constriction", "card": "organ.oesophagus_cervical.cricoid_constriction", "part": "organ.oesophagus_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00049, 1.45294, 0.00237], "n": [0.121, 0.216, -0.969], "lod_gap_mm": {"medium": 0.0, "low": 0.0}}
+    {"id": "organ.trachea_cervical.cartilages", "card": "organ.trachea_cervical.cartilages", "part": "organ.trachea_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00021, 1.44034, 0.01607], "n": [0.0, 0.0, 1.0], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "organ.trachea_cervical.annular_ligaments", "card": "organ.trachea_cervical.annular_ligaments", "part": "organ.trachea_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00054, 1.43868, 0.01525], "n": [0.0, 0.0, 1.0], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "organ.trachea_cervical.membranous_wall", "card": "organ.trachea_cervical.membranous_wall", "part": "organ.trachea_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00052, 1.44096, 0.00198], "n": [0.0, 0.0, -1.0], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "organ.oesophagus_cervical.cricoid_constriction", "card": "organ.oesophagus_cervical.cricoid_constriction", "part": "organ.oesophagus_cervical", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [9e-05, 1.45688, -0.00355], "n": [0.0, 0.707, -0.707], "lod_gap_mm": {"medium": 0.0, "low": 0.0}}
   ]
 }

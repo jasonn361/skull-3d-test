@@ -667,15 +667,16 @@ def cusp(R, pid, which):
 
 
 def nodules(R, pid):
-    """the middle of each cusp's free edge"""
+    """the middle of each cusp's free edge: in the closed valve the three of them touch where the three edges run together, at the
+    artery's end of the line along which the cusps lie against one another"""
     p = R.part(pid); names, d = R.leaflet_names(pid); lab = d.argmin(0)
-    c = p.v.mean(0); out = []
-    wall = RV if pid == PV else LV
-    g = R.gap(pid, wall)
-    for k in range(len(names)):
-        i = np.flatnonzero(lab == k)
-        out.append(p.v[i[np.linalg.norm(p.v[i] - c, axis=1).argmin()]])
-    return off(np.array(out), p.v) - 0.0016
+    cusps = [cKDTree(p.v[lab == k]) for k in range(len(names))]
+    apart = np.max([t.query(p.v)[0] for t in cusps], axis=0)
+    line = p.v[apart < max(0.0015, np.sort(apart)[20])]
+    c = p.v.mean(0); way = np.linalg.svd(p.v - c, full_matrices=False)[2][2]
+    way = way if way[1] > 0 else -way                                            # (both arteries leave the heart upward)
+    end = line[((line - line.mean(0)) @ way).argmax()]
+    return off(np.array([t.data[t.query(end)[1]] for t in cusps]), p.v) - 0.0016
 
 
 def pericardium_outside(R, pid):
