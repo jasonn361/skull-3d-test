@@ -129,7 +129,8 @@ export function mountMotion( viewer, card, url ) {
       // front of the muscle
       const from = data.seen_from?.[ data.plays?.[ key ]?.like || key ] || [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
       const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize();
-      to.dir = from ? new THREE.Vector3( ...from ).normalize() : ownSide( viewer, [ ...motion.acting ], aux, axis, keep );
+      to.must = !! from?.[ 3 ];
+      to.dir = from ? new THREE.Vector3( ...from.slice( 0, 3 ) ).normalize() : ownSide( viewer, [ ...motion.acting ], { aux, axis, way: to.way, keep } );
       // (it turns only when the muscle is hidden from where one looks: js/play_view.js)
       const seen = viewer.motionView = playView( viewer, [ ...motion.acting ], to, aux, keep ); // (motionView: for the tests)
       // (moved: the view stays on the joint, not glided back onto the muscle)

@@ -1,7 +1,8 @@
 """No bone passes through another bone while a muscle's Play runs (2026-12-19, the person: "some animations like
 the fingers are clipping with each other").
 
-For every muscle in every content/<layer>/motions.json, the bones are turned the way js/muscle_motion.js turns them
+For every muscle in every content/<layer>/motions.json, and every group of muscles that has a Play of its own there
+("plays", tools/motions/groups.py), the bones are turned the way js/muscle_motion.js turns them
 (its motions in joint order, furthest out first; angle = (from + (to - from) * t) * scale) at t = 0, 0.1 .. 1. At each
 step, for each moved bone and each other bone whose boxes meet, the moved bone's surface points that lie inside the
 other bone are found and their depth measured. Bones already touching at rest (joint surfaces) may keep that overlap;
@@ -50,9 +51,9 @@ def rot(p, axis, deg):
     return R
 
 
-def plan(data, mid, t, scale):
+def plan(data, motions, t, scale):
     """bone id -> 4x4 at t, the engine's way"""
-    ms = [dict(id=x, **data['motions'][x]) for x in data['muscles'].get(mid, []) if x in data['motions']]
+    ms = [dict(id=x, **data['motions'][x]) for x in motions if x in data['motions']]
     ms = [m for m in ms if m.get('joint') in data.get('joints', {}) and m.get('kind') != 'contract']
     ms.sort(key=lambda m: m.get('order', data['joints'][m['joint']].get('order', 0)))
     out = {}
@@ -182,10 +183,9 @@ def carried(m, j):
 
 
 def worst_of(job):
-    """what runs into what, and how far, while this muscle plays; None: nothing does"""
-    layer, mid = job
+    """what runs into what, and how far, while these motions of a layer play; None: nothing does"""
+    layer, motions, sc = job
     data, bones, probe, cart, I = DATA[layer], BONES, PROBE, CART, np.eye(4)
-    sc = (data.get('scale') or {}).get(mid, 1)
 
     def rest_depth(a, b):
         k = (a, b)
@@ -194,7 +194,7 @@ def worst_of(job):
 
     worst = None
     for k in range(STEPS + 1):
-        T = plan(data, mid, k / STEPS, sc)
+        T = plan(data, motions, k / STEPS, sc)
         if not T: break
         near = [b for b in bones if b not in TWINS] if TWINS.isdisjoint(T) else list(bones)   # (the left arm is there only for the Plays that move it)
         bent = {c: cart.mesh(c, T) for c in cart.active(T)}
@@ -234,24 +234,27 @@ def main():
     TWINS.update(b for b, m in BONES.items() if m.metadata.get('twin'))
     PROBE, CART = Probe(BONES), Cartilages(BONES)
     REST_BOX.update(boxes(BONES, {}))
-    todo, same = [], {}
+    todo = []
     for layer in layers:
         DATA[layer] = data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
-        for mid in sorted(data.get('muscles', {})):
+        plays = {mid: (l, [mid]) for mid, l in data.get('muscles', {}).items()}
+        plays |= {g: (p['motions'], p['acting']) for g, p in (data.get('plays') or {}).items()}
+        for mid in sorted(plays):
             if only and mid not in only: continue
-            # (the same motions, the same result: worked out once)
-            key = layer, json.dumps(sorted(data['muscles'][mid])), (data.get('scale') or {}).get(mid, 1)
-            todo.append((layer, mid, same.setdefault(key, (layer, mid))))
+            motions, acting = plays[mid]
+            sc = [data['scale'][m] for m in acting if (data.get('scale') or {}).get(m)]
+            todo.append((layer, mid, (layer, tuple(motions), min(sc or [1]))))
     # a muscle of the trunk takes a minute or more: as many side by side as there are cores (JOBS=n: n of them)
-    jobs = list(dict.fromkeys(first for *_, first in todo))
+    # (the same motions, the same result: worked out once)
+    jobs = list(dict.fromkeys(job for *_, job in todo))
     n = min(int(os.environ.get('JOBS') or os.cpu_count() or 1), len(jobs)) or 1
     out, bad = {}, 0
     with multiprocessing.get_context('fork').Pool(n) as pool:
         got = zip(jobs, pool.imap(worst_of, jobs))
-        for layer, mid, first in todo:
-            while first not in out: job, msg = next(got); out[job] = msg
-            if out[first]: bad += 1
-            print('FAIL' if out[first] else 'ok  ', layer, mid, *([out[first]] if out[first] else []), flush=True)
+        for layer, mid, job in todo:
+            while job not in out: done, msg = next(got); out[done] = msg
+            if out[job]: bad += 1
+            print('FAIL' if out[job] else 'ok  ', layer, mid, *([out[job]] if out[job] else []), flush=True)
     print('%d failing' % bad)
     print('CLIP CHECK: ' + ('FAIL' if bad else 'PASS'))
     sys.exit(1 if bad else 0)

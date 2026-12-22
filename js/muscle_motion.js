@@ -167,11 +167,10 @@ export class MuscleMotion {
   }
 
   // What the Play's picture has to hold (js/play_view.js): points, the corners of the acting muscles' boxes, of the places
-  // they pull on and of the moving bones' on their way, in the model's own frame; and moves, the longest way (metres) that
-  // any of what they move goes
+  // they pull on and of the moving bones' on their way, in the model's own frame; and way, the longest way that any of what
+  // they move goes (none: a muscle that only shortens)
   extent() {
-    const out = [], c = new THREE.Vector3(), parts = this.v.parts, lead = this.lead, first = new Map();
-    let moves = 0;
+    const out = [], c = new THREE.Vector3(), parts = this.v.parts, lead = this.lead, first = new Map(), way = new THREE.Vector3(), d = new THREE.Vector3();
     this.lead = 1;
     const corners = ( b, M, id ) => {
       for ( let k = 0; b && k < 8; k ++ ) {
@@ -180,7 +179,7 @@ export class MuscleMotion {
         out.push( c.x, c.y, c.z );
         if ( ! id ) continue;
         const at = first.get( id + k );
-        if ( at ) moves = Math.max( moves, at.distanceTo( c ) ); else first.set( id + k, c.clone() );
+        if ( ! at ) first.set( id + k, c.clone() ); else if ( d.copy( c ).sub( at ).length() > way.length() ) way.copy( d );
       }
     };
     for ( const id of this.acting ) corners( parts.get( id )?.def.bbox );
@@ -189,7 +188,7 @@ export class MuscleMotion {
       const ways = j.lead.filter( ( p ) => this.acting.has( p ) && j.move[ p ] ).map( ( p ) => j.move[ p ] );
       if ( ! ways.length ) continue;
       for ( const a of j.at ) corners( { min: [ a.x - 0.01, a.y - 0.01, a.z - 0.01 ], max: [ a.x + 0.01, a.y + 0.01, a.z + 0.01 ] } );
-      for ( const w of ways ) for ( const d of Array.isArray( w[ 0 ] ) ? w : [ w ] ) moves = Math.max( moves, Math.hypot( ...d ) );
+      for ( const w of ways ) for ( const q of Array.isArray( w[ 0 ] ) ? w : [ w ] ) if ( d.fromArray( q ).length() > way.length() ) way.copy( d );
     }
     for ( const t of [ 0, 0.25, 0.5, 0.75, 1 ] ) {
       const at = new Map();
@@ -200,7 +199,7 @@ export class MuscleMotion {
       for ( const [ id, M ] of at ) corners( parts.get( id ).def.bbox, M, id );
     }
     this.lead = lead;
-    return { points: new Float32Array( out ), moves };
+    return { points: new Float32Array( out ), way: way.length() ? way : null };
   }
 
   // the plan at t: part id -> { M: its whole turn (or null), bends: [ { j, M, band } ], k: thicker (+) or thinner (-) }

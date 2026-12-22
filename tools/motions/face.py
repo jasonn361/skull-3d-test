@@ -53,6 +53,9 @@ BROW = [[-0.0040, 1.6190, 0.0868], [-0.0105, 1.6080, 0.0822], [-0.0190, 1.6130, 
 FRONTALIS_TOP = [[-0.0048, 1.6626, 0.0784], [-0.0125, 1.6689, 0.0734], [-0.0201, 1.6723, 0.0683], [-0.0299, 1.6736, 0.0619], [-0.0399, 1.6724, 0.0538], [-0.0493, 1.6669, 0.0476], [-0.0560, 1.6570, 0.0451]]
 OCCIPITALIS_LOW = [[-0.0172, 1.5861, -0.0941], [-0.0272, 1.5876, -0.0903], [-0.0376, 1.5873, -0.0810], [-0.0476, 1.5874, -0.0706], [-0.0569, 1.5903, -0.0595]]
 TEMPOROPARIETALIS_LOW = [[-0.0585, 1.5930, -0.0587], [-0.0627, 1.5853, -0.0449], [-0.0649, 1.5814, -0.0299], [-0.0619, 1.5774, -0.0150], [-0.0667, 1.6027, 0.0139], [-0.0680, 1.6274, 0.0289], [-0.0621, 1.6466, 0.0388]]
+# ... and the edge of the temporoparietalis in the galea, from the front over the top to the back, and the ear it runs down to
+TEMPOROPARIETALIS_TOP = [[-0.0550, 1.6577, 0.0449], [-0.0549, 1.6651, 0.0358], [-0.0553, 1.6729, 0.0211], [-0.0568, 1.6765, 0.0069], [-0.0587, 1.6775, -0.0060], [-0.0621, 1.6771, -0.0182], [-0.0664, 1.6718, -0.0381], [-0.0648, 1.6660, -0.0486], [-0.0622, 1.6587, -0.0583], [-0.0603, 1.6483, -0.0656]]
+EAR, HEAD = [-0.0649, 1.5814, -0.0299], [0, 1.62, -0.02]   # (HEAD: the middle of the skull's round)
 # the galea from its front edge over the top to the back, in the middle of its right half
 GALEA = [[-0.0278, 1.6742, 0.0617], [-0.0280, 1.6898, 0.0365], [-0.0279, 1.6983, 0.0089], [-0.0280, 1.7010, -0.0186], [-0.0280, 1.6980, -0.0463], [-0.0279, 1.6851, -0.0702], [-0.0282, 1.6647, -0.0879], [-0.0281, 1.6414, -0.0985], [-0.0278, 1.6181, -0.1029]]
 # the cheek at half its height, from the back to the front, and the room between it and the teeth (mm, less a hair)
@@ -125,6 +128,12 @@ def build():
     wall = {'nasalis': [[0.5, -0.1, -0.1], [1.5, -0.2, -0.5], [2.0, -0.2, -0.6], [1.2, -0.2, -0.3]]}
     # the galea slides back along the skull; no measured way found: a quarter of the occipitalis' 29 mm of fibres, as any muscle shortens
     back = [7 * u(np.subtract(GALEA[min(i + 1, len(GALEA) - 1)], GALEA[max(i - 1, 0)])) for i in range(len(GALEA))]
+    # the temporoparietalis tightens the scalp (a poorly developed muscle; no measured way found): the galea's side is drawn
+    # down along the skull towards the ear, 5 mm where the fibres are longest
+    side = []
+    for q in np.array(TEMPOROPARIETALIS_TOP):
+        n, d = u(q - HEAD), np.subtract(EAR, q)
+        side.append(5 * np.linalg.norm(d) / 0.098 * u(d - n * (d @ n)))
     J, M, H = {}, {}, {}
     for s in 'rl':
         f = (lambda v: R5(v)) if s == 'r' else (lambda v: R5([-v[0], v[1], v[2]]))
@@ -147,6 +156,8 @@ def build():
         J[f'scalp_{s}'] = {'at': [f(x) for x in GALEA],
             'parts': {p('occipitalis'): {'fixed': [f(x) for x in OCCIPITALIS_LOW]}, p('epicranial_aponeurosis'): {'core': 0.09, 'reach': 0.1},
                       p('frontalis'): {'fixed': [f(x) for x in BROW]}, p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}}, 'move': mv({'occipitalis': back})}
+        J[f'scalp_side_{s}'] = {'at': [f(x) for x in TEMPOROPARIETALIS_TOP],
+            'parts': {p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}, p('epicranial_aponeurosis'): {'core': 0.01, 'reach': 0.045}}, 'move': mv({'temporoparietalis': side})}
         nose = lambda k: f'nose.{k}_{s}'
         J[f'nose_wall_{s}'] = {'at': [f(x) for x in WALL], 'parts': {p('nasalis'): {'reach': 0}, nose('lateral_cartilage'): {'core': 0.004, 'reach': 0.018, 'glide': False}}, 'move': mv(wall)}
         J[f'nose_wing_{s}'] = {'at': [f(x) for x in WING],
@@ -162,7 +173,7 @@ def build():
         M[f'contract.buccinator_{s}'] |= {'amount': 0}
         M[f'contract.nasalis_{s}'] |= {'amount': 0.03}   # (its flat tendon joins the other side's over the bridge: it presses the side wall in)
         M[f'contract.levator_palpebrae_superioris_{s}'] |= {'from': -1, 'to': 0, 'amount': 0}   # opens the eye: it starts closed
-        for k, l in (('frontalis', FRONTALIS_TOP), ('occipitalis', OCCIPITALIS_LOW)): M[f'contract.{k}_{s}'] = {'fixed': f(l[len(l) // 2]), 'amount': 0}
+        for k, l in (('frontalis', FRONTALIS_TOP), ('occipitalis', OCCIPITALIS_LOW), ('temporoparietalis', TEMPOROPARIETALIS_LOW)): M[f'contract.{k}_{s}'] = {'fixed': f(l[len(l) // 2]), 'amount': 0}
         M[f'contract.orbicularis_oculi_{s}'] = {'slit': [f(x) for x in LIDS_MEET], 'reach': 0.021, 'fixed': f(LIDS_MEET[3])}
     # one muscle in two halves of the model, or two that only work together: both act
     P = {f'muscle.{k}_{s}': [f'contract.{k}_r', f'contract.{k}_l'] for k in ('orbicularis_oris', 'mentalis', 'procerus', 'occipitalis', 'nasalis', 'depressor_septi_nasi') for s in 'rl'}

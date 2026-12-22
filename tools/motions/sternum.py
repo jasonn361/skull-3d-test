@@ -96,9 +96,9 @@ def lift(probe, d, mid, sc, moving, sc_pivot, key):
     the costoclavicular ligament ties it to the first rib, which carries it up (Wikipedia "Costoclavicular
     ligament"); None when it needs none"""
     I = np.eye(4)
-    def clear(): return not any(under(probe, C.plan(d, mid, t, sc), 'clavicle_r') for t in (1, 0.5))
+    def clear(): return not any(under(probe, C.plan(d, d['muscles'][mid], t, sc), 'clavicle_r') for t in (1, 0.5))
     if clear(): return None
-    T1 = C.plan(d, mid, 1, sc)
+    T1 = C.plan(d, d['muscles'][mid], 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([sc_pivot], T1.get('clavicle_r', I))[0]]
     lst = d['muscles'][mid]
     for deg in (0.5, 1, 1.5, 2, 3, 4, 6):
@@ -122,11 +122,11 @@ def glide(probe, d, mid, sc, girdle, ac, key):
     def clear():
         # off the ribs, and the acromioclavicular joint's surfaces within the clip check's joint margin (1.5 mm)
         for t in (1, 0.5):
-            T = C.plan(d, mid, t, sc)
+            T = C.plan(d, d['muscles'][mid], t, sc)
             if deeper(probe, T, 'scapula_r', 'clavicle_r') - 0.0012 >= LIMIT or under(probe, T): return False
         return True
     if clear(): return None
-    T1 = C.plan(d, mid, 1, sc)
+    T1 = C.plan(d, d['muscles'][mid], 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([ac], T1.get('clavicle_r', I))[0]]
     JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']['acromioclavicular_r']
     JA, JL = JJ['axis'], JJ['along']
@@ -182,7 +182,7 @@ def main():
                 for k, m in seen[key][0].items(): d['motions'][f'sternum_follow__{base}_{k}'] = m; d['muscles'][mid] = d['muscles'][mid] + [f'sternum_follow__{base}_{k}']
                 n += 1
                 continue
-            T = C.plan(d, mid, 1, sc)
+            T = C.plan(d, d['muscles'][mid], 1, sc)
             if not any(k in T for k in E): continue
             I = np.eye(4)
             P = np.vstack([E[k] for k in E])

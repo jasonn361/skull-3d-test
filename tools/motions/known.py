@@ -18,7 +18,8 @@ import copy, json, os, re, sys
 from shoulder import AC, AC_AXIS, GH, J, LIFT, ROOT, SC, TURN, part
 
 ARM, BACK, LEG, TRUNK = 'upper_limb_muscles', 'back_muscles', 'lower_limb_muscles', 'thorax_muscles'
-LAYERS = [ARM, BACK, LEG, TRUNK, 'pelvic_muscles', 'neck_muscles', 'head_muscles']
+PELVIS, NECK, SKULL = 'pelvic_muscles', 'neck_muscles', 'head_muscles'
+LAYERS = [ARM, BACK, LEG, TRUNK, PELVIS, NECK, SKULL]
 M = J['motions']
 FINGERS = (2, 3, 4, 5)
 # the joints below the ribcage's ring (ribs 1 to 10 and the sternum): here the trunk bends and straightens as one
@@ -27,6 +28,7 @@ SPINE = [f't{i}_t{i + 1}' for i in range(1, 12)] + LOWER_BACK[2:]
 
 RANGES = {
     'mtp_4_abduction': (0, -12),   # (past that the fourth toe runs into the fifth, which has no part in it)
+    'mtp_3_adduction': (0, 8),     # (... and the third into the second)
     'elbow_extension': (-110, 0),                 # triceps, anconeus (VTT p. 87): the bent forearm is straightened
     'radiocarpal_flexion': (30, -50),             # the wrist's flexors (p. 88, 89)
     'radiocarpal_extension': (-40, 45),           # the wrist's extensors (p. 90, 91)
@@ -57,6 +59,15 @@ def bent():
     return part('elbow_r', ELBOW, -90, -90, 'posture', 'giữ khuỷu gấp vuông góc', 'the elbow held at a right angle', J['joints']['elbow_r']['order'] - 0.1)
 
 
+def slid(way, kind, vi, en, base):
+    """the hyoid bone drawn this way (metres; tools/motions/range_check.py: held to the way of these movements)"""
+    return {**{k: copy.deepcopy(M[base][k]) for k in ('joint', 'axis', 'from', 'to', 'opposite', 'frame')}, 'slide': way, 'kind': kind, 'name': {'vi': vi, 'en': en}, 'base_motion': base}
+
+
+# the arm's turn with the elbow bent, from inwards to outwards: inwards until the forearm lies against the belly (its bones
+# 27 mm from the belly's muscles; at 45 degrees the ulna went into the ribs' cartilages)
+BELLY = (-30, 60)
+
 # the movements put together anew: id -> motion. Orders: the turn furthest out first (js/muscle_motion.js)
 OWN = {
     # deltoid (VTT p. 84): the arm raised to the side up to shoulder height (it hangs 12 degrees out at rest), the shoulder
@@ -72,15 +83,18 @@ OWN = {
     'start_gh': part(GH, [0.0, 0.0, 1.0], 0, -30, 'abduction', 'dạng cánh tay', 'abduction of the arm', 81, None, 'glenohumeral_adduction', 'glenohumeral_abduction'),
     # infraspinatus, teres minor (p. 85): the arm turned outwards, from inwards; subscapularis (p. 85): the other way
     'turn_out_hold': bent(),
-    'turn_out_gh': part(GH, GH_TURN, -45, 60, 'lateral_rotation', 'xoay ngoài cánh tay', 'lateral rotation of the arm', 81, None, 'glenohumeral_medial_rotation', 'glenohumeral_lateral_rotation'),
+    'turn_out_gh': part(GH, GH_TURN, *BELLY, 'lateral_rotation', 'xoay ngoài cánh tay', 'lateral rotation of the arm', 81, None, 'glenohumeral_medial_rotation', 'glenohumeral_lateral_rotation'),
     'turn_in_hold': bent(),
-    'turn_in_gh': part(GH, GH_TURN, 60, -45, 'medial_rotation', 'xoay trong cánh tay', 'medial rotation of the arm', 81, None, 'glenohumeral_lateral_rotation', 'glenohumeral_medial_rotation'),
+    'turn_in_gh': part(GH, GH_TURN, *BELLY[::-1], 'medial_rotation', 'xoay trong cánh tay', 'medial rotation of the arm', 81, None, 'glenohumeral_lateral_rotation', 'glenohumeral_medial_rotation'),
     # pectoralis minor (p. 84: down; its fact: forwards and downwards): from the shoulder a little up and back
     'press_down_sc': part(SC, [0.0, 0.0, 1.0], -10, 6, 'depression', 'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 83, LIFT, 'sternoclavicular_elevation', 'sternoclavicular_depression'),
     'press_forward_sc': part(SC, [0.0, 1.0, 0.0], -5, 15, 'protraction', 'đưa vai ra trước', 'protraction of the shoulder girdle', 83.5, TURN, 'sternoclavicular_retraction', 'sternoclavicular_protraction'),
     # popliteus (p. 128: bends the leg and turns it inwards): the start of the knee's bending, the shin turning in
     'unlock_turn': part('knee_r', KNEE_TURN, 0, -10, 'medial_rotation', 'xoay trong cẳng chân (khi gối gấp)', 'medial rotation of the leg (knee bent)', 1, M['knee_medial_rotation'].get('pivot'), 'knee_lateral_rotation', 'knee_medial_rotation'),
     'unlock_bend': part('knee_r', KNEE, 0, 30, 'flexion', 'gấp cẳng chân', 'knee flexion', 1.1, None, 'knee_extension', 'knee_flexion'),
+    # stylohyoid (p. 37): the hyoid bone up and back, along the muscle; geniohyoid (p. 38): forwards and up
+    'hyoid_up_back': slid([0.0, 0.0095, -0.006], 'elevation', 'nâng và đưa xương móng ra sau', 'the hyoid bone raised and drawn back', 'hyoid_elevation'),
+    'hyoid_up_front': slid([0.0, 0.004, 0.0095], 'protraction', 'đưa xương móng ra trước và lên trên', 'the hyoid bone drawn forwards and up', 'hyoid_protraction'),
 }
 
 
@@ -92,6 +106,11 @@ NEW_JOINTS = {LEG: ['subtalar_r']}
 def to_other(ids, side):
     """the turn of these joints to the side away from the muscle's"""
     return [f'{x}_rotation_{"left" if side == "r" else "right"}' for x in ids]
+
+
+def to_same(ids, side):
+    """the bending of these joints to the muscle's side"""
+    return [f'{x}_lateral_flexion_{"right" if side == "r" else "left"}' for x in ids]
 
 
 iv = lambda l: [f'intervertebral_{x}' for x in l]
@@ -131,11 +150,15 @@ PLAYS = {
     # the lumbar spine alone turns by 4 degrees: the trunk turns in the thoracic spine
     'external_oblique': (TRUNK, lambda s: to_other(iv(SPINE), s), 'xoay thân sang bên đối diện', 'rotates the trunk to the other side'),
     'inguinal_ligament': (TRUNK, lambda s: to_other(iv(SPINE), s), None, None),   # (the lower edge of its tendon: it goes with it)
+    # ... and bends to the side in both: the lumbar spine's share alone, 7 of 25 degrees, could hardly be seen
+    **dict.fromkeys(['internal_oblique', 'quadratus_lumborum'], (TRUNK, lambda s: to_same(iv(SPINE), s), None, None)),
+    # the throat
+    'stylohyoid': (SKULL, ['hyoid_up_back'], None, None), 'geniohyoid': (SKULL, ['hyoid_up_front'], None, None),
 }
 SCALE = {'semispinalis': 0.75}   # (as the splenius, tools/motions/primary.py)
 # the Play row names the movement that is played. These named the muscle's other actions too; the card's text has them all, and
 # the muscle joins in as a helper where one of them is played (HELPS)
-WORDS = {
+WORDS = {LEG: {
     'gluteus_maximus': ('duỗi đùi', 'extends the thigh at the hip'),
     **dict.fromkeys(['gluteus_medius', 'gluteus_minimus'], ('dạng đùi', 'abducts the thigh')),
     'tensor_fasciae_latae': ('góp phần dạng đùi', 'helps abduct the thigh'),
@@ -145,7 +168,24 @@ WORDS = {
     **dict.fromkeys(['biceps_femoris', 'short_head_of_biceps_femoris', 'semitendinosus', 'semimembranosus'], ('gấp cẳng chân tại khớp gối', 'flexes the knee')),
     'gastrocnemius': ('gấp gan chân', 'plantarflexes the foot'), 'plantaris': ('góp phần gấp gan chân', 'helps plantarflex the foot'),
     'adductor_hallucis': ('khép ngón chân cái', 'adducts the big toe'),
-}
+}, ARM: {
+    'anconeus': ('phụ duỗi cẳng tay', 'helps extend the elbow'), 'subclavius': ('kéo xương đòn xuống', 'pulls the clavicle down'),
+    'flexor_digitorum_profundus': ('gấp các ngón tay II đến V, kể cả ở khớp gian đốt xa', 'flexes fingers II to V, at the tip joints too'),
+}, NECK: {
+    'sternocleidomastoid': ('nghiêng đầu sang cùng bên và xoay mặt sang bên đối diện', 'tilts the head to the same side and turns the face to the other side'),
+    **dict.fromkeys(['scalenus_anterior', 'scalenus_medius', 'scalenus_posterior'], ('nghiêng cổ sang cùng bên', 'tilts the neck to the same side')),
+    'obliquus_capitis_superior': ('duỗi đầu', 'extends the head'),
+    'omohyoid': ('hạ xương móng', 'lowers the hyoid'), 'thyrohyoid': ('nâng thanh quản khi nuốt', 'raises the larynx in swallowing'),
+    'palatopharyngeus': ('nâng hầu và thanh quản khi nuốt', 'raises the pharynx and larynx in swallowing'),
+}, SKULL: {
+    'digastric': ('hạ hàm dưới (há miệng)', 'lowers the mandible (opens the mouth)'),
+    'mylohyoid': ('nâng sàn miệng và xương móng', 'raises the floor of the mouth and the hyoid'),
+    'lateral_pterygoid': ('đưa hàm dưới ra trước', 'pushes the mandible forward'),
+    **dict.fromkeys(['medial_pterygoid', 'temporalis'], ('nâng hàm dưới', 'raises the mandible')),
+    'nasalis': ('làm hẹp lỗ mũi', 'narrows the nostrils'), 'orbicularis_oculi': ('nhắm mắt', 'closes the eye'),
+}, PELVIS: {
+    'superficial_transverse_perineal': ('giữ vững thể đáy chậu', 'supports the perineal body'),
+}}
 # where each is seen best from when its muscle is hidden (js/play_view.js): the eye's direction
 FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': [-0.35, 0.35, -0.85], 'turn_out_hold': [-0.7, 0.3, -0.65], 'turn_in_hold': [-0.35, 0.3, 0.9],
         'press_down_sc': [-0.3, 0.15, 1]}
@@ -157,6 +197,15 @@ SEEN_FROM = {
     LEG: {**dict.fromkeys(['piriformis', 'superior_gemellus', 'inferior_gemellus', 'quadratus_femoris', 'obturator_externus'], BEHIND), 'tibialis_posterior': [0.4, 0.1, -0.91], 'flexor_hallucis_longus': [0.8, 0.05, -0.6],
           **dict.fromkeys(['abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi', 'quadratus_plantae', 'lumbricals', 'flexor_hallucis_brevis',
                            'adductor_hallucis', 'flexor_digiti_minimi_brevis', 'plantar_interossei'], SOLE)},
+    # the voice box: the muscles between and behind its small cartilages from behind and above, as they are drawn in the
+    # atlases, the throat's squeezers from behind; from the front one sees none of them, also through what lies before them
+    # (the 1: the view always turns there)
+    NECK: {'cricothyroid': [-0.8, 0.1, 0.6], **dict.fromkeys(['oblique_arytenoid', 'transverse_arytenoid'], [0, 0.35, -0.94, 1]), 'posterior_crico_arytenoid': [0, 0.5, -0.87, 1],
+           **dict.fromkeys(['lateral_crico_arytenoid', 'thyro_arytenoid'], [0, 0.8, -0.6, 1]),
+           **dict.fromkeys([f'{x}_pharyngeal_constrictor' for x in ('superior', 'middle', 'inferior')], [-0.35, 0.05, -0.94, 1])},
+    SKULL: {'geniohyoid': [-0.9, 0, 0.45, 1]},   # (it draws the hyoid forwards: seen from the side)
+    TRUNK: {'internal_oblique': [-0.55, 0.05, 0.83]},   # (its flank from the front, through the external oblique)
+    ARM: {'subclavius': [-0.3, -0.1, 0.95]},   # (from the front, through the pectoralis major; without the ribs the least lies behind it)
 }
 # (VTT page; the muscle's own fact in content/lower_limb_muscles/facts.json says the same)
 HELPS = {
@@ -199,6 +248,7 @@ def bring(D, d, mid):
 
 def main():
     D = {L: json.load(open(path(L), encoding='utf-8')) for L in LAYERS}
+    before = copy.deepcopy(D)
     # the lists without what an earlier run put there
     for L, d in D.items():
         for j in NEW_JOINTS.get(L, []): d['joints'].pop(j, None)
@@ -228,14 +278,19 @@ def main():
             d['motions'].update({i: d['motions'][i] for i in mine})
             was = [m for m in d['muscles'][pid] + d['helps'].get(pid, []) if not m.startswith(MADE)]
             base = [OWN[i]['base_motion'] for i in mine if OWN.get(i, {}).get('base_motion') and i not in CARRIED]
-            d['muscles'][pid] = list(mine)
+            # (what sternum.py and arm_hang.py worked out for the very same turns still holds)
+            old = before[L]; plain = [m for m in old['muscles'][pid] if not m.startswith(MADE)]
+            keep = [m for m in old['muscles'][pid] if m not in plain] if plain == list(mine) and all(old['motions'].get(i) == d['motions'][i] for i in mine) else []
+            d['muscles'][pid] = list(mine) + keep
             d['helps'][pid] = [m for m in dict.fromkeys(was + base) if m not in mine]
             if not d['helps'][pid]: del d['helps'][pid]
             if vi: d.setdefault('labels', {})[pid] = {'vi': vi, 'en': en}
             if b in SCALE: d.setdefault('scale', {})[pid] = SCALE[b]
-    for b, (vi, en) in WORDS.items(): D[LEG]['labels'][f'muscle.{b}_r'] = {'vi': vi, 'en': en}
+    for L, l in WORDS.items():
+        for pid in D[L]['muscles']:
+            if pid[7:-2] in l: D[L]['labels'][pid] = dict(zip(('vi', 'en'), l[pid[7:-2]]))
     for L, l in SEEN_FROM.items():
-        D[L]['seen_from'] = {f'muscle.{b}_{s}': [x if s == 'r' else -x, y, z] for b, (x, y, z) in l.items() for s in 'rl' if f'muscle.{b}_{s}' in D[L]['muscles']}
+        D[L]['seen_from'] = {pid: [-v[0] if pid.endswith('_l') else v[0], *v[1:]] for b, v in l.items() for pid in (f'muscle.{b}_r', f'muscle.{b}_l', f'muscle.{b}') if pid in D[L]['muscles']}
     # every muscle that has one of these movements works with them, as its main action or as a helper
     for d in D.values():
         for pid in d['muscles']:
