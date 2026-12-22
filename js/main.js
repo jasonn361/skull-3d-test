@@ -1071,7 +1071,22 @@ function layerColour( id ) {
 
 // Where the layers' buttons stand: in the parts list while it is open beside the rail (wide), on
 // the stage's top strip otherwise (the list folded away, or upright where it lies over the stage).
+// The layers' bar changed size (the sheath's switch came or went, longer names in the other language, a
+// second row): on the stage, the model's free area starts under it
+let layerBarWatch = null;
+function watchLayerBar() {
+  if ( layerBarWatch || ! window.ResizeObserver ) return;
+  let last = '';
+  layerBarWatch = new ResizeObserver( () => {
+    const bar = $( 'layer-bar' ), now = bar.parentNode.id + ':' + bar.offsetWidth + 'x' + bar.offsetHeight;
+    if ( now === last ) return;
+    last = now;
+    if ( viewer && bar.parentNode === $( 'topbar' ) ) updateInsets( false, false );
+  } );
+  layerBarWatch.observe( $( 'layer-bar' ) );
+}
 function placeLayerBar( listed ) {
+  watchLayerBar();
   const bar = $( 'layer-bar' ), slot = $( 'layer-slot' );
   if ( listed ) { if ( bar.parentNode !== slot ) slot.append( bar ); }
   else if ( bar.parentNode !== $( 'topbar' ) ) $( 'parts-tab' ).after( bar );

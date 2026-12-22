@@ -168,7 +168,7 @@ export function hintContent( found, prompt, onDone ) {
 const CSS = `
 #install-hint { pointer-events: auto; max-width: min(560px, calc(100% - 24px)); width: max-content; text-align: left;
   padding: 12px 14px 8px 16px; border-radius: 18px; z-index: 16; }
-#install-hint { background: var(--panel-solid); color: var(--text); }
+#install-hint { background: rgba(24, 29, 39, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 @media (max-width: 520px) {
   #install-hint .ih-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
   #install-hint .ih-steps li { width: auto; }
@@ -182,8 +182,8 @@ const CSS = `
 #install-hint .ih-steps li + li::before { content: '\\203A'; position: absolute; left: -9px; top: 13px; font-size: 22px; opacity: 0.55; }
 #install-hint .ih-cap::before { content: counter(ihs) '. '; font-weight: 600; }
 #install-hint .ih-pic { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px;
-  border-radius: 13px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); }
-#install-hint .ih-pic-btn { width: auto; min-width: 50px; padding: 0 12px; border-radius: 999px; font-weight: 700; color: var(--hl-ink); }
+  border-radius: 13px; background: rgba(255,255,255,0.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); }
+#install-hint .ih-pic-btn { width: auto; min-width: 50px; padding: 0 12px; border-radius: 999px; font-weight: 700; color: #6EC1FF; }
 #install-hint .ih-appicon { width: 50px; height: 50px; border-radius: 12px; display: block; }
 #install-hint .ih-note { margin: 8px 0 0; font-size: 0.86em; line-height: 1.4; opacity: 0.85; }
 #install-hint .ih-row { margin: 0; }
@@ -191,7 +191,7 @@ const CSS = `
 #install-hint .ih-link { display: inline-block; min-height: 44px; padding: 12px 2px; color: inherit; font-size: 0.86em; opacity: 0.85; text-underline-offset: 3px; }
 #install-hint .ih-ok { min-height: 44px; min-width: 44px; padding: 0 18px; border-radius: 999px; border: 0;
   background: var(--on-bg); color: var(--on-text); font: inherit; font-weight: 600; cursor: pointer; }
-#install-hint .ih-install { background: var(--hl); color: #fff; }
+#install-hint .ih-install { background: #6EC1FF; color: #10202c; }
 body:has(#install-hint) #hint { visibility: hidden; }
 html.np-open #install-hint { display: none; }
 #install-hint:has(~ #notice:not([hidden])), #notice:not([hidden]) ~ #install-hint { display: none; }

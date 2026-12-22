@@ -703,6 +703,8 @@ html.t-wait [data-t] { visibility: hidden; }
   /* in the middle of the stage */
   position: absolute; left: calc((var(--stage-l, 64px) + 100% - var(--stage-r, 0px)) / 2); top: 50%; transform: translate(-50%, -50%); z-index: 5;
   color: var(--muted); font-size: 15px; pointer-events: none; transition: opacity 250ms;
+  /* (on a small pill of its own: no words stand bare on the page background, whatever picture it may carry) */
+  padding: 8px 16px; border-radius: 20px; background: var(--panel); white-space: nowrap;
 }
 .loading.gone { opacity: 0; }
 #no3d {
