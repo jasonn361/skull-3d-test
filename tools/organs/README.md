@@ -1,0 +1,68 @@
+# Organ layer of the chest (tools/organs)
+
+The organs of the chest as soft-tissue member regions on the shared tools (tools/muscles with LAYER=organ,
+tools/soft_questions, tools/layer_check.py):
+
+- `thorax_organs`, a layer of the thorax region: heart (four chambers, four valves, pericardium), chest part of
+  the trachea, bronchial tree, lungs (five lobes), pleura, chest part of the oesophagus, thymus;
+- `neck_organs`, a layer of the head and neck region: neck parts of the trachea and oesophagus (the two tubes
+  are split at the superior thoracic aperture and join when both regions are shown).
+
+pieces.py lists every piece: its id, its member, where its geometry comes from, its triangle count.
+
+## Sources
+
+- Z-Anatomy Startup.blend (CC BY-SA 4.0): heart wall, aortic and pulmonary valve, lung lobes with their segment
+  areas, oesophagus, thymus, the vessel curves the fits are made against.
+- BodyParts3D (© The Database Center for Life Science, CC BY-SA 2.1 Japan), the same body: trachea and
+  bronchial tree, tricuspid and mitral valve with their cords, one papillary muscle. sources.py holds the fit
+  that moves a BodyParts3D piece into the app's coordinates.
+- Built here, because no source has them: pericardium, pleura.
+
+## Why the pieces are fitted
+
+The source organs do not fit the body they sit in. The oesophagus and the aorta run through the left atrium,
+the lungs dip into the ribs, the diaphragm, the heart and the great vessels, the thymus lies in the pulmonary
+trunk. The rule: what cannot give way in the body stays (bones, chest muscles, diaphragm, airway, oesophagus,
+aorta and the other great vessels); the heart gives way to those; the pericardium wraps the fitted heart; the
+lungs fill the room the chest wall, the diaphragm and the mediastinum leave them; the thymus takes the room
+between the pericardium, the lungs and the breastbone; the pleura lines the lungs' room.
+
+## Steps
+
+All steps read and write a work folder (default /tmp/organs_build). Each file's top explains what it does and
+why; each writes a report (`*_report.json`) with what it measured.
+
+    P=/tmp/bvenv/bin/python
+    $P -I tools/organs/extract.py [BLEND]     # 1  Z-Anatomy objects and curves -> WORK/src (needs bpy)
+    $P -I tools/organs/heart.py               # 2  four closed chambers, four valves
+    $P -I tools/organs/room.py                # 3  the heart moved off oesophagus, aorta, airway and diaphragm
+    $P -I tools/organs/airway.py              # 4  trachea and bronchial tree, hollow, cut into the named pieces
+    $P -I tools/organs/pericardium.py         # 5  the sac round the fitted heart and its vessel roots
+    $P -I tools/organs/cavity.py              # 6  the lungs' room as three smooth walls (about 5 minutes)
+    $P -I tools/organs/lungs.py               # 7  the five lobes fitted into that room (about 9 minutes)
+    $P -I tools/organs/thymus.py              # 8  the thymus fitted between pericardium, lungs and breastbone
+    $P -I tools/organs/pleura.py              # 9  one closed pleural sac per side, with its recesses
+    $P -I tools/organs/build_raw.py           # 10 every piece at its triangle count -> the two members' raw.npz
+    LAYER=organ REGION=thorax NO_PREVIEW=1 sh tools/muscles/run_all.sh
+    LAYER=organ REGION=neck NO_PREVIEW=1 sh tools/muscles/run_all.sh
+    $P -I tools/organs/check.py               # the built models against each other, at every level
+
+Run the long steps (6, 7, 9) with their output sent to a log file: a foreground command is cut off after ten
+minutes in the cloud.
+
+Shared helpers: sdf.py (distance fields on a grid: solids from open or overlapping surfaces, smooth unions and
+cuts), meshops.py (Blender: plane cut with the cut closed, collapse decimate), neighbours.py (the firm
+neighbours of the lungs as one thing to ask distances of), borders.py (where the neck parts end, read from the
+app's own models), sources.py (object names, BodyParts3D ids, paths).
+
+## What the later work needs from here
+
+- room.py's `Fit.warp` and `Fit.warp_line` move anything that belongs to the heart with it. The coronary
+  vessels and the vessel layer's pulmonary veins and great vessel roots need the same move to meet the fitted
+  heart.
+- lungs_report.json lists the vessels the lungs give way to (`vessels_counted`) and the thin wall vessels they
+  do not (`thin_wall_vessels_left_out`): those lie in the chest wall outside the pleura in the body, while
+  Z-Anatomy's curves for them float inside its lungs, so the vessel layer has to lay them on the wall.
+- airway_names.npz keeps the Z-Anatomy name of every face of the bronchial tree (segmental bronchi), and each
+  lobe's triangles carry the material slot of their bronchopulmonary segment: both are for the landmarks.

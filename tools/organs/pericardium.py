@@ -1,4 +1,4 @@
-"""Step 4: the pericardium (ngoại tâm mạc), which neither source model has, as one closed sac.
+"""Step 5: the pericardium (ngoại tâm mạc), which neither source model has, as one closed sac.
 
 What it wraps (Gray's Anatomy, "The pericardium"; TeachMeAnatomy, "The pericardium"): the heart and the roots of
 its great vessels: the ascending aorta and the pulmonary trunk (up to its bifurcation), the lower half of the

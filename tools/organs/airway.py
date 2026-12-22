@@ -1,4 +1,4 @@
-"""Step 3: the airway below the larynx as closed, hollow pieces: the trachea (its neck part and its chest part),
+"""Step 4: the airway below the larynx as closed, hollow pieces: the trachea (its neck part and its chest part),
 the right and left main bronchus and the five lobar bronchi, each lobar bronchus with its segmental branches.
 
 Geometry: BodyParts3D's trachea and bronchial tree (the real, branching tree of this body; Z-Anatomy keeps the

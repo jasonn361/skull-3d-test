@@ -9,7 +9,7 @@ PARTS = region_parts('thorax')
 BONES = ['models/thorax/thorax_{level}.glb', 'models/vertebral_column/vertebral_column_{level}.glb']
 _full = sum(p[3] for p in of_member('thorax'))
 # (the detailed level keeps every piece as tools/organs made it; the lighter levels are for far views)
-BUDGET = {'full': _full + 2000, 'medium': int(_full * 0.45), 'low': int(_full * 0.18)}
+BUDGET = {'full': _full + 20000, 'medium': int(_full * 0.45), 'low': int(_full * 0.18)}
 MIN = {'full': 300, 'medium': 200, 'low': 120}
 # the thin sacs that wrap other organs cast no contact shade on what they wrap
 NO_SHADE = ['organ.pericardium', 'organ.pleura_r', 'organ.pleura_l']

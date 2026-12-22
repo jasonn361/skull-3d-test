@@ -1,4 +1,4 @@
-"""Step 7: the thymus (tuyến ức), fitted into the room it has in this body.
+"""Step 8: the thymus (tuyến ức), fitted into the room it has in this body.
 
 Both source models place the thymus where it cannot be: its left lobe runs up to 2 cm deep into the right
 ventricle's outflow and the pulmonary trunk, its right lobe a few millimetres into the pericardium. Where it
