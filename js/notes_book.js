@@ -339,7 +339,14 @@ export class Book {
     const L = this.leaf[ dir ], b = this.band[ dir ];
     const need = ( box, sel ) => { box.hidden = false; const h = box.querySelector( sel ); return h ? h.offsetHeight + 8 : 0; };
     if ( L && L.ready ) { L.join = Math.max( JOIN[ L.tg.kind ], need( L.el, '.nb-join-head' ) ); L.joinEl.style.height = L.join + 'px'; }
-    if ( b && b.querySelector( '.np-go-first' ) ) b.style.height = Math.max( GO_ROOM, need( b, '.np-go-first' ) ) + 'px';
+    const first = b && b.querySelector( '.np-go-first' );
+    if ( first ) {
+      // (over the very first page only GO_ROOM shows at the start: a head that needs more goes without its region,
+      // then without the line under it, which "Page 1" says as well)
+      first.classList.remove( 'short', 'alone' );
+      for ( const less of [ 'short', 'alone' ] ) if ( need( b, '.np-go-first' ) > GO_ROOM ) first.classList.add( less );
+      b.style.height = Math.max( GO_ROOM, need( b, '.np-go-first' ) ) + 'px';
+    }
   }
   sizeOf( dir ) {
     const L = this.leaf[ dir ];

@@ -324,6 +324,7 @@ button.np-go { cursor: pointer; }
 .np-go-end.first { background: none; border: 0; box-shadow: none; }
 .np-go-first { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .np-go-first .nb-join-head { font-size: 16px; }
+.np-go-first.short .nb-join-kind, .np-go-first.alone .np-go-endword { display: none; }
 /* (a phone: the longest name takes three lines, and the band is 84 px high) */
 @media (max-width: 599px) { .np-go-first { gap: 2px; } .np-go-first .nb-join-head { font-size: 13.5px; line-height: 1.25; padding: 5px 14px; } }
 .np-go-new { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; background: var(--hover); font-size: 14px; font-weight: 600; }

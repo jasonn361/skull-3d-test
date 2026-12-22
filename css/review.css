@@ -503,5 +503,6 @@ body.rv-focus #views .rv-apart[aria-pressed="true"] { background: color-mix(in s
   /* (320 px: the six views take a row of their own, "Tách ra" and Reset the one above) */
   body.rv-focus #views { flex-wrap: wrap; justify-content: flex-end; }
   body.rv-focus .views-six { order: 3; flex: 1 0 100%; }
+  body.rv-focus #views .views-six button { font-size: 13px; } /* (English: room between the six words) */
   body.rv-focus .rv-apart { position: static; }
 }
