@@ -1,0 +1,2028 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, collection \"5: Cardiovascular system\" (CC BY-SA 4.0): vessel centre lines and thickness; tubes rebuilt (tools/vessels)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb_vessels/vessels_low.glb",
+   "triangles": 21936,
+   "vertices": 11318,
+   "bytes": 889256,
+   "bbox": {
+    "min": [
+     -0.146268,
+     0.003313,
+     -0.104083
+    ],
+    "max": [
+     0.000532,
+     1.067748,
+     0.13631
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb_vessels/vessels_medium.glb",
+   "triangles": 59950,
+   "vertices": 30325,
+   "bytes": 2258200,
+   "bbox": {
+    "min": [
+     -0.14642,
+     0.003469,
+     -0.104103
+    ],
+    "max": [
+     0.00055,
+     1.067752,
+     0.136281
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb_vessels/vessels_full.glb",
+   "triangles": 103784,
+   "vertices": 52242,
+   "bytes": 3836500,
+   "bbox": {
+    "min": [
+     -0.146397,
+     0.003446,
+     -0.104103
+    ],
+    "max": [
+     0.00055,
+     1.067752,
+     0.136313
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "artery.femoral_r",
+   "source_objects": [
+    "Femoral artery.r"
+   ],
+   "triangles": {
+    "low": 1082,
+    "medium": 2784,
+    "full": 2784
+   },
+   "vertices": {
+    "low": 543,
+    "medium": 1394,
+    "full": 1394
+   },
+   "bbox": {
+    "min": [
+     -0.077325,
+     0.55954,
+     -0.018397
+    ],
+    "max": [
+     -0.045431,
+     0.897382,
+     0.051043
+    ]
+   },
+   "center": [
+    -0.061378,
+    0.728461,
+    0.016323
+   ]
+  },
+  {
+   "id": "artery.superficial_epigastric_r",
+   "source_objects": [
+    "Superficial epigastric artery.r"
+   ],
+   "triangles": {
+    "low": 336,
+    "medium": 950,
+    "full": 1944
+   },
+   "vertices": {
+    "low": 172,
+    "medium": 479,
+    "full": 976
+   },
+   "bbox": {
+    "min": [
+     -0.075012,
+     0.847322,
+     0.044761
+    ],
+    "max": [
+     -0.045512,
+     1.067752,
+     0.100546
+    ]
+   },
+   "center": [
+    -0.060262,
+    0.957537,
+    0.072654
+   ]
+  },
+  {
+   "id": "artery.superficial_external_pudendal_r",
+   "source_objects": [
+    "Superficial external pudendal artery.r"
+   ],
+   "triangles": {
+    "low": 190,
+    "medium": 538,
+    "full": 1072
+   },
+   "vertices": {
+    "low": 99,
+    "medium": 273,
+    "full": 540
+   },
+   "bbox": {
+    "min": [
+     -0.053054,
+     0.737225,
+     0.045371
+    ],
+    "max": [
+     -0.005227,
+     0.854502,
+     0.067629
+    ]
+   },
+   "center": [
+    -0.02914,
+    0.795864,
+    0.0565
+   ]
+  },
+  {
+   "id": "artery.deep_external_pudendal_r",
+   "source_objects": [
+    "Deep external pudendal artery.r"
+   ],
+   "triangles": {
+    "low": 88,
+    "medium": 240,
+    "full": 240
+   },
+   "vertices": {
+    "low": 46,
+    "medium": 122,
+    "full": 122
+   },
+   "bbox": {
+    "min": [
+     -0.062429,
+     0.822913,
+     0.043139
+    ],
+    "max": [
+     -0.030289,
+     0.83707,
+     0.052448
+    ]
+   },
+   "center": [
+    -0.046359,
+    0.829991,
+    0.047794
+   ]
+  },
+  {
+   "id": "artery.deep_femoral_r",
+   "source_objects": [
+    "Deep femoral artery.r"
+   ],
+   "triangles": {
+    "low": 616,
+    "medium": 1738,
+    "full": 2528
+   },
+   "vertices": {
+    "low": 310,
+    "medium": 871,
+    "full": 1266
+   },
+   "bbox": {
+    "min": [
+     -0.094707,
+     0.59095,
+     -0.030058
+    ],
+    "max": [
+     -0.052207,
+     0.850851,
+     0.048322
+    ]
+   },
+   "center": [
+    -0.073457,
+    0.7209,
+    0.009132
+   ]
+  },
+  {
+   "id": "artery.lateral_circumflex_femoral_r",
+   "source_objects": [
+    "Lateral circumflex femoral artery.r",
+    "Descending branch of lateral circumflex femoral artery"
+   ],
+   "triangles": {
+    "low": 574,
+    "medium": 1622,
+    "full": 3264
+   },
+   "vertices": {
+    "low": 293,
+    "medium": 817,
+    "full": 1638
+   },
+   "bbox": {
+    "min": [
+     -0.142764,
+     0.500971,
+     -0.036322
+    ],
+    "max": [
+     -0.071544,
+     0.861986,
+     0.028585
+    ]
+   },
+   "center": [
+    -0.107154,
+    0.681478,
+    -0.003869
+   ]
+  },
+  {
+   "id": "artery.medial_circumflex_femoral_r",
+   "source_objects": [
+    "Medial circumflex femoral artery.r"
+   ],
+   "triangles": {
+    "low": 170,
+    "medium": 480,
+    "full": 960
+   },
+   "vertices": {
+    "low": 87,
+    "medium": 242,
+    "full": 482
+   },
+   "bbox": {
+    "min": [
+     -0.107092,
+     0.818697,
+     -0.025667
+    ],
+    "max": [
+     -0.072172,
+     0.863734,
+     0.026737
+    ]
+   },
+   "center": [
+    -0.089632,
+    0.841216,
+    0.000535
+   ]
+  },
+  {
+   "id": "artery.perforating_r",
+   "source_objects": [
+    "Perforating femoral arteries.r"
+   ],
+   "triangles": {
+    "low": 302,
+    "medium": 856,
+    "full": 1032
+   },
+   "vertices": {
+    "low": 159,
+    "medium": 436,
+    "full": 524
+   },
+   "bbox": {
+    "min": [
+     -0.127142,
+     0.612509,
+     -0.006823
+    ],
+    "max": [
+     -0.075562,
+     0.794653,
+     0.014888
+    ]
+   },
+   "center": [
+    -0.101352,
+    0.703581,
+    0.004032
+   ]
+  },
+  {
+   "id": "artery.descending_genicular_r",
+   "source_objects": [
+    "Superior medial genicular artery.r#0,1"
+   ],
+   "triangles": {
+    "low": 448,
+    "medium": 1268,
+    "full": 1872
+   },
+   "vertices": {
+    "low": 228,
+    "medium": 638,
+    "full": 940
+   },
+   "bbox": {
+    "min": [
+     -0.067373,
+     0.425464,
+     -0.014896
+    ],
+    "max": [
+     -0.041379,
+     0.569948,
+     0.014286
+    ]
+   },
+   "center": [
+    -0.054376,
+    0.497706,
+    -0.000305
+   ]
+  },
+  {
+   "id": "artery.popliteal_r",
+   "source_objects": [
+    "Popliteal artery.r"
+   ],
+   "triangles": {
+    "low": 630,
+    "medium": 1632,
+    "full": 1632
+   },
+   "vertices": {
+    "low": 317,
+    "medium": 818,
+    "full": 818
+   },
+   "bbox": {
+    "min": [
+     -0.095661,
+     0.373765,
+     -0.068305
+    ],
+    "max": [
+     -0.060617,
+     0.565409,
+     -0.010715
+    ]
+   },
+   "center": [
+    -0.078139,
+    0.469587,
+    -0.03951
+   ]
+  },
+  {
+   "id": "artery.superior_medial_genicular_r",
+   "source_objects": [
+    "Superior medial genicular artery.r#2"
+   ],
+   "triangles": {
+    "low": 184,
+    "medium": 526,
+    "full": 672
+   },
+   "vertices": {
+    "low": 94,
+    "medium": 265,
+    "full": 338
+   },
+   "bbox": {
+    "min": [
+     -0.077701,
+     0.449055,
+     -0.037941
+    ],
+    "max": [
+     -0.043526,
+     0.507445,
+     0.011638
+    ]
+   },
+   "center": [
+    -0.060614,
+    0.47825,
+    -0.013151
+   ]
+  },
+  {
+   "id": "artery.superior_lateral_genicular_r",
+   "source_objects": [
+    "Superior lateral genicular artery.r"
+   ],
+   "triangles": {
+    "low": 248,
+    "medium": 528,
+    "full": 528
+   },
+   "vertices": {
+    "low": 126,
+    "medium": 266,
+    "full": 266
+   },
+   "bbox": {
+    "min": [
+     -0.119577,
+     0.478757,
+     -0.035371
+    ],
+    "max": [
+     -0.072365,
+     0.528347,
+     0.004451
+    ]
+   },
+   "center": [
+    -0.095971,
+    0.503552,
+    -0.01546
+   ]
+  },
+  {
+   "id": "artery.middle_genicular_r",
+   "source_objects": [
+    "Middle genicular artery.r"
+   ],
+   "triangles": {
+    "low": 192,
+    "medium": 542,
+    "full": 992
+   },
+   "vertices": {
+    "low": 106,
+    "medium": 281,
+    "full": 506
+   },
+   "bbox": {
+    "min": [
+     -0.102889,
+     0.463258,
+     -0.061493
+    ],
+    "max": [
+     -0.04969,
+     0.488794,
+     -0.043934
+    ]
+   },
+   "center": [
+    -0.07629,
+    0.476026,
+    -0.052713
+   ]
+  },
+  {
+   "id": "artery.inferior_medial_genicular_r",
+   "source_objects": [
+    "Inferior medial genicular artery.r"
+   ],
+   "triangles": {
+    "low": 262,
+    "medium": 648,
+    "full": 648
+   },
+   "vertices": {
+    "low": 133,
+    "medium": 326,
+    "full": 326
+   },
+   "bbox": {
+    "min": [
+     -0.074582,
+     0.413453,
+     -0.066136
+    ],
+    "max": [
+     -0.036192,
+     0.440486,
+     0.008909
+    ]
+   },
+   "center": [
+    -0.055387,
+    0.426969,
+    -0.028613
+   ]
+  },
+  {
+   "id": "artery.inferior_lateral_genicular_r",
+   "source_objects": [
+    "Inferior lateral genicular artery.r"
+   ],
+   "triangles": {
+    "low": 228,
+    "medium": 646,
+    "full": 744
+   },
+   "vertices": {
+    "low": 116,
+    "medium": 325,
+    "full": 374
+   },
+   "bbox": {
+    "min": [
+     -0.118165,
+     0.429366,
+     -0.067301
+    ],
+    "max": [
+     -0.075023,
+     0.455783,
+     0.003935
+    ]
+   },
+   "center": [
+    -0.096594,
+    0.442575,
+    -0.031683
+   ]
+  },
+  {
+   "id": "artery.genicular_anastomosis_r",
+   "source_objects": [
+    "Patellar anastomosis.r"
+   ],
+   "triangles": {
+    "low": 388,
+    "medium": 1102,
+    "full": 2192
+   },
+   "vertices": {
+    "low": 204,
+    "medium": 561,
+    "full": 1106
+   },
+   "bbox": {
+    "min": [
+     -0.116859,
+     0.373711,
+     -0.037914
+    ],
+    "max": [
+     -0.055533,
+     0.501516,
+     0.025709
+    ]
+   },
+   "center": [
+    -0.086196,
+    0.437614,
+    -0.006103
+   ]
+  },
+  {
+   "id": "artery.anterior_tibial_r",
+   "source_objects": [
+    "Anterior tibial artery.r"
+   ],
+   "triangles": {
+    "low": 520,
+    "medium": 1470,
+    "full": 1800
+   },
+   "vertices": {
+    "low": 262,
+    "medium": 737,
+    "full": 902
+   },
+   "bbox": {
+    "min": [
+     -0.108155,
+     0.084408,
+     -0.054668
+    ],
+    "max": [
+     -0.070088,
+     0.388018,
+     -0.008132
+    ]
+   },
+   "center": [
+    -0.089121,
+    0.236213,
+    -0.0314
+   ]
+  },
+  {
+   "id": "artery.dorsalis_pedis_r",
+   "source_objects": [
+    "Dorsalis pedis artery.r"
+   ],
+   "triangles": {
+    "low": 204,
+    "medium": 384,
+    "full": 384
+   },
+   "vertices": {
+    "low": 104,
+    "medium": 194,
+    "full": 194
+   },
+   "bbox": {
+    "min": [
+     -0.083886,
+     0.051594,
+     -0.016129
+    ],
+    "max": [
+     -0.07013,
+     0.085713,
+     0.049504
+    ]
+   },
+   "center": [
+    -0.077008,
+    0.068654,
+    0.016688
+   ]
+  },
+  {
+   "id": "artery.lateral_tarsal_r",
+   "source_objects": [
+    "Lateral tarsal artery.r"
+   ],
+   "triangles": {
+    "low": 180,
+    "medium": 432,
+    "full": 432
+   },
+   "vertices": {
+    "low": 92,
+    "medium": 218,
+    "full": 218
+   },
+   "bbox": {
+    "min": [
+     -0.10931,
+     0.036816,
+     -0.022488
+    ],
+    "max": [
+     -0.07061,
+     0.086049,
+     -0.013329
+    ]
+   },
+   "center": [
+    -0.08996,
+    0.061432,
+    -0.017909
+   ]
+  },
+  {
+   "id": "artery.arcuate_r",
+   "source_objects": [
+    "Arcuate artery.r"
+   ],
+   "triangles": {
+    "low": 154,
+    "medium": 384,
+    "full": 384
+   },
+   "vertices": {
+    "low": 79,
+    "medium": 194,
+    "full": 194
+   },
+   "bbox": {
+    "min": [
+     -0.110184,
+     0.036922,
+     -0.014726
+    ],
+    "max": [
+     -0.07979,
+     0.06705,
+     0.021946
+    ]
+   },
+   "center": [
+    -0.094987,
+    0.051986,
+    0.00361
+   ]
+  },
+  {
+   "id": "artery.dorsal_metatarsal_r",
+   "source_objects": [
+    "Dorsal metatarsal arteries.r"
+   ],
+   "triangles": {
+    "low": 326,
+    "medium": 920,
+    "full": 1776
+   },
+   "vertices": {
+    "low": 171,
+    "medium": 468,
+    "full": 896
+   },
+   "bbox": {
+    "min": [
+     -0.121292,
+     0.019026,
+     -0.005529
+    ],
+    "max": [
+     -0.080815,
+     0.062353,
+     0.082877
+    ]
+   },
+   "center": [
+    -0.101054,
+    0.04069,
+    0.038674
+   ]
+  },
+  {
+   "id": "artery.dorsal_digital_foot_r",
+   "source_objects": [
+    "Dorsal digital arteries of foot.r"
+   ],
+   "triangles": {
+    "low": 324,
+    "medium": 918,
+    "full": 3664
+   },
+   "vertices": {
+    "low": 178,
+    "medium": 475,
+    "full": 1848
+   },
+   "bbox": {
+    "min": [
+     -0.146389,
+     0.011645,
+     -0.01467
+    ],
+    "max": [
+     -0.08335,
+     0.038267,
+     0.131607
+    ]
+   },
+   "center": [
+    -0.11487,
+    0.024956,
+    0.058469
+   ]
+  },
+  {
+   "id": "artery.deep_plantar_r",
+   "source_objects": [
+    "Deep plantar artery.r"
+   ],
+   "triangles": {
+    "low": 86,
+    "medium": 160,
+    "full": 160
+   },
+   "vertices": {
+    "low": 45,
+    "medium": 82,
+    "full": 82
+   },
+   "bbox": {
+    "min": [
+     -0.088325,
+     0.039668,
+     0.016063
+    ],
+    "max": [
+     -0.079374,
+     0.057633,
+     0.037475
+    ]
+   },
+   "center": [
+    -0.083849,
+    0.04865,
+    0.026769
+   ]
+  },
+  {
+   "id": "artery.posterior_tibial_r",
+   "source_objects": [
+    "Posterior tibial artery.r",
+    "Calcaneal branches of posterior tibial artery.r"
+   ],
+   "triangles": {
+    "low": 688,
+    "medium": 1940,
+    "full": 3000
+   },
+   "vertices": {
+    "low": 348,
+    "medium": 974,
+    "full": 1504
+   },
+   "bbox": {
+    "min": [
+     -0.096491,
+     0.03857,
+     -0.075587
+    ],
+    "max": [
+     -0.052749,
+     0.374999,
+     -0.030322
+    ]
+   },
+   "center": [
+    -0.07462,
+    0.206785,
+    -0.052954
+   ]
+  },
+  {
+   "id": "artery.fibular_r",
+   "source_objects": [
+    "Fibular artery.r",
+    "Calcaneal branches of fibular artery.r"
+   ],
+   "triangles": {
+    "low": 598,
+    "medium": 1688,
+    "full": 4048
+   },
+   "vertices": {
+    "low": 311,
+    "medium": 856,
+    "full": 2036
+   },
+   "bbox": {
+    "min": [
+     -0.113062,
+     0.0441,
+     -0.076884
+    ],
+    "max": [
+     -0.077001,
+     0.375493,
+     -0.047645
+    ]
+   },
+   "center": [
+    -0.095031,
+    0.209797,
+    -0.062264
+   ]
+  },
+  {
+   "id": "artery.medial_plantar_r",
+   "source_objects": [
+    "Medial plantar artery.r",
+    "Superficial branch of medial plantar artery.r"
+   ],
+   "triangles": {
+    "low": 188,
+    "medium": 534,
+    "full": 720
+   },
+   "vertices": {
+    "low": 98,
+    "medium": 271,
+    "full": 364
+   },
+   "bbox": {
+    "min": [
+     -0.06796,
+     0.020091,
+     -0.031054
+    ],
+    "max": [
+     -0.058747,
+     0.043506,
+     0.073418
+    ]
+   },
+   "center": [
+    -0.063353,
+    0.031799,
+    0.021182
+   ]
+  },
+  {
+   "id": "artery.lateral_plantar_r",
+   "source_objects": [
+    "Lateral plantar artery.r"
+   ],
+   "triangles": {
+    "low": 110,
+    "medium": 310,
+    "full": 456
+   },
+   "vertices": {
+    "low": 57,
+    "medium": 157,
+    "full": 230
+   },
+   "bbox": {
+    "min": [
+     -0.103843,
+     0.020051,
+     -0.03146
+    ],
+    "max": [
+     -0.063246,
+     0.040381,
+     -0.010669
+    ]
+   },
+   "center": [
+    -0.083544,
+    0.030216,
+    -0.021065
+   ]
+  },
+  {
+   "id": "artery.deep_plantar_arch_r",
+   "source_objects": [
+    "Plantar arch.r"
+   ],
+   "triangles": {
+    "low": 140,
+    "medium": 398,
+    "full": 400
+   },
+   "vertices": {
+    "low": 72,
+    "medium": 201,
+    "full": 202
+   },
+   "bbox": {
+    "min": [
+     -0.10407,
+     0.019947,
+     -0.011745
+    ],
+    "max": [
+     -0.059748,
+     0.042873,
+     0.017978
+    ]
+   },
+   "center": [
+    -0.081909,
+    0.03141,
+    0.003116
+   ]
+  },
+  {
+   "id": "artery.plantar_metatarsal_r",
+   "source_objects": [
+    "Plantar metatarsal arteries.r",
+    "Perforating branches of plantar metatarsal arteries.r"
+   ],
+   "triangles": {
+    "low": 312,
+    "medium": 884,
+    "full": 2144
+   },
+   "vertices": {
+    "low": 180,
+    "medium": 466,
+    "full": 1096
+   },
+   "bbox": {
+    "min": [
+     -0.121027,
+     0.01554,
+     -0.00135
+    ],
+    "max": [
+     -0.080934,
+     0.043399,
+     0.071754
+    ]
+   },
+   "center": [
+    -0.100981,
+    0.029469,
+    0.035202
+   ]
+  },
+  {
+   "id": "artery.common_plantar_digital_r",
+   "source_objects": [
+    "Common plantar digital arteries.r"
+   ],
+   "triangles": {
+    "low": 138,
+    "medium": 388,
+    "full": 560
+   },
+   "vertices": {
+    "low": 77,
+    "medium": 202,
+    "full": 288
+   },
+   "bbox": {
+    "min": [
+     -0.122963,
+     0.011964,
+     0.042276
+    ],
+    "max": [
+     -0.083301,
+     0.025848,
+     0.083034
+    ]
+   },
+   "center": [
+    -0.103132,
+    0.018906,
+    0.062655
+   ]
+  },
+  {
+   "id": "artery.proper_plantar_digital_r",
+   "source_objects": [
+    "Proper plantar digital arteries.r"
+   ],
+   "triangles": {
+    "low": 348,
+    "medium": 984,
+    "full": 3888
+   },
+   "vertices": {
+    "low": 192,
+    "medium": 510,
+    "full": 1962
+   },
+   "bbox": {
+    "min": [
+     -0.143671,
+     0.008147,
+     -0.011698
+    ],
+    "max": [
+     -0.083358,
+     0.021235,
+     0.131876
+    ]
+   },
+   "center": [
+    -0.113514,
+    0.014691,
+    0.060089
+   ]
+  },
+  {
+   "id": "artery.superior_gluteal_r",
+   "source_objects": [
+    "Superior gluteal artery.r"
+   ],
+   "triangles": {
+    "low": 264,
+    "medium": 744,
+    "full": 1632
+   },
+   "vertices": {
+    "low": 148,
+    "medium": 388,
+    "full": 832
+   },
+   "bbox": {
+    "min": [
+     -0.078012,
+     0.910905,
+     -0.07323
+    ],
+    "max": [
+     -0.029663,
+     0.955027,
+     -0.015368
+    ]
+   },
+   "center": [
+    -0.053837,
+    0.932966,
+    -0.044299
+   ]
+  },
+  {
+   "id": "artery.inferior_gluteal_r",
+   "source_objects": [
+    "Inferior gluteal artery.r"
+   ],
+   "triangles": {
+    "low": 292,
+    "medium": 824,
+    "full": 1536
+   },
+   "vertices": {
+    "low": 152,
+    "medium": 418,
+    "full": 774
+   },
+   "bbox": {
+    "min": [
+     -0.07075,
+     0.810174,
+     -0.06566
+    ],
+    "max": [
+     -0.029773,
+     0.925959,
+     -0.015675
+    ]
+   },
+   "center": [
+    -0.050261,
+    0.868067,
+    -0.040667
+   ]
+  },
+  {
+   "id": "artery.obturator_r",
+   "source_objects": [
+    "Obturator artery.r"
+   ],
+   "triangles": {
+    "low": 152,
+    "medium": 430,
+    "full": 552
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 217,
+    "full": 278
+   },
+   "bbox": {
+    "min": [
+     -0.054828,
+     0.852947,
+     -0.038086
+    ],
+    "max": [
+     -0.038633,
+     0.896576,
+     0.012868
+    ]
+   },
+   "center": [
+    -0.046731,
+    0.874761,
+    -0.012609
+   ]
+  },
+  {
+   "id": "vein.femoral_r",
+   "source_objects": [
+    "Femoral vein.r"
+   ],
+   "triangles": {
+    "low": 1088,
+    "medium": 2496,
+    "full": 2496
+   },
+   "vertices": {
+    "low": 546,
+    "medium": 1250,
+    "full": 1250
+   },
+   "bbox": {
+    "min": [
+     -0.075073,
+     0.565195,
+     -0.0195
+    ],
+    "max": [
+     -0.035603,
+     0.885288,
+     0.051597
+    ]
+   },
+   "center": [
+    -0.055338,
+    0.725241,
+    0.016048
+   ]
+  },
+  {
+   "id": "vein.deep_femoral_r",
+   "source_objects": [
+    "Deep femoral vein.r"
+   ],
+   "triangles": {
+    "low": 610,
+    "medium": 1724,
+    "full": 2240
+   },
+   "vertices": {
+    "low": 307,
+    "medium": 864,
+    "full": 1122
+   },
+   "bbox": {
+    "min": [
+     -0.092833,
+     0.594676,
+     0.007021
+    ],
+    "max": [
+     -0.04642,
+     0.844805,
+     0.048756
+    ]
+   },
+   "center": [
+    -0.069627,
+    0.71974,
+    0.027888
+   ]
+  },
+  {
+   "id": "vein.lateral_circumflex_femoral_r",
+   "source_objects": [
+    "Lateral circumflex femoral veins.r"
+   ],
+   "triangles": {
+    "low": 450,
+    "medium": 1274,
+    "full": 1464
+   },
+   "vertices": {
+    "low": 229,
+    "medium": 641,
+    "full": 736
+   },
+   "bbox": {
+    "min": [
+     -0.14581,
+     0.819573,
+     -0.036997
+    ],
+    "max": [
+     -0.04011,
+     0.864067,
+     0.049248
+    ]
+   },
+   "center": [
+    -0.09296,
+    0.84182,
+    0.006125
+   ]
+  },
+  {
+   "id": "vein.medial_circumflex_femoral_r",
+   "source_objects": [
+    "Medial circumflex femoral veins.r"
+   ],
+   "triangles": {
+    "low": 214,
+    "medium": 606,
+    "full": 984
+   },
+   "vertices": {
+    "low": 109,
+    "medium": 305,
+    "full": 494
+   },
+   "bbox": {
+    "min": [
+     -0.106901,
+     0.833808,
+     -0.027186
+    ],
+    "max": [
+     -0.047662,
+     0.865473,
+     0.046929
+    ]
+   },
+   "center": [
+    -0.077281,
+    0.849641,
+    0.009872
+   ]
+  },
+  {
+   "id": "vein.perforating_r",
+   "source_objects": [
+    "Perforating veins.r"
+   ],
+   "triangles": {
+    "low": 250,
+    "medium": 710,
+    "full": 1248
+   },
+   "vertices": {
+    "low": 133,
+    "medium": 363,
+    "full": 632
+   },
+   "bbox": {
+    "min": [
+     -0.125609,
+     0.617064,
+     -0.004654
+    ],
+    "max": [
+     -0.076494,
+     0.785762,
+     0.033797
+    ]
+   },
+   "center": [
+    -0.101051,
+    0.701413,
+    0.014572
+   ]
+  },
+  {
+   "id": "vein.popliteal_r",
+   "source_objects": [
+    "Popliteal vein.r"
+   ],
+   "triangles": {
+    "low": 608,
+    "medium": 1440,
+    "full": 1440
+   },
+   "vertices": {
+    "low": 306,
+    "medium": 722,
+    "full": 722
+   },
+   "bbox": {
+    "min": [
+     -0.093717,
+     0.407313,
+     -0.070371
+    ],
+    "max": [
+     -0.065737,
+     0.571583,
+     -0.011252
+    ]
+   },
+   "center": [
+    -0.079727,
+    0.489448,
+    -0.040812
+   ]
+  },
+  {
+   "id": "vein.genicular_r",
+   "source_objects": [
+    "Genicular veins.r"
+   ],
+   "triangles": {
+    "low": 648,
+    "medium": 1830,
+    "full": 4104
+   },
+   "vertices": {
+    "low": 332,
+    "medium": 923,
+    "full": 2060
+   },
+   "bbox": {
+    "min": [
+     -0.12104,
+     0.367844,
+     -0.069892
+    ],
+    "max": [
+     -0.03644,
+     0.532499,
+     0.01645
+    ]
+   },
+   "center": [
+    -0.07874,
+    0.450171,
+    -0.026721
+   ]
+  },
+  {
+   "id": "vein.anterior_tibial_r",
+   "source_objects": [
+    "Anterior tibial veins.r"
+   ],
+   "triangles": {
+    "low": 586,
+    "medium": 1654,
+    "full": 2272
+   },
+   "vertices": {
+    "low": 295,
+    "medium": 829,
+    "full": 1138
+   },
+   "bbox": {
+    "min": [
+     -0.114944,
+     0.11918,
+     -0.060201
+    ],
+    "max": [
+     -0.088083,
+     0.41054,
+     -0.01298
+    ]
+   },
+   "center": [
+    -0.101514,
+    0.26486,
+    -0.03659
+   ]
+  },
+  {
+   "id": "vein.posterior_tibial_r",
+   "source_objects": [
+    "Posterior tibial veins.r"
+   ],
+   "triangles": {
+    "low": 644,
+    "medium": 1816,
+    "full": 2280
+   },
+   "vertices": {
+    "low": 324,
+    "medium": 910,
+    "full": 1142
+   },
+   "bbox": {
+    "min": [
+     -0.101635,
+     0.034017,
+     -0.062937
+    ],
+    "max": [
+     -0.048686,
+     0.375574,
+     -0.03033
+    ]
+   },
+   "center": [
+    -0.075161,
+    0.204795,
+    -0.046633
+   ]
+  },
+  {
+   "id": "vein.fibular_r",
+   "source_objects": [
+    "Fibular veins.r"
+   ],
+   "triangles": {
+    "low": 596,
+    "medium": 1680,
+    "full": 2112
+   },
+   "vertices": {
+    "low": 300,
+    "medium": 842,
+    "full": 1058
+   },
+   "bbox": {
+    "min": [
+     -0.107167,
+     0.032982,
+     -0.07307
+    ],
+    "max": [
+     -0.083859,
+     0.354293,
+     -0.039743
+    ]
+   },
+   "center": [
+    -0.095513,
+    0.193637,
+    -0.056406
+   ]
+  },
+  {
+   "id": "vein.medial_plantar_r",
+   "source_objects": [
+    "Medial plantar veins.r"
+   ],
+   "triangles": {
+    "low": 178,
+    "medium": 504,
+    "full": 840
+   },
+   "vertices": {
+    "low": 91,
+    "medium": 254,
+    "full": 422
+   },
+   "bbox": {
+    "min": [
+     -0.068,
+     0.018234,
+     -0.031047
+    ],
+    "max": [
+     -0.058564,
+     0.03909,
+     0.068793
+    ]
+   },
+   "center": [
+    -0.063282,
+    0.028662,
+    0.018873
+   ]
+  },
+  {
+   "id": "vein.lateral_plantar_r",
+   "source_objects": [
+    "Lateral plantar veins.r"
+   ],
+   "triangles": {
+    "low": 106,
+    "medium": 300,
+    "full": 408
+   },
+   "vertices": {
+    "low": 55,
+    "medium": 152,
+    "full": 206
+   },
+   "bbox": {
+    "min": [
+     -0.102824,
+     0.015083,
+     -0.031301
+    ],
+    "max": [
+     -0.063206,
+     0.035921,
+     -0.010559
+    ]
+   },
+   "center": [
+    -0.083015,
+    0.025502,
+    -0.02093
+   ]
+  },
+  {
+   "id": "vein.plantar_venous_arch_r",
+   "source_objects": [
+    "Plantar venous arch.r"
+   ],
+   "triangles": {
+    "low": 152,
+    "medium": 336,
+    "full": 336
+   },
+   "vertices": {
+    "low": 78,
+    "medium": 170,
+    "full": 170
+   },
+   "bbox": {
+    "min": [
+     -0.103185,
+     0.015004,
+     -0.01165
+    ],
+    "max": [
+     -0.058829,
+     0.038681,
+     0.018406
+    ]
+   },
+   "center": [
+    -0.081007,
+    0.026842,
+    0.003378
+   ]
+  },
+  {
+   "id": "vein.plantar_metatarsal_r",
+   "source_objects": [
+    "Plantar metatarsal veins.r"
+   ],
+   "triangles": {
+    "low": 294,
+    "medium": 832,
+    "full": 1776
+   },
+   "vertices": {
+    "low": 155,
+    "medium": 424,
+    "full": 896
+   },
+   "bbox": {
+    "min": [
+     -0.122934,
+     0.00879,
+     -0.001334
+    ],
+    "max": [
+     -0.082951,
+     0.039587,
+     0.083034
+    ]
+   },
+   "center": [
+    -0.102943,
+    0.024189,
+    0.04085
+   ]
+  },
+  {
+   "id": "vein.plantar_digital_r",
+   "source_objects": [
+    "Plantar digital veins.r"
+   ],
+   "triangles": {
+    "low": 382,
+    "medium": 1080,
+    "full": 4688
+   },
+   "vertices": {
+    "low": 211,
+    "medium": 560,
+    "full": 2364
+   },
+   "bbox": {
+    "min": [
+     -0.144115,
+     0.003446,
+     -0.0116
+    ],
+    "max": [
+     -0.061102,
+     0.019436,
+     0.136313
+    ]
+   },
+   "center": [
+    -0.102609,
+    0.011441,
+    0.062356
+   ]
+  },
+  {
+   "id": "vein.superior_gluteal_r",
+   "source_objects": [
+    "Superior gluteal veins.r"
+   ],
+   "triangles": {
+    "low": 324,
+    "medium": 916,
+    "full": 1808
+   },
+   "vertices": {
+    "low": 178,
+    "medium": 474,
+    "full": 920
+   },
+   "bbox": {
+    "min": [
+     -0.075735,
+     0.908962,
+     -0.074444
+    ],
+    "max": [
+     -0.02335,
+     0.953083,
+     -0.010897
+    ]
+   },
+   "center": [
+    -0.049543,
+    0.931023,
+    -0.04267
+   ]
+  },
+  {
+   "id": "vein.inferior_gluteal_r",
+   "source_objects": [
+    "Inferior gluteal veins.r"
+   ],
+   "triangles": {
+    "low": 374,
+    "medium": 1054,
+    "full": 2176
+   },
+   "vertices": {
+    "low": 195,
+    "medium": 535,
+    "full": 1096
+   },
+   "bbox": {
+    "min": [
+     -0.066061,
+     0.811263,
+     -0.067636
+    ],
+    "max": [
+     -0.023332,
+     0.943606,
+     -0.010603
+    ]
+   },
+   "center": [
+    -0.044697,
+    0.877435,
+    -0.03912
+   ]
+  },
+  {
+   "id": "vein.dorsal_venous_arch_foot_r",
+   "source_objects": [
+    "Dorsal venous arch of foot.r"
+   ],
+   "triangles": {
+    "low": 188,
+    "medium": 534,
+    "full": 648
+   },
+   "vertices": {
+    "low": 96,
+    "medium": 269,
+    "full": 326
+   },
+   "bbox": {
+    "min": [
+     -0.112681,
+     0.043939,
+     -0.030091
+    ],
+    "max": [
+     -0.067168,
+     0.063893,
+     0.034518
+    ]
+   },
+   "center": [
+    -0.089924,
+    0.053916,
+    0.002214
+   ]
+  },
+  {
+   "id": "vein.dorsal_metatarsal_r",
+   "source_objects": [
+    "Dorsal metatarsal veins.r"
+   ],
+   "triangles": {
+    "low": 368,
+    "medium": 1038,
+    "full": 2088
+   },
+   "vertices": {
+    "low": 194,
+    "medium": 529,
+    "full": 1054
+   },
+   "bbox": {
+    "min": [
+     -0.13851,
+     0.019537,
+     -0.000762
+    ],
+    "max": [
+     -0.07742,
+     0.063581,
+     0.082906
+    ]
+   },
+   "center": [
+    -0.107965,
+    0.041559,
+    0.041072
+   ]
+  },
+  {
+   "id": "vein.dorsal_digital_foot_r",
+   "source_objects": [
+    "Dorsal digital veins of foot.r"
+   ],
+   "triangles": {
+    "low": 264,
+    "medium": 748,
+    "full": 3104
+   },
+   "vertices": {
+    "low": 148,
+    "medium": 390,
+    "full": 1568
+   },
+   "bbox": {
+    "min": [
+     -0.146397,
+     0.013526,
+     0.05462
+    ],
+    "max": [
+     -0.083349,
+     0.03026,
+     0.131615
+    ]
+   },
+   "center": [
+    -0.114873,
+    0.021893,
+    0.093117
+   ]
+  },
+  {
+   "id": "vein.intercapitular_foot_r",
+   "source_objects": [
+    "Intercapitular veins of foot.r"
+   ],
+   "triangles": {
+    "low": 250,
+    "medium": 706,
+    "full": 1456
+   },
+   "vertices": {
+    "low": 141,
+    "medium": 369,
+    "full": 744
+   },
+   "bbox": {
+    "min": [
+     -0.12392,
+     0.013457,
+     0.001504
+    ],
+    "max": [
+     -0.081628,
+     0.043941,
+     0.072064
+    ]
+   },
+   "center": [
+    -0.102774,
+    0.028699,
+    0.036784
+   ]
+  },
+  {
+   "id": "vein.great_saphenous_r",
+   "source_objects": [
+    "Great saphenous vein.r"
+   ],
+   "triangles": {
+    "low": 1056,
+    "medium": 2980,
+    "full": 6360
+   },
+   "vertices": {
+    "low": 532,
+    "medium": 1494,
+    "full": 3184
+   },
+   "bbox": {
+    "min": [
+     -0.071887,
+     0.058295,
+     -0.061631
+    ],
+    "max": [
+     -0.019281,
+     0.855333,
+     0.057255
+    ]
+   },
+   "center": [
+    -0.045584,
+    0.456814,
+    -0.002188
+   ]
+  },
+  {
+   "id": "vein.external_pudendal_r",
+   "source_objects": [
+    "External pudendal veins.r"
+   ],
+   "triangles": {
+    "low": 174,
+    "medium": 494,
+    "full": 960
+   },
+   "vertices": {
+    "low": 91,
+    "medium": 251,
+    "full": 484
+   },
+   "bbox": {
+    "min": [
+     -0.036248,
+     0.738715,
+     0.0448
+    ],
+    "max": [
+     0.00055,
+     0.84046,
+     0.067634
+    ]
+   },
+   "center": [
+    -0.017849,
+    0.789587,
+    0.056217
+   ]
+  },
+  {
+   "id": "vein.superficial_epigastric_r",
+   "source_objects": [
+    "Superficial epigastric vein.r"
+   ],
+   "triangles": {
+    "low": 432,
+    "medium": 1220,
+    "full": 2976
+   },
+   "vertices": {
+    "low": 224,
+    "medium": 618,
+    "full": 1496
+   },
+   "bbox": {
+    "min": [
+     -0.083675,
+     0.852275,
+     0.045723
+    ],
+    "max": [
+     -0.014266,
+     1.065934,
+     0.109775
+    ]
+   },
+   "center": [
+    -0.048971,
+    0.959104,
+    0.077749
+   ]
+  },
+  {
+   "id": "vein.small_saphenous_r",
+   "source_objects": [
+    "Small saphenous vein.r"
+   ],
+   "triangles": {
+    "low": 738,
+    "medium": 2086,
+    "full": 2880
+   },
+   "vertices": {
+    "low": 371,
+    "medium": 1045,
+    "full": 1442
+   },
+   "bbox": {
+    "min": [
+     -0.108246,
+     0.034298,
+     -0.104103
+    ],
+    "max": [
+     -0.07315,
+     0.490447,
+     -0.028721
+    ]
+   },
+   "center": [
+    -0.090698,
+    0.262372,
+    -0.066412
+   ]
+  }
+ ]
+}

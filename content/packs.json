@@ -105,6 +105,10 @@
   {
    "id": "back_muscles",
    "url": "content/back_muscles/pack.json"
+  },
+  {
+   "id": "lower_limb_vessels",
+   "url": "content/lower_limb_vessels/pack.json"
   }
  ]
 }

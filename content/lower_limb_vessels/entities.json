@@ -1,0 +1,577 @@
+{
+ "version": 1,
+ "pack": "lower_limb_vessels",
+ "about": "The vessels of the lower limb (tools/vessels/build_content.py leg).",
+ "entities": [
+  {
+   "id": "artery.femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch đùi",
+    "en": "femoral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superficial_epigastric",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch thượng vị nông",
+    "en": "superficial epigastric artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superficial_external_pudendal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch thẹn ngoài nông",
+    "en": "superficial external pudendal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_external_pudendal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch thẹn ngoài sâu",
+    "en": "deep external pudendal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch đùi sâu",
+    "en": "deep artery of thigh"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ đùi ngoài",
+    "en": "lateral circumflex femoral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.medial_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mũ đùi trong",
+    "en": "medial circumflex femoral artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.perforating",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch xuyên",
+    "en": "perforating arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.descending_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối xuống",
+    "en": "descending genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.popliteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch khoeo",
+    "en": "popliteal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_medial_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối trên trong",
+    "en": "superior medial genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_lateral_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối trên ngoài",
+    "en": "superior lateral genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.middle_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối giữa",
+    "en": "middle genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_medial_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối dưới trong",
+    "en": "inferior medial genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_lateral_genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gối dưới ngoài",
+    "en": "inferior lateral genicular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.genicular_anastomosis",
+   "layer": "vessel",
+   "names": {
+    "vi": "mạng mạch khớp gối",
+    "en": "genicular anastomosis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chày trước",
+    "en": "anterior tibial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsalis_pedis",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mu chân",
+    "en": "dorsalis pedis artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_tarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cổ chân ngoài",
+    "en": "lateral tarsal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.arcuate",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch cung",
+    "en": "arcuate artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsal_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch mu đốt bàn chân",
+    "en": "dorsal metatarsal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.dorsal_digital_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch mu ngón chân",
+    "en": "dorsal digital arteries of foot"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gan chân sâu",
+    "en": "deep plantar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chày sau",
+    "en": "posterior tibial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.fibular",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mác",
+    "en": "fibular artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.medial_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gan chân trong",
+    "en": "medial plantar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.lateral_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch gan chân ngoài",
+    "en": "lateral plantar artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.deep_plantar_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung gan chân sâu",
+    "en": "deep plantar arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.plantar_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan đốt bàn chân",
+    "en": "plantar metatarsal arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.common_plantar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón chân chung",
+    "en": "common plantar digital arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.proper_plantar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các động mạch gan ngón chân riêng",
+    "en": "proper plantar digital arteries"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.superior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mông trên",
+    "en": "superior gluteal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.inferior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch mông dưới",
+    "en": "inferior gluteal artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.obturator",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch bịt",
+    "en": "obturator artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch đùi",
+    "en": "femoral vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.deep_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch đùi sâu",
+    "en": "deep vein of thigh"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.lateral_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mũ đùi ngoài",
+    "en": "lateral circumflex femoral veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.medial_circumflex_femoral",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mũ đùi trong",
+    "en": "medial circumflex femoral veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.perforating",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch xuyên",
+    "en": "perforating veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.popliteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch khoeo",
+    "en": "popliteal vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.genicular",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gối",
+    "en": "genicular veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.anterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch chày trước",
+    "en": "anterior tibial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.posterior_tibial",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch chày sau",
+    "en": "posterior tibial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.fibular",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mác",
+    "en": "fibular veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.medial_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan chân trong",
+    "en": "medial plantar veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.lateral_plantar",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan chân ngoài",
+    "en": "lateral plantar veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.plantar_venous_arch",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch gan chân",
+    "en": "plantar venous arch"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.plantar_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan đốt bàn chân",
+    "en": "plantar metatarsal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.plantar_digital",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gan ngón chân",
+    "en": "plantar digital veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mông trên",
+    "en": "superior gluteal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.inferior_gluteal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mông dưới",
+    "en": "inferior gluteal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_venous_arch_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "cung tĩnh mạch mu chân",
+    "en": "dorsal venous arch of foot"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.dorsal_metatarsal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu đốt bàn chân",
+    "en": "dorsal metatarsal veins"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.dorsal_digital_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch mu ngón chân",
+    "en": "dorsal digital veins of foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.intercapitular_foot",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch gian chỏm",
+    "en": "intercapitular veins of foot"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "vein.great_saphenous",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch hiển lớn",
+    "en": "great saphenous vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.external_pudendal",
+   "layer": "vessel",
+   "names": {
+    "vi": "các tĩnh mạch thẹn ngoài",
+    "en": "external pudendal veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.superficial_epigastric",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch thượng vị nông",
+    "en": "superficial epigastric vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.small_saphenous",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch hiển bé",
+    "en": "small saphenous vein",
+    "vi_alt": [
+     "tĩnh mạch hiển nhỏ"
+    ]
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.external_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chậu ngoài",
+    "en": "external iliac artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.internal_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "động mạch chậu trong",
+    "en": "internal iliac artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.external_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch chậu ngoài",
+    "en": "external iliac vein"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.internal_iliac",
+   "layer": "vessel",
+   "names": {
+    "vi": "tĩnh mạch chậu trong",
+    "en": "internal iliac vein"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

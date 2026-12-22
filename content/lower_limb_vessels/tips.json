@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "about": "Memory tips for the vessels of the lower limb. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {},
+ "checked": {
+  "artery.femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.superficial_epigastric": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.superficial_external_pudendal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.deep_external_pudendal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.deep_femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.lateral_circumflex_femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.medial_circumflex_femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.perforating": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.descending_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.popliteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.superior_medial_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.superior_lateral_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.middle_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.inferior_medial_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.inferior_lateral_genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.genicular_anastomosis": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.anterior_tibial": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.dorsalis_pedis": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.lateral_tarsal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.arcuate": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.dorsal_metatarsal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.dorsal_digital_foot": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.deep_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.posterior_tibial": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.fibular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.medial_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.lateral_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.deep_plantar_arch": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.plantar_metatarsal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.common_plantar_digital": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.proper_plantar_digital": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.superior_gluteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.inferior_gluteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "artery.obturator": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.deep_femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.lateral_circumflex_femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.medial_circumflex_femoral": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.perforating": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.popliteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.genicular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.anterior_tibial": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.posterior_tibial": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.fibular": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.medial_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.lateral_plantar": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.plantar_venous_arch": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.plantar_metatarsal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.plantar_digital": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.superior_gluteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.inferior_gluteal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.dorsal_venous_arch_foot": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.dorsal_metatarsal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.dorsal_digital_foot": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.intercapitular_foot": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.great_saphenous": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.external_pudendal": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.superficial_epigastric": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ],
+  "vein.small_saphenous": [
+   "wp-anatomy-mnemonics",
+   "tma-lower-limb-arteries",
+   "tma-lower-limb-veins"
+  ]
+ }
+}

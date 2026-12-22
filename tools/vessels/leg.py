@@ -1,0 +1,88 @@
+"""Leg vessels (arteries and veins of the lower limb), right side; the left is the mirrored ghost like the leg muscles
+and nerves.
+
+The list follows the Y Hà Nội chapter "Mạch máu chi trên và mạch máu chi dưới" (2.1 Các động mạch: đùi, khoeo, chày
+trước, mu chân, chày sau, gan chân, mông trên, mông dưới, bịt; 2.2 Các tĩnh mạch: sâu, nông); the VTT lecture teaches
+the limb vessels in its chapter 7 too (figures 7.11 to 7.15), but that chapter's text cannot be read from here.
+
+PARTS: part id -> source pieces. The first piece is the vessel itself; the others are its named branches ("nhánh ..."),
+kept in the same part and shown as its landmarks, the way a nerve's branches are. A named artery or vein ("động mạch
+...", "tĩnh mạch ...") is a part of its own. "built:<id>" = drawn here from sources because Z-Anatomy has no such
+curve (tools/vessels/build_paths.py BUILT)."""
+
+ARTERIES = [
+    # 2.1.1 động mạch đùi
+    ('artery.femoral_r', ['Femoral artery.r']),
+    ('artery.superficial_epigastric_r', ['Superficial epigastric artery.r']),
+    ('artery.superficial_external_pudendal_r', ['Superficial external pudendal artery.r']),
+    ('artery.deep_external_pudendal_r', ['Deep external pudendal artery.r']),
+    ('artery.deep_femoral_r', ['Deep femoral artery.r']),
+    ('artery.lateral_circumflex_femoral_r', ['Lateral circumflex femoral artery.r', 'Descending branch of lateral circumflex femoral artery']),
+    ('artery.medial_circumflex_femoral_r', ['Medial circumflex femoral artery.r']),
+    ('artery.perforating_r', ['Perforating femoral arteries.r']),
+    # (Z-Anatomy keeps it inside its "Superior medial genicular artery": the two lines from the femoral artery at the
+    #  adductor hiatus, down through vastus medialis to the medial side of the knee)
+    ('artery.descending_genicular_r', ['Superior medial genicular artery.r#0,1']),
+    # 2.1.2 động mạch khoeo
+    ('artery.popliteal_r', ['Popliteal artery.r']),
+    ('artery.superior_medial_genicular_r', ['Superior medial genicular artery.r#2']),
+    ('artery.superior_lateral_genicular_r', ['Superior lateral genicular artery.r']),
+    ('artery.middle_genicular_r', ['Middle genicular artery.r']),
+    ('artery.inferior_medial_genicular_r', ['Inferior medial genicular artery.r']),
+    ('artery.inferior_lateral_genicular_r', ['Inferior lateral genicular artery.r']),
+    ('artery.genicular_anastomosis_r', ['Patellar anastomosis.r']),
+    # 2.1.3 động mạch chày trước, 2.1.4 động mạch mu chân
+    ('artery.anterior_tibial_r', ['Anterior tibial artery.r']),
+    ('artery.dorsalis_pedis_r', ['Dorsalis pedis artery.r']),
+    ('artery.lateral_tarsal_r', ['Lateral tarsal artery.r']),
+    ('artery.arcuate_r', ['Arcuate artery.r']),
+    ('artery.dorsal_metatarsal_r', ['Dorsal metatarsal arteries.r']),
+    ('artery.dorsal_digital_foot_r', ['Dorsal digital arteries of foot.r']),
+    ('artery.deep_plantar_r', ['Deep plantar artery.r']),
+    # 2.1.5 động mạch chày sau
+    ('artery.posterior_tibial_r', ['Posterior tibial artery.r', 'Calcaneal branches of posterior tibial artery.r']),
+    ('artery.fibular_r', ['Fibular artery.r', 'Calcaneal branches of fibular artery.r']),
+    # 2.1.6 các động mạch gan chân
+    ('artery.medial_plantar_r', ['Medial plantar artery.r', 'Superficial branch of medial plantar artery.r']),
+    ('artery.lateral_plantar_r', ['Lateral plantar artery.r']),
+    ('artery.deep_plantar_arch_r', ['Plantar arch.r']),
+    ('artery.plantar_metatarsal_r', ['Plantar metatarsal arteries.r', 'Perforating branches of plantar metatarsal arteries.r']),
+    ('artery.common_plantar_digital_r', ['Common plantar digital arteries.r']),
+    ('artery.proper_plantar_digital_r', ['Proper plantar digital arteries.r']),
+    # 2.1.7 to 2.1.9: the branches of the internal iliac artery to the lower limb
+    ('artery.superior_gluteal_r', ['Superior gluteal artery.r']),
+    ('artery.inferior_gluteal_r', ['Inferior gluteal artery.r']),
+    ('artery.obturator_r', ['Obturator artery.r']),
+]
+
+VEINS = [
+    # 2.2.1 các tĩnh mạch sâu (they run with the arteries and carry their names)
+    ('vein.femoral_r', ['Femoral vein.r']),
+    ('vein.deep_femoral_r', ['Deep femoral vein.r']),
+    ('vein.lateral_circumflex_femoral_r', ['Lateral circumflex femoral veins.r']),
+    ('vein.medial_circumflex_femoral_r', ['Medial circumflex femoral veins.r']),
+    ('vein.perforating_r', ['Perforating veins.r']),
+    ('vein.popliteal_r', ['Popliteal vein.r']),
+    ('vein.genicular_r', ['Genicular veins.r']),
+    ('vein.anterior_tibial_r', ['Anterior tibial veins.r']),
+    ('vein.posterior_tibial_r', ['Posterior tibial veins.r']),
+    ('vein.fibular_r', ['Fibular veins.r']),
+    ('vein.medial_plantar_r', ['Medial plantar veins.r']),
+    ('vein.lateral_plantar_r', ['Lateral plantar veins.r']),
+    ('vein.plantar_venous_arch_r', ['Plantar venous arch.r']),
+    ('vein.plantar_metatarsal_r', ['Plantar metatarsal veins.r']),
+    ('vein.plantar_digital_r', ['Plantar digital veins.r']),
+    ('vein.superior_gluteal_r', ['Superior gluteal veins.r']),
+    ('vein.inferior_gluteal_r', ['Inferior gluteal veins.r']),
+    # 2.2.2 các tĩnh mạch nông
+    ('vein.dorsal_venous_arch_foot_r', ['Dorsal venous arch of foot.r']),
+    ('vein.dorsal_metatarsal_r', ['Dorsal metatarsal veins.r']),
+    ('vein.dorsal_digital_foot_r', ['Dorsal digital veins of foot.r']),
+    ('vein.intercapitular_foot_r', ['Intercapitular veins of foot.r']),
+    ('vein.great_saphenous_r', ['Great saphenous vein.r']),
+    ('vein.external_pudendal_r', ['External pudendal veins.r']),
+    ('vein.superficial_epigastric_r', ['Superficial epigastric vein.r']),
+    ('vein.small_saphenous_r', ['Small saphenous vein.r']),
+]
+
+PARTS = ARTERIES + VEINS

@@ -1,0 +1,840 @@
+{
+ "version": 1,
+ "pack": "lower_limb_vessels",
+ "about": "vessel -> vessel (branch_of, continuation_of, tributary_of) and muscle -> artery (supplied_by); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.artery.femoral.continuation_of.artery.external_iliac",
+   "type": "continuation_of",
+   "a": "artery.femoral",
+   "b": "artery.external_iliac",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_femoral.origin"
+  },
+  {
+   "id": "r.artery.superficial_epigastric.branch_of.artery.femoral",
+   "type": "branch_of",
+   "a": "artery.superficial_epigastric",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superficial_epigastric.origin"
+  },
+  {
+   "id": "r.artery.superficial_external_pudendal.branch_of.artery.femoral",
+   "type": "branch_of",
+   "a": "artery.superficial_external_pudendal",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superficial_external_pudendal.origin"
+  },
+  {
+   "id": "r.artery.deep_external_pudendal.branch_of.artery.femoral",
+   "type": "branch_of",
+   "a": "artery.deep_external_pudendal",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_deep_external_pudendal.origin"
+  },
+  {
+   "id": "r.artery.deep_femoral.branch_of.artery.femoral",
+   "type": "branch_of",
+   "a": "artery.deep_femoral",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_deep_femoral.origin"
+  },
+  {
+   "id": "r.artery.lateral_circumflex_femoral.branch_of.artery.deep_femoral",
+   "type": "branch_of",
+   "a": "artery.lateral_circumflex_femoral",
+   "b": "artery.deep_femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_lateral_circumflex_femoral.origin"
+  },
+  {
+   "id": "r.artery.medial_circumflex_femoral.branch_of.artery.deep_femoral",
+   "type": "branch_of",
+   "a": "artery.medial_circumflex_femoral",
+   "b": "artery.deep_femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_medial_circumflex_femoral.origin"
+  },
+  {
+   "id": "r.artery.perforating.branch_of.artery.deep_femoral",
+   "type": "branch_of",
+   "a": "artery.perforating",
+   "b": "artery.deep_femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_perforating.origin"
+  },
+  {
+   "id": "r.artery.descending_genicular.branch_of.artery.femoral",
+   "type": "branch_of",
+   "a": "artery.descending_genicular",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_descending_genicular.origin"
+  },
+  {
+   "id": "r.artery.popliteal.continuation_of.artery.femoral",
+   "type": "continuation_of",
+   "a": "artery.popliteal",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_popliteal.origin"
+  },
+  {
+   "id": "r.artery.superior_medial_genicular.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.superior_medial_genicular",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superior_medial_genicular.origin"
+  },
+  {
+   "id": "r.artery.superior_lateral_genicular.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.superior_lateral_genicular",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superior_lateral_genicular.origin"
+  },
+  {
+   "id": "r.artery.middle_genicular.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.middle_genicular",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_middle_genicular.origin"
+  },
+  {
+   "id": "r.artery.inferior_medial_genicular.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.inferior_medial_genicular",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_inferior_medial_genicular.origin"
+  },
+  {
+   "id": "r.artery.inferior_lateral_genicular.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.inferior_lateral_genicular",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_inferior_lateral_genicular.origin"
+  },
+  {
+   "id": "r.artery.anterior_tibial.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.anterior_tibial",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_anterior_tibial.origin"
+  },
+  {
+   "id": "r.artery.posterior_tibial.branch_of.artery.popliteal",
+   "type": "branch_of",
+   "a": "artery.posterior_tibial",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_posterior_tibial.origin"
+  },
+  {
+   "id": "r.artery.dorsalis_pedis.continuation_of.artery.anterior_tibial",
+   "type": "continuation_of",
+   "a": "artery.dorsalis_pedis",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_dorsalis_pedis.origin"
+  },
+  {
+   "id": "r.artery.lateral_tarsal.branch_of.artery.dorsalis_pedis",
+   "type": "branch_of",
+   "a": "artery.lateral_tarsal",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_lateral_tarsal.origin"
+  },
+  {
+   "id": "r.artery.arcuate.branch_of.artery.dorsalis_pedis",
+   "type": "branch_of",
+   "a": "artery.arcuate",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_arcuate.origin"
+  },
+  {
+   "id": "r.artery.dorsal_metatarsal.branch_of.artery.arcuate",
+   "type": "branch_of",
+   "a": "artery.dorsal_metatarsal",
+   "b": "artery.arcuate",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_dorsal_metatarsal.origin"
+  },
+  {
+   "id": "r.artery.dorsal_metatarsal.branch_of.artery.dorsalis_pedis",
+   "type": "branch_of",
+   "a": "artery.dorsal_metatarsal",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_dorsal_metatarsal.origin"
+  },
+  {
+   "id": "r.artery.dorsal_digital_foot.branch_of.artery.dorsal_metatarsal",
+   "type": "branch_of",
+   "a": "artery.dorsal_digital_foot",
+   "b": "artery.dorsal_metatarsal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_dorsal_digital_foot.origin"
+  },
+  {
+   "id": "r.artery.deep_plantar.branch_of.artery.dorsalis_pedis",
+   "type": "branch_of",
+   "a": "artery.deep_plantar",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_deep_plantar.origin"
+  },
+  {
+   "id": "r.artery.fibular.branch_of.artery.posterior_tibial",
+   "type": "branch_of",
+   "a": "artery.fibular",
+   "b": "artery.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_fibular.origin"
+  },
+  {
+   "id": "r.artery.medial_plantar.branch_of.artery.posterior_tibial",
+   "type": "branch_of",
+   "a": "artery.medial_plantar",
+   "b": "artery.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_medial_plantar.origin"
+  },
+  {
+   "id": "r.artery.lateral_plantar.branch_of.artery.posterior_tibial",
+   "type": "branch_of",
+   "a": "artery.lateral_plantar",
+   "b": "artery.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_lateral_plantar.origin"
+  },
+  {
+   "id": "r.artery.deep_plantar_arch.continuation_of.artery.lateral_plantar",
+   "type": "continuation_of",
+   "a": "artery.deep_plantar_arch",
+   "b": "artery.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_deep_plantar_arch.origin"
+  },
+  {
+   "id": "r.artery.plantar_metatarsal.branch_of.artery.deep_plantar_arch",
+   "type": "branch_of",
+   "a": "artery.plantar_metatarsal",
+   "b": "artery.deep_plantar_arch",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_plantar_metatarsal.origin"
+  },
+  {
+   "id": "r.artery.common_plantar_digital.branch_of.artery.plantar_metatarsal",
+   "type": "branch_of",
+   "a": "artery.common_plantar_digital",
+   "b": "artery.plantar_metatarsal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_common_plantar_digital.origin"
+  },
+  {
+   "id": "r.artery.proper_plantar_digital.branch_of.artery.common_plantar_digital",
+   "type": "branch_of",
+   "a": "artery.proper_plantar_digital",
+   "b": "artery.common_plantar_digital",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_proper_plantar_digital.origin"
+  },
+  {
+   "id": "r.artery.superior_gluteal.branch_of.artery.internal_iliac",
+   "type": "branch_of",
+   "a": "artery.superior_gluteal",
+   "b": "artery.internal_iliac",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superior_gluteal.origin"
+  },
+  {
+   "id": "r.artery.inferior_gluteal.branch_of.artery.internal_iliac",
+   "type": "branch_of",
+   "a": "artery.inferior_gluteal",
+   "b": "artery.internal_iliac",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_inferior_gluteal.origin"
+  },
+  {
+   "id": "r.artery.obturator.branch_of.artery.internal_iliac",
+   "type": "branch_of",
+   "a": "artery.obturator",
+   "b": "artery.internal_iliac",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_obturator.origin"
+  },
+  {
+   "id": "r.vein.femoral.continuation_of.vein.popliteal",
+   "type": "continuation_of",
+   "a": "vein.femoral",
+   "b": "vein.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_femoral.origin"
+  },
+  {
+   "id": "r.vein.deep_femoral.tributary_of.vein.femoral",
+   "type": "tributary_of",
+   "a": "vein.deep_femoral",
+   "b": "vein.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_deep_femoral.origin"
+  },
+  {
+   "id": "r.vein.lateral_circumflex_femoral.tributary_of.vein.femoral",
+   "type": "tributary_of",
+   "a": "vein.lateral_circumflex_femoral",
+   "b": "vein.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_lateral_circumflex_femoral.origin"
+  },
+  {
+   "id": "r.vein.medial_circumflex_femoral.tributary_of.vein.femoral",
+   "type": "tributary_of",
+   "a": "vein.medial_circumflex_femoral",
+   "b": "vein.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_medial_circumflex_femoral.origin"
+  },
+  {
+   "id": "r.vein.perforating.tributary_of.vein.deep_femoral",
+   "type": "tributary_of",
+   "a": "vein.perforating",
+   "b": "vein.deep_femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_perforating.origin"
+  },
+  {
+   "id": "r.vein.genicular.tributary_of.vein.popliteal",
+   "type": "tributary_of",
+   "a": "vein.genicular",
+   "b": "vein.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_genicular.origin"
+  },
+  {
+   "id": "r.vein.anterior_tibial.tributary_of.vein.popliteal",
+   "type": "tributary_of",
+   "a": "vein.anterior_tibial",
+   "b": "vein.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_anterior_tibial.origin"
+  },
+  {
+   "id": "r.vein.posterior_tibial.tributary_of.vein.popliteal",
+   "type": "tributary_of",
+   "a": "vein.posterior_tibial",
+   "b": "vein.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_posterior_tibial.origin"
+  },
+  {
+   "id": "r.vein.fibular.tributary_of.vein.posterior_tibial",
+   "type": "tributary_of",
+   "a": "vein.fibular",
+   "b": "vein.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_fibular.origin"
+  },
+  {
+   "id": "r.vein.medial_plantar.tributary_of.vein.posterior_tibial",
+   "type": "tributary_of",
+   "a": "vein.medial_plantar",
+   "b": "vein.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_medial_plantar.origin"
+  },
+  {
+   "id": "r.vein.lateral_plantar.tributary_of.vein.posterior_tibial",
+   "type": "tributary_of",
+   "a": "vein.lateral_plantar",
+   "b": "vein.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_lateral_plantar.origin"
+  },
+  {
+   "id": "r.vein.plantar_metatarsal.tributary_of.vein.plantar_venous_arch",
+   "type": "tributary_of",
+   "a": "vein.plantar_metatarsal",
+   "b": "vein.plantar_venous_arch",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_plantar_metatarsal.origin"
+  },
+  {
+   "id": "r.vein.plantar_digital.tributary_of.vein.plantar_metatarsal",
+   "type": "tributary_of",
+   "a": "vein.plantar_digital",
+   "b": "vein.plantar_metatarsal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_plantar_digital.origin"
+  },
+  {
+   "id": "r.vein.superior_gluteal.tributary_of.vein.internal_iliac",
+   "type": "tributary_of",
+   "a": "vein.superior_gluteal",
+   "b": "vein.internal_iliac",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_superior_gluteal.origin"
+  },
+  {
+   "id": "r.vein.inferior_gluteal.tributary_of.vein.internal_iliac",
+   "type": "tributary_of",
+   "a": "vein.inferior_gluteal",
+   "b": "vein.internal_iliac",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_inferior_gluteal.origin"
+  },
+  {
+   "id": "r.vein.great_saphenous.tributary_of.vein.femoral",
+   "type": "tributary_of",
+   "a": "vein.great_saphenous",
+   "b": "vein.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_great_saphenous.origin"
+  },
+  {
+   "id": "r.vein.external_pudendal.tributary_of.vein.great_saphenous",
+   "type": "tributary_of",
+   "a": "vein.external_pudendal",
+   "b": "vein.great_saphenous",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_external_pudendal.origin"
+  },
+  {
+   "id": "r.vein.superficial_epigastric.tributary_of.vein.great_saphenous",
+   "type": "tributary_of",
+   "a": "vein.superficial_epigastric",
+   "b": "vein.great_saphenous",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_superficial_epigastric.origin"
+  },
+  {
+   "id": "r.vein.small_saphenous.tributary_of.vein.popliteal",
+   "type": "tributary_of",
+   "a": "vein.small_saphenous",
+   "b": "vein.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_small_saphenous.origin"
+  },
+  {
+   "id": "r.vein.dorsal_metatarsal.tributary_of.vein.dorsal_venous_arch_foot",
+   "type": "tributary_of",
+   "a": "vein.dorsal_metatarsal",
+   "b": "vein.dorsal_venous_arch_foot",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_dorsal_metatarsal.origin"
+  },
+  {
+   "id": "r.vein.dorsal_digital_foot.tributary_of.vein.dorsal_metatarsal",
+   "type": "tributary_of",
+   "a": "vein.dorsal_digital_foot",
+   "b": "vein.dorsal_metatarsal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_dorsal_digital_foot.origin"
+  },
+  {
+   "id": "r.muscle.gluteus_maximus.supplied_by.artery.superior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.gluteus_maximus",
+   "b": "artery.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.gluteus_maximus.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.gluteus_maximus.supplied_by.artery.inferior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.gluteus_maximus",
+   "b": "artery.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.gluteus_maximus.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.gluteus_medius.supplied_by.artery.superior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.gluteus_medius",
+   "b": "artery.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.gluteus_medius.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.gluteus_minimus.supplied_by.artery.superior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.gluteus_minimus",
+   "b": "artery.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.gluteus_minimus.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.tensor_fasciae_latae.supplied_by.artery.superior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.tensor_fasciae_latae",
+   "b": "artery.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.tensor_fasciae_latae.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.piriformis.supplied_by.artery.superior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.piriformis",
+   "b": "artery.superior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.piriformis.superior_gluteal"
+  },
+  {
+   "id": "r.muscle.piriformis.supplied_by.artery.inferior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.piriformis",
+   "b": "artery.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.piriformis.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.superior_gemellus.supplied_by.artery.inferior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.superior_gemellus",
+   "b": "artery.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.superior_gemellus.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.quadratus_femoris.supplied_by.artery.inferior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.quadratus_femoris",
+   "b": "artery.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.quadratus_femoris.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.obturator_externus.supplied_by.artery.obturator",
+   "type": "supplied_by",
+   "a": "muscle.obturator_externus",
+   "b": "artery.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.obturator_externus.obturator"
+  },
+  {
+   "id": "r.muscle.sartorius.supplied_by.artery.femoral",
+   "type": "supplied_by",
+   "a": "muscle.sartorius",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.sartorius.femoral"
+  },
+  {
+   "id": "r.muscle.rectus_femoris.supplied_by.artery.femoral",
+   "type": "supplied_by",
+   "a": "muscle.rectus_femoris",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.rectus_femoris.femoral"
+  },
+  {
+   "id": "r.muscle.vastus_lateralis.supplied_by.artery.femoral",
+   "type": "supplied_by",
+   "a": "muscle.vastus_lateralis",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.vastus_lateralis.femoral"
+  },
+  {
+   "id": "r.muscle.vastus_medialis.supplied_by.artery.femoral",
+   "type": "supplied_by",
+   "a": "muscle.vastus_medialis",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.vastus_medialis.femoral"
+  },
+  {
+   "id": "r.muscle.vastus_intermedius.supplied_by.artery.femoral",
+   "type": "supplied_by",
+   "a": "muscle.vastus_intermedius",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.vastus_intermedius.femoral"
+  },
+  {
+   "id": "r.muscle.pectineus.supplied_by.artery.obturator",
+   "type": "supplied_by",
+   "a": "muscle.pectineus",
+   "b": "artery.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.pectineus.obturator"
+  },
+  {
+   "id": "r.muscle.pectineus.supplied_by.artery.medial_circumflex_femoral",
+   "type": "supplied_by",
+   "a": "muscle.pectineus",
+   "b": "artery.medial_circumflex_femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.pectineus.medial_circumflex_femoral"
+  },
+  {
+   "id": "r.muscle.adductor_longus.supplied_by.artery.obturator",
+   "type": "supplied_by",
+   "a": "muscle.adductor_longus",
+   "b": "artery.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.adductor_longus.obturator"
+  },
+  {
+   "id": "r.muscle.adductor_brevis.supplied_by.artery.obturator",
+   "type": "supplied_by",
+   "a": "muscle.adductor_brevis",
+   "b": "artery.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.adductor_brevis.obturator"
+  },
+  {
+   "id": "r.muscle.adductor_magnus.supplied_by.artery.obturator",
+   "type": "supplied_by",
+   "a": "muscle.adductor_magnus",
+   "b": "artery.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.adductor_magnus.obturator"
+  },
+  {
+   "id": "r.muscle.gracilis.supplied_by.artery.obturator",
+   "type": "supplied_by",
+   "a": "muscle.gracilis",
+   "b": "artery.obturator",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.gracilis.obturator"
+  },
+  {
+   "id": "r.muscle.biceps_femoris.supplied_by.artery.inferior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.biceps_femoris",
+   "b": "artery.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.biceps_femoris.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.biceps_femoris.supplied_by.artery.perforating",
+   "type": "supplied_by",
+   "a": "muscle.biceps_femoris",
+   "b": "artery.perforating",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.biceps_femoris.perforating"
+  },
+  {
+   "id": "r.muscle.short_head_of_biceps_femoris.supplied_by.artery.perforating",
+   "type": "supplied_by",
+   "a": "muscle.short_head_of_biceps_femoris",
+   "b": "artery.perforating",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.short_head_of_biceps_femoris.perforating"
+  },
+  {
+   "id": "r.muscle.semitendinosus.supplied_by.artery.inferior_gluteal",
+   "type": "supplied_by",
+   "a": "muscle.semitendinosus",
+   "b": "artery.inferior_gluteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.semitendinosus.inferior_gluteal"
+  },
+  {
+   "id": "r.muscle.semitendinosus.supplied_by.artery.perforating",
+   "type": "supplied_by",
+   "a": "muscle.semitendinosus",
+   "b": "artery.perforating",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.semitendinosus.perforating"
+  },
+  {
+   "id": "r.muscle.semimembranosus.supplied_by.artery.perforating",
+   "type": "supplied_by",
+   "a": "muscle.semimembranosus",
+   "b": "artery.perforating",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.semimembranosus.perforating"
+  },
+  {
+   "id": "r.muscle.tibialis_anterior.supplied_by.artery.anterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.tibialis_anterior",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.tibialis_anterior.anterior_tibial"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_longus.supplied_by.artery.anterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.extensor_digitorum_longus",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.extensor_digitorum_longus.anterior_tibial"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_longus.supplied_by.artery.anterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.extensor_hallucis_longus",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.extensor_hallucis_longus.anterior_tibial"
+  },
+  {
+   "id": "r.muscle.fibularis_tertius.supplied_by.artery.anterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.fibularis_tertius",
+   "b": "artery.anterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.fibularis_tertius.anterior_tibial"
+  },
+  {
+   "id": "r.muscle.fibularis_longus.supplied_by.artery.fibular",
+   "type": "supplied_by",
+   "a": "muscle.fibularis_longus",
+   "b": "artery.fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.fibularis_longus.fibular"
+  },
+  {
+   "id": "r.muscle.fibularis_brevis.supplied_by.artery.fibular",
+   "type": "supplied_by",
+   "a": "muscle.fibularis_brevis",
+   "b": "artery.fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.fibularis_brevis.fibular"
+  },
+  {
+   "id": "r.muscle.soleus.supplied_by.artery.posterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.soleus",
+   "b": "artery.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.soleus.posterior_tibial"
+  },
+  {
+   "id": "r.muscle.popliteus.supplied_by.artery.popliteal",
+   "type": "supplied_by",
+   "a": "muscle.popliteus",
+   "b": "artery.popliteal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.popliteus.popliteal"
+  },
+  {
+   "id": "r.muscle.tibialis_posterior.supplied_by.artery.posterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.tibialis_posterior",
+   "b": "artery.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.tibialis_posterior.posterior_tibial"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_longus.supplied_by.artery.posterior_tibial",
+   "type": "supplied_by",
+   "a": "muscle.flexor_digitorum_longus",
+   "b": "artery.posterior_tibial",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.flexor_digitorum_longus.posterior_tibial"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_longus.supplied_by.artery.fibular",
+   "type": "supplied_by",
+   "a": "muscle.flexor_hallucis_longus",
+   "b": "artery.fibular",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.flexor_hallucis_longus.fibular"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum_brevis.supplied_by.artery.dorsalis_pedis",
+   "type": "supplied_by",
+   "a": "muscle.extensor_digitorum_brevis",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.extensor_digitorum_brevis.dorsalis_pedis"
+  },
+  {
+   "id": "r.muscle.extensor_hallucis_brevis.supplied_by.artery.dorsalis_pedis",
+   "type": "supplied_by",
+   "a": "muscle.extensor_hallucis_brevis",
+   "b": "artery.dorsalis_pedis",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.extensor_hallucis_brevis.dorsalis_pedis"
+  },
+  {
+   "id": "r.muscle.abductor_hallucis.supplied_by.artery.medial_plantar",
+   "type": "supplied_by",
+   "a": "muscle.abductor_hallucis",
+   "b": "artery.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.abductor_hallucis.medial_plantar"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_brevis.supplied_by.artery.medial_plantar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_digitorum_brevis",
+   "b": "artery.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.flexor_digitorum_brevis.medial_plantar"
+  },
+  {
+   "id": "r.muscle.flexor_hallucis_brevis.supplied_by.artery.medial_plantar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_hallucis_brevis",
+   "b": "artery.medial_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.flexor_hallucis_brevis.medial_plantar"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi.supplied_by.artery.lateral_plantar",
+   "type": "supplied_by",
+   "a": "muscle.abductor_digiti_minimi",
+   "b": "artery.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.abductor_digiti_minimi.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.quadratus_plantae.supplied_by.artery.lateral_plantar",
+   "type": "supplied_by",
+   "a": "muscle.quadratus_plantae",
+   "b": "artery.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.quadratus_plantae.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis.supplied_by.artery.lateral_plantar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_digiti_minimi_brevis",
+   "b": "artery.lateral_plantar",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.flexor_digiti_minimi_brevis.lateral_plantar"
+  },
+  {
+   "id": "r.muscle.adductor_hallucis.supplied_by.artery.deep_plantar_arch",
+   "type": "supplied_by",
+   "a": "muscle.adductor_hallucis",
+   "b": "artery.deep_plantar_arch",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.adductor_hallucis.deep_plantar_arch"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei.supplied_by.artery.dorsal_metatarsal",
+   "type": "supplied_by",
+   "a": "muscle.dorsal_interossei",
+   "b": "artery.dorsal_metatarsal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.dorsal_interossei.dorsal_metatarsal"
+  },
+  {
+   "id": "r.muscle.plantar_interossei.supplied_by.artery.plantar_metatarsal",
+   "type": "supplied_by",
+   "a": "muscle.plantar_interossei",
+   "b": "artery.plantar_metatarsal",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.plantar_interossei.plantar_metatarsal"
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,166 @@
+"""Step 2: vessel centre lines -> tubes, written as tools/muscles' raw.npz so the shared steps (decimate, bake, GLBs,
+checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRACT is set).
+
+1. Paths: Z-Anatomy's own centre lines (tools/vessels/dump_za.py), as drawn there. A piece "<object>#0,1" takes only
+   those lines of the object: Z-Anatomy's "Superior medial genicular artery" also holds the descending genicular
+   artery (its two lines that leave the femoral artery at the adductor hiatus and descend in vastus medialis).
+2. Thickness: Z-Anatomy gives every vessel its own radius along its length. It is kept, except
+   - where two independent measurement studies agree on a vessel's diameter at a level (SIZES in sizes.py, sources
+     beside each entry): there the tube gets that diameter, interpolated along the height between levels;
+   - at the start of a side branch, where Z-Anatomy flares the branch out to the width of its parent: the branch
+     is held to its own widest measured or drawn size beyond the flare (CAP in sizes.py).
+3. Vessels Z-Anatomy lacks are drawn from their textbook course (BUILT, built.py), placed on this model's own bones
+   and muscles.
+
+Run: /tmp/bvenv/bin/python -I tools/vessels/build_paths.py [ZA_LINES_JSON] [WORKDIR]
+     (LAYER=vessel REGION=lower_limb in the environment, as for tools/muscles)
+Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order),
+     WORKDIR/lines.json (per part: per piece: polylines [x, y, z, r]) for the landmark tool."""
+import sys, os, json
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(HERE, '..', 'muscles'))
+sys.path.insert(0, HERE)
+from config import PARTS, WORK as WORK_DEFAULT, REGION  # noqa: E402
+import sizes  # noqa: E402
+
+args = [a for a in sys.argv[1:] if not a.startswith('-')]
+ZA = args[0] if args else '/tmp/vessels_za_lines.json'
+WORK = args[1] if len(args) > 1 else WORK_DEFAULT
+os.makedirs(WORK, exist_ok=True)
+za = json.load(open(ZA))
+
+MIN_R = 0.0003   # the thinnest tube drawn (0.6 mm thick): Z-Anatomy's finest twigs end at 0.4 mm
+
+
+def sized(name, line, k):
+    """The polyline [x, y, z, r] of spline k of object `name`, with the measured sizes and the branch cap applied."""
+    a = np.array(line, dtype=float)
+    prof = sizes.SIZES.get(name) if k == 0 else None      # (k: 0 = the object's main, longest line)
+    if prof:
+        ys = [y for y, _ in prof]
+        top_first = ys[0] > ys[-1]
+        for i, (x, y, z, r) in enumerate(a):
+            lo, hi = (ys[-1], ys[0]) if top_first else (ys[0], ys[-1])
+            if y > hi or y < lo:
+                d = prof[0][1] if (y > hi) == top_first else prof[-1][1]
+                if d is not None:
+                    a[i, 3] = d / 2000
+                continue
+            j = next(j for j in range(len(prof) - 1) if min(ys[j], ys[j + 1]) <= y <= max(ys[j], ys[j + 1]))
+            (y0, d0), (y1, d1) = prof[j], prof[j + 1]
+            r0 = r if d0 is None else d0 / 2000
+            r1 = r if d1 is None else d1 / 2000
+            t = 0.0 if y0 == y1 else (y0 - y) / (y0 - y1)
+            a[i, 3] = (1 - t) * r0 + t * r1
+    cap = sizes.CAP.get(name)
+    if cap is not None:
+        a[:, 3] = np.minimum(a[:, 3], cap / 2000)
+    a[:, 3] = np.maximum(a[:, 3], MIN_R)
+    return a
+
+
+# ------------------------------------------------------------------ tubes (as tools/nerves/build_paths.py makes them)
+def spline(ctrl, step=0.002):
+    """Catmull-Rom through the control points, sampled about every `step` metres."""
+    P = np.asarray(ctrl, float)
+    P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        n = max(2, int(np.linalg.norm(p2 - p1) / step))
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    out.append(P[-2])
+    return np.array(out)
+
+
+def resample(a):
+    pts = [a[0]]
+    for p in a[1:]:
+        step = float(np.clip(3 * p[3], 0.0015, 0.005))
+        if np.linalg.norm(p[:3] - pts[-1][:3]) >= step:
+            pts.append(p)
+    if np.linalg.norm(a[-1][:3] - pts[-1][:3]) > 1e-6:
+        if len(pts) > 1 and np.linalg.norm(a[-1][:3] - pts[-1][:3]) < 0.0008:
+            pts[-1] = a[-1]
+        else:
+            pts.append(a[-1])
+    out = [pts[0]]   # long straight gaps get in-between rings (every <= 6 mm), so landmarks can be painted along them
+    for p, q in zip(pts[:-1], pts[1:]):
+        n = int(np.ceil(np.linalg.norm(q[:3] - p[:3]) / 0.006))
+        out += [(1 - t) * p + t * q for t in np.linspace(0, 1, max(n, 1) + 1)[1:]]
+    return np.array(out)
+
+
+def tube(a):
+    a = resample(np.asarray(a, float))
+    P, R = a[:, :3], a[:, 3]
+    if len(P) < 2:
+        return np.zeros((0, 3)), np.zeros((0, 3), int)
+    sides = 8 if R.max() < 0.001 else 12 if R.max() < 0.003 else 16     # (rounder where the vessel is wide)
+    T = np.gradient(P, axis=0)
+    T /= np.maximum(np.linalg.norm(T, axis=1), 1e-12)[:, None]
+    ref = np.array([0, 0, 1.0]) if abs(T[0] @ [0, 0, 1]) < 0.9 else np.array([1.0, 0, 0])
+    N = [np.cross(T[0], ref)]
+    N[0] /= np.linalg.norm(N[0])
+    for i in range(1, len(P)):   # parallel transport
+        n = N[-1] - (N[-1] @ T[i]) * T[i]
+        N.append(n / max(np.linalg.norm(n), 1e-12))
+    N = np.array(N)
+    B = np.cross(T, N)
+    ang = np.linspace(0, 2 * np.pi, sides, endpoint=False)
+    V = (P[:, None, :] + R[:, None, None] * (np.cos(ang)[None, :, None] * N[:, None, :] + np.sin(ang)[None, :, None] * B[:, None, :])).reshape(-1, 3)
+    F = []
+    for i in range(len(P) - 1):
+        for j in range(sides):
+            a0, a1 = i * sides + j, i * sides + (j + 1) % sides
+            b0, b1 = a0 + sides, a1 + sides
+            F += [[a0, b1, b0], [a0, a1, b1]]
+    c0, c1 = len(V), len(V) + 1   # caps
+    V = np.vstack([V, P[0], P[-1]])
+    last = (len(P) - 1) * sides
+    for j in range(sides):
+        F.append([c0, (j + 1) % sides, j])
+        F.append([c1, last + j, last + (j + 1) % sides])
+    return V, np.array(F, int)
+
+
+if any(x.startswith('built:') for _, pieces in PARTS for x in pieces):
+    import built
+    BUILT = built.lines(za, REGION, sized, spline)
+else:
+    BUILT = {}
+
+if __name__ == '__main__':
+    raw, report, lines_out = {}, {}, {}
+    for pid, pieces in PARTS:
+        vs, fs, off, info, plines = [], [], 0, [], {}
+        for name in pieces:
+            if name.startswith('built:'):
+                ls = BUILT[name[6:]]
+            else:
+                # "<object>#1,2": only those lines of the object (Z-Anatomy's order), where one object holds two vessels
+                obj, _, pick = name.partition('#')
+                src = za[obj]['lines']
+                keep = [int(k) for k in pick.split(',')] if pick else list(range(len(src)))
+                km = max(keep, key=lambda k: len(src[k]))
+                order = [km] + [k for k in keep if k != km]
+                ls = [sized(name, src[k], 0 if k == km else 1) for k in order if len(src[k]) > 1]
+            plines[name] = [np.round(np.asarray(l), 6).tolist() for l in ls]
+            n0 = t0 = 0
+            for l in ls:
+                v, f = tube(l)
+                vs.append(v); fs.append(f + off); off += len(v); n0 += len(v); t0 += len(f)
+            info.append({'object': name, 'vertices': int(n0), 'triangles': int(t0), 'lines': len(ls),
+                         'built': name.startswith('built:'), 'sized': name in sizes.SIZES, 'capped': name in sizes.CAP})
+        raw[pid + '__v'] = np.concatenate(vs)
+        raw[pid + '__f'] = np.concatenate(fs).astype(np.int32)
+        report[pid] = info
+        lines_out[pid] = plines
+    np.savez_compressed(os.path.join(WORK, 'raw.npz'), **raw)
+    json.dump(report, open(os.path.join(WORK, 'raw_report.json'), 'w'), indent=1)
+    json.dump(lines_out, open(os.path.join(WORK, 'lines.json'), 'w'))
+    print('parts', len(PARTS), 'triangles', sum(len(raw[p + '__f']) for p, _ in PARTS), '->', WORK)
