@@ -440,7 +440,7 @@ html.t-wait [data-t] { visibility: hidden; }
 @media (max-width: 600px) { #hint.under-views { font-size: 17px; padding: 12px 18px 12px 14px; } #hint.under-views::before { width: 28px; height: 28px; } }
 #hint.under-views:has(~ #notice:not([hidden])) { bottom: auto; }
 #notice.has-action { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; }
-#notice.has-action button { background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
+#notice.has-action button { flex: none; white-space: nowrap; background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
 .loading {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5;
   color: var(--muted); font-size: 15px; pointer-events: none; transition: opacity 250ms;
@@ -843,10 +843,12 @@ html.no3d #section-list { display: none; }
 .motion-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 
 /* the layer toggles in the view (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer) */
-#layer-bar { position: absolute; z-index: 9; /* with the 3D view's own controls, under the card, drawer, notes and menus (2026-12-18) */ top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
+/* (2026-12-22: under the top bar however many rows it takes: in a narrow window, Split View or a phone, the view row is a
+   second row and lay over these buttons. Chips that do not fit in one line go on to the next, whole) */
+#layer-bar { position: absolute; z-index: 9; /* with the 3D view's own controls, under the card, drawer, notes and menus (2026-12-18) */ top: max(calc(var(--safe-t) + 74px), calc(var(--bar-b, 62px) + 12px)); left: calc(var(--safe-l) + 12px); max-width: calc(100% - var(--safe-l) - var(--safe-r) - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
 #layer-bar[hidden] { display: none; }
 /* a cut view ("See inside"): what is cut open, and the way back to the model */
-#cut-bar { position: absolute; z-index: 9; top: calc(var(--safe-t) + 74px); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; padding: 5px; border-radius: 26px; }
+#cut-bar { position: absolute; z-index: 9; top: max(calc(var(--safe-t) + 74px), calc(var(--bar-b, 62px) + 12px)); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; padding: 5px; border-radius: 26px; }
 #cut-bar[hidden] { display: none; }
 /* the open parts panel covers the left edge: the bar moves beside it, so that Close can always be tapped */
 body:has(#parts-drawer:not([hidden])) #cut-bar { left: min(calc(var(--safe-l) + var(--drawer-w, 300px) + 12px), calc(100% - 150px)); }
@@ -854,7 +856,7 @@ body:has(#parts-drawer:not([hidden])) #cut-bar { left: min(calc(var(--safe-l) + 
 #card .card-actions #btn-inside { grid-column: 1 / -1; background: var(--hl); color: #fff; font-weight: 650; border-color: transparent; }
 #card .card-actions #btn-inside[hidden] { display: none; }
 .layer-bar-k { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
-.layer-bar-chip, .layer-bar-cover { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+.layer-bar-chip, .layer-bar-cover { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
 .layer-bar-chip.on, .layer-bar-cover.on { background: var(--on-bg); color: var(--on-text); border-color: transparent; font-weight: 650; }
 .layer-bar-chip .tick:empty, .layer-bar-cover .tick:empty, .layer-bar-cover[hidden] { display: none; }
 .layer-bar-cover { margin-left: 6px; }

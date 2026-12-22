@@ -86,7 +86,13 @@ uniform vec3 uBase;
 uniform vec3 uTendonCol;   // pale tendon tone, its shade, and how far a tendon goes towards them
 uniform vec3 uTendonShade;
 uniform float uTendonK;
-uniform float uSmooth;     // 1 = smooth light and shade (muscles), 0 = the flat cel tones
+uniform vec2 uSmoothAB;    // smooth shading: the light in full shade, and what the light adds
+uniform float uSmoothN;    // smooth shading: share of the ordinary normal (the rest is the shape normal)
+uniform float uSutN;       // smooth shading: 1 = the shape normal alone beside a suture (the bones of the vault)
+uniform float uSmoothWarm; // smooth shading: 1 = shade towards the part's own shade tone (all but muscles)
+uniform float uHollowSoft; // smooth shading: half width of the soft edge of the hollow tone (in the hollow measure)
+uniform float uSmooth;     // 1 = smooth light and shade (every layer), 0 = the flat cel tones (cut views)
+uniform float uBackLit;    // smooth shading: 1 = the inner face of a surface is lit like its outer face (soft tissue)
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
 uniform vec3 uCavity;
@@ -272,30 +278,48 @@ void main() {
   sut *= smoothstep( uSutRise * 0.75, uSutRise, zg / max( mmPx, 1e-6 ) * 6.0 );
   // (inside cavities too: there they show how the walls' bones join)
   col = mix( col, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) );
-  // looking into a part from the inside (through an opening): deep; a lighter deep when
-  // the part is shown alone, the shade on teeth
-  // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
+  // smooth light and shade (person 2026-12-21: muscles first, the flat tones hid their sculpted bellies and fibres;
+  // 2026-12-22: every layer): the part's tone times a soft light from the ordinary normal, so bulges, grooves and
+  // fibres read as form. Deep cavities keep their deep tone and the sutures their lines.
+  // (bones: part of the way to the shape normal, which evens out the facets of large triangles; the ordinary one
+  // alone where the two face away from each other: their mean has no direction there. Beside a suture of the vault
+  // the shape normal alone (tools/suture_normals): the ordinary one leans into the teeth of the suture there, which
+  // reach up to 6 mm from it, and up to 15 mm from the middle of the skull between the two parietals)
+  float ns = max( uSmoothN, 1.0 - smoothstep( 0.0, 0.4, dot( n, normalize( vG ) ) ) );
+  ns *= mix( 1.0, smoothstep( 0.1, 1.0, min( vAux.z, mix( 1.0, mid * 0.4, uMidBand ) ) ), uSutN );
+  vec3 gs = normalize( mix( vN, vG, ns ) ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
+  float dl = dot( gs, uLightDir );
+  float sh = mix( 1.0, uSmoothAB.x + uSmoothAB.y * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
+  float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
+  // (bones, teeth, ligaments, nerves: from the part's own warm shade tone to its base tone, so that the side away
+  // from the light keeps the colour of the part and does not go grey)
+  float lw = pow( max( dl, 0.0 ), 0.8 );
+  vec3 sm = mix( uBase * sh, mix( uShade * 0.86, uBase * 1.05, lw ), uSmoothWarm ) + gl2;
+  // hollows (eye sockets, nose): a clear step darker, still under the light
+  // (a soft edge on bones: the flat look's hard edge of the hollow tone reads as a flat patch under smooth light)
+  float hs = mix( hollow, ( 1.0 - smoothstep( uHollowT - uHollowSoft, uHollowT + uHollowSoft, y ) ) * ( 1.0 - uIso ) * uCavK, uSmoothWarm );
+  sm = mix( sm, mix( uMid * ( 0.25 + 0.7 * sh ), mix( uShade * 0.62, uMid * 0.9, lw ), uSmoothWarm ), hs * uHollowMid );
+  sm = mix( sm, deep * ( 0.8 + 0.2 * sh ), cav * uCavShow );
+  sm = mix( sm, uLine, sut * uSutK * ( 1.0 - uIso ) * ( 1.0 - uApart ) );
+  col = mix( col, sm, uSmooth );
   // a tissue's mottle (marrow: islands of fat in red marrow, a little unevenness in yellow marrow)
   if ( uMottle > 0.0 ) {
     vec3 q = vMPos * uMottleScale;
     float m = vnoise( q ) * 0.65 + vnoise( q * 2.7 + 11.0 ) * 0.35;
     col = mix( col, col * uMottleTint, smoothstep( 0.45, 0.75, m ) * uMottle );
   }
-  // muscles are shaded smoothly (person 2026-12-21: the flat tones hid the sculpted bellies and fibres): the
-  // part's tone times a soft light from the ordinary normal, so bulges, grooves and fibres read as form
-  vec3 gs = normalize( vG ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
-  float dl = dot( gs, uLightDir );
-  float sh = mix( 1.0, 0.20 + 1.22 * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
-  float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
-  col = mix( col, uBase * sh + gl2, uSmooth );
   // tendons and aponeuroses of a muscle: pale, as textbook figures draw them (person 2026-12-21); the pale tone
   // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
   col = mix( col, mix( uTendonShade, uTendonCol, lit ) * sh + gl2, uTendonK * aaStep( 0.5, vTendon ) );
+  // looking into a part from the inside (through an opening): deep; a lighter deep when
+  // the part is shown alone, the shade on teeth
+  // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
-  // (a muscle's inner side, seen in a fold or through an opening: its own colour in deep shade; the cel shade is purple on red)
-  back = mix( back, uBase * 0.35, uSmooth );
   // (the inner face of a tendon or an aponeurosis is pale too)
   back = mix( back, mix( uTendonShade, uTendonCol, 0.6 ), uTendonK * aaStep( 0.5, vTendon ) );
+  // (soft tissue under smooth light: the inner face takes the same light as the outer one. Its thin sheets cross here
+  // and there on the lighter models, and a flat inside tone reads as a dark patch on the muscle or ligament)
+  back = mix( back, col, uBackLit * uSmooth );
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
   // look development (debug=x|y|z|w): the channel in coloured steps of 0.1, white at 1
@@ -440,6 +464,12 @@ export function makeCelMaterial( isTooth, style, debug ) {
       uTendonShade: { value: new THREE.Color( '#CFC5B6' ) },
       uTendonK: { value: 0.86 },
       uSmooth: { value: 0 },
+      uHollowSoft: { value: 0.18 },
+      uSmoothWarm: { value: 0 },
+      uSmoothN: { value: 1 },
+      uSutN: { value: 0 },
+      uBackLit: { value: 0 },
+      uSmoothAB: { value: new THREE.Vector2( 0.20, 1.22 ) },
       uMid: { value: new THREE.Color() },
       uShade: { value: new THREE.Color() },
       uCavity: { value: new THREE.Color() },

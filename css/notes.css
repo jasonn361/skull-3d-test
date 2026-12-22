@@ -409,13 +409,15 @@ textarea.np-box-edit::placeholder { color: #8a94a6; opacity: 1; }
 }
 @media (max-width: 759px) { #np-share-panel { left: 8px !important; right: 8px; width: auto; max-width: none; } }
 
-/* while a note page is open a notice sits just under the tool row, at the right */
+/* while a note page is open a notice sits just under the bar's two rows, at the right */
 html.np-open #notice {
-  left: auto; right: calc(var(--safe-r) + 12px); bottom: auto; top: calc(var(--safe-t) + 76px); transform: none;
+  left: auto; right: calc(var(--safe-r) + 12px); bottom: auto; top: calc(var(--safe-t) + 140px); transform: none;
   max-width: min(440px, calc(100% - 24px)); text-align: left; border-radius: 14px; background: var(--panel-solid);
 }
-/* (under 1000 px the bar has two rows: audit idea 5) */
-@media (max-width: 999px) { html.np-open #notice { top: calc(var(--safe-t) + 140px); } }
+/* (its "New page" while the 3D's own buttons are up there: at the bottom, where the app's other messages are) */
+html.np-open:has(#note-page.np-full-on, #note-page.np-split3-v) #notice:has(.np-to-new) {
+  top: auto; bottom: calc(var(--safe-b) + 20px); left: 50%; right: auto; transform: translateX(-50%);
+}
 html.np-open #hint { display: none; }
 
 /* upright: My notes is a sheet at the bottom, where the card's sheet is */

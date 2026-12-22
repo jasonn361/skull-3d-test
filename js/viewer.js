@@ -568,8 +568,20 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
-      // muscles are shaded smoothly; ?smooth=all|none is a look preview for the other layers (not a setting)
-      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'all' ? 1 : sm === 'none' ? 0 : def.material === 'muscle' ? 1 : 0; }
+      // every layer is shaded smoothly (person, 2026-12-22); the cut views of "See inside" stay flat, as textbook
+      // diagrams of a cut are drawn. ?smooth=none shows the flat look (a look check, not a setting)
+      const flatLook = this.section.cutOf || new URLSearchParams( location.search ).get( 'smooth' ) === 'none';
+      mat.uniforms.uSmooth.value = flatLook ? 0 : 1;
+      if ( def.material !== 'muscle' ) {
+        // (all but muscles: a softer light, and the shade in the part's own warm tone)
+        mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 );
+        mat.uniforms.uSmoothWarm.value = 1;
+      }
+      // (bones and teeth: half of the shape normal, which evens out the facets of large triangles. Not the layers
+      // that bend in Play: muscle_motion.js turns their ordinary normal along, the shape normal stays as it was)
+      if ( isTooth || def.material === 'bone' ) mat.uniforms.uSmoothN.value = 0.5;
+      // (soft tissue: both faces of its thin sheets are lit; into a bone one looks through an opening, which stays deep)
+      else mat.uniforms.uBackLit.value = 1;
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
@@ -577,7 +589,7 @@ export class Viewer {
       if ( section.side.test( def.id ) ) mat.uniforms.uSide.value = 1;
       if ( def.id === section.sideFront ) mat.uniforms.uSideF.value = 1;
       mat.uniforms.uSutOffK.value = section.sutureOffset[ def.id ] ?? 1;
-      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
+      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = mat.uniforms.uSutN.value = 1;
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
