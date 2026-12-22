@@ -295,9 +295,10 @@ export class LayerBar {
   build() {
     const box = this.box, ids = this.layers();
     box.textContent = '';
-    box.hidden = ids.length < 2;
+    const cover = !! this.cover?.shown();
+    box.hidden = ids.length < 2 && ! cover;
     if ( box.hidden ) return;
-    box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
+    if ( ids.length >= 2 ) box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
     for ( const id of ids ) {
       const c = el( 'button', 'layer-bar-chip' );
       c.type = 'button';
@@ -308,11 +309,29 @@ export class LayerBar {
         this.setOff( id, ! this.isOff( id ) );
         this.sync();
       } );
+      if ( ids.length >= 2 ) box.append( c );
+    }
+    // one more switch, in the same style: a cover that opens (the rectus sheath over the abs)
+    if ( this.cover ) {
+      const c = el( 'button', 'layer-bar-cover' );
+      c.type = 'button';
+      c.append( el( 'span', 'tick' ), el( 'span', 'name', '' ) );
+      c.addEventListener( 'click', () => { this.cover.toggle(); this.sync(); } );
       box.append( c );
     }
     this.sync();
   }
   sync() {
+    const cv = this.box.querySelector( '.layer-bar-cover' );
+    if ( cv ) {
+      const shown = this.cover.shown(), on = this.cover.isOn();
+      cv.hidden = ! shown;
+      cv.classList.toggle( 'on', on );
+      cv.setAttribute( 'aria-pressed', String( on ) );
+      cv.querySelector( '.tick' ).textContent = on ? '✓' : '';
+      cv.querySelector( '.name' ).textContent = this.cover.name();
+      if ( shown && this.box.hidden ) this.box.hidden = false;
+    }
     for ( const c of this.box.querySelectorAll( '.layer-bar-chip' ) ) {
       const id = c.dataset.layer, on = this.loaded( id ) && ! this.isOff( id );
       c.classList.toggle( 'on', on );

@@ -276,20 +276,22 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 #layer-bar[hidden] { display: none; }
 .layer-bar-k { display: none; font-size: 12.5px; font-weight: 650; color: var(--muted); }
 #layer-slot .layer-bar-k { display: block; width: 100%; margin: 0 4px 0; }
-.layer-bar-chip {
+.layer-bar-chip, .layer-bar-cover {
   position: relative; display: inline-flex; align-items: center; gap: 7px; min-width: 44px; min-height: 40px; padding: 0 12px;
   border-radius: 20px; border: 1.5px solid var(--line); background: var(--panel-solid); color: var(--text);
   font: inherit; font-size: 14.5px; cursor: pointer; box-shadow: var(--shadow-s);
 }
 /* 44 px to the finger */
-.layer-bar-chip::after { content: ""; position: absolute; inset: -3px 0; }
+.layer-bar-chip::after, .layer-bar-cover::after { content: ""; position: absolute; inset: -3px 0; }
 .layer-bar-chip::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--layer-c, var(--muted)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
-.layer-bar-chip .name { opacity: 0.8; }
-.layer-bar-chip.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); font-weight: 600; }
-.layer-bar-chip.on .name { opacity: 1; }
-.layer-bar-chip .tick { order: 3; font-size: 12px; font-weight: 800; color: var(--hl-ink); }
-.layer-bar-chip .tick:empty { display: none; }
-#topbar .layer-bar-chip { box-shadow: var(--shadow); }
+.layer-bar-chip .name, .layer-bar-cover .name { opacity: 0.8; }
+.layer-bar-chip.on, .layer-bar-cover.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); font-weight: 600; }
+.layer-bar-chip.on .name, .layer-bar-cover.on .name { opacity: 1; }
+.layer-bar-chip .tick, .layer-bar-cover .tick { order: 3; font-size: 12px; font-weight: 800; color: var(--hl-ink); }
+.layer-bar-chip .tick:empty, .layer-bar-cover .tick:empty, .layer-bar-cover[hidden] { display: none; }
+#topbar .layer-bar-chip, #topbar .layer-bar-cover { box-shadow: var(--shadow); }
+/* one more switch after the layers, a cover that opens (the rectus sheath over the abs): a dashed edge sets it apart */
+.layer-bar-cover:not(.on) { border-style: dashed; }
 /* a cut view ("See inside"): the way back to the model */
 #cut-bar { flex: none; display: flex; align-items: center; }
 #cut-bar[hidden] { display: none; }

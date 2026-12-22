@@ -37,6 +37,8 @@ const BRAIN = new THREE.Vector3( 0, 1.625, - 0.025 );
 const CEL_VERT = /* glsl */`
 attribute vec3 snormal;
 attribute vec4 aux;
+attribute vec4 color;      // COLOR_0: its alpha marks tendon on muscles (1 = belly, 0 = tendon; 1 everywhere else)
+varying float vTendon;     // 1 on tendon and aponeurosis (tools/tendons)
 uniform float uNormalMix;  // 0 = light from the shape normal, 1 = from the ordinary normal
 uniform vec3 uBrain;       // middle of the braincase, model space
 uniform vec3 uMidC;        // midline suture course: x = c0 + c1 z + c2 z^2 (0 = the plane x = 0)
@@ -58,6 +60,7 @@ void main() {
   vec4 mv = modelViewMatrix * vec4( position, 1.0 );
   vViewPos = mv.xyz;
   vAux = aux;
+  vTendon = 1.0 - color.a;
   vMid = ( position.x - ( uMidC.x + ( uMidC.y + uMidC.z * position.z ) * position.z ) ) / 0.006;
   vInward = dot( normal, normalize( uBrain - position ) );
   vSn = snormal;
@@ -80,6 +83,10 @@ void main() {
 
 const CEL_FRAG = /* glsl */`
 uniform vec3 uBase;
+uniform vec3 uTendonCol;   // pale tendon tone, its shade, and how far a tendon goes towards them
+uniform vec3 uTendonShade;
+uniform float uTendonK;
+uniform float uSmooth;     // 1 = smooth light and shade (muscles), 0 = the flat cel tones
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
 uniform vec3 uCavity;
@@ -138,6 +145,7 @@ varying vec3 vN;
 varying vec3 vG;
 varying vec3 vViewPos;
 varying vec4 vAux;
+varying float vTendon;
 varying float vMid;
 varying float vInward;
 varying vec3 vSn;
@@ -273,7 +281,19 @@ void main() {
     float m = vnoise( q ) * 0.65 + vnoise( q * 2.7 + 11.0 ) * 0.35;
     col = mix( col, col * uMottleTint, smoothstep( 0.45, 0.75, m ) * uMottle );
   }
+  // muscles are shaded smoothly (person 2026-12-21: the flat tones hid the sculpted bellies and fibres): the
+  // part's tone times a soft light from the ordinary normal, so bulges, grooves and fibres read as form
+  vec3 gs = normalize( vG ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
+  float dl = dot( gs, uLightDir );
+  float sh = mix( 1.0, 0.20 + 1.22 * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
+  float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
+  col = mix( col, uBase * sh + gl2, uSmooth );
+  // tendons and aponeuroses of a muscle: pale, as textbook figures draw them (person 2026-12-21); the pale tone
+  // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
+  col = mix( col, mix( uTendonShade, uTendonCol, lit ) * sh + gl2, uTendonK * aaStep( 0.5, vTendon ) );
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
+  // (the inner face of a tendon or an aponeurosis is pale too)
+  back = mix( back, mix( uTendonShade, uTendonCol, 0.6 ), uTendonK * aaStep( 0.5, vTendon ) );
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
   // look development (debug=x|y|z|w): the channel in coloured steps of 0.1, white at 1
@@ -414,6 +434,10 @@ export function makeCelMaterial( isTooth, style, debug ) {
     stencilZPass: THREE.ReplaceStencilOp,
     uniforms: {
       uBase: { value: new THREE.Color() },
+      uTendonCol: { value: new THREE.Color( '#EDE6DA' ) },
+      uTendonShade: { value: new THREE.Color( '#CFC5B6' ) },
+      uTendonK: { value: 0.86 },
+      uSmooth: { value: 0 },
       uMid: { value: new THREE.Color() },
       uShade: { value: new THREE.Color() },
       uCavity: { value: new THREE.Color() },
