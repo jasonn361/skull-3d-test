@@ -12,6 +12,8 @@ before anything is built from the lines:
    the skin that runs beneath a tendon), a rule says what it runs over and under (ORDER), and the line is brought there.
    What the source lacks can be drawn there too (DRAWN: way points of whole lines, of an object of its own or as further
    lines of one the source has); its ends join what they touch.
+   A deep vein runs beside its artery: a way may say so instead of giving points for that stretch (beside()), and the vein
+   is laid along the finished artery, wall to wall with it, on the side with the most room.
 2. Settling. Every line is then moved, no further than needed, until its tube lies outside every bone, nerve and other
    vessel and its centre line outside every muscle and joint capsule that the books do not have it enter
    (routes_<region>.py THROUGH).
@@ -31,8 +33,9 @@ Used by build_paths.py:  za, report = planes.settled(za, objects, REGION, WORK) 
 The check, on the lines that were built (WORK/lines.json), the ones drawn by built.py included:
     LAYER=vessel|nerve REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/planes.py [WORK]
 It fails when a vessel or nerve runs inside a muscle or joint it only passes, inside a bone or in another vessel or
-nerve, when it has a sharp bend, or when one of the textbook relations in routes_<region>.py does not hold (BESIDE: runs with, ROWS: the
-order in which the structures of a place lie). EXCEPT there names what is accepted, with the reason."""
+nerve, when it has a sharp bend, when a vein that runs beside its artery strays from it, or when one of the textbook
+relations in routes_<region>.py does not hold (BESIDE: runs with, ROWS: the order in which the structures of a place lie).
+EXCEPT there names what is accepted, with the reason."""
 import copy, hashlib, importlib.util, json, os, sys
 import numpy as np
 from scipy.linalg import solveh_banded
@@ -478,6 +481,67 @@ def _push(S, R, w, keep, bones, tubes, rounds):
     return S + eased(E, 2, w)
 
 
+def stretch(P, a, b):
+    """The indices of the line P from its point nearest a to the one nearest b, in that order."""
+    i, j = (int(np.linalg.norm(P - np.array(p, float), axis=1).argmin()) for p in (a, b))
+    return np.arange(i, j + 1) if i <= j else np.arange(i, j - 1, -1)
+
+
+STATION, SIDES, TURN = 5, 24, 0.6       # beside(): mm between two places it looks at, sides tried at each, price of a change of side
+
+
+def beside(world, A, RA, r, soft, tubes, sides=()):
+    """Way points for a vein along the artery A (points about 1 mm apart, in the direction of the vein; RA, r: their radii
+    there): wall to wall with the artery, on the side with the most room.
+    At every place the vein is tried on all sides of the artery; what it would have to be pushed out of, squared, is the
+    price of that side, and changing sides costs something too. The cheapest way through all places is taken.
+    sides: [((y, y), direction), ...] the side the books name, for the places between these heights."""
+    at = np.unique(np.round(np.linspace(0, len(A) - 1, max(2, int(np.ceil((len(A) - 1) / STATION)) + 1))).astype(int))
+    T = A[np.minimum(at + 4, len(A) - 1)] - A[np.maximum(at - 4, 0)]
+    T /= np.linalg.norm(T, axis=1)[:, None]
+    N = [np.cross(T[0], [0, 0, 1.0] if abs(T[0, 2]) < 0.9 else [1.0, 0, 0])]
+    for t in T[1:]:
+        N.append(N[-1] - (N[-1] @ t) * t)                                  # (carried along without twisting)
+    N = np.array(N) / np.linalg.norm(N, axis=1)[:, None]
+    B = np.cross(T, N)
+    off = RA[at] + r[at] + 2 * GAP
+    turn = lambda a: np.cos(a)[..., None] * N[:, None] + np.sin(a)[..., None] * B[:, None]
+    ang = np.arange(SIDES) * 2 * np.pi / SIDES
+    U = turn(np.repeat(ang[None], len(at), axis=0))                        # (place, side, xyz)
+    P = (A[at][:, None] + off[:, None, None] * U).reshape(-1, 3)
+    R, price = np.repeat(r[at], SIDES), np.zeros(len(P))
+
+    def held(name, sel, need):
+        price[sel] += np.clip(1000 * (need - signed(world.side(name).s, P[sel])), 0, None) ** 2
+    pad = float(R.max()) + 0.001
+    for k, sel in soft(world.near(world.around, P, pad), P):
+        held(k, sel, np.minimum(R[sel], SOFT))
+    for group, gap in ((world.nerves, GAP), (world.sheets, 0.0), (world.bone, GAP)):
+        for k, sel in world.near(group, P, pad):
+            held(k, sel, R[sel] + gap)
+    for tree, Rt in tubes:
+        d, i = tree.query(P, distance_upper_bound=float(R.max() + Rt.max()) + GAP)
+        hit = np.where(np.isfinite(d))[0]
+        price[hit] += np.clip(1000 * (R[hit] + Rt[i[hit]] + GAP - d[hit]), 0, None) ** 2
+    price = price.reshape(len(at), SIDES)
+    for (y0, y1), towards in sides:
+        there = (A[at, 1] <= max(y0, y1)) & (A[at, 1] >= min(y0, y1))
+        u = np.asarray(towards, float) / np.linalg.norm(towards)
+        price[there] += 6.0 * (1 - U[there] @ u)
+    step = np.abs(np.arange(SIDES)[:, None] - np.arange(SIDES)[None])
+    change = TURN * np.minimum(step, SIDES - step) ** 2
+    best, back = price[0], []
+    for c in price[1:]:
+        way = best[:, None] + change
+        back.append(way.argmin(axis=0))
+        best = way.min(axis=0) + c
+    side = [int(best.argmin())]
+    for b in back[::-1]:
+        side.append(int(b[side[-1]]))
+    a = eased(np.unwrap(ang[side[::-1]]), 2)
+    return A[at] + off[:, None] * turn(a[:, None])[:, 0]
+
+
 def bends(routes, l, S):
     """How sharply each point of the line S may turn: BEND, more where Z-Anatomy's own line turns more and was kept, and
     where the routes file says that the structure bends (BENDS: line, height or place, degrees, reason)."""
@@ -536,12 +600,22 @@ def settle(za, objects, region, log=None):
     junctions(L)
     for n, (name, d) in enumerate(getattr(routes, 'DRAWN', {}).items()):  # (lines the source lacks: they come last, in this order)
         for k, way in enumerate(d['lines'], len(za[name]['lines']) if name in za else 0):
-            Q = spline(way)
+            Q = spline([q for p in way for q in ([q for _, a, b in p['beside'] for q in (a, b)] if isinstance(p, dict) else [p])])
             r = np.atleast_1d(d.get('r', 0.0005))                         # (one radius, or those of its start and its end)
             L.append({'obj': name, 'k': k, 'kind': kind(name), 'P0': Q, 'R0': np.linspace(r[0], r[-1], len(Q)), 'len': float(arc(Q)[-1]),
                       'ends': {}, 'rank': (False, -1.0, float(-n), name, -k), 'drawn': True})
+            if any(isinstance(p, dict) for p in way):
+                L[-1]['waits'] = way
     number = {f"{l['obj']}#{l['k']}": i for i, l in enumerate(L)}
     used = set()
+
+    def loose_ends(l, way):
+        """Where a way says that the line ends, it joins its parent there, or not at all."""
+        led = [p for p in way if not isinstance(p, str)]
+        for e, p in (('start', led[0]), ('end', led[-1])):
+            if e in way and e not in l['on']:
+                l['on'][e] = np.array(p, float)
+                l['loose'].add(e)
     for l in L:
         name = f"{l['obj']}#{l['k']}"
         l['on'], l['loose'], l['Q'], l['map'], widest = {}, set(), l['P0'].copy(), np.arange(len(l['P0']), dtype=float), np.inf
@@ -554,15 +628,14 @@ def settle(za, objects, region, log=None):
                         l['ends'][0 if e == 'start' else len(l['P0']) - 1] = (number[p[0]], 0)
                         p = p[1]
                     l['on'][e] = np.array(p, float)
-                led = [p for p in way['way'] if not isinstance(p, str)]
-                for e, p in (('start', led[0]), ('end', led[-1])):       # (the way says where the line ends: it joins its
-                    if e in way['way'] and e not in l['on']:             #  parent there, or not at all)
-                        l['on'][e] = np.array(p, float)
-                        l['loose'].add(e)
+                widest = min(widest, way.get('r', np.inf))
+                if any(isinstance(p, dict) for p in way['way']):         # (along an artery that is not in its place yet)
+                    l['waits'] = way['way']
+                    continue
+                loose_ends(l, way['way'])
                 l['Q'], step = routed(l['Q'], way['way'], stiff)
                 l['map'] = np.interp(l['map'], np.arange(len(step)), step)
-                widest = min(widest, way.get('r', np.inf))
-        l['routed'] = name in used
+        l['routed'], l['widest'] = name in used, widest
         i = np.round(np.clip(l['map'], 0, len(l['Q']) - 1)).astype(int)
         l['kept'] = np.linalg.norm(l['Q'][i] - l['P0'], axis=1) < 5e-4      # (where the route left Z-Anatomy's line as it was)
         l['R'] = np.minimum(np.interp(np.arange(len(l['Q'])), l['map'], l['R0']), widest)
@@ -581,9 +654,48 @@ def settle(za, objects, region, log=None):
         order.append(i)
     for i in sorted(range(len(L)), key=lambda i: L[i]['rank'], reverse=True):
         visit(i)
+
+    def along(l, way):
+        """The way with every {'beside': [(artery line, from, to), ...], 'side': [...]} in it turned into points."""
+        out, name = [], f"{l['obj']}#{l['k']}"
+        for p in way:
+            if not isinstance(p, dict):
+                out.append(p)
+                continue
+            A, RA, arteries = [], [], []
+            for art, a, b in p['beside']:
+                o = L[number[art]]
+                if 'P' not in o:
+                    raise SystemExit(f'{name} runs beside {art}, which is not in its place yet')
+                j = stretch(o['P'], a, b)
+                A.append(o['P'][j]); RA.append(o['R'][j]); arteries.append(number[art])
+            A, RA = np.vstack(A), np.concatenate(RA)
+            r = np.interp(np.linspace(0, 1, len(A)), np.linspace(0, 1, len(l['R0'])), np.minimum(l['R0'], l['widest']))
+            soft = lambda near, S: ((k, s) for k, sel in near for s in [sel[~through(routes, [name], short(k), S[sel, 1])]] if len(s))
+            pad = 0.012
+            tubes = [(cKDTree(o['P']), o['R']) for m, o in enumerate(L) if 'P' in o and m not in arteries
+                     and not (np.any(o['P'].min(0) - pad > A.max(0)) or np.any(o['P'].max(0) + pad < A.min(0)))]
+            out += [tuple(q) for q in beside(world, A, RA, r, soft, tubes, p.get('side', ()))]
+        return out
+
+    def led_along(l):
+        """The course of a line that waited for its artery."""
+        way = along(l, l['waits'])
+        if l.get('drawn'):
+            l['Q'] = even(smooth(spline(way), stiff), STEP)
+            l['P0'], l['R0'] = l['Q'].copy(), np.linspace(l['R0'][0], l['R0'][-1], len(l['Q']))
+            l['len'], l['map'], l['R'] = float(arc(l['Q'])[-1]), np.arange(len(l['Q']), dtype=float), l['R0']
+            return
+        loose_ends(l, way)
+        l['Q'], l['map'] = routed(l['P0'], way, stiff)
+        l['kept'] = np.zeros(len(l['P0']), bool)
+        l['R'] = np.minimum(np.interp(np.arange(len(l['Q'])), l['map'], l['R0']), l['widest'])
+
     place, report = {}, {}
     for i in order:
         l = L[i]
+        if 'waits' in l:
+            led_along(l)
         if l.get('drawn'):                                               # (what its ends touch, of all that is in place)
             for e in (0, len(l['Q']) - 1):
                 near = [(float(d.min()), m, int(d.argmin())) for m, o in enumerate(L) if 'P' in o and o['kind'] == l['kind']
@@ -596,6 +708,8 @@ def settle(za, objects, region, log=None):
         joints = {}
         for e, (m, j) in l['ends'].items():
             o, last = L[m], e != 0
+            if 'waits' in o and 'P' not in o:                            # (that one will join this line, not the other way round)
+                continue
             E = -1 if last else 0
             host = o['P'] if 'P' in o else o['Q']
             hj = j if l.get('drawn') else float(o['map'][j])
@@ -801,6 +915,22 @@ def check(region, work, log=print):
                     if wrong.sum() >= 10 and not ok(pid[:-2], short(k)):   # (less: it touches the muscle's edge)
                         ys = P[sel[wrong]][:, 1]
                         bad.append(f'{pid} ({name}) runs {"beneath" if how == "over" else "on top of"} {short(k)} over {int(wrong.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
+    ways = [(name, w['way']) for name, w in routes.ROUTES.items()]
+    ways += [(f'{name}#{k}', w) for name, d in getattr(routes, 'DRAWN', {}).items() for k, w in enumerate(d['lines'])]
+    veins = 0
+    for name, way in ways:
+        for p in (p for p in way if isinstance(p, dict)):
+            V = [l for l in _of(lines, name)]
+            if not V:
+                bad.append(f'{name} runs beside an artery, but no part draws it')
+                continue
+            A = [(art, l[1][stretch(l[1], a, b)]) for art, a, b in p['beside'] for l in _of(lines, art)[:1]]
+            A = np.vstack([P for _, P in A])[12:-12]                       # (at its ends it goes over into other veins)
+            d = cKDTree(np.vstack([l[1] for l in V])).query(A)[0]
+            veins, most = veins + 1, p.get('most', 9.0) / 1000
+            if len(d) and d.max() > most:
+                q = A[int(d.argmax())]
+                bad.append(f"{name} is {d.max() * 1000:.1f} mm away from {p['beside'][0][0]} at {np.round(q, 4).tolist()} (at most {most * 1000:.0f}): a deep vein runs with its artery")
     for row in routes.BESIDE:
         what, (y0, y1), other, most, why = row
         P = np.vstack([l[1] for l in _of(lines, what)])
@@ -824,7 +954,7 @@ def check(region, work, log=print):
                 bad.append(f'{b} lies {-step * 1000:.1f} mm on the wrong side of {a} at {axis} {at}: {why}')
     for b in bad:
         log(b)
-    log(f'{LAYER.upper()} LAYERS: {"PASS" if not bad else "FAIL"} ({len(lines)} parts, {len(routes.BESIDE) + len(routes.ROWS)} relations, {len(bad)} faults)')
+    log(f'{LAYER.upper()} LAYERS: {"PASS" if not bad else "FAIL"} ({len(lines)} parts, {veins + len(routes.BESIDE) + len(routes.ROWS)} relations, {len(bad)} faults)')
     return not bad
 
 

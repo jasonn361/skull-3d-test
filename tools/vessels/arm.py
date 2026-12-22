@@ -72,6 +72,39 @@ ARTERIES = [
     ('artery.dorsal_digital_hand_r', [R('Dorsal digital arteries of hand') + '#0,1,2,3,4,5,6']),
 ]
 
-VEINS = []
+VEINS = [
+    # các tĩnh mạch sâu: they run with the arteries and are named like them
+    # (its last piece, over the first rib's outer border, is the start of Z-Anatomy's "Right subclavian vein")
+    ('vein.axillary_r', [R('Axillary vein')]),
+    ('vein.thoracoacromial_r', ['built:thoracoacromial_vein']),
+    # (Z-Anatomy's goes on down the belly wall as the thoraco-epigastric vein)
+    ('vein.lateral_thoracic_r', [R('Lateral thoracic vein') + '#0']),
+    ('vein.subscapular_r', [R('Subscapular vein') + '#0']),
+    ('vein.circumflex_scapular_r', [R('Circumflex scapular vein')]),
+    # (the second line of Z-Anatomy's "Subscapular vein"; its "Thoracodorsal vein" runs down the side of the chest)
+    ('vein.thoracodorsal_r', [R('Subscapular vein') + '#1']),
+    ('vein.anterior_circumflex_humeral_r', [R('Anterior circumflex humeral vein')]),
+    ('vein.posterior_circumflex_humeral_r', [R('Posterior circumflex humeral vein')]),
+    # (two veins run with every artery below the armpit; Z-Anatomy draws them as one line, as in the leg)
+    ('vein.brachial_r', [R('Brachial veins')]),
+    ('vein.deep_brachial_r', ['built:deep_brachial_vein']),
+    ('vein.radial_r', [R('Radial veins')]),
+    ('vein.ulnar_r', [R('Ulnar veins')]),
+    ('vein.anterior_interosseous_r', ['built:anterior_interosseous_vein']),
+    ('vein.posterior_interosseous_r', ['built:posterior_interosseous_vein']),
+    ('vein.deep_palmar_arch_r', [R('Deep venous palmar arch')]),
+    ('vein.palmar_metacarpal_r', ['built:palmar_metacarpal_veins']),
+    ('vein.superficial_palmar_arch_r', [R('Superficial venous palmar arch')]),
+    ('vein.palmar_digital_r', [R('Palmar digital veins')]),
+    # các tĩnh mạch nông
+    ('vein.dorsal_venous_network_hand_r', [R('Dorsal venous network of hand'), 'built:cross_links_of_dorsal_venous_network']),
+    ('vein.dorsal_metacarpal_r', ['built:dorsal_metacarpal_veins']),
+    ('vein.dorsal_digital_hand_r', [R('Dorsal digital veins of hand')]),
+    ('vein.intercapitular_hand_r', ['built:intercapitular_veins']),
+    ('vein.cephalic_r', [R('Cephalic vein')]),
+    ('vein.basilic_r', [R('Basilic vein')]),
+    ('vein.median_cubital_r', [R('Median cubital vein') + '#0']),
+    ('vein.median_antebrachial_r', [R('Median antebrachial vein') + '#0']),
+]
 
 PARTS = ARTERIES + VEINS

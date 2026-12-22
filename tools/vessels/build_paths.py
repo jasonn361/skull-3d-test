@@ -15,7 +15,8 @@ checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRA
    - "a+b" = the stretches end to end, drawn as one tube.
 2. Thickness: Z-Anatomy gives every vessel its own radius along its length. It is kept, except
    - where two independent measurement studies agree on a vessel's diameter at a level (SIZES in sizes_<region>.py,
-     sources beside each entry): there the tube gets that diameter, interpolated along the height between levels;
+     sources beside each entry): there the tube gets that diameter, interpolated along the height between levels
+     (ALONG: between shares of the line's length, for a vessel that does not simply run up or down);
    - at the start of a side branch, where Z-Anatomy flares the branch out to the width of its parent: the branch
      is held to its own measured size (CAP in sizes_<region>.py).
    The sizes are written into Z-Anatomy's lines before anything else reads them (resize), so step 3 rests the tube
@@ -57,25 +58,28 @@ SETTLED = False      # (planes.settled() has put the lines in their places)
 MIN_R = 0.0003   # the thinnest tube drawn (0.6 mm thick): Z-Anatomy's finest twigs end at 0.4 mm
 
 
-def measured(a, prof=None, cap=None):
-    """Points [x, y, z, r] with a profile of sizes by height (SIZES) and a widest size (CAP) applied."""
+def profiled(knots, level, own):
+    """The radius at every level: knots [(level, diameter in mm or None = its own), ...] in rising or falling order, straight
+    between them and as the last one beyond them."""
+    if knots[0][0] > knots[-1][0]:
+        knots = knots[::-1]
+    at = np.array([k for k, _ in knots], dtype=float)
+    r = np.array([own if d is None else np.full(len(own), d / 2000) for _, d in knots])
+    j = np.clip(np.searchsorted(at, level, side='right') - 1, 0, len(at) - 2)
+    t = np.clip((level - at[j]) / np.maximum(at[j + 1] - at[j], 1e-9), 0, 1)
+    n = np.arange(len(own))
+    return (1 - t) * r[j, n] + t * r[j + 1, n]
+
+
+def measured(a, prof=None, cap=None, along=None):
+    """Points [x, y, z, r] with a profile of sizes by height (SIZES) or by the share of the line's length (ALONG) and a
+    widest size (CAP) applied."""
     a = np.array(a, dtype=float)
+    if along:
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1))])
+        a[:, 3] = profiled(along, s / s[-1], a[:, 3].copy())
     if prof:
-        ys = [y for y, _ in prof]
-        top_first = ys[0] > ys[-1]
-        for i, (x, y, z, r) in enumerate(a):
-            lo, hi = (ys[-1], ys[0]) if top_first else (ys[0], ys[-1])
-            if y > hi or y < lo:
-                d = prof[0][1] if (y > hi) == top_first else prof[-1][1]
-                if d is not None:
-                    a[i, 3] = d / 2000
-                continue
-            j = next(j for j in range(len(prof) - 1) if min(ys[j], ys[j + 1]) <= y <= max(ys[j], ys[j + 1]))
-            (y0, d0), (y1, d1) = prof[j], prof[j + 1]
-            r0 = r if d0 is None else d0 / 2000
-            r1 = r if d1 is None else d1 / 2000
-            t = 0.0 if y0 == y1 else (y0 - y) / (y0 - y1)
-            a[i, 3] = (1 - t) * r0 + t * r1
+        a[:, 3] = profiled(prof, a[:, 1], a[:, 3].copy())
     if cap is not None:
         a[:, 3] = np.minimum(a[:, 3], cap / 2000)
     return a
@@ -225,14 +229,16 @@ def spans(name):
 def resize():
     """Writes the measured sizes (sizes_<region>.py) into Z-Anatomy's lines. They are given for the pieces the parts are
     made of, or for an object whose line several parts share."""
-    keys = list(dict.fromkeys([*sizes.SIZES, *sizes.CAP]))
+    along = getattr(sizes, 'ALONG', {})
+    keys = list(dict.fromkeys([*sizes.SIZES, *along, *sizes.CAP]))
     missing = [n for n in keys if n not in PIECES and n not in objects_of(PARTS)]
     if missing:
         raise SystemExit(f'sizes_{KEY[REGION]}.py names pieces that no part uses: {missing}')
     for name in keys:
         found, main = spans(name)
         for n, (obj, k, i0, i1) in enumerate(found):
-            a = measured(za[obj]['lines'][k][i0:i1], sizes.SIZES.get(name) if n in main else None, sizes.CAP.get(name))
+            prof, share = (sizes.SIZES.get(name), along.get(name)) if n in main else (None, None)
+            a = measured(za[obj]['lines'][k][i0:i1], prof, sizes.CAP.get(name), share)
             for i, r in zip(range(i0, i1), a[:, 3]):
                 za[obj]['lines'][k][i][3] = float(r)
 
@@ -298,7 +304,7 @@ if __name__ == '__main__':
                 v, f = tube(l)
                 vs.append(v); fs.append(f + off); off += len(v); n0 += len(v); t0 += len(f)
             info.append({'object': name, 'vertices': int(n0), 'triangles': int(t0), 'lines': len(ls), 'from': source,
-                         'built': name.startswith('built:'), 'sized': name in sizes.SIZES, 'capped': name in sizes.CAP})
+                         'built': name.startswith('built:'), 'sized': name in sizes.SIZES or name in getattr(sizes, 'ALONG', {}), 'capped': name in sizes.CAP})
         raw[pid + '__v'] = np.concatenate(vs)
         raw[pid + '__f'] = np.concatenate(fs).astype(np.int32)
         report[pid] = info
