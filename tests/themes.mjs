@@ -9,7 +9,7 @@
 //            and off, upright and sideways, bones alone and a view with muscles, ligaments and nerves
 //   notes    a 3D picture taken for notes has the theme's two colours and no scenery, and the model is as
 //            clear in it
-//   own      a picture of her own is used, kept after a reload in its own database, and removed again;
+//   own      a picture of the student's own is used, kept after a reload in its own database, and removed again;
 //            the study database (notes, progress) is as it was
 //   plain    a page with no theme chosen is untouched (no marks on <html>, the app's own background)
 //   boot     a saved theme is on the page before the first paint (no flash of the default look)
@@ -146,7 +146,7 @@ if ( run( 'tokens' ) ) {
   const { ctx, page } = await open( '?section=skull&lang=vi', 'portrait' );
   const plain = {};
   for ( const b of BRIGHT ) { await setLook( page, 'default', b ); plain[ b ] = await tokens( page ); }
-  // the look without a theme is measured too: her own picture can sit behind it
+  // the look without a theme is measured too: the student's own picture can sit behind it
   for ( const skin of [ 'default', ...SKINS ] ) for ( const b of BRIGHT ) {
     await setLook( page, skin, b );
     const t = await tokens( page ), c = t.col, name = ( skin === 'default' ? 'no theme' : skin ) + ' ' + b, solid = c[ 'panel-solid' ];
@@ -154,7 +154,7 @@ if ( run( 'tokens' ) ) {
     const pairs = [ [ 'text on a panel', c.text, solid, 7 ], [ 'muted text on a panel', c.muted, solid, 4.5 ], [ 'text on a pressed button', c[ 'on-text' ], c[ 'on-bg' ], 4.5 ], [ 'the blue link colour on a panel', c[ 'hl-ink' ], solid, 4.5 ], [ 'the focus ring on a panel', c.focus, solid, 3 ] ];
     // the see-through panel over the background's two colours
     for ( const g of [ 'bg1', 'bg2' ] ) { const p = over( c.panel, c[ g ] ); pairs.push( [ `text on a panel over --${ g }`, c.text, p, 7 ], [ `muted text on a panel over --${ g }`, c.muted, p, 4.5 ] ); }
-    // ... and over the darkest and the lightest thing a picture can put behind it (scenery, her own picture)
+    // ... and over the darkest and the lightest thing a picture can put behind it (scenery, the student's own picture)
     for ( const [ g, under ] of [ [ 'black', [ 0, 0, 0 ] ], [ 'white', [ 255, 255, 255 ] ] ] ) { const p = over( c.panel, under ); pairs.push( [ `text on a panel over ${ g }`, c.text, p, 7 ], [ `muted text on a panel over ${ g }`, c.muted, p, 4.5 ] ); }
     for ( const [ what, a, bkg, min ] of pairs ) { const r = contrast( a, bkg ); notes.push( `tokens ${ name }: ${ what } ${ r.toFixed( 2 ) }:1` ); if ( r < min ) fail( 'tokens', `${ name }: ${ what } ${ r.toFixed( 2 ) }:1 (needs ${ min }:1)` ); }
   }
@@ -233,7 +233,7 @@ if ( run( 'model' ) || run( 'notes' ) ) {
   console.log( 'model + notes', fails.some( ( f ) => /^(model|notes)/.test( f ) ) ? 'FAIL' : 'ok' );
 }
 
-// ---- her own picture, the untouched page, the first paint -------------------------------------------
+// ---- the student's own picture, the untouched page, the first paint ------------------------------
 if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
   const { ctx, page } = await open( '?section=skull&lang=vi', 'portrait' );
   const state = () => page.evaluate( async () => {
@@ -256,17 +256,17 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
     await page.waitForFunction( () => document.documentElement.getAttribute( 'data-art' ) === 'own', null, { timeout: 15000 } ).catch( () => fail( 'own', 'the chosen picture was not put behind the model' ) );
     await page.waitForTimeout( 600 );
     const shown = await page.evaluate( () => ! document.getElementById( 'own-row' ).hidden && document.querySelector( '#art-seg button[data-art="own"]' ).getAttribute( 'aria-pressed' ) === 'true' );
-    if ( ! shown ) fail( 'own', 'the menu does not show her picture as the background chosen' );
+    if ( ! shown ) fail( 'own', 'the menu does not show the own picture as the background chosen' );
     await page.locator( '#calm-seg button[data-calm="soft"]' ).tap(); await page.waitForTimeout( 200 );
     await page.reload(); await page.waitForFunction( () => { const l = document.getElementById( 'loading' ); return l && l.hidden; }, null, { timeout: 120000 } ); await page.waitForTimeout( 1500 );
     const back = await state(), lit = await clarity( page );
-    if ( back.art !== 'own' || ! back.own || back.calm !== 'soft' ) fail( 'own', 'her picture or its strength was not kept over a reload: ' + JSON.stringify( back ) );
-    if ( ! back.dbs.some( ( d ) => d.startsWith( 'appearance@' ) ) ) fail( 'own', 'her picture is not in its own database: ' + back.dbs.join( ', ' ) );
+    if ( back.art !== 'own' || ! back.own || back.calm !== 'soft' ) fail( 'own', 'the own picture or its strength was not kept over a reload: ' + JSON.stringify( back ) );
+    if ( ! back.dbs.some( ( d ) => d.startsWith( 'appearance@' ) ) ) fail( 'own', 'the own picture is not in its own database: ' + back.dbs.join( ', ' ) );
     if ( back.dbs.filter( ( d ) => d.startsWith( 'study' ) ).join() !== study ) fail( 'own', `the study database changed: ${ study } -> ${ back.dbs.join( ', ' ) }` );
     notes.push( `own picture (soft, light): surface ${ lit.surface }, ink ${ lit.ink }` );
     await page.evaluate( () => window.skullApp.themes.remove() ); await page.waitForTimeout( 500 );
     const gone = await page.evaluate( async () => { const d = await new Promise( ( ok ) => { const r = indexedDB.open( 'appearance' ); r.onsuccess = () => ok( r.result ); } ); const rec = await new Promise( ( ok ) => { const q = d.transaction( 'files' ).objectStore( 'files' ).get( 'background' ); q.onsuccess = () => ok( q.result ); } ); d.close(); return { rec: !! rec, art: document.documentElement.getAttribute( 'data-art' ) }; } );
-    if ( gone.rec || gone.art ) fail( 'own', 'her picture was not removed: ' + JSON.stringify( gone ) );
+    if ( gone.rec || gone.art ) fail( 'own', 'the own picture was not removed: ' + JSON.stringify( gone ) );
   }
   if ( run( 'boot' ) ) {
     // a theme saved on the device is on <html> when the page's own first script has run, before any module

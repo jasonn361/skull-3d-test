@@ -1,16 +1,16 @@
 // Themes (Display menu: "Chủ đề" and "Hình nền"). A theme changes the page's colours and its
 // background and nothing else (css/themes.css); the brightness switch (Tối / Sáng) picks each
 // theme's night or day set. The background is the theme's own picture, its two colours only, or a
-// picture of her own.
+// picture of the student's own.
 //
 // Kept on this device: the choices with the other display settings (skull.settings: skin, art,
-// calm, ownPic; an older version of the app ignores and keeps them), her picture in a small
+// calm, ownPic; an older version of the app ignores and keeps them), the student's picture in a small
 // database of its own ("appearance"), never in the study database (notes and progress are not
 // touched). That database is made only once a picture is chosen. The picture is made smaller on
 // this device and goes nowhere else.
 //
 // The inline script in index.html sets data-skin / data-art / data-calm before the first paint;
-// this module sets them again the same way, brings her picture back, and runs the menu rows.
+// this module sets them again the same way, brings the student's picture back, and runs the menu rows.
 
 export const SKINS = [ 'default', 'comic', 'sky', 'meadow' ];
 export const ARTS = [ 'theme', 'plain', 'own' ];
@@ -18,7 +18,7 @@ export const CALMS = [ 'vivid', 'medium', 'soft' ];
 
 const SETTINGS_KEY = 'skull.settings';
 const DB = 'appearance', STORE = 'files', OWN = 'background';
-const LONG = 2048, QUALITY = 0.85; // her picture as kept: its long side in pixels, its JPEG quality
+const LONG = 2048, QUALITY = 0.85; // the student's picture as kept: its long side in pixels, its JPEG quality
 
 const oneOf = ( v, list, d ) => list.includes( v ) ? v : d;
 function readSettings() {
@@ -26,7 +26,7 @@ function readSettings() {
   catch ( e ) { return {}; }
 }
 
-// ---- her picture's own database (one record; the picture as bytes, which every Safari can keep)
+// ---- the own picture's database (one record; the picture as bytes, which every Safari can keep)
 function db() {
   return new Promise( ( ok ) => {
     let req;
@@ -87,9 +87,9 @@ export class Themes {
     this.skin = oneOf( q( 'skin' ) || s.skin, SKINS, 'default' );
     this.art = oneOf( q( 'art' ) || s.art, ARTS, 'theme' );
     this.calm = oneOf( q( 'calm' ) || s.calm, CALMS, 'medium' );
-    this.own = null; // { url, w, h }: her picture, once it is back from its database
-    this.kept = s.ownPic === true; // a picture of hers is kept on this device
-    this.brought = false; // her picture is back from its database, or she has none
+    this.own = null; // { url, w, h }: the student's picture, once it is back from its database
+    this.kept = s.ownPic === true; // a picture of the student's is kept on this device
+    this.brought = false; // the student's picture is back from its database, or there is none
     this.ready = this._bring();
     this.apply();
   }
@@ -97,8 +97,8 @@ export class Themes {
   apply() {
     const r = document.documentElement, set = ( k, v ) => { if ( v ) r.setAttribute( k, v ); else r.removeAttribute( k ); };
     set( 'data-skin', this.skin === 'default' ? '' : this.skin );
-    // her picture only once it is there: while it is on its way the theme's two colours (as the page's
-    // first script left it), and the theme's own background when she has none after all
+    // the student's picture only once it is there: while it is on its way the theme's two colours (as the page's
+    // first script left it), and the theme's own background when there is none after all
     set( 'data-art', this.art === 'own' ? ( this.own ? 'own' : this.brought ? '' : 'plain' ) : this.art === 'plain' ? 'plain' : '' );
     set( 'data-calm', this.art === 'own' && this.own && this.calm !== 'medium' ? this.calm : '' );
     if ( this.own ) r.style.setProperty( '--bg-own', 'url("' + this.own.url + '")' ); else r.style.removeProperty( '--bg-own' );
@@ -118,7 +118,7 @@ export class Themes {
     this.art = v; this._save( 'art' ); this.apply();
   }
 
-  // her picture from an earlier visit (its database is not opened, so not made, when she has none)
+  // the student's picture from an earlier visit (its database is not opened, so not made, when there is none)
   async _bring() {
     const rec = this.kept ? await dbDo( 'readonly', ( st ) => st.get( OWN ) ) : null;
     if ( rec && rec.bytes ) this._use( rec );

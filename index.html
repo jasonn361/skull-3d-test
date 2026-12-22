@@ -150,7 +150,7 @@
   });
   var theme = q.get('bg') || s.theme;
   document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
-  // the theme and background chosen (js/themes.js, css/themes.css), set before the first paint. Her
+  // the theme and background chosen (js/themes.js, css/themes.css), set before the first paint. An
   // own picture comes with the module: until then the theme's two colours, not its picture.
   var skin = q.get('skin') || s.skin, art = q.get('art') || s.art;
   if (skin === 'comic' || skin === 'sky' || skin === 'meadow') document.documentElement.setAttribute('data-skin', skin);

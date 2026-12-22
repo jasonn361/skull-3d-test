@@ -7,7 +7,7 @@
    The pictures are this app's own drawings (tools/themes/make_art.mjs).
 
    The background, back to front: the two colours (--bg1 to --bg2), the picture (--bg-art), a veil
-   that calms a picture of her own (--bg-veil), the soft pale patch the model stands on (--bg-spot).
+   that calms a picture of the student's own (--bg-veil), the soft pale patch the model stands on (--bg-spot).
    Pictures saved in notes use the two colours and the patch only (js/still.js), never the picture.
    A page with no theme and no picture chosen is untouched by this file. */
 :root { --bg-art: none; --bg-art-at: center bottom; --bg-veil: linear-gradient(transparent, transparent); }
@@ -87,7 +87,7 @@
   --shadow: 0 5px 0 rgba(0, 0, 0, 0.22), 0 6px 22px rgba(0, 0, 0, 0.36);
 }
 
-/* ---- the background choice: the theme's own picture (no mark), its colours only, or her picture ---- */
+/* ---- the background choice: the theme's own picture (no mark), its colours only, or the student's own picture ---- */
 :root[data-art="plain"] { --bg-art: none; }
 :root[data-art="own"] {
   --bg-art: var(--bg-own, none); --bg-art-at: center center;
@@ -104,7 +104,7 @@
 /* the credits link stands straight on the background: over a picture it gets the panel's fill */
 :root[data-skin] #credits-link, :root[data-art] #credits-link { background: var(--panel); color: var(--text); }
 
-/* ---- the Display menu's rows: the theme tiles and her picture's controls ---- */
+/* ---- the Display menu's rows: the theme tiles and the own picture's controls ---- */
 #skin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 #skin-grid button { display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-width: 0; padding: 6px 6px 7px; border-radius: 12px; background: var(--hover); font-size: 14px; line-height: 1.25; text-align: center; }
 #skin-grid button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
