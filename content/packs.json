@@ -105,6 +105,10 @@
   {
    "id": "back_muscles",
    "url": "content/back_muscles/pack.json"
+  },
+  {
+   "id": "cut_flat_bone",
+   "url": "content/cut_flat_bone/pack.json"
   }
  ]
 }

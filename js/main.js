@@ -68,6 +68,7 @@ const prefs = ( () => {
     lang: s.lang === 'en' ? 'en' : 'vi',
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
+    sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
     theme: s.theme === 'light' ? 'light' : 'dark',
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
     open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
@@ -107,6 +108,7 @@ const urlOverrides = {
   look: oneOf( params.get( 'look' ), [ 'natural', 'coded' ] ),
   theme: oneOf( params.get( 'bg' ), [ 'dark', 'light' ] ),
   outlines: params.has( 'outline' ) ? params.get( 'outline' ) !== '0' : null,
+  sheathOpen: params.has( 'sheath' ) ? params.get( 'sheath' ) !== 'closed' : null,
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
@@ -313,12 +315,13 @@ async function start() {
   menu = new DisplayMenu( { button: $( 'btn-display' ), menu: $( 'display-menu' ), credits: $( 'credits-link' ),
     onChange: ( open ) => { if ( open ) sectionMenu?.close(); } } );
   wireSectionControls();
+  wireCutViews();
   if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets() } );
   syncControls();
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
-      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
+      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen,
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -374,7 +377,8 @@ async function start() {
   startPrefetch();
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
-  viewer.setOutlines( state.outlines );
+  // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
+  viewer.setOutlines( state.outlines && ! section.cutOf );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
@@ -400,6 +404,7 @@ async function start() {
   viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   // (2026-12-18) a layer turned on from elsewhere (a notes page of a part whose layer was off): the buttons follow
   viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); } );
+  viewer.on( 'window', () => layerBar?.sync() );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
     clearTimeout( slowTimer );
@@ -823,7 +828,7 @@ function setAuto( on ) {
 }
 
 function setLook( look ) { state.look = look === 'coded' ? 'coded' : 'natural'; viewer.setLook( state.look ); save( 'look' ); syncControls(); }
-function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines ); if ( persist ) save( 'outlines' ); syncControls(); }
+function setOutlines( on, persist = true ) { state.outlines = !! on; viewer.setOutlines( state.outlines && ! section.cutOf ); if ( persist ) save( 'outlines' ); syncControls(); }
 function applyTheme() { document.documentElement.setAttribute( 'data-theme', state.theme ); viewer?.setTheme( state.theme ); }
 
 // ---- controls ----
@@ -846,6 +851,25 @@ function offFor( id, layers ) {
   for ( const r of sel.regions ) for ( const l of M.layersOf( REGISTRY, r ) ) if ( l === 'bone' ) has.add( l );
   return [ ...has ].filter( ( l ) => ! ( layers || [] ).includes( l ) ).join( ',' );
 }
+// The cut views ("See inside", person 2026-12-18 and 2026-12-21): a part whose textbook cut has been built opens it
+// from its card. A cut view is a small region of the registry with "cut_of" (the parts it opens from) and "cut_home"
+// (the region to go back to when the address does not say where the student came from); it is not in the picker.
+const cutOf = ( partId ) => ( partId && ! section.cutOf && ( REGISTRY.regions || [] ).find( ( r ) => r.status === 'ready' && Array.isArray( r.cut_of ) && r.cut_of.includes( partId ) ) ) || null;
+function wireCutViews() {
+  $( 'btn-inside' ).addEventListener( 'click', () => {
+    const part = viewer?.selected, region = cutOf( part ), entry = region && sectionById( region.id );
+    if ( entry ) switchSection( entry, null, { from: section.id, fsel: part } );
+  } );
+  const bar = $( 'cut-bar' );
+  bar.hidden = ! section.cutOf;
+  if ( ! section.cutOf ) return;
+  $( 'cut-back' ).addEventListener( 'click', () => {
+    const entry = ( params.get( 'from' ) && sectionById( params.get( 'from' ) ) ) || sectionById( section.cutHome );
+    const part = params.get( 'fsel' ) || section.cutOf[ 0 ];
+    if ( entry && entry !== section ) switchSection( entry, part );
+  } );
+}
+
 function wireSectionControls() {
   const button = $( 'section-btn' ), list = $( 'section-list' ), row = $( 'region-row' );
   // the region picker (brief 06 B4): every region of the registry, the coming ones faint
@@ -914,7 +938,7 @@ function switchUrl( entry, select = null, extra = null ) {
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
   // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
-  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
+  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -1001,6 +1025,10 @@ function wireLayerChips() {
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
+    // the rectus sheath (person, 2026-12-22 "Have both"): on = shut as on a body, off = its front cut away
+    cover: { shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
+      isOn: () => ! viewer?.windowOpen,
+      toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
     add: ( id ) => addLayer( id ) } );
   if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
 }
@@ -1083,6 +1111,7 @@ function syncControls() {
   ui.setPressed( 'lang-seg', 'lang', state.lang );
   ui.setPressed( 'stress-seg', 'stress', viewer ? viewer.stressCount : 1 );
   $( 'btn-outlines' ).setAttribute( 'aria-pressed', String( state.outlines ) );
+  $( 'btn-outlines' ).hidden = !! section.cutOf;
   ui.setPressed( 'theme-seg', 'theme', state.theme );
   ui.setPressed( 'ghost-seg', 'ghost', state.ghost );
   ui.setPressed( 'ghost-side-seg', 'ghostSide', state.ghostSide );
@@ -1608,6 +1637,7 @@ function syncKeep() {
   const formChanged = ui.renderKeepHint( manifest, viewer );
   const sel = viewer.selected;
   $( 'btn-hide' ).disabled = !! sel && ui.shownParts( manifest, viewer ) === 1 && ! viewer.parts.get( sel )?.hidden;
+  $( 'btn-inside' ).hidden = ! cutOf( sel );
   syncApart();
   return formChanged;
 }
@@ -2265,6 +2295,12 @@ function applyViewPresets() {
     const asked = addressed ? params.get( 'select' ) : ! SELFTEST && objectRecord( studySettings.selected )[ section.id ];
     // through renames.json (loaded long before the model; not yet loaded: the id as it is)
     const sel = partFor( asked ? mapId( asked, contentLoaded.renames ) : asked );
+    // a part that moved to another cut view (the skull-wall parts once shown beside the femur): an old link or a
+    // note filed under the old view opens the view that holds the part now
+    if ( addressed && asked && ! viewer.parts.has( sel || asked ) && section.movedParts?.[ asked ] ) {
+      const entry = sectionById( section.movedParts[ asked ] );
+      if ( entry ) { const extra = {}; for ( const k of [ 'tab', 'notes', 'from', 'fsel' ] ) if ( params.get( k ) ) extra[ k ] = params.get( k ); switchSection( entry, asked, extra ); return; }
+    }
     if ( sel && viewer.parts.has( sel ) ) {
       const p = viewer.parts.get( sel );
       if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }

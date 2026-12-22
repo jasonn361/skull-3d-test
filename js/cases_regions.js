@@ -23,7 +23,7 @@ export async function runCases( app, { check, stage, out } ) {
   stage( 'region picker' );
   // (the region and layer picker, 2026-12-17: the rows are the regions not made of other regions; a joined
   // view is what ticking its regions and layers opens)
-  const regions = ( REGISTRY.regions || [] ).filter( ( r ) => r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' );
+  const regions = ( REGISTRY.regions || [] ).filter( ( r ) => r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' && ! r.cut_of );
   const choice = window.SkullMix?.selectionOf( REGISTRY, section.id ) || { regions: [ section.id ], layers: [ 'bone' ] };
   const ready = regions.filter( ( r ) => r.status === 'ready' );
   const coming = regions.filter( ( r ) => r.status !== 'ready' );
