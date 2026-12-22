@@ -3,10 +3,13 @@
 // the slider holds it at any point. Selecting another part, closing the card or changing the level
 // puts everything back at rest. Data: the section's motions file (registry "motions").
 import { MuscleMotion, SHORT_COLOUR, LONG_COLOUR } from './muscle_motion.js';
+import { MuscleDrape } from './muscle_drape.js';
+import { playView } from './play_view.js';
 import { getLang, t } from './i18n.js';
 import * as THREE from 'three';
 
 const PERIOD_MS = 2600; // one contraction and back
+const LEAD_MS = 900; // from rest to where a Play starts, when that is somewhere else (the arm overhead)
 
 function element( tag, className, text ) {
   const node = document.createElement( tag );
@@ -45,6 +48,20 @@ export function mountMotion( viewer, card, url ) {
   } );
   const roleOf = ( id ) => roles?.[ String( id ).replace( /^muscle\./, '' ).replace( /_[rl]$/, '' ) ] || null;
 
+  // (2026-12-22) the worked-out muscle shapes of the Plays that have them (motions.json "drape": muscle -> file, a left
+  // muscle: the right one's, mirrored), fetched with the muscle's card
+  const drapes = new Map(); // muscle id -> { ready: Promise, it: MuscleDrape once there }
+  const drapeOf = ( ids ) => {
+    const url = ids.length === 1 && data.drape?.[ ids[ 0 ] ];
+    if ( ! url ) return null;
+    let d = drapes.get( ids[ 0 ] );
+    if ( ! d ) {
+      drapes.set( ids[ 0 ], d = { it: null, ready: null } );
+      d.ready = fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( j ) => { if ( j ) d.it = new MuscleDrape( j, /_l$/.test( ids[ 0 ] ) ); } ).catch( () => { drapes.delete( ids[ 0 ] ); } );
+    }
+    return d;
+  };
+
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
     raf = 0;
@@ -68,6 +85,8 @@ export function mountMotion( viewer, card, url ) {
       motion = new MuscleMotion( viewer, data, ids );
       motion.id = key;
       Object.assign( motion, opts );
+      const m = motion, d = drapeOf( ids );
+      if ( d ) { m.drape = d.it; if ( ! d.it ) d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } ); }
     }
     // the spread would move the parts the motion turns: every part home first
     // (a spread still waiting for its preparation would start mid-motion; the card's button reads its state again)
@@ -91,7 +110,11 @@ export function mountMotion( viewer, card, url ) {
         const centre = new THREE.Vector3(); let n = 0;
         for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
         const dir = new THREE.Vector3();
-        if ( n ) {
+        // (2026-12-22) a Play put together from several turns (tools/motions/shoulder.py) says itself where it is seen best
+        // from, and its picture holds the whole movement (the arm overhead)
+        let points = null;
+        if ( f.from ) { dir.fromArray( f.from ).normalize(); points = motion.extent(); }
+        else if ( n ) {
           const mid = centre.divideScalar( n ).clone(), off = centre.sub( pivot ), along = off.dot( a );
           // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
           const side = Math.abs( along ) > 0.005 ? Math.sign( along ) : Math.sign( a.dot( LATERAL ) ) || 1;
@@ -104,14 +127,11 @@ export function mountMotion( viewer, card, url ) {
           if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
         }
         radius *= W.getMaxScaleOnAxis(); target.applyMatrix4( W );
-        if ( dir.lengthSq() > 1e-8 ) {
-          const sph = viewer._toFrame( dir.transformDirection( W ) );
-          viewer.flyTo( { theta: sph.theta, phi: sph.phi, radius, target }, 600 );
-        } else {
-          const vw = viewer.section.views[ f.view ] || viewer.section.views.home;
-          if ( vw ) viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
-        }
-        viewer._pivotHold = viewer.selected; // (the view stays on the joint, not glided back onto the muscle)
+        // (only when the muscle is hidden from where one looks: js/play_view.js)
+        const aux = new Set();
+        for ( const m of motion.motions ) for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...( m.moving || data.joints[ m.joint ]?.moving || [] ), ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
+        // (moved: the view stays on the joint, not glided back onto the muscle)
+        if ( dir.lengthSq() > 1e-8 && playView( viewer, ids, { dir: dir.transformDirection( W ), radius, target, points }, aux ) !== 'kept' ) viewer._pivotHold = viewer.selected;
       }
     }
     return motion;
@@ -130,6 +150,7 @@ export function mountMotion( viewer, card, url ) {
   const row_ = ( key, ids, box ) => {
     const probe = new MuscleMotion( viewer, data, ids );
     if ( ! probe.ok ) return;
+    drapeOf( ids );
     const acts = [ ...probe.motions, ...probe.contracts ].map( ( m ) => m.id );
     const lang = getLang();
     row = element( 'div', 'motion-row' );
@@ -147,7 +168,11 @@ export function mountMotion( viewer, card, url ) {
     range.setAttribute( 'aria-label', t( 'motion_scrub' ) );
     play.addEventListener( 'click', () => {
       if ( ! raf && motion?.id === key ) motion.framed = false; // (each Play turns the view to the muscle again)
+      const fresh = motion?.id !== key;
       const m = start( key, ids, ! raf );
+      // (2026-12-22) a Play that starts away from rest (the arm overhead) goes there first, not in one jump
+      if ( fresh && m.motions.some( ( x ) => x.from ) ) m.lead = 0;
+      let led = null;
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); return; }
       play.textContent = t( 'motion_pause' );
       let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
@@ -157,6 +182,15 @@ export function mountMotion( viewer, card, url ) {
         if ( wait ) {
           if ( viewer._ap?.anim ) { t0 = now; raf = requestAnimationFrame( step ); return; }
           wait = false; t0 = now - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+        }
+        if ( m.lead < 1 ) {
+          led ??= now - ( 0.5 - Math.sin( Math.asin( 1 - 2 * m.lead ) / 3 ) ) * LEAD_MS; // (paused half way there: on from there)
+          const q = Math.min( 1, ( now - led ) / LEAD_MS );
+          m.lead = q * q * ( 3 - 2 * q );
+          m.set( 0 );
+          range.value = '0'; t0 = now;
+          raf = requestAnimationFrame( step );
+          return;
         }
         const k = ( ( now - t0 ) % PERIOD_MS ) / PERIOD_MS;
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k ); // rest -> full -> rest, eased
@@ -168,7 +202,9 @@ export function mountMotion( viewer, card, url ) {
     } );
     range.addEventListener( 'input', () => {
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); }
-      start( key, ids ).set( + range.value );
+      const m = start( key, ids );
+      m.lead = 1;
+      m.set( + range.value );
     } );
     const controls = element( 'div', 'motion-controls' );
     controls.append( play, range );

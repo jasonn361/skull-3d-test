@@ -117,6 +117,19 @@ export function joinManifests( section, list ) {
     m.auxParts = ( m.parts || [] ).filter( ( p ) => ! base.has( p.id ) );
     m.parts = ( m.parts || [] ).filter( ( p ) => base.has( p.id ) );
   }
+  // (2026-12-22) the left arm's bones, for the Plays of the back's left muscles: only the right arm is modelled, so each
+  // is the mirror image of the right one (its geometry: js/viewer.js mirrorGeometry), hidden like the ones above
+  const known = new Set( [ ...( m.parts || [] ), ...( m.auxParts || [] ) ].map( ( p ) => p.id ) ), left = [];
+  for ( const id of section.auxMirror || [] ) for ( const p of list[ all.findIndex( ( s ) => s.id === id ) ]?.parts || [] ) {
+    const twin = p.id.replace( /_r$/, '_l' );
+    if ( twin === p.id || known.has( twin ) || ( p.class !== 'bone' && p.layer !== 'bone' ) ) continue;
+    left.push( { ...p, id: twin, mirror_of: p.id, side: 'L', center: [ - p.center[ 0 ], p.center[ 1 ], p.center[ 2 ] ],
+      bbox: { min: [ - p.bbox.max[ 0 ], p.bbox.min[ 1 ], p.bbox.min[ 2 ] ], max: [ - p.bbox.min[ 0 ], p.bbox.max[ 1 ], p.bbox.max[ 2 ] ] } } );
+  }
+  if ( left.length ) {
+    m.auxParts = [ ...( m.auxParts || [] ), ...left ];
+    m.members.push( { id: 'left_twins', parts: left.map( ( p ) => p.id ), aux: true } );
+  }
   if ( section.ghostModel ) m.ghost = { ...section.ghostModel };
   else delete m.ghost;
   return m;
