@@ -34,6 +34,7 @@ export function fitAudit( opt ) {
   const alpha = ( c ) => { const m = String( c ).match( /[\d.]+/g ); if ( ! m ) return 0; return m.length >= 4 ? + m[ 3 ] : 1; };
   const painted = ( e ) => {
     const s = cs( e );
+    if ( s.display === 'contents' ) return ''; // (no box of its own)
     if ( alpha( s.backgroundColor ) > 0.04 ) return 'fill';
     if ( s.backgroundImage !== 'none' ) return 'fill';
     for ( const side of [ 'Top', 'Right', 'Bottom', 'Left' ] ) if ( parseFloat( s[ 'border' + side + 'Width' ] ) >= 0.5 && s[ 'border' + side + 'Style' ] !== 'none' && alpha( s[ 'border' + side + 'Color' ] ) > 0.08 ) return 'border';
@@ -153,7 +154,8 @@ export function fitAudit( opt ) {
       if ( c.t - it > 1 || ib - c.b > 1 ) {
         const by = c.chain.find( ( q ) => q.y && ( q.t - it > 1 || ib - q.b > 1 ) );
         if ( ! by ) add( 'cut', el, text, rect, { by: 'the window (below or above)', px: rnd( Math.max( c.t - it, ib - c.b ) ) } );
-        else if ( ! by.sy && ! /auto|scroll/.test( cs( by.e ).overflowY ) ) add( 'cut', el, text, rect, { by: keyOf( by.e ) + ' (height)', px: rnd( Math.max( by.t - it, ib - by.b ) ) } );
+        // (what a list has scrolled to its own edge is no fault, also where a box round the list ends a fraction before it)
+        else if ( ! by.sy && ! /auto|scroll/.test( cs( by.e ).overflowY ) && ! c.chain.some( ( q ) => q.sy && ( ib > q.b - 2 || it < q.t + 2 ) ) ) add( 'cut', el, text, rect, { by: keyOf( by.e ) + ' (height)', px: rnd( Math.max( by.t - it, ib - by.b ) ) } );
       }
       // its own painted box, and the control it belongs to
       let F = null;
