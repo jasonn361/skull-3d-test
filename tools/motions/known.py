@@ -204,7 +204,7 @@ WORDS = {LEG: {
     **dict.fromkeys(['medial_pterygoid', 'temporalis'], ('nâng hàm dưới', 'raises the mandible')),
     'nasalis': ('làm hẹp lỗ mũi', 'narrows the nostrils'), 'orbicularis_oculi': ('nhắm mắt', 'closes the eye'),
 }, PELVIS: {
-    'superficial_transverse_perineal': ('giữ vững thể đáy chậu', 'supports the perineal body'),
+    'superficial_transverse_perineal': ('giữ vững trung tâm gân đáy chậu', 'supports the perineal body'),
 }}
 # where each is seen best from when its muscle is hidden (js/play_view.js): the eye's direction
 FROM = {'raise_gh': [-0.6, 0.15, 0.8], 'lower_gh': [-0.4, 0.1, -1], 'start_gh': [-0.35, 0.35, -0.85], 'turn_out_hold': [-0.7, 0.3, -0.65], 'turn_in_hold': [-0.35, 0.3, 0.9],

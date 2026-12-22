@@ -387,7 +387,7 @@ F = {
     ],
     'levator_ani': [
         ('origin', ['hip_bone.pubis', 'hip_bone.ischial_spine'], 'Nguyên ủy: mặt sau thân xương mu, cung gân cơ nâng hậu môn (trên mạc cơ bịt trong) và gai ngồi.', 'Origin: back of the body of the pubis, the tendinous arch of levator ani (on the obturator fascia) and the ischial spine.', [S_TMAP, 'wp-levator-ani']),
-        ('insertion', ['coccyx'], 'Bám tận: xương cụt, thể đáy chậu, dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.', 'Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline.', [S_TMAP, 'wp-levator-ani']),
+        ('insertion', ['coccyx'], 'Bám tận: xương cụt, trung tâm gân đáy chậu (còn gọi là thể đáy chậu), dây chằng hậu môn cụt và cơ bên đối diện ở đường giữa.', 'Insertion: coccyx, perineal body, anococcygeal ligament and the opposite muscle in the midline.', [S_TMAP, 'wp-levator-ani']),
         ('action', [], 'Nâng đỡ các tạng trong chậu hông.', 'Supports the pelvic organs.', [S_TMAP, 'wp-levator-ani']),
         ('nerve', [], 'Thần kinh cơ nâng hậu môn (S4) và nhánh của thần kinh thẹn.', 'Nerve to levator ani (S4) and branches of the pudendal nerve.', [S_TMAP, 'wp-levator-ani']),
     ],
@@ -398,7 +398,7 @@ F = {
         ('nerve', [], 'Nhánh trước các thần kinh cùng IV và V.', 'Anterior rami of S4 and S5.', [S_TMAP, 'wp-coccygeus']),
     ],
     'bulbospongiosus': [
-        ('origin', [], 'Nguyên ủy: thể đáy chậu và đường đan giữa trên hành dương vật.', 'Origin: the perineal body and the midline raphe on the bulb of the penis.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('origin', [], 'Nguyên ủy: trung tâm gân đáy chậu (còn gọi là thể đáy chậu) và đường đan giữa trên hành dương vật.', 'Origin: the perineal body and the midline raphe on the bulb of the penis.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('insertion', [], 'Bám tận: vật xốp (mặt trên) và màng đáy chậu.', 'Insertion: the corpus spongiosum (upper side) and the perineal membrane.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('action', [], 'Ép hành dương vật, tống những giọt nước tiểu và tinh dịch cuối cùng.', 'Compresses the bulb, expelling the last urine and semen.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
@@ -411,14 +411,14 @@ F = {
     ],
     'superficial_transverse_perineal': [
         ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('action', [], 'Giữ vững thể đáy chậu.', 'Stabilises the perineal body.', ['luc-pelvis-muscles', 'elsevier-superficial-transverse-perineal']),
+        ('insertion', [], 'Bám tận: trung tâm gân đáy chậu (còn gọi là thể đáy chậu).', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Giữ vững trung tâm gân đáy chậu.', 'Stabilises the perineal body.', ['luc-pelvis-muscles', 'elsevier-superficial-transverse-perineal']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'deep_transverse_perineal': [
         ('origin', ['hip_bone.ischiopubic_ramus'], 'Nguyên ủy: ngành xương ngồi.', 'Origin: the ischial ramus.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
-        ('action', [], 'Giữ vững thể đáy chậu.', 'Supports the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('insertion', [], 'Bám tận: trung tâm gân đáy chậu (còn gọi là thể đáy chậu).', 'Insertion: the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
+        ('action', [], 'Giữ vững trung tâm gân đáy chậu.', 'Supports the perineal body.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
         ('nerve', [], 'Thần kinh thẹn.', 'Pudendal nerve.', ['dartmouth-bha-38', 'ttuhsc-perineum']),
     ],
     'external_urethral_sphincter': [
@@ -429,7 +429,7 @@ F = {
     ],
     'external_anal_sphincter': [
         ('origin', ['coccyx'], 'Nguyên ủy: đỉnh xương cụt và dây chằng hậu môn cụt.', 'Origin: the tip of the coccyx and the anococcygeal ligament.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
-        ('insertion', [], 'Bám tận: thể đáy chậu.', 'Insertion: the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
+        ('insertion', [], 'Bám tận: trung tâm gân đáy chậu (còn gọi là thể đáy chậu).', 'Insertion: the perineal body.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter', 'luc-pelvis-muscles']),
         ('course', [], 'Vòng cơ quanh ống hậu môn.', 'A ring of muscle around the anal canal.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
         ('action', [], 'Đóng ống hậu môn; luôn co nhẹ khi nghỉ.', 'Keeps the anal canal closed; it is slightly contracted at rest.', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),
         ('nerve', [], 'Thần kinh hậu môn dưới (nhánh của thần kinh thẹn).', 'Inferior anal nerves (branches of the pudendal nerve).', ['elsevier-external-anal-sphincter', 'wp-external-anal-sphincter']),

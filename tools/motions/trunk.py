@@ -84,7 +84,7 @@ def floor():
         M[f'contract_levator_ani_{s}'] = {'amount': 0, 'name': {'vi': 'nâng sàn chậu', 'en': 'lifting of the pelvic floor'}}
         L[f'muscle.levator_ani_{s}'] = two('levator_ani')
         for k, y, z in (('superficial_transverse_perineal', 801, -34), ('deep_transverse_perineal', 806, -33)):
-            M[f'contract_{k}_{s}'] = {'amount': 0.04, 'fixed': P(-34 * x, y, z), 'axis': [float(x), 0, 0], 'name': {'vi': 'giữ vững thể đáy chậu', 'en': 'steadying of the perineal body'}}
+            M[f'contract_{k}_{s}'] = {'amount': 0.04, 'fixed': P(-34 * x, y, z), 'axis': [float(x), 0, 0], 'name': {'vi': 'giữ vững trung tâm gân đáy chậu', 'en': 'steadying of the perineal body'}}
             L[f'muscle.{k}_{s}'] = two(k)
         # one sleeve round the bulb of the penis: both halves towards the same middle, where they join the perineal body
         M[f'contract_bulbospongiosus_{s}'] = {'amount': 0.18, 'fixed': P(0, 802, -14), 'radial': True, 'name': {'vi': 'ép hành dương vật', 'en': 'compression of the bulb of the penis'}}
