@@ -357,7 +357,7 @@ export class MuscleMotion {
         if ( o.reach === 0 ) continue;   // (it pulls here, but is not pulled along)
         if ( ring( id ) && j.lead.length && j.lead.every( ring ) ) continue;   // (each half of the lips closes by itself: pulled by the other half too, the middle went twice as far)
         const e = plan.get( id ), back = e?.M ? e.M.clone().invert() : null;
-        const by = j.at.map( ( J, i ) => { const T = to[ i ].clone().sub( own( id, J ) ); return back ? T.transformDirection( back ).multiplyScalar( to[ i ].distanceTo( own( id, J ) ) ) : T; } );
+        const by = j.at.map( ( J, i ) => { const at = own( id, J ), T = to[ i ].clone().sub( at ); return back ? T.transformDirection( back ).multiplyScalar( to[ i ].distanceTo( at ) ) : T; } );
         if ( by.every( ( d ) => d.length() < 1e-6 ) ) continue;
         add.push( [ id, { key: j.id, led: j.lead.length > 0 && ! ends, at: j.at, by, ...this._hold( j, id, o, mid ) } ] );
       }
@@ -673,15 +673,37 @@ export class MuscleMotion {
       }
     }
     if ( e.skin ) {
-      const w = e.skin.cart ? this._cartW( part, e.skin, R0 ) : this._skinWeights( part, e.skin.bones, R0 );
-      _v3.set( 0, 0, 0 );
-      for ( const [ i, wi ] of w ) {
-        const b = e.skin.bones[ i ].id, ck = ! e.skin.cart && b.startsWith( 'cartilage.costal_' ) && this.plan?.get( b )?.skin;
-        // (a muscle on a costal cartilage, the rectus abdominis on the 5th-7th: it goes as the bent cartilage's point there)
-        if ( ck ) { for ( const [ rb, u ] of this._onCart( part, b, R0 ) ) { const M = ck.M.get( rb ); _v3.addScaledVector( M ? _v4.copy( P ).applyMatrix4( M ) : _v4.copy( P ), wi * u ); } continue; }
-        const M = e.skin.M.get( b ); _v3.addScaledVector( M ? _v1.copy( P ).applyMatrix4( M ) : _v1.copy( P ), wi );
+      const sk = e.skin, vx = this._vx, { x, y, z } = P;
+      // (each bone's turn, looked up once for all the points)
+      if ( ! sk.by || sk.byPlan !== this.plan ) {
+        sk.byPlan = this.plan;
+        sk.by = sk.bones.map( ( { id } ) => {
+          const M = sk.M.get( id ), cart = ! sk.cart && id.startsWith( 'cartilage.costal_' ) && this.plan?.get( id )?.skin;
+          return { id, M, m: M?.elements, cart, via: cart && this._cartRigid( id ).map( ( b ) => cart.M.get( b )?.elements ) };
+        } );
       }
-      return P.copy( _v3 );
+      const f = vx?.part === part && vx.flat?.of === ( sk.cart || sk.bones ) ? vx.flat : null;
+      const w = f ? null : sk.cart ? this._cartW( part, sk, R0 ) : this._skinWeights( part, sk.bones, R0 );
+      let X = 0, Y = 0, Z = 0;
+      for ( let i = f ? f.at[ vx.i ] : 0, to = f ? f.at[ vx.i + 1 ] : w.length; i < to; i ++ ) {
+        const b = sk.by[ f ? f.b[ i ] : w[ i ][ 0 ] ], k = f ? f.k[ i ] : w[ i ][ 1 ], m = b.m;
+        // (a muscle on a costal cartilage, the rectus abdominis on the 5th-7th: it goes as the bent cartilage's point there)
+        if ( b.cart && f ) {
+          let a = 0, c = 0, d = 0;
+          for ( let j = f.from[ i ]; j < f.from[ i + 1 ]; j ++ ) {
+            const r = b.via[ f.on[ j ] ], u = f.share[ j ];
+            if ( r ) { a += ( r[ 0 ] * x + r[ 4 ] * y + r[ 8 ] * z + r[ 12 ] ) * u; c += ( r[ 1 ] * x + r[ 5 ] * y + r[ 9 ] * z + r[ 13 ] ) * u; d += ( r[ 2 ] * x + r[ 6 ] * y + r[ 10 ] * z + r[ 14 ] ) * u; } else { a += x * u; c += y * u; d += z * u; }
+          }
+          X += a * k; Y += c * k; Z += d * k;
+        } else if ( b.cart ) {
+          _v3.set( 0, 0, 0 );
+          for ( const [ rb, u ] of this._onCart( part, b.id, R0 ) ) { const M = b.cart.M.get( rb ); _v3.addScaledVector( M ? _v4.copy( P ).applyMatrix4( M ) : _v4.copy( P ), u ); }
+          X += _v3.x * k; Y += _v3.y * k; Z += _v3.z * k;
+        } else if ( m ) {
+          X += ( m[ 0 ] * x + m[ 4 ] * y + m[ 8 ] * z + m[ 12 ] ) * k; Y += ( m[ 1 ] * x + m[ 5 ] * y + m[ 9 ] * z + m[ 13 ] ) * k; Z += ( m[ 2 ] * x + m[ 6 ] * y + m[ 10 ] * z + m[ 14 ] ) * k;
+        } else { X += x * k; Y += y * k; Z += z * k; }
+      }
+      return P.set( X, Y, Z );
     }
     for ( const { j, M, band } of e.bends ) {
       const w = this._bendW( j, band, R0 );
@@ -995,6 +1017,14 @@ export class MuscleMotion {
     return out;
   }
 
+  // the same for a point that belongs to no mesh (a join's, asked for on every frame): kept by where it is
+  _cartPoint( cid, R0 ) {
+    const all = this._cartPts ||= new Map(), key = cid + ',' + R0.x + ',' + R0.y + ',' + R0.z;
+    let w = all.get( key );
+    if ( ! w ) all.set( key, w = this._cartAt( cid, R0.x, R0.y, R0.z ) );
+    return w;
+  }
+
   // a point of another part (a muscle) as it rides on costal cartilage cid: that cartilage's weights there, as rigid
   // bone ids (cached by point: per mesh or line array, by index)
   _onCart( part, cid, R0 ) {
@@ -1007,7 +1037,7 @@ export class MuscleMotion {
       const hit = arr[ vx.i ]?.[ cid ];
       if ( hit ) return hit;
     }
-    let w = [ ...this._cartAt( cid, R0.x, R0.y, R0.z ) ];
+    let w = [ ...( vx ? this._cartAt( cid, R0.x, R0.y, R0.z ) : this._cartPoint( cid, R0 ) ) ];
     if ( ! w.length ) w = [ [ cid, 1 ] ];
     if ( arr ) ( arr[ vx.i ] || ( arr[ vx.i ] = {} ) )[ cid ] = w;
     return w;
@@ -1023,11 +1053,37 @@ export class MuscleMotion {
       if ( ! arr || arr.length !== vx.n ) { arr = new Array( vx.n ); wm.set( vx.g, arr ); }
       if ( arr[ vx.i ] ) return arr[ vx.i ];
     }
-    const m = this._cartAt( sk.cart, R0.x, R0.y, R0.z );
+    const m = vx ? this._cartAt( sk.cart, R0.x, R0.y, R0.z ) : this._cartPoint( sk.cart, R0 );
     let w = [ ...m ].map( ( [ b, v ] ) => [ sk.bones.findIndex( ( o ) => o.id === b ), v ] ).filter( ( [ i ] ) => i >= 0 ).sort( ( a, b ) => b[ 1 ] - a[ 1 ] );
     if ( ! w.length ) w = [ [ 0, 1 ] ];
     if ( arr ) arr[ vx.i ] = w;
     return w;
+  }
+
+  // The weights of all the points of the mesh being bent (or of a run of lines) in plain lists, side by side: at[ i ] to
+  // at[ i + 1 ] are point i's (b: which bone, k: how much), the heaviest first; and for each of them that is a costal
+  // cartilage, from[ . ] to from[ . + 1 ], that cartilage's own weights at the point (on: which of its _cartRigid bones,
+  // share). (perf 2026-12-22: five bones share a point now, not three, and a list of its own for every point took longer to
+  // read than all the rest of the bending)
+  _flat( part, sk, src ) {
+    const vx = this._vx, of = sk.cart || sk.bones;
+    if ( vx.ix.flat?.of === of ) return ( vx.flat = vx.ix.flat );
+    const at = new Uint32Array( vx.n + 1 ), b = [], k = [], from = [ 0 ], on = [], share = [], R0 = new THREE.Vector3();
+    const carts = sk.bones.map( ( { id } ) => ( ! sk.cart && id.startsWith( 'cartilage.costal_' ) ? this._cartRigid( id ) : null ) );
+    for ( let i = 0; i < vx.n; i ++ ) {
+      vx.i = i; R0.fromArray( src, i * 3 );
+      for ( const [ j, x ] of sk.cart ? this._cartW( part, sk, R0 ) : this._skinWeights( part, sk.bones, R0 ) ) {
+        b.push( j ); k.push( x );
+        if ( carts[ j ] ) {
+          const w = [ ...this._cartAt( sk.bones[ j ].id, R0.x, R0.y, R0.z ) ];
+          for ( const [ rb, u ] of w.length ? w : [ [ null, 1 ] ] ) { on.push( carts[ j ].indexOf( rb ) & 255 ); share.push( u ); }   // (255: none, it stays)
+        }
+        from.push( on.length );
+      }
+      at[ i + 1 ] = b.length;
+    }
+    vx.ix.w = [];   // (they stand in the lists now)
+    return ( vx.flat = vx.ix.flat = { of, at, b: Uint16Array.from( b ), k: Float64Array.from( k ), from: Uint32Array.from( from ), on: Uint8Array.from( on ), share: Float64Array.from( share ) } );
   }
 
   // how far a point is from a bone (its nearest point), squared; not below m: m
@@ -1163,7 +1219,6 @@ export class MuscleMotion {
     }
     const pos = g.getAttribute( 'position' ), nrm = g.getAttribute( 'normal' );
     const R0 = new THREE.Vector3(), P = new THREE.Vector3(), N = new THREE.Vector3(), Q = new THREE.Vector3();
-    const nr = new THREE.Matrix3();
     const vx = this._vx = { g, n: pos.count, i: 0, part: null, ix: null };
     vx.ix = this._ix( part, vx ); vx.part = part;
     // (perf pass 2) a muscle that only lies across a joint's plane, none of its points past it (the face's muscles
@@ -1180,6 +1235,7 @@ export class MuscleMotion {
       return;
     }
     s.bent = true;
+    const f = e.skin && ! e.drape && this._flat( part, e.skin, s.pos );
     if ( e.drape ) e.drape.mesh( id, s.pos, s.nrm, pos.array, nrm?.array );
     else for ( let i = 0; i < pos.count; i ++ ) {
       vx.i = i;
@@ -1189,8 +1245,8 @@ export class MuscleMotion {
       if ( nrm && s.nrm ) {
         N.fromArray( s.nrm, i * 3 );
         if ( e.skin ) {   // (the normal follows the nearest bone's turn)
-          const w = e.skin.cart ? this._cartW( part, e.skin, R0 ) : this._skinWeights( part, e.skin.bones, R0 ), M = e.skin.M.get( e.skin.bones[ w[ 0 ][ 0 ] ].id );
-          if ( M ) { nr.setFromMatrix4( M ); N.applyMatrix3( nr ).normalize(); }
+          const b = e.skin.by[ f.b[ f.at[ i ] ] ];
+          if ( b.M ) N.applyMatrix3( b.nr ||= new THREE.Matrix3().setFromMatrix4( b.M ) ).normalize();
         } else for ( const b of e.bends ) {
           const w = this._bendW( b.j, b.band, R0 );
           if ( w > 0 ) { Q.copy( N ).applyMatrix3( b.nr || ( b.nr = new THREE.Matrix3().setFromMatrix4( b.M ) ) ); N.lerp( Q, w ).normalize(); }
@@ -1229,7 +1285,7 @@ export class MuscleMotion {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
     for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._endBones = part._boneHash = part._freeW = part._touch = part._near = part._ixs = part._muscleHash = part._roomW = part._hard = null; }
-    this._full = this._glides = this._glideMap = null;
+    this._full = this._glides = this._glideMap = this._cartPts = null;
     this.plan = new Map();
     this.set( this.t );
   }
@@ -1269,6 +1325,7 @@ export class MuscleMotion {
           // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
           const vx = this._vx = { g: src, n, i: 0, part: null, ix: null };
           vx.ix = this._ix( part, vx ); vx.part = part;
+          if ( e.skin && ! e.drape ) this._flat( part, e.skin, src );
           for ( let i = 0; i < n; i ++ ) {
             vx.i = i;
             R0.fromArray( src, i * 3 );
