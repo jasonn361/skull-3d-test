@@ -95,6 +95,7 @@ PARTS = {
 # real tissue is not one flat colour: red marrow holds islands of fat, yellow marrow is a little uneven
 MOTTLE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.5, 'scale': 500},
           'bc_yellow_marrow': {'color': '#CFA764', 'k': 0.35, 'scale': 350}}
+MOTTLE_SPINE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.35, 'scale': 1300}}        # (finer than the meshes of the spongy bone: no mesh looks brown as a whole)
 GROUPS = [
     ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone cut lengthwise'), ('xương dài (cắt dọc)', 'long bone (cut lengthwise)')),
     ('compact', 'bc_compact_bone_model', ('Xương đặc phóng to', 'Compact bone, enlarged'), ('xương đặc và xương xốp', 'compact and spongy bone')),
@@ -430,14 +431,14 @@ def region(cfg, rep, facts, by_about):
     hi = [max(p['bbox']['max'][i] for p in full.values()) for i in range(3)]
     m['bbox'] = {'min': lo, 'max': hi}
     m['levels'] = {lv: {'file': f'models/{SEC}/{SEC}_{lv}.glb', 'triangles': rep[lv]['triangles'], 'bytes': rep[lv]['bytes'], 'bbox': m['bbox']} for lv in ('low', 'medium', 'full')}
-    parts = []
+    parts, mottle = [], {**MOTTLE, **MOTTLE_SPINE} if spine else MOTTLE
     for pid in ids:
         nvi, nen, _a, _b, nat, cod, g, _o = row_of[pid]
         b = full[pid]['bbox']
         # names as titles: sentence case (owner, 2026-12-17: capitalisation rules in both languages; proper names such as
         # Havers, Volkmann, Sharpey keep their capital)
         cap = lambda x: x[:1].upper() + x[1:]
-        parts.append({'id': pid, 'class': class_of.get(pid, 'bone'), 'side': 'none', 'en': cap(nen), 'vi': cap(nvi), 'color': cod, 'natural': nat, **({'mottle': MOTTLE[pid]} if pid in MOTTLE else {}), 'material': 'bone',
+        parts.append({'id': pid, 'class': class_of.get(pid, 'bone'), 'side': 'none', 'en': cap(nen), 'vi': cap(nvi), 'color': cod, 'natural': nat, **({'mottle': mottle[pid]} if pid in mottle else {}), 'material': 'bone',
                       'source_object': 'code (tools/bone_tissue)', 'triangles': {lv: rep[lv]['parts'][pid]['triangles'] for lv in ('low', 'medium', 'full')},
                       'bbox': b, 'center': [round((b['min'][i] + b['max'][i]) / 2, 6) for i in range(3)], 'layer': 'bone', 'piece': g})
     m['parts'] = parts

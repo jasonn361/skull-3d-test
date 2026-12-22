@@ -552,9 +552,10 @@ def eased(P, S, U, near, far, r=0.002):
 
 
 def joint_room(a, b):
-    """The models' joint processes of two neighbours stand so close that their cartilage has no room, in places they even run
-    into each other (most between C6 and C7: 1 mm). So both give way, half each, until two sheets of cartilage and a thin
-    slit fit between them. Returns for a and for b points of the bone and their ways."""
+    """The models' joint processes of two neighbours mostly stand so close that their cartilage has no room, in places they even
+    run into each other (most between C6 and C7: 1 mm); at C2 and C3, C5 and C6, T4 and T5 they stand 1 to 2 mm too far apart. So
+    both give way or come closer, half each, until two sheets of cartilage and a thin slit just fit between their joint faces.
+    Returns for a and for b points of the bone and their ways."""
     if (a, b) not in _ROOM:
         P, I, on, beside, face = {}, {}, {}, {}, {k: facets(k).v[facets(k).phi > 0] for k in (a, b)}
         for k, o in ((a, b), (b, a)):
@@ -574,11 +575,12 @@ def joint_room(a, b):
                 v, n = x - S[j], n[j]
                 gap = (v * n).sum(1)
                 f = ((N * n).sum(1) < -0.3) & (np.linalg.norm(v - gap[:, None] * n, axis=1) < 0.0015) & (np.abs(gap) < 0.004)
-                push = np.maximum(0, np.where(on[k][w], need, 2 * SLIT) - gap)[f] / 2
+                push = np.where(on[k][w], need, 2 * SLIT) - gap
+                push = np.maximum(push, np.where(on[k][w] & on[o][T].all(1)[t][j], -0.0024, 0))[f] / 2       # (only joint face to joint face)
                 side = np.clip((np.abs(P[k][:, :1]) - 0.002) / 0.004, 0, 1)               # (nothing moves in the midline)
                 way = X[k] + eased(P[k], P[k][w][f], push[:, None] * n[f], 0.004, 0.010) * side - P[k]
                 new[k] = P[k] + way * np.minimum(1, 0.0015 / (np.linalg.norm(way, axis=1, keepdims=True) + 1e-12))
-                most = max(most, push.max(initial=0))
+                most = max(most, np.abs(push).max(initial=0))
             X = new
             if most < 0.00005:
                 break
@@ -880,7 +882,12 @@ def end_plates(M, plan, lv, frame):
     out = Mesh()
     for v, side in ((M.a, 1), (M.b, -1)):                             # the plate under the upper body, and that on the lower one
         P, I = surface(BONES, bone_id(v), 0.002)
-        z = heights(plan.frame(P), I, at, side) - side * 0.00002
+        z = heights(plan.frame(P), I, at, side, flat=0.45)            # (not the sides of the body, where its end is smaller than the disc)
+        for i in range(1, nr):                                        # (no steps at the rim: a slope of 50 degrees at most)
+            p, q = slice(1 + (i - 1) * m, 1 + i * m), slice(1 + i * m, 1 + (i + 1) * m)
+            most = 1.2 * np.linalg.norm(at[q] - at[p], axis=1)
+            z[q] = np.clip(z[q], z[p] - most, z[p] + most)
+        z = z - side * 0.00002
         X = np.vstack([np.column_stack([at, z]), np.column_stack([at, z - side * thick])])
         T = np.vstack([tri, tri[:, [0, 2, 1]] + len(at)])
         if side < 0:
@@ -892,13 +899,14 @@ def end_plates(M, plan, lv, frame):
     return out
 
 
-def heights(Q, I, at, side):
+def heights(Q, I, at, side, flat=0.0):
     """How high (z) a bone's end surface lies over the points at (x, y): side 1: the lower face of the bone above, -1: the upper
-    face of the bone below; the face nearest to z = 0. Where there is none, as high as at the nearest point that has one."""
+    face of the bone below; the face nearest to z = 0. Where there is none, as high as at the nearest point that has one.
+    flat: only faces whose normals have at least this share along z."""
     T = Q[I]
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     lo, hi = at.min(0), at.max(0)
-    keep = (n[:, 2] * side < 0) & (T[:, :, :2].max(1) > lo).all(1) & (T[:, :, :2].min(1) < hi).all(1) & (np.abs(T[:, :, 2]).min(1) < 0.012)
+    keep = (n[:, 2] * side < -flat * np.linalg.norm(n, axis=1)) & (T[:, :, :2].max(1) > lo).all(1) & (T[:, :, :2].min(1) < hi).all(1) & (np.abs(T[:, :, 2]).min(1) < 0.012)
     T = T[keep]
     a, e, f = T[:, 0, :2], T[:, 1, :2] - T[:, 0, :2], T[:, 2, :2] - T[:, 0, :2]
     det = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]
