@@ -4,6 +4,8 @@ import * as L from './lib.mjs';
 import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
+import { everyPlay, tendonsSeen } from './play_fn.mjs';
+import { blueEdge } from './edge_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -3047,51 +3049,78 @@ export const CHECKS = [
     },
   },
   {
-    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
-    // With the Outlines switch off a selected bone and a selected muscle have no ink and no blue line (the see-through
-    // overlay still marks them); switched on again both are back; a cut view keeps its blue line.
-    id: 'outlinesoff', title: 'Outlines off: a selected part has no outline either', orientations: [ 'portrait' ],
+    // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected"; and
+    // 2026-12-22: "no outlines should not apply to the blue highlight") With the Outlines switch off nothing has a black line, the
+    // selected part included, and the blue highlight is drawn as it was: on a part of every layer with two regions on and during
+    // a Play. Switched on again, the black lines are back.
+    id: 'outlinesoff', title: 'Outlines off: the black lines go, the blue highlight stays', orientations: [ 'portrait' ],
     async run( t ) {
-      const look = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, q = v.parts.get( v.selected ); return { sel: v.selected, line: v.selLine.visible, rim: v.selRim.visible, xray: v.xray.visible, hull: !! q?.hullMesh.visible, hulls: [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length }; } );
-      const ready = ( p ) => p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
-      // (which parts turn see-through, and so lose their ink, is only settled once the others have moved apart: on a busy
-      // machine that came after a fixed wait, and the count of outlines before and after differed)
-      const still = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
-        await wait( 1500 ); for ( let w = 0, n = 0; w < 160 && n < 6; w ++ ) { await wait( 150 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending ? n + 1 : 0; } } );
-      for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'mix-upper_limb--bone-muscle', 'muscle.biceps_brachii_r' ] ] ) {
-        const { ctx, page: p } = await t.open( '?section=' + sec );
-        await ready( p ); await L.dismissHints( p );
-        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await still( p );
-        const on = await look( p );
-        t.ok( on.sel === id && on.line && on.hull, sec + ': with outlines on the selected part has its outline and blue line', JSON.stringify( on ) );
-        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
-        const off = await look( p );
-        t.ok( ! off.line && ! off.rim && ! off.hull && off.hulls === 0, sec + ': with outlines off no part has an outline, the selected one included', JSON.stringify( off ) );
-        t.ok( off.sel === id && off.xray, sec + ': the selection still shows (its see-through overlay)', JSON.stringify( off ) );
-        await t.shot( 'outlinesoff-' + sec.replace( /[^a-z]+/g, '-' ), p );
-        await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
-        const back = await look( p );
-        t.ok( back.line && back.hull && back.hulls === on.hulls, sec + ': switched on again, the outlines are back', JSON.stringify( { before: on.hulls, back } ) );
+      const { ready, quick, still, both, pick } = blueEdge( t );
+      await Promise.all( [ async () => {
+        const { ctx, page: p } = await t.open( '?section=skull' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        await pick( p, 'mandible' ); await both( p, 'skull, mandible', { shot: 'outlinesoff-skull', again: true } );
         await ctx.close();
-      }
-      const { ctx, page: p } = await t.open( '?section=bone_tissue' );
-      await ready( p ); await L.dismissHints( p );
-      await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await still( p );
-      const cut = await look( p );
-      t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) keeps the blue line on the selected part', JSON.stringify( cut ) );
-      // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
-      // (its still had none) and has its blue line again afterwards
-      const borrowed = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
-        const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, mod = await import( new URL( map[ './js/pic_view.js' ] || './js/pic_view.js', location.href ).href );
-        const meta = mod.partMeta( app, v.selected ); delete meta.solo; delete meta.keep; meta.kind = 'view';
-        const c = document.createElement( 'canvas' ); c.width = c.height = 200; document.body.append( c );
-        const s = mod.openViewEdit( app, meta, c, 1, 200 ); await wait( 500 );
-        const hulls = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length; s?.close(); c.remove(); await wait( 300 );
-        return { opened: !! s, hulls }; } );
-      const after = await look( p );
-      t.ok( borrowed.opened && borrowed.hulls === 0, 'a picture of the cut view turned in 3D has no ink either', JSON.stringify( borrowed ) );
-      t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
-      await ctx.close();
+      }, async () => {
+        const { ctx, page: p } = await t.open( '?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        for ( const id of [ 'tibia_r', 'muscle.gastrocnemius_r', 'lig.patellar_r', 'nerve.sciatic_r', 'artery.femoral_r' ] ) { await pick( p, id ); await both( p, 'pelvis and leg, ' + id, id.startsWith( 'muscle' ) ? { shot: 'outlinesoff-muscle', again: true } : {} ); }
+        // during a Play
+        await pick( p, 'muscle.gastrocnemius_r' );
+        const plays = await p.evaluate( () => { const g = document.getElementById( 'motion-range' ); if ( ! g ) return false; g.value = String( ( + g.min + + g.max ) / 2 || 0.5 ); g.dispatchEvent( new Event( 'input' ) ); return true; } );
+        t.ok( plays, 'the muscle has a Play' ); await still( p );
+        await both( p, 'pelvis and leg, a Play half way', { shot: 'outlinesoff-play' } );
+        await ctx.close();
+      } ].map( ( f ) => f() ) );
+    },
+  },
+  {
+    // (the same for the part that a review question marks, and in a cut view, which has no black lines of its own)
+    id: 'outlinesreview', title: 'Outlines off: the part a question marks and a cut view keep the blue highlight', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { look, ready, quick, still, drawn, both } = blueEdge( t );
+      await Promise.all( [ async () => {
+        const { ctx, page: p } = await t.open( '?section=mix-lower_limb--bone-muscle-ligament-nerve' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        // the part a question marks, opened in the review as she meets it, one of each layer
+        await p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && window.skullApp.viewer.treesReady, null, { timeout: 90000 } );
+        await p.evaluate( () => document.getElementById( 'btn-review' ).click() ); await p.waitForTimeout( 1500 );
+        for ( const layer of [ 'bone', 'muscle', 'ligament', 'nerve' ] ) {
+          const item = await p.evaluate( ( layer ) => {
+            const f = window.skullApp.review, e = f.engine, v = window.skullApp.viewer;
+            const q = [ ...e.q.values() ].find( ( q ) => { const w = q.kind === 'name_it' && e.view( q, {} ); return w?.mark && w.mark.type !== 'landmark' && w.mark.parts.every( ( x ) => { const m = v.parts.get( f.modelPart( x ) ); return m && ( m.def.layer || 'bone' ) === layer; } ); } );
+            if ( ! q ) return null;
+            const kinds = f.saved.kinds; f.saved.kinds = [ 'name_it' ];
+            f.beginExam( 1, null, { only: new Set( [ q.item ] ), kind: 'quick', timed: false, label: '' } ); f.saved.kinds = kinds;
+            return q.item;
+          }, layer );
+          await p.waitForTimeout( 600 ); await still( p ); await both( p, 'review, the ' + layer + ' question about "' + item + '"', layer === 'muscle' ? { shot: 'outlinesoff-review' } : {} );
+        }
+        await ctx.close();
+      }, async () => {
+        // a cut view draws no black lines of its own: the blue edge is there with the switch on and off
+        const { ctx, page: p } = await t.open( '?section=bone_tissue' );
+        await ready( p ); await L.dismissHints( p ); await quick( p );
+        await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await still( p );
+        const cut = await look( p ), cutOn = await drawn( p );
+        t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) has the blue line on the selected part', JSON.stringify( cut ) );
+        await p.evaluate( () => window.skullApp.setOutlines( false ) ); await p.waitForTimeout( 400 );
+        const cutOff = await drawn( p ); await p.evaluate( () => window.skullApp.setOutlines( true ) );
+        t.ok( cutOff.edge > 200 && cutOff.edge === cutOn.edge && cutOff.black === 0, 'a cut view keeps it with outlines off', JSON.stringify( { cutOn, cutOff } ) );
+        // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
+        // (its still had none) and has its blue line again afterwards
+        const borrowed = await p.evaluate( async () => { const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+          const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, mod = await import( new URL( map[ './js/pic_view.js' ] || './js/pic_view.js', location.href ).href );
+          const meta = mod.partMeta( app, v.selected ); delete meta.solo; delete meta.keep; meta.kind = 'view';
+          const c = document.createElement( 'canvas' ); c.width = c.height = 200; document.body.append( c );
+          const s = mod.openViewEdit( app, meta, c, 1, 200 ); await wait( 500 );
+          const hulls = [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length; s?.close(); c.remove(); await wait( 300 );
+          return { opened: !! s, hulls }; } );
+        const after = await look( p );
+        t.ok( borrowed.opened && borrowed.hulls === 0, 'a picture of the cut view turned in 3D has no ink either', JSON.stringify( borrowed ) );
+        t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
+        await ctx.close();
+      } ].map( ( f ) => f() ) );
     },
   },
   {
@@ -3132,8 +3161,8 @@ export const CHECKS = [
       // [ view, muscle, looked at from (degrees round the body: 0 in front, 180 behind), does it turn ]
       const VIEWS = [
         [ 'mix-lower_limb--bone-muscle', [ [ 'muscle.gastrocnemius_r', 180, false ], [ 'muscle.gastrocnemius_r', 0, true ] ] ],
-        // (the pronator quadratus lies under the tendons: seen through them from in front, no turn)
-        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ], [ 'muscle.pronator_quadratus_r', 0, false ], [ 'muscle.pronator_quadratus_r', 180, true ] ] ],
+        // (the pectoralis minor lies under the major: seen through it from in front, no turn)
+        [ 'mix-upper_limb--bone-muscle', [ [ 'muscle.biceps_brachii_r', 0, false ], [ 'muscle.biceps_brachii_r', 180, true ], [ 'muscle.pectoralis_minor_r', 0, false ], [ 'muscle.pectoralis_minor_r', 180, true ] ] ],
         [ 'mix-vertebral_column--bone-muscle', [ [ 'muscle.latissimus_dorsi_r', 180, false ] ] ],
       ];
       for ( const [ sec, cases ] of VIEWS ) {
@@ -3174,7 +3203,7 @@ export const CHECKS = [
         }, [ group, bone ] );
         t.ok( bone ? g.play && g.moved > 0.3 : ! g.play, group + ( bone ? ': the group\'s card plays their movement' : ': muscles without a movement in common have no Play' ), JSON.stringify( g ) );
         if ( sec.startsWith( 'mix-upper_limb' ) ) {
-          // (coordinator, 2026-12-22) what lies in front of a covered muscle goes see-through while its Play runs and comes
+          // (coordinator, 2026-12-22) what hides a deep muscle goes see-through while its Play runs and comes
           // back after. Nothing is hidden by it, what the person hid and the layers stay as they are; the landmark colours step back
           // and return, their switch stays on
           const r = await page.evaluate( async () => {
@@ -3182,10 +3211,10 @@ export const CHECKS = [
             const list = ( f ) => [ ...v.parts ].filter( ( [ , p ] ) => p.mesh && f( p ) ).map( ( [ id ] ) => id );
             const own = () => JSON.stringify( [ list( ( p ) => p.hidden ), [ ...v.layerOff ], !! v.keeping, window.skullApp.state.landmarks ] );
             const now = () => ( { own: own(), faded: list( ( p ) => p.faded ), shown: list( ( p ) => p.mesh.visible ).length, quiet: !! lm.regions.quiet } );
-            window.skullApp.pickFromList( 'muscle.pronator_quadratus_r' ); await wait( 1500 );
+            window.skullApp.pickFromList( 'muscle.pectoralis_minor_r' ); await wait( 1500 );
             if ( v.apartPending ) v.cancelApartSoon(); if ( v.apart?.on ) v.setApart( false, 0 );
             v.hide( 'muscle.palmaris_longus_r' ); lm.setGlobal( true );
-            v.flyTo( { theta: 0, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( 'muscle.pronator_quadratus_r' ) }, 0 ); await wait( 500 );
+            v.flyTo( { theta: 0, phi: 85 * Math.PI / 180, radius: 1.4, target: v.partCenter( 'muscle.pectoralis_minor_r' ) }, 0 ); await wait( 500 );
             const before = now(); document.getElementById( 'motion-play' ).click(); await wait( 900 );
             const during = now(); document.getElementById( 'motion-play' ).click(); await wait( 100 );
             v.select( null ); await wait( 900 );
@@ -3193,7 +3222,7 @@ export const CHECKS = [
             return { before, during, after };
           } );
           const { before, during, after } = r;
-          t.ok( ! before.faded.length && during.faded.length > 0 && during.shown === before.shown && ! during.faded.includes( 'muscle.pronator_quadratus_r' ), 'what lies in front of the pronator quadratus goes see-through, nothing is hidden', before.shown + ' -> ' + during.shown + ' shown, see-through: ' + during.faded.join( ' ' ) );
+          t.ok( ! before.faded.length && during.faded.length > 0 && during.shown === before.shown && ! during.faded.includes( 'muscle.pectoralis_minor_r' ), 'what lies in front of the pectoralis minor goes see-through, nothing is hidden', before.shown + ' -> ' + during.shown + ' shown, see-through: ' + during.faded.join( ' ' ) );
           t.ok( ! after.faded.length && after.shown === before.shown, 'after the Play it is all back', after.faded.join( ' ' ) + ' ' + after.shown + ' of ' + before.shown );
           t.ok( during.own === before.own && after.own === before.own, 'what the person hid, the layers and the landmark switch stay as they are', [ before, during, after ].map( ( x ) => x.own ).join( ' | ' ).slice( 0, 300 ) );
           t.ok( ! before.quiet && during.quiet && ! after.quiet, 'the landmark colours step back during the Play and return', [ before, during, after ].map( ( x ) => x.quiet ).join( ' ' ) );
@@ -3224,6 +3253,44 @@ export const CHECKS = [
           t.ok( hand.shown && hand.x > 0 && hand.x < hand.w && hand.y > hand.bar - 10 && hand.y < hand.card, 'the raised arm is in the picture down to the fingers', JSON.stringify( hand ) );
         }
         await t.shot( 'playview-' + sec.split( '--' )[ 0 ], page );
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // (person 2026-12-22: "Some of the tendons disappear when the animation play loke the achilles heel", "Some animations ghost
+    // adjacent muscles", "Even the muscles that are affected") Every Play there is, from the view it opens in (js/play_view.js).
+    id: 'playsolid', title: 'While a muscle plays, tendons, neighbours and the muscles that take part stay as they are', orientations: [ 'portrait' ],
+    async run( t ) {
+      // [ view, how many Plays it has at least, tendons of a muscle that are parts of their own, [ muscle, tendons that have to be
+      // seen all along ] ]
+      const calcaneal = [ 'muscle.calcaneal_tendon_r' ], tract = [ 'muscle.iliotibial_tract_r' ], galea = [ 'muscle.epicranial_aponeurosis_r' ], sheath = [ 'muscle.linea_alba', 'muscle.rectus_sheath_r' ];
+      const VIEWS = [
+        [ 'mix-lower_limb--bone-muscle', 60, { 'muscle.gastrocnemius_r': calcaneal, 'muscle.soleus_r': calcaneal, 'muscle.tensor_fasciae_latae_r': tract, 'muscle.gluteus_maximus_r': tract },
+          [ [ 'muscle.soleus_r', calcaneal ], [ 'muscle.gastrocnemius_r', [ ...calcaneal, 'muscle.gastrocnemius_r' ] ], [ 'muscle.vastus_intermedius_r', tract ], [ 'muscle.extensor_hallucis_longus_r', [ 'muscle.extensor_digitorum_longus_r' ] ] ] ],
+        [ 'mix-upper_limb--bone-muscle', 55, {}, [ [ 'muscle.supinator_r', [ 'muscle.extensor_carpi_radialis_longus_r', 'muscle.extensor_digitorum_r' ] ] ] ],
+        [ 'mix-skull-vertebral_column--bone-muscle', 80, { 'muscle.frontalis_r': galea, 'muscle.occipitalis_r': galea }, [ [ 'muscle.frontalis_r', galea ] ] ],
+        [ 'mix-thorax-pelvis--bone-muscle', 30, { 'muscle.rectus_abdominis_r': sheath }, [ [ 'muscle.rectus_abdominis_r', sheath ] ] ],
+      ];
+      for ( const [ sec, least, tendonsOf, cases ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + sec );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        const all = await page.evaluate( everyPlay, tendonsOf );
+        t.ok( all.plays >= least, sec + ': ' + all.plays + ' Plays, ' + all.through.length + ' make something see-through', all.through.join( '; ' ) );
+        t.ok( ! all.bad.length, sec + ': only what hides a deep muscle goes see-through, never what takes part, a tendon or its bones', all.bad.slice( 0, 12 ).join( '; ' ) );
+        t.ok( ! all.pale.length, sec + ': no tendon in the picture is lost to it', all.pale.slice( 0, 12 ).join( '; ' ) );
+        t.ok( ! all.gone.length, sec + ': "Show only affected muscles" leaves all that take part, with their tendons', all.gone.slice( 0, 12 ).join( '; ' ) );
+        for ( const [ id, tendons ] of cases ) {
+          const r = await page.evaluate( tendonsSeen, { id, tendons } );
+          for ( const k of tendons ) {
+            const x = r?.tendons[ k ];
+            // (it may turn or slip behind something as the muscle works, the linea alba as the trunk bends: less than half stays then)
+            t.ok( x && x.rest > 20 && Math.min( ...x.play ) > 0.3 * x.rest, id + ' plays: the tendon of ' + k + ' stays in sight', JSON.stringify( x ) );
+          }
+          await t.shot( 'playsolid-' + id.replace( 'muscle.', '' ), page );
+        }
         await ctx.close();
       }
     },
