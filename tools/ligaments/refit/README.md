@@ -72,6 +72,49 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 9. **Long thin bands** (`SPLIT` in `tuck_apply.py`): the supraspinous and the deep transverse metatarsal ligament get more points beside the bones they hold. Their shape stays,
    but the attachment marks need triangles there that are not longer than the mark.
 
+## When a joint bends (`js/follow_shares.js`)
+
+In a movement every point of a ligament goes with the bones it belongs to, not with whatever bone is nearest: its ends stay on the bones it is attached to, in between it gives way evenly like a strap,
+and where a bone or a deeper ligament would come through it in one of the app's movements (`content/joints.json`) the place is held to that one. This is worked out beforehand:
+
+- `fit/follow.py` works out the shares of the bones for each point: held at the attachments (`tools/soft_landmarks/attach_extra.json`) and, where something would come through, held to that more and
+  more; then, for all poses of the joint at once, the least change of single points that keeps every bone and every deeper part under the ligament. These corrections of single points make a band
+  uneven, so they are kept only where they pay: where they take away a third or more of what holding alone leaves (a capsule over the head of its bone; not the coracohumeral ligament, which came
+  out in zigzags for a ninth less coming through).
+- `fit/follow_region.py <region> <level> <group>` does it for the joints of a group and the poses listed there (a minute for a hip, half an hour for the spine).
+  `redo=a,b` works out only these ligaments and what lies on them and keeps the rest of the file that is there; `joints=<file>` takes other movements than `content/joints.json`;
+  `tag=<text>` writes into a file of its own (`fw_<region>_<group><text>_<level>.pkl`), for a trial; `redo=glued` works out again the ligaments that are part of the wall they lie on;
+  `how=<level>` takes for each ligament the way that served best on that level (from its log); `way=<ligament>:<slide>:<on>,...` sets the way of single ligaments by hand, for a trial.
+- `fit/follow_collect.py <region>` brings it into the form the app reads, three bones a point: `shapes/follow_<region>.npz`.
+- `put_shares.py <region>` writes it into the models (attributes `_FOLLOW_I`, `_FOLLOW_W`, and the list of bones in the primitive's extras); `after_build.sh` calls it.
+- `fit/check_hold.py <region> <level>` lists attachments that lose hold of their bone in a movement (more than 1.5 mm from their place on it). `check_shares.py` looks at the written models:
+  every part has its shares on all three levels, every bone in them is one the app has, and every end that has its attachment place on the model (`models/<region>_ligaments/landmarks.json`)
+  is led by its bone; `after_build.sh` runs it.
+
+What holds a ligament (`holders` in `follow.py`):
+
+- A ligament in one piece is held by every bone of its table entry that it reaches. One in several pieces (the capsules of the toes, the straps between the ribs) is held piece by piece, each by the
+  table's bones it touches, not by those of the toe next to it. Where the table names no bone, or only one, for a piece, the bone it touches holds it too (the strap at rib 11, the one between thumb and
+  index finger). `PAIR` names the two bones of each strap where nearness alone would choose wrongly (the superior costotransverse ligament joins rib n to vertebra T n-1).
+- Over a joint surface a capsule or strap is not attached, it slides: there only bare bone holds it (the cartilage sheets of `REFIT_CARTILAGES` say where). Discs, menisci and labra (`INNER`) are led by
+  what they lie on. Every other ligament is worked out both ways, and with a loose and a firm hold on the ligament below, and the way that lets least through is kept (the log names it: `slide,on`).
+  `how=<level>` takes for each ligament the way that served best on that level, which makes the two lighter levels three times as quick.
+- A ligament that lies on a capsule, or on another ligament, with half of its points or more is part of that wall (`glued`): it takes the shares of what is under it, so it moves exactly as
+  the capsule does and folds along with it. Worked out on their own, the bands on the shoulder capsule came off it and bunched up when the arm was raised. One exception: a band at the rim
+  of a capsule that another joint moves (the radioulnar ligaments at the rim of the wrist capsule, in pronation) would be taken into a bone by the wall; where holding it by its own ends,
+  with no point moved on its own, lets less than half of that through, it goes by its own ends.
+- The lists at the top hold the exceptions: `ONLY` and `LOOSE` (the ring round the head of the radius stays on the ulna while the radius turns in it, and leads only where it would come through),
+  `NOT`, `SEAT` (a ligament that ends on another ligament), `SOFT`.
+- `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
+
+**After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
+A new movement in `content/joints.json` needs none of this unless it bends a joint further, or another way, than the poses in `follow_region.py`.
+What is left after that is real: where a joint closes fully, a capsule would fold outwards in life, which fixed shares cannot do (the back of the knee, the palm side of the wrist bent all the way).
+The two lighter levels have few points at an end, so there `fit/check_hold.py` lists some ends that give way by 2 to 4 mm at the end of one movement. As of 10.2.x: none of 1,067 on the full
+level; on medium the thyroepiglottic ligament on the epiglottis (raised larynx) and the plantar plate of the third toe on its metatarsal (toes bent up, 4 mm2); on low the ischiofemoral ligament
+on the femur (hip bent), the discs of the jaw on the mandible (jaw to one side) and the disc of the sternoclavicular joint on the clavicle (shoulder drawn back), all three inside their capsules,
+the anterior longitudinal and the nuchal ligament on the atlas (neck turned), and the dorsal radiocarpal ligament on the scaphoid (4 mm2). A new item in that list on the full level is a fault.
+
 ## Checks (`fit/check_*.py`)
 
 | script | finds |
@@ -96,3 +139,4 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
   when it comes within 3.1 mm of it (`HELD` there).
 - The disc of the pubic symphysis is shaped on the cartilage sheets of its joint surfaces. When those change, `fit_symphysis.py` has to run again.
 - The levels share no points, so a landmark area is worked out for each level.
+- The cords between the transverse processes (intertransverse) end at L5: their cards name only vertebrae, so the source's tail down to the sacrum is left out.
