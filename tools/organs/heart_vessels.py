@@ -43,13 +43,18 @@ from sources import WORK as WORK_DEFAULT, load_bp  # noqa: E402
 RAW = os.environ.get('HEART_RAW') or '/tmp/thorax_organs_build/raw.npz'
 OUT = '/tmp/heart_vessels_build'
 MM = 0.001
-SINUS = 0.027             # the coronary sinus: this much of the vein before the right atrium's wall
-GAP = 0.00015             # two vessels keep this far apart
-UP = 0.35                 # a tube's middle lies this share of its radius over the heart's wall, or more
-STEP = 0.0010             # points along a line
+CHAMBERS = ('right_atrium', 'left_atrium', 'right_ventricle', 'left_ventricle')
+SINUS = 0.035             # the coronary sinus: this much of the vein from its opening in the right atrium on
+STEP = 0.0005             # points along a line
 SIDES = 16
 MIN_W = 0.0007            # the thinnest twig drawn (its width)
-CHAMBERS = ('right_atrium', 'left_atrium', 'right_ventricle', 'left_ventricle')
+GAP = 0.00015             # two vessels keep this far apart
+SUNK, SUNK_MOST = 0.65, 0.0010    # a tube lies in the heart's wall with this share of its radius, but no deeper than that
+SAC_GAP = 0.00025         # ... and stays this far under the pericardium
+# widths (mm) along the coronary sinus and the great cardiac vein, by the length (mm) from the opening. Measured: the sinus
+# 8.1 at its end, 8.5 where the middle cardiac vein joins, 6.7 at its beginning (90 hearts, Int J Anat Radiol Surg 2023); the great
+# cardiac vein 6.0 near its end (40 hearts, PMC4800504), 2.8 in front, where it leaves the coronary sulcus (52 hearts, PMC8948444)
+VEIN_WIDTH = [(0, 8.4), (9, 8.4), (35, 6.4), (60, 5.2), (85, 4.0), (106, 2.9), (118, 2.6)]
 
 
 # ------------------------------------------------------------------ lines: arrays [[x, y, z, width], ...]

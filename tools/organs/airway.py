@@ -34,6 +34,7 @@ Out: WORK/airway.npz (<piece>__v, <piece>__f), WORK/airway_names.npz (the tree's
 import sys, os, json, time, subprocess
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
+import igl
 import trimesh
 from scipy import ndimage, sparse
 from scipy.interpolate import CubicSpline
@@ -158,15 +159,26 @@ def arc(a):
 
 
 def left_b7():
-    """the middle lines of the branch built here: [[x, y, z, width], ...] every half millimetre"""
+    """the middle lines of the branch built here: [[x, y, z, width], ...] every half millimetre. Once the lobe has its shape
+    (--ends) they run no nearer to its surface than DEEP: they move in where they would (up to 2 mm in the thin inner
+    part of the lobe), both alike, so that the second one still begins on the first"""
     out = []
     for line in LEFT_B7:
         a = np.array(line) / 1000; s = arc(a)
         a = CubicSpline(s, a, bc_type='natural')(np.linspace(0, s[-1], int(s[-1] / 0.0005) + 1))
-        if ENDS:                                                                 # (it ends as the source's twigs do)
-            room = depth('left_inferior', a[:, :3]) - a[:, 3] / 2 - DEEP
-            out_again = np.flatnonzero((room < 0) & (np.maximum.accumulate(room) > 0))
-            a = a[:out_again[0]] if len(out_again) else a
+        if ENDS:
+            d = np.load(os.path.join(WORK, 'lungs.npz')); name = LOBES['left_inferior']
+            v, f = np.ascontiguousarray(d[name + '__v'], np.float64), np.ascontiguousarray(d[name + '__f'], np.int64)
+            for _ in range(60):
+                P = np.ascontiguousarray(a[:, :3])
+                D, Q = depth('left_inferior', P), igl.point_mesh_squared_distance(P, v, f)[2]
+                need = np.clip(DEEP + 0.0002 + a[:, 3] / 2 - D, 0, None)
+                if need.max() < 0.0001:
+                    break
+                way = (P - Q) * np.sign(D)[:, None]; way /= np.maximum(np.linalg.norm(way, axis=1), 1e-9)[:, None]
+                a[:, :3] += ndimage.gaussian_filter1d(need[:, None] * way, 4, axis=0, mode='nearest')
+            else:
+                raise SystemExit('the medial basal bronchus built here finds no room in its lobe')
         out.append(a)
     return out
 

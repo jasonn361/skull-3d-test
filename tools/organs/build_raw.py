@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import borders  # noqa: E402
 from gullet import through_the_hiatus  # noqa: E402
-from meshops import cut, decimate, split_long  # noqa: E402
+from meshops import cut, decimate, no_specks, split_long  # noqa: E402
 from pleura import cover  # noqa: E402
 from pieces import of_member, AS_BUILT, VALVE_SHARES  # noqa: E402
 from sources import WORK as WORK_DEFAULT, LOBES, load_src, safe  # noqa: E402
@@ -95,6 +95,7 @@ def piece(row):
     for (v, f), k in zip(parts, share):
         if pid not in AS_BUILT:
             v, f = decimate(v, f, int(round(target * k / sum(share) * (0.5 if kind == 'oesophagus' else 1))))
+            v, f = no_specks(v, f)
         if kind == 'oesophagus':
             v, f = split_long(v, f, 0.0075)
         moved = {}

@@ -15,6 +15,8 @@ A region file defines PARTS = [(part id, [Z-Anatomy object names]), ...] (the no
   SOURCE  the manifest's source line (default: Z-Anatomy Startup.blend, the layer's collection)
   NO_SHADE  part ids that cast no contact shade on the other parts when baking (thin sacs wrapped round organs:
           the pleura, the pericardium); default none
+  FINE_NORMALS  True: the two lighter levels take the direction their surface is lit from the finest one (large smooth
+          surfaces, such as the lungs and the pleura, where a folded sliver shows as a patch); default False
 
 Output: models/<REGION>_<plural>/<plural>_{level}.glb (+ manifest, build_report), material name = LAYER.
 Work folder (default): /tmp/<REGION>_<plural>_build (the leg muscles and ligaments keep their old folders).
@@ -53,6 +55,7 @@ MIN = getattr(_m, 'MIN', {'full': 420, 'medium': 260, 'low': 150})
 if LAYER == 'ligament' and not hasattr(_m, 'BUDGET'):   # (thin, small parts: a smaller budget)
     BUDGET, MIN = {'full': 30000, 'medium': 15000, 'low': 6000}, {'full': 160, 'medium': 100, 'low': 60}
 NO_SHADE = getattr(_m, 'NO_SHADE', [])
+FINE_NORMALS = getattr(_m, 'FINE_NORMALS', False)
 SOURCE = getattr(_m, 'SOURCE', f'Z-Anatomy Startup.blend, collection "{COLLECTION}" (CC BY-SA 4.0)')
 WORK = {('lower_limb', 'muscle'): '/tmp/muscles_build', ('lower_limb', 'ligament'): '/tmp/ligaments_build'}.get(
     (REGION, LAYER), f'/tmp/{DIR}_build')

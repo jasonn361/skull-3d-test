@@ -17,6 +17,8 @@ For every level (full, medium, low):
      allows for that sheet, for points farther than RECESS from every lobe of its side;
   4. branches: a lobar bronchus lies outside its lobe only where it begins, in the hilum: no branch farther out comes
      through the lobe's surface (airway.py --ends).
+  5. whole: nothing floats free: every body of a piece touches the rest of it (a bronchus' twigs hang on its tree, a
+     valve's cords on their leaflets, the two lobes of the thymus lie against each other), within LOOSE.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/check.py [level ...]
 Out: prints one line per finding, writes models/thorax_organs/fit_report.json; exit code 1 when a check fails."""
@@ -35,6 +37,7 @@ APART = {'full': 0.0003, 'medium': 0.0015, 'low': 0.0035}      # a point may lie
 LEAF = 0.0012                                                  # ... more where a lung's leaf meets wall or diaphragm
 SHEET = 0.0030                                                 # ... more where the pleural sac is the recess's sheet
 RECESS = 0.003                                                 # the sac is that sheet farther than this from every lobe of its side
+LOOSE = {'full': 0.0006, 'medium': 0.0012, 'low': 0.0020}      # a body of a piece may lie this far from the rest of it
 FEW = 0.002                                                    # share of a piece's points that may break an allowance (stray corners)
 
 CAVAL_MOUTH = ('organ.right_atrium', (-0.0155, 0.0170), 0.020, 1.2580)      # part, (x, z) of the vein, radius, below this height
@@ -96,6 +99,18 @@ def check(level):
     for name, (v, f) in org.items():
         faces = np.unique(np.sort(trimesh.Trimesh(v, f, process=True).edges, axis=1), axis=0, return_counts=True)[1]      # (of each edge)
         row('closed', name, not (faces % 2).any(), triangles=int(len(f)), pinched_edges=int((faces > 2).sum()))
+    for name, (v, f) in org.items():
+        w, g = np.unique((v * 1e7).round().astype(np.int64), axis=0, return_inverse=True); g = g.reshape(-1)[f]      # (corners at one place)
+        e = np.concatenate([g[:, [0, 1]], g[:, [1, 2]]])
+        lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(w),) * 2), directed=False)[1][g[:, 0]]
+        loose = []
+        for body in np.argsort(-np.bincount(lab))[1:]:                                                        # (all but the biggest)
+            mine = f[lab == body]
+            P = np.ascontiguousarray(np.concatenate([v[np.unique(mine)], v[mine].mean(1)]))
+            gap = float(np.sqrt(np.maximum(igl.point_mesh_squared_distance(P, v, np.ascontiguousarray(f[lab != body]))[0], 0)).min())
+            if gap > LOOSE[level]:
+                loose.append({'triangles': int(len(mine)), 'at': (P.mean(0) * 1000).round(1).tolist(), 'from_the_rest_mm': round(gap * 1000, 2)})
+        row('whole', name, not loose, bodies=int(lab.max() + 1), **({'loose': loose} if loose else {}))
     for a, b in INSIDE_OF:
         if a in org and b in org:
             P = points(*org[a])

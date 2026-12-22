@@ -10,5 +10,6 @@ BONES = ['models/vertebral_column/vertebral_column_{level}.glb', 'models/larynx_
 _full = sum(p[3] for p in of_member('neck'))
 BUDGET = {'full': _full + 500, 'medium': int(_full * 0.5), 'low': int(_full * 0.22)}
 MIN = {'full': 300, 'medium': 200, 'low': 120}
+FINE_NORMALS = True
 SOURCE = ('BodyParts3D (CC BY-SA 2.1 Japan): trachea. Z-Anatomy Startup.blend (CC BY-SA 4.0): oesophagus. '
           'Cut at the superior thoracic aperture (tools/organs).')

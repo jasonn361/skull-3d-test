@@ -1419,7 +1419,8 @@ function needTree() {
 function refreshTree() {
   const total = manifest.parts.length, shown = ui.shownParts( manifest, viewer );
   const text = shown >= total ? String( total ) : shown + '/' + total;
-  if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).textContent = text;
+  // (wbr: "128/131" is wider than the tab and goes on two lines there)
+  if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).innerHTML = text.replace( '/', '/<wbr>' );
   if ( tree ) tree.refresh();
   chips?.sync();
 }

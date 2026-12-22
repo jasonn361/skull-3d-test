@@ -2,7 +2,9 @@
 Run: /tmp/bvenv/bin/python -I tools/muscles/bake.py [WORKDIR] [REPO_ROOT]      (needs numpy, scipy, trimesh, embreex)
 In:  WORKDIR/geom_{level}.npz, REPO_ROOT/models/lower_limb/lower_limb_{level}.glb (the bones, as occluders)
 Out: WORKDIR/bake_{level}.bin + bake_{level}.json (read by write_glb.mjs)
-  NORMAL    smooth vertex normal (angle weighted)
+  NORMAL    smooth vertex normal (angle weighted; with config.FINE_NORMALS the two lighter levels take the direction
+            of the finest level's surface at the same place, so a narrow triangle left folded by the thinning does
+            not show as a light or dark patch)
   _SNORMAL  shape normal: normals of the same part averaged with a Gaussian (sigma 5 mm, cut at 10 mm; only
             neighbours facing the same way, so the two faces of a thin sheet do not cancel)
   _AUX.x    fine AO against all muscles + bones (reach 10 mm; 1 open, 0 hidden)
@@ -18,7 +20,7 @@ from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
-from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN, NO_SHADE
+from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN, NO_SHADE, FINE_NORMALS
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 WORK = args[0] if len(args) > 0 else WORK_DEFAULT
@@ -52,6 +54,20 @@ def shape_normals(v, n, va):
     ln = np.linalg.norm(s, axis=1); bad = ln < 1e-12
     s[~bad] /= ln[~bad, None]; s[bad] = n[bad]
     return s
+
+
+def fine_normals(v, f, n, V, N):
+    """the direction of the finest level's surface (points V, normals N) at each point v of a lighter one: the mean of
+    the points nearest to it that face the same way (the other face of a thin sheet does not count)"""
+    e = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); faces = np.zeros_like(v)      # (by area: a sliver has no say)
+    for k in range(3):
+        np.add.at(faces, f[:, k], e)
+    faces /= np.maximum(np.linalg.norm(faces, axis=1), 1e-20)[:, None]
+    d, j = cKDTree(V).query(v, k=24)
+    w = np.exp(-0.5 * (d / np.maximum(d[:, :1], 0.0008)) ** 2) * np.clip(np.einsum('ijk,ik->ij', N[j], faces), 0, 1)
+    m = np.einsum('ij,ijk->ik', w, N[j]); ln = np.linalg.norm(m, axis=1); ok = ln > 1e-6
+    out = n.copy(); out[ok] = m[ok] / ln[ok, None]
+    return out
 
 
 def make_scene(v, f):
@@ -110,6 +126,7 @@ def _load_bones_all(level):
     return np.concatenate(vs), np.concatenate(fs)
 
 
+finest = np.load(os.path.join(WORK, 'geom_full.npz')) if FINE_NORMALS else None
 for level in LEVELS:
     geom = np.load(os.path.join(WORK, f'geom_{level}.npz'))
     bv, bf = load_bones(level)
@@ -117,6 +134,9 @@ for level in LEVELS:
     for pid, names in PARTS:
         v = geom[pid + '__v'].astype(np.float64); f = geom[pid + '__f'].astype(np.int64)
         n, va = vertex_normals(v, f)
+        if FINE_NORMALS and level != 'full':
+            V = finest[pid + '__v'].astype(np.float64)
+            n = fine_normals(v, f, n, V, vertex_normals(V, finest[pid + '__f'].astype(np.int64))[0])
         parts.append({'id': pid, 'names': names, 'v': v, 'f': f, 'n': n, 'va': va})
     allv = np.concatenate([p['v'] for p in parts] + [bv]); off = np.cumsum([0] + [len(p['v']) for p in parts])
     # (config.NO_SHADE: a thin sac wrapped round other organs is left out of the scene that shades them)

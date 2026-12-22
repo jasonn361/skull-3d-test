@@ -589,8 +589,11 @@ export class Viewer {
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
-      const natural = def.natural ? deriveTones( def.natural, { cavity: CODED_CAVITY } ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
-      const coded = deriveTones( def.color, { cavity: CODED_CAVITY } );
+      // (organs: the side away from the light stays in the organ's own hue; the usual step towards violet turned a red
+      // heart's shade purple)
+      const own = { cavity: CODED_CAVITY, ...( def.material === 'organ' ? { shadeHue: 6 } : {} ) };
+      const natural = def.natural ? deriveTones( def.natural, own ) : naturalBy[ isTooth ? 'tooth' : def.material === 'muscle' ? 'muscle' : 'bone' ];
+      const coded = deriveTones( def.color, own );
       this.parts.set( def.id, { def, mat, hullMat, natural, coded, mesh: null, hullMesh: null, hidden: this._away( def ) } );
     }
     // (2026-12-21, the person: "Only during Play") the bones of the regions a view's muscles move or move on

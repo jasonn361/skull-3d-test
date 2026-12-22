@@ -301,7 +301,7 @@ button:disabled { opacity: 0.45; cursor: default; }
   -webkit-writing-mode: vertical-rl; writing-mode: vertical-rl; transform: rotate(180deg);
   font-size: 14.5px; font-weight: 600; white-space: nowrap; line-height: 1;
 }
-#parts-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#parts-count { font-size: 13px; line-height: 1.15; color: var(--muted); font-variant-numeric: tabular-nums; max-width: 44px; text-align: center; }
 #parts-tab.compact { height: 100px; }
 #parts-tab.compact .tab-word { display: none; }
 #parts-drawer {

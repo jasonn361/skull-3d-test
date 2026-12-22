@@ -2,6 +2,8 @@
 triangle count (collapse decimate)."""
 import numpy as np
 import bpy, bmesh
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 
@@ -187,3 +189,15 @@ def crest(v, f, a, way, reach, depth, bins=24, spread=0.008):
     ring = np.array([p[i[h[i].argmax()]] for i in (np.flatnonzero(turn == t) for t in range(bins)) if len(i)])
     k = (ring - a) @ way
     return ring[np.abs(k - np.median(k)) < spread]
+
+
+def no_specks(v, f, across=0.0008):
+    """without the loose specks that thinning a mesh can leave: bodies less than `across` wide"""
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]]])
+    lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(v),) * 2), directed=False)[1]
+    lo, hi = np.full((lab.max() + 1, 3), np.inf), np.full((lab.max() + 1, 3), -np.inf)
+    np.minimum.at(lo, lab, v); np.maximum.at(hi, lab, v)
+    keep = np.linalg.norm(hi - lo, axis=1)[lab] >= across
+    if keep.all():
+        return v, f
+    return v[keep], (np.cumsum(keep) - 1)[f[keep[f[:, 0]]]]

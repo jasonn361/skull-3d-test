@@ -32,7 +32,7 @@
    "check": "closed",
    "what": "organ.tricuspid_valve",
    "ok": true,
-   "triangles": 13000,
+   "triangles": 12998,
    "pinched_edges": 0
   },
   {
@@ -102,7 +102,7 @@
    "check": "closed",
    "what": "organ.right_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 7500,
+   "triangles": 7488,
    "pinched_edges": 0
   },
   {
@@ -181,6 +181,162 @@
    "ok": true,
    "triangles": 5000,
    "pinched_edges": 0
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_atrium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_atrium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_ventricle",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_ventricle",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.tricuspid_valve",
+   "ok": true,
+   "bodies": 4
+  },
+  {
+   "check": "whole",
+   "what": "organ.mitral_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.pulmonary_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.aortic_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.pericardium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.trachea_thoracic",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_main_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_main_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_superior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_middle_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_inferior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_superior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_inferior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_superior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_middle_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_inferior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_lung_superior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_lung_inferior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.pleura_r",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.pleura_l",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.oesophagus_thoracic",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.thymus",
+   "ok": true,
+   "bodies": 2
   },
   {
    "check": "inside",
@@ -893,8 +1049,8 @@
    "check": "branches",
    "what": "organ.right_inferior_lobar_bronchus through the surface of organ.right_lung_inferior_lobe",
    "ok": true,
-   "points_out": 0,
-   "furthest_out_mm": 0.0
+   "points_out": 1,
+   "furthest_out_mm": 0.35
   },
   {
    "check": "branches",
@@ -1154,7 +1310,7 @@
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 3302,
+   "triangles": 3300,
    "pinched_edges": 0
   },
   {
@@ -1203,7 +1359,7 @@
    "check": "closed",
    "what": "organ.pericardium",
    "ok": true,
-   "triangles": 5044,
+   "triangles": 5042,
    "pinched_edges": 0
   },
   {
@@ -1224,14 +1380,14 @@
    "check": "closed",
    "what": "organ.left_main_bronchus",
    "ok": true,
-   "triangles": 1412,
+   "triangles": 1410,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 2564,
+   "triangles": 2562,
    "pinched_edges": 0
   },
   {
@@ -1245,70 +1401,70 @@
    "check": "closed",
    "what": "organ.right_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 2850,
+   "triangles": 2856,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 2896,
+   "triangles": 2894,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 3300,
+   "triangles": 3320,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_superior_lobe",
    "ok": true,
-   "triangles": 5566,
+   "triangles": 5564,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 4794,
+   "triangles": 4792,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6640,
+   "triangles": 6638,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 6372,
+   "triangles": 6370,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6802,
+   "triangles": 6800,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 10952,
+   "triangles": 10948,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 10726,
+   "triangles": 10724,
    "pinched_edges": 0
   },
   {
@@ -1324,6 +1480,162 @@
    "ok": true,
    "triangles": 1068,
    "pinched_edges": 0
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_atrium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_atrium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_ventricle",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_ventricle",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.tricuspid_valve",
+   "ok": true,
+   "bodies": 4
+  },
+  {
+   "check": "whole",
+   "what": "organ.mitral_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.pulmonary_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.aortic_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.pericardium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.trachea_thoracic",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_main_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_main_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_superior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_middle_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_inferior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_superior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_inferior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_superior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_middle_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_inferior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_lung_superior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_lung_inferior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.pleura_r",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.pleura_l",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.oesophagus_thoracic",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.thymus",
+   "ok": true,
+   "bodies": 2
   },
   {
    "check": "inside",
@@ -2353,7 +2665,7 @@
    "check": "closed",
    "what": "organ.pericardium",
    "ok": true,
-   "triangles": 2018,
+   "triangles": 2016,
    "pinched_edges": 0
   },
   {
@@ -2395,7 +2707,7 @@
    "check": "closed",
    "what": "organ.right_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 1140,
+   "triangles": 1142,
    "pinched_edges": 0
   },
   {
@@ -2409,7 +2721,7 @@
    "check": "closed",
    "what": "organ.left_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 1320,
+   "triangles": 1328,
    "pinched_edges": 0
   },
   {
@@ -2423,14 +2735,14 @@
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 1918,
+   "triangles": 1916,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 2656,
+   "triangles": 2654,
    "pinched_edges": 0
   },
   {
@@ -2451,14 +2763,14 @@
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 4380,
+   "triangles": 4378,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 4290,
+   "triangles": 4288,
    "pinched_edges": 0
   },
   {
@@ -2474,6 +2786,162 @@
    "ok": true,
    "triangles": 426,
    "pinched_edges": 0
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_atrium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_atrium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_ventricle",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_ventricle",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.tricuspid_valve",
+   "ok": true,
+   "bodies": 4
+  },
+  {
+   "check": "whole",
+   "what": "organ.mitral_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.pulmonary_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.aortic_valve",
+   "ok": true,
+   "bodies": 3
+  },
+  {
+   "check": "whole",
+   "what": "organ.pericardium",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.trachea_thoracic",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_main_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_main_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_superior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_middle_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_inferior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_superior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_inferior_lobar_bronchus",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_superior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_middle_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.right_lung_inferior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_lung_superior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.left_lung_inferior_lobe",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.pleura_r",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.pleura_l",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.oesophagus_thoracic",
+   "ok": true,
+   "bodies": 1
+  },
+  {
+   "check": "whole",
+   "what": "organ.thymus",
+   "ok": true,
+   "bodies": 2
   },
   {
    "check": "inside",
@@ -3324,6 +3792,13 @@
   },
   {
    "check": "apart",
+   "what": "organ.right_lung_inferior_lobe in muscle.internal_intercostals_r",
+   "ok": true,
+   "points_in": 0,
+   "deepest_mm": 0.51
+  },
+  {
+   "check": "apart",
    "what": "organ.pleura_r in muscle.internal_intercostals_r",
    "ok": true,
    "points_in": 0,
@@ -3370,6 +3845,13 @@
    "ok": true,
    "points_in": 0,
    "deepest_mm": 0.89
+  },
+  {
+   "check": "apart",
+   "what": "organ.left_lung_inferior_lobe in muscle.internal_intercostals_l",
+   "ok": true,
+   "points_in": 0,
+   "deepest_mm": 0.45
   },
   {
    "check": "apart",
