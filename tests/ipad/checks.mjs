@@ -1829,6 +1829,53 @@ export const CHECKS = [
     },
   },
   {
+    // "See inside" (2026-12-21/22): every cut view opens from the card of each part that names it, its Close button
+    // can be tapped also while the parts panel is open (9.26.0: it sat under the panel), and Close goes back to the
+    // part.
+    id: 'inside', title: 'See inside: every cut view opens from its part, Close stays in reach and goes back', orientations: [ 'portrait' ],
+    async run( t ) {
+      const cuts = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => Array.isArray( r.cut_of ) ).map( ( r ) => ( { id: r.id, home: r.cut_home, parts: r.cut_of, label: r.label } ) ) );
+      t.ok( cuts.length >= 7, 'the registry has the cut views (' + cuts.map( ( c ) => c.id ).join( ', ' ) + ')' );
+      const reach = ( page ) => page.evaluate( () => {
+        const b = document.getElementById( 'cut-back' ), r = b.getBoundingClientRect();
+        const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+        return { ok: !! hit && b.contains( hit ), drawer: ! document.getElementById( 'parts-drawer' ).hidden, at: Math.round( r.left ) + ',' + Math.round( r.top ) };
+      } );
+      for ( const c of cuts ) {
+        if ( process.env.INSIDE_TRACE ) console.log( Date.now() % 1000000, c.id );
+        const part = c.parts[ 0 ];
+        const { ctx, page } = await t.open( '?section=' + c.home + '&select=' + part );
+        await L.dismissHints( page );
+        const shown = await L.visible( page, '#btn-inside' );
+        t.ok( shown, c.id + ': the card of ' + part + ' has the See inside button' );
+        if ( shown ) {
+          // the parts panel open before the view opens (as when the part was found by the search)
+          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) await page.tap( '#parts-tab' );
+          await page.evaluate( () => document.getElementById( 'btn-inside' ).click() );
+          await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.id, { timeout: 30000 } ).catch( () => {} );
+          await L.waitReady( page );
+          const title = await page.evaluate( () => document.querySelector( '#section-btn .section-name' )?.textContent.trim() );
+          t.ok( title === c.label.vi, c.id + ': the view is named in the page language', title );
+          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) { await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 ); }
+          const open = await reach( page );
+          t.ok( open.drawer && open.ok, c.id + ': Close can be tapped while the parts panel is open', JSON.stringify( open ) );
+          if ( c === cuts[ 0 ] ) await t.shot( 'inside-panel-open', page );
+          await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 );
+          const shut = await reach( page );
+          t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
+          t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
+          await page.tap( '#cut-back' );
+          await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.home, { timeout: 30000 } ).catch( () => {} );
+          await L.waitReady( page );
+          const back = await page.evaluate( () => ( { sec: new URL( location.href ).searchParams.get( 'section' ), sel: window.skullApp?.viewer?.selected } ) );
+          t.ok( back.sec === c.home && back.sel === part, c.id + ': Close goes back to ' + part + ' in ' + c.home, JSON.stringify( back ) );
+        }
+        t.ok( ! page.problems.length, c.id + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (person 2026-12-19, again 2026-12-22 on 9.24.0: "when loading new regions the view resets and the selected part
     // get unselected please fix"; "whatever model state is (hide, only this, put back/spread, show all) should be
     // remembered when add more regions removing regions adding layers") Adding or removing a region in the picker, or
@@ -1838,7 +1885,10 @@ export const CHECKS = [
     async run( t ) {
       const { ctx, page: p } = await t.open( '?section=mix-upper_limb--bone-muscle' );
       await L.dismissHints( p );
-      const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 5000 ); };
+      const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 5000 );
+        // (2026-12-22: on the live site the card's text came late once, and the picture was measured during the 180 ms
+        // slide that makes room for the card) the slide and any move of the camera have ended, twice in a row
+        await p.waitForFunction( () => { const v = window.skullApp.viewer, still = ! v._offT && ! v.tween; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 20000, polling: 300 } ).catch( () => {} ); };
       const state = () => p.evaluate( () => { const v = window.skullApp.viewer, c = v.camera, q = v.parts.get( 'humerus_r' ), W = v.width, H = v.height;
         let scr = null; if ( q?.mesh ) { const bb = q.def.bbox, V = c.position.clone().set( ( bb.min[ 0 ] + bb.max[ 0 ] ) / 2, ( bb.min[ 1 ] + bb.max[ 1 ] ) / 2, ( bb.min[ 2 ] + bb.max[ 2 ] ) / 2 ).project( c ); scr = [ Math.round( ( V.x + 1 ) * W / 2 ), Math.round( ( 1 - V.y ) * H / 2 ) ]; }
         const mine = [ ...v.parts ].filter( ( [ k, x ] ) => ! x.aux && ( x.def.layer || 'bone' ) === 'bone' );
