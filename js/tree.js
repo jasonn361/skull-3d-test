@@ -8,7 +8,8 @@
 // manifest class instead.
 import { t, nameOf, fill, getLang } from './i18n.js';
 import { orderedGroups } from './ui.js';
-import { modelPartId } from './content.js';
+import { modelPartId, contentPartId, loaded as contentLoaded } from './content.js';
+import { fold, record, plan, fitOf, wordsOf, leadPlan } from './search_match.js';
 
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
@@ -16,10 +17,18 @@ const DIGITS = /^\d+$/;
 export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
 export const GROUPS_DEEP = 3; // a group may stand in a group that stands in a group (tools/regions/check.mjs keeps every file to it)
 
-// Tone marks and case left out, for the search: NFD, the combining marks removed, and the
-// d with stroke (which has no decomposition) mapped to d by hand.
-export function fold( s ) {
-  return String( s || '' ).normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).replace( /[đĐ]/g, 'd' ).toLowerCase();
+// Tone marks and case left out, for the search (the search's matching is js/search_match.js: no page there,
+// so every list and a later design can use it)
+export { fold };
+
+// The other names of a part or landmark, in both languages (content/alt_names.json: "còn gọi" / "also
+// called"), and its Latin name (content/latin_names.json), once those tables are in. A mirrored landmark
+// (id@part) and a sided part (femur_r) take their card's, as the card does. The Latin name is found by its
+// words and their first letters, not by letters inside a word (js/search_match.js record).
+function otherNames( id ) {
+  const base = String( id ).split( '@' )[ 0 ], bare = contentPartId( base );
+  const alt = contentLoaded.altNames?.get( base ) || contentLoaded.altNames?.get( bare );
+  return { alt: [ ...( alt?.vi || [] ), ...( alt?.en || [] ) ], latin: [ contentLoaded.latin?.get( base ) || contentLoaded.latin?.get( bare ) ] };
 }
 
 // The tree file checked against the manifest. Returns the tree in the page's own form, or null
@@ -141,9 +150,12 @@ export class PartsTree {
     // id for its landmarks; a layer is open unless '-<region>:<layer>' is here
     this.userOpen = new Set();
     this.autoOpen = new Set(); // rows opened for a selection (not remembered)
-    this.filter = ''; // the folded words of the search, joined by one space
-    this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay, intro, lv }
-    this.rows = new Map(); // part id -> { el, name, eye, parent, hay, num, find, short, part, node }
+    this.filter = ''; // the words of the search (tone marks, case and punctuation left out), joined by one space
+    this.found = { plan: null, sure: true, made: null, stamp: 0, follows: false }; // the search in use (js/search_match.js) and what the records were made of
+    this.built = new Map(); // box (the tree itself, a group's rows) -> { head, units }: what it holds, in the order it was built in (_order)
+    this.moved = false; // a search has put what leads first in some box
+    this.groups = new Map(); // row id -> { node, el, row, kids, chev, nm, sub, cnt, eye, parts: [ ids ], parent, names, hay (its record), intro, lv }
+    this.rows = new Map(); // part id -> { el, name, eye, parent, said (its own names), rec, num, find, short, part, node }
     this.provider = null;
     this.branches = new Map(); // part id -> its landmark rows
   }
@@ -200,6 +212,19 @@ export class PartsTree {
       return ids;
     };
     for ( const n of tree.nodes ) add( n, this.root, null, 0, null );
+    // What every box holds, in the order it was built in: a search may list what leads first (_order). A unit
+    // is the box of a region, group or layer, or a part's row with its landmark rows under it; what stands
+    // before the first unit (a group's own cards) stays on top.
+    this.built = new Map();
+    this.moved = false;
+    for ( const box of [ this.root, ...[ ...this.groups.values() ].map( ( g ) => g.kids ) ] ) {
+      const head = [], units = [];
+      for ( const e of box.children ) {
+        if ( e.classList.contains( 'tg' ) || e.classList.contains( 'tr-part' ) ) units.push( [ e ] );
+        else ( units.length ? units[ units.length - 1 ] : head ).push( e );
+      }
+      if ( units.length > 1 ) this.built.set( box, { head, units } );
+    }
     this.userOpen = new Set( keepOpen.filter( ( id ) => this.groups.has( id ) || this.branches.has( id )
       || ( id[ 0 ] === '-' && this.groups.get( id.slice( 1 ) )?.node.kind === 'layer' ) ) );
     this.autoOpen = new Set( [ ...this.autoOpen ].filter( ( id ) => this.groups.has( id ) ) );
@@ -234,7 +259,7 @@ export class PartsTree {
     kids.id = 'tg-kids-' + node.id.replace( ':', '-' );
     chev.setAttribute( 'aria-controls', kids.id );
     box.append( row, kids );
-    const hay = fold( said.join( ' | ' ) );
+    const hay = record( said );
     const g = { node, el: box, row, kids, chev, nm, sub, cnt, eye, gn, parts: [], parent, names: node.names || null, hay, intro: null, lv };
     this.groups.set( node.id, g );
     const toggle = () => this.toggleGroup( node.id ); // (does nothing while a filter is active)
@@ -307,8 +332,8 @@ export class PartsTree {
     const eye = this._eye();
     row.append( slot, dot, name, eye );
     const short = node.short;
-    const hay = fold( [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ].filter( Boolean ).join( ' | ' ) );
-    const r = { el: row, name, eye, slot, parent, hay, num, find: node.find, short, part: p, node };
+    const said = [ short?.vi, short?.en, p.vi, p.en, ...node.find, ...( extraHay || [] ) ];
+    const r = { el: row, name, eye, slot, parent, said, rec: null, recAt: 0, num, find: node.find, short, part: p, node };
     this.rows.set( p.id, r );
     name.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.onPick( p.id ); } );
     eye.addEventListener( 'click', () => {
@@ -356,10 +381,38 @@ export class PartsTree {
     this.branches.set( id, branch );
   }
 
-  _childMatches( row, words ) {
-    const names = row.names;
-    const hay = fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...( row.aliases?.() || [] ) ].join( ' | ' ) );
-    return words.every( ( word ) => hay.includes( word ) );
+  // ---- what a row is found by (made on the first search, and again when the card texts, the depth or
+  // the name tables changed: this.found.stamp) ----
+  // A part: its names (row and manifest, both languages), its search words (find), its card's names and
+  // attachment names, its other names and its Latin name.
+  _recOf( r ) {
+    if ( r.rec && r.recAt === this.found.stamp ) return r.rec;
+    const content = this.o.content?.();
+    const card = content?.cardForPart( r.part.id, this.data.groupCards );
+    const names = card?.names;
+    const attachments = card?.type === 'bone' ? content.attachmentNames( card, this.o.depth?.() ) : [];
+    const more = otherNames( r.part.id );
+    r.rec = record( [ ...r.said, names?.vi, names?.en, ...( names?.vi_alt || [] ), ...attachments, ...more.alt ], more.latin );
+    r.recAt = this.found.stamp;
+    return r.rec;
+  }
+
+  // a landmark row: its names, its attachment names, its other names and its Latin name
+  _childRec( child ) {
+    if ( child.rec && child.recAt === this.found.stamp ) return child.rec;
+    const names = child.names || {};
+    const more = otherNames( child.id );
+    child.rec = record( [ names.vi, names.en, ...( names.vi_alt || [] ), ...( child.aliases?.() || [] ), ...more.alt ], more.latin );
+    child.recAt = this.found.stamp;
+    return child.rec;
+  }
+
+  // every word of the search fits the landmark row
+  _childMatches( child ) {
+    const p = this.found.plan || ( this.found.plan = plan( this.filter.split( ' ' ), this.o.short?.() || null, getLang() !== 'en' ) );
+    const rec = this._childRec( child );
+    for ( let i = 0; i < p.words.length; i ++ ) if ( ! fitOf( p, i, rec, this.found.sure ) ) return false;
+    return true;
   }
 
   // While searching, an item over several bones (child.whole: its card id) is listed once: under the
@@ -372,7 +425,7 @@ export class PartsTree {
     const { children, row, toggle, id, node, rows, lv } = branch;
     const words = this.filter ? this.filter.split( ' ' ) : [];
     const available = rows.filter( ( child ) => child.visible?.() !== false );
-    const shown = words.length ? available.filter( ( child ) => this._childMatches( child, words ) && this._firstOfWhole( child, id ) ) : available;
+    const shown = words.length ? available.filter( ( child ) => this._childMatches( child ) && this._firstOfWhole( child, id ) ) : available;
     const open = ! row.hidden && !! shown.length && this.isOpen( id );
     children.hidden = ! open;
     // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
@@ -563,16 +616,19 @@ export class PartsTree {
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
   }
 
-  // The search: the text trimmed, its runs of spaces made one, folded. Every word must match.
-  // A part matches on its names (row and manifest, both languages), its search words (find), its
-  // card's names and attachment names, and its landmarks' names; a word of digits only on its
-  // number chip and its search words. A region or group matches by its name and search words (its
-  // parts all shown then). Returns the number of parts shown.
+  // The search: the words of the text (tone marks, case and punctuation left out). Every word must fit
+  // (js/search_match.js: a name, a word or letters of one, the first letters of a name's words as in "acl",
+  // a short form as in "tmj"). A part is found by its names (row and manifest, both languages), its search
+  // words (find), its card's names and attachment names, its other names, its Latin name, and its
+  // landmarks; a word of digits only by its number chip and its search words. A region or group is found
+  // by its name and search words (its parts all shown then). Returns the number of parts shown.
   setFilter( text ) {
-    const f = fold( String( text || '' ).trim().replace( /\s+/g, ' ' ) );
+    const f = wordsOf( text ).join( ' ' );
     const was = this.filter;
     this.filter = f;
     const n = this._applyFilter();
+    // a new text: what it finds is shown from its first row (the list may have been scrolled before it was typed)
+    if ( f && f !== was ) this.root.scrollTop = 0;
     // cleared: the remembered open rows again, and the selected part's rows opened
     if ( was && ! f ) {
       const sel = this.o.viewer()?.selected;
@@ -581,53 +637,89 @@ export class PartsTree {
       this._applyOpen();
       if ( sel ) this.scrollTo( sel );
     }
-    // the search in the other regions (region_picker.js OtherRegions) follows every new text
-    this.o.onFilter?.( text, n );
+    // the search in the other regions and layers (region_picker.js OtherRegions) follows every new text;
+    // it guesses only when nothing here fits the text surely, and its lists go first when the rows here only
+    // share a typed short form's first letters (found.follows)
+    this.o.onFilter?.( text, n, n > 0 && this.found.sure, this.found.follows );
     return n;
   }
 
   _applyFilter() {
     const words = this.filter ? this.filter.split( ' ' ) : [];
     this.root.classList.toggle( 'filtering', words.length > 0 );
-    let count = 0;
     if ( ! words.length ) {
       for ( const r of this.rows.values() ) r.el.hidden = false;
       for ( const g of this.groups.values() ) {
         g.el.hidden = false; g.eye.hidden = false;
         if ( g.intro ) this._fillIntro( g, this.o.content?.() );
       }
+      this.found.plan = null;
+      this.found.sure = true;
+      this.found.follows = false;
+      this._order( null );
       this._applyOpen();
       this._counts();
       if ( this.o.none ) this.o.none.hidden = true;
       return this.rows.size;
     }
-    const content = this.o.content?.();
+    // the records are made again when what they are made of changed
+    const made = [ this.o.content?.(), this.o.depth?.(), contentLoaded.altNames, contentLoaded.latin ];
+    if ( ! this.found.made || made.some( ( x, i ) => x !== this.found.made[ i ] ) ) { this.found.made = made; this.found.stamp ++; }
+    // the text read once: which of its words are short forms (js/search_match.js)
+    this.found.plan = plan( words, this.o.short?.() || null, getLang() !== 'en' );
+    // what fits surely; only when nothing does, what fits by a guess
+    let count = 0;
+    for ( const sure of [ true, false ] ) {
+      this.found.sure = sure;
+      count = this._showFound( words );
+      if ( count ) break;
+    }
+    this._counts();
+    for ( const branch of this.branches.values() ) this._refreshBranch( branch );
+    if ( this.o.none ) this.o.none.hidden = count > 0;
+    return count;
+  }
+
+  // the rows that fit the search shown, the rest hidden; returns the number of parts shown
+  _showFound( words ) {
+    const p = this.found.plan, sure = this.found.sure;
+    // A typed short form that is also Vietnamese first letters ("mcl"): the rows the short form itself stands for
+    // lead, the rows found by the first letters alone follow (js/search_match.js leadPlan; null: nothing follows)
+    const first = sure ? leadPlan( p ) : null;
+    const led = new Set(); // the rows that lead and every box they stand in
+    let count = 0;
     const partMatch = ( r ) => {
-      const card = content?.cardForPart( r.part.id, this.data.groupCards );
-      const names = card?.names;
-      const attachments = card?.type === 'bone' ? content.attachmentNames( card, this.o.depth?.() ) : [];
-      const aliases = names ? fold( [ names.vi, names.en, ...( names.vi_alt || [] ), ...attachments ].join( ' | ' ) ) : '';
-      return words.every( ( w ) => DIGITS.test( w ) ? r.num.includes( w ) || r.find.includes( w ) : r.hay.includes( w ) || aliases.includes( w ) );
+      const rec = this._recOf( r );
+      return words.every( ( w, i ) => DIGITS.test( w ) ? r.num.includes( w ) || r.find.includes( w ) : fitOf( p, i, rec, sure ) > 0 );
     };
-    const groupMatch = ( g ) => words.every( ( w ) => ! DIGITS.test( w ) && g.hay.includes( w ) );
+    const groupMatch = ( g ) => words.every( ( w, i ) => ! DIGITS.test( w ) && fitOf( p, i, g.hay, sure ) > 0 );
     const vis = new Set();
     const matched = new Set();
     for ( const g of this.groups.values() ) if ( g.node.kind !== 'layer' && groupMatch( g ) ) matched.add( g );
     const underMatch = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) ) return true; return false; };
+    const leads = ( rec, r ) => words.every( ( w, i ) => DIGITS.test( w ) ? !! r && ( r.num.includes( w ) || r.find.includes( w ) ) : fitOf( first, i, rec, true ) > 0 );
+    const underLead = ( g ) => { for ( let x = g; x; x = x.parent ) if ( matched.has( x ) && leads( x.hay, null ) ) return true; return false; };
     // the first bone (tree order) of each matching item over several bones: the one row that lists it
     this.wholeHome = new Map();
     for ( const [ id ] of this.rows ) {
       for ( const child of this.branches.get( id )?.rows || [] ) {
-        if ( child.whole && ! this.wholeHome.has( child.whole ) && child.visible?.() !== false && this._childMatches( child, words ) ) this.wholeHome.set( child.whole, id );
+        if ( child.whole && ! this.wholeHome.has( child.whole ) && child.visible?.() !== false && this._childMatches( child ) ) this.wholeHome.set( child.whole, id );
       }
     }
     for ( const [ id, r ] of this.rows ) {
       const branch = this.branches.get( id );
-      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child, words ) && this._firstOfWhole( child, id ) );
+      const childMatch = branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child ) && this._firstOfWhole( child, id ) );
       const show = partMatch( r ) || ( r.parent && underMatch( r.parent ) ) || childMatch;
       r.el.hidden = ! show;
       if ( show ) { count ++; for ( let g = r.parent; g; g = g.parent ) vis.add( g ); }
+      if ( show && first && ( leads( this._recOf( r ), r ) || underLead( r.parent )
+        || branch?.rows.some( ( child ) => child.visible?.() !== false && this._childMatches( child ) && this._firstOfWhole( child, id ) && leads( this._childRec( child ), null ) ) ) ) {
+        led.add( r.el );
+        for ( let g = r.parent; g; g = g.parent ) led.add( g.el );
+      }
     }
+    this.found.follows = !! first && count > 0 && ! led.size;
+    this._order( led.size ? led : null );
     for ( const g of this.groups.values() ) {
       g.el.hidden = ! vis.has( g );
       g.kids.hidden = false;
@@ -636,10 +728,24 @@ export class PartsTree {
       g.chev.setAttribute( 'aria-expanded', 'true' );
       if ( g.intro ) g.intro.box.hidden = true;
     }
-    this._counts();
-    for ( const branch of this.branches.values() ) this._refreshBranch( branch );
-    if ( this.o.none ) this.o.none.hidden = count > 0;
     return count;
+  }
+
+  // Every box's rows in the order they were built in, or (led: a search where a typed short form is also read
+  // as Vietnamese first letters; the rows that the short form itself stands for and the boxes they stand in)
+  // in each box what leads first and the rest after it, each in the built order. So the first row of the list
+  // is what the short form stands for ("mcl": Gối with the ligament, then Đùi with mấu chuyển lớn).
+  _order( led ) {
+    if ( ! led && ! this.moved ) return;
+    this.moved = false;
+    for ( const [ box, { head, units } ] of this.built ) {
+      const up = led ? units.filter( ( u ) => led.has( u[ 0 ] ) ) : [];
+      const want = up.length && up.length < units.length ? [ ...up, ...units.filter( ( u ) => ! led.has( u[ 0 ] ) ) ] : units;
+      if ( want !== units ) this.moved = true;
+      const all = [ ...head, ...want.flat() ], now = [ ...box.children ];
+      // (a box that holds something else than what was built is left alone)
+      if ( now.length === all.length && all.some( ( e, i ) => now[ i ] !== e ) ) box.append( ...all );
+    }
   }
 
   // the row on screen (its rows above open, not filtered out)

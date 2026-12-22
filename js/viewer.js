@@ -479,6 +479,7 @@ export class Viewer {
     this.lookMode = 'natural';
     this.theme = 'dark';
     this.outlines = true;
+    this.outlinesAsked = true;   // the user's own switch (setOutlines)
     this.selected = null;
     this.level = null;
     this.treesReady = false;
@@ -563,8 +564,20 @@ export class Viewer {
     for ( const def of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) {
       const isTooth = def.material === 'tooth';
       const mat = makeCelMaterial( isTooth, this.style, opts.debug );
-      // muscles are shaded smoothly; ?smooth=all|none is a look preview for the other layers (not a setting)
-      { const sm = new URLSearchParams( location.search ).get( 'smooth' ); mat.uniforms.uSmooth.value = sm === 'all' ? 1 : sm === 'none' ? 0 : def.material === 'muscle' ? 1 : 0; }
+      // every layer is shaded smoothly (person, 2026-12-22); the cut views of "See inside" stay flat, as textbook
+      // diagrams of a cut are drawn. ?smooth=none shows the flat look (a look check, not a setting)
+      const flatLook = this.section.cutOf || new URLSearchParams( location.search ).get( 'smooth' ) === 'none';
+      mat.uniforms.uSmooth.value = flatLook ? 0 : 1;
+      if ( def.material !== 'muscle' ) {
+        // (all but muscles: a softer light, and the shade in the part's own warm tone)
+        mat.uniforms.uSmoothAB.value.set( 0.30, 0.85 );
+        mat.uniforms.uSmoothWarm.value = 1;
+      }
+      // (bones and teeth: half of the shape normal, which evens out the facets of large triangles. Not the layers
+      // that bend in Play: muscle_motion.js turns their ordinary normal along, the shape normal stays as it was)
+      if ( isTooth || def.material === 'bone' ) mat.uniforms.uSmoothN.value = 0.5;
+      // (soft tissue: both faces of its thin sheets are lit; into a bone one looks through an opening, which stays deep)
+      else mat.uniforms.uBackLit.value = 1;
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
@@ -572,7 +585,7 @@ export class Viewer {
       if ( section.side.test( def.id ) ) mat.uniforms.uSide.value = 1;
       if ( def.id === section.sideFront ) mat.uniforms.uSideF.value = 1;
       mat.uniforms.uSutOffK.value = section.sutureOffset[ def.id ] ?? 1;
-      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
+      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = mat.uniforms.uSutN.value = 1;
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look
@@ -953,6 +966,8 @@ export class Viewer {
       const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
       ms.forEach( ( m ) => m.dispose() );
     } );
+    // (js/joined.js: the left twins of bones modelled on the right only)
+    const twins = [ ...this.parts ].filter( ( [ id, p ] ) => p.def.mirror_of && ! found.has( id ) && found.has( p.def.mirror_of ) );
     const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
     for ( const id of unknown ) { found.get( id ).dispose(); found.delete( id ); }
     // the baked shading attributes, on every mesh (no per-vertex work here)
@@ -967,6 +982,7 @@ export class Viewer {
       for ( const g of found.values() ) g.dispose();
       throw e;
     }
+    for ( const [ id, p ] of twins ) found.set( id, mirrorGeometry( found.get( p.def.mirror_of ) ) );
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
     // the parts with a window (manifest part "window": the triangles before it, per level): a twin geometry without it
     for ( const [ id, g ] of found ) {
@@ -1139,7 +1155,10 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  setOutlines( on ) { this.outlines = !! on; this.applyVisibility(); this.requestRender(); }
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
+  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
+  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
     this.applyColours();
@@ -1242,7 +1261,7 @@ export class Viewer {
     else if ( this.xray.geometry.attributes.position ) this.xray.geometry = new THREE.BufferGeometry();
     // the blue outline and its rim go with the x-ray (they need its stencil marks)
     for ( const m of [ this.selRim, this.selLine ] ) {
-      m.visible = show;
+      m.visible = show && this.outlinesAsked !== false;
       m.matrix.copy( this.xray.matrix );
       m.matrixWorldNeedsUpdate = true;
       m.geometry = this.xray.geometry;
@@ -1296,9 +1315,9 @@ export class Viewer {
     if ( this._isPlain() !== !! this._plain ) this.applyColours();
     for ( const [ id, p ] of this.parts ) {
       if ( ! p.mesh ) continue;
-      // the selected part keeps its outline even with outlines off (not when it is drawn plain; not in a cut view, where
+      // the selected part keeps its outline where the view itself draws none (not when the user turned outlines off; not when it is drawn plain; not in a cut view, where
       // dark ink round every fine strut would bury the part's own colours: the blue line alone marks it there)
-      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus ) );
+      p.hullMesh.visible = p.mesh.visible && ! p.faded && ! this.fallback && ( this.outlines || ( id === this.selected && ! this._plain && ! this.section.selectFocus && this.outlinesAsked !== false ) );
     }
     // one part on its own ("Only this"): its own fine shadow, no cavity tone, no suture lines
     shared.uIso.value = shown === 1 ? 1 : 0;
@@ -1542,7 +1561,8 @@ export class Viewer {
     this.requestRender();
     this.emit( 'visibility' );
     // a part is selected: the camera stays on it (the owner's wish), only the other parts come back
-    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected ); return; }
+    // (person, 2026-12-18: "some buttons make the view switch angles too much like show all": from the side it was seen from)
+    if ( from && this.selected && this.level && this.stressCount === 1 ) { this.focusPart( this.selected, 350, dir ); return; }
     if ( from && this.level && this.stressCount === 1 ) {
       const fit = this.fitOutline( dir.theta, dir.phi, this.selected ? this.section.focusFill : this.section.homeFill );
       if ( fit ) { this.focusId = null; this.flyTo( { theta: dir.theta, phi: dir.phi, radius: fit.radius, target: fit.target } ); }
@@ -1728,8 +1748,9 @@ export class Viewer {
     const r = this.canvas.getBoundingClientRect();
     this._ndc.set( ( ( clientX - r.left ) / r.width ) * 2 - 1, - ( ( clientY - r.top ) / r.height ) * 2 + 1 );
     this.raycaster.setFromCamera( this._ndc, this.camera );
-    const hits = this.raycaster.intersectObjects( this.pickables(), false );
-    return hits.length ? hits[ 0 ].object.userData.partId : null;
+    const id = this.raycaster.intersectObjects( this.pickables(), false )[ 0 ]?.object.userData.partId;
+    // (a bone that is only there for the Play, js/sections.js auxMembers, has no card in this view: a tap on it does nothing)
+    return id && ! this.parts.get( id )?.aux ? id : null;
   }
 
   // Screen position (client px) of a world point.
@@ -2584,7 +2605,8 @@ export class Viewer {
   _updateMaxDistance() {
     if ( ! this.fitFromBounds ) return;
     const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
-    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor );
+    // (reach: how far back a Play had to go to hold the arm overhead, js/play_view.js)
+    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0 );
   }
 
   view( name, ms = 350 ) {
@@ -2853,12 +2875,13 @@ export class Viewer {
   }
 
   // Turn the camera so the part faces the viewer.
-  focusPart( id, ms = 350 ) {
-    this._focusPart( id, ms );
+  // side: { theta, phi } to look from (else the part's own side)
+  focusPart( id, ms = 350, side = null ) {
+    this._focusPart( id, ms, side );
     if ( id === this.selected ) this._apartLook();
   }
 
-  _focusPart( id, ms ) {
+  _focusPart( id, ms, side = null ) {
     const p = this.parts.get( id );
     if ( ! p ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
@@ -2870,7 +2893,8 @@ export class Viewer {
     let theta, phi;
     const fixed = this.section.partView[ id ];
     const dir = pc.clone().sub( center );
-    if ( fixed || dir.length() < 0.018 ) {
+    if ( side ) ( { theta, phi } = side );
+    else if ( fixed || dir.length() < 0.018 ) {
       const view = this.section.views[ fixed || 'front' ];
       theta = this._viewTheta( view );
       phi = view.phi;
@@ -3477,6 +3501,22 @@ function disposeTwin( g ) {
   o.userData.twin = g.userData.twin = null;
   if ( o.boundsTree ) o.disposeBoundsTree();
   o.dispose();
+}
+
+// (2026-12-22) the mirror image of a geometry (left for right): its own points and normals the other way round in x, and
+// every triangle turned round so that its front stays its front
+function mirrorGeometry( g ) {
+  const o = new THREE.BufferGeometry();
+  for ( const k in g.attributes ) {
+    const a = g.attributes[ k ].clone();
+    if ( [ 'position', 'normal', 'snormal' ].includes( k ) ) for ( let i = 0; i < a.count; i ++ ) a.setX( i, - a.getX( i ) );
+    o.setAttribute( k, a );
+  }
+  const ix = g.index ? g.index.array.slice() : Uint32Array.from( { length: g.getAttribute( 'position' ).count }, ( _, i ) => i );
+  for ( let i = 0; i < ix.length; i += 3 ) { const t = ix[ i + 1 ]; ix[ i + 1 ] = ix[ i + 2 ]; ix[ i + 2 ] = t; }
+  o.setIndex( new THREE.BufferAttribute( ix, 1 ) );
+  o.computeBoundingBox(); o.computeBoundingSphere();
+  return o;
 }
 
 function prepGeometry( g ) {
