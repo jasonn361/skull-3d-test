@@ -5,15 +5,19 @@
 // arm raised, 2026-12-22) is measured at its start and half way as well. Run it for every muscle layer
 // before asking for a merge (the release list in tools/layer_check.py points here).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
-await p.waitForTimeout(1500);
-const ids = only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.')));
+await p.waitForTimeout(1500); await noDraw(p);
+const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
 const rows = [];
 for (const id of ids) {
-  const r = await p.evaluate(async (id) => {
+  let r = null;
+  // (2026-12-22: when another level of detail arrives in the middle, the point numbers kept here no longer fit the new
+  // meshes: a scalenus seemed torn off by 61.7 mm. Measured again then, up to three times)
+  for (let go = 0; go < 3 && (! r || r.again); go++) r = await p.evaluate(async (id) => {
     const app = window.skullApp, v = app.viewer;
     app.pickFromList(id); await new Promise(r => setTimeout(r, 1200));
     const rng = document.getElementById('motion-range'); if (!rng) return { id, norow: true };
@@ -102,6 +106,7 @@ for (const id of ids) {
     await slide(0); const away = at(); const list = away ? [measure()] : [];
     if (away) { await slide(0.5); list.push(measure()); }
     await slide(1); list.push(measure());
+    if (part.mesh.geometry !== g) return { id, again: true };   // (another level of detail came in: measured again)
     const top = (k) => Math.max(...list.map((x) => x[k])), drift = top('drift'), bad = top('bad'), inside = top('inside'), deep = top('deep'), into = top('into'), intoDeep = top('intoDeep');
     await slide(0);
     const muscleInto = Math.max(0, intoDeep - deep0);
