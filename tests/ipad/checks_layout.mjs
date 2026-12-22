@@ -58,6 +58,11 @@ export const LAYOUT_CHECKS = [
       t.ok( s.page === 'home' && ! s.review && s.shown, 'leaving the round goes back to Home', j( s ) );
       await tap( p, '#my-notes-quick', 1500 ); s = await state();
       t.ok( s.page === 'model' && s.notes, '"Notes" on the rail leaves Home and opens the notes', j( s ) );
+      // the review's numbers come a moment after the page: nothing on Home moves for them (upright: on a phone, one column)
+      const { ctx, page: h } = await t.open( '?lang=vi', async ( x ) => { await noHint( x ); await x.addInitScript( () => { const seen = window.__tops = new Set(), f = () => { const r = document.querySelector( '#home-pick .home-region' )?.getBoundingClientRect(); if ( r?.height ) seen.add( Math.round( r.top ) ); requestAnimationFrame( f ); }; requestAnimationFrame( f ); } ); }, t.orient === 'portrait' ? 'phone' : 'landscape' );
+      await h.waitForSelector( '#home-start:not([data-wait])', { state: 'visible', timeout: 60000 } ); await h.waitForTimeout( 600 );
+      const tops = await h.evaluate( () => [ ...window.__tops ] ); await ctx.close();
+      t.ok( tops.length > 0 && Math.max( ...tops ) - Math.min( ...tops ) <= 4, 'the regions stand still while the review\'s numbers come in', j( tops ) );
       await tap( p, '#rail-home', 1200 ); await L.setLanguage( p, 'en' );
       const vi = await L.vietnameseOnScreen( p );
       t.ok( ! vi.length, 'Home in English has no Vietnamese words', vi.slice( 0, 8 ).join( ' | ' ) );
@@ -263,7 +268,7 @@ export const LAYOUT_CHECKS = [
       const state = () => p.evaluate( () => { const $ = ( id ) => document.getElementById( id ), vis = ( e ) => !! e && e.getClientRects().length > 0 && getComputedStyle( e ).visibility !== 'hidden', b = ( e ) => { const r = e.getBoundingClientRect(); return [ r.left, r.top, r.right, r.bottom ].map( Math.round ); }, f = $( 'review-stage' );
         return { round: document.body.classList.contains( 'rv-focus' ), page: $( 'review-panel' ).dataset.page || '', open: !! window.skullApp.review?.open, away: [ 'rail', 'topbar', 'parts-drawer', 'home', 'card' ].filter( ( id ) => vis( $( id ) ) ).join(), home: vis( $( 'home' ) ), card: vis( $( 'card' ) ), count: document.querySelector( '.rv-count' )?.textContent || '', apart: window.skullApp.viewer.apart.on,
           frame: vis( f ) ? b( f ) : null, views: b( $( 'views' ) ), exit: $( 'review-exit' )?.textContent || '', title: document.querySelector( '#review-panel .rv-title' )?.textContent || '', part: $( 'card-name' )?.textContent.trim() || '' }; } );
-      await p.waitForFunction( () => window.skullApp?.review?.runner && document.getElementById( 'home-start' )?.offsetParent, null, { timeout: 60000 } );
+      await p.waitForFunction( () => window.skullApp?.review?.runner && document.querySelector( '#home-start:not([data-wait])' )?.offsetParent, null, { timeout: 60000 } );
       await tap( p, '#home-start', 1200 ); await calm(); let s = await state();
       t.ok( s.round && s.page === 'ask' && ! s.away, 'a question takes the whole screen: rail, list, Home and card are away', j( s ) );
       t.ok( !! s.frame && s.views[ 0 ] >= s.frame[ 0 ] && s.views[ 2 ] <= s.frame[ 2 ] && s.views[ 3 ] <= s.frame[ 3 ], 'the model has its own frame, the view buttons inside it', j( s ) );
@@ -354,6 +359,11 @@ export const LAYOUT_CHECKS = [
         await p.setViewportSize( { width: vp.height, height: vp.width } ); await p.waitForTimeout( 1500 ); s = await state(); const r2 = await box( '#rail' ), c2 = await box( '#card' );
         t.ok( s.card && /clavicle/.test( s.sel || '' ) && ( up ? r2[ 2 ] < 80 && c2[ 2 ] === vp.height : r2[ 1 ] > vp.width / 2 && c2[ 0 ] === 0 ), w + 'turned: rail and card take their other places, the part stays chosen', j( { r2, c2, s } ) );
         await t.shot( size + '-turned', p );
+        // a row of a layer that is off opens another page view: the list closes for it as well, and keeps its search text
+        await p.setViewportSize( vp ); await p.waitForTimeout( 900 ); await tap( p, '#parts-tab' ); await p.locator( '#parts-search' ).fill( s.lang === 'vi' ? 'thần kinh giữa' : 'median nerve' ); await p.waitForTimeout( 1100 );
+        await p.locator( '#parts-other button:visible' ).first().tap(); await p.waitForFunction( () => /median/.test( window.skullApp?.viewer?.selected || '' ), null, { timeout: 60000 } ); await L.waitReady( p ); await p.waitForTimeout( 1200 ); s = await state();
+        t.ok( ! s.list && s.card && /median|giữa/i.test( await p.evaluate( () => document.getElementById( 'parts-search' ).value ) ), w + 'a nerve found in a layer that was off: the list closes, the nerve and its card are in view', j( s ) );
+        await t.shot( size + '-found', p );
         t.ok( ! p.problems.length, w + 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
         await ctx.close();
       }

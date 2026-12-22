@@ -136,7 +136,8 @@ const other = () => ( getLang() === 'vi' ? 'en' : 'vi' );
 export class PartsTree {
   // opts: { root, none, manifest, viewer: () => viewer, onPick( id ), onEye( ids, hidden ), onSave( openIds ), beforeTap(), beforeOpen() (a landmark's row),
   //   content: () => the section's content or null, depth: () => 'core' | 'all', layers: () => the layer list or null,
-  //   onCard( cardId, names ), onGroupOpen( regionId, partIds ), progress: () => Map of part id -> 'new' | 'learning' | 'known', or null }
+  //   onCard( cardId, names ), onGroupOpen( regionId, partIds ), progress: () => Map of part id -> 'new' | 'learning' | 'known', or null,
+  //   progressComes: () => true while that map is still to come, notesCome: () => the same for groupNotes }
   constructor( opts ) {
     this.o = opts;
     this.root = opts.root;
@@ -560,16 +561,18 @@ export class PartsTree {
     for ( const p of this.manifest.parts ) if ( this._shown( v, p.id ) ) shownAll ++;
     const content = this.o.content?.();
     const lang = getLang(), second = other();
-    const progress = this.o.progress?.() || null; // part id -> 'new' | 'learning' | 'known'
+    // part id -> 'new' | 'learning' | 'known'. The marks, and the groups' note buttons below, come a moment after the
+    // page: until then each has its place, unseen, so that no row moves when they are in
+    const progress = this.o.progress?.() || null, soon = ! progress && this.o.progressComes?.() ? 'wait' : '', notesSoon = !! this.o.notesCome?.();
     for ( const r of this.rows.values() ) {
       const id = r.part.id;
       const p = r.part, shown = this._shown( v, id );
-      const state = progress?.get( id ) || '';
+      const state = progress?.get( id ) || soon;
       if ( ( r.prog.dataset.prog || '' ) !== state ) {
         r.prog.hidden = ! state;
         if ( state ) r.prog.dataset.prog = state; else delete r.prog.dataset.prog;
       }
-      if ( state ) {
+      if ( state && state !== 'wait' ) {
         const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
         if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
       }
@@ -607,7 +610,10 @@ export class PartsTree {
       // hiding the group would leave no part on screen
       g.eye.disabled = shown > 0 && shown >= shownAll;
       const notes = g.node.kind === 'layer' ? null : this.o.groupNotes?.( g.node.id );
-      g.gn.hidden = notes == null;
+      // (a group of one part, or of its two sides, has no notes of its own: js/notes_ui.js groupNotes)
+      const wait = notes == null && notesSoon && g.node.kind !== 'layer' && new Set( g.parts.map( ( id ) => id.replace( /_[rl]$/, '' ) ) ).size > 1;
+      g.gn.hidden = notes == null && ! wait;
+      g.gn.toggleAttribute( 'data-wait', wait );
       if ( notes != null ) {
         const n = notes ? String( notes ) : '+';
         const nEl = g.gn.lastElementChild;

@@ -110,7 +110,8 @@ class ReviewFeature {
     this.top = null;          // the top line of a round that fills the screen (drawTop)
     this.centre = null;       // the part "Tách ra" spreads around during a question
     this.userAt = -1e9;       // her last tap or key outside the panel (performance.now())
-    this.ready = this.start();
+    this.waiting = true;
+    this.ready = this.start().finally( () => { this.waiting = false; this.syncPartButton(); } );
   }
 
   readSettings() {
@@ -235,11 +236,10 @@ class ReviewFeature {
     // "Ôn phần này" on the part's card: the review opens on that part (coordinator's suggestion,
     // in the dashboard ask of 2026-12-15)
     // (redesign: one of the card's buttons, after "See inside"; it stood under the name)
-    const rp = this.partButton = btn( '', 'act-review', () => this.reviewPart() );
-    rp.id = 'card-review-part';
-    rp.hidden = true;
-    rp.insertAdjacentHTML( 'afterbegin', '<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="14" height="13" rx="2.5"/><path d="M7.5 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/><path d="M8 13.5l2.2 2.2L14.5 11"/></g></svg>' );
-    rp.append( el( 'span', null, t( 'dash_card_review' ) ) );
+    // (it stands in the page's own markup, unseen, its place kept: the questions come a moment after the card, which would
+    // move under the finger else)
+    const rp = this.partButton = document.getElementById( 'card-review-part' );
+    rp?.addEventListener( 'click', () => this.reviewPart() );
     // with the card in front of the open panel: one tap back to the review (or the running test, its clock in the pill)
     const bp = this.backPill = btn( '', 'card-review-part card-back-review', () => this.reviewFront() );
     bp.id = 'card-back-review';
@@ -248,7 +248,6 @@ class ReviewFeature {
     bp.append( el( 'span', null, '' ) );
     const title = document.querySelector( '#card .card-title' ), actions = document.querySelector( '#card .card-actions' );
     if ( title && actions ) {
-      actions.append( rp );
       title.append( bp );
       const name = document.getElementById( 'card-name' );
       if ( name ) new MutationObserver( () => this.syncPartButton() ).observe( name, { childList: true, characterData: true, subtree: true } );
@@ -266,6 +265,8 @@ class ReviewFeature {
     const b = this.partButton;
     if ( ! b ) return;
     this.syncBackPill();
+    if ( this.waiting ) return; // (the questions are on their way: its place is kept)
+    delete b.dataset.wait;
     const want = !! this.cardFocus() && ! this.open;
     if ( want && b.lastChild.textContent !== t( 'dash_card_review' ) ) b.lastChild.textContent = t( 'dash_card_review' );
     if ( b.hidden === ! want ) return;
@@ -538,6 +539,7 @@ class ReviewFeature {
       this.button.hidden = false;
       this.host.layout?.( false, false );
       // a part selected before the questions were ready gets its Questions tab and count now
+      this.waiting = false;
       if ( this.viewer.selected ) this.host.refreshCard?.();
       this.syncPartButton();
       this.refreshDot();

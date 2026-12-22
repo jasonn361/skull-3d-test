@@ -541,7 +541,10 @@ async function start() {
   }
 
   // the Study page's numbers: once the review has read the answers, or when it will not come
-  Promise.resolve( app.featuresReady ).then( () => app.review?.ready ).then( () => readHomeData( true ), () => readHomeData( true ) );
+  // (the marks of the parts list come a step later, with progressChanged: readProgress)
+  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); } };
+  Promise.resolve( app.featuresReady ).then( () => app.review?.ready ).then( reviewIn, reviewIn );
+  app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); } } );
 
   // the new-version banner: a check on focus and every ten minutes (the self-test only gets the hooks)
   import( './update_check.js' ).then( ( m ) => { app.update = m.startUpdateCheck( { current: VERSION, auto: ! SELFTEST } ); } ).catch( ( e ) => console.warn( 'update check not loaded:', e.message ) );
@@ -945,6 +948,8 @@ function wireSectionControls() {
   };
   picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, extra: { colour: layerColour }, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: pickRegion, onClose: () => sectionMenu.close() } );
+  // a view with no questions: its cards have no "Review this part" to wait for
+  if ( ! section.questionsUrl ) $( 'card-review-part' ).hidden = true;
   // the Study page: the same choice as cards, with today's review, the part last studied and the numbers
   home = new Home( { box: $( 'home' ), registry: REGISTRY, current: section.id, hasReview: !! section.questionsUrl,
     sectionName: () => t( section.labelKey ), layerName, layerColour, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
@@ -1005,7 +1010,9 @@ function switchUrl( entry, select = null, extra = null ) {
   // the side of the part whose row it is, see partFor)
   if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel', 'whole', 'side' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
-    p.panel = 'parts';
+    // (a phone: the list is a page over the model, so a part picked there closes it here as well, see leaveListPage;
+    // its search text is kept for when it is opened again)
+    if ( ! select || ! matchMedia( FEW ).matches ) p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
     if ( find ) p.find = find;
   }
@@ -1602,10 +1609,12 @@ function openLast( last ) {
 // ---- the marks of the parts list (redesign): how far the review has got with each part
 // (feat_review.js partStates: 'new', 'learning', 'known'); the legend at the list's foot shows with them ----
 let partProgress = null;
+let marksIn = false, notesGone = false; // the review's marks are in, or will not come; the notes will not come (tree.js refresh)
 function readProgress() {
   let next = null;
   try { next = window.skullApp?.review?.partStates?.() || null; } catch ( e ) { next = null; }
   partProgress = next && next.size ? next : null;
+  marksIn = true;
   const legend = $( 'tree-legend' );
   if ( legend && legend.hidden === !! partProgress ) {
     // (it takes a line of the list: the chosen part, if it stood in view, still does)
@@ -1721,7 +1730,7 @@ function buildTree( data ) {
       onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
       short: () => findLoaded.short,
       onFilter: ( text, n, sure, follows ) => others?.update( text, sure, follows ),
-      progress: () => partProgress,
+      progress: () => partProgress, progressComes: () => ! marksIn && !! section.questionsUrl, notesCome: () => ! notesGone && ! window.skullApp?.notes?.treeData,
       onGroupOpen: ( id, ids ) => {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );
@@ -2871,7 +2880,7 @@ function applyPanelPresets() {
   setPartsOpen( asked ?? ( listStays() && ! state.listFolded ), { remember: false, layout: false } );
   // find=<text>: the Parts search text carried over from the other section
   const find = params.get( 'find' );
-  if ( find && drawerOpen() ) treeReady.then( () => setSearch( find.slice( 0, 80 ) ) );
+  if ( find ) treeReady.then( () => setSearch( find.slice( 0, 80 ) ) );
   if ( params.get( 'menu' ) === '1' ) menu.open();
   if ( params.get( 'panel' ) === 'speed' && DEV ) setSpeedOpen( true );
 }

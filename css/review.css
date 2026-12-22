@@ -302,7 +302,7 @@ body.rv-locked #parts-tab, body.rv-locked #parts-drawer { visibility: hidden; }
 /* ==== a round fills the screen (redesign, js/feat_review.js setRound): the top line, the model in a frame, the
    question beside it, or under it when the screen is upright. The panel covers the window; everything outside
    the frame is painted by the frame's own shadow, and what lies in the frame is the stage itself. ==== */
-.rv-stage, .rv-apart { display: none; }
+.rv-stage { display: none; }
 body.rv-focus :is(#rail, #topbar, #parts-drawer, #card, #btn-putback, #hint) { visibility: hidden; }
 body.rv-focus #review-panel {
   --rv-gap: 24px; --rv-ask: clamp(400px, 42.5vw, 540px);

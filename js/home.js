@@ -249,10 +249,14 @@ export class Home {
     if ( e.today.hidden ) return;
     const where = this.o.sectionName?.() || '';
     e.where.textContent = where ? ' · ' + where : '';
+    e.start.toggleAttribute( 'data-wait', ! d );
     if ( ! d ) {
       e.line.textContent = t( 'home_wait' );
       e.note.hidden = true;
-      e.start.hidden = true;
+      // (the button comes with the answers, a moment after the page: unseen, it keeps its place until then, as the
+      // numbers do, so that nothing below them moves)
+      e.start.textContent = '\u00a0';
+      e.start.hidden = false;
       return;
     }
     const plan = d.plan, total = plan ? plan.total : 0;
@@ -305,10 +309,10 @@ export class Home {
 
   renderStats() {
     const e = this.el, ov = this.data?.ov || null;
-    e.stats.hidden = ! ov;
+    e.stats.hidden = ! ov && this.review !== 'wait';
     e.streak.hidden = ! ( ov && ov.streak > 0 );
-    if ( ! ov ) return;
-    if ( ov.streak > 0 ) {
+    if ( e.stats.hidden ) return;
+    if ( ov?.streak > 0 ) {
       e.streak.lastElementChild.textContent = fill( t( ov.streak === 1 ? 'home_streak_1' : 'home_streak_n' ), { n: ov.streak } );
       e.streak.title = ov.streak + ' ' + t( ov.streak === 1 ? 'dash_streak_1' : 'dash_streak' );
     }
@@ -318,10 +322,12 @@ export class Home {
       d.append( el( 'p', 'home-stat-n', big ), el( 'p', 'home-stat-w', capFirst( small ) ) );
       e.stats.append( d );
     };
-    // (the short labels: the review's own page says the rest, today's right share and the week's count)
-    tile( String( ov.streak ), t( ov.streak === 1 ? 'dash_streak_1' : 'dash_streak' ) );
-    tile( String( ov.today ), t( 'dash_today_none' ) );
-    tile( pct( ov.weekAcc ), t( 'dash_week_none' ) );
-    tile( ov.known + '/' + ov.items, t( 'dash_known' ) );
+    // (the short labels: the review's own page says the rest, today's right share and the week's count; a dash while the
+    // answers are being read)
+    const n = ( say ) => ( ov ? String( say( ov ) ) : pct( null ) );
+    tile( n( ( o ) => o.streak ), t( ov?.streak === 1 ? 'dash_streak_1' : 'dash_streak' ) );
+    tile( n( ( o ) => o.today ), t( 'dash_today_none' ) );
+    tile( n( ( o ) => pct( o.weekAcc ) ), t( 'dash_week_none' ) );
+    tile( n( ( o ) => o.known + '/' + o.items ), t( 'dash_known' ) );
   }
 }
