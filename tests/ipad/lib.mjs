@@ -168,6 +168,25 @@ export async function diff( page, a, b ) {
     return n / ( da.length / 4 );
   }, [ a, b ] );
 }
+// a fill-in page with its answers shown: the numbers of the lines to write on that cannot be told from the paper (each
+// line lies just above its answer; it is looked for right of the words)
+export async function faintLines( page ) {
+  return page.evaluate( async ( s ) => {
+    const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = 'data:image/png;base64,' + s; } );
+    const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const g = c.getContext( '2d' ); g.drawImage( im, 0, 0 );
+    const light = ( x, y ) => { const d = g.getImageData( x, y, 1, 1 ).data; return ( d[ 0 ] + d[ 1 ] + d[ 2 ] ) / 3; };
+    const out = [], paper = document.getElementById( 'np-wrap' );
+    document.querySelectorAll( '.np-label-answer' ).forEach( ( a, i ) => {
+      const r = a.getBoundingClientRect(), k = r.width / parseFloat( a.style.width ), x = Math.round( r.left + r.width * 0.9 ), y = r.top - 2.5 * k;
+      if ( y < 10 || y > innerHeight - 10 || x > innerWidth - 2 || ! paper.contains( document.elementFromPoint( x, y ) ) ) return;
+      const bare = light( x, Math.round( y - 9 * k ) );
+      let d = 0;
+      for ( let yy = Math.floor( y - 3 * k ); yy <= Math.ceil( y + 2 * k ); yy ++ ) d = Math.max( d, bare - light( x, yy ) );
+      if ( d < 5 ) out.push( i + 1 );
+    } );
+    return out;
+  }, await shot( page ) );
+}
 // a point on the bone (cream coloured, not the grey mirror), well inside it, within `box`
 export async function bonePoint( page, box ) {
   const vp = page.viewportSize();

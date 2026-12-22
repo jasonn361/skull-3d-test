@@ -641,6 +641,9 @@ export const CHECKS = [
         const before = await L.shot( p );
         await ans.tap(); await p.waitForTimeout( 1200 );
         t.ok( await L.diff( p, before, await L.shot( p ) ) > 0.002, 'Show answers writes the answers in' );
+        // (2026-12-22: all but the first were painted white)
+        const faint = await L.faintLines( p );
+        t.ok( ! faint.length, 'every numbered line to write on can be seen', 'not seen: ' + faint.join( ', ' ) );
         await t.shot( 'label-answers' );
       }
     },

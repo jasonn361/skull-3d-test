@@ -518,6 +518,11 @@ function planLabel( app, part, sheet ) {
 export const LABEL_COLOURS = [ '#d1343a', '#2266c4', '#1d8a4a', '#d9780f', '#7d4cc2', '#8a5a2b', '#c23f8f', '#0f8a9a', '#6b7a12', '#3a4596',
   '#e0a000', '#ad1457', '#455a64', '#0288d1', '#7cb342', '#f06050' ]; // 16: a page of figures asks at most 16
 export const labelColour = ( i ) => LABEL_COLOURS[ i % LABEL_COLOURS.length ];
+// the same colours for the words on the paper (the answers), each darkened as far as it takes to read there: 4.5 to 1
+// on every paper (amber on white paper was 2.2 to 1)
+const LABEL_INKS = [ '#cb3238', '#2266c4', '#1a7c43', '#a35a0b', '#7d4cc2', '#8a5a2b', '#b83c88', '#0d7886', '#667411', '#3a4596',
+  '#8d6500', '#ad1457', '#455a64', '#0272b0', '#52762c', '#b6493d' ];
+const labelInk = ( i ) => LABEL_INKS[ i % LABEL_INKS.length ];
 export const TAG_R = 11; // a tag's radius (sheet units)
 const TAG_GAP = 2 * TAG_R + 5, TAG_GUTTER = 32;
 // label: { pic, pins } -> per pin, in pin order: { x, y, side: 'left' | 'right' } (sheet units).
@@ -575,9 +580,11 @@ export function labelCrossings( label, tags = labelTags( label ) ) {
   for ( let i = 0; i < P.length; i ++ ) for ( let j = i + 1; j < P.length; j ++ ) if ( turn( P[ i ], tags[ i ], P[ j ] ) * turn( P[ i ], tags[ i ], tags[ j ] ) < 0 && turn( P[ j ], tags[ j ], P[ i ] ) * turn( P[ j ], tags[ j ], tags[ i ] ) < 0 ) n ++;
   return n;
 }
+// (white digits do not read on the two light colours of LABEL_COLOURS)
+const DARK_DIGIT = new Set( [ '#e0a000', '#7cb342' ] );
 const dot = ( c, x, y, n, r, colour = '#1d1d1f' ) => {
   c.beginPath(); c.arc( x, y, r, 0, Math.PI * 2 ); c.fillStyle = colour; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
-  c.fillStyle = '#ffffff'; c.font = '700 ' + Math.round( r * 1.25 ) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = DARK_DIGIT.has( colour ) ? '#1d1d1f' : '#ffffff'; c.font = '700 ' + Math.round( r * 1.25 ) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText( String( n ), x, y + 0.5 );
 };
 // the picture of a label page (no words: the page prints them in her language): { url, w, h } or null
@@ -628,8 +635,8 @@ function paintLabelNow( app, label, sheet, size, k ) {
 }
 // the numbered lines, the leader lines, the landmarks' points and the numbered tags of a label page
 function paintLabelMarks( x, label ) {
-  x.strokeStyle = INK.RULE; x.lineWidth = 1;
   label.rows.forEach( ( r, i ) => {
+    x.strokeStyle = INK.RULE; x.lineWidth = 1; // (each time: a numbered dot leaves its own white)
     x.beginPath(); x.moveTo( r.x + 30, r.y + 16.5 ); x.lineTo( r.x + r.w, r.y + 16.5 ); x.stroke();
     if ( i < label.pins.length ) dot( x, r.x + 11, r.y, i + 1, 10, labelColour( i ) );
   } );
@@ -1824,7 +1831,7 @@ class NotePage {
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
       const a = el( 'span', 'np-label-answer', names[ i ] );
-      a.style.color = labelColour( i );
+      a.style.color = labelInk( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
       // the official Latin name after the answer, on the same line (a line of its
@@ -1888,7 +1895,7 @@ class NotePage {
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
-      c.fillStyle = labelColour( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
+      c.fillStyle = labelInk( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
       const la = latinOf( L.pins[ i ]?.id ), nw = la ? c.measureText( names[ i ] ).width + 10 : 0;
       if ( la && nw < r.w - 90 ) {
         c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font;
@@ -2052,7 +2059,7 @@ class NotePage {
     if ( ! V ) return;
     if ( this.answers && ! V.nameEl ) {
       V.nameEl = el( 'p', 'np-lm-name', this.answerNames()[ V.i ] || '' );
-      V.nameEl.style.color = labelColour( V.i );
+      V.nameEl.style.setProperty( '--c', labelColour( V.i ) );
       V.box.append( V.nameEl );
     } else if ( ! this.answers && V.nameEl ) { V.nameEl.remove(); V.nameEl = null; }
   }
