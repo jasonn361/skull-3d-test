@@ -151,6 +151,8 @@ button:disabled { opacity: 0.45; cursor: default; }
   background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
 }
 .rail-gap { flex: 1 1 8px; min-height: 8px; }
+/* (a note page is open: the Display menu and the language are not offered beside it: js/note_page.js modal) */
+#rail .rail-btn[inert] { opacity: 0.38; }
 /* the look's switch at the rail's foot: light on the left (the sun), dark on the right (the moon). A tap slides
    the knob over and turns the sun into the moon: transform and opacity only, so nothing is laid out or painted
    again for it. html[data-theme] holds the state and is set before the first paint: nothing moves at launch. */

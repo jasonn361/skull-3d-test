@@ -1453,10 +1453,14 @@ class NotePage {
     this.inerted = [];
     if ( ! on ) { this.root?.removeAttribute( 'aria-modal' ); return; }
     this.root.setAttribute( 'aria-modal', 'true' );
-    const app = $( 'app' ), keep = ( x ) => x === this.root || x === app || x.id === 'notice' || x.id === 'hint' || x.tagName === 'SCRIPT';
+    // (redesign) the side rail stays in use beside the page: its four places leave the page by the page's own
+    // close (main.js wireRail), and the look's switch works here too. The Display menu and the language are for
+    // the 3D view's side, as before the rail (the page covered them): they are not offered while a page is open.
+    const app = $( 'app' ), keep = ( x ) => x === this.root || x === app || x.id === 'notice' || x.id === 'hint' || x.id === 'rail' || x.tagName === 'SCRIPT';
     for ( const host of [ app, document.body ] ) {
       for ( const x of host.children ) if ( ! keep( x ) && ! x.inert ) { x.inert = true; this.inerted.push( x ); }
     }
+    for ( const id of [ 'btn-display', 'btn-lang' ] ) { const x = $( id ); if ( x && ! x.inert ) { x.inert = true; this.inerted.push( x ); } }
   }
   // Tab and Shift+Tab go round the page's own controls (the open strip or panel included)
   trapTab( e ) {

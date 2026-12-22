@@ -467,7 +467,7 @@ async function start() {
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
-    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
+    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); syncRail(); },
     refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); langMenu?.close(); },
     // (redesign) the answers changed: the marks of the parts list are read again
     progressChanged: readProgress,
@@ -1420,9 +1420,24 @@ function wireRail() {
   rail.addEventListener( 'click', ( e ) => {
     if ( pageIs( 'home' ) && e.target.closest?.( '#my-notes-quick, #btn-review' ) ) setPage( 'model', false );
   }, true );
+  // (redesign) a note page is open beside the rail: a tap on one of the rail's places leaves the page first, by
+  // the page's own close (its ink is flushed and its picture kept, as with its back button), and then goes there
+  let leaving = false;
+  rail.addEventListener( 'click', ( e ) => {
+    const b = e.target.closest?.( '#rail-home, #rail-model, #my-notes-quick, #btn-review' );
+    if ( ! b || ! notePageOpen ) return;
+    e.stopPropagation(); e.preventDefault();
+    if ( leaving ) return;
+    leaving = true;
+    import( './note_page.js' ).then( ( m ) => m.openPage()?.close() ).catch( () => {} )
+      .then( () => { leaving = false; if ( ! notePageOpen ) b.click(); } );
+  }, true );
   syncRail = () => {
     const onHome = pageIs( 'home' );
-    const elsewhere = onHome || [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' && b.id !== 'btn-lang' );
+    // (a note page open beside the rail: "Ghi chú" is the place in view)
+    const quick = $( 'my-notes-quick' );
+    if ( quick && notePageOpen !== quick.hasAttribute( 'aria-current' ) ) { if ( notePageOpen ) quick.setAttribute( 'aria-current', 'page' ); else quick.removeAttribute( 'aria-current' ); }
+    const elsewhere = onHome || notePageOpen || [ ...rail.querySelectorAll( '.rail-btn[aria-expanded="true"]' ) ].some( ( b ) => b.id !== 'btn-display' && b.id !== 'btn-lang' );
     if ( onHome !== study.hasAttribute( 'aria-current' ) ) { if ( onHome ) study.setAttribute( 'aria-current', 'page' ); else study.removeAttribute( 'aria-current' ); }
     if ( elsewhere === ! model.hasAttribute( 'aria-current' ) ) return;
     if ( elsewhere ) model.removeAttribute( 'aria-current' ); else model.setAttribute( 'aria-current', 'page' );

@@ -171,11 +171,15 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .menu-files .menu-link:disabled { opacity: 0.6; text-decoration: none; }
 #notice .notice-x { min-width: 40px; padding: 0; background: var(--hover); color: var(--text); }
 
-/* ---- the note page: over the whole window, under the notices ---- */
+/* ---- the note page: beside the side rail (redesign: the rail stays in view and in use; the page lay over
+   the whole window), under the notices. Its own left edge is the rail's, so inside it the window's left
+   inset counts as none. The widths named below for its bar are the window's: the page's own plus the rail's 64. ---- */
 #note-page {
-  position: absolute; inset: 0; z-index: 14; display: flex; flex-direction: column; outline: none;
+  position: absolute; left: calc(var(--safe-l) + var(--rail-w, 0px)); top: 0; right: 0; bottom: 0; z-index: 14;
+  display: flex; flex-direction: column; outline: none;
   background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
 }
+#note-page > * { --safe-l: 0px; }
 #np-bar {
   flex: none; position: relative; z-index: 8; /* over the page's bands, so its text row is never covered (2026-12-17) */
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 4px;
@@ -203,13 +207,13 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 @media (hover: hover) { .np-share:hover { background: var(--line); } }
 /* the iPad upright: Share is its picture alone */
 /* (to 1199 px since 2026-12-16: an iPad held sideways cut the page's name and title box) */
-@media (max-width: 1199px) {
+@media (max-width: 1263px) {
   .np-share { padding: 0; background: transparent; } .np-share-word { display: none; }
   #np-tools, #np-side { gap: 0; } .np-sep { margin: 0 1px; } .np-quick { width: 32px; min-width: 32px; } .np-back { padding-right: 4px; } .np-place { padding: 0 5px; }
 }
 /* narrower than 1200 px (a phone, an iPad either way; 2026-12-16 audit: one row cut the page's name and
    title on an iPad held sideways): the header row, then the tool row, both at the top */
-@media (max-width: 1199px) {
+@media (max-width: 1263px) {
   #np-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 64px 64px; row-gap: 0; }
   #np-head { grid-column: 1; grid-row: 1; }
   #np-side { grid-column: 2; grid-row: 1; }
@@ -411,7 +415,7 @@ html.np-open #notice {
   max-width: min(440px, calc(100% - 24px)); text-align: left; border-radius: 14px; background: var(--panel-solid);
 }
 /* (under 1000 px the bar has two rows: audit idea 5) */
-@media (max-width: 999px) { html.np-open #notice { top: calc(var(--safe-t) + 140px); } }
+@media (max-width: 1063px) { html.np-open #notice { top: calc(var(--safe-t) + 140px); } }
 html.np-open #hint { display: none; }
 
 /* upright: My notes is a sheet at the bottom, where the card's sheet is */
@@ -451,7 +455,7 @@ html.np-open #hint { display: none; }
 .np-newpage[aria-expanded="true"] { background: var(--line); }
 @media (hover: hover) { .np-newpage:hover { background: var(--line); } }
 /* one row with the tools on a narrow screen (an iPad on its side): its picture alone */
-@media (min-width: 1000px) and (max-width: 1239px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
+@media (min-width: 1064px) and (max-width: 1303px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
 @media (max-width: 519px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
 .np-new-title { margin: 4px 10px 4px; font-size: 13px; font-weight: 650; color: var(--muted); }
 /* 2026-12-15 (his ask): a 3D picture's view changed in place */
@@ -653,7 +657,7 @@ html.np-split #title, html.np-split .app-title { display: none; }
 html.np-split #card { width: 296px; } html.np-split #card-tabs { flex-wrap: wrap; } html.np-split #card-tabs button { flex: 1 1 40%; font-size: 14px; }
 /* the full view's head: switch, name and close on top; Pin and Snapshot share a second row when narrow */
 .np-full-head > .np-modes { order: 1; } .np-full-words { order: 2; } .np-full-close { order: 3; } .np-full-pin { order: 4; } .np-full-snap { order: 5; }
-@media (max-width: 1000px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
+@media (max-width: 1064px) { .np-full-pin, .np-full-snap { flex: 1 1 40%; justify-content: center; } }
 
 /* 2026-12-17 (his ask): a preset group's own notes, on the group's card */
 .group-notes { margin: 16px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -811,14 +815,14 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 /* the text row fits an upright iPad: smaller colour dots, no row name; past that it scrolls sideways */
 #np-text-row { overflow-x: auto; scrollbar-width: none; }
 #np-text-row::-webkit-scrollbar { display: none; }
-@media (max-width: 1000px) {
+@media (max-width: 1064px) {
   #np-text-row { justify-content: flex-start; gap: 2px; padding-left: 8px; padding-right: 8px; }
   #np-text-row .np-text-row-name { display: none; }
   #np-text-row .np-choice { min-width: 34px; width: 34px; height: 40px; padding: 0; }
   #np-text-row .np-fmt-btn { min-width: 36px; padding: 0 4px; }
   #np-text-row .np-sep { margin: 0 2px; }
 }
-@media (max-width: 1000px) and (min-width: 700px) { #np-text-row { justify-content: center; } }
+@media (max-width: 1064px) and (min-width: 700px) { #np-text-row { justify-content: center; } }
 
 /* a page that just opened: its buttons show their state at once (no fade at a page turn) */
 #note-page.np-instant, #note-page.np-instant * { transition: none !important; }
@@ -830,7 +834,10 @@ html #note-page #np-bar { grid-template-columns: auto minmax(0, 1fr) auto; grid-
 html #note-page #np-head { grid-column: 1; grid-row: 1; }
 html #note-page #np-pagehead { grid-column: 2; grid-row: 1; position: static; justify-self: center; z-index: auto;
   width: auto; max-width: 100%; min-width: 0; margin: 0 6px; padding: 0 2px 0 10px; box-shadow: none; background: transparent; border: 1px solid transparent; }
+/* (redesign: the page is 64 px narrower beside the rail. The title box gives way first, down to its least
+   width; only then is the part's name cut: the name keeps its width up to the room that leaves) */
 html #note-page #np-pagehead .np-title { flex: 0 1 11em; min-width: 72px; height: 38px; }
+html #note-page #np-pagehead .np-name { flex: 0 0 auto; max-width: calc(100% - 88px); }
 html #note-page #np-side { grid-column: 3; grid-row: 1; }
 html #note-page #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); }
 html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }
