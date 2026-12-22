@@ -1507,10 +1507,14 @@ export const CHECKS = [
     async run( t ) {
       const look = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, q = v.parts.get( v.selected ); return { sel: v.selected, line: v.selLine.visible, rim: v.selRim.visible, xray: v.xray.visible, hull: !! q?.hullMesh.visible, hulls: [ ...v.parts.values() ].filter( ( x ) => x.hullMesh?.visible ).length }; } );
       const ready = ( p ) => p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
+      // (which parts turn see-through, and so lose their ink, is only settled once the others have moved apart: on a busy
+      // machine that came after a fixed wait, and the count of outlines before and after differed)
+      const still = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        await wait( 1500 ); for ( let w = 0, n = 0; w < 160 && n < 6; w ++ ) { await wait( 150 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending ? n + 1 : 0; } } );
       for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'mix-upper_limb--bone-muscle', 'muscle.biceps_brachii_r' ] ] ) {
         const { ctx, page: p } = await t.open( '?section=' + sec );
         await ready( p ); await L.dismissHints( p );
-        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await p.waitForTimeout( 2500 );
+        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await still( p );
         const on = await look( p );
         t.ok( on.sel === id && on.line && on.hull, sec + ': with outlines on the selected part has its outline and blue line', JSON.stringify( on ) );
         await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
@@ -1520,12 +1524,12 @@ export const CHECKS = [
         await t.shot( 'outlinesoff-' + sec.replace( /[^a-z]+/g, '-' ), p );
         await p.evaluate( () => document.getElementById( 'btn-outlines' ).click() ); await p.waitForTimeout( 800 );
         const back = await look( p );
-        t.ok( back.line && back.hull && back.hulls === on.hulls, sec + ': switched on again, the outlines are back', JSON.stringify( back ) );
+        t.ok( back.line && back.hull && back.hulls === on.hulls, sec + ': switched on again, the outlines are back', JSON.stringify( { before: on.hulls, back } ) );
         await ctx.close();
       }
       const { ctx, page: p } = await t.open( '?section=bone_tissue' );
       await ready( p ); await L.dismissHints( p );
-      await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await p.waitForTimeout( 2500 );
+      await p.evaluate( () => window.skullApp.pickFromList( 'bc_compact_bone' ) ); await still( p );
       const cut = await look( p );
       t.ok( cut.line && cut.xray, 'a cut view (no ink of its own) keeps the blue line on the selected part', JSON.stringify( cut ) );
       // a note's picture turned in 3D (js/pic_view.js) borrows the view and puts it back: the cut view draws no ink in it
