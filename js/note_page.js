@@ -1,7 +1,7 @@
 // The note page (stage 3a, STAGE3A-SPEC 2.5): the drawing screen over the whole window. It hosts
 // ink.js, hands every stroke and mark to the notes store at once, and hides the 3D view while it
 // is open. One page is open at a time.
-import { SECTIONS } from './sections.js';
+import { sectionById } from './sections.js';
 import * as THREE from 'three';
 import { Ink, PALETTE, TAPE, PAPERS, K as INK } from './ink.js';
 import { packPoints, unpackPoints } from './notes_pack.js';
@@ -4204,7 +4204,7 @@ class NotePage {
     // 2026-12-17 (his ask): a picture of another region is turned in place too: that region opens behind
     // a cover with this page and this picture's turning open (the address carries them: notes, pic)
     if ( meta.section !== this.app.section.id ) {
-      const entry = SECTIONS.find( ( x ) => x.id === meta.section );
+      const entry = sectionById( meta.section );
       if ( ! entry || ! this.app.switchSection || ! this.stored ) { notice( t( 'np_view_other' ), 5000 ); return false; }
       const page = this.page.id, pic = b.hlc;
       this.handoff = false;

@@ -339,6 +339,32 @@ export const REGISTRY = ( typeof window !== 'undefined' && window.__skull?.regis
 
 export const SECTIONS = REGISTRY.regions.filter( ( region ) => region.status === 'ready' ).map( ( region ) => sectionFromRegion( region ) );
 
+// A section by its id: a ready one, or a choice of the region and layer picker ("mix-skull--bone-nerve", js/mix.js),
+// made on first use (null: none).
+export function sectionById( id ) {
+  const M = typeof window !== 'undefined' ? window.SkullMix : null;
+  id = M?.canon( REGISTRY, id ) ?? id;
+  let entry = SECTIONS.find( ( e ) => e.id === id );
+  if ( entry ) return entry;
+  if ( ! M?.ensure( REGISTRY, id ) ) return null;
+  const region = REGISTRY.regions.find( ( r ) => r.id === id );
+  entry = region ? sectionFromRegion( region ) : null;
+  if ( entry ) SECTIONS.push( entry );
+  return entry;
+}
+// The section that shows a layer's own region (the head's nerves, the arm's ligaments: "member" regions with
+// "layer_of"): the choice in view (its id) with that layer added when the region it belongs to is part of it, else
+// that region with its bones and that layer. Null: no such region.
+export function sectionWithLayer( sec, current = null ) {
+  const M = typeof window !== 'undefined' ? window.SkullMix : null;
+  const r = REGISTRY.regions.find( ( x ) => x.id === sec );
+  if ( ! M || ! r?.layer_of?.length || ! r.layers?.length ) return null;
+  const now = current ? M.selectionOf( REGISTRY, current ) : null;
+  const near = !! now && r.layer_of.some( ( id ) => now.regions.includes( id ) );
+  const id = M.resolve( REGISTRY, near ? now.regions : [ r.layer_of[ 0 ] ], [ ...new Set( [ ...( near ? now.layers : [ 'bone' ] ), ...r.layers ] ) ] );
+  return id ? sectionById( id ) : null;
+}
+
 // The skull: the registry's when the page has one, else its profile alone (the device test page).
 export const SKULL = SECTIONS.find( ( section ) => section.id === 'skull' ) || createSection( 'skull', { ...SKULL_PROFILE, default: true } );
 
