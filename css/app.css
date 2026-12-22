@@ -1036,18 +1036,21 @@ html.no3d #section-list { display: none; }
 /* search results in the other regions, under the tree (which then takes only its own height); #parts-first: those
    of them that go before the tree (what a typed short form stands for, when the tree's rows only share its letters) */
 #parts-drawer.has-other #parts-tree { flex: 0 1 auto; }
-#parts-other, #parts-first { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
+#parts-other, #parts-first { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 4px 12px; }
 #parts-first { padding-bottom: 0; }
-.other-head { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.other-head { display: flex; align-items: center; gap: 8px; margin: 10px 8px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .other-head::before, .other-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* (the name has the row's width and its place stands under it: beside its place a longer name broke into three lines
+   in the narrow list, and one row ran into the next) */
 .other-hit {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px; border-radius: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 8px;
+  width: 100%; min-height: 48px; padding: 6px 8px; border-radius: 10px;
   background: transparent; color: var(--text); text-align: left; font-size: 15px;
 }
 @media (hover: hover) { .other-hit:hover { background: var(--hover); } }
-.other-name { flex: 1 1 auto; min-width: 0; }
-.other-where { flex: none; max-width: 45%; color: var(--muted); font-size: 13px; text-align: right; }
-.other-go { flex: none; color: var(--muted); font-size: 20px; line-height: 1; }
+.other-name { min-width: 0; line-height: 1.3; text-wrap: balance; }
+.other-where { grid-column: 1; min-width: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.other-go { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); font-size: 20px; line-height: 1; }
 
 /* ---- the card's Overview section ---- */
 .section-overview h3 { margin: 12px 0 6px; font-size: 15px; }
