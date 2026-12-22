@@ -24,7 +24,7 @@ def put(joins, motions, muscles, joints=None, helps=None, labels=None):
             if j in joints: d.setdefault('joints', {})[j] = joints[j]
         for k, j in joins.items():
             # (a join stands in every layer with a muscle that pulls on it; parts that are not in the view are passed over)
-            if any(i in d['muscles'] for i in j.get('move', {})): d.setdefault('joins', {})[k] = j; left.pop(('join', k), None)
+            if any(i in d['muscles'] for i in j.get('move') or j['parts']): d.setdefault('joins', {})[k] = j; left.pop(('join', k), None)
         for k, l in helps.items():
             if k in d['muscles']: d.setdefault('helps', {})[k] = list(dict.fromkeys(d['helps'].get(k, []) + l))
         for k, t in labels.items():

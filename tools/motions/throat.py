@@ -25,25 +25,29 @@ R5 = lambda v: [round(float(x), 5) for x in v]
 BACK = [[0, 1572, 7], [0, 1559, 8], [0, 1545, 8.5], [0, 1531, 7.5], [0, 1517, 5], [0, 1503, 2.5], [0, 1489, 1.5], [0, 1475, -0.5], [0, 1463, -2.5]]
 SIDE = [[-17, 1566, 15], [-20, 1559, 17], [-21, 1552, 18], [-22, 1545, 19], [-22, 1538, 18], [-18, 1531, 14], [-17, 1524, 11], [-17, 1517, 11], [-17, 1510, 12], [-15, 1503, 20]]
 FORWARD = {'superior': [2, 4.5, 5.2, 4.8, 2.5, 0.5, 0, 0, 0], 'middle': [0, 0.5, 2.5, 4.8, 5.2, 4, 1.5, 0, 0], 'inferior': [0, 0, 0, 0.5, 2.5, 4, 3.6, 0.6, 0]}
-INWARD = {'superior': [4, 7, 8.5, 9, 9, 7, 4, 1.5, 0, 0], 'middle': [0, 0, 0, 1.5, 4, 7, 9, 10, 9, 3], 'inferior': [0] * 10}
+INWARD = {'superior': [4, 7, 8.5, 9, 9, 7, 4, 1.5, 0, 0], 'middle': [0, 0, 0, 1.5, 4, 7, 9, 10, 9, 3]}
 # towards the inside of the tube, square to the line from the raphe to the front end: a fan that shortens goes straight
-IN = {'superior': (0.62, 0.78), 'middle': (0.85, 0.53), 'inferior': (1, 0)}
+IN = {'superior': (0.62, 0.78), 'middle': (0.85, 0.53)}
 FANS = ('superior', 'middle', 'inferior')
+# the bones and cartilages each one arises from (VTT p. 187, 188): there it stays
+ON = {'superior': ['sphenoid_bone', 'mandible', 'occipital_bone'], 'middle': ['hyoid_bone'], 'inferior': ['larynx.thyroid_cartilage', 'larynx.cricoid_cartilage']}
 
 
 def pharynx():
     J, M, P = {}, {}, {}
     ids = [f'muscle.{k}_pharyngeal_constrictor_{s}' for k in FANS for s in 'rl']
     both = lambda k, v: {f'muscle.{k}_pharyngeal_constrictor_{s}': v for s in 'rl'}
+    on = lambda i: {'glide': False, 'on': ON[i.split('.')[1].split('_')[0]]}
     mv = {}
     for k in FANS: mv |= both(k, [R5([0, 0, d * MM]) for d in FORWARD[k]])
-    J['pharynx_back'] = {'at': [R5(np.array(p) * MM) for p in BACK], 'parts': {i: {'core': 0.002, 'reach': 0.02, 'glide': False} for i in ids}, 'move': mv}
+    J['pharynx_back'] = {'at': [R5(np.array(p) * MM) for p in BACK], 'parts': {i: {'core': 0.002, 'reach': 0.02, **on(i)} for i in ids}, 'move': mv}
     for s in 'rl':
         x = -1 if s == 'l' else 1   # (the lines are the right side's)
         f = lambda v: R5([v[0] * x * MM, v[1] * MM, v[2] * MM])
         mv = {}
-        for k in FANS: mv |= both(k, [f([d * IN[k][0], 0, d * IN[k][1]]) for d in INWARD[k]])
-        J[f'pharynx_side_{s}'] = {'at': [f(p) for p in SIDE], 'parts': {i: {'core': 0.002, 'reach': 0.016, 'glide': False} for i in ids if i.endswith('_' + s)}, 'move': mv}
+        for k in FANS[:2]: mv |= both(k, [f([d * IN[k][0], 0, d * IN[k][1]]) for d in INWARD[k]])
+        # (the inferior one's sides stand on the larynx: only its back comes forward)
+        J[f'pharynx_side_{s}'] = {'at': [f(p) for p in SIDE], 'parts': {i: {'core': 0.002, 'reach': 0.016, **on(i), **({'leads': False} if 'inferior' in i else {})} for i in ids if i.endswith('_' + s)}, 'move': mv}
     for k in FANS:
         for s in 'rl':
             M[f'contract.{k}_pharyngeal_constrictor_{s}'] = {'amount': 0}

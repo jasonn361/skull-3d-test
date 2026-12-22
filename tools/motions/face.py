@@ -58,9 +58,10 @@ TEMPOROPARIETALIS_TOP = [[-0.0550, 1.6577, 0.0449], [-0.0549, 1.6651, 0.0358], [
 EAR, HEAD = [-0.0649, 1.5814, -0.0299], [0, 1.62, -0.02]   # (HEAD: the middle of the skull's round)
 # the galea from its front edge over the top to the back, in the middle of its right half
 GALEA = [[-0.0278, 1.6742, 0.0617], [-0.0280, 1.6898, 0.0365], [-0.0279, 1.6983, 0.0089], [-0.0280, 1.7010, -0.0186], [-0.0280, 1.6980, -0.0463], [-0.0279, 1.6851, -0.0702], [-0.0282, 1.6647, -0.0879], [-0.0281, 1.6414, -0.0985], [-0.0278, 1.6181, -0.1029]]
-# the cheek at half its height, from the back to the front, and the room between it and the teeth (mm, less a hair)
+# the cheek at half its height, from the back to the front, and how far it comes in (mm: the room between it and the teeth, less
+# a hair), on top of going back with the corner of the mouth
 CHEEK = [[-0.0341, 1.5410, 0.0500], [-0.0338, 1.5380, 0.0560], [-0.0326, 1.5370, 0.0620], [-0.0310, 1.5360, 0.0670]]
-CHEEK_IN = [[3.2, 0, 0], [3.2, 0, 0], [2.6, 0, -0.4], [1.8, 0, -0.6]]
+CHEEK_IN = [3.2, 3.2, 2.2, 0.5]
 
 # the nose (right half): the wing = the outer limb of the major alar cartilage, from the tip back to its free end; the
 # side wall = the lateral cartilage under the nasalis; the foot of the septum = the inner limb of the alar cartilage
@@ -134,6 +135,8 @@ def build():
     for q in np.array(TEMPOROPARIETALIS_TOP):
         n, d = u(q - HEAD), np.subtract(EAR, q)
         side.append(5 * np.linalg.norm(d) / 0.098 * u(d - n * (d @ n)))
+    way = CORNER - ORIGIN['buccinator']
+    cheek = [corner['buccinator'] * np.clip((np.array(q) - ORIGIN['buccinator']) @ way / (way @ way), 0, 1) + [d, 0, 0] for q, d in zip(CHEEK, CHEEK_IN)]
     J, M, H = {}, {}, {}
     for s in 'rl':
         f = (lambda v: R5(v)) if s == 'r' else (lambda v: R5([-v[0], v[1], v[2]]))
@@ -148,14 +151,14 @@ def build():
             'parts': {**{p(k): {**fx(k), 'core': LIP['core']} for k in upper}, **lips(LIP)}, 'move': mv(upper)}
         J[f'lower_lip_{s}'] = {'at': [f(x) for x in LOWER],
             'parts': {p('depressor_labii_inferioris'): {**fx('depressor_labii_inferioris'), 'core': LIP['core']}, **lips(LIP), p('platysma'): {'reach': 0}, p('mentalis'): {'reach': 0}}, 'move': mv(lower)}
-        J[f'cheek_{s}'] = {'at': [f(x) for x in CHEEK], 'parts': {p('buccinator'): {'core': 0.004, 'reach': 0.014, 'glide': False}}, 'move': mv({'buccinator': CHEEK_IN})}
+        J[f'cheek_{s}'] = {'at': [f(x) for x in CHEEK], 'parts': {p('buccinator'): {'core': 0.004, 'reach': 0.014, 'glide': False}}, 'move': mv({'buccinator': cheek})}
         J[f'eyelid_{s}'] = {'at': [f(x) for x in LID], 'parts': {p('orbicularis_oculi'): {'core': 0.0015, 'reach': 0.013}, p('levator_palpebrae_superioris'): fx('levator_palpebrae_superioris')},
             'move': mv({'levator_palpebrae_superioris': 1.2 * (np.array(LID) - np.array(LID_LOW)) / MM})}
         J[f'eyebrow_{s}'] = {'at': [f(x) for x in BROW],
-            'parts': {p('frontalis'): {'fixed': [f(x) for x in FRONTALIS_TOP]}, **{p(k): fx(k) for k in ('corrugator_supercilii', 'procerus')}, p('orbicularis_oculi'): {'core': 0.004, 'reach': 0.0125}}, 'move': mv(brow)}
+            'parts': {p('frontalis'): {'fixed': [f(x) for x in FRONTALIS_TOP]}, **{p(k): fx(k) for k in ('corrugator_supercilii', 'procerus')}, p('orbicularis_oculi'): {'core': 0.004, 'reach': 0.0125, 'leads': False}}, 'move': mv(brow)}
         J[f'scalp_{s}'] = {'at': [f(x) for x in GALEA],
             'parts': {p('occipitalis'): {'fixed': [f(x) for x in OCCIPITALIS_LOW]}, p('epicranial_aponeurosis'): {'core': 0.09, 'reach': 0.1},
-                      p('frontalis'): {'fixed': [f(x) for x in BROW]}, p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}}, 'move': mv({'occipitalis': back})}
+                      p('frontalis'): {'fixed': [f(x) for x in BROW], 'leads': False}, p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}}, 'move': mv({'occipitalis': back})}
         J[f'scalp_side_{s}'] = {'at': [f(x) for x in TEMPOROPARIETALIS_TOP],
             'parts': {p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}, p('epicranial_aponeurosis'): {'core': 0.01, 'reach': 0.045}}, 'move': mv({'temporoparietalis': side})}
         nose = lambda k: f'nose.{k}_{s}'

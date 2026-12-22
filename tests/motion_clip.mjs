@@ -63,9 +63,10 @@ await p.evaluate(() => {
       for (const mi of near) { const a = D0.get(mi), c = D1.get(mi); let n = 0, x = 0; for (let i = 0; i < c.length; i++) if (c[i] > 0.003 && !(a[i] > 0.003)) { n++; x = Math.max(x, c[i]); }
         if (n) { per.push([mus[mi][0].replace('muscle.', ''), Math.round(100 * n / c.length), +(x * 1000).toFixed(1)]); all += n * cm2[mi]; deep = Math.max(deep, x); } }
       per.sort((x, y) => y[1] - x[1]);
-      // unrelated: moved, not acting, affected or pulled along, and resting on no moving bone (carried muscles ride one)
+      // unrelated: moved, not acting, affected or pulled along (the mouth's corner goes along with the jaw), and resting on
+      // no moving bone (carried muscles ride one)
       const aff = new Set([...mm.affected, ...(mm.ids || [])]), bones = new Set(mm.motions.flatMap(m => mm.moving(m)));
-      const unrelated = moved.filter(([mi]) => { const k = mus[mi][0]; return !aff.has(k) && k !== id && ![...mm._touching(k, v.parts.get(k))].some(b => bones.has(b)); }).map(([mi, m]) => [mus[mi][0].replace('muscle.', ''), +(m * 1000).toFixed(0)]);
+      const unrelated = moved.filter(([mi]) => { const k = mus[mi][0]; return !aff.has(k) && k !== id && !mm.plan.get(k)?.pull && ![...mm._touching(k, v.parts.get(k))].some(b => bones.has(b)); }).map(([mi, m]) => [mus[mi][0].replace('muscle.', ''), +(m * 1000).toFixed(0)]);
       return { t, moved: moved.length, clip_cm2: +all.toFixed(1), clip_mm: +(deep * 1000).toFixed(1), share: per[0]?.[1] || 0, top: per.slice(0, 4), unrelated: unrelated.slice(0, 8), n_unrelated: unrelated.length };
     };
     const at = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await wait(150); }, list = [];

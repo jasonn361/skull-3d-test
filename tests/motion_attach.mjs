@@ -2,7 +2,9 @@
 // usage: node tests/motion_attach.mjs URL_WITH_?section=ID [muscle ids...]   (NODE_PATH = where playwright is)
 // attached points (within 2.5 mm of a bone at rest) may drift at most 5 mm from that bone point as it moves;
 // points that end deeper than 12 mm inside a bone they were outside of fail too. A Play that starts away from rest (the
-// arm raised, 2026-12-22) is measured at its start and half way as well. Run it for every muscle layer
+// arm raised, 2026-12-22) is measured at its start and half way as well. A muscle that draws on a soft place (the corner of the
+// mouth, the eyebrow) slides over the bone with that end: only what the place does not take along counts, unless its data
+// fastens it to a bone there (motions.json, joins, "on"). Run it for every muscle layer
 // before asking for a merge (the release list in tools/layer_check.py points here).
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { noDraw, share } from './motion_opts.mjs';
@@ -11,6 +13,7 @@ const b = await chromium.launch(); const p = await b.newPage({ viewport: { width
 p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(1500); await noDraw(p);
+await p.evaluate(async () => { const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')), C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); }; });
 const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
 const rows = [];
 for (const id of ids) {
@@ -56,10 +59,14 @@ for (const id of ids) {
     const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
     const slide = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); };
     const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+    // (a ring that closes, the lips: its rim goes too)
+    const V = v.camera.position.constructor, X = new V(), Y = new V(), S = {};
+    const goes = (i) => { const m = window.__mm, e = m?.plan.get(id), c = e?.contract; X.fromArray(rest, 3 * i);
+      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on && m._pullAt(part, q, X, S).w >= 0.5); };
     const measure = () => {
     const W = part.mesh.matrix.elements;
     let drift = 0, bad = 0;
-    for (const [i, bi, vi, o] of att) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
+    for (const [i, bi, vi, o] of att) { if (goes(i)) continue; const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
       const [bx, by, bz] = ap(bm, BP.getX(vi), BP.getY(vi), BP.getZ(vi));
       // (2026-12-18, the person's choice; trunk + soft tissue threads) a point at a joint, within 2.5 mm of two bones whose points
       // end more than 5 mm apart (the sternum and a depressed rib's cartilage), can't stay on both: it is not counted. Every other point keeps the 5 mm limit.

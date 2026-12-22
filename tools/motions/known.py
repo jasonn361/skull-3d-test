@@ -15,7 +15,7 @@ second source is the muscle's own cross-checked fact (content/<layer>/facts.json
     python3 tools/motions/known.py [layer ...]      (idempotent; only these layers are written)
 """
 import copy, json, os, re, sys
-from shoulder import AC, AC_AXIS, GH, J, LIFT, ROOT, SC, TURN, part
+from shoulder import AC, AC_AXIS, GH, J, LIFT, ROOT, SC, TURN, mirrored, part
 
 ARM, BACK, LEG, TRUNK = 'upper_limb_muscles', 'back_muscles', 'lower_limb_muscles', 'thorax_muscles'
 PELVIS, NECK, SKULL = 'pelvic_muscles', 'neck_muscles', 'head_muscles'
@@ -64,6 +64,11 @@ def slid(way, kind, vi, en, base):
     return {**{k: copy.deepcopy(M[base][k]) for k in ('joint', 'axis', 'from', 'to', 'opposite', 'frame')}, 'slide': way, 'kind': kind, 'name': {'vi': vi, 'en': en}, 'base_motion': base}
 
 
+def hang(a, b, axis=(0.0, 0.0, 1.0)):
+    """the arm hangs straight down while the shoulder goes up or down: turned with the shoulder blade it swung out to the side"""
+    return part(GH, list(axis), a, b, 'follow', 'cánh tay buông thõng', 'the arm hanging down', 81)
+
+
 # the arm's turn with the elbow bent, from inwards to outwards: inwards until the forearm lies against the belly (its bones
 # 27 mm from the belly's muscles; at 45 degrees the ulna went into the ribs' cartilages)
 BELLY = (-30, 60)
@@ -86,7 +91,16 @@ OWN = {
     'turn_out_gh': part(GH, GH_TURN, *BELLY, 'lateral_rotation', 'xoay ngoài cánh tay', 'lateral rotation of the arm', 81, None, 'glenohumeral_medial_rotation', 'glenohumeral_lateral_rotation'),
     'turn_in_hold': bent(),
     'turn_in_gh': part(GH, GH_TURN, *BELLY[::-1], 'medial_rotation', 'xoay trong cánh tay', 'medial rotation of the arm', 81, None, 'glenohumeral_lateral_rotation', 'glenohumeral_medial_rotation'),
+    # trapezius (p. 67), levator scapulae (p. 69): the shoulder raised from a little lowered, as in a shrug: the arm hangs at the
+    # side (Wikipedia "Shoulder shrug") and the shoulder blade stays nearly upright, turning back a little on the clavicle
+    'shrug_hang': hang(-3, 26), 'shrug_hang_ac': hang(0, 10, AC_AXIS),
+    'shrug_ac': part(AC, AC_AXIS, 0, -10, 'follow', 'xương vai giữ gần thẳng đứng', 'the scapula kept nearly upright', 82),
+    'shrug_sc': part(SC, [0.0, 0.0, 1.0], 3, -26, 'elevation', 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle', 83, LIFT, 'sternoclavicular_depression', 'sternoclavicular_elevation'),
+    # subclavius (p. 84): the clavicle drawn down from a little raised
+    'sink_hang': hang(12, -8),
+    'sink_sc': part(SC, [0.0, 0.0, 1.0], -12, 8, 'depression', 'hạ xương đòn', 'depression of the clavicle', 83, LIFT, 'sternoclavicular_elevation', 'sternoclavicular_depression'),
     # pectoralis minor (p. 84: down; its fact: forwards and downwards): from the shoulder a little up and back
+    'press_hang': hang(10, -6),
     'press_down_sc': part(SC, [0.0, 0.0, 1.0], -10, 6, 'depression', 'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 83, LIFT, 'sternoclavicular_elevation', 'sternoclavicular_depression'),
     'press_forward_sc': part(SC, [0.0, 1.0, 0.0], -5, 15, 'protraction', 'đưa vai ra trước', 'protraction of the shoulder girdle', 83.5, TURN, 'sternoclavicular_retraction', 'sternoclavicular_protraction'),
     # popliteus (p. 128: bends the leg and turns it inwards): the start of the knee's bending, the shin turning in
@@ -97,6 +111,10 @@ OWN = {
     'hyoid_up_front': slid([0.0, 0.004, 0.0095], 'protraction', 'đưa xương móng ra trước và lên trên', 'the hyoid bone drawn forwards and up', 'hyoid_protraction'),
 }
 
+
+# (the back's muscles are there on both sides)
+SHRUG = ['shrug_hang', 'shrug_hang_ac', 'shrug_ac', 'shrug_sc']
+OWN.update({f'{i}_l': mirrored(OWN[i]) for i in SHRUG})
 
 # (what is only carried along: other muscles turn the shoulder blade while these move the arm)
 CARRIED = {'raise_ac', 'raise_sc', 'lower_ac', 'lower_sc'}
@@ -126,7 +144,7 @@ PLAYS = {
     'infraspinatus': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
     'teres_minor': (ARM, ['turn_out_hold', 'turn_out_gh'], 'xoay ngoài cánh tay', 'rotates the arm laterally'),
     'subscapularis': (ARM, ['turn_in_hold', 'turn_in_gh'], 'xoay trong cánh tay', 'rotates the arm medially'),
-    'pectoralis_minor': (ARM, ['press_down_sc', 'press_forward_sc'], 'kéo xương vai xuống dưới và ra trước', 'pulls the scapula downwards and forwards'),
+    'pectoralis_minor': (ARM, ['press_hang', 'press_down_sc', 'press_forward_sc'], 'kéo xương vai xuống dưới và ra trước', 'pulls the scapula downwards and forwards'),
     # the hand's lumbricals (p. 95): the knuckles bend while the fingers straighten
     'lumbricals_hand': (ARM, [f'mcp_{i}_flexion' for i in FINGERS] + [f'{k}_hand_{i}_extension' for k in ('pip', 'dip') for i in FINGERS], None, None),
     # the leg
@@ -143,7 +161,9 @@ PLAYS = {
     'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
     'dorsal_interossei': (LEG, ['mtp_2_abduction_medial', 'mtp_2_abduction_lateral', 'mtp_3_abduction', 'mtp_4_abduction'], 'dạng các ngón chân II–IV', 'abduct toes II to IV'),
     'plantar_interossei': (LEG, [f'mtp_{i}_adduction' for i in (3, 4, 5)], 'khép các ngón chân III–V về phía ngón II', 'adduct toes III to V towards toe II'),
+    'subclavius': (ARM, ['sink_hang', 'sink_sc'], None, None),
     # the back (p. 70) and the trunk
+    **dict.fromkeys(['trapezius', 'levator_scapulae'], (BACK, lambda s: SHRUG if s == 'r' else [f'{i}_l' for i in SHRUG], None, None)),
     'iliocostalis': (BACK, STRAIGHTEN, *UP), 'longissimus': (BACK, STRAIGHTEN, *UP), 'spinalis': (BACK, STRAIGHTEN, *UP),
     'semispinalis': (BACK, lambda s: to_other(HEAD, s), 'xoay đầu và cổ sang bên đối diện', 'turns the head and neck to the other side'),
     'multifidus': (BACK, lambda s: to_other(iv(SPINE), s), *AWAY),
