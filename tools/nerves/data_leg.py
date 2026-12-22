@@ -83,9 +83,9 @@ NAMES = {
 BRANCHES = {
     'Femoral branch of genitofemoral nerve.r': ('femoral_branch', 'nhánh đùi thần kinh sinh dục đùi', 'femoral branch of the genitofemoral nerve'),
     'Genital branch of genitofemoral nerve.r': ('genital_branch', 'nhánh sinh dục thần kinh sinh dục đùi', 'genital branch of the genitofemoral nerve'),
-    'Anterior cutaneous branches of femoral nerve.r': ('anterior_cutaneous_branches', 'các nhánh bì trước thần kinh đùi', 'anterior cutaneous branches of the femoral nerve'),
+    'Anterior cutaneous branches of femoral nerve.r+Medial crural cutaneous branches of saphenous nerve.r': ('anterior_cutaneous_branches', 'các nhánh bì trước thần kinh đùi', 'anterior cutaneous branches of the femoral nerve'),
     'Infrapatellar branch of saphenous nerve.r': ('infrapatellar_branch', 'nhánh dưới bánh chè', 'infrapatellar branch of the saphenous nerve'),   # D
-    'Medial crural cutaneous branches of saphenous nerve.r': ('medial_crural_cutaneous_branches', 'các nhánh bì cẳng chân trong', 'medial crural cutaneous branches'),  # D
+    'Saphenous nerve.r#2,3': ('medial_crural_cutaneous_branches', 'các nhánh bì cẳng chân trong', 'medial crural cutaneous branches'),  # D
     'Anterior branch of obturator nerve.r': ('anterior_branch', 'nhánh trước thần kinh bịt', 'anterior branch of the obturator nerve'),
     'Posterior branch of obturator nerve.r': ('posterior_branch', 'nhánh sau thần kinh bịt', 'posterior branch of the obturator nerve'),
     'built:to_superior_gemellus': ('branch_superior_gemellus', 'nhánh cho cơ sinh đôi trên', 'branch to superior gemellus'),

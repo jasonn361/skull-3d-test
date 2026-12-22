@@ -582,11 +582,16 @@ def _lines(work):
     return out
 
 
+def _of(lines, name):
+    """The lines a name stands for: a part ("nerve.tibial"), or one source line of it ("Tibial nerve.r#0")."""
+    return lines.get(name + '_r') or [l for ls in lines.values() for l in ls if name in l[3]]
+
+
 def _at(world, lines, name, axis, at):
     """Where the thing `name` (a vessel or nerve of the layer, or a model) crosses the plane axis = at: its middle there."""
-    if name + '_r' in lines:                                               # (the thickest line of the part that does)
+    if _of(lines, name):                                                   # (the thickest line of the part that does)
         best = None
-        for _, P, R, _ in lines[name + '_r']:
+        for _, P, R, _ in _of(lines, name):
             near = np.where(np.abs(P[:, axis] - at) < 0.0015)[0]
             if len(near) and (best is None or R[near].max() > best[0]):
                 best = (R[near].max(), P[near[np.abs(P[near, axis] - at).argmin()]])
@@ -661,10 +666,10 @@ def check(region, work, log=print):
                         bad.append(f'{pid} ({name}) runs {"beneath" if how == "over" else "on top of"} {short(k)} over {int(wrong.sum())} mm, y {ys.max():.3f} to {ys.min():.3f}')
     for row in routes.BESIDE:
         what, (y0, y1), other, most, why = row
-        P = np.vstack([l[1] for l in lines[what + '_r']])
+        P = np.vstack([l[1] for l in _of(lines, what)])
         P = P[(P[:, 1] <= max(y0, y1)) & (P[:, 1] >= min(y0, y1))]
-        if other + '_r' in lines:
-            d = cKDTree(np.vstack([l[1] for l in lines[other + '_r']])).query(P)[0]
+        if _of(lines, other):
+            d = cKDTree(np.vstack([l[1] for l in _of(lines, other)])).query(P)[0]
         else:
             m = world.bones.m if other + '_r' in world.bones.m.g else world.m
             d = m(other + '_r').closest(P)[1]

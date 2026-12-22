@@ -97,10 +97,18 @@ def main_line(name):
     return max(range(len(za[name]['lines'])), key=lambda k: len(za[name]['lines'][k]))
 
 
+def sources(piece):
+    """What a part's piece is made of: the source objects, each with the numbers of its lines (None: all of them).
+    "Object" = all its lines, "Object#0,1" = only these, "a+b" = the lines of two objects under one name."""
+    out = []
+    for one in piece.split('+'):
+        obj, _, only = one.partition('#')
+        out.append((obj, {int(k) for k in only.split(',')} if only else None))
+    return out
+
+
 def takes(piece, obj, k):
-    """Whether a part's piece draws line k of the object ("Object": all its lines, "Object#0,1": only these)."""
-    o, _, only = piece.partition('#')
-    return o == obj and (not only or str(k) in only.split(','))
+    return any(o == obj and (only is None or k in only) for o, only in sources(piece))
 
 
 MOVED = {}
@@ -212,22 +220,24 @@ raw, report, lines_out = {}, {}, {}
 for pid, pieces in PARTS:
     vs, fs, off, info, plines = [], [], 0, [], {}
     for name in pieces:
-        obj = name.partition('#')[0]
         if name.startswith('built:') and name not in za:
             ls = BUILT[name[6:]]
             source = [[name]] * len(ls)
         else:
-            km = main_line(obj)
-            keep = [k for k, l in enumerate(za[obj]['lines']) if len(l) > 1 and takes(name, obj, k)]
-            ls = [profiled(obj, za[obj]['lines'][k], 0 if k == km else 1) for k in keep]
-            source = [[f'{obj}#{k}'] for k in keep]
+            ls, source = [], []
+            for obj, _ in sources(name):
+                km = main_line(obj)
+                for k, l in enumerate(za[obj]['lines']):
+                    if len(l) > 1 and takes(name, obj, k):
+                        ls.append(profiled(obj, l, 0 if k == km else 1))
+                        source.append([f'{obj}#{k}'])
         plines[name] = [np.round(np.asarray(l), 6).tolist() for l in ls]
         n0 = 0
         for l in ls:
             v, f = tube(l)
             vs.append(v); fs.append(f + off); off += len(v); n0 += len(v)
         info.append({'object': name, 'vertices': int(n0), 'triangles': int(sum(len(x) for x in fs[-len(ls):])),
-                     'lines': len(ls), 'from': source, 'built': name.startswith('built:'), 'profiled': obj in PROFILE})
+                     'lines': len(ls), 'from': source, 'built': name.startswith('built:'), 'profiled': any(o in PROFILE for o, _ in sources(name))})
     raw[pid + '__v'] = np.concatenate(vs)
     raw[pid + '__f'] = np.concatenate(fs).astype(np.int32)
     report[pid] = info
