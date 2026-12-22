@@ -2841,6 +2841,20 @@ export const CHECKS = [
         const shut = await reach( page );
         t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
         t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
+        // each part picked in turn stands out: every other part grey, its pale layers (a disc's rings) too
+        const loud = await page.evaluate( () => {
+          const v = window.skullApp.viewer, was = v.selected, out = [];
+          for ( const id of v.parts.keys() ) {
+            v.select( id );
+            for ( const [ other, p ] of v.parts ) {
+              const u = p.mat.uniforms, tone = u.uBase.value.toArray(), plain = Math.max( ...tone ) - Math.min( ...tone ) < 0.1 && u.uTendonK.value < 0.3;
+              if ( plain === ( other === id ) ) out.push( id + ( other === id ? ' is grey' : ': ' + other + ' keeps its colours' ) );
+            }
+          }
+          v.select( was );
+          return out;
+        } );
+        t.ok( ! loud.length, c.id + ': a picked part keeps its colours and every other part is grey', loud.slice( 0, 4 ).join( ' | ' ) );
       };
       const clean = ( page, what ) => t.ok( ! page.problems.length, what + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
       // a home (bones, or bones with one more layer): the button on the card of each part leads to the part's view;
