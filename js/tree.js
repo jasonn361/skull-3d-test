@@ -102,6 +102,10 @@ export function checkTree( data, manifest, joined = false ) {
       // (joined: a group left with nothing but repeats is left out too)
       if ( joined && n.kind === 'group' && ! out.children.length ) return null;
       if ( n.kind === 'region' ) {
+        // (2026-12-22: the members' files come in the order they are loaded, the arm's and the head's muscles before
+        // their ligaments: a heading of both had its layers in the wrong order, and the whole list fell back to one
+        // flat group per layer. A joined heading's layers are put in their fixed order)
+        if ( joined ) out.children.sort( ( a, b ) => LAYER_ORDER.indexOf( a.layer ) - LAYER_ORDER.indexOf( b.layer ) );
         const layers = out.children.map( ( c ) => c.layer );
         if ( out.children.some( ( c ) => c.kind !== 'layer' ) || new Set( layers ).size !== layers.length
           || layers.some( ( l, i ) => i && LAYER_ORDER.indexOf( l ) < LAYER_ORDER.indexOf( layers[ i - 1 ] ) ) ) throw new Error( 'layers' );
@@ -508,7 +512,7 @@ export class PartsTree {
     for ( const g of this.groups.values() ) if ( g.node.kind === 'layer' ) { g.alone = left.get( g.parent ) === 1; g.row.hidden = g.alone; }
     const box = this.root, y = ( e ) => e.getBoundingClientRect().top - box.getBoundingClientRect().top;
     const seen = () => [ ...box.querySelectorAll( '.tr' ) ].filter( ( e ) => e.getClientRects().length );
-    const from = box.scrollTop > 0 ? seen().filter( ( e ) => y( e ) >= 0 ).map( ( e ) => [ e, y( e ) ] ) : [];
+    const from = box.scrollTop > 0 ? seen().filter( ( e ) => y( e ) > - e.offsetHeight / 2 ).map( ( e ) => [ e, y( e ) ] ) : [];
     if ( this.filter ) this.setFilter( this.typed ); else this._applyFilter();
     const stay = from.find( ( [ e ] ) => e.getClientRects().length );
     if ( stay ) box.scrollTop += y( stay[ 0 ] ) - stay[ 1 ];
