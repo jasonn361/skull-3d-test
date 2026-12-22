@@ -29,7 +29,9 @@
 //   plain    a page with no background chosen is untouched (no marks on <html>, the app's own background,
 //            no pictures' database)
 //   boot     the saved cats, and a saved scene at its strength, are on the page before the first paint;
-//            the address's backdrop=... shows a background without saving it
+//            a change of region brings up the page's cover, opens the other region with the background
+//            on from the start, and the cover goes; the address's backdrop=... shows a background
+//            without saving it
 // usage: node tests/themes.mjs [--site DIR | --url URL] [--only tokens,layout,...] [--numbers]   -> "THEMES: PASS|FAIL"
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -580,6 +582,29 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
       await page.reload(); await loaded( page );
       const at = await page.evaluate( () => window.__backdropAtStart ), want = [ back, calm, null ].join();
       if ( at !== want ) fail( 'boot', `the saved ${ back } was not on the page before the first paint ("${ at }", should be "${ want }")` );
+    }
+    // a change of region goes through the page's own cover (index.html) and a new load: with a background
+    // saved, the cover comes up, the other region opens, the cover goes, and the background was there from the start
+    const from = await page.evaluate( () => window.skullApp.section.id );
+    const want = await page.evaluate( () => [ document.documentElement.getAttribute( 'data-backdrop' ), document.documentElement.getAttribute( 'data-calm' ), null ].join() );
+    await page.locator( '#section-btn' ).tap(); await page.waitForTimeout( 800 );
+    const rows = await page.evaluate( () => [ ...document.querySelectorAll( '.picker-list .picker-row[data-region]' ) ].filter( ( b ) => b.offsetParent && ! b.classList.contains( 'soon' ) ).map( ( b ) => [ b.dataset.region, b.getAttribute( 'aria-checked' ) === 'true' ] ) );
+    const to = ( rows.find( ( [ r, on ] ) => ! on && r === 'pelvis' ) || rows.find( ( [ , on ] ) => ! on ) || [] )[ 0 ];
+    if ( ! to ) fail( 'boot', 'the region picker offers no other region: ' + JSON.stringify( rows ) );
+    else {
+      const row = ( r ) => `.picker-list .picker-row[data-region="${ r }"]`;
+      await page.locator( row( to ) ).tap(); await page.waitForTimeout( 300 );
+      for ( const [ r, on ] of rows ) if ( on ) { await page.locator( row( r ) ).tap(); await page.waitForTimeout( 300 ); }
+      await page.locator( '.picker-go' ).tap();
+      const cover = await page.waitForSelector( '#switch-cover', { state: 'attached', timeout: 20000 } ).then( () => true, () => false );
+      await page.waitForFunction( ( from ) => window.skullApp && window.skullApp.section && window.skullApp.section.id !== from, from, { timeout: 120000 } ).catch( () => {} );
+      await loaded( page ).catch( () => {} ); await page.waitForTimeout( 1500 );
+      const after = await page.evaluate( () => ( { section: window.skullApp && window.skullApp.section && window.skullApp.section.id, start: window.__backdropAtStart, cover: !! document.getElementById( 'switch-cover' ) } ) );
+      if ( ! cover ) fail( 'boot', `a change of region (${ from } to ${ to }) did not bring up the page's cover` );
+      if ( ! after.section || after.section === from ) fail( 'boot', `a change of region (${ from } to ${ to }) with a background on did not open the other region (${ after.section })` );
+      else if ( after.start !== want ) fail( 'boot', `after a change of region the saved background was not on the page before the first paint ("${ after.start }", should be "${ want }")` );
+      if ( after.cover ) fail( 'boot', 'after a change of region the cover stays over the page' );
+      notes.push( `boot: a change of region ${ from } to ${ after.section } with ${ want.split( ',' )[ 0 ] } on: cover ${ cover ? 'shown' : 'not shown' }, gone after the load: ${ ! after.cover }` );
     }
   }
   if ( page.problems.length ) fail( 'own', page.problems.join( '; ' ) );

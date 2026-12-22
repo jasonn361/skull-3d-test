@@ -185,6 +185,10 @@
         if (el) return;
         var light = document.documentElement.getAttribute('data-theme') === 'light';
         var calm = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        el = document.createElement('div');
+        el.id = 'switch-cover';
+        el.setAttribute('aria-hidden', 'true');
+        el.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;' +
           'background:' + BG[light ? 'light' : 'dark'] + ';color:' + (light ? '#18202B' : '#E9EDF3') + ';font:600 22px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
           'opacity:' + (fade && !calm ? '0' : '1') + ';transition:' + (calm ? 'none' : 'opacity 120ms ease-out') + ';';
         var label = document.createElement('div');
