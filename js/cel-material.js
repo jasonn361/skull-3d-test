@@ -292,6 +292,8 @@ void main() {
   // is mixed over the part's own tones, so a tinted, greyed or highlighted muscle keeps its tint on the tendon
   col = mix( col, mix( uTendonShade, uTendonCol, lit ) * sh + gl2, uTendonK * aaStep( 0.5, vTendon ) );
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
+  // (a muscle's inner side, seen in a fold or through an opening: its own colour in deep shade; the cel shade is purple on red)
+  back = mix( back, uBase * 0.35, uSmooth );
   // (the inner face of a tendon or an aponeurosis is pale too)
   back = mix( back, mix( uTendonShade, uTendonCol, 0.6 ), uTendonK * aaStep( 0.5, vTendon ) );
   col = gl_FrontFacing ? col : back;
