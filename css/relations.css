@@ -18,7 +18,7 @@
 .rel-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0 0 6px; }
 .rel-tools .seg { box-shadow: none; background: var(--hover); border: 0; }
 .rel-tools .seg button { min-height: 40px; font-variant-numeric: tabular-nums; }
-.rel-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; }
+.rel-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; margin-left: auto; }
 .rel-regions { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
 .rel-region { display: inline-block; padding: 0 8px; margin-left: 2px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); white-space: nowrap; }
 .rel-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 6px; font-size: 13.5px; }

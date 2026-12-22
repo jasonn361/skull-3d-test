@@ -167,8 +167,9 @@ export class SectionCard {
   }
 
   // Brings a section's heading to the top of what scrolls, under the rows that stay there on the
-  // sheet (the handle, the name, the chips). Side by side with the overview, a heading that is in
-  // view already stays where it is. The overview: back to the very top.
+  // sheet (the handle, the name, the chips). Side by side with the overview, a section whose heading is in
+  // view opens there: the sheet moves only as far as the section needs to be seen. The overview: back to
+  // the very top.
   scrollToTab( id ) {
     const entry = this.tabs.get( id );
     if ( ! entry || this.card.hidden || entry.box.hidden ) return;
@@ -179,7 +180,7 @@ export class SectionCard {
       ? [ $( 'sheet-handle' ), this.card.querySelector( '.card-head' ), this.tabList ].filter( ( el ) => el && getComputedStyle( el ).position === 'sticky' ) : [];
     const stay = () => stays.reduce( ( sum, el ) => sum + el.offsetHeight, 0 );
     const view = scroller.getBoundingClientRect(), head = entry.head.getBoundingClientRect();
-    if ( this.card.classList.contains( 'two-col' ) && head.top >= view.top + stay() - 1 && head.bottom <= view.bottom + 1 ) return;
+    const inView = this.card.classList.contains( 'two-col' ) && head.top >= view.top + stay() - 1 && head.bottom <= view.bottom + 1;
     // (one pixel further: the rule above the section goes out of sight)
     const place = () => Math.max( 0, Math.round( entry.box.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - stay() ) + 1 );
     // One of the last sections ends before its heading can stand at the top: the room it lacks is left free under it.
@@ -197,7 +198,11 @@ export class SectionCard {
     // (the browser scrolls back while the section is emptied and filled again: until the student scrolls, the heading goes up again)
     let own = false;
     const moves = [ 'pointerdown', 'wheel', 'keydown' ], touched = () => { own = true; };
-    const up = () => { fill(); if ( ! own && this.tail ) scroller.scrollTop = place(); };
+    const further = () => {
+      const v = scroller.getBoundingClientRect(), box = entry.box.getBoundingClientRect(), by = Math.min( box.bottom - v.bottom, box.top - v.top - stay() );
+      if ( by > 1 ) scroller.scrollTop += Math.round( by );
+    };
+    const up = inView ? () => { if ( ! own ) further(); } : () => { fill(); if ( ! own && this.tail ) scroller.scrollTop = place(); };
     for ( const name of moves ) scroller.addEventListener( name, touched, { capture: true, passive: true } );
     this.untouch = () => { for ( const name of moves ) scroller.removeEventListener( name, touched, { capture: true } ); };
     this.tail = new ResizeObserver( up );

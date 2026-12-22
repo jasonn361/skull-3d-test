@@ -301,12 +301,13 @@ class RelationsFeature {
     seg.setAttribute( 'role', 'group' );
     seg.setAttribute( 'aria-label', t( 'depth_label' ) );
     for ( const value of [ 'core', 'all' ] ) {
-      const control = button( t( 'depth_' + value ) + ' · ' + counts[ value ], null, () => {
+      const control = button( t( 'depth_' + value ), null, () => {
         if ( this.depth === value ) return;
         this.host.setSetting( 'depth', value );
         this.host.refreshCard();
         this.panel.querySelector( `#rel-depth [data-depth="${ value }"]` )?.focus( { preventScroll: true } );
       } );
+      control.append( ' ', element( 'span', 'landmark-count', String( counts[ value ] ) ) );
       control.dataset.depth = value;
       control.dataset.count = counts[ value ];
       control.setAttribute( 'aria-pressed', String( this.depth === value ) );

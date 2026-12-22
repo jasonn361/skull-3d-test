@@ -548,7 +548,7 @@ class LandmarkFeature {
     show.setAttribute( 'aria-pressed', String( this.app.state.landmarks === true ) );
     const sw = element( 'span', 'switch' );
     sw.setAttribute( 'aria-hidden', 'true' );
-    show.append( element( 'span', null, t( 'show_on_model' ) ), sw );
+    show.append( element( 'span', null, t( 'rel_on_model' ) ), sw );
     return show;
   }
 

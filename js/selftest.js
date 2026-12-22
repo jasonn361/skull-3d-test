@@ -1246,7 +1246,9 @@ export async function runSelfTest( app ) {
               const id = pickFrom( dry.down, x, y );
               if ( ! id ) continue;
               const s = ( pickFrom( dry.down, x + 4, y + 2 ) !== id ) + ( pickFrom( dry.lift, x, y ) !== id ) + ( pickFrom( dry.lift, x + 4, y + 2 ) !== id );
-              if ( s > apart ) { apart = s; spot = [ x, y ]; }
+              // (not a hair inside the outline: the second run's camera differs from the first in the last digits)
+              const steady = s > apart && [ [ - 2, 0 ], [ 2, 0 ], [ 0, - 2 ], [ 0, 2 ] ].every( ( [ dx, dy ] ) => pickFrom( dry.down, x + dx, y + dy ) === id );
+              if ( steady ) { apart = s; spot = [ x, y ]; }
             }
           }
           const g = spot ? glideTap( spot[ 0 ], spot[ 1 ] ) : null;

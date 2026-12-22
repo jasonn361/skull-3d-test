@@ -318,7 +318,8 @@
 
 /* the tab's top row: Core | All, then the "Show on model" switch (laid out as on Relations) */
 .landmark-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin: 0 0 6px; }
-.landmark-tools .landmark-depth { margin: 0; }
+.landmark-tools .landmark-depth { margin: 0; background: var(--hover); border: 0; }
+.landmark-tools .landmark-depth button { min-height: 40px; }
 .landmark-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; margin-left: auto; }
 
 /* other names of the landmark in the page language ("còn gọi" / "also called"), under its name */

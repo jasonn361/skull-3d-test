@@ -39,9 +39,9 @@
 .note-other-actions button { flex: 1 1 0; background: var(--line); }
 .note-other-actions .note-keep { background: var(--on-bg); color: var(--on-text); font-weight: 600; }
 
-.note-page-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.note-page-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-height: 44px; }
 #note-pages { margin-top: -2px; }
-.note-page-count { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.note-page-count { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .note-add { flex: none; margin-left: auto; padding: 0 16px; font-weight: 600; background: var(--hover); white-space: nowrap; }
 .note-add[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
 @media (hover: hover) { .note-add:hover { background: var(--line); } }
