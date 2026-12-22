@@ -208,7 +208,9 @@ def main():
     write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': 'the joints of the ear bones (their checked facts)', 'relations': rels, 'notes': []})
     write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': D.LABEL, 'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                             'features': {'relations': True}, 'models': {'manifest': f'models/{MID}/manifest.json', 'landmarks': lm_file, 'regions': f'models/{MID}/landmark_regions.json'}, 'vi_draft': False})
-    write(f'content/{MID}_spread.json', {'views': [], 'midline': {}, 'groups': [], 'units': [], 'rules': {}})
+    write(f'content/{MID}_spread.json', {'views': [], 'midline': {}, 'units': [], 'rules': {},
+          # (as a tooth with its jaw: they go where the temporal bone round them goes)
+          'groups': [{'base': 'temporal_bone' + x, 'members': [b + x for b in bones]} for x in ('_r', '_l')]})
 
     # ---- shared lists
     packs = read('content/packs.json')

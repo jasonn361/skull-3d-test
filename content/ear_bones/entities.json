@@ -253,6 +253,27 @@
     "en": "auditory ossicles"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.petrous_part",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "phần đá",
+    "en": "petrous part"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
   }
  ]
 }

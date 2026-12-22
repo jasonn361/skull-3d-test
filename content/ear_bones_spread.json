@@ -1,7 +1,24 @@
 {
  "views": [],
  "midline": {},
- "groups": [],
  "units": [],
- "rules": {}
+ "rules": {},
+ "groups": [
+  {
+   "base": "temporal_bone_r",
+   "members": [
+    "malleus_r",
+    "incus_r",
+    "stapes_r"
+   ]
+  },
+  {
+   "base": "temporal_bone_l",
+   "members": [
+    "malleus_l",
+    "incus_l",
+    "stapes_l"
+   ]
+  }
+ ]
 }

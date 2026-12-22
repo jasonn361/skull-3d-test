@@ -75,22 +75,22 @@ LANDMARKS = {
     'malleus.handle': {'vi': 'cán xương búa', 'alt_vi': ['cán búa'], 'en': 'handle of malleus', 'alt_en': ['manubrium of malleus'], 'la': 'manubrium mallei', 'facts': [
         ('where', 'attachment', 'core', 'Cán xương búa đi xuống dưới và dính vào mặt trong màng nhĩ.',
          'The handle runs downward and is attached to the inner surface of the eardrum.', [YHN, KH, GRAY])]},
-    'malleus.lateral_process': {'vi': 'mỏm ngoài xương búa', 'en': 'lateral process of malleus', 'la': 'processus lateralis mallei', 'facts': [
+    'malleus.lateral_process': {'vi': 'mỏm ngoài xương búa', 'en': 'lateral process of malleus', 'la': 'processus lateralis', 'facts': [
         ('where', 'attachment', 'core', 'Mỏm ngoài là một mấu hình nón ở gốc cán xương búa, dính vào phần trên của màng nhĩ.',
          'The lateral process is a cone-shaped bump at the root of the handle, attached to the upper part of the eardrum.', [YHN, KH, GRAY])]},
-    'malleus.anterior_process': {'vi': 'mỏm trước xương búa', 'en': 'anterior process of malleus', 'la': 'processus anterior mallei', 'depth': 'all', 'facts': [
+    'malleus.anterior_process': {'vi': 'mỏm trước xương búa', 'en': 'anterior process of malleus', 'la': 'processus anterior', 'depth': 'all', 'facts': [
         ('where', 'attachment', 'core', 'Mỏm trước ở ngay dưới cổ, hướng ra trước; một dây chằng nối nó với khe đá – nhĩ.',
          'The anterior process lies just below the neck and points forward; a ligament ties it to the petrotympanic fissure.', [YHN, GRAY])]},
     'incus.body': {'vi': 'thân xương đe', 'en': 'body of incus', 'la': 'corpus incudis', 'facts': [
         ('where', 'articulation', 'core', 'Mặt trước của thân xương đe có mặt khớp tiếp nhận chỏm xương búa.',
          'The front of the body has the joint surface that receives the head of the malleus.', [YHN, GRAY])]},
-    'incus.short_limb': {'vi': 'trụ ngắn xương đe', 'alt_vi': ['ngành ngắn xương đe'], 'en': 'short limb of incus', 'alt_en': ['short process of incus', 'short crus of incus'], 'la': 'crus breve incudis', 'facts': [
+    'incus.short_limb': {'vi': 'trụ ngắn xương đe', 'alt_vi': ['ngành ngắn xương đe'], 'en': 'short limb of incus', 'alt_en': ['short process of incus', 'short crus of incus'], 'la': 'crus breve', 'facts': [
         ('where', 'attachment', 'core', 'Trụ ngắn hướng ra sau; một dây chằng giữ đầu của nó vào thành sau hòm nhĩ.',
          'The short limb points backward; a ligament holds its tip to the back wall of the tympanic cavity.', [YHN, KH, GRAY])]},
-    'incus.long_limb': {'vi': 'trụ dài xương đe', 'alt_vi': ['ngành dài xương đe'], 'en': 'long limb of incus', 'alt_en': ['long process of incus', 'long crus of incus'], 'la': 'crus longum incudis', 'facts': [
+    'incus.long_limb': {'vi': 'trụ dài xương đe', 'alt_vi': ['ngành dài xương đe'], 'en': 'long limb of incus', 'alt_en': ['long process of incus', 'long crus of incus'], 'la': 'crus longum', 'facts': [
         ('where', 'identity', 'core', 'Trụ dài đi xuống gần như song song với cán xương búa, đầu dưới tận cùng bằng mỏm đậu.',
          'The long limb runs down almost parallel to the handle of the malleus and ends in the lenticular process.', [YHN, KH, GRAY])]},
-    'incus.lenticular_process': {'vi': 'mỏm đậu', 'alt_vi': ['mỏm thấu kính'], 'en': 'lenticular process of incus', 'la': 'processus lenticularis incudis', 'facts': [
+    'incus.lenticular_process': {'vi': 'mỏm đậu', 'alt_vi': ['mỏm thấu kính'], 'en': 'lenticular process of incus', 'la': 'processus lenticularis', 'facts': [
         ('where', 'articulation', 'core', 'Mỏm đậu là mấu tròn nhỏ ở đầu trụ dài xương đe; nó khớp với chỏm xương bàn đạp.',
          'The lenticular process is the small round knob at the end of the long limb; it articulates with the head of the stapes.', [VTT, YHN, KH, GRAY])]},
     'stapes.head': {'vi': 'chỏm xương bàn đạp', 'alt_vi': ['đầu xương bàn đạp'], 'en': 'head of stapes', 'la': 'caput stapedis', 'facts': [
@@ -99,10 +99,10 @@ LANDMARKS = {
     'stapes.neck': {'vi': 'cổ xương bàn đạp', 'en': 'neck of stapes', 'la': None, 'depth': 'all', 'facts': [
         ('where', 'attachment', 'core', 'Cổ là chỗ thắt giữa chỏm và hai trụ; gân cơ bàn đạp bám vào đây.',
          'The neck is the narrow part between the head and the two limbs; the tendon of the stapedius inserts here.', [YHN, KH, GRAY])]},
-    'stapes.anterior_limb': {'vi': 'trụ trước xương bàn đạp', 'en': 'anterior limb of stapes', 'alt_en': ['anterior crus of stapes'], 'la': 'crus anterius stapedis', 'facts': [
+    'stapes.anterior_limb': {'vi': 'trụ trước xương bàn đạp', 'en': 'anterior limb of stapes', 'alt_en': ['anterior crus of stapes'], 'la': 'crus anterius', 'facts': [
         ('where', 'identity', 'core', 'Trụ trước nối cổ với nền xương bàn đạp ở phía trước.',
          'The anterior limb joins the neck to the base of the stapes in front.', [YHN, KH, GRAY])]},
-    'stapes.posterior_limb': {'vi': 'trụ sau xương bàn đạp', 'en': 'posterior limb of stapes', 'alt_en': ['posterior crus of stapes'], 'la': 'crus posterius stapedis', 'facts': [
+    'stapes.posterior_limb': {'vi': 'trụ sau xương bàn đạp', 'en': 'posterior limb of stapes', 'alt_en': ['posterior crus of stapes'], 'la': 'crus posterius', 'facts': [
         ('where', 'identity', 'core', 'Trụ sau nối cổ với nền xương bàn đạp ở phía sau.',
          'The posterior limb joins the neck to the base of the stapes behind.', [YHN, KH, GRAY])]},
     'stapes.base': {'vi': 'nền xương bàn đạp', 'alt_vi': ['đế xương bàn đạp'], 'en': 'base of stapes', 'alt_en': ['footplate of stapes'], 'la': 'basis stapedis', 'facts': [

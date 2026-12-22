@@ -299,7 +299,7 @@
     "vi_alt": [],
     "en": "lateral process of malleus",
     "vi_draft": false,
-    "la": "processus lateralis mallei"
+    "la": "processus lateralis"
    },
    "text": {
     "core": [
@@ -342,7 +342,7 @@
     "vi_alt": [],
     "en": "anterior process of malleus",
     "vi_draft": false,
-    "la": "processus anterior mallei"
+    "la": "processus anterior"
    },
    "text": {
     "core": [
@@ -430,7 +430,7 @@
     ],
     "en": "short limb of incus",
     "vi_draft": false,
-    "la": "crus breve incudis"
+    "la": "crus breve"
    },
    "text": {
     "core": [
@@ -475,7 +475,7 @@
     ],
     "en": "long limb of incus",
     "vi_draft": false,
-    "la": "crus longum incudis"
+    "la": "crus longum"
    },
    "text": {
     "core": [
@@ -520,7 +520,7 @@
     ],
     "en": "lenticular process of incus",
     "vi_draft": false,
-    "la": "processus lenticularis incudis"
+    "la": "processus lenticularis"
    },
    "text": {
     "core": [
@@ -650,7 +650,7 @@
     "vi_alt": [],
     "en": "anterior limb of stapes",
     "vi_draft": false,
-    "la": "crus anterius stapedis"
+    "la": "crus anterius"
    },
    "text": {
     "core": [
@@ -693,7 +693,7 @@
     "vi_alt": [],
     "en": "posterior limb of stapes",
     "vi_draft": false,
-    "la": "crus posterius stapedis"
+    "la": "crus posterius"
    },
    "text": {
     "core": [
