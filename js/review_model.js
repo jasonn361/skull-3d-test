@@ -12,9 +12,19 @@
 import * as THREE from 'three';
 import { fill, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
+import { LANDMARK_ENOUGH } from './pins.js';
+import { partLayer } from './viewer.js';
 
 export const BLUE = '#6EC1FF';      // the viewer's selection blue
-const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model
+const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model, its neighbours in view
+const SEEN_SIZE = 0.15;          // a part asked by name takes at least this share of the free area (a small ligament comes closer)
+const SEEN_NEAREST = 0.2;        // metres: but never closer than this
+const PLACE_MIN_DISTANCE = 0.22; // metres: the same for a landmark (a tubercle of a rib: closer than a part, its bone is known)
+const ALONE_ENOUGH = 1000;       // CSS px2: a landmark on a bone shown alone is come closer to only this far (the bone tells where it is)
+const BESIDE_DISTANCE = 0.15;    // metres: a place looked at past its bone's neighbours is not come closer to than this, or they are out of view
+const TOO_LITTLE = 500;          // CSS px2: a landmark that shows less than this even from near is looked at from another side
+const CLEAR_PX = 12;             // CSS px: a place stays this far from the bars and the panel
+const SEEN_THROUGH = 0.15;       // what shows through the parts that cover it counts this much of what nothing covers
 export const TAP_UNIT_MM = 1000;    // the model is in metres; the engine judges taps in mm
 // brief 62 (the ribcage: both sides are real parts): a landmark of a side part carries its side in its id
 // (rib_6_r.tubercle) while its card and its questions use the content id (rib_6.tubercle). The tap answers
@@ -40,6 +50,7 @@ export class ReviewModel {
     this.viewer = app.viewer;
     this.saved = null;       // the view before the panel opened
     this.alone = null;       // parts hidden for one question (a covered landmark)
+    this.way = null;         // the way it is looked at when its neighbours cover it from its own side
     this.shown = new Set();  // parts she had hidden that a question showed
     this.noticed = false;
     this.ray = new THREE.Raycaster();
@@ -57,7 +68,7 @@ export class ReviewModel {
       // a spread still being prepared counts as on (it would start under the questions)
       apart: v.apart.on || v.apartPending,
       spreadOnSelect: v.spreadOnSelect,
-      pos: v.camera.position.clone(), target: v.controls.target.clone(),
+      pos: v.camera.position.clone(), target: v.controls.target.clone(), hold: v._pivotHold,
     };
     this.shown = new Set();
     v.spreadOnSelect = false;
@@ -85,6 +96,7 @@ export class ReviewModel {
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
+    v._pivotHold = s.hold;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
     v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone() }, 0 );
   }
@@ -96,30 +108,135 @@ export class ReviewModel {
     const n = document.getElementById( 'notice' );
     if ( this.alone && n ) n.hidden = true;
     if ( this.alone ) { v.setPartsHidden( this.alone, false ); this.alone = null; }
+    this.way = null;
+    v.setAsked( null );
   }
 
-  // a part she had hidden is shown for the question (and hidden again when the panel closes)
-  showParts( ids ) {
+  // a part she had hidden is shown for the question (and hidden again when the panel closes); so is a part whose layer
+  // she turned off or that "Only this" faded, for as long as the question asks about it (the layer stays off)
+  showParts( ids, asked = ids ) {
     const v = this.viewer;
+    v.setAsked( asked );
     const hidden = ids.filter( ( id ) => v.parts.get( id )?.hidden );
     if ( ! hidden.length ) return;
     if ( this.saved ) for ( const id of hidden ) if ( this.saved.hidden.includes( id ) ) this.shown.add( id );
     v.setPartsHidden( hidden, false );
   }
 
-  // the bone alone while another covers the asked landmark (as "Only this" shows it)
-  aloneIfCovered( entry ) {
-    const lm = this.app.landmarks;
-    const pose = lm.pins.focusPose( entry.id );
-    if ( ! pose || ! lm.pins.covered( entry.id, pose ) ) return false;
-    const v = this.viewer;
-    const others = [ ...v.parts ].filter( ( [ id, p ] ) => id !== entry.part && ! p.hidden && p.mesh ).map( ( [ id ] ) => id );
-    if ( ! others.length || ! v.setPartsHidden( others, true ) ) return false;
-    this.alone = ( this.alone || [] ).concat( others );
-    if ( ! this.noticed ) {
-      this.noticed = true;
-      notice( () => fill( t( /^tooth_\d/.test( entry.part ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( v.parts.get( entry.part ).def ) } ), 5000 );
+  // What covers an asked landmark goes away for its question: while less than half of the paint its own bone leaves in
+  // sight shows (its pin alone told too little: a tendon or a capsule lies over the rest of it). The other layers go
+  // first, the bones beside it stay. If a neighbour covers it, the view turns to where the neighbours leave the place in
+  // sight (they tell which end or side it is); if there is no such side, its bone is shown alone (as "Only this" shows
+  // it). turn: false for a "tap it" question, whose view is not turned to the place.
+  aloneIfCovered( entry, turn = true ) {
+    const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = pins.focusPose( id, { asked: true } ), def = v.parts.get( entry.part ).def;
+    this.way = null;
+    if ( ! pose ) return false;
+    const others = [ ...v.parts ].filter( ( [ part, p ] ) => part !== entry.part && ! p.hidden && p.mesh );
+    const drawn = ( list ) => list.map( ( [ , p ] ) => p.mesh ).filter( ( m ) => m.visible );
+    const closest = ( near ) => ( r ) => Math.max( near, Math.min( PLACE_MIN_DISTANCE, r / 2 ) );
+    const clear = ( x ) => x.all >= x.own / 2;
+    // in sight, but next to nothing of it even from near (the hook of the sphenoid's pterygoid process from below):
+    // another side may show half as much again
+    const elsewhere = ( x, list ) => {
+      const near = turn && x.all * ( pose.radius / closest( 0 )( pose.radius ) ) ** 2;
+      if ( near && near < TOO_LITTLE ) this.way = pins.wayPast( id, pose, drawn( list ), { closest: closest( 0 ), least: 1.5 * near } );
+    };
+    const now = pins.shown( id, pose, drawn( others ) ), known = now && now.all !== null;
+    if ( known ? clear( now ) : ! pins.covered( id, pose ) ) { if ( known ) elsewhere( now, others ); return false; }
+    const layer = ( d ) => partLayer( d ).replace( 'tooth', 'bone' );   // (the teeth stay with the skull's bones)
+    const beside = others.filter( ( [ , p ] ) => layer( p.def ) === layer( def ) ), left = known && beside.length < others.length && pins.shown( id, pose, drawn( beside ) );
+    let keep = left && clear( left ) ? beside : [];
+    if ( keep.length ) elsewhere( left, beside );
+    else if ( turn ) {
+      const near = this.beside( entry.part );
+      this.way = pins.wayPast( id, pose, drawn( beside ), { near, closest: closest( near ) } );
+      if ( this.way ) keep = beside;
     }
+    const gone = others.filter( ( o ) => ! keep.includes( o ) ).map( ( [ part ] ) => part );
+    if ( ! gone.length ) return false;   // (turned only)
+    if ( ! v.setPartsHidden( gone, true ) ) return false;
+    this.alone = ( this.alone || [] ).concat( gone );
+    if ( ! keep.length && ! this.noticed ) {
+      this.noticed = true;
+      notice( () => fill( t( /^tooth_\d/.test( entry.part ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( def ) } ), 5000 );
+    }
+    return true;
+  }
+
+  // the camera's distance from which a tooth or a small bone of the skull still has its neighbours round it
+  beside( part ) { return Math.min( BESIDE_DISTANCE, this.viewer.ballDistance( this.viewer.fitSphere( part )?.r || 0, 0.5 ) ); }
+
+  // The view of an asked landmark: the side that shows it, its bone framed; a place too small to make out from there
+  // (the pit of the femur's head) is come closer to, its end of the bone still around it. whole: the bone stays framed.
+  showLandmark( entry, { ms = 350, whole = false } = {} ) {
+    const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = pins.focusPose( id, { asked: true, way: this.way } );
+    if ( ! pose ) return;
+    if ( this.way ) pose.radius = Math.max( pose.radius, this.beside( entry.part ) );
+    const shown = pins.shown( id, pose ), ball = shown?.ball, seen = ! whole && shown && ( shown.all ?? shown.own );
+    const enough = v.shownCount() === 1 ? ALONE_ENOUGH : LANDMARK_ENOUGH;
+    if ( ball && seen && seen < enough ) {
+      // straight along the line of sight: from another side its bone may hide it
+      const line = v._toFrame( pins.eyeOf( pose ).sub( ball.center ) );
+      const near = Math.max( this.way ? this.beside( entry.part ) : 0, Math.min( PLACE_MIN_DISTANCE, line.radius / 2 ), v.ballDistance( ball.radius, 0.6 ), line.radius * Math.sqrt( seen / enough ) );
+      if ( near < line.radius ) {
+        Object.assign( pose, { theta: line.theta, phi: line.phi, radius: near, target: ball.center } );
+        v._pivotHold = entry.part;   // (the view stays on the place, not glided back to the middle of the bone)
+      }
+    }
+    if ( ball && this.clearOfBars( pose, ball ) ) v._pivotHold = entry.part;
+    v.focusId = null;
+    v.flyTo( pose, ms );
+  }
+
+  // the part of the picture that no bar and not the panel covers, in CSS px of the canvas
+  freeBox() {
+    const v = this.viewer, ins = v.insets, canvas = v.canvas.getBoundingClientRect();
+    const bars = [ 'layer-bar', 'cut-bar' ].map( ( id ) => document.getElementById( id )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
+    return { left: ins.left, right: v.width - ins.right, top: Math.max( ins.top, ...bars.map( ( b ) => b.bottom - canvas.top ) ), bottom: v.height - ins.bottom };
+  }
+  // The same for whole parts: a thigh muscle framed as a selection frames it had its upper end under the layer buttons,
+  // and "which bone does it arise from?" is about that end. The pose moves over, and back where the parts are larger than
+  // the free area. True when it changed.
+  intoFree( pose, ids ) {
+    const v = this.viewer, ins = v.insets, box = this.freeBox(), root = v.root.matrixWorld, points = v._pointsOf( ids );
+    const free = { left: box.left + CLEAR_PX, right: box.right - CLEAR_PX, top: box.top + CLEAR_PX, bottom: box.bottom - CLEAR_PX };
+    const px = v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ); // CSS px of a metre seen from a metre
+    const midX = ( ins.left + v.width - ins.right ) / 2, midY = ( ins.top + v.height - ins.bottom ) / 2;
+    const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), p = new THREE.Vector3();
+    let changed = false;
+    for ( let pass = 0; pass < 4 && points.length; pass ++ ) {
+      const eye = v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
+      new THREE.Matrix4().lookAt( eye, pose.target, v.section.frame ).extractBasis( x, y, z ); // (a flight ends upright)
+      let left = Infinity, right = - Infinity, top = Infinity, bottom = - Infinity, far = 0;
+      for ( let i = 0; i < points.length; i += 3 ) {
+        p.fromArray( points, i ).applyMatrix4( root ).sub( eye );
+        const d = - p.dot( z ), sx = midX + p.dot( x ) * px / d, sy = midY - p.dot( y ) * px / d;
+        left = Math.min( left, sx ); right = Math.max( right, sx ); top = Math.min( top, sy ); bottom = Math.max( bottom, sy ); far = Math.max( far, d );
+      }
+      const size = Math.max( ( right - left ) / ( free.right - free.left ), ( bottom - top ) / ( free.bottom - free.top ) );
+      if ( size > 1.001 ) { pose.radius *= size; changed = true; continue; } // (measured again from there)
+      const over = ( a, b, from, to ) => ( a < from ? from - a : b > to ? to - b : 0 );
+      const dx = over( left, right, free.left, free.right ), dy = over( top, bottom, free.top, free.bottom );
+      if ( Math.abs( dx ) < 0.5 && Math.abs( dy ) < 0.5 ) break;
+      pose.target = pose.target.clone().addScaledVector( x, - dx * far / px ).addScaledVector( y, dy * far / px );
+      changed = true;
+    }
+    return changed;
+  }
+  // A place that would lie under a bar or the panel (the upper end of a bone framed whole, under the layer buttons on an
+  // upright iPad): the pose moves over by what is missing. True when it moved.
+  clearOfBars( pose, ball ) {
+    const v = this.viewer, ins = v.insets, free = this.freeBox();
+    const eye = this.app.landmarks.pins.eyeOf( pose ), x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), way = ball.center.clone().sub( eye );
+    new THREE.Matrix4().lookAt( eye, pose.target, v.camera.up ).extractBasis( x, y, z );
+    const px = - v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ) / way.dot( z );   // CSS px per metre at the place
+    // how far it has to move on the screen (the pose's own target stands in the middle between the insets)
+    const over = ( at, from, to ) => { const edge = CLEAR_PX + Math.min( ball.radius * px, ( to - from ) / 3 ); return THREE.MathUtils.clamp( at, from + edge, to - edge ) - at; };
+    const right = over( ( ins.left + v.width - ins.right ) / 2 + way.dot( x ) * px, free.left, free.right );
+    const down = over( ( ins.top + v.height - ins.bottom ) / 2 - way.dot( y ) * px, free.top, free.bottom );
+    if ( ! right && ! down ) return false;
+    pose.target = pose.target.clone().addScaledVector( x, - right / px ).addScaledVector( y, down / px );
     return true;
   }
 
@@ -128,78 +245,124 @@ export class ReviewModel {
     const v = this.viewer;
     this.showParts( parts );
     this.deselect();
-    v.setTints( new Map( parts.map( ( id ) => [ id, BLUE ] ) ) );
-    this.frameSeen( parts[ 0 ] );
+    this.paintAsked( parts, BLUE );
+    this.frameSeen( parts, { closer: true } );
   }
-  // the part framed as a selection frames it, but from a side where its neighbours do not hide it
-  // (a question keeps the spread off: the patella seen from behind is all femur and tibia). Tries
-  // the usual side first, then the six views; keeps the first that shows most of the part.
-  frameSeen( id, ms = 350 ) {
-    const v = this.viewer;
-    // the usual framing, read by framing at once and going back (the flight below starts from here)
-    const was = v._toFrame( v.camera.position.clone().sub( v.controls.target ) ), wasTarget = v.controls.target.clone();
-    v.focusPart( id, 0 );
-    const usual = v._toFrame( v.camera.position.clone().sub( v.controls.target ) );
-    const target = v.controls.target.clone();
-    v.flyTo( { theta: was.theta, phi: was.phi, radius: was.radius, target: wasTarget }, 0 );
+  // the asked parts in one colour, seen through whatever covers them (coordinator, 2026-12-22: an anterior cruciate
+  // ligament asked by name lay unseen inside the knee's capsule)
+  paintAsked( parts, colour ) {
+    this.viewer.setTints( new Map( parts.map( ( id ) => [ id, colour ] ) ), { through: true } );
+  }
+  // The asked part framed as a selection frames it (a group: all of its parts together), but from a side where its
+  // neighbours do not hide it (a question keeps the spread off: the patella seen from behind is all femur and tibia)
+  // and where it does not lie edge-on (the nuchal ligament from behind is a line). Tries the usual side first, then
+  // the six views; keeps the first that shows most of it. closer: a part too small to make out is come closer to
+  // (not for a "tap it" question, where that would point at the answer).
+  frameSeen( ids, { ms = 350, closer = false } = {} ) {
+    const v = this.viewer, cut = v.section.selectFocus; // a cut view: framed and turned as its builder set for each part
+    const usual = v.poseOf( ids );
     // a small bone is asked with its neighbours in view (a selection frames it closer)
-    const radius = Math.max( usual.radius, SEEN_MIN_DISTANCE );
-    // the side found once per part and level is kept (the rays are the costly part on an old iPad)
+    const far = ( pose ) => ( cut ? pose : { ...pose, radius: Math.max( pose.radius, SEEN_MIN_DISTANCE ) } );
+    const eyeOf = ( pose ) => v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
+    // the side found once is kept (the rays are the costly part on an old iPad), for the level and the number of parts shown
     if ( ! this.seenCache ) this.seenCache = new Map();
-    const key = id + '|' + v.level;
-    const known = this.seenCache.get( key );
-    if ( known ) {
-      this.lastFrame = known;
-      v.flyTo( { theta: known.theta, phi: known.phi, radius, target }, ms );
-      return;
-    }
-    const seen = ( theta, phi ) => this.seenShare( id, target, v._fromFrame( new THREE.Spherical( radius, phi, theta ) ).add( target ) );
-    let best = { theta: usual.theta, phi: usual.phi, share: seen( usual.theta, usual.phi ) };
-    if ( best.share < 0.5 ) {
-      for ( const name of [ 'front', 'right', 'left', 'back', 'top', 'below' ] ) {
+    const key = [ ids, v.level, v.pickables().length ].join( '|' );
+    let best = this.seenCache.get( key );
+    if ( ! best ) {
+      const from = far( usual ), open = this.openTo( ids ), meshes = ids.map( ( id ) => v.parts.get( id ).mesh );
+      // what a side shows: how much of the part nothing covers there, plus a little for what is covered (it shows through,
+      // see paintAsked; not from the top or from below, through the whole body); less the more edge-on the part lies
+      const look = ( side, level = true ) => {
+        const eye = eyeOf( { ...from, ...side } ), seen = this.seenShare( ids, from.target, eye ), own = level && seen < 1 ? this.seenShare( ids, from.target, eye, meshes ) : seen;
+        const broad = Math.min( 1, 3 * open( eye.sub( from.target ) ) );
+        return { seen: seen * broad, share: ( seen + SEEN_THROUGH * Math.max( 0, own - seen ) ) * broad };
+      };
+      best = { side: null, ...look( {} ) };
+      for ( const name of cut ? [] : [ 'front', 'right', 'left', 'back', 'top', 'below' ] ) {
+        if ( best.seen >= 0.5 ) break;
         const view = v.section.views[ name ];
         if ( ! view ) continue;
-        const theta = v._viewTheta( view ), share = seen( theta, view.phi );
-        if ( share > best.share + 0.05 ) best = { theta, phi: view.phi, share };
-        if ( best.share >= 0.5 ) break;
+        const side = { theta: v._viewTheta( view ), phi: view.phi }, at = look( side, name !== 'top' && name !== 'below' );
+        if ( at.share > best.share + 0.05 ) best = { side, ...at };
       }
+      this.seenCache.set( key, best );
     }
-    this.seenCache.set( key, best );
-    this.lastFrame = best;
-    v.flyTo( { theta: best.theta, phi: best.phi, radius, target }, ms );
+    let pose = far( best.side ? v.poseOf( ids, best.side ) : usual );
+    if ( closer && ! cut ) {
+      const ball = this.ballOf( ids ), near = Math.max( SEEN_NEAREST, v.ballDistance( ball.radius, SEEN_SIZE ) );
+      if ( near < eyeOf( pose ).distanceTo( ball.center ) ) pose = { ...pose, radius: near, target: ball.center };
+    }
+    if ( ! cut ) {
+      pose = { ...pose };
+      if ( this.intoFree( pose, ids ) && v.selected === ids[ 0 ] ) v._pivotHold = ids[ 0 ]; // (not glided back to the part's middle)
+    }
+    this.lastFrame = { theta: pose.theta, phi: pose.phi, share: best.share };
+    v.focusId = null;
+    v.flyTo( pose, ms );
     // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
     // there when something covers the asked part
   }
-  // the share of the part's surface points (about 60) that a ray from the camera point reaches first
-  seenShare( id, target, eye ) {
-    const v = this.viewer;
-    const p = v.parts.get( id );
-    const pos = p && p.mesh && p.mesh.geometry.getAttribute( 'position' );
-    if ( ! pos ) return 1;
-    p.mesh.updateWorldMatrix( true, false );
-    const meshes = v.pickables();
-    const step = Math.max( 1, Math.floor( pos.count / 60 ) );
-    const pt = new THREE.Vector3(), dir = new THREE.Vector3();
+  // about 60 surface points (world space) of the asked parts, as [ mesh, point ], each part with its share of them
+  pointsOf( ids ) {
+    const out = [], each = Math.max( 6, Math.round( 60 / ids.length ) );
+    for ( const id of ids ) {
+      const mesh = this.viewer.parts.get( id )?.mesh, pos = mesh && mesh.geometry.getAttribute( 'position' );
+      if ( ! pos ) continue;
+      mesh.updateWorldMatrix( true, false );
+      for ( let i = 0, step = Math.max( 1, Math.floor( pos.count / each ) ); i < pos.count; i += step ) out.push( [ mesh, new THREE.Vector3().fromBufferAttribute( pos, i ).applyMatrix4( mesh.matrixWorld ) ] );
+    }
+    return out;
+  }
+  // the share of those points with no other part in front of them, seen from the camera point (only: of these meshes)
+  seenShare( ids, target, eye, only = null ) {
+    const meshes = only || this.viewer.pickables(), dir = new THREE.Vector3();
     let n = 0, hit = 0;
-    for ( let i = 0; i < pos.count; i += step ) {
-      pt.fromBufferAttribute( pos, i ).applyMatrix4( p.mesh.matrixWorld );
+    for ( const [ mesh, pt ] of this.pointsOf( [].concat( ids ) ) ) {
       dir.copy( pt ).sub( eye );
       const len = dir.length();
       this.ray.set( eye, dir.divideScalar( len ) );
       this.ray.near = 0; this.ray.far = len + 0.001;
       const first = this.ray.intersectObjects( meshes, false )[ 0 ];
       n ++;
-      if ( first && first.object.userData.partId === id ) hit ++;
+      if ( first && first.object === mesh ) hit ++;
     }
     return n ? hit / n : 1;
   }
-  // the part shown and framed, nothing painted or selected (a "tap it" question)
-  bare( parts ) {
+  // how broad the parts lie to a direction: 1 seen on their broadest side, 0 edge-on. (The area of a cloud of points
+  // seen along d grows with the root of d . adj(C) . d, C its covariance; the broadest side is adj(C)'s main axis.)
+  openTo( ids ) {
+    const pts = this.pointsOf( ids ).map( ( [ , p ] ) => p ), mid = new THREE.Vector3();
+    for ( const p of pts ) mid.addScaledVector( p, 1 / pts.length );
+    let xx = 0, xy = 0, xz = 0, yy = 0, yz = 0, zz = 0;
+    for ( const p of pts ) { const x = p.x - mid.x, y = p.y - mid.y, z = p.z - mid.z; xx += x * x; xy += x * y; xz += x * z; yy += y * y; yz += y * z; zz += z * z; }
+    const adj = new THREE.Matrix3().set( yy * zz - yz * yz, xz * yz - xy * zz, xy * yz - xz * yy, xz * yz - xy * zz, xx * zz - xz * xz, xy * xz - xx * yz, xy * yz - xz * yy, xy * xz - xx * yz, xx * yy - xy * xy );
+    const size = ( d ) => d.dot( d.clone().applyMatrix3( adj ) );
+    const axis = new THREE.Vector3( 1, 1.1, 1.2 ).normalize();
+    for ( let i = 0; i < 24; i ++ ) { axis.applyMatrix3( adj ); if ( ! axis.lengthSq() ) return () => 1; axis.normalize(); }
+    const most = size( axis );
+    return ( d ) => Math.sqrt( Math.max( 0, size( d.clone().normalize() ) / most ) );
+  }
+  // a ball around the parts (world space)
+  ballOf( ids ) {
+    const v = this.viewer, box = new THREE.Box3(), ball = new THREE.Sphere();
+    for ( const [ , p ] of this.pointsOf( ids ) ) box.expandByPoint( p );
+    box.getBoundingSphere( ball );
+    if ( ids.length === 1 ) {
+      const g = v.parts.get( ids[ 0 ] ).mesh.geometry;
+      if ( ! g.boundingSphere ) g.computeBoundingSphere();
+      ball.copy( g.boundingSphere ).applyMatrix4( v.parts.get( ids[ 0 ] ).mesh.matrixWorld );
+    }
+    return ball;
+  }
+  // the part shown and framed, nothing painted or selected (a "tap it" question). among: the part itself is to be
+  // found, so all of its layer is drawn while that layer is off (the asked one alone would give the answer away)
+  bare( parts, among = false ) {
     const v = this.viewer;
-    this.showParts( parts );
+    const layers = new Set( parts.map( ( id ) => partLayer( v.parts.get( id )?.def ) ) );
+    this.showParts( parts, among ? [ ...v.parts ].filter( ( [ , p ] ) => layers.has( partLayer( p.def ) ) ).map( ( [ id ] ) => id ) : parts );
     v.setTints( null );
     this.deselect();
-    this.frameSeen( parts[ 0 ] );
+    this.frameSeen( [ parts[ 0 ] ] );
     // the regions of this detail level, for the tap on an area landmark
     const r = this.app.landmarks?.regions;
     if ( r && v.level && ! r.loaded.has( v.level ) && r.load ) r.loadLevel( v.level ).catch( () => {} );
