@@ -26,6 +26,7 @@ export const groupKey = ( group, layer ) => 'rel_group_' + group + ( group === '
 // the relations that name an end of the far thing: a muscle's origin and insertion, a ligament's attachments
 const END_TYPES = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
 const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion
+const MANY = 4; // a far end of more parts than this gets a button for its first and its last one
 
 function element( tag, className, text ) {
   const node = document.createElement( tag );
@@ -295,7 +296,11 @@ class RelationsFeature {
     }
     if ( rel.action?.[ lang ] ) text = fill( text, { action: rel.action[ lang ] } );
     // the far end is the row's own title: its slot is left out of the phrase
-    return text.replace( /\{\w+\}/g, '' ).replace( /\s+/g, ' ' ).replace( /[:\s]+$/, '' ).trim();
+    text = text.replace( /\{\w+\}/g, '' ).replace( /\s+/g, ' ' ).replace( /[:\s]+$/, '' ).trim();
+    // what the row is about more closely, where the far end is no more than the whole thing: the belly of a muscle,
+    // the branch of a nerve ("nerve supply · cervical branch" of the platysma, whose far end is the facial nerve)
+    const details = ( view.rels || [ rel ] ).map( ( one ) => one.detail?.[ lang ] ).filter( ( one, i, all ) => one && all.indexOf( one ) === i );
+    return [ text, ...details ].filter( Boolean ).join( ' · ' );
   }
 
   // A far end that the app has in 3D but the page has not loaded: a part of a layer of the view's regions that
@@ -673,7 +678,7 @@ class RelationsFeature {
     }
     const facts = element( 'dl', 'rel-kv' );
     const pair = ( key, value ) => { if ( value ) facts.append( element( 'dt', null, t( key ) ), element( 'dd', null, value ) ); };
-    const places = view.places?.length ? view.places : [ view.place || view.own ];
+    const places = view.places?.length ? view.places : [ view.place || view.at ];
     const where = places.map( ( id ) => this.entityName( id ) ).join( ', ' );
     // (a row of a nerve's, a vessel's or a muscle's card that has no place of its own is about the whole part:
     // "where" would only repeat the card's own name, "Where: femoral artery" on the femoral artery's card)
@@ -685,11 +690,13 @@ class RelationsFeature {
     const note = ( id, own = false ) => {
       const at = this.reach( id );
       if ( ! at ) return;
-      // a whole with its card: one button; else one for each part of the page's model (not the card's own)
+      // a whole with its card: one button; else one for each part of the page's model (not the card's own), but for a
+      // long row of them (the spinous processes of C7 to T12) its two ends
+      const others = ( at.parts || [] ).filter( ( part ) => contentPartId( part ) !== this.cardId );
       const list = at.mark ? [ [ 'mark:' + id, { id, mark: at.mark } ] ]
         : at.card ? [ [ 'card:' + at.card, { id, card: at.card, parts: at.parts } ] ]
         : at.found ? [ [ 'found:' + at.found.id, { id, found: at.found, whole: !! at.whole } ] ]
-          : at.parts.filter( ( part ) => contentPartId( part ) !== this.cardId ).map( ( part ) => [ part, { id, part } ] );
+          : ( others.length > MANY ? [ others[ 0 ], others.at( -1 ) ] : others ).map( ( part ) => [ part, { id, part } ] );
       for ( const [ key, target ] of list ) {
         if ( ! jumps.has( key ) ) jumps.set( key, target );
         if ( own ) far.add( key );
@@ -898,7 +905,8 @@ class RelationsFeature {
     const rows = this.index.relationsFor( id, 'all' );
     const hub = view.rel.type === 'articulates_at' ? view.rel.b : view.other;
     const facing = ( row ) => ( row.side === 'a' ? row.others : [ row.rel.a ] ).some( ( end ) => this.index.chain( end ).includes( from ) );
-    const match = rows.find( ( row ) => row.rel.id === view.rel.id && row.own !== view.own )
+    // (the same stored row, seen from the other end; one row can stand for several stored ones)
+    const match = rows.find( ( row ) => row.own !== view.own && row.rels.some( ( rel ) => view.rels.includes( rel ) ) )
       || rows.find( ( row ) => ( row.other === hub || row.rel.b === hub ) && row.own === target.id && facing( row ) )
       || rows.find( ( row ) => ( row.other === hub || row.rel.b === hub ) && facing( row ) )
       || rows.find( ( row ) => row.other === hub || row.rel.b === hub ) || null;
