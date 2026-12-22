@@ -47,6 +47,11 @@
 }
 :root[data-backdrop][data-calm="vivid"] { --bg-calm: 0.12; }
 :root[data-backdrop][data-calm="soft"] { --bg-calm: 0.6; }
+/* on the dark page a picture at its softest is nearly as dark as a muscle's shaded side: the patch reaches a little
+   further there, so the ends of a tall view (a whole arm) stand on it as well */
+:root[data-backdrop][data-calm="soft"]:not([data-backdrop="cats"]):not([data-theme="light"]) {
+  --bg-patch: radial-gradient(ellipse 68% 62% at 50% 47%, rgba(124, 138, 160, 0.5), rgba(124, 138, 160, 0.36) 40%, rgba(124, 138, 160, 0) 74%);
+}
 /* the words shown while the model loads would stand on the picture: they get the panel's fill */
 :root[data-backdrop]:not([data-backdrop="cats"]) .loading { padding: 8px 14px; border-radius: 12px; background: var(--panel); color: var(--text); }
 
