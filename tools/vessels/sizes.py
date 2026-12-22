@@ -62,7 +62,7 @@ SIZES = {
 
 CAP = {
     # fibular: 3.0 (LOR) ~ 3.7 (CAN) -> 3.3
-    'Fibular artery.r': 3.3,
+    'Fibular artery.r#0,2,3,4': 3.3,
     # descending genicular at its origin: 1.9 (SIL) ~ 1.9 (KOH) -> 2.0 with the pooled 2.07 of a 2026 review
     # (pmc.ncbi.nlm.nih.gov/articles/PMC13761717)
     'Superior medial genicular artery.r#0,1': 2.0,

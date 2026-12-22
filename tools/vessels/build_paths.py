@@ -18,16 +18,18 @@ checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRA
    The sizes are written into Z-Anatomy's lines before anything else reads them (resize), so step 3 rests the tube
    that is drawn on the bones, not the wider one of the source. A branch whose start the thinner parent no longer
    reaches is carried on to the parent's centre line (REACH in sizes.py).
-3. No vessel is left inside a bone (clear.py): where Z-Anatomy's line lies under the surface of this model's bone it
-   is lifted onto the bone, and the ends that sit on it follow. raw_report.json lists what was moved and how far.
+3. Every vessel runs in the layer the textbook gives it (planes.py): a stretch Z-Anatomy has in another layer is led
+   along its textbook course (routes_<region>.py), and every line is moved, no further than needed, out of the bones, the
+   muscles it only passes, the nerves and the other vessels; the ends that sit on it follow. raw_report.json lists what
+   was moved and how far.
 4. Vessels Z-Anatomy lacks, or runs on the wrong side of a bone, are drawn from their textbook course (BUILT,
    built.py), placed on this model's own bones, muscles and ligaments.
 
 Run: /tmp/bvenv/bin/python -I tools/vessels/build_paths.py [ZA_LINES_JSON] [WORKDIR]
      (LAYER=vessel REGION=lower_limb in the environment, as for tools/muscles)
 Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order; under
-     "_cleared": the lines lifted out of bones), WORKDIR/lines.json (per part: per piece: polylines [x, y, z, r]) for
-     the landmark tool."""
+     "_moved": the lines planes.py moved), WORKDIR/lines.json (per part: per piece: polylines [x, y, z, r]) for the
+     landmark tool and the checks."""
 import sys, os, json
 import numpy as np
 
@@ -252,8 +254,8 @@ def reach():
 
 resize()
 reach()
-import clear  # noqa: E402
-za, CLEARED = clear.clear(za, clear.objects_of(PARTS), REGION)      # (everything below reads the lifted lines)
+import clear, planes  # noqa: E402,E401
+za, MOVED = planes.settled(za, clear.objects_of(PARTS), REGION, WORK)      # (everything below reads the moved lines)
 
 if any(x.startswith('built:') for _, pieces in PARTS for x in pieces):
     import built
@@ -268,29 +270,32 @@ if __name__ == '__main__':
         for name in pieces:
             if name.startswith('built:'):
                 ls = BUILT[name[6:]]
+                source = [[name]] * len(ls)
             elif any(c in name for c in '<>+'):
                 ls = [floored(joined(name))]
+                source = [['{}#{}'.format(*span(part)[:2]) for part in name.split('+')]]
             else:
                 # "<object>#1,2": only those lines of the object (Z-Anatomy's order), where one object holds two vessels
                 obj, _, pick = name.partition('#')
                 src = za[obj]['lines']
                 keep = [int(k) for k in pick.split(',')] if pick else list(range(len(src)))
                 km = max(keep, key=lambda k: len(src[k]))
-                order = [km] + [k for k in keep if k != km]
-                ls = [floored(src[k]) for k in order if len(src[k]) > 1]
+                order = [k for k in [km] + [k for k in keep if k != km] if len(src[k]) > 1]
+                ls = [floored(src[k]) for k in order]
+                source = [[f'{obj}#{k}'] for k in order]
             plines[name] = [np.round(np.asarray(l), 6).tolist() for l in ls]
             n0 = t0 = 0
             for l in ls:
                 v, f = tube(l)
                 vs.append(v); fs.append(f + off); off += len(v); n0 += len(v); t0 += len(f)
-            info.append({'object': name, 'vertices': int(n0), 'triangles': int(t0), 'lines': len(ls),
+            info.append({'object': name, 'vertices': int(n0), 'triangles': int(t0), 'lines': len(ls), 'from': source,
                          'built': name.startswith('built:'), 'sized': name in sizes.SIZES, 'capped': name in sizes.CAP})
         raw[pid + '__v'] = np.concatenate(vs)
         raw[pid + '__f'] = np.concatenate(fs).astype(np.int32)
         report[pid] = info
         lines_out[pid] = plines
     np.savez_compressed(os.path.join(WORK, 'raw.npz'), **raw)
-    report['_cleared'] = CLEARED
+    report['_moved'] = MOVED
     json.dump(report, open(os.path.join(WORK, 'raw_report.json'), 'w'), indent=1)
     json.dump(lines_out, open(os.path.join(WORK, 'lines.json'), 'w'))
     print('parts', len(PARTS), 'triangles', sum(len(raw[p + '__f']) for p, _ in PARTS), '->', WORK)

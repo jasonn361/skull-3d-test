@@ -1,0 +1,244 @@
+"""Where the leg's vessels run, for tools/vessels/planes.py: the stretches Z-Anatomy has in another layer than the books.
+
+ROUTES: "<Z-Anatomy object>#<line>" -> {'way': [...], 'on': {...}, 'r': ...}
+   way  points (x, y, z) in metres, app axes, in the order the source draws the line; 'start' / 'end' in front of or behind
+        them when the new course goes right to that end of the line. They were read off horizontal cross sections of this
+        model (bones, muscles, ligaments, nerves) at the heights given, so that the vessel has the neighbours the books
+        name. planes.py settles the line afterwards, so a point need not be exact to the millimetre.
+   on   an end that joins its parent vessel at another place than in the source: 'start' or 'end' -> a point near it
+   r    a widest radius for the whole line (metres)
+THROUGH: "<object>" or "<object>#<line>" -> muscles it may run inside, because the books have it enter or pierce them, or
+   '*' for all; (muscle, height, height) = only there. Every other muscle is kept clear.
+ORDER: "<object>" or "<object>#<line>" -> {'skin': the direction to the skin ('bone' = away from the nearest bone, or a
+   vector), 'over': muscles it runs on the skin side of ('*' = all), 'under': muscles it runs on the bone side of, 'y':
+   the heights this holds for}. A tendon counts as its muscle.
+BESIDE: textbook relations the check measures on the finished vessels:
+   (vessel, (height, height), vessel / bone / muscle / ligament / nerve, at most this many mm from centre line to centre
+   line or to the surface, the relation)
+EXCEPT: what the check accepts: (vessel, structure) with the reason beside it.
+
+The relations: Y Hà Nội, "Mạch máu chi trên và mạch máu chi dưới" (testyhoc.vn), 2.1.1 to 2.1.9; Gray's 1918 through
+Wikipedia; TeachMeAnatomy; VTT pages 173 to 176 ("các tĩnh mạch sâu chạy kèm theo các ĐM cùng tên")."""
+
+ROUTES = {
+    # ---------------------------------------------------------------- thigh
+    # through the opening in adductor magnus, between its two parts, to the back of the femur; then close to the bone,
+    # the capsule and popliteus: "ở trước, từ trên xuống dưới: diện khoeo xương đùi, bao khớp gối và cơ khoeo" (Y Hà Nội)
+    # In the groin it lies in front of pectineus with the deep femoral vein in between (Gray's: "in front of the pectineus,
+    # from which it is separated by the femoral vein and profunda vessels"), so there it is set 4 mm forward
+    'Femoral artery.r#0': {'way': [
+        (-.0505, .8560, .0490), (-.0560, .8480, .0515), (-.0612, .8400, .0525), (-.0655, .8320, .0502), (-.0682, .8240, .0465), (-.0708, .8120, .0415), (-.0728, .8000, .0382)]},
+    'Femoral artery.r#0+': {'way': [(-.0582, .5720, -.0064), (-.0600, .5627, -.0134), 'end']},
+    'Popliteal artery.r#0': {'way': [
+        'start', (-.0600, .5627, -.0134), (-.0618, .5550, -.0190), (-.0660, .5400, -.0262), (-.0715, .5200, -.0315),
+        (-.0742, .5000, -.0340), (-.0748, .4800, -.0390), (-.0750, .4700, -.0440), (-.0756, .4600, -.0508),
+        (-.0776, .4400, -.0580), (-.0785, .4300, -.0605), (-.0795, .4200, -.0618), (-.0812, .4100, -.0640),
+        (-.0825, .4000, -.0622), (-.0835, .3920, -.0597), (-.0848, .3882, -.0572), (-.0882, .3852, -.0518), (-.0922, .3820, -.0478),
+        (-.0946, .3790, -.0478), (-.0950, .3744, -.0484), 'end']},
+    # behind the artery, between it and the tibial nerve, a little lateral above the knee: "tĩnh mạch khoeo ở sau và ngoài
+    # động mạch, thần kinh chày ở sau và ngoài tĩnh mạch" (Y Hà Nội); medial to it at its beginning (Gray's)
+    'Femoral vein.r#0': {'way': ['start', (-.0652, .5685, -.0140), (-.0655, .5800, -.0060)]},
+    'Popliteal vein.r#0': {'way': [
+        'start', (-.0785, .4091, -.0694), (-.0795, .4200, -.0682), (-.0778, .4300, -.0667), (-.0768, .4400, -.0642),
+        (-.0780, .4600, -.0570), (-.0788, .4700, -.0498), (-.0790, .4800, -.0440), (-.0795, .5000, -.0380),
+        (-.0775, .5200, -.0345), (-.0718, .5400, -.0295), (-.0664, .5550, -.0240), (-.0652, .5685, -.0140), 'end']},
+    # "Động mạch đi xuống ... trên bề mặt của cơ lược và cơ khép ngắn ...; từ đây, nó đi xuống trong khe giữa cơ khép dài và
+    # cơ khép lớn" (Y Hà Nội); its last branch pierces adductor magnus
+    'Deep femoral artery.r#0': {'way': [(-.0875, .7000, .0003), (-.0840, .6700, -.0020), (-.0802, .6400, -.0048), (-.0786, .6200, -.0060), (-.0774, .6040, -.0085)]},
+    # in front of its artery, behind adductor longus (Z-Anatomy runs it down the middle of vastus medialis)
+    'Deep femoral vein.r#0': {'way': [
+        'start', (-.0735, .5960, -.0030), (-.0738, .6100, -.0024), (-.0755, .6400, -.0013), (-.0780, .6700, .0022),
+        (-.0815, .7000, .0075), (-.0880, .7300, .0088), (-.0895, .7600, .0125), (-.0885, .7800, .0168),
+        (-.0868, .8000, .0205), (-.0840, .8120, .0245), (-.0777, .8235, .0310), (-.0730, .8290, .0362), (-.0675, .8330, .0415),
+        (-.0610, .8362, .0465), (-.0550, .8385, .0490), 'end']},
+    # "chạy ra ngoài ở sau cơ thẳng đùi" (Y Hà Nội), in front of iliopsoas; the descending branch "chạy xuống ở sau cơ thẳng
+    # đùi", along the front border of vastus lateralis, and joins the knee's network inside that muscle
+    'Lateral circumflex femoral artery.r#0': {'way': ['start', (-.0740, .8309, .0258), (-.0825, .8300, .0270), (-.0912, .8285, .0217), (-.0962, .8262, .0125), (-.1035, .8210, .0062)]},
+    'Lateral circumflex femoral veins.r#0': {'way': [(-.1042, .8252, .0070), (-.0985, .8290, .0125), (-.0932, .8325, .0210), (-.0860, .8370, .0278), (-.0735, .8425, .0332), (-.0625, .8468, .0364), (-.0520, .8500, .0400)]},
+    'Descending branch of lateral circumflex femoral artery#0': {'on': {'start': (-.0962, .8262, .0125)}, 'way': [
+        'start', (-.0962, .8262, .0125), (-.0985, .8180, .0072), (-.1090, .8000, .0058), (-.1205, .7800, .0113), (-.1245, .7600, .0172),
+        (-.1290, .7300, .0235), (-.1315, .7000, .0322), (-.1305, .6700, .0352), (-.1275, .6400, .0362), (-.1225, .6000, .0345),
+        (-.1170, .5800, .0335), (-.1135, .5600, .0325), (-.1095, .5400, .0288), (-.1100, .5250, .0200), (-.1125, .5120, .0080)]},
+    # "chạy vòng ra sau quanh xương đùi ở giữa cơ thắt lưng - chậu và cơ lược", its deep branch "ở trước cơ vuông đùi" (Y Hà
+    # Nội); "between the pectineus and psoas major, then between the obturator externus and adductor brevis" (Gray's). Its
+    # vein goes with it, round the outer border of pectineus to the front (Z-Anatomy runs the vein through that muscle)
+    'Medial circumflex femoral artery.r#0': {'way': [
+        'start', (-.0718, .8336, .0279), (-.0680, .8290, .0272), (-.0625, .8230, .0225), (-.0610, .8180, .0120), (-.0630, .8130, .0000),
+        (-.0665, .8112, -.0110), (-.0720, .8125, -.0195), (-.0770, .8190, -.0238), (-.0815, .8290, -.0278), (-.0870, .8360, -.0288),
+        (-.0925, .8415, -.0297), (-.0970, .8480, -.0282), (-.1001, .8537, -.0234)]},
+    'Medial circumflex femoral veins.r#0': {'on': {'end': (-.0475, .8480, .0470)}, 'way': [
+        (-.1021, .8613, -.0220), (-.0990, .8545, -.0262), (-.0935, .8450, -.0302), (-.0880, .8392, -.0292), (-.0828, .8325, -.0282), (-.0780, .8232, -.0258),
+        (-.0735, .8160, -.0220), (-.0680, .8142, -.0130), (-.0645, .8155, -.0010), (-.0622, .8205, .0115), (-.0632, .8262, .0222),
+        (-.0660, .8350, .0305), (-.0676, .8430, .0350), (-.0676, .8475, .0385), (-.0625, .8500, .0462), (-.0560, .8500, .0452), (-.0510, .8490, .0460), (-.0475, .8480, .0470), 'end']},
+    # ---------------------------------------------------------------- knee
+    # "dưới mặt sâu của các cơ và dây chằng quanh khớp: các động mạch gối trên vòng quanh xương đùi ở trên các lồi cầu, các
+    # động mạch gối dưới vòng quanh đầu trên xương chày" (Y Hà Nội)
+    'Superior medial genicular artery.r#2': {'way': ['start', (-.0745, .5059, -.0345), (-.0655, .5030, -.0300), (-.0555, .4975, -.0212), (-.0535, .4900, -.0130), (-.0570, .4800, -.0010), (-.0580, .4680, .0050)]},
+    'Inferior medial genicular artery.r#0': {'on': {'end': (-.0778, .4370, -.0590)}, 'way': [
+        (-.0590, .4110, -.0050), (-.0500, .4080, -.0180), (-.0440, .4065, -.0310), (-.0438, .4070, -.0440), (-.0510, .4110, -.0560),
+        (-.0620, .4185, -.0625), (-.0720, .4300, -.0615), (-.0778, .4370, -.0590), 'end']},
+    'Inferior lateral genicular artery.r#0': {'on': {'start': (-.0785, .4320, -.0600)}, 'way': [
+        'start', (-.0785, .4320, -.0600), (-.0865, .4325, -.0580), (-.0960, .4305, -.0555), (-.1085, .4275, -.0480), (-.1150, .4268, -.0360),
+        (-.1160, .4280, -.0230), (-.1135, .4315, -.0100), (-.1085, .4375, .0005)]},
+    'Genicular veins.r#1': {'way': ['start', (-.0772, .4460, -.0628), (-.0690, .4365, -.0620), (-.0590, .4235, -.0635), (-.0480, .4155, -.0565), (-.0405, .4115, -.0440), (-.0402, .4110, -.0310)]},
+    'Genicular veins.r#2': {'way': ['start', (-.0772, .4440, -.0632), (-.0870, .4378, -.0595), (-.0970, .4355, -.0570), (-.1095, .4325, -.0495), (-.1165, .4315, -.0370), (-.1178, .4322, -.0230), (-.1165, .4330, -.0090)]},
+    'Genicular veins.r#3': {'way': ['start', (-.0800, .5070, -.0365), (-.0880, .5030, -.0340), (-.0960, .4990, -.0325), (-.1060, .4945, -.0275)]},
+    # ---------------------------------------------------------------- lower leg, front
+    # on the front of the interosseous membrane beside the deep fibular nerve, between tibialis anterior and extensor
+    # digitorum longus, lower down extensor hallucis longus; on the front of the tibia in the lower third; the tendon of
+    # extensor hallucis longus crosses it at the ankle (Y Hà Nội). It comes to the front through the opening the membrane
+    # has at its upper end
+    'Anterior tibial artery.r#0': {'way': [
+        'start', (-.0800, .0850, -.0148), (-.0808, .0960, -.0172), (-.0835, .1080, -.0195), (-.0862, .1200, -.0218), (-.0895, .1350, -.0262),
+        (-.0930, .1500, -.0310), (-.0955, .1700, -.0336), (-.0955, .2000, -.0344), (-.0950, .2200, -.0333), (-.0945, .2500, -.0291),
+        (-.0962, .2700, -.0275), (-.0970, .2900, -.0265), (-.0975, .3100, -.0262), (-.0990, .3300, -.0268), (-.1010, .3450, -.0280),
+        (-.1030, .3550, -.0292), (-.1042, .3640, -.0318), (-.1032, .3725, -.0362), (-.1000, .3780, -.0425), (-.0968, .3822, -.0465), (-.0910, .3850, -.0500), 'end']},
+    'Anterior tibial veins.r#0': {'way': [
+        (-.0935, .1300, -.0262), (-.0988, .1500, -.0296), (-.1005, .1700, -.0325), (-.1002, .2000, -.0330), (-.1003, .2200, -.0312), (-.1030, .2500, -.0296),
+        (-.1045, .2700, -.0297), (-.1050, .2900, -.0300), (-.1050, .3100, -.0305), (-.1050, .3300, -.0308), (-.1048, .3450, -.0304), (-.1060, .3560, -.0318),
+        (-.1032, .3665, -.0355), (-.0985, .3700, -.0412), (-.0948, .3744, -.0428), (-.0908, .3785, -.0442), (-.0868, .3820, -.0515),
+        (-.0815, .3855, -.0572), (-.0785, .3880, -.0592), (-.0772, .3920, -.0610), (-.0765, .4000, -.0632), (-.0785, .4091, -.0694), 'end']},
+    'Dorsalis pedis artery.r#0': {'way': [(-.0800, .0700, .0125), (-.0818, .0752, .0000), (-.0815, .0790, -.0080), (-.0800, .0850, -.0148), 'end']},
+    # ---------------------------------------------------------------- lower leg, back
+    # behind tibialis posterior, then flexor digitorum longus, in front of soleus, the tibial nerve lateral to it (Y Hà
+    # Nội); its vein between it and the nerve, the order the books teach behind the medial malleolus (tibialis posterior,
+    # flexor digitorum longus, artery, vein, nerve, flexor hallucis longus). It ends "ở điểm cách đều mắt cá trong và củ gót
+    # trong", beneath abductor hallucis, on the skin side of the flexor tendons (Z-Anatomy runs it on their bone side)
+    'Posterior tibial artery.r#0': {'way': [
+        'start', (-.0950, .3744, -.0484), (-.0912, .3600, -.0474), (-.0868, .3450, -.0452), (-.0808, .3100, -.0452), (-.0765, .2700, -.0470),
+        (-.0752, .2500, -.0478), (-.0735, .2200, -.0530), (-.0728, .2000, -.0545), (-.0702, .1700, -.0580), (-.0678, .1500, -.0602),
+        (-.0640, .1200, -.0618), (-.0636, .1050, -.0612), (-.0615, .0980, -.0625), (-.0598, .0880, -.0626), (-.0580, .0780, -.0622), (-.0566, .0680, -.0632),
+        (-.0556, .0600, -.0642), (-.0563, .0520, -.0632), (-.0583, .0450, -.0600), (-.0597, .0415, -.0560), 'end']},
+    'Posterior tibial veins.r#0': {'way': [
+        'start', (-.0592, .0405, -.0592), (-.0585, .0450, -.0626), (-.0572, .0520, -.0660), (-.0576, .0600, -.0672), (-.0592, .0680, -.0662),
+        (-.0614, .0780, -.0648), (-.0636, .0880, -.0648), (-.0650, .0980, -.0648), (-.0660, .1050, -.0632), (-.0682, .1200, -.0615), (-.0727, .1500, -.0600), (-.0752, .1700, -.0583), (-.0772, .2000, -.0550),
+        (-.0778, .2200, -.0535), (-.0808, .2500, -.0485), (-.0815, .2700, -.0465), (-.0858, .3100, -.0478), (-.0918, .3450, -.0462), (-.0920, .3560, -.0436),
+        (-.0895, .3650, -.0434), (-.0906, .3740, -.0430), (-.0908, .3785, -.0442), 'end']},
+    # "đi chếch ra ngoài tới xương mác rồi đi xuống, lúc đầu giữa cơ chày sau và cơ gấp ngón cái dài, sau đó dưới sự che phủ của
+    # cơ gấp ngón cái dài", then behind the lower tibiofibular joint (Y Hà Nội); Z-Anatomy runs it behind that muscle, in soleus
+    'Fibular artery.r#0': {'way': [
+        'start', (-.0950, .3744, -.0484), (-.0990, .3600, -.0484), (-.1012, .3450, -.0485), (-.1013, .3100, -.0484), (-.1012, .2900, -.0450),
+        (-.1000, .2700, -.0432), (-.0992, .2500, -.0425), (-.0968, .2200, -.0408), (-.0950, .2000, -.0402), (-.0928, .1700, -.0408),
+        (-.0936, .1500, -.0408), (-.0928, .1350, -.0440), (-.0925, .1200, -.0480), (-.0918, .1050, -.0590), (-.0918, .0900, -.0640)]},
+    # its perforating branch: "xuyên qua màng gian cốt ở trên mắt cá ngoài khoảng 5 cm để đi vào ngăn mạc cẳng chân trước"
+    'Fibular artery.r#1': {'on': {'start': (-.0925, .1200, -.0480)}, 'way': [
+        'start', (-.0925, .1200, -.0480), (-.0945, .1130, -.0435), (-.0962, .1065, -.0365), (-.0985, .0980, -.0285), (-.1005, .0880, -.0235), 'end']},
+    'Fibular artery.r#3': {'way': ['start', (-.0934, .1450, -.0415), (-.0955, .1380, -.0600), (-.1000, .1250, -.0630), 'end']},
+    'Fibular artery.r#4': {'way': ['start', (-.0934, .1780, -.0405), (-.0975, .1720, -.0570), (-.1045, .1560, -.0600), (-.1080, .1380, -.0500), 'end']},
+    'Fibular veins.r#0': {'r': .0016, 'way': [
+        (-.0875, .0900, -.0655), (-.0882, .1050, -.0625), (-.0898, .1200, -.0535), (-.0905, .1350, -.0498), (-.0915, .1500, -.0456), (-.0888, .1700, -.0432),
+        (-.0905, .2000, -.0428), (-.0925, .2200, -.0425), (-.0953, .2500, -.0430), (-.0950, .2700, -.0448), (-.0970, .2900, -.0490), (-.0990, .3100, -.0528),
+        (-.0985, .3300, -.0530), (-.0975, .3450, -.0515), (-.0955, .3560, -.0468), 'end'], 'on': {'end': (-.0955, .3580, -.0455)}},
+    # ---------------------------------------------------------------- foot
+    # "lúc đầu động mạch nằm giữa xương gót và cơ giạng ngón cái, sau đó giữa cơ gấp các ngón chân ngắn và cơ vuông gan chân"
+    'Lateral plantar artery.r#0': {'way': [
+        'start', (-.0597, .0415, -.0560), (-.0602, .0370, -.0508), (-.0628, .0335, -.0452), (-.0670, .0310, -.0388), (-.0702, .0292, -.0335),
+        (-.0738, .0260, -.0285), (-.0790, .0242, -.0252), (-.0870, .0230, -.0222), (-.0950, .0215, -.0180), (-.1033, .0206, -.0113), 'end']},
+    'Lateral plantar veins.r#0': {'way': [
+        'start', (-.1023, .0157, -.0111), (-.0940, .0200, -.0155), (-.0860, .0222, -.0195), (-.0775, .0236, -.0225), (-.0722, .0256, -.0258), (-.0688, .0282, -.0312),
+        (-.0655, .0300, -.0372), (-.0615, .0320, -.0448), (-.0598, .0355, -.0528), (-.0592, .0405, -.0592), 'end']},
+    # "lúc đầu nó được che phủ bởi cơ giạng ngón cái, sau đó đi giữa cơ này và cơ gấp các ngón chân ngắn", on the inner side
+    # of the two long flexor tendons
+    'Medial plantar artery.r#0': {'way': [
+        (-.0622, .0388, .0020), (-.0630, .0382, -.0070), (-.0630, .0377, -.0145), (-.0630, .0373, -.0220), (-.0618, .0369, -.0290), (-.0601, .0366, -.0360),
+        (-.0588, .0362, -.0430), (-.0588, .0382, -.0505), (-.0597, .0415, -.0560), 'end']},
+    'Medial plantar veins.r#0': {'way': [
+        (-.0628, .0348, .0010), (-.0648, .0355, -.0075), (-.0652, .0355, -.0145), (-.0652, .0348, -.0220), (-.0640, .0342, -.0290), (-.0622, .0337, -.0360),
+        (-.0608, .0332, -.0435), (-.0598, .0355, -.0528), (-.0592, .0405, -.0592), 'end']},
+    # ---------------------------------------------------------------- buttock
+    # "đi qua khuyết ngồi lớn tới vùng mông" below piriformis; "đi xuống giữa mấu chuyển lớn và củ ngồi cùng với các thần kinh
+    # ngồi và bì đùi sau, ở trước cơ mông lớn, tới tận phần trên của đùi" (Y Hà Nội), medial to the sciatic nerve
+    'Inferior gluteal artery.r#0': {'way': [
+        (-.0405, .9000, -.0315), (-.0425, .8880, -.0385), (-.0440, .8780, -.0470), (-.0450, .8700, -.0560), (-.0462, .8620, -.0640), (-.0480, .8480, -.0680),
+        (-.0520, .8300, -.0688), (-.0553, .8180, -.0660), (-.0575, .8090, -.0640), 'end']},
+    'Inferior gluteal veins.r#0': {'way': [
+        'start', (-.0535, .8090, -.0655), (-.0515, .8180, -.0675), (-.0482, .8300, -.0702), (-.0442, .8480, -.0695), (-.0425, .8620, -.0660), (-.0412, .8700, -.0580),
+        (-.0400, .8780, -.0495), (-.0385, .8890, -.0410), (-.0372, .9000, -.0345)]},
+    # the deep branch "đi giữa các cơ mông nhỡ và nhỏ" with the superior gluteal nerve
+    'Superior gluteal artery.r#3': {'way': ['start', (-.0622, .9178, -.0527), (-.0672, .9225, -.0445), (-.0745, .9310, -.0388), (-.0800, .9420, -.0362), (-.0850, .9549, -.0335), 'end']},
+    'Superior gluteal artery.r#4': {'way': ['start', (-.0622, .9178, -.0527), (-.0690, .9180, -.0440), (-.0780, .9190, -.0396), (-.0850, .9180, -.0390), 'end']},
+    'Superior gluteal veins.r#3': {'way': ['start', (-.0835, .9545, -.0362), (-.0780, .9410, -.0395), (-.0725, .9300, -.0420), (-.0650, .9210, -.0480), (-.0599, .9158, -.0539), 'end']},
+    'Superior gluteal veins.r#4': {'way': ['start', (-.0845, .9150, -.0400), (-.0770, .9155, -.0408), (-.0680, .9150, -.0460), (-.0599, .9158, -.0539), 'end']},
+}
+
+THROUGH = {
+    # "descends in the substance of the vastus medialis" (Gray's, of the descending genicular artery's articular branch)
+    'Superior medial genicular artery.r#0': ['vastus_medialis'],
+    'Superior medial genicular artery.r#1': ['vastus_medialis'],
+    'Superior medial genicular artery.r#2': ['vastus_medialis'],                  # (deep to it, on the bone, where the muscle lies on the bone)
+    'Genicular veins.r': ['vastus_medialis', 'vastus_lateralis', 'tibialis_anterior'],
+    'Patellar anastomosis.r': ['tibialis_anterior', 'vastus_lateralis', 'vastus_medialis'],   # (the recurrent artery "ascends in the tibialis anterior")
+    'Deep femoral artery.r': ['adductor_magnus'],                                 # its end, the fourth perforating artery
+    'Lateral circumflex femoral artery.r': ['vastus_lateralis', 'vastus_intermedius'],        # "xuyên qua cơ rộng ngoài"
+    'Lateral circumflex femoral veins.r': ['vastus_lateralis', 'vastus_intermedius'],
+    'Descending branch of lateral circumflex femoral artery': ['vastus_lateralis'],           # "tiếp nối trong cơ này"
+    # they pass beneath the tendinous arch between the two heads of soleus, where the model's muscle has no opening
+    'Popliteal artery.r': [('soleus', .390, .374)], 'Posterior tibial artery.r': [('soleus', .390, .374)], 'Anterior tibial artery.r': [('soleus', .390, .374)],
+    'Popliteal vein.r': [('soleus', .390, .374)], 'Posterior tibial veins.r': [('soleus', .390, .374)], 'Anterior tibial veins.r': [('soleus', .390, .374)],
+    'built:circumflex_fibular_branch': ['soleus', 'fibularis_longus'],            # round the neck of the fibula, where both arise from the bone
+    'built:perforating_arteries': '*',                                            # they pierce the adductors at the linea aspera
+    'built:perforating_veins': '*',
+    'Middle genicular artery.r': ['gastrocnemius', 'plantaris'],                  # (the sural arteries: they end in these muscles)
+    'Fibular artery.r#3': '*', 'Fibular artery.r#4': '*',                         # muscular branches
+    'Superior gluteal artery.r': ['gluteus_medius', 'gluteus_maximus', 'gluteus_minimus'],
+    'Superior gluteal veins.r': ['gluteus_medius', 'gluteus_maximus', 'gluteus_minimus'],
+    'Inferior gluteal artery.r#1': '*', 'Inferior gluteal artery.r#2': '*',       # muscular branches
+    'Inferior gluteal veins.r#1': '*', 'Inferior gluteal veins.r#2': '*',
+    'Obturator artery.r': ['obturator_externus', 'obturator_internus'],
+    'Perforating branches of plantar metatarsal arteries.r': ['dorsal_interossei', 'plantar_interossei'],
+    'Plantar metatarsal arteries.r': ['dorsal_interossei', 'plantar_interossei'],
+    'Dorsal metatarsal arteries.r': ['dorsal_interossei'],
+    'Deep plantar artery.r': ['dorsal_interossei'],                               # "giữa hai đầu cơ gian cốt mu chân thứ nhất"
+    'Intercapitular veins of foot.r': '*',                                        # (from the sole to the back of the foot between the metatarsal heads)
+}
+
+# the back of the foot looks up, forward and a little to the side; the sole looks down
+BACK, SOLE = (-.15, .94, .30), (0.0, -1.0, 0.0)
+EXTENSORS = ['extensor_digitorum_longus', 'extensor_digitorum_brevis', 'extensor_hallucis_longus', 'extensor_hallucis_brevis', 'fibularis_tertius', 'tibialis_anterior']
+INTEROSSEI = ['dorsal_interossei', 'plantar_interossei']
+FLEXORS = ['flexor_digitorum_longus', 'flexor_digitorum_brevis', 'quadratus_plantae', 'lumbricals', 'adductor_hallucis', 'flexor_hallucis_longus']
+
+ORDER = {
+    # under the skin, so on everything: "các tĩnh mạch nông: nằm trong lớp mỡ dưới da" (VTT, Y Hà Nội)
+    'Great saphenous vein.r': {'skin': 'bone', 'over': '*'},
+    'Small saphenous vein.r': {'skin': 'bone', 'over': '*', 'y': (0.0, .400)},     # (then it goes in between the heads of gastrocnemius)
+    'Dorsal venous arch of foot.r': {'skin': BACK, 'over': '*'},
+    'Dorsal metatarsal veins.r': {'skin': BACK, 'over': '*'},
+    'Dorsal digital veins of foot.r': {'skin': BACK, 'over': EXTENSORS},
+    'Superficial epigastric artery.r': {'skin': 'bone', 'over': '*'},
+    'Superficial epigastric vein.r': {'skin': 'bone', 'over': '*'},
+    'Superficial external pudendal artery.r': {'skin': 'bone', 'over': '*'},
+    'External pudendal veins.r': {'skin': 'bone', 'over': '*'},
+    # the back of the foot: on the bones and the dorsal interossei, beneath the tendons
+    'Dorsalis pedis artery.r': {'skin': BACK, 'under': ['extensor_hallucis_brevis']},
+    'Lateral tarsal artery.r': {'skin': BACK, 'under': ['extensor_digitorum_brevis', 'extensor_hallucis_brevis', 'extensor_digitorum_longus', 'fibularis_tertius']},
+    'Arcuate artery.r': {'skin': BACK, 'under': EXTENSORS},
+    'Dorsal metatarsal arteries.r': {'skin': BACK, 'over': INTEROSSEI, 'under': EXTENSORS},
+    # the sole: the deep arch and its branches on the interossei, beneath the flexor tendons and adductor hallucis
+    'Plantar arch.r': {'skin': SOLE, 'over': INTEROSSEI, 'under': FLEXORS},
+    'Plantar venous arch.r': {'skin': SOLE, 'over': INTEROSSEI, 'under': FLEXORS},
+    'Plantar metatarsal arteries.r': {'skin': SOLE, 'over': INTEROSSEI, 'under': FLEXORS},
+    'Plantar metatarsal veins.r': {'skin': SOLE, 'over': INTEROSSEI, 'under': FLEXORS},
+    'Lateral plantar artery.r': {'skin': SOLE, 'over': ['quadratus_plantae', 'flexor_digitorum_longus'], 'under': ['flexor_digitorum_brevis', 'abductor_hallucis']},
+    'Lateral plantar veins.r': {'skin': SOLE, 'over': ['quadratus_plantae', 'flexor_digitorum_longus'], 'under': ['flexor_digitorum_brevis', 'abductor_hallucis']},
+}
+
+BESIDE = [
+    ('artery.anterior_tibial', (.350, .190), 'lig.interosseous_membrane_leg', 5.0, 'its upper two thirds run on the front of the interosseous membrane'),
+    ('artery.anterior_tibial', (.360, .120), 'nerve.deep_fibular', 10.0, 'it runs with the deep fibular nerve'),
+    ('vein.anterior_tibial', (.360, .130), 'artery.anterior_tibial', 12.0, 'a deep vein runs with the artery of its name'),
+    ('artery.fibular', (.330, .130), 'fibula', 8.0, 'it runs down beside the fibula'),
+    ('vein.fibular', (.340, .060), 'artery.fibular', 9.0, 'a deep vein runs with the artery of its name'),
+    ('vein.posterior_tibial', (.360, .060), 'artery.posterior_tibial', 9.0, 'a deep vein runs with the artery of its name'),
+    ('artery.posterior_tibial', (.340, .120), 'nerve.tibial', 14.0, 'it runs with the tibial nerve'),
+    ('vein.popliteal', (.555, .400), 'artery.popliteal', 9.0, 'the vein lies on the artery'),
+    ('vein.femoral', (.880, .570), 'artery.femoral', 16.0, 'the vein lies beside, then behind the artery'),
+    ('vein.deep_femoral', (.815, .610), 'artery.deep_femoral', 12.0, 'a deep vein runs with the artery of its name'),
+]
+
+EXCEPT = [
+    # the nerve model's fault, not the vein's: it runs the saphenous nerve medial to the femoral vessels in the groin
+    ('vein.femoral', 'nerve.saphenous'),
+    # and the femoral nerve behind the femoral artery instead of lateral to it, where the deep femoral vein has to cross
+    ('vein.deep_femoral', 'nerve.femoral'), ('vein.medial_circumflex_femoral', 'nerve.femoral'),
+]

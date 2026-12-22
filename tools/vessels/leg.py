@@ -64,7 +64,7 @@ ARTERIES = [
     # động mạch chày sau
     ('artery.posterior_tibial_r', ['Popliteal artery.r#0>Anterior tibial artery.r+Posterior tibial artery.r',
                                    'built:circumflex_fibular_branch', 'Calcaneal branches of posterior tibial artery.r']),
-    ('artery.fibular_r', ['Fibular artery.r', 'Calcaneal branches of fibular artery.r']),
+    ('artery.fibular_r', ['Fibular artery.r#0,2,3,4', 'Fibular artery.r#1', 'Calcaneal branches of fibular artery.r']),
     # động mạch gan chân trong, động mạch gan chân ngoài
     ('artery.medial_plantar_r', ['Medial plantar artery.r', 'Superficial branch of medial plantar artery.r']),
     ('artery.lateral_plantar_r', ['Lateral plantar artery.r']),

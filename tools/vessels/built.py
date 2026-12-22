@@ -15,7 +15,7 @@ leg (lower_limb):
   medial_tarsal_arteries
 
 Used by build_paths.py:  BUILT = built.lines(za, REGION, sized, spline)  ->  {id: [polyline [x, y, z, r], ...]}
-(za = Z-Anatomy's lines after clear.py, so a line drawn here starts on its parent where the parent is finally drawn).
+(za = Z-Anatomy's lines after planes.py, so a line drawn here starts on its parent where the parent is finally drawn).
 Run on its own it prints, for every line drawn, its length and how close its tube comes to a bone outside its parent
 vessel, and fails when one cuts into a bone:
     LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python -I tools/vessels/built.py [CLEARED_ZA_LINES_JSON]
@@ -116,12 +116,13 @@ class Leg:
         art, vein = [], []
         for k in range(4):
             a = self.z('Perforating femoral arteries.r', k)
+            a[0, :3] = dfa[nearest_i(dfa, a[0]), :3]      # (planes.py has moved the parent since)
             P = self.round_bone('femur', a[0], -135.0, a[-1, 1], 0.0020, 0.0030, a_hug=-45.0)
             parent = dfa[nearest_i(dfa, a[0]), 3]
             ra = np.maximum(np.minimum(np.interp(arc(P) / arc(P)[-1], arc(a) / arc(a)[-1], a[:, 3]), parent), THIN)
             art.append(np.column_stack([P, ra]))
             v = self.z('Perforating veins.r', k)          # (Z-Anatomy lists a vein from its far end to the deep femoral vein)
-            join = v[-1, :3]
+            join = dfv[nearest_i(dfv, v[-1]), :3]
             rv = float(np.median(v[:, 3]))
             gap = float(np.median(ra)) + rv + 0.0004
             off = gap if join[1] > a[0, 1] else -gap      # (on the side of the artery its junction is on, so they do not cross)

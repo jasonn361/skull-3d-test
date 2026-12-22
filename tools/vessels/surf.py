@@ -13,6 +13,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FILES = {
     'lower_limb': {'bones': ['models/lower_limb/lower_limb_full.glb'],
                    'soft': ['models/lower_limb_muscles/muscles_full.glb', 'models/lower_limb_ligaments/ligaments_full.glb'],
+                   'nerves': ['models/lower_limb_nerves/nerves_full.glb'],
                    'landmarks': 'models/lower_limb/landmarks.json'},
 }
 
@@ -32,13 +33,11 @@ class Surf:
     def closest(self, pts, k=20):
         pts = np.atleast_2d(np.asarray(pts, float))
         _, idx = self.tree.query(pts, k=min(k, len(self.tri)))
-        best, bd = np.zeros_like(pts), np.full(len(pts), np.inf)
-        for j in range(idx.shape[1]):
-            q = closest_on_triangles(pts, self.tri[idx[:, j]])
-            d = np.linalg.norm(q - pts, axis=1)
-            m = d < bd
-            best[m], bd[m] = q[m], d[m]
-        return best, bd
+        n, k = idx.shape
+        q = closest_on_triangles(np.repeat(pts, k, axis=0), self.tri[idx.ravel()]).reshape(n, k, 3)
+        d = np.linalg.norm(q - pts[:, None], axis=2)
+        r, j = np.arange(n), d.argmin(axis=1)
+        return q[r, j], d[r, j]
 
     def inside(self, pts):
         pts = np.atleast_2d(np.asarray(pts, float))
@@ -104,7 +103,7 @@ class Model:
             self.g.update(glb(f))
 
     def mesh(self, name):
-        for k in (name, name + '_r', 'muscle.' + name + '_r', 'lig.' + name + '_r'):
+        for k in (name, name + '_r', 'muscle.' + name + '_r', 'lig.' + name + '_r', 'nerve.' + name + '_r'):
             if k in self.g:
                 return self.g[k]
         raise KeyError(name)
