@@ -1438,6 +1438,10 @@ export const CHECKS = [
   {
     id: 'regions', title: 'Every region opens with its model and no errors', orientations: [ 'portrait' ],
     async run( t ) {
+      // (every region, every pair and all together, each with every choice of layers: the parts list has its headings)
+      const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
+      const trees = spawnSync( process.execPath, [ path.join( repo, 'tests', 'parts_trees.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( trees.status === 0, 'data: no view\'s parts list falls back to plain groups (tests/parts_trees.mjs)', ( trees.stdout || trees.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
       t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
       for ( const id of ids ) {

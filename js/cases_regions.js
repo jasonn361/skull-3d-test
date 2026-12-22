@@ -27,7 +27,7 @@ export async function runCases( app, { check, stage, out } ) {
   const choice = window.SkullMix?.selectionOf( REGISTRY, section.id ) || { regions: [ section.id ], layers: [ 'bone' ] };
   const ready = regions.filter( ( r ) => r.status === 'ready' );
   const coming = regions.filter( ( r ) => r.status !== 'ready' );
-  const other = SECTIONS.find( ( s ) => s.id !== section.id && ! s.members && ! choice.regions.includes( s.id ) );
+  const other = SECTIONS.find( ( s ) => s.id !== section.id && ( ! s.members || s.base ) && ! choice.regions.includes( s.id ) );
   const lang = getLang();
   const button = $( 'section-btn' ), panel = $( 'section-list' );
 

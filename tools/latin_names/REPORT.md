@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1770 entities have a Latin name; 165 have none (TA98 has no term, or held).
+1791 entities have a Latin name; 166 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -147,6 +147,7 @@
 - point.sella: sella (S)
 - scapula.spinoglenoid_notch: spinoglenoid notch
 - space.anatomical_snuffbox: anatomical snuffbox
+- stapes.neck: neck of stapes
 - surface.chin_lower_lip: skin of the chin and lower lip
 - teeth.lower_anterior: lower front teeth
 - teeth.lower_canine.distal_lingual_fossa: distolingual fossa

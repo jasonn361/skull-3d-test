@@ -1,0 +1,56 @@
+{
+ "version": 2,
+ "section": {
+  "id": "ear_bones"
+ },
+ "label": {
+  "vi": "Chuỗi xương con",
+  "en": "Auditory ossicles"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "ear",
+   "label": {
+    "vi": "Tai",
+    "en": "Ear"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "bone",
+     "children": [
+      {
+       "kind": "group",
+       "id": "middle_ear",
+       "card": "middle_ear",
+       "label": {
+        "vi": "Tai giữa",
+        "en": "Middle ear"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "auditory_ossicles",
+         "card": "auditory_ossicles",
+         "label": {
+          "vi": "Chuỗi xương con",
+          "en": "Auditory ossicles"
+         },
+         "children": [
+          "malleus_r",
+          "malleus_l",
+          "incus_r",
+          "incus_l",
+          "stapes_r",
+          "stapes_l"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
