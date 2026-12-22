@@ -2278,6 +2278,7 @@ function updateInsets( animate = true, framing = true ) {
   if ( changed && framing && ! viewer.testing && viewer.level ) {
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
+    else if ( viewer.placed && viewer.placed.part === viewer.selected ) viewer.placed.again( animate ? 350 : 0 );
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
   // the drawer floats over it); the floating "Put back" first (the arrows keep clear of it)

@@ -3,6 +3,7 @@
 import * as L from './lib.mjs';
 import { carriedCheck, movedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
+import { markNow, markRest } from './mark_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
@@ -3164,6 +3165,73 @@ export const CHECKS = [
         t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
         await ctx.close();
       } ].map( ( f ) => f() ) );
+    },
+  },
+  {
+    // (person 2026-12-22: "The show on model button somwthimes does not move the camera to the labdmark") A landmark is
+    // opened, the model turned away and its button tapped: the landmark is in the free part of the picture then, large
+    // enough to make out and not hidden by other parts. Each view has the kinds that failed: an item over several bones
+    // beside other regions (the camera showed the hips for the neck's curve), after another landmark's bone was shown
+    // alone and with a spread on; a small place of a rib (a dot on the whole rib cage); a place at the end of a long bone
+    // (under the layer buttons); a landmark opened from the list while another one's button was pressed.
+    id: 'showmark', title: '"Show on model" brings the camera to the landmark',
+    async run( t ) {
+      const CURVES = [ 'cervical', 'thoracic', 'lumbar', 'sacral' ].map( ( x ) => 'column.' + x + '_curvature' );
+      const ALL = 'mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone';
+      // [ view, landmarks, the least CSS px2 of them (0: joint surfaces that face each other), parts picked before each ]
+      const VIEWS = [
+        [ 'vertebral_column', CURVES, 40 ],
+        [ ALL, CURVES, 40 ],
+        [ ALL, [ 'joint.atlanto_occipital', 'joint.elbow', 'joint.tarsometatarsal_4_5', 'space.lesser_sciatic_foramen' ], 0, [ 'mandible', 'femur_r' ] ],
+        [ 'thorax', [ 'rib_7_r.tubercle', 'rib_7_r.crest_of_head', 'rib_6_l.tubercle' ], 300 ],
+        [ 'lower_limb', [ 'fibula.head', 'femur.fovea', 'femur.greater_trochanter' ], 300 ],
+      ];
+      const one = async ( [ sec, cards, least, before ] ) => {
+        const { ctx, page } = await t.open( '?section=' + sec );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.landmarks?.regions && window.skullApp.viewer.level && window.skullApp.viewer.treesReady, null, { timeout: 90000 } );
+        await page.evaluate( () => { const app = window.skullApp; app.viewer.renderer.render = () => {}; app.landmarks.setDepth( 'all' ); } );   // (only the camera is read)
+        const open = ( card ) => page.evaluate( ( card ) => { const lm = window.skullApp.landmarks, e = lm.byId.get( card ) || lm.byCard.get( card )?.[ 0 ]; return !! e && lm.select( e.id, { source: 'tree' } ); }, card );
+        const press = async () => { const b = page.locator( '.landmark-show' ); await b.scrollIntoViewIfNeeded(); await b.tap(); await page.evaluate( markRest ); return page.evaluate( markNow ); };
+        const turn = () => page.evaluate( () => window.skullApp.viewer.nudge( 2.2, - 0.2 ) );
+        const right = ( m ) => !! m && m.in >= 0.95 && m.px >= least && ( m.seen === null || ! least || m.seen >= 0.5 );
+        const name = ( card ) => sec.replace( ALL, 'all regions' ) + ', ' + card;
+        for ( const card of cards ) {
+          for ( const part of before || [] ) { await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), part ); await page.evaluate( markRest ); }
+          const there = await open( card );
+          await page.evaluate( markRest );
+          const first = await page.evaluate( markNow );
+          await turn(); await page.evaluate( markRest );
+          const m = await press();
+          t.ok( there && right( first ) && right( m ), name( card ) + ': in the picture when it is opened and after "Show on model"', JSON.stringify( [ first, m ] ) );
+        }
+        if ( sec === 'thorax' ) {
+          // the last one's button is pressed: another landmark's own is not, so its first tap brings the camera
+          await open( cards[ 0 ] ); await page.evaluate( markRest );
+          const fresh = await page.evaluate( markNow );
+          await turn(); await page.evaluate( markRest );
+          const m = await press();
+          t.ok( ! fresh.pressed && m.pressed && right( m ), 'a landmark opened while another is shown alone: the first tap on its button moves the camera', JSON.stringify( [ fresh, m ] ) );
+          // the iPad is turned: the landmark stays in the free part of the picture
+          const size = page.viewportSize();
+          await page.setViewportSize( { width: size.height, height: size.width } ); await page.waitForTimeout( 500 ); await page.evaluate( markRest );
+          const round = await page.evaluate( markNow );
+          t.ok( round.in >= 0.95 && round.px >= least / 2, 'the iPad turned: the landmark is still in the picture', JSON.stringify( round ) );
+        }
+        if ( sec === ALL && before ) {
+          // a landmark that its neighbours cover has its bone shown alone; an item over several bones opened next has them all
+          const alone = await page.evaluate( async () => {
+            const { viewer: v, landmarks: lm } = window.skullApp;
+            for ( const e of lm.byId.values() ) if ( e.card.whole !== true && /^(femur|humerus|sphenoid)/.test( e.part ) ) { v.showAll(); if ( lm.pins.covered( e.id, lm.pins.focusPose( e.id, { asked: true } ) ) && lm.select( e.id, { source: 'tree', ms: 0 } ) && v.shownCount() === 1 ) return e.id; }
+            return null; } );
+          await page.evaluate( markRest );
+          await open( 'joint.elbow' ); await page.evaluate( markRest );
+          const m = await page.evaluate( markNow );
+          t.ok( !! alone && right( m ) && m.shown > 100, 'after a landmark whose bone was shown alone (' + alone + '): all bones are back and the elbow is in the picture', JSON.stringify( m ) );
+        }
+        await ctx.close();
+      };
+      for ( let i = 0; i < VIEWS.length; i += 2 ) await Promise.all( VIEWS.slice( i, i + 2 ).map( one ) );
     },
   },
   {

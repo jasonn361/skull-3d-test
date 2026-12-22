@@ -447,7 +447,7 @@ export class Viewer {
         // start when it drew none), not this moment, which can be a frame or more later; a tap
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
-        this.tween = null; this.focusId = null; this.framed = false;
+        this.tween = null; this.focusId = null; this.framed = false; this.placed = null;
         // a sideways move by her while a part is selected: the pivot lets the view be at once
         if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
       }
@@ -460,7 +460,7 @@ export class Viewer {
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
-      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
+      this._held = { focusId: this.focusId, framed: this.framed, placed: this.placed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
         up: this.camera.up.clone(), flipped: this.flipped };
     } );
     controls.addEventListener( 'end', () => {
@@ -476,6 +476,9 @@ export class Viewer {
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
+    // the camera sits on a place of a part (js/feat_landmarks.js look): { part, again( ms ) }, until any other flight or
+    // the user moves it. Meanwhile keepInView leaves it there, and again() keeps the place in the free area when that changes.
+    this.placed = null;
     // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
     this.keeping = false;
     this._viewName = null; // the marked view (see viewName)
@@ -1638,13 +1641,14 @@ export class Viewer {
   // "Only this": the part on its own, in the middle of the free area and filling it, seen from
   // the side it was seen from; from then on the camera turns about the part's own middle. The
   // parts shown from now on are kept: a pick from the list adds to them (see frameShown).
-  isolate( id ) {
+  // (ids: the parts that stay with it)
+  isolate( id, ids = [ id ] ) {
     if ( ! this.parts.has( id ) ) return;
     const dir = this._direction();
     // (person, 2026-12-17: in a view with layers, "only this" hides only the other parts of the part's own
     // kind: a muscle's other muscles, a bone's other bones; the other layers stay as their toggles have them)
     const kind = this._spreadKind( id );
-    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
+    for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = ! ids.includes( k );
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
     this.applyVisibility();
@@ -1790,7 +1794,7 @@ export class Viewer {
     if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
     const id = pick();
     if ( offMoved ) { this.offset = off; this._applyOffset(); }
-    const marker = !! ( h.framed || h.focusId );
+    const marker = !! ( h.framed || h.focusId || h.placed );
     if ( h.tween || ! marker ) {
       // back to the camera of this moment, its world matrix up to date for the next frame and pick
       cam.position.copy( pos );
@@ -1814,6 +1818,7 @@ export class Viewer {
     } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
     this.focusId = h.focusId;
     this.framed = h.framed;
+    this.placed = h.placed;
     if ( draw ) this.requestRender( true );
     return id;
   }
@@ -2528,6 +2533,7 @@ export class Viewer {
     if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
     if ( i < 0 ) a.slideBase.delete( a.id );
     a.hand = true; a.handAt.set( a.id, ++ a.seq );
+    this.placed = null; // (she moves the part: keepInView follows it again)
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
     if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
@@ -2574,6 +2580,7 @@ export class Viewer {
     a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
     this._forgetHand( id, sb.to.get( id ) );
     a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
+    this.placed = null;
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
       const from = new Map();
@@ -2690,6 +2697,7 @@ export class Viewer {
     this._kivWant = false;
     clearTimeout( this._kivTimer );
     if ( ! this.keepView || this.testing || ! this.level ) return false;
+    if ( this.placed && this.placed.part === this._ap.id ) return false; // (the view is on a landmark of it)
     if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
     if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
     const mv = this.keepInViewMove();
@@ -3086,8 +3094,10 @@ export class Viewer {
     this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
   }
 
+  // (to.placed: see placed)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
+    this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
     // of the flight is clamped below.
@@ -3117,6 +3127,7 @@ export class Viewer {
       this._held.tween = this.tween;
       this._held.focusId = this.focusId;
       this._held.framed = this.framed;
+      this._held.placed = this.placed;
       // the pose this flight starts from, until it draws (see _stepTween and _viewMarkOff)
       this._held.markPos = this.camera.position.clone();
       this._held.markTarget = c.target.clone();

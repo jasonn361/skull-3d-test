@@ -9,6 +9,7 @@ export const LANDMARK_POLE = 0.15;
 const OCCLUSION_MARGIN = 0.00001;
 const OWN_MARGIN = 0.0002;       // metres: the bone's own surface under the paint does not hide it
 export const LANDMARK_ENOUGH = 1500;  // CSS px2 of a landmark's paint on the screen: about 40 by 40, enough to make it out
+const PIECE_STEP = 4;             // of an item over several bones every so many points of its paint are looked at (shareShown)
 const PLENTY = 4000;             // with this much on the screen no other side is looked for
 const GAP_ROUND = 0.025, GAP_DEPTH = 0.02, GAP_RAYS = 24;   // metres: the disc round a place, and how far in front of it a part must be
 const BETTER = 10;               // another side is taken only if it shows this many times more
@@ -113,18 +114,48 @@ export class LandmarkPins {
 
   // What shows of a landmark from a pose: own, with only its own bone in the way; all, with these parts in the way too
   // (every part drawn now; null while their search trees are being built); ball, round what shows of it, world space (of
-  // a landmark on both sides of a bone, the jaw's lingulae, the side that shows more).
-  shown( id, pose, others = null ) {
+  // a landmark on both sides of a bone, the jaw's lingulae, the side that shows more; both: of both).
+  shown( id, pose, others = null, both = false ) {
     const mesh = pose && this._boneOf( id ), eye = mesh && this.eyeOf( pose ), points = [], free = [];
     const own = mesh ? this._shows( id, eye, [], mesh, points ) : null;
     if ( own === null ) return null;
     const meshes = ( others || this.viewer.pickables() ).filter( ( m ) => m !== mesh );
     const all = ! meshes.length ? own : this.viewer.treesReady ? this._shows( id, eye, meshes, mesh, free ) : null;
-    return { own, all, ball: this._ballOf( free.length ? free : points, mesh ) };
+    return { own, all, ball: this._ballOf( free.length ? free : points, mesh, both ) };
   }
 
-  _ballOf( points, mesh ) {
-    return points.length ? new THREE.Sphere().setFromPoints( this._oneSide( points ) ).applyMatrix4( mesh.matrixWorld ) : null;
+  // the same for an item over several bones, all of its pieces together: the share of what its own bones leave in sight
+  // that shows with these parts in the way too (null: nothing to look at). Of a joint whose surfaces face each other, so
+  // that nothing of them shows from outside (the atlas under the skull): the share of its points.
+  shareShown( ids, pose, meshes ) {
+    if ( ! meshes.length || ! this.viewer.treesReady ) return null;
+    const eye = this.eyeOf( pose );
+    let own = 0, all = 0;
+    for ( const id of ids ) {
+      const mesh = this._boneOf( id );
+      own += mesh && this._shows( id, eye, [], mesh, null, PIECE_STEP ) || 0;
+      all += mesh && this._shows( id, eye, meshes, mesh, null, PIECE_STEP ) || 0;
+    }
+    if ( own ) return all / own;
+    const at = ids.map( ( id ) => this.worldPoint( id ) ).filter( Boolean );
+    return at.length ? at.filter( ( p ) => ! this._blocked( eye, p, meshes ) ).length / at.length : null;
+  }
+
+  // round all of its pieces, world space
+  ballAround( ids ) {
+    const at = [];
+    for ( const id of ids ) {
+      const mesh = this._boneOf( id ), points = mesh && this.regions?.paintOf( id )?.points;
+      if ( ! mesh ) continue;
+      mesh.updateWorldMatrix( true, false );
+      if ( points?.length ) at.push( ...points.map( ( q ) => q.at.clone().applyMatrix4( mesh.matrixWorld ) ) );
+      else at.push( this.worldPoint( id ) );
+    }
+    return at.length ? new THREE.Sphere().setFromPoints( at ) : null;
+  }
+
+  _ballOf( points, mesh, both = false ) {
+    return points.length ? new THREE.Sphere().setFromPoints( both ? points : this._oneSide( points ) ).applyMatrix4( mesh.matrixWorld ) : null;
   }
   // of them, the point nearest their middle (a place on the bone: the middle itself may lie inside the jaw's arch)
   _middleOf( points, mesh ) {
@@ -238,13 +269,14 @@ export class LandmarkPins {
     return { theta, phi, radius, target: fit.target };
   }
 
-  covered( id, pose ) {
+  // others: the parts that may cover it (every part drawn now)
+  covered( id, pose, others = null ) {
     const pin = this.byId.get( id );
     const point = pin && this.worldPoint( id );
     if ( ! point || ! pose ) return false;
     const viewer = this.viewer;
     const origin = viewer._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
-    const meshes = viewer.pickables().filter( ( mesh ) => mesh.userData.partId !== pin.record.part );
+    const meshes = ( others || viewer.pickables() ).filter( ( mesh ) => mesh.userData.partId !== pin.record.part );
     return this._blocked( origin, point, meshes );
   }
 }
