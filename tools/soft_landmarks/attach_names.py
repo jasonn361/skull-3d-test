@@ -28,12 +28,15 @@ def read(p):
 
 
 def bone_regions():
-    """The regions whose parts a soft part attaches to (as BONE_REGIONS of tools/soft_landmarks/build.py)."""
+    """The regions whose parts a soft part attaches to (BONE_REGIONS of tools/soft_landmarks/build.py): the ready
+    regions with bones and the member regions with cartilages (the larynx cartilages paint like bones). Not a
+    view of several regions (members) and not an inside view (cut_of: a cut copy of a part, the femur's
+    bone_tissue, the parietal's cut_flat_bone and every later one; a soft part is attached to the part itself)."""
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     reg = {r['id']: r for r in json.loads(re.search(r'var REG = (\{.*?\}); // registry', s).group(1))['regions']}
     return [k for k, r in reg.items() if (r.get('status') == 'ready' and set(r.get('layers', [])) & {'bone'}
                                           or r.get('status') == 'member' and 'cartilage' in r.get('layers', []))
-            and k not in ('bone_tissue',) and not r.get('members')]
+            and not r.get('cut_of') and not r.get('members')]
 
 
 def lower_first(s):

@@ -97,9 +97,9 @@ def meshes(rid, lv):
     return MESH[key]
 
 
-BONE_REGIONS = [k for k, r in REG.items() if (r.get('status') == 'ready' and set(r.get('layers', [])) & {'bone'}
-                or r.get('status') == 'member' and 'cartilage' in r.get('layers', []))   # (the larynx cartilages paint like bones)
-                and k not in ('bone_tissue',) and not r.get('members')]
+# the regions with the bones and cartilages a soft part is attached to: one rule, in attach_names.py (no inside
+# view among them: 2026-12-22, only bone_tissue was left out by name, so cut_flat_bone had come in)
+BONE_REGIONS = attach_names.bone_regions()
 
 
 def bone_home(part):
