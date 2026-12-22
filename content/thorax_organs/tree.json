@@ -1,0 +1,153 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_organs"
+ },
+ "label": {
+  "vi": "Tạng và tuyến của lồng ngực",
+  "en": "Organs and glands of the thorax"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_thorax",
+   "label": {
+    "vi": "Ngực",
+    "en": "Thorax"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "organ",
+     "children": [
+      {
+       "kind": "group",
+       "id": "o_heart",
+       "label": {
+        "vi": "Tim",
+        "en": "Heart"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "o_ventricles",
+         "label": {
+          "vi": "Các tâm thất",
+          "en": "Ventricles"
+         },
+         "children": [
+          "organ.right_ventricle",
+          "organ.left_ventricle"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "o_atria",
+         "label": {
+          "vi": "Các tâm nhĩ",
+          "en": "Atria"
+         },
+         "children": [
+          "organ.right_atrium",
+          "organ.left_atrium"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "o_valve_orifices",
+         "label": {
+          "vi": "Các lỗ van tim",
+          "en": "Valve orifices of the heart"
+         },
+         "children": [
+          "organ.tricuspid_valve",
+          "organ.pulmonary_valve",
+          "organ.mitral_valve",
+          "organ.aortic_valve"
+         ]
+        },
+        "organ.pericardium"
+       ]
+      },
+      "organ.trachea_thoracic",
+      {
+       "kind": "group",
+       "id": "o_lungs",
+       "label": {
+        "vi": "Phổi",
+        "en": "Lungs"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "o_right_lung",
+         "label": {
+          "vi": "Phổi phải",
+          "en": "Right lung"
+         },
+         "children": [
+          "organ.right_lung_superior_lobe",
+          "organ.right_lung_middle_lobe",
+          "organ.right_lung_inferior_lobe"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "o_left_lung",
+         "label": {
+          "vi": "Phổi trái",
+          "en": "Left lung"
+         },
+         "children": [
+          "organ.left_lung_superior_lobe",
+          "organ.left_lung_inferior_lobe"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "o_bronchial_tree",
+         "label": {
+          "vi": "Cây phế quản",
+          "en": "Bronchial tree"
+         },
+         "children": [
+          {
+           "kind": "group",
+           "id": "o_right_bronchi",
+           "label": {
+            "vi": "Phế quản chính phải",
+            "en": "Right main bronchus"
+           },
+           "children": [
+            "organ.right_main_bronchus",
+            "organ.right_superior_lobar_bronchus",
+            "organ.right_middle_lobar_bronchus",
+            "organ.right_inferior_lobar_bronchus"
+           ]
+          },
+          {
+           "kind": "group",
+           "id": "o_left_bronchi",
+           "label": {
+            "vi": "Phế quản chính trái",
+            "en": "Left main bronchus"
+           },
+           "children": [
+            "organ.left_main_bronchus",
+            "organ.left_superior_lobar_bronchus",
+            "organ.left_inferior_lobar_bronchus"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "organ.pleura",
+      "organ.oesophagus_thoracic",
+      "organ.thymus"
+     ]
+    }
+   ]
+  }
+ ]
+}

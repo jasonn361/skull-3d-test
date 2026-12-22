@@ -1,0 +1,30 @@
+{
+ "version": 2,
+ "section": {
+  "id": "neck_organs"
+ },
+ "label": {
+  "vi": "Tạng và tuyến của cổ",
+  "en": "Organs and glands of the neck"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_neck",
+   "label": {
+    "vi": "Cổ",
+    "en": "Neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "organ",
+     "children": [
+      "organ.trachea_cervical",
+      "organ.oesophagus_cervical"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "neck_organs",
+ "body": "m",
+ "data_version": "2026-12-22.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.010855,
+   1.421292,
+   -0.009944
+  ],
+  "max": [
+   0.011014,
+   1.456875,
+   0.017985
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/neck_organs/organs_low.glb",
+   "triangles": 1032,
+   "vertices": 516,
+   "bytes": 40296,
+   "bbox": {
+    "min": [
+     -0.010994,
+     1.421517,
+     -0.009942
+    ],
+    "max": [
+     0.010961,
+     1.456875,
+     0.017947
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/neck_organs/organs_medium.glb",
+   "triangles": 2348,
+   "vertices": 1174,
+   "bytes": 87680,
+   "bbox": {
+    "min": [
+     -0.010912,
+     1.421363,
+     -0.00994
+    ],
+    "max": [
+     0.010972,
+     1.456875,
+     0.017941
+    ]
+   }
+  },
+  "full": {
+   "file": "models/neck_organs/organs_full.glb",
+   "triangles": 4700,
+   "vertices": 2350,
+   "bytes": 172372,
+   "bbox": {
+    "min": [
+     -0.010855,
+     1.421292,
+     -0.009944
+    ],
+    "max": [
+     0.011014,
+     1.456875,
+     0.017985
+    ]
+   }
+  }
+ },
+ "classes": {
+  "organ": {
+   "en": "Organs and glands",
+   "vi": "Tạng và tuyến"
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.trachea_cervical",
+   "class": "organ",
+   "layer": "organ",
+   "en": "Cervical part of the trachea",
+   "vi": "Phần cổ của khí quản",
+   "color": "#7FB7BE",
+   "natural": "#DCD3C2",
+   "material": "organ",
+   "source_object": "trachea_cervical (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces (tools/organs/airway.py))",
+   "triangles": {
+    "low": 604,
+    "medium": 1372,
+    "full": 3500
+   },
+   "bbox": {
+    "min": [
+     -0.010855,
+     1.421292,
+     -0.002252
+    ],
+    "max": [
+     0.011014,
+     1.455286,
+     0.017985
+    ]
+   },
+   "center": [
+    8e-05,
+    1.438289,
+    0.007866
+   ]
+  },
+  {
+   "id": "organ.oesophagus_cervical",
+   "class": "organ",
+   "layer": "organ",
+   "en": "Cervical part of the oesophagus",
+   "vi": "Phần cổ của thực quản",
+   "color": "#B08968",
+   "natural": "#C98B79",
+   "material": "organ",
+   "source_object": "cervical (Z-Anatomy Oesophagus, cut under the cricoid cartilage and at the superior thoracic aperture (tools/organs/build_raw.py))",
+   "triangles": {
+    "low": 428,
+    "medium": 976,
+    "full": 1200
+   },
+   "bbox": {
+    "min": [
+     -0.008416,
+     1.429396,
+     -0.009944
+    ],
+    "max": [
+     0.009961,
+     1.456875,
+     0.004399
+    ]
+   },
+   "center": [
+    0.000772,
+    1.443136,
+    -0.002772
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "BodyParts3D (CC BY-SA 2.1 Japan): trachea. Z-Anatomy Startup.blend (CC BY-SA 4.0): oesophagus. Cut at the superior thoracic aperture (tools/organs).",
+ "landmarks": {
+  "file": "models/neck_organs/landmarks.json",
+  "count": 0
+ }
+}

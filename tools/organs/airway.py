@@ -5,17 +5,26 @@ Geometry: BodyParts3D's trachea and bronchial tree (the real, branching tree of 
 trachea but redrew the bronchi as plain tubes). Names: Z-Anatomy's bronchus curves, one object per named bronchus
 down to the segmental bronchi (sources.BRONCHI). Every point of the tree's surface takes the name of the
 Z-Anatomy tube it lies on; the finer twigs beyond Z-Anatomy's tubes take the name of the branch they grow from
-(the nearest named point along the surface, not through the air).
+(the nearest named point along the surface, not through the air). Those names are for the segmental bronchi.
+
+Where one piece ends and the next begins is one straight cut (CUTS): at each branching the plane nearest the fork
+that cuts the branch's tube as one round ring, so each piece shown on its own has a clean end. The trachea keeps its
+fork with the carina (bifurcatio tracheae). The right main bronchus ends on one ring too, just where three tubes
+leave it at the same height: the middle lobar bronchus in front, the inferior lobar bronchus, and the superior
+segmental bronchus of the inferior lobe at the back. Beyond that ring the middle and the inferior lobar bronchus part
+in the plane through the web between them (WEB). Everything beyond a cut belongs to the branch.
 
 The three BodyParts3D bodies (trachea, right tree, left tree) are joined, given a wall WALL thick (the tubes are
 solid in the source; a lumen appears wherever a tube is wider than twice the wall) and cut into the named pieces
 with a smooth boundary (sdf.py). The trachea starts under the cricotracheal ligament and is cut by the superior
-thoracic aperture into its neck and chest part (borders.py).
+thoracic aperture into its neck and chest part (borders.py). The pieces are built AT_ONCE at a time, each in a
+process of its own.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/airway.py [WORK]
 Out: WORK/airway.npz (<piece>__v, <piece>__f), WORK/airway_names.npz (the tree's surface with the Z-Anatomy
      object of every face, for the landmark step), WORK/airway_report.json"""
-import sys, os, json, time
+import sys, os, json, time, subprocess
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import trimesh
 from scipy import ndimage, sparse
@@ -27,11 +36,23 @@ import sdf  # noqa: E402
 import borders  # noqa: E402
 from sources import BRONCHI, BP, WORK as WORK_DEFAULT, load_bp  # noqa: E402
 
-WORK = sys.argv[1] if len(sys.argv) > 1 else WORK_DEFAULT
+ARGS = sys.argv[1:]
+ONE = ARGS[ARGS.index('--piece') + 1] if '--piece' in ARGS else None      # (a call of this script by itself, for one piece)
+WORK = next((a for a in ARGS if not a.startswith('--') and a != ONE), WORK_DEFAULT)
 H = float(os.environ.get('AIRWAY_STEP', 0.0003))
 WALL = 0.0015
 SMOOTH = 0.0010
 PARTS = ['trachea', 'right_main', 'right_superior', 'right_middle', 'right_inferior', 'left_main', 'left_superior', 'left_inferior']
+# where each branch is cut from the piece before it, in this order: (the branch, its Z-Anatomy curve, the piece it is cut from)
+CUTS = [('right_main', 'Right main bronchus', 'trachea'), ('right_superior', 'Right superior lobar bronchus', 'right_main'),
+        ('right_inferior', 'Right inferior lobar bronchus', 'right_main'), ('right_middle', 'Middle lobar bronchus.r', 'right_inferior'),
+        ('left_main', 'Left main bronchus', 'trachea'), ('left_superior', 'Left superior lobar bronchus', 'left_main'),
+        ('left_inferior', 'Left inferior lobar bronchus', 'left_main')]
+WEB = {'right_middle'}     # these two part in the plane through the web between them, not on a ring of their own
+TILT = 50                  # the cut may lean this many degrees against the tube's own cross-section
+ROUND_LOSS = 1.12          # the cut nearest the fork whose ring is at most this much larger than the smallest one
+AT_ONCE = 4
+SEED = 0.0025              # a surface point this near a named tube carries its name
 t0 = time.time()
 
 
@@ -39,88 +60,248 @@ def log(*a):
     print(f'[{time.time() - t0:6.1f}s]', *a, flush=True)
 
 
-solids = sdf.bodies(*load_bp(BP['trachea'])) + sdf.bodies(*load_bp(BP['bronchus']))
-log('bodies', [len(f) for _, f in solids])
+PIECES = os.path.join(WORK, 'airway_pieces')
 
-# the faces where two bodies lie against each other are inside the joined airway: not part of its surface
-ext = []
-for i, (v, f) in enumerate(solids):
-    c = v[f].mean(1)
-    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-20)[:, None]
-    inner = np.zeros(len(f), dtype=bool)
-    for j, (w, g) in enumerate(solids):
-        if j != i:
-            box = np.all((c > w.min(0) - 0.001) & (c < w.max(0) + 0.001), 1)
-            if box.any():
-                inner[np.flatnonzero(box)] |= (sdf.winding(w, g)(c[box] - 0.0002 * n[box]) > 0.5) & (sdf.distance(w, g)(c[box]) < 0.0006)
-    ext.append(~inner)
-V = np.concatenate([v for v, _ in solids]); off = np.cumsum([0] + [len(v) for v, _ in solids])
-F = np.concatenate([f[e] + off[i] for i, ((_, f), e) in enumerate(zip(solids, ext))])
-log('surface triangles', len(F), 'inner faces dropped', int(sum((~e).sum() for e in ext)))
 
-# --- names -------------------------------------------------------------------------------------------------------
-curves = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
-TOP = borders.trachea_top()
-carina = np.array(curves['Right main bronchus']['lines'][0][-1][:3])
-tv = solids[0][0]
-line = []
-for y in np.arange(TOP + 0.004, carina[1] + 0.004, -0.002):
-    m = np.abs(tv[:, 1] - y) < 0.002
-    if m.sum() > 8:
-        p = tv[m]
-        line.append([(p[:, 0].min() + p[:, 0].max()) / 2, y, (p[:, 2].min() + p[:, 2].max()) / 2, p[:, 0].max() - p[:, 0].min()])
-line.append([*carina, line[-1][3]])
-OBJECTS = [('Trachea', 'trachea', None)] + list(BRONCHI)
-samples, s_obj, s_rad = [], [], []
-for k, (name, part, num) in enumerate(OBJECTS):
-    for ln in ([line] if k == 0 else curves[name]['lines']):
-        a = np.array(ln, dtype=float)
-        seg = np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1); s = np.concatenate([[0], np.cumsum(seg)])
-        t = np.arange(0, s[-1], 0.0004)
-        samples.append(np.stack([np.interp(t, s, a[:, i]) for i in range(3)], 1))
-        s_obj.append(np.full(len(t), k)); s_rad.append(np.interp(t, s, a[:, 3]) / 2)
-samples = np.concatenate(samples); s_obj = np.concatenate(s_obj); s_rad = np.concatenate(s_rad)
-used = np.unique(F)
-dist, idx = cKDTree(samples).query(V[used], k=48, distance_upper_bound=0.03)
-gap = np.where(np.isfinite(dist), dist - s_rad[np.minimum(idx, len(samples) - 1)], np.inf)   # from the tube's own surface
-best = gap.argmin(1)
-vgap = gap[np.arange(len(used)), best]
-vobj = s_obj[np.minimum(idx[np.arange(len(used)), best], len(samples) - 1)]
-SEED = 0.0025
-seed = vgap < SEED
-log('surface points on a named tube', int(seed.sum()), 'of', len(used), '| median gap mm', round(float(np.median(vgap[seed])) * 1000, 2))
-# the rest: the nearest named point along the surface
-loc = -np.ones(len(V), dtype=np.int64); loc[used] = np.arange(len(used))
-e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
-w = np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1)
-G = sparse.coo_matrix((w, (loc[e[:, 0]], loc[e[:, 1]])), shape=(len(used), len(used))).tocsr()
-G = G.maximum(G.T)
-_, _, src = csgraph.dijkstra(G, directed=False, indices=np.flatnonzero(seed), min_only=True, return_predecessors=True)
-vobj = np.where(src >= 0, vobj[np.maximum(src, 0)], vobj)
-fobj = np.stack([vobj[loc[F[:, k]]] for k in range(3)], 1)
-fobj = np.where(fobj[:, 1] == fobj[:, 2], fobj[:, 1], fobj[:, 0])          # two of three agree, else the first
-part_of = np.array([PARTS.index(p) for _, p, _ in OBJECTS])
-fpart = part_of[fobj]
-np.savez_compressed(os.path.join(WORK, 'airway_names.npz'), v=V, f=F, face_object=fobj.astype(np.int16),
-                    objects=np.array([o[0] for o in OBJECTS]), numbers=np.array([o[2] or '' for o in OBJECTS]))
-log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
+def surface():
+    """the airway's outer surface: (the three bodies, all points, the outer faces, the body of every face)"""
+    solids = sdf.bodies(*load_bp(BP['trachea'])) + sdf.bodies(*load_bp(BP['bronchus']))
+    log('bodies', [len(f) for _, f in solids])
+    # the faces where two bodies lie against each other are inside the joined airway: not part of its surface
+    ext = []
+    for i, (v, f) in enumerate(solids):
+        c = v[f].mean(1)
+        n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-20)[:, None]
+        inner = np.zeros(len(f), dtype=bool)
+        for j, (w, g) in enumerate(solids):
+            if j != i:
+                box = np.all((c > w.min(0) - 0.001) & (c < w.max(0) + 0.001), 1)
+                if box.any():
+                    inner[np.flatnonzero(box)] |= (sdf.winding(w, g)(c[box] - 0.0002 * n[box]) > 0.5) & (sdf.distance(w, g)(c[box]) < 0.0006)
+        ext.append(~inner)
+    V = np.concatenate([v for v, _ in solids]); off = np.cumsum([0] + [len(v) for v, _ in solids])
+    F = np.concatenate([f[e] + off[i] for i, ((_, f), e) in enumerate(zip(solids, ext))])
+    body = np.concatenate([np.full(int(e.sum()), i) for i, e in enumerate(ext)])
+    log('surface triangles', len(F), 'inner faces dropped', int(sum((~e).sum() for e in ext)))
+    return solids, V, F, body
 
-# --- pieces --------------------------------------------------------------------------------------------------------
-a0, n0, _ = borders.inlet_plane()
-st = ndimage.generate_binary_structure(3, 1)
-out, report = {}, {'step_mm': H * 1000, 'wall_mm': WALL * 1000, 'trachea_top_y': TOP, 'inlet_plane': {'point': a0.tolist(), 'normal': n0.tolist()}, 'pieces': {}}
-R = int(np.ceil(WALL / H)) + 3
-nearest = sdf.nearest_face(V, F)
-dist_fn = sdf.distance(V, F)
-for k, key in enumerate(PARTS):
+
+def main_line(curves, solids):
+    """the trachea's own middle line down to the fork: [[x, y, z, width], ...]"""
+    top = borders.trachea_top()
+    fork = np.array(curves['Right main bronchus']['lines'][0][-1][:3])
+    tv, line = solids[0][0], []
+    for y in np.arange(top + 0.004, fork[1] + 0.004, -0.002):
+        m = np.abs(tv[:, 1] - y) < 0.002
+        if m.sum() > 8:
+            p = tv[m]
+            line.append([(p[:, 0].min() + p[:, 0].max()) / 2, y, (p[:, 2].min() + p[:, 2].max()) / 2, p[:, 0].max() - p[:, 0].min()])
+    return line + [[*fork, line[-1][3]]]
+
+
+def names(V, F, curves, trachea_line, objects):
+    """the Z-Anatomy object of every face"""
+    samples, s_obj, s_rad = [], [], []
+    for k, (name, part, num) in enumerate(objects):
+        for ln in ([trachea_line] if k == 0 else curves[name]['lines']):
+            a = np.array(ln, dtype=float)
+            s = arc(a); t = np.arange(0, s[-1], 0.0004)
+            samples.append(np.stack([np.interp(t, s, a[:, i]) for i in range(3)], 1))
+            s_obj.append(np.full(len(t), k)); s_rad.append(np.interp(t, s, a[:, 3]) / 2)
+    samples = np.concatenate(samples); s_obj = np.concatenate(s_obj); s_rad = np.concatenate(s_rad)
+    used = np.unique(F)
+    dist, idx = cKDTree(samples).query(V[used], k=48, distance_upper_bound=0.03)
+    gap = np.where(np.isfinite(dist), dist - s_rad[np.minimum(idx, len(samples) - 1)], np.inf)   # from the tube's own surface
+    best = gap.argmin(1)
+    vgap = gap[np.arange(len(used)), best]
+    vobj = s_obj[np.minimum(idx[np.arange(len(used)), best], len(samples) - 1)]
+    seed = vgap < SEED
+    log('surface points on a named tube', int(seed.sum()), 'of', len(used), '| median gap mm', round(float(np.median(vgap[seed])) * 1000, 2))
+    # the rest: the nearest named point along the surface
+    loc = -np.ones(len(V), dtype=np.int64); loc[used] = np.arange(len(used))
+    e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    w = np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1)
+    G = sparse.coo_matrix((w, (loc[e[:, 0]], loc[e[:, 1]])), shape=(len(used), len(used))).tocsr()
+    G = G.maximum(G.T)
+    _, _, src = csgraph.dijkstra(G, directed=False, indices=np.flatnonzero(seed), min_only=True, return_predecessors=True)
+    vobj = np.where(src >= 0, vobj[np.maximum(src, 0)], vobj)
+    fobj = np.stack([vobj[loc[F[:, k]]] for k in range(3)], 1)
+    return np.where(fobj[:, 1] == fobj[:, 2], fobj[:, 1], fobj[:, 0])          # two of three agree, else the first
+
+
+def arc(a):
+    return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1))])
+
+
+def ring(mesh, q, n, least):
+    """the loop in which a plane cuts the surface round the point q: (area, its farthest point from q), or None; a loop
+    that comes nearer to q than `least` is only a piece of the tube (where two tubes still lie against each other)"""
+    sec = mesh.section(plane_origin=q, plane_normal=n)
+    best = None
+    u = np.cross(n, [0, 0, 1.0]) if abs(n[2]) < 0.9 else np.cross(n, [1.0, 0, 0])
+    u /= np.linalg.norm(u); w = np.cross(n, u)
+    for e in (sec.discrete if sec is not None else []):
+        e = np.asarray(e)
+        if len(e) < 4 or np.linalg.norm(e[0] - e[-1]) > 1e-6:
+            continue
+        x, y = (e - q) @ u, (e - q) @ w
+        turn = np.diff(np.arctan2(y, x)); turn = (turn + np.pi) % (2 * np.pi) - np.pi
+        if abs(turn.sum()) > np.pi and np.hypot(x, y).min() > least:
+            A = 0.5 * abs(np.sum(x[:-1] * y[1:] - x[1:] * y[:-1]))
+            if best is None or A < best[0]:
+                best = (A, float(np.hypot(x, y).max()))
+    return best
+
+
+def cut_plane(mesh, line, fork, own):
+    """the straight cut between a branch and the piece it grows from: (a point on the branch's middle line, the
+    direction away from the fork, the ring's reach). Planes across the branch every millimetre from the fork on, leaning
+    up to TILT degrees; the one nearest the fork whose ring is at most ROUND_LOSS times the smallest ring is taken.
+    `own` holds the lines of the branch's own side branches: each has to leave the tube beyond the cut (the superior
+    segmental bronchus of the inferior lobe starts right opposite the middle lobar bronchus)."""
+    a = np.array(line, dtype=float)
+    if np.linalg.norm(a[0, :3] - fork) > np.linalg.norm(a[-1, :3] - fork):
+        a = a[::-1]
+    s = arc(a)
+    P = lambda x: np.array([np.interp(x, s, a[:, k]) for k in range(3)])      # noqa: E731
+    found = []
+    for t in np.arange(0.002, min(s[-1] - 0.001, 0.022), 0.001):
+        q = P(t); d = P(min(t + 0.003, s[-1])) - P(max(t - 0.003, 0)); d /= np.linalg.norm(d)
+        least = np.interp(t, s, a[:, 3]) / 4                                     # (half the tube's radius)
+        u = np.cross(d, [0, 0, 1.0]); u /= np.linalg.norm(u); w = np.cross(d, u)
+        rows = []
+        for lean in np.radians(np.arange(0, TILT + 1, 10)):
+            for turn in (np.radians(np.arange(0, 360, 30)) if lean > 0 else [0.0]):
+                n = np.cos(lean) * d + np.sin(lean) * (np.cos(turn) * u + np.sin(turn) * w)
+                if any(((l[:, :3] - q) @ n - l[:, 3] / 2).min() < 0 for l in own):
+                    continue
+                r = ring(mesh, q, n, least)
+                if r:
+                    rows.append((r[0], t, q, n, r[1]))
+        if rows:
+            found.append(min(rows, key=lambda r: r[0]))
+    small = min(r[0] for r in found)
+    A, t, q, n, reach = next(r for r in found if r[0] <= ROUND_LOSS * small)
+    return q, n, reach, {'mm_from_the_fork': round(float(t) * 1000, 1), 'ring_mm2': round(float(A) * 1e6, 1), 'smallest_ring_mm2': round(float(small) * 1e6, 1),
+                         'at': q.round(6).tolist(), 'away_from_the_fork': n.round(6).tolist()}
+
+
+def web_plane(mesh, line, other, fork, ring_at, ring_n):
+    """the cut between two branches that leave the same ring: the plane that halves the angle between them, through the
+    web where their walls meet (the plane whose section reaches least far down between the two). Returned like cut_plane."""
+    way = []
+    for l in (line, other):
+        l = l if np.linalg.norm(l[0, :3] - fork) < np.linalg.norm(l[-1, :3] - fork) else l[::-1]
+        s = arc(l); d = np.array([np.interp(0.012, s, l[:, k]) for k in range(3)]) - l[0, :3]
+        way.append(d / np.linalg.norm(d))
+    n = way[0] - way[1]; n /= np.linalg.norm(n)
+    b = way[0] + way[1]; b /= np.linalg.norm(b)
+    off = np.arange(-0.006, 0.0061, 0.0005)
+    o = fork + off[:, None] * n
+    hit, ray, _ = mesh.ray.intersects_location(o, np.tile(b, (len(o), 1)), multiple_hits=False)
+    deep = np.full(len(o), np.inf); deep[ray] = np.linalg.norm(hit - o[ray], axis=1)
+    k = int(deep.argmin())
+    top = max(0.0, (ring_at - o[k]) @ ring_n / (b @ ring_n))                     # from the ring down to the web
+    q = o[k] + (top + deep[k]) / 2 * b
+    sec = mesh.section(plane_origin=q, plane_normal=n).vertices
+    sec = sec[((sec - ring_at) @ ring_n > 0) & ((sec - o[k]) @ b < deep[k] + 0.004) & (np.linalg.norm(sec - q, axis=1) < 0.016)]
+    reach = float(np.linalg.norm(sec - q, axis=1).max())
+    return q, n, reach, {'web_mm_from_the_fork': round(float(deep[k]) * 1000, 1), 'plane_mm_from_the_fork': round(float(off[k]) * 1000, 1),
+                         'at': q.round(6).tolist(), 'away_from_the_fork': n.round(6).tolist()}
+
+
+def split_along(V, F, which, q, n):
+    """the faces `which` cut in two where the plane (q, n) crosses them, so that a border along the plane is straight
+    -> (the points, the faces, the face each one was)"""
+    s = (V - q) @ n
+    s = np.where(np.abs(s) < 1e-8, 1e-8, s)                                      # (no point exactly on the plane)
+    up = s[F[which]] > 0
+    cross = which[(up.sum(1) == 1) | (up.sum(1) == 2)]
+    up = s[F[cross]] > 0
+    alone = np.where(up.sum(1) == 1, up.argmax(1), (~up).argmax(1))              # the corner by itself on its side
+    a, b, c = (F[cross, (alone + k) % 3] for k in range(3))
+    ends = np.sort(np.concatenate([np.stack([a, b], 1), np.stack([a, c], 1)]), 1)
+    edge, at = np.unique(ends, axis=0, return_inverse=True)
+    t = s[edge[:, 0]] / (s[edge[:, 0]] - s[edge[:, 1]])
+    new = V[edge[:, 0]] + t[:, None] * (V[edge[:, 1]] - V[edge[:, 0]])
+    at = at.reshape(-1) + len(V)
+    ab, ac = at[:len(cross)], at[len(cross):]
+    rest = np.setdiff1d(np.arange(len(F)), cross)
+    return (np.concatenate([V, new]), np.concatenate([F[rest], np.stack([a, ab, ac], 1), np.stack([ab, b, c], 1), np.stack([ab, c, ac], 1)]),
+            np.concatenate([rest, cross, cross, cross]))
+
+
+def cut_apart(V, F, body, curves, trachea_line):
+    """the pieces: beyond each cut of CUTS the branch, before it the piece it grows from; the surface's faces are split
+    along the cuts -> (points, faces, the piece of every face, the face of the uncut surface each one was, the cuts)"""
+    was = np.arange(len(F))
+    fork = {'trachea': np.array(trachea_line[-1][:3])}
+    label = np.zeros(len(F), dtype=np.int64)                                     # (all trachea first)
+    rows = {}
+    for piece, curve, parent in CUTS:
+        line = np.array(curves[curve]['lines'][0], dtype=float)
+        tree = 1 if piece.startswith('right') else 2
+        mine = np.flatnonzero((body == tree) & (label == PARTS.index(parent)))
+        mesh = trimesh.Trimesh(V, F[mine], process=False)
+        if parent == 'trachea':
+            start = fork['trachea']
+        elif piece in WEB:
+            start = fork[parent]
+        else:                                                                    # the end of the branch's line on the parent's
+            pl = np.concatenate([np.array(l)[:, :3] for c, p, _ in BRONCHI if p == parent for l in curves[c]['lines']])
+            start = min((line[0, :3], line[-1, :3]), key=lambda e: np.linalg.norm(pl - e, axis=1).min())
+        own = []                                                                 # its side branches, where they have left its own tube
+        for c, p, number in BRONCHI:
+            if p == piece and number:
+                for l in curves[c]['lines']:
+                    l = np.array(l, dtype=float)
+                    s = arc(l); l = np.stack([np.interp(np.arange(0, s[-1], 0.0005), s, l[:, k]) for k in range(4)], 1)
+                    away = np.linalg.norm(l[:, None, :3] - line[None, :, :3], axis=2).min(1)
+                    l = l[(away > np.median(line[:, 3]) / 2) & (np.linalg.norm(l[:, :3] - start, axis=1) < 0.030)]
+                    if len(l):
+                        own.append(l)
+        fork[piece] = start
+        if piece in WEB:
+            other = next(np.array(curves[c]['lines'][0], dtype=float) for p, c, _ in CUTS if p == parent)
+            q, n, reach, rows[piece] = web_plane(mesh, line, other, start, *(np.array(rows[parent][x]) for x in ('at', 'away_from_the_fork')))
+        else:
+            q, n, reach, rows[piece] = cut_plane(mesh, line, start, own)
+        far = V[F[mine]] - q; far = np.linalg.norm(far - (far @ n)[:, :, None] * n, axis=2).min(1)
+        V, F, old = split_along(V, F, mine[far < reach + 0.004], q, n)
+        body, label, was = body[old], label[old], was[old]
+        mine = np.flatnonzero((body == tree) & (label == PARTS.index(parent)))
+        mesh = trimesh.Trimesh(V, F[mine], process=False)
+        C = V[F[mine]].mean(1)
+        side = (C - q) @ n >= 0
+        adj = mesh.face_adjacency; ends = V[mesh.face_adjacency_edges].mean(1) - q
+        across = np.linalg.norm(ends - (ends @ n)[:, None] * n, axis=1) < reach + 0.002
+        keep = ~((side[adj[:, 0]] != side[adj[:, 1]]) & across)
+        lab = csgraph.connected_components(sparse.coo_matrix((np.ones(int(keep.sum())), (adj[keep, 0], adj[keep, 1])), shape=(len(mine),) * 2), directed=False)[1]
+        near = side & (np.linalg.norm(C - (q + 0.002 * n), axis=1) < reach + 0.002)
+        branch = lab == np.bincount(lab[near]).argmax()
+        label[mine[branch]] = PARTS.index(piece)
+        rows[piece]['faces'] = int(branch.sum())
+        log('cut', piece, rows[piece])
+    return V, F, label, was, rows
+
+
+def build(key):
+    """one piece as a closed solid with its wall (PIECES/<key>.npz)"""
+    d = np.load(os.path.join(PIECES, '_surface.npz'))
+    V, F, fpart = d['V'], d['F'], d['part']
+    solids = [(d[f'v{i}'], d[f'f{i}']) for i in range(3)]
+    k = PARTS.index(key)
+    a0, n0, _ = borders.inlet_plane()
+    R = int(np.ceil(WALL / H)) + 3
     pv = V[np.unique(F[fpart == k])]
     grid = sdf.Grid(pv.min(0), pv.max(0), H, pad=0.004)
     box = np.all((V > grid.lo - 0.002) & (V < grid.lo + grid.n * H + 0.002), 1)
     inside = sdf.inside_of(grid, solids, V[box], 2 * WALL + 6 * H)
     bnd = sdf.band(inside, R)
-    d = grid.eval(dist_fn, where=bnd, fill=(R + 1) * H)
-    phi = np.where(inside, -d, d).astype(np.float32)
+    dd = grid.eval(sdf.distance(V, F), where=bnd, fill=(R + 1) * H)
+    phi = np.where(inside, -dd, dd).astype(np.float32)
     psi = np.maximum(phi, -(phi + np.float32(WALL)))                        # the wall: hollow where a lumen fits
+    nearest = sdf.nearest_face(V, F)
     lab = grid.eval(lambda P: fpart[nearest(P)], where=bnd, fill=255, dtype=np.uint8)
     wall = bnd & inside
     share = sdf.spread_shares(lab, wall, [c for c in np.unique(lab[wall])], H, SMOOTH)
@@ -129,22 +310,59 @@ for k, key in enumerate(PARTS):
     others = np.maximum.reduce([share[c] for c in share if c != k]) if len(share) > 1 else np.zeros(grid.n, np.float32)
     g = np.where(bnd, (others - share[k]) * np.float32(1.25 * SMOOTH), np.float32(4 * H)).astype(np.float32)
     field = np.maximum(psi, g)
-    del share, others, g, lab, d, phi, psi
+    del share, others, g, lab, dd, phi, psi
     cuts = {key: field}
     if key == 'trachea':
         ii = np.indices(grid.n, sparse=True)
         y = (grid.lo[1] + ii[1] * H).astype(np.float32)
         s = sum(((grid.lo[a] + ii[a] * H) - a0[a]) * n0[a] for a in range(3)).astype(np.float32)      # + = toward the head
-        top = np.maximum(field, y - np.float32(TOP))
+        top = np.maximum(field, y - np.float32(borders.trachea_top()))
         cuts = {'trachea_cervical': np.maximum(top, -s), 'trachea_thoracic': np.maximum(field, s)}
+    out, rep = {}, {}
     for name, fld in cuts.items():
         v, f = sdf.mesh(fld, grid)
         v, f, vols = sdf.keep_big(v, f, min_share=0.01)
         m = trimesh.Trimesh(v, f, process=False)
         out[name + '__v'] = v; out[name + '__f'] = f.astype(np.int32)
-        report['pieces'][name] = {'triangles': int(len(f)), 'volume_cm3': round(abs(sdf.signed_volume(v, f)) * 1e6, 2), 'watertight': bool(m.is_watertight),
-                                  'pieces_dropped': int((vols < 0.01 * vols.max()).sum()), 'grid': grid.n.tolist()}
-        log(name, report['pieces'][name])
-np.savez_compressed(os.path.join(WORK, 'airway.npz'), **out)
-json.dump(report, open(os.path.join(WORK, 'airway_report.json'), 'w'), indent=1)
-log('saved')
+        rep[name] = {'triangles': int(len(f)), 'volume_cm3': round(abs(sdf.signed_volume(v, f)) * 1e6, 2), 'watertight': bool(m.is_watertight),
+                     'pieces_dropped': int((vols < 0.01 * vols.max()).sum()), 'grid': grid.n.tolist()}
+    np.savez(os.path.join(PIECES, key + '.npz'), report=json.dumps(rep), **out)
+
+
+def in_its_own_process(key):
+    r = subprocess.run([sys.executable, '-I', os.path.abspath(__file__), WORK, '--piece', key], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f'{key}: {r.stderr[-2000:]}')
+    d = np.load(os.path.join(PIECES, key + '.npz'))
+    rep = json.loads(str(d['report']))
+    for name in rep:
+        log(name, rep[name])
+    return {k: d[k] for k in d.files if k != 'report'}, rep
+
+
+if __name__ == '__main__':
+    os.makedirs(PIECES, exist_ok=True)
+    if ONE:
+        build(ONE)
+        sys.exit(0)
+    solids, V, F, body = surface()
+    curves = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
+    trachea_line = main_line(curves, solids)
+    objects = [('Trachea', 'trachea', None)] + list(BRONCHI)
+    fobj = names(V, F, curves, trachea_line, objects)
+    V, F, fpart, was, cuts = cut_apart(V, F, body, curves, trachea_line)
+    fobj = fobj[was]
+    np.savez_compressed(os.path.join(WORK, 'airway_names.npz'), v=V, f=F, face_object=fobj.astype(np.int16), face_part=fpart.astype(np.int16), parts=np.array(PARTS),
+                        objects=np.array([o[0] for o in objects]), numbers=np.array([o[2] or '' for o in objects]))
+    log('faces per piece', {PARTS[k]: int((fpart == k).sum()) for k in range(len(PARTS))})
+    np.savez(os.path.join(PIECES, '_surface.npz'), V=V, F=F, part=fpart, **{f'v{i}': v for i, (v, _) in enumerate(solids)}, **{f'f{i}': f for i, (_, f) in enumerate(solids)})
+    a0, n0, _ = borders.inlet_plane()
+    out = {}
+    report = {'step_mm': H * 1000, 'wall_mm': WALL * 1000, 'trachea_top_y': borders.trachea_top(), 'inlet_plane': {'point': a0.tolist(), 'normal': n0.tolist()}, 'cuts': cuts, 'pieces': {}}
+    if '--cuts-only' not in ARGS:
+        with ThreadPoolExecutor(AT_ONCE) as pool:
+            for o, rep in pool.map(in_its_own_process, PARTS):
+                out.update(o); report['pieces'].update(rep)
+        np.savez_compressed(os.path.join(WORK, 'airway.npz'), **out)
+        json.dump(report, open(os.path.join(WORK, 'airway_report.json'), 'w'), indent=1)
+        log('saved')

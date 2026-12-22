@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "about": "Memory tips for the organs and glands of the neck. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "organ.oesophagus_cervical": {
+   "names": {
+    "vi": "phần cổ của thực quản",
+    "vi_alt": [],
+    "en": "cervical part of the oesophagus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.oesophagus_cervical.r1",
+     "subject": "organ.oesophagus_cervical",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-oesophagus"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“ABCD” (giữ nguyên tiếng Anh): những chỗ thực quản bị hẹp. Arch of aorta (cung động mạch chủ), Bronchus (phế quản chính trái), Cricoid cartilage (sụn nhẫn), Diaphragmatic hiatus (lỗ thực quản của cơ hoành).",
+      "en": "ABCD: where the oesophagus is narrowed. Arch of the aorta, Bronchus (left main), Cricoid cartilage, Diaphragmatic hiatus."
+     },
+     "why": {
+      "vi": "Dị vật và thức ăn hay mắc lại ở những chỗ này.",
+      "en": "Swallowed objects and food tend to lodge at these places."
+     },
+     "refers_to": [
+      "organ.oesophagus_cervical"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.oesophagus_cervical.r1.vi",
+     "subject": "organ.oesophagus_cervical",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "organ.oesophagus_cervical.r1",
+      "sources": [
+       {
+        "ref": "tma-oesophagus"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“ABCD” (giữ nguyên tiếng Anh): những chỗ thực quản bị hẹp. Arch of aorta (cung động mạch chủ), Bronchus (phế quản chính trái), Cricoid cartilage (sụn nhẫn), Diaphragmatic hiatus (lỗ thực quản của cơ hoành)."
+     },
+     "why": {
+      "vi": "Dị vật và thức ăn hay mắc lại ở những chỗ này."
+     },
+     "refers_to": [
+      "organ.oesophagus_cervical"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "organ.trachea_cervical": [
+   "wp-trachea",
+   "tma-tracheobronchial-tree",
+   "vtt-bai-giang-giai-phau-2026",
+   "tma-oesophagus",
+   "wp-esophagus",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ]
+ }
+}

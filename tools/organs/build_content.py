@@ -248,7 +248,7 @@ def build(key):
         if c['id'] in real:
             tips['parts'][c['id']] = {'names': {'vi': c['names']['vi'], 'vi_alt': c['names']['vi_alt'], 'en': c['names']['en']}, 'no_rule_line': False, 'tips': real[c['id']]}
         else:
-            tips['checked'][c['id']] = D.TIPS_CHECKED
+            tips['checked'][c['id']] = list(dict.fromkeys([x['ref'] for f in facts if f['about'] == c['id'] for x in f['sources']] + D.TIPS_CHECKED))
     write(C + 'tips.json', tips)
     if not exists(C + 'questions.json'):
         write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
@@ -297,7 +297,7 @@ def build(key):
     # sources
     S, put = shared('content/sources.json')
     have = {x['id'] for x in S['sources']}
-    used = {x['ref'] for f in facts for x in f['sources']}
+    used = {x['ref'] for f in facts for x in f['sources']} | {x['ref'] for t in tips['parts'].values() for tip in t['tips'] for x in tip['origin']['sources']}
     for s in D.SOURCES:
         if s['id'] in used and s['id'] not in have:
             S['sources'].append({'id': s['id'], 'title': s['title'], 'publisher': s['publisher'], 'url': s['url'],

@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_organs",
+ "section": "thorax_organs",
+ "label": {
+  "vi": "Tạng và tuyến của lồng ngực",
+  "en": "Organs and glands of the thorax"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_organs/manifest.json",
+  "landmarks": "models/thorax_organs/landmarks.json",
+  "regions": "models/thorax_organs/landmark_regions.json"
+ },
+ "vi_draft": false
+}

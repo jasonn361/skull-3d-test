@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "pack": "thorax_organs",
+ "about": "organ -> organ (branch_of: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.right_superior_lobar_bronchus.branch_of.organ.right_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.right_superior_lobar_bronchus",
+   "b": "organ.right_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_right_superior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_middle_lobar_bronchus.branch_of.organ.right_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.right_middle_lobar_bronchus",
+   "b": "organ.right_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_right_middle_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_inferior_lobar_bronchus.branch_of.organ.right_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.right_inferior_lobar_bronchus",
+   "b": "organ.right_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_right_inferior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_superior_lobar_bronchus.branch_of.organ.left_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.left_superior_lobar_bronchus",
+   "b": "organ.left_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_left_superior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_inferior_lobar_bronchus.branch_of.organ.left_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.left_inferior_lobar_bronchus",
+   "b": "organ.left_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_left_inferior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_main_bronchus.branch_of.organ.trachea_thoracic",
+   "type": "branch_of",
+   "a": "organ.right_main_bronchus",
+   "b": "organ.trachea_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_right_main_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_main_bronchus.branch_of.organ.trachea_thoracic",
+   "type": "branch_of",
+   "a": "organ.left_main_bronchus",
+   "b": "organ.trachea_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_left_main_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_atrium.borders.organ.oesophagus_thoracic",
+   "type": "borders",
+   "a": "organ.left_atrium",
+   "b": "organ.oesophagus_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_left_atrium.next_to_oesophagus"
+  },
+  {
+   "id": "r.organ.trachea_thoracic.borders.organ.oesophagus_thoracic",
+   "type": "borders",
+   "a": "organ.trachea_thoracic",
+   "b": "organ.oesophagus_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_trachea_thoracic.next_to_oesophagus"
+  },
+  {
+   "id": "r.organ.trachea_thoracic.continuation_of.organ.trachea_cervical",
+   "type": "continuation_of",
+   "a": "organ.trachea_thoracic",
+   "b": "organ.trachea_cervical",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_trachea_thoracic.function"
+  },
+  {
+   "id": "r.organ.oesophagus_thoracic.continuation_of.organ.oesophagus_cervical",
+   "type": "continuation_of",
+   "a": "organ.oesophagus_thoracic",
+   "b": "organ.oesophagus_cervical",
+   "depth": "core",
+   "fact": "f.thorax_organs.organ_oesophagus_thoracic.function"
+  }
+ ],
+ "notes": []
+}

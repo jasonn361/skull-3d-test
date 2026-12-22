@@ -13010,6 +13010,258 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "vi"
+  },
+  {
+   "id": "tma-heart-chambers",
+   "title": "The Chambers of the Heart (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/heart/atria-ventricles/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-heart-valves",
+   "title": "The Valves of the Heart (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/heart/heart-valves/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-pericardium",
+   "title": "The Pericardium (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/heart/pericardium/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-tracheobronchial-tree",
+   "title": "The Tracheobronchial Tree (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/tracheobronchial-tree/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-lungs",
+   "title": "The Lungs (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/lungs/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-pleurae",
+   "title": "The Pleurae (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/pleurae/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-thymus",
+   "title": "The Thymus Gland (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/organs/thymus/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-oesophagus",
+   "title": "The Oesophagus (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/abdomen/gi-tract/oesophagus/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-atrium-heart",
+   "title": "Atrium (heart) (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atrium_(heart)",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ventricle-heart",
+   "title": "Ventricle (heart) (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ventricle_(heart)",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-heart-valve",
+   "title": "Heart valve (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heart_valve",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tricuspid-valve",
+   "title": "Tricuspid valve (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tricuspid_valve",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-mitral-valve",
+   "title": "Mitral valve (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mitral_valve",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-pulmonary-valve",
+   "title": "Pulmonary valve (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pulmonary_valve",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-aortic-valve",
+   "title": "Aortic valve (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aortic_valve",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-pericardium",
+   "title": "Pericardium (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pericardium",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-trachea",
+   "title": "Trachea (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trachea",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-bronchus",
+   "title": "Bronchus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bronchus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lung",
+   "title": "Lung (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lung",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-pleura",
+   "title": "Pleura (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pleura",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-esophagus",
+   "title": "Esophagus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Esophagus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thymus",
+   "title": "Thymus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thymus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "yhn-tim-he-bach-huyet",
+   "title": "Tim và hệ bạch huyết (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/tim-va-he-bach-huyet-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "yhn-trung-that",
+   "title": "Trung thất (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/trung-that-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "yhn-he-noi-tiet",
+   "title": "Hệ nội tiết (Giải phẫu Y Hà Nội)",
+   "publisher": "testyhoc.vn",
+   "url": "https://testyhoc.vn/he-noi-tiet-giai-phau-y-ha-noi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "kh-heart-valves",
+   "title": "Heart valves (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/heart-valves",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "epomedicine-bronchopulmonary-segments",
+   "title": "Bronchopulmonary segments mnemonic (Epomedicine)",
+   "publisher": "epomedicine",
+   "url": "https://epomedicine.com/medical-students/bronchopulmonary-segments-mnemonic",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-t-cell",
+   "title": "T cell (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/T_cell",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

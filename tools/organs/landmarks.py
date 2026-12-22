@@ -1,0 +1,1009 @@
+"""Step 13: the landmarks of the organ layer ("Mốc" tab), painted on the finished models; nothing card-only.
+
+landmark_data.py says which landmarks there are, under which names, and the rule that finds each one; the rules are
+here. Every place is found on the built part itself, from what lies round it (the wall it faces, the neighbour that
+presses on it, the valve that opens there, the source's own segment patches and bronchus names), never drawn by hand:
+
+  the heart   the outside of the chambers = where most rays leave the heart. Its surfaces: which way the wall faces, on the
+              right atrium parted from the base by the sulcus terminalis (a plane through the right side of both venae
+              cavae). Grooves = the outside next to the neighbour chamber. Auricles = everything on the far side of the
+              auricle's root. Openings = the rims at the vessels' ends, at the valves, at the atria.
+  valves      each point goes to the nearest leaflet of the Z-Anatomy valve (moved with the heart, room.py); on the
+              atrioventricular valves the front leaflet, which Z-Anatomy lacks, is what is left; cords = the thread-like part
+  airway      rings and the bands between them = the relief of the front and side walls; the bronchi by the names
+              Z-Anatomy gives the tree's surface (airway.py)
+  lungs       a surface = the wall of its room it lies on (cavity.py: chest wall, mediastinum, diaphragm) or the other
+              lobe; borders where two surfaces meet; the hilum and the segments = the source's patches; the hollows =
+              where the neighbour's own surface comes nearest
+  pleura      the same walls; the recesses = the sac beyond the lung
+
+A field is worked out on the detailed model (metres, below 0 inside) and carried to the lighter levels, where it is
+widened until it covers as much as on the detailed one. Storage and cards as tools/soft_landmarks/build.py.
+
+Run: /tmp/bvenv/bin/python tools/organs/landmarks.py thorax|neck [--only text] [--dump out.npz]
+     (WORK=/tmp/organs_build; --only: just the rules whose id holds the text, nothing written; --dump: the fields)
+Idempotent: the records and cards it made (source_label / source = TAG) are replaced on every run."""
+import sys, os, json, time
+import numpy as np
+from scipy import sparse
+from scipy.sparse import csgraph
+from scipy.sparse.linalg import splu
+from scipy.spatial import cKDTree
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
+import build as SL  # noqa: E402  (tools/soft_landmarks/build.py: meshes, store, writers)
+import sdf  # noqa: E402
+import borders  # noqa: E402
+from meshops import tube_mesh  # noqa: E402
+from landmark_data import ROWS, RA, LA, RV, LV, TV, MV, PV, AV, RS, RM, RI, LS, LI  # noqa: E402
+from sources import WORK as WORK_DEFAULT, load_src, safe, AORTIC, PULMONARY  # noqa: E402
+
+TAG = 'made by tools/organs/landmarks.py'
+MM = 0.001
+WORK = os.environ.get('ORGANS_WORK') or WORK_DEFAULT
+t0 = time.time()
+
+
+def log(*a):
+    print(f'[{time.time() - t0:6.1f}s]', *a, flush=True)
+
+
+# ------------------------------------------------------------------------------------------------ one part's surface
+class Part:
+    """A part at its detailed level; its fields live on the welded points (v, n), `corner` leads back to the model's"""
+
+    def __init__(self, rid, pid):
+        m = SL.meshes(rid, 'full')[pid]
+        self.rid, self.id = rid, pid
+        _, first, self.corner = np.unique(m['v'].round(6), axis=0, return_index=True, return_inverse=True)
+        self.corner = self.corner.reshape(-1)
+        self.v = m['v'][first]
+        f = self.corner[m['f']]
+        self.f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+        a, b, c = (self.v[self.f[:, k]] for k in range(3))
+        fn = np.cross(b - a, c - a)
+        n = np.zeros_like(self.v)
+        for k in range(3):
+            np.add.at(n, self.f[:, k], fn)
+        self.n = unit(n)
+        self.area = np.zeros(len(self.v))
+        for k in range(3):
+            np.add.at(self.area, self.f[:, k], np.linalg.norm(fn, axis=1) / 6)
+        self._lu, self._graph, self._tree = {}, None, None
+
+    @property
+    def edges(self):
+        e = np.sort(np.concatenate([self.f[:, [0, 1]], self.f[:, [1, 2]], self.f[:, [2, 0]]]), 1)
+        return np.unique(e, axis=0)
+
+    @property
+    def tree(self):
+        if self._tree is None:
+            self._tree = cKDTree(self.v)
+        return self._tree
+
+    def even(self, x, length):
+        """x evened out along the surface over about `length` (one implicit heat step)"""
+        if length not in self._lu:
+            cot = np.zeros((3, len(self.f)))
+            for k in range(3):
+                i, j, o = self.f[:, (k + 1) % 3], self.f[:, (k + 2) % 3], self.f[:, k]
+                p, q = self.v[i] - self.v[o], self.v[j] - self.v[o]
+                cot[k] = np.clip((p * q).sum(1) / np.maximum(np.linalg.norm(np.cross(p, q), axis=1), 1e-14), 0.02, 20)
+            i = np.concatenate([self.f[:, (k + 1) % 3] for k in range(3)]); j = np.concatenate([self.f[:, (k + 2) % 3] for k in range(3)])
+            w = cot.reshape(-1) / 2; n = len(self.v)
+            W = sparse.coo_matrix((np.concatenate([w, w]), (np.concatenate([i, j]), np.concatenate([j, i]))), shape=(n, n)).tocsr()
+            L = sparse.diags(np.asarray(W.sum(1)).ravel()) - W
+            self._lu[length] = splu((sparse.diags(self.area + 1e-12) + length ** 2 / 2 * L).tocsc())
+        x = np.asarray(x, dtype=np.float64)
+        a = self.area + 1e-12
+        return self._lu[length].solve(a[:, None] * x if x.ndim == 2 else a * x)
+
+    @property
+    def graph(self):
+        if self._graph is None:
+            e = self.edges; n = len(self.v)
+            # ... and across each pair of triangles, so that a way over the surface is not held to its edges
+            fe = np.sort(np.concatenate([self.f[:, [1, 2]], self.f[:, [2, 0]], self.f[:, [0, 1]]]), 1)
+            tip = np.concatenate([self.f[:, 0], self.f[:, 1], self.f[:, 2]])
+            order = np.lexsort((fe[:, 1], fe[:, 0])); fe, tip = fe[order], tip[order]
+            same = np.flatnonzero((fe[1:] == fe[:-1]).all(1))
+            e = np.concatenate([e, np.stack([tip[same], tip[same + 1]], 1)])
+            d = np.linalg.norm(self.v[e[:, 0]] - self.v[e[:, 1]], axis=1)
+            G = sparse.coo_matrix((d, (e[:, 0], e[:, 1])), shape=(n, n)).tocsr()
+            self._graph = G.maximum(G.T)
+        return self._graph
+
+    def way(self, start, limit=np.inf, within=None):
+        """the length of the way over the surface from the points `start` (indices or a mask)"""
+        start = np.flatnonzero(start) if np.asarray(start).dtype == bool else np.atleast_1d(start)
+        G = self.graph
+        if within is not None:
+            keep = sparse.diags(within.astype(float)); G = keep @ G @ keep; G.eliminate_zeros()
+        return csgraph.dijkstra(G, directed=False, indices=start, min_only=True, limit=limit)
+
+    def edge(self, inside, length=0.003):
+        """a field (metres, below 0 inside) for a set of points, its border evened out over `length`"""
+        y = self.even(np.where(inside, 1.0, -1.0), length)
+        return -y * length
+
+    def pieces(self, inside):
+        """the connected pieces of a set of points, the largest first: a label per point (-1 outside)"""
+        i = np.flatnonzero(inside); lab = np.full(len(self.v), -1)
+        if len(i):
+            _, c = csgraph.connected_components(self.graph[i][:, i], directed=False)
+            size = np.bincount(c, weights=self.area[i]); rank = np.empty(len(size), int); rank[np.argsort(-size)] = np.arange(len(size))
+            lab[i] = rank[c]
+        return lab
+
+    def between(self, label, a, b):
+        """the points of the line where the label changes from a to b"""
+        e = self.edges; p, q = label[e[:, 0]], label[e[:, 1]]
+        a, b = np.atleast_1d(a), np.atleast_1d(b)
+        m = (np.isin(p, a) & np.isin(q, b)) | (np.isin(p, b) & np.isin(q, a))
+        return self.v[e[m]].mean(1)
+
+
+def unit(a):
+    return a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-20)
+
+
+def both(*fields):
+    """the places inside all of the fields"""
+    return np.maximum.reduce(np.broadcast_arrays(*fields))
+
+
+def either(*fields):
+    return np.minimum.reduce(np.broadcast_arrays(*fields))
+
+
+def off(points, v):
+    """distance from a set of points (a line sampled finely, or single points)"""
+    return cKDTree(np.atleast_2d(points)).query(v)[0]
+
+
+def dense(line, step=0.0005):
+    a = np.asarray(line, dtype=np.float64); s = arc(a)
+    t = np.linspace(0, s[-1], max(2, int(s[-1] / step) + 1))
+    return np.stack([np.interp(t, s, a[:, k]) for k in range(a.shape[1])], 1)
+
+
+def arc(a):
+    return np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(a[:, :3], axis=0), axis=1))])
+
+
+# ------------------------------------------------------------------------------------------------ what lies round it
+class Round:
+    """the member's parts and everything the rules ask for, made when first asked for"""
+
+    def __init__(self, rid):
+        self.rid = rid
+        self._part, self._keep = {}, {}
+
+    def part(self, pid):
+        if pid not in self._part:
+            self._part[pid] = Part(self.rid, pid)
+        return self._part[pid]
+
+    def kept(self, key, make):
+        if key not in self._keep:
+            self._keep[key] = make()
+        return self._keep[key]
+
+    def gap(self, pid, other):
+        """each point's distance from another part"""
+        o = self.part(other)
+        return self.kept(('gap', pid, other), lambda: sdf.distance(o.v, o.f)(self.part(pid).v))
+
+    @property
+    def curves(self):
+        """Z-Anatomy's vessel lines [[x, y, z, width], ...], those of the heart moved with it (room.py)"""
+        def make():
+            from room import Fit
+            fit = Fit(os.path.join(WORK, 'room.npz'))
+            raw = json.load(open(os.path.join(WORK, 'src', '_curves.json')))
+            return {k: [fit.warp_line(l) for l in o['lines']] for k, o in raw.items()}
+        return self.kept('curves', make)
+
+    @property
+    def fit(self):
+        from room import Fit
+        return self.kept('fit', lambda: Fit(os.path.join(WORK, 'room.npz')))
+
+    @property
+    def room(self):
+        from cavity import Room
+        return self.kept('room', lambda: Room(WORK))
+
+    @property
+    def firm(self):
+        from neighbours import chest
+        return self.kept('firm', lambda: chest(WORK))
+
+    def neighbour(self, name):
+        """the surface of the lungs' firm neighbours whose name holds `name` (neighbours.py)"""
+        def make():
+            f = self.firm; v, t = [], []; n = 0
+            for a, b, g in zip(f._v, f._f, f._g):
+                if name.lower() in f.groups[g[0]].lower():
+                    v.append(a); t.append(b - len_before(f, a) + n); n += len(a)
+            if not v:
+                raise SystemExit(f'no neighbour called {name}: {f.groups}')
+            return np.concatenate(v), np.concatenate(t)
+
+        def len_before(f, a):
+            n = 0
+            for x in f._v:
+                if x is a:
+                    return n
+                n += len(x)
+        return self.kept(('neighbour', name), make)
+
+    # ---- the heart
+    HEART = (RA, LA, RV, LV)
+
+    def outside(self, pid):
+        """field: below 0 where the chamber's wall is the heart's outside (most rays of a cone round its normal leave the heart)"""
+        def make():
+            import trimesh
+            vs, fs, n = [], [], 0
+            for q in (*self.HEART, TV, MV, PV, AV):
+                p = self.part(q); vs.append(p.v); fs.append(p.f + n); n += len(p.v)
+            heart = trimesh.Trimesh(np.concatenate(vs), np.concatenate(fs), process=False)
+            p = self.part(pid)
+            nn = unit(p.even(p.n, 0.003))
+            u = unit(np.cross(nn, np.where(np.abs(nn[:, :1]) < 0.8, [[1.0, 0, 0]], [[0, 1.0, 0]]))); w = np.cross(nn, u)
+            free = np.zeros(len(p.v))
+            for tilt, turns in ((0, [0]), (25, range(0, 360, 60)), (50, range(30, 390, 60))):
+                for turn in turns:
+                    t, a = np.radians(tilt), np.radians(turn)
+                    d = np.cos(t) * nn + np.sin(t) * (np.cos(a) * u + np.sin(a) * w)
+                    free += ~heart.ray.intersects_any(p.v + 0.0006 * nn, d)
+            f = p.edge(free >= 7, 0.0025)
+            lab = p.pieces(f < 0)                                                # (small spots seen through an opening are no outside)
+            size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
+            small = (lab >= 0) & (size[np.maximum(lab, 0)] < 0.0004)
+            return np.where(small, 0.002, f)
+        return self.kept(('outside', pid), make)
+
+    def facing(self, pid, length=0.010):
+        p = self.part(pid)
+        return self.kept(('facing', pid, length), lambda: unit(p.even(p.n, length)))
+
+    @property
+    def axis(self):
+        """(the middle of the left ventricle's base, the heart's tip, its index on the left ventricle)"""
+        def make():
+            base = (self.part(MV).v.mean(0) + self.part(AV).v.mean(0)) / 2
+            lv = self.part(LV); d = np.linalg.norm(lv.v - base, axis=1)
+            k = int(np.where(self.outside(LV) < 0, d, 0).argmax())
+            return base, lv.v[k], k
+        return self.kept('axis', make)
+
+    def terminal_plane(self):
+        """the plane of the sulcus terminalis: through the right side of the superior and the inferior vena cava's
+        mouth, square to the atrium's wall between them -> (point, the direction toward the front, the two ends)"""
+        def make():
+            p = self.part(RA); out = self.outside(RA) < 0
+            ends = []
+            for top, name, turn in ((True, 'Superior vena cava', 0.55), (False, 'Inferior vena cava (thoracic part)', 0.0)):
+                y = p.v[:, 1].max() - 0.012 if top else p.v[:, 1].min() + 0.012
+                l = dense(max(self.curves[name], key=len)); c = l[np.abs(l[:, 1] - y).argmin(), :3]
+                band = out & (np.abs(p.v[:, 1] - y) < 0.004) & (np.linalg.norm(p.v - c, axis=1) < 0.022)
+                toward = unit(np.array([-1.0, 0, turn]))                         # (the front of the upper vena cava's right side; the lower one's right side)
+                ends.append(p.v[np.flatnonzero(band)[(unit(p.v[band] - c) @ toward).argmax()]])
+            a, b = ends
+            near = out & (off(dense(np.array([a, b])), p.v) < 0.020)
+            m = unit(p.n[near].mean(0))
+            n = unit(np.cross(b - a, m)); n = n if n[2] > 0 else -n
+            return a, n, a, b
+        return self.kept('terminal', make)
+
+    def vein(self, name):
+        """the end of a pulmonary vein's line at the left atrium"""
+        return self.curves[name][0][0, :3]
+
+    def auricle(self, pid):
+        """the auricle: the part of the outside beyond its root, seen from its tip"""
+        def make():
+            p = self.part(pid); out = self.outside(pid) < 0
+            toward = unit(np.array([0.75, 0.35, 0.60]) if pid == RA else np.array([0.55, 0.0, 0.85]))
+            tip = int(np.where(out, p.v @ toward, -1e9).argmax())
+            way = p.way(tip, within=out)
+            return tip, way
+        return self.kept(('auricle', pid), make)
+
+    def leaflet_names(self, pid):
+        """the leaflet of every point of a valve"""
+        def make():
+            p = self.part(pid)
+            if pid in (PV, AV):
+                names = AORTIC if pid == AV else PULMONARY
+                key = lambda n: n.split(' ')[0].split('-')[0]                    # noqa: E731
+            else:
+                names = ['Inferior leaflet of right atrioventricular valve', 'Septal leaflet of right atrioventricular valve'] if pid == TV else \
+                    ['Posterior leaflet of left atrioventricular valve']
+                key = lambda n: {'Inferior': 'posterior', 'Septal': 'septal', 'Posterior': 'posterior'}[n.split(' ')[0]]   # noqa: E731
+            d = []
+            for n in names:
+                v, f, _ = load_src(n, WORK)
+                d.append(sdf.distance(self.fit.warp(v), f)(p.v))
+            d = np.stack(d)
+            names = [key(n) for n in names]
+            if pid in (TV, MV):                                                  # (the front leaflet: what lies on none of Z-Anatomy's)
+                d = np.concatenate([d, np.full((1, len(p.v)), 0.0012)]); names.append('anterior')
+            return names, d
+        return self.kept(('leaflets', pid), make)
+
+    def threads(self, pid):
+        """how thread-like a valve is round each point (1 a thread, 0 a sheet)"""
+        def make():
+            p = self.part(pid)
+            rng = np.random.default_rng(3); a, b, c = (p.v[p.f[:, k]] for k in range(3))
+            ar = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2; ar = ar / ar.sum()
+            i = rng.choice(len(ar), 60000, p=ar); r, s = rng.random((2, 60000)); m = r + s > 1; r[m], s[m] = 1 - r[m], 1 - s[m]
+            pts = a[i] + r[:, None] * (b - a)[i] + s[:, None] * (c - a)[i]
+            t = cKDTree(pts); out = np.zeros(len(p.v))
+            for k, near in enumerate(t.query_ball_point(p.v, 0.0025)):
+                if len(near) > 5:
+                    w = np.linalg.eigvalsh(np.cov(pts[near].T)); out[k] = (w[2] - w[1]) / w[2]
+            return p.even(out, 0.0015)
+        return self.kept(('threads', pid), make)
+
+    # ---- the lungs
+    SISTERS = {RS: (RM, RI), RM: (RS, RI), RI: (RS, RM), LS: (LI,), LI: (LS,)}
+
+    def surfaces(self, pid):
+        """the surface of a lobe or a sac each point belongs to: 'W' chest wall, 'M' mediastinum, 'D' diaphragm,
+        'F' another lobe -> (label, {surface: field})"""
+        def make():
+            p = self.part(pid); nn = unit(p.even(p.n, 0.003)); keys = ['W', 'M', 'D']
+            cost = []
+            for k in keys:
+                g = np.stack([self.room.at(k, p.v + e) - self.room.at(k, p.v - e) for e in np.eye(3) * 0.001], 1)
+                turn = 1 + (unit(g) * nn).sum(1)                                 # (0: the lobe faces the wall straight on)
+                cost.append(np.maximum(self.room.at(k, p.v), 0) + 0.006 * turn)
+            if pid in self.SISTERS:
+                keys.append('F')
+                d = np.min([self.gap(pid, q) for q in self.SISTERS[pid]], axis=0)
+                cost.append(np.where(d < 0.003, d - 0.002, 1.0))
+            cost = np.stack(cost); lab = cost.argmin(0)
+            share = p.even(np.eye(len(keys))[lab], 0.0025)
+            lab = share.argmax(1)
+            field = {}
+            for k, key in enumerate(keys):
+                other = np.delete(share, k, 1).max(1)
+                field[key] = (other - share[:, k]) * 0.0025
+            return np.array(keys)[lab], field
+        return self.kept(('surfaces', pid), make)
+
+    def patches(self, pid):
+        """the source's segment patch of every point of a lobe (0 = the hilum) -> shares per patch"""
+        def make():
+            d = np.load(os.path.join(WORK, 'lungs.npz')); key = safe(LOBE_SOURCE[pid])
+            v, f, m = d[key + '__v'], d[key + '__f'], d[key + '__m']
+            p = self.part(pid)
+            c = p.v[p.f].mean(1); lab = m[sdf.nearest_face(v, f)(c)]             # (a triangle is of one patch: the lobe is built along their borders)
+            a = np.linalg.norm(np.cross(p.v[p.f[:, 1]] - p.v[p.f[:, 0]], p.v[p.f[:, 2]] - p.v[p.f[:, 0]]), axis=1)
+            keys = np.unique(m); share = np.zeros((len(p.v), len(keys)))
+            for i, k in enumerate(keys):
+                for j in range(3):
+                    np.add.at(share[:, i], p.f[lab == k, j], a[lab == k])
+            return list(keys), p.even(share / np.maximum(share.sum(1, keepdims=True), 1e-20), 0.0015)
+        return self.kept(('patches', pid), make)
+
+
+LOBE_SOURCE = {RS: 'Superior lobe of right lung', RM: 'Middle lobe of right lung', RI: 'Inferior lobe of right lung',
+               LS: 'Superior lobe of left lung', LI: 'Inferior lobe of left lung'}
+LOBES_OF = {'organ.pleura_r': (RS, RM, RI), 'organ.pleura_l': (LS, LI)}
+FRONT, DOWN, LEFT, BACK = unit(np.array([[-0.10, 0.25, 1.0], [0.0, -1.0, -0.30], [1.0, 0.05, -0.25], [-0.25, 0.20, -1.0]]))
+
+
+def of_shares(share, k, scale):
+    other = np.delete(share, k, 1).max(1)
+    return (other - share[:, k]) * scale
+
+
+# ------------------------------------------------------------------------------------------------ the rules
+def heart_surface(R, pid, which):
+    p, nn, out = R.part(pid), R.facing(pid), R.outside(pid)
+    s = {'front': nn @ FRONT, 'down': nn @ DOWN, 'left': nn @ LEFT, 'back': nn @ BACK}
+    can = {RV: ('front', 'down'), LV: ('front', 'down', 'left'), RA: ('front', 'down', 'back'), LA: ('front', 'down', 'left', 'back')}[pid]
+    if which not in can:
+        return None
+    if pid == RA:                                                                # the sulcus terminalis parts the front from the base
+        a, n, _, _ = R.terminal_plane()
+        side = (p.v - a) @ n
+        low = p.even(s['down'], 0.004) - 0.60
+        field = {'front': both(-side, 0.02 * low), 'back': both(side, 0.02 * low), 'down': -0.02 * low}[which]
+    else:
+        field = 0.012 * (np.max([s[k] for k in can if k != which], axis=0) - s[which])
+    if pid == LA:                                                                # of the left atrium only the auricle reaches the front and
+        ear = auricle(R, LA)                                                     # the left side; the veins' mouths belong to the base
+        ahead = max(R.vein(n)[2] for n in ('Left superior pulmonary vein', 'Left inferior pulmonary vein')) + 0.012
+        if which in ('front', 'left'):
+            field = both(field, either(ear, ahead - p.v[:, 2]))
+        else:
+            left = 0.012 * (np.max([s[k] for k in can if k != which and k != 'left'], axis=0) - s[which])
+            field = both(np.where(p.v[:, 2] < ahead, left, field), -ear)
+    return both(p.even(field, 0.003), out)
+
+
+def heart_apex(R, pid):
+    p = R.part(pid)
+    return both(p.way(R.axis[2]) - 0.011, R.outside(pid))
+
+
+def groove(R, pid, others, half=0.0042):
+    """the outside next to a neighbour chamber"""
+    p = R.part(pid)
+    return tidy(p, both(p.even(np.min([R.gap(pid, q) for q in others], axis=0), 0.0015) - half, R.outside(pid)))
+
+
+def tidy(p, field, least=0.00002):
+    """the field without its specks (pieces smaller than `least` square metres)"""
+    lab = p.pieces(field < 0)
+    if lab.max() < 1:
+        return field
+    size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
+    speck = (lab >= 0) & (size[np.maximum(lab, 0)] < least)
+    return np.where(speck, 0.001, field)
+
+
+def notch_point(R):
+    """where the two interventricular grooves meet, right of the apex"""
+    def make():
+        p = R.part(RV); g = groove(R, RV, (LV,)) < 0
+        return p.v[np.flatnonzero(g)[np.linalg.norm(p.v[g] - R.axis[1], axis=1).argmin()]]
+    return R.kept('notch', make)
+
+
+def apical_notch(R, pid):
+    p = R.part(pid)
+    return both(groove(R, pid, (LV if pid == RV else RV,), 0.0055), np.linalg.norm(p.v - notch_point(R), axis=1) - 0.009)
+
+
+def interventricular_sulcus(R, pid, which):
+    """the groove between the ventricles falls into its front and its lower part at the notch"""
+    p, nn = R.part(pid), R.facing(pid, 0.006)
+    field = both(groove(R, pid, (LV if pid == RV else RV,)), 0.0065 - np.linalg.norm(p.v - notch_point(R), axis=1))
+    lab = p.pieces(field < 0)
+    ahead = np.array([(nn[lab == k] @ (FRONT - DOWN)).mean() > 0 for k in range(lab.max() + 1)])
+    other = (lab >= 0) & (ahead[np.maximum(lab, 0)] != (which == 'front'))
+    return np.where(other, 0.001, field)
+
+
+def coronary_sulcus(R, pid):
+    p = R.part(pid)
+    if pid not in (RV, LV):
+        return tidy(p, both(groove(R, pid, (RV, LV), 0.0045), 0.002 - auricle(R, pid)))
+    g = []
+    for q in (RA, LA):                                                           # (an auricle that lies over the ventricle is not the groove)
+        a = R.part(q); keep = auricle(R, q) > 0
+        f = a.f[keep[a.f].all(1)]
+        g.append(R.kept(('body gap', pid, q), lambda a=a, f=f: sdf.distance(a.v, f)(p.v)))
+    return tidy(p, both(p.even(np.min(g, axis=0), 0.0015) - 0.0045, R.outside(pid)))
+
+
+def interatrial_sulcus(R, pid):
+    return groove(R, pid, (LA if pid == RA else RA,), 0.0035)
+
+
+def auricle(R, pid):
+    tip, way = R.auricle(pid)
+    return both(np.where(np.isfinite(way), way, 1.0) - AURICLE[pid], R.outside(pid))
+
+
+AURICLE = {RA: 0.037, LA: 0.053}
+
+
+def sulcus_terminalis(R, pid):
+    p = R.part(pid); a, n, top, low = R.terminal_plane()
+    d = unit(low - top); s = (p.v - top) @ d; L = np.linalg.norm(low - top)
+    return both(np.abs((p.v - a) @ n) - 0.0030, -s, s - L, R.outside(pid), 0.03 * (0.2 - p.n @ unit(np.cross(low - top, n) * np.sign(np.cross(low - top, n) @ [-1.0, 0, 0]))))
+
+
+def opening(R, pid, names):
+    """the rims of the vessels' mouths: the ends of the stubs the chamber has there"""
+    out = []
+    for name in names.split('|'):
+        line = dense(max(R.curves[name], key=len) if 'vena cava' in name else R.curves[name][0], 0.0005)
+        p = R.part(pid)
+        gap = p.tree.query(line[:, :3])[0]                                       # where the vessel's line leaves the chamber's stub
+        k = int(gap.argmin()) if 'vena cava' in name else int(np.flatnonzero(gap < line[:, 3] / 2 + 0.002).max())
+        a, b = line[max(k - 16, 0), :3], line[min(k + 16, len(line) - 1), :3]
+        way = b - a if (b - a) @ (line[k, :3] - p.v.mean(0)) > 0 else a - b
+        out.append(rim(p, line[k, :3], unit(way), **({} if 'vena cava' in name else {'reach': 0.0095, 'depth': 0.008})))
+    return either(*out)
+
+
+def rim(p, a, way, reach=0.018, depth=0.020, width=0.0032):
+    """the crest of the ring a tube-like stub ends in, near the point a on its axis, pointing along `way`: where its wall turns
+    from its outer to its inner face"""
+    s = (p.v - a) @ way; r = p.v - a - s[:, None] * way; d = np.linalg.norm(r, axis=1)
+    near = (d < reach) & (np.abs(s) < depth)
+    outer = np.where((p.n * r).sum(1) > 0, 1, 0); outer[~near] = -1
+    crest = p.between(outer, 0, 1)
+    # one ring round the axis: in each direction the crest's outermost point along the axis
+    c = crest - a; h = c @ way; q = c - h[:, None] * way
+    u = unit(np.cross(way, [0.0, 0.0, 1.0] if abs(way[2]) < 0.9 else [1.0, 0, 0])); w = np.cross(way, u)
+    turn = np.floor((np.arctan2(q @ w, q @ u) + np.pi) / (2 * np.pi) * 24).astype(int) % 24
+    ring = []
+    for t in range(24):
+        i = np.flatnonzero(turn == t)
+        if len(i):
+            ring.append(crest[i[h[i].argmax()]])
+    ring = np.array(ring)
+    mid = np.median((ring - a) @ way); ring = ring[np.abs((ring - a) @ way - mid) < 0.008]
+    return off(dense(np.concatenate([ring, ring[:1]])), p.v) - width
+
+
+def conus(R, pid):
+    p = R.part(pid)
+    return p.way(R.gap(pid, PV) < 0.0025) - 0.020
+
+
+def valve_ring(R, valve, wall):
+    """the ring a valve hangs on: its middle and the direction out of the heart, or into it (the plane its points lie in)"""
+    p = R.part(valve); c = p.v.mean(0)
+    n = np.linalg.svd(p.v - c, full_matrices=False)[2][2]
+    return c, n if n @ (c - R.part(wall).v.mean(0)) > 0 else -n
+
+
+def root(R, pid, which):
+    """the rim of the ventricle where the great artery begins"""
+    a, way = valve_ring(R, PV if which == 'pulmonary' else AV, pid)
+    return rim(R.part(pid), a, way, reach=0.024, depth=0.022, width=0.0035)
+
+
+def inlet(R, pid, which):
+    """the rim of the ventricle's mouth toward the atrium, where the valve hangs"""
+    valve, atrium = (TV, RA) if which == 'tricuspid' else (MV, LA)
+    p, a = R.part(valve), R.part(atrium)
+    ring = p.v[R.gap(valve, atrium) < 0.0030]                                    # (the valve's own edge on the atrium's side)
+    c = ring.mean(0); n = np.linalg.svd(ring - c, full_matrices=False)[2][2]
+    way = n if n @ (a.v.mean(0) - c) > 0 else -n
+    return rim(R.part(pid), c, way, reach=0.030, depth=0.014, width=0.0035)
+
+
+def leaflet(R, pid, which):
+    p = R.part(pid); names, d = R.leaflet_names(pid)
+    share = p.even(np.eye(len(names))[d.argmin(0)], 0.0015)
+    return both(of_shares(share, names.index(which), 0.0015), 0.003 * (R.threads(pid) - 0.72))
+
+
+def cords(R, pid):
+    return 0.003 * (0.72 - R.threads(pid))
+
+
+def cusp(R, pid, which):
+    p = R.part(pid); names, d = R.leaflet_names(pid)
+    share = p.even(np.eye(len(names))[d.argmin(0)], 0.0010)
+    return of_shares(share, names.index(which), 0.0015)
+
+
+def nodules(R, pid):
+    """the middle of each cusp's free edge"""
+    p = R.part(pid); names, d = R.leaflet_names(pid); lab = d.argmin(0)
+    c = p.v.mean(0); out = []
+    wall = RV if pid == PV else LV
+    g = R.gap(pid, wall)
+    for k in range(len(names)):
+        i = np.flatnonzero(lab == k)
+        out.append(p.v[i[np.linalg.norm(p.v[i] - c, axis=1).argmin()]])
+    return off(np.array(out), p.v) - 0.0016
+
+
+def pericardium_outside(R, pid):
+    return np.full(len(R.part(pid).v), -0.002)
+
+
+def transverse_sinus(R, pid):
+    p = R.part(pid)
+    c = R.curves
+    art = np.concatenate([dense(c['Ascending aorta'][0]), dense(c['Bifurcation of pulmonary trunk'][0])])
+    ven = np.concatenate([dense(c['Superior vena cava'][0])] + [dense(l) for n in ('Right superior pulmonary vein', 'Left superior pulmonary vein') for l in c[n][:1]])
+    da = (np.linalg.norm(p.v[:, None] - art[None, ::4, :3], axis=2) - art[None, ::4, 3] / 2).min(1)
+    dv = (np.linalg.norm(p.v[:, None] - ven[None, ::4, :3], axis=2) - ven[None, ::4, 3] / 2).min(1)
+    return both(np.abs(da - dv) - 0.004, np.maximum(da, dv) - 0.012)
+
+
+def oblique_sinus(R, pid):
+    """the back wall of the sac behind the left atrium, between the pulmonary veins and the inferior vena cava"""
+    p = R.part(pid); c = R.curves
+    P = {k: c[n][0][0, :3] for k, n in (('rs', 'Right superior pulmonary vein'), ('ri', 'Right inferior pulmonary vein'),
+                                        ('ls', 'Left superior pulmonary vein'), ('li', 'Left inferior pulmonary vein'))}
+    la = R.part(LA)
+    low = la.v[:, 1].min() + 0.004
+    poly = np.array([P['rs'][:2], P['ls'][:2], P['li'][:2], [P['li'][0] - 0.004, low], [P['ri'][0] + 0.006, low], P['ri'][:2]])
+    return both(polygon(poly, p.v[:, :2]), 0.03 * (0.25 - R.facing(pid) @ BACK), R.gap(pid, LA) - 0.010)
+
+
+def polygon(poly, q):
+    """distance to a polygon's edge, below 0 inside"""
+    d, inside = np.full(len(q), np.inf), np.zeros(len(q), bool)
+    for a, b in zip(poly, np.roll(poly, -1, 0)):
+        t = np.clip(((q - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
+        d = np.minimum(d, np.linalg.norm(q - a - t[:, None] * (b - a), axis=1))
+        with np.errstate(divide='ignore', invalid='ignore'):
+            inside ^= ((a[1] > q[:, 1]) != (b[1] > q[:, 1])) & (q[:, 0] < (b[0] - a[0]) * (q[:, 1] - a[1]) / (b[1] - a[1]) + a[0])
+    return np.where(inside, -d, d)
+
+
+# ---- trachea
+def tube_frame(R, pid):
+    """the windpipe's own frame: the angle of each point from the back, the relief of its outer wall (metres)"""
+    def make():
+        p = R.part(pid); y = p.v[:, 1]
+        ys = np.arange(y.min(), y.max() + 0.002, 0.002)
+        mid = []
+        for h in ys:
+            m = np.abs(y - h) < 0.003
+            q = p.v[m] if m.any() else p.v
+            mid.append([(q[:, 0].min() + q[:, 0].max()) / 2, h, (q[:, 2].min() + q[:, 2].max()) / 2])
+        mid = np.array(mid)
+        c = np.stack([np.interp(y, ys, mid[:, k]) for k in range(3)], 1)
+        r = p.v - c; r[:, 1] = 0
+        out = (p.n * unit(r)).sum(1) > 0                                         # the outer face (the inner one looks at the middle)
+        out = p.even(out.astype(float), 0.001) > 0.5
+        back = unit(r) @ np.array([0, 0, -1.0])
+        smooth = p.even(p.v, 0.0035)
+        relief = ((p.v - smooth) * p.n).sum(1)
+        return out, back, relief, c
+    return R.kept(('tube', pid), make)
+
+
+def flat_back(R, pid):
+    p = R.part(pid); out, back, _, c = tube_frame(R, pid)
+    nn = unit(p.even(p.n * np.where(out, 1, -1)[:, None], 0.002))
+    return 0.012 * (0.80 - p.even(nn @ np.array([0, 0, -1.0]), 0.002))
+
+
+def rings(R, pid):
+    p = R.part(pid); out, _, relief, _ = tube_frame(R, pid)
+    return both(-relief * 3, -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+
+
+def between_rings(R, pid):
+    p = R.part(pid); out, _, relief, _ = tube_frame(R, pid)
+    return both(relief * 3, -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+
+
+def fork(R, pid):
+    """below 0 on the trachea above its fork"""
+    p = R.part(pid)
+    if pid.endswith('cervical'):
+        return np.full(len(p.v), -0.01)
+    return CARINA_RINGS + p.v[:, 1].min() - p.v[:, 1]
+
+
+CARINA_RINGS = 0.011
+
+
+def membranous_wall(R, pid):
+    p = R.part(pid); out, *_ = tube_frame(R, pid)
+    return both(flat_back(R, pid), p.edge(out, 0.001))
+
+
+def carina(R, pid):
+    """the ridge between the two main bronchi: from the outside the crotch, from the inside the keel over it"""
+    p = R.part(pid)
+    a, b = R.part('organ.right_main_bronchus'), R.part('organ.left_main_bronchus')
+    low = p.v[:, 1].min()
+    mid = np.abs(p.v[:, 0] - 0.0) < 0.006
+    q = p.v[mid & (p.v[:, 1] < low + 0.012)]
+    x = np.median(q[np.argsort(q[:, 1])[:40], 0]) if len(q) else 0.0
+    z0, z1 = q[:, 2].min() + 0.002, q[:, 2].max() - 0.002
+    # the keel: the highest inner points between the two mouths, from the back to the front
+    line = []
+    for z in np.linspace(z0, z1, 12):
+        m = (np.abs(p.v[:, 2] - z) < 0.0025) & (np.abs(p.v[:, 0] - x) < 0.005) & (p.v[:, 1] < low + 0.012)
+        if m.any():
+            line.append(p.v[m][p.v[m][:, 1].argmin()] + [0, 0.0008, 0])
+    return off(dense(np.array(line)), p.v) - 0.0030
+
+
+def bronchus(R, pid, number):
+    p = R.part(pid)
+    def make():
+        d = np.load(os.path.join(WORK, 'airway_names.npz'))
+        face = sdf.nearest_face(d['v'], d['f'])(p.v)
+        return np.array([str(x) for x in d['numbers']])[d['face_object'][face]]
+    names = R.kept(('bronchus', pid), make)
+    keys = sorted(set(names)); share = R.kept(('bronchus share', pid), lambda: p.even(np.array([[n == k for k in keys] for n in names], dtype=float), 0.002))
+    if number not in keys:
+        raise SystemExit(f'{pid}: no {number} among {keys}')
+    return of_shares(share, keys.index(number), 0.002)
+
+
+# ---- lungs
+def lung_surface(R, pid, key):
+    _, field = R.surfaces(pid)
+    return field.get(key)
+
+
+def above_first_rib(R, pid):
+    """height over the plane of the first rib on that side (metres, below 0 above it)"""
+    side = 'r' if pid in (RS, 'organ.pleura_r') else 'l'
+    def make():
+        import trimesh
+        g = trimesh.load(os.path.join(ROOT, 'models/thorax/thorax_full.glb'), process=False).geometry['rib_1_' + side]
+        v = np.asarray(g.vertices); c = v.mean(0)
+        n = np.linalg.svd(v - c, full_matrices=False)[2][2]
+        return c, n if n[1] > 0 else -n
+    c, n = R.kept(('first rib', side), make)
+    return -((R.part(pid).v - c) @ n)
+
+
+def lung_apex(R, pid):
+    return above_first_rib(R, pid)
+
+
+def lung_border(R, pid, which):
+    p = R.part(pid); lab, _ = R.surfaces(pid)
+    if which == 'low':
+        line = p.between(lab, 'D', ['W', 'M'])
+    else:
+        line = p.between(lab, 'W', 'M')
+        mid = p.v[:, 2].mean() if len(line) else 0
+        line = line[(line[:, 2] > mid) == (which == 'front')] if len(line) else line
+    return off(line, p.v) - 0.0028 if len(line) else None
+
+
+def fissure(R, pid, which):
+    p = R.part(pid); lab, _ = R.surfaces(pid)
+    pairs = {'horizontal': {RS: (RM,), RM: (RS,)}, 'oblique': {RS: (RI,), RM: (RI,), RI: (RS, RM), LS: (LI,), LI: (LS,)}}[which]
+    if pid not in pairs:
+        return None
+    line = p.between(lab, 'F', ['W', 'M', 'D'])
+    sis = R.SISTERS[pid]
+    near = np.stack([cKDTree(R.part(q).v).query(line)[0] for q in sis])
+    mine = np.isin(near.argmin(0), [sis.index(q) for q in pairs[pid]])
+    return off(line[mine], p.v) - 0.0028 if mine.any() else None
+
+
+def patch(R, pid, k):
+    keys, share = R.patches(pid)
+    return of_shares(share, keys.index(k), 0.0015)
+
+
+def segment(R, pid, which):
+    if which == 'medial':                                                        # S VII on the left: the mediastinal side of the anteromedial patch
+        return both(patch(R, pid, 3), lung_surface(R, pid, 'M'))
+    f = patch(R, pid, int(which))
+    if pid == LI and which == '3':
+        f = both(f, -lung_surface(R, pid, 'M'))
+    return f
+
+
+def hilum(R, pid):
+    p = R.part(pid); f = patch(R, pid, 0)
+    return both(f, ligament_top(R, pid) - p.v[:, 1])
+
+
+def pulmonary_ligament(R, pid):
+    p = R.part(pid); f = patch(R, pid, 0)
+    return both(f, p.v[:, 1] - ligament_top(R, pid))
+
+
+def ligament_top(R, pid):
+    """the height where the racket-shaped hilum patch narrows into its handle: below the inferior pulmonary vein"""
+    right = pid in (RS, RM, RI)
+    ends = R.curves['Right inferior pulmonary vein' if right else 'Left inferior pulmonary vein']
+    return min(l[:, 1].min() for l in ends) - 0.006
+
+
+def pressed(R, pid, name):
+    p = R.part(pid)
+    v, f = R.neighbour(name)
+    d = R.kept(('pressed', pid, name), lambda: sdf.distance(v, f)(p.v))
+    field = p.even(d, 0.0015) - PRESSED.get(name, 0.0032)
+    lab, _ = R.surfaces(pid)
+    return both(field, lung_surface(R, pid, 'F') * -1)
+
+
+PRESSED = {'pericardium': 0.0035, 'aort': 0.0040, 'subclavian artery': 0.0040, 'brachiocephalic vein': 0.0040, 'Azygos vein': 0.0040, 'oesophagus': 0.0045}
+
+
+def front_line(R, pid):
+    """the front border from its top down, as points"""
+    p = R.part(pid); lab, _ = R.surfaces(pid)
+    line = p.between(lab, 'W', 'M'); line = line[line[:, 2] > p.v[:, 2].mean()]
+    return line[np.argsort(-line[:, 1])]
+
+
+def cardiac_notch(R, pid):
+    p = R.part(pid); line = front_line(R, pid)
+    top = line[(line[:, 1] > 1.29)]; top = top[top[:, 1].argmin()]
+    tip = lingula_tip(R)
+    along = unit(tip - top); d = line - top; s = d @ along
+    deep = np.linalg.norm(d - s[:, None] * along, axis=1)
+    m = (s > 0) & (s < np.linalg.norm(tip - top)) & (deep > 0.30 * deep[(s > 0) & (s < np.linalg.norm(tip - top))].max())
+    return off(line[m], p.v) - 0.0045
+
+
+def lingula_tip(R):
+    def make():
+        line = front_line(R, LS); low = line[line[:, 1] < 1.29]
+        return low[low[:, 0].argmin()]
+    return R.kept('lingula tip', make)
+
+
+def lingula(R, pid):
+    p = R.part(pid)
+    return p.way(int(p.tree.query(lingula_tip(R))[1])) - 0.024
+
+
+# ---- pleura
+def pleura_surface(R, pid, key):
+    return both(R.surfaces(pid)[1][key], 0.001 - cupula(R, pid))
+
+
+def cupula(R, pid):
+    return above_first_rib(R, pid)
+
+
+def beyond_lung(R, pid):
+    return np.min([R.gap(pid, q) for q in LOBES_OF[pid]], axis=0)
+
+
+def costodiaphragmatic_recess(R, pid):
+    p = R.part(pid); lobes = [R.part(q) for q in LOBES_OF[pid]]
+    low = np.concatenate([q.v[R.surfaces(q.id)[0] == 'D'] for q in lobes])
+    top = low[:, 1].max()
+    return both(0.0045 - p.even(beyond_lung(R, pid), 0.003), p.v[:, 1] - top, front_of_recess(R, pid))
+
+
+def front_of_recess(R, pid):
+    p = R.part(pid); w, d = R.room.at('W', p.v), R.room.at('D', p.v)
+    return p.even(np.maximum(w, d), 0.004) - 0.010
+
+
+def costomediastinal_recess(R, pid):
+    p = R.part(pid); w, m = R.room.at('W', p.v), R.room.at('M', p.v)
+    ahead = p.v[:, 2] - np.median(p.v[:, 2])
+    return both(0.0035 - p.even(beyond_lung(R, pid), 0.002), p.even(np.maximum(w, m), 0.003) - 0.008, 0.02 - ahead, -costodiaphragmatic_recess(R, pid), cupula(R, pid) * -1 - 0.0)
+
+
+# ---- oesophagus, thymus
+def constriction(R, pid, which):
+    p = R.part(pid)
+    if which == 'cricoid':
+        return p.v[:, 1].max() - 0.010 - p.v[:, 1]
+    heights = np.arange(1.20, 1.26, 0.002) if which == 'hiatus' else np.arange(1.33, 1.41, 0.002)
+    mid = np.array([[*p.v[np.abs(p.v[:, 1] - y) < 0.004].mean(0)] for y in heights])
+    if which == 'hiatus':                                                        # (where the diaphragm's opening closes nearest round it)
+        import trimesh
+        g = trimesh.load(os.path.join(ROOT, 'models/thorax_muscles/muscles_full.glb'), process=False).geometry['muscle.diaphragm']
+        y = mid[sdf.distance(g.vertices, g.faces)(mid).argmin(), 1]
+        return np.abs(p.v[:, 1] - y) - 0.007
+    spots = []
+    for name in ('Aortic arch', 'Left main bronchus'):
+        l = dense(R.curves[name][0])
+        d = np.linalg.norm(mid[:, None] - l[None, :, :3], axis=2) - l[None, :, 3] / 2
+        spots.append(mid[np.unravel_index(d.argmin(), d.shape)[0], 1])
+    lo, hi = min(spots), max(spots)
+    return both(lo - 0.005 - p.v[:, 1], p.v[:, 1] - hi - 0.005)
+
+
+def thymus(R, pid, which):
+    p = R.part(pid); d = np.load(os.path.join(WORK, 'thymus.npz'))
+    g = {k: sdf.distance(d[k + '__v'], d[k + '__f'])(p.v) for k in {n[:-3] for n in d.files if n.endswith('__v')}}
+    mine, other = ('thymus_r', 'thymus_l') if which == 'right' else ('thymus_l', 'thymus_r')
+    return p.edge(g[mine] < g[other], 0.0015)
+
+
+RULES = {n: globals()[n] for n in (
+    'heart_surface', 'heart_apex', 'apical_notch', 'interventricular_sulcus', 'coronary_sulcus', 'interatrial_sulcus', 'auricle', 'sulcus_terminalis', 'opening',
+    'conus', 'root', 'inlet', 'leaflet', 'cords', 'cusp', 'nodules', 'pericardium_outside', 'transverse_sinus', 'oblique_sinus', 'rings', 'between_rings', 'membranous_wall',
+    'carina', 'bronchus', 'lung_surface', 'lung_apex', 'lung_border', 'fissure', 'segment', 'hilum', 'pulmonary_ligament', 'pressed', 'cardiac_notch', 'lingula',
+    'pleura_surface', 'cupula', 'costodiaphragmatic_recess', 'costomediastinal_recess', 'constriction', 'thymus')}
+
+
+# ------------------------------------------------------------------------------------------------ storing
+def covered(v, f, field):
+    a = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) / 2
+    return float((a * (field[f] < 0).mean(1)).sum())
+
+
+def levels(p, field):
+    """the field on every level's own points; on the light ones widened until it covers as much as on the detailed one"""
+    out = {'full': field[p.corner]}
+    want = covered(p.v, p.f, field)
+    for lv in SL.LEVELS[1:]:
+        m = SL.meshes(p.rid, lv)[p.id]
+        d, i = p.tree.query(m['v'], k=12)
+        w = ((p.n[i] * unit(m['n'])[:, None]).sum(2) > 0.2) / (d + 1e-4) ** 2
+        w[w.sum(1) == 0, 0] = 1
+        g = (w * field[i]).sum(1) / w.sum(1)
+        for wider in np.arange(0, 0.0061, 0.0005):
+            if covered(m['v'], m['f'], g - wider) >= 0.8 * want:
+                break
+        out[lv] = g - wider
+    return out
+
+
+def fields(member, only=None, trial=False):
+    """every row's field on each of its parts: [(row, part, field), ...]"""
+    rid = member + '_organs'
+    R, out = Round(rid), []
+    for row in ROWS[member]:
+        if only and only not in row[0]:
+            continue
+        cid, parts, rule = row[0], row[1], row[8]
+        name, _, arg = rule.partition(':')
+        for pid in ([parts] if isinstance(parts, str) else parts):
+            try:
+                f = RULES[name](R, pid, arg) if arg else RULES[name](R, pid)
+            except Exception as e:
+                if not trial:
+                    raise
+                log('!!', cid, pid, repr(e)); continue
+            if f is None or not (f < 0).any():
+                log('--', cid, pid, 'nothing there')
+                continue
+            out.append((row, R.part(pid), f))
+            log(cid, pid, round(covered(R.part(pid).v, R.part(pid).f, f) * 1e6, 1), 'mm2')
+    return out
+
+
+def main(member, only=None, dump=None):
+    rid = member + '_organs'
+    found = fields(member, only, trial=bool(only or dump))
+    if dump:
+        np.savez_compressed(dump, **{f'{row[0]}@{p.id}': f[p.corner].astype(np.float32) for row, p, f in found})
+    if only or dump:
+        return
+    reg = SL.REG[rid]; folder = os.path.dirname(reg['manifest']); man = SL.read(reg['manifest'])
+    Cf = SL.read(f'content/{rid}/cards.json'); Cf['cards'] = [c for c in Cf['cards'] if c.get('source') != TAG]
+    own = {c['id']: c for c in Cf['cards']}
+    facts = {f['id']: f for f in SL.read(f'content/{rid}/facts.json')['facts']}
+    L = SL.read(os.path.join(folder, 'landmarks.json')); R = SL.read(os.path.join(folder, 'landmark_regions.json'))
+    L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
+    R['marks'] = {}
+    cards, ci = {}, 0
+    for row, p, f in found:
+        cid, parts, vi, alt, en, en_alt, la, depth, rule, opt = row
+        mark, pn = SL.store(rid, p.id, levels(p, f), ci)
+        ci += 5
+        if mark is None:
+            raise SystemExit(f'{cid} on {p.id}: empty on a level')
+        if opt.get('zone'):
+            mark['k'], mark['z'] = 0, 0.2
+        several = not isinstance(parts, str)
+        first = not any(l['card'] == cid for l in L['landmarks'])
+        lid = cid if not several or (opt.get('pair') and first) else f'{cid}@{p.id}'
+        R['marks'][lid] = mark
+        L['landmarks'].append({'id': lid, 'card': cid, 'part': p.id, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
+                               'p': SL.r5(pn[0]), 'n': [round(float(x), 3) for x in pn[1]], 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
+        if cid not in cards:
+            fs = [facts[x] for x in (f'f.{cid}', f'f.{cid}.2') if x in facts]
+            entity = p.id[:-2] if opt.get('pair') else p.id
+            card = {'id': cid, 'type': 'landmark', 'part': entity, 'kind': 'area', 'depth': depth, 'regions': own[entity].get('regions') or [],
+                    'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': False},
+                    'text': {'core': [SL.said(x) for x in fs], 'extra': []}, 'facts': [x['id'] for x in fs], 'source': TAG}
+            if several and not opt.get('pair'):
+                card['whole'], card['frame'] = True, 'own'
+            if opt.get('contains'):
+                card['contains'] = opt['contains']
+            cards[cid] = card
+    Cf['cards'] += list(cards.values())
+    SL.write_landmarks(L, os.path.join(folder, 'landmarks.json'))
+    SL.write(R, os.path.join(folder, 'landmark_regions.json'))
+    if member == 'neck':                                                         # (the skull reads one regions file per level; its layers' members too)
+        for lv in SL.LEVELS:
+            SL.write(dict(R, level=lv), os.path.join(folder, f'landmark_regions_{lv}.json'))
+    SL.write(Cf, f'content/{rid}/cards.json')
+    man['landmarks']['count'] = len(L['landmarks'])
+    SL.write_pretty(man, reg['manifest'])
+    bare = [q['id'] for q in man['parts'] if not any(l['part'] == q['id'] for l in L['landmarks'])]
+    log(rid, len(cards), 'cards,', len(L['landmarks']), 'marks; parts without one:', bare or 'none')
+
+
+if __name__ == '__main__':
+    A = sys.argv[1:]
+    opt = {k: A[A.index(k) + 1] for k in ('--only', '--dump') if k in A}
+    main(A[0], opt.get('--only'), opt.get('--dump'))

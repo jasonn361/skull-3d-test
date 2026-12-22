@@ -109,6 +109,14 @@
   {
    "id": "cut_flat_bone",
    "url": "content/cut_flat_bone/pack.json"
+  },
+  {
+   "id": "thorax_organs",
+   "url": "content/thorax_organs/pack.json"
+  },
+  {
+   "id": "neck_organs",
+   "url": "content/neck_organs/pack.json"
   }
  ]
 }

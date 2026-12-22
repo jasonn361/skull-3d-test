@@ -6,6 +6,7 @@ lungs.py, thymus.py, pleura.py). Here:
   - the oesophagus (Z-Anatomy's, its lower stretch led through the opening of the app's diaphragm and past the
     aorta by gullet.py) is cut under the cricoid cartilage (its start) and at the superior thoracic aperture into
     its neck and chest part (borders.py), each cut closed;
+  - the four heart chambers lose the loose strands, pits and pinholes the source's open patches left (tidy.py);
   - every piece is brought down to its triangle count in pieces.py (Blender's collapse decimate), except the lung
     lobes, which stay exactly as lungs.py made them; the pleural sacs are moved off the lungs again after that
     (pleura.py, cover), wherever a lung would show through the coarser surface.
@@ -24,6 +25,7 @@ from meshops import cut, decimate  # noqa: E402
 from pleura import cover  # noqa: E402
 from pieces import of_member, AS_BUILT  # noqa: E402
 from sources import WORK as WORK_DEFAULT, LOBES, load_src, safe  # noqa: E402
+from tidy import tidy  # noqa: E402
 
 ARGS = sys.argv[1:]
 ONE = ARGS[ARGS.index('--piece') + 1] if '--piece' in ARGS else None      # (a call of this script by itself, for one piece)
@@ -31,6 +33,7 @@ WORK = next((a for a in ARGS if not a.startswith('--') and a != ONE), WORK_DEFAU
 PART = os.path.join(WORK, 'raw_pieces')
 OUT = {'thorax': '/tmp/thorax_organs_build', 'neck': '/tmp/neck_organs_build'}
 FILE = {'heart': 'heart_fit'}                     # (the heart as room.py fitted it)
+CHAMBERS = ('right_atrium', 'left_atrium', 'right_ventricle', 'left_ventricle')
 AT_ONCE = 4                                       # pieces built at the same time, each in a process of its own (bpy holds one scene)
 
 
@@ -77,6 +80,10 @@ def piece(row):
         parts = [take(d, n) for n in name.split('+')]
     total = sum(len(f) for _, f in parts)
     vs, fs, off, info = [], [], 0, []
+    tidied = {}
+    if kind == 'heart' and name in CHAMBERS:
+        v, f, tidied = tidy(*parts[0])
+        parts, total = [(v, f)], len(f)
     for v, f in parts:
         if pid not in AS_BUILT:
             v, f = decimate(v, f, int(round(target * len(f) / total)))
@@ -85,7 +92,7 @@ def piece(row):
             v, m = cover(v, f, lung_points(name))
             moved = {'moved_off_the_lung': m}
         vs.append(v); fs.append(f + off); off += len(v)
-        info.append({'source': src, 'vertices': int(len(v)), 'triangles': int(len(f)), **moved})
+        info.append({'source': src, 'vertices': int(len(v)), 'triangles': int(len(f)), **moved, **tidied})
     np.savez(os.path.join(PART, pid + '.npz'), v=np.concatenate(vs), f=np.concatenate(fs).astype(np.int32), info=json.dumps(info))
 
 

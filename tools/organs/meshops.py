@@ -121,3 +121,30 @@ def decimate(v, f, target):
         ratio *= target / max(n, 1)
     bpy.data.objects.remove(ob); bpy.data.meshes.remove(me)
     return best
+
+
+def crest_points(v, f, a, way, reach, depth):
+    """The points where a tube-like stub's wall (or a chamber's, round its mouth) turns from its outer to its inner face, near
+    the point a on its axis, which points along `way`: the crest of the ring it ends in, and whatever else turns there."""
+    v = np.asarray(v, dtype=np.float64); f = np.asarray(f)
+    s = (v - a) @ way; r = v - a - s[:, None] * way
+    near = (np.linalg.norm(r, axis=1) < reach) & (np.abs(s) < depth)
+    g = f[near[f].all(1)]
+    fn = np.cross(v[g[:, 1]] - v[g[:, 0]], v[g[:, 2]] - v[g[:, 0]]); n = np.zeros_like(v)
+    for k in range(3):
+        np.add.at(n, g[:, k], fn)
+    outer = (n * r).sum(1) > 0
+    e = np.unique(np.sort(np.concatenate([g[:, [0, 1]], g[:, [1, 2]], g[:, [2, 0]]]), 1), axis=0)
+    return v[e[outer[e[:, 0]] != outer[e[:, 1]]]].mean(1)
+
+
+def crest(v, f, a, way, reach, depth, bins=24, spread=0.008):
+    """The crest of such a ring as one line round the axis: in each of `bins` directions the point furthest along the axis;
+    points further than `spread` along it from the ring's middle height are dropped."""
+    p = crest_points(v, f, a, way, reach, depth)
+    h = (p - a) @ way; q = p - a - h[:, None] * way
+    u = np.cross(way, [0.0, 0.0, 1.0] if abs(way[2]) < 0.9 else [1.0, 0.0, 0.0]); u /= np.linalg.norm(u); w = np.cross(way, u)
+    turn = np.floor((np.arctan2(q @ w, q @ u) + np.pi) / (2 * np.pi) * bins).astype(int) % bins
+    ring = np.array([p[i[h[i].argmax()]] for i in (np.flatnonzero(turn == t) for t in range(bins)) if len(i)])
+    k = (ring - a) @ way
+    return ring[np.abs(k - np.median(k)) < spread]

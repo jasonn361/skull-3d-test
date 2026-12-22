@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "organ.trachea_cervical",
+   "type": "organ",
+   "names": {
+    "vi": "phần cổ của khí quản",
+    "vi_alt": [],
+    "en": "cervical part of the trachea",
+    "vi_draft": false
+   },
+   "home": "o_neck",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần cổ của khí quản bắt đầu ở bờ dưới sụn nhẫn, ngang mức đốt sống cổ VI.",
+      "en": "The trachea is the airway that joins the larynx to the two main bronchi; its cervical part begins at the lower border of the cricoid cartilage, at the level of the sixth cervical vertebra.",
+      "facts_in_text": [
+       "f.neck_organs.organ_trachea_cervical.function"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Thực quản nằm sau khí quản.",
+      "en": "The oesophagus lies behind the trachea.",
+      "facts_in_text": [
+       "f.neck_organs.organ_trachea_cervical.next_to_oesophagus"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "organ.oesophagus_cervical",
+   "type": "organ",
+   "names": {
+    "vi": "phần cổ của thực quản",
+    "vi_alt": [],
+    "en": "cervical part of the oesophagus",
+    "vi_draft": false
+   },
+   "home": "o_neck",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần cổ của thực quản tiếp theo hầu ở ngang mức sụn nhẫn (đốt sống cổ VI) và nằm sau khí quản.",
+      "en": "The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its cervical part continues the pharynx at the level of the cricoid cartilage (sixth cervical vertebra) and lies behind the trachea.",
+      "facts_in_text": [
+       "f.neck_organs.organ_oesophagus_cervical.function"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  }
+ ]
+}

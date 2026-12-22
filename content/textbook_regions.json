@@ -614,6 +614,47 @@
     "muscle.levator_ani",
     "muscle.superficial_transverse_perineal"
    ]
+  },
+  "thorax_organs": {
+   "region": "thorax",
+   "layer": "organ",
+   "textbook": "VTT chapters VII (tim), VIII (khí quản, phổi, màng phổi) and IX (thực quản); thymus after Y Hà Nội",
+   "parts": [
+    "organ.aortic_valve",
+    "organ.left_atrium",
+    "organ.left_inferior_lobar_bronchus",
+    "organ.left_lung_inferior_lobe",
+    "organ.left_lung_superior_lobe",
+    "organ.left_main_bronchus",
+    "organ.left_superior_lobar_bronchus",
+    "organ.left_ventricle",
+    "organ.mitral_valve",
+    "organ.oesophagus_thoracic",
+    "organ.pericardium",
+    "organ.pleura",
+    "organ.pulmonary_valve",
+    "organ.right_atrium",
+    "organ.right_inferior_lobar_bronchus",
+    "organ.right_lung_inferior_lobe",
+    "organ.right_lung_middle_lobe",
+    "organ.right_lung_superior_lobe",
+    "organ.right_main_bronchus",
+    "organ.right_middle_lobar_bronchus",
+    "organ.right_superior_lobar_bronchus",
+    "organ.right_ventricle",
+    "organ.thymus",
+    "organ.trachea_thoracic",
+    "organ.tricuspid_valve"
+   ]
+  },
+  "neck_organs": {
+   "region": "skull",
+   "layer": "organ",
+   "textbook": "VTT 8.2.4 (khí quản: phần cổ) and 9.2 (thực quản); the split at the neck border after Y Hà Nội",
+   "parts": [
+    "organ.oesophagus_cervical",
+    "organ.trachea_cervical"
+   ]
   }
  }
 }

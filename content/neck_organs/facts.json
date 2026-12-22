@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.neck_organs.organ_trachea_cervical.function",
+   "about": "organ.trachea_cervical",
+   "kind": "function",
+   "text": {
+    "vi": "Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần cổ của khí quản bắt đầu ở bờ dưới sụn nhẫn, ngang mức đốt sống cổ VI.",
+    "en": "The trachea is the airway that joins the larynx to the two main bronchi; its cervical part begins at the lower border of the cricoid cartilage, at the level of the sixth cervical vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-trachea"
+    },
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.neck_organs.organ_oesophagus_cervical.function",
+   "about": "organ.oesophagus_cervical",
+   "kind": "function",
+   "text": {
+    "vi": "Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần cổ của thực quản tiếp theo hầu ở ngang mức sụn nhẫn (đốt sống cổ VI) và nằm sau khí quản.",
+    "en": "The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its cervical part continues the pharynx at the level of the cricoid cartilage (sixth cervical vertebra) and lies behind the trachea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.neck_organs.organ_trachea_cervical.next_to_oesophagus",
+   "about": "organ.trachea_cervical",
+   "kind": "relation",
+   "text": {
+    "vi": "Thực quản nằm sau khí quản.",
+    "en": "The oesophagus lies behind the trachea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  }
+ ]
+}
