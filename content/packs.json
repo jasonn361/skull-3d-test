@@ -133,6 +133,10 @@
   {
    "id": "cut_ulna",
    "url": "content/cut_ulna/pack.json"
+  },
+  {
+   "id": "ear_bones",
+   "url": "content/ear_bones/pack.json"
   }
  ]
 }

@@ -91,6 +91,7 @@ const PALETTE = {
   sphenoid_bone: '#EDA7B9', ethmoid_bone: '#B6C688', zygomatic_bone: '#8DCFAB', maxilla: '#BEB4F1',
   nasal_bone: '#E6A8CA', lacrimal_bone: '#EEAC94', palatine_bone: '#E7B186', inferior_nasal_concha: '#E8A8C5',
   vomer: '#96CEA1', mandible: '#E1A9D4', hyoid_bone: '#E7B186',
+  malleus: '#BEB4F1', incus: '#E6CD8A', stapes: '#E6A8CA', // (inside the temporal bone, beside no other)
 };
 const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#BDE8C4', molar: '#DDDFAA' };
 const VAULT_IDS = [ 'frontal_bone', 'parietal_bone_l', 'parietal_bone_r', 'occipital_bone' ];

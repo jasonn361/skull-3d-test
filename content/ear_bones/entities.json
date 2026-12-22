@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "pack": "ear_bones",
+ "about": "tools/ear_bones/build_content.py",
+ "entities": [
+  {
+   "id": "malleus",
+   "layer": "bone",
+   "names": {
+    "vi": "xương búa",
+    "vi_alt": [],
+    "en": "malleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "incus",
+   "layer": "bone",
+   "names": {
+    "vi": "xương đe",
+    "vi_alt": [],
+    "en": "incus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "stapes",
+   "layer": "bone",
+   "names": {
+    "vi": "xương bàn đạp",
+    "vi_alt": [],
+    "en": "stapes"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "malleus.head",
+   "layer": "bone",
+   "part": "malleus",
+   "names": {
+    "vi": "chỏm xương búa",
+    "vi_alt": [
+     "đầu xương búa"
+    ],
+    "en": "head of malleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "malleus.neck",
+   "layer": "bone",
+   "part": "malleus",
+   "names": {
+    "vi": "cổ xương búa",
+    "vi_alt": [],
+    "en": "neck of malleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "malleus.handle",
+   "layer": "bone",
+   "part": "malleus",
+   "names": {
+    "vi": "cán xương búa",
+    "vi_alt": [
+     "cán búa"
+    ],
+    "en": "handle of malleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "malleus.lateral_process",
+   "layer": "bone",
+   "part": "malleus",
+   "names": {
+    "vi": "mỏm ngoài xương búa",
+    "vi_alt": [],
+    "en": "lateral process of malleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "malleus.anterior_process",
+   "layer": "bone",
+   "part": "malleus",
+   "names": {
+    "vi": "mỏm trước xương búa",
+    "vi_alt": [],
+    "en": "anterior process of malleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "incus.body",
+   "layer": "bone",
+   "part": "incus",
+   "names": {
+    "vi": "thân xương đe",
+    "vi_alt": [],
+    "en": "body of incus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "incus.short_limb",
+   "layer": "bone",
+   "part": "incus",
+   "names": {
+    "vi": "trụ ngắn xương đe",
+    "vi_alt": [
+     "ngành ngắn xương đe"
+    ],
+    "en": "short limb of incus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "incus.long_limb",
+   "layer": "bone",
+   "part": "incus",
+   "names": {
+    "vi": "trụ dài xương đe",
+    "vi_alt": [
+     "ngành dài xương đe"
+    ],
+    "en": "long limb of incus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "incus.lenticular_process",
+   "layer": "bone",
+   "part": "incus",
+   "names": {
+    "vi": "mỏm đậu",
+    "vi_alt": [
+     "mỏm thấu kính"
+    ],
+    "en": "lenticular process of incus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "stapes.head",
+   "layer": "bone",
+   "part": "stapes",
+   "names": {
+    "vi": "chỏm xương bàn đạp",
+    "vi_alt": [
+     "đầu xương bàn đạp"
+    ],
+    "en": "head of stapes"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "stapes.neck",
+   "layer": "bone",
+   "part": "stapes",
+   "names": {
+    "vi": "cổ xương bàn đạp",
+    "vi_alt": [],
+    "en": "neck of stapes"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "stapes.anterior_limb",
+   "layer": "bone",
+   "part": "stapes",
+   "names": {
+    "vi": "trụ trước xương bàn đạp",
+    "vi_alt": [],
+    "en": "anterior limb of stapes"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "stapes.posterior_limb",
+   "layer": "bone",
+   "part": "stapes",
+   "names": {
+    "vi": "trụ sau xương bàn đạp",
+    "vi_alt": [],
+    "en": "posterior limb of stapes"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "stapes.base",
+   "layer": "bone",
+   "part": "stapes",
+   "names": {
+    "vi": "nền xương bàn đạp",
+    "vi_alt": [
+     "đế xương bàn đạp"
+    ],
+    "en": "base of stapes"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "joint.incudomallear",
+   "layer": "joint",
+   "kind": "synovial",
+   "names": {
+    "vi": "khớp đe – búa",
+    "vi_alt": [],
+    "en": "incudomallear joint"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "joint.incudostapedial",
+   "layer": "joint",
+   "kind": "synovial",
+   "names": {
+    "vi": "khớp đe – bàn đạp",
+    "vi_alt": [],
+    "en": "incudostapedial joint"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "joint.tympanostapedial",
+   "layer": "joint",
+   "kind": "fibrous, syndesmosis",
+   "names": {
+    "vi": "khớp nhĩ – bàn đạp",
+    "vi_alt": [],
+    "en": "tympanostapedial syndesmosis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_ear",
+   "layer": "bone",
+   "names": {
+    "vi": "tai giữa",
+    "vi_alt": [],
+    "en": "middle ear"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "auditory_ossicles",
+   "layer": "bone",
+   "names": {
+    "vi": "chuỗi xương con",
+    "vi_alt": [],
+    "en": "auditory ossicles"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

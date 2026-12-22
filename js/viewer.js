@@ -2998,6 +2998,10 @@ export class Viewer {
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
     const sphere = one && this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
     if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target };
+    // a part of a few millimetres deep in the head (the ear bones: manifest "close", the share of the free area it
+    // takes) is looked at from close by, with the bone round it; the whole skull would leave it a dot
+    const near = one && p.def.close && this.stressCount === 1 ? this.fitOutline( theta, phi, p.def.close, this._partPoints( id ) ) : null;
+    if ( near ) return { theta, phi, radius: near.radius, target: near.target };
     const small = one && this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = all || ( this.section.focusFrame === 'part' ? this._partPoints( id ) : null );
