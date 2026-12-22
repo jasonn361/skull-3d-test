@@ -21,6 +21,14 @@ landscape 1080x810), with touch only, and go through:
 | `search` | the parts search finds short names: with only the leg's bones shown, "acl" lists the anterior cruciate ligament under "In other layers" and a tap opens the ligaments with it selected, a bone hidden before still hidden; "pcl" and "dcct" find one part each and a text that fits nothing says so; from the skull, "acl" is listed under "In other regions" in the page's language only, and "tmj" finds the joint; "mcl" on the Vietnamese page (the tibial collateral ligament, and the first letters of mấu chuyển lớn and mào củ lớn) finds both with the ligament first: before the parts list when its layer or region is off (a tap opens it), as the list's first row when the view holds it; a text typed with the list scrolled down shows what it finds from the first row; the content check `tools/search/check.mjs` passes |
 | `spreadmix` | several regions on (portrait): in the spread what hangs together goes together as it does in each region on its own (forearm and hand, ribs and spine), an arm or leg beside the selected part stays in one piece, and the spread is kept, with a part selected or none, when regions or layers are added or taken away |
 | `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
+| `home` | a plain start opens the Study page ("Học"); the regions and layers chosen there open the model; "continue" goes back to the part last studied |
+| `looks` | light and dark: the look follows the device until one is chosen, and the choice is kept |
+| `menus` | the menus grow out of their button and fade away, on the note page too, and cost the 3D view nothing |
+| `rail` | a note page beside the rail: every place on the rail leaves it, and what was drawn stays |
+| `mynotes` | "My notes" stands in the card's place and gives it back |
+| `round` | a round of questions fills the screen; leaving it goes back to where it was started |
+| `phone` | a phone, upright (390x844) and on its side (844x390), by real taps: list, card, layers, look, language, turning it |
+| `fit` | every label fits its box in Vietnamese and in English, nothing lies over anything else, each highlight is as large as its box (measured by `fit_audit.mjs`), on an iPad and a phone |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 
@@ -67,7 +75,8 @@ point of the weekly bug sweep and of the audit after each major update.
 
 ## Adding a check
 
-Checks are in `checks.mjs`: an `id`, a `title` and `run( t )`, where `t.page` is the app,
+Checks are in `checks.mjs` (those of the layout in `checks_layout.mjs`): an `id`, a `title` and `run( t )`, where `t.page` is the app,
 `t.ok( pass, label, detail )` records a result, `t.shot( name )` saves a picture and
 `t.open( query )` opens another fresh tab. Helpers for touch gestures, picture comparison and the
-notes store are in `lib.mjs`.
+notes store are in `lib.mjs`, and so are `setList`, `openRegions`, `pickRegions` and `setLanguage`: where the page keeps
+its parts list, its region picker and its languages. A bare address opens the Study page; `?section=skull` the model.
