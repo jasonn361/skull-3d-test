@@ -580,7 +580,7 @@ export class Viewer {
       if ( section.side.test( def.id ) ) mat.uniforms.uSide.value = 1;
       if ( def.id === section.sideFront ) mat.uniforms.uSideF.value = 1;
       mat.uniforms.uSutOffK.value = section.sutureOffset[ def.id ] ?? 1;
-      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = 1;
+      if ( section.vault.test( def.id ) ) mat.uniforms.uVault.value = mat.uniforms.uSutN.value = 1;
       if ( section.openOut.test( def.id ) ) mat.uniforms.uOpenOut.value = 1;
       const hullMat = makeHullMaterial();
       // a part with its own natural colour (the inside of bone: marrow, cartilage, vessels) keeps it in the natural look

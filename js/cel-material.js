@@ -88,6 +88,7 @@ uniform vec3 uTendonShade;
 uniform float uTendonK;
 uniform vec2 uSmoothAB;    // smooth shading: the light in full shade, and what the light adds
 uniform float uSmoothN;    // smooth shading: share of the ordinary normal (the rest is the shape normal)
+uniform float uSutN;       // smooth shading: 1 = the shape normal alone beside a suture (the bones of the vault)
 uniform float uSmoothWarm; // smooth shading: 1 = shade towards the part's own shade tone (all but muscles)
 uniform float uHollowSoft; // smooth shading: half width of the soft edge of the hollow tone (in the hollow measure)
 uniform float uSmooth;     // 1 = smooth light and shade (every layer), 0 = the flat cel tones (cut views)
@@ -279,8 +280,13 @@ void main() {
   // smooth light and shade (person 2026-12-21: muscles first, the flat tones hid their sculpted bellies and fibres;
   // 2026-12-22: every layer): the part's tone times a soft light from the ordinary normal, so bulges, grooves and
   // fibres read as form. Deep cavities keep their deep tone and the sutures their lines.
-  // (bones: part of the way to the shape normal, which evens out the facets of large triangles)
-  vec3 gs = normalize( mix( vN, vG, uSmoothN ) ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
+  // (bones: part of the way to the shape normal, which evens out the facets of large triangles; the ordinary one
+  // alone where the two face away from each other: their mean has no direction there. Beside a suture of the vault
+  // the shape normal alone (tools/suture_normals): the ordinary one leans into the teeth of the suture there, which
+  // reach up to 6 mm from it, and up to 15 mm from the middle of the skull between the two parietals)
+  float ns = max( uSmoothN, 1.0 - smoothstep( 0.0, 0.4, dot( n, normalize( vG ) ) ) );
+  ns *= mix( 1.0, smoothstep( 0.1, 1.0, min( vAux.z, mix( 1.0, mid * 0.4, uMidBand ) ) ), uSutN );
+  vec3 gs = normalize( mix( vN, vG, ns ) ) * ( gl_FrontFacing ? 1.0 : - 1.0 );
   float dl = dot( gs, uLightDir );
   float sh = mix( 1.0, uSmoothAB.x + uSmoothAB.y * max( dl, 0.0 ) + 0.10 * max( - dl, 0.0 ), uSmooth );
   float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth;
@@ -457,6 +463,7 @@ export function makeCelMaterial( isTooth, style, debug ) {
       uHollowSoft: { value: 0.18 },
       uSmoothWarm: { value: 0 },
       uSmoothN: { value: 1 },
+      uSutN: { value: 0 },
       uSmoothAB: { value: new THREE.Vector2( 0.20, 1.22 ) },
       uMid: { value: new THREE.Color() },
       uShade: { value: new THREE.Color() },
