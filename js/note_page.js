@@ -1543,7 +1543,7 @@ class NotePage {
     // move as the name changes): they are on a label at the foot of the page
     const pageHead = this.pageHead = el( 'div' );
     pageHead.id = 'np-pagehead';
-    pageHead.append( el( 'span', 'np-name', name ) );
+    pageHead.append( el( 'span', 'np-name' + ( name.length > 48 ? ' long' : '' ), name ) ); // (long: four lines upright, css/notes.css)
     back.addEventListener( 'click', () => this.close() );
     const place = this.place = button( 'np-place', t( 'np_pages' ) );
     place.id = 'np-place';

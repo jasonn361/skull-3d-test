@@ -453,7 +453,7 @@ async function start() {
   updateInsets( false );
   booting = false;
   // the web font arrives after the first layout: the widths it changes are measured again
-  document.fonts?.ready?.then( () => { fitTitle(); updateInsets( false, false ); }, () => {} );
+  document.fonts?.ready?.then( () => { viewsWidth.clear(); fitTitle(); updateInsets( false, false ); }, () => {} );
 
   lock( true );
   try {
@@ -1827,8 +1827,12 @@ function syncStep() {
   if ( next ) {
     // counted inside the part's own group (the whole list for a part that stands in none)
     const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
-    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), { i: mates.indexOf( id ) + 1, n: mates.length } );
-    $( 'step-next-name' ).textContent = stepName( next );
+    const count = { i: mates.indexOf( id ) + 1, n: mates.length }, name = $( 'step-next-name' );
+    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), count );
+    name.textContent = stepName( next );
+    // a long name gets the room of the count's word ("22 / 23"): in Vietnamese "Thần kinh bì cẳng tay trong"
+    // stood on three lines where the English name stood on two
+    if ( name.offsetHeight > 2.5 * parseFloat( getComputedStyle( name ).lineHeight ) ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), count );
     for ( const [ b, key, to ] of [ [ $( 'step-prev' ), 'step_prev', prev ], [ $( 'step-next' ), 'step_next', next ] ] ) {
       const said = fill( t( key ), { name: stepName( to ) } );
       b.setAttribute( 'aria-label', said ); b.title = said;
@@ -2048,6 +2052,26 @@ const cardState = {
   wide: null, // the layout the card was placed in last
   drag: null,
 };
+// The six views in the width the stage's foot has: as they are, closer together (English on a small iPad with the list
+// and a card open), or, beside the list open on an upright screen, away until it closes: never squeezed so that one
+// word lies over the next. Their widths are measured once for each language (and again when the font has come).
+const viewsWidth = new Map();
+function fitViews( width, mayGo ) {
+  const foot = $( 'stage-foot' ), six = $( 'views' ).querySelector( '.views-six' ), reset = $( 'views' ).querySelector( '.reset' );
+  if ( ! six || ! reset || $( 'app' ).clientWidth < 600 ) { foot.classList.remove( 'views-tight', 'views-gone' ); return; } // (a phone: css/app.css)
+  const key = ( document.fonts?.status || '' ) + six.textContent;
+  let w = viewsWidth.get( key );
+  if ( ! w ) {
+    foot.classList.remove( 'views-tight', 'views-gone' );
+    const full = six.offsetWidth;
+    foot.classList.add( 'views-tight' );
+    w = { full: full + reset.offsetWidth + 8, tight: six.offsetWidth + reset.offsetWidth + 8 };
+    if ( full ) viewsWidth.set( key, w ); // (0: the stage is not shown yet)
+  }
+  const tight = w.full > width - 24;
+  foot.classList.toggle( 'views-tight', tight );
+  foot.classList.toggle( 'views-gone', mayGo && tight && w.tight > width - 12 );
+}
 // the side card's width: 340 px on an iPad sideways (1080), between 320 and 420
 const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( 320, 0.315 * W ) ) );
 // the rail's width while it is a column at the left edge (0: no rail there)
@@ -2059,6 +2083,8 @@ const lowerOf = ( a, b ) => ( SHEET.indexOf( a ) <= SHEET.indexOf( b ) ? a : b )
 // a new part is selected (not a refresh of the card's text): the sheet opens at half the first
 // time in a visit, later at the height used last, never taller than half
 function cardSelected() {
+  // "My notes" stands in the card's place: a part or a group picked meanwhile shows its card, so the list closes
+  window.skullApp?.notes?.closeMyNotes?.( false );
   if ( ! cardState.first ) cardState.want = null;
   cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
   cardState.first = false;
@@ -2473,12 +2499,9 @@ function updateInsets( animate = true, framing = true ) {
   // the layers' buttons stand in the open list (upright it would cover them on the stage)
   placeLayerBar( drawerOpen() );
   // upright, the open list lies over the stage: the stage's foot (the views, the spread's slider) moves
-  // beside the list when the views fit there (else the list covers it)
-  let footL = stageL;
-  if ( ! wide && drawerOpen() ) {
-    const six = $( 'views' ).querySelector( '.views-six' ), reset = $( 'views' ).querySelector( '.reset' );
-    if ( W - ( railR + dw ) - 24 >= ( six?.offsetWidth || 0 ) + ( reset?.offsetWidth || 0 ) + 8 ) footL = railR + dw;
-  }
+  // beside the list. With hardly any room there (a phone) it stays where it is, under the list
+  let footL = stageL, footUnder = false;
+  if ( ! wide && drawerOpen() && W - ( railR + dw ) >= 224 ) { footL = railR + dw; footUnder = true; }
   root.setProperty( '--foot-l', footL + 'px' );
   // wide: the card's fold comes first (numbers only), for the stage's right edge; upright: the
   // sheet is placed further down, once the top strip's bottom is known
@@ -2487,10 +2510,12 @@ function updateInsets( animate = true, framing = true ) {
   // while the review panel is open it takes the card's place: the model keeps the free 2/3 beside
   // it (wide) or above it (upright) (review dashboard, 2026-12-15)
   const reviewPanel = document.body.classList.contains( 'reviewing' ) ? rect( $( 'review-panel' ) ) : null;
+  // (redesign) so does My notes: it stands in the card's column (wide) or as the card's sheet (upright)
+  const myNotes = reviewPanel ? null : rect( $( 'my-notes' ) );
   let stageR = 0, topR = 0;
   if ( wide ) {
-    const side = reviewPanel || rect( $( 'card' ) );
-    const folded = ! reviewPanel && $( 'card' ).classList.contains( 'folded' );
+    const side = reviewPanel || myNotes || rect( $( 'card' ) );
+    const folded = ! reviewPanel && ! myNotes && $( 'card' ).classList.contains( 'folded' );
     // the card: its width while open and unfolded; folded, the model does not count it, but the
     // top strip ends before it
     stageR = Math.max( speed ? fromRight( speed ) + 6 : 0, side && ! folded ? fromRight( side ) : 0 );
@@ -2498,6 +2523,7 @@ function updateInsets( animate = true, framing = true ) {
   }
   root.setProperty( '--stage-r', stageR + 'px' );
   root.setProperty( '--top-r', topR + 'px' );
+  fitViews( W - footL - stageR, footUnder );
   // the top strip's bottom (0: nothing stands in it): panels under it start there (the notes' and
   // the review's panels read --bar-b), and the tallest sheet keeps clear of it
   const strip = [ ...$( 'topbar' ).children ].filter( ( el ) => ! el.hidden && el.getClientRects().length && el.offsetHeight > 0 );
@@ -2507,7 +2533,7 @@ function updateInsets( animate = true, framing = true ) {
   if ( ! wide && drawerOpen() && stripKept !== null ) barB = stripKept; else stripKept = wide ? null : barB;
   root.setProperty( '--bar-b', barB + 'px' );
   if ( ! wide ) placeCard( W, H, barB, false );
-  const card = wide ? null : reviewPanel || rect( $( 'card' ) );
+  const card = wide ? null : reviewPanel || myNotes || rect( $( 'card' ) );
   const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
   // the stage's bottom edge: the sheet's top (upright)
   const stageB = sheet ? Math.max( 0, Math.round( H - ( sheet.top - app.top ) ) ) : 0;
@@ -2526,6 +2552,9 @@ function updateInsets( animate = true, framing = true ) {
   document.body.classList.toggle( 'stage-short', H - bottom - top < 150 );
   // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
   if ( ! wide && drawerOpen() && uprightInset ) left = railR + dw + 6;
+  // (the names on the model keep clear of it at once: one stood half under the list, its first letters covered)
+  const under = ! wide && drawerOpen() ? railR + dw : 0;
+  if ( ( viewer.coverLeft || 0 ) !== under ) { viewer.coverLeft = under; viewer.requestRender(); }
   // (the notices stand above the stage's foot: the views, and the spread's slider while it shows)
   const foot = rect( $( 'stage-foot' ) );
   placeToasts( { W, H, left: ! wide && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );

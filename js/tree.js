@@ -246,8 +246,8 @@ export class PartsTree {
     return g;
   }
 
-  // The intro of an open region or group: the first core sentence of its card (two lines at
-  // most), then one link per card. Never a memory tip: those are on the cards.
+  // The intro of an open region or group: the first core sentence of its card, whole, then one
+  // link per card. Never a memory tip: those are on the cards.
   _intro( g, cards, lv ) {
     const box = el( 'div', 'intro' );
     box.style.setProperty( '--lv', lv );

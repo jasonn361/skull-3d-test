@@ -1140,6 +1140,9 @@ class NotesFeature {
     const body = el( 'div', 'my-notes-body' );
     panel.append( head, find, body );
     $( 'app' ).append( panel );
+    // (redesign) it stands in the card's place: the card is hidden meanwhile, and the stage ends at it
+    document.body.classList.add( 'my-notes-open' );
+    this.host.layout?.();
     const key = ( e ) => {
       if ( e.key !== 'Escape' || openPage() ) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -1161,6 +1164,8 @@ class NotesFeature {
     this.my = null;
     m.off();
     m.el.remove();
+    document.body.classList.remove( 'my-notes-open' );
+    this.host.layout?.();
     this.myBtn.setAttribute( 'aria-expanded', 'false' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'false' );
     const back = m.from && m.from.offsetParent ? m.from : this.myBtn;

@@ -108,6 +108,7 @@ const EXTRA = {
   home_streak_1: { en: '1 day', vi: '1 ngày' },
   step_label: { en: 'Step through the parts', vi: 'Chuyển qua các phần' },
   step_pos: { en: '{i} of {n}', vi: 'Phần {i} / {n}' },
+  step_pos_short: { en: '{i} of {n}', vi: '{i} / {n}' }, // (beside a long name of the next part)
   step_prev: { en: 'Previous part: {name}', vi: 'Phần trước: {name}' },
   step_next: { en: 'Next part: {name}', vi: 'Phần tiếp theo: {name}' },
   fact_origin: { en: 'Origin', vi: 'Nguyên ủy' },

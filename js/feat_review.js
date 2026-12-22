@@ -576,6 +576,7 @@ class ReviewFeature {
     document.body.classList.add( 'reviewing' );
     this.button.setAttribute( 'aria-expanded', 'true' );
     this.app.closeMenus?.();
+    this.app.notes?.closeMyNotes?.( false ); // (the two stand in the same place)
     this.seq = null;
     focusNext = true;
     this.renderStart();

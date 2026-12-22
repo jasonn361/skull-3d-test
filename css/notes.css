@@ -42,7 +42,7 @@
 .note-page-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
 #note-pages { margin-top: -2px; }
 .note-page-count { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.note-add { margin-left: auto; padding: 0 16px; font-weight: 600; background: var(--hover); white-space: nowrap; }
+.note-add { flex: none; margin-left: auto; padding: 0 16px; font-weight: 600; background: var(--hover); white-space: nowrap; }
 .note-add[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
 @media (hover: hover) { .note-add:hover { background: var(--line); } }
 .note-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 2px 0 4px; }
@@ -73,9 +73,9 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .notes-deleted-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .notes-restore { flex: none; background: var(--hover); font-size: 14px; }
 
-/* four tabs on the narrow side card: the labels keep one line */
+/* four tabs on the narrow side card: the labels keep one line (and their own width: css/app.css #card-tabs) */
 #card-tabs button:first-child:nth-last-child(n+4), #card-tabs button:first-child:nth-last-child(n+4) ~ button {
-  flex: 1 1 auto; padding: 4px 5px; font-size: 14.5px; white-space: nowrap;
+  flex: 0 0 auto; padding: 4px 5px; font-size: 14px; white-space: nowrap;
 }
 
 /* the background chooser of "+ Trang": a small menu at the button */
@@ -83,7 +83,7 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
   position: absolute; z-index: 31; width: 560px; max-width: calc(100% - 16px); padding: 12px;
   display: flex; flex-direction: column; gap: 10px; background: var(--panel-solid); animation: pop-in var(--t-pop) var(--ease-out); transform-origin: var(--pop-o, 50% 0);
 }
-.note-bg-title { margin: 0 2px; font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-bg-title { margin: 0 2px; font-size: 14px; line-height: 1.3; font-weight: 650; } /* (wraps: a long part name was cut in the narrow card) */
 .note-bg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .note-bg-row { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; min-height: 48px; padding: 6px; text-align: center; border-radius: 12px; }
 .note-bg-pic {
@@ -101,6 +101,24 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .note-bg-row:disabled { opacity: 0.6; }
 .note-bg-row:focus-visible, .note-bg-row:focus { outline: 2px solid var(--focus); outline-offset: 0; }
 @media (max-width: 519px) { .note-bg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* (redesign) in the card the kinds of page are a list: a small picture, then the name and what it gives on
+   whole lines. The Notes section is 260 to 310 px wide there (the inspector's column, or the right half of
+   the upright sheet), and five tiles across it were columns of 40 px with the words broken inside
+   ("Tran" / "g 3D"). Where the section is wide enough (a sheet of one column) the tiles come back.
+   A browser without container queries (before Safari 16) keeps the list. */
+#note-bg-menu.inline { container: note-bg / inline-size; }
+#note-bg-menu.inline .note-bg-grid { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+#note-bg-menu.inline .note-bg-row { flex-direction: row; align-items: center; gap: 12px; padding: 6px 8px; text-align: left; }
+#note-bg-menu.inline .note-bg-pic { flex: none; width: 40px; }
+#note-bg-menu.inline .note-bg-words { flex: 1 1 auto; align-items: flex-start; font-size: 14.5px; overflow-wrap: break-word; }
+#note-bg-menu.inline .note-bg-sub, #note-bg-menu.inline .note-bg-off { font-size: 12.5px; }
+@container note-bg (min-width: 500px) {
+  #note-bg-menu.inline .note-bg-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  #note-bg-menu.inline .note-bg-row { flex-direction: column; align-items: stretch; gap: 6px; padding: 6px; text-align: center; }
+  #note-bg-menu.inline .note-bg-pic { width: 100%; }
+  #note-bg-menu.inline .note-bg-words { align-items: center; font-size: 12.5px; }
+  #note-bg-menu.inline .note-bg-sub, #note-bg-menu.inline .note-bg-off { font-size: 11px; }
+}
 
 /* ---- the note mark of the parts list: a small pencil in the row's text colour ---- */
 .part-name .note-mark {
@@ -117,13 +135,18 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .my-notes-btn .n-ico { color: var(--muted); }
 .my-notes-btn[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); border-color: transparent; }
 .my-notes-btn[aria-expanded="true"] .n-ico { color: inherit; }
+/* (redesign) My notes takes the card's place exactly: the inspector's column when wide, the card's sheet
+   upright (below). The card is hidden meanwhile and the stage ends at this panel (main.js updateInsets).
+   As a floating panel it lay across the card, the stage's Reset button and, upright, the rail. */
 #my-notes {
   position: absolute; z-index: 11;
-  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 12px);
-  width: clamp(340px, 34vw, 440px); padding: 12px 12px 12px 16px;
+  right: 0; top: 0; bottom: 0; width: calc(var(--card-w, 340px) + var(--safe-r));
+  padding: calc(var(--safe-t) + 10px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 8px) 14px;
   display: flex; flex-direction: column; min-height: 0; overflow: hidden; outline: none;
-  background: var(--panel-solid); animation: rise var(--t) ease-out;
+  background: var(--panel-solid); border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  animation: appear var(--t) ease-out;
 }
+body.my-notes-open #card { visibility: hidden; }
 #my-notes .card-head { flex: none; align-items: center; }
 #my-notes .card-head h2 { margin: 4px 0 6px; }
 .my-notes-body {
@@ -276,14 +299,16 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
   pointer-events: none; will-change: transform;
 }
 .np-go-band[hidden] { display: none; }
+/* (redesign) less than a line of a band in view (a sheet that just fits its area): its words wait, never half a line of them */
+.np-go-band.peek .np-go { opacity: 0; }
 .np-go {
   pointer-events: auto; display: flex; align-items: center; gap: 12px; min-width: 0; max-width: min(620px, 100%); min-height: 56px;
   padding: 6px 20px 6px 8px; border-radius: 28px; text-align: left; color: var(--text);
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
-  transform: translateY(var(--lean, 0px)); transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+  transform: translateY(var(--lean, 0px)); transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
 }
 button.np-go { cursor: pointer; }
-.np-go-band.pulling .np-go { transition: background-color 120ms ease-out, border-color 120ms ease-out; }
+.np-go-band.pulling .np-go { transition: opacity 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out; }
 .np-go-band.ready .np-go { border-color: var(--np-go-ring); box-shadow: 0 0 0 2px var(--np-go-ring), var(--shadow); }
 .np-go-ring { position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; color: var(--np-go-ring); }
 .np-go-ring svg:first-child { position: absolute; inset: 0; transform: rotate(-90deg); }
@@ -292,7 +317,7 @@ button.np-go { cursor: pointer; }
 .np-go-band.pulling .np-go-fill { transition: none; }
 .np-go-band:not(.pulling):not(.ready) .np-go-fill { opacity: 0; }
 .np-go-words { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.np-go-main { font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-go-main { font-size: 15px; line-height: 1.3; }
 .np-go-kind { font-weight: 700; color: var(--np-go-ring); }
 .np-go-where { font-weight: 600; }
 .np-go-sub { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
@@ -425,9 +450,10 @@ html.np-open #hint { display: none; }
 /* upright: My notes is a sheet at the bottom, where the card's sheet is */
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
   #my-notes {
-    left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); width: auto; top: auto;
-    bottom: calc(var(--safe-b) + 36px); height: min(58%, calc(100% - var(--bar-b, 62px) - 150px));
-    padding: 10px 16px 10px; border-radius: 18px 18px 14px 14px;
+    left: calc(var(--safe-l) + var(--rail-w, 0px)); right: 0; width: auto; top: auto; bottom: 0;
+    height: min(58%, calc(100% - var(--bar-b, 62px) - 150px));
+    padding: 12px calc(var(--safe-r) + 16px) calc(var(--safe-b) + 10px) 16px;
+    border-left: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.14);
   }
 }
 @media (forced-colors: active) {
@@ -435,10 +461,6 @@ html.np-open #hint { display: none; }
   .part-name .note-mark { forced-color-adjust: none; background: CanvasText; }
 }
 #topbar .brand.has-quick #title { flex: 1 1 auto; min-width: 0; }
-/* upright: the parts handle stays out of the My notes sheet (as for the review sheet) */
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  body:has(#my-notes) #parts-tab { visibility: hidden; }
-}
 /* a phone: the section name keeps the room (My notes stays in the parts list) */
 @media (max-width: 479px) {
   #topbar .brand .my-notes-quick { display: none; }
@@ -459,8 +481,8 @@ html.np-open #hint { display: none; }
 .np-newpage[aria-expanded="true"] { background: var(--line); }
 @media (hover: hover) { .np-newpage:hover { background: var(--line); } }
 /* one row with the tools on a narrow screen (an iPad on its side): its picture alone */
-@media (min-width: 1064px) and (max-width: 1303px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
-@media (max-width: 519px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
+/* (redesign) upright too: its word took the room of the part's name and the page's title, which was cut inside its box */
+@media (max-width: 1303px) { .np-newpage { width: 44px; padding: 0; justify-content: center; } .np-newpage-word { display: none; } }
 .np-new-title { margin: 4px 10px 4px; font-size: 13px; font-weight: 650; color: var(--muted); }
 /* 2026-12-15 (his ask): a 3D picture's view changed in place */
 .np-pic-view { position: absolute; box-sizing: border-box; pointer-events: auto; touch-action: none; display: inline-flex; align-items: center; margin: 0; min-width: 0; min-height: 0; max-width: none;
@@ -509,7 +531,7 @@ html.np-open #hint { display: none; }
 .nb-join-page::before, .nb-join-page::after { content: ''; flex: 1 1 0; max-width: 160px; height: 1px; background: var(--line); }
 .nb-join-head {
   max-width: min(620px, 100%); padding: 8px 18px; border-radius: 22px; background: var(--panel-solid); border: 1px solid var(--line);
-  box-shadow: var(--shadow); font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: var(--shadow); font-size: 15px; line-height: 1.3; text-align: center; text-wrap: balance; /* (a long name takes a second line: the join is 76 px high) */
 }
 .nb-join-kind { font-weight: 700; color: var(--np-go-ring); }
 .nb-join-where { font-weight: 600; color: var(--text); }
@@ -553,6 +575,16 @@ html.np-open #hint { display: none; }
 .lg-seg-btn:disabled { opacity: 0.45; }
 .lg-foot { position: sticky; bottom: -12px; display: flex; align-items: center; gap: 8px; margin: 4px -12px -12px; padding: 8px 12px 12px; background: var(--panel-solid); border-top: 1px solid var(--line); }
 .lg-foot .lg-seg { flex: 1; min-width: 0; }
+@container note-bg (max-width: 269px) { #note-bg-menu.inline .lg-seg { grid-template-columns: minmax(0, 1fr); } }
+/* (redesign) in the card the three choices take the whole width and the button its own row under them: side by
+   side each choice was a 44 px column its words did not fit */
+#note-bg-menu.inline .lg-foot { flex-wrap: wrap; border-radius: 0 0 14px 14px; }
+#note-bg-menu.inline .lg-foot .lg-seg, #note-bg-menu.inline .lg-foot .lg-go { flex: 1 1 100%; }
+@container note-bg (min-width: 500px) {
+  #note-bg-menu.inline .lg-foot { flex-wrap: nowrap; }
+  #note-bg-menu.inline .lg-foot .lg-seg { flex: 1; }
+  #note-bg-menu.inline .lg-foot .lg-go { flex: none; }
+}
 .lg-note { margin: 2px 2px 0; font-size: 12.5px; color: var(--muted); }
 .lg-note:empty { display: none; }
 .lg-go { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--hl); color: #fff; font-size: 15px; font-weight: 650; }
@@ -637,7 +669,7 @@ html.np-split #parts-tab { visibility: hidden; }
 .np-full-head { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px; border-radius: 16px;
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .np-full-words { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.np-full-title { font-size: 15px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-full-title { font-size: 15px; line-height: 1.25; font-weight: 650; overflow-wrap: break-word; } /* (a long name wraps, never cut) */
 .np-full-hint { font-size: 12.5px; color: var(--muted); }
 .np-full-snap { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 650; background: var(--hl); color: #fff; }
 @media (hover: hover) { .np-full-snap:hover { background: #1f56c4; } }
@@ -760,6 +792,8 @@ html.np-split.np-split-v #card.folded { bottom: auto; }
 #np-full.split .np-full-head > .np-modes:not(.np-lm) { grid-column: 1; grid-row: 1; display: flex; padding: 3px; }
 #np-full.split .np-full-head > .np-lm { grid-column: 1; grid-row: 2; display: flex; padding: 3px; }
 #np-full.split .np-full-head .np-mode { flex: 1 1 0; height: auto; min-width: 0; font-size: 15px; }
+/* the landmark levels are words: each as wide as its word needs (English "No landmarks" lay over the group's edge) */
+#np-full.split .np-full-head .np-lm .np-mode { flex: 1 1 auto; padding: 0 4px; }
 #np-full.split .np-full-pin { grid-column: 2; grid-row: 1; min-height: 0; padding: 0; justify-content: center; }
 #np-full.split .np-full-close { grid-column: 3; grid-row: 1; margin: 0; width: auto; height: auto; }
 #np-full.split .np-full-snap { grid-column: 2 / 4; grid-row: 2; min-height: 0; padding: 0 8px; justify-content: center; }
@@ -840,9 +874,13 @@ html #note-page #np-pagehead { grid-column: 2; grid-row: 1; position: static; ju
   width: auto; max-width: 100%; min-width: 0; margin: 0 6px; padding: 0 2px 0 10px; box-shadow: none; background: transparent; border: 1px solid transparent; }
 /* (redesign: the page is 64 px narrower beside the rail. The title box gives way first, down to its least
    width; only then is the part's name cut: the name keeps its width up to the room that leaves) */
-html #note-page #np-pagehead .np-title { flex: 0 1 11em; min-width: 72px; height: 38px; }
-html #note-page #np-pagehead .np-name { flex: 0 0 auto; max-width: calc(100% - 88px); }
+html #note-page #np-pagehead .np-title { flex: 0 1 11em; min-width: 106px; height: 38px; } /* (106: its own hint "Page title…" fits) */
+html #note-page #np-pagehead .np-name { flex: 0 0 auto; max-width: calc(100% - 122px); }
+/* (redesign) a long name takes up to three lines of the 64 px row before anything is cut off it */
+html #note-page #np-pagehead .np-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; line-height: 1.18; text-align: center; text-wrap: balance; }
+@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) { html #note-page #np-pagehead .np-name.long { -webkit-line-clamp: 4; font-size: 13px; line-height: 1.16; } } /* (the ligaments of over 48 letters) */
 html #note-page #np-side { grid-column: 3; grid-row: 1; }
 html #note-page #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -4px; border-top: 1px solid var(--line); }
 html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }
+@media (max-width: 767px) { html #note-page #np-pagehead { margin: 0; padding: 0 0 0 4px; } }
 @media (max-width: 700px) { html #note-page #np-pagehead .np-title { display: none; } }

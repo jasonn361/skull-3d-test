@@ -16,6 +16,7 @@ const $ = ( id ) => document.getElementById( id );
 // the joins between two pages (css px): pages of one part, a new part
 export const JOIN = { page: 44, part: 76, region: 76 };
 const STOP = 96; // the region stop (and the first / last page's band: GO_ROOM)
+const BAND_WORDS = 40; // px of a band in view from which its words show
 const MAX_PIX = 2600000; // device pixels of one page picture at most
 const ARROW = { next: '<path d="M7 10l5 5 5-5"/>', prev: '<path d="M7 14l5-5 5 5"/>' };
 const reduceMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
@@ -353,6 +354,7 @@ export class Book {
     const pg = this.pg;
     this.syncRoom( false, v );
     const on = this.on;
+    const vis = ( dir ) => ( this.band[ dir ] && on ? Math.max( 0, Math.min( this.sizeOf( dir ), dir === 'next' ? v.ah - ( v.oy + v.h ) : v.oy ) ) : 0 );
     for ( const dir of [ 'prev', 'next' ] ) {
       const L = this.leaf[ dir ], b = this.band[ dir ], size = this.sizeOf( dir );
       const y = dir === 'next' ? v.oy + v.h : v.oy - size;
@@ -362,10 +364,12 @@ export class Book {
         L.el.style.height = size + 'px';
         if ( L.canvas ) L.canvas.style.marginLeft = Math.round( ( v.aw - L.w ) / 2 ) + 'px';
       }
-      if ( b ) { b.hidden = ! on; b.style.transform = 'translateY(' + Math.round( y ) + 'px)'; }
+      if ( b ) {
+        b.hidden = ! on; b.style.transform = 'translateY(' + Math.round( y ) + 'px)';
+        b.classList.toggle( 'peek', vis( dir ) < BAND_WORDS );
+      }
     }
     // the pill and the quiet lines step out of a band that shows
-    const vis = ( dir ) => ( this.band[ dir ] && on ? Math.max( 0, Math.min( this.sizeOf( dir ), dir === 'next' ? v.ah - ( v.oy + v.h ) : v.oy ) ) : 0 );
     pg.wrap?.style.setProperty( '--np-go-t', Math.round( vis( 'prev' ) ) + 'px' );
     pg.wrap?.style.setProperty( '--np-go-b', Math.round( vis( 'next' ) ) + 'px' );
     // the page mostly in view

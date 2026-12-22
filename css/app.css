@@ -196,7 +196,7 @@ html.no3d #fps { display: none; }
   transition: background-color var(--t), border-color var(--t);
 }
 .drawer-head { flex: none; padding: calc(var(--safe-t) + 10px) 10px 10px; }
-.drawer-top { display: flex; align-items: stretch; gap: 8px; }
+.drawer-top { display: flex; align-items: flex-start; gap: 8px; }
 #title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 16px; font-weight: 650; }
 /* the region's name: opens the region and layer picker */
 #section-btn {
@@ -208,9 +208,11 @@ html.no3d #fps { display: none; }
 .section-ico { flex: none; color: var(--muted); }
 #section-btn[aria-expanded="true"] .section-ico { color: inherit; }
 .section-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* name too long for its room (main.js fitTitle): it takes two lines, a little smaller; still too
-   long, the chevron goes and the name keeps the space */
-#section-btn.two .section-name { white-space: normal; font-size: 14.5px; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: normal; }
+/* name too long for its room (main.js fitTitle): it takes the lines it needs, a little smaller, and the
+   button grows with it. Never cut: a view of several regions and layers is named in full
+   ("Xương đầu mặt + cột sống + chi trên + cơ + dây chằng + thần kinh"), where two lines ended in "…" */
+#section-btn.two { padding-top: 7px; padding-bottom: 7px; }
+#section-btn.two .section-name { white-space: normal; overflow: visible; font-size: 15px; line-height: 1.15; overflow-wrap: normal; }
 #section-btn.tight .section-chevron { display: none; }
 .section-chevron {
   flex: none; width: 8px; height: 8px; margin: -4px 2px 0 0;
@@ -325,11 +327,18 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #views { flex: none; max-width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .views-six {
-  flex: 0 1 auto; min-width: 0; display: inline-flex; padding: 3px; gap: 1px; border-radius: 26px; white-space: nowrap;
+  flex: none; display: inline-flex; padding: 3px; gap: 1px; border-radius: 26px; white-space: nowrap;
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
 #views button { min-width: 44px; padding: 0 9px; border-radius: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
 #views button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); font-weight: 650; }
+/* short of room (main.js fitViews): the six closer together; beside a list open on an upright screen they go
+   until it closes, rather than stand half under it */
+#stage-foot.views-tight { left: calc(var(--foot-l, var(--stage-l, 64px)) + 6px); right: calc(max(var(--stage-r, 0px), var(--safe-r)) + 6px); }
+#stage-foot.views-tight .views-six button { padding: 0 4px; }
+#stage-foot.views-gone .views-six { display: none; }
+#stage-foot.views-gone #views { justify-content: flex-end; }
+@media (max-width: 599px) { .views-six { flex: 0 1 auto; min-width: 0; } }
 #views .reset {
   flex: none; width: 46px; min-width: 46px; height: 46px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; color: var(--text);
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
@@ -375,9 +384,10 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #step-pos { flex: none; margin-right: 2px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 #step-prev, #step-next, #card-close, #card-fold { flex: none; border-radius: 22px; background: var(--hover); }
 #step-prev, #card-close, #card-fold { width: 44px; padding: 0; display: inline-grid; place-items: center; }
-#step-next { flex: 0 1 auto; min-width: 44px; display: inline-flex; align-items: center; gap: 1px; padding: 4px 6px 4px 12px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: left; }
+#step-next { flex: 0 1 auto; min-width: 44px; display: inline-flex; align-items: center; gap: 1px; padding: 6px 6px 6px 12px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: left; }
 /* (a name is never cut: a long one takes a second line) */
-#step-next-name { min-width: 0; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+/* (only a long word is ever hyphenated: "con-cha" was) */
+#step-next-name { min-width: 0; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; hyphenate-limit-chars: 12 5 5; }
 #step-next svg { flex: none; }
 @media (hover: hover) { #step-prev:hover, #step-next:hover, #card-close:hover, #card-fold:hover { background: var(--line); } }
 /* the fold chevron: points down while the card is open (it folds or lowers it), up while folded */
@@ -421,8 +431,11 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 /* "Spread apart" on: "Put back", drawn in the selection colour */
 #btn-apart[aria-pressed="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); box-shadow: inset 0 0 0 1.5px var(--hl); }
 /* the jump chips: one tap opens a section of the card and brings it into view */
-#card-tabs { flex: none; display: flex; gap: 6px; margin-top: 12px; padding-bottom: 10px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
-#card-tabs::-webkit-scrollbar { display: none; }
+/* (a chip is never squeezed under its own words and never cut at the row's end: chips that do not fit the
+   row go on to a second one. The relations' count stands at the section's own head, not in its chip: with it
+   the four English words did not fit the 340 px card) */
+#card-tabs { flex: none; display: flex; flex-wrap: wrap; gap: 8px 4px; margin-top: 12px; padding-bottom: 10px; }
+#card-tabs .tab-count { display: none; }
 #card-tabs[hidden] { display: none; }
 #card-tabs button {
   flex: 0 0 auto; position: relative; min-width: 44px; min-height: 36px; padding: 0 11px; border-radius: 18px;
@@ -636,10 +649,13 @@ h3.sec-head { margin: 0; }
 /* the intro: first thing inside an open region or group that has a card. Two lines of the
    card's own text, then a link to each card (44 px to the finger: it reaches up over the text) */
 .intro { margin: 0 8px 4px calc(var(--lv, 0) * 12px + 34px); padding: 7px 10px 2px; border-radius: 4px 10px 10px 4px; border-left: 3px solid var(--line); background: var(--hover); font-size: 13px; line-height: 1.38; }
-.intro .txt { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* (redesign) the sentence is shown whole: cut after two lines with "…" it did not fit its own box */
+.intro .txt { margin: 0; }
 .intro .links { display: flex; flex-wrap: wrap; gap: 0 14px; }
-.intro .lk { min-width: 44px; height: 44px; margin-top: -20px; padding: 0 0 7px; display: inline-flex; align-items: flex-end; font-size: 13px; font-weight: 600; color: var(--focus); text-align: left; background: transparent; }
-.intro .txt[hidden] + .links .lk { margin-top: -12px; }
+/* (the 44 px to tap reach up over the sentence; the link's own box is its text, so a name of two lines never
+   lies over the sentence) */
+.intro .lk { position: relative; min-width: 44px; min-height: 0; padding: 4px 0 7px; display: inline-block; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--focus); text-align: left; background: transparent; }
+.intro .lk::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100%; min-height: 44px; }
 .intro .lk::after { content: "\00a0\203a"; }
 #parts-tree.filtering .tr-group .chev { visibility: hidden; }
 #parts-tree.filtering .tr-group .names { cursor: default; }

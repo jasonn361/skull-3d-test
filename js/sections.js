@@ -306,8 +306,10 @@ function joinedSection( region, regions ) {
   section.status = region.status;
   section.label = region.label;
   section.titleKey = section.labelKey + '_short'; // the title button's short name (js/i18n.js)
-  // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers
-  if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.label ); }
+  // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers. The button
+  // over the parts list names its regions only: the layers stand right under it, each with its own tick (with them
+  // in the name too, three regions and three layers took five lines of the 260 px list)
+  if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.title || region.label ); }
   return section;
 }
 

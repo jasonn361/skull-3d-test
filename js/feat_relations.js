@@ -293,9 +293,12 @@ class RelationsFeature {
       dot.style.background = GROUP_DOT[ group ];
       const chev = element( 'span', 'rel-chev' );
       chev.setAttribute( 'aria-hidden', 'true' );
-      head.append( chev, dot, element( 'span', 'rel-grp-name', t( 'rel_group_' + group ) ) );
+      // the name, and what is still to come under it (beside it, the name had 126 px of the 340 px card)
+      const words = element( 'span', 'rel-grp-words' );
+      words.append( element( 'span', 'rel-grp-name', t( 'rel_group_' + group ) ) );
+      head.append( chev, dot, words );
       const more = ! total ? t( 'rel_later' ) : total > rows.length ? fill( t( 'rel_more_in_all' ), { n: total - rows.length } ) : '';
-      if ( more ) head.append( element( 'span', 'rel-more', more ) );
+      if ( more ) words.append( element( 'span', 'rel-more', more ) );
       // 0 under Core with more under All: the "+n in All" hint says it; no misleading "0"
       const count = element( 'span', 'rel-count', String( rows.length ) );
       if ( ! rows.length && total ) count.hidden = true;
