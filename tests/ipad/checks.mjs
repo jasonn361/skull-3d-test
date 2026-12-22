@@ -2775,9 +2775,12 @@ export const CHECKS = [
                 if ( same && turn > 0.01 && ! p.mesh.geometry.userData.bent ) bad.push( mid + ': ' + b + ' did not move' );
                 if ( e.some( ( x ) => ! Number.isFinite( x ) ) ) bad.push( mid + ': ' + b + ' has a broken position' );
               }
+              // (what goes along with it by itself: the kneecap as the knee bends)
+              const along = new Set( ( m.with || [] ).flatMap( ( x ) => d.motions[ x ]?.kind === 'follow' ? d.motions[ x ].moving || [] : [] ) );
               for ( const b of j.bones ) if ( ! j.moving.includes( b ) && v.parts.get( b )?.mesh ) {
-                const e = v.parts.get( b ).mesh.matrix.elements;
-                if ( ! rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 ) ) bad.push( mid + ': ' + b + ' (the near side) moved' );
+                const e = v.parts.get( b ).mesh.matrix.elements, still = rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 );
+                if ( ! still && ! along.has( b ) ) bad.push( mid + ': ' + b + ' (the near side) moved' );
+                if ( still && along.has( b ) ) bad.push( mid + ': ' + b + ' did not go along' );
               }
             }
           }

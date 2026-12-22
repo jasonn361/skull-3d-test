@@ -83,9 +83,9 @@ export function mountJointMotion( viewer, app ) {
       motion = new JointMotion( viewer, data, ids );
       playing = key;
       if ( viewer.apart?.on ) viewer.setApart( false, 0 );
-      const f = motion.motions[ 0 ]?.frame;
+      const own = motion.motions.filter( ( m ) => m.kind !== 'follow' ), f = own[ 0 ]?.frame; // (the kneecap goes along with the knee)
       const vw = f && ( viewer.section.views[ f.view ] || viewer.section.views.home );
-      if ( vw && motion.motions.length === 1 ) {
+      if ( vw && own.length === 1 ) {
         const W = viewer.root.matrixWorld;
         const radius = f.radius * W.getMaxScaleOnAxis(), target = new THREE.Vector3( ...f.target ).applyMatrix4( W );
         viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
@@ -114,7 +114,7 @@ export function mountJointMotion( viewer, app ) {
     const groups = new Map();
     for ( const [ , j ] of joints ) for ( const id of j.motions || [] ) {
       const m = data.motions[ id ];
-      if ( ! m || m.kind === 'posture' ) continue; // (a held position is not a movement of its own)
+      if ( ! m || m.kind === 'posture' || m.kind === 'follow' ) continue; // (a held position is not a movement of its own, nor is what goes along with one)
       if ( ! groups.has( m.kind ) ) groups.set( m.kind, [] );
       groups.get( m.kind ).push( id );
     }
