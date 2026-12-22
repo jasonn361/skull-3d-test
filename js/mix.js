@@ -71,7 +71,8 @@
       if ( layers.indexOf( 'bone' ) < 0 ) continue;
       out.push( ids[ i ] );
       // (and the bones a region keeps in a model of their own: the ear bones, member region ear_bones of the skull)
-      m = layerRegions( reg, ids[ i ], 'bone' ).concat( layerRegions( reg, ids[ i ], 'cartilage' ) );
+      // in the registry's order, which is the parts list's: the outer ear's cartilage before the middle ear's bones
+      m = shown( reg, layerRegions( reg, ids[ i ], 'bone' ).concat( layerRegions( reg, ids[ i ], 'cartilage' ) ) );
       for ( k = 0; k < m.length; k ++ ) if ( out.indexOf( m[ k ] ) < 0 ) out.push( m[ k ] );
     }
     for ( j = 0; j < layers.length; j ++ ) {
