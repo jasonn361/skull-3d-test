@@ -23,7 +23,7 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
-from parietal_cut import parietal_cut
+from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -466,6 +466,8 @@ PLACE = {
     'block': translate(0.32, 0.17, -0.01) @ rot_x(0.5) @ rot_y(-0.35),   # turned so its top (the osteons cut across) shows from the front
     'vault': translate(-0.05, 0.0, 0.0),
     'vault_front': translate(0.05, 0.0, 0.0),
+    # a piece of the same cut, enlarged, turned a little so its outer surface and one end show
+    'vault_block': translate(0.185, 0.0, 0.0) @ rot_x(0.42) @ rot_y(-0.5) @ scale(BLOCK_K),
 }
 # parts shared between pieces: one tappable part each (its card is the same thing in both places)
 JOIN = {'bc_red_marrow_blk': 'bc_red_marrow', 'bc_periosteum_vault': 'bc_periosteum', 'bc_endosteum_blk': 'bc_endosteum',
@@ -477,7 +479,8 @@ REGIONS = {
                     ('bone_front', lambda lv, rng: femur_cut(lv, rng, GLB, half='front'), 7),
                     ('block', compact_block, 11)],
     'cut_flat_bone': [('vault', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB), 13),
-                      ('vault_front', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB, which='front'), 17)],
+                      ('vault_front', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB, which='front'), 17),
+                      ('vault_block', lambda lv, rng: parietal_block(lv, rng, SKULL_GLB), 19)],
 }
 PIECE_OF = {}
 

@@ -112,25 +112,29 @@ def _resample(line, n):
     return np.array([line.interpolate(k / (n - 1), normalized=True).coords[0] for k in range(n)])
 
 
-def half(lv, rng, P, I, veins_at):
-    """P: the bone, already placed with the cut plane at z = 0; the half with z <= 0 is kept."""
-    N = vertex_normals(P, I)
+def band(P, I):
+    """The cut outline at z = 0 and its two sides: the outer surface's line and the inner surface's line."""
     S = section(P, I, 2, 0.0)
     S = max(getattr(S, 'geoms', [S]), key=lambda g: g.area)
     S = Polygon(S.exterior)
     ring = np.asarray(S.exterior.coords)[:-1]
-    # the band's two ends: the ring points farthest apart; its two sides between them: the outer one is the longer
-    # way round from the skull's middle, i.e. the one farther from the centre of the band's chord's inner side
+    # the band's two ends: the ring points farthest apart; its two sides run between them
     d2 = ((ring[:, None, :] - ring[None, :, :]) ** 2).sum(-1)
     a, b = np.unravel_index(d2.argmax(), d2.shape)
     a, b = min(a, b), max(a, b)
     c1 = ring[a:b + 1]
     c2 = np.vstack([ring[b:], ring[:a + 1]])[::-1]
-    # the skull's inside lies toward x = 0 and down: the side whose middle is farther from that point is the outer one
+    # the skull's inside lies toward the midline and down: the side whose middle is farther from that point is the outer one
     inside_pt = np.array([P[:, 0].max() if abs(P[:, 0].max()) < abs(P[:, 0].min()) else P[:, 0].min(), P[:, 1].min() - 0.03])
     if np.linalg.norm(c1[len(c1) // 2] - inside_pt) < np.linalg.norm(c2[len(c2) // 2] - inside_pt):
         c1, c2 = c2, c1
-    Lo, Li = LineString(c1), LineString(c2)
+    return S, LineString(c1), LineString(c2), inside_pt
+
+
+def half(lv, rng, P, I, veins_at):
+    """P: the bone, already placed with the cut plane at z = 0; the half with z <= 0 is kept."""
+    N = vertex_normals(P, I)
+    S, Lo, Li, inside_pt = band(P, I)
     n = max(120, lv['ring'] * 3)
     po = _resample(Lo, n)
     pi_ = np.array([Li.interpolate(Li.project(Point(q))).coords[0] for q in po])
@@ -165,9 +169,22 @@ def half(lv, rng, P, I, veins_at):
     pos, nrm, tri, src = clip_back(P, N, I)
     flat = np.isclose(pos[:, 2], 0)[:, None]
     ctr = np.array([inside_pt[0], inside_pt[1], P[:, 2].mean()])
-    kind = surface_kind(P, I, ctr)
-    out_t, in_t = kind[src] == 1, kind[src] == -1
-    edge_t = kind[src] == 0
+    # (the same triangles in both halves and at every level: worked out once)
+    kind = _KIND.get(len(I))
+    if kind is None:
+        kind = _KIND[len(I)] = surface_kind(P, I, ctr)
+    # the sutural borders: within 3 mm of a border triangle there is neither periosteum nor dura (the sutural ligament
+    # holds the bones there), and the two tables have met: all of it is compact bone, drawn with the outer table.
+    # (Without this the skins and the two tables alternated from tooth to tooth along the serrated edge.)
+    bv = np.unique(I[kind == 0])
+    near = np.zeros(len(P), bool)
+    if len(bv):
+        B = P[bv]
+        for k in range(0, len(P), 2000):
+            near[k:k + 2000] = (((P[k:k + 2000, None, :] - B[None, :, :]) ** 2).sum(-1).min(1) < 0.003 ** 2)
+    zone = near[I].any(1)[src]
+    out_t, in_t = (kind[src] == 1) & ~zone, (kind[src] == -1) & ~zone
+    edge_t = ~out_t & ~in_t
 
     def surf(sel, off):
         return Mesh(np.where(flat, pos + nrm * off * np.array([1, 1, 0]), pos + nrm * off), nrm, tri[sel])
@@ -201,3 +218,63 @@ def parietal_cut(lv, rng, glb_path, which='back'):
 
 
 parietal_cut.info = {}
+
+BLOCK_K = 10          # the enlarged piece's scale
+BLOCK_LEN = 0.010     # how much of the band it shows (m, real)
+BLOCK_DEPTH = 0.007
+
+
+def parietal_block(lv, rng, glb_path, at=0.3):
+    """A piece of the same cut (the back half's face, round the first diploic vein), drawn BLOCK_K times larger beside
+    the halves so the layers can be read: the textbooks' enlarged inset. Same outline, same proportions, same veins."""
+    from geom import merge
+    P, I = read_part(glb_path, 'parietal_bone_r')
+    P = P - (P.min(0) + P.max(0)) / 2
+    P, I = refine(P, I)
+    S, Lo, Li, _ = band(P, I)
+    s0 = Lo.length * at
+    m = 49
+    po = np.array([Lo.interpolate(s0 + (k / (m - 1) - 0.5) * BLOCK_LEN).coords[0] for k in range(m)])
+    pi_ = np.array([Li.interpolate(Li.project(Point(q))).coords[0] for q in po])
+    org = (po[m // 2] + pi_[m // 2]) / 2
+    up = po[m // 2] - pi_[m // 2]
+    up /= np.linalg.norm(up)
+    right = np.array([up[1], -up[0]])
+    if (po[-1] - po[0]) @ right < 0:
+        right = -right
+
+    def loc(q):
+        d = q - org
+        return np.column_stack([d @ right, d @ up])
+    po, pi_ = loc(po), loc(pi_)
+    nrm = po - pi_
+    th = np.linalg.norm(nrm, axis=1)
+    nrm /= th[:, None]
+    tot = T_OUT + T_DIP + T_IN
+    ca, cb = po + (pi_ - po) * (T_OUT / tot), po + (pi_ - po) * ((T_OUT + T_DIP) / tot)
+
+    def strip(c0, c1):
+        return Polygon(np.vstack([c0, c1[::-1]])).buffer(0)
+    per, outer, dip = strip(po + nrm * T_PER, po), strip(po, ca), strip(ca, cb)
+    inner, dura = strip(cb, pi_), strip(pi_, pi_ - nrm * T_DURA)
+    # the model's plate is thinner than a real parietal bone (about 4 mm), so its diploe is too: the spaces are drawn
+    # small enough that two to three rows of them fit, as in the bone
+    strut = 0.00017
+    holes = trabecular_holes(dip.buffer(-0.00007), 0.00052, strut, 1.0, rng, quad=3)
+    c = (ca[m // 2] + cb[m // 2]) / 2
+    r = 0.36 * th[m // 2] * T_DIP / tot
+    vh = Point(c).buffer(r, quad_segs=16)
+    holes = holes.difference(vh.buffer(strut * 0.7))
+    dz = BLOCK_DEPTH
+    parts = {
+        'bc_periosteum_vault': [prism(per, -dz, 0.0)],
+        'bc_outer_table': [prism(outer, -dz, 0.0)],
+        'bc_inner_table': [prism(inner, -dz, 0.0)],
+        'bc_dura_mater': [prism(dura, -dz, 0.0)],
+        'bc_diploe': [prism(dip, -dz, -D, top=True), prism(dip.difference(holes).difference(vh), -D, 0.0)],
+        # (closed cells, so a picked marrow gets its blue line round every space)
+        'bc_red_marrow_vault': [prism(holes, -D, -0.00005)],
+        'bc_diploic_vein': [tube([[c[0], c[1], 0.00012], [c[0], c[1], -dz / 2], [c[0], c[1], -dz + 0.0002]], r, max(24, lv['tsides']), caps=True)],
+    }
+    parietal_cut.info['block'] = {'scale': BLOCK_K, 'shows_mm': BLOCK_LEN * 1000, 'thickness_mm': round(float(th[m // 2] * 1000), 2)}
+    return {k: merge(v) for k, v in parts.items()}

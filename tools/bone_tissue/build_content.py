@@ -117,6 +117,8 @@ KIND = {'origin': 'structure'}
 WIDE = {'vi': 'Trên xương đùi, phần này được vẽ dày hơn thực tế để dễ nhìn.',
         'en': 'On the femur this is drawn thicker than real so that it can be seen.'}
 WIDE_HERE = {'vi': 'Phần này được vẽ dày hơn thực tế để dễ nhìn.', 'en': 'This is drawn thicker than real so that it can be seen.'}
+PIECE_NOTE = {'vi': 'Mẩu xương bên cạnh là một phần của chính mặt cắt này, được vẽ lớn hơn thực tế khoảng 10 lần.',
+              'en': 'The piece beside the halves is part of this same cut, drawn about 10 times larger than real.'}
 BLOCK = {'vi': 'Khối xương đặc được vẽ phóng to khoảng 90 lần.',
          'en': 'The compact bone block is drawn about 90 times larger than real.'}
 SCALE_NOTE = {
@@ -199,7 +201,8 @@ def region(cfg, rep, facts, by_about):
         out = {'id': cid, 'type': ctype, 'names': names, 'home': HOME.get(cid, SEC), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
         note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
-            note = WIDE_HERE if cid in ('bc_periosteum', 'bc_dura_mater') else None
+            # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
+            note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
         if note:
             out['scale_note'] = note
         return out
@@ -333,7 +336,8 @@ def region(cfg, rep, facts, by_about):
                       'framingCases': [p for p in ('bc_compact_bone', 'bc_osteon', 'bc_nutrient_foramen') if p in ids],
                       # a picked layer is seen from where its cut face shows (the bone and the vault from the front, the block from its corner)
                       # parts spread over the pieces: framed on the femur's upper end, where they show best
-                      'partBox': {p: [-0.06, 0.34, -0.09, 0.195, 0.46, 0.01] for p in PROXIMAL_FRAME if p in ids},
+                      # the fine parts of the parietal cut are framed on its enlarged piece, where they can be read
+                      'partBox': {p: [0.115, -0.05, -0.06, 0.255, 0.05, 0.03] for p in ('bc_diploe', 'bc_red_marrow', 'bc_diploic_vein')} if SEC == 'cut_flat_bone' else {},
                       'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front'}[v[6]]) for p, v in PARTS.items() if p in ids}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
