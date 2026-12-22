@@ -24,6 +24,8 @@ LAT, POST, MED = (-.1045, 1.4047, -.0038), (-.1040, 1.4040, -.0086), (-.0965, 1.
 LAT2, POST2, MED2 = (-.1345, 1.3735, -.0093), (-.1310, 1.3720, -.0150), (-.1285, 1.3690, -.0100)  # and end
 JOIN = (-.1440, 1.3560, -.0085)                                                                    # where the median nerve's roots meet
 FORK = (-.2390, 1.1000, -.0222)                                                                    # where the radial nerve divides
+SKIN = (-.1800, 1.1650, -.0165)                                                                    # where the medial cutaneous nerve of the forearm divides, under the skin
+PECT = (-.1112, 1.3770, .0190)                                                                     # where the lateral pectoral nerve divides, behind pectoralis major
 OUT_SUP = (-.2440, 1.0280, -.0335)                                                                 # its deep branch leaves supinator
 PISI = (-.2493, .8460, .0340)                                                                      # where the ulnar nerve divides, beside the pisiform
 
@@ -91,8 +93,18 @@ ROUTES = {
         'start', (-.0540, 1.4352, -.0100), (-.0600, 1.4330, -.0165), (-.0680, 1.4280, -.0240), (-.0790, 1.4210, -.0320), (-.0906, 1.4100, -.0388)]},
     # ---------------------------------------------------------------- branches of the cords
     # from the lateral cord forward in front of the axillary vessels, above pectoralis minor, to the back of pectoralis major
+    # (Z-Anatomy runs it and all its branches over the front of the muscle, under the skin; see ORDER)
     'Lateral pectoral nerve.r#0': {'on': {'start': ('built:lateral_cord#0', (-.1067, 1.4032, -.0039))}, 'way': [
-        'start', (-.1067, 1.4032, -.0039), (-.1105, 1.4015, .0010), (-.1150, 1.3985, .0060), (-.1198, 1.3943, .0099)]},
+        'start', (-.1067, 1.4032, -.0039), (-.1095, 1.4000, .0005), (-.1115, 1.3955, .0040), (-.1118, 1.3900, .0060), (-.1115, 1.3840, .0110), PECT, (-.1095, 1.3680, .0310), (-.1060, 1.3550, .0362), (-.1010, 1.3420, .0447),
+        (-.0950, 1.3310, .0538), (-.0870, 1.3220, .0624), (-.0780, 1.3140, .0708), (-.0690, 1.3080, .0784), (-.0600, 1.3040, .0839), (-.0500, 1.3010, .0889), (-.0400, 1.2990, .0920), 'end']},
+    'Lateral pectoral nerve.r#1': {'on': {'start': ('Lateral pectoral nerve.r#0', PECT)}, 'way': [
+        'start', PECT, (-.1135, 1.3620, .0297), (-.1165, 1.3480, .0325), (-.1195, 1.3330, .0395), (-.1215, 1.3180, .0444), (-.1230, 1.3030, .0500), (-.1235, 1.2900, .0545), (-.1225, 1.2780, .0606), (-.1195, 1.2680, .0674), (-.1150, 1.2600, .0738), 'end']},
+    'Lateral pectoral nerve.r#2': {'on': {'start': ('Lateral pectoral nerve.r#1', (-.1205, 1.3250, .0424))}, 'way': [
+        'start', (-.1205, 1.3250, .0424), (-.1150, 1.3150, .0501), (-.1080, 1.3060, .0586), (-.1000, 1.2980, .0671), (-.0910, 1.2920, .0756), (-.0810, 1.2870, .0831), 'end']},
+    'Lateral pectoral nerve.r#3': {'on': {'start': ('Lateral pectoral nerve.r#1', (-.1232, 1.2970, .0518))}, 'way': [
+        'start', (-.1232, 1.2970, .0518), (-.1250, 1.2850, .0560), (-.1250, 1.2700, .0615), (-.1240, 1.2550, .0660), (-.1220, 1.2420, .0722), (-.1190, 1.2320, .0791), 'end']},
+    'Lateral pectoral nerve.r#4': {'on': {'start': ('Lateral pectoral nerve.r#0', (-.1115, 1.3955, .0040))}, 'way': [
+        'start', (-.1115, 1.3955, .0040), (-.1050, 1.3935, .0045), (-.0975, 1.3915, .0095), (-.0900, 1.3890, .0165), 'end']},
     # from the medial cord forward between the axillary artery and vein into pectoralis minor, through it to pectoralis major.
     # Z-Anatomy takes it from the inferior trunk above the clavicle
     'Medial pectoral nerve.r#1': {'on': {'start': ('built:medial_cord#0', (-.1142, 1.3855, -.0098))}, 'way': [
@@ -250,7 +262,13 @@ ROUTES = {
     'Medial antebrachial cutaneous nerve.r#0': {'on': {'start': ('built:medial_cord#0', MED2)}, 'way': [
         'start', MED2, (-.1292, 1.3630, -.0068), (-.1342, 1.3550, -.0066), (-.1388, 1.3450, -.0076), (-.1420, 1.3350, -.0097), (-.1445, 1.3250, -.0124), (-.1474, 1.3150, -.0150), (-.1512, 1.3050, -.0176),
         (-.1553, 1.2950, -.0192), (-.1592, 1.2850, -.0182), (-.1615, 1.2760, -.0168), (-.1632, 1.2680, -.0160), (-.1650, 1.2600, -.0175), (-.1665, 1.2500, -.0218), (-.1685, 1.2400, -.0245),
-        (-.1708, 1.2300, -.0255), (-.1735, 1.2150, -.0250), (-.1765, 1.2000, -.0232), (-.1815, 1.1850, -.0190), (-.1855, 1.1750, -.0172), (-.1892, 1.1641, -.0174), 'end']},
+        (-.1708, 1.2300, -.0255), (-.1735, 1.2150, -.0250), (-.1762, 1.2000, -.0228), (-.1788, 1.1850, -.0200), (-.1800, 1.1750, -.0185), SKIN, 'end']},
+    # its front branch in front of the median cubital vein to the front of the forearm, its back branch behind the basilic vein
+    # in front of the medial epicondyle to the inner side of the forearm. Z-Anatomy divides it between artery and median nerve
+    'Anterior branch of medial antebrachial cutaneous nerve.r#0': {'on': {'start': ('Medial antebrachial cutaneous nerve.r#0', SKIN)}, 'way': [
+        'start', SKIN, (-.1835, 1.1520, -.0150), (-.1880, 1.1380, -.0125), (-.1930, 1.1250, -.0108), (-.1985, 1.1120, -.0088), (-.2030, 1.0950, -.0062)]},
+    'Posterior branch of medial antebrachial cutaneous nerve.r#0': {'on': {'start': ('Medial antebrachial cutaneous nerve.r#0', SKIN)}, 'way': [
+        'start', SKIN, (-.1785, 1.1520, -.0215), (-.1790, 1.1380, -.0250), (-.1810, 1.1250, -.0280), (-.1830, 1.1120, -.0305)]},
     # the smallest branch of the plexus: medial to the vein, down the inner side of the arm to the skin above the elbow.
     # Z-Anatomy runs it across the front of coracobrachialis
     'Medial brachial cutaneous nerve.r#0': {'on': {'start': ('built:medial_cord#0', (-.1205, 1.3795, -.0100))}, 'way': [
@@ -319,7 +337,10 @@ THROUGH = {
 PALM = (0, -.25, .97)        # the palm looks forward
 AHEAD, REAR = (0, 0, 1), (0, 0, -1)
 
-ORDER = {}
+ORDER = {
+    # on the deep surface of pectoralis major
+    'Lateral pectoral nerve.r': {'skin': (-.35, 0, .94), 'under': ['pectoralis_major']},
+}
 
 BESIDE = [
     ('Suprascapular nerve.r#0', (1.394, 1.391), 'lig.superior_transverse_scapular', 5.0, 'it passes through the scapular notch beneath this ligament'),
