@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_organs/organs_full.glb",
-   "triangles": 254694,
-   "vertices": 127145,
-   "bytes": 9192064,
+   "triangles": 251230,
+   "vertices": 125413,
+   "bytes": 9067360,
    "bbox": {
     "min": [
      -0.131565,
@@ -80,12 +80,12 @@
    "triangles": {
     "low": 1458,
     "medium": 3646,
-    "full": 10074
+    "full": 9992
    },
    "vertices": {
     "low": 727,
     "medium": 1821,
-    "full": 5035
+    "full": 4994
    },
    "bbox": {
     "min": [
@@ -113,12 +113,12 @@
    "triangles": {
     "low": 1326,
     "medium": 3318,
-    "full": 9398
+    "full": 9416
    },
    "vertices": {
     "low": 645,
     "medium": 1641,
-    "full": 4681
+    "full": 4690
    },
    "bbox": {
     "min": [
@@ -146,12 +146,12 @@
    "triangles": {
     "low": 1624,
     "medium": 4062,
-    "full": 11882
+    "full": 11640
    },
    "vertices": {
     "low": 810,
     "medium": 2029,
-    "full": 5939
+    "full": 5818
    },
    "bbox": {
     "min": [
@@ -179,12 +179,12 @@
    "triangles": {
     "low": 1648,
     "medium": 4124,
-    "full": 11600
+    "full": 11578
    },
    "vertices": {
     "low": 822,
     "medium": 2060,
-    "full": 5798
+    "full": 5787
    },
    "bbox": {
     "min": [
@@ -212,12 +212,12 @@
    "triangles": {
     "low": 578,
     "medium": 1448,
-    "full": 13786
+    "full": 13624
    },
    "vertices": {
     "low": 239,
     "medium": 674,
-    "full": 6843
+    "full": 6762
    },
    "bbox": {
     "min": [
@@ -245,12 +245,12 @@
    "triangles": {
     "low": 552,
     "medium": 1380,
-    "full": 12090
+    "full": 12022
    },
    "vertices": {
     "low": 236,
     "medium": 650,
-    "full": 6005
+    "full": 5971
    },
    "bbox": {
     "min": [
@@ -278,12 +278,12 @@
    "triangles": {
     "low": 518,
     "medium": 1294,
-    "full": 3392
+    "full": 3426
    },
    "vertices": {
     "low": 265,
     "medium": 653,
-    "full": 1702
+    "full": 1719
    },
    "bbox": {
     "min": [
@@ -311,12 +311,12 @@
    "triangles": {
     "low": 434,
     "medium": 1086,
-    "full": 2726
+    "full": 2750
    },
    "vertices": {
     "low": 223,
     "medium": 549,
-    "full": 1369
+    "full": 1381
    },
    "bbox": {
     "min": [
@@ -344,12 +344,12 @@
    "triangles": {
     "low": 2020,
     "medium": 5054,
-    "full": 12068
+    "full": 12056
    },
    "vertices": {
     "low": 1012,
     "medium": 2529,
-    "full": 6036
+    "full": 6030
    },
    "bbox": {
     "min": [
@@ -377,12 +377,12 @@
    "triangles": {
     "low": 744,
     "medium": 1860,
-    "full": 7008
+    "full": 6822
    },
    "vertices": {
     "low": 366,
     "medium": 924,
-    "full": 3498
+    "full": 3405
    },
    "bbox": {
     "min": [
@@ -410,12 +410,12 @@
    "triangles": {
     "low": 548,
     "medium": 1372,
-    "full": 4984
+    "full": 4820
    },
    "vertices": {
     "low": 270,
     "medium": 682,
-    "full": 2488
+    "full": 2406
    },
    "bbox": {
     "min": [
@@ -443,12 +443,12 @@
    "triangles": {
     "low": 564,
     "medium": 1414,
-    "full": 5400
+    "full": 5184
    },
    "vertices": {
     "low": 266,
     "medium": 691,
-    "full": 2684
+    "full": 2576
    },
    "bbox": {
     "min": [
@@ -476,12 +476,12 @@
    "triangles": {
     "low": 1012,
     "medium": 2530,
-    "full": 5972
+    "full": 5916
    },
    "vertices": {
     "low": 484,
     "medium": 1243,
-    "full": 2964
+    "full": 2936
    },
    "bbox": {
     "min": [
@@ -509,12 +509,12 @@
    "triangles": {
     "low": 624,
     "medium": 1562,
-    "full": 3878
+    "full": 3720
    },
    "vertices": {
     "low": 304,
     "medium": 773,
-    "full": 1931
+    "full": 1852
    },
    "bbox": {
     "min": [
@@ -542,12 +542,12 @@
    "triangles": {
     "low": 1132,
     "medium": 2830,
-    "full": 8602
+    "full": 8438
    },
    "vertices": {
     "low": 542,
     "medium": 1391,
-    "full": 4277
+    "full": 4195
    },
    "bbox": {
     "min": [
@@ -575,12 +575,12 @@
    "triangles": {
     "low": 1144,
     "medium": 2862,
-    "full": 8030
+    "full": 7906
    },
    "vertices": {
     "low": 554,
     "medium": 1413,
-    "full": 3997
+    "full": 3935
    },
    "bbox": {
     "min": [
@@ -608,12 +608,12 @@
    "triangles": {
     "low": 1316,
     "medium": 3290,
-    "full": 9850
+    "full": 9680
    },
    "vertices": {
     "low": 636,
     "medium": 1623,
-    "full": 4903
+    "full": 4818
    },
    "bbox": {
     "min": [
@@ -641,12 +641,12 @@
    "triangles": {
     "low": 2230,
     "medium": 5576,
-    "full": 12168
+    "full": 11736
    },
    "vertices": {
     "low": 1117,
     "medium": 2790,
-    "full": 6086
+    "full": 5870
    },
    "bbox": {
     "min": [
@@ -674,12 +674,12 @@
    "triangles": {
     "low": 1920,
     "medium": 4804,
-    "full": 11564
+    "full": 11370
    },
    "vertices": {
     "low": 962,
     "medium": 2404,
-    "full": 5784
+    "full": 5687
    },
    "bbox": {
     "min": [
@@ -707,12 +707,12 @@
    "triangles": {
     "low": 2660,
     "medium": 6654,
-    "full": 13750
+    "full": 13244
    },
    "vertices": {
     "low": 1332,
     "medium": 3329,
-    "full": 6877
+    "full": 6624
    },
    "bbox": {
     "min": [
@@ -740,12 +740,12 @@
    "triangles": {
     "low": 2552,
     "medium": 6382,
-    "full": 14026
+    "full": 13560
    },
    "vertices": {
     "low": 1278,
     "medium": 3193,
-    "full": 7015
+    "full": 6782
    },
    "bbox": {
     "min": [
@@ -773,12 +773,12 @@
    "triangles": {
     "low": 2726,
     "medium": 6814,
-    "full": 13972
+    "full": 13500
    },
    "vertices": {
     "low": 1365,
     "medium": 3409,
-    "full": 6988
+    "full": 6752
    },
    "bbox": {
     "min": [
@@ -806,12 +806,12 @@
    "triangles": {
     "low": 4388,
     "medium": 10974,
-    "full": 18396
+    "full": 17976
    },
    "vertices": {
     "low": 2196,
     "medium": 5489,
-    "full": 9200
+    "full": 8990
    },
    "bbox": {
     "min": [
@@ -839,12 +839,12 @@
    "triangles": {
     "low": 4298,
     "medium": 10748,
-    "full": 18582
+    "full": 18304
    },
    "vertices": {
     "low": 2151,
     "medium": 5376,
-    "full": 9293
+    "full": 9154
    },
    "bbox": {
     "min": [
@@ -872,12 +872,12 @@
    "triangles": {
     "low": 1200,
     "medium": 3002,
-    "full": 6496
+    "full": 7550
    },
    "vertices": {
     "low": 600,
     "medium": 1501,
-    "full": 3248
+    "full": 3775
    },
    "bbox": {
     "min": [

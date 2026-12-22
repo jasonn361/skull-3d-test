@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/neck_organs/organs_full.glb",
-   "triangles": 5386,
-   "vertices": 2693,
-   "bytes": 197068,
+   "triangles": 5704,
+   "vertices": 2852,
+   "bytes": 208520,
    "bbox": {
     "min": [
      -0.010855,
@@ -80,12 +80,12 @@
    "triangles": {
     "low": 604,
     "medium": 1372,
-    "full": 3990
+    "full": 3866
    },
    "vertices": {
     "low": 302,
     "medium": 686,
-    "full": 1995
+    "full": 1933
    },
    "bbox": {
     "min": [
@@ -113,12 +113,12 @@
    "triangles": {
     "low": 428,
     "medium": 976,
-    "full": 1396
+    "full": 1838
    },
    "vertices": {
     "low": 214,
     "medium": 488,
-    "full": 698
+    "full": 919
    },
    "bbox": {
     "min": [

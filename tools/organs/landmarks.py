@@ -43,6 +43,8 @@ from sources import WORK as WORK_DEFAULT, load_src, safe, AORTIC, PULMONARY  # n
 
 TAG = 'made by tools/organs/landmarks.py'
 MM = 0.001
+VEINS = {RA: ('Superior vena cava', 'Inferior vena cava (thoracic part)'),
+         LA: ('Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Left superior pulmonary vein', 'Left inferior pulmonary vein')}
 WORK = os.environ.get('ORGANS_WORK') or WORK_DEFAULT
 t0 = time.time()
 
@@ -270,18 +272,37 @@ class Round:
             p = self.part(pid)
             nn = unit(p.even(p.n, 0.003))
             u = unit(np.cross(nn, np.where(np.abs(nn[:, :1]) < 0.8, [[1.0, 0, 0]], [[0, 1.0, 0]]))); w = np.cross(nn, u)
-            free = np.zeros(len(p.v))
+            free, lined = np.zeros(len(p.v)), np.zeros(len(p.v))
+            own = trimesh.Trimesh(p.v, p.f, process=False).ray
             for tilt, turns in ((0, [0]), (25, range(0, 360, 60)), (50, range(30, 390, 60))):
                 for turn in turns:
                     t, a = np.radians(tilt), np.radians(turn)
                     d = np.cos(t) * nn + np.sin(t) * (np.cos(a) * u + np.sin(a) * w)
                     free += ~heart.ray.intersects_any(p.v + 0.0006 * nn, d)
-            f = p.edge(free >= 7, 0.0025)
+                    # (the lining just inside a vessel's mouth looks out of it too: behind the lining is a thin wall, then nothing
+                    # more of the chamber; behind the outside are its wall, its room and the wall across)
+                    at = p.v - 0.0004 * nn
+                    hit, ray = own.intersects_location(at, -d)[:2]
+                    deep = np.bincount(ray, np.linalg.norm(hit - at[ray], axis=1), len(p.v))
+                    lined += (np.bincount(ray, minlength=len(p.v)) == 1) & (deep * np.cos(t) < 0.004)
+            f = p.edge((free >= 7) & ((lined < 8) | self.far_from_mouths(pid)), 0.0025)
             lab = p.pieces(f < 0)                                                # (small spots seen through an opening are no outside)
             size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
             small = (lab >= 0) & (size[np.maximum(lab, 0)] < 0.0004)
             return np.where(small, 0.002, f)
         return self.kept(('outside', pid), make)
+
+    def mouth(self, pid, name):
+        """where a great vessel's line leaves the stub the chamber has for it: (the line, the index there)"""
+        p, vein = self.part(pid), 'vena cava' in name
+        line = dense(max(self.curves[name], key=len) if vein else self.curves[name][0], 0.0005)
+        gap = p.tree.query(line[:, :3])[0]
+        return line, int(gap.argmin()) if vein else int(np.flatnonzero(gap < line[:, 3] / 2 + 0.002).max())
+
+    def far_from_mouths(self, pid):
+        """the points more than 20 mm from the mouth of a vein (all of them on a ventricle)"""
+        d = [np.linalg.norm(self.part(pid).v - line[k, :3], axis=1) for line, k in (self.mouth(pid, n) for n in VEINS.get(pid, ()))]
+        return np.min(d, axis=0) > 0.020 if d else np.ones(len(self.part(pid).v), bool)
 
     def facing(self, pid, length=0.010):
         p = self.part(pid)
@@ -498,8 +519,9 @@ def heart_surface(R, pid, which):
     if pid == RA:                                                                # the sulcus terminalis parts the front from the base
         a, n, _, _ = R.terminal_plane()
         side = (p.v - a) @ n
-        low = p.even(s['down'], 0.004) - 0.60
-        field = {'front': both(-side, 0.02 * low), 'back': both(side, 0.02 * low), 'down': -0.02 * low}[which]
+        line, k = R.mouth(RA, VEINS[RA][1])                                      # the narrow atrial part of the lower surface: its floor
+        high = p.v[:, 1] - line[k, 1] - 0.006                                    # round the inferior vena cava, behind the sulcus terminalis
+        field = {'front': -side, 'back': both(side, -high), 'down': both(side, high)}[which]
     else:
         field = 0.012 * (np.max([s[k] for k in can if k != which], axis=0) - s[which])
     if pid == LA:                                                                # of the left atrium only the auricle reaches the front and
@@ -532,6 +554,28 @@ def tidy(p, field, least=0.00002):
     size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
     speck = (lab >= 0) & (size[np.maximum(lab, 0)] < least)
     return np.where(speck, 0.001, field)
+
+
+# how far the borders are evened out along the surface, metres, by the size of the part; a border follows what the rule measures (the gap
+# to the next chamber, the way over the surface), which trembles by a millimetre or so from point to point
+EVEN = (('valve', 0.0005), ('bronchus', 0.0008), ('trachea', 0.0008), ('oesophagus', 0.0012), ('pleura', 0.0020), ('pericardium', 0.0020), ('', 0.0015))
+AS_THEY_ARE = ('cords', 'leaflet', 'cusp', 'nodules', 'rings', 'between_rings')   # (many small pieces by nature)
+
+
+def evened(p, field, rule):
+    """the field with a smooth border, without specks beside its area and without pinholes in it"""
+    far = next(d for k, d in EVEN if k in p.id)
+    f = p.even(np.clip(field, -4 * far, 4 * far), far)
+    if not (f < 0).any() or rule in AS_THEY_ARE:
+        return f if (f < 0).any() else field
+    for sign in (1, -1):
+        lab = p.pieces(sign * f < 0)
+        if lab.max() < 1:
+            continue
+        size = np.bincount(lab[lab >= 0], weights=p.area[lab >= 0])
+        speck = (lab >= 0) & (size[np.maximum(lab, 0)] < min(0.00002, size.max() * 0.05))
+        f = np.where(speck, sign * 0.001, f)
+    return f
 
 
 def notch_point(R):
@@ -570,7 +614,11 @@ def coronary_sulcus(R, pid):
 
 
 def interatrial_sulcus(R, pid):
-    return groove(R, pid, (LA if pid == RA else RA,), 0.0035)
+    """a band beside the line where the outer walls of the two atria meet"""
+    p, out = R.part(pid), R.outside(pid)
+    at = p.edges[(out[p.edges] < 0).sum(1) == 1]
+    line = p.v[at].mean(1)[R.gap(pid, LA if pid == RA else RA)[at].mean(1) < 0.006]
+    return both(off(line, p.v) - 0.0035, out)
 
 
 def auricle(R, pid):
@@ -590,11 +638,9 @@ def sulcus_terminalis(R, pid):
 def opening(R, pid, names):
     """the rims of the vessels' mouths: the ends of the stubs the chamber has there"""
     out = []
+    p = R.part(pid)
     for name in names.split('|'):
-        line = dense(max(R.curves[name], key=len) if 'vena cava' in name else R.curves[name][0], 0.0005)
-        p = R.part(pid)
-        gap = p.tree.query(line[:, :3])[0]                                       # where the vessel's line leaves the chamber's stub
-        k = int(gap.argmin()) if 'vena cava' in name else int(np.flatnonzero(gap < line[:, 3] / 2 + 0.002).max())
+        line, k = R.mouth(pid, name)
         a, b = line[max(k - 16, 0), :3], line[min(k + 16, len(line) - 1), :3]
         way = b - a if (b - a) @ (line[k, :3] - p.v.mean(0)) > 0 else a - b
         out.append(rim(p, line[k, :3], unit(way), **({} if 'vena cava' in name else {'reach': 0.0095, 'depth': 0.008})))
@@ -749,25 +795,49 @@ def flat_back(R, pid):
     return 0.012 * (0.80 - p.even(nn @ np.array([0, 0, -1.0]), 0.002))
 
 
+def ring_field(R, pid):
+    """below 0 on the cartilage rings. The trachea's lowest ring has a gap in the source where the wall turns into the left main bronchus:
+    it is painted as one whole band between its two borders (LOW_RING: metres above the fork)"""
+    p = R.part(pid); _, _, relief, _ = tube_frame(R, pid)
+    f = -relief * 3
+    if pid.endswith('trachea_thoracic'):
+        h = p.v[:, 1] - p.v[:, 1].min(); lo, hi = LOW_RING
+        f = np.where(h < hi + 0.0008, both(lo - h, h - hi), f)
+    return f
+
+
+LOW_RING = 0.0128, 0.0164
+
+
 def rings(R, pid):
-    p = R.part(pid); out, _, relief, _ = tube_frame(R, pid)
-    return both(-relief * 3, -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+    p = R.part(pid); out, *_ = tube_frame(R, pid)
+    return both(ring_field(R, pid), -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
 
 
 def between_rings(R, pid):
-    p = R.part(pid); out, _, relief, _ = tube_frame(R, pid)
-    return both(relief * 3, -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
+    p = R.part(pid); out, *_ = tube_frame(R, pid)
+    return both(-ring_field(R, pid), -flat_back(R, pid), fork(R, pid), p.edge(out, 0.001))
 
 
 def fork(R, pid):
-    """below 0 on the trachea above its fork, and on all of a main bronchus"""
+    """below 0 on the trachea above its fork, and on a main bronchus up to where it divides: the wall widens there and shows no ring. The
+    ends lie between two rings, so that the last one is whole (RINGS_END: metres before the fork)"""
     p = R.part(pid)
-    if not pid.endswith('trachea_thoracic'):
+    if pid.endswith('trachea_cervical'):
         return np.full(len(p.v), -0.01)
-    return CARINA_RINGS + p.v[:, 1].min() - p.v[:, 1]
+    if pid.endswith('trachea_thoracic'):
+        return RINGS_END[pid] + p.v[:, 1].min() - p.v[:, 1]
+    side = 'left' if 'left' in pid else 'right'
+    joint = lambda *names: p.v[np.min([R.gap(pid, f'organ.{q}') for q in names], axis=0) < 0.0006].mean(0)      # noqa: E731
+    a = joint('trachea_thoracic')
+    b = joint(f'{side}_inferior_lobar_bronchus', f'{side}_{"superior" if side == "left" else "middle"}_lobar_bronchus')
+    along = (p.v - b) @ unit(b - a) + RINGS_END[pid]
+    if side == 'left':
+        return along
+    return both(along, 0.0040 - p.even(R.gap(pid, 'organ.right_superior_lobar_bronchus'), 0.0015))
 
 
-CARINA_RINGS = 0.011
+RINGS_END = {'organ.trachea_thoracic': LOW_RING[0], 'organ.left_main_bronchus': 0.0107, 'organ.right_main_bronchus': 0.0080}
 
 
 def membranous_wall(R, pid):
@@ -1056,6 +1126,7 @@ def fields(R, member, only=None, trial=False):
             if f is None or not (f < 0).any():
                 log('--', cid, pid, 'nothing there')
                 continue
+            f = evened(R.part(pid), f, name)
             out.append((row, R.part(pid), f))
             log(cid, pid, round(covered(R.part(pid).v, R.part(pid).f, f) * 1e6, 1), 'mm2')
     return out
