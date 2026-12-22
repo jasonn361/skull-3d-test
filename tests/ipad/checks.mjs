@@ -2139,7 +2139,8 @@ export const CHECKS = [
   {
     // "See inside" (2026-12-21/22): every cut view opens from the card of each part that names it, its Close button
     // can be tapped also while the parts panel is open (9.26.0: it sat under the panel), and Close goes back to the
-    // part.
+    // part. The whole way there and back is gone once from each home (the spine takes half a minute to load here); for
+    // every other part and view the address that its button leads to is read (skullApp.navigate) without going there.
     id: 'inside', title: 'See inside: every cut view opens from its part, Close stays in reach and goes back', orientations: [ 'portrait' ],
     async run( t ) {
       const cuts = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => Array.isArray( r.cut_of ) ).map( ( r ) => ( { id: r.id, home: r.cut_home, parts: r.cut_of, label: r.label } ) ) );
@@ -2156,41 +2157,90 @@ export const CHECKS = [
         await page.waitForFunction( ( open ) => ! document.getElementById( 'parts-drawer' ).hidden === open, open, { timeout: 10000 } ).catch( () => {} );
         await page.waitForTimeout( 400 );
       };
-      const look = async ( c ) => {
-        if ( process.env.INSIDE_TRACE ) console.log( Date.now() % 1000000, c.id );
-        const part = c.parts[ 0 ];
-        const { ctx, page } = await t.open( '?section=' + c.home + '&select=' + part );
-        await L.dismissHints( page );
-        const shown = await L.visible( page, '#btn-inside' );
-        t.ok( shown, c.id + ': the card of ' + part + ' has the See inside button' );
-        if ( shown ) {
-          // the parts panel open before the view opens (as when the part was found by the search)
-          await drawer( page, true );
-          await page.evaluate( () => document.getElementById( 'btn-inside' ).click() );
-          await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.id, { timeout: 30000 } ).catch( () => {} );
-          await L.waitReady( page );
-          const title = await page.evaluate( () => document.querySelector( '#section-btn .section-name' )?.textContent.trim() );
-          t.ok( title === c.label.vi, c.id + ': the view is named in the page language', title );
-          await drawer( page, true );
-          const open = await reach( page );
-          t.ok( open.drawer && open.ok, c.id + ': Close can be tapped while the parts panel is open', JSON.stringify( open ) );
-          if ( c === cuts[ 0 ] ) await t.shot( 'inside-panel-open', page );
-          await drawer( page, false );
-          const shut = await reach( page );
-          t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
-          t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
-          await page.tap( '#cut-back' );
-          await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.home, { timeout: 30000 } ).catch( () => {} );
-          await L.waitReady( page );
-          const back = await page.evaluate( () => ( { sec: new URL( location.href ).searchParams.get( 'section' ), sel: window.skullApp?.viewer?.selected } ) );
-          t.ok( back.sec === c.home && back.sel === part, c.id + ': Close goes back to ' + part + ' in ' + c.home, JSON.stringify( back ) );
+      const at = ( page, id ) => page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, id, { timeout: 30000 } ).catch( () => {} );
+      // for each [ part picked first (or null), button ]: where a press of the button leads, without going there
+      const leads = ( page, todo ) => page.evaluate( ( todo ) => {
+        const app = window.skullApp, sk = window.__skull, cover = sk.cover, had = app.navigate, out = [];
+        let went = null;
+        sk.cover = null; app.navigate = ( u ) => { went = new URL( u ).searchParams; };
+        for ( const [ part, button ] of todo ) {
+          went = null;
+          const there = ! part || !! app.viewer.parts.has( part ), b = document.getElementById( button );
+          if ( there && part ) app.pickFromList( part );
+          const shown = there && ! b.hidden && !! b.offsetParent;
+          if ( shown ) b.click();
+          out.push( { part, there, shown, section: went?.get( 'section' ) || '', from: went?.get( 'from' ) || '', fsel: went?.get( 'fsel' ) || '', select: went?.get( 'select' ) || '' } );
         }
-        t.ok( ! page.problems.length, c.id + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+        sk.cover = cover; if ( had ) app.navigate = had; else delete app.navigate;
+        return out;
+      }, todo );
+      // the cut view that a page stands on: named, drawn, its Close button free
+      const look = async ( page, c ) => {
+        const title = await page.evaluate( () => document.querySelector( '#section-btn .section-name' )?.textContent.trim() );
+        t.ok( title === c.label.vi, c.id + ': the view is named in the page language', title );
+        await drawer( page, true );
+        const open = await reach( page );
+        t.ok( open.drawer && open.ok, c.id + ': Close can be tapped while the parts panel is open', JSON.stringify( open ) );
+        if ( c === cuts[ 0 ] ) await t.shot( 'inside-panel-open', page );
+        await drawer( page, false );
+        const shut = await reach( page );
+        t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
+        t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
+      };
+      const clean = ( page, what ) => t.ok( ! page.problems.length, what + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+      // a home (bones, or bones with one more layer): the button on the card of each part leads to the part's view;
+      // on the bones' view also the way itself: button, cut view, Close, back at the part
+      const home = async ( sec, own, whole ) => {
+        const first = own[ 0 ];
+        const { ctx, page } = await t.open( '?section=' + sec + '&select=' + first.part );
+        await L.dismissHints( page );
+        const got = await leads( page, own.map( ( o ) => [ o.part, 'btn-inside' ] ) );
+        got.forEach( ( g, i ) => t.ok( g.there && g.shown && g.section === own[ i ].cut.id && g.from === sec && g.fsel === g.part, own[ i ].cut.id + ': See inside on the card of ' + g.part + ' in ' + sec + ' leads there', JSON.stringify( g ) ) );
+        if ( whole ) {
+          await page.evaluate( ( part ) => window.skullApp.pickFromList( part ), first.part );
+          const shown = await L.visible( page, '#btn-inside' );
+          t.ok( shown, first.cut.id + ': the card of ' + first.part + ' has the See inside button' );
+          if ( shown ) {
+            // the parts panel open before the view opens (as when the part was found by the search)
+            await drawer( page, true );
+            await page.evaluate( () => document.getElementById( 'btn-inside' ).click() );
+            await at( page, first.cut.id ); await L.waitReady( page );
+            await look( page, first.cut );
+            await page.tap( '#cut-back' );
+            await at( page, sec ); await L.waitReady( page );
+            const back = await page.evaluate( () => ( { sec: new URL( location.href ).searchParams.get( 'section' ), sel: window.skullApp?.viewer?.selected } ) );
+            t.ok( back.sec === sec && back.sel === first.part, first.cut.id + ': Close goes back to ' + first.part + ' in ' + sec, JSON.stringify( back ) );
+          }
+        }
+        clean( page, sec );
         await ctx.close();
       };
-      // three views at a time (one after the other took 26 seconds a view, and every bone gets one)
-      const left = cuts.slice();
-      await Promise.all( [ 0, 1, 2 ].map( async () => { while ( left.length ) await look( left.shift() ); } ) );
+      // a cut view by itself, as its button opens it
+      const view = async ( c ) => {
+        const { ctx, page } = await t.open( '?section=' + c.id + '&from=' + c.home + '&fsel=' + c.parts[ 0 ] );
+        await L.dismissHints( page );
+        await look( page, c );
+        const [ back ] = await leads( page, [ [ null, 'cut-back' ] ] );
+        t.ok( back.section === c.home && back.select === c.parts[ 0 ], c.id + ': Close leads back to ' + c.parts[ 0 ] + ' in ' + c.home, JSON.stringify( back ) );
+        clean( page, c.id );
+        await ctx.close();
+      };
+      // the parts by home and layer (a left limb bone that only the mirror shows has no card, so no button either)
+      const layer = await t.page.evaluate( async ( ids ) => {
+        const index = await fetch( 'content/index.json' ).then( ( r ) => r.json() );
+        return Object.fromEntries( ids.map( ( id ) => [ id, index.entities[ id ]?.layer || 'bone' ] ) );
+      }, cuts.flatMap( ( c ) => c.parts ) );
+      const homes = new Map(), jobs = [];
+      for ( const c of cuts ) c.parts.forEach( ( part, i ) => {
+        if ( i && /_l$/.test( part ) && c.parts.includes( part.replace( /_l$/, '_r' ) ) && c.home !== 'skull' ) return;
+        const sec = layer[ part ] === 'bone' ? c.home : 'mix-' + c.home + '--bone-' + layer[ part ];
+        if ( ! homes.has( sec ) ) homes.set( sec, [] );
+        homes.get( sec ).push( { part, cut: c } );
+      } );
+      for ( const [ sec, own ] of homes ) jobs.push( [ sec, () => home( sec, own, ! sec.startsWith( 'mix-' ) ) ] );
+      for ( const c of cuts ) jobs.push( [ c.id, () => view( c ) ] );
+      // three pages at a time
+      await Promise.all( [ 0, 1, 2 ].map( async () => { while ( jobs.length ) { const [ name, run ] = jobs.shift(); const at0 = Date.now(); await run(); if ( process.env.INSIDE_TRACE ) console.log( name, Math.round( ( Date.now() - at0 ) / 1000 ) + ' s' ); } } ) );
     },
   },
   {
