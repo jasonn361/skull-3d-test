@@ -18,7 +18,7 @@ const DEEP = 1 / 3;   // ... and lies deep when less than this does
 const COVERS = 0.01;  // what lies in front of at least this share of it goes see-through
 const SEEN = 0.055, SIZE = 0.15; // it can be followed when the movement's way takes up this much of the free screen's shorter side, and the muscle this much ...
 const CLOSER = 0.45;  // ... but the view never moves in further than until muscle and movement fill this much of it
-const SMALL = 0.12;   // (metres) what a muscle moves is laid open too when it is no larger than this (the voice box's cartilages, the hyoid bone); a limb is seen by the muscles it carries
+const SMALL = 0.15;   // (metres) what moves has to be seen too when it is no larger than this (toes, fingers, the hyoid bone, the voice box's cartilages); a limb is seen by the muscles it carries
 
 // a part's resting points (bent by a Play: js/muscle_motion.js keeps them aside)
 const restOf = ( g ) => {
@@ -106,27 +106,34 @@ const lengthOf = ( viewer, ids ) => {
   return box.isEmpty() ? 0 : Math.max( ...box.getSize( size ).toArray() );
 };
 
+// the bones and cartilages the muscles ids move, when they are small (keep: the parts that act or move)
+const littleOnes = ( viewer, ids, keep ) => {
+  const moved = [ ...keep || [] ].filter( ( id ) => ! ids.includes( id ) && viewer.parts.has( id ) && viewer.parts.get( id ).def.layer !== 'muscle' );
+  return moved.length && lengthOf( viewer, moved ) <= SMALL ? moved : [];
+};
+
 // What has to go see-through for an eye in the direction dir to see the muscles ids, and to see what they move when that is
 // as small as they are (the voice box's cartilages, the hyoid bone); keep: the parts that act or move. A Set of part ids,
 // with layers: how many of them lie over the muscles on average.
 function throughFor( viewer, ids, dir, drawn, keep, seen = look( viewer, ids, dir, drawn ) ) {
   const out = coversOf( seen, keep );
   out.layers = [ ...out ].reduce( ( n, id ) => n + seen.covers.get( id ), 0 );
-  const moved = [ ...keep ].filter( ( id ) => ! ids.includes( id ) && viewer.parts.get( id )?.def.layer !== 'muscle' );
-  if ( moved.length && lengthOf( viewer, moved ) <= Math.min( SMALL, 1.5 * lengthOf( viewer, ids ) ) ) {
+  const moved = littleOnes( viewer, ids, keep );
+  if ( moved.length && lengthOf( viewer, moved ) <= 1.5 * lengthOf( viewer, ids ) ) {
     const l = look( viewer, moved, dir, ( id, part ) => drawn( id, part ) && ! out.has( id ) );
     if ( l.shown < ENOUGH * l.own ) for ( const id of coversOf( l, keep ) ) out.add( id );
   }
   return out;
 }
 
-// The side a Play is seen from when its data does not name one: where the muscles can be seen best, through as little as
-// possible; the present side, or one near it, when it is about as good. axis: the joint's; looking along it the movement is
-// seen flat on, so that side gains. From below only for what lies there (the sole, the pelvic floor).
+// The side a Play is seen from when its data does not name one: where the muscles, and the small things they move, can be seen
+// best, through as little as possible; the present side, or one near it, when it is about as good. axis: the joint's; looking
+// along it the movement is seen flat on, so that side gains. From below only for what lies there (the sole, the pelvic floor).
 export function ownSide( viewer, ids, aux = new Set(), axis = null, keep = null ) {
   const now = here( viewer ), drawn = drawnWith( aux ), sides = [ now ];
   for ( const x of [ - 1, 0, 1 ] ) for ( const y of [ - 1.5, - 0.5, 0, 0.5 ] ) for ( const z of [ - 1, 0, 1 ] ) if ( x || z ) sides.push( new THREE.Vector3( x, y, z ).normalize() );
-  const worth = ( d ) => look( viewer, ids, d, drawn, 24, keep ).clear * ( 1 + 0.15 * d.dot( now ) ) * ( axis ? 0.65 + 0.35 * Math.abs( d.dot( axis ) ) : 1 ) * ( 1 + 0.3 * Math.min( 0, d.y ) );
+  const moved = littleOnes( viewer, ids, keep ), seen = ( d ) => { const l = look( viewer, moved, d, drawn, 24 ); return l.own ? l.clear / l.own : 1; };
+  const worth = ( d ) => look( viewer, ids, d, drawn, 24, keep ).clear * ( moved.length ? 0.4 + 0.6 * seen( d ) : 1 ) * ( 1 + 0.15 * d.dot( now ) ) * ( axis ? 0.65 + 0.35 * Math.abs( d.dot( axis ) ) : 1 ) * ( 1 + 0.3 * Math.min( 0, d.y ) );
   return sides.map( ( d ) => ( { d, worth: worth( d ) } ) ).reduce( ( a, b ) => ( b.worth > a.worth ? b : a ) ).d;
 }
 
@@ -171,8 +178,10 @@ export function playView( viewer, ids, to, aux = new Set(), keep = new Set() ) {
   const fly = ( to ) => { viewer.reach = to.radius; c.maxDistance = Math.max( c.maxDistance, to.radius ); viewer.flyTo( to, 600 ); };
   const share = best.shown > 0 ? seen.shown / best.shown : 1;
   // from where she looks, a covered muscle with what lies in front see-through; from the muscles' own side when that is not
-  // enough (the hip's short rotators from the front: through the whole thigh and the hip bone)
-  const turn = covered ? seen.clear < CLEAR * best.clear : share < ENOUGH;
+  // enough (the hip's short rotators from the front: through the whole thigh and the hip bone), or when the small thing they
+  // move is hidden from here and not from there (the big toe from behind)
+  const moved = littleOnes( viewer, ids, keep ), sees = ( d ) => look( viewer, moved, d, drawn ).clear;
+  const turn = ( covered ? seen.clear < CLEAR * best.clear : share < ENOUGH ) || ( moved.length > 0 && sees( now ) < CLEAR * sees( to.dir ) );
   const through = covered ? throughFor( viewer, ids, turn ? to.dir : now, drawn, keep, turn ? best : seen ) : new Set();
   const end = viewer.tween?.b, target = end ? end.target : viewer.controls.target;
   const radius = end ? end.radius : viewer.camera.position.distanceTo( target );
