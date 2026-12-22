@@ -366,20 +366,7 @@ export const CHECKS = [
         return { on: +med( on ).toFixed( 1 ), off: +med( off ).toFixed( 1 ) };
       } );
       t.ok( inkMs.on - inkMs.off < Math.max( 2, inkMs.off * 0.6 ), 'outlines add ' + ( inkMs.on - inkMs.off ).toFixed( 1 ) + ' ms to a frame\'s own work of ' + inkMs.off + ' ms (they added about 3 ms, as much as 80% again, before)' );
-      // (2026-12-22) What this browser lets pass and a tablet does not: a shader may take 1024 uniform vectors there (WebGL 2
-      // promises 256). The fine lines' shader took two for every part, 1744 with every layer on, so on an iPad the whole body
-      // lost its outlines, tendons and smooth shading (the plain look a failed shader falls back to).
-      const most = await p.evaluate( () => {
-        const R = window.skullApp.viewer.renderer, gl = R.getContext(), out = { vectors: 0, name: '' };
-        for ( const x of R.info.programs ) {
-          let n = 0;
-          for ( let i = 0; i < gl.getProgramParameter( x.program, gl.ACTIVE_UNIFORMS ); i ++ ) { const u = gl.getActiveUniform( x.program, i ); n += u.size * ( u.type === gl.FLOAT_MAT4 ? 4 : u.type === gl.FLOAT_MAT3 ? 3 : 1 ); }
-          if ( n > out.vectors ) { out.vectors = n; out.name = x.name; }
-        }
-        return out;
-      } );
-      t.ok( most.vectors > 0 && most.vectors <= 256, 'every shader of the whole body fits a tablet: the largest (' + most.name + ') takes ' + most.vectors + ' uniform vectors of the 256 every device has' );
-      // and a part's fine lines go by its own number: from the 257th part on they followed another part, so the lines of
+      // (2026-12-22) A part's fine lines go by its own number: from the 257th part on they followed another part, so the lines of
       // hidden ribs and vertebrae hung in the air as loose strokes, and a spread part's lines stayed behind
       const own = await p.evaluate( () => {
         const v = window.skullApp.viewer, I = v.innerLines, g = I.mesh.geometry, S = g.getAttribute( 'aPart' ), ends = [ g.getAttribute( 'aA' ), g.getAttribute( 'aB' ) ], near = 0.0045, seen = new Set(), off = new Set();
@@ -437,6 +424,20 @@ export const CHECKS = [
       // the outlines' picture again with the last part picked and spread (other layers see-through, parts moved)
       const ink1 = await inkCheck();
       t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ')' );
+      // (2026-12-22) What this browser lets pass and a tablet does not: a shader may take 1024 uniform vectors there (WebGL 2
+      // promises 256). The fine lines' shader took two for every part, 1744 with every layer on, so on an iPad the whole body
+      // lost its outlines, tendons and smooth shading (the plain look a failed shader falls back to). Asked last, so that the
+      // shaders of a picked part and its spread are there too.
+      const most = await p.evaluate( () => {
+        const R = window.skullApp.viewer.renderer, gl = R.getContext(), out = { vectors: 0, name: '' };
+        for ( const x of R.info.programs ) {
+          let n = 0;
+          for ( let i = 0; i < gl.getProgramParameter( x.program, gl.ACTIVE_UNIFORMS ); i ++ ) { const u = gl.getActiveUniform( x.program, i ); n += u.size * ( u.type === gl.FLOAT_MAT4 ? 4 : u.type === gl.FLOAT_MAT3 ? 3 : 1 ); }
+          if ( n > out.vectors ) { out.vectors = n; out.name = x.name; }
+        }
+        return out;
+      } );
+      t.ok( most.vectors > 0 && most.vectors <= 256, 'every shader of the whole body fits a tablet: the largest (' + most.name + ') takes ' + most.vectors + ' uniform vectors of the 256 every device has' );
     },
   },
   {
