@@ -123,7 +123,7 @@ export function askedLine( engine, view ) {
   if ( view.kind === 'point_it' ) return textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } );
   if ( view.kind === 'true_false' ) return ( textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' ) ) + ' ' + fill( t( 'q_tf_claim' ), { name: nameOf( view.claimNames ) || view.claim } );
   if ( view.kind === 'choose_all' ) return fill( t( view.prompt ), { name: nameOf( view.names ) } );
-  if ( view.kind === 'name_it' ) return t( view.prompt || 'q_name_it' );
+  if ( view.kind === 'name_it' ) return textOf( view.promptText ) || t( view.prompt || 'q_name_it' );
   if ( view.kind === 'reveal' && view.template === 'identity' ) return nameOf( view.names ) || nameOf( engine.names( view.item ) );
   return textOf( view.promptText ) || ( view.prompt ? t( view.prompt ) : '' );
 }

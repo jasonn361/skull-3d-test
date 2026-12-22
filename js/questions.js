@@ -20,6 +20,15 @@ const TEMPLATES = [ 'identity', 'orientation', 'attachment', 'articulation', 'nu
 const DETAIL = [ 'attachment', 'articulation', 'number' ]; // the templates "names + detail" adds to the review
 const BLANK = '____';
 
+// The fixed prompt of a "name it" by what the item is (Engine.kind): a part is asked as a bone only
+// when it is one. A part with no kind (a joint capsule among the ligaments, a tendon among the
+// muscles, a part of a cut view) is asked as "which part"; the same for a group.
+const NAME_PROMPT = { bone: 'q_name_it_bone', tooth: 'q_name_it_tooth', cartilage: 'q_name_it_cartilage', muscle: 'q_name_it_muscle',
+  ligament: 'q_name_it_ligament', nerve: 'q_name_it_nerve' };
+const GROUP_PROMPT = { bone: 'q_name_it_group', tooth: 'q_name_it_teeth', cartilage: 'q_name_it_cartilages' };
+// every prompt key a "name it" can carry (the self-test checks each one's wording)
+export const NAME_PROMPTS = [ 'q_name_it', 'q_name_it_part', 'q_name_it_parts', ...Object.values( NAME_PROMPT ), ...Object.values( GROUP_PROMPT ) ];
+
 const isPlain = ( v ) => !! v && typeof v === 'object' && ! Array.isArray( v );
 const str = ( v ) => typeof v === 'string' ? v : '';
 const isText = ( v ) => isPlain( v ) && !! str( v.vi ) && !! str( v.en ); // { vi, en }, both given
@@ -106,16 +115,20 @@ export function treeForEngine( tree ) {
 
 // derive: also make the true/false and "choose all that fit" questions from the file's multiple
 // choice questions (the page does; the engine tests leave it off unless a case asks)
-export function makeEngine( { tree, cards, facts, questions, partNames, derive } ) {
-  const e = new Engine( tree, cards, facts, questions, partNames );
+// partKinds: what each part of the model is, by its id without the side ('bone', 'tooth',
+// 'cartilage', 'muscle', 'ligament', 'nerve', or null for a part with no kind); progress.js
+// partKindsOf makes it from the manifest. Without it a bone card is a bone, as before.
+export function makeEngine( { tree, cards, facts, questions, partNames, partKinds, derive } ) {
+  const e = new Engine( tree, cards, facts, questions, partNames, partKinds );
   if ( derive ) e.derive();
   return e;
 }
 
 export class Engine {
 
-  constructor( tree, cards, facts, questions, partNames ) {
+  constructor( tree, cards, facts, questions, partNames, partKinds ) {
     tree = treeForEngine( tree );
+    this.partKinds = isPlain( partKinds ) ? partKinds : null;
     this.problems = [];
     this.cards = new Map();
     for ( const c of ( isPlain( cards ) && Array.isArray( cards.cards ) ? cards.cards : [] ) ) if ( isPlain( c ) && typeof c.id === 'string' ) this.cards.set( c.id, c );
@@ -416,6 +429,52 @@ export class Engine {
     const f = ( this.attach.get( key ) || [] )[ 0 ];
     return f ? { vi: f.object.vi, en: f.object.en, vi_alt: [] } : null;
   }
+  // What an item is, for the wording of a question about it: 'landmark', 'bone', 'tooth',
+  // 'cartilage', 'muscle', 'ligament', 'nerve', or null (no kind: it is asked as "which part").
+  // The card says what the item is taught as, the model (partKinds) what the part is: a bone
+  // card is a bone unless the model says its part is something else (a cartilage of the larynx
+  // or of a rib), and a muscle, ligament or nerve card has that kind only when the model agrees
+  // (a tendon or a joint capsule does not). A group has the kind its members share.
+  kind( id ) {
+    const c = this.cards.get( id );
+    if ( c && c.type === 'landmark' ) return 'landmark';
+    // a tooth or a group of teeth is never called a bone (its card's home is the teeth row)
+    if ( c && c.home === 'teeth' ) return 'tooth';
+    const model = this.partKinds;
+    const ofPart = ( part ) => {
+      if ( ! model ) return undefined;
+      const k = model[ part ] !== undefined ? model[ part ] : model[ str( part ).replace( /_[rl]$/, '' ) ];
+      return k === undefined ? undefined : ( typeof k === 'string' ? k : null );
+    };
+    if ( c && c.type === 'group' ) {
+      const g = this.groups[ id ];
+      const parts = isPlain( g ) && Array.isArray( g.parts ) ? g.parts : [];
+      if ( ! model ) return 'bone';
+      const kinds = new Set( parts.map( ofPart ) );
+      const k = kinds.size === 1 ? [ ...kinds ][ 0 ] : null;
+      return typeof k === 'string' ? k : null;
+    }
+    // a bone card, or a single metatarsal (no card of its own)
+    if ( ! c || c.type === 'bone' ) {
+      const k = ofPart( id );
+      return k === undefined ? 'bone' : k;
+    }
+    if ( c.type === 'muscle' || c.type === 'ligament' || c.type === 'nerve' ) return ! c.subtype && ofPart( id ) === c.type ? c.type : null;
+    return null;
+  }
+  // The fixed prompt of a "name it" about the item, and of the identity questions that reuse it.
+  // options: the choices shown with it (none when she types the name). The kind is named only when
+  // another choice is of that kind too: "which cartilages" above three groups of ribs, or "which
+  // ligament" above three membranes, would give the answer away, so those ask "which part".
+  // claim: the one answer proposed with it (true or false). The kind is named only when the claim is
+  // of that kind: "which ligament" above a membrane's name would say "false" by itself.
+  namePrompt( id, options = null, claim = null ) {
+    let k = this.kind( id );
+    if ( k === 'landmark' ) return 'q_name_it';
+    if ( k && claim !== null ) { if ( this.kind( claim ) !== k ) k = null; }
+    else if ( k && Array.isArray( options ) && ! options.some( ( o ) => o !== id && this.kind( o ) === k ) ) k = null;
+    return ( this.cards.get( id ) || {} ).type === 'group' ? ( GROUP_PROMPT[ k ] || 'q_name_it_parts' ) : ( NAME_PROMPT[ k ] || 'q_name_it_part' );
+  }
   // The names of a card or part that a typed answer may be: vi, en, every vi_alt (as written).
   _forms( key ) {
     const n = this.names( key );
@@ -482,20 +541,19 @@ export class Engine {
       back: null, names: this.names( q.item ), acceptNames: this.acceptNames( q ) };
     const members = type === 'group' && isPlain( this.groups[ q.item ] ) && Array.isArray( this.groups[ q.item ].parts ) ? this.groups[ q.item ].parts.slice() : null;
     v.mark = { type: type === 'metatarsal' ? 'bone' : type, id: q.item, part: it ? it.part : q.item, parts: members || [ it ? it.part : q.item ] };
-    // a tooth or a group of teeth is never called a bone (its card's home is the teeth row)
-    const tooth = ( this.cards.get( q.item ) || {} ).home === 'teeth';
     const random = seeded( q.id + '|' + ( o.day || '' ) );
     if ( q.kind === 'name_it' ) {
-      v.prompt = type === 'group' ? ( tooth ? 'q_name_it_teeth' : 'q_name_it_group' ) : type === 'landmark' ? 'q_name_it' : ( tooth ? 'q_name_it_tooth' : 'q_name_it_bone' );
       const opts4 = this.nameOptions( q );
       v.typed = !! o.typeName || opts4.length < 2;
+      // by what the item is: a tooth, a cartilage, a muscle... is never called a bone (namePrompt)
+      v.prompt = this.namePrompt( q.item, v.typed ? null : opts4 );
       if ( ! v.typed ) v.options = shuffled( opts4, random ).map( ( key ) => ( { key, names: this._shown( this._nameSource( q ), key ) } ) );
     } else if ( q.kind === 'mcq' ) {
-      v.prompt = q.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : tooth ? 'q_name_it_tooth' : 'q_name_it_bone' ) : null;
+      v.prompt = q.template === 'identity' ? this.namePrompt( q.item, q.options ) : null;
       v.options = shuffled( q.options, random ).map( ( key ) => ( { key, names: this._shown( q, key ), whyText: this._whyText( q, key ) } ) );
     } else if ( q.kind === 'true_false' ) {
       const base = this.q.get( q.base );
-      v.prompt = base && base.template === 'identity' ? ( type === 'landmark' ? 'q_name_it' : tooth ? 'q_name_it_tooth' : 'q_name_it_bone' ) : null;
+      v.prompt = base && base.template === 'identity' ? this.namePrompt( q.item, null, q.claim ) : null;
       v.promptText = base && isText( base.prompt ) ? base.prompt : null;
       v.claim = q.claim;
       v.claimNames = this._shown( base, q.claim );

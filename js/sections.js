@@ -236,6 +236,8 @@ export function sectionFromRegion( region, regions = REGISTRY.regions ) {
   section.status = region.status;
   if ( Array.isArray( region.was ) ) section.was = [ ...region.was ];
   section.label = region.label;
+  // a cut view ("See inside") is named by its registry label, so that a new cut needs no line in js/i18n.js
+  if ( region.cut_of && region.label && typeof region.label === 'object' ) addSectionText( section.labelKey, region.label );
   return section;
 }
 
