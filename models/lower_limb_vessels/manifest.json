@@ -2380,6 +2380,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"5: Cardiovascular system\" (CC BY-SA 4.0): vessel centre lines and thickness; tubes rebuilt (tools/vessels)",
  "landmarks": {
   "file": "models/lower_limb_vessels/landmarks.json",
-  "count": 0
+  "count": 93
  }
 }

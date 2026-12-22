@@ -187,8 +187,19 @@ for c in cards:
                                'en': f'The {aen} {verb} {listed([r[2] for r in rows], "and")}.',
                                'facts_in_text': [r[0]['id'] for r in rows]}]
 
-# vessel -> bone / space rows and the course places (tools/vessels/landmarks.py paints them)
+# where a pulse is felt: a clinical fact, said on the artery's card after what it supplies
+by_id = {c['id']: c for c in cards}
+for eid, (cid, vi, en, src) in getattr(D, 'CLINICAL', {}).items():
+    if eid not in by_id:
+        problems.append(f'clinical {eid}: no such vessel')
+        continue
+    by_id[eid]['text']['extra'].append(line(fact(f'f.{MID}.{short(eid)}.{cid}', eid, 'clinical', vi, en, src)))
+
+# vessel -> bone landmark / space rows and the course places (tools/vessels/landmarks.py paints them)
 for a, typ, b, fid in getattr(D, 'RELATIONS', []):
+    if a not in seen:
+        problems.append(f'relation {a} {typ} {b}: unknown vessel')
+        continue
     relations.append({'id': f'r.{a}.{typ}.{b}', 'type': typ, 'a': a, 'b': b, 'depth': 'core', 'fact': fid})
 for row in D.COURSE:
     eid, cid = row[0], row[1]
@@ -267,7 +278,7 @@ if not os.path.exists(os.path.join(ROOT, C + 'questions.json')):
     write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': f'The {D.TREE_LABEL["en"].lower()} (tools/vessels/build_content.py {REGION_KEY}).', 'entities': entities})
 write(C + 'relations.json', {'version': 1, 'pack': MID,
-                             'about': 'vessel -> vessel (branch_of, continuation_of, tributary_of) and muscle -> artery (supplied_by); facts in facts.json',
+                             'about': 'vessel -> vessel (branch_of, continuation_of, tributary_of), muscle -> artery (supplied_by) and vessel -> bone landmark or space (passes_through, borders); facts in facts.json',
                              'relations': relations, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
@@ -321,6 +332,16 @@ for s in D.SOURCES:
         S['sources'].append({'id': s['id'], 'title': s['title'], 'publisher': s['publisher'], 'url': s['url'],
                              'licence': s.get('licence') or ('CC BY-SA 4.0' if s['publisher'] == 'wikipedia' else 'not stated; read and cite only'),
                              'use': 'cite', 'lang': s.get('lang', 'en')})
+# a source this layer once listed and no longer reads (DROPPED_SOURCES): its record goes, unless a content file still cites it
+for sid in getattr(D, 'DROPPED_SOURCES', []):
+    cited = False
+    for folder, _, names in os.walk(os.path.join(ROOT, 'content')):
+        for name in names:
+            if name.endswith('.json') and not (folder.endswith('content') and name == 'sources.json') \
+                    and not folder.endswith(os.sep + MID) and f'"{sid}"' in open(os.path.join(folder, name), encoding='utf-8').read():
+                cited = True
+    if not cited and not any(x['ref'] == sid for f in facts for x in f['sources']):
+        S['sources'] = [x for x in S['sources'] if x['id'] != sid]
 used = {x['ref'] for f in facts for x in f['sources']}
 missing = sorted(used - {x['id'] for x in S['sources']})
 if missing:

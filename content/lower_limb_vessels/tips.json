@@ -1,13 +1,507 @@
 {
  "version": 1,
  "about": "Memory tips for the vessels of the lower limb. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
- "parts": {},
+ "parts": {
+  "artery.femoral": {
+   "names": {
+    "vi": "động mạch đùi",
+    "vi_alt": [],
+    "en": "femoral artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "artery.femoral.r1",
+     "subject": "artery.femoral",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-femoral-triangle"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“NAVEL” (giữ nguyên tiếng Anh): các thành phần trong tam giác đùi, từ ngoài vào trong. Nerve (thần kinh đùi), Artery (động mạch đùi), Vein (tĩnh mạch đùi), Empty space (khoảng trống), Lymph nodes (hạch bạch huyết).",
+      "en": "NAVEL: the contents of the femoral triangle from lateral to medial. Femoral Nerve, femoral Artery, femoral Vein, Empty space, Lymph nodes."
+     },
+     "why": {
+      "vi": "Các chữ cái giữ đúng thứ tự: thần kinh đùi nằm ngoài cùng, động mạch đùi nằm giữa thần kinh và tĩnh mạch.",
+      "en": "The letters keep the order: the femoral nerve is the most lateral, and the artery lies between the nerve and the vein."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_femoral.femoral_triangle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "artery.femoral.r1.vi",
+     "subject": "artery.femoral",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "artery.femoral.r1",
+      "sources": [
+       {
+        "ref": "tma-femoral-triangle"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“NAVEL” (giữ nguyên tiếng Anh): các thành phần trong tam giác đùi, từ ngoài vào trong. Nerve (thần kinh đùi), Artery (động mạch đùi), Vein (tĩnh mạch đùi), Empty space (khoảng trống), Lymph nodes (hạch bạch huyết)."
+     },
+     "why": {
+      "vi": "Các chữ cái giữ đúng thứ tự: thần kinh đùi nằm ngoài cùng, động mạch đùi nằm giữa thần kinh và tĩnh mạch."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_femoral.femoral_triangle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "artery.popliteal": {
+   "names": {
+    "vi": "động mạch khoeo",
+    "vi_alt": [],
+    "en": "popliteal artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "artery.popliteal.r1",
+     "subject": "artery.popliteal",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "tma-popliteal-fossa"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Serve And Volley Next Ball” (giữ nguyên tiếng Anh): hố khoeo từ trong ra ngoài. Semimembranosus và semitendinosus (cơ bán màng và cơ bán gân), Artery (động mạch khoeo), Vein (tĩnh mạch khoeo), Nerve (thần kinh chày), Biceps femoris (cơ nhị đầu đùi).",
+      "en": "Serve And Volley Next Ball: the popliteal fossa from medial to lateral. Semimembranosus and semitendinosus, popliteal Artery, popliteal Vein, tibial Nerve, Biceps femoris."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự từ trong ra ngoài.",
+      "en": "The first letters keep the order from medial to lateral."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_popliteal.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "artery.popliteal.r1.vi",
+     "subject": "artery.popliteal",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "artery.popliteal.r1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "tma-popliteal-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Serve And Volley Next Ball” (giữ nguyên tiếng Anh): hố khoeo từ trong ra ngoài. Semimembranosus và semitendinosus (cơ bán màng và cơ bán gân), Artery (động mạch khoeo), Vein (tĩnh mạch khoeo), Nerve (thần kinh chày), Biceps femoris (cơ nhị đầu đùi)."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự từ trong ra ngoài."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_popliteal.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "artery.posterior_tibial": {
+   "names": {
+    "vi": "động mạch chày sau",
+    "vi_alt": [],
+    "en": "posterior tibial artery"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "artery.posterior_tibial.r1",
+     "subject": "artery.posterior_tibial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần sau mắt cá trong, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài).",
+      "en": "Tom, Dick And Very Nervous Harry: behind the medial malleolus, from front to back. Tibialis posterior, flexor Digitorum longus, posterior tibial Artery, posterior tibial Vein, tibial Nerve, flexor Hallucis longus."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_posterior_tibial.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "artery.posterior_tibial.r1.vi",
+     "subject": "artery.posterior_tibial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "artery.posterior_tibial.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần sau mắt cá trong, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài)."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_posterior_tibial.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "vein.femoral": {
+   "names": {
+    "vi": "tĩnh mạch đùi",
+    "vi_alt": [],
+    "en": "femoral vein"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vein.femoral.r1",
+     "subject": "vein.femoral",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-femoral-triangle"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“NAVEL” (giữ nguyên tiếng Anh): các thành phần trong tam giác đùi, từ ngoài vào trong. Nerve (thần kinh đùi), Artery (động mạch đùi), Vein (tĩnh mạch đùi), Empty space (khoảng trống), Lymph nodes (hạch bạch huyết).",
+      "en": "NAVEL: the contents of the femoral triangle from lateral to medial. Femoral Nerve, femoral Artery, femoral Vein, Empty space, Lymph nodes."
+     },
+     "why": {
+      "vi": "Các chữ cái giữ đúng thứ tự: thần kinh đùi nằm ngoài cùng, động mạch đùi nằm giữa thần kinh và tĩnh mạch.",
+      "en": "The letters keep the order: the femoral nerve is the most lateral, and the artery lies between the nerve and the vein."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_femoral.femoral_triangle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vein.femoral.r1.vi",
+     "subject": "vein.femoral",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "vein.femoral.r1",
+      "sources": [
+       {
+        "ref": "tma-femoral-triangle"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“NAVEL” (giữ nguyên tiếng Anh): các thành phần trong tam giác đùi, từ ngoài vào trong. Nerve (thần kinh đùi), Artery (động mạch đùi), Vein (tĩnh mạch đùi), Empty space (khoảng trống), Lymph nodes (hạch bạch huyết)."
+     },
+     "why": {
+      "vi": "Các chữ cái giữ đúng thứ tự: thần kinh đùi nằm ngoài cùng, động mạch đùi nằm giữa thần kinh và tĩnh mạch."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.artery_femoral.femoral_triangle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "vein.popliteal": {
+   "names": {
+    "vi": "tĩnh mạch khoeo",
+    "vi_alt": [],
+    "en": "popliteal vein"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vein.popliteal.r1",
+     "subject": "vein.popliteal",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "tma-popliteal-fossa"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Serve And Volley Next Ball” (giữ nguyên tiếng Anh): hố khoeo từ trong ra ngoài. Semimembranosus và semitendinosus (cơ bán màng và cơ bán gân), Artery (động mạch khoeo), Vein (tĩnh mạch khoeo), Nerve (thần kinh chày), Biceps femoris (cơ nhị đầu đùi).",
+      "en": "Serve And Volley Next Ball: the popliteal fossa from medial to lateral. Semimembranosus and semitendinosus, popliteal Artery, popliteal Vein, tibial Nerve, Biceps femoris."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự từ trong ra ngoài.",
+      "en": "The first letters keep the order from medial to lateral."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.vein_popliteal.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vein.popliteal.r1.vi",
+     "subject": "vein.popliteal",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "vein.popliteal.r1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "tma-popliteal-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Serve And Volley Next Ball” (giữ nguyên tiếng Anh): hố khoeo từ trong ra ngoài. Semimembranosus và semitendinosus (cơ bán màng và cơ bán gân), Artery (động mạch khoeo), Vein (tĩnh mạch khoeo), Nerve (thần kinh chày), Biceps femoris (cơ nhị đầu đùi)."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự từ trong ra ngoài."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.vein_popliteal.function"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "vein.posterior_tibial": {
+   "names": {
+    "vi": "các tĩnh mạch chày sau",
+    "vi_alt": [],
+    "en": "posterior tibial veins"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "vein.posterior_tibial.r1",
+     "subject": "vein.posterior_tibial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần sau mắt cá trong, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài).",
+      "en": "Tom, Dick And Very Nervous Harry: behind the medial malleolus, from front to back. Tibialis posterior, flexor Digitorum longus, posterior tibial Artery, posterior tibial Vein, tibial Nerve, flexor Hallucis longus."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.vein_posterior_tibial.origin"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "vein.posterior_tibial.r1.vi",
+     "subject": "vein.posterior_tibial",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "vein.posterior_tibial.r1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần sau mắt cá trong, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài)."
+     },
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần."
+     },
+     "refers_to": [
+      "f.lower_limb_vessels.vein_posterior_tibial.origin"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
  "checked": {
-  "artery.femoral": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
   "artery.superficial_epigastric": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
@@ -49,11 +543,6 @@
    "tma-lower-limb-veins"
   ],
   "artery.descending_genicular": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
-  "artery.popliteal": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
@@ -153,11 +642,6 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
-  "artery.posterior_tibial": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
   "artery.fibular": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
@@ -208,11 +692,6 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
-  "vein.femoral": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
   "vein.deep_femoral": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
@@ -233,22 +712,12 @@
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
-  "vein.popliteal": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
   "vein.genicular": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"
   ],
   "vein.anterior_tibial": [
-   "wp-anatomy-mnemonics",
-   "tma-lower-limb-arteries",
-   "tma-lower-limb-veins"
-  ],
-  "vein.posterior_tibial": [
    "wp-anatomy-mnemonics",
    "tma-lower-limb-arteries",
    "tma-lower-limb-veins"

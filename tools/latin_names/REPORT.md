@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1696 entities have a Latin name; 163 have none (TA98 has no term, or held).
+1769 entities have a Latin name; 165 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -73,23 +73,23 @@
 - artery.accessory_meningeal: accessory meningeal artery
 - artery.mental: mental artery
 - atlas.tubercle_for_transverse_ligament: tubercle for the transverse ligament of the atlas
-- bc_articular_cartilage: Articular cartilage
-- bc_bone_tissue: Bone tissue
-- bc_canal_vessels: Blood vessels in the central and perforating canals
-- bc_canaliculi: Canaliculi
-- bc_cement_line: Cement line
-- bc_compact_bone_model: Compact and spongy bone
-- bc_concentric_lamellae: Concentric lamellae
-- bc_inner_circumferential_lamellae: Inner circumferential lamellae
-- bc_interstitial_lamellae: Interstitial lamellae
-- bc_osteocyte: Osteocyte
-- bc_osteon: Osteon
-- bc_outer_circumferential_lamellae: Outer circumferential lamellae
-- bc_perforating_canal: Perforating canal
-- bc_periosteum_cambium: Cellular layer of the periosteum
-- bc_periosteum_fibrous: Fibrous layer of the periosteum
-- bc_sharpey_fibres: Sharpey's fibres
-- bc_trabecula: Trabecula
+- bc_articular_cartilage: articular cartilage
+- bc_bone_tissue: bone tissue
+- bc_canal_vessels: blood vessels in the central and perforating canals
+- bc_canaliculi: canaliculi
+- bc_cement_line: cement line
+- bc_compact_bone_model: compact and spongy bone
+- bc_concentric_lamellae: concentric lamellae
+- bc_inner_circumferential_lamellae: inner circumferential lamellae
+- bc_interstitial_lamellae: interstitial lamellae
+- bc_osteocyte: osteocyte
+- bc_osteon: osteon
+- bc_outer_circumferential_lamellae: outer circumferential lamellae
+- bc_perforating_canal: perforating canal
+- bc_periosteum_cambium: cellular layer of the periosteum
+- bc_periosteum_fibrous: fibrous layer of the periosteum
+- bc_sharpey_fibres: sharpey's fibres
+- bc_trabecula: trabecula
 - cuboid.calcaneal_articular_surface: articular surface for the calcaneus
 - cuboid.lateral_cuneiform_facet: facet for the lateral cuneiform
 - cuboid.metatarsal_4_facet: facet for the fourth metatarsal
@@ -108,12 +108,12 @@
 - lig.palmar_radioulnar: palmar radio-ulnar ligament
 - lig.sacrococcygeal: sacrococcygeal disc
 - lig.sacroiliac: sacroiliac ligaments
-- m_abdominal_anterolateral: Muscles of the anterolateral abdominal wall
-- m_abdominal_posterior: Muscles of the posterior abdominal wall
-- m_back_intermediate: Intermediate back muscles
-- m_back_superficial: Superficial back muscles
-- m_segmental: Segmental muscles
-- m_thoracic_wall: Muscles of the thoracic wall
+- m_abdominal_anterolateral: muscles of the anterolateral abdominal wall
+- m_abdominal_posterior: muscles of the posterior abdominal wall
+- m_back_intermediate: intermediate back muscles
+- m_back_superficial: superficial back muscles
+- m_segmental: segmental muscles
+- m_thoracic_wall: muscles of the thoracic wall
 - mandible.coronoid_notch: coronoid notch
 - maxilla.canine_eminence: canine eminence
 - medial_cuneiform.metatarsal_1_facet: facet for the first metatarsal
@@ -231,5 +231,7 @@
 - tooth.root_middle_third: middle third of the root
 - ulna.sublime_tubercle: sublime tubercle of the ulna
 - vein.inferior_alveolar: inferior alveolar vein
+- vein.lateral_plantar: lateral plantar veins
+- vein.medial_plantar: medial plantar veins
 - vertebra_l3.pars_interarticularis: pars interarticularis
 - zygomatic_bone.maxillary_process: maxillary process of zygomatic bone

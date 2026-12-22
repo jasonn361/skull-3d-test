@@ -1,7 +1,7 @@
 {
  "version": 1,
  "pack": "lower_limb_vessels",
- "about": "vessel -> vessel (branch_of, continuation_of, tributary_of) and muscle -> artery (supplied_by); facts in facts.json",
+ "about": "vessel -> vessel (branch_of, continuation_of, tributary_of), muscle -> artery (supplied_by) and vessel -> bone landmark or space (passes_through, borders); facts in facts.json",
  "relations": [
   {
    "id": "r.artery.femoral.continuation_of.artery.external_iliac",
@@ -922,6 +922,78 @@
    "b": "artery.plantar_metatarsal",
    "depth": "core",
    "fact": "f.lower_limb_vessels.supply.plantar_interossei.plantar_metatarsal"
+  },
+  {
+   "id": "r.artery.superior_gluteal.passes_through.space.greater_sciatic_foramen",
+   "type": "passes_through",
+   "a": "artery.superior_gluteal",
+   "b": "space.greater_sciatic_foramen",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_superior_gluteal.function"
+  },
+  {
+   "id": "r.artery.inferior_gluteal.passes_through.space.greater_sciatic_foramen",
+   "type": "passes_through",
+   "a": "artery.inferior_gluteal",
+   "b": "space.greater_sciatic_foramen",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_inferior_gluteal.function"
+  },
+  {
+   "id": "r.artery.popliteal.passes_through.space.popliteal_fossa",
+   "type": "passes_through",
+   "a": "artery.popliteal",
+   "b": "space.popliteal_fossa",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_popliteal.function"
+  },
+  {
+   "id": "r.vein.popliteal.passes_through.space.popliteal_fossa",
+   "type": "passes_through",
+   "a": "vein.popliteal",
+   "b": "space.popliteal_fossa",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_popliteal.function"
+  },
+  {
+   "id": "r.artery.posterior_tibial.borders.tibia.medial_malleolus",
+   "type": "borders",
+   "a": "artery.posterior_tibial",
+   "b": "tibia.medial_malleolus",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_posterior_tibial.function"
+  },
+  {
+   "id": "r.artery.lateral_plantar.borders.metatarsal_5.base",
+   "type": "borders",
+   "a": "artery.lateral_plantar",
+   "b": "metatarsal_5.base",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.artery_lateral_plantar.function"
+  },
+  {
+   "id": "r.vein.great_saphenous.borders.tibia.medial_malleolus",
+   "type": "borders",
+   "a": "vein.great_saphenous",
+   "b": "tibia.medial_malleolus",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_great_saphenous.function"
+  },
+  {
+   "id": "r.vein.great_saphenous.borders.femur.medial_epicondyle",
+   "type": "borders",
+   "a": "vein.great_saphenous",
+   "b": "femur.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_great_saphenous.behind_medial_epicondyle"
+  },
+  {
+   "id": "r.vein.small_saphenous.borders.fibula.lateral_malleolus",
+   "type": "borders",
+   "a": "vein.small_saphenous",
+   "b": "fibula.lateral_malleolus",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.vein_small_saphenous.function"
   }
  ],
  "notes": []

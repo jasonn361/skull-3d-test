@@ -13120,15 +13120,6 @@
    "lang": "en"
   },
   {
-   "id": "sp-anterolateral-abdominal-wall-veins",
-   "title": "Anatomy, Anterolateral Abdominal Wall Veins (StatPearls)",
-   "publisher": "NCBI Bookshelf",
-   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507909/",
-   "licence": "not stated; read and cite only",
-   "use": "cite",
-   "lang": "en"
-  },
-  {
    "id": "wp-femoral-artery",
    "title": "Femoral artery (Wikipedia)",
    "publisher": "wikipedia",
@@ -13647,6 +13638,24 @@
    "publisher": "wikipedia",
    "url": "https://en.wikipedia.org/wiki/Circumflex_fibular_artery",
    "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-superficial-epigastric-vein",
+   "title": "Superficial epigastric vein",
+   "publisher": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/superficial-epigastric-vein",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-adductor-canal",
+   "title": "The Adductor Canal",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/lower-limb/areas/adductor-canal/",
+   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   }

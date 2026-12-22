@@ -618,7 +618,7 @@
   "lower_limb_vessels": {
    "region": "lower_limb",
    "layer": "vessel",
-   "textbook": "the region's own chapter (Y Hà Nội) and TA98, as built",
+   "textbook": "VTT 7.2.4 Mạch máu chi dưới (book pages 173 to 176); Y Hà Nội, Mạch máu chi trên và mạch máu chi dưới, 2 Mạch máu chi dưới; TA98 arteries and veins of the lower limb",
    "parts": [
     "artery.anterior_lateral_malleolar",
     "artery.anterior_medial_malleolar",

@@ -1,0 +1,48 @@
+# Blood vessel layer (tools/vessels)
+
+Arteries and veins as soft-tissue member regions (`<region>_vessels`, layer `vessel`, toggle "Mạch máu"), on the
+shared tools (tools/muscles config LAYER=vessel, tools/soft_landmarks, tools/soft_questions, tools/layer_check.py).
+The nerve layer (tools/nerves) is the model. Part ids `artery.<name>_r` / `vein.<name>_r`, cards `artery.<name>` /
+`vein.<name>` of type `vessel`, groups `v_...`.
+
+Source: Z-Anatomy Startup.blend, collection "5: Cardiovascular system" (bevelled curves: centre lines + radius).
+Check each source object's course, not its label (leg.py notes the mislabelled ones). Groups, headings and names
+follow VTT (lower limb: book pages 173 to 176), then the Y Hà Nội chapter; English and Latin from TA98.
+
+Rebuild (leg):
+
+    /tmp/bvenv/bin/python -I tools/vessels/dump_za.py                      # Z-Anatomy curves -> /tmp/vessels_za_lines.json (bpy)
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python -I tools/vessels/build_paths.py
+                                                                           # leg.py parts; clear.py lifts every line out of the
+                                                                           # bones; built.py draws what the source lacks
+    LAYER=vessel REGION=lower_limb NO_PREVIEW=1 sh tools/muscles/run_all.sh
+    python3 tools/vessels/build_content.py leg                             # cards, facts, relations, tips, tree, registry, packs, sources
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/check_links.py leg
+    python3 -I tools/latin_names/match.py <ta98.sqlite> . && python3 -I tools/latin_names/build.py <ta98.sqlite>
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/landmarks.py lower_limb_vessels
+                                                                           # after build_content (it rewrites cards.json)
+    python3 tools/soft_questions/build.py lower_limb_vessels
+    python3 tools/layer_check.py
+
+Files:
+- leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
+- data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
+  facts with two sources each, muscle supply, named branches (BRANCHES, BRANCH_FACTS), places on the course (COURSE,
+  COURSE_FACTS), pulse points (CLINICAL), bone and space relations (RELATIONS), memory tips (tips()), SOURCES.
+- sizes.py: measured diameters (SIZES / CAP), applied by build_paths.py.
+- check_links.py: every LINKS pair really touches in the model.
+
+Landmarks (landmarks.py; its docstring has the full rule), after the books' "nguyên ủy, đường đi, tận cùng":
+- an artery is marked where it begins ("nguyên ủy"), a vein where it ends ("tận cùng"); veins whose fact says where
+  they begin are marked there too; named branches are painted whole; COURSE rows are places the books name.
+- a junction is found from the geometry, never from the direction a line was drawn in: the source draws some
+  lines against the blood flow.
+- of a plural part (digital arteries and veins), a line that does not join the vessel the card's fact names (the
+  outer one of the little toe, which joins the arch) gets no mark.
+- each record takes a point and a side from which no bone and no other vessel covers it (clear_side), and a
+  palette colour that does not read as red on an artery or blue on a vein (TINTS).
+
+Rules that came from mistakes:
+- never cite a page that was not read (a page behind a robot check is not read); DROPPED_SOURCES removes a record.
+- shared JSON files keep the layout they have (build_content.py shared()).
+- outlines of thin strands: js/edge-ink.js strand rule (see its header); no inner lines on vessel or nerve tubes.

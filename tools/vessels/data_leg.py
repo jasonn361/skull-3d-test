@@ -39,10 +39,13 @@ MID = 'lower_limb_vessels'
 BONE_REGION = 'lower_limb'
 MUSCLE_CARDS = ['content/lower_limb_muscles/cards.json']
 MUSCLE_FACTS = ['content/lower_limb_muscles/facts.json']
+MUSCLE_REGION = 'lower_limb_muscles'      # (tools/vessels/landmarks.py: the muscle that covers a vessel)
 TREE_LABEL = {'vi': 'Mạch máu chi dưới', 'en': 'Vessels of the lower limb'}
 REGION_NODE = ('v_lower_limb', {'vi': 'Chi dưới', 'en': 'Lower limb'})
 AFTER = ('lower_limb_muscles', 'lower_limb_ligaments', 'lower_limb_nerves')
 GROUP_HOME = 'thigh'
+TEXTBOOK = ('VTT 7.2.4 Mạch máu chi dưới (book pages 173 to 176); Y Hà Nội, Mạch máu chi trên và mạch máu chi dưới, '
+            '2 Mạch máu chi dưới; TA98 arteries and veins of the lower limb')
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-lower-limb-arteries', 'tma-lower-limb-veins']
 LICENCE_NOTE = 'Vessels: Z-Anatomy centre lines and radii, tubes rebuilt (tools/vessels).'
 
@@ -343,7 +346,7 @@ ORIGIN = {
                                  'The first dorsal metatarsal artery arises from the dorsalis pedis artery; the second to fourth arise from the arcuate artery.', [Y, UA]),
     'artery.dorsal_digital_foot': ('Các động mạch mu ngón chân tách từ các động mạch mu đốt bàn chân ở các khoảng kẽ ngón chân.',
                                    'The dorsal digital arteries arise from the dorsal metatarsal arteries in the clefts between the toes.', [Y, 'wp-dorsal-metatarsal-arteries']),
-    'artery.deep_plantar': ('Nhánh gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.',
+    'artery.deep_plantar': ('Nhánh gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoảng gian đốt bàn chân thứ nhất.',
                             'The deep plantar artery is a terminal branch of the dorsalis pedis artery, arising at the proximal end of the first intermetatarsal space.', [Y, 'wp-dorsalis-pedis-artery']),
     'artery.posterior_tibial': ('Động mạch chày sau là một nhánh tận của động mạch khoeo, tách ra ở ngang bờ dưới cơ khoeo.',
                                 'The posterior tibial artery is a terminal branch of the popliteal artery, arising at the lower border of popliteus.', [Y, 'wp-popliteal-artery']),
@@ -469,7 +472,7 @@ FUNCTION = {
                                           'The anterior lateral malleolar artery runs laterally beneath the tendons of extensor digitorum longus and fibularis tertius to the lateral side of the ankle and joins the perforating branch of the fibular artery.', [Y, 'wp-anterior-lateral-malleolar-artery', 'els-anterior-lateral-malleolar-artery']),
     'artery.anterior_medial_malleolar': ('Động mạch mắt cá trước trong đi vào trong tới mặt trong cổ chân, tiếp nối với các nhánh của động mạch chày sau và của động mạch gan chân trong.',
                                          'The anterior medial malleolar artery runs medially to the medial side of the ankle and joins branches of the posterior tibial and medial plantar arteries.', [Y, 'wp-anterior-medial-malleolar-artery']),
-    'artery.dorsalis_pedis': ('Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.',
+    'artery.dorsalis_pedis': ('Động mạch mu chân chạy trên mu chân tới đầu gần khoảng gian đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.',
                               'The dorsalis pedis artery runs on the dorsum of the foot to the proximal end of the first intermetatarsal space, where it divides into the first dorsal metatarsal artery and the deep plantar artery; it supplies the dorsum of the foot.', [Y, 'wp-dorsalis-pedis-artery']),
     'artery.lateral_tarsal': ('Động mạch cổ chân ngoài cấp máu cho các xương và khớp cổ chân phía ngoài, và nối với động mạch cung.',
                               'The lateral tarsal artery supplies the lateral tarsal bones and joints and joins the arcuate artery.', [UA, 'wp-lateral-tarsal-artery']),
@@ -489,11 +492,11 @@ FUNCTION = {
                        'The fibular artery descends along the fibula in the posterior compartment of the leg and sends branches to the fibular muscles in the lateral compartment.', [Y, TA]),
     'artery.medial_plantar': ('Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ giạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.',
                               'The medial plantar artery runs forwards along the medial side of the foot, at first under abductor hallucis and then between it and flexor digitorum brevis; it supplies the medial part of the sole.', [Y, 'wp-medial-plantar-artery', UA]),
-    'artery.lateral_plantar': ('Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với nhánh gan chân sâu tạo nên cung mạch gan chân sâu.',
+    'artery.lateral_plantar': ('Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân V, rồi quay vào trong và nối với nhánh gan chân sâu tạo nên cung mạch gan chân sâu.',
                                'The lateral plantar artery runs obliquely forwards and laterally to the base of the fifth metatarsal, then turns medially and joins the deep plantar artery to form the deep plantar arch.', [Y, 'wp-lateral-plantar-artery']),
     'artery.deep_plantar_arch': ('Cung mạch gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.',
                                  'The deep plantar arch gives off the plantar metatarsal arteries, which supply the deep sole and the toes.', [Y, UA]),
-    'artery.plantar_metatarsal': ('Các động mạch gan đốt bàn chân chạy ra trước trong các khoang gian cốt; mỗi động mạch cho nhánh xuyên lên nối với động mạch mu đốt bàn chân rồi chia thành các động mạch gan ngón chân.',
+    'artery.plantar_metatarsal': ('Các động mạch gan đốt bàn chân chạy ra trước trong các khoảng gian đốt bàn chân; mỗi động mạch cho nhánh xuyên lên nối với động mạch mu đốt bàn chân rồi chia thành các động mạch gan ngón chân.',
                                   'The plantar metatarsal arteries run forwards in the interosseous spaces; each sends a perforating branch up to the dorsal metatarsal artery and then divides into plantar digital arteries.', [Y, 'wp-plantar-metatarsal-arteries']),
     'artery.common_plantar_digital': ('Mỗi động mạch gan ngón chân chung chia thành hai động mạch gan ngón chân riêng cho hai bờ ngón chân liền kề.',
                                       'Each common plantar digital artery divides into two proper plantar digital arteries for the adjoining sides of the toes.', [Y, 'imaios-common-plantar-digital-arteries']),
@@ -531,7 +534,7 @@ FUNCTION = {
                              'The lateral plantar veins run beside the lateral plantar artery and drain the sole.', ['wp-plantar-venous-arch', O]),
     'vein.plantar_venous_arch': ('Cung tĩnh mạch gan chân nằm cạnh cung mạch gan chân sâu; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.',
                                  'The plantar venous arch lies beside the deep plantar arterial arch; from it the medial and lateral plantar veins run towards the leg.', [RP, 'wp-plantar-venous-arch']),
-    'vein.plantar_metatarsal': ('Các tĩnh mạch gan đốt bàn chân chạy ra sau trong các khoang gian xương đốt bàn chân, nhận máu từ các tĩnh mạch ngón chân.',
+    'vein.plantar_metatarsal': ('Các tĩnh mạch gan đốt bàn chân chạy ra sau trong các khoảng gian đốt bàn chân, nhận máu từ các tĩnh mạch ngón chân.',
                                 'The plantar metatarsal veins run backwards in the spaces between the metatarsals and collect blood from the digital veins.', [RP, 'wp-plantar-metatarsal-veins']),
     'vein.plantar_digital': ('Các tĩnh mạch gan ngón chân dẫn máu từ mặt gan của các ngón chân.',
                              'The plantar digital veins drain the plantar side of the toes.', ['wp-plantar-digital-veins', 'els-plantar-digital-veins']),
@@ -551,10 +554,10 @@ FUNCTION = {
                              'The great saphenous vein is the longest vein of the body; it ascends in front of the medial malleolus and along the medial side of the leg, knee and thigh, draining the superficial tissues of the lower limb.', [Y, 'wp-great-saphenous-vein']),
     'vein.superficial_circumflex_iliac': ('Tĩnh mạch mũ chậu nông dẫn máu từ phần dưới thành bụng.',
                                           'The superficial circumflex iliac vein drains the lower abdominal wall.', ['els-superficial-circumflex-iliac-vein', 'kh-veins-lower-limb']),
-    'vein.external_pudendal': ('Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.',
-                               'The external pudendal veins drain the skin of the external genitalia and of the lower anterior abdominal wall.', ['els-external-pudendal-veins', 'sp-anterolateral-abdominal-wall-veins']),
-    'vein.superficial_epigastric': ('Tĩnh mạch thượng vị nông dẫn máu từ da phần dưới thành bụng trước, tới ngang rốn.',
-                                    'The superficial epigastric vein drains the skin of the lower anterior abdominal wall, up to the level of the umbilicus.', ['sp-anterolateral-abdominal-wall-veins', 'kh-veins-lower-limb']),
+    'vein.external_pudendal': ('Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài (bìu hoặc môi lớn).',
+                               'The external pudendal veins drain the skin of the external genitalia (the scrotum or the labia majora).', ['els-external-pudendal-veins', 'kh-veins-lower-limb']),
+    'vein.superficial_epigastric': ('Tĩnh mạch thượng vị nông dẫn máu từ thành bụng trước ở dưới mức rốn.',
+                                    'The superficial epigastric vein drains the anterior abdominal wall below the level of the umbilicus.', ['rp-superficial-epigastric-vein', 'kh-veins-lower-limb']),
     'vein.small_saphenous': ('Tĩnh mạch hiển bé đi lên sau mắt cá ngoài rồi dọc mặt sau cẳng chân, dẫn máu từ lớp nông của bàn chân và cẳng chân.',
                              'The small saphenous vein ascends behind the lateral malleolus and along the back of the leg, draining the superficial tissues of the foot and leg.', [Y, O]),
 }
@@ -583,8 +586,193 @@ SUPPLY = [
     ('adductor_hallucis', 'deep_plantar_arch'), ('dorsal_interossei', 'dorsal_metatarsal'), ('plantar_interossei', 'plantar_metatarsal'),
 ]
 
-COURSE = []
-COURSE_FACTS = {}
+# ---------------------------------------------------------------- landmarks (tools/vessels/landmarks.py)
+# The books describe every vessel by "nguyên ủy, đường đi, tận cùng". An artery is marked where it leaves its parent
+# (LINKS), a vein where it enters the vein it drains into (LINKS), each with the checked fact that says so; the tables
+# below hold what LINKS cannot say.
+# veins whose origin fact also says where the vein begins: vein -> the veins it continues from or is formed by
+VEIN_BEGINS = {
+    'vein.femoral': ['vein.popliteal'],
+    'vein.popliteal': ['vein.anterior_tibial', 'vein.posterior_tibial'],
+    'vein.posterior_tibial': ['vein.medial_plantar', 'vein.lateral_plantar'],
+    'vein.medial_plantar': ['vein.plantar_venous_arch'],
+    'vein.lateral_plantar': ['vein.plantar_venous_arch'],
+    'vein.great_saphenous': ['vein.dorsal_venous_arch_foot'],
+    'vein.small_saphenous': ['vein.dorsal_venous_arch_foot'],
+}
+# the fact that tells a vein's end, where it is not the origin fact
+VEIN_END_FACT = {'vein.popliteal': 'function'}
+# vessels formed by others joining them along their length (no single parent): the origin is marked around each junction
+FORMED_BY = {
+    'artery.genicular_anastomosis': ['artery.superior_medial_genicular', 'artery.superior_lateral_genicular', 'artery.inferior_medial_genicular',
+                                     'artery.inferior_lateral_genicular', 'artery.descending_genicular', 'artery.lateral_circumflex_femoral',
+                                     'artery.anterior_tibial_recurrent', 'artery.posterior_tibial_recurrent'],
+    'vein.plantar_venous_arch': ['vein.plantar_metatarsal'],
+}
+# an arch whose two ends carry on as other veins (its origin fact names both): the two ends are its landmarks
+ARCH_ENDS = {
+    'vein.dorsal_venous_arch_foot': (('medial_end', 'đầu trong cung tĩnh mạch mu chân', 'medial end of the dorsal venous arch of the foot'),
+                                     ('lateral_end', 'đầu ngoài cung tĩnh mạch mu chân', 'lateral end of the dorsal venous arch of the foot')),
+}
+# veins whose fact gives a place and no direction: marked along their whole length
+WHOLE = {
+    'vein.intercapitular_foot': ('between_metatarsal_heads', 'đoạn các tĩnh mạch gian chỏm giữa các chỏm xương đốt bàn chân',
+                                 'intercapitular veins between the heads of the metatarsals'),
+}
+# (an artery whose parent is not in this model begins at its thickest end; where both ends are as thick, at the upper end)
+
+# the named branches kept inside a vessel's part (BRANCHES): each one's checked fact, (vessel, branch id) -> (vi, en, sources).
+# Y Hà Nội names all six: nhánh xuống, nhánh mũ mác, các nhánh gót (of both arteries), nhánh nông, các nhánh xuyên xa.
+BRANCH_FACTS = {
+    ('artery.lateral_circumflex_femoral', 'descending_branch'): (
+        'Nhánh xuống của động mạch mũ đùi ngoài chạy xuống sau cơ thẳng đùi, cho nhánh tới cơ rộng ngoài và nối với động mạch gối trên ngoài.',
+        'The descending branch of the lateral circumflex femoral artery runs down behind rectus femoris, supplies vastus lateralis and joins the superior lateral genicular artery.',
+        [Y, 'wp-lateral-circumflex-femoral-artery']),
+    ('artery.posterior_tibial', 'circumflex_fibular_branch'): (
+        'Nhánh mũ mác tách từ động mạch chày sau, vòng ra ngoài quanh cổ xương mác và nối với các mạch quanh khớp gối.',
+        'The circumflex fibular branch arises from the posterior tibial artery, winds laterally around the neck of the fibula and joins the arteries around the knee.',
+        [Y, 'wp-circumflex-fibular-artery']),
+    ('artery.posterior_tibial', 'calcaneal_branches'): (
+        'Các nhánh gót của động mạch chày sau đi tới mặt trong của gót.',
+        'The calcaneal branches of the posterior tibial artery run to the medial side of the heel.', [Y, 'wp-posterior-tibial-artery']),
+    ('artery.fibular', 'calcaneal_branches'): (
+        'Các nhánh gót của động mạch mác đi tới mặt ngoài của gót.',
+        'The calcaneal branches of the fibular artery run to the lateral side of the heel.', [Y, 'wp-fibular-artery']),
+    ('artery.medial_plantar', 'superficial_branch'): (
+        'Nhánh nông của động mạch gan chân trong cho một nhánh chạy dọc bờ trong ngón chân cái.',
+        'The superficial branch of the medial plantar artery sends a branch along the medial border of the great toe.', [Y, 'wp-medial-plantar-artery']),
+}
+# a branch that the vessel's own checked fact already describes: (vessel, branch id) -> that fact
+BRANCH_SHOWS = {('artery.plantar_metatarsal', 'perforating_branches'): 'function'}
+
+# places on a vessel's course that the books name: (vessel, id, vi, en, where, facts)
+#   where: bone landmarks (the 20 mm of the vessel nearest them), or ('level', bone landmark): the 20 mm of the vessel at the
+#          height of that landmark (a vessel that passes in front of or behind a malleolus: the stretch nearest the
+#          landmark's point lies above the malleolus, where the vessel comes closer to the shaft), or ('before', muscle) /
+#          ('under', muscle): the stretch of the vessel before it passes under the muscle, seen from the front, and the
+#          stretch from there on
+#   facts: 'origin' / 'function' / 'pulse' (the vessel's own checked facts) or a fact id; the place's COURSE_FACTS entry comes first
+# VTT: động mạch đùi "trong tam giác đùi" then "trong ống cơ khép" (the canal begins where the sartorius crosses the artery);
+# động mạch chày trước "vượt qua bờ trên màng gian cốt" (Y Hà Nội: there it lies medial to the neck of the fibula); động mạch
+# mu chân "đến khoảng gian đốt bàn chân thứ nhất"; động mạch chày sau "sau mắt cá trong"; động mạch gan chân ngoài "đến nền
+# xương đốt bàn V"; tĩnh mạch hiển lớn "trước mắt cá trong" and "trên bờ sau của mỏm trên lồi cầu trong xương đùi"; tĩnh mạch
+# hiển bé "sau mắt cá ngoài". Y Hà Nội: the gluteal arteries leave the pelvis "qua khuyết ngồi lớn"; the obturator artery
+# runs to the obturator foramen (the bone's own checked fact: through the obturator groove).
+COURSE = [
+    ('artery.femoral', 'femoral_triangle', 'đoạn động mạch đùi trong tam giác đùi', 'femoral artery in the femoral triangle',
+     ('before', 'muscle.sartorius'), ['pulse']),
+    ('artery.femoral', 'adductor_canal', 'đoạn động mạch đùi trong ống cơ khép', 'femoral artery in the adductor canal',
+     ('under', 'muscle.sartorius'), []),
+    ('artery.anterior_tibial', 'interosseous_membrane', 'đoạn động mạch chày trước vượt qua bờ trên màng gian cốt',
+     'anterior tibial artery passing above the interosseous membrane', ['fibula.neck'], ['function']),
+    ('artery.dorsalis_pedis', 'first_intermetatarsal_space', 'đoạn động mạch mu chân tới khoảng gian đốt bàn chân thứ nhất',
+     'dorsalis pedis artery at the first intermetatarsal space', ['metatarsal_1.base', 'metatarsal_2.base'], ['function']),
+    ('artery.posterior_tibial', 'behind_medial_malleolus', 'đoạn động mạch chày sau ở sau mắt cá trong',
+     'posterior tibial artery behind the medial malleolus', ('level', 'tibia.medial_malleolus'), ['function', 'pulse']),
+    ('artery.lateral_plantar', 'fifth_metatarsal_base', 'đoạn động mạch gan chân ngoài ở nền xương đốt bàn chân V',
+     'lateral plantar artery at the base of the fifth metatarsal', ['metatarsal_5.base'], ['function']),
+    ('artery.superior_gluteal', 'greater_sciatic_notch', 'đoạn động mạch mông trên qua khuyết ngồi lớn',
+     'superior gluteal artery at the greater sciatic notch', ['hip_bone.greater_sciatic_notch'], ['function']),
+    ('artery.inferior_gluteal', 'greater_sciatic_notch', 'đoạn động mạch mông dưới qua khuyết ngồi lớn',
+     'inferior gluteal artery at the greater sciatic notch', ['hip_bone.greater_sciatic_notch'], ['function']),
+    ('artery.obturator', 'obturator_groove', 'đoạn động mạch bịt qua rãnh bịt', 'obturator artery in the obturator groove',
+     ['hip_bone.obturator_groove'], ['f.hip_bone.obturator_groove.passage', 'function']),
+    ('vein.great_saphenous', 'front_of_medial_malleolus', 'đoạn tĩnh mạch hiển lớn ở trước mắt cá trong',
+     'great saphenous vein in front of the medial malleolus', ('level', 'tibia.medial_malleolus'), ['function']),
+    ('vein.great_saphenous', 'behind_medial_epicondyle', 'đoạn tĩnh mạch hiển lớn ở bờ sau mỏm trên lồi cầu trong xương đùi',
+     'great saphenous vein behind the medial epicondyle of the femur', ['femur.medial_epicondyle'], []),
+    ('vein.small_saphenous', 'behind_lateral_malleolus', 'đoạn tĩnh mạch hiển bé ở sau mắt cá ngoài',
+     'small saphenous vein behind the lateral malleolus', ('level', 'fibula.lateral_malleolus'), ['function']),
+]
+# facts of the course places (two sources each)
+COURSE_FACTS = {
+    'femoral_triangle': ('Trong tam giác đùi, động mạch đùi nằm nông, giữa thần kinh đùi ở ngoài và tĩnh mạch đùi ở trong.',
+                         'In the femoral triangle the femoral artery lies superficially, between the femoral nerve on its lateral side and the femoral vein on its medial side.',
+                         [Y, 'tma-femoral-triangle']),
+    'adductor_canal': ('Trong ống cơ khép, động mạch đùi đi cùng tĩnh mạch đùi và thần kinh hiển, dưới sự che phủ của cơ may.',
+                       'In the adductor canal the femoral artery runs with the femoral vein and the saphenous nerve, under cover of sartorius.',
+                       [Y, 'tma-adductor-canal']),
+    'behind_medial_epicondyle': ('Khi qua gối, tĩnh mạch hiển lớn nằm ở bờ sau mỏm trên lồi cầu trong xương đùi.',
+                                 'At the knee the great saphenous vein lies on the posterior border of the medial epicondyle of the femur.',
+                                 [V, 'wp-great-saphenous-vein']),
+}
+# where a pulse is felt (clinical facts on the artery's card and on the course place where it is felt): artery -> (id, vi, en, sources)
+CLINICAL = {
+    'artery.femoral': ('pulse', 'Mạch đập của động mạch đùi sờ thấy được trong tam giác đùi, ở điểm cách đều gai chậu trước trên và khớp mu.',
+                       'The femoral pulse can be felt in the femoral triangle, at the point midway between the anterior superior iliac spine and the pubic symphysis.',
+                       ['wp-femoral-artery', 'tma-femoral-triangle', Y]),
+    'artery.popliteal': ('pulse', 'Mạch đập của động mạch khoeo khó sờ thấy vì động mạch nằm sâu trong hố khoeo; gấp nhẹ gối làm chùng mạc khoeo thì dễ sờ thấy hơn.',
+                         'The popliteal pulse is hard to feel because the artery lies deep in the popliteal fossa; flexing the knee relaxes the fascia and makes it easier to find.',
+                         ['wp-popliteal-artery', TA]),
+    'artery.posterior_tibial': ('pulse', 'Mạch đập của động mạch chày sau sờ thấy được ở sau mắt cá trong.',
+                                'The posterior tibial pulse can be felt behind the medial malleolus.', ['wp-posterior-tibial-artery', TA]),
+    'artery.dorsalis_pedis': ('pulse', 'Mạch đập của động mạch mu chân sờ thấy được trên mu chân, ngay phía ngoài gân cơ duỗi ngón chân cái dài.',
+                              'The dorsalis pedis pulse can be felt on the dorsum of the foot, just lateral to the tendon of extensor hallucis longus.',
+                              ['wp-dorsalis-pedis-artery', TA]),
+}
+
+
+def _f(eid, what):
+    return f'f.{MID}.{eid.replace(".", "_")}.{what}'
+
+
+# vessel -> bone landmark or space, each on the checked fact that says it: (a, type, b, fact id)
+RELATIONS = [
+    ('artery.superior_gluteal', 'passes_through', 'space.greater_sciatic_foramen', _f('artery.superior_gluteal', 'function')),
+    ('artery.inferior_gluteal', 'passes_through', 'space.greater_sciatic_foramen', _f('artery.inferior_gluteal', 'function')),
+    ('artery.popliteal', 'passes_through', 'space.popliteal_fossa', _f('artery.popliteal', 'function')),
+    ('vein.popliteal', 'passes_through', 'space.popliteal_fossa', _f('vein.popliteal', 'function')),
+    ('artery.posterior_tibial', 'borders', 'tibia.medial_malleolus', _f('artery.posterior_tibial', 'function')),
+    ('artery.lateral_plantar', 'borders', 'metatarsal_5.base', _f('artery.lateral_plantar', 'function')),
+    ('vein.great_saphenous', 'borders', 'tibia.medial_malleolus', _f('vein.great_saphenous', 'function')),
+    ('vein.great_saphenous', 'borders', 'femur.medial_epicondyle', _f('vein.great_saphenous', 'behind_medial_epicondyle')),
+    ('vein.small_saphenous', 'borders', 'fibula.lateral_malleolus', _f('vein.small_saphenous', 'function')),
+]
+
+
+# ---------------------------------------------------------------- memory tips
+# Real, circulating mnemonics only, each read in two sources (2026-12-22): the English words are quoted as they are in both
+# views (the person's exception, 2026-12-16), with their meaning spelled out in Vietnamese (the schema of the trunk muscles'
+# tips: an English tip and its Vietnamese twin). Every other vessel: the sources searched (TIPS_CHECKED).
+def _pair(tid, subject, srcs, vi, en, why_vi, why_en, refers):
+    en_tip = {'id': tid, 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['en'],
+              'origin': {'type': 'circulating-en', 'label': 'Mẹo nhớ quốc tế', 'sources': [{'ref': s} for s in srcs], 'wording_copied': True},
+              'text': {'vi': vi, 'en': en}, 'why': {'vi': why_vi, 'en': why_en}, 'refers_to': refers,
+              'checked': {'vi_reader': None, 'status': 'checked'}}
+    vi_tip = {'id': tid + '.vi', 'subject': subject, 'kind': 'rule', 'rating': 'clean', 'langs': ['vi'],
+              'origin': {'type': 'adapted-vi', 'label': 'Mẹo nhớ', 'adapted_from': tid, 'sources': [{'ref': s} for s in srcs], 'wording_copied': False},
+              'text': {'vi': vi}, 'why': {'vi': why_vi}, 'refers_to': refers, 'checked': {'vi_reader': None, 'status': 'checked'}}
+    return [en_tip, vi_tip]
+
+
+_NAVEL = (['tma-femoral-triangle', 'wp-anatomy-mnemonics'],
+          '“NAVEL” (giữ nguyên tiếng Anh): các thành phần trong tam giác đùi, từ ngoài vào trong. Nerve (thần kinh đùi), Artery (động mạch đùi), Vein (tĩnh mạch đùi), Empty space (khoảng trống), Lymph nodes (hạch bạch huyết).',
+          'NAVEL: the contents of the femoral triangle from lateral to medial. Femoral Nerve, femoral Artery, femoral Vein, Empty space, Lymph nodes.',
+          'Các chữ cái giữ đúng thứ tự: thần kinh đùi nằm ngoài cùng, động mạch đùi nằm giữa thần kinh và tĩnh mạch.',
+          'The letters keep the order: the femoral nerve is the most lateral, and the artery lies between the nerve and the vein.')
+_SAVNB = (['wp-anatomy-mnemonics', 'tma-popliteal-fossa'],
+          '“Serve And Volley Next Ball” (giữ nguyên tiếng Anh): hố khoeo từ trong ra ngoài. Semimembranosus và semitendinosus (cơ bán màng và cơ bán gân), Artery (động mạch khoeo), Vein (tĩnh mạch khoeo), Nerve (thần kinh chày), Biceps femoris (cơ nhị đầu đùi).',
+          'Serve And Volley Next Ball: the popliteal fossa from medial to lateral. Semimembranosus and semitendinosus, popliteal Artery, popliteal Vein, tibial Nerve, Biceps femoris.',
+          'Các chữ cái đầu giữ đúng thứ tự từ trong ra ngoài.', 'The first letters keep the order from medial to lateral.')
+_TDH = (['tma-tarsal-tunnel', 'wp-anatomy-mnemonics'],
+        '“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần sau mắt cá trong, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài).',
+        'Tom, Dick And Very Nervous Harry: behind the medial malleolus, from front to back. Tibialis posterior, flexor Digitorum longus, posterior tibial Artery, posterior tibial Vein, tibial Nerve, flexor Hallucis longus.',
+        'Các chữ cái đầu giữ đúng thứ tự các thành phần.', 'The initials keep the structures in order.')
+
+
+def tips():
+    return {
+        'artery.femoral': _pair('artery.femoral.r1', 'artery.femoral', *_NAVEL, [_f('artery.femoral', 'femoral_triangle')]),
+        'vein.femoral': _pair('vein.femoral.r1', 'vein.femoral', *_NAVEL, [_f('artery.femoral', 'femoral_triangle')]),
+        'artery.popliteal': _pair('artery.popliteal.r1', 'artery.popliteal', *_SAVNB, [_f('artery.popliteal', 'function')]),
+        'vein.popliteal': _pair('vein.popliteal.r1', 'vein.popliteal', *_SAVNB, [_f('vein.popliteal', 'function')]),
+        'artery.posterior_tibial': _pair('artery.posterior_tibial.r1', 'artery.posterior_tibial', *_TDH, [_f('artery.posterior_tibial', 'function')]),
+        'vein.posterior_tibial': _pair('vein.posterior_tibial.r1', 'vein.posterior_tibial', *_TDH, [_f('vein.posterior_tibial', 'origin')]),
+    }
+
+# a page listed once that could not be read from here (it answers with a robot check): no fact cites it any more, and
+# build_content.py takes its record out of content/sources.json
+DROPPED_SOURCES = ['sp-anterolateral-abdominal-wall-veins']
 
 SOURCES = [
     {'id': Y, 'title': 'Mạch máu chi trên và mạch máu chi dưới (Giải phẫu Y Hà Nội)', 'publisher': 'testyhoc.vn',
@@ -624,8 +812,9 @@ SOURCES = [
      'url': 'https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/perforating-femoral-arteries/17942'},
     {'id': 'kh-veins-lower-limb', 'title': 'Veins of the lower limb (Kenhub)', 'publisher': 'Kenhub',
      'url': 'https://www.kenhub.com/en/library/anatomy/veins-of-the-lower-limb'},
-    {'id': 'sp-anterolateral-abdominal-wall-veins', 'title': 'Anatomy, Anterolateral Abdominal Wall Veins (StatPearls)', 'publisher': 'NCBI Bookshelf',
-     'url': 'https://www.ncbi.nlm.nih.gov/books/NBK507909/'},
+    {'id': 'rp-superficial-epigastric-vein', 'title': 'Superficial epigastric vein', 'publisher': 'Radiopaedia',
+     'url': 'https://radiopaedia.org/articles/superficial-epigastric-vein'},
+    {'id': 'tma-adductor-canal', 'title': 'The Adductor Canal', 'publisher': 'teachmeanatomy', 'url': 'https://teachmeanatomy.info/lower-limb/areas/adductor-canal/'},
 ]
 # the Wikipedia article of each vessel: id -> page title
 WP = {
