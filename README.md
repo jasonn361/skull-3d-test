@@ -55,7 +55,8 @@ No question is answered by "Remembered" or "Not yet": every question in the revi
   cel tones, and `smooth=none` in the address shows them everywhere. No dark tone in the hollows
   (`uCavShow` 0) and no baked crease shadow (`uAoShow` 0); 1 brings either back.
   Suture lines are drawn with `uSutRise` 0.6 at every level. The fallback look (`shader=toon`)
-  draws no inner lines.
+  draws no inner lines. After a rebuild of a soft-tissue model run `tools/outward/turn.py` (turns
+  surfaces that face inwards), after a rebuild of the skull `tools/suture_normals/build.py`.
 - **Ending a selection:** the card's X, Escape (one thing per press: the menu, the search
   text, the drawer, the card), Hide, or the eye of the selected part or its group. A tap on
   empty space changes nothing.

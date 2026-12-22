@@ -92,6 +92,7 @@ uniform float uSutN;       // smooth shading: 1 = the shape normal alone beside 
 uniform float uSmoothWarm; // smooth shading: 1 = shade towards the part's own shade tone (all but muscles)
 uniform float uHollowSoft; // smooth shading: half width of the soft edge of the hollow tone (in the hollow measure)
 uniform float uSmooth;     // 1 = smooth light and shade (every layer), 0 = the flat cel tones (cut views)
+uniform float uBackLit;    // smooth shading: 1 = the inner face of a surface is lit like its outer face (soft tissue)
 uniform vec3 uMid;         // style c: flat mid-tone on the side away from the light
 uniform vec3 uShade;
 uniform vec3 uCavity;
@@ -316,6 +317,9 @@ void main() {
   vec3 back = mix( uShade, uCavK > 0.5 ? mix( deep, uShade, 0.45 * uIso ) : uShade, uCavShow );
   // (the inner face of a tendon or an aponeurosis is pale too)
   back = mix( back, mix( uTendonShade, uTendonCol, 0.6 ), uTendonK * aaStep( 0.5, vTendon ) );
+  // (soft tissue under smooth light: the inner face takes the same light as the outer one. Its thin sheets cross here
+  // and there on the lighter models, and a flat inside tone reads as a dark patch on the muscle or ligament)
+  back = mix( back, col, uBackLit * uSmooth );
   col = gl_FrontFacing ? col : back;
 #ifdef DEBUG_CH
   // look development (debug=x|y|z|w): the channel in coloured steps of 0.1, white at 1
@@ -464,6 +468,7 @@ export function makeCelMaterial( isTooth, style, debug ) {
       uSmoothWarm: { value: 0 },
       uSmoothN: { value: 1 },
       uSutN: { value: 0 },
+      uBackLit: { value: 0 },
       uSmoothAB: { value: new THREE.Vector2( 0.20, 1.22 ) },
       uMid: { value: new THREE.Color() },
       uShade: { value: new THREE.Color() },

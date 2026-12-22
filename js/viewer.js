@@ -574,6 +574,8 @@ export class Viewer {
       // (bones and teeth: half of the shape normal, which evens out the facets of large triangles. Not the layers
       // that bend in Play: muscle_motion.js turns their ordinary normal along, the shape normal stays as it was)
       if ( isTooth || def.material === 'bone' ) mat.uniforms.uSmoothN.value = 0.5;
+      // (soft tissue: both faces of its thin sheets are lit; into a bone one looks through an opening, which stays deep)
+      else mat.uniforms.uBackLit.value = 1;
       if ( section.noMidtone.test( def.id ) ) mat.uniforms.uSoftK.value = 0;
       if ( section.midline.test( def.id ) ) mat.uniforms.uMidline.value = 1;
       if ( section.midlineCurve[ def.id ] ) { mat.uniforms.uMidC.value.fromArray( section.midlineCurve[ def.id ] ); mat.uniforms.uMidBand.value = 1; }
