@@ -59,9 +59,8 @@ def wrist_front(P):
     i = np.array([np.argmin(np.abs(S[:, cols // 2, 1] - y)) for y in np.linspace(.8535, .8465, r2)]); j = np.array([np.argmin(np.abs(S[k, :, 0] + .2640)) for k in i]); B2 = S[i, j] + N[i, j] * (T[i, j] * .5)[:, None]
     fcr = Under(P, m('flexor_carpi_radialis'), lo, hi); D = np.stack([resample(np.concatenate([[a + [-.5 * MM, 0, 0]], tight(fcr, a, b_, [0, 0, -1], .15 * MM, reach=.2 * MM, floor=(-.3 * MM, -.3 * MM))[0], [b_]]), c2) for a, b_ in zip(A2, B2)]); D = smooth_rows(D, 3, 1.5)
     # its thickness goes to the far side of the tendon: the grid is its front, turned round so that S is the face away from c0's side
-    behind = np.array([-.268, .851, .06]); deep_sheet = dict(S=D, T=.42 * MM * ramp(r2, .15, .5)[:, None] * np.ones((1, c2)), c0=behind, under=m('flexor_carpi_radialis'), size=dict(full=(14, 14), medium=(7, 8), low=(4, 5)), seed=0, over=2 * MM)
+    behind = np.array([-.268, .851, .06]); deep_sheet = dict(S=D, T=.42 * MM * ramp(r2, .15, .5)[:, None] * np.ones((1, c2)), c0=behind, under=m('flexor_carpi_radialis'), size=dict(full=(14, 14), medium=(7, 8), low=(4, 5)), seed=0, over=2 * MM, top=False)
     return [main, deep_sheet]
-
 
 
 def elbow(P):
@@ -74,14 +73,16 @@ def elbow(P):
     return [dict(S=S, T=.75 * MM * ramp(rows, .22, .3)[:, None] * np.interp(e, [0, 7 * MM], [.25, 1]), c0=c0, under=under, size=dict(full=(26, 34), medium=(10, 16), low=(5, 9)), seed=5, over=5 * MM, loose=True)]
 
 
-
 PALM_CUT = .8410        # the lower border of the flexor retinaculum: above it the tendon, below it the sheet
+PIECE = 'lower piece of the palmaris longus'        # once it is cut off, build.py hands it on under this name
 # the four bands: both edges where the band leaves the sheet, its height there, the height of its end, half its width there
 BANDS = {2: (-.2962, -.2838, .7965, .7690, 4.4), 3: (-.2793, -.2668, .7945, .7700, 4.4), 4: (-.2636, -.2508, .7925, .7735, 4.3), 5: (-.2484, -.2378, .7905, .7757, 4.0)}
 
 
 def cut_palm(P, below=True):
     """the lower (or upper) piece of the palmaris longus, closed"""
+    if below and PIECE in P:
+        return P[PIECE]
     v, f = P['muscle.palmaris_longus_r'][:2]; c = mesh((v, f)).slice_plane([0, PALM_CUT, 0], [0, -1 if below else 1, 0], cap=True); c.merge_vertices(); return np.asarray(c.vertices, float), np.asarray(c.faces, np.int64)
 
 

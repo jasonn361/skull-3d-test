@@ -47,7 +47,6 @@ def ankle_front_low(P):
     return [upper, lower]
 
 
-
 def outer_high(P):
     """from the ridge behind the lateral malleolus down and back to the outer wall of the calcaneus, over both fibular tendons"""
     fib = m('fibularis_longus', 'fibularis_brevis'); under = ['fibula_r', 'calcaneus_r', 'lig.calcaneofibular_r', 'lig.posterior_talofibular_r', 'lig.lateral_talocalcaneal_r'] + fib
@@ -67,7 +66,6 @@ def outer_low(P):
     return [dict(S=S, T=.6 * MM * ramp(rows, .3, .3)[:, None] * np.interp(e, [0, 2.5 * MM], [.45, 1]), c0=c0, under=under, size=dict(full=(22, 26), medium=(9, 13), low=(5, 8)), seed=15, over=4 * MM)]
 
 
-
 def inner(P):
     """from the back border and tip of the medial malleolus down and back to the inner side of the calcaneal tuberosity, over tibialis posterior, flexor digitorum longus, vessels, tibial nerve and flexor hallucis longus"""
     under = ['tibia_r', 'calcaneus_r', 'talus_r', 'lig.deltoid_r', 'lig.medial_talocalcaneal_r'] + m('tibialis_posterior', 'flexor_digitorum_longus', 'flexor_hallucis_longus') + [n for n in ('nerve.tibial_r', 'nerve.medial_plantar_r', 'nerve.lateral_plantar_r') if n in P] + there(P, 'artery.posterior_tibial', 'vein.posterior_tibial', 'artery.medial_plantar', 'artery.lateral_plantar')
@@ -76,7 +74,6 @@ def inner(P):
     S, _ = strap(U, A, B, [1, 0, -.15], .4 * MM, cols, (['tibia_r'], ['calcaneus_r']), floor=(-3 * MM, -3 * MM), reach=1 * MM)
     free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, free=free)
     return [dict(S=S, T=.55 * MM * ramp(rows, .3, .35)[:, None] * np.interp(e, [0, 2.5 * MM], [.5, 1]), c0=c0, under=under, size=dict(full=(36, 40), medium=(13, 20), low=(6, 11)), seed=16, over=4 * MM)]
-
 
 
 # the five bands of the sole, big toe first: their middles (x) at these stations (z), and half their width once they have parted

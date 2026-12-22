@@ -8,6 +8,7 @@ under (parts it lies on), size (grid per level), and any of
   bands, slits, forks    the rows belong to so many bands; from which share of the length on the bands part from each other
           and each into two slips
   seed, relief, pitch    fibre bundles: which pattern (0 none), how high against the thickness, how wide
+  top     False: its outer face is not the outer face of the part (build.py: nothing lies on it)
 or only solid: a function that takes the piece from the level's own parts."""
 import numpy as np
 from wrap import MM, Under, ends, fibres, grid_normals, lift, regrid, shell, union

@@ -1,0 +1,226 @@
+"""Builds the retinacula and aponeuroses into the muscle layer of the arm and the leg (three levels of detail).
+
+    python3 -I tools/sheets/build.py [arm] [leg]      (numpy, scipy, trimesh, embreex, shapely, manifold3d, mapbox_earcut)
+
+1. The shapes (arm.py, leg.py) are laid once, over the detailed bones, tendons, ligaments, nerves and vessels.
+2. For each level finish.py clears them of that level's own parts and gives them thickness.
+3. What runs ON a strap (LIES_ON) is moved up until it is clear of the strap's outer face; what it lies next to follows
+   over a few mm. Only the points that move, and the normals around them, change in those parts.
+4. The parts are added to models/<region>_muscles (new nodes at the end), baked as tools/muscles/bake.py does, with the
+   tendon mark (alpha 0 of COLOR_0), and entered in the manifest.
+The palmaris longus is cut where the palmar aponeurosis begins (arm.PALM_CUT); its lower piece, kept in palm_piece.npz, is
+the middle of the aponeurosis. Safe to run again: the parts are then laid afresh over the models as they are.
+Run it after any rebuild of the muscles, ligaments, nerves or vessels of these regions, then landmarks.py and content.py."""
+import json
+import os
+import re
+import sys
+
+import numpy as np
+import trimesh
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'trunk_muscles'), os.path.join(ROOT, 'tools', 'outward')]
+import arm  # noqa: E402
+import finish  # noqa: E402
+import leg  # noqa: E402
+import turn  # noqa: E402
+from sheet_parts import PARTS  # noqa: E402
+from intersections import field_of_mark, parts_of, read_glb, region_area_mm2, region_from_field, write_glb  # noqa: E402
+from sheath_window import split  # noqa: E402
+from wrap import MM, around, front, ride  # noqa: E402
+
+LEVELS = ('full', 'medium', 'low')
+LIMBS = {'arm': ('upper_limb', arm), 'leg': ('lower_limb', leg)}
+LAYERS = ('muscles', 'ligaments', 'nerves', 'vessels')
+PALMARIS, PALM = 'muscle.palmaris_longus_r', 'muscle.palmar_aponeurosis_r'
+PIECE = os.path.join(HERE, 'palm_piece.npz')
+CLEAR = dict(gap=.15 * MM)                      # what crosses a strap runs so far above it
+ARISES = dict(gap=-.3 * MM, below=0, deep=0, tube=1.5 * MM, soft=2 * MM)      # what arises from it sits so deep in it
+DEEP = dict(gap=.15 * MM, below=9 * MM)         # the source model has this nerve of the skin under the tendons
+SKIN = dict(gap=.15 * MM, below=.8 * MM, deep=2 * MM)
+FOOT = dict(gap=.2 * MM, below=20 * MM, deep=20 * MM, soft=6 * MM, bell=0)      # what lies under the skin of the back of the foot; the source has much of it among the tendons
+m = lambda how, *names: {'muscle.%s_r' % n: how for n in names}   # noqa: E731
+BACK_VEINS = ('vein.small_saphenous_r', 'vein.great_saphenous_r', 'vein.dorsal_venous_arch_foot_r', 'vein.dorsal_metatarsal_r')      # one net: they move together
+LIES_ON = {
+    'muscle.extensor_retinaculum_hand_r': {'nerve.radial_r': CLEAR, 'nerve.ulnar_r': CLEAR},
+    'muscle.flexor_retinaculum_hand_r': {'nerve.ulnar_r': CLEAR, 'nerve.median_r': CLEAR, **m(dict(CLEAR, tube=4 * MM), 'palmaris_longus'), **m(ARISES, 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi')},
+    'muscle.superior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': CLEAR, 'nerve.saphenous_r': CLEAR, BACK_VEINS: CLEAR},
+    'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.saphenous_r': CLEAR, 'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
+    'muscle.superior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
+    'muscle.inferior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},
+}
+WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns down beside the pisiform: what lies on it moves towards the palm, not into the bone
+# nerves and veins that run over the faces of several parts, once those are in place: the parts, a box, the side they are seen from
+BACK = [*m(0, 'tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius', 'extensor_digitorum_brevis', 'extensor_hallucis_brevis', 'dorsal_interossei', 'inferior_extensor_retinaculum'), *['metatarsal_%d_r' % i for i in range(1, 6)], 'cuboid_r', 'navicular_r', 'medial_cuneiform_r', 'intermediate_cuneiform_r', 'lateral_cuneiform_r', 'talus_r', 'calcaneus_r']
+BEFORE_TOES = lambda S: S[..., 2] < .060 + .42 * (S[..., 0] + .095)   # noqa: E731    behind the heads of the metatarsals
+FOOT_ROUND = dict(p=(-.082, .040, -.035), q=(-.095, .012, .072), up=(0, 1, 0), sides=(-70, 105), where=BEFORE_TOES)      # positive: the outer side
+THEN = {'arm': [((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
+                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)})],
+        'leg': [(BACK, around, FOOT_ROUND, {'nerve.superficial_fibular_r': FOOT}), (BACK + ['nerve.superficial_fibular_r', 'nerve.sural_r'], around, FOOT_ROUND, {BACK_VEINS: FOOT})]}
+
+
+def bones(path):
+    s = trimesh.load(path, process=False); return {n: (np.asarray(g.vertices, float), np.asarray(g.faces, np.int64)) for n, g in s.geometry.items()}
+
+
+class Level:
+    """every part of the limb at one level: the bones, and the files of the soft layers"""
+
+    def __init__(self, region, level):
+        self.files, self.bones = {}, bones(os.path.join(ROOT, 'models', region, f'{region}_{level}.glb'))
+        for k in LAYERS:
+            p = os.path.join(ROOT, 'models', f'{region}_{k}', f'{k}_{level}.glb')
+            if os.path.exists(p):
+                j, b = read_glb(p); parts = parts_of(j, b); self.files[k] = dict(path=p, j=j, b=b, parts=parts, new=set(), was={x: d['POSITION'].astype(float) for x, d in parts.items()})
+
+    def home(self, pid):
+        return next((F for F in self.files.values() if pid in F['parts']), None)
+
+    def shapes(self, without=()):
+        """part -> (points, triangles) of everything, as the shapes are laid over it"""
+        return {**self.bones, **{k: (d['POSITION'].astype(float), d['indices']) for F in self.files.values() for k, d in F['parts'].items() if k not in without}}
+
+    def ride(self, on, straps, **how):
+        """moves a part, or several that belong together, clear of straps (wrap.ride)"""
+        on = [x for x in ((on,) if isinstance(on, str) else on) if self.home(x)]
+        if not on:
+            return
+        d = [self.home(x)['parts'][x] for x in on]; n = np.cumsum([0] + [len(x['POSITION']) for x in d]); v, most = ride(np.concatenate([x['POSITION'] for x in d]).astype(float), np.concatenate([x['indices'] + k for x, k in zip(d, n)]), straps, **how)
+        for x, y, a, b in zip(on, d, n, n[1:]):
+            if shift(y, v[a:b]):
+                self.home(x)['new'].add(x); print(f'{"":6}   {x} moved by up to {np.linalg.norm(v[a:b] - self.home(x)["was"][x], axis=1).max() * 1e3:.2f} mm')
+
+
+def cut_palmaris(F, level, kept, marks):
+    """takes the sheet off the muscle: the part above the cut stays, closed; returns the lower piece"""
+    d = F['parts'][PALMARIS]
+    if d['POSITION'][:, 1].min() > arm.PALM_CUT - 2 * MM:      # cut before
+        return kept[level + '_v'].astype(float), kept[level + '_f'].astype(np.int64)
+    low = arm.cut_palm({PALMARIS: (d['POSITION'].astype(float), d['indices'])})
+    M = {'v': d['POSITION'].astype(float), 'f': d['indices']}
+    fields = {k: field_of_mark(M, r[level]) for k, r in marks.items() if k.startswith('muscle.palmaris_longus.') and level in r}
+    nd, nf, n = split(d, arm.PALM_CUT - d['POSITION'][:, 1].astype(float), fields); f = nd['indices'][:n]
+    # close the end: a fan round the middle of each ring of open edges
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); there = {tuple(x) for x in e.tolist()}; rim = {a: b for a, b in e.tolist() if (b, a) not in there and abs(nd['POSITION'][a, 1] - arm.PALM_CUT) < 1e-6 and abs(nd['POSITION'][b, 1] - arm.PALM_CUT) < 1e-6}
+    cap = []; add = {k: [] for k in nd if k != 'indices'}
+    while rim:
+        a = next(iter(rim)); ring = [a]
+        while rim.get(ring[-1]) not in (None, a):
+            ring.append(rim[ring[-1]])
+        for x in ring:
+            rim.pop(x, None)
+        c = len(nd['POSITION']) + len(add['POSITION'])
+        for k in add:
+            add[k].append(nd[k][ring].mean(0))
+        cap += [(b, a, c) for a, b in zip(ring, ring[1:] + ring[:1])]
+    nd = {k: np.concatenate([nd[k], add[k]]) if k != 'indices' else np.concatenate([f, np.array(cap, np.int64)]) for k in nd}
+    used = np.unique(nd['indices']); at = np.full(len(nd['POSITION']), -1); at[used] = np.arange(len(used)); out = {k: v[used] for k, v in nd.items() if k != 'indices'}; out['indices'] = at[nd['indices']]
+    F['parts'][PALMARIS] = out; F['new'].add(PALMARIS); n0 = len(nd['POSITION']) - len(add['POSITION'])
+    for k, v in nf.items():
+        w = np.concatenate([v[:n0], np.full(len(add['POSITION']), .005)])[used]; reg = region_from_field({'v': out['POSITION'], 'f': out['indices']}, w) if (w < 0).any() else None
+        if reg:
+            marks[k][level] = reg
+            if level == 'full':
+                marks[k]['mm2'] = round(region_area_mm2({'v': out['POSITION'], 'f': out['indices']}, w), 1)
+        else:
+            marks[k].pop(level, None)
+    kept[level + '_v'], kept[level + '_f'] = low[0].astype(np.float32), low[1].astype(np.uint16)
+    return low
+
+
+def shift(d, moved):
+    """the part's points to their new places; normals (both kinds) again around what moved, everything else as it was"""
+    v0 = d['POSITION'].astype(float); far = np.linalg.norm(moved - v0, axis=1); k = far > 2e-6
+    if not k.any():
+        return False
+    B = turn.B; n0, a0 = B['vertex_normals'](v0, d['indices']); n1, a1 = B['vertex_normals'](moved, d['indices']); s0, s1 = B['shape_normals'](v0, n0, a0), B['shape_normals'](moved, n1, a1)
+    for key, a, b in (('NORMAL', n0, n1), ('_SNORMAL', s0, s1)):
+        c = np.linalg.norm(b - a, axis=1) > 1e-6; d[key] = np.where(c[:, None], b, d[key])
+    d['POSITION'] = moved.astype(np.float32); return True
+
+
+def add_node(j, pid, like):
+    """a node, a mesh and accessors for a new part, as the part `like` has them (write_glb fills them)"""
+    pr = next(j['meshes'][n['mesh']]['primitives'][0] for n in j['nodes'] if (n.get('extras') or {}).get('part_id', n.get('name')) == like); q = json.loads(json.dumps(pr))
+    def acc(i):
+        j['accessors'].append(json.loads(json.dumps(j['accessors'][i]))); return len(j['accessors']) - 1
+    q['attributes'] = {k: acc(i) for k, i in pr['attributes'].items()}; q['indices'] = acc(pr['indices']); j['accessors'][q['indices']]['componentType'] = 5123
+    j['meshes'].append({'name': pid, 'primitives': [q]} if 'name' in j['meshes'][0] else {'primitives': [q]}); j['nodes'].append({'name': pid, 'extras': {'part_id': pid}, 'mesh': len(j['meshes']) - 1}); j['scenes'][j.get('scene', 0)]['nodes'].append(len(j['nodes']) - 1)
+
+
+def blank(V, F):
+    n = len(V); return dict(POSITION=V.astype(np.float32), NORMAL=np.zeros((n, 3), np.float32), COLOR_0=np.zeros((n, 4), np.uint16), _SNORMAL=np.zeros((n, 3), np.float32), _AUX=np.ones((n, 4), np.float32), indices=F)
+
+
+def build(limb):
+    region, mod = LIMBS[limb]; folder = os.path.join(ROOT, 'models', f'{region}_muscles'); L = {lv: Level(region, lv) for lv in LEVELS}
+    kept = dict(np.load(PIECE)) if os.path.exists(PIECE) else {}; rp = os.path.join(folder, 'landmark_regions.json'); raw = open(rp, encoding='utf-8').read(); regions = json.loads(raw); P = {}; mine = set(mod.SHAPES)
+    if limb == 'arm':
+        low = {lv: cut_palmaris(L[lv].files['muscles'], lv, kept, regions['marks']) for lv in LEVELS}
+        np.savez_compressed(PIECE, **kept)
+    for lv in LEVELS:
+        P[lv] = L[lv].shapes(without=mine)
+        if limb == 'arm':
+            P[lv][arm.PIECE] = low[lv]
+    sheets = {pid: f(P['full']) for pid, f in mod.SHAPES.items()}; made = {}
+    for lv in LEVELS:
+        X = L[lv].files['muscles']
+        for pid, q in sheets.items():
+            (V, F), up = finish.build(q, P[lv], lv); made.setdefault(pid, {})[lv] = len(F); X['parts'][pid] = blank(V, F); X['new'].add(pid)
+            print(f'{lv:6} {pid[7:-2]:34} {len(F):6} triangles, closed {trimesh.Trimesh(V, F, process=False).is_watertight}, lifted by up to {max(up) * 1e3:.2f} mm')
+            for on, how in LIES_ON.get(pid, {}).items():
+                L[lv].ride(on, [s['out'] for s in q if 'out' in s and s.get('top', True)], way=WAY.get(pid), **how)
+        for names, seen, how, ons in THEN[limb]:
+            now = L[lv].shapes(); face = seen(now, [x for x in names if x in now], **how)
+            for on, h in ons.items():
+                L[lv].ride(on, [face], **h)
+        ids = [x for x in X['new'] if x in mine or x == PALMARIS]
+        turn.bake(X['parts'], ids, f'{region}_muscles', lv)
+        for x in ids:
+            if x in mine:
+                X['parts'][x]['COLOR_0'][:, 3] = 0
+    for lv in LEVELS:
+        for k, F in L[lv].files.items():
+            names = {(n.get('extras') or {}).get('part_id', n.get('name')) for n in F['j']['nodes']}
+            for pid in [x for x in mod.SHAPES if k == 'muscles' and x not in names]:
+                add_node(F['j'], pid, next(iter(F['parts'])))
+            if F['new']:
+                write_glb(F['path'], F['j'], F['b'], {x: F['parts'][x] for x in F['new']}); print(lv, k, 'written:', len(F['new']), 'parts')
+    json.dump(regions, open(rp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':') if '": ' not in raw[:200] else None)
+    for k in {k for lv in LEVELS for k, F in L[lv].files.items() if F['new']}:
+        enter(os.path.join(ROOT, 'models', f'{region}_{k}'), {lv: L[lv].files[k] for lv in LEVELS}, mod.SHAPES if k == 'muscles' else {})
+    if limb == 'arm':
+        lines(folder, L['full'].files['muscles']['parts'], [PALMARIS, *mod.SHAPES])
+
+
+def enter(folder, F, new):
+    """counts, boxes and entries of the manifest"""
+    p = os.path.join(folder, 'manifest.json'); man = json.load(open(p, encoding='utf-8')); at = {x['id']: x for x in man['parts']}; box = lambda v: {'min': [round(float(x), 6) for x in v.min(0)], 'max': [round(float(x), 6) for x in v.max(0)]}   # noqa: E731
+    for pid in new:
+        if pid not in at:
+            q = PARTS[pid[7:-2]]; x = dict(id=pid, **{'class': 'muscle'}, layer='muscle', side='R', en=q['en'][0].upper() + q['en'][1:], vi=q['vi'][0].upper() + q['vi'][1:], color='#A8433A', material='muscle', source_object='made by tools/sheets/build.py'); at[pid] = x; man['parts'].append(x)
+    for pid in {x for f in F.values() for x in f['new']}:
+        x = at[pid]; x['triangles'] = {**(x.get('triangles') if isinstance(x.get('triangles'), dict) else {}), **{lv: int(len(F[lv]['parts'][pid]['indices'])) for lv in ('low', 'medium', 'full')}}
+        v = F['full']['parts'][pid]['POSITION'].astype(float); x['bbox'] = box(v); x['center'] = [round(float(a + b) / 2, 6) for a, b in zip(v.min(0), v.max(0))]
+    for lv, f in F.items():
+        v = np.concatenate([d['POSITION'] for d in f['parts'].values()]).astype(float); man['levels'][lv].update(triangles=int(sum(len(d['indices']) for d in f['parts'].values())), vertices=int(len(v)), bytes=os.path.getsize(f['path']), bbox=box(v))
+    raw = open(p, encoding='utf-8').read(); ind = re.search(r'\n( +)"', raw); json.dump(man, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=len(ind.group(1)) if ind else None); open(p, 'a').write('\n' if raw.endswith('\n') else '')
+
+
+def lines(folder, parts, ids):
+    """the baked crease lines of the parts that are new or cut (tools/baked_lines/bake.py's rule)"""
+    from intersections import crease_lib
+    p = os.path.join(folder, 'baked_lines.json'); d = json.load(open(p, encoding='utf-8')); B = crease_lib(); at = {x['id']: x for x in d['parts']}
+    for pid in ids:
+        e = B['creases'](parts[pid]['POSITION'].astype(float), parts[pid]['indices'], *B['DEG']['bone'], B['MIN_RUN'])
+        if pid in at:
+            at[pid]['edges'] = e
+        else:
+            d['parts'].append({'id': pid, 'edges': e})
+    json.dump(d, open(p, 'w'), separators=(',', ':'))
+
+
+if __name__ == '__main__':
+    for limb in [a for a in sys.argv[1:] if a in LIMBS] or LIMBS:
+        build(limb)

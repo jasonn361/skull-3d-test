@@ -314,39 +314,67 @@ def union(*parts, tolerance=0):
     return np.asarray(m.vertices, float), np.asarray(m.faces, np.int64)
 
 
-def room(v, S, N, T, gap, tube=1.5 * MM, below=2.5 * MM, fade=4 * MM, rounds=6):
-    """how far each point of a part that lies ON a strap has to move so that it is `gap` clear of the strap's outer face
-    (S + N*T): what lies in one ring of a nerve or tendon (within `tube`) moves together. Returns the moved points"""
-    v = v.copy(); O = S + N * T[..., None]; edge = np.zeros(S.shape[:2], bool); edge[[0, -1]] = True; edge[:, [0, -1]] = True
-    t = cKDTree(O.reshape(-1, 3)); lo, hi = O.reshape(-1, 3).min(0) - 12 * MM, O.reshape(-1, 3).max(0) + 12 * MM; k = np.where(((v > lo) & (v < hi)).all(1))[0]
-    if not len(k):
+
+def front(P, names, lo, hi, n, step=.8 * MM):
+    """what some parts show to the side n within a box, as a grid for `ride`: S, N, T (0), where there is anything, and
+    which place of the grid a point belongs to (the one straight above or below it)"""
+    n = unit(n); a = unit(np.cross([0, 1, 0], n)); b = np.cross(n, a); lo, hi = np.asarray(lo, float), np.asarray(hi, float); c = (lo + hi) / 2; r = (hi - lo) / 2; ra, rb, rn = (np.abs(x) @ r for x in (a, b, n))
+    A, B = np.meshgrid(np.arange(-ra, ra, step), np.arange(-rb, rb, step)); o = c + A[..., None] * a + B[..., None] * b + (rn + 20 * MM) * n; d = cast(P, names, o.reshape(-1, 3), -n).reshape(A.shape); ok = np.isfinite(d) & (d < 2 * rn + 20 * MM); S = o - np.where(ok, d, 2 * rn)[..., None] * n
+    return S, np.broadcast_to(n, S.shape), np.zeros(A.shape), ok, lambda p: p - np.outer(p @ n, n)
+
+
+def around(P, names, p, q, up, sides, step=.8 * MM, wide=60 * MM, where=None):
+    """the same, seen from all round the line p-q: between the angles `sides` (degrees from `up`; to the side of
+    (q - p) x up they are positive), within `wide` of the line, and where a function of the points says so"""
+    p, q = np.asarray(p, float), np.asarray(q, float); L = np.linalg.norm(q - p); a = (q - p) / L; u = unit(np.asarray(up, float) - (np.asarray(up, float) @ a) * a); w = np.cross(a, u); R = 35 * MM; A, X = np.meshgrid(np.arange(*(np.radians(sides) + [0, step / R]), step / R), np.arange(0, L, step))
+    N = np.cos(A)[..., None] * u + np.sin(A)[..., None] * w; o = p + X[..., None] * a + wide * N; d = cast(P, names, o.reshape(-1, 3), -N.reshape(-1, 3)).reshape(A.shape); ok = np.isfinite(d) & (d < wide); S = o - np.where(ok, d, wide)[..., None] * N; ok &= where(S) if where else True
+
+    def place(x):
+        r = x - p; s = r @ a; r = r - np.outer(s, a); return np.stack([R * np.arctan2(r @ w, r @ u), s, np.zeros(len(x))], 1)
+    return S, N, np.zeros(A.shape), ok, place
+
+
+def ride(v, f, straps, gap, below=2.5 * MM, deep=6 * MM, tube=None, soft=4 * MM, bell=1.2, way=None, rounds=25):
+    """how a nerve, vein or tendon that crosses straps runs over them: its points are moved until they are `gap` clear of
+    the outer faces. straps: (S, N, T) grids, or the faces of other parts (`front`, `around`). A branch that runs
+    deeper than `below` under a strap passes under it and stays; of the others, points up to `deep` further down are
+    brought up too. What belongs to one ring of a branch (within `tube`; else its own width) moves together, and the step
+    is spread along the branch (a bell of `soft`, or `bell` times its height), also into the branches that leave it.
+    way: one direction for all, else each strap's normals. Returns the moved points and the greatest move"""
+    from scipy.sparse import coo_matrix, csr_matrix
+    from scipy.sparse.csgraph import connected_components, dijkstra
+    u, back = np.unique(np.round(v, 6), axis=0, return_inverse=True); back = back.ravel(); g = back[f]; n = len(u); u0 = u.copy(); outs = []
+    for S, N, T, *more in straps:
+        ok, place = more or (None, lambda p: p); r, c = S.shape[:2] if more else (max(k, int(np.ceil(np.linalg.norm(np.diff(S, axis=a), axis=2).sum(a).max() / (.8 * MM))) + 1) for a, k in enumerate(S.shape[:2])); O, M = regrid(S + N * T[..., None], r, c), unit(regrid(N, r, c)); edge = ~ok if more else np.zeros((r, c), bool); edge[[0, -1]] = edge[:, [0, -1]] = True
+        O = O.reshape(-1, 3); outs.append((O, M.reshape(-1, 3), regrid(T, r, c).ravel(), edge.ravel(), cKDTree(place(O)), place))
+    if min(cKDTree(o[0]).query(u)[0].min() for o in outs) > 6 * MM:
         return v, 0.
-    w = v[k]; tw = cKDTree(w); nb = tw.query_ball_point(w, tube); far = tw.query_ball_point(w, fade); total = 0.
-    for _ in range(rounds):
-        d, i = t.query(w); h = ((w - O.reshape(-1, 3)[i]) * N.reshape(-1, 3)[i]).sum(1); over = (d < 3 * MM + np.abs(h)) & (np.linalg.norm(w - O.reshape(-1, 3)[i] - h[:, None] * N.reshape(-1, 3)[i], axis=1) < 1.2 * MM) & ~edge.ravel()[i]
-        need = np.where(over & (h > -(T.ravel()[i] + below)) & (h < gap), gap - h, 0)
-        if need.max() < .03 * MM:
-            break
-        ring = np.array([need[x].max() for x in nb]); m = np.array([ring[x].mean() for x in far]); m = np.maximum(m, ring); w = w + N.reshape(-1, 3)[i] * m[:, None]; total = max(total, m.max())
-    v[k] = w; return v, total
+    # branches: faces that share edges (two that only touch are not one). Ways along the surface, and from one branch into another where they meet
+    pairs = np.sort(np.concatenate([g[:, [0, 1]], g[:, [1, 2]], g[:, [2, 0]]]), axis=1); e, who = np.unique(pairs, axis=0, return_inverse=True); face = np.tile(np.arange(len(g)), 3); o = np.argsort(who.ravel(), kind='stable'); w = who.ravel()[o]; k = np.where(w[1:] == w[:-1])[0]
+    e = e[e[:, 0] != e[:, 1]]; graph = lambda e, w, n: coo_matrix((w, (e[:, 0], e[:, 1])), shape=(n, n)).tocsr()   # noqa: E731
+    nb, branch = connected_components(graph(np.stack([face[o[k]], face[o[k + 1]]], 1), np.ones(len(k)), len(g)), directed=False); lab = np.zeros(n, int); lab[g.ravel()] = np.repeat(branch, 3)
+    if tube is None:                                        # a round branch: its width from its volume and its surface
+        a, b, c = (u[g[:, k]] for k in range(3)); x = np.cross(b - a, c - a); vol = np.abs(np.bincount(branch, (a * x).sum(1) / 6, nb)); area = np.bincount(branch, np.linalg.norm(x, axis=1) / 2, nb); tube = np.clip(4.8 * vol / np.maximum(area, 1e-12), 1.2 * MM, 3.5 * MM)[lab]
+    t = cKDTree(u); links = t.query_pairs(1 * MM, output_type='ndarray'); links = links[lab[links[:, 0]] != lab[links[:, 1]]]; e = np.concatenate([e, links]); G = graph(e, np.linalg.norm(u[e[:, 0]] - u[e[:, 1]], axis=1) + 1e-9, n); rings = [[j for j in q if lab[j] == lab[i]] for i, q in enumerate(t.query_ball_point(u, np.broadcast_to(tube, n)))]
 
+    def over(k):
+        """height above the outer face of strap k where a point lies over it (else nan), and the normals there"""
+        O, N, T, edge, tr, place = outs[k]; _, i = tr.query(place(u)); r = u - O[i]; h = (r * N[i]).sum(1); return np.where((np.linalg.norm(r - h[:, None] * N[i], axis=1) < 1 * MM) & ~edge[i], h, np.nan), N[i], T[i]
 
-def settle(V, F, under, gap, front, free=None, rounds=25, radius=1.8 * MM, limit=.4 * MM):
-    """move the points of a finished thin part along its own thickness until it is `gap` clear of everything in `under`,
-    both faces together: every push is shared with the points around it and fades out over `radius`. front: the
-    direction its outer face looks to. free: 0..1 per point (0 = stays, on bone). Pushes sideways are left out"""
-    from scipy.sparse import csr_matrix
-    V = V.copy(); n = mesh((V, F)).vertex_normals; s = np.sign(n @ unit(front)); t = cKDTree(V); k = t.query(V, k=40)[1]; ns = unit((n[k] * s[k][..., None]).sum(1))
-    m = t.sparse_distance_matrix(t, 2.5 * radius, output_type='coo_matrix'); W = csr_matrix((np.exp(-(m.data / radius) ** 2 * 1.5), (m.row, m.col)), shape=m.shape); W.setdiag(1)
-    free = np.ones(len(V)) if free is None else free; worst = []
+    def needed():
+        s = np.zeros(n); D = np.zeros((n, 3))
+        for k in range(len(outs)):
+            h, N, T = over(k); W = N if way is None else np.broadcast_to(unit(way), N.shape); x = np.nan_to_num(np.where(on[k] & (h < gap) & (h > -(T + below + deep)), (gap - h) / np.clip((N * W).sum(1), .5, 1), 0)); w = x > s; s[w] = x[w]; D[w] = W[w]
+        top = np.array([q[np.argmax(s[q])] for q in rings]); return D[top] * s[top, None]
+    on = []
+    for k in range(len(outs)):                              # which branches pass over it
+        h, _, T = over(k); on.append(np.array([(lambda x: len(x) > 0 and np.median(x) > -(T.max() + below))(h[(lab == b) & (h > -(T.max() + max(below, 10 * MM) + deep)) & (h < 8 * MM)]) for b in range(nb)])[lab])
+    d = needed(); most = np.linalg.norm(d, axis=1).max()
+    if most < .03 * MM:
+        return v, 0.
+    s = max(soft, bell * most); src = np.where(np.isfinite(dijkstra(G, directed=False, indices=np.where(np.linalg.norm(d, axis=1) > 0)[0], limit=4 * s, min_only=True)))[0]; x = dijkstra(G, directed=False, indices=src, limit=3 * s); a, b = np.nonzero(np.isfinite(x)); K = csr_matrix((np.exp(-(x[a, b] / s) ** 2 / 2), (src[a], b)), shape=(n, n)); total = np.maximum(np.asarray(K.sum(1)).ravel(), 1e-9)
     for _ in range(rounds):
-        D, G, _ = under.distance(V); c = (G * ns).sum(1); need = np.where(np.abs(c) > .45, np.maximum(gap - D, 0) / np.maximum(np.abs(c), .45) * np.sign(c), 0) * free; need = np.clip(need, -limit, limit); worst.append(np.abs(need).max())
-        if worst[-1] < .02 * MM:
+        u = u + (K @ d) / total[:, None]; d = needed()
+        if np.linalg.norm(d, axis=1).max() < .03 * MM:
             break
-        up, dn = np.maximum(need, 0), np.maximum(-need, 0); d = np.zeros(len(V))
-        for x, sg in ((up, 1), (dn, -1)):
-            h = (x > .005 * MM).astype(float)
-            if h.any():
-                d += sg * np.maximum((W @ (x * h)) / np.maximum(W @ h, 1e-9) * W[:, h > 0].max(axis=1).toarray().ravel(), x)
-        V += ns * (d * free)[:, None]
-    return V, worst
+    out = v + (u - u0)[back]; return out, float(np.linalg.norm(u - u0, axis=1).max())
