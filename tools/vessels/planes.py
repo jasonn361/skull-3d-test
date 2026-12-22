@@ -431,6 +431,18 @@ def fair(world, P, R, w, limit, soft, tubes, slack=0.0, tries=25):
     return P
 
 
+def taut(world, P, R, w, soft, tubes, stiff):
+    """The line P without its small waves (smooth()), laid over or under what it then runs into. Smoothed and pushed in turns,
+    the move spreads along the line: it passes a nerve or another vessel in one wide bend, not with a hump. Between two things
+    that hold it, a muscle gives way first."""
+    A = smooth(P, stiff)
+    push = pusher(world, A, R, w, soft, tubes, slack=0.002, muscle=0.15)
+    Q = A
+    for _ in range(12):
+        Q = push(A + smooth(Q - A, stiff), 6)
+    return lift(world.bones, Q, R, w)
+
+
 def relax(world, S, R, w, soft, tubes, limit):
     """The line S moved until nothing it may not lie in holds it, and until it runs without kinks."""
     P = pusher(world, S, R, w, soft, tubes)(S, 30)
@@ -439,17 +451,35 @@ def relax(world, S, R, w, soft, tubes, limit):
     return lift(world.bones, P, R, w)
 
 
-def pusher(world, S, R, w, soft, tubes, slack=0.0):
-    """push(S, rounds): the line S moved until nothing it may not lie in holds it; the move is spread along the line."""
+def across(P, at, D):
+    """The moves D of the points P[at] out of something thin, turned sideways where the line crosses it. The shortest way out
+    of a nerve or a vessel that crosses the line points along the line itself for most of the points: that would only shift
+    them on it. They all go the way the line passes it, over it or under it."""
+    t = np.gradient(P, axis=0)[at]
+    t /= np.maximum(np.linalg.norm(t, axis=1), 1e-12)[:, None]
+    U, size, out = D - (D * t).sum(1)[:, None] * t, np.linalg.norm(D, axis=1), D.copy()
+    for r in np.split(np.arange(len(at)), np.where(np.diff(at) > 1)[0] + 1):
+        way = U[r].sum(axis=0)
+        if np.linalg.norm(way) < 1e-9:                     # (it only ends against it)
+            continue
+        way = way - (t[r] @ way)[:, None] * t[r]
+        u = np.where((np.linalg.norm(U[r], axis=1) > 0.5 * size[r])[:, None], U[r], way)
+        out[r] = u / np.maximum(np.linalg.norm(u, axis=1), 1e-12)[:, None] * size[r][:, None]
+    return out
+
+
+def pusher(world, S, R, w, soft, tubes, slack=0.0, muscle=0.5):
+    """push(S, rounds): the line S moved until nothing it may not lie in holds it; the move is spread along the line.
+    slack: how far its centre line may lie in a muscle, muscle: how strongly the muscles hold it."""
     pad = 0.012                                           # (nothing further away than this is met)
-    keep = [Keep(world, k, sel, np.minimum(R, SOFT) - slack, 0.5) for k, sel in soft(world.near(world.around, S, pad), S)]
-    keep += [Keep(world, k, sel, R + GAP, 0.7) for k, sel in world.near(world.nerves, S, pad)]
+    keep = [Keep(world, k, sel, np.minimum(R, SOFT) - slack, muscle) for k, sel in soft(world.near(world.around, S, pad), S)]
+    thin = [Keep(world, k, sel, R + GAP, 0.7) for k, sel in world.near(world.nerves, S, pad)]
     keep += [Keep(world, k, sel, R, 0.5) for k, sel in world.near(world.sheets, S, pad)]
     bones = [Keep(world, k, sel, R + GAP, 1.0) for k, sel in world.near(world.bone, S, pad)]
-    return lambda P, rounds: _push(P, R, w, keep, bones, tubes, rounds)
+    return lambda P, rounds: _push(P, R, w, keep, thin, bones, tubes, rounds)
 
 
-def _push(S, R, w, keep, bones, tubes, rounds):
+def _push(S, R, w, keep, thin, bones, tubes, rounds):
     E = np.zeros_like(S)
     for _ in range(rounds):
         P, D = S + E, np.zeros_like(S)
@@ -457,6 +487,12 @@ def _push(S, R, w, keep, bones, tubes, rounds):
             r = k.need(P)
             if r is not None:
                 D[r[0]] += r[1]
+        for k in thin:
+            r = k.need(P)
+            if r is not None:
+                hit = np.where(np.any(r[1] != 0, axis=1))[0]
+                if len(hit):
+                    D[r[0][hit]] += across(P, r[0][hit], r[1][hit])
         for T, Rt, own in tubes:                          # (vessels already in place; `own`: near a shared junction)
             d, i = T.query(P, distance_upper_bound=R.max() + Rt.max() + GAP)
             hit = np.where(np.isfinite(d) & ~own)[0]
@@ -465,7 +501,9 @@ def _push(S, R, w, keep, bones, tubes, rounds):
                 v = P[hit] - T.data[i[hit]]
                 far = np.linalg.norm(v, axis=1)
                 v = np.where(far[:, None] > 1e-6, v / np.maximum(far, 1e-9)[:, None], [0.0, 0.0, -1.0])
-                D[hit] += 0.7 * v * np.clip(need, 0, None)[:, None]
+                met = need > 0
+                if met.any():
+                    D[hit[met]] += across(P, hit[met], 0.7 * v[met] * need[met][:, None])
         D *= w[:, None]
         n = np.linalg.norm(D, axis=1)
         D *= np.minimum(1, STEP_MAX / np.maximum(n, 1e-12))[:, None]
@@ -769,7 +807,7 @@ def settle(za, objects, region, log=None):
         limit = bends(routes, l, S)
         l['P'] = relax(world, S, R, w, soft, tubes, limit)
         if stiff:                                                        # (what the pushing left of small waves)
-            l['P'] = lift(world.bones, smooth(l['P'], stiff), R, w)
+            l['P'] = taut(world, l['P'], R, w, soft, tubes, stiff)
         moved = np.linalg.norm(l['P'][np.round(np.clip(l['map'], 0, len(l['P']) - 1)).astype(int)] - l['P0'], axis=1)
         if moved.max() > 1e-4:
             report.setdefault(l['obj'], {})[str(l['k'])] = {
