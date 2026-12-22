@@ -823,6 +823,12 @@ def body_struts(g, k, rng, sp, st, least=5):
     n = max(least, int(round((g.bounds[2] - g.bounds[0]) / sp)))
     levels = np.sort(np.clip((np.arange(n) + 0.5 + rng.uniform(-0.24, 0.24, n)) / n, 0.01, 0.99))
     curves = lines_through(g, levels, h=3e-4, step=4e-4, near=0.003, above=0.5 if k != 'c2' else 0.9)    # (in the axis up into the tip of the dens)
+    return struts_along(curves, g, rng, sp, st)
+
+
+def struts_along(curves, g, rng, sp, st, across=()):
+    """The struts of a room g along curves that lie side by side in it, and shorter, thinner ones that tie them together.
+    across: curves of a second group, which cross the others."""
     sway = []
     for c in curves:                                                  # (uneven, as in the bone, not ruled)
         s = np.linspace(0, 1, len(c))
@@ -832,8 +838,8 @@ def body_struts(g, k, rng, sp, st, least=5):
         d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-12
         sway.append(c + np.column_stack([-d[:, 1], d[:, 0]]) * w[:, None])
     sway = joined(sway, sp * 0.55, past=0.0, join=3.0, inside=g, walls=[g.exterior.coords])
-    ties = rungs(sway, [], g, sp * 1.25, sp * 3, rng)
-    out = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in sway if len(c) >= 2] + [LineString(c).buffer(st * 0.36, cap_style=2) for c in ties])
+    ties = rungs(sway, across, g, sp * 1.25, sp * 3, rng)
+    out = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in [*sway, *across] if len(c) >= 2] + [LineString(c).buffer(st * 0.36, cap_style=2) for c in ties])
     # where the columns spread, some more between them
     way = lambda p: min(sway, key=lambda c: ((c - p) ** 2).sum(1).min())
     for _ in range(6):
@@ -1136,7 +1142,7 @@ class Parts(dict):
         for m in meshes:
             self[k] = self[k].add(m) if k in self else merge([m])
 
-    def bone(self, drawn, rooms, cut, deep, tol, inside=()):
+    def bone(self, drawn, rooms, cut, deep, tol, inside=(), marrow='bc_red_marrow'):
         """The cut faces of the bones as they are drawn: the wall, the struts, and behind these the marrow. What the true
         section (cut) has more than the drawn layers is closed a hair behind them. inside: the other layers inside the bone."""
         own = 'wall', 'struts', 'spaces', *inside
@@ -1144,7 +1150,7 @@ class Parts(dict):
         skirt = _area(skirt.difference(unary_union([g for k, g in drawn.items() if k not in own])))
         self.put('bc_compact_bone', prism(drawn['wall'], -deep, 0.0, bottom=False, outer=False), prism(skirt, 0.0, -0.00005, bottom=False, walls=False))
         self.put('bc_spongy_bone', prism(drawn['struts'], -deep, 0.0))
-        self.put('bc_red_marrow', prism(under(drawn['spaces'], rooms, Polygon(), tol), -deep, -0.75 * deep, bottom=False, walls=False))
+        self.put(marrow, prism(under(drawn['spaces'], rooms, Polygon(), tol), -deep, -0.75 * deep, bottom=False, walls=False))
 
 
 SIDE = {'lig.interspinous': 0.0008, 'lig.supraspinous': 0.00275, 'lig.nuchal': 0.0007}       # half the breadth of the ligaments that lie in the median plane
