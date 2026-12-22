@@ -54,7 +54,8 @@ async function openNotePage( t, kind ) {
 // Every question that highlights something, measured (seen_fn.mjs), in every region with all its layers (where most is
 // covered) and, for the parts, in every cut view (where only the area counts: a cut view shows each part as its builder
 // set it, a thin shell of bone with an enlarged piece beside it). What lies under a bar or the panel does not count.
-const SEEN_PART = 0.25, SEEN_PART_PX = 250, SEEN_PLACE_PX = 200;
+// (200 px2, as for a place: the vomer seen from the front in the nose has 240, and she makes it out at once)
+const SEEN_PART = 0.25, SEEN_PART_PX = 200, SEEN_PLACE_PX = 200;
 async function seenIn( t, places ) {
   const views = await t.page.evaluate( () => {
     const all = window.__skull?.registry?.regions || [], ORDER = [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];

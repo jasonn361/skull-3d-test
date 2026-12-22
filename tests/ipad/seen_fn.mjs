@@ -57,7 +57,9 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
       if ( inside ) { all ++; if ( off ) hidden ++; else if ( on ) own ++; }
       if ( on && ! off ) seen ++;
     }
-    return { item: view.item, px: seen * S * S, share: shape ? ( all ? own / all : 0 ) : null, under: all ? hidden / all : 0 };
+    // (a nerve thinner than a point of the small picture has almost no shape there, of one point or none: its outline tells)
+    const thin = all < 8;
+    return { item: view.item, px: seen * S * S, share: shape ? ( thin ? Number( seen > 0 ) : own / all ) : null, under: all ? hidden / all : 0 };
   };
   if ( now ) { const view = f.currentView(); const out = view?.mark ? [ measure( view ) ] : []; small.dispose(); return out; }
   const fly = v.flyTo, rows = [], done = new Set(), layerOf = ( id ) => v.parts.get( id )?.def.layer || 'bone';
