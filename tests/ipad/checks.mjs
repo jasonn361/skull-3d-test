@@ -2145,6 +2145,9 @@ export const CHECKS = [
     async run( t ) {
       const cuts = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => Array.isArray( r.cut_of ) ).map( ( r ) => ( { id: r.id, home: r.cut_home, parts: r.cut_of, label: r.label } ) ) );
       t.ok( cuts.length >= 7, 'the registry has the cut views (' + cuts.map( ( c ) => c.id ).join( ', ' ) + ')' );
+      // (after a repair only these again: INSIDE_ONLY=cut_sacrum,cut_tibia)
+      const again = ( process.env.INSIDE_ONLY || '' ).split( ',' ).filter( Boolean );
+      if ( again.length ) cuts.splice( 0, cuts.length, ...cuts.filter( ( c ) => again.includes( c.id ) ) );
       const reach = ( page ) => page.evaluate( () => {
         const b = document.getElementById( 'cut-back' ), r = b.getBoundingClientRect();
         const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
@@ -2225,15 +2228,17 @@ export const CHECKS = [
         clean( page, c.id );
         await ctx.close();
       };
-      // the parts by home and layer (a left limb bone that only the mirror shows has no card, so no button either)
-      const layer = await t.page.evaluate( async ( ids ) => {
-        const index = await fetch( 'content/index.json' ).then( ( r ) => r.json() );
-        return Object.fromEntries( ids.map( ( id ) => [ id, index.entities[ id ]?.layer || 'bone' ] ) );
+      // the parts by home and layer (a left limb bone that only the mirror shows has no card, so no button either);
+      // a part of another region's layer is looked for there (the disc under the sacrum: a ligament of the pelvis)
+      const lives = await t.page.evaluate( async ( ids ) => {
+        const index = await fetch( 'content/index.json' ).then( ( r ) => r.json() ), regions = window.__skull.registry.regions;
+        return Object.fromEntries( ids.map( ( id ) => [ id, { layer: index.entities[ id ]?.layer || 'bone', of: regions.find( ( r ) => r.id === index.entities[ id ]?.pack )?.layer_of || [] } ] ) );
       }, cuts.flatMap( ( c ) => c.parts ) );
       const homes = new Map(), jobs = [];
       for ( const c of cuts ) c.parts.forEach( ( part, i ) => {
         if ( i && /_l$/.test( part ) && c.parts.includes( part.replace( /_l$/, '_r' ) ) && c.home !== 'skull' ) return;
-        const sec = layer[ part ] === 'bone' ? c.home : 'mix-' + c.home + '--bone-' + layer[ part ];
+        const { layer, of } = lives[ part ], home = ! of.length || of.includes( c.home ) ? c.home : of[ 0 ];
+        const sec = layer === 'bone' ? c.home : 'mix-' + home + '--bone-' + layer;
         if ( ! homes.has( sec ) ) homes.set( sec, [] );
         homes.get( sec ).push( { part, cut: c } );
       } );
