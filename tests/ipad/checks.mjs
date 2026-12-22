@@ -210,6 +210,24 @@ export const CHECKS = [
         await p.waitForTimeout( 6000 );
         const still = await p.evaluate( ( f0 ) => { const v = window.skullApp.viewer; return { draws: v.frameCount - f0, parts: v.parts.size, ink: v.ink.active }; }, f0 );
         t.ok( still.ink && still.draws === 0, q + ' (' + still.parts + ' parts, outlines on): left alone for 6 s, the 3D view is not drawn again (' + still.draws + ' draws)' );
+        // (2026-12-22) and what then stands there is the finished picture: drawn again, it stays the same. The skull's
+        // fine lines were laid exactly on the bone only when a later draw noticed that the search trees were built, so
+        // with nothing drawn at rest they could stay rough (0.15 % of the picture changed at the next draw)
+        const a = await L.shot( p );
+        for ( let i = 0; i < 3; i ++ ) { await p.evaluate( () => window.skullApp.viewer.requestRender() ); await p.waitForTimeout( 600 ); }
+        const changed = await L.diff( p, a, await L.shot( p ) );
+        t.ok( changed < 0.0001, q + ': the picture at rest is the finished one (drawn again, ' + ( changed * 100 ).toFixed( 3 ) + ' % of it changes)' );
+        // the same whatever the timing was: the trees taken away and built again with nothing else drawn
+        const lines = await p.evaluate( async () => {
+          const v = window.skullApp.viewer, I = v.innerLines, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          for ( const x of v.parts.values() ) if ( x.mesh ) x.mesh.geometry.boundsTree = null;
+          v.treesReady = false; v._needTrees = true; I.rebuild(); // (asks for one draw)
+          const t0 = performance.now(); let rough = false;
+          while ( performance.now() - t0 < 60000 && ! v.treesReady ) { await wait( 20 ); rough ||= !! I.levels.get( v.level )?.raw; }
+          await wait( 1500 );
+          return { trees: v.treesReady, rough, raw: I.levels.get( v.level )?.raw };
+        } );
+        t.ok( lines.trees && lines.rough && lines.raw === false, q + ': the fine lines are laid on the bones once the search trees are built, with nothing touched', JSON.stringify( lines ) );
       }
     },
   },
