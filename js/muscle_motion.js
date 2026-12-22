@@ -16,6 +16,8 @@ import * as THREE from 'three';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
 // a bone (or a cartilage) a muscle can lie on: the skull's parts carry their own classes (cranial, facial, hyoid), teeth never count
+// a part of another layer that the bones carry along in a motion (a ligament, a nerve, and any later layer)
+const carried = ( q ) => !! q.def.layer && ! [ 'bone', 'cartilage', 'tooth', 'muscle' ].includes( q.def.layer ) && ! /^(teeth|tooth)/.test( q.def.class || '' );
 const isBone = ( q ) => ( ! q.def.layer || q.def.layer === 'bone' || q.def.layer === 'cartilage' ) && ! /^(teeth|tooth|muscle|ligament|nerve|vessel)/.test( q.def.class || '' );
 // (2026-12-18, the person: contracting and stretching must be obvious) shortening: a strong red; stretched:
 // amber (not blue: blue is the selection's outline). The colour grows with the action, from the muscle's own red
@@ -110,7 +112,20 @@ export class MuscleMotion {
       const whole = ( id ) => { const e = get( id ); e.M = e.M ? M.clone().multiply( e.M ) : M; };
       const moving = m.moving || j.moving;
       for ( const id of moving || [] ) if ( this.v.parts.has( id ) ) whole( id ); // (content/joints.json keeps the list on the joint)
+      // (person 2026-12-19 and 2026-12-22: "all layers should animate when they are turned on. The ligaments on fingers
+      // are static when playing animation") every other layer's part that lies by a moving bone goes with the bones:
+      // each of its points follows the bones nearest to it (as a muscle across two joints does, below). The rule is
+      // by what a part is not (not a bone, a cartilage, a tooth, a muscle), so a new layer (vessels, organs) is carried
+      // with no change here. A part whose box comes nowhere near a moving bone's box is passed by at once.
+      const mvBoxes = ( m._mvBoxes ||= ( moving || [] ).map( ( b ) => this.v.parts.get( b )?.def.bbox ).filter( Boolean ) );
+      const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && mvBoxes.some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
       for ( const [ id, part ] of this.v.parts ) {
+        if ( carried( part ) ) {
+          if ( ! part.mesh || ! nearMoving( part ) ) continue;
+          const mv = moving || [];
+          if ( this._skinBones( part ).some( ( b ) => mv.includes( b.id ) ) ) get( id ).bends.push( { j, M, band: j.band || 0.02 } );
+          continue;
+        }
         if ( part.def.layer !== 'muscle' ) continue;
         const { lo, hi } = this._span( part, j );
         // (2026-12-18) which side of the joint's plane decides only for a muscle that touches no bone on the other
