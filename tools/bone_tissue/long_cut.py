@@ -12,8 +12,8 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.ops import transform, unary_union
 
 from cut_face import DEEP, fitted, lined, marrow, on_the_bone, rims, strip, under, under_lining
-from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, meshes, read_part, section, skin, smooth_outline,
-                       vertex_normals)
+from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, meshes, middle_way, read_part, section, skin,
+                       smooth_outline, vertex_normals)
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
 from parietal_cut import refine
@@ -397,15 +397,8 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
             r = way.intersection(box(-1, yy, 1, yy + 0.0005))
             return None if r.is_empty else r.bounds
         for sgn in (1, -1):
-            y_end = (cb[3] - 0.004) if sgn > 0 else (cb[1] + 0.004)
-            n = max(3, int(abs(y_end - entry[1]) / 0.006))
-            pts = [entry]
-            for k in range(1, n + 1):
-                yy = entry[1] + (y_end - entry[1]) * k / n
-                rb = row_at(yy)
-                if rb is None:
-                    break
-                pts.append([(rb[0] + rb[2]) / 2 + 0.0005 * math.sin(k * 0.9 + sgn), yy, Z])
+            pts = [entry] + [np.array([x + 0.0005 * math.sin(k * 0.9 + sgn), yy, Z])
+                             for k, (x, yy) in enumerate(middle_way(way, inner, entry[1], cb[3] - 0.004 if sgn > 0 else cb[1] + 0.004), 1)]
             if len(pts) < 3:
                 continue
             trunk = _spline(pts, 40)

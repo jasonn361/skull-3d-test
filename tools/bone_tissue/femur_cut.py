@@ -475,16 +475,8 @@ def femur_cut(lv, rng, glb_path, half='back'):
         r = core.intersection(box(-1, yy, 1, yy + 0.0005))
         return None if r.is_empty else r.bounds
     for sgn in (1, -1):
-        y_end = (cb[3] - 0.004) if sgn > 0 else (cb[1] + 0.004)
-        n = max(3, int(abs(y_end - entry[1]) / 0.006))
-        pts = [entry]
-        for k in range(1, n + 1):
-            yy = entry[1] + (y_end - entry[1]) * k / n
-            rb = row_at(yy)
-            if rb is None:
-                break
-            mid = (rb[0] + rb[2]) / 2
-            pts.append([mid + 0.0007 * math.sin(k * 0.9 + sgn), yy, Z])
+        pts = [entry] + [np.array([x + 0.0007 * math.sin(k * 0.9 + sgn), yy, Z])
+                         for k, (x, yy) in enumerate(middle_way(core, inner, entry[1], cb[3] - 0.004 if sgn > 0 else cb[1] + 0.004), 1)]
         if len(pts) < 3:
             continue
         trunk = _spline(pts, 40)
@@ -529,6 +521,18 @@ def femur_cut(lv, rng, glb_path, half='back'):
     cx = (outline.bounds[0] + outline.bounds[2]) / 2
     for m in out.values():
         m.pos[:, 0] -= cx
+    return out
+
+
+def middle_way(cavity, walls, y0, y1, step=0.006):
+    """The way of the artery along a marrow cavity from the level y0 toward y1: midway between the bone's walls, as far as
+    that lies in the cavity (this ends unevenly between the struts, so its own middle swings there)."""
+    out, n = [], max(3, int(abs(y1 - y0) / step))
+    for y in np.linspace(y0, y1, n + 1)[1:]:
+        r = walls.intersection(box(-1, y, 1, y + 0.0005)).bounds
+        if not cavity.contains(Point((r[0] + r[2]) / 2, y).buffer(0.0003)):
+            break
+        out.append(((r[0] + r[2]) / 2, y))
     return out
 
 
