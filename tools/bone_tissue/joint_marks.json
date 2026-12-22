@@ -1,0 +1,320 @@
+{
+ "about": "Joint surfaces of the app's limb bones (full detail), one bit per triangle, first triangle first: tools/bone_tissue/joint_marks.py. From Z-Anatomy (CC BY-SA 4.0): the faces that carry its \"Cartilage\" material.",
+ "bones": {
+  "calcaneus_r": {
+   "triangles": 1448,
+   "marked": 176,
+   "on": "AAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAb0+AAAAAAAAAAD/sAYAAAAAAABAgAAEAAAAAAAAHwBQAAAACOAAAAAD/EACxDAAAAAP/4ACAABKDQAB+AAP12gEAAAIxAYD8QAAABAAAAAAAAAAAACbAgAiMAABAB5gQA9wEZAAAADgADfAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAEAMAAAjjXfw=="
+  },
+  "capitate_r": {
+   "triangles": 472,
+   "marked": 241,
+   "on": "//v/49zJ8//vngMUAAAn+X/B+AAAAwAAAAAAAB/////z/+AAaCEAGf/n7/f///884H/+f//AAAgAAAM="
+  },
+  "clavicle_r": {
+   "triangles": 1550,
+   "marked": 240,
+   "on": "A+cAAADEIQggAAAAAABv+OkAAAAMCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAACHAAAADAHwAAAAf8Z/8IMnz3+/4H//8f/n///////AAAAAAAALcAAAAAAAAAGYAAAAAAAAF9+opr4gAAAAAAAAAAAAAAEABgAAAAAO/f/GN4A="
+  },
+  "cuboid_r": {
+   "triangles": 998,
+   "marked": 188,
+   "on": "j45ADgYAAAAAAAAAAAAAAAAAAAAAAAOwAAAAAeAACYGAAAAAAAn/8YAGAAAAAAYAHnKCAAHwgBAAAAAAAAAAABASOHoAQBA4HoEUAAAAAgHgPO/B//8H2EADAAFU///wA3//gAAIEAAAAAAAAAAAwAAAAAABAADChAEAAAA="
+  },
+  "distal_phalanx_1_r": {
+   "triangles": 466,
+   "marked": 75,
+   "on": "AAAAAAAAAAAGAAAAAAAAAA+gAAAAAAAHnAAAAAAABEHf4AAAAAAMv/AAAAAPwPwAAANkL/4AZMAAAAA="
+  },
+  "distal_phalanx_2_r": {
+   "triangles": 236,
+   "marked": 37,
+   "on": "AABwAAAAAAAAAACoGAAAAAqI/AAAAAAeKsAk8gTA"
+  },
+  "distal_phalanx_3_r": {
+   "triangles": 318,
+   "marked": 57,
+   "on": "AAAAAAKhdnD+AAAAA/g/wAAAAAAAAYAcRf/gAAAAAAAFQAAAQAAAAA=="
+  },
+  "distal_phalanx_4_r": {
+   "triangles": 278,
+   "marked": 35,
+   "on": "AA3AAAAAP5ASAAAAAAAAGH/LAAAAAAAAAAAANiQAAAAAAAA="
+  },
+  "distal_phalanx_5_r": {
+   "triangles": 236,
+   "marked": 15,
+   "on": "AAAAAAAEAAAAAAAAAAAAHrAAAAAAAhA+AAAAAAAA"
+  },
+  "distal_phalanx_hand_1_r": {
+   "triangles": 222,
+   "marked": 22,
+   "on": "AAAAAAAAAAABAAAAOAAAABoATPX4EAAAAAAAAA=="
+  },
+  "distal_phalanx_hand_2_r": {
+   "triangles": 250,
+   "marked": 28,
+   "on": "AABxIAAAAAAPwhgAAAAAAACEEOgAAAAAj5AAAAAAAAA="
+  },
+  "distal_phalanx_hand_3_r": {
+   "triangles": 192,
+   "marked": 25,
+   "on": "CBgEAAAPgJIAAAAA0IAwAAAAAGMaAAAA"
+  },
+  "distal_phalanx_hand_4_r": {
+   "triangles": 134,
+   "marked": 12,
+   "on": "KUAAAdgAAAAAYEAAAAAAAAA="
+  },
+  "distal_phalanx_hand_5_r": {
+   "triangles": 192,
+   "marked": 10,
+   "on": "AAEFgABoAgAAAACEAAAAAAAAAAAAAAAA"
+  },
+  "femur_r": {
+   "triangles": 3794,
+   "marked": 821,
+   "on": "+LDAXwAAWQAwAAAAAAAAAB//4Ddf+H/4iGAAAAAAAAAAA////////+//+gAAAAAAAAAAB/////8/AAAAAAAAAAAAAAAAAAAAAAD/+Nf/B5/4AAAAAAAAAAAAAAAAAAAAAAAAAgAfwAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAABYSA5wAB4IAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+gkIr/4AB/YPkDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///////5/iH2bAuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1v////7/fn7/EAAAAAAAAAAAAAAAAAEHb//////5+9/4QAAAAAAUv/////ABwADjwf7DAAAAAAAAAOH//////wAAAAAAAAB7P//////+///////+P//////f/wN///H///0jTowAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAm4AAA=="
+  },
+  "fibula_r": {
+   "triangles": 1264,
+   "marked": 61,
+   "on": "AAAAAEAAAAAAAAAAAAAAAAAAnYAAAAAAAAAAAAAAAAAAAAAAAAAAAB3ikAAAAAAAAAAAAAAAAAAAAC8EwAAAwAAAAAAAAAA84AAAAAAAAAAAAAAAAAAAAADgfhIAAAgAAAAAAAAAAAAAwAYCAAGIAcAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0AAAAAAA="
+  },
+  "hamate_r": {
+   "triangles": 536,
+   "marked": 259,
+   "on": "/+f///1///9/J909x3///8XwHAAAAAAAAAP///wDvjAAAAAAAAAAAAB/wAAAAfv9YAbA/MP///9H///7AP8ALAEAAg=="
+  },
+  "hip_bone_r": {
+   "triangles": 3788,
+   "marked": 214,
+   "on": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAABAA3V/AAAAD5NAAAIOAgAAAAAAAAAABkAArkAAAAAZAPyAAAAAAABADB/2wBwPAACUAYAAAOAFnAfcAAAAJ0AAAP8wAEAAA/AAAADfwAAAP0H8AA8AAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADGOwAAAAAABzgAAAAAAAAAAD+gAAAAAEFAAAAAAADYAAIAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAESAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAACgYcEAAAAAAN+3AAAAAAA"
+  },
+  "humerus_r": {
+   "triangles": 4280,
+   "marked": 899,
+   "on": "0/wED/8AAd/AACt/rP/AB48Hh/wB/z/z/77/gAeAAAP+f/8f4gAAP/////4A/+///+MBQAAAAAA////+Ab4H8eAAAAf//AG+AAHAA9+4AAAAAf///+vDACD+AAAAAAAAAAP/////////8s7+QIA4DAAAAAAAAAAAAAAAP/+/nh8/AB/gAAAAAAAAAAAAAAAAAADww4YAAPAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAYUAAAAAAAAAAAxnwAAABoAAAAADAAEVv/gAAAAwAAACAI+P//8AAAgAQADAAAAHgABC/Hb///AQAAAAQlAAAAAAAADAAB///////+I8AC/9/+///////////////////4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//9P3/fSrYAAAAAAAAAAAAAAAAAAWPvAAAAAAAAAAMAg5+CAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAUAIAAAAAAAAAAAAAAAAAAAAAAAAH0AAAAAAAAAAAAA=="
+  },
+  "intermediate_cuneiform_r": {
+   "triangles": 444,
+   "marked": 165,
+   "on": "mLPAMTigB/vBe7Fnex7/1//x58gZW//y0ZgAEA54P9AAAAALvwAADT4AAAAAABgAAAAAAAAM4WA="
+  },
+  "lateral_cuneiform_r": {
+   "triangles": 638,
+   "marked": 267,
+   "on": "lHXvAAD+Pgd3/8////0P/B//////////99V8eAk8O+5Yf+AAAD47fYPgBjgEAAAAAAAAAASP8cAjAAAAAAAAAAAAAACAQAAAACo8HgPodxw="
+  },
+  "lunate_r": {
+   "triangles": 2088,
+   "marked": 1530,
+   "on": "/AAA/AA/AAAA//A//AA/AA/AA//A//////AAA//A///////////AAAAAAA//AA////AAAAAA///AAA//A//A/AAA/AAAAA/A/AA//A//////////////////////AAA/A//AA/A//////////////////////////////////////////////////////////////////////////////A////////AAA/A////////////////////////A////A/A//AA///A///////////////////////////////////A/AA///AA///A///////AAA/AAAA/AAAAA/A/AA/A/////"
+  },
+  "medial_cuneiform_r": {
+   "triangles": 992,
+   "marked": 160,
+   "on": "BAAAAAGAAAAAgMAAAgAABiIAAAAAAAAAy7gACYAAAAAAAAAAAAAKwf/IAIKGYAAHA//+9+zAA2BAAAAAABEMEAX5OAHwOZECAJHBg4A/+/wAIgAAAAHgDiQAAAAAAAAAAAAAAAAAAAAE4AAAAAAAQgAAAAAAAAAAAAAAAA=="
+  },
+  "metacarpal_1_r": {
+   "triangles": 682,
+   "marked": 340,
+   "on": "dYANv//wAACL////AH3//8B//+j//wcP/+AH//8H/4ACH3+Hj/4B//UAAB////wAAAgAYhAAHwD/wEQP//P3v//+PFf5/RBpAAEcAAAAAAAAAABAA8A="
+  },
+  "metacarpal_2_r": {
+   "triangles": 764,
+   "marked": 220,
+   "on": "AEAD5bsQ8BwP+w3+OT/B//oAD/8AAD//9wA//+AAAAAAAAH54AP8AHwDtJ+EAAAAAAAAVh+CAAAAAAAH/EFgAAAAAAAPPueAAAAAAPHKDAADk0AAAAAAAGIAAAAKAAAA"
+  },
+  "metacarpal_3_r": {
+   "triangles": 708,
+   "marked": 140,
+   "on": "OAAADyAAwYACABCg5wAAAAAAAAC3+AHPcAAPAAAAAAAAAAf/+MOgAABHc0P+AD+ADL//+AAAAAAAAAAAAAAAD6mAP5kAAAAAAAAAKAABgAAAAAAAAAAAAAA="
+  },
+  "metacarpal_4_r": {
+   "triangles": 642,
+   "marked": 100,
+   "on": "C/IAAAAAAAAAAAAUfREqAAAAAAAAAAAAAAAGAAAAGAJwAH/AAAAAAAAAACBF/3+gAAAAABAMyA/AAAtgEPfgAAADL/hAAAAAAAAAAAAAAAAA"
+  },
+  "metacarpal_5_r": {
+   "triangles": 512,
+   "marked": 155,
+   "on": "7x27+AD7/wBAAAAdvPf4EgAAAAPx8DAAOQAAABwAAADACAAGAAQCBeGAD3s1AC2IAAfD/zOB/g3oAAEBAgwAAA=="
+  },
+  "metatarsal_1_r": {
+   "triangles": 1088,
+   "marked": 340,
+   "on": "AAAAAAAKAABh8AAAAIgB//jg/P/gAAAAAAAAXoA/3/AYYAAAAAAANP//7z////7NXAAAACIQD/4eHm8AAAAAAAABHAP/vwj//3f74fsAAAAAAAAACgSe//v/8h4AAAAAAAAB+YH//9KAAAAAAAABgBIh///oAAAH/C8MgAAgAAAAAAAAAAAAAA=="
+  },
+  "metatarsal_2_r": {
+   "triangles": 690,
+   "marked": 179,
+   "on": "7/29EAAACPh//oAMIAAAAAAAAB+AOAAAAAACJgAP/wB//v3An//9mAAAAAAAAAAAAH/+T/YHwAAAAAAAAAAf4YYF6gAAAAAAAAgtIAAAAADAPgAAAAAA"
+  },
+  "metatarsal_3_r": {
+   "triangles": 814,
+   "marked": 137,
+   "on": "A9wPEAAf2f+AAAAAAAAAABDADf+//gADA0AAAAAAAAAAAAAAAABMgG/d3DAAAAAAAAEDwD//8WAgAAAAAAAAAAHOCwgAAAAAAAAABKkQAQIACAAAAAAAAAEAAAAAAAAAAAADAQAA"
+  },
+  "metatarsal_4_r": {
+   "triangles": 834,
+   "marked": 172,
+   "on": "AAAAAAADj//7G+KgAAAAAAAAAAAAAAAAAA//4QAAAAAAAAAAAgn///+n/5//EAAAAAGP/4////D0BAD4AMIAAAAAAAAAAAAAAIaAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAARgAAANHwA"
+  },
+  "metatarsal_5_r": {
+   "triangles": 894,
+   "marked": 236,
+   "on": "AAAAAAAAAAAAAAAAAAAAP+4h+PfnAAAAAAAAAAAAAAAFn//+B/7+fewAAAAABFf9Phj+PAAAC+f/0nw/wAAAAAAAAAAAAABgACgB6AKATX4hwBf34/////wIAwAAAAAAAAAAAAByAAAD5wAQAAAAgA=="
+  },
+  "middle_phalanx_2_r": {
+   "triangles": 382,
+   "marked": 116,
+   "on": "/7+gOAAAAAOoAg//+WAAAEB////QAAA///vTgAAAAAAAPhisGcAAAAAAAAAAAAAA"
+  },
+  "middle_phalanx_3_r": {
+   "triangles": 400,
+   "marked": 73,
+   "on": "gAAAAHAGP/4ARAAAAAAAAAA181/2UAAAAAAd+BJ7ucEAAAAAAAAAMQAAAAAAAAAAAAA="
+  },
+  "middle_phalanx_4_r": {
+   "triangles": 448,
+   "marked": 133,
+   "on": "wAp5DjgAAAAAEFyIy//8C5gAAA7M3/f/9QgAAAD8QP96f4OQAAAAAAAAAAAD8wSb8AAAAAAAAAA="
+  },
+  "middle_phalanx_5_r": {
+   "triangles": 216,
+   "marked": 39,
+   "on": "wCQEyAPuwBKAfwWhAABAAAFxAAAAAAAAAAAA"
+  },
+  "middle_phalanx_hand_2_r": {
+   "triangles": 314,
+   "marked": 85,
+   "on": "AQAAv/B/75AAAU7KCAAD1/+AAHwEAXzogDcBs4QAAAAAAAAAAAAAAA=="
+  },
+  "middle_phalanx_hand_3_r": {
+   "triangles": 360,
+   "marked": 87,
+   "on": "6AgAB/+IABgAAAAAQfH+YA8AAATsi/kgAP/gOAAAADwB4A/EgAAAAAAAAAAA"
+  },
+  "middle_phalanx_hand_4_r": {
+   "triangles": 446,
+   "marked": 162,
+   "on": "Ol/wgABT//9/1+P8AAAf4f//XFsC2AABA9D///3/8ADfBKgAAAAAAAAchgACNgAAAAAAAAAEAAA="
+  },
+  "middle_phalanx_hand_5_r": {
+   "triangles": 292,
+   "marked": 73,
+   "on": "AIAA07AAAAPoAIBxeYCAAiAAA4ABn9/sX/u4lwAAAAAAAAAAAA=="
+  },
+  "navicular_r": {
+   "triangles": 732,
+   "marked": 254,
+   "on": "+/6QAAAAAAADMAAKYYfvjAAANEbADf/8gQDiB///Un6ldbH////f///f/VC/8f///MT+gAAAW5fgAgAAAAAgAAABeugIdAAAEAAAIAAAAAAAAAAAAAAAQAAYAAA="
+  },
+  "patella_r": {
+   "triangles": 276,
+   "marked": 105,
+   "on": "UCxmJEiCtwDv1CBP/mGCCAAzf12JB56BoHj7APnCCBAAIAA="
+  },
+  "pisiform_r": {
+   "triangles": 1668,
+   "marked": 72,
+   "on": "AAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAA//AAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "proximal_phalanx_1_r": {
+   "triangles": 532,
+   "marked": 119,
+   "on": "DQcfdgAAAF4Ah5AAAAABCAO7AwOIBJ9UYAAQB8OwAAAA7UB/7YACwgAAAAAegJ+YgAAAQSTxsgAAAAAAAAAAAAAAAA=="
+  },
+  "proximal_phalanx_2_r": {
+   "triangles": 426,
+   "marked": 136,
+   "on": "fnE5wDrX4CzAAAAAAAAYBiP//gAAADGXw8b4AAAAAe/8rkA4CB4EAAAAAf7MACGAB/AAA8zA"
+  },
+  "proximal_phalanx_3_r": {
+   "triangles": 460,
+   "marked": 118,
+   "on": "AAAAAAAAAAAAPw0E/c1AAAAAAGAAL7//tcBgAAAAAAAE4Y//+H7NAAAACUHDfgAAAHpZoAA6AAQAAA=="
+  },
+  "proximal_phalanx_4_r": {
+   "triangles": 460,
+   "marked": 128,
+   "on": "AAAB7//l//AgAAAAAAAAAAxB8yf/AAAAAAAE//ZgAAAQSII//v///0QogAAAAAAAAChKEMAAAAAAAA=="
+  },
+  "proximal_phalanx_5_r": {
+   "triangles": 516,
+   "marked": 84,
+   "on": "AAAAAAABQEIdv/rQBIAAAAAAAJ83wQAAAAO//lggAAAAAAAAAETzaAAQAAAAAAAAUAGAAAAAAAAPggwAAAAAAAA="
+  },
+  "proximal_phalanx_hand_1_r": {
+   "triangles": 328,
+   "marked": 107,
+   "on": "VRfv/MH/p/gAwPG7/gDc8AAAEAOxlfMAAAEDgADwJGUAAMAAAAAMIAA="
+  },
+  "proximal_phalanx_hand_2_r": {
+   "triangles": 414,
+   "marked": 120,
+   "on": "imAE78P/+/1AsCBvXeAAAAAAAH/f/8Ac/AAA8xKBwAAAAAiBAAaAABB7kAAAAAEAEAAAAA=="
+  },
+  "proximal_phalanx_hand_3_r": {
+   "triangles": 440,
+   "marked": 130,
+   "on": "YFgAAAAUAfyIH94wAAAAAAAADQAfz+P3AH//v/AAAf///yiAAAAAAIAA8wfT8iAAAAAAAAAAAA=="
+  },
+  "proximal_phalanx_hand_4_r": {
+   "triangles": 368,
+   "marked": 122,
+   "on": "L8AACHbAAAAIeHv9ne8+AGAAAD/7/ywAAAAKCIIq+f/QAAAAAAABf/yUAwAGAA=="
+  },
+  "proximal_phalanx_hand_5_r": {
+   "triangles": 560,
+   "marked": 121,
+   "on": "fgAAA8AAABwAAA8wBwAAAbgnPz//9AAAAAAAAAAAe36d/wuH/+J/y1QAAAAAAAAAAAAAA4AAAAAAAOAAAAAAAAAAAAAAAA=="
+  },
+  "radius_r": {
+   "triangles": 784,
+   "marked": 273,
+   "on": "AAP5+ADh8B+KAAALAf/+CE3gBgEAAB//AD3cgAABAAAAAAAAAAAAAAAHAA4AAAAAAAAAAPg/////+AAAIf3//+AAAAAwv//Z///4AAD////////+AAAO5fBRwAAAAAAAAAA="
+  },
+  "scaphoid_r": {
+   "triangles": 390,
+   "marked": 297,
+   "on": "///1X//////zv/////////8v/v///+4d1//99N/x7f/fKv+4lGTzyAv2jSeJqXZ4AA=="
+  },
+  "sesamoids_foot_r": {
+   "triangles": 290,
+   "marked": 59,
+   "on": "AAAAAAAAAAGcfsICMAAbLiuiMAwBwMwAAEIAAAAAAAIWRngRgA=="
+  },
+  "talus_r": {
+   "triangles": 1350,
+   "marked": 449,
+   "on": "AAAACD4EiAMf/iBAHs4Av55/yFgAPsj8MAAeDwln/+AA//8P0ATAAAAAAAoAC/PjCAAAAfIEwAT//+IAD/4hAAAAAAAAAABeHv4AAAAAIvfgwAAB/QQASYwAAAAAAAGQAgECHIAAEgAAAAAAACP/UBDoAAAED/MAA5AAAAAL/+gAYAAAAAAAAASQDgAAAAAH/f/o+eAAIYAOcfz//+///5//////7///wA=="
+  },
+  "tibia_r": {
+   "triangles": 1670,
+   "marked": 219,
+   "on": "AAAAAAYkIAAAAAAAAAAABoPEABYAEAAAAAAAAAAAAAAQ48Xv/eAALPgAAAAAAAAAAA+EP4xC4XAAAWwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAr89gAAAAAAAAAAD+EFxRcT4MgAAAAAAAAAAAAAAAAAAD/8t/+fsA/mIAAAAAAAAAAAAAAAAAAAAAAcA9EAAAAAAAACABiJ4YffAgAADAmCPQAAAAAAAAAAEQAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHiAA="
+  },
+  "trapezium_r": {
+   "triangles": 500,
+   "marked": 69,
+   "on": "DAEEJ+AAAADrwAAAAAF8HwAJQABhAncAACAAAAAAAPACAEAAAAAAAAAAABBAAAAABAAEAQgEF7wAAABgAAAQ"
+  },
+  "trapezoid_r": {
+   "triangles": 364,
+   "marked": 285,
+   "on": "mf/8w/+/9Pw///////y/4MHh////H9j/dMf////1iJ////B2///PvgL///9/0A=="
+  },
+  "triquetrum_r": {
+   "triangles": 176,
+   "marked": 76,
+   "on": "/5L/UEqf18BAE844q/+D6QhAAAAADQ=="
+  },
+  "ulna_r": {
+   "triangles": 904,
+   "marked": 265,
+   "on": "AAAAAAQBgMABAAAAEAEXz5RoAAAAAAAAAAAACMEPgf8/wc5T4AAAA4AH4AQEAAAAAAAAAAAAAAAAAY5wAgf8QiP9dkDv/7/4hAAAAAAAAAAACADZcnf//////+Y4EcBH48//AAAAAAAjm86eQy//gAA="
+  }
+ }
+}

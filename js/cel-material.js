@@ -277,7 +277,9 @@ void main() {
   // (with uCavShow 0 there are no dark spots: an inside seen through a hole takes the shade)
   // a tissue's mottle (marrow: islands of fat in red marrow, a little unevenness in yellow marrow)
   if ( uMottle > 0.0 ) {
-    vec3 q = vMPos * uMottleScale;
+    // (the noise is turned out of the level of the cut and bent a little, so that its blotches show no squares or rows)
+    vec3 q = mat3( 0.0, 0.8, 0.6, - 0.8, 0.36, - 0.48, - 0.6, - 0.48, 0.64 ) * vMPos * uMottleScale;
+    q += 0.8 * vec3( vnoise( q * 1.6 + 5.0 ), vnoise( q * 1.6 + 23.0 ), vnoise( q * 1.6 + 47.0 ) );
     float m = vnoise( q ) * 0.65 + vnoise( q * 2.7 + 11.0 ) * 0.35;
     col = mix( col, col * uMottleTint, smoothstep( 0.45, 0.75, m ) * uMottle );
   }

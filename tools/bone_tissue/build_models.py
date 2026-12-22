@@ -16,6 +16,10 @@ import math
 import os
 import sys
 
+os.environ.setdefault('OMP_NUM_THREADS', '1')          # four regions are built at once: numpy must not split each further
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 from shapely.affinity import rotate as s_rotate, translate as s_translate, scale as s_scale
 from shapely.geometry import Polygon, Point, LineString, box
@@ -23,18 +27,20 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
-from long_cut import SPECS, long_bone_cut
+from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
-from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
+from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEVELS = {
     # turn segments, profile step (m), spongy hole spacing (m), hole sides, tube sides
     # tol: polygons simplified to this (m); inner: turn segments of parts hidden inside the bone
+    # round: the small bones' facets longer than this are split and rounded (m, at their drawn size)
+    # seam: the longest side of a triangle across the border of the joint cartilage (m, at the drawn size)
     # trab, strut: spongy bone's spaces (Voronoi seed spacing) and strut width, m
-    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
-    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
-    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
+    'low': dict(nseg=16, inner=6, dy=0.005, hole=0.0085, hsides=7, tsides=5, ring=20, tol=0.0005, round=0.012, seam=0.005, trab=0.0058, strut=0.0019, trab_sp=0.0036, trab_st=0.0008, lamellae=6, canaliculi=False, cell=(4, 2)),
+    'medium': dict(nseg=24, inner=8, dy=0.0035, hole=0.007, hsides=8, tsides=6, ring=28, tol=0.0003, round=0.009, seam=0.0035, trab=0.0048, strut=0.0016, trab_sp=0.0031, trab_st=0.0007, lamellae=8, canaliculi=False, cell=(5, 3)),
+    'full': dict(nseg=36, inner=10, dy=0.0025, hole=0.006, hsides=9, tsides=8, ring=36, tol=0.00018, round=0.006, seam=0.0025, trab=0.0040, strut=0.0014, trab_sp=0.0027, trab_st=0.0006, lamellae=11, canaliculi=True, cell=(6, 3)),
 }
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
@@ -492,12 +498,22 @@ for _bone, _spec in SPECS.items():
     _glb = ARM_GLB if _spec['limb'] == 'upper' else GLB
     PLACE[_bone] = translate(0.0, 0.0, 0.0)
     PLACE[_bone + '_front'] = translate(_spec['gap'], 0.0, 0.0)
+    if _spec.get('lying'):       # the clavicle lies as in the body, sternal end on the right: its lower half below, front edge down, and the upper half opened up above it, as if hinged at the back
+        PLACE[_bone] = rot_z(-math.pi / 2)
+        PLACE[_bone + '_front'] = rot_z(-math.pi / 2) @ translate(-_spec['gap'], 0.0, 0.0)
     REGIONS['cut_' + _bone] = [
         (_bone, lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s), 23),
         (_bone + '_front', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, half='front'), 23)]
     if _spec.get('window'):      # a thin bone: one end of the same cut enlarged beside the halves
         PLACE[_bone + '_piece'] = translate(_spec['piece_x'], 0.0, 0.0)
         REGIONS['cut_' + _bone].append((_bone + '_piece', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, window=s['window']), 23))
+# the rays of the hand and foot (a metacarpal or metatarsal with its finger's or toe's bones): cut_hand_1..5, cut_foot_1..5
+for _limb, _g, _foot in (('hand', ARM_GLB, False), ('foot', GLB, True)):
+    for _n in range(1, 6):
+        _k = f'{_limb}_{_n}'
+        PLACE[_k], PLACE[_k + '_front'] = translate(0.0, 0.0, 0.0), translate(0.11, 0.0, 0.0)
+        REGIONS['cut_' + _k] = [(_k, lambda lv, rng, g=_g, n=_n, f=_foot: ray_cut(lv, rng, g, n, f), 29),
+                                (_k + '_front', lambda lv, rng, g=_g, n=_n, f=_foot: ray_cut(lv, rng, g, n, f, 'front'), 29)]
 PIECE_OF = {}
 PIECE_BOX = {}
 
@@ -535,31 +551,38 @@ ORDER = {
 }
 
 
+def build_region(region):
+    out_dir = os.path.join(ROOT, 'models', region)
+    os.makedirs(out_dir, exist_ok=True)
+    rep_all = {}
+    for level in LEVELS:
+        parts = build(level, region)
+        order = ORDER.get(region) or [p for p in LONG_ORDER if p in parts]
+        missing = set(order) ^ set(parts)
+        assert not missing, (region, missing)
+        rows = [(pid, parts[pid]) for pid in order]
+        path = os.path.join(out_dir, f'{region}_{level}.glb')
+        size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
+        rep = rep_all[level] = {'bytes': size, 'parts': {}}
+        for pid, m in rows:
+            rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
+                                 'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
+                                 'pieces': sorted(PIECE_OF.get((region, pid), []))}
+        if (level, region) in PIECE_BOX:
+            rep['piece_box'] = [round(float(v), 4) for v in np.concatenate(PIECE_BOX[(level, region)])]
+        rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
+        print(region, level, rep['triangles'], 'triangles', size, 'bytes')
+    return rep_all
+
+
 def main():
     rp = os.path.join(os.path.dirname(__file__), 'models_report.json')
     only = sys.argv[1:]          # region ids to rebuild; none = all
     report = json.load(open(rp)) if only else {}
-    for region in (only or REGIONS):
-        out_dir = os.path.join(ROOT, 'models', region)
-        os.makedirs(out_dir, exist_ok=True)
-        report[region] = {}
-        for level in LEVELS:
-            parts = build(level, region)
-            order = ORDER.get(region) or [p for p in LONG_ORDER if p in parts]
-            missing = set(order) ^ set(parts)
-            assert not missing, (region, missing)
-            rows = [(pid, parts[pid]) for pid in order]
-            path = os.path.join(out_dir, f'{region}_{level}.glb')
-            size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
-            rep = report[region][level] = {'bytes': size, 'parts': {}}
-            for pid, m in rows:
-                rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
-                                     'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
-                                     'pieces': sorted(PIECE_OF.get((region, pid), []))}
-            if (level, region) in PIECE_BOX:
-                rep['piece_box'] = [round(float(v), 4) for v in np.concatenate(PIECE_BOX[(level, region)])]
-            rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
-            print(region, level, rep['triangles'], 'triangles', size, 'bytes')
+    ids = only or list(REGIONS)
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:      # each region is built on its own
+        for region, rep_all in zip(ids, pool.map(build_region, ids)):
+            report[region] = rep_all
     with open(rp, 'w') as f:
         json.dump(report, f, indent=1)
 

@@ -129,6 +129,50 @@
   {
    "id": "cut_ulna",
    "url": "content/cut_ulna/pack.json"
+  },
+  {
+   "id": "cut_hand_1",
+   "url": "content/cut_hand_1/pack.json"
+  },
+  {
+   "id": "cut_hand_3",
+   "url": "content/cut_hand_3/pack.json"
+  },
+  {
+   "id": "cut_foot_1",
+   "url": "content/cut_foot_1/pack.json"
+  },
+  {
+   "id": "cut_foot_3",
+   "url": "content/cut_foot_3/pack.json"
+  },
+  {
+   "id": "cut_hand_2",
+   "url": "content/cut_hand_2/pack.json"
+  },
+  {
+   "id": "cut_hand_4",
+   "url": "content/cut_hand_4/pack.json"
+  },
+  {
+   "id": "cut_hand_5",
+   "url": "content/cut_hand_5/pack.json"
+  },
+  {
+   "id": "cut_foot_2",
+   "url": "content/cut_foot_2/pack.json"
+  },
+  {
+   "id": "cut_foot_4",
+   "url": "content/cut_foot_4/pack.json"
+  },
+  {
+   "id": "cut_foot_5",
+   "url": "content/cut_foot_5/pack.json"
+  },
+  {
+   "id": "cut_clavicle",
+   "url": "content/cut_clavicle/pack.json"
   }
  ]
 }

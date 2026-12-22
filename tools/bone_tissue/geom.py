@@ -84,6 +84,13 @@ def rot_x(a):
     return m
 
 
+def rot_z(a):
+    c, s = math.cos(a), math.sin(a)
+    m = np.eye(4)
+    m[0, 0], m[0, 1], m[1, 0], m[1, 1] = c, -s, s, c
+    return m
+
+
 def scale(k):
     m = np.eye(4)
     m[0, 0] = m[1, 1] = m[2, 2] = k
@@ -128,8 +135,9 @@ def _ring_normals(ring, smooth_deg):
     return en, start, end
 
 
-def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls=True):
-    """shape: shapely (Multi)Polygon in the (u, v) plane; the solid runs from w = z0 to w = z1.
+def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls=True, outer=True):
+    """shape: shapely (Multi)Polygon in the (u, v) plane; the solid runs from w = z0 to w = z1 (outer False: without the
+    walls along its outer edge, which another surface closes).
     frame: 4x4 mapping (u, v, w) to model space (default: u = x, v = y, w = z)."""
     out = Mesh()
     for poly in polys_of(shape):
@@ -143,8 +151,8 @@ def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls
             p = np.column_stack([verts, np.full(nv, z0)])
             out.add(Mesh(p, np.tile([0, 0, -1.0], (nv, 1)), tris[:, [0, 2, 1]]))
         if walls:
-            rings = [np.asarray(poly.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in poly.interiors]
-            for ring in rings:
+            rings = [np.asarray(poly.exterior.coords)[:-1]] if outer else []
+            for ring in rings + [np.asarray(r.coords)[:-1] for r in poly.interiors]:
                 out.add(_wall(ring, z0, z1, smooth_deg))
     if frame is not None:
         out = out.transformed(frame)
@@ -335,20 +343,12 @@ def write_glb(path, parts, copyright_text):
         views[v]['byteStride'] = 12
         accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
         attrs['NORMAL'] = len(accessors) - 1
-        col = np.full((n, 4), 65535, np.uint16)
-        v = view(col.tobytes(), 34962)
-        views[v]['byteStride'] = 8
-        accessors.append({'bufferView': v, 'componentType': 5123, 'count': n, 'type': 'VEC4', 'normalized': True})
-        attrs['COLOR_0'] = len(accessors) - 1
-        v = view(nrm.tobytes(), 34962)
-        views[v]['byteStride'] = 12
-        accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC3'})
-        attrs['_SNORMAL'] = len(accessors) - 1
-        aux = np.ones((n, 4), np.float32)
-        v = view(aux.tobytes(), 34962)
-        views[v]['byteStride'] = 16
-        accessors.append({'bufferView': v, 'componentType': 5126, 'count': n, 'type': 'VEC4'})
-        attrs['_AUX'] = len(accessors) - 1
+        attrs['_SNORMAL'] = attrs['NORMAL']        # the shape normal is the surface normal here: stored once
+        # COLOR_0 and _AUX are 1 everywhere in a code-made piece: one 8-bit accessor serves both
+        v = view(np.full((n, 4), 255, np.uint8).tobytes(), 34962)
+        views[v]['byteStride'] = 4
+        accessors.append({'bufferView': v, 'componentType': 5121, 'count': n, 'type': 'VEC4', 'normalized': True})
+        attrs['COLOR_0'] = attrs['_AUX'] = len(accessors) - 1
         idx = m.tri.reshape(-1)
         if n < 65536:
             data, ct = idx.astype(np.uint16).tobytes(), 5123

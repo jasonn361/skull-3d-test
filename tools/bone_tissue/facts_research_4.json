@@ -1,0 +1,514 @@
+{
+ "about": "Facts shown only in some cut views (where: region ids; not_in: facts of the shared cards that a view leaves out, and why), and what these drawings follow (measures). Read 2026-12-22.",
+ "facts": [
+  {
+   "id": "f.bc_epiphysis.hand_2_5",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_2",
+    "cut_hand_3",
+    "cut_hand_4",
+    "cut_hand_5"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn tay II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón tay cũng chỉ có một, ở phía nền.",
+    "en": "The second to fifth metacarpals have only one epiphysis that forms separately, at the head; the finger bones also have only one, at the base."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.hand_2_5",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_2",
+    "cut_hand_3",
+    "cut_hand_4",
+    "cut_hand_5"
+   ],
+   "text": {
+    "vi": "Đường đầu xương nằm gần chỏm của xương đốt bàn tay II đến V và gần nền của các đốt ngón tay.",
+    "en": "The epiphyseal line lies near the head of the second to fifth metacarpals and near the base of the finger bones."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.hand_1",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_1"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn tay I và các đốt ngón tay cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "en": "The first metacarpal and the bones of the thumb have only one epiphysis that forms separately, at the base."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.hand_1",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_1"
+   ],
+   "text": {
+    "vi": "Đường đầu xương nằm gần nền của xương đốt bàn tay I và gần nền của các đốt ngón tay cái.",
+    "en": "The epiphyseal line lies near the base of the first metacarpal and near the base of the bones of the thumb."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.foot_2_5",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_2",
+    "cut_foot_3",
+    "cut_foot_4"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón chân cũng chỉ có một, ở phía nền.",
+    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head; the toe bones also have only one, at the base."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.foot_2_5",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_2",
+    "cut_foot_3",
+    "cut_foot_4"
+   ],
+   "text": {
+    "vi": "Đường đầu xương nằm gần chỏm của xương đốt bàn chân II đến V và gần nền của các đốt ngón chân.",
+    "en": "The epiphyseal line lies near the head of the second to fifth metatarsals and near the base of the toe bones."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.foot_1",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_1"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn chân I và các đốt ngón chân cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "en": "The first metatarsal and the bones of the big toe have only one epiphysis that forms separately, at the base."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.foot_1",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_1"
+   ],
+   "text": {
+    "vi": "Đường đầu xương nằm gần nền của xương đốt bàn chân I và gần nền của các đốt ngón chân cái.",
+    "en": "The epiphyseal line lies near the base of the first metatarsal and near the base of the bones of the big toe."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "radiopaedia-phalanges-foot",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.foot_5",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_5"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
+    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.foot_5",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_5"
+   ],
+   "text": {
+    "vi": "Ở xương đốt bàn chân II đến V, đường đầu xương nằm gần chỏm.",
+    "en": "In the second to fifth metatarsals the epiphyseal line lies near the head."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.clavicle",
+   "about": "bc_articular_cartilage",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Sụn khớp phủ hai mặt khớp của xương đòn: diện khớp ức ở đầu trong và diện khớp cùng vai ở đầu ngoài.",
+    "en": "Articular cartilage covers the clavicle's two joint surfaces: the sternal articular surface at its inner end and the acromial facet at its outer end."
+   },
+   "sources": [
+    "wp-sternoclavicular",
+    "tma-sternoclavicular",
+    "tma-acromioclavicular",
+    "radiopaedia-acromioclavicular"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.clavicle_function",
+   "about": "bc_articular_cartilage",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Sụn khớp làm mặt khớp trơn nhẵn, giảm ma sát khi xương đòn cử động.",
+    "en": "Articular cartilage makes the joint surfaces smooth and cuts friction when the clavicle moves."
+   },
+   "sources": [
+    "tma-synovial-joint",
+    "tyh-khop"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.clavicle",
+   "about": "bc_compact_bone",
+   "kind": "shape",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Lớp xương đặc của xương đòn dày ở phần giữa và mỏng dần về hai đầu.",
+    "en": "The clavicle's compact bone is thick in the middle of the bone and gets thinner toward both ends."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-morphometry-2016",
+    "clavicle-distal-2019"
+   ]
+  },
+  {
+   "id": "f.bc_red_marrow.clavicle",
+   "about": "bc_red_marrow",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Xương đòn là một trong những xương vẫn còn tủy đỏ ở người trưởng thành.",
+    "en": "The clavicle is one of the bones that still contain red marrow in adults."
+   },
+   "sources": [
+    "kh-redmarrow",
+    "hwang-2007"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.clavicle",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Đường đầu xương của xương đòn nằm ở đầu ức.",
+    "en": "The epiphyseal line of the clavicle lies at its sternal end."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-physis-2020"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.clavicle_age",
+   "about": "bc_epiphyseal_line",
+   "kind": "development",
+   "depth": "extra",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Sụn đầu xương ở đầu ức của xương đòn thuộc loại đóng muộn nhất cơ thể, vào khoảng 25 tuổi.",
+    "en": "The growth plate at the sternal end of the clavicle is among the last in the body to close, at about 25 years of age."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-physis-2020",
+    "radiopaedia-clavicle",
+    "wp-clavicle"
+   ]
+  },
+  {
+   "id": "f.bc_nutrient_foramen.clavicle",
+   "about": "bc_nutrient_foramen",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_clavicle"
+   ],
+   "text": {
+    "vi": "Trên xương đòn, lỗ nuôi xương hay gặp nhất ở mặt sau, đoạn giữa xương; ống nuôi xương chạy chếch về phía đầu cùng vai.",
+    "en": "On the clavicle the nutrient foramen is most often on the posterior surface, in the middle third of the bone; its canal slants toward the acromial end."
+   },
+   "sources": [
+    "gray-clavicle",
+    "clavicle-foramen-2021",
+    "clavicle-foramen-2024"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_articular_cartilage.identity": {
+   "views": [
+    "cut_clavicle"
+   ],
+   "why": "it says hyaline cartilage; for the clavicle's two joints the sources differ (fibrocartilage: TeachMeAnatomy, Kenhub; hyaline: Radiopaedia, World J Orthop 2017;8:536; both: Clin Anat, PMC12522086)"
+  },
+  "f.bc_articular_cartilage.avascular": {
+   "views": [
+    "cut_clavicle"
+   ],
+   "why": "vessels were found at the joint surfaces of the sternoclavicular joint (Barbaix 2000, cited in PMC12522086)"
+  },
+  "f.bc_nutrient_artery.branches": {
+   "views": [
+    "cut_clavicle"
+   ],
+   "why": "it names the marrow cavity; whether the clavicle has one is disputed (Standring 2016: in its medial two thirds; Moore, Gray: spongy bone in a compact shell), so none is drawn"
+  }
+ },
+ "sources": [
+  {
+   "id": "radiopaedia-metacarpal",
+   "title": "Metacarpal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metacarpal",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-metatarsal",
+   "title": "Metatarsal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metatarsal",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-phalanges-hand",
+   "title": "Phalanges of the hands",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-hands",
+   "lang": "en"
+  },
+  {
+   "id": "gray-phalanges-hand",
+   "title": "The phalanges of the hand (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_hand.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-phalanges-foot",
+   "title": "The phalanges of the foot (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_foot.html",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-phalanges-foot",
+   "title": "Phalanges of the feet",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-feet",
+   "lang": "en"
+  },
+  {
+   "id": "gray-clavicle",
+   "title": "The clavicle (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_clavicle.html",
+   "lang": "en"
+  },
+  {
+   "id": "wp-clavicle",
+   "title": "Clavicle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Clavicle",
+   "lang": "en"
+  },
+  {
+   "id": "wp-sternoclavicular",
+   "title": "Sternoclavicular joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sternoclavicular_joint",
+   "lang": "en"
+  },
+  {
+   "id": "tma-sternoclavicular",
+   "title": "The sternoclavicular joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/joints/sternoclavicular/",
+   "lang": "en"
+  },
+  {
+   "id": "tma-acromioclavicular",
+   "title": "The acromioclavicular joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/joints/acromioclavicular/",
+   "lang": "en"
+  },
+  {
+   "id": "tma-synovial-joint",
+   "title": "Synovial joint",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/the-basics/joints-basic/synovial-joint/",
+   "lang": "en"
+  },
+  {
+   "id": "tyh-khop",
+   "title": "Đại cương về hệ khớp - Giải phẫu Y Hà Nội",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/dai-cuong-ve-he-khop-giai-phau-y-ha-noi",
+   "lang": "vi"
+  },
+  {
+   "id": "radiopaedia-acromioclavicular",
+   "title": "Acromioclavicular joint",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/acromioclavicular-joint-1",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-clavicle",
+   "title": "Clavicle",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/clavicle",
+   "lang": "en"
+  },
+  {
+   "id": "hwang-2007",
+   "title": "Magnetic resonance imaging of bone marrow in oncology, Part 1. Skeletal Radiology 2007",
+   "publisher": "skeletal-radiology",
+   "url": "https://link.springer.com/article/10.1007/s00256-007-0309-3",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-physis-2020",
+   "title": "Hughes JL et al. The Clavicle Continues to Grow During Adolescence and Early Adulthood. HSS Journal 2020",
+   "publisher": "hss-journal",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7749897/",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-morphometry-2016",
+   "title": "Qiu X et al. Anatomical Study of the Clavicles in a Chinese Population. BioMed Research International 2016",
+   "publisher": "biomed-research-international",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4819086/",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-distal-2019",
+   "title": "Chen RE et al. What Regions of the Distal Clavicle Have the Greatest Bone Mineral Density and Cortical Thickness? A Cadaveric Study. Clinical Orthopaedics and Related Research 2019",
+   "publisher": "clinical-orthopaedics-and-related-research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6907295/",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-foramen-2021",
+   "title": "Variations in nutrient foramina of clavicle: a descriptive study. National Journal of Clinical Anatomy 2021",
+   "publisher": "national-journal-of-clinical-anatomy",
+   "url": "https://doaj.org/article/21c87dec4bec44bb852baa23a45d6fe2",
+   "lang": "en"
+  },
+  {
+   "id": "clavicle-foramen-2024",
+   "title": "Morphological and topographical anatomy of the nutrient foramen in the clavicle. International Journal of Anatomy, Radiology and Surgery 2024",
+   "publisher": "ijars",
+   "url": "https://doaj.org/article/4ff12fb464f44e3da31fc0bd286f4369",
+   "lang": "en"
+  }
+ ],
+ "notes": [
+  "Metatarsal growth plates distal except the first, proximal: also Mathis, Frame & Smith 1989 (cited on Wikipedia, Metatarsal bones).",
+  "Clavicle: the kind of its joint cartilage and a marrow cavity are disputed, so no card states either (not_in)."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (no card states these). wall = compact bone on one side as a part of the bone's width at its narrowest (long_cut.WALL_PART).",
+  "metacarpals": "Mid-shaft canal / wall in mm, men: 1st 5.92/1.74, 2nd 3.24/2.57, 3rd 3.32/2.29, 4th 2.90/1.86, 5th 3.84/1.66 (PMC11436343, table 4); narrowest canal side to side: index 3.1, middle 3.1, ring 2.6, little 3.7 (PMC9274869, CT of 108 hands).",
+  "finger_bones": "Narrowest canal, front view: first bones from 2.9 (little finger) to 4.8 (thumb), middle bones 2.5 (ring) to 3.4 (middle finger) (Hand 2026, doi 10.1177/15589447261453557, read as an abstract at globalresearchspace.com). Index, middle and ring first bones are set between these.",
+  "tip_bones": "The marrow cavity of the distal phalanx is small (ESSR 2017 poster P-0253, epos.myesr.org); that it has a canal: J Hand Surg 2015, 'Determining canal diameter of the distal phalanx' (pubmed 26026352, title only read). Same poster: marrow of hands and feet is fatty from about the first year.",
+  "metatarsals": "1st and 2nd at mid-shaft: canal 12.3 of 15.6 mm and 8.0 of 12.5 mm (PMC2899242, table 1, control feet); 5th at its narrowest: canal 4.22 of 9.08 mm (PMC10784331), 4.3 (doaj 389bed0ccd564ed89767c66aba57c478). The 3rd and 4th are set between the 2nd and the 5th.",
+  "toe_bones": "First bones, canal side to side: 7.83, 3.08, 2.47, 2.33, 2.62 mm for toes 1-5 (ACFAS 2018 SCI-506; doaj acd61f3d21c54801a8f9e12a7ecfc1fc, the same specimens). Big toe: little compact bone in both bones; lesser toes: narrow cavity in the first bones, thin walls in the tip bones, little toe's middle bone nearly square (J Am Podiatr Med Assoc 2015;105:141, mdpi.com/1930-8264/105/2/141). Middle bones 2-4: that they have a canal, from an implant technique guide (Zimmer Biomet Nextra); its width is an estimate.",
+  "little_toe_middle": "Growth end: two centres (Elsevier, citing Standring 2016) against 'always missing in the 5th toe' (PMC6132864): sources differ, none drawn. No source for a marrow cavity: drawn spongy throughout.",
+  "fifth_metatarsal_base": "Triangular surface cut obliquely for the cuboid, medial surface for the fourth, tuberosity on the lateral side (Gray via Wikipedia); cuboid facet, fourth metatarsal facet and tuberosity (Elsevier 16674).",
+  "trabeculae": "Thickness 0.16 mm, 0.13-0.19 (third metacarpal head, 10 people, PMC3828321), 0.19 (PMC5835784); finger joints 0.11-0.13 mm, 2.3-2.5 per mm (s13075-022-02907-6, table 2).",
+  "estimates": "Where the shaft and the marrow cavity begin and end, the walls and cavities of the tip bones and of the lesser toes' middle bones, and the roll given to each toe are read off the model or estimated; no source gives numbers. The cards say so (build_content.approx).",
+  "growth_lines": "Heights as parts of each bone's length, measured on X-rays of growing hands and feet: PMC5662865, PMC12862513, PMC13123376 (hand), PMC6701449, PMC6132864, PMC13272110 (foot) (values in long_cut.LINE_PART). Averages of a few people: the cards say that the place is approximate.",
+  "cartilage_mm": "Middle finger joint 0.40 (base of the middle bone, PMC6696865) and 0.43 (head of the first bone); metacarpal heads 0.41-1.10 in men, 0.36-1.03 in women (179 people, pubmed 33666159); third toe 0.26 and 0.28, 0.20 (read.qxmd.com 22051232); second metatarsal with the cuneiform 0.61 (scholars.uthscsa.edu, Human articular cartilage biomechanics of the second metatarsal). By MRI more: 0.8 for the finger joints, 1.2 for the knuckle (PMC10707289, table 3). None found for the big toe's first joint and the other small joints of the foot. The cards say that the thickness is approximate.",
+  "side_facets": "Between the bases of the metacarpals and of the metatarsals 2-5: facts_research_3.json, last points.",
+  "clavicle": {
+   "wall": "CT of 104 clavicles (PMC4819086, table 2, men), cut at eighths of the length from the sternal end: canal / whole section 220/364, 96/208, 68/168, 46/146, 55/155, 81/197, 132/259 mm2; on the app's bone this gives walls of 1.9, 2.3, 2.2, 2.4, 2.3, 2.4, 2.1 mm, while the same paper's figure 6 shows only about 0.8 and 0.9 mm at the first and last eighth. Share of bone at 30, 50 and 70% of the length 67, 75 and 78% (PMC6794202): 2.9, 2.7 and 3.3 mm. Near the acromial end 0.2-0.3 mm, at the conoid tubercle 0.7-0.9 mm (micro-CT, donors about 63 years old, 8 of 10 women: PMC6907295). Drawn between these (long_cut.CLAVICLE walls); the card says that the thickness is approximate.",
+   "spongy_bone": "Spongy bone in a compact shell, the shell much thicker in the middle (Gray); in the shaft 'the total amount of trabecular bone was minimal' (PMC6794202); canal narrowest in the middle (PMC4819086, PMC7609512). Drawn: plates at both ends, a sparse network in the middle, no marrow cavity as a part.",
+   "red_marrow": "Kenhub and Skeletal Radiology 2007 name the clavicle among the bones that keep red marrow; conversion to yellow marrow there 'was never complete' up to 37 years (Radiology 1993;188:159). Where in the bone it stays: no source, so it is drawn throughout.",
+   "growth_line": "Only at the sternal end; about 3.5 mm under the joint surface and parallel to it, read off CT and MRI of closing plates (PMC4999394 fig. 1, PMC10085911 fig. 2). The card says that the place is approximate.",
+   "foramen": "Posterior surface in 53% and 84%, middle third in 68% and 70% of clavicles, all directed to the acromial end (doaj 21c87dec4bec44bb852baa23a45d6fe2, 4ff12fb464f44e3da31fc0bd286f4369); 53% of the length from the sternal end (Surg Radiol Anat 2019, s00276-018-2169-z). Drawn at 50%.",
+   "cartilage": "No measured thickness found for either joint of the clavicle: 1 mm, as in the app's own cartilage layer. The card says that it is approximate."
+  }
+ }
+}
