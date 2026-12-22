@@ -125,6 +125,11 @@ def main():
         for end in j['ends']:
             row('articulates_at', end, jid, fact[f'f.{jid}.identity'])
 
+    for m, d in D.MUSCLES.items():
+        known.add(m)
+        ents.append({'id': m, 'layer': 'muscle', 'names': names(d), 'vi_status': 'checked'})
+        row('insertion', m, d['to'], fact[d['fact']]); row('innervated_by', m, d['nerve'], fact[d['fact']])
+
     # ---- tips
     tips = {}
     for cid, t in D.TIPS.items():

@@ -126,6 +126,12 @@ JOINTS = {
          'At the tympanostapedial syndesmosis the annular ligament ties the edge of the base of the stapes to the edge of the oval window.', [YHN, KH, GRAY])]},
 }
 
+# the two muscles of the ear bones: not drawn, named on the Relations tab (bone end, nerve, the fact that says both)
+MUSCLES = {
+    'muscle.tensor_tympani': {'vi': 'cơ căng màng nhĩ', 'en': 'tensor tympani', 'to': 'malleus.handle', 'nerve': 'nerve.mandibular', 'fact': 'f.malleus.tensor'},
+    'muscle.stapedius': {'vi': 'cơ bàn đạp', 'en': 'stapedius', 'to': 'stapes.neck', 'nerve': 'nerve.facial', 'fact': 'f.stapes.stapedius'},
+}
+
 GROUPS = {
     'middle_ear': {'vi': 'tai giữa', 'en': 'middle ear', 'la': 'auris media', 'facts': [
         ('list', 'parts', 'core', 'Tai giữa là khoang chứa khí nằm trong phần đá xương thái dương, giữa màng nhĩ và tai trong; trong khoang có chuỗi xương con. Mô hình này chỉ có ba xương con.',

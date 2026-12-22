@@ -255,6 +255,26 @@
    "vi_status": "checked"
   },
   {
+   "id": "muscle.tensor_tympani",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ căng màng nhĩ",
+    "vi_alt": [],
+    "en": "tensor tympani"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.stapedius",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ bàn đạp",
+    "vi_alt": [],
+    "en": "stapedius"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "temporal_bone.petrous_part",
    "layer": "bone",
    "external": true,
@@ -272,6 +292,26 @@
    "names": {
     "vi": "xương thái dương",
     "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.mandibular",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh hàm dưới",
+    "en": "mandibular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.facial",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh mặt",
+    "en": "facial nerve"
    },
    "vi_status": "checked"
   }
