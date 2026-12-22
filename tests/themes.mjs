@@ -146,14 +146,17 @@ if ( run( 'tokens' ) ) {
   const { ctx, page } = await open( '?section=skull&lang=vi', 'portrait' );
   const plain = {};
   for ( const b of BRIGHT ) { await setLook( page, 'default', b ); plain[ b ] = await tokens( page ); }
-  for ( const skin of SKINS ) for ( const b of BRIGHT ) {
+  // the look without a theme is measured too: her own picture can sit behind it
+  for ( const skin of [ 'default', ...SKINS ] ) for ( const b of BRIGHT ) {
     await setLook( page, skin, b );
-    const t = await tokens( page ), c = t.col, name = skin + ' ' + b, solid = c[ 'panel-solid' ];
+    const t = await tokens( page ), c = t.col, name = ( skin === 'default' ? 'no theme' : skin ) + ' ' + b, solid = c[ 'panel-solid' ];
     for ( const k of [ 'hl', 'hl-ink', 'accent', 'focus' ] ) if ( t.raw[ k ] !== plain[ b ].raw[ k ] ) fail( 'tokens', `${ name } changes --${ k } (${ t.raw[ k ] }, without a theme ${ plain[ b ].raw[ k ] })` );
     const pairs = [ [ 'text on a panel', c.text, solid, 7 ], [ 'muted text on a panel', c.muted, solid, 4.5 ], [ 'text on a pressed button', c[ 'on-text' ], c[ 'on-bg' ], 4.5 ], [ 'the blue link colour on a panel', c[ 'hl-ink' ], solid, 4.5 ], [ 'the focus ring on a panel', c.focus, solid, 3 ] ];
     // the see-through panel over the background's two colours
     for ( const g of [ 'bg1', 'bg2' ] ) { const p = over( c.panel, c[ g ] ); pairs.push( [ `text on a panel over --${ g }`, c.text, p, 7 ], [ `muted text on a panel over --${ g }`, c.muted, p, 4.5 ] ); }
-    for ( const [ what, a, bkg, min ] of pairs ) { const r = contrast( a, bkg ); if ( r < min ) fail( 'tokens', `${ name }: ${ what } ${ r.toFixed( 2 ) }:1 (needs ${ min }:1)` ); }
+    // ... and over the darkest and the lightest thing a picture can put behind it (scenery, her own picture)
+    for ( const [ g, under ] of [ [ 'black', [ 0, 0, 0 ] ], [ 'white', [ 255, 255, 255 ] ] ] ) { const p = over( c.panel, under ); pairs.push( [ `text on a panel over ${ g }`, c.text, p, 7 ], [ `muted text on a panel over ${ g }`, c.muted, p, 4.5 ] ); }
+    for ( const [ what, a, bkg, min ] of pairs ) { const r = contrast( a, bkg ); notes.push( `tokens ${ name }: ${ what } ${ r.toFixed( 2 ) }:1` ); if ( r < min ) fail( 'tokens', `${ name }: ${ what } ${ r.toFixed( 2 ) }:1 (needs ${ min }:1)` ); }
   }
   if ( page.problems.length ) fail( 'tokens', page.problems.join( '; ' ) );
   await ctx.close();
