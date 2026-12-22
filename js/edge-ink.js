@@ -348,29 +348,24 @@ float across( vec2 uv, float p, int k, float most ) {
 // one pixel further along the strand on either side (a strand two pixels wide is one, two or
 // three wide pixel by pixel). Under gThin it takes no line whatever the rest says: no more reads.
 float widthAt( vec2 uv, float p, int k0 ) {
-  float w = gCap; int kMin = 0;
-  for ( int n = 0; n < 4; n ++ ) {
-    int k = ( k0 + n ) & 3;
-    float len = across( uv, p, k, w );
+  float w = gCap, sum = 0.0, n = 1.0; int kMin = 0;
+  vec2 along = vec2( 0.0 );
+  for ( int m = 0; m < 6; m ++ ) {
+    bool beside = m >= 4;
+    if ( m == 4 ) {
+      if ( w >= gCap ) return w;
+      along = floor( D[ kMin + 2 ] + 0.5 ) * uTexel;
+      sum = w;
+    }
+    vec2 q = m == 4 ? uv + along : m == 5 ? uv - along : uv;
+    if ( beside && abs( partOf( tap( q ) ) - p ) > 0.002 ) continue;
+    int k = beside ? kMin : ( k0 + m ) & 3;
+    float len = across( q, p, k, beside ? gCap : w );
+    if ( beside ) { sum += len; n += 1.0; continue; }
     if ( len < w ) { w = len; kMin = k; }
     if ( w <= gThin ) return w;
   }
-  if ( w >= gCap ) return w;
-  vec2 along = floor( D[ kMin + 2 ] + 0.5 ) * uTexel;
-  float sum = w, n = 1.0;
-  for ( int side = 0; side < 2; side ++ ) {
-    vec2 q = uv + ( side == 0 ? along : - along );
-    if ( abs( partOf( tap( q ) ) - p ) > 0.002 ) continue;
-    sum += across( q, p, kMin, gCap ); n += 1.0;
-  }
   return sum / n;
-}
-float widthHere( vec2 uv ) { if ( gWC < 0.0 ) gWC = widthAt( uv, gPC, 0 ); return gWC; }
-// (measured once for the reads that meet the same strand close together; i: the direction of the
-// read, which is most often the way across a strand beside the pixel)
-float widthThere( vec2 at, float p, float r, int i ) {
-  if ( gPT != p || length( ( at - gAtT ) / uTexel ) > 1.5 * r ) { gPT = p; gAtT = at; gWT = widthAt( at, p, i ); }
-  return gWT;
 }
 ` ],
   [ `  for ( int i = 0; i < 8; i ++ ) { s[ i ] = tap( uv + stepOf( i, r ) * uTexel ); z[ i ] = dist( s[ i ] ); }
@@ -382,6 +377,38 @@ float widthThere( vec2 at, float p, float r, int i ) {
   if ( met ) for ( int i = 0; i < 8; i ++ ) if ( strand( s[ i ] ) ) read( s[ i ], p[ i ], z[ i ] );
   float ink = 0.0, nearSide = 0.0, same = 1.0;
   bool sc = uStrand > 0.0 && idc >= 2.0;
+  // The widths the reads below ask for: of the strand each one met (wT), and of the pixel's own
+  // (gWC). They are measured here, in one place: a graphics card puts a function's code in again
+  // wherever it is called, and called from each read's own branch this one alone made the shader
+  // take seconds to build. (i = 8: the pixel's own. Of a strand that several reads meet close
+  // together the width is measured once; i, the direction of the read, is most often the way
+  // across a strand beside the pixel)
+  float wT[ 8 ];
+  bool own = false;
+  if ( met || sc ) for ( int i = 0; i < 9; i ++ ) {
+    bool me = i == 8;
+    vec2 at = uv;
+    float q = gPC;
+    bool ask = own && gWC < 0.0;
+    if ( ! me ) {
+      ask = uStrand > 0.0 && p[ i ] >= 2.0;
+      if ( abs( p[ i ] - idc ) > 0.002 ) own = own || sc;
+      else if ( ask ) {
+        // (a strand's own surface: only where it passes in front of itself, see the last branch below)
+        int j = i < 4 ? i + 4 : i - 4;
+        float dz = zc - z[ i ], foot = min( zc, z[ i ] ) * uTanPx * length( stepOf( i, r ) );
+        ask = dz > 1.6 * foot && abs( p[ j ] - idc ) <= 0.002 && abs( z[ j ] - zc ) < 0.6 * dz;
+      }
+      at = uv + stepOf( i, r ) * uTexel;
+      q = p[ i ];
+      ask = ask && ( gPT != q || length( ( at - gAtT ) / uTexel ) > 1.5 * r );
+    }
+    if ( ask ) {
+      float w = widthAt( at, q, me ? 0 : i );
+      if ( me ) gWC = w; else { gPT = q; gAtT = at; gWT = w; }
+    }
+    if ( ! me ) wT[ i ] = gWT;
+  }
 ` ],
   [ `    if ( abs( s[ i ].r - idc ) > 0.002 ) {
 `, `    bool st = uStrand > 0.0 && p[ i ] >= 2.0;
@@ -391,14 +418,14 @@ float widthThere( vec2 at, float p, float r, int i ) {
   [ `      h = max( farSide, 0.62 * level );
 `, `      if ( st || sc ) {
         float kT = 1.0, kC = 1.0;
-        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, widthThere( uv + stepOf( i, r ) * uTexel, p[ i ], r, i ) );
-        if ( sc && dz < 1.4 * foot ) kC = smoothstep( gInW.x, gInW.y, widthHere( uv ) );   // (level with it or in front of it)
+        if ( st ) kT = smoothstep( uStrandW.x * r, uStrandW.y * r, wT[ i ] );
+        if ( sc && dz < 1.4 * foot ) kC = smoothstep( gInW.x, gInW.y, gWC );   // (level with it or in front of it)
         if ( sc && farSide > 0.0 ) {
           // the edge of something in front of the strand, or only what the strand lies on, rising
           // on this side? The second when the same part shows again right across the strand and
           // the strand is in front of the line between the two
           vec2 e = stepOf( i, r );
-          vec2 b = floor( - e / length( e ) * ( 1.5 * widthHere( uv ) + 2.0 ) + 0.5 );
+          vec2 b = floor( - e / length( e ) * ( 1.5 * gWC + 2.0 ) + 0.5 );
           float pb, zb;
           read( tap( uv + b * uTexel ), pb, zb );
           if ( abs( pb - p[ i ] ) <= 0.002 ) {
@@ -419,7 +446,7 @@ float widthThere( vec2 at, float p, float r, int i ) {
   [ `      h = step_ * goesOn;
 `, `      h = step_ * goesOn;
       // (a strand that passes in front of itself: by the width of the nearer stretch)
-      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, widthThere( uv + stepOf( i, r ) * uTexel, idc, r, i ) );
+      if ( st && h > 0.0 ) h *= smoothstep( uStrandW.x * r, uStrandW.y * r, wT[ i ] );
 ` ],
   [ `  float idc = c.r, zc = dist( c );
   float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
@@ -428,16 +455,23 @@ float widthThere( vec2 at, float p, float r, int i ) {
   float rOut = max( uReach * uPx, 1.0 ), rIn = max( rOut * 0.5, 1.0 );
   gPC = pc; gUnit = rIn; gInW = uStrandW.zw * rIn; gCap = max( uStrandW.y * rOut, uStrandW.w * rIn ); gThin = min( uStrandW.x, uStrandW.z ) * rIn;
 ` ],
-  [ `  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
-`, `  vec3 o = ring( uv, pc, zc, rOut, 1.0, near, zo );
+  // (both rings from one place too: the outer one, the creases, then the inner one)
+  [ `  float zo[ 8 ], zi[ 8 ];
+  vec3 o = ring( uv, idc, zc, rOut, 1.0, near, zo );
+`, `  float zi[ 8 ];
+  vec3 o, n;
 ` ],
   // (a strand is a smooth tube: no crease lines on it, so the reads of that step are all of the
   // pixel's own part, which is no strand, and the step stands as it is)
   [ `  bool part = idc < 0.999 && uCrease > 0.0;
-`, `  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
+`, `  for ( int turn = 0; turn < 2; turn ++ ) {
+  n = ring( uv, pc, zc, turn == 0 ? rOut : rIn, turn == 0 ? 1.0 : 0.0, near, zi );
+  if ( turn == 1 ) break;
+  o = n;
+  bool part = idc < 0.999 && uCrease > 0.0 && pc < 2.0;
 ` ],
   [ `  vec3 n = ring( uv, idc, zc, rIn, 0.0, near, zi );
-`, `  vec3 n = ring( uv, pc, zc, rIn, 0.0, near, zi );
+`, `  }
 ` ],
 ] );
 // the strands have their own number and line only where all three of their shaders could be made
