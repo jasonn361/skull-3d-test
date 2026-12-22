@@ -4015,12 +4015,12 @@ class NotePage {
       p = this.notes.readBlob( id ).then( ( r ) => {
         if ( ! r || ! ( r.jpeg instanceof Uint8Array ) ) return null;
         this.picViews.set( id, okPicView( r.view ) ? r.view : null );
+        if ( this.closed ) return null;   // (the page was closed while it was read)
         if ( this.keptUrl( id ) ) return PIC_KEEP.get( id ).url;
         const url = bytesUrl( r.jpeg ), img = new Image();
         img.src = url;
         img.dataset.url = url;
         this.picImgs.set( id, img );
-        if ( this.closed ) { URL.revokeObjectURL( url ); return null; }
         keepPic( id, img, url, this.picViews.get( id ) );
         return url;
       }, () => null );
