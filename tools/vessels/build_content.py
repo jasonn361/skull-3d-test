@@ -74,6 +74,11 @@ def write_manual(p, data):
         f.write('{\n' + ',\n'.join(rows) + '\n}\n')
 
 
+def listed(names, word):
+    """'a', 'a và b', 'a, b và c'."""
+    return names[0] if len(names) == 1 else ', '.join(names[:-1]) + f' {word} ' + names[-1]
+
+
 def cap(s):
     return s[0].upper() + s[1:] if s else s
 
@@ -171,9 +176,16 @@ for m, a in D.SUPPLY:
     f = fact(f'f.{MID}.supply.{m}.{a}', eid, 'supply', f'{cap(avi)} cấp máu cho {mvi}.',
              f'The {aen} {"supply" if plural or aen.endswith("arteries") else "supplies"} {men}.', [s['ref'] for s in mf['sources']], muscle='muscle.' + m)
     relations.append({'id': f'r.muscle.{m}.supplied_by.{eid}', 'type': 'supplied_by', 'a': 'muscle.' + m, 'b': eid, 'depth': 'core', 'fact': f['id']})
-    supply_rows.setdefault(eid, []).append(f)
+    supply_rows.setdefault(eid, []).append((f, mvi, men))
+# the card says it in one sentence that names every muscle (each pair keeps its own fact, with its own two sources)
 for c in cards:
-    c['text']['extra'] = [line(f) for f in supply_rows.get(c['id'], [])]
+    rows = supply_rows.get(c['id'])
+    if rows:
+        avi, aen = D.NAMES[c['id']][0], D.NAMES[c['id']][2]
+        verb = 'supply' if avi.startswith('các ') or aen.endswith('arteries') else 'supplies'
+        c['text']['extra'] = [{'vi': f'{cap(avi)} cấp máu cho {listed([r[1] for r in rows], "và")}.',
+                               'en': f'The {aen} {verb} {listed([r[2] for r in rows], "and")}.',
+                               'facts_in_text': [r[0]['id'] for r in rows]}]
 
 # vessel -> bone / space rows and the course places (tools/vessels/landmarks.py paints them)
 for a, typ, b, fid in getattr(D, 'RELATIONS', []):

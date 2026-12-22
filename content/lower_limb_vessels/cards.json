@@ -22,7 +22,7 @@
       ]
      },
      {
-      "vi": "Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua lỗ gân cơ khép.",
+      "vi": "Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua vòng gân cơ khép.",
       "en": "The femoral artery is the main artery of the lower limb; it runs through the femoral triangle and the adductor canal and becomes the popliteal artery after passing through the adductor hiatus.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_femoral.function"
@@ -31,37 +31,13 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch đùi cấp máu cho cơ may.",
-      "en": "The femoral artery supplies sartorius.",
+      "vi": "Động mạch đùi cấp máu cho cơ may, cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.",
+      "en": "The femoral artery supplies sartorius, rectus femoris, vastus lateralis, vastus medialis and vastus intermedius.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.sartorius.femoral"
-      ]
-     },
-     {
-      "vi": "Động mạch đùi cấp máu cho cơ thẳng đùi.",
-      "en": "The femoral artery supplies rectus femoris.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.rectus_femoris.femoral"
-      ]
-     },
-     {
-      "vi": "Động mạch đùi cấp máu cho cơ rộng ngoài.",
-      "en": "The femoral artery supplies vastus lateralis.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.vastus_lateralis.femoral"
-      ]
-     },
-     {
-      "vi": "Động mạch đùi cấp máu cho cơ rộng trong.",
-      "en": "The femoral artery supplies vastus medialis.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.vastus_medialis.femoral"
-      ]
-     },
-     {
-      "vi": "Động mạch đùi cấp máu cho cơ rộng giữa.",
-      "en": "The femoral artery supplies vastus intermedius.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.sartorius.femoral",
+       "f.lower_limb_vessels.supply.rectus_femoris.femoral",
+       "f.lower_limb_vessels.supply.vastus_lateralis.femoral",
+       "f.lower_limb_vessels.supply.vastus_medialis.femoral",
        "f.lower_limb_vessels.supply.vastus_intermedius.femoral"
       ]
      }
@@ -292,30 +268,12 @@
     ],
     "extra": [
      {
-      "vi": "Các động mạch xuyên cấp máu cho đầu dài cơ nhị đầu đùi.",
-      "en": "The perforating arteries supply long head of biceps femoris.",
+      "vi": "Các động mạch xuyên cấp máu cho đầu dài cơ nhị đầu đùi, đầu ngắn cơ nhị đầu đùi, cơ bán gân và cơ bán màng.",
+      "en": "The perforating arteries supply long head of biceps femoris, short head of biceps femoris, semitendinosus and semimembranosus.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.biceps_femoris.perforating"
-      ]
-     },
-     {
-      "vi": "Các động mạch xuyên cấp máu cho đầu ngắn cơ nhị đầu đùi.",
-      "en": "The perforating arteries supply short head of biceps femoris.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.short_head_of_biceps_femoris.perforating"
-      ]
-     },
-     {
-      "vi": "Các động mạch xuyên cấp máu cho cơ bán gân.",
-      "en": "The perforating arteries supply semitendinosus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.semitendinosus.perforating"
-      ]
-     },
-     {
-      "vi": "Các động mạch xuyên cấp máu cho cơ bán màng.",
-      "en": "The perforating arteries supply semimembranosus.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.biceps_femoris.perforating",
+       "f.lower_limb_vessels.supply.short_head_of_biceps_femoris.perforating",
+       "f.lower_limb_vessels.supply.semitendinosus.perforating",
        "f.lower_limb_vessels.supply.semimembranosus.perforating"
       ]
      }
@@ -336,7 +294,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước lỗ gân cơ khép.",
+      "vi": "Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước vòng gân cơ khép.",
       "en": "The descending genicular artery is the lowest branch of the femoral artery, arising at the lower end of the adductor canal just before the adductor hiatus.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_descending_genicular.origin"
@@ -367,7 +325,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ lỗ gân cơ khép.",
+      "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
       "en": "The popliteal artery is the continuation of the femoral artery, beginning at the adductor hiatus.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_popliteal.origin"
@@ -396,8 +354,10 @@
    "id": "artery.sural",
    "type": "vessel",
    "names": {
-    "vi": "các động mạch cơ bụng chân",
-    "vi_alt": [],
+    "vi": "động mạch bụng chân",
+    "vi_alt": [
+     "các động mạch cơ bụng chân"
+    ],
     "en": "sural arteries",
     "vi_draft": false
    },
@@ -406,14 +366,14 @@
    "text": {
     "core": [
      {
-      "vi": "Các động mạch cơ bụng chân là hai nhánh lớn của động mạch khoeo.",
+      "vi": "Động mạch bụng chân gồm hai nhánh lớn của động mạch khoeo.",
       "en": "The sural arteries are two large branches of the popliteal artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_sural.origin"
       ]
      },
      {
-      "vi": "Các động mạch cơ bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
+      "vi": "Động mạch bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
       "en": "The sural arteries run to the heads of gastrocnemius and supply this muscle.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_sural.function"
@@ -422,23 +382,11 @@
     ],
     "extra": [
      {
-      "vi": "Các động mạch cơ bụng chân cấp máu cho cơ bụng chân.",
-      "en": "The sural arteries supply gastrocnemius.",
+      "vi": "Động mạch bụng chân cấp máu cho cơ bụng chân, cơ gan chân và cơ dép.",
+      "en": "The sural arteries supply gastrocnemius, plantaris and soleus.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.gastrocnemius.sural"
-      ]
-     },
-     {
-      "vi": "Các động mạch cơ bụng chân cấp máu cho cơ gan chân.",
-      "en": "The sural arteries supply plantaris.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.plantaris.sural"
-      ]
-     },
-     {
-      "vi": "Các động mạch cơ bụng chân cấp máu cho cơ dép.",
-      "en": "The sural arteries supply soleus.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.gastrocnemius.sural",
+       "f.lower_limb_vessels.supply.plantaris.sural",
        "f.lower_limb_vessels.supply.soleus.sural"
       ]
      }
@@ -630,30 +578,12 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch chày trước cấp máu cho cơ chày trước.",
-      "en": "The anterior tibial artery supplies tibialis anterior.",
+      "vi": "Động mạch chày trước cấp máu cho cơ chày trước, cơ duỗi các ngón chân dài, cơ duỗi ngón chân cái dài và cơ mác ba.",
+      "en": "The anterior tibial artery supplies tibialis anterior, extensor digitorum longus, extensor hallucis longus and fibularis tertius.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.tibialis_anterior.anterior_tibial"
-      ]
-     },
-     {
-      "vi": "Động mạch chày trước cấp máu cho cơ duỗi các ngón chân dài.",
-      "en": "The anterior tibial artery supplies extensor digitorum longus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.extensor_digitorum_longus.anterior_tibial"
-      ]
-     },
-     {
-      "vi": "Động mạch chày trước cấp máu cho cơ duỗi ngón chân cái dài.",
-      "en": "The anterior tibial artery supplies extensor hallucis longus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.extensor_hallucis_longus.anterior_tibial"
-      ]
-     },
-     {
-      "vi": "Động mạch chày trước cấp máu cho cơ mác ba.",
-      "en": "The anterior tibial artery supplies fibularis tertius.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.tibialis_anterior.anterior_tibial",
+       "f.lower_limb_vessels.supply.extensor_digitorum_longus.anterior_tibial",
+       "f.lower_limb_vessels.supply.extensor_hallucis_longus.anterior_tibial",
        "f.lower_limb_vessels.supply.fibularis_tertius.anterior_tibial"
       ]
      }
@@ -681,7 +611,7 @@
       ]
      },
      {
-      "vi": "Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và động mạch gan chân sâu; nó cấp máu cho mu chân.",
+      "vi": "Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.",
       "en": "The dorsalis pedis artery runs on the dorsum of the foot to the proximal end of the first intermetatarsal space, where it divides into the first dorsal metatarsal artery and the deep plantar artery; it supplies the dorsum of the foot.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_dorsalis_pedis.function"
@@ -690,16 +620,10 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch mu chân cấp máu cho cơ duỗi các ngón chân ngắn.",
-      "en": "The dorsalis pedis artery supplies extensor digitorum brevis.",
+      "vi": "Động mạch mu chân cấp máu cho cơ duỗi các ngón chân ngắn và cơ duỗi ngón chân cái ngắn.",
+      "en": "The dorsalis pedis artery supplies extensor digitorum brevis and extensor hallucis brevis.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.extensor_digitorum_brevis.dorsalis_pedis"
-      ]
-     },
-     {
-      "vi": "Động mạch mu chân cấp máu cho cơ duỗi ngón chân cái ngắn.",
-      "en": "The dorsalis pedis artery supplies extensor hallucis brevis.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.extensor_digitorum_brevis.dorsalis_pedis",
        "f.lower_limb_vessels.supply.extensor_hallucis_brevis.dorsalis_pedis"
       ]
      }
@@ -842,8 +766,10 @@
    "id": "artery.deep_plantar",
    "type": "vessel",
    "names": {
-    "vi": "động mạch gan chân sâu",
-    "vi_alt": [],
+    "vi": "nhánh gan chân sâu",
+    "vi_alt": [
+     "động mạch gan chân sâu"
+    ],
     "en": "deep plantar artery",
     "vi_draft": false
    },
@@ -852,14 +778,14 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.",
+      "vi": "Nhánh gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.",
       "en": "The deep plantar artery is a terminal branch of the dorsalis pedis artery, arising at the proximal end of the first intermetatarsal space.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_deep_plantar.origin"
       ]
      },
      {
-      "vi": "Động mạch gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung gan chân sâu.",
+      "vi": "Nhánh gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung mạch gan chân sâu.",
       "en": "The deep plantar artery descends into the sole between the two heads of the first dorsal interosseous muscle and joins the lateral plantar artery to complete the deep plantar arch.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_deep_plantar.function"
@@ -899,23 +825,11 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch chày sau cấp máu cho cơ dép.",
-      "en": "The posterior tibial artery supplies soleus.",
+      "vi": "Động mạch chày sau cấp máu cho cơ dép, cơ chày sau và cơ gấp các ngón chân dài.",
+      "en": "The posterior tibial artery supplies soleus, tibialis posterior and flexor digitorum longus.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.soleus.posterior_tibial"
-      ]
-     },
-     {
-      "vi": "Động mạch chày sau cấp máu cho cơ chày sau.",
-      "en": "The posterior tibial artery supplies tibialis posterior.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.tibialis_posterior.posterior_tibial"
-      ]
-     },
-     {
-      "vi": "Động mạch chày sau cấp máu cho cơ gấp các ngón chân dài.",
-      "en": "The posterior tibial artery supplies flexor digitorum longus.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.soleus.posterior_tibial",
+       "f.lower_limb_vessels.supply.tibialis_posterior.posterior_tibial",
        "f.lower_limb_vessels.supply.flexor_digitorum_longus.posterior_tibial"
       ]
      }
@@ -952,23 +866,11 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch mác cấp máu cho cơ mác dài.",
-      "en": "The fibular artery supplies fibularis longus.",
+      "vi": "Động mạch mác cấp máu cho cơ mác dài, cơ mác ngắn và cơ gấp ngón chân cái dài.",
+      "en": "The fibular artery supplies fibularis longus, fibularis brevis and flexor hallucis longus.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.fibularis_longus.fibular"
-      ]
-     },
-     {
-      "vi": "Động mạch mác cấp máu cho cơ mác ngắn.",
-      "en": "The fibular artery supplies fibularis brevis.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.fibularis_brevis.fibular"
-      ]
-     },
-     {
-      "vi": "Động mạch mác cấp máu cho cơ gấp ngón chân cái dài.",
-      "en": "The fibular artery supplies flexor hallucis longus.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.fibularis_longus.fibular",
+       "f.lower_limb_vessels.supply.fibularis_brevis.fibular",
        "f.lower_limb_vessels.supply.flexor_hallucis_longus.fibular"
       ]
      }
@@ -1005,23 +907,11 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch gan chân trong cấp máu cho cơ giạng ngón chân cái.",
-      "en": "The medial plantar artery supplies abductor hallucis.",
+      "vi": "Động mạch gan chân trong cấp máu cho cơ giạng ngón chân cái, cơ gấp các ngón chân ngắn và cơ gấp ngón chân cái ngắn.",
+      "en": "The medial plantar artery supplies abductor hallucis, flexor digitorum brevis and flexor hallucis brevis.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.abductor_hallucis.medial_plantar"
-      ]
-     },
-     {
-      "vi": "Động mạch gan chân trong cấp máu cho cơ gấp các ngón chân ngắn.",
-      "en": "The medial plantar artery supplies flexor digitorum brevis.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.flexor_digitorum_brevis.medial_plantar"
-      ]
-     },
-     {
-      "vi": "Động mạch gan chân trong cấp máu cho cơ gấp ngón chân cái ngắn.",
-      "en": "The medial plantar artery supplies flexor hallucis brevis.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.abductor_hallucis.medial_plantar",
+       "f.lower_limb_vessels.supply.flexor_digitorum_brevis.medial_plantar",
        "f.lower_limb_vessels.supply.flexor_hallucis_brevis.medial_plantar"
       ]
      }
@@ -1049,7 +939,7 @@
       ]
      },
      {
-      "vi": "Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với động mạch gan chân sâu tạo nên cung gan chân sâu.",
+      "vi": "Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với nhánh gan chân sâu tạo nên cung mạch gan chân sâu.",
       "en": "The lateral plantar artery runs obliquely forwards and laterally to the base of the fifth metatarsal, then turns medially and joins the deep plantar artery to form the deep plantar arch.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_lateral_plantar.function"
@@ -1058,23 +948,11 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch gan chân ngoài cấp máu cho cơ giạng ngón chân út.",
-      "en": "The lateral plantar artery supplies abductor digiti minimi.",
+      "vi": "Động mạch gan chân ngoài cấp máu cho cơ giạng ngón chân út, cơ vuông gan chân và cơ gấp ngón chân út ngắn.",
+      "en": "The lateral plantar artery supplies abductor digiti minimi, quadratus plantae and flexor digiti minimi brevis.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.abductor_digiti_minimi.lateral_plantar"
-      ]
-     },
-     {
-      "vi": "Động mạch gan chân ngoài cấp máu cho cơ vuông gan chân.",
-      "en": "The lateral plantar artery supplies quadratus plantae.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.quadratus_plantae.lateral_plantar"
-      ]
-     },
-     {
-      "vi": "Động mạch gan chân ngoài cấp máu cho cơ gấp ngón chân út ngắn.",
-      "en": "The lateral plantar artery supplies flexor digiti minimi brevis.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.abductor_digiti_minimi.lateral_plantar",
+       "f.lower_limb_vessels.supply.quadratus_plantae.lateral_plantar",
        "f.lower_limb_vessels.supply.flexor_digiti_minimi_brevis.lateral_plantar"
       ]
      }
@@ -1085,8 +963,10 @@
    "id": "artery.deep_plantar_arch",
    "type": "vessel",
    "names": {
-    "vi": "cung gan chân sâu",
-    "vi_alt": [],
+    "vi": "cung mạch gan chân sâu",
+    "vi_alt": [
+     "cung gan chân sâu"
+    ],
     "en": "deep plantar arch",
     "vi_draft": false
    },
@@ -1095,14 +975,14 @@
    "text": {
     "core": [
      {
-      "vi": "Cung gan chân sâu được tạo bởi động mạch gan chân ngoài nối với động mạch gan chân sâu của động mạch mu chân.",
+      "vi": "Cung mạch gan chân sâu được tạo bởi động mạch gan chân ngoài nối với nhánh gan chân sâu của động mạch mu chân.",
       "en": "The deep plantar arch is formed by the lateral plantar artery joining the deep plantar artery of the dorsalis pedis artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_deep_plantar_arch.origin"
       ]
      },
      {
-      "vi": "Cung gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.",
+      "vi": "Cung mạch gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.",
       "en": "The deep plantar arch gives off the plantar metatarsal arteries, which supply the deep sole and the toes.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_deep_plantar_arch.function"
@@ -1111,7 +991,7 @@
     ],
     "extra": [
      {
-      "vi": "Cung gan chân sâu cấp máu cho cơ khép ngón chân cái.",
+      "vi": "Cung mạch gan chân sâu cấp máu cho cơ khép ngón chân cái.",
       "en": "The deep plantar arch supplies adductor hallucis.",
       "facts_in_text": [
        "f.lower_limb_vessels.supply.adductor_hallucis.deep_plantar_arch"
@@ -1134,7 +1014,7 @@
    "text": {
     "core": [
      {
-      "vi": "Bốn động mạch gan đốt bàn chân tách từ cung gan chân sâu.",
+      "vi": "Bốn động mạch gan đốt bàn chân tách từ cung mạch gan chân sâu.",
       "en": "The four plantar metatarsal arteries arise from the deep plantar arch.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_plantar_metatarsal.origin"
@@ -1251,37 +1131,13 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch mông trên cấp máu cho cơ mông lớn.",
-      "en": "The superior gluteal artery supplies gluteus maximus.",
+      "vi": "Động mạch mông trên cấp máu cho cơ mông lớn, cơ mông nhỡ, cơ mông bé, cơ căng mạc đùi và cơ hình lê.",
+      "en": "The superior gluteal artery supplies gluteus maximus, gluteus medius, gluteus minimus, tensor fasciae latae and piriformis.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.gluteus_maximus.superior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông trên cấp máu cho cơ mông nhỡ.",
-      "en": "The superior gluteal artery supplies gluteus medius.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.gluteus_medius.superior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông trên cấp máu cho cơ mông bé.",
-      "en": "The superior gluteal artery supplies gluteus minimus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.gluteus_minimus.superior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông trên cấp máu cho cơ căng mạc đùi.",
-      "en": "The superior gluteal artery supplies tensor fasciae latae.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.tensor_fasciae_latae.superior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông trên cấp máu cho cơ hình lê.",
-      "en": "The superior gluteal artery supplies piriformis.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.gluteus_maximus.superior_gluteal",
+       "f.lower_limb_vessels.supply.gluteus_medius.superior_gluteal",
+       "f.lower_limb_vessels.supply.gluteus_minimus.superior_gluteal",
+       "f.lower_limb_vessels.supply.tensor_fasciae_latae.superior_gluteal",
        "f.lower_limb_vessels.supply.piriformis.superior_gluteal"
       ]
      }
@@ -1318,44 +1174,14 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch mông dưới cấp máu cho cơ mông lớn.",
-      "en": "The inferior gluteal artery supplies gluteus maximus.",
+      "vi": "Động mạch mông dưới cấp máu cho cơ mông lớn, cơ hình lê, cơ sinh đôi trên, cơ vuông đùi, đầu dài cơ nhị đầu đùi và cơ bán gân.",
+      "en": "The inferior gluteal artery supplies gluteus maximus, piriformis, superior gemellus, quadratus femoris, long head of biceps femoris and semitendinosus.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.gluteus_maximus.inferior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông dưới cấp máu cho cơ hình lê.",
-      "en": "The inferior gluteal artery supplies piriformis.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.piriformis.inferior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông dưới cấp máu cho cơ sinh đôi trên.",
-      "en": "The inferior gluteal artery supplies superior gemellus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.superior_gemellus.inferior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông dưới cấp máu cho cơ vuông đùi.",
-      "en": "The inferior gluteal artery supplies quadratus femoris.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.quadratus_femoris.inferior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông dưới cấp máu cho đầu dài cơ nhị đầu đùi.",
-      "en": "The inferior gluteal artery supplies long head of biceps femoris.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.biceps_femoris.inferior_gluteal"
-      ]
-     },
-     {
-      "vi": "Động mạch mông dưới cấp máu cho cơ bán gân.",
-      "en": "The inferior gluteal artery supplies semitendinosus.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.gluteus_maximus.inferior_gluteal",
+       "f.lower_limb_vessels.supply.piriformis.inferior_gluteal",
+       "f.lower_limb_vessels.supply.superior_gemellus.inferior_gluteal",
+       "f.lower_limb_vessels.supply.quadratus_femoris.inferior_gluteal",
+       "f.lower_limb_vessels.supply.biceps_femoris.inferior_gluteal",
        "f.lower_limb_vessels.supply.semitendinosus.inferior_gluteal"
       ]
      }
@@ -1392,44 +1218,14 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch bịt cấp máu cho cơ bịt ngoài.",
-      "en": "The obturator artery supplies obturator externus.",
+      "vi": "Động mạch bịt cấp máu cho cơ bịt ngoài, cơ lược, cơ khép dài, cơ khép ngắn, cơ khép lớn và cơ thon.",
+      "en": "The obturator artery supplies obturator externus, pectineus, adductor longus, adductor brevis, adductor magnus and gracilis.",
       "facts_in_text": [
-       "f.lower_limb_vessels.supply.obturator_externus.obturator"
-      ]
-     },
-     {
-      "vi": "Động mạch bịt cấp máu cho cơ lược.",
-      "en": "The obturator artery supplies pectineus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.pectineus.obturator"
-      ]
-     },
-     {
-      "vi": "Động mạch bịt cấp máu cho cơ khép dài.",
-      "en": "The obturator artery supplies adductor longus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.adductor_longus.obturator"
-      ]
-     },
-     {
-      "vi": "Động mạch bịt cấp máu cho cơ khép ngắn.",
-      "en": "The obturator artery supplies adductor brevis.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.adductor_brevis.obturator"
-      ]
-     },
-     {
-      "vi": "Động mạch bịt cấp máu cho cơ khép lớn.",
-      "en": "The obturator artery supplies adductor magnus.",
-      "facts_in_text": [
-       "f.lower_limb_vessels.supply.adductor_magnus.obturator"
-      ]
-     },
-     {
-      "vi": "Động mạch bịt cấp máu cho cơ thon.",
-      "en": "The obturator artery supplies gracilis.",
-      "facts_in_text": [
+       "f.lower_limb_vessels.supply.obturator_externus.obturator",
+       "f.lower_limb_vessels.supply.pectineus.obturator",
+       "f.lower_limb_vessels.supply.adductor_longus.obturator",
+       "f.lower_limb_vessels.supply.adductor_brevis.obturator",
+       "f.lower_limb_vessels.supply.adductor_magnus.obturator",
        "f.lower_limb_vessels.supply.gracilis.obturator"
       ]
      }
@@ -1450,7 +1246,7 @@
    "text": {
     "core": [
      {
-      "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ lỗ gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
+      "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
       "en": "The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_femoral.origin"
@@ -1612,7 +1408,7 @@
       ]
      },
      {
-      "vi": "Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua lỗ gân cơ khép trở thành tĩnh mạch đùi.",
+      "vi": "Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua vòng gân cơ khép trở thành tĩnh mạch đùi.",
       "en": "The popliteal vein runs with the popliteal artery through the popliteal fossa, receives the small saphenous vein, and passes through the adductor hiatus to become the femoral vein.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_popliteal.function"
@@ -1829,7 +1625,7 @@
       ]
      },
      {
-      "vi": "Cung tĩnh mạch gan chân nằm cạnh cung gan chân sâu của động mạch; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.",
+      "vi": "Cung tĩnh mạch gan chân nằm cạnh cung mạch gan chân sâu; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.",
       "en": "The plantar venous arch lies beside the deep plantar arterial arch; from it the medial and lateral plantar veins run towards the leg.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_plantar_venous_arch.function"
@@ -2092,7 +1888,9 @@
    "type": "vessel",
    "names": {
     "vi": "tĩnh mạch hiển lớn",
-    "vi_alt": [],
+    "vi_alt": [
+     "tĩnh mạch hiển dài"
+    ],
     "en": "great saphenous vein",
     "vi_draft": false
    },
@@ -2122,8 +1920,10 @@
    "id": "vein.external_pudendal",
    "type": "vessel",
    "names": {
-    "vi": "các tĩnh mạch thẹn ngoài",
-    "vi_alt": [],
+    "vi": "tĩnh mạch thẹn ngoài nông",
+    "vi_alt": [
+     "các tĩnh mạch thẹn ngoài"
+    ],
     "en": "external pudendal veins",
     "vi_draft": false
    },
@@ -2132,14 +1932,14 @@
    "text": {
     "core": [
      {
-      "vi": "Các tĩnh mạch thẹn ngoài đổ vào tĩnh mạch hiển lớn.",
+      "vi": "Tĩnh mạch thẹn ngoài nông đổ vào tĩnh mạch hiển lớn.",
       "en": "The external pudendal veins drain into the great saphenous vein.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_external_pudendal.origin"
       ]
      },
      {
-      "vi": "Các tĩnh mạch thẹn ngoài dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.",
+      "vi": "Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.",
       "en": "The external pudendal veins drain the skin of the external genitalia and of the lower anterior abdominal wall.",
       "facts_in_text": [
        "f.lower_limb_vessels.vein_external_pudendal.function"
@@ -2217,9 +2017,9 @@
    "id": "v_ll_arteries",
    "type": "group",
    "names": {
-    "vi": "Các động mạch",
+    "vi": "Động mạch chi dưới",
     "vi_alt": [],
-    "en": "Arteries",
+    "en": "Arteries of the lower limb",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2241,9 +2041,9 @@
    "id": "v_ll_femoral",
    "type": "group",
    "names": {
-    "vi": "Động mạch đùi và các nhánh",
+    "vi": "Động mạch đùi",
     "vi_alt": [],
-    "en": "Femoral artery and its branches",
+    "en": "Femoral artery",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2265,9 +2065,9 @@
    "id": "v_ll_popliteal",
    "type": "group",
    "names": {
-    "vi": "Động mạch khoeo và các nhánh",
+    "vi": "Động mạch khoeo",
     "vi_alt": [],
-    "en": "Popliteal artery and its branches",
+    "en": "Popliteal artery",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2289,9 +2089,9 @@
    "id": "v_ll_anterior_tibial",
    "type": "group",
    "names": {
-    "vi": "Động mạch chày trước và các nhánh",
+    "vi": "Động mạch chày trước",
     "vi_alt": [],
-    "en": "Anterior tibial artery and its branches",
+    "en": "Anterior tibial artery",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2299,8 +2099,8 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước trong và trước ngoài, rồi liên tiếp với động mạch mu chân.",
-      "en": "The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior medial and lateral malleolar arteries, and continues as the dorsalis pedis artery.",
+      "vi": "Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước ngoài và trước trong, rồi liên tiếp với động mạch mu chân.",
+      "en": "The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior lateral and medial malleolar arteries, and continues as the dorsalis pedis artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.v_ll_anterior_tibial"
       ]
@@ -2313,9 +2113,9 @@
    "id": "v_ll_dorsalis_pedis",
    "type": "group",
    "names": {
-    "vi": "Động mạch mu chân và các nhánh",
+    "vi": "Động mạch mu chân",
     "vi_alt": [],
-    "en": "Dorsalis pedis artery and its branches",
+    "en": "Dorsalis pedis artery",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2323,7 +2123,7 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và động mạch gan chân sâu.",
+      "vi": "Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu.",
       "en": "The dorsalis pedis artery gives off the lateral and medial tarsal arteries, the arcuate artery, the first dorsal metatarsal artery and the deep plantar artery.",
       "facts_in_text": [
        "f.lower_limb_vessels.v_ll_dorsalis_pedis"
@@ -2337,9 +2137,9 @@
    "id": "v_ll_posterior_tibial",
    "type": "group",
    "names": {
-    "vi": "Động mạch chày sau và các nhánh",
+    "vi": "Động mạch chày sau",
     "vi_alt": [],
-    "en": "Posterior tibial artery and its branches",
+    "en": "Posterior tibial artery",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2347,8 +2147,8 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch chày sau tách ra nhánh mũ mác, động mạch mác, động mạch nuôi xương chày, các nhánh mắt cá trong và các nhánh gót, rồi chia thành động mạch gan chân trong và động mạch gan chân ngoài.",
-      "en": "The posterior tibial artery gives off the circumflex fibular branch, the fibular artery, the tibial nutrient artery, medial malleolar branches and calcaneal branches, and divides into the medial and lateral plantar arteries.",
+      "vi": "Động mạch chày sau tách ra động mạch mác rồi tận cùng ở sau mắt cá trong bằng cách chia thành động mạch gan chân trong và động mạch gan chân ngoài.",
+      "en": "The posterior tibial artery gives off the fibular artery and ends behind the medial malleolus by dividing into the medial and lateral plantar arteries.",
       "facts_in_text": [
        "f.lower_limb_vessels.v_ll_posterior_tibial"
       ]
@@ -2358,12 +2158,12 @@
    }
   },
   {
-   "id": "v_ll_plantar",
+   "id": "v_ll_lateral_plantar",
    "type": "group",
    "names": {
-    "vi": "Các động mạch gan chân",
+    "vi": "Động mạch gan chân ngoài",
     "vi_alt": [],
-    "en": "Plantar arteries",
+    "en": "Lateral plantar artery",
     "vi_draft": false
    },
    "home": "thigh",
@@ -2371,10 +2171,10 @@
    "text": {
     "core": [
      {
-      "vi": "Động mạch gan chân trong và động mạch gan chân ngoài là hai nhánh tận của động mạch chày sau; động mạch gan chân ngoài nối với động mạch gan chân sâu của động mạch mu chân tạo nên cung gan chân sâu.",
-      "en": "The medial and lateral plantar arteries are the two terminal branches of the posterior tibial artery; the lateral plantar artery joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch.",
+      "vi": "Động mạch gan chân ngoài là nhánh tận của động mạch chày sau; nó nối với nhánh gan chân sâu của động mạch mu chân tạo nên cung mạch gan chân sâu.",
+      "en": "The lateral plantar artery is a terminal branch of the posterior tibial artery; it joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch.",
       "facts_in_text": [
-       "f.lower_limb_vessels.v_ll_plantar"
+       "f.lower_limb_vessels.v_ll_lateral_plantar"
       ]
      }
     ],
@@ -2385,9 +2185,9 @@
    "id": "v_ll_veins",
    "type": "group",
    "names": {
-    "vi": "Các tĩnh mạch",
+    "vi": "Tĩnh mạch chi dưới",
     "vi_alt": [],
-    "en": "Veins",
+    "en": "Veins of the lower limb",
     "vi_draft": false
    },
    "home": "thigh",

@@ -97,8 +97,11 @@
    "id": "artery.sural",
    "layer": "vessel",
    "names": {
-    "vi": "các động mạch cơ bụng chân",
-    "en": "sural arteries"
+    "vi": "động mạch bụng chân",
+    "en": "sural arteries",
+    "vi_alt": [
+     "các động mạch cơ bụng chân"
+    ]
    },
    "vi_status": "checked"
   },
@@ -205,8 +208,11 @@
    "id": "artery.deep_plantar",
    "layer": "vessel",
    "names": {
-    "vi": "động mạch gan chân sâu",
-    "en": "deep plantar artery"
+    "vi": "nhánh gan chân sâu",
+    "en": "deep plantar artery",
+    "vi_alt": [
+     "động mạch gan chân sâu"
+    ]
    },
    "vi_status": "checked"
   },
@@ -250,8 +256,11 @@
    "id": "artery.deep_plantar_arch",
    "layer": "vessel",
    "names": {
-    "vi": "cung gan chân sâu",
-    "en": "deep plantar arch"
+    "vi": "cung mạch gan chân sâu",
+    "en": "deep plantar arch",
+    "vi_alt": [
+     "cung gan chân sâu"
+    ]
    },
    "vi_status": "checked"
   },
@@ -503,7 +512,10 @@
    "layer": "vessel",
    "names": {
     "vi": "tĩnh mạch hiển lớn",
-    "en": "great saphenous vein"
+    "en": "great saphenous vein",
+    "vi_alt": [
+     "tĩnh mạch hiển dài"
+    ]
    },
    "vi_status": "checked"
   },
@@ -511,8 +523,11 @@
    "id": "vein.external_pudendal",
    "layer": "vessel",
    "names": {
-    "vi": "các tĩnh mạch thẹn ngoài",
-    "en": "external pudendal veins"
+    "vi": "tĩnh mạch thẹn ngoài nông",
+    "en": "external pudendal veins",
+    "vi_alt": [
+     "các tĩnh mạch thẹn ngoài"
+    ]
    },
    "vi_status": "checked"
   },

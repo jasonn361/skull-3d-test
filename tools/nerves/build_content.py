@@ -50,6 +50,11 @@ def write_manual(p, data):
         f.write('{\n' + ',\n'.join(rows) + '\n}\n')
 
 
+def listed(names, word):
+    """'a', 'a và b', 'a, b và c'."""
+    return names[0] if len(names) == 1 else ', '.join(names[:-1]) + f' {word} ' + names[-1]
+
+
 def cap(s):
     return s[0].upper() + s[1:] if s else s
 
@@ -119,10 +124,16 @@ for m, n, src in D.SUPPLY:
              muscle='muscle.' + m)
     relations.append({'id': f'r.muscle.{m}.innervated_by.nerve.{n}', 'type': 'innervated_by', 'a': 'muscle.' + m, 'b': 'nerve.' + n,
                       'depth': 'core', 'fact': f['id']})
-    supply_rows.setdefault(n, []).append(f)
+    supply_rows.setdefault(n, []).append((f, mvi, men))
+# the card says it in one sentence that names every muscle (each pair keeps its own fact, with its own two sources)
 for c in cards:
     n = c['id'][len('nerve.'):]
-    c['text']['extra'] = [line(f) for f in supply_rows.get(n, [])]
+    rows = supply_rows.get(n)
+    if rows:
+        nvi, nen = D.NAMES[n][0], D.NAMES[n][2]
+        c['text']['extra'] = [{'vi': f'{cap(nvi)} chi phối vận động {listed([r[1] for r in rows], "và")}.',
+                               'en': f'The {nen} supplies {listed([r[2] for r in rows], "and")}.',
+                               'facts_in_text': [r[0]['id'] for r in rows]}]
 
 # course places (landmarks made by tools/nerves/landmarks.py) that need a fact of their own
 for n, cid, *_ in D.COURSE:

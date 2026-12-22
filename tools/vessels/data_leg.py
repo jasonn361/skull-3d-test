@@ -1,16 +1,29 @@
 """Leg vessels: names, groups, facts, relations (phase H, vessels step 1, 2026-12-21).
 
-Grouping and Vietnamese names (names only, no copied text) follow the Y Hà Nội anatomy chapter "Mạch máu chi trên và
-mạch máu chi dưới" (testyhoc.vn; the VTT lecture's readable text stops before the vessels, its figure list teaches the
-limb vessels with the limbs): 2.1 các động mạch (2.1.1 động mạch đùi ... 2.1.9 động mạch bịt), 2.2 các tĩnh mạch
-(2.2.1 các tĩnh mạch sâu, 2.2.2 các tĩnh mạch nông). The chapter's rule "các tĩnh mạch sâu đi kèm theo động mạch và
-mang tên như động mạch" names the deep veins; three superficial foot veins have no Vietnamese book name yet and carry
-a pattern name marked draft (the person's choice for the ligaments, 2026-12-21).
+Grouping, headings and Vietnamese names follow the VTT lecture first (Bài giảng Giải phẫu, ĐH Võ Trường Toản, book pages
+173 to 176, read as page pictures; names and headings only, no copied text):
+  7.2.4 Mạch máu chi dưới
+    7.2.4.1 Động mạch chi dưới: Động mạch đùi, Động mạch khoeo, Động mạch chày trước, Động mạch mu chân, Động mạch chày
+            sau, Động mạch gan chân trong, Động mạch gan chân ngoài (each section: the artery, then its "nhánh bên")
+    Tĩnh mạch chi dưới: các tĩnh mạch sâu ("chạy kèm theo các động mạch cùng tên"), tĩnh mạch hiển bé, tĩnh mạch hiển lớn
+A sub-group carries VTT's section title as it stands, so it has the same name as the artery inside it (the
+coordinator's call, 2026-12-22: no words added to a textbook title). A section that holds its artery alone (động mạch
+gan chân trong) is that artery's row, with no group around it.
+The Y Hà Nội chapter "Mạch máu chi trên và mạch máu chi dưới" (testyhoc.vn) fills in where VTT is silent: the gluteal
+and obturator arteries (its 2.1.7 to 2.1.9, listed after VTT's seven sections), the branches of the deep femoral
+artery, of the dorsalis pedis artery and of the plantar arteries, and the heading "các tĩnh mạch nông" for the
+superficial veins (VTT lists the two saphenous veins without a heading for the set). Where the two books name a
+vessel differently VTT's name is the name and Y Hà Nội's is "còn gọi": động mạch bụng chân (các động mạch cơ bụng
+chân), nhánh gan chân sâu (động mạch gan chân sâu), cung mạch gan chân sâu (cung gan chân sâu), tĩnh mạch thẹn ngoài
+nông (các tĩnh mạch thẹn ngoài), vòng gân cơ khép (vòng gân cơ khép; in sentences).
+Three superficial foot veins have no Vietnamese book name yet and carry a pattern name marked draft (the person's
+choice for the ligaments, 2026-12-21).
 English and Latin: Terminologia Anatomica (TA98); TA98 has no term for the medial and lateral plantar veins.
 
 Facts, each from two independent sources that agree (ids in content/sources.json):
-  Y    tyh-mach-mau-chi (the Y Hà Nội chapter)            U   uams-arteries-lower-limb, uams-veins-lower-limb
+  V    vtt-bai-giang-giai-phau-2026 (the VTT lecture)      Y   tyh-mach-mau-chi (the Y Hà Nội chapter)
   TA   tma-lower-limb-arteries   TV  tma-lower-limb-veins   O   openstax-ap2e-circulatory-pathways (20.5)
+  U    uams-arteries-lower-limb, uams-veins-lower-limb
   the Wikipedia article of each vessel (wp-...), Radiopaedia (venous drainage of the foot), Elsevier Complete Anatomy
   and IMAIOS e-Anatomy pages for the small veins and the digital arteries.
 """
@@ -28,37 +41,50 @@ LICENCE_NOTE = 'Vessels: Z-Anatomy centre lines and radii, tubes rebuilt (tools/
 
 Y, TA, TV, O = 'tyh-mach-mau-chi', 'tma-lower-limb-arteries', 'tma-lower-limb-veins', 'openstax-ap2e-circulatory-pathways'
 UA, UV = 'uams-arteries-lower-limb', 'uams-veins-lower-limb'
+V = 'vtt-bai-giang-giai-phau-2026'
 RP = 'rp-venous-drainage-foot'
 
 # textbook headings: (id, vi, en, Latin or None, members: group ids or vessel ids)
 GROUPS = [
-    ('v_ll_arteries', 'các động mạch', 'arteries', None,
-     ['v_ll_femoral', 'v_ll_popliteal', 'v_ll_anterior_tibial', 'v_ll_dorsalis_pedis', 'v_ll_posterior_tibial', 'v_ll_plantar',
+    ('v_ll_arteries', 'động mạch chi dưới', 'arteries of the lower limb', 'arteriae membri inferioris',
+     ['v_ll_femoral', 'v_ll_popliteal', 'v_ll_anterior_tibial', 'v_ll_dorsalis_pedis', 'v_ll_posterior_tibial',
+      # VTT 7.2.4.1.6: a section with the artery alone, so the artery's own row stands for it (the tree's rule for a
+      # group of one part)
+      'artery.medial_plantar', 'v_ll_lateral_plantar',
+      # Y Hà Nội 2.1.7 to 2.1.9 (VTT does not teach them with the limb)
       'artery.superior_gluteal', 'artery.inferior_gluteal', 'artery.obturator']),
-    ('v_ll_femoral', 'động mạch đùi và các nhánh', 'femoral artery and its branches', None,
+    # VTT 7.2.4.1.1; nhánh bên in VTT's order, the deep femoral artery's own branches (Y Hà Nội) after it
+    ('v_ll_femoral', 'động mạch đùi', 'femoral artery', None,
      ['artery.femoral', 'artery.superficial_epigastric', 'artery.superficial_external_pudendal', 'artery.deep_external_pudendal',
       'artery.deep_femoral', 'artery.lateral_circumflex_femoral', 'artery.medial_circumflex_femoral', 'artery.perforating',
       'artery.descending_genicular']),
-    ('v_ll_popliteal', 'động mạch khoeo và các nhánh', 'popliteal artery and its branches', None,
-     ['artery.popliteal', 'artery.sural', 'artery.superior_medial_genicular', 'artery.superior_lateral_genicular', 'artery.middle_genicular',
-      'artery.inferior_medial_genicular', 'artery.inferior_lateral_genicular', 'artery.genicular_anastomosis']),
-    ('v_ll_anterior_tibial', 'động mạch chày trước và các nhánh', 'anterior tibial artery and its branches', None, ['artery.anterior_tibial']),
-    ('v_ll_dorsalis_pedis', 'động mạch mu chân và các nhánh', 'dorsalis pedis artery and its branches', None,
+    # VTT 7.2.4.1.2: gối trên trong, gối trên ngoài, gối giữa, gối dưới trong, gối dưới ngoài, bụng chân
+    ('v_ll_popliteal', 'động mạch khoeo', 'popliteal artery', None,
+     ['artery.popliteal', 'artery.superior_medial_genicular', 'artery.superior_lateral_genicular', 'artery.middle_genicular',
+      'artery.inferior_medial_genicular', 'artery.inferior_lateral_genicular', 'artery.sural', 'artery.genicular_anastomosis']),
+    # VTT 7.2.4.1.3
+    ('v_ll_anterior_tibial', 'động mạch chày trước', 'anterior tibial artery', None, ['artery.anterior_tibial']),
+    # VTT 7.2.4.1.4 (its branches on the back of the foot: Y Hà Nội; it ends as the nhánh gan chân sâu)
+    ('v_ll_dorsalis_pedis', 'động mạch mu chân', 'dorsalis pedis artery', None,
      ['artery.dorsalis_pedis', 'artery.lateral_tarsal', 'artery.arcuate', 'artery.dorsal_metatarsal', 'artery.dorsal_digital_foot',
       'artery.deep_plantar']),
-    ('v_ll_posterior_tibial', 'động mạch chày sau và các nhánh', 'posterior tibial artery and its branches', None,
+    # VTT 7.2.4.1.5
+    ('v_ll_posterior_tibial', 'động mạch chày sau', 'posterior tibial artery', None,
      ['artery.posterior_tibial', 'artery.fibular']),
-    ('v_ll_plantar', 'các động mạch gan chân', 'plantar arteries', None,
-     ['artery.medial_plantar', 'artery.lateral_plantar', 'artery.deep_plantar_arch', 'artery.plantar_metatarsal',
-      'artery.common_plantar_digital', 'artery.proper_plantar_digital']),
-    ('v_ll_veins', 'các tĩnh mạch', 'veins', None, ['v_ll_deep_veins', 'v_ll_superficial_veins']),
+    # VTT 7.2.4.1.7 (the arch and what leaves it: Y Hà Nội)
+    ('v_ll_lateral_plantar', 'động mạch gan chân ngoài', 'lateral plantar artery', None,
+     ['artery.lateral_plantar', 'artery.deep_plantar_arch', 'artery.plantar_metatarsal', 'artery.common_plantar_digital',
+      'artery.proper_plantar_digital']),
+    # VTT "Tĩnh mạch chi dưới"
+    ('v_ll_veins', 'tĩnh mạch chi dưới', 'veins of the lower limb', 'venae membri inferioris', ['v_ll_deep_veins', 'v_ll_superficial_veins']),
     ('v_ll_deep_veins', 'các tĩnh mạch sâu', 'deep veins', 'venae profundae membri inferioris',
      ['vein.femoral', 'vein.deep_femoral', 'vein.lateral_circumflex_femoral', 'vein.medial_circumflex_femoral', 'vein.perforating',
       'vein.popliteal', 'vein.genicular', 'vein.anterior_tibial', 'vein.posterior_tibial', 'vein.fibular', 'vein.medial_plantar',
       'vein.lateral_plantar', 'vein.plantar_venous_arch', 'vein.plantar_metatarsal', 'vein.plantar_digital', 'vein.superior_gluteal',
       'vein.inferior_gluteal']),
-    ('v_ll_superficial_veins', 'các tĩnh mạch nông', 'superficial veins', None,
-     ['vein.great_saphenous', 'vein.external_pudendal', 'vein.superficial_epigastric', 'vein.small_saphenous',
+    # heading from Y Hà Nội 2.2.2; VTT's order first (hiển bé, hiển lớn and what it receives), then the foot
+    ('v_ll_superficial_veins', 'các tĩnh mạch nông', 'superficial veins', 'venae superficiales membri inferioris',
+     ['vein.small_saphenous', 'vein.great_saphenous', 'vein.external_pudendal', 'vein.superficial_epigastric',
       'vein.dorsal_venous_arch_foot', 'vein.dorsal_metatarsal', 'vein.dorsal_digital_foot', 'vein.intercapitular_foot']),
 ]
 # the group cards: what the textbook says under the heading (two sources)
@@ -66,21 +92,21 @@ GROUP_FACTS = {
     'v_ll_arteries': ({'vi': 'Các động mạch cấp máu cho chi dưới xuất phát từ động mạch chậu ngoài và động mạch chậu trong.',
                        'en': 'The arteries that supply the lower limb arise from the external and internal iliac arteries.'}, [Y, TA]),
     'v_ll_femoral': ({'vi': 'Động mạch đùi tách ra động mạch thượng vị nông, động mạch mũ chậu nông, động mạch thẹn ngoài nông, động mạch thẹn ngoài sâu, động mạch đùi sâu và động mạch gối xuống.',
-                      'en': 'The femoral artery gives off the superficial epigastric, superficial circumflex iliac, superficial external pudendal and deep external pudendal arteries, the deep artery of thigh and the descending genicular artery.'}, [Y, UA]),
+                      'en': 'The femoral artery gives off the superficial epigastric, superficial circumflex iliac, superficial external pudendal and deep external pudendal arteries, the deep artery of thigh and the descending genicular artery.'}, [V, Y, UA]),
     'v_ll_popliteal': ({'vi': 'Động mạch khoeo tách ra năm động mạch gối rồi tận cùng bằng cách chia thành động mạch chày trước và động mạch chày sau.',
-                        'en': 'The popliteal artery gives off five genicular arteries and ends by dividing into the anterior and posterior tibial arteries.'}, [Y, UA]),
-    'v_ll_anterior_tibial': ({'vi': 'Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước trong và trước ngoài, rồi liên tiếp với động mạch mu chân.',
-                              'en': 'The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior medial and lateral malleolar arteries, and continues as the dorsalis pedis artery.'}, [Y, UA]),
-    'v_ll_dorsalis_pedis': ({'vi': 'Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và động mạch gan chân sâu.',
+                        'en': 'The popliteal artery gives off five genicular arteries and ends by dividing into the anterior and posterior tibial arteries.'}, [V, Y, UA]),
+    'v_ll_anterior_tibial': ({'vi': 'Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước ngoài và trước trong, rồi liên tiếp với động mạch mu chân.',
+                              'en': 'The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior lateral and medial malleolar arteries, and continues as the dorsalis pedis artery.'}, [V, Y, UA]),
+    'v_ll_dorsalis_pedis': ({'vi': 'Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu.',
                              'en': 'The dorsalis pedis artery gives off the lateral and medial tarsal arteries, the arcuate artery, the first dorsal metatarsal artery and the deep plantar artery.'}, [Y, UA]),
-    'v_ll_posterior_tibial': ({'vi': 'Động mạch chày sau tách ra nhánh mũ mác, động mạch mác, động mạch nuôi xương chày, các nhánh mắt cá trong và các nhánh gót, rồi chia thành động mạch gan chân trong và động mạch gan chân ngoài.',
-                               'en': 'The posterior tibial artery gives off the circumflex fibular branch, the fibular artery, the tibial nutrient artery, medial malleolar branches and calcaneal branches, and divides into the medial and lateral plantar arteries.'}, [Y, UA]),
-    'v_ll_plantar': ({'vi': 'Động mạch gan chân trong và động mạch gan chân ngoài là hai nhánh tận của động mạch chày sau; động mạch gan chân ngoài nối với động mạch gan chân sâu của động mạch mu chân tạo nên cung gan chân sâu.',
-                      'en': 'The medial and lateral plantar arteries are the two terminal branches of the posterior tibial artery; the lateral plantar artery joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch.'}, [Y, TA]),
+    'v_ll_posterior_tibial': ({'vi': 'Động mạch chày sau tách ra động mạch mác rồi tận cùng ở sau mắt cá trong bằng cách chia thành động mạch gan chân trong và động mạch gan chân ngoài.',
+                               'en': 'The posterior tibial artery gives off the fibular artery and ends behind the medial malleolus by dividing into the medial and lateral plantar arteries.'}, [V, Y, UA]),
+    'v_ll_lateral_plantar': ({'vi': 'Động mạch gan chân ngoài là nhánh tận của động mạch chày sau; nó nối với nhánh gan chân sâu của động mạch mu chân tạo nên cung mạch gan chân sâu.',
+                              'en': 'The lateral plantar artery is a terminal branch of the posterior tibial artery; it joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch.'}, [V, Y, TA]),
     'v_ll_veins': ({'vi': 'Các tĩnh mạch chi dưới gồm các tĩnh mạch sâu và các tĩnh mạch nông.',
                     'en': 'The veins of the lower limb are the deep veins and the superficial veins.'}, [Y, TV]),
     'v_ll_deep_veins': ({'vi': 'Các tĩnh mạch sâu đi kèm theo động mạch và mang tên như động mạch.',
-                         'en': 'The deep veins accompany the arteries and share their names.'}, [Y, TV]),
+                         'en': 'The deep veins accompany the arteries and share their names.'}, [V, Y, TV]),
     'v_ll_superficial_veins': ({'vi': 'Các tĩnh mạch nông chi dưới chạy trong mô dưới da; hai tĩnh mạch nông lớn là tĩnh mạch hiển lớn và tĩnh mạch hiển bé.',
                                 'en': 'The superficial veins of the lower limb run in the subcutaneous tissue; the two large ones are the great and the small saphenous veins.'}, [Y, TV]),
 }
@@ -99,7 +125,7 @@ NAMES = {
     'artery.popliteal': ('động mạch khoeo', [], 'popliteal artery', [], 'arteria poplitea', 'knee', False),
     'artery.superior_medial_genicular': ('động mạch gối trên trong', [], 'superior medial genicular artery', [], 'a. superior medialis genus', 'knee', False),
     'artery.superior_lateral_genicular': ('động mạch gối trên ngoài', [], 'superior lateral genicular artery', [], 'a. superior lateralis genus', 'knee', False),
-    'artery.sural': ('các động mạch cơ bụng chân', [], 'sural arteries', [], 'aa. surales', 'knee', False),
+    'artery.sural': ('động mạch bụng chân', ['các động mạch cơ bụng chân'], 'sural arteries', [], 'aa. surales', 'knee', False),
     'artery.middle_genicular': ('động mạch gối giữa', [], 'middle genicular artery', [], 'a. media genus', 'knee', False),
     'artery.inferior_medial_genicular': ('động mạch gối dưới trong', [], 'inferior medial genicular artery', [], 'a. inferior medialis genus', 'knee', False),
     'artery.inferior_lateral_genicular': ('động mạch gối dưới ngoài', [], 'inferior lateral genicular artery', [], 'a. inferior lateralis genus', 'knee', False),
@@ -110,12 +136,12 @@ NAMES = {
     'artery.arcuate': ('động mạch cung', [], 'arcuate artery', [], 'a. arcuata', 'foot', False),
     'artery.dorsal_metatarsal': ('các động mạch mu đốt bàn chân', [], 'dorsal metatarsal arteries', [], 'aa. metatarsales dorsales', 'foot', False),
     'artery.dorsal_digital_foot': ('các động mạch mu ngón chân', [], 'dorsal digital arteries of foot', [], 'aa. digitales dorsales', 'foot', False),
-    'artery.deep_plantar': ('động mạch gan chân sâu', [], 'deep plantar artery', [], 'a. plantaris profunda', 'foot', False),
+    'artery.deep_plantar': ('nhánh gan chân sâu', ['động mạch gan chân sâu'], 'deep plantar artery', [], 'a. plantaris profunda', 'foot', False),
     'artery.posterior_tibial': ('động mạch chày sau', [], 'posterior tibial artery', [], 'arteria tibialis posterior', 'leg', False),
     'artery.fibular': ('động mạch mác', [], 'fibular artery', ['peroneal artery'], 'arteria fibularis', 'leg', False),
     'artery.medial_plantar': ('động mạch gan chân trong', [], 'medial plantar artery', [], 'arteria plantaris medialis', 'foot', False),
     'artery.lateral_plantar': ('động mạch gan chân ngoài', [], 'lateral plantar artery', [], 'arteria plantaris lateralis', 'foot', False),
-    'artery.deep_plantar_arch': ('cung gan chân sâu', [], 'deep plantar arch', ['plantar arch'], 'arcus plantaris profundus', 'foot', False),
+    'artery.deep_plantar_arch': ('cung mạch gan chân sâu', ['cung gan chân sâu'], 'deep plantar arch', ['plantar arch'], 'arcus plantaris profundus', 'foot', False),
     'artery.plantar_metatarsal': ('các động mạch gan đốt bàn chân', [], 'plantar metatarsal arteries', [], 'aa. metatarsales plantares', 'foot', False),
     'artery.common_plantar_digital': ('các động mạch gan ngón chân chung', [], 'common plantar digital arteries', [], 'aa. digitales plantares communes', 'foot', False),
     'artery.proper_plantar_digital': ('các động mạch gan ngón chân riêng', [], 'proper plantar digital arteries', [], 'aa. digitales plantares propriae', 'foot', False),
@@ -143,8 +169,10 @@ NAMES = {
     'vein.dorsal_metatarsal': ('các tĩnh mạch mu đốt bàn chân', [], 'dorsal metatarsal veins', [], 'vv. metatarsales dorsales', 'foot', True),
     'vein.dorsal_digital_foot': ('các tĩnh mạch mu ngón chân', [], 'dorsal digital veins of foot', [], 'vv. digitales dorsales pedis', 'foot', True),
     'vein.intercapitular_foot': ('các tĩnh mạch gian chỏm', [], 'intercapitular veins of foot', [], 'vv. intercapitulares', 'foot', True),
-    'vein.great_saphenous': ('tĩnh mạch hiển lớn', [], 'great saphenous vein', ['long saphenous vein'], 'v. saphena magna', 'leg', False),
-    'vein.external_pudendal': ('các tĩnh mạch thẹn ngoài', [], 'external pudendal veins', [], 'vv. pudendae externae', 'hip', False),
+    'vein.great_saphenous': ('tĩnh mạch hiển lớn', ['tĩnh mạch hiển dài'], 'great saphenous vein', ['long saphenous vein'], 'v. saphena magna', 'leg', False),
+    # (Z-Anatomy's "External pudendal veins" run with the superficial external pudendal artery into the great saphenous
+    #  vein: VTT's tĩnh mạch thẹn ngoài nông)
+    'vein.external_pudendal': ('tĩnh mạch thẹn ngoài nông', ['các tĩnh mạch thẹn ngoài'], 'external pudendal veins', ['superficial external pudendal vein'], 'vv. pudendae externae', 'hip', False),
     'vein.superficial_epigastric': ('tĩnh mạch thượng vị nông', [], 'superficial epigastric vein', [], 'v. epigastrica superficialis', 'hip', False),
     'vein.small_saphenous': ('tĩnh mạch hiển bé', ['tĩnh mạch hiển nhỏ'], 'small saphenous vein', ['short saphenous vein'], 'v. saphena parva', 'leg', False),
 }
@@ -247,15 +275,15 @@ ORIGIN = {
                                          'The medial circumflex femoral artery usually arises from the deep artery of thigh, near its origin.', [Y, 'wp-medial-circumflex-femoral-artery']),
     'artery.perforating': ('Các động mạch xuyên là các nhánh của động mạch đùi sâu.',
                            'The perforating arteries are branches of the deep artery of thigh.', [Y, TA]),
-    'artery.descending_genicular': ('Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước lỗ gân cơ khép.',
+    'artery.descending_genicular': ('Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước vòng gân cơ khép.',
                                     'The descending genicular artery is the lowest branch of the femoral artery, arising at the lower end of the adductor canal just before the adductor hiatus.', [Y, 'wp-descending-genicular-artery']),
-    'artery.popliteal': ('Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ lỗ gân cơ khép.',
+    'artery.popliteal': ('Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.',
                          'The popliteal artery is the continuation of the femoral artery, beginning at the adductor hiatus.', [Y, TA]),
     'artery.superior_medial_genicular': ('Động mạch gối trên trong là một nhánh của động mạch khoeo.',
                                          'The superior medial genicular artery is a branch of the popliteal artery.', [Y, UA]),
     'artery.superior_lateral_genicular': ('Động mạch gối trên ngoài là một nhánh của động mạch khoeo.',
                                           'The superior lateral genicular artery is a branch of the popliteal artery.', [Y, UA]),
-    'artery.sural': ('Các động mạch cơ bụng chân là hai nhánh lớn của động mạch khoeo.',
+    'artery.sural': ('Động mạch bụng chân gồm hai nhánh lớn của động mạch khoeo.',
                      'The sural arteries are two large branches of the popliteal artery.', [Y, 'wp-sural-arteries']),
     'artery.middle_genicular': ('Động mạch gối giữa là một nhánh nhỏ của động mạch khoeo.',
                                 'The middle genicular artery is a small branch of the popliteal artery.', [Y, 'wp-middle-genicular-artery']),
@@ -277,7 +305,7 @@ ORIGIN = {
                                  'The first dorsal metatarsal artery arises from the dorsalis pedis artery; the second to fourth arise from the arcuate artery.', [Y, UA]),
     'artery.dorsal_digital_foot': ('Các động mạch mu ngón chân tách từ các động mạch mu đốt bàn chân ở các khoảng kẽ ngón chân.',
                                    'The dorsal digital arteries arise from the dorsal metatarsal arteries in the clefts between the toes.', [Y, 'wp-dorsal-metatarsal-arteries']),
-    'artery.deep_plantar': ('Động mạch gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.',
+    'artery.deep_plantar': ('Nhánh gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.',
                             'The deep plantar artery is a terminal branch of the dorsalis pedis artery, arising at the proximal end of the first intermetatarsal space.', [Y, 'wp-dorsalis-pedis-artery']),
     'artery.posterior_tibial': ('Động mạch chày sau là một nhánh tận của động mạch khoeo, tách ra ở ngang bờ dưới cơ khoeo.',
                                 'The posterior tibial artery is a terminal branch of the popliteal artery, arising at the lower border of popliteus.', [Y, 'wp-popliteal-artery']),
@@ -287,9 +315,9 @@ ORIGIN = {
                               'The medial plantar artery is the smaller terminal branch of the posterior tibial artery.', [Y, 'wp-medial-plantar-artery']),
     'artery.lateral_plantar': ('Động mạch gan chân ngoài là nhánh tận lớn hơn của động mạch chày sau.',
                                'The lateral plantar artery is the larger terminal branch of the posterior tibial artery.', [Y, 'wp-lateral-plantar-artery']),
-    'artery.deep_plantar_arch': ('Cung gan chân sâu được tạo bởi động mạch gan chân ngoài nối với động mạch gan chân sâu của động mạch mu chân.',
+    'artery.deep_plantar_arch': ('Cung mạch gan chân sâu được tạo bởi động mạch gan chân ngoài nối với nhánh gan chân sâu của động mạch mu chân.',
                                  'The deep plantar arch is formed by the lateral plantar artery joining the deep plantar artery of the dorsalis pedis artery.', [Y, 'wp-plantar-arch']),
-    'artery.plantar_metatarsal': ('Bốn động mạch gan đốt bàn chân tách từ cung gan chân sâu.',
+    'artery.plantar_metatarsal': ('Bốn động mạch gan đốt bàn chân tách từ cung mạch gan chân sâu.',
                                   'The four plantar metatarsal arteries arise from the deep plantar arch.', [Y, UA]),
     'artery.common_plantar_digital': ('Các động mạch gan ngón chân chung là phần tiếp theo của các động mạch gan đốt bàn chân.',
                                       'The common plantar digital arteries continue from the plantar metatarsal arteries.', [Y, 'imaios-common-plantar-digital-arteries']),
@@ -301,7 +329,7 @@ ORIGIN = {
                                 'The inferior gluteal artery is a terminal branch of the anterior trunk of the internal iliac artery.', [Y, 'wp-inferior-gluteal-artery']),
     'artery.obturator': ('Động mạch bịt là một nhánh của thân trước động mạch chậu trong.',
                          'The obturator artery is a branch of the anterior trunk of the internal iliac artery.', [Y, UA]),
-    'vein.femoral': ('Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ lỗ gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.',
+    'vein.femoral': ('Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.',
                      'The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein.', [TV, 'wp-femoral-vein']),
     'vein.deep_femoral': ('Tĩnh mạch đùi sâu đổ vào tĩnh mạch đùi ở phần trên đùi.',
                           'The deep vein of thigh drains into the femoral vein in the upper thigh.', [TV, 'wp-deep-femoral-vein']),
@@ -345,7 +373,7 @@ ORIGIN = {
                                  'The intercapitular veins run between the heads of the metatarsal bones and connect the plantar veins with the dorsal veins of the foot.', ['els-intercapitular-veins-foot', 'wp-plantar-digital-veins']),
     'vein.great_saphenous': ('Tĩnh mạch hiển lớn bắt đầu từ đầu trong của cung tĩnh mạch mu chân và đổ vào tĩnh mạch đùi ở ngay dưới dây chằng bẹn.',
                              'The great saphenous vein begins at the medial end of the dorsal venous arch of the foot and drains into the femoral vein just below the inguinal ligament.', [Y, TV]),
-    'vein.external_pudendal': ('Các tĩnh mạch thẹn ngoài đổ vào tĩnh mạch hiển lớn.',
+    'vein.external_pudendal': ('Tĩnh mạch thẹn ngoài nông đổ vào tĩnh mạch hiển lớn.',
                                'The external pudendal veins drain into the great saphenous vein.', [Y, 'els-external-pudendal-veins']),
     'vein.superficial_epigastric': ('Tĩnh mạch thượng vị nông đổ vào tĩnh mạch hiển lớn, gần chỗ tĩnh mạch này đổ vào tĩnh mạch đùi.',
                                     'The superficial epigastric vein drains into the great saphenous vein, near where that vein joins the femoral vein.', [Y, 'wp-great-saphenous-vein']),
@@ -355,7 +383,7 @@ ORIGIN = {
 
 # what it supplies or drains, and where it runs: (vi, en, sources)
 FUNCTION = {
-    'artery.femoral': ('Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua lỗ gân cơ khép.',
+    'artery.femoral': ('Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua vòng gân cơ khép.',
                        'The femoral artery is the main artery of the lower limb; it runs through the femoral triangle and the adductor canal and becomes the popliteal artery after passing through the adductor hiatus.', [Y, TA]),
     'artery.superficial_epigastric': ('Động mạch thượng vị nông đi lên trước dây chằng bẹn, hướng về rốn trong mô dưới da thành bụng.',
                                       'The superficial epigastric artery ascends in front of the inguinal ligament towards the umbilicus in the subcutaneous tissue of the abdominal wall.', [Y, 'wp-superficial-epigastric-artery']),
@@ -379,7 +407,7 @@ FUNCTION = {
                                          'The superior medial genicular artery winds around the femur above the medial condyle to the front of the knee and joins the genicular anastomosis.', [Y, 'wp-medial-superior-genicular-artery']),
     'artery.superior_lateral_genicular': ('Động mạch gối trên ngoài vòng quanh xương đùi ở trên lồi cầu ngoài ra mặt trước khớp gối và tham gia mạng mạch khớp gối.',
                                           'The superior lateral genicular artery winds around the femur above the lateral condyle to the front of the knee and joins the genicular anastomosis.', [Y, 'wp-lateral-superior-genicular-artery']),
-    'artery.sural': ('Các động mạch cơ bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.',
+    'artery.sural': ('Động mạch bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.',
                      'The sural arteries run to the heads of gastrocnemius and supply this muscle.', [Y, 'wp-sural-arteries']),
     'artery.middle_genicular': ('Động mạch gối giữa xuyên qua mặt sau bao khớp gối để cấp máu cho các cấu trúc bên trong khớp, trong đó có các dây chằng chéo.',
                                 'The middle genicular artery pierces the back of the knee joint capsule to supply the structures inside the joint, including the cruciate ligaments.', [Y, 'wp-middle-genicular-artery']),
@@ -391,7 +419,7 @@ FUNCTION = {
                                      'The genicular anastomosis is a network of joined arteries around the knee that supplies the knee joint.', [TA, 'wp-patellar-network']),
     'artery.anterior_tibial': ('Động mạch chày trước đi qua lỗ ở phần trên màng gian cốt ra khu cẳng chân trước, cấp máu cho khu này; tới cổ chân nó liên tiếp với động mạch mu chân.',
                                'The anterior tibial artery passes through an opening in the upper part of the interosseous membrane into the anterior compartment of the leg, which it supplies; at the ankle it continues as the dorsalis pedis artery.', [Y, 'wp-anterior-tibial-artery']),
-    'artery.dorsalis_pedis': ('Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và động mạch gan chân sâu; nó cấp máu cho mu chân.',
+    'artery.dorsalis_pedis': ('Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.',
                               'The dorsalis pedis artery runs on the dorsum of the foot to the proximal end of the first intermetatarsal space, where it divides into the first dorsal metatarsal artery and the deep plantar artery; it supplies the dorsum of the foot.', [Y, 'wp-dorsalis-pedis-artery']),
     'artery.lateral_tarsal': ('Động mạch cổ chân ngoài cấp máu cho các xương và khớp cổ chân phía ngoài, và nối với động mạch cung.',
                               'The lateral tarsal artery supplies the lateral tarsal bones and joints and joins the arcuate artery.', [UA, 'wp-lateral-tarsal-artery']),
@@ -401,7 +429,7 @@ FUNCTION = {
                                  'Each dorsal metatarsal artery divides at the cleft between the toes into two dorsal digital arteries for the adjoining sides of the toes.', [Y, 'wp-dorsal-metatarsal-arteries']),
     'artery.dorsal_digital_foot': ('Các động mạch mu ngón chân cấp máu cho mặt mu của các ngón chân.',
                                    'The dorsal digital arteries supply the dorsal side of the toes.', [UA, 'wp-dorsal-digital-arteries-of-foot']),
-    'artery.deep_plantar': ('Động mạch gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung gan chân sâu.',
+    'artery.deep_plantar': ('Nhánh gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung mạch gan chân sâu.',
                             'The deep plantar artery descends into the sole between the two heads of the first dorsal interosseous muscle and joins the lateral plantar artery to complete the deep plantar arch.', [Y, 'wp-deep-plantar-artery']),
     'artery.posterior_tibial': ('Động mạch chày sau đi xuống trong khu cẳng chân sau và cấp máu cho khu này; nó đi sau mắt cá trong vào gan chân rồi chia thành động mạch gan chân trong và động mạch gan chân ngoài.',
                                 'The posterior tibial artery descends in the posterior compartment of the leg, which it supplies; it passes behind the medial malleolus into the sole and divides into the medial and lateral plantar arteries.', [Y, 'wp-posterior-tibial-artery']),
@@ -409,9 +437,9 @@ FUNCTION = {
                        'The fibular artery descends along the fibula in the posterior compartment of the leg and sends branches to the fibular muscles in the lateral compartment.', [Y, TA]),
     'artery.medial_plantar': ('Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ giạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.',
                               'The medial plantar artery runs forwards along the medial side of the foot, at first under abductor hallucis and then between it and flexor digitorum brevis; it supplies the medial part of the sole.', [Y, 'wp-medial-plantar-artery', UA]),
-    'artery.lateral_plantar': ('Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với động mạch gan chân sâu tạo nên cung gan chân sâu.',
+    'artery.lateral_plantar': ('Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với nhánh gan chân sâu tạo nên cung mạch gan chân sâu.',
                                'The lateral plantar artery runs obliquely forwards and laterally to the base of the fifth metatarsal, then turns medially and joins the deep plantar artery to form the deep plantar arch.', [Y, 'wp-lateral-plantar-artery']),
-    'artery.deep_plantar_arch': ('Cung gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.',
+    'artery.deep_plantar_arch': ('Cung mạch gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.',
                                  'The deep plantar arch gives off the plantar metatarsal arteries, which supply the deep sole and the toes.', [Y, UA]),
     'artery.plantar_metatarsal': ('Các động mạch gan đốt bàn chân chạy ra trước trong các khoang gian cốt; mỗi động mạch cho nhánh xuyên lên nối với động mạch mu đốt bàn chân rồi chia thành các động mạch gan ngón chân.',
                                   'The plantar metatarsal arteries run forwards in the interosseous spaces; each sends a perforating branch up to the dorsal metatarsal artery and then divides into plantar digital arteries.', [Y, 'wp-plantar-metatarsal-arteries']),
@@ -435,7 +463,7 @@ FUNCTION = {
                                        'The medial circumflex femoral veins follow the medial circumflex femoral artery and drain the region around the neck and head of the femur.', ['wp-femoral-vein', 'els-medial-circumflex-femoral-veins', O]),
     'vein.perforating': ('Các tĩnh mạch xuyên đi kèm các động mạch xuyên và dẫn máu từ các cơ của đùi.',
                          'The perforating veins accompany the perforating arteries and drain the muscles of the thigh.', [TV, 'kh-veins-lower-limb']),
-    'vein.popliteal': ('Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua lỗ gân cơ khép trở thành tĩnh mạch đùi.',
+    'vein.popliteal': ('Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua vòng gân cơ khép trở thành tĩnh mạch đùi.',
                        'The popliteal vein runs with the popliteal artery through the popliteal fossa, receives the small saphenous vein, and passes through the adductor hiatus to become the femoral vein.', [TV, 'wp-popliteal-vein']),
     'vein.genicular': ('Các tĩnh mạch gối là các tĩnh mạch nhỏ mang tên các động mạch gối, dẫn máu từ khớp gối.',
                        'The genicular veins are small veins named after the genicular arteries; they drain the knee joint.', ['els-genicular-veins', 'wp-popliteal-vein']),
@@ -449,7 +477,7 @@ FUNCTION = {
                             'The medial plantar veins run beside the medial plantar artery and drain the sole.', ['wp-plantar-venous-arch', O]),
     'vein.lateral_plantar': ('Các tĩnh mạch gan chân ngoài chạy cạnh động mạch gan chân ngoài và dẫn máu từ gan chân.',
                              'The lateral plantar veins run beside the lateral plantar artery and drain the sole.', ['wp-plantar-venous-arch', O]),
-    'vein.plantar_venous_arch': ('Cung tĩnh mạch gan chân nằm cạnh cung gan chân sâu của động mạch; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.',
+    'vein.plantar_venous_arch': ('Cung tĩnh mạch gan chân nằm cạnh cung mạch gan chân sâu; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.',
                                  'The plantar venous arch lies beside the deep plantar arterial arch; from it the medial and lateral plantar veins run towards the leg.', [RP, 'wp-plantar-venous-arch']),
     'vein.plantar_metatarsal': ('Các tĩnh mạch gan đốt bàn chân chạy ra sau trong các khoang gian xương đốt bàn chân, nhận máu từ các tĩnh mạch ngón chân.',
                                 'The plantar metatarsal veins run backwards in the spaces between the metatarsals and collect blood from the digital veins.', [RP, 'wp-plantar-metatarsal-veins']),
@@ -469,7 +497,7 @@ FUNCTION = {
                                  'Through the intercapitular veins, blood from the plantar digital veins reaches the dorsal digital veins.', ['els-intercapitular-veins-foot', 'wp-dorsal-digital-veins-of-the-foot']),
     'vein.great_saphenous': ('Tĩnh mạch hiển lớn là tĩnh mạch dài nhất cơ thể; nó đi lên trước mắt cá trong rồi dọc mặt trong cẳng chân, gối và đùi, dẫn máu từ lớp nông của chi dưới.',
                              'The great saphenous vein is the longest vein of the body; it ascends in front of the medial malleolus and along the medial side of the leg, knee and thigh, draining the superficial tissues of the lower limb.', [Y, 'wp-great-saphenous-vein']),
-    'vein.external_pudendal': ('Các tĩnh mạch thẹn ngoài dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.',
+    'vein.external_pudendal': ('Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.',
                                'The external pudendal veins drain the skin of the external genitalia and of the lower anterior abdominal wall.', ['els-external-pudendal-veins', 'sp-anterolateral-abdominal-wall-veins']),
     'vein.superficial_epigastric': ('Tĩnh mạch thượng vị nông dẫn máu từ da phần dưới thành bụng trước, tới ngang rốn.',
                                     'The superficial epigastric vein drains the skin of the lower anterior abdominal wall, up to the level of the umbilicus.', ['sp-anterolateral-abdominal-wall-veins', 'kh-veins-lower-limb']),

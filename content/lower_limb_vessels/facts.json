@@ -25,7 +25,7 @@
    "about": "artery.femoral",
    "kind": "function",
    "text": {
-    "vi": "Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua lỗ gân cơ khép.",
+    "vi": "Động mạch đùi là động mạch chính của chi dưới; nó đi qua tam giác đùi và ống cơ khép rồi trở thành động mạch khoeo sau khi qua vòng gân cơ khép.",
     "en": "The femoral artery is the main artery of the lower limb; it runs through the femoral triangle and the adductor canal and becomes the popliteal artery after passing through the adductor hiatus."
    },
    "depth": "core",
@@ -313,7 +313,7 @@
    "about": "artery.descending_genicular",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước lỗ gân cơ khép.",
+    "vi": "Động mạch gối xuống là nhánh dưới cùng của động mạch đùi, tách ra ở đầu dưới ống cơ khép, ngay trước vòng gân cơ khép.",
     "en": "The descending genicular artery is the lowest branch of the femoral artery, arising at the lower end of the adductor canal just before the adductor hiatus."
    },
    "depth": "core",
@@ -351,7 +351,7 @@
    "about": "artery.popliteal",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ lỗ gân cơ khép.",
+    "vi": "Động mạch khoeo chạy tiếp theo động mạch đùi, bắt đầu từ vòng gân cơ khép.",
     "en": "The popliteal artery is the continuation of the femoral artery, beginning at the adductor hiatus."
    },
    "depth": "core",
@@ -389,7 +389,7 @@
    "about": "artery.sural",
    "kind": "origin",
    "text": {
-    "vi": "Các động mạch cơ bụng chân là hai nhánh lớn của động mạch khoeo.",
+    "vi": "Động mạch bụng chân gồm hai nhánh lớn của động mạch khoeo.",
     "en": "The sural arteries are two large branches of the popliteal artery."
    },
    "depth": "core",
@@ -408,7 +408,7 @@
    "about": "artery.sural",
    "kind": "function",
    "text": {
-    "vi": "Các động mạch cơ bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
+    "vi": "Động mạch bụng chân đi đến các đầu cơ bụng chân và cấp máu cho cơ này.",
     "en": "The sural arteries run to the heads of gastrocnemius and supply this muscle."
    },
    "depth": "core",
@@ -674,7 +674,7 @@
    "about": "artery.dorsalis_pedis",
    "kind": "function",
    "text": {
-    "vi": "Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và động mạch gan chân sâu; nó cấp máu cho mu chân.",
+    "vi": "Động mạch mu chân chạy trên mu chân tới đầu gần khoang gian xương đốt bàn chân thứ nhất rồi chia thành động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu; nó cấp máu cho mu chân.",
     "en": "The dorsalis pedis artery runs on the dorsum of the foot to the proximal end of the first intermetatarsal space, where it divides into the first dorsal metatarsal artery and the deep plantar artery; it supplies the dorsum of the foot."
    },
    "depth": "core",
@@ -845,7 +845,7 @@
    "about": "artery.deep_plantar",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.",
+    "vi": "Nhánh gan chân sâu là một nhánh tận của động mạch mu chân, tách ra ở đầu gần khoang gian xương đốt bàn chân thứ nhất.",
     "en": "The deep plantar artery is a terminal branch of the dorsalis pedis artery, arising at the proximal end of the first intermetatarsal space."
    },
    "depth": "core",
@@ -864,7 +864,7 @@
    "about": "artery.deep_plantar",
    "kind": "function",
    "text": {
-    "vi": "Động mạch gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung gan chân sâu.",
+    "vi": "Nhánh gan chân sâu chạy xuống gan chân giữa hai đầu cơ gian cốt mu chân thứ nhất và nối với động mạch gan chân ngoài để hoàn thiện cung mạch gan chân sâu.",
     "en": "The deep plantar artery descends into the sole between the two heads of the first dorsal interosseous muscle and joins the lateral plantar artery to complete the deep plantar arch."
    },
    "depth": "core",
@@ -1019,7 +1019,7 @@
    "about": "artery.lateral_plantar",
    "kind": "function",
    "text": {
-    "vi": "Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với động mạch gan chân sâu tạo nên cung gan chân sâu.",
+    "vi": "Động mạch gan chân ngoài chạy chếch ra trước và ra ngoài tới nền xương đốt bàn chân thứ năm, rồi quay vào trong và nối với nhánh gan chân sâu tạo nên cung mạch gan chân sâu.",
     "en": "The lateral plantar artery runs obliquely forwards and laterally to the base of the fifth metatarsal, then turns medially and joins the deep plantar artery to form the deep plantar arch."
    },
    "depth": "core",
@@ -1038,7 +1038,7 @@
    "about": "artery.deep_plantar_arch",
    "kind": "origin",
    "text": {
-    "vi": "Cung gan chân sâu được tạo bởi động mạch gan chân ngoài nối với động mạch gan chân sâu của động mạch mu chân.",
+    "vi": "Cung mạch gan chân sâu được tạo bởi động mạch gan chân ngoài nối với nhánh gan chân sâu của động mạch mu chân.",
     "en": "The deep plantar arch is formed by the lateral plantar artery joining the deep plantar artery of the dorsalis pedis artery."
    },
    "depth": "core",
@@ -1057,7 +1057,7 @@
    "about": "artery.deep_plantar_arch",
    "kind": "function",
    "text": {
-    "vi": "Cung gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.",
+    "vi": "Cung mạch gan chân sâu tách ra các động mạch gan đốt bàn chân, cấp máu cho phần sâu của gan chân và các ngón chân.",
     "en": "The deep plantar arch gives off the plantar metatarsal arteries, which supply the deep sole and the toes."
    },
    "depth": "core",
@@ -1076,7 +1076,7 @@
    "about": "artery.plantar_metatarsal",
    "kind": "origin",
    "text": {
-    "vi": "Bốn động mạch gan đốt bàn chân tách từ cung gan chân sâu.",
+    "vi": "Bốn động mạch gan đốt bàn chân tách từ cung mạch gan chân sâu.",
     "en": "The four plantar metatarsal arteries arise from the deep plantar arch."
    },
    "depth": "core",
@@ -1304,7 +1304,7 @@
    "about": "vein.femoral",
    "kind": "origin",
    "text": {
-    "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ lỗ gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
+    "vi": "Tĩnh mạch đùi chạy tiếp theo tĩnh mạch khoeo từ vòng gân cơ khép; tới sau dây chằng bẹn thì đổi tên thành tĩnh mạch chậu ngoài.",
     "en": "The femoral vein is the continuation of the popliteal vein from the adductor hiatus; behind the inguinal ligament it becomes the external iliac vein."
    },
    "depth": "core",
@@ -1519,7 +1519,7 @@
    "about": "vein.popliteal",
    "kind": "function",
    "text": {
-    "vi": "Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua lỗ gân cơ khép trở thành tĩnh mạch đùi.",
+    "vi": "Tĩnh mạch khoeo đi cùng động mạch khoeo qua hố khoeo, nhận tĩnh mạch hiển bé, rồi qua vòng gân cơ khép trở thành tĩnh mạch đùi.",
     "en": "The popliteal vein runs with the popliteal artery through the popliteal fossa, receives the small saphenous vein, and passes through the adductor hiatus to become the femoral vein."
    },
    "depth": "core",
@@ -1785,7 +1785,7 @@
    "about": "vein.plantar_venous_arch",
    "kind": "function",
    "text": {
-    "vi": "Cung tĩnh mạch gan chân nằm cạnh cung gan chân sâu của động mạch; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.",
+    "vi": "Cung tĩnh mạch gan chân nằm cạnh cung mạch gan chân sâu; từ cung này các tĩnh mạch gan chân trong và ngoài chạy về phía cẳng chân.",
     "en": "The plantar venous arch lies beside the deep plantar arterial arch; from it the medial and lateral plantar veins run towards the leg."
    },
    "depth": "core",
@@ -2146,7 +2146,7 @@
    "about": "vein.external_pudendal",
    "kind": "origin",
    "text": {
-    "vi": "Các tĩnh mạch thẹn ngoài đổ vào tĩnh mạch hiển lớn.",
+    "vi": "Tĩnh mạch thẹn ngoài nông đổ vào tĩnh mạch hiển lớn.",
     "en": "The external pudendal veins drain into the great saphenous vein."
    },
    "depth": "core",
@@ -2165,7 +2165,7 @@
    "about": "vein.external_pudendal",
    "kind": "function",
    "text": {
-    "vi": "Các tĩnh mạch thẹn ngoài dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.",
+    "vi": "Tĩnh mạch thẹn ngoài nông dẫn máu từ da cơ quan sinh dục ngoài và da phần dưới thành bụng trước.",
     "en": "The external pudendal veins drain the skin of the external genitalia and of the lower anterior abdominal wall."
    },
    "depth": "core",
@@ -2926,7 +2926,7 @@
    "about": "artery.sural",
    "kind": "supply",
    "text": {
-    "vi": "Các động mạch cơ bụng chân cấp máu cho cơ bụng chân.",
+    "vi": "Động mạch bụng chân cấp máu cho cơ bụng chân.",
     "en": "The sural arteries supply gastrocnemius."
    },
    "depth": "core",
@@ -2946,7 +2946,7 @@
    "about": "artery.sural",
    "kind": "supply",
    "text": {
-    "vi": "Các động mạch cơ bụng chân cấp máu cho cơ gan chân.",
+    "vi": "Động mạch bụng chân cấp máu cho cơ gan chân.",
     "en": "The sural arteries supply plantaris."
    },
    "depth": "core",
@@ -2966,7 +2966,7 @@
    "about": "artery.sural",
    "kind": "supply",
    "text": {
-    "vi": "Các động mạch cơ bụng chân cấp máu cho cơ dép.",
+    "vi": "Động mạch bụng chân cấp máu cho cơ dép.",
     "en": "The sural arteries supply soleus."
    },
    "depth": "core",
@@ -3255,7 +3255,7 @@
    "about": "artery.deep_plantar_arch",
    "kind": "supply",
    "text": {
-    "vi": "Cung gan chân sâu cấp máu cho cơ khép ngón chân cái.",
+    "vi": "Cung mạch gan chân sâu cấp máu cho cơ khép ngón chân cái.",
     "en": "The deep plantar arch supplies adductor hallucis."
    },
    "depth": "core",
@@ -3341,6 +3341,9 @@
    "status": "cross_checked",
    "sources": [
     {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
      "ref": "tyh-mach-mau-chi"
     },
     {
@@ -3360,6 +3363,9 @@
    "status": "cross_checked",
    "sources": [
     {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
      "ref": "tyh-mach-mau-chi"
     },
     {
@@ -3372,12 +3378,15 @@
    "about": "v_ll_anterior_tibial",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước trong và trước ngoài, rồi liên tiếp với động mạch mu chân.",
-    "en": "The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior medial and lateral malleolar arteries, and continues as the dorsalis pedis artery."
+    "vi": "Động mạch chày trước tách ra các động mạch quặt ngược chày trước và sau, các động mạch mắt cá trước ngoài và trước trong, rồi liên tiếp với động mạch mu chân.",
+    "en": "The anterior tibial artery gives off the anterior and posterior tibial recurrent arteries and the anterior lateral and medial malleolar arteries, and continues as the dorsalis pedis artery."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tyh-mach-mau-chi"
     },
@@ -3391,7 +3400,7 @@
    "about": "v_ll_dorsalis_pedis",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và động mạch gan chân sâu.",
+    "vi": "Động mạch mu chân tách ra các động mạch cổ chân ngoài và trong, động mạch cung, động mạch mu đốt bàn chân thứ nhất và nhánh gan chân sâu.",
     "en": "The dorsalis pedis artery gives off the lateral and medial tarsal arteries, the arcuate artery, the first dorsal metatarsal artery and the deep plantar artery."
    },
    "depth": "core",
@@ -3410,12 +3419,15 @@
    "about": "v_ll_posterior_tibial",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch chày sau tách ra nhánh mũ mác, động mạch mác, động mạch nuôi xương chày, các nhánh mắt cá trong và các nhánh gót, rồi chia thành động mạch gan chân trong và động mạch gan chân ngoài.",
-    "en": "The posterior tibial artery gives off the circumflex fibular branch, the fibular artery, the tibial nutrient artery, medial malleolar branches and calcaneal branches, and divides into the medial and lateral plantar arteries."
+    "vi": "Động mạch chày sau tách ra động mạch mác rồi tận cùng ở sau mắt cá trong bằng cách chia thành động mạch gan chân trong và động mạch gan chân ngoài.",
+    "en": "The posterior tibial artery gives off the fibular artery and ends behind the medial malleolus by dividing into the medial and lateral plantar arteries."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tyh-mach-mau-chi"
     },
@@ -3425,16 +3437,19 @@
    ]
   },
   {
-   "id": "f.lower_limb_vessels.v_ll_plantar",
-   "about": "v_ll_plantar",
+   "id": "f.lower_limb_vessels.v_ll_lateral_plantar",
+   "about": "v_ll_lateral_plantar",
    "kind": "origin",
    "text": {
-    "vi": "Động mạch gan chân trong và động mạch gan chân ngoài là hai nhánh tận của động mạch chày sau; động mạch gan chân ngoài nối với động mạch gan chân sâu của động mạch mu chân tạo nên cung gan chân sâu.",
-    "en": "The medial and lateral plantar arteries are the two terminal branches of the posterior tibial artery; the lateral plantar artery joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch."
+    "vi": "Động mạch gan chân ngoài là nhánh tận của động mạch chày sau; nó nối với nhánh gan chân sâu của động mạch mu chân tạo nên cung mạch gan chân sâu.",
+    "en": "The lateral plantar artery is a terminal branch of the posterior tibial artery; it joins the deep plantar artery of the dorsalis pedis artery to form the deep plantar arch."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tyh-mach-mau-chi"
     },
@@ -3473,6 +3488,9 @@
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tyh-mach-mau-chi"
     },

@@ -24,16 +24,16 @@
        "kind": "group",
        "id": "v_ll_arteries",
        "label": {
-        "vi": "Các động mạch",
-        "en": "Arteries"
+        "vi": "Động mạch chi dưới",
+        "en": "Arteries of the lower limb"
        },
        "children": [
         {
          "kind": "group",
          "id": "v_ll_femoral",
          "label": {
-          "vi": "Động mạch đùi và các nhánh",
-          "en": "Femoral artery and its branches"
+          "vi": "Động mạch đùi",
+          "en": "Femoral artery"
          },
          "children": [
           "artery.femoral",
@@ -51,16 +51,16 @@
          "kind": "group",
          "id": "v_ll_popliteal",
          "label": {
-          "vi": "Động mạch khoeo và các nhánh",
-          "en": "Popliteal artery and its branches"
+          "vi": "Động mạch khoeo",
+          "en": "Popliteal artery"
          },
          "children": [
           "artery.popliteal",
-          "artery.sural",
           "artery.superior_medial_genicular",
           "artery.superior_lateral_genicular",
           "artery.inferior_medial_genicular",
           "artery.inferior_lateral_genicular",
+          "artery.sural",
           "artery.genicular_anastomosis"
          ]
         },
@@ -68,8 +68,8 @@
          "kind": "group",
          "id": "v_ll_anterior_tibial",
          "label": {
-          "vi": "Động mạch chày trước và các nhánh",
-          "en": "Anterior tibial artery and its branches"
+          "vi": "Động mạch chày trước",
+          "en": "Anterior tibial artery"
          },
          "children": [
           "artery.anterior_tibial"
@@ -79,8 +79,8 @@
          "kind": "group",
          "id": "v_ll_dorsalis_pedis",
          "label": {
-          "vi": "Động mạch mu chân và các nhánh",
-          "en": "Dorsalis pedis artery and its branches"
+          "vi": "Động mạch mu chân",
+          "en": "Dorsalis pedis artery"
          },
          "children": [
           "artery.dorsalis_pedis",
@@ -95,23 +95,23 @@
          "kind": "group",
          "id": "v_ll_posterior_tibial",
          "label": {
-          "vi": "Động mạch chày sau và các nhánh",
-          "en": "Posterior tibial artery and its branches"
+          "vi": "Động mạch chày sau",
+          "en": "Posterior tibial artery"
          },
          "children": [
           "artery.posterior_tibial",
           "artery.fibular"
          ]
         },
+        "artery.medial_plantar",
         {
          "kind": "group",
-         "id": "v_ll_plantar",
+         "id": "v_ll_lateral_plantar",
          "label": {
-          "vi": "Các động mạch gan chân",
-          "en": "Plantar arteries"
+          "vi": "Động mạch gan chân ngoài",
+          "en": "Lateral plantar artery"
          },
          "children": [
-          "artery.medial_plantar",
           "artery.lateral_plantar",
           "artery.deep_plantar_arch",
           "artery.plantar_metatarsal",
@@ -128,8 +128,8 @@
        "kind": "group",
        "id": "v_ll_veins",
        "label": {
-        "vi": "Các tĩnh mạch",
-        "en": "Veins"
+        "vi": "Tĩnh mạch chi dưới",
+        "en": "Veins of the lower limb"
        },
        "children": [
         {
@@ -167,10 +167,10 @@
           "en": "Superficial veins"
          },
          "children": [
+          "vein.small_saphenous",
           "vein.great_saphenous",
           "vein.external_pudendal",
           "vein.superficial_epigastric",
-          "vein.small_saphenous",
           "vein.dorsal_venous_arch_foot",
           "vein.dorsal_metatarsal",
           "vein.dorsal_digital_foot",
