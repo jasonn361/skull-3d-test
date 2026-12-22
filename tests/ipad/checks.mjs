@@ -1510,6 +1510,8 @@ export const CHECKS = [
       t.ok( !! crest && crest.box === 'parts-other' && crest.head === 'Ở vùng khác' && crest.y > m1.rowsY[ 0 ] && ! m1.none,
         '"mcl": mào củ lớn of the arm is listed under the parts list', JSON.stringify( m1.hits ) );
       await t.shot( 'search-mcl-leg-bones' );
+      // (a bone is hidden first: adding a layer keeps the model as it stands, person 2026-12-19)
+      await p.evaluate( () => window.skullApp.viewer.hide( 'fibula_r' ) );
       await type( p, 'acl' );
       await hitOf( p, ACL );
       // 2. a tap opens the view with the ligaments, the ligament selected
@@ -1517,9 +1519,11 @@ export const CHECKS = [
         await Promise.all( [ p.waitForNavigation( { timeout: 60000 } ).catch( () => {} ), p.locator( '#parts-other .other-hit[data-id="' + ACL + '"]' ).tap() ] );
         await L.waitReady( p );
         await p.waitForFunction( () => !! window.skullApp?.viewer?.selected, null, { timeout: 30000 } ).catch( () => {} );
-        const st = await p.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '' } ) );
+        const st = await p.evaluate( () => ( { section: window.skullApp?.section?.id, selected: window.skullApp?.viewer?.selected || null, card: document.querySelector( '#card' )?.innerText.trim().split( '\n' )[ 0 ] || '',
+          hidden: [ ...( window.skullApp?.viewer?.parts || [] ) ].filter( ( [ , q ] ) => q.hidden && ! q.aux ).map( ( [ k ] ) => k ) } ) );
         t.ok( st.section === 'mix-lower_limb--bone-ligament' && String( st.selected ).startsWith( ACL ) && st.card === cap( names[ ACL ].vi ),
           'a tap on it opens the leg with its ligaments, the ligament selected and its card open', JSON.stringify( st ) );
+        t.ok( st.hidden.join() === 'fibula_r', 'the bone hidden before the tap (the fibula) is still hidden, and nothing else is', JSON.stringify( st.hidden ) );
         // 3. the ligaments are in the view: found in the parts list itself, one row each
         await type( p, 'acl' );
         const a = await shown( p );
