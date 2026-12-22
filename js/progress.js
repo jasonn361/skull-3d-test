@@ -65,8 +65,9 @@ export function partNamesOf( manifest ) {
 // meniscus among the ligaments, a tendon among the muscles, a trunk of a plexus among the nerves):
 // a part of a soft layer counts as that kind only when its own Vietnamese name begins with the
 // textbook's word for it, else it has no kind (null) and is asked as "which part". A layer with
-// no word here (vessels, organs) has no kind either.
-const KIND_WORDS = { cartilage: [ 'sụn' ], muscle: [ 'cơ' ], ligament: [ 'dây chằng' ], nerve: [ 'thần kinh', 'dây thần kinh' ] };
+// no word here (organs) has no kind either.
+const KIND_WORDS = { cartilage: [ 'sụn' ], muscle: [ 'cơ' ], ligament: [ 'dây chằng' ], nerve: [ 'thần kinh', 'dây thần kinh' ],
+  vessel: [ 'động mạch', 'tĩnh mạch', 'các động mạch', 'các tĩnh mạch', 'cung mạch', 'cung động mạch', 'cung tĩnh mạch', 'mạng mạch' ] };
 export function partKindsOf( manifest ) {
   const out = {};
   for ( const p of manifest?.parts || [] ) {

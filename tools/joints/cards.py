@@ -11,8 +11,9 @@ can be run again without touching the other's records.
   thorax  the costochondral joints (both sides)
   skull   the temporomandibular joint (both sides), the dento-alveolar joints (the tooth sockets of both jaws)
 
-A card's sentences are checked sentences the region already shows (two agreeing sources); a joint with none has no
-sentence. Vietnamese names are drafts unless a book in the project's list has them. Idempotent.
+A card's sentences are checked sentences the region already shows (two agreeing sources). (Six joints had none until
+2026-12-22: f.joint.<name>.* in the region's facts.json.) Its bones' Relations rows name the joint: tools/relations/check.mjs
+says when one is missing. Vietnamese names are drafts unless a book in the project's list has them. Idempotent.
 
     python3 tools/joints/cards.py        (then python3 tools/joints/build.py, which points each joint at its card)
 """
@@ -74,20 +75,22 @@ ITEMS = {
                                                  (f'khớp gian đốt xa ngón chân {ROMAN[n]}', f'distal interphalangeal joint of toe {ROMAN[n]}'),
                                                  'Articulationes interphalangeae pedis', [], ['f.phalanges.hinge']) for n in (2, 3, 4, 5)},
         'joint.intercuneiform': ('all', ABOVE, each([(CUN[0], CUN[1]), (CUN[1], CUN[2])], cap=0.006),
-                                 ('khớp gian chêm', 'intercuneiform joints'), 'Articulationes intercuneiformes', ['khớp gian xương chêm'], []),
+                                 ('khớp gian chêm', 'intercuneiform joints'), 'Articulationes intercuneiformes', ['khớp gian xương chêm'],
+                                 ['f.joint.intercuneiform.identity']),
         'joint.intermetatarsal_4_5': ('all', ABOVE, two('metatarsal_4_r', 'metatarsal_5_r', cap=0.006),
                                       ('khớp gian đốt bàn chân IV – V', 'intermetatarsal joint between metatarsals IV and V'),
-                                      'Articulationes intermetatarsales', [], []),
+                                      'Articulationes intermetatarsales', [], ['f.joint.intermetatarsal_4_5.identity']),
     },
     'upper_limb': {
         'joint.midcarpal': ('core', FRONT, each(MIDCARPAL), ('khớp giữa cổ tay', 'midcarpal joint'), 'Articulatio mediocarpalis',
-                            ['khớp gian hàng cổ tay'], []),
+                            ['khớp gian hàng cổ tay'], ['f.joint.midcarpal.identity', 'f.joint.midcarpal.pairs']),
         'joint.intercarpal': ('all', FRONT, each(INTERCARPAL, cap=0.006), ('khớp gian cổ tay', 'intercarpal joints'),
-                              'Articulationes intercarpales', ['khớp gian xương cổ tay'], []),
+                              'Articulationes intercarpales', ['khớp gian xương cổ tay'], ['f.joint.intercarpal.identity']),
         'joint.pisiform': ('all', FRONT, two('pisiform_r', 'triquetrum_r', extra=0.009, face=0.0), ('khớp xương đậu', 'pisiform joint'),
                            'Articulatio ossis pisiformis', ['khớp đậu – tháp'], ['f.triquetrum.pisiform_facet']),
         'joint.intermetacarpal': ('all', BACK, each([(f'metacarpal_{n}_r', f'metacarpal_{n + 1}_r') for n in (2, 3, 4)], cap=0.006),
-                                  ('khớp gian đốt bàn tay', 'intermetacarpal joints'), 'Articulationes intermetacarpales', [], []),
+                                  ('khớp gian đốt bàn tay', 'intermetacarpal joints'), 'Articulationes intermetacarpales', [],
+                                  ['f.joint.intermetacarpal.identity']),
         'joint.carpometacarpal_thumb': ('core', OUTER_R, two('trapezium_r', 'metacarpal_1_r'),
                                         ('khớp cổ tay – đốt bàn tay ngón cái', 'carpometacarpal joint of the thumb'),
                                         'Articulatio carpometacarpalis pollicis', ['khớp thang – đốt bàn tay I'], ['f.metacarpal_1.base.identity']),
@@ -95,7 +98,8 @@ ITEMS = {
     'thorax': {
         'joint.costochondral': ('core', FRONT, sum((sides(lambda s, n=n: two(f'rib_{n}_{s}', f'cartilage.costal_{n}_{s}', cap=0.008))
                                                     for n in range(1, 11)), []),
-                                ('khớp sườn – sụn sườn', 'costochondral joints'), 'Articulationes costochondrales', ['khớp sụn sườn'], []),
+                                ('khớp sườn – sụn sườn', 'costochondral joints'), 'Articulationes costochondrales', ['khớp sụn sườn'],
+                                ['f.joint.costochondral.identity', 'f.joint.costochondral.no_movement']),
     },
 }
 

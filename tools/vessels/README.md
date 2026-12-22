@@ -1,0 +1,74 @@
+# Blood vessel layer (tools/vessels)
+
+Arteries and veins as soft-tissue member regions (`<region>_vessels`, layer `vessel`, toggle "Mạch máu"), on the
+shared tools (tools/muscles config LAYER=vessel, tools/soft_landmarks, tools/soft_questions, tools/layer_check.py).
+The nerve layer (tools/nerves) is the model. Part ids `artery.<name>_r` / `vein.<name>_r`, cards `artery.<name>` /
+`vein.<name>` of type `vessel`, groups `v_...`.
+
+Source: Z-Anatomy Startup.blend, collection "5: Cardiovascular system" (bevelled curves: centre lines + radius).
+Check each source object's course, not its label (leg.py notes the mislabelled ones). Groups, headings and names
+follow VTT (lower limb: book pages 173 to 176), then the Y Hà Nội chapter; English and Latin from TA98.
+
+Order: muscles, then nerves, then vessels. The vessels rest on the muscle and nerve models in the repo, so after a change
+of either the whole list below runs again.
+
+Rebuild (leg):
+
+    /tmp/bvenv/bin/python -I tools/vessels/dump_za.py                      # Z-Anatomy curves -> /tmp/vessels_za_lines.json (bpy)
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/build_paths.py
+                                                                           # leg.py parts; sizes.py widths are written in first;
+                                                                           # planes.py brings every line into its textbook layer
+                                                                           # (about a minute; kept in WORK/settled.json);
+                                                                           # clear.py lifts every line out of the bones;
+                                                                           # built.py draws what the source lacks
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/planes.py
+                                                                           # the check: must end VESSEL LAYERS: PASS
+    LAYER=vessel REGION=lower_limb NO_PREVIEW=1 sh tools/muscles/run_all.sh
+    python3 tools/vessels/build_content.py leg                             # cards, facts, relations, tips, tree, registry, packs, sources
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/check_links.py leg
+    python3 -I tools/latin_names/match.py <ta98.sqlite> . && python3 -I tools/latin_names/build.py <ta98.sqlite>
+    LAYER=vessel REGION=lower_limb /tmp/bvenv/bin/python tools/vessels/landmarks.py lower_limb_vessels
+                                                                           # after build_content (it rewrites cards.json)
+    python3 tools/soft_questions/build.py lower_limb_vessels
+    python3 tools/relations/names.py && node tools/relations/across.mjs    # the rows on the cards of other packs and regions
+    python3 tools/layer_check.py && node tools/relations/check.mjs
+
+Files:
+- leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
+- routes_leg.py: the course of every vessel that the source has in another layer than the books: way points read off cross
+  sections of our own models (ROUTES), lines the source lacks (DRAWN), what may run through a muscle or a joint capsule
+  (THROUGH), what runs over and under what (ORDER), where a vessel turns sharply by nature (BENDS), the textbook
+  relations the check tests (BESIDE, ROWS) and what it accepts, with the reason (EXCEPT).
+- planes.py: settles the lines along those routes, outside bones, nerves, other vessels, muscles and joint capsules, takes
+  the sharp bends out that this leaves, and checks the result.
+  The nerves use it too (LAYER=nerve, tools/nerves/routes_leg.py). surf.py: the surfaces of our models it reads.
+- data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
+  facts with two sources each, muscle supply, named branches (BRANCHES, BRANCH_FACTS), places on the course (COURSE,
+  COURSE_FACTS), pulse points (CLINICAL), bone and space relations (RELATIONS), memory tips (tips()), SOURCES.
+- sizes.py: measured diameters (SIZES by height, CAP for branch starts, REACH), keyed by the pieces of leg.py and
+  written into the source lines before anything else reads them. A value is the mean of two measuring studies that
+  were read; the file lists them, the entries that rest on one study, and the vessels checked and left alone.
+- check_links.py: every LINKS pair really touches in the model.
+
+Landmarks (landmarks.py; its docstring has the full rule), after the books' "nguyên ủy, đường đi, tận cùng":
+- an artery is marked where it begins ("nguyên ủy"), a vein where it ends ("tận cùng"); veins whose fact says where
+  they begin are marked there too; named branches are painted whole; COURSE rows are places the books name.
+- a junction is found from the geometry, never from the direction a line was drawn in: the source draws some
+  lines against the blood flow.
+- of a plural part (digital arteries and veins), a line that does not join the vessel the card's fact names (the
+  outer one of the little toe, which joins the arch) gets no mark.
+- each record takes a point and a side from which no bone and no other vessel covers it (clear_side), and a
+  palette colour that does not read as red on an artery or blue on a vein (TINTS).
+
+Thickness: Z-Anatomy draws the femoral artery and vein at one width from groin to knee and starts every side branch
+at the width of its parent (a 7 mm descending genicular artery). In-vivo studies give the inside of a vessel and
+cadaver studies the outside; the two differ by about 0.5 mm in the leg, less than the studies differ from each other.
+After any change to sizes.py run the whole list above: landmarks and questions sit on the tubes.
+
+Rules that came from mistakes:
+- a source line is not right because it lies near the right place: about 175 stretches of the leg's vessels and 53 of its
+  nerves ran inside a muscle, on the wrong side of a membrane or in one another. Look at cross sections through our own
+  muscles next to the book's description, write the relation into routes_<region>.py, and let the check hold it.
+- never cite a page that was not read (a page behind a robot check is not read); DROPPED_SOURCES removes a record.
+- shared JSON files keep the layout they have (build_content.py shared()).
+- outlines of thin strands: js/edge-ink.js strand rule (see its header); no inner lines on vessel or nerve tubes.
