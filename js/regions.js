@@ -312,6 +312,8 @@ export class LandmarkRegions {
     const key = ( d ) => d.part + '|' + d.ids.join() + '|' + ( d.colours ? d.ids.map( ( id ) => d.colours.get( id ) || '' ).join() : '' ) + '|' + ( d.names === false ? 0 : 1 );
     const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang, colours, names };
     if ( ! next.ids.length ) next.part = null;
+    // (a part with a window, the flat muscles over the abs: whole while its landmarks are painted, so that they show)
+    if ( next.part !== old?.part ) this.viewer.setWindowWhole?.( next.part ? [ next.part ] : [] );
     this.display = next;
     if ( key( old ) !== key( next ) ) {
       this._drop();
