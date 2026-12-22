@@ -12,7 +12,7 @@ def outer(W, k):
     return o
 
 
-def even_rim(G, F, blur, reach=4, soft=5.0):
+def even_rim(G, F, blur, reach=8, soft=12.0):
     """a ring's free inner edge as one smooth line: where the ring is squeezed so thin that nothing is left of it, the edge steps back slowly on both sides (reach, soft: degrees round the ring)"""
     q = G.P[(ndi.gaussian_filter(F.astype(np.float32), blur / G.h) < 0).ravel()]
     c = q.mean(0)

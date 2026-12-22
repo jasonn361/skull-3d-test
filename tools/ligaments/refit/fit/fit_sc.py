@@ -4,6 +4,7 @@ from world import *
 from scipy import ndimage as ndi
 from scipy.spatial import ConvexHull
 import trimesh
+from unfold import folded
 
 B = "bone:clavicle_r+manubrium+rib_1_r+cartilage.costal_1_r"
 R = "room:clavicle_r+manubrium+rib_1_r+cartilage.costal_1_r|cart.sternal_end_of_clavicle_r"
@@ -50,6 +51,53 @@ def turned(v, f, d):
     return (v, f) if (fnormals(v, f)[0] @ np.asarray(d, float) * fnormals(v, f)[1]).sum() > 0 else (v, f[:, ::-1])
 
 
+def even_end(W, pid, bones, sig=2.8, reach=3.5):
+    """the capsule's end inside the bones of the trunk, which are not there when the arm is shown alone: its border follows a smooth line instead of every edge of these bones"""
+    r = W.parts[pid]
+    k = r["skins"][0]
+    v, f = k["v"], k["f"]
+    S = W.solid(bones)
+    b = border(v, f)
+    nx = dict(map(tuple, b))
+    u = set(nx)
+    D = np.zeros_like(v)
+    P = []
+    while u:
+        a = u.pop()
+        L = [a]
+        c = nx[a]
+        while c in u:
+            u.discard(c)
+            L.append(c)
+            c = nx[c]
+        p = v[L]
+        if len(L) < 12 or (S.sd(p)[0] < 0.5).mean() < 0.6:
+            continue
+        d = np.linalg.norm(np.roll(p, -1, 0) - p, axis=1)
+        t = np.r_[0, np.cumsum(d)]
+        n = int(t[-1] / 0.15)
+        x = np.linspace(0, t[-1], n, endpoint=False)
+        q = np.stack([np.interp(x, t, np.r_[p[:, i], p[:1, i]]) for i in range(3)], 1)
+        q = ndi.gaussian_filter1d(q, sig / (t[-1] / n), axis=0, mode="wrap")
+        g = np.stack([np.interp(t[:-1], x, q[:, i], period=t[-1]) for i in range(3)], 1)
+        D[L] = g - p
+        P.append(L)
+    if P:
+        L = np.concatenate(P)
+        d, i = cKDTree(v[L]).query(v)
+        w = 1 - np.clip(d / reach, 0, 1)
+        v += D[L][i] * (w * w * (3 - 2 * w))[:, None]
+        r["V"] = v.copy()
+        W.put(pid, r)
+        W.say(
+            pid,
+            "border inside the trunk bones evened, moved by up to",
+            round(float(np.linalg.norm(D, axis=1).max()), 2),
+            "folded",
+            int(folded(v, f).sum()),
+        )
+
+
 def fit(W):
     g = raw("upper_limb")
     o, _ = outer_face(*g(CAP), W.solid(B))
@@ -57,6 +105,7 @@ def fit(W):
     W.say("capsule outer face", len(o[1]), "of", len(g(CAP)[1]))
     W.plate("sternoclavicular_disc_r", "room:clavicle_r|cart.sternal_end_of_clavicle_r", "bone:manubrium+rib_1_r+cartilage.costal_1_r", cap)
     W.skin(CAP, B, on=[(R, 0.45), ("part:sternoclavicular_disc_r", 0.3)], src=o, L=1.2, m=0.4, n=50)
+    even_end(W, CAP, "bone:manubrium+rib_1_r+cartilage.costal_1_r")
     # beside the capsule, not through it: 4 mm further along the first costal cartilage and the clavicle's costal tuberosity
     v, f = refine(*g("costoclavicular_r"), 1.0)
     G = Grid(v.min(0) - 6, v.max(0) + 3, 0.35)

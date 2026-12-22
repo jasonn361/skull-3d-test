@@ -27,23 +27,51 @@ LIG = [
 IN = ["interosseous_intercarpal_r", "interosseous_metacarpal_r", "distal_radioulnar_disc_r"]
 
 
-def radial(v, f):
-    """the radial collateral ligament comes down from the styloid process and parts into a slip to the scaphoid (deep) and one to the trapezium; the source draws them as three sheets joined along one line"""
-    n = fnormals(v, f)[0]
-    e, inv, c = edges(f)
-    m = len(f)
-    own = [[] for _ in e]
-    for i, k in enumerate(inv):
-        own[k].append(i % m)
-    P = np.array([o for o in own if len(o) == 2 and n[o[0]] @ n[o[1]] > np.cos(np.radians(35))])
-    l = connected_components(sp.coo_matrix((np.ones(len(P)), (P[:, 0], P[:, 1])), (m, m)), directed=False)[1]
-    ar = np.bincount(l, fnormals(v, f)[1])
-    x = v[f].mean(1)
-    big = [i for i in np.nonzero(ar > 8)[0]]
-    look = lambda i, d: (n[l == i] * np.array(d)).sum(1).mean() > 0
-    slip = [i for i in big if x[l == i][:, 0].mean() > -284.2 and look(i, (-1, 0, 0))]
-    main = [i for i in big if x[l == i][:, 0].mean() <= -284.2 and look(i, (-1, 0, 0))]
-    return [compact(v, f[np.isin(l, slip)]), compact(v, f[np.isin(l, main)])]
+def strap(hv, x, a, o, w, half, wide, over=4.5):
+    """the outer face of one strap with rounded corners, laid on the bones: from its middle x, `half` mm along a to both sides, `wide` mm along w, seen along o; it bridges hollows up to `over` mm long"""
+    S = np.arange(-half - 1.2, half + 1.21, 0.4)
+    T = np.arange(-wide / 2 - 0.8, wide / 2 + 0.81, 0.4)
+    s_, t_ = np.meshgrid(S, T, indexing="ij")
+    p = x + s_[..., None] * a + t_[..., None] * w
+    h = np.full(s_.size, np.nan)
+    l, i, _ = hv.intersects_location((p + 14 * o).reshape(-1, 3), np.tile(-o, (s_.size, 1)), multiple_hits=False)
+    h[i] = (l - p.reshape(-1, 3)[i]) @ o
+    h = h.reshape(s_.shape)
+    bad = ~(np.abs(h) < 6)
+    far = ndi.distance_transform_edt(bad, return_indices=True)[1]
+    h = h[tuple(far)]
+    k = np.ones((int(over / 0.4) | 1, int(2 / 0.4) | 1), bool)
+    h = ndi.gaussian_filter(ndi.grey_closing(h, footprint=k), 1.6)
+    r = min(wide / 2 - 0.05, 1.1)
+    g = r - np.hypot(np.maximum(np.abs(s_) - (half - r), 0), np.maximum(np.abs(t_) - (wide / 2 - r), 0))
+    I = np.arange(s_.size).reshape(s_.shape)
+    e, f_, g_, h_ = I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]
+    f = np.vstack([np.stack([e.ravel(), f_.ravel(), g_.ravel()], 1), np.stack([e.ravel(), g_.ravel(), h_.ravel()], 1)])
+    v = (p + (h + 0.6)[..., None] * o).reshape(-1, 3)
+    f = f if (fnormals(v, f)[0] @ o).mean() > 0 else f[:, ::-1]
+    return isocut(v, f.astype(np.int64), g.ravel())
+
+
+def ray_bones(W):
+    HB = W.solid(B)
+    return trimesh.Trimesh(HB.v, HB.f, process=False).ray
+
+
+def radial(W):
+    """the radial collateral ligament: a flat band from the tip of the styloid process past the scaphoid to the trapezium, and under its front edge a slip to the scaphoid (the source: three sheets joined along one line, partly in the bone)"""
+    out = []
+    for p0, p1, o, wide, on, over in (
+        ((-285.4, 859.2, 19.4), (-281.4, 855.5, 23.9), (-0.62, -0.1, 0.6), 3.0, 0.6, 7.0),
+        ((-286.2, 858.6, 18.3), (-284.7, 851.6, 22.9), (-0.756, -0.1, 0.33), 5.2, 1.5, 9.0),
+    ):
+        p0, p1, o = map(np.array, (p0, p1, o))
+        d = p1 - p0
+        n = np.linalg.norm(d)
+        a = d / n
+        o = o - o @ a * a
+        o /= np.linalg.norm(o)
+        out.append(strap(ray_bones(W), (p0 + p1) / 2, a, o, np.cross(o, a), n / 2 + on, wide, over))
+    return out
 
 
 # The carpometacarpal ligaments: short separate straps from a carpal bone over the joint line onto the base of a metacarpal bone (Gray 1918; Nakamura et al. 2001, J Hand Surg Am 26:1016). The source draws each as a small
@@ -79,7 +107,7 @@ REACH, WIDE, SLIM, APART = 3.4, 3.2, 2.0, 0.9  # mm: so far onto each bone; the 
 def straps(W, pid):
     """the outer faces of a row of straps, one patch each"""
     HB = W.solid(B)
-    hv = trimesh.Trimesh(HB.v, HB.f, process=False).ray
+    hv = ray_bones(W)
     U = np.array([d for d in itertools.product((-1, 0, 1), repeat=3) if any(d)], float)
     U /= np.linalg.norm(U, axis=1)[:, None]
     Q = []
@@ -145,27 +173,7 @@ def straps(W, pid):
         Q[i] = [x + t[np.abs(g).argmin()] * a, a, O[i], np.cross(O[i], a), wide[i]]
     out = []
     for (c, m, _), (x, a, o, w, wd) in zip(STRAPS[pid], Q):
-        S = np.arange(-REACH - 1.2, REACH + 1.21, 0.4)
-        T = np.arange(-wd / 2 - 0.8, wd / 2 + 0.81, 0.4)
-        s_, t_ = np.meshgrid(S, T, indexing="ij")
-        p = x + s_[..., None] * a + t_[..., None] * w
-        h = np.full(s_.size, np.nan)
-        l, i, _ = hv.intersects_location((p + 14 * o).reshape(-1, 3), np.tile(-o, (s_.size, 1)), multiple_hits=False)
-        h[i] = 14 - ((p + 14 * o).reshape(-1, 3)[i] - l) @ -(-o)
-        h = h.reshape(s_.shape)
-        bad = ~(np.abs(h) < 6)
-        far = ndi.distance_transform_edt(bad, return_indices=True)[1]
-        h = h[tuple(far)]
-        k = np.ones((int(4.5 / 0.4) | 1, int(2 / 0.4) | 1), bool)
-        h = ndi.gaussian_filter(ndi.grey_closing(h, footprint=k), 1.6)
-        r = min(wd / 2 - 0.05, 1.1)
-        g = r - np.hypot(np.maximum(np.abs(s_) - (REACH - r), 0), np.maximum(np.abs(t_) - (wd / 2 - r), 0))
-        I = np.arange(s_.size).reshape(s_.shape)
-        e, f_, g_, h_ = I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]
-        f = np.vstack([np.stack([e.ravel(), f_.ravel(), g_.ravel()], 1), np.stack([e.ravel(), g_.ravel(), h_.ravel()], 1)])
-        v = (p + (h + 0.6)[..., None] * o).reshape(-1, 3)
-        f = f if (fnormals(v, f)[0] @ o).mean() > 0 else f[:, ::-1]
-        out.append(isocut(v, f.astype(np.int64), g.ravel()))
+        out.append(strap(hv, x, a, o, w, REACH, wd))
     W.say(pid, "straps", [(c, m, round(q[4], 1)) for (c, m, _), q in zip(STRAPS[pid], Q)])
     return out
 
@@ -185,18 +193,18 @@ def fit(W):
     g = raw("upper_limb")
     for k in IN:
         W.shape(k, *g(k))
-    P = {k: straps(W, k) for k in STRAPS}
+    P = {**{k: straps(W, k) for k in STRAPS}, "radial_collateral_wrist_r": radial(W)}
     for i, k in enumerate(LIG):
-        h = 1.3 if k[:6] == "radial" else 0.85
+        h = 0.85
         W.band(
             k,
             B,
             on=[(R, h)],
             under=LIG[:i],
             m=h,
-            faces=radial if k[:6] == "radial" else (lambda v, f, k=k: P[k]) if k in STRAPS else None,
+            faces=(lambda v, f, k=k: P[k]) if k in P else None,
             order=deep_first if k == "palmar_intercarpal_r" else None,
-            **(dict(short=0, soft=0.5) if k in STRAPS else {}),
+            **(dict(short=0, soft=0.5) if k in P else {}),
             edit=(lambda i, v, f: cut(v, f, (0, 874.2, 0), (0, -1, 0)) if i < 2 else (v, f)) if k == "palmar_ulnocarpal_r" else None,
         )  # its tip on the ulna lies under the palmar radioulnar ligament
     W.skin(
