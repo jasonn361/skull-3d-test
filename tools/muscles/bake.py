@@ -18,7 +18,7 @@ from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
-from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN
+from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN, NO_SHADE
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 WORK = args[0] if len(args) > 0 else WORK_DEFAULT
@@ -119,7 +119,8 @@ for level in LEVELS:
         n, va = vertex_normals(v, f)
         parts.append({'id': pid, 'names': names, 'v': v, 'f': f, 'n': n, 'va': va})
     allv = np.concatenate([p['v'] for p in parts] + [bv]); off = np.cumsum([0] + [len(p['v']) for p in parts])
-    allf = np.concatenate([p['f'] + o for p, o in zip(parts, off)] + [bf + off[-1]])
+    # (config.NO_SHADE: a thin sac wrapped round other organs is left out of the scene that shades them)
+    allf = np.concatenate([p['f'] + o for p, o in zip(parts, off) if p['id'] not in NO_SHADE] + [bf + off[-1]])
     whole = make_scene(allv, allf)
     blob, meta = bytearray(), []
     def put(arr):

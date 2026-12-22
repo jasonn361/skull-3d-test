@@ -13,6 +13,8 @@ A region file defines PARTS = [(part id, [Z-Anatomy object names]), ...] (the no
           e.g. ['models/upper_limb/upper_limb_{level}.glb'] (default: the region's own bone model)
   BUDGET, MIN   triangle budgets per level {'full','medium','low'} (default: the muscle budgets)
   SOURCE  the manifest's source line (default: Z-Anatomy Startup.blend, the layer's collection)
+  NO_SHADE  part ids that cast no contact shade on the other parts when baking (thin sacs wrapped round organs:
+          the pleura, the pericardium); default none
 
 Output: models/<REGION>_<plural>/<plural>_{level}.glb (+ manifest, build_report), material name = LAYER.
 Work folder (default): /tmp/<REGION>_<plural>_build (the leg muscles and ligaments keep their old folders).
@@ -50,6 +52,7 @@ BUDGET = getattr(_m, 'BUDGET', {'full': 68000, 'medium': 34000, 'low': 13600})
 MIN = getattr(_m, 'MIN', {'full': 420, 'medium': 260, 'low': 150})
 if LAYER == 'ligament' and not hasattr(_m, 'BUDGET'):   # (thin, small parts: a smaller budget)
     BUDGET, MIN = {'full': 30000, 'medium': 15000, 'low': 6000}, {'full': 160, 'medium': 100, 'low': 60}
+NO_SHADE = getattr(_m, 'NO_SHADE', [])
 SOURCE = getattr(_m, 'SOURCE', f'Z-Anatomy Startup.blend, collection "{COLLECTION}" (CC BY-SA 4.0)')
 WORK = {('lower_limb', 'muscle'): '/tmp/muscles_build', ('lower_limb', 'ligament'): '/tmp/ligaments_build'}.get(
     (REGION, LAYER), f'/tmp/{DIR}_build')
