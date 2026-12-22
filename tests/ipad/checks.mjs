@@ -1,6 +1,7 @@
 // The flows a student goes through on an iPad, each run in a fresh tab (empty storage) in portrait
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
+import { carriedCheck } from './layers_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -1354,6 +1355,195 @@ export const CHECKS = [
         await ctx.close();
       }
       t.ok( total >= 60, 'joints with movements across the regions (' + total + ')' );
+    },
+  },
+  {
+    // "See inside" (2026-12-21/22): every cut view opens from the card of each part that names it, its Close button
+    // can be tapped also while the parts panel is open (9.26.0: it sat under the panel), and Close goes back to the
+    // part.
+    id: 'inside', title: 'See inside: every cut view opens from its part, Close stays in reach and goes back', orientations: [ 'portrait' ],
+    async run( t ) {
+      const cuts = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => Array.isArray( r.cut_of ) ).map( ( r ) => ( { id: r.id, home: r.cut_home, parts: r.cut_of, label: r.label } ) ) );
+      t.ok( cuts.length >= 7, 'the registry has the cut views (' + cuts.map( ( c ) => c.id ).join( ', ' ) + ')' );
+      const reach = ( page ) => page.evaluate( () => {
+        const b = document.getElementById( 'cut-back' ), r = b.getBoundingClientRect();
+        const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+        return { ok: !! hit && b.contains( hit ), drawer: ! document.getElementById( 'parts-drawer' ).hidden, at: Math.round( r.left ) + ',' + Math.round( r.top ) };
+      } );
+      for ( const c of cuts ) {
+        if ( process.env.INSIDE_TRACE ) console.log( Date.now() % 1000000, c.id );
+        const part = c.parts[ 0 ];
+        const { ctx, page } = await t.open( '?section=' + c.home + '&select=' + part );
+        await L.dismissHints( page );
+        const shown = await L.visible( page, '#btn-inside' );
+        t.ok( shown, c.id + ': the card of ' + part + ' has the See inside button' );
+        if ( shown ) {
+          // the parts panel open before the view opens (as when the part was found by the search)
+          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) await page.tap( '#parts-tab' );
+          await page.evaluate( () => document.getElementById( 'btn-inside' ).click() );
+          await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.id, { timeout: 30000 } ).catch( () => {} );
+          await L.waitReady( page );
+          const title = await page.evaluate( () => document.querySelector( '#section-btn .section-name' )?.textContent.trim() );
+          t.ok( title === c.label.vi, c.id + ': the view is named in the page language', title );
+          if ( ! await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) ) { await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 ); }
+          const open = await reach( page );
+          t.ok( open.drawer && open.ok, c.id + ': Close can be tapped while the parts panel is open', JSON.stringify( open ) );
+          if ( c === cuts[ 0 ] ) await t.shot( 'inside-panel-open', page );
+          await page.tap( '#parts-tab' ); await page.waitForTimeout( 400 );
+          const shut = await reach( page );
+          t.ok( ! shut.drawer && shut.ok, c.id + ': Close can be tapped with the panel closed', JSON.stringify( shut ) );
+          t.ok( !! await L.bonePoint( page ), c.id + ': the cut model is drawn' );
+          await page.tap( '#cut-back' );
+          await page.waitForFunction( ( id ) => new URL( location.href ).searchParams.get( 'section' ) === id, c.home, { timeout: 30000 } ).catch( () => {} );
+          await L.waitReady( page );
+          const back = await page.evaluate( () => ( { sec: new URL( location.href ).searchParams.get( 'section' ), sel: window.skullApp?.viewer?.selected } ) );
+          t.ok( back.sec === c.home && back.sel === part, c.id + ': Close goes back to ' + part + ' in ' + c.home, JSON.stringify( back ) );
+        }
+        t.ok( ! page.problems.length, c.id + ': no errors', page.problems.slice( 0, 5 ).join( ' | ' ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
+    // (person 2026-12-19, again 2026-12-22 on 9.24.0: "when loading new regions the view resets and the selected part
+    // get unselected please fix"; "whatever model state is (hide, only this, put back/spread, show all) should be
+    // remembered when add more regions removing regions adding layers") Adding or removing a region in the picker, or
+    // adding a layer on the layer bar, opens another page: the camera, the selected part and its card, the hidden
+    // parts, "only this" and spread must be as they were.
+    id: 'keepview', title: 'Adding or removing regions and layers keeps the view, the selection and what is hidden', orientations: [ 'portrait' ],
+    async run( t ) {
+      const { ctx, page: p } = await t.open( '?section=mix-upper_limb--bone-muscle' );
+      await L.dismissHints( p );
+      const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 5000 );
+        // (2026-12-22: on the live site the card's text came late once, and the picture was measured during the 180 ms
+        // slide that makes room for the card) the slide and any move of the camera have ended, twice in a row
+        await p.waitForFunction( () => { const v = window.skullApp.viewer, still = ! v._offT && ! v.tween; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 20000, polling: 300 } ).catch( () => {} ); };
+      const state = () => p.evaluate( () => { const v = window.skullApp.viewer, c = v.camera, q = v.parts.get( 'humerus_r' ), W = v.width, H = v.height;
+        let scr = null; if ( q?.mesh ) { const bb = q.def.bbox, V = c.position.clone().set( ( bb.min[ 0 ] + bb.max[ 0 ] ) / 2, ( bb.min[ 1 ] + bb.max[ 1 ] ) / 2, ( bb.min[ 2 ] + bb.max[ 2 ] ) / 2 ).project( c ); scr = [ Math.round( ( V.x + 1 ) * W / 2 ), Math.round( ( 1 - V.y ) * H / 2 ) ]; }
+        const mine = [ ...v.parts ].filter( ( [ k, x ] ) => ! x.aux && ( x.def.layer || 'bone' ) === 'bone' );
+        return { sec: window.skullApp.section.id, sel: v.selected, card: ! document.getElementById( 'card' ).hidden, hidden: [ ...v.parts ].filter( ( [ , x ] ) => x.hidden && ! x.aux ).map( ( [ k ] ) => k ).sort().join(),
+          bonesShown: mine.filter( ( [ , x ] ) => ! x.hidden ).length, apart: v.apart.on, scr, far: c.position.distanceTo( v.controls.target ), parts: v.parts.size }; } );
+      const same = ( a, b, what, opt = {} ) => {
+        t.ok( b.sel === a.sel, what + ': the selected part stays selected', b.sel + ' (was ' + a.sel + ')' );
+        t.ok( b.card === a.card, what + ': its card stays open' );
+        if ( ! opt.only ) t.ok( b.hidden === a.hidden, what + ': the hidden parts stay hidden', b.hidden + ' (was ' + a.hidden + ')' );
+        else t.ok( b.bonesShown === 1, what + ': "only this" still shows only this bone among the bones', b.bonesShown + ' bones shown' );
+        t.ok( b.apart === a.apart, what + ': spread stays ' + ( a.apart ? 'on' : 'off' ) );
+        if ( ! a.apart ) t.ok( Math.abs( b.far / a.far - 1 ) < 0.02, what + ': the zoom stays', b.far.toFixed( 3 ) + ' m (was ' + a.far.toFixed( 3 ) + ' m)' );
+        if ( ! a.apart ) t.ok( !! b.scr && Math.hypot( b.scr[ 0 ] - a.scr[ 0 ], b.scr[ 1 ] - a.scr[ 1 ] ) < 6, what + ': the view does not move (the part stays at the same place on screen)', JSON.stringify( b.scr ) + ' (was ' + JSON.stringify( a.scr ) + ')' );
+      };
+      const pickRegion = async ( region, has ) => {
+        await p.tap( '#section-btn' ); await p.waitForTimeout( 800 );
+        await p.tap( '.picker-list .picker-row[data-region="' + region + '"]' ); await p.waitForTimeout( 400 ); await p.tap( '.picker-go' );
+        await p.waitForFunction( ( [ r, has ] ) => window.skullApp?.section?.id && /^mix-/.test( window.skullApp.section.id ) === true && window.skullApp.section.id.includes( r ) === has && window.skullApp.viewer?.parts?.size > 0, [ region, has ], { timeout: 90000 } ).catch( () => {} );
+        await ready();
+      };
+      await ready();
+      // 1. a bone picked, put back, another bone hidden, the view turned by hand
+      await p.evaluate( async () => { const app = window.skullApp, v = app.viewer; app.pickFromList( 'humerus_r' );
+        // (the pick spreads by itself a moment later: waited for, then put back)
+        const t0 = performance.now(), wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        while ( ! ( v.selected === 'humerus_r' && v._ap.on && ! v._planJob && ! v._ap.anim && ! v.tween ) && performance.now() - t0 < 120000 ) await wait( 200 );
+        await wait( 800 );
+        v.setApart( false, 0 ); await wait( 300 ); v.parts.get( 'radius_r' ).hidden = true; v.applyVisibility(); v.emit( 'visibility' );
+        const c = v.camera, g = v.controls.target; c.position.set( g.x + 0.5, g.y + 0.25, g.z - 0.45 ); c.lookAt( g ); v.controls.update(); v.requestRender( true ); } );
+      await p.waitForTimeout( 1500 );
+      const a0 = await state(); await t.shot( 'keepview-before', p );
+      await pickRegion( 'thorax', true );
+      const a1 = await state(); t.ok( a1.parts > a0.parts, 'a region is added (' + a1.sec + ')' ); same( a0, a1, 'region added' ); await t.shot( 'keepview-region-added', p );
+      // 2. a layer added on the layer bar
+      await p.evaluate( () => [ ...document.querySelectorAll( '#layer-bar button' ) ].find( ( b ) => b.getAttribute( 'aria-pressed' ) !== 'true' && ! b.disabled )?.click() );
+      await p.waitForFunction( ( n ) => window.skullApp?.viewer?.parts?.size > n, a1.parts, { timeout: 90000 } ).catch( () => {} ); await ready();
+      const a2 = await state(); t.ok( a2.parts > a1.parts, 'a layer is added (' + a2.sec + ')' ); same( a0, a2, 'layer added' ); await t.shot( 'keepview-layer-added', p );
+      // 3. the region taken away again
+      await pickRegion( 'thorax', false );
+      const a3 = await state(); t.ok( a3.parts < a2.parts, 'the region is removed (' + a3.sec + ')' ); same( a0, a3, 'region removed' );
+      // 4. "only this" and spread on, then a region added
+      await p.evaluate( async () => { const v = window.skullApp.viewer; v.isolate( 'humerus_r' ); await new Promise( ( r ) => setTimeout( r, 800 ) ); v.setApart( true, 0 ); } );
+      await p.waitForTimeout( 2500 );
+      const b0 = await state();
+      await pickRegion( 'thorax', true );
+      const b1 = await state(); same( b0, b1, 'only this + spread, region added', { only: true } ); await t.shot( 'keepview-only-spread', p );
+      await ctx.close();
+    },
+  },
+  {
+    // (person 2026-12-19: "the animation should apply to all layers not just muscles and bones"; 2026-12-22 on 9.24.0:
+    // "all layers should animate when they are turned on. The ligaments on fingers are static when playing animation")
+    // With every layer on, a muscle's Play carries the parts of every other layer that lie on the moving bones
+    // (ligaments, nerves, and any later layer: the rule is whatever is not a bone, cartilage, tooth or muscle).
+    id: 'layersmove', title: 'Every layer that is on moves with the bones during a muscle\'s Play', orientations: [ 'portrait' ],
+    async run( t ) {
+      const VIEWS = [
+        [ 'mix-upper_limb--bone-muscle-ligament-nerve', [ 'muscle.flexor_digitorum_profundus_r', 'muscle.extensor_digitorum_r', 'muscle.deltoid_r', 'muscle.biceps_brachii_r' ] ],
+        [ 'mix-lower_limb--bone-muscle-ligament-nerve', [ 'muscle.flexor_digitorum_longus_r', 'muscle.rectus_femoris_r', 'muscle.gastrocnemius_r', 'muscle.iliopsoas_r' ] ],
+        [ 'mix-skull-vertebral_column-thorax--bone-muscle-ligament-nerve', [ 'muscle.sternocleidomastoid_r', 'muscle.masseter_r' ] ],
+      ];
+      let points = 0;
+      for ( const [ sec, ids ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + sec );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        let shot = false;
+        for ( const id of ids ) {
+          if ( ! await page.evaluate( ( id ) => window.skullApp.viewer.parts.has( id ), id ) ) continue;
+          const r = await page.evaluate( carriedCheck, id );
+          if ( r.norow ) continue;
+          points += r.points;
+          t.ok( r.left === 0, sec + ': ' + id + ' carries every other layer on the bones it moves (' + r.points + ' points of ' + ( r.layers.join( ', ' ) || 'no layer' ) + ')', r.e.join( '; ' ) );
+          if ( ! shot && r.points ) { shot = true; await page.evaluate( () => { const g = document.getElementById( 'motion-range' ); g.value = '1'; g.dispatchEvent( new Event( 'input' ) ); } ); await page.waitForTimeout( 1500 ); await t.shot( 'layersmove-' + sec.split( '--' )[ 0 ], page ); }
+        }
+        await ctx.close();
+      }
+      t.ok( points > 500, 'points of other layers on moving bones were looked at (' + points + ')' );
+    },
+  },
+  {
+    // (2026-12-22, found on live 9.26.1: from the skull with the jaw picked to the lower limb alone, the old camera
+    // was carried over and the stage was empty until Reset) After every kind of change in the picker the model is in
+    // view: a wholly different region opens exactly as it does when opened by itself; a region taken away from under
+    // the camera opens the start view; a region added keeps the view (the check keepview has the details of that).
+    id: 'inview', title: 'After any change in the picker the model is in view', orientations: [ 'portrait' ],
+    async run( t ) {
+      const ready = async ( p ) => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 4000 );
+        await p.waitForFunction( () => { const v = window.skullApp.viewer, still = ! v._offT && ! v.tween; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 20000, polling: 300 } ).catch( () => {} ); };
+      const state = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, c = v.camera; c.updateMatrixWorld(); const V = c.position.clone();
+        const shown = [ ...v.parts.values() ].filter( ( q ) => q.mesh && ! q.hidden && ! q.aux && q.def.center );
+        const seen = shown.filter( ( q ) => { V.fromArray( q.def.center ).project( c ); return Math.abs( V.x ) < 1 && Math.abs( V.y ) < 1 && V.z > - 1 && V.z < 1; } ).length;
+        return { sec: window.skullApp.section.id, shown: shown.length, seen, sel: v.selected, cam: c.position.toArray().concat( v.controls.target.toArray() ) }; } );
+      const change = async ( p, taps ) => {
+        const before = await p.evaluate( () => window.skullApp.section.id );
+        await p.tap( '#section-btn' ); await p.waitForTimeout( 800 );
+        for ( const r of taps ) { await p.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await p.waitForTimeout( 400 ); }
+        await p.tap( '.picker-go' );
+        await p.waitForFunction( ( b ) => window.skullApp?.section?.id && window.skullApp.section.id !== b && window.skullApp.viewer?.parts?.size > 0, before, { timeout: 90000 } ).catch( () => {} );
+        await ready( p );
+      };
+      const fresh = async ( sec ) => { const { ctx, page } = await t.open( '?section=' + sec ); await ready( page ); const s = await state( page ); await ctx.close(); return s; };
+      const near = ( a, b ) => a.cam.every( ( x, i ) => Math.abs( x - b.cam[ i ] ) < 0.01 );
+      // [ start, part picked there, the regions tapped in the picker, what must hold ]
+      const CASES = [
+        [ 'skull', 'mandible', [ 'skull', 'lower_limb' ], 'own' ],
+        [ 'mix-upper_limb--bone-muscle', 'humerus_r', [ 'upper_limb', 'skull' ], 'own' ],
+        [ 'mix-upper_limb-lower_limb--bone', 'humerus_r', [ 'upper_limb' ], 'seen' ],
+        [ 'mix-upper_limb-lower_limb--bone', 'femur_r', [ 'upper_limb' ], 'kept' ],
+        [ 'upper_limb', 'humerus_r', [ 'thorax' ], 'kept' ],
+      ];
+      for ( const [ sec, pick, taps, want ] of CASES ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec );
+        await ready( p ); await L.dismissHints( p );
+        await p.evaluate( async ( id ) => { const app = window.skullApp, v = app.viewer; app.pickFromList( id ); await new Promise( ( r ) => setTimeout( r, 3500 ) ); if ( v.apart?.on ) v.setApart( false, 0 ); }, pick );
+        await p.waitForTimeout( 1500 );
+        await change( p, taps );
+        const s = await state( p ), what = sec + ' (' + pick + ' picked), ' + taps.join( ' + ' ) + ' tapped';
+        t.ok( s.sec !== sec, what + ': another view opens (' + s.sec + ')' );
+        t.ok( s.seen > 0, what + ': the model is in view', s.seen + ' of ' + s.shown + ' parts in the picture' );
+        if ( want === 'own' ) { const f = await fresh( s.sec ); t.ok( near( s, f ) && s.seen === f.seen, what + ': a wholly different region opens with its own start view', s.seen + ' of ' + s.shown + ' in view; opened by itself ' + f.seen + ' of ' + f.shown ); }
+        if ( want === 'kept' ) t.ok( s.sel === pick, what + ': the selected part stays selected', String( s.sel ) );
+        await t.shot( 'inview-' + sec.replace( /[^a-z_]+/g, '-' ) + '-' + pick, p );
+        await ctx.close();
+      }
     },
   },
 ];

@@ -23,6 +23,8 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(__file__))
 from femur_cut import femur_cut, trabecular_holes
+from long_cut import SPECS, long_bone_cut
+from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -451,115 +453,114 @@ def _xz_frame():
     return m
 
 
-# ------------------------------------------------------------------ 3. skull vault slice (a flat bone)
-def vault_slice(lv, rng):
-    R = 0.085            # curvature radius of the vault (outer surface)
-    span = math.radians(44)
-    # adult parietal bone: outer table about 2.2 mm, diploe about 2 mm, inner table about 1.6 mm (inner thinner than
-    # outer); pericranium about 0.3 mm; dura mater about 0.5 mm on the inner surface
-    T_OUT, T_DIP, T_IN, T_PER, T_DURA = 0.0022, 0.0020, 0.0016, 0.0003, 0.0005
-    depth = 0.045
-    n = lv['ring']
-
-    def arc_band(r0, r1):
-        a = np.linspace(math.pi / 2 - span / 2, math.pi / 2 + span / 2, n)
-        outer = [(r1 * math.cos(t), r1 * math.sin(t)) for t in a]
-        inner = [(r0 * math.cos(t), r0 * math.sin(t)) for t in a[::-1]]
-        return Polygon(outer + inner)
-
-    r_in0 = R - T_PER - T_OUT - T_DIP - T_IN
-    dura = arc_band(r_in0 - T_DURA, r_in0)
-    inner_t = arc_band(r_in0, r_in0 + T_IN)
-    dip = arc_band(r_in0 + T_IN, r_in0 + T_IN + T_DIP)
-    outer_t = arc_band(r_in0 + T_IN + T_DIP, R - T_PER)
-    per = arc_band(R - T_PER, R)
-    # diploe's spaces on the cut face
-    # irregular Voronoi spaces (same method as the femur's spongy bone, not stretched)
-    holes = trabecular_holes(dip.buffer(-0.0002), 0.00125, 0.00042, 1.0, rng)
-    # diploic veins: wide thin-walled channels running through the diploe; two are cut across by the face
-    rm = r_in0 + T_IN + T_DIP / 2
-    veins = []
-    vhole = []
-    for t in (math.pi / 2 - span * 0.22, math.pi / 2 + span * 0.3):
-        c = (rm * math.cos(t), rm * math.sin(t))
-        vhole.append(Point(c).buffer(0.0008, quad_segs=4))
-        pts = [[c[0], c[1], 0.0003], [c[0] + 0.001, c[1], -depth * 0.4], [c[0] - 0.002, c[1], -depth + 0.001]]
-        veins.append(tube(pts, 0.00072, lv['tsides'], caps=False))
-    vh = unary_union(vhole)
-    holes = holes.difference(vh.buffer(0.0002))
-    D = 0.0012
-    parts = {
-        'bc_inner_table': [prism(inner_t, -depth, 0.0)],
-        'bc_outer_table': [prism(outer_t, -depth, 0.0)],
-        'bc_periosteum_vault': [prism(per, -depth, 0.0003)],
-        'bc_diploe': [prism(dip, -depth, -D, top=True), prism(dip.difference(holes).difference(vh), -D, 0.0)],
-        'bc_red_marrow_vault': [prism(holes, -D, -0.0003, bottom=False, walls=False)],
-        'bc_diploic_vein': veins,
-        'bc_dura_mater': [prism(dura, -depth, 0.0002)],
-    }
-    return {k: merge(v) for k, v in parts.items()}
-
-
 # ------------------------------------------------------------------ the scene
+# The cut views (person, 2026-12-18/21: no "inside bone" page; every part carries its own textbook cut, opened from
+# its card). Each view is a small region of its own, hidden from the region picker:
+#   bone_tissue    the femur cut lengthwise, its two halves side by side like an opened book, and beside them a wedge
+#                  of the shaft's compact bone enlarged (the textbooks' "diagram of compact bone")
+#   cut_flat_bone  the app's own right parietal bone cut across (coronal), its two halves side by side (the textbooks'
+#                  "anatomy of a flat bone"); tools/bone_tissue/parietal_cut.py
+FRONT_X = 0.135          # the front half's middle, beside the back half (room for the brackets between them)
 PLACE = {
     'bone': translate(0.0, 0.0, 0.0),
-    'block': translate(0.165, 0.17, -0.01) @ rot_y(-0.35),
-    'vault': translate(-0.135, 0.22, 0.0) @ scale(1.8) @ translate(0, -0.075, 0),
+    'bone_front': translate(FRONT_X, 0.0, 0.0),
+    'block': translate(0.32, 0.17, -0.01) @ rot_x(0.5) @ rot_y(-0.35),   # turned so its top (the osteons cut across) shows from the front
+    'vault': translate(-0.05, 0.0, 0.0),
+    'vault_front': translate(0.05, 0.0, 0.0),
+    # a piece of the same cut, enlarged, turned a little so its outer surface and one end show
+    'vault_block': translate(0.185, 0.0, 0.0) @ rot_x(0.42) @ rot_y(-0.5) @ scale(BLOCK_K),
 }
 # parts shared between pieces: one tappable part each (its card is the same thing in both places)
 JOIN = {'bc_red_marrow_blk': 'bc_red_marrow', 'bc_periosteum_vault': 'bc_periosteum', 'bc_endosteum_blk': 'bc_endosteum',
         'bc_red_marrow_vault': 'bc_red_marrow'}
+GLB = os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb')
+SKULL_GLB = os.path.join(ROOT, 'models', 'skull_full.glb')
+REGIONS = {
+    'bone_tissue': [('bone', lambda lv, rng: femur_cut(lv, rng, GLB), 7),
+                    ('bone_front', lambda lv, rng: femur_cut(lv, rng, GLB, half='front'), 7),
+                    ('block', compact_block, 11)],
+    'cut_flat_bone': [('vault', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB), 13),
+                      ('vault_front', lambda lv, rng: parietal_cut(lv, rng, SKULL_GLB, which='front'), 17),
+                      ('vault_block', lambda lv, rng: parietal_block(lv, rng, SKULL_GLB), 19)],
+}
+ARM_GLB = os.path.join(ROOT, 'models', 'upper_limb', 'upper_limb_full.glb')
+LONG_ORDER = ['bc_articular_cartilage', 'bc_periosteum', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line',
+              'bc_endosteum', 'bc_yellow_marrow', 'bc_nutrient_foramen', 'bc_nutrient_artery',
+              'bc_epiphysis', 'bc_metaphysis', 'bc_diaphysis', 'bc_marrow_cavity']
+# the other long bones (tools/bone_tissue/long_cut.py): region cut_<bone>, the two halves side by side
+for _bone, _spec in SPECS.items():
+    _glb = ARM_GLB if _spec['limb'] == 'upper' else GLB
+    PLACE[_bone] = translate(0.0, 0.0, 0.0)
+    PLACE[_bone + '_front'] = translate(_spec['gap'], 0.0, 0.0)
+    REGIONS['cut_' + _bone] = [
+        (_bone, lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s), 23),
+        (_bone + '_front', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, half='front'), 23)]
+    if _spec.get('window'):      # a thin bone: one end of the same cut enlarged beside the halves
+        PLACE[_bone + '_piece'] = translate(_spec['piece_x'], 0.0, 0.0)
+        REGIONS['cut_' + _bone].append((_bone + '_piece', lambda lv, rng, g=_glb, b=_bone, s=_spec: long_bone_cut(lv, rng, g, b + '_r', s, window=s['window']), 23))
 PIECE_OF = {}
+PIECE_BOX = {}
 
 
-def build(level):
+def build(level, region):
     lv = LEVELS[level]
     out = {}
-    femur = lambda lv, rng: femur_cut(lv, rng, os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb'))
-    for piece, fn in (('bone', femur), ('block', compact_block), ('vault', vault_slice)):
-        rng = np.random.default_rng({'bone': 7, 'block': 11, 'vault': 13}[piece])
+    for piece, fn, seed in REGIONS[region]:
+        rng = np.random.default_rng(seed)
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])
             key = JOIN.get(pid, pid)
-            PIECE_OF.setdefault(key, set()).add(piece)
+            if piece.endswith('_piece'):      # the enlarged piece's box: fine parts are framed on it (build_content.py)
+                bx = PIECE_BOX.setdefault((level, region), [m.pos.min(0), m.pos.max(0)])
+                bx[0], bx[1] = np.minimum(bx[0], m.pos.min(0)), np.maximum(bx[1], m.pos.max(0))
+            PIECE_OF.setdefault((region, key), set()).add(piece)
             out[key] = out[key].add(m) if key in out else m
     return out
 
 
-ORDER = [
-    # long bone, outside in
-    'bc_articular_cartilage', 'bc_periosteum', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line',
-    'bc_endosteum', 'bc_yellow_marrow', 'bc_nutrient_foramen', 'bc_nutrient_artery',
-    'bc_epiphysis', 'bc_metaphysis', 'bc_diaphysis', 'bc_marrow_cavity',
-    # compact bone
-    'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_perforating_canal', 'bc_osteocyte',
-    'bc_interstitial_lamellae', 'bc_outer_circumferential_lamellae', 'bc_sharpey_fibres', 'bc_trabecula',
-    'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels', 'bc_inner_circumferential_lamellae',
-    'bc_periosteum_fibrous', 'bc_periosteum_cambium',
-    # flat bone
-    'bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater',
-]
+ORDER = {
+    'bone_tissue': [
+        # long bone, outside in
+        'bc_articular_cartilage', 'bc_periosteum', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_epiphyseal_line',
+        'bc_endosteum', 'bc_yellow_marrow', 'bc_nutrient_foramen', 'bc_nutrient_artery',
+        'bc_epiphysis', 'bc_metaphysis', 'bc_diaphysis', 'bc_marrow_cavity',
+        # compact bone
+        'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_perforating_canal', 'bc_osteocyte',
+        'bc_interstitial_lamellae', 'bc_outer_circumferential_lamellae', 'bc_sharpey_fibres', 'bc_trabecula',
+        'bc_cement_line', 'bc_canaliculi', 'bc_canal_vessels', 'bc_inner_circumferential_lamellae',
+        'bc_periosteum_fibrous', 'bc_periosteum_cambium',
+    ],
+    # flat bone (its periosteum and red marrow are the same parts as the long bone's)
+    'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
+}
 
 
 def main():
-    out_dir = os.path.join(ROOT, 'models', 'bone_tissue')
-    os.makedirs(out_dir, exist_ok=True)
-    report = {}
-    for level in LEVELS:
-        parts = build(level)
-        missing = set(ORDER) ^ set(parts)
-        assert not missing, missing
-        rows = [(pid, parts[pid]) for pid in ORDER]
-        path = os.path.join(out_dir, f'bone_tissue_{level}.glb')
-        size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
-        report[level] = {'bytes': size, 'parts': {}}
-        for pid, m in rows:
-            report[level]['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
-                                           'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
-                                           'pieces': sorted(PIECE_OF.get(pid, []))}
-        report[level]['triangles'] = sum(p['triangles'] for p in report[level]['parts'].values())
-        print(level, report[level]['triangles'], 'triangles', size, 'bytes')
-    with open(os.path.join(os.path.dirname(__file__), 'models_report.json'), 'w') as f:
+    rp = os.path.join(os.path.dirname(__file__), 'models_report.json')
+    only = sys.argv[1:]          # region ids to rebuild; none = all
+    report = json.load(open(rp)) if only else {}
+    for region in (only or REGIONS):
+        out_dir = os.path.join(ROOT, 'models', region)
+        os.makedirs(out_dir, exist_ok=True)
+        report[region] = {}
+        for level in LEVELS:
+            parts = build(level, region)
+            order = ORDER.get(region) or [p for p in LONG_ORDER if p in parts]
+            missing = set(order) ^ set(parts)
+            assert not missing, (region, missing)
+            rows = [(pid, parts[pid]) for pid in order]
+            path = os.path.join(out_dir, f'{region}_{level}.glb')
+            size = write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
+            rep = report[region][level] = {'bytes': size, 'parts': {}}
+            for pid, m in rows:
+                rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
+                                     'bbox': {'min': [round(float(v), 6) for v in m.pos.min(0)], 'max': [round(float(v), 6) for v in m.pos.max(0)]},
+                                     'pieces': sorted(PIECE_OF.get((region, pid), []))}
+            if (level, region) in PIECE_BOX:
+                rep['piece_box'] = [round(float(v), 4) for v in np.concatenate(PIECE_BOX[(level, region)])]
+            rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
+            print(region, level, rep['triangles'], 'triangles', size, 'bytes')
+    with open(rp, 'w') as f:
         json.dump(report, f, indent=1)
 
 
