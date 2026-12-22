@@ -20,7 +20,7 @@
    "file": "models/skull_ligaments/ligaments_low.glb",
    "triangles": 1864,
    "vertices": 956,
-   "bytes": 87084,
+   "bytes": 87080,
    "bbox": {
     "min": [
      -0.060017,
@@ -141,7 +141,7 @@
   {
    "id": "lig.lateral_temporomandibular_r",
    "source_objects": [
-    "Lateral temporomandibular ligament.r"
+    "Lateral temporomandibular ligament.l"
    ],
    "triangles": {
     "low": 44,
@@ -372,7 +372,7 @@
   {
    "id": "lig.lateral_temporomandibular_l",
    "source_objects": [
-    "Lateral temporomandibular ligament.l"
+    "Lateral temporomandibular ligament.r"
    ],
    "triangles": {
     "low": 44,

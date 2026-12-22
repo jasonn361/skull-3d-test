@@ -1,12 +1,10 @@
-"""The pelvis: the ligaments at the sacroiliac joints in their layers, the two ligaments to the ischium, the membrane of the obturator foramen, the ligaments of the pubic symphysis and of the coccyx."""
+"""The pelvis: the ligaments at the sacroiliac joints in their layers, the two ligaments to the ischium, the membrane of the obturator foramen and the ligament between the horns of sacrum and coccyx. (The pubic symphysis: fit_symphysis.py)"""
 
 from world import *
 import igl
-from fit_spine import low_edge
 from ruled import ruled
 
 HB = "bone:hip_bone_r+hip_bone_l+sacrum+coccyx+vertebra_l4+vertebra_l5"
-PB = "bone:hip_bone_r+hip_bone_l+lig.interpubic_disc"
 CB = "bone:sacrum+coccyx+lig.sacrococcygeal"
 
 
@@ -248,23 +246,6 @@ def fit(W):
             n=50,
         )
         W.band("intercornual_" + s, CB, m=0.45, thick=0.9, L=0.9, rho=1.8, lay=2.5, short=0, soft=0.6, up=(0, 0, -1))
-    for k, up in (("superior_pubic", (0, 1, 0)), ("inferior_pubic", (0, -1, 0))):
-        a = outer_face(*W.src(k), W.solid(PB), up)[0]
-        W.band(
-            k,
-            PB,
-            on=[(PB, 0.45, low_edge(*a, 0.8, 0.6))],
-            src=a,
-            faces=lambda v, f: [a],
-            m=0.45,
-            thick=1.0,
-            L=1.0,
-            rho=2.2,
-            lay=3.0,
-            short=0,
-            soft=0.8,
-            n=60,
-        )
 
 
 P2 = lambda k, n_: {f"{k}_{s}": n_ for s in "rl"}
@@ -280,8 +261,6 @@ def goal(x):
         **P2("sacrotuberous", 560 * x),
         **P2("obturator_membrane", 560 * x),
         **P2("intercornual", 90 * x),
-        "superior_pubic": 170 * x,
-        "inferior_pubic": 170 * x,
     }
 
 

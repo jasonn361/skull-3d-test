@@ -378,6 +378,9 @@ class World:
                         G[a] = x
             s.geo[lv] = G
         q = (lv, "mesh", k)
+        if k.startswith("part."):
+            r = s.now(k[5:])
+            return np.asarray(r["V"], float), np.asarray(r["F"], np.int64)  # (a finished part that others lie on like on bone)
         if q not in s.S:
             v, f = geo.weld(*s.geo[lv][k])
             s.S[q] = (
@@ -421,7 +424,7 @@ class World:
     def put(s, pid, rec):
         s.parts[pid] = rec
         s.order = [k for k in s.order if k != pid] + [pid]
-        for q in [q for q in s.S if q[-1] in (pid, "part:" + pid)]:
+        for q in [q for q in s.S if q[-1] in (pid, "part:" + pid) or "part." + pid in str(q[-1])]:
             del s.S[q]
         return rec
 
@@ -742,8 +745,13 @@ class World:
         try:
             for pid in s.order:
                 r = s.parts[pid]
-                tg = int(targets[pid])
-                if r["kind"] == "shape":
+                tg = int(targets.get(pid, 0))
+                if r.get("make"):  # a solid between bones: made again from the same rules on this level's bones
+                    v, f = getattr(__import__(r["make"][0]), r["make"][1])(s, pid)
+                    w = 0.0
+                    po = 0
+                    out = dict(V=v, F=f)
+                elif r["kind"] == "shape":
                     v, f = reduce(r["V"], r["F"], tg)
                     n = len(r["V"])
                     ref = dict(v=r["V"], f=r["F"], root=np.zeros(n, bool), geo=np.full(n, 6.0))
@@ -860,7 +868,7 @@ class World:
             "triangles",
             tot,
             "wanted",
-            sum(int(targets[p]) for p in s.order),
+            sum(int(targets.get(p, 0)) for p in s.order),
             "show through (points, mm)",
             [x for x in sorted(worst)[::-1] if x[0] or x[1] > 0.1][:12],
             "unevenness (mm2, tries)",

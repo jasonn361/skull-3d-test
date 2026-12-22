@@ -39,13 +39,14 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 | upper_limb | wrist shoulder sc elbow fingers |
 | thorax | sternum ribs |
 | vertebral_column | spine larynx (one build; the larynx becomes its own layer afterwards) |
-| pelvis | pelvis (needs `spine` for the lower edge of the anterior ligament) |
+| pelvis | pelvis symphysis |
 | skull | jaw |
 
 ## How it works
 
 1. **What lies under it.** Bones, and where joint cartilage is planned also those sheets, are joined to one closed solid (`room.py`, `mend.py`).
-2. **Solids** (menisci, discs, labrum, cruciate ligaments, cords) are cut free from the bone on a fine grid (`fields.py`, `implicit.py`, `cords.py`).
+2. **Solids** (menisci, discs, labrum, cruciate ligaments, cords) are cut free from the bone on a fine grid (`fields.py`, `implicit.py`, `cords.py`);
+   the disc of the pubic symphysis and the arch below it are lofts from bone to bone (`fit_symphysis.py`), made again on each level's bones.
 3. **Capsules** are one skin: the source's outer face, pushed out smoothly until it clears bone, cartilage and menisci; its rims are carried 1.3 mm into
    the bone they end on, so no gap opens. When it is written out it gets an inner face 0.3 mm inside.
 4. **Bands** are laid from deep to superficial: the source's outer face, lifted smoothly until it lies 0.45 to 0.5 mm over bone and cartilage and 0.35 mm over deeper
@@ -71,6 +72,9 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 ## Good to know
 
 - Z-Anatomy's object "Lateral temporomandibular ligament.r" lies on the left; `tools/muscles/regions/skull_ligament.py` swaps the two.
+- The source's interpubic disc lies about 10 mm too far forward, partly on the front of the pubic bones, and the two pubic ligaments sit on it. The joint surface is the
+  long oval on the inner face of each bone, 30 to 35 by 10 to 12 mm, that runs down and back (Becker et al. 2010, J Anat 217:475). Its outline comes from the cartilage sheets
+  of that surface (`pelvis_cartilage_wanted_<level>.glb` = `models/pelvis_joint_cartilages/cartilages_<level>.glb`).
 - A refitted sheet gets no ink lines of its own (the outline draws its border); a solid keeps the folds that can be seen; cords and thin plates get none (`lines.py`).
 - Landmark areas depend on the points of the models: after a change of shapes run `tools/soft_landmarks/build.py` for the layer again.
 - The levels share no points, so a landmark area is worked out for each level.
