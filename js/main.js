@@ -326,6 +326,7 @@ async function start() {
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
+    viewer.keepAngle = regionsOf( section.id ).length > 1; // (several regions on: a pick from the list keeps the angle)
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
@@ -1504,7 +1505,7 @@ function setSpeedOpen( open ) {
 // A pick from the parts list brings the part back if it was hidden and selects it. While parts
 // are kept ("Only this" was used) it joins them and all the parts shown are framed together
 // (focusPart does that itself while keeping); otherwise the part is turned towards the user with
-// the whole skull in view.
+// the whole skull in view, or, with several regions on, brought into view from the angle as it is.
 function pickFromList( id ) {
   // a review or a test running: the model is part of the question, nothing is picked (feat_review.js)
   if ( featureAction( 'blockPartPick' ) ) return;
