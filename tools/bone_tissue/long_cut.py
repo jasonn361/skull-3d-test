@@ -187,7 +187,8 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     bot_edge = [(x, y_s0 + 0.004 * math.sin(x * 380 + 1) + 0.002 * math.sin(x * 1100)) for x in np.linspace(xb[2], xb[0], 30)]
     cav_box = Polygon(list(bot_edge[::-1]) + list(top_edge[::-1])).buffer(0)
     cavity = inner.buffer(-ENDO, join_style=1).intersection(cav_box)
-    cavity = cavity.buffer(-0.0012, join_style=1).buffer(0.0012, join_style=1)
+    ro = 0.0012 if spec.get('trab', 1.0) >= 1.0 else 0.0004      # a thin bone's canal is narrow: it must stay in one piece
+    cavity = cavity.buffer(-ro, join_style=1).buffer(ro, join_style=1)
     cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
     endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
 
