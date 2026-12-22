@@ -4,6 +4,7 @@
 // puts everything back at rest. Data: the section's motions file (registry "motions").
 import { MuscleMotion, SHORT_COLOUR, LONG_COLOUR } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
+import { playView } from './play_view.js';
 import { getLang, t } from './i18n.js';
 import * as THREE from 'three';
 
@@ -107,8 +108,10 @@ export function mountMotion( viewer, card, url ) {
         const centre = new THREE.Vector3(); let n = 0;
         for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
         const dir = new THREE.Vector3();
-        // (2026-12-22) a Play put together from several turns (tools/motions/shoulder.py) says itself where it is seen best from
-        if ( f.from ) dir.fromArray( f.from ).normalize();
+        // (2026-12-22) a Play put together from several turns (tools/motions/shoulder.py) says itself where it is seen best
+        // from, and its picture holds the whole movement (the arm overhead)
+        let points = null;
+        if ( f.from ) { dir.fromArray( f.from ).normalize(); points = motion.extent(); }
         else if ( n ) {
           const mid = centre.divideScalar( n ).clone(), off = centre.sub( pivot ), along = off.dot( a );
           // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
@@ -122,14 +125,11 @@ export function mountMotion( viewer, card, url ) {
           if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
         }
         radius *= W.getMaxScaleOnAxis(); target.applyMatrix4( W );
-        if ( dir.lengthSq() > 1e-8 ) {
-          const sph = viewer._toFrame( dir.transformDirection( W ) );
-          viewer.flyTo( { theta: sph.theta, phi: sph.phi, radius, target }, 600 );
-        } else {
-          const vw = viewer.section.views[ f.view ] || viewer.section.views.home;
-          if ( vw ) viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
-        }
-        viewer._pivotHold = viewer.selected; // (the view stays on the joint, not glided back onto the muscle)
+        // (only when the muscle is hidden from where one looks: js/play_view.js)
+        const aux = new Set();
+        for ( const m of motion.motions ) for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...( m.moving || data.joints[ m.joint ]?.moving || [] ), ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
+        // (moved: the view stays on the joint, not glided back onto the muscle)
+        if ( dir.lengthSq() > 1e-8 && playView( viewer, ids, { dir: dir.transformDirection( W ), radius, target, points }, aux ) !== 'kept' ) viewer._pivotHold = viewer.selected;
       }
     }
     return motion;
