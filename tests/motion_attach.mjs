@@ -13,7 +13,10 @@ await p.waitForTimeout(1500); await noDraw(p);
 const ids = share(only.length ? only : await p.evaluate(() => [...window.skullApp.viewer.parts.keys()].filter(k => k.startsWith('muscle.'))));
 const rows = [];
 for (const id of ids) {
-  const r = await p.evaluate(async (id) => {
+  let r = null;
+  // (2026-12-22: when another level of detail arrives in the middle, the point numbers kept here no longer fit the new
+  // meshes: a scalenus seemed torn off by 61.7 mm. Measured again then, up to three times)
+  for (let go = 0; go < 3 && (! r || r.again); go++) r = await p.evaluate(async (id) => {
     const app = window.skullApp, v = app.viewer;
     app.pickFromList(id); await new Promise(r => setTimeout(r, 1200));
     const rng = document.getElementById('motion-range'); if (!rng) return { id, norow: true };
@@ -38,6 +41,7 @@ for (const id of ids) {
     const T = window.THREE || null;
     const att = []; for (let i = 0; i < pos.count; i += 2) { const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
     rng.value = '1'; rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400));
+    if (part.mesh.geometry !== g) return { id, again: true };
     const W = part.mesh.matrix.elements, ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     let drift = 0, bad = 0;
     for (const [i, bi, vi, o] of att) { const [x, y, z] = ap(W, pos.getX(i), pos.getY(i), pos.getZ(i)); const bm = bones[bi][1].mesh.matrix.elements, BP = bones[bi][1].mesh.geometry.getAttribute('position');
