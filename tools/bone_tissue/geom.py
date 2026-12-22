@@ -135,8 +135,9 @@ def _ring_normals(ring, smooth_deg):
     return en, start, end
 
 
-def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls=True):
-    """shape: shapely (Multi)Polygon in the (u, v) plane; the solid runs from w = z0 to w = z1.
+def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls=True, outer=True):
+    """shape: shapely (Multi)Polygon in the (u, v) plane; the solid runs from w = z0 to w = z1 (outer False: without the
+    walls along its outer edge, which another surface closes).
     frame: 4x4 mapping (u, v, w) to model space (default: u = x, v = y, w = z)."""
     out = Mesh()
     for poly in polys_of(shape):
@@ -150,8 +151,8 @@ def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls
             p = np.column_stack([verts, np.full(nv, z0)])
             out.add(Mesh(p, np.tile([0, 0, -1.0], (nv, 1)), tris[:, [0, 2, 1]]))
         if walls:
-            rings = [np.asarray(poly.exterior.coords)[:-1]] + [np.asarray(r.coords)[:-1] for r in poly.interiors]
-            for ring in rings:
+            rings = [np.asarray(poly.exterior.coords)[:-1]] if outer else []
+            for ring in rings + [np.asarray(r.coords)[:-1] for r in poly.interiors]:
                 out.add(_wall(ring, z0, z1, smooth_deg))
     if frame is not None:
         out = out.transformed(frame)

@@ -432,7 +432,8 @@ def along_cut(pos, tri, on, t):
 
 
 def cut_ring(outline, xy, on, t, edge):
-    """The cartilage on the cut face, round the outline of the cut bone, and where the periosteum gives way to it."""
+    """The cartilage round the outline of the cut bone (with the bone's own edge under it), and where the periosteum gives
+    way to it."""
     q = np.array(LineString(np.array(outline.exterior.coords)).segmentize(0.0005).coords)
     i, d = nearest(q, xy)
     g = on[i] & (d < 0.004)
@@ -441,7 +442,7 @@ def cut_ring(outline, xy, on, t, edge):
         return Polygon(), Polygon()
     c = shapely.buffer(shapely.points(q), t[i], quad_segs=4)
     lens = shapely.convex_hull(shapely.union(c[w], c[w + 1]))
-    ring = unary_union(lens).difference(outline)
+    ring = unary_union(lens)
     # the stretches it covers, each as one line, whole round its corners (square at its ends)
     n = len(q) - 1                                        # (the outline closes: its last point is its first)
     k = 0 if g.all() else int(np.argmin(g[:n]))

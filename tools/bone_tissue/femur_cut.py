@@ -16,6 +16,7 @@ from shapely.affinity import scale as s_scale, translate as s_translate
 from shapely.geometry import LineString, MultiLineString, MultiPoint, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 
+from cut_face import DEEP, fit_layers, marrow_spaces, on_the_bone, rims, strip
 from geom import Mesh, merge, prism, tube
 from joint_surface import along_cut, cut_ring, joint_surface, sheet
 
@@ -41,6 +42,7 @@ def read_part(path, name):
 
 
 def section(P, I, axis, val):
+    """The bone where the plane (axis, val) cuts it, in the two other axes. A hollow that crosses the plane is a hole in it."""
     sd = P[:, axis] - val
     oth = [k for k in range(3) if k != axis]
     cache, segs = {}, []
@@ -59,7 +61,17 @@ def section(P, I, axis, val):
         pts = [ep(t[i], t[(i + 1) % 3]) for i in range(3) if (sd[t[i]] < 0) != (sd[t[(i + 1) % 3]] < 0)]
         if len(pts) == 2:
             segs.append(pts)
-    return unary_union(list(polygonize(unary_union(MultiLineString(segs))))) if segs else None
+    if not segs:
+        return None
+    S = np.array(segs)
+
+    def solid(g):                                # a line drawn from inside bone to far away crosses the surface an odd number of times
+        q = g.representative_point()
+        a, b = S[:, 0], S[:, 1]
+        k = (a[:, 1] > q.y) != (b[:, 1] > q.y)
+        a, b = a[k], b[k]
+        return ((a[:, 0] + (q.y - a[:, 1]) / (b[:, 1] - a[:, 1]) * (b[:, 0] - a[:, 0])) > q.x).sum() % 2 == 1
+    return unary_union([g for g in polygonize(unary_union(MultiLineString(segs))) if solid(g)])
 
 
 def coronal_frame(P, I):
@@ -188,9 +200,9 @@ def femur_cut(lv, rng, glb_path, half='back'):
     N = vertex_normals(P, I)
     L = P[:, 1].max()
 
-    outline = section(P, I, 2, 0.0)
-    outline = max(outline.geoms, key=lambda g: g.area) if hasattr(outline, 'geoms') else outline
-    outline = smooth_outline(outline).simplify(lv['tol'] * 0.6)
+    cut = section(P, I, 2, 0.0)
+    cut = max(cut.geoms, key=lambda g: g.area) if hasattr(cut, 'geoms') else cut
+    outline = smooth_outline(cut).simplify(lv['tol'] * 0.6)
 
     # the head: a ball fitted to the innermost part of the upper end, then to every point that lies on it (the greater
     # trochanter reaches almost as high, so the bone's top alone would pull the ball toward it)
@@ -245,10 +257,9 @@ def femur_cut(lv, rng, glb_path, half='back'):
     parts['bc_articular_cartilage'] = [skin(pos, nrm, tri[art_t], ctp)]
 
     # 2D layers on the cut face
-    ring_out = outline.buffer(PERI, join_style=1).difference(outline)
     dense = LineString(np.array(outline.exterior.coords)).segmentize(0.0006)
     cart_ring, covered = cut_ring(outline, *along_cut(pos, tri, art_t, ctp), PERI)
-    peri_ring = ring_out.difference(covered)
+    peri_ring = outline.buffer(PERI, join_style=1).difference(covered)
 
     # wall (compact bone) thickness round the cut outline
     y_s0, y_s1 = 0.19 * L, 0.81 * L       # the shaft: above the condyles' flare, up to the lesser trochanter
@@ -277,6 +288,8 @@ def femur_cut(lv, rng, glb_path, half='back'):
         inn.append(q - nrm2[:2] * wall_t(q))
     inner = Polygon(inn).buffer(0)
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
+    for z in (-DEEP, DEEP):              # (where the bone's back or front surface comes that near, the cut runs in its wall)
+        inner = inner.intersection(section(P, I, 2, z))
     inner = smooth_outline(inner.intersection(outline.buffer(-0.0006)), 0.0008)
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     compact_face = outline.difference(inner)
@@ -328,7 +341,7 @@ def femur_cut(lv, rng, glb_path, half='back'):
     xc_d = (xb[0] + xb[2]) / 2
     line_low = LineString(_spline(np.array(pts_low), 70)).buffer(0.0004, cap_style=2)
     eline = unary_union([line_head, line_tr, line_low]).intersection(inner)
-    spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline.buffer(0.0002))
+    spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline)
 
     # trabeculae: the real proximal-femur systems (principal compressive and tensile, secondary compressive and
     # tensile, greater-trochanter group, Ward's triangle left sparse between them), vertical plates with
@@ -404,18 +417,20 @@ def femur_cut(lv, rng, glb_path, half='back'):
     head_side = Polygon([tuple(q) for q in pts_head] + [far(2.0, -0.6), far(2.0, 2.5), far(-1.2, 2.5), far(-1.6, -0.7)]).buffer(0)
     tr_side = Polygon([tuple(q) for q in pts_tr] + [(xb[0] - 0.02, y_tr - 0.0245), (xb[0] - 0.02, L + 0.02), (notch[0] + 0.001, L + 0.02)]).buffer(0)
     red_zone = box(-1, 0.70 * L, 1, L + 0.1).difference(head_side).difference(tr_side)
-    red_holes = holes.intersection(red_zone)
-    yellow_holes = holes.difference(red_zone)
-    D = 0.0018
-    S = lambda g: g.simplify(lv['tol'] * 0.5, preserve_topology=True)
-    parts['bc_periosteum'].append(prism(S(peri_ring), -D, 0.0))
-    parts['bc_articular_cartilage'].append(prism(S(cart_ring), -D, 0.0))
-    parts['bc_compact_bone'].append(prism(S(compact_face), -D, 0.0))
-    parts['bc_spongy_bone'] = [prism(S(spongy_face), -D, 0.0, bottom=False)]
-    parts['bc_red_marrow'] = [prism(red_holes, -D, -0.0006, bottom=False, walls=False)]
-    parts['bc_endosteum'] = [prism(S(endo), -D, 0.0)]
-    parts['bc_yellow_marrow'] = [prism(S(cavity), -D, -0.0002), prism(yellow_holes, -D, -0.0006, bottom=False, walls=False)]
-    parts['bc_epiphyseal_line'] = [prism(S(eline), -D, 0.0)]
+    tol = lv['tol'] * 0.5
+    fill = marrow_spaces(holes, inner, cavity, ENDO, tol)
+    red_holes = fill.intersection(red_zone)
+    yellow_holes = fill.difference(red_zone)
+    face, spongy_face, eline, endo, cavity_marrow = fit_layers(compact_face, spongy_face, eline, cavity, endo, tol)
+    cart_rim, peri_rim = rims(face, (cart_ring, peri_ring), (strip(pos, parts['bc_articular_cartilage'][0].pos, tri[art_t]),
+                                                             strip(pos, parts['bc_periosteum'][0].pos, tri[~art_t & ~fov_t])), tol)
+    for k, layers in on_the_bone(face, cut, cart_rim, peri_rim).items():
+        parts[k] += layers
+    parts['bc_spongy_bone'] = [prism(spongy_face, -DEEP, 0.0)]
+    parts['bc_red_marrow'] = [prism(red_holes, -DEEP, -0.0006, walls=False)]
+    parts['bc_endosteum'] = [prism(endo, -DEEP, 0.0)]
+    parts['bc_yellow_marrow'] = [prism(cavity_marrow, -DEEP, -0.0002, walls=False), prism(yellow_holes, -DEEP, -0.0006, walls=False)]
+    parts['bc_epiphyseal_line'] = [prism(eline, -DEEP, 0.0)]
 
     if front:
         out = {k: merge(vv) for k, vv in parts.items()}

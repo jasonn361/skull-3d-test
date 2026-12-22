@@ -11,6 +11,7 @@ from shapely import make_valid, set_precision
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import transform, unary_union
 
+from cut_face import DEEP, fit_layers, marrow_spaces, on_the_bone, rims, strip
 from femur_cut import (ENDO, PERI, _plane_normal, _spline, clip_back, read_part, section, skin, smooth_outline,
                        trabecular_holes, vertex_normals)
 from geom import Mesh, merge, prism, tube
@@ -129,8 +130,9 @@ def cross_ties(curves, inner, y0, y1, sp, st, rng):
                     continue
                 j = min(max(i + int(rng.integers(-1, 2)), 0), n)   # the far end sits level, a little higher or a little lower
                 far = [x for r in rows[j] for name, x in r if name == b and abs(x - xb_) < sp * 1.5]
-                if far:
-                    ties.append(LineString([(xa, y0 + i * h), (far[0], y0 + j * h)]).buffer(st * 0.4, quad_segs=1))
+                if far:                                  # (into the wall a little: it may slope)
+                    ends = (xa - st * 1.5 * (a == 'left'), y0 + i * h), (far[0] + st * 1.5 * (b == 'right'), y0 + j * h)
+                    ties.append(LineString(ends).buffer(st * 0.4, quad_segs=1))
     return ties
 
 
@@ -162,6 +164,19 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     ys = (mid[:, 0] - mid[:, 0].mean()) / np.ptp(mid[:, 0])
     kf = np.polyfit(ys, mid[:, 1], min(4, max(1, len(mid) // 3)))      # (a stubby toe bone has few levels)
     P[:, 2] -= np.polyval(kf, (P[:, 1] - mid[:, 0].mean()) / np.ptp(mid[:, 0]))
+    if spec.get('turn'):
+        # a bone twisted about its long axis: the saw turns with it, so that it keeps to the middle of the bone's breadth
+        # as well as of its length. Each level is turned back by its angle and laid flat like the rest
+        lev, fwd, ang = np.array(spec['turn']).T
+        at = np.arange(lev[0], lev[-1], 0.0005)
+        w = np.exp(-(np.arange(-12, 13) / 5.0) ** 2)                     # (from one given level to the next in a smooth curve)
+        gentle = lambda v: np.convolve(np.pad(np.interp(at, lev, v), 12, mode='edge'), w / w.sum(), 'valid')
+        yy = P[:, 1] - P[:, 1].min()
+        th = np.radians(np.interp(yy, at, gentle(ang)))
+        x, z = P[:, 0].copy(), P[:, 2] - np.interp(yy, at, gentle(fwd))
+        P[:, 0], P[:, 2] = x * np.cos(th) + z * np.sin(th), z * np.cos(th) - x * np.sin(th)
+        x, y, d, rx, ry = spec['bulge']                   # and over the floor of a hollow it swings forward on its own
+        P[:, 2] -= d * np.exp(-((P[:, 0] - x) / rx) ** 2 - ((yy - y) / ry) ** 2)
     if spec.get('stand'):
         # an uneven end (a small bone's base): of the cuts within 1.5 mm (real) of the middle, the one with the cleanest outline
         best = None
@@ -180,13 +195,14 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     P[:, 1] -= P[:, 1].min()
     N = vertex_normals(P, I)
     L = P[:, 1].max()
-    outline = section(P, I, 2, 0.0)
-    outline = max(outline.geoms, key=lambda g: g.area) if hasattr(outline, 'geoms') else outline
-    outline = smooth_outline(outline).simplify(lv['tol'] * 0.6)
+    cut = section(P, I, 2, 0.0)
+    cut = max(cut.geoms, key=lambda g: g.area) if hasattr(cut, 'geoms') else cut
+    outline = smooth_outline(cut).simplify(lv['tol'] * 0.6)
     if hasattr(outline, 'geoms'):                    # rounding cut off a sharp corner: the bone itself is kept
         gs = sorted(outline.geoms, key=lambda g: -g.area)
         assert gs[1].area < 0.02 * gs[0].area, (part, [round(g.area * 1e6) for g in gs])
         outline = gs[0]
+    assert not outline.interiors, (part, 'a hollow of the bone crosses the cut: lead the cut past it (spec turn)')
     xb = outline.bounds
     def local(d):          # a direction of the body (x toward its left, y up, z forward) in this half's frame
         v = R @ Q @ np.asarray(d, float)
@@ -207,10 +223,9 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
              'bc_articular_cartilage': [skin(pos, nrm, tri[art_t], ctp)]}
 
     # the layers on the cut face
-    ring_out = outline.buffer(PERI, join_style=1).difference(outline)
     dense = LineString(np.array(outline.exterior.coords)).segmentize(0.0006)
     cart_ring, covered = cut_ring(outline, *along_cut(pos, tri, art_t, ctp), PERI)
-    peri_ring = ring_out.difference(covered)
+    peri_ring = outline.buffer(PERI, join_style=1).difference(covered)
 
     y_s0, y_s1 = spec['shaft'][0] * L, spec['shaft'][1] * L
     t_mid, t_end = spec['wall'], spec.get('shell', 0.0007)
@@ -232,6 +247,8 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     inner = Polygon(inn).buffer(0)
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     inner = inner.intersection(outline.buffer(-0.0006))
+    for z in (-DEEP, DEEP):              # (where the bone's back or front surface comes that near, the cut runs in its wall)
+        inner = inner.intersection(section(P, I, 2, z))
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     inner = smooth_outline(inner, 0.0008)
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
@@ -264,7 +281,7 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
         cavity = max(cavity.geoms, key=lambda g: g.area) if hasattr(cavity, 'geoms') else cavity
     endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
 
-    spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline.buffer(0.0002))
+    spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline)
 
     # trabeculae: plates square to the joint surfaces at both ends, fading into the shaft's canal, with cross-ties and a
     # sparse network between them; any fans a bone has of its own come from its spec. Drawn about 3 times thicker and
@@ -317,7 +334,8 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
             u = k / n
             xe = e0 + (e1 - e0) * u + rng.uniform(-0.0004, 0.0004)
             xw = (a0 + (am - a0) * (u / 0.5) ** 1.6) if u < 0.5 else (a1 - (a1 - am) * ((1 - u) / 0.5) ** 1.6)
-            yw = y_w + (y_w - y_e) * rng.uniform(-0.05, 0.25) * (1 - abs(2 * u - 1))
+            # (where the plates begin differs from one to the next, more so in a bone without a canal that would end them)
+            yw = y_w + (y_w - y_e) * rng.uniform(*((-0.35, 0.35) if curved else (-0.05, 0.25))) * (1 - abs(2 * u - 1))
             pts = [[xw, yw], [xw + (xe - xw) * 0.35, yw + (y_e - yw) * 0.45], [xe, y_w + (y_e - y_w) * 0.8], [xe, y_j]]
             curves.append(_spline([np.array(p + [0.0]) for p in pts], 16)[:, :2])
             if curved:                                       # (nearly parallel plates: uneven, as in the bone, not ruled)
@@ -326,17 +344,17 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     struts = unary_union([LineString(c).buffer(st / 2, quad_segs=1) for c in curves if len(c) >= 2])
     ends = ((0.004, L),) if through else ((0.004, y_s0 + 0.02 * L), (y_s1 - 0.02 * L, L))
     ties = [t for y0_, y1_ in ends for t in cross_ties(curves, inner, y0_, y1_, sp, st, rng)]
-    # a sparse network where the plates give way to the canal; a bone without a canal has it all along its middle, wider
+    # a sparse network where the plates give way to the canal; a bone without a canal has it all along its middle, wider.
+    # Only whole meshes of it are drawn: it ends in the outline of the last ones, not in a line across the bone
     nets = [(y_s0 - 0.03 * L, y_s1 + 0.03 * L)] if curved else [(y_s0 - 0.03 * L, y_s0 + 0.06 * L), (y_s1 - 0.06 * L, y_s1 + 0.03 * L)]
-    bg_zone = spongy.intersection(unary_union([box(-1, a, 1, b) for a, b in nets]))
-    if curved:
-        bg_holes = bend(trabecular_holes(bend(bg_zone, -1), sp * 3.4, st * 0.7, 1.7, rng), 1)
-    else:
-        bg_holes = trabecular_holes(bg_zone, sp * 2.6, st * 0.7, 1.0, rng) if not bg_zone.is_empty else Polygon()
-    e_ = st * 0.43                  # (its zone's own border is left out: a straight line there would read as a growth line)
-    bg_in = unary_union([box(-1, a + e_, 1, b - e_) for a, b in nets])
-    if not through:
-        struts = unary_union([struts, bg_zone.difference(bg_holes).intersection(bg_in)])
+    wide, long_ = (sp * 3.4, 1.7) if curved else (sp * 2.6, 1.0)
+    over = wide * long_ * 1.5
+    zone = spongy.intersection(unary_union([box(-1, a - over, 1, b + over) for a, b in nets]))
+    if not through and not zone.is_empty:
+        mesh = trabecular_holes(bend(zone, -1) if curved else zone, wide, st * 0.7, long_, rng)
+        mesh = [g for g in getattr(mesh, 'geoms', [mesh]) if any(a < g.centroid.y < b for a, b in nets)]
+        net = unary_union([g.buffer(st * 0.7, join_style=1, quad_segs=1) for g in mesh]).difference(unary_union(mesh))
+        struts = unary_union([struts, bend(net, 1) if curved else net])
     struts = unary_union([struts] + ties).intersection(spongy)
     # the marrow spaces between the struts. A strut that ends free is only a slit in one of them: it is filled in
     # (on a common grid of 0.1 um, and with 2 um to spare: edges that all but coincide trip the geometry library)
@@ -350,24 +368,27 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     holes = unary_union([Polygon(g.exterior) for g in getattr(holes, 'geoms', [holes]) if not g.is_empty]).intersection(spongy)
     spongy_face = spongy.difference(holes)
 
+    tol = lv['tol'] * 0.5
+    fill = marrow_spaces(holes, inner, cavity, ENDO, tol)
     red_zone = spec.get('red', lambda c_: None)(ctx)
-    red_holes = holes.intersection(red_zone) if red_zone is not None else Polygon()
-    yellow_holes = holes.difference(red_zone) if red_zone is not None else holes
-    D = 0.0018
-    S = lambda g: g.simplify(lv['tol'] * 0.5, preserve_topology=True)
-    parts['bc_periosteum'].append(prism(S(peri_ring), -D, 0.0))
-    parts['bc_articular_cartilage'].append(prism(S(cart_ring), -D, 0.0))
-    parts['bc_compact_bone'].append(prism(S(compact_face), -D, 0.0))
-    parts['bc_spongy_bone'] = [prism(S(spongy_face), -D, 0.0, bottom=False)]
+    red_holes = fill.intersection(red_zone) if red_zone is not None else Polygon()
+    yellow_holes = fill.difference(red_zone) if red_zone is not None else fill
+    face, spongy_face, eline, endo, cavity_marrow = fit_layers(compact_face, spongy_face, eline, cavity, endo, tol)
+    cart_rim, peri_rim = rims(face, (cart_ring, peri_ring), (strip(pos, parts['bc_articular_cartilage'][0].pos, tri[art_t]),
+                                                             strip(pos, parts['bc_periosteum'][0].pos, tri[~art_t])), tol)
+    for k, layers in on_the_bone(face, cut, cart_rim, peri_rim).items():
+        parts[k] += layers
+    parts['bc_spongy_bone'] = [prism(spongy_face, -DEEP, 0.0)]
+    # (the marrow is a layer without sides: its colour marks it when it's picked, a line round it would show on one side only)
     if not red_holes.is_empty:
-        parts['bc_red_marrow'] = [prism(red_holes, -D, -0.0006, bottom=False, walls=False)]
-    parts['bc_yellow_marrow'] = [] if yellow_holes.is_empty else [prism(yellow_holes, -D, -0.0006, bottom=False, walls=False)]
+        parts['bc_red_marrow'] = [prism(red_holes, -DEEP, -0.0006, walls=False)]
+    parts['bc_yellow_marrow'] = [] if yellow_holes.is_empty else [prism(yellow_holes, -DEEP, -0.0006, walls=False)]
     parts['bc_endosteum'], parts['bc_epiphyseal_line'] = [], []
     if not cavity.is_empty:
-        parts['bc_endosteum'] = [prism(S(endo), -D, 0.0)]
-        parts['bc_yellow_marrow'].insert(0, prism(S(cavity), -D, -0.0002))
+        parts['bc_endosteum'] = [prism(endo, -DEEP, 0.0)]
+        parts['bc_yellow_marrow'].insert(0, prism(cavity_marrow, -DEEP, -0.0002, walls=False))
     if not eline.is_empty:
-        parts['bc_epiphyseal_line'] = [prism(S(eline), -D, 0.0)]
+        parts['bc_epiphyseal_line'] = [prism(eline, -DEEP, 0.0)]
     cx = (xb[0] + xb[2]) / 2
 
     def finish(parts):
@@ -599,7 +620,15 @@ def _humerus_red(c):
     return Polygon(line + [(xb[2] + 0.01, L - 0.085), (xb[0] - 0.01, L - 0.085)]).buffer(0)
 
 
-HUMERUS = {'limb': 'upper', 'gap': 0.095, 'setup': _humerus_setup, 'thick': lambda y, up: 0.0010 if y < 0.5 else 0.0014, 'elines': _humerus_elines,
+# the cut's way through its lower end, which is twisted against the shaft: (level above the lower end, m; how far in front
+# of the shaft's middle, m; how far turned, medial side forward, degrees)
+HUMERUS_TURN = [(0.0, -0.0005, 4.6), (0.015, -0.0006, 4.6), (0.021, -0.0006, 7.4), (0.0255, -0.0007, 9.7), (0.030, -0.0008, 11.3),
+                (0.036, -0.0012, 12.4), (0.045, -0.0019, 13.5), (0.075, -0.0018, 13.5), (0.105, -0.0006, 8.0), (0.130, 0.0, 0.0)]
+# and between the olecranon fossa behind and the coronoid fossa in front, where only a plate of bone 4 to 6 mm thick is left,
+# it runs through the middle of that plate: (across, level, how far forward, its breadth and height), m
+HUMERUS_BULGE = (-0.0005, 0.0290, 0.0042, 0.0090, 0.0100)
+
+HUMERUS = {'limb': 'upper', 'gap': 0.095, 'setup': _humerus_setup, 'turn': HUMERUS_TURN, 'bulge': HUMERUS_BULGE, 'thick': lambda y, up: 0.0010 if y < 0.5 else 0.0014, 'elines': _humerus_elines,
            'red': _humerus_red, 'shaft': (0.20, 0.76), 'wall': 0.0042,
            'foramen': {'y': 0.44, 'dir': -1, 'side': 'front', 'bias': (1, 0, 0)}}
 
