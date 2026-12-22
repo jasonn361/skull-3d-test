@@ -389,9 +389,10 @@ export async function runCases( app, { check, stage, out } ) {
     const unloaded = ( id ) => host.findUnloaded?.( id, null );
     unloaded( top.id );
     const listRead = await until( () => unloaded( top.id ) !== undefined, 15000 );
-    // a far end that the app shows in 3D: a part of this page's model, or a thing of a layer or a region that
-    // is not loaded (the list of the part search)
-    const inPage = ( end ) => { const part = modelPartId( index.boneOf( end ) || end, viewer.parts ); return !! part && ! viewer.parts.get( part )?.missing; };
+    // a far end that the app shows in 3D: a part of this page's model, a space or a joint painted on its bones, or a
+    // thing of a layer or a region that is not loaded (the list of the part search)
+    const drawn = ( part ) => !! part && viewer.parts.has( part ) && ! viewer.parts.get( part ).missing;
+    const inPage = ( end ) => drawn( modelPartId( index.boneOf( end ) || end, viewer.parts ) ) || ( app.landmarks?.byCard.get( end ) || [] ).some( ( entry ) => drawn( entry.part ) );
     const away = ( end ) => [ end, index.entity( end ) ? index.boneOf( end ) : null ].some( ( id ) => { const hit = id && unloaded( id ); return !! hit && ! hit.held; } );
     // a far end that names a whole is asked through its parts: content/relation_types.json "wholes" (the quadriceps:
     // its four heads), else its members, down to the last (the carpal bones)
@@ -404,7 +405,7 @@ export async function runCases( app, { check, stage, out } ) {
     const known = ( end ) => [ end, ...partsOf( end ) ];
     const wholeCard = ( id ) => { const type = app.sectionCard?.content?.cards.get( id )?.type; return type === 'group' || type === 'region'; };
     const bad3d = [];
-    let no3d = 0, arrows = 0, far = 0, wholes = 0;
+    let no3d = 0, arrows = 0, far = 0, wholes = 0, places = 0;
     for ( const card of cards.slice( 0, 4 ) ) {
       for ( const group of RELATION_GROUPS ) {
         if ( ! index.counts( card.id, 'all' )[ group ] ) continue;
@@ -413,20 +414,23 @@ export async function runCases( app, { check, stage, out } ) {
           const go = row.querySelector( '.rel-go' ), mark = row.querySelector( '.rel-no3d' );
           if ( go ) {
             arrows ++;
-            // to one thing only: a part of the model that is not the card's own, the card of a whole whose parts are
-            // in the model, or a thing that is not loaded
-            const { to, whole, found, where } = go.dataset, hit = found ? unloaded( found ) : null;
+            // to one thing only: a part of the model that is not the card's own, a place painted on its bones, the card
+            // of a whole whose parts are in the model, or a thing that is not loaded
+            const { to, whole, found, where, mark: spot } = go.dataset, hit = found ? unloaded( found ) : null;
+            const entry = spot ? app.landmarks?.byId.get( spot ) : null, says = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
+            const place = !! entry && drawn( entry.part ) && [ says.other, ...says.others ].includes( entry.card.id );
             const here = !! to && viewer.parts.has( to ) && to !== card.part;
-            const set = !! whole && wholeCard( whole ) && feature.target( card.views.find( ( item ) => item.rel.id === row.dataset.rel ) )?.parts.every( ( id ) => viewer.parts.has( id ) );
+            const set = !! whole && wholeCard( whole ) && feature.target( says )?.parts.every( ( id ) => viewer.parts.has( id ) );
             const there = !! hit && ! hit.held && where === ( hit.near ? 'layer' : 'region' );
             if ( there ) far ++;
             if ( set ) wholes ++;
-            if ( [ to, whole, found ].filter( Boolean ).length !== 1 || ! ( here || set || there ) || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
+            if ( place ) places ++;
+            if ( [ to, whole, found, spot ].filter( Boolean ).length !== 1 || ! ( here || set || there || place ) || row.dataset.no3d ) bad3d.push( row.dataset.rel + ' arrow' );
           }
           if ( mark ) {
             no3d ++;
             const view = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
-            const ends = view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ];
+            const ends = view.others.length ? view.others : [ view.other ];
             // the mark is only for what the app does not have: not for a part of the model (of any layer, shown
             // or switched off), not for a part of a layer or a region that is not loaded and not for a whole with
             // such parts
@@ -439,8 +443,37 @@ export async function runCases( app, { check, stage, out } ) {
     evidence.arrows = arrows;
     evidence.far = far;
     evidence.wholes = wholes;
-    test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model, to a whole of it or to a part that is not loaded',
-      listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, wholes, listRead } );
+    evidence.places = places;
+    test( 'relations: a row says "not in 3D" only when the app does not have its far end; an arrow leads to a part of the model, to a whole of it, to a place painted on it or to a part that is not loaded',
+      listRead && ! bad3d.length && ( no3d > 0 || arrows > 0 ), { bad: bad3d.slice( 0, 8 ), no3d, arrows, far, wholes, places, listRead } );
+
+    // ---- a row that names a space or a joint painted on the bones (the popliteal fossa, the pubic symphysis) ----
+    stage( 'relations: a painted place' );
+    let spotted = null;
+    for ( const card of cards ) {
+      const view = card.views.find( ( item ) => feature.target( ( feature.cardId = card.id, item ) )?.mark );
+      if ( view ) { spotted = { card, view }; break; }
+    }
+    evidence.place = spotted ? spotted.view.rel.id : null;
+    if ( spotted ) {
+      const { card, view } = spotted, landmarks = app.landmarks;
+      viewer.select( null );
+      await show( card.part, view.group );
+      const shownParts = () => [ ...viewer.parts.values() ].filter( ( p ) => ! p.hidden ).length;
+      const before = { shown: shownParts(), apart: viewer.apart.on }, go = feature.rowNode( view.rel.id ).querySelector( '.rel-go' ), id = go.dataset.mark;
+      const entry = landmarks.byId.get( id );
+      go.click();
+      await until( () => landmarks.active === id && viewer.selected === entry.part );
+      const back = $( 'card-back' );
+      test( 'relations: a row that names a painted space or joint opens it on its bone, with the way back',
+        entry.card.id === view.other && landmarks.active === id && viewer.selected === entry.part && app.sectionCard.active === 'landmarks' && !! back && ! back.hidden && back.dataset.to === card.part,
+        { id, active: landmarks.active, selected: viewer.selected, tab: app.sectionCard.active, to: back?.dataset.to } );
+      back?.click();
+      await until( () => viewer.selected === card.part && feature.shown() && viewer.apart.on === before.apart );
+      test( 'relations: Back from a painted place returns to the part, its tab and its open group, and to the model as it was',
+        viewer.selected === card.part && feature.shown() && feature.current === view.group && ! landmarks.active && back.hidden && shownParts() === before.shown && viewer.apart.on === before.apart,
+        { selected: viewer.selected, current: feature.current, active: landmarks.active, shown: shownParts(), before, apart: viewer.apart.on } );
+    }
 
     // ---- a row that names a whole (coordinator, 2026-12-22: "open that whole and light up all of it") ----
     stage( 'relations: a whole' );

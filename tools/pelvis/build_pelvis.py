@@ -399,7 +399,8 @@ def build_content(landmark_ids):
 
     ent_all = read(leg, 'entities.json')['entities'] + read(sp, 'entities.json')['entities']
     needed = {r['a'] for r in rels} | {r['b'] for r in rels}
-    entities = [copy.deepcopy(e) for e in ent_all if (e['id'] in needed or keep(e['id'])) and e['id'] not in kept_ids]
+    # (a joint and a space have a landmark card, being painted on a bone, but are no place of that bone: their row is kept too)
+    entities = [copy.deepcopy(e) for e in ent_all if (e['id'] in needed or keep(e['id'])) and (e['id'] not in kept_ids or e.get('layer') in ('joint', 'space'))]
     seen = set()
     entities = [e for e in entities if not (e['id'] in seen or seen.add(e['id']))]
 

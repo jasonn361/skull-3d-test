@@ -288,7 +288,9 @@ export class RelationIndex {
       if ( card.type === 'bone' || card.type === 'group' ) {
         put( card.id, { layer: 'bone', names: card.names, model: this.entities.get( card.id )?.model === true, group: card.type === 'group' } );
       } else if ( card.type === 'landmark' ) {
-        put( card.id, { layer: 'bone', names: card.names, part: card.part, landmark: true, depth: card.depth } );
+        // (a joint and a space are painted as a landmark of a bone, tools/joint_marks, but are no place of that bone)
+        const kind = /^(joint|space)\./.exec( card.id )?.[ 1 ];
+        put( card.id, kind ? { layer: kind, names: card.names } : { layer: 'bone', names: card.names, part: card.part, landmark: true, depth: card.depth } );
       }
     }
     for ( const row of entities?.entities || [] ) {
@@ -438,25 +440,29 @@ export class RelationIndex {
       // place is its member on this bone
       const inSet = sets.find( ( row ) => row.set === own );
       const place = inSet ? ( inSet.member !== id ? inSet.member : null ) : own !== id && ! groups.includes( own ) ? own : null;
-      views.push( { rel, side, own, place, other, others: side === 'a' ? this.others( rel ) : [], group } );
+      // (on a group's own card its members do not face it: the finger bones' joints lie between them)
+      const others = side === 'a' ? this.others( rel ).filter( ( far ) => ! this.chain( far ).includes( id ) ) : [];
+      views.push( { rel, side, own, place, other, others, group } );
     }
-    const merged = this.merge( views );
+    const merged = this.merge( views, this.entities.get( id )?.group === true );
     this.cache.set( key, merged );
     return merged;
   }
 
   // One row per thing on a card: a joint reached through several surfaces of the bone is ONE row
   // that lists the surfaces (places); the same checked sentence (one fact, or one clinical text)
-  // is never shown twice; one clinical heading (place) is one row. view.rels holds every stored
+  // is never shown twice; one clinical heading (place) is one row. On a group's card a muscle that reaches
+  // several of its bones (the four smaller toes) is one row that lists them. view.rels holds every stored
   // row the view stands for (the first is view.rel); view.places every place.
-  merge( views ) {
+  merge( views, onGroup = false ) {
     const out = [], byKey = new Map();
     for ( const view of views ) {
       view.rels = [ view.rel ];
       view.places = view.place ? [ view.place ] : [];
       const { rel } = view;
       const key = rel.type === 'articulates_at' && view.side === 'a' ? 'joint|' + rel.b
-        : rel.type === 'clinical' ? 'clinical|' + view.other + '|' + ( rel.fact || rel.text?.en || rel.id ) : null;
+        : rel.type === 'clinical' ? 'clinical|' + view.other + '|' + ( rel.fact || rel.text?.en || rel.id )
+        : onGroup ? [ rel.type, view.side, view.other, rel.fact || rel.id ].join( '|' ) : null;
       const first = key ? byKey.get( key ) : null;
       if ( ! first ) {
         if ( key ) byKey.set( key, view );

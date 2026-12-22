@@ -441,7 +441,7 @@ async function start() {
   syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
 
-  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, findUnloaded, openFound, openWhole,
+  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, jumpToMark, findUnloaded, openFound, openWhole,
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
@@ -1622,11 +1622,34 @@ function jumpTo( id ) {
   syncBack();
   return true;
 }
+// The same for a landmark (a space or a joint painted on the bones): it opens as it does from the parts list, and
+// the way back leads to the row, on another bone or on the same one, and to the model as it was: the bones that the
+// place hid (one that its neighbours cover is shown on its bone alone) and the spread come back.
+function jumpToMark( id ) {
+  const from = viewer.selected, lm = window.skullApp?.landmarks, lock = window.skullApp?.partLock;
+  if ( ! from || ! lm?.byId.has( id ) || featureAction( 'blockPartPick' ) ) return false;
+  if ( lock ) { partLocked( lock ); return false; }
+  const step = { part: from, tab: sectionCard?.active || null, state: relationsFeature()?.snapshot() || null, mark: id, apart: viewer.apart.on };
+  const shown = viewer.shownNow();
+  jumping = true;
+  let ok = false;
+  try { ok = lm.select( id, { source: 'relation' } ); } finally { jumping = false; }
+  if ( ! ok ) return false;
+  if ( shown.ids.some( ( key ) => viewer.parts.get( key ).hidden ) ) step.shown = shown;
+  navStack.push( step );
+  while ( navStack.length > 5 ) navStack.shift();
+  syncBack();
+  return true;
+}
 function goBack() {
   const step = navStack.pop();
   if ( ! step ) return;
   jumping = true;
+  const lm = window.skullApp?.landmarks;
+  if ( step.mark && lm?.active === step.mark ) lm.clearSelection();
+  if ( step.shown ) viewer.showAgain( step.shown );
   try { if ( selectPart( step.part ) ) viewer.focusPart( step.part ); } finally { jumping = false; }
+  if ( step.apart && ! viewer.apart.on && ! viewer.apartPending ) viewer.setApartSoon();
   if ( step.tab && step.tab !== 'relations' ) sectionCard?.showTab( step.tab );
   if ( step.state ) relationsFeature()?.restore( step.state );
   syncBack();

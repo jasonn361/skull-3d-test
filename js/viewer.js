@@ -1519,6 +1519,17 @@ export class Viewer {
     this.emit( 'visibility' );
     if ( this.level && this._soloPart() === id ) this._frameShownFrom( dir.theta, dir.phi );
   }
+  // what is shown now, and back to it: a place that its neighbours cover is shown on its bone alone (isolate), and
+  // the way back from it (js/main.js goBack) shows again what that hid; the camera is the caller's
+  shownNow() { return { ids: [ ...this.parts.keys() ].filter( ( id ) => ! this.parts.get( id ).hidden ), keeping: this.keeping, fadeKind: this._fadeKind }; }
+  showAgain( { ids, keeping, fadeKind } ) {
+    for ( const id of ids ) if ( this.parts.has( id ) ) this.parts.get( id ).hidden = false;
+    this.keeping = keeping;
+    this._fadeKind = fadeKind;
+    this.applyVisibility();
+    this.requestRender();
+    this.emit( 'visibility' );
+  }
   // every part back; after parts were kept (or one part on its own), the whole skull comes back
   // into the free area, seen from the same side
   showAll() {

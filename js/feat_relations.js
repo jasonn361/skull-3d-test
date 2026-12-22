@@ -204,6 +204,7 @@ class RelationsFeature {
   // the name of what a row's arrow opens: a whole by its card's name, a part by its own name (the bone a place is
   // on; the first part of a whole that has no card), a thing found in a layer or a region that is not loaded
   targetName( target, lang = getLang() ) {
+    if ( target.mark ) return this.entityName( target.id, lang ) || target.mark.card.names?.[ lang ] || '';
     if ( target.found ) return ( target.whole ? '' : lang === 'en' ? target.found.en : target.found.vi ) || this.entityName( target.id, lang );
     if ( target.card ) return ( this.index.entity( target.card ) ? this.entityName( target.card, lang ) : this.card?.content?.cards.get( target.card )?.names?.[ lang ] ) || this.entityName( target.id, lang );
     return this.partOf( target.id ) === target.part ? this.partName( target.id, lang ) : this.entityName( contentPartId( target.part ), lang );
@@ -249,7 +250,9 @@ class RelationsFeature {
       const others = side === 'a' ? view.others : [ rel.a ];
       // a joint of a bone with its mirror bone (the two nasal bones): named by that bone
       if ( ! others.length && entity.paired ) return capital( this.entityName( this.index.boneOf( rel.a ) || rel.a, lang ), lang );
-      return capital( others.map( ( id ) => this.entityName( this.index.boneOf( id ) || id, lang ) ).filter( ( name, i, all ) => name && all.indexOf( name ) === i ).join( ', ' ), lang );
+      const names = others.map( ( id ) => this.entityName( this.index.boneOf( id ) || id, lang ) ).filter( ( name, i, all ) => name && all.indexOf( name ) === i );
+      // (on the card of a group whose own bones it joins, nothing is on its other side: the name of its painted place)
+      return capital( names.join( ', ' ) || this.card?.content?.cards.get( other )?.names?.[ lang ] || '', lang );
     }
     return capital( this.entityName( other, lang ), lang );
   }
@@ -260,9 +263,12 @@ class RelationsFeature {
     let text = type?.[ side === 'a' ? 'phrase_a' : 'phrase_b' ]?.[ lang ] || '';
     if ( rel.type === 'articulates_at' && side === 'a' ) {
       const joint = this.index.entity( rel.b );
-      const names = view.others.map( ( id ) => this.boneLabel( id, lang ) );
+      // (a bone is not named again beside a place on it: "the sacrum (auricular surface)", not "the sacrum, the sacrum (...)")
+      const placed = new Set( view.others.filter( ( id ) => this.index.boneOf( id ) !== id ).map( ( id ) => this.index.boneOf( id ) ) );
+      const names = view.others.filter( ( id ) => ! placed.has( id ) ).map( ( id ) => this.boneLabel( id, lang ) );
       if ( ! names.length && joint.paired ) names.push( fill( textOf( 'rel_other_side', lang ), { name: this.entityName( this.index.boneOf( rel.a ), lang ) } ) );
-      return fill( text, { others: names.join( ', ' ) } ).trim();
+      // (a joint between the bones of a group, on the group's own card: its name says it)
+      return names.length ? fill( text, { others: names.join( ', ' ) } ).trim() : '';
     }
     if ( rel.action?.[ lang ] ) text = fill( text, { action: rel.action[ lang ] } );
     // the far end is the row's own title: its slot is left out of the phrase
@@ -278,7 +284,7 @@ class RelationsFeature {
   // again, once, when it is in; or it cannot be read).
   foundOf( id ) {
     const entity = this.index.entity( id );
-    if ( entity?.layer === 'joint' || ! this.host.findUnloaded ) return null;
+    if ( ! this.host.findUnloaded ) return null;
     const on = entity ? this.index.boneOf( id ) : null;
     for ( const key of on && on !== id ? [ id, on ] : [ id ] ) {
       const hit = this.host.findUnloaded( key, this.finding ? null : () => { if ( this.shown() ) this.host.refreshCard(); } );
@@ -313,9 +319,19 @@ class RelationsFeature {
   // the parts of the page's model that a thing is: itself, or both sides of a pair
   modelParts( id ) { return [ id, id + '_r', id + '_l' ].filter( ( key ) => this.viewer.parts.has( key ) && ! this.viewer.parts.get( key ).missing ); }
 
+  // A space or a joint is painted on the bones it lies on (tools/joint_marks: one landmark card, a piece on each
+  // bone): the landmark that opens it, on the card's own bone where it has a piece there, else on a bone of the
+  // same side. Null: the page's model does not show it.
+  markOf( id ) {
+    const own = this.viewer.selected || '', side = own.match( /_[rl]$/ )?.[ 0 ] || '';
+    const list = ( this.landmarks?.byCard.get( id ) || [] ).filter( ( { part } ) => this.viewer.parts.has( part ) && ! this.viewer.parts.get( part ).missing );
+    return list.find( ( { part } ) => part === own ) || list.find( ( { part } ) => side && part.endsWith( side ) ) || list[ 0 ] || null;
+  }
+
   // Where a far end can be reached:
   //   { parts }        parts of the page's model: the far end itself (the bone a place is on), or the parts of a
   //                    whole that has no card of its own (the first one is where the arrow goes)
+  //   { mark }         a space or a joint painted on the page's bones (markOf): its landmark card opens
   //   { card, parts }  a whole with its card in this page: the card opens and all its parts are lit
   //   { found }        a thing of a layer or a region that is not loaded (foundOf). A whole: its first part there,
   //                    with whole: true when that view opens the whole itself (openAsked)
@@ -324,6 +340,8 @@ class RelationsFeature {
   reach( id ) {
     const part = this.partOf( id );
     if ( part ) return { parts: [ part ] };
+    const mark = this.markOf( id );
+    if ( mark ) return { mark };
     const whole = this.wholeOf( id );
     if ( whole ) {
       const here = whole.parts.map( ( key ) => this.partOf( key ) ).filter( Boolean );
@@ -347,11 +365,13 @@ class RelationsFeature {
     return found.held ? null : { found };
   }
 
-  // the far ends a row can lead to: the far end itself, for a joint row of a bone the bones that face it
-  farEnds( view ) { return view.rel.type === 'articulates_at' && view.side === 'a' ? view.others : [ view.other ]; }
+  // the far ends a row can lead to: the far end itself, for a joint row of a bone the bones that face it (a joint
+  // with the bone of the other side, or between the bones of the card's own group: the joint, as it is painted)
+  farEnds( view ) { return view.others.length ? view.others : [ view.other ]; }
 
   // What a row's arrow goes to (for a joint: by its first facing bone that can be reached in the page):
   //   { id, part }         a part the page has loaded: a jump inside the page
+  //   { id, mark }         a space or a joint painted on the bones: its landmark card opens
   //   { id, card, parts }  a whole with its card: the card opens and the whole is lit
   //   { id, found, whole } a thing the app has in a layer or a region that is not loaded (whole: see reach)
   target( view ) {
@@ -359,6 +379,7 @@ class RelationsFeature {
     for ( const id of this.farEnds( view ) ) {
       const at = this.reach( id );
       if ( ! at ) continue;
+      if ( at.mark ) return { id, mark: at.mark };
       if ( at.card ) return { id, card: at.card, parts: at.parts };
       const part = at.parts?.find( ( key ) => contentPartId( key ) !== this.cardId );
       if ( part ) return { id, part };
@@ -367,14 +388,9 @@ class RelationsFeature {
     return far;
   }
 
-  // a row whose far end the app does not have in 3D (a nerve or a vessel that is not drawn yet, a space). Not
-  // said while it is not known yet.
-  notIn3d( view ) {
-    if ( view.rel.type === 'clinical' ) return false;
-    const joint = view.rel.type === 'articulates_at' && view.side === 'a';
-    if ( joint ? ! view.others.length : this.index.entity( view.other ).layer === 'joint' ) return false;
-    return this.farEnds( view ).every( ( id ) => this.reach( id ) === null );
-  }
+  // a row whose far end the app does not have in 3D (a nerve or a vessel that is not drawn yet). Not said while it
+  // is not known yet.
+  notIn3d( view ) { return view.rel.type !== 'clinical' && this.farEnds( view ).every( ( id ) => this.reach( id ) === null ); }
 
   // ---- drawing ----
   render( panel, part ) {
@@ -639,13 +655,14 @@ class RelationsFeature {
     const whole = ! view.places?.length && ! view.place && this.index.entity( this.cardId )?.layer !== 'bone';
     if ( ! whole ) pair( 'rel_where', where.charAt( 0 ).toLocaleUpperCase( lang ) + where.slice( 1 ) ); // a name that opens the line starts with a capital
     const ends = [];
-    const jumps = new Map(); // what the buttons open: a part of the page's model, 'card:<id>' (a whole's card) or 'found:<id>' (a thing not loaded)
+    const jumps = new Map(); // what the buttons open: a part of the page's model, 'mark:<id>' (a painted space or joint), 'card:<id>' (a whole's card) or 'found:<id>' (a thing not loaded)
     const far = new Set(); // the ones that are the row's far end itself (the rest are that thing's other ends)
     const note = ( id, own = false ) => {
       const at = this.reach( id );
       if ( ! at ) return;
       // a whole with its card: one button; else one for each part of the page's model (not the card's own)
-      const list = at.card ? [ [ 'card:' + at.card, { id, card: at.card, parts: at.parts } ] ]
+      const list = at.mark ? [ [ 'mark:' + id, { id, mark: at.mark } ] ]
+        : at.card ? [ [ 'card:' + at.card, { id, card: at.card, parts: at.parts } ] ]
         : at.found ? [ [ 'found:' + at.found.id, { id, found: at.found, whole: !! at.whole } ] ]
           : at.parts.filter( ( part ) => contentPartId( part ) !== this.cardId ).map( ( part ) => [ part, { id, part } ] );
       for ( const [ key, target ] of list ) {
@@ -799,10 +816,12 @@ class RelationsFeature {
   }
 
   // what an arrow or a jump button leads to, written on it (the tests read it): to = a part of the page's model;
+  // mark = the landmark of a space or a joint painted on the bones;
   // whole = the card of a whole that is opened and lit; found = a thing in a layer ("layer") or a region
   // ("region") that is not loaded (opens = the whole that the other view opens, of which found is the first part)
   mark( go, target ) {
     if ( target.part ) go.dataset.to = target.part;
+    else if ( target.mark ) go.dataset.mark = target.mark.id;
     else if ( target.card ) go.dataset.whole = target.card;
     else {
       go.dataset.found = target.found.id;
@@ -835,6 +854,11 @@ class RelationsFeature {
     // a thing the page has not loaded: the view that shows it is opened with it selected, as the part search does
     if ( target.found ) { this.host.openFound?.( target.whole ? { ...target.found, whole: target.id } : target.found ); return !! this.host.openFound; }
     if ( target.card ) return this.openWhole( target );
+    if ( target.mark ) {
+      // (a place that Core leaves out: All shows it, as for a row that Core leaves out below)
+      if ( target.mark.card.depth !== 'core' && this.depth !== 'all' ) this.host.setSetting( 'depth', 'all' );
+      return !! this.host.jumpToMark?.( target.mark.id );
+    }
     // a part of a layer that is turned off: its layer comes back on with it, as the layer's own button would do
     // (coordinator, 2026-12-22: such a row has the arrow like any other, it does not say "not in 3D")
     for ( const layer of this.viewer.layersOffOf?.( target.part ) || [] ) this.viewer.setLayerOff( layer, false );
