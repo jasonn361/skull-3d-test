@@ -489,9 +489,17 @@ export class SpreadWorld {
 
   // Where the camera looks from (a direction from the model to the eye, model space), in steps of
   // about ten degrees: the plans of aside are made for it. True when that is a new direction.
+  // (with several regions, and round the trunk, little goes and a rib may stand far in front of the selected part,
+  // where a few degrees are centimetres: there the plan is made for the very direction, within two degrees)
   look( dir ) {
     const u = dir && unit( dir );
     if ( ! u ) return false;
+    if ( this.many ) {
+      if ( this.eye && dot( u, this.eye ) > 0.9994 ) return false;
+      if ( Math.abs( u[ this.mid.axis ] ) < 0.035 ) u[ this.mid.axis ] = 0;
+      this.eye = unit( u ); this._eyeKey = this.eye.map( ( x ) => x.toFixed( 4 ) ).join();
+      return true;
+    }
     const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) ), key = q.map( ( x ) => x.toFixed( 2 ) ).join();
     if ( key === this._eyeKey ) return false;
     this.eye = q; this._eyeKey = key;
