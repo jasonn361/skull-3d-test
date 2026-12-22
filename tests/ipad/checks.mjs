@@ -1702,7 +1702,14 @@ export const CHECKS = [
         await p.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await p.waitForTimeout( 400 );
         await p.tap( '#btn-review' ); await p.waitForTimeout( 900 );
         const tree = await p.evaluate( async () => {
-          for ( const d of document.querySelectorAll( '#dash-tree .dash-region' ) ) { d.open = true; for ( let i = 0; i < 60 && ! d.dataset.filled; i ++ ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); }
+          // (the dashboard draws itself again once the kept answers are written: what was opened before is shut again)
+          const end = performance.now() + 12000;
+          for ( ;; ) {
+            const all = [ ...document.querySelectorAll( '#dash-tree .dash-region' ) ], shut = all.filter( ( d ) => ! d.dataset.filled );
+            if ( ( all.length && ! shut.length ) || performance.now() > end ) break;
+            for ( const d of shut ) d.open = true;
+            await new Promise( ( ok ) => setTimeout( ok, 400 ) );
+          }
           return { heads: [ ...new Set( [ ...document.querySelectorAll( '#dash-tree .rv-layer' ) ].map( ( x ) => x.textContent.trim() ) ) ], rows: document.querySelectorAll( '#dash-tree .dash-bone' ).length };
         } );
         t.ok( tree.heads.join() === list.shown.join() && tree.rows >= list.rows, tag + 'the progress list has the same parts under the same headings (' + tree.rows + ' rows, ' + tree.heads.join( ', ' ) + ')' );
