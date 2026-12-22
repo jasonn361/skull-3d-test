@@ -205,7 +205,7 @@ for ( const id of ends ) {
 // ---- the bones a row names. Every pack by itself: its rows, with the names it has
 const sides = new Set( defs.filter( ( def ) => /_r$/.test( def.id ) && defs.some( ( d ) => d.id === def.id.replace( /_r$/, '_l' ) ) ).map( ( def ) => contentPartId( def.id ) ) );
 const home = ( id ) => index.boneOf( id ) || id;
-const LAYER = { muscle: 'muscle', lig: 'ligament', nerve: 'nerve', artery: 'vessel', vein: 'vessel' };   // by the first word of a part's id
+const LAYER = { muscle: 'muscle', lig: 'ligament', nerve: 'nerve', artery: 'vessel', vein: 'vessel', organ: 'organ' };   // by the first word of a part's id
 const ONE_BONE = new Set( [ 'origin', 'insertion', 'attaches_to', 'articulates_at', 'borders' ] );
 for ( const pack of packs ) {
   const mine = new RelationIndex( { types, cards: new Map( pack.cards.map( ( card ) => [ card.id, card ] ) ), facts: new Map( pack.facts.map( ( fact ) => [ fact.id, fact ] ) ), parts: pack.defs,

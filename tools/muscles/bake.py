@@ -20,7 +20,7 @@ from embreex import rtcore_scene as rtcs
 from embreex.mesh_construction import TriangleMesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
-from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN, NO_SHADE, FINE_NORMALS
+from config import WORK as WORK_DEFAULT, BONES, BUDGET as _BUDGET, MIN as _MIN, NO_SHADE, FINE_NORMALS, bone_file
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 WORK = args[0] if len(args) > 0 else WORK_DEFAULT
@@ -108,10 +108,10 @@ def load_bones(level):
     return _load_bones_all(level)
 
 
-def _load_bones_one(path):
+def _load_bones_one(path, wanted=None):
     sc = trimesh.load(path, process=False)
     vs, fs, off = [], [], 0
-    for name in sc.graph.nodes_geometry:
+    for name in sc.graph.nodes_geometry if wanted is None else wanted:
         tf, gname = sc.graph[name]; g = sc.geometry[gname]
         assert np.allclose(tf, np.eye(4)), 'bone nodes are expected to have no transform'
         vs.append(np.asarray(g.vertices)); fs.append(np.asarray(g.faces) + off); off += len(g.vertices)
@@ -121,7 +121,8 @@ def _load_bones_one(path):
 def _load_bones_all(level):
     vs, fs, off = [], [], 0
     for f in BONES:   # (config.py: the region's bone models)
-        v, fc = _load_bones_one(os.path.join(ROOT, f.format(level=level)))
+        path, wanted = bone_file(f, level)
+        v, fc = _load_bones_one(os.path.join(ROOT, path), wanted)
         vs.append(v); fs.append(fc + off); off += len(v)
     return np.concatenate(vs), np.concatenate(fs)
 

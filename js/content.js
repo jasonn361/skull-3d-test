@@ -256,10 +256,10 @@ export async function loadSectionContent( section ) {
 // stored row a -> b is filed under both ends and under each end's parents (a landmark's bone, a
 // bone's group), so it shows on both cards. A row lifted from a fact takes the fact's text and
 // status; only cross-checked rows are ever listed (disputed ones are hidden, brief 57).
-export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'spaces', 'clinical' ];
+export const RELATION_GROUPS = [ 'attachments', 'joints', 'ligaments', 'muscles', 'nerves', 'vessels', 'organs', 'spaces', 'clinical' ];
 // (a place on the body surface, "Sờ trên cơ thể", is listed with the clinical rows: it is applied anatomy)
 const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments', muscle: 'muscles', nerve: 'nerves',
-  vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
+  vessel: 'vessels', organ: 'organs', space: 'spaces', surface: 'clinical', clinical: 'clinical' };
 const shownStatus = ( status ) => status === 'cross_checked';
 
 // The group a row stands in on a card: that of the far end's layer; where the card's muscle or ligament is attached
@@ -306,6 +306,16 @@ export class RelationIndex {
         continue;
       }
       put( row.id, { ...row, part: row.part || row.part_of || null, names: row.names || {} } );
+    }
+    // A landmark of another layer's part is of that layer (the auricle of the right atrium stands with the organs, not
+    // with the bones). One that is not named after its part is painted over several (the coronary sulcus, on the four
+    // chambers of the heart): it is no place of the first of them, so it goes by its own name and opens its own card, as
+    // a space does (js/feat_relations.js markOf).
+    for ( const entity of this.entities.values() ) {
+      const layer = entity.landmark ? this.entities.get( entity.part )?.layer : null;
+      if ( ! layer || layer === 'bone' ) continue;
+      Object.assign( entity, { layer, landmark: false } );
+      if ( ! entity.id.startsWith( entity.part + '.' ) ) entity.part = null;
     }
     for ( const entity of this.entities.values() ) {
       if ( entity.part ) this.parents.set( entity.id, [ entity.part ] );
@@ -550,7 +560,8 @@ export class RelationIndex {
 
   // The groups a card can have rows in at all, by the closed list of relation types (relation_types.json: the
   // layers each end may have). Only a muscle or a ligament is attached somewhere: an artery's card has no
-  // "Attachments" to come later (coordinator, 2026-12-22).
+  // "Attachments" to come later (coordinator, 2026-12-22). Organs lie beside few bones, muscles and ligaments, so their
+  // heading stands only where a card has such rows.
   groupsFor( id ) {
     const layer = this.entities.get( id )?.layer, out = new Set();
     for ( const [ type, { a = [], b = [] } ] of Object.entries( this.types ) ) {
@@ -558,7 +569,7 @@ export class RelationIndex {
       if ( b.includes( layer ) ) for ( const far of a ) out.add( groupOn( type, 'b', far ) );
     }
     const has = this.counts( id, 'all' );
-    return RELATION_GROUPS.filter( ( group ) => ! out.size || out.has( group ) || has[ group ] );
+    return RELATION_GROUPS.filter( ( group ) => has[ group ] || ( group !== 'organs' && ( ! out.size || out.has( group ) ) ) );
   }
 
   // { joints: n, ... } and total, for the current depth

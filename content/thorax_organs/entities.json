@@ -257,6 +257,36 @@
     "en": "cervical part of the oesophagus"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "manubrium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "cán ức",
+    "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sternum_body",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "thân ức",
+    "en": "body of the sternum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.diaphragm",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "vi_status": "checked"
   }
  ]
 }

@@ -729,6 +729,22 @@
     "vein.superficial_epigastric",
     "vein.superior_gluteal"
    ]
+  },
+  "heart_vessels": {
+   "region": "thorax",
+   "layer": "vessel",
+   "textbook": "VTT 7.2.1.5 Mạch máu và thần kinh của tim (book pages 163 to 166); Y Hà Nội, Tim và hệ bạch huyết; TA98 coronary arteries and veins of the heart",
+   "parts": [
+    "artery.left_coronary",
+    "artery.right_coronary",
+    "vein.anterior_cardiac",
+    "vein.coronary_sinus",
+    "vein.great_cardiac",
+    "vein.middle_cardiac",
+    "vein.oblique_of_left_atrium",
+    "vein.posterior_of_left_ventricle",
+    "vein.small_cardiac"
+   ]
   }
  }
 }

@@ -3,14 +3,16 @@
 
   origin   ("nguyên ủy <vessel>")  artery: the 15 mm with which it leaves its parent artery (data LINKS; a parent that is
                                    not in this model: the artery's thickest end, the upper one where both are as thick);
+                                   a vein that its fact lets begin at a place and not from another vein (VEIN_BEGINS_FREE:
+                                   the great cardiac vein, at the apex): the 15 mm at the thin end of the piece named there;
                                    a vein whose checked fact says where it begins (VEIN_BEGINS): the 15 mm with which it
                                    leaves the veins it continues from or is formed by;
                                    a vessel formed by others joining it along its length (FORMED_BY: the genicular
                                    anastomosis, the plantar venous arch): the 15 mm around each such junction.
                                    Card text = the vessel's checked origin fact.
   end      ("tận cùng <vein>")     vein: the 15 mm with which it enters the vein it drains into (LINKS; outside the model:
-                                   its thickest end). Card text = the fact that tells where it drains (the origin fact,
-                                   or VEIN_END_FACT).
+                                   its thickest end; that of each line for a set of veins that open one by one, EACH_END).
+                                   Card text = the fact that tells where it drains (the origin fact, or VEIN_END_FACT).
   ends of an arch (ARCH_ENDS)      the 15 mm at each end of a venous arch whose ends carry on as other veins
   whole    (WHOLE)                 a vein whose fact gives a place and no direction, painted along its whole length
   branches ("nhánh ...")           each named branch kept inside the vessel's part (BRANCHES), the whole branch painted;
@@ -18,7 +20,8 @@
   course   (COURSE)                the 20 mm of the vessel nearest a bone landmark it passes, or at the height of one
                                    (in front of or behind a malleolus), or the stretch before / under a muscle that
                                    covers it seen from the front (the femoral artery in the femoral triangle and in the
-                                   adductor canal, split where the sartorius crosses it).
+                                   adductor canal, split where the sartorius crosses it), or ('beyond', metres) the whole
+                                   vessel from there on, counted from the end by which it joins (the coronary sulcus).
                                    Card text = the place's own fact, then the vessel's facts the row names.
 
 A junction is found from the geometry (the line ends within 6 mm of the other vessel), not from the direction a line
@@ -29,10 +32,11 @@ The side a landmark opens from: the app turns to the side the record's normal fa
 another part stands in front of the landmark there, leaves the vessel alone on screen. On a tube the painted point
 nearest the piece's middle faces any way round, so the record takes, of the rings of points at that middle, one that
 is seen with no bone and no other vessel in front of it, and among those the one that faces most directly away from
-the nearest bone (clear_side). Colours: the fixed palette, without the ones that read as the vessel's own colour (TINTS).
+the nearest bone (clear_side). Vessels that lie on an organ (WALL: the heart's, on its chambers) have that organ in the
+bones' place: the ribs in front of the heart do not count. Colours: the fixed palette, without the ones that read as the vessel's own colour (TINTS).
     LAYER=vessel REGION=lower_limb python3 tools/vessels/landmarks.py [registry region id]   (default lower_limb_vessels)
 Idempotent: records and cards it made (source_label / source = TAG) are replaced on every run."""
-import json, os, sys
+import json, os, re, sys
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -45,7 +49,8 @@ import importlib
 
 TAG = 'made by tools/vessels/landmarks.py'
 RID = (sys.argv[1:] or ['lower_limb_vessels'])[0]
-D = importlib.import_module('data_' + {'lower_limb_vessels': 'leg', 'upper_limb_vessels': 'arm', 'thorax_vessels': 'trunk', 'head_vessels': 'head'}[RID])
+D = importlib.import_module('data_' + {'lower_limb_vessels': 'leg', 'upper_limb_vessels': 'arm', 'thorax_vessels': 'trunk', 'head_vessels': 'head',
+                                        'heart_vessels': 'heart'}[RID])
 os.environ.setdefault('LAYER', 'vessel')
 os.environ.setdefault('REGION', RID.rsplit('_', 1)[0])
 sys.path.insert(0, os.path.join(HERE, '..', 'muscles'))
@@ -59,6 +64,7 @@ PLACE = 0.020       # course place
 TINTS = {'artery': [1, 2, 3, 4, 5, 6, 7, 9, 10, 11], 'vein': [0, 2, 3, 5, 6, 7, 8, 10, 11]}
 POLE = 0.15                     # js/pins.js LANDMARK_POLE
 PIN_LIFT = 0.0015               # js/pins.js PIN_LIFT
+OVER = 0.8          # the stacking number of an area laid over a larger one (all others have SL.Z, 0.7)
 REACH = ((4.5, 0.20), (6.0, 0.30), (9.0, 0.45))   # camera distances tried: bounding-sphere radii, and at least (m)
 
 
@@ -116,17 +122,33 @@ def lmk_points():
 
 
 # ---------------------------------------------------------------- the vessels' centre lines
+def split(part):
+    """part id -> (its card, its side); a vessel of the heart has no side"""
+    return (part[:-2], part[-1]) if part.endswith(('_r', '_l')) else (part, '')
+
+
+def part_of(eid, side):
+    return f'{eid}_{side}' if side else eid
+
+
+def branch(part, piece):
+    """the named branch a piece is: BRANCHES holds it by the piece's name, or by (vessel, piece) where two vessels have
+    pieces of the same name"""
+    return D.BRANCHES.get((split(part)[0], piece)) or D.BRANCHES.get(piece)
+
+
 OWN, MAIN, BRANCH = {}, {}, {}      # part -> every line / the lines of the vessel itself / {branch object: lines}
 for part, pieces in LINES.items():
     names = list(pieces)
-    BRANCH[part] = {n: [dense(l) for l in pieces[n]] for n in names[1:] if n in D.BRANCHES}
-    MAIN[part] = [dense(l) for n in names if n not in BRANCH[part] for l in pieces[n]]
-    OWN[part] = MAIN[part] + [l for ls in BRANCH[part].values() for l in ls]
+    BRANCH[part] = {n: [dense(l) for l in pieces[n]] for n in names[1:] if branch(part, n)}
+    side_lines = {n: [dense(l) for l in pieces[n]] for n in names[1:] if n in getattr(D, 'SIDE_PIECES', ())}   # (tributaries without a name)
+    MAIN[part] = [dense(l) for n in names if n not in BRANCH[part] and n not in side_lines for l in pieces[n]]
+    OWN[part] = MAIN[part] + [l for ls in (*BRANCH[part].values(), *side_lines.values()) for l in ls]
 
 
 def cloud(eids, side):
     """every centre-line point of these vessels (the same side's parts), or None when none of them is in the model"""
-    ps = [l[:, :3] for e in eids for l in OWN.get(f'{e}_{side}', [])]
+    ps = [l[:, :3] for e in eids for l in OWN.get(part_of(e, side), [])]
     return np.vstack(ps) if ps else None
 
 
@@ -159,6 +181,16 @@ def thick_end(part):
     return same
 
 
+def each_thick_end(part):
+    """the thicker end of every line of the vessel itself"""
+    return [(a, bool(a[0, 3] >= a[-1, 3])) for a in MAIN[part]]
+
+
+def thin_end(part, piece):
+    """the thinner end of this piece of the vessel: where it begins, for a vein that no other vein of the model feeds"""
+    return [(l, bool(l[0, 3] < l[-1, 3])) for l in (dense(l) for l in LINES[part][piece])]
+
+
 def passing(part, feeders, side, toward):
     """a vein that runs on past the vein it begins from (the medial plantar veins, drawn on to the great toe): each of its
     lines from the junction on towards the vein it drains into, as (line, True) rows; None when there is no such junction"""
@@ -168,7 +200,7 @@ def passing(part, feeders, side, toward):
     for a in MAIN[part]:
         tree = cKDTree(a[:, :3])
         for e in feeders:
-            for l in OWN.get(f'{e}_{side}', []):
+            for l in OWN.get(part_of(e, side), []):
                 for k in (0, -1):
                     d, j = tree.query(l[k, :3])
                     if d <= NEAR:
@@ -179,22 +211,26 @@ def passing(part, feeders, side, toward):
 _OCC = {}
 
 
+def wall():
+    """what the vessels lie on: the bones of their body region, or the parts of another layer (WALL: region, part ids)"""
+    if not getattr(D, 'WALL', None):
+        return [m for rid in SL.REG[RID].get('layer_of', []) for m in SL.meshes(rid, 'full').values()]
+    rid, ids = D.WALL
+    return [m for name, m in SL.meshes(rid, 'full').items() if re.match(ids, name)]
+
+
 def occluders(part):
-    """what can stand in front of the part in the app: the bones of its body region and the other vessels
-    (ray tester, tree of the bones' points, the bones' points)"""
+    """what can stand in front of the part in the app: what the vessels lie on (wall) and the other vessels
+    (ray tester, tree of the wall's points, the wall's points)"""
     if 'bones' not in _OCC:
         import trimesh
         _OCC['tm'] = trimesh
-        vs = [m['v'] for rid in SL.REG[RID].get('layer_of', []) for m in SL.meshes(rid, 'full').values()]
-        _OCC['bones'] = np.vstack(vs)
+        _OCC['bones'] = np.vstack([m['v'] for m in wall()])
         _OCC['bone_tree'] = cKDTree(_OCC['bones'])
     if part not in _OCC:
         V, F, at = [], [], 0
-        for rid in [*SL.REG[RID].get('layer_of', []), RID]:
-            for name, m in SL.meshes(rid, 'full').items():
-                if name == part:
-                    continue
-                V.append(m['v']); F.append(m['f'] + at); at += len(m['v'])
+        for m in [*wall(), *(m for name, m in SL.meshes(RID, 'full').items() if name != part)]:
+            V.append(m['v']); F.append(m['f'] + at); at += len(m['v'])
         _OCC[part] = _OCC['tm'].Trimesh(np.vstack(V), np.vstack(F), process=False)
     return _OCC[part], _OCC['bone_tree'], _OCC['bones']
 
@@ -248,7 +284,7 @@ def junctions(part, feeders, side):
     owner = np.concatenate([np.full(len(a), i) for i, a in enumerate(MAIN[part])])
     tree, Q, n = cKDTree(own[:, :3]), [], 0
     for e in feeders:
-        for l in OWN.get(f'{e}_{side}', []):
+        for l in OWN.get(part_of(e, side), []):
             for k in (0, -1):
                 d, i = tree.query(l[k, :3])
                 if d <= NEAR:
@@ -295,6 +331,7 @@ def main():
     L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
     F = all_facts()
     P = lmk_points()
+    ALT = {f'{key[0]}.{b[0]}': b[3] for key, b in D.BRANCHES.items() if len(b) > 3}      # (a named branch's "còn gọi")
     parents, sinks = {}, {}
     for a, typ, b in D.LINKS:
         if a.startswith('artery.') or typ == 'continuation_of':
@@ -306,7 +343,7 @@ def main():
     mine, cards, report, problems, ci, hidden = set(), {}, [], [], 0, []
     for p in man['parts']:
         part = p['id']
-        eid, side = part[:-2], part[-1]
+        eid, side = split(part)
         vc = C[eid]
         nvi, nen = vc['names']['vi'], vc['names']['en']
         f_of = lambda what, e=eid: F.get(f'f.{RID}.{e.replace(".", "_")}.{what}')
@@ -349,13 +386,16 @@ def main():
                     if not isinstance(found[-1], tuple):      # (no end of the vein on them: the source draws it on past the junction)
                         found = passing(part, D.VEIN_BEGINS[eid], side, cloud(sinks.get(eid, []), side)) or found
                     job(f'{eid}.origin', (f'nguyên ủy {nvi}', f'origin of the {nen}'), 'core', found, origin_fact, 'origin')
+            elif eid in getattr(D, 'VEIN_BEGINS_FREE', {}):
+                job(f'{eid}.origin', (f'nguyên ủy {nvi}', f'origin of the {nen}'), 'core', thin_end(part, D.VEIN_BEGINS_FREE[eid]), origin_fact, 'origin')
             snk = cloud(sinks.get(eid, []), side)
             ef = f_of(getattr(D, 'VEIN_END_FACT', {}).get(eid, 'origin'))
             job(f'{eid}.end', (f'tận cùng {nvi}', f'end of the {nen}'), 'core',
-                ends_at(part, snk) if snk is not None else thick_end(part), [ef] if ef else [], 'end')
+                ends_at(part, snk) if snk is not None else each_thick_end(part) if eid in getattr(D, 'EACH_END', ()) else thick_end(part),
+                [ef] if ef else [], 'end')
         # branches
         for src, ls in BRANCH[part].items():
-            bid, bvi, ben = D.BRANCHES[src]
+            bid, bvi, ben = branch(part, src)[:3]
             bf = f_of(bid) or f_of(getattr(D, 'BRANCH_SHOWS', {}).get((eid, bid), '-'))
             jobs.append((f'{eid}.{bid}', (bvi, ben), 'core', np.vstack(ls), [bf] if bf else []))
         # course places
@@ -384,12 +424,17 @@ def main():
                 s = arc(a)
                 Qc = a[np.abs(s - s[j]) <= PLACE / 2]
                 report.append(f'{part}: {cid} at the height of {where[1]}, {d * 1000:.1f} mm from it')
+            elif isinstance(where, tuple) and where[0] == 'beyond':
+                snk = cloud((sinks if eid.startswith('vein.') else parents).get(eid, []), side)
+                rows = [f for f in (ends_at(part, snk) if snk is not None else thick_end(part)) if isinstance(f, tuple)]
+                Qc = np.vstack([a[(arc(a) if at_start else arc(a)[-1] - arc(a)) >= where[1]] for a, at_start in rows])
+                report.append(f'{part}: {cid}: from {where[1] * 1000:.0f} mm on, {arc(Qc)[-1] * 1000:.0f} mm')
             elif isinstance(where, tuple):
                 side_of, muscle = where
                 a = max(MAIN[part], key=len)
                 if a[0, 1] < a[-1, 1]:
                     a = a[::-1]                               # (from above down)
-                cov = covered(f'{muscle}_{side}', a)
+                cov = covered(part_of(muscle, side), a)
                 if not cov.any():
                     problems.append(f'{part}: {cid}: never under {muscle}')
                     continue
@@ -410,6 +455,7 @@ def main():
                 Qc = best[np.abs(s - s[i]) <= PLACE / 2]
                 report.append(f'{part}: {cid} nearest {np.linalg.norm(best[i, :3] - target) * 1000:.1f} mm from {where}')
             jobs.append((f'{eid}.{cid}', (cvi, cen), 'core', Qc, fs))
+        laid = []       # (the part's areas: their points, their mark)
         for cid, (vi, en), depth, Qx, fs in jobs:
             f = fields(part, Qx)
             tints = TINTS[eid.split('.')[0]]
@@ -423,8 +469,9 @@ def main():
             pn = (p_, n_)
             if seen < len(REACH):
                 hidden.append(f'{cid} ({seen}/{len(REACH)})')
-            lid = cid if part.endswith('_r') else f'{cid}@{part}'     # (the left side of a real pair: js/twins.js)
+            lid = f'{cid}@{part}' if side == 'l' else cid     # (the left side of a real pair: js/twins.js)
             R['marks'][lid] = mkd
+            laid.append((set(np.nonzero(f['full'] < 0)[0].tolist()), mkd))
             mine.add(lid)
             p_, n_ = pn
             L['landmarks'].append({'id': lid, 'card': cid, 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG,
@@ -433,11 +480,15 @@ def main():
                 continue
             cards[cid] = {'id': cid, 'type': 'landmark', 'part': eid, 'kind': 'area', 'depth': depth,
                           'regions': [vc['home']] if vc.get('home') else [],
-                          'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': False},
+                          'names': {'vi': vi, 'vi_alt': ALT.get(cid, []), 'en': en, 'vi_draft': False},
                           'text': {'core': [said(x) for x in fs[:3]], 'extra': []}, 'facts': [x['id'] for x in fs[:3]], 'source': TAG}
             report.append(f'{part}: {cid} {mkd["mm2"]} mm2' + ('' if fs else '  (no fact)'))
             if not fs:
                 problems.append(f'{part}: {cid}: no checked fact to show')
+        # an area that lies in a larger one (the origin of the great cardiac vein, in its first named stretch) is painted over it
+        for i, (pts, mkd) in enumerate(laid):
+            if any(len(pts & other) > len(pts) / 2 and len(other) > len(pts) for j, (other, _) in enumerate(laid) if j != i):
+                mkd['z'] = OVER
     for k in [k for k in R['marks'] if k not in mine and k.startswith(('artery.', 'vein.'))]:
         del R['marks'][k]
     Cf['cards'] += list(cards.values())

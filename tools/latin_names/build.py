@@ -15,6 +15,8 @@ c = sqlite3.connect(sys.argv[1])
 def clean(s): return re.sub(r'\s+', ' ', s.replace('\xa0', ' ')).strip()
 TA = {clean(l).lower() for (l,) in c.execute('select name_la from ta98')}
 TA |= {clean(s).lower() for (s,) in c.execute("select synonym from synonyms where lang='la'")}
+# "v(v). ventriculi sinistri posterior(es)": one or several; the singular is a TA term too
+TA |= {re.sub(r'(?<=[a-z])\([a-z]+\)', '', t) for t in TA}
 # TA98 put some names in a new word order (m. radialis brevis extensor carpi); its precursor term
 # with the same words in the usual order (m. extensor carpi radialis brevis) is what books use
 PRE = {}

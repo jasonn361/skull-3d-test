@@ -29,7 +29,7 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')) + '/'
-LAYER = {'muscle': 'muscle', 'lig': 'ligament', 'nerve': 'nerve', 'artery': 'vessel', 'vein': 'vessel', 'joint': 'joint', 'space': 'space'}
+LAYER = {'muscle': 'muscle', 'lig': 'ligament', 'nerve': 'nerve', 'artery': 'vessel', 'vein': 'vessel', 'organ': 'organ', 'joint': 'joint', 'space': 'space'}
 PLACED = ('bone', 'group', 'landmark')   # the cards that name an end by themselves (js/content.js RelationIndex)
 VERTEBRA = re.compile(r'(vertebra_([ctl])\d+)\.(\w+)$')
 
@@ -151,7 +151,8 @@ def wanted(key, packs, problems):
             row = {'id': end, 'layer': layer}
             if found:
                 row['external'] = True
-            if part and part != end and layer_of(end) == 'bone':
+            # (a place of a soft part that is not named after it lies on several: the coronary sulcus, js/content.js)
+            if part and part != end and (layer_of(end) == 'bone' or end.startswith(part + '.')):
                 row['part'] = part
                 ends.append(part)
             out.append({**row, 'names': names, 'vi_status': 'checked'})

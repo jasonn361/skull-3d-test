@@ -34,6 +34,11 @@
 "ta": "A12.2.16.051",
 "ta_en": "arcuate artery"
 },
+"artery.ascending_aorta": {
+"la": "pars ascendens aortae",
+"ta": "A12.2.03.001",
+"ta_en": "ascending aorta"
+},
 "artery.common_carotid": {
 "la": "arteria carotis communis",
 "ta": "A12.2.04.006",
@@ -154,6 +159,21 @@
 "ta": "A12.2.16.049",
 "ta_en": "lateral tarsal artery"
 },
+"artery.left_coronary": {
+"la": "arteria coronaria sinistra",
+"ta": "A12.2.03.201",
+"ta_en": "left coronary artery"
+},
+"artery.left_coronary.anterior_interventricular_branch": {
+"la": "r. interventricularis anterior",
+"ta": "A12.2.03.202",
+"ta_en": "anterior interventricular branch"
+},
+"artery.left_coronary.circumflex_branch": {
+"la": "r. circumflexus",
+"ta": "A12.2.03.206",
+"ta_en": "circumflex branch"
+},
 "artery.lesser_palatine": {
 "la": "aa. palatinae minores",
 "ta": "A12.2.05.086",
@@ -238,6 +258,21 @@
 "la": "a. profunda brachii",
 "ta": "A12.2.09.020",
 "ta_en": "profunda brachii artery"
+},
+"artery.right_coronary": {
+"la": "arteria coronaria dextra",
+"ta": "A12.2.03.101",
+"ta_en": "right coronary artery"
+},
+"artery.right_coronary.posterior_interventricular_branch": {
+"la": "r. interventricularis posterior",
+"ta": "A12.2.03.108",
+"ta_en": "posterior interventricular branch"
+},
+"artery.right_coronary.right_marginal_branch": {
+"la": "r. marginalis dexter",
+"ta": "A12.2.03.106",
+"ta_en": "right marginal branch"
 },
 "artery.sphenopalatine": {
 "la": "a. sphenopalatina",
@@ -6829,10 +6864,20 @@
 "ta": "A02.4.06.004",
 "ta_en": "tuberosity of ulna"
 },
+"vein.anterior_cardiac": {
+"la": "vv. anteriores ventriculi dextri",
+"ta": "A12.3.01.012",
+"ta_en": "anterior veins of right ventricle"
+},
 "vein.anterior_tibial": {
 "la": "vv. tibiales anteriores",
 "ta": "A12.3.11.031",
 "ta_en": "anterior tibial veins"
+},
+"vein.coronary_sinus": {
+"la": "sinus coronarius",
+"ta": "A12.3.01.002",
+"ta_en": "coronary sinus"
 },
 "vein.deep_femoral": {
 "la": "v. profunda femoris",
@@ -6874,6 +6919,21 @@
 "ta": "A12.3.11.030",
 "ta_en": "genicular veins"
 },
+"vein.great_cardiac": {
+"la": "v. cardiaca magna",
+"ta": "A12.3.01.003",
+"ta_en": "great cardiac vein"
+},
+"vein.great_cardiac.anterior_interventricular_vein": {
+"la": "v. interventricularis anterior",
+"ta": "A12.3.01.004",
+"ta_en": "anterior interventricular vein"
+},
+"vein.great_cardiac.left_marginal_vein": {
+"la": "v. marginalis sinistra",
+"ta": "A12.3.01.005",
+"ta_en": "left marginal vein"
+},
 "vein.great_saphenous": {
 "la": "v. saphena magna",
 "ta": "A12.3.11.003",
@@ -6909,6 +6969,16 @@
 "ta": "A12.3.11.025",
 "ta_en": "medial circumflex femoral veins"
 },
+"vein.middle_cardiac": {
+"la": "v. cardiaca media",
+"ta": "A12.3.01.009",
+"ta_en": "middle cardiac vein"
+},
+"vein.oblique_of_left_atrium": {
+"la": "v. obliqua atrii sinistri",
+"ta": "A12.3.01.007",
+"ta_en": "oblique vein of left atrium"
+},
 "vein.obturator": {
 "la": "vv. obturatoriae",
 "ta": "A12.3.10.007",
@@ -6943,6 +7013,16 @@
 "la": "vv. tibiales posteriores",
 "ta": "A12.3.11.032",
 "ta_en": "posterior tibial veins"
+},
+"vein.small_cardiac": {
+"la": "v. cardiaca parva",
+"ta": "A12.3.01.010",
+"ta_en": "small cardiac vein"
+},
+"vein.small_cardiac.right_marginal_vein": {
+"la": "v. marginalis dextra",
+"ta": "A12.3.01.011",
+"ta_en": "right marginal vein"
 },
 "vein.small_saphenous": {
 "la": "v. saphena parva",

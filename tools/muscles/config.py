@@ -10,7 +10,8 @@ The part list comes from:
 
 A region file defines PARTS = [(part id, [Z-Anatomy object names]), ...] (the node order in every GLB) and may define
   BONES   the bone models used as occluders when baking and for the checks, format strings with {level},
-          e.g. ['models/upper_limb/upper_limb_{level}.glb'] (default: the region's own bone model)
+          e.g. ['models/upper_limb/upper_limb_{level}.glb'] (default: the region's own bone model); an entry may be
+          (file, [part ids]): only these parts of that file (the heart's vessels lie on its chambers, not on the ribs)
   BUDGET, MIN   triangle budgets per level {'full','medium','low'} (default: the muscle budgets)
   SOURCE  the manifest's source line (default: Z-Anatomy Startup.blend, the layer's collection)
   NO_SHADE  part ids that cast no contact shade on the other parts when baking (thin sacs wrapped round organs:
@@ -55,6 +56,14 @@ MIN = getattr(_m, 'MIN', {'full': 420, 'medium': 260, 'low': 150})
 if LAYER == 'ligament' and not hasattr(_m, 'BUDGET'):   # (thin, small parts: a smaller budget)
     BUDGET, MIN = {'full': 30000, 'medium': 15000, 'low': 6000}, {'full': 160, 'medium': 100, 'low': 60}
 NO_SHADE = getattr(_m, 'NO_SHADE', [])
+
+
+def bone_file(entry, level):
+    """an entry of BONES as (path, the part ids wanted or None for all)"""
+    path, ids = (entry, None) if isinstance(entry, str) else entry
+    return path.format(level=level), ids
+
+
 FINE_NORMALS = getattr(_m, 'FINE_NORMALS', False)
 SOURCE = getattr(_m, 'SOURCE', f'Z-Anatomy Startup.blend, collection "{COLLECTION}" (CC BY-SA 4.0)')
 WORK = {('lower_limb', 'muscle'): '/tmp/muscles_build', ('lower_limb', 'ligament'): '/tmp/ligaments_build'}.get(

@@ -15,14 +15,13 @@ import { BLUE, ReviewModel } from './review_model.js'; // a whole is shown as th
 // red for origins (the colours of atlas attachment maps), a violet where a site has both; the
 // bones that join the selected one take a warm gold.
 export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both: '#6A2C91', joins: '#E9B949' };
-const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
-// (no 'spaces': that group also holds glands, so its heading "Khoang, hố, tuyến" is the word used)
-const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', clinical: 'clinical' };
+const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', organs: '#A8487E', spaces: '#6B5BD2', clinical: '#51606F' };
+const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', organs: 'organ', spaces: 'space', clinical: 'clinical' };
 // The heading of a group on a card of a given layer (the i18n key). "Cơ bám" (muscles attached) is said of a
 // bone. The muscles on a nerve's or a vessel's card are the ones it supplies, so there the heading says so in the
 // textbook's words (coordinator, 2026-12-22; VTT: "các cơ ... do thần kinh bịt chi phối" p.119, "ĐM ngực trên:
-// cấp máu cho các cơ ngực" p.168).
-export const groupKey = ( group, layer ) => 'rel_group_' + group + ( group === 'muscles' && ( layer === 'nerve' || layer === 'vessel' ) ? '_' + layer : '' );
+// cấp máu cho các cơ ngực" p.168). An organ has none attached: they are its neighbours (the diaphragm under the heart).
+export const groupKey = ( group, layer ) => 'rel_group_' + group + ( group === 'muscles' && [ 'nerve', 'vessel', 'organ' ].includes( layer ) ? '_' + layer : '' );
 // the relations that name an end of the far thing: a muscle's origin and insertion, a ligament's attachments
 const END_TYPES = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
 const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion

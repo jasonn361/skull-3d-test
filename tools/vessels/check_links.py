@@ -42,9 +42,14 @@ def ends(lines):
     return np.array([line[i] for piece in lines.values() for line in piece for i in (0, -1)], float)
 
 
+def lines_of(eid):
+    """the right one of a pair, or the vessel that has no side"""
+    return LINES.get(eid + '_r') or LINES.get(eid)
+
+
 bad = 0
 for a, typ, b in D.LINKS:
-    pa, pb = LINES.get(a + '_r'), LINES.get(b + '_r')
+    pa, pb = lines_of(a), lines_of(b)
     if pa is None or pb is None:
         continue
     e, d = ends(pa), dense(pb)
@@ -57,5 +62,5 @@ for a, typ, b in D.LINKS:
     bad += not ok
     if not ok or '-v' in sys.argv:
         print(('ok  ' if ok else 'FAIL'), f'{a} {typ} {b}: nearest end {max(g, 0) * 1000:.1f} mm away')
-print(f'links checked against the drawing: {sum(1 for a, t, b in D.LINKS if a + "_r" in LINES and b + "_r" in LINES)}, not met: {bad}')
+print(f'links checked against the drawing: {sum(1 for a, t, b in D.LINKS if lines_of(a) and lines_of(b))}, not met: {bad}')
 sys.exit(1 if bad else 0)

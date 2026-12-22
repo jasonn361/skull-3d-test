@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1770 entities have a Latin name; 165 have none (TA98 has no term, or held).
+1928 entities have a Latin name; 175 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -72,6 +72,7 @@
 
 - artery.accessory_meningeal: accessory meningeal artery
 - artery.mental: mental artery
+- artery.right_coronary.right_ventricular_branches: right ventricular branches
 - atlas.tubercle_for_transverse_ligament: tubercle for the transverse ligament of the atlas
 - bc_articular_cartilage: articular cartilage
 - bc_bone_tissue: bone tissue
@@ -131,6 +132,15 @@
 - occlusion.curve_of_wilson: curve of Wilson
 - occlusion.overbite: overbite
 - occlusion.overjet: overjet
+- organ.heart.interatrial_sulcus: interatrial groove
+- organ.left_lung.groove_aorta: groove for the aorta
+- organ.left_main_bronchus.cartilages: bronchial cartilages
+- organ.lung.groove_brachiocephalic_vein: groove for the brachiocephalic vein
+- organ.lung.groove_subclavian_artery: groove for the subclavian artery
+- organ.lung.posterior_border: posterior border of the lung
+- organ.right_lung.groove_azygos_vein: groove for the azygos vein
+- organ.right_lung.groove_oesophagus: groove for the oesophagus
+- organ.right_main_bronchus.cartilages: bronchial cartilages
 - patella.vertical_ridge: vertical ridge
 - point.a_point: A point (subspinale)
 - point.b_point: B point (supramentale)

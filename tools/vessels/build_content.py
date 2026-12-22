@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import importlib
-REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm | trunk | head (tools/vessels/data_<key>.py)
+REGION_KEY = (sys.argv[1:] or ['leg'])[0]          # leg | arm | trunk | head | heart (tools/vessels/data_<key>.py)
 D = importlib.import_module('data_' + REGION_KEY)
 # data ready, curve not in the model yet (see data_<region>.LATER): left out of everything until it is a part
 LATER = set(getattr(D, 'LATER', ()))
@@ -119,18 +119,23 @@ def short(eid):
     return eid.replace('.', '_')
 
 
+def entity(pid):
+    """part id -> its card: without its side, where it has one (the heart's own vessels have none)"""
+    return pid[:-2] if pid.endswith(('_r', '_l')) else pid
+
+
 # ---------------------------------------------------------------- parts, cards, facts
 parts, seen = [], set()
 order = {eid: i for i, eid in enumerate(D.NAMES)}
 for p in report['parts']:
     pid = p['id']
-    eid = pid[:-2]
+    eid = entity(pid)
     kind = eid.split('.')[0]
     if eid not in D.NAMES:
         problems.append(f'{pid}: no name in data')
         continue
     vi, alt, en, alt_en, la, home, draft = D.NAMES[eid]
-    parts.append({'id': pid, 'class': kind, 'layer': 'vessel', 'side': pid[-1].upper(), 'en': cap(en), 'vi': cap(vi),
+    parts.append({'id': pid, 'class': kind, 'layer': 'vessel', 'side': pid[-1].upper() if eid != pid else 'none', 'en': cap(en), 'vi': cap(vi),
                   'color': CODED[kind][order[eid] % len(CODED[kind])], 'natural': NATURAL[kind], 'material': 'vessel',
                   'source_object': ', '.join(dict.fromkeys(o.split('#')[0].split('<')[0].split('>')[0] for x in p['source_objects'] for o in x.split('+'))), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
     if eid in seen:          # (both sides real: one card, one set of facts)
@@ -197,7 +202,7 @@ for eid, (cid, vi, en, src) in getattr(D, 'CLINICAL', {}).items():
 
 # vessel -> bone landmark / space rows and the course places (tools/vessels/landmarks.py paints them)
 for a, typ, b, fid in getattr(D, 'RELATIONS', []):
-    if a not in seen:
+    if a not in seen and b not in seen:             # (the vessel is the far end where an organ is supplied or drained by it)
         problems.append(f'relation {a} {typ} {b}: unknown vessel')
         continue
     relations.append({'id': f'r.{a}.{typ}.{b}', 'type': typ, 'a': a, 'b': b, 'depth': 'core', 'fact': fid})
@@ -315,7 +320,11 @@ for page in ('index.html', 'test.html'):
 
 # the vessel relation types
 RT, put = shared('content/relation_types.json')
-RT['types'].update(NEW_TYPES)
+for k, v in NEW_TYPES.items():
+    RT['types'].setdefault(k, v)
+for k, ends in [(k, (v['a'], v['b'])) for k, v in NEW_TYPES.items()] + list(getattr(D, 'TYPE_ENDS', {}).items()):
+    for end, layers in zip('ab', ends):              # (added to what other layers wrote there)
+        RT['types'][k][end] += [x for x in layers if x not in RT['types'][k][end]]
 put(RT)
 
 # the textbook gate: which region this layer belongs to and its exact parts
@@ -355,18 +364,28 @@ for e in entities:
         I['entities'][e['id']] = {'pack': MID, 'layer': 'vessel', 'vi': e['names']['vi'], 'en': e['names']['en'], 'in3d': True}
     elif e['id'] not in I['entities']:
         I['entities'][e['id']] = {'pack': MID, 'layer': 'vessel', 'vi': e['names']['vi'], 'en': e['names']['en'], 'in3d': False}
+# a named branch that the data gives with its other names and its Latin, (vessel, piece): (id, vi, en, [còn gọi], [English
+# alternates], Latin): it is searched for like a vessel of its own (the card itself is made by landmarks.py)
+branch_rows = [(f'{key[0]}.{b[0]}', *b[1:]) for key, b in D.BRANCHES.items() if len(b) > 3]
+for lid, vi, en, alt, alt_en, la in branch_rows:
+    I['entities'][lid] = {'pack': MID, 'layer': 'vessel', 'vi': vi, 'en': en, 'in3d': True, 'part': lid.rsplit('.', 1)[0], 'region': True}
 put(I)
 # "còn gọi" (VI alternate names) and English alternates live in content/alt_names.json (one line, trailing newline)
 A, put = shared('content/alt_names.json')
 for eid, (vi, alt, en, alt_en, la, home, draft) in D.NAMES.items():
     row = {**A['names'].get(eid, {}), **({'vi': alt} if alt else {}), **({'en': alt_en} if alt_en else {})}
     if row: A['names'][eid] = row
+for lid, vi, en, alt, alt_en, la in branch_rows:
+    row = {**A['names'].get(lid, {}), **({'vi': alt} if alt else {}), **({'en': alt_en} if alt_en else {})}
+    if row: A['names'][lid] = row
 put(A)
 man_la = read('tools/latin_names/manual.json')
 for eid, (vi, alt, en, alt_en, la, home, draft) in D.NAMES.items():
     man_la[eid] = la
 for gid, gvi, gen, gla, members in D.GROUPS:
     man_la[gid] = gla
+for lid, vi, en, alt, alt_en, la in branch_rows:
+    man_la[lid] = la
 write_manual('tools/latin_names/manual.json', dict(sorted(man_la.items())))
 print('parts', len(parts), '| facts', len(facts), '| relations', len(relations), '| cards', len(cards))
 if problems:

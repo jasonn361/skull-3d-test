@@ -546,9 +546,11 @@ const SECTION_TEXT = {
   // on a nerve's and a vessel's card: the muscles it supplies (VTT's words: "chi phối", "cấp máu cho")
   rel_group_muscles_nerve: {"vi": "Cơ được chi phối", "en": "Muscles supplied"},
   rel_group_muscles_vessel: {"vi": "Cơ được cấp máu", "en": "Muscles supplied"},
+  rel_group_muscles_organ: {"vi": "Cơ kề bên", "en": "Neighbouring muscles"},
   rel_group_nerves: {"vi": "Thần kinh", "en": "Nerves"},
   rel_group_vessels: {"vi": "Mạch máu", "en": "Vessels"},
-  rel_group_spaces: {"vi": "Khoang, hố, tuyến", "en": "Spaces and glands"},
+  rel_group_organs: {"vi": "Tạng và tuyến", "en": "Organs and glands"},
+  rel_group_spaces: {"vi": "Khoang, hố, ổ", "en": "Spaces and cavities"},
   rel_group_clinical: {"vi": "Lâm sàng", "en": "Clinical"},
   rel_more_in_all: {"vi": "+{n} ở Đầy đủ", "en": "+{n} in Full detail"},
   rel_later: {"vi": "sẽ có sau", "en": "coming later"},

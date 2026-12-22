@@ -7,7 +7,7 @@ from parts import PARTS
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 ROOT = args[0] if args else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 ids = [p for p, _ in PARTS]; fail = []
-from config import DIR, STEM, MAT, BONES
+from config import DIR, STEM, MAT, BONES, bone_file
 
 
 def sense(v, f, n):
@@ -29,7 +29,7 @@ def load(path):
     return out
 
 
-b = [x for f in BONES for x in load(os.path.join(ROOT, f.format(level='full')))]
+b = [x for path, wanted in (bone_file(f, 'full') for f in BONES) for x in load(os.path.join(ROOT, path)) if wanted is None or x[0] in wanted]
 bv = np.concatenate([np.asarray(g.vertices) for _, g in b])
 s = [sense(np.asarray(g.vertices, float), np.asarray(g.faces), np.asarray(g.vertex_normals)) for n, g in b if n in ('femur_r', 'tibia_r')]
 print('bones: bbox', bv.min(0).round(4).tolist(), bv.max(0).round(4).tolist(), '| femur, tibia (volume, away, normal agreement):', np.round(s, 4).tolist())

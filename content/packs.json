@@ -141,6 +141,10 @@
   {
    "id": "cut_ulna",
    "url": "content/cut_ulna/pack.json"
+  },
+  {
+   "id": "heart_vessels",
+   "url": "content/heart_vessels/pack.json"
   }
  ]
 }
