@@ -174,10 +174,10 @@ INFO = {
         'o': ('between the cuneiforms and the bases of the metatarsals; the strongest runs from the medial cuneiform to the base of metatarsal II (the Lisfranc ligament)', 'giữa các xương chêm và nền các xương đốt bàn chân; dải chắc nhất đi từ xương chêm trong tới nền xương đốt bàn chân II (dây chằng Lisfranc)', ['wp-lisfranc-ligament', KF]),
         'a': ('hold the tarsometatarsal joints together', 'giữ vững các khớp cổ chân – đốt bàn chân', ['wp-tarsometatarsal-joints', KF])},
     'dorsal_metatarsal': {
-        'o': ('between the dorsal surfaces of the bases of metatarsals II-V', 'giữa mặt mu nền các xương đốt bàn chân II-V', ['wp-intermetatarsal-joints', KF]),
+        'o': ('between the dorsal surfaces of the bases of metatarsals II–V', 'giữa mặt mu nền các xương đốt bàn chân II–V', ['wp-intermetatarsal-joints', KF]),
         'a': ('hold the intermetatarsal joints together', 'giữ vững các khớp gian đốt bàn chân', ['wp-intermetatarsal-joints', KF])},
     'plantar_metatarsal': {
-        'o': ('across the plantar surfaces of the bases of metatarsals II-V (not the first)', 'nối ngang mặt gan chân nền các xương đốt bàn chân II-V (không có ở xương thứ nhất)', ['wp-plantar-metatarsal', 'wp-intermetatarsal-joints']),
+        'o': ('across the plantar surfaces of the bases of metatarsals II–V (not the first)', 'nối ngang mặt gan chân nền các xương đốt bàn chân II–V (không có ở xương thứ nhất)', ['wp-plantar-metatarsal', 'wp-intermetatarsal-joints']),
         'a': ('hold the intermetatarsal joints together', 'giữ vững các khớp gian đốt bàn chân', ['wp-plantar-metatarsal', 'els-plantar-metatarsal'])},
     'interosseous_metatarsal': {
         'o': ('between the bases of the lateral four metatarsals', 'giữa nền bốn xương đốt bàn chân phía ngoài', ['wp-intermetatarsal-joints', KF]),

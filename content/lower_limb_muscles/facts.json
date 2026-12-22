@@ -1697,8 +1697,8 @@
     "en": "psoas major"
    },
    "text": {
-    "vi": "Thần kinh: nhánh trước các thần kinh thắt lưng (L1-L3).",
-    "en": "Nerve: anterior rami of the lumbar nerves (L1-L3)."
+    "vi": "Thần kinh: nhánh trước các thần kinh thắt lưng (L1–L3).",
+    "en": "Nerve: anterior rami of the lumbar nerves (L1–L3)."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5678,8 +5678,8 @@
     "en": "extensor digitorum brevis"
    },
    "text": {
-    "vi": "Bám tận: các gân duỗi dài của ngón chân II-IV.",
-    "en": "Insertion: the long extensor tendons of toes 2-4."
+    "vi": "Bám tận: các gân duỗi dài của ngón chân II–IV.",
+    "en": "Insertion: the long extensor tendons of toes 2–4."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -5703,8 +5703,8 @@
     "en": "extensor digitorum brevis"
    },
    "text": {
-    "vi": "Động tác: duỗi các ngón chân II-IV.",
-    "en": "Action: extends toes 2-4."
+    "vi": "Động tác: duỗi các ngón chân II–IV.",
+    "en": "Action: extends toes 2–4."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -6707,8 +6707,8 @@
     "en": "adductor hallucis"
    },
    "text": {
-    "vi": "Nguyên ủy: đầu chéo: nền xương đốt bàn chân II-IV; đầu ngang: dây chằng các khớp bàn ngón.",
-    "en": "Origin: oblique head: bases of metatarsals 2-4; transverse head: the ligaments of the metatarsophalangeal joints."
+    "vi": "Nguyên ủy: đầu chéo: nền xương đốt bàn chân II–IV; đầu ngang: dây chằng các khớp bàn ngón.",
+    "en": "Origin: oblique head: bases of metatarsals 2–4; transverse head: the ligaments of the metatarsophalangeal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7000,8 +7000,8 @@
     "en": "dorsal interossei"
    },
    "text": {
-    "vi": "Bám tận: đốt gần các ngón chân II-IV.",
-    "en": "Insertion: the proximal phalanges of toes 2-4."
+    "vi": "Bám tận: đốt gần các ngón chân II–IV.",
+    "en": "Insertion: the proximal phalanges of toes 2–4."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7025,8 +7025,8 @@
     "en": "dorsal interossei"
    },
    "text": {
-    "vi": "Động tác: dạng các ngón chân II-IV và gấp ở khớp bàn ngón.",
-    "en": "Action: abduct toes 2-4 and flex them at the metatarsophalangeal joints."
+    "vi": "Động tác: dạng các ngón chân II–IV và gấp ở khớp bàn ngón.",
+    "en": "Action: abduct toes 2–4 and flex them at the metatarsophalangeal joints."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7100,8 +7100,8 @@
     "en": "plantar interossei"
    },
    "text": {
-    "vi": "Nguyên ủy: mặt trong xương đốt bàn chân III-V.",
-    "en": "Origin: the medial sides of metatarsals 3-5."
+    "vi": "Nguyên ủy: mặt trong xương đốt bàn chân III–V.",
+    "en": "Origin: the medial sides of metatarsals 3–5."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7125,8 +7125,8 @@
     "en": "plantar interossei"
    },
    "text": {
-    "vi": "Bám tận: mặt trong đốt gần ngón chân III-V.",
-    "en": "Insertion: the medial sides of the proximal phalanges of toes 3-5."
+    "vi": "Bám tận: mặt trong đốt gần ngón chân III–V.",
+    "en": "Insertion: the medial sides of the proximal phalanges of toes 3–5."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -7150,8 +7150,8 @@
     "en": "plantar interossei"
    },
    "text": {
-    "vi": "Động tác: khép các ngón chân III-V và gấp ở khớp bàn ngón.",
-    "en": "Action: adduct toes 3-5 and flex them at the metatarsophalangeal joints."
+    "vi": "Động tác: khép các ngón chân III–V và gấp ở khớp bàn ngón.",
+    "en": "Action: adduct toes 3–5 and flex them at the metatarsophalangeal joints."
    },
    "depth": "core",
    "status": "cross_checked",

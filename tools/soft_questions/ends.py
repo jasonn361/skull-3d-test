@@ -196,6 +196,7 @@ ALSO_NAMED = {
     ('superior_oblique', 'origin'): 'frontal_bone',                  # the trochlea
     ('inferior_oblique', 'origin'): 'lacrimal_bone',
     ('zygomaticus_major', 'origin'): 'temporal_bone',                # "the zygomatic arch" (VTT p. 32)
+    ('pectoralis_major', 'origin'): 'manubrium',                     # "the front of the sternum": the manubrium as well as the body
     ('biceps_brachii', 'origin'): 'humerus',                         # a third head, now and then
     ('flexor_pollicis_longus', 'origin'): 'ulna humerus',            # a slip from the coronoid process or the epicondyle
     ('extensor_carpi_radialis_longus', 'insertion'): 'metacarpal_3',

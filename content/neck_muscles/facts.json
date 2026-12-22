@@ -56,9 +56,6 @@
     },
     {
      "ref": "tyh-co-mac-co-than"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ],
    "bones": [
@@ -180,7 +177,7 @@
    ],
    "bones": [
     "manubrium",
-    "clavicle.sternal_end"
+    "clavicle"
    ]
   },
   {
@@ -1395,7 +1392,7 @@
     }
    ],
    "bones": [
-    "occipital_bone.condyle"
+    "occipital_bone"
    ]
   },
   {
@@ -2331,9 +2328,6 @@
     },
     {
      "ref": "tma-suboccipital"
-    },
-    {
-     "ref": "vtt-bai-giang-giai-phau-2026"
     }
    ],
    "bones": [
@@ -3009,7 +3003,7 @@
     "en": "stylopharyngeus"
    },
    "text": {
-    "vi": "Thần kinh: thần kinh thiệt hầu (dây IX).",
+    "vi": "Thần kinh: thần kinh lưỡi – hầu (dây IX).",
     "en": "Nerve supply: glossopharyngeal nerve (CN IX)."
    },
    "depth": "core",

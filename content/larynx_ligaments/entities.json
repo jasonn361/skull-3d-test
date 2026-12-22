@@ -161,6 +161,155 @@
    "vi_sources": [
     "vn-ykhoa-thanh-quan"
    ]
+  },
+  {
+   "id": "larynx.thyroid_cartilage.inferior_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.thyroid_cartilage",
+   "names": {
+    "vi": "sừng dưới sụn giáp",
+    "en": "inferior horn of thyroid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.thyroid_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn giáp",
+    "en": "thyroid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.cricoid_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn nhẫn",
+    "en": "cricoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.arytenoid_cartilage.base",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.arytenoid_cartilage",
+   "names": {
+    "vi": "đáy sụn phễu",
+    "en": "base of arytenoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.arytenoid_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn phễu",
+    "en": "arytenoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.cricoid_cartilage.lamina",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.cricoid_cartilage",
+   "names": {
+    "vi": "mảnh sụn nhẫn",
+    "en": "lamina of cricoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.body",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "thân xương móng",
+    "en": "body of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương móng",
+    "en": "hyoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.greater_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "sừng lớn xương móng",
+    "en": "greater horn of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.epiglottis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn nắp thanh môn",
+    "en": "epiglottis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.arytenoid_cartilage.vocal_process",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.arytenoid_cartilage",
+   "names": {
+    "vi": "mỏm thanh âm",
+    "en": "vocal process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.thyroid_cartilage.superior_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.thyroid_cartilage",
+   "names": {
+    "vi": "sừng trên sụn giáp",
+    "en": "superior horn of thyroid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.cricoid_cartilage.arch",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.cricoid_cartilage",
+   "names": {
+    "vi": "cung sụn nhẫn",
+    "en": "arch of cricoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.epiglottis.stalk",
+   "layer": "bone",
+   "external": true,
+   "part": "larynx.epiglottis",
+   "names": {
+    "vi": "cuống sụn nắp thanh môn",
+    "en": "stalk of epiglottis"
+   },
+   "vi_status": "checked"
   }
  ]
 }
