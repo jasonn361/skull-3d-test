@@ -21,6 +21,8 @@ before anything is built from the lines:
 3. Smoothing. Pushed out of one thing after the other, a line gets bends no vessel has. Where it turns more than BEND
    degrees within a centimetre, it is smoothed and settled again in turns until it runs gently. Bends Z-Anatomy's own
    line has stay, and so do those that routes_<region>.py BENDS names (round the edge of a bone).
+   A region's file may ask for more: BEND, its own number of degrees, and STIFF, for courses read off sections point by
+   point: small waves, as an error of a millimetre or two in the reading leaves them, are drawn out of the line (smooth()).
 
 The nerves (LAYER=nerve, tools/nerves) go the same way, with a routes_<region>.py of their own. They are built first and
 keep out of bones, muscles and one another; the vessels, built after them, give way to them.
@@ -33,6 +35,7 @@ nerve, when it has a sharp bend, or when one of the textbook relations in routes
 order in which the structures of a place lie). EXCEPT there names what is accepted, with the reason."""
 import copy, hashlib, importlib.util, json, os, sys
 import numpy as np
+from scipy.linalg import solveh_banded
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -166,7 +169,25 @@ def spline(ctrl, step=STEP):
     return even(np.vstack(out + [P[-2][None]]), step)
 
 
-def routed(P0, way):
+def smooth(P, stiff):
+    """The gentlest line near P (points 1 mm apart), its ends where they were: waves of less than about 2 cm go, longer
+    ones stay. stiff: how strongly (routes file STIFF; 200 halves a wave of 25 mm, one of 40 mm keeps nine tenths)."""
+    n = len(P)
+    if not stiff or n < 12:
+        return P
+    band = np.zeros((3, n))                                # (I + stiff * D'D, D: second differences; symmetric, upper bands)
+    for i in range(n - 2):
+        for a, x in enumerate((1.0, -2.0, 1.0)):
+            for b, y in enumerate((1.0, -2.0, 1.0)):
+                if b >= a:
+                    band[2 - (b - a), i + b] += stiff * x * y
+    held = np.ones(n)
+    held[[0, -1]] = 1e6
+    band[2] += held
+    return solveh_banded(band, P * held[:, None])
+
+
+def routed(P0, way, stiff=0):
     """The line P0 with its wrong stretch led through the points of `way`; returns the new line and, for every point of
     P0, its place on it (a fraction index), so that branches and thickness go along.
     The stretch runs from the point of P0 nearest the way's first point to the one nearest its last; `way` may start with
@@ -195,7 +216,7 @@ def routed(P0, way):
         for i in ([b] if i1 < len(P0) - 1 else []) + list(range(b + 8, len(P0) - 1, 8)) + ([len(P0) - 1] if b < len(P0) - 1 else []):
             ctrl.append(P0[i]); at.append(i)
     at[n0], at[n1 - 1] = i0, i1
-    Q = spline(ctrl)
+    Q = even(smooth(spline(ctrl), stiff), STEP)
     j, jj = 0, []                                          # (where each control point lies on the new line, in order)
     for c in ctrl:
         j += int(np.linalg.norm(Q[j:] - c, axis=1)[:max(20, int(3e3 * np.linalg.norm(np.asarray(c) - Q[j])) + 5)].argmin())
@@ -460,7 +481,7 @@ def _push(S, R, w, keep, bones, tubes, rounds):
 def bends(routes, l, S):
     """How sharply each point of the line S may turn: BEND, more where Z-Anatomy's own line turns more and was kept, and
     where the routes file says that the structure bends (BENDS: line, height or place, degrees, reason)."""
-    limit = np.full(len(S), BEND)
+    limit = np.full(len(S), getattr(routes, 'BEND', BEND))                # (a region's file may ask for gentler lines)
     if not l.get('drawn'):
         own = around(turns(l['P0']), 6) * l['kept']
         limit = np.maximum(limit, np.interp(np.arange(len(S)), l['map'], own) + 5)
@@ -500,6 +521,7 @@ def junctions(L):
 
 def settle(za, objects, region, log=None):
     routes, world = routes_of(region), World(region)
+    stiff = getattr(routes, 'STIFF', 0)
     L = []
     for obj in objects:
         for k, line in enumerate(za[obj]['lines']):
@@ -536,7 +558,7 @@ def settle(za, objects, region, log=None):
                     if e in way['way'] and e not in l['on']:             #  parent there, or not at all)
                         l['on'][e] = np.array(p, float)
                         l['loose'].add(e)
-                l['Q'], step = routed(l['Q'], way['way'])
+                l['Q'], step = routed(l['Q'], way['way'], stiff)
                 l['map'] = np.interp(l['map'], np.arange(len(step)), step)
                 widest = min(widest, way.get('r', np.inf))
         l['routed'] = name in used
@@ -631,6 +653,8 @@ def settle(za, objects, region, log=None):
             S = laid(world, S, R, w, rule)
         limit = bends(routes, l, S)
         l['P'] = relax(world, S, R, w, soft, tubes, limit)
+        if stiff:                                                        # (what the pushing left of small waves)
+            l['P'] = lift(world.bones, smooth(l['P'], stiff), R, w)
         moved = np.linalg.norm(l['P'][np.round(np.clip(l['map'], 0, len(l['P']) - 1)).astype(int)] - l['P0'], axis=1)
         if moved.max() > 1e-4:
             report.setdefault(l['obj'], {})[str(l['k'])] = {

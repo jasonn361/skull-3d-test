@@ -20,8 +20,8 @@ REGION_NODE = ('n_upper_limb', {'vi': 'Chi trên', 'en': 'Upper limb'})
 AFTER = ('upper_limb_muscles', 'upper_limb_ligaments')
 GROUP_HOME = 'shoulder'
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'tma-brachial-plexus', 'yhn-than-kinh-chi-tren']
-LICENCE_NOTE = ('Nerve thickness from two ultrasound studies; the cords, the roots of the median nerve and the starts of the '
-                'musculocutaneous, axillary and medial pectoral nerves rebuilt from sources (tools/nerves/arm_build.py).')
+LICENCE_NOTE = ('Nerve thickness from two ultrasound studies; courses brought onto their textbook way, the cords and the roots of '
+                'the median nerve drawn from sources (tools/nerves/routes_arm.py).')
 EXTRA_BRANCH = [('median', 'lateral_cord'), ('median', 'medial_cord')]
 
 WB, TB, YH = 'wp-brachial-plexus', 'tma-brachial-plexus', 'yhn-than-kinh-chi-tren'
