@@ -58,6 +58,12 @@ GALEA = [[-0.0278, 1.6742, 0.0617], [-0.0280, 1.6898, 0.0365], [-0.0279, 1.6983,
 CHEEK = [[-0.0341, 1.5410, 0.0500], [-0.0338, 1.5380, 0.0560], [-0.0326, 1.5370, 0.0620], [-0.0310, 1.5360, 0.0670]]
 CHEEK_IN = [[3.2, 0, 0], [3.2, 0, 0], [2.6, 0, -0.4], [1.8, 0, -0.6]]
 
+# the nose (right half): the wing = the outer limb of the major alar cartilage, from the tip back to its free end; the
+# side wall = the lateral cartilage under the nasalis; the foot of the septum = the inner limb of the alar cartilage
+WING = [[-0.0033, 1.5545, 0.1130], [-0.0065, 1.5560, 0.1080], [-0.0090, 1.5565, 0.1030], [-0.0114, 1.5560, 0.0980], [-0.0129, 1.5554, 0.0930], [-0.0134, 1.5546, 0.0880]]
+WALL = [[-0.0058, 1.5675, 0.1040], [-0.0083, 1.5670, 0.0980], [-0.0103, 1.5670, 0.0920], [-0.0123, 1.5655, 0.0860]]
+FOOT = [[-0.0010, 1.5500, 0.1060], [-0.0010, 1.5495, 0.1010]]
+
 # origins (the middle of the patch on the bone)
 ORIGIN = {
     'zygomaticus_major': [-0.0537, 1.5742, 0.0537],
@@ -73,6 +79,8 @@ ORIGIN = {
     'corrugator_supercilii': [-0.0096, 1.6031, 0.0804],
     'procerus': [-0.0023, 1.5957, 0.0886],
     'levator_palpebrae_superioris': [-0.0155, 1.6037, 0.0334],
+    'nasalis': [-0.0137, 1.5650, 0.0833],
+    'depressor_septi_nasi': [-0.0150, 1.5440, 0.0840],
 }
 
 
@@ -105,6 +113,15 @@ def build():
         'corrugator_supercilii': [[0, -1, 0], [2, -1.5, 0], [5.5, -3.5, 0.2], [8, -5, 0.4], [5.5, -3, 2], [3, -1, 1.8]],       # VTT p. 30, 31: the middle of the brow, down (and inwards); S2: 10.7 mm
         'procerus': [[0, -7.5, 0.6], [0.4, -6.5, -0.6], [0, -3, 0], [0, -1, 0], [0, 0, 0], [0, 0, 0]],                         # VTT p. 31: the inner end down; S3: 8.5 mm
     }
+    # the nose: VTT p. 31, the nasalis' transverse part (the model's) narrows the nostril, Wikipedia "Nasalis muscle": it can
+    # close it; no measured way found: the opening, 9 mm wide, narrows to about half. The depressor of the septum draws the
+    # septum down (VTT p. 31), the levator of the lip and the nose wing lifts the wing and widens the nose (VTT p. 32;
+    # S3: wing 9 to 10 mm when the nose is crinkled with the lifters of the lip; its own share here)
+    wing = {
+        'nasalis': [[0, 0, 0], [0.4, 0, 0], [1.8, 0, 0], [3.4, 0, 0], [4.4, 0, 0], [4.8, 0, 0]],
+        'levator_labii_superioris_alaeque_nasi': [[0, 0, 0], [-0.2, 0.3, 0], [-0.6, 1.0, -0.2], [-1.2, 2.0, -0.4], [-1.8, 3.0, -0.6], [-2.2, 3.8, -0.8]],
+    }
+    wall = {'nasalis': [[0.5, -0.1, -0.1], [1.5, -0.2, -0.5], [2.0, -0.2, -0.6], [1.2, -0.2, -0.3]]}
     # the galea slides back along the skull; no measured way found: a quarter of the occipitalis' 29 mm of fibres, as any muscle shortens
     back = [7 * u(np.subtract(GALEA[min(i + 1, len(GALEA) - 1)], GALEA[max(i - 1, 0)])) for i in range(len(GALEA))]
     J, M, H = {}, {}, {}
@@ -129,19 +146,25 @@ def build():
         J[f'scalp_{s}'] = {'at': [f(x) for x in GALEA],
             'parts': {p('occipitalis'): {'fixed': [f(x) for x in OCCIPITALIS_LOW]}, p('epicranial_aponeurosis'): {'core': 0.09, 'reach': 0.1},
                       p('frontalis'): {'fixed': [f(x) for x in BROW]}, p('temporoparietalis'): {'fixed': [f(x) for x in TEMPOROPARIETALIS_LOW]}}, 'move': mv({'occipitalis': back})}
+        nose = lambda k: f'nose.{k}_{s}'
+        J[f'nose_wall_{s}'] = {'at': [f(x) for x in WALL], 'parts': {p('nasalis'): {'reach': 0}, nose('lateral_cartilage'): {'core': 0.004, 'reach': 0.018, 'glide': False}}, 'move': mv(wall)}
+        J[f'nose_wing_{s}'] = {'at': [f(x) for x in WING],
+            'parts': {nose('major_alar_cartilage'): {'core': 0.005, 'reach': 0.0088, 'glide': False}, nose('lateral_cartilage'): {'core': 0.003, 'reach': 0.014, 'glide': False}, p('nasalis'): {'reach': 0}, p('levator_labii_superioris_alaeque_nasi'): {'reach': 0}}, 'move': mv(wing)}
+        J[f'nose_foot_{s}'] = {'at': [f(x) for x in FOOT], 'parts': {nose('major_alar_cartilage'): {'core': 0.004, 'reach': 0.011, 'glide': False}, p('depressor_septi_nasi'): {'reach': 0}}, 'move': mv({'depressor_septi_nasi': [0, -2.5, -0.3]})}
         # VTT p. 37: the platysma works with the depressors of the lower lip and of the corner of the mouth
         for k in ('depressor_anguli_oris', 'depressor_labii_inferioris'): H.setdefault(p(k), []).append(f'contract.platysma_{s}')
         for k in ORIGIN:
-            at = CORNER if k in corner else mid(UPPER) if k in upper else mid(LOWER) if k in lower else {'corrugator_supercilii': BROW[3], 'procerus': BROW[0], 'levator_palpebrae_superioris': LID[3]}[k]
+            at = CORNER if k in corner else mid(UPPER) if k in upper else mid(LOWER) if k in lower else {'corrugator_supercilii': BROW[3], 'procerus': BROW[0], 'levator_palpebrae_superioris': LID[3], 'nasalis': WALL[1], 'depressor_septi_nasi': FOOT[1]}[k]
             M[f'contract.{k}_{s}'] = {'fixed': f(ORIGIN[k]), 'axis': f(-line(k, at))}
         M[f'contract.platysma_{s}'] = {'amount': 0.12, 'over': True}
         M[f'contract.orbicularis_oris_{s}'] = {'slit': [f(x) for x in LIPS_MEET][:: 1 if s == 'r' else -1], 'reach': 0.021, 'fixed': [0, 1.53, 0.0917]}
         M[f'contract.buccinator_{s}'] |= {'amount': 0}
+        M[f'contract.nasalis_{s}'] |= {'amount': 0.03}   # (its flat tendon joins the other side's over the bridge: it presses the side wall in)
         M[f'contract.levator_palpebrae_superioris_{s}'] |= {'from': -1, 'to': 0, 'amount': 0}   # opens the eye: it starts closed
         for k, l in (('frontalis', FRONTALIS_TOP), ('occipitalis', OCCIPITALIS_LOW)): M[f'contract.{k}_{s}'] = {'fixed': f(l[len(l) // 2]), 'amount': 0}
         M[f'contract.orbicularis_oculi_{s}'] = {'slit': [f(x) for x in LIDS_MEET], 'reach': 0.021, 'fixed': f(LIDS_MEET[3])}
     # one muscle in two halves of the model, or two that only work together: both act
-    P = {f'muscle.{k}_{s}': [f'contract.{k}_r', f'contract.{k}_l'] for k in ('orbicularis_oris', 'mentalis', 'procerus', 'occipitalis') for s in 'rl'}
+    P = {f'muscle.{k}_{s}': [f'contract.{k}_r', f'contract.{k}_l'] for k in ('orbicularis_oris', 'mentalis', 'procerus', 'occipitalis', 'nasalis', 'depressor_septi_nasi') for s in 'rl'}
     return J, M, H, P
 
 
