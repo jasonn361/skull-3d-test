@@ -1,0 +1,199 @@
+{
+ "about": "Facts shown only in the finger and toe cut views (where: region ids). Read 2026-12-22.",
+ "facts": [
+  {
+   "id": "f.bc_epiphysis.hand_2_5",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_2",
+    "cut_hand_3",
+    "cut_hand_4",
+    "cut_hand_5"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn tay II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm; các đốt ngón tay cũng chỉ có một, ở phía nền.",
+    "en": "The second to fifth metacarpals have only one epiphysis that forms separately, at the head; the finger bones also have only one, at the base."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.hand_2_5",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_2",
+    "cut_hand_3",
+    "cut_hand_4",
+    "cut_hand_5"
+   ],
+   "text": {
+    "vi": "Đường đầu xương nằm gần chỏm của xương đốt bàn tay II đến V và gần nền của các đốt ngón tay.",
+    "en": "The epiphyseal line lies near the head of the second to fifth metacarpals and near the base of the finger bones."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.hand_1",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_1"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn tay I và các đốt ngón tay cái chỉ có một đầu xương phát triển riêng, ở phía nền.",
+    "en": "The first metacarpal and the bones of the thumb have only one epiphysis that forms separately, at the base."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.hand_1",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_hand_1"
+   ],
+   "text": {
+    "vi": "Đường đầu xương nằm gần nền của xương đốt bàn tay I và gần nền của các đốt ngón tay cái.",
+    "en": "The epiphyseal line lies near the base of the first metacarpal and near the base of the bones of the thumb."
+   },
+   "sources": [
+    "radiopaedia-metacarpal",
+    "radiopaedia-phalanges-hand",
+    "gray-phalanges-hand"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.foot_2_5",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_2",
+    "cut_foot_3",
+    "cut_foot_4",
+    "cut_foot_5"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn chân II đến V chỉ có một đầu xương phát triển riêng, ở phía chỏm.",
+    "en": "The second to fifth metatarsals have only one epiphysis that forms separately, at the head."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.foot_2_5",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_2",
+    "cut_foot_3",
+    "cut_foot_4",
+    "cut_foot_5"
+   ],
+   "text": {
+    "vi": "Ở xương đốt bàn chân II đến V, đường đầu xương nằm gần chỏm.",
+    "en": "In the second to fifth metatarsals the epiphyseal line lies near the head."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphysis.foot_1",
+   "about": "bc_epiphysis",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_1"
+   ],
+   "text": {
+    "vi": "Xương đốt bàn chân I có đầu xương phát triển riêng ở phía nền.",
+    "en": "The first metatarsal has its separately forming epiphysis at the base."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  },
+  {
+   "id": "f.bc_epiphyseal_line.foot_1",
+   "about": "bc_epiphyseal_line",
+   "kind": "position",
+   "depth": "core",
+   "where": [
+    "cut_foot_1"
+   ],
+   "text": {
+    "vi": "Ở xương đốt bàn chân I, đường đầu xương nằm gần nền.",
+    "en": "In the first metatarsal the epiphyseal line lies near the base."
+   },
+   "sources": [
+    "radiopaedia-metatarsal",
+    "gray-phalanges-foot"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "radiopaedia-metacarpal",
+   "title": "Metacarpal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metacarpal",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-metatarsal",
+   "title": "Metatarsal",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/metatarsal",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-phalanges-hand",
+   "title": "Phalanges of the hands",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/phalanges-of-the-hands",
+   "lang": "en"
+  },
+  {
+   "id": "gray-phalanges-hand",
+   "title": "The phalanges of the hand (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_hand.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-phalanges-foot",
+   "title": "The phalanges of the foot (Gray's Anatomy)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_phalanges_of_the_foot.html",
+   "lang": "en"
+  }
+ ],
+ "notes": [
+  "Toe phalanges: epiphysis at the base is stated by Gray only so far (theodora.com copy); drawn there, not written on a card.",
+  "Metatarsal growth plates distal except the first, proximal: also Mathis, Frame & Smith 1989 (cited on Wikipedia, Metatarsal bones).",
+  "Clavicle: its sternal joint surface is covered by fibrocartilage (TeachMeAnatomy, Radiopaedia, GPnotebook)."
+ ]
+}

@@ -99,7 +99,12 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     `times` larger: the enlarged piece beside a thin bone's halves."""
     front = half == 'front'
     P0, I = read_part(glb_path, part)
-    R, org = frame(P0, I, spec.get('normal', (0.0, 0.0, 1.0)), spec.get('fit', False))
+    Q = np.eye(3)
+    if spec.get('stand'):
+        # a bone that lies askew in the body (hand, foot): stood upright first, and drawn `times` larger
+        Q, times_ = spec['stand'](P0, I)
+        P0 = (P0 - P0.mean(0)) @ Q.T * times_
+    R, org = frame(P0, I, (0.0, 0.0, 1.0) if spec.get('stand') else spec.get('normal', (0.0, 0.0, 1.0)), spec.get('fit', False))
     P = (P0 - org) @ R.T
     # No long bone is straight front to back (the humerus' lower end leans forward, the radius bows), so a flat cut
     # would graze the canal or miss an end. The cut therefore follows the bone's own middle from end to end, like a saw
@@ -112,8 +117,20 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
             mid.append((yy, (sc.bounds[1] + sc.bounds[3]) / 2))
     mid = np.array(mid)
     ys = (mid[:, 0] - mid[:, 0].mean()) / np.ptp(mid[:, 0])
-    kf = np.polyfit(ys, mid[:, 1], 4)
+    kf = np.polyfit(ys, mid[:, 1], min(4, max(1, len(mid) // 3)))      # (a stubby toe bone has few levels)
     P[:, 2] -= np.polyval(kf, (P[:, 1] - mid[:, 0].mean()) / np.ptp(mid[:, 0]))
+    if spec.get('stand'):
+        # a small bone's uneven base: of the cuts within about 1.5 mm (real) of the middle, the one with the cleanest outline
+        best = None
+        for off in np.linspace(-0.0045, 0.0045, 13):
+            o_ = section(P - [0, 0, off], I, 2, 0.0)
+            gs = sorted(o_.geoms if hasattr(o_, 'geoms') else [o_], key=lambda g: -g.area)
+            sm = smooth_outline(gs[0])
+            loose = sum(g.area for g in gs[1:]) + (sum(g.area for g in sm.geoms) - max(g.area for g in sm.geoms) if hasattr(sm, 'geoms') else 0.0)
+            sc_ = gs[0].area / gs[0].convex_hull.area - 2 * gs[0].length / gs[0].convex_hull.length - 20 * loose / gs[0].area - 6 * abs(off)
+            if best is None or sc_ > best[0]:
+                best = (sc_, off)
+        P[:, 2] -= best[1]
     if front:
         P[:, 2] *= -1
         I = I[:, [0, 2, 1]]
@@ -123,15 +140,19 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     outline = section(P, I, 2, 0.0)
     outline = max(outline.geoms, key=lambda g: g.area) if hasattr(outline, 'geoms') else outline
     outline = smooth_outline(outline).simplify(lv['tol'] * 0.6)
+    if hasattr(outline, 'geoms'):                    # rounding cut off a sharp corner: the bone itself is kept
+        gs = sorted(outline.geoms, key=lambda g: -g.area)
+        assert gs[1].area < 0.02 * gs[0].area, (part, [round(g.area * 1e6) for g in gs])
+        outline = gs[0]
     xb = outline.bounds
     def local(d):          # a direction of the body (x toward its left, y up, z forward) in this half's frame
-        v = R @ np.asarray(d, float)
+        v = R @ Q @ np.asarray(d, float)
         if front:
             v[2] *= -1
         return v / np.linalg.norm(v)
     # the bone is the right one: medial is toward the body's left
     ctx = {'L': L, 'xb': xb, 'xc': (xb[0] + xb[2]) / 2, 'P': P, 'outline': outline, 'front': front,
-           'ant': local((0, 0, 1)), 'med': local((1, 0, 0)), 'up': np.array([0.0, 1.0, 0.0])}
+           'dir': local, 'ant': local((0, 0, 1)), 'med': local((1, 0, 0)), 'up': np.array([0.0, 1.0, 0.0])}
     spec['setup'](ctx)
     cart_t = lambda p, n: spec['cartilage'](p, n, ctx)
     ct = np.array([cart_t(p, n) for p, n in zip(P, N)])
@@ -175,10 +196,22 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
         if y <= y_s1:
             return t_mid
         return t_end + (t_mid - t_end) * (1 - smooth(y_s1 - 0.03 * L, y_s1 + (L - y_s1) * 0.65, y))
-    inn = [q - _plane_normal(outline, q)[:2] * wall_t(q) for q in np.array(dense.coords)[:-1]]
+    if spec.get('stand'):
+        # a slender shaft (metacarpal, metatarsal): its wall is never more than about a quarter of its width there
+        def thin_wall(q, w_of={}):
+            k = round(q[1], 3)
+            if k not in w_of:
+                r = outline.intersection(box(-1, k, 1, k + 0.0005))
+                w_of[k] = 1.0 if r.is_empty else r.bounds[2] - r.bounds[0]
+            return min(wall_t(q), max(t_end, 0.27 * w_of[k]))
+    else:
+        thin_wall = wall_t
+    inn = [q - _plane_normal(outline, q)[:2] * thin_wall(q) for q in np.array(dense.coords)[:-1]]
     inner = Polygon(inn).buffer(0)
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
-    inner = smooth_outline(inner.intersection(outline.buffer(-0.0006)), 0.0008)
+    inner = inner.intersection(outline.buffer(-0.0006))
+    inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
+    inner = smooth_outline(inner, 0.0008)
     inner = max(inner.geoms, key=lambda g: g.area) if hasattr(inner, 'geoms') else inner
     compact_face = outline.difference(inner)
 
@@ -193,7 +226,7 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
     endo = cavity.buffer(ENDO, join_style=1).difference(cavity).intersection(inner)
 
     lines = spec['elines'](ctx)
-    eline = unary_union([LineString(l).buffer(0.0004, cap_style=2) for l in lines]).intersection(inner)
+    eline = unary_union([LineString(l).buffer(spec.get('eline', 0.0004), cap_style=2) for l in lines]).intersection(inner)
     spongy = inner.difference(cavity.buffer(ENDO, join_style=1)).difference(eline.buffer(0.0002))
 
     # trabeculae: plates square to the joint surfaces at both ends, fading into the shaft's canal, with cross-ties and a
@@ -291,75 +324,78 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
         return res
 
     # the nutrient foramen lies on one surface only: on the half that holds it (spec foramen side)
-    fo = spec['foramen']
-    if (fo['side'] == 'front') != front:
+    fo = spec.get('foramen')
+    if fo is None and front:
+        return finish(parts)
+    if fo is not None and (fo['side'] == 'front') != front:
         return finish(parts)
 
     # the artery slants through the wall away from the bone's growing end (spec dir: +1 up, -1 down) and splits in the
     # marrow cavity into a branch up and one down
-    y_f, dr = fo['y'] * L, fo['dir']
-    if fo.get('edge'):
-        # the foramen lies on a surface that the cut passes through (spec edge: that surface's direction in the body):
-        # the canal shows on the cut face itself
-        e = local(fo['edge'])
-        ex = np.array([q for q in np.array(dense.coords) if abs(q[1] - y_f) < 0.004])
-        q = ex[np.argmax(ex[:, 0] * e[0])]
-        f = np.array([q[0], q[1], 0.0006])
-        fn = _plane_normal(outline, q)
-        fn = np.array([fn[0], fn[1], 0.0]) / np.linalg.norm(fn[:2])
-    else:
-        # on the surface facing away from the cut, toward the side the spec names (bias: a direction in the body)
-        bias = local(fo['bias']) if fo.get('bias') is not None else np.zeros(3)
-        zmin = pos[np.abs(pos[:, 1] - y_f) < 0.012][:, 2].min()
-        back = [(i, p) for i, p in enumerate(pos) if abs(p[1] - y_f) < 0.012 and p[2] < zmin * 0.45]
-        i_f = min(back, key=lambda ip: ip[1][2] / abs(zmin) - 1.5 * (ip[1][0] - cx) * bias[0] / max(1e-6, (xb[2] - xb[0]) / 2))[0]
-        f, fn = pos[i_f], nrm[i_f]
-    u = np.cross(fn, [0, 1.0, 0])
-    u /= np.linalg.norm(u)
-    v = np.cross(fn, u)
-    rr = spec.get('for_r', 0.0008)
-    ring = [f + fn * (PERI + 0.0003) + (u * math.cos(a) + v * math.sin(a) * 1.3) * rr for a in np.linspace(0, 2 * math.pi, lv['ring'] // 2)]
-    ring.append(ring[0])
-    parts['bc_nutrient_foramen'] = [tube(ring, 0.0003, lv['tsides'], caps=False)]
-    y_in = f[1] + 0.012 * dr
-    cav_x = cavity.intersection(box(-1, y_in, 1, y_in + 0.0005)).centroid.x
-    entry = np.array([cav_x, y_in, 0.0004])
-    ko = spec.get('art_out', spec.get('art_r', 1.0))
-    path = [f + fn * 0.03 * ko + [0, -0.02 * dr * ko, 0], f + fn * 0.012 * ko + [0, -0.004 * dr * ko, 0], f, f + (entry - f) * 0.5, entry]
-    ar = spec.get('art_r', 1.0)
-    art = [tube(_spline(path, 28), 0.0007 * ar, lv['tsides'])]
-    cb = cavity.bounds
-    Z = 0.0004
+    if fo is not None:
+        y_f, dr = fo['y'] * L, fo['dir']
+        if fo.get('edge'):
+            # the foramen lies on a surface that the cut passes through (spec edge: that surface's direction in the body):
+            # the canal shows on the cut face itself
+            e = local(fo['edge'])
+            ex = np.array([q for q in np.array(dense.coords) if abs(q[1] - y_f) < 0.004])
+            q = ex[np.argmax(ex[:, 0] * e[0])]
+            f = np.array([q[0], q[1], 0.0006])
+            fn = _plane_normal(outline, q)
+            fn = np.array([fn[0], fn[1], 0.0]) / np.linalg.norm(fn[:2])
+        else:
+            # on the surface facing away from the cut, toward the side the spec names (bias: a direction in the body)
+            bias = local(fo['bias']) if fo.get('bias') is not None else np.zeros(3)
+            zmin = pos[np.abs(pos[:, 1] - y_f) < 0.012][:, 2].min()
+            back = [(i, p) for i, p in enumerate(pos) if abs(p[1] - y_f) < 0.012 and p[2] < zmin * 0.45]
+            i_f = min(back, key=lambda ip: ip[1][2] / abs(zmin) - 1.5 * (ip[1][0] - cx) * bias[0] / max(1e-6, (xb[2] - xb[0]) / 2))[0]
+            f, fn = pos[i_f], nrm[i_f]
+        u = np.cross(fn, [0, 1.0, 0])
+        u /= np.linalg.norm(u)
+        v = np.cross(fn, u)
+        rr = spec.get('for_r', 0.0008)
+        ring = [f + fn * (PERI + 0.0003) + (u * math.cos(a) + v * math.sin(a) * 1.3) * rr for a in np.linspace(0, 2 * math.pi, lv['ring'] // 2)]
+        ring.append(ring[0])
+        parts['bc_nutrient_foramen'] = [tube(ring, 0.0003, lv['tsides'], caps=False)]
+        y_in = f[1] + 0.012 * dr
+        cav_x = cavity.intersection(box(-1, y_in, 1, y_in + 0.0005)).centroid.x
+        entry = np.array([cav_x, y_in, 0.0004])
+        ko = spec.get('art_out', spec.get('art_r', 1.0))
+        path = [f + fn * 0.03 * ko + [0, -0.02 * dr * ko, 0], f + fn * 0.012 * ko + [0, -0.004 * dr * ko, 0], f, f + (entry - f) * 0.5, entry]
+        ar = spec.get('art_r', 1.0)
+        art = [tube(_spline(path, 28), 0.0007 * ar, lv['tsides'])]
+        cb = cavity.bounds
+        Z = 0.0004
 
-    def row_at(yy):
-        r = cavity.intersection(box(-1, yy, 1, yy + 0.0005))
-        return None if r.is_empty else r.bounds
-    for sgn in (1, -1):
-        y_end = (cb[3] - 0.004) if sgn > 0 else (cb[1] + 0.004)
-        n = max(3, int(abs(y_end - entry[1]) / 0.006))
-        pts = [entry]
-        for k in range(1, n + 1):
-            yy = entry[1] + (y_end - entry[1]) * k / n
-            rb = row_at(yy)
-            if rb is None:
-                break
-            pts.append([(rb[0] + rb[2]) / 2 + 0.0005 * math.sin(k * 0.9 + sgn), yy, Z])
-        if len(pts) < 3:
-            continue
-        trunk = _spline(pts, 40)
-        art.append(tube(trunk, np.linspace(0.00055, 0.0003, len(trunk)) * ar, lv['tsides']))
-        for j, i in enumerate(range(5, len(trunk) - 4, 4)):
-            p0 = trunk[i]
-            rb = row_at(p0[1])
-            if rb is None:
+        def row_at(yy):
+            r = cavity.intersection(box(-1, yy, 1, yy + 0.0005))
+            return None if r.is_empty else r.bounds
+        for sgn in (1, -1):
+            y_end = (cb[3] - 0.004) if sgn > 0 else (cb[1] + 0.004)
+            n = max(3, int(abs(y_end - entry[1]) / 0.006))
+            pts = [entry]
+            for k in range(1, n + 1):
+                yy = entry[1] + (y_end - entry[1]) * k / n
+                rb = row_at(yy)
+                if rb is None:
+                    break
+                pts.append([(rb[0] + rb[2]) / 2 + 0.0005 * math.sin(k * 0.9 + sgn), yy, Z])
+            if len(pts) < 3:
                 continue
-            side = rb[0] + 0.0004 if j % 2 == 0 else rb[2] - 0.0004
-            p2 = np.array([side, p0[1] + sgn * 0.003, Z])
-            art.append(tube(_spline([p0, (p0 + p2) / 2 + [0, sgn * 0.0005, 0], p2], 10), np.linspace(0.00024, 0.00015, 10), max(4, lv['tsides'] - 2)))
-        tip = trunk[-1]
-        for dx in (-0.0035, 0.0, 0.0035):
-            art.append(tube(_spline([tip, tip + [dx * 0.4, sgn * 0.004, 0], tip + [dx, sgn * 0.008, 0]], 10), np.linspace(0.00028, 0.00015, 10), max(4, lv['tsides'] - 2)))
-    parts['bc_nutrient_artery'] = art
+            trunk = _spline(pts, 40)
+            art.append(tube(trunk, np.linspace(0.00055, 0.0003, len(trunk)) * ar, lv['tsides']))
+            for j, i in enumerate(range(5, len(trunk) - 4, 4)):
+                p0 = trunk[i]
+                rb = row_at(p0[1])
+                if rb is None:
+                    continue
+                side = rb[0] + 0.0004 if j % 2 == 0 else rb[2] - 0.0004
+                p2 = np.array([side, p0[1] + sgn * 0.003, Z])
+                art.append(tube(_spline([p0, (p0 + p2) / 2 + [0, sgn * 0.0005, 0], p2], 10), np.linspace(0.00024, 0.00015, 10), max(4, lv['tsides'] - 2)))
+            tip = trunk[-1]
+            for dx in (-0.0035, 0.0, 0.0035):
+                art.append(tube(_spline([tip, tip + [dx * 0.4, sgn * 0.004, 0], tip + [dx, sgn * 0.008, 0]], 10), np.linspace(0.00028, 0.00015, 10), max(4, lv['tsides'] - 2)))
+        parts['bc_nutrient_artery'] = art
 
     # brackets beside the bone: the zones on one side, the marrow cavity on the other
     xl, xm = xb[0] - 0.012, xb[2] + 0.012
@@ -374,9 +410,18 @@ def long_bone_cut(lv, rng, glb_path, part, spec, half='back', window=None):
         fine.append(np.array(pts[-1]))
         return tube(fine, 0.0012, lv['tsides'])
     g = 0.0025
-    parts['bc_epiphysis'] = [bracket(0.002, y_d - g / 2, xl, 0.006), bracket(y_p + g / 2, L - 0.002, xl, 0.006)]
-    parts['bc_metaphysis'] = [bracket(y_d + g / 2, y_s0 - g / 2, xl, 0.006), bracket(y_s1 + g / 2, y_p - g / 2, xl, 0.006)]
-    parts['bc_diaphysis'] = [bracket(y_s0 + g / 2, y_s1 - g / 2, xl, 0.006)]
+    cb = cavity.bounds
+    # an end without an epiphysis of its own (y_d or y_p None: a metacarpal's base, a finger bone's head) grew from the
+    # shaft's centre: the shaft's bracket takes it in
+    ep, me = [], []
+    if y_d is not None:
+        ep.append(bracket(0.002, y_d - g / 2, xl, 0.006))
+        me.append(bracket(y_d + g / 2, y_s0 - g / 2, xl, 0.006))
+    if y_p is not None:
+        ep.append(bracket(y_p + g / 2, L - 0.002, xl, 0.006))
+        me.append(bracket(y_s1 + g / 2, y_p - g / 2, xl, 0.006))
+    parts['bc_epiphysis'], parts['bc_metaphysis'] = ep, me
+    parts['bc_diaphysis'] = [bracket(0.002 if y_d is None else y_s0 + g / 2, L - 0.002 if y_p is None else y_s1 - g / 2, xl, 0.006)]
     parts['bc_marrow_cavity'] = [bracket(cb[1] + 0.004, cb[3] - 0.004, xm, -0.006)]
     return finish(parts)
 
@@ -576,3 +621,110 @@ ULNA = {'limb': 'upper', 'gap': 0.06, 'normal': (1.0, 0.0, 0.0), 'window': ('top
         'foramen': {'y': 0.66, 'dir': 1, 'side': 'back', 'edge': (0, 0, 1)}}
 
 SPECS = {'tibia': TIBIA, 'fibula': FIBULA, 'humerus': HUMERUS, 'radius': RADIUS, 'ulna': ULNA}
+
+
+# ------------------------------------------------------------------ hand and foot: a ray (metacarpal or metatarsal with
+# its finger's or toe's bones), each bone cut lengthwise along its own middle, laid end to end, base up
+RAY_K = 3.0          # drawn this many times larger than real (the cards say so)
+RAY_GAP = 0.010      # space between two bones of a ray
+
+
+def _stand(distal, toward):
+    """Rows of the upright frame: base up, `toward` (a direction of the body) facing the viewer."""
+    def f(P0, tris):
+        # the bone's length: the line through the middles of its shaft's cross-sections (its longest spread, or its
+        # ends' corners, would run askew in a stubby bone such as the big toe's first)
+        d = distal / np.linalg.norm(distal)
+        for _ in range(5):
+            u = np.cross(d, [1.0, 0.0, 0.0] if abs(d[0]) < 0.8 else [0.0, 1.0, 0.0])
+            u /= np.linalg.norm(u)
+            B = np.vstack([u, d, np.cross(u, d)])
+            T = P0 @ B.T
+            lo, ht = T[:, 1].min(), np.ptp(T[:, 1])
+            C = []
+            for f_ in np.linspace(0.3, 0.7, 9):
+                sc = section(T, tris, 1, lo + f_ * ht)
+                if sc is not None and not sc.is_empty:
+                    C.append((sc.centroid.x, lo + f_ * ht, sc.centroid.y))
+            C = np.array(C)
+            v = np.array([np.polyfit(C[:, 1], C[:, 0], 1)[0], 1.0, np.polyfit(C[:, 1], C[:, 2], 1)[0]]) @ B
+            d = d + v / np.linalg.norm(v)
+            d /= np.linalg.norm(d)
+        up = -d
+        z = np.asarray(toward, float)
+        z = z - up * (z @ up)
+        z /= np.linalg.norm(z)
+        return np.vstack([np.cross(up, z), up, z]), RAY_K
+    return f
+
+
+def _ray_bone(kind, n, foot, distal, toward, palm):
+    """kind: meta | prox | mid | dist; n: the ray's number; palm: the direction the palm or sole faces."""
+    epi_head = kind == 'meta' and n != 1     # growth end: the head of metacarpals/metatarsals 2-5, else the base
+    d_epi = {'meta': 0.030, 'prox': 0.016, 'mid': 0.012, 'dist': 0.010}[kind]
+
+    def setup(c):
+        L = c['L']
+        d = min(d_epi, 0.2 * L)
+        c['y_d'], c['y_p'] = (d, None) if epi_head else (None, L - d)
+        w = c['P'][:, 0]
+        c['pal'] = c['dir'](palm)
+        c['hw'] = (w.max() - w.min()) / 2
+
+    def cartilage(p, nn, c):
+        L = c['L']
+        db = min(0.022, 0.2 * L)
+        if p[1] > L - db and nn[1] > 0.55:                                    # the base's joint surface
+            return 0.0018 * smooth(0.55, 0.8, nn[1])
+        if kind == 'meta' and p[1] > L - 0.030 and n != 1:                     # facets for the neighbouring bases
+            s = nn @ c['med']
+            if (s > 0.85 and n < 5 and not foot) or (s < -0.85 and n > 2 and not foot):
+                return 0.0015
+            if foot and ((s > 0.85 and n > 2) or (s < -0.85 and n < 5)):
+                return 0.0015
+        if kind != 'dist' and p[1] < min(0.030, 0.22 * L):                     # the head, reaching further on the palm's side
+            k = -nn[1] * 0.85 + max(0.0, nn @ c['pal']) * 0.5
+            if k > 0.5:
+                return 0.0018 * smooth(0.5, 0.75, k)
+        return 0.0
+
+    def elines(c):
+        return [_level_line(c, c['y_d'] if epi_head else c['y_p'], 0.0008)]
+    wall = {'meta': 0.0075, 'prox': 0.0055, 'mid': 0.0045, 'dist': 0.0035}[kind]
+    shaft = {'meta': (0.26, 0.76 if epi_head else 0.70), 'prox': (0.24, 0.70), 'mid': (0.28, 0.66), 'dist': (0.34, 0.62)}[kind]
+    if foot and kind in ('mid', 'dist'):
+        wall *= 0.7
+    return {'stand': _stand(np.asarray(distal, float), toward), 'setup': setup, 'cartilage': cartilage, 'elines': elines,
+            'shaft': shaft, 'wall': wall, 'shell': 0.0016, 'trab': 0.8, 'eline': 0.0007, 'foramen': None}
+
+
+def ray_cut(lv, rng, glb, n, foot, half='back'):
+    names = [('metatarsal_%d_r' if foot else 'metacarpal_%d_r') % n]
+    ph = 'phalanx_%d_r' % n if foot else 'phalanx_hand_%d_r' % n
+    names += ['proximal_' + ph] + (['middle_' + ph] if n != 1 else []) + ['distal_' + ph]
+    kinds = ['meta', 'prox'] + (['mid'] if n != 1 else []) + ['dist']
+    cs = [read_part(glb, x)[0] for x in names]
+    mids = [c.mean(0) for c in cs]
+    if foot:
+        toward, palm = np.array([0.0, 1.0, 0.0]), np.array([0.0, -1.0, 0.0])      # seen from above
+    else:
+        toward = palm = np.array([0.0, 0.0, 1.0])                                 # seen from the palm
+        if n == 1:
+            # the thumb is turned about its axis: its palm side lies across the flat of its first phalanx
+            w = np.linalg.svd(cs[1] - mids[1], full_matrices=False)[2]
+            v = w[2] if w[2] @ np.array([1.0, 0.0, 1.0]) > 0 else -w[2]
+            toward = palm = v
+            w3 = np.linalg.svd(cs[2] - mids[2], full_matrices=False)[2][2]
+            tip = w3 if w3 @ v > 0 else -w3
+    out, y = {}, 0.0
+    for i in reversed(range(len(names))):       # from the tip up, so that the ray stands on y = 0
+        dist = mids[i + 1] - mids[i] if i + 1 < len(names) else mids[i] - mids[i - 1]
+        tw = tip if n == 1 and not foot and kinds[i] == 'dist' else toward       # the thumb's tip bone lies a little turned
+        spec = _ray_bone(kinds[i], n, foot, dist, tw, tw if not foot else palm)
+        got = long_bone_cut(lv, rng, glb, names[i], spec, half=half)
+        top = got['bc_compact_bone'].pos[:, 1].max()
+        for k, m in got.items():
+            m.pos[:, 1] += y
+            out[k] = out[k].add(m) if k in out else m
+        y += top + RAY_GAP
+    return out
