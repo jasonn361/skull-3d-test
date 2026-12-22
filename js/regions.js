@@ -625,8 +625,9 @@ export class LandmarkRegions {
     if ( ! mesh || ! mesh.visible ) { for ( const label of this.labels ) this._hide( label ); return; }
     mesh.updateWorldMatrix( true, false );
     const W = viewer.width, H = viewer.height, ins = viewer.insets;
-    // (coverLeft: the parts list open over the model on an upright screen, main.js updateInsets)
-    const free = { l: Math.max( ins.left, viewer.coverLeft || 0 ) + 4, r: W - ins.right - 4, t: ins.top + 4, b: H - ins.bottom - 4 };
+    // (coverLeft: the parts list open over the model on an upright screen; coverTop: the layers' chips in two rows;
+    // main.js updateInsets)
+    const free = { l: Math.max( ins.left, viewer.coverLeft || 0 ) + 4, r: W - ins.right - 4, t: Math.max( ins.top, viewer.coverTop || 0 ) + 4, b: H - ins.bottom - 4 };
     const eye = camera.getWorldPosition( new THREE.Vector3() );
     const normalMatrix = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );
     const now = performance.now();

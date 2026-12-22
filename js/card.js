@@ -34,6 +34,18 @@ function addDraft( el ) {
 
 // the sections' fixed order, whatever order their features arrive in
 const TAB_ORDER = [ 'overview', 'landmarks', 'relations', 'questions' ];
+// The words many sentences begin with ("Nguyên ủy: …", "Attachments: …"). In the table they are the row's label already.
+const LEADS = {
+  vi: [ 'Nguyên ủy', 'Bám tận', 'Động tác', 'Chức năng', 'Chỗ bám', 'Thần kinh', 'Mạch máu', 'Cấp máu' ],
+  en: [ 'Origin', 'Insertion', 'Action', 'Function', 'Attachments', 'Nerve', 'Nerve supply', 'Blood supply' ],
+};
+// a sentence as [ its label, the rest ], the rest beginning with a capital; [ null, the sentence ] without one
+function leadOf( text ) {
+  const at = text.indexOf( ': ' ), label = at > 0 ? text.slice( 0, at ) : '';
+  if ( ! LEADS[ getLang() ]?.includes( label ) ) return [ null, text ];
+  const rest = text.slice( at + 2 );
+  return [ label, rest.charAt( 0 ).toLocaleUpperCase( getLang() ) + rest.slice( 1 ) ];
+}
 // a muscle's overview: the kind of a sentence's fact (an attachment: its relation), and its label
 const MUSCLE_ROWS = [ [ 'origin', 'fact_origin' ], [ 'insertion', 'fact_insertion' ], [ 'function', 'fact_action' ], [ 'innervation', 'fact_nerve' ], [ 'blood_supply', 'fact_blood' ] ];
 
@@ -287,6 +299,8 @@ export class SectionCard {
     // the Overview always shows all its text and facts (no Core | All switch here); only the core
     // landmarks are listed on it, the extra ones belong to the Landmarks tab, which has the switch
     const depth = 'all';
+    // a muscle's action, played on the model (js/motion_ui.js): a control, so it stands right under the card's buttons
+    if ( part && ! this.group ) this.motionRow?.( part, info );
     // the memory tip first, under the name and its group (as on the skull card)
     const { tips } = content.tipLines( card, state.crude !== false, getLang() );
     const box = tipBox( {
@@ -316,8 +330,6 @@ export class SectionCard {
       for ( const fact of lines ) list.append( this.factLine( fact, 'li' ) );
       more.append( list );
     }
-    // a muscle's action, played on the model (js/motion_ui.js)
-    if ( part && ! this.group ) this.motionRow?.( part, more );
     if ( part && ! this.group ) {
       // with the Relations tab, the old attachment box is one line that opens the tab
       const summary = this.relationSummary?.( part, depth );
@@ -333,8 +345,10 @@ export class SectionCard {
   // The overview's sentences, made easy to scan (the person, 2026-12-17: the card "reads like a
   // Word-doc paragraph"). A muscle's sentences stand under the label of what each one says: origin,
   // insertion, action, nerve, blood supply (the kind of the sentence's one fact; a sentence of
-  // another kind stays a plain line above the table). Every other card's sentences are a list, the
-  // clinical ones under their own heading. No sentence is rewritten, none is left out.
+  // another kind stays a plain line above the table). The sentences of any other card that begin with a
+  // label of their own (a ligament's attachments and function) make such a table too. All the others are
+  // a list, the clinical ones under their own heading. No sentence is rewritten, none is left out; only a
+  // label at its beginning is not said twice.
   overviewText( info, card, rows, content ) {
     const kindOf = ( row ) => {
       const kinds = new Set( row.facts_in_text.map( ( id ) => {
@@ -343,10 +357,21 @@ export class SectionCard {
       } ) );
       return kinds.size === 1 ? [ ...kinds ][ 0 ] : null;
     };
-    const line = ( row, type ) => {
-      const el = element( type, 'section-description', nameOf( row ) );
+    const line = ( row, type, text = nameOf( row ) ) => {
+      const el = element( type, 'section-description', text );
       el.dataset.description = row.facts_in_text.join( ' ' );
       return el;
+    };
+    const table = ( groups ) => {
+      const dl = element( 'dl', 'fact-table' );
+      for ( const [ kind, label, items ] of groups ) {
+        const pair = element( 'div', 'fact-row' ), value = element( 'dd' );
+        pair.dataset.kind = kind;
+        for ( const row of items ) value.append( line( row, 'p', leadOf( nameOf( row ) )[ 1 ] ) );
+        pair.append( element( 'dt', null, label ), value );
+        dl.append( pair );
+      }
+      return dl;
     };
     if ( card.type === 'muscle' ) {
       const by = new Map();
@@ -355,23 +380,16 @@ export class SectionCard {
         if ( MUSCLE_ROWS.some( ( [ id ] ) => id === kind ) ) by.set( kind, [ ...( by.get( kind ) || [] ), row ] );
         else info.append( line( row, 'p' ) );
       }
-      if ( ! by.size ) return;
-      const table = element( 'dl', 'fact-table' );
-      for ( const [ kind, key ] of MUSCLE_ROWS ) {
-        if ( ! by.has( kind ) ) continue;
-        const pair = element( 'div', 'fact-row' ), value = element( 'dd' );
-        pair.dataset.kind = kind;
-        for ( const row of by.get( kind ) ) value.append( line( row, 'p' ) );
-        pair.append( element( 'dt', null, t( key ) ), value );
-        table.append( pair );
-      }
-      info.append( table );
+      if ( by.size ) info.append( table( MUSCLE_ROWS.filter( ( [ kind ] ) => by.has( kind ) ).map( ( [ kind, key ] ) => [ kind, t( key ), by.get( kind ) ] ) ) );
       return;
     }
     const clinical = rows.filter( ( row ) => kindOf( row ) === 'clinical' );
     const plain = rows.filter( ( row ) => ! clinical.includes( row ) );
     const list = ( items ) => { const ul = element( 'ul', 'section-lines' ); for ( const row of items ) ul.append( line( row, 'li' ) ); return ul; };
-    if ( plain.length ) info.append( list( plain ) );
+    const labelled = plain.map( ( row ) => [ kindOf( row ), leadOf( nameOf( row ) )[ 0 ], [ row ] ] ).filter( ( [ , label ] ) => label );
+    const others = plain.filter( ( row ) => ! leadOf( nameOf( row ) )[ 0 ] );
+    if ( labelled.length ) info.append( table( labelled ) );
+    if ( others.length ) info.append( list( others ) );
     if ( clinical.length ) info.append( element( 'h4', 'section-lines-k', t( 'rel_group_clinical' ) ), list( clinical ) );
   }
 

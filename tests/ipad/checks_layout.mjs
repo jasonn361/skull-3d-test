@@ -228,6 +228,33 @@ export const LAYOUT_CHECKS = [
     },
   },
   {
+    id: 'musclecard', title: 'A muscle\'s card: Play in reach at once, the facts in a table that says no label twice', query: '?section=mix-lower_limb--muscle-ligament&select=muscle.gluteus_maximus_r&lang=vi',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p ); await p.waitForSelector( '#motion-play', { state: 'visible', timeout: 30000 } ); await p.waitForTimeout( 1500 );
+      const play = () => p.evaluate( () => { const b = document.getElementById( 'motion-play' ), r = b.getBoundingClientRect(), hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+        return { seen: b.contains( hit ), at: [ r.left, r.top, r.right, r.bottom ].map( Math.round ), w: r.width, says: b.innerText.trim(), more: ! document.querySelector( '.motion-more' ).hidden, t: + document.getElementById( 'motion-range' ).value }; } );
+      const table = () => p.evaluate( () => [ ...document.querySelectorAll( '#card .fact-table .fact-row' ) ].map( ( r ) => [ r.querySelector( 'dt' ).textContent, r.querySelector( 'dd' ).innerText ] ) );
+      const rest = await play();
+      t.ok( rest.seen && ! rest.more, 'Play stands on the card without scrolling; its switches wait', j( rest ) );
+      await t.shot( 'muscle-card' );
+      await tap( p, '#motion-play', 1200 ); const on = await play();
+      t.ok( on.says !== rest.says && on.more && Math.abs( on.w - rest.w ) < 0.6, 'playing: the button says "Pause" at the same width, the switches are there', j( { rest, on } ) );
+      const moved = await p.waitForFunction( () => + document.getElementById( 'motion-range' ).value > 0.02, null, { timeout: 15000 } ).then( () => true, () => false );
+      t.ok( moved, 'the slider goes with the movement' );
+      await tap( p, '#motion-play', 500 ); const off = await play();
+      t.ok( off.says === rest.says && off.more, 'a second tap stops it; the switches stay', j( off ) );
+      for ( const lang of [ 'vi', 'en' ] ) {
+        if ( lang === 'en' ) await L.setLanguage( p, 'en' );
+        for ( const [ id, least ] of [ [ 'muscle.gluteus_maximus_r', 5 ], [ 'lig.iliofemoral_r', 2 ] ] ) {
+          await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await p.waitForTimeout( 1200 );
+          const rows = await table();
+          t.ok( rows.length >= least && rows.every( ( [ k, v ] ) => k && v && ! v.toLowerCase().startsWith( k.toLowerCase() + ':' ) && v[ 0 ] === v[ 0 ].toUpperCase() ), lang + ', ' + id + ': each fact under its label, the label not said again', j( rows ) );
+        }
+      }
+    },
+  },
+  {
     // the iPad is the main device; a phone gets the same app: the rail as a bar at the foot, the layers behind one button
     id: 'phone', title: 'A phone, upright and on its side: list, card, layers, look, language, turning it', orientations: [ 'portrait' ], query: '?section=upper_limb',
     async run( t ) {

@@ -1893,6 +1893,8 @@ function syncStep() {
   path.textContent = '';
   const way = [];
   for ( let g = row?.parent; g; g = g.parent ) if ( g.node.kind !== 'layer' && g.nm.textContent ) way.unshift( g.nm.textContent );
+  // (several regions with their ligaments: the list's group is the kind of part itself, which stands next in the line)
+  if ( way.at( - 1 ) === $( 'card-facts' ).querySelector( 'dt.quiet + dd' )?.textContent ) way.pop();
   way.forEach( ( name, i ) => {
     if ( i ) { const sep = document.createElement( 'span' ); sep.className = 'sep'; sep.setAttribute( 'aria-hidden', 'true' ); sep.textContent = '›'; path.append( sep ); }
     path.append( name );
@@ -2654,11 +2656,16 @@ function updateInsets( animate = true, framing = true ) {
   // the top strip's bottom (0: nothing stands in it): panels under it start there (the notes' and
   // the review's panels read --bar-b), and the tallest sheet keeps clear of it
   const strip = [ ...$( 'topbar' ).children ].filter( ( el ) => ! el.hidden && el.getClientRects().length && el.offsetHeight > 0 );
-  let barB = strip.length ? Math.round( Math.max( ...strip.map( ( el ) => el.getBoundingClientRect().bottom ) ) - app.top ) : 0;
+  const stripB = strip.length ? Math.round( Math.max( ...strip.map( ( el ) => el.getBoundingClientRect().bottom ) ) - app.top ) : 0;
+  let barB = stripB;
+  // the model's free area begins under ONE row of the strip. A second row (the chip of a fifth layer, or of the rectus
+  // sheath) is as wide as that chip and comes with a region or a layer, and neither may move the model. (The names on
+  // the model do keep clear of it: coverTop below.)
+  const oneRow = Math.round( ( parseFloat( getComputedStyle( $( 'topbar' ) ).top ) || 10 ) + 44 );
   // upright, the open list lies over the strip (and holds the layers meanwhile): the strip's place is
   // kept as it was, so the model does not move when the list opens or closes
   if ( frame ) barB = Math.round( frame.top - app.top );
-  else if ( ! wide && drawerOpen() && stripKept !== null ) barB = stripKept; else stripKept = wide ? null : barB;
+  else if ( ! wide && drawerOpen() ) barB = stripKept ?? oneRow; else stripKept = wide ? null : barB;
   root.setProperty( '--bar-b', barB + 'px' );
   if ( ! wide ) placeCard( W, H, barB, false );
   const card = wide ? null : reviewPanel || myNotes || rect( $( 'card' ) );
@@ -2677,14 +2684,16 @@ function updateInsets( animate = true, framing = true ) {
   // above the views (the spread's slider above them is not counted: it comes and goes)
   const views = rect( $( 'views' ) );
   let left = stageL;
-  const right = stageR, top = barB + ( barB ? 6 : 8 ), bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
+  const topB = frame ? barB : wide ? Math.min( barB, oneRow ) : oneRow;
+  const right = stageR, top = topB + ( topB ? 6 : 8 ), bottom = views ? Math.round( H - ( views.top - app.top ) ) + 6 : stageB + 6;
   // a stage too short for it (a tall sheet; a phone's sheet at half): the spread's slider is put away
   document.body.classList.toggle( 'stage-short', H - bottom - top < ( phone ? 230 : 150 ) );
   // upright: the list lies over the model; a framing that starts while it is open keeps clear of it (see framingStarts)
   if ( ! frame && ! wide && ! phone && drawerOpen() && uprightInset ) left = railR + dw + 6;
   // (the names on the model keep clear of it at once: one stood half under the list, its first letters covered)
   const under = ! frame && ! wide && drawerOpen() ? railR + dw : 0;
-  if ( ( viewer.coverLeft || 0 ) !== under ) { viewer.coverLeft = under; viewer.requestRender(); }
+  const over = frame ? 0 : stripB;
+  if ( ( viewer.coverLeft || 0 ) !== under || ( viewer.coverTop || 0 ) !== over ) { viewer.coverLeft = under; viewer.coverTop = over; viewer.requestRender(); }
   // (the notices stand above the stage's foot: the views, and the spread's slider while it shows)
   const foot = rect( $( 'stage-foot' ) );
   placeToasts( { W, H, left: ! frame && ! wide && ! phone && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );

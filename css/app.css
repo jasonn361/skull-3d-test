@@ -1082,15 +1082,22 @@ html.no3d #section-list { display: none; }
 .joint-move.is-current { border-color: var(--hl); box-shadow: inset 0 0 0 1px var(--hl); }
 .joint-moves .motion-range { display: block; width: 100%; margin-top: 6px; accent-color: var(--hl); }
 /* a muscle's action on its card (js/motion_ui.js, soft tissue 2026-12-17) */
-.motion-row { margin-top: 10px; padding: 8px 10px; border-top: 1px solid var(--line); }
-.motion-row .motion-name { display: block; color: var(--muted); line-height: 1.4; }
-.motion-row .motion-why { display: block; margin-top: 4px; line-height: 1.4; }
-.motion-controls { display: flex; align-items: center; gap: 10px; margin-top: 4px; min-height: 44px; }
-.motion-play { flex: none; min-height: 44px; min-width: 110px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; color: var(--focus); }
-.motion-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: #E0786C; touch-action: pan-x; }
-.motion-switches { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+.motion-row { margin: 0 0 12px; padding: 10px 14px 12px; border-radius: 12px; background: var(--hover); }
+.motion-row .motion-name { display: block; font-weight: 650; line-height: 1.4; }
+.motion-row .motion-why { display: block; margin-top: 7px; line-height: 1.4; }
+.motion-controls { display: flex; align-items: center; gap: 14px; margin-top: 7px; min-height: 44px; }
+.motion-play { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--hl); color: #fff; font-weight: 600; white-space: nowrap; }
+@media (hover: hover) { .motion-play:hover { background: color-mix(in srgb, var(--hl) 88%, #000); } }
+.motion-play svg { flex: none; }
+/* (both words lie over each other, so the button is as wide as the longer one) */
+.motion-play-words { display: grid; }
+.motion-play-words > span { grid-area: 1 / 1; text-align: left; }
+.motion-play:not(.playing) .at-play, .motion-play.playing .at-rest { visibility: hidden; }
+.motion-more[hidden] { display: none; }
+.motion-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--hl); touch-action: pan-x; }
+.motion-switches { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; }
 .motion-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-.motion-switch input { width: 22px; height: 22px; accent-color: #E0786C; }
+.motion-switch input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--hl); }
 .motion-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 14px; }
 .motion-key { display: inline-flex; align-items: center; gap: 6px; }
 .motion-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
@@ -1333,6 +1340,9 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   .card-actions button { justify-content: flex-start; padding: 4px 10px; font-size: 13.5px; white-space: normal; }
   /* (peek: the steps and the name; the buttons come with the next height) */
   #card.peek .card-actions { display: none; }
+  /* (the chip above it says "Overview" already: its first lines, a muscle's Play among them, stand higher) */
+  #card .card-sec[data-sec="overview"] > .sec-head { display: none; }
+  #card-panel-overview { padding-top: 12px; }
   /* the Display menu: the languages side by side, the look's switch at the end of its label's line */
   #display-menu { animation-name: pop-in; }
   #lang-row #lang-seg { flex-direction: row; padding: 3px; border-radius: 14px; background: var(--hover); }

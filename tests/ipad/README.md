@@ -29,6 +29,7 @@ landscape 1080x810), with touch only, and go through:
 | `rail` | a note page beside the rail: every place on the rail leaves it, and what was drawn stays |
 | `mynotes` | "My notes" stands in the card's place and gives it back |
 | `round` | a round of questions fills the screen; leaving it goes back to where it was started |
+| `musclecard` | a muscle's card: Play can be tapped without scrolling, the button keeps its width while it plays; each fact stands under its label in a table and no label is said twice (muscles and ligaments, both languages) |
 | `phone` | a phone, upright (390x844) and on its side (844x390), by real taps: list, card, layers, look, language, turning it |
 | `fit` | every label fits its box in Vietnamese and in English, nothing lies over anything else, each highlight is as large as its box (measured by `fit_audit.mjs`), on an iPad and a phone |
 | `keepview` | a region or a layer added or taken away keeps the angle, the zoom, the selected part and what is hidden (portrait) |
