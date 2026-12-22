@@ -685,13 +685,17 @@ export const CHECKS = [
 
         // the main screens
         await step( 'main view', async () => {} );
-        await step( 'region picker', () => tap( '#section-btn' ) );
+        await step( 'region picker', () => L.openRegions( p ) );
         await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 );
         if ( ( await p.getAttribute( '#section-btn', 'aria-expanded' ) ) === 'true' ) await tap( '#section-btn' ).catch( () => {} );
         await step( 'Display menu', () => tap( '#btn-display' ) );
         await tap( '#btn-display' ).catch( () => {} );
-        await step( 'parts list', () => tap( '#parts-tab' ) );
-        await tap( '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'language menu', () => tap( '#btn-lang' ) );
+        await tap( '#btn-lang' ).catch( () => {} );
+        await step( 'parts list', () => L.setList( p, true ) );
+        await L.setList( p, false ).catch( () => p.keyboard.press( 'Escape' ) );
+        await step( 'Study page', () => tap( '#rail-home' ) );
+        await tap( '#rail-model' ).catch( () => {} );
         await step( 'part card', async () => { const pt = await L.bonePoint( p, await freeBox( p ) ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); } );
         await t.shot( look + '-card', p );
         for ( const tab of [ 'landmarks', 'relations', 'notes' ] ) await step( 'part card: ' + tab, () => tap( '#card-tab-' + tab ) );
@@ -1579,7 +1583,7 @@ export const CHECKS = [
       if ( t.orient !== 'portrait' ) return;
       // 4. from another region, in English: under "In other regions" with its region and layer; no Vietnamese
       {
-        const { ctx, page: q } = await t.open( '?lang=en' );
+        const { ctx, page: q } = await t.open( '?section=skull&lang=en' );
         await L.dismissHints( q );
         await type( q, 'acl' );
         const far = await hitOf( q, ACL ), s = await shown( q );
@@ -1594,7 +1598,7 @@ export const CHECKS = [
         t.ok( j.hits.some( ( h ) => h.head === 'In other layers' && h.layer === 'ligament' ), '"tmj": its ligaments under "In other layers"', JSON.stringify( j.hits ) );
         await t.shot( 'search-tmj-skull-en', q );
         // the hits follow the page language
-        await q.locator( '#lang-seg button[data-lang="vi"]' ).tap();
+        await L.setLanguage( q, 'vi' );
         await q.waitForFunction( () => document.querySelector( '#parts-other .other-head' )?.textContent === 'Ở lớp khác', null, { timeout: 20000 } ).catch( () => {} );
         const v = await shown( q );
         t.ok( v.hits.length > 0 && v.hits.every( ( h ) => h.name === cap( names[ h.id ]?.vi || '' ) ), 'switched to Vietnamese: the hits are in Vietnamese', JSON.stringify( v.hits ) );

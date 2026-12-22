@@ -1389,7 +1389,7 @@ function wireControls() {
   // the landmark names keep clear of the arrow buttons and, wide, of a folded side card (the model
   // then uses the whole width, so a name could slide under it: audit row 6)
   viewer.labelAvoid = () => {
-    const boxes = ( railArrows.boxes || [] ).concat( putBackBox || [] ), card = $( 'card' );
+    const boxes = ( railArrows.boxes || [] ).concat( putBackBox || [], footBoxes ), card = $( 'card' );
     if ( ! isWide() || card.hidden || ! card.classList.contains( 'folded' ) ) return boxes;
     const c = $( 'view' ).getBoundingClientRect(), r = card.getBoundingClientRect();
     return boxes.concat( [ { l: r.left - c.left - 8, t: r.top - c.top - 8, r: r.right - c.left + 8, b: r.bottom - c.top + 8 } ] );
@@ -2067,7 +2067,7 @@ function syncApart() {
     r.setAttribute( 'aria-label', t( 'spread_amount' ) );
     if ( + r.value !== viewer.spreadScale ) r.value = String( viewer.spreadScale );
   }
-  placePutBack();
+  placeFootBoxes(); placePutBack();
 }
 
 // The floating "Put back" (owner, 2026-12-07): shown while any part is off its home and the card
@@ -2077,6 +2077,17 @@ function syncApart() {
 // top left, bottom left); the arrows keep clear of it (see RailArrows' avoid). A focus on it
 // when it goes moves to the model.
 const PUTBACK_GAP = 12;
+// The spread's slider (and Reset, where it stands over the row of views) lies on the model's free area: it comes and
+// goes, so the area does not count it. The names on the model keep clear of it.
+let footBoxes = [];
+function placeFootBoxes() {
+  const shown = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0;
+  const app = $( 'app' ).getBoundingClientRect(), views = $( 'views' ), row = views.querySelector( '.views-six' );
+  const top = shown( row ) ? row.getBoundingClientRect().top : Infinity;
+  const now = [ $( 'spread-amount' ), views.querySelector( '.reset' ) ].filter( shown ).map( ( el ) => el.getBoundingClientRect() )
+    .filter( ( r ) => r.height > 0 && r.bottom <= top + 1 ).map( ( r ) => ( { l: r.left - app.left - 4, t: r.top - app.top - 4, r: r.right - app.left + 4, b: r.bottom - app.top + 4 } ) );
+  if ( JSON.stringify( now ) !== JSON.stringify( footBoxes ) ) { footBoxes = now; viewer?.requestRender(); }
+}
 let putBackBox = null; // where it stands on the stage: the names on the model keep clear of it
 function placePutBack() {
   const b = $( 'btn-putback' );
@@ -2694,7 +2705,7 @@ function updateInsets( animate = true, framing = true ) {
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
   // the list lies over it); the floating "Put back" first (the arrows keep clear of it)
-  placePutBack();
+  placeFootBoxes(); placePutBack();
   if ( railArrows ) railArrows.layout();
   for ( const feature of featureHandles ) feature.sync?.();
 }

@@ -30,13 +30,14 @@ const rx = ( vi, en ) => new RegExp( vi + '|' + en, 'i' );
 // A step that cannot be done is noted (that is itself a finding) and the tour goes on.
 const STEPS = [
   [ 'main', 'Main view', async () => {} ],
-  [ 'regions', 'Region picker', async ( p ) => { await tap( p, '#section-btn' ); }, async ( p ) => { await p.keyboard.press( 'Escape' ); await tap( p, '#section-btn' ).catch( () => {} ); } ],
+  [ 'home', 'Study page', async ( p ) => { await tap( p, '#rail-home' ); }, async ( p ) => { await tap( p, '#rail-model' ); } ],
+  [ 'regions', 'Region picker', async ( p ) => { await L.openRegions( p ); }, async ( p ) => { await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 300 ); await L.setList( p, false ); } ],
   [ 'display', 'Display menu', async ( p ) => { await tap( p, '#btn-display' ); }, async ( p ) => { await tap( p, '#btn-display' ); } ],
-  [ 'parts', 'Parts drawer', async ( p ) => { await tap( p, '#parts-tab' ); }, async ( p ) => { await tap( p, '#drawer-close' ).catch( () => p.keyboard.press( 'Escape' ) ); } ],
+  [ 'language', 'Language menu', async ( p ) => { await tap( p, '#btn-lang' ); }, async ( p ) => { await tap( p, '#btn-lang' ); } ],
+  [ 'parts', 'Parts list', async ( p ) => { await L.setList( p, true ); }, async ( p ) => { await L.setList( p, false ).catch( () => p.keyboard.press( 'Escape' ) ); } ],
   [ 'card', 'Part card: overview', async ( p, t ) => { await t.tapBone(); } ],
   [ 'card-landmarks', 'Part card: landmarks', async ( p ) => { await tap( p, '#card-tab-landmarks' ); } ],
   [ 'card-relations', 'Part card: relations', async ( p ) => { await tap( p, '#card-tab-relations' ); } ],
-  [ 'card-questions', 'Part card: questions', async ( p ) => { await tap( p, '#card-tab-questions' ); } ],
   [ 'card-notes', 'Part card: notes', async ( p ) => { await tap( p, '#card-tab-notes' ); } ],
   [ 'page-kinds', 'New page: kinds', async ( p ) => { await tap( p, '#note-page-add' ); } ],
   [ 'note-page', 'Lined note page and toolbar', async ( p ) => { await p.locator( '.note-bg-row', { hasText: rx( 'kẻ dòng', 'lined' ) } ).first().tap(); } ],
@@ -89,8 +90,8 @@ function measure() {
 async function tourOne( browser, base, orient, lang ) {
   const { ctx, page: p } = await L.openApp( browser, base, '?section=lower_limb', orient );
   await L.dismissHints( p );
-  if ( lang === 'en' ) { await p.locator( '#lang-seg button', { hasText: 'EN' } ).tap(); await p.waitForTimeout( 1500 ); await L.dismissHints( p ); }
-  const free = async () => { const vp = p.viewportSize(); let b = { x: 50, y: 70, width: vp.width - 50, height: vp.height - 70 }; for ( const s of [ '#card', '#review-panel' ] ) { const el = await L.visible( p, s ); const r = el && await el.boundingBox(); if ( ! r ) continue; if ( r.y > vp.height * 0.3 ) b.height = Math.min( b.height, r.y - b.y - 4 ); else if ( r.x > vp.width * 0.3 ) b.width = Math.min( b.width, r.x - b.x - 4 ); } return b; };
+  if ( lang === 'en' ) { await L.setLanguage( p, 'en' ); await L.dismissHints( p ); }
+  const free = async () => { const vp = p.viewportSize(); const st = await p.evaluate( () => { const c = getComputedStyle( document.documentElement ), v = ( n ) => parseFloat( c.getPropertyValue( n ) ) || 0; return { l: v( '--stage-l' ), t: v( '--bar-b' ) }; } ); let b = { x: st.l + 8, y: st.t + 8, width: vp.width - st.l - 8, height: vp.height - st.t - 8 }; for ( const s of [ '#card', '#review-panel' ] ) { const el = await L.visible( p, s ); const r = el && await el.boundingBox(); if ( ! r ) continue; if ( r.y > vp.height * 0.3 ) b.height = Math.min( b.height, r.y - b.y - 4 ); else if ( r.x > vp.width * 0.3 ) b.width = Math.min( b.width, r.x - b.x - 4 ); } return b; };
   const t = { free, tapBone: async () => { const pt = await L.bonePoint( p, await free() ); if ( ! pt ) throw new Error( 'no bone on screen' ); await p.touchscreen.tap( pt.x, pt.y ); } };
   const states = [];
   for ( const [ id, title, go, undo ] of STEPS ) {

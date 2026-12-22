@@ -239,6 +239,24 @@ export function fitAudit( opt ) {
     add( 'covered', A.el, A.text, rect, { with: keyOf( who ), share: off + ' of ' + pts.length } );
   }
 
+  // texts that take no taps (elementFromPoint looks through them): one partly under another box, in the order they are drawn
+  const mute = lines.filter( ( A ) => cs( A.el ).pointerEvents === 'none' && ! A.el.closest( '[inert], #landmark-labels' ) && A.v.b - A.v.t >= 0.5 * ( A.b - A.t ) );
+  if ( mute.length ) {
+    const all = document.createElement( 'style' );
+    all.textContent = '* { pointer-events: auto !important }';
+    document.head.append( all );
+    for ( const A of mute ) {
+      const v = A.v, my = ( v.t + v.b ) / 2, pts = [ [ ( v.l + v.r ) / 2, my ], [ v.l + 2, my ], [ v.r - 2, my ], [ v.l + 2, v.t + 1.5 ], [ v.r - 2, v.b - 1.5 ] ].filter( ( [ x, y ] ) => x >= 0 && y >= 0 && x < W && y < H );
+      let off = 0, who = null;
+      for ( const [ x, y ] of pts ) {
+        for ( const e of document.elementsFromPoint( x, y ) ) { if ( related( e, A.el ) ) break; if ( opaque( e ) ) { off ++; who = who || e; break; } }
+      }
+      if ( ! off || off === pts.length || who.closest( POPUPS ) ) continue;
+      add( 'covered', A.el, A.text, { left: A.l, top: A.t, right: A.r, bottom: A.b }, { with: keyOf( who ), share: off + ' of ' + pts.length } );
+    }
+    all.remove();
+  }
+
   // the names on the model (they take no taps, so the test above skips them): one partly under a panel
   const PANELS = [ '#parts-drawer', '#card', '#rail', '#my-notes', '#review-panel', '#views .views-six', '#views .reset', '#spread-amount', '#topbar .layer-bar-chip', '#topbar #stage-search', '#topbar #parts-tab', '#hint', '#notice', '#btn-putback' ];
   const panels = PANELS.flatMap( ( q ) => [ ...document.querySelectorAll( q ) ] ).filter( shown );

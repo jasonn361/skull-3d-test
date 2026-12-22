@@ -912,6 +912,8 @@ html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }
 @media (max-width: 700px) { html #note-page #np-pagehead .np-title { display: none; } html #note-page #np-pagehead .np-name { max-width: 100%; } }
 /* (a phone leaves the name no room: the band above the page says whose page it is) */
 @media (max-width: 479px) { html #note-page #np-pagehead { display: none; } }
+/* (a phone: the small 3D window comes up above the last page's band, not over its "new page" button) */
+@media (max-width: 599px) { #np-mini, .np-mini-old { right: calc(var(--safe-r) + 44px); bottom: calc(var(--safe-b, 0px) + 96px); } }
 /* the tool row is wider than such a window: it scrolls sideways from the pen on, the colours past its edge (centred, it
    had the pen, the highlighter and the eraser off the screen with no way to them); where it fits it stands in the middle */
 @media (max-width: 679px) {
