@@ -559,12 +559,13 @@ def tidy(p, field, least=0.00002):
 # how far the borders are evened out along the surface, metres, by the size of the part; a border follows what the rule measures (the gap
 # to the next chamber, the way over the surface), which trembles by a millimetre or so from point to point
 EVEN = (('valve', 0.0005), ('bronchus', 0.0008), ('trachea', 0.0008), ('oesophagus', 0.0012), ('pleura', 0.0020), ('pericardium', 0.0020), ('', 0.0015))
+WIDER = {'hilum': 0.0030, 'pressed': 0.0025, 'lung_surface': 0.0025, 'segment': 0.0025}     # (large areas of the lungs)
 AS_THEY_ARE = ('cords', 'leaflet', 'cusp', 'nodules', 'rings', 'between_rings')   # (many small pieces by nature)
 
 
 def evened(p, field, rule):
     """the field with a smooth border, without specks beside its area and without pinholes in it"""
-    far = next(d for k, d in EVEN if k in p.id)
+    far = WIDER.get(rule) or next(d for k, d in EVEN if k in p.id)
     f = p.even(np.clip(field, -4 * far, 4 * far), far)
     if not (f < 0).any() or rule in AS_THEY_ARE:
         return f if (f < 0).any() else field
@@ -602,15 +603,23 @@ def interventricular_sulcus(R, pid, which):
 
 
 def coronary_sulcus(R, pid):
-    p = R.part(pid)
-    if pid not in (RV, LV):
-        return tidy(p, both(groove(R, pid, (RV, LV), 0.0045), 0.002 - auricle(R, pid)))
-    g = []
-    for q in (RA, LA):                                                           # (an auricle that lies over the ventricle is not the groove)
-        a = R.part(q); keep = auricle(R, q) > 0
-        f = a.f[keep[a.f].all(1)]
-        g.append(R.kept(('body gap', pid, q), lambda a=a, f=f: sdf.distance(a.v, f)(p.v)))
-    return tidy(p, both(p.even(np.min(g, axis=0), 0.0015) - 0.0045, R.outside(pid)))
+    """a band beside the line where the outer walls of the atria and the ventricles meet. The auricles lie over the ventricles: their edge
+    is not the groove. The right ventricle meets the right atrium only (its cone passes the left auricle)"""
+    p, out = R.part(pid), R.outside(pid)
+    if pid in (RV, LV):
+        g = []
+        for q in (RA, LA) if pid == LV else (RA,):
+            a = R.part(q); keep = auricle(R, q) > 0
+            f = a.f[keep[a.f].all(1)]
+            g.append(R.kept(('body gap', pid, q), lambda a=a, f=f: sdf.distance(a.v, f)(p.v)))
+        return tidy(p, both(p.even(np.min(g, axis=0), 0.0015) - 0.0045, out))
+    to_ventricle, to_atrium, ear = np.min([R.gap(pid, q) for q in (RV, LV)], axis=0), R.gap(pid, LA if pid == RA else RA), auricle(R, pid)
+    at = p.edges[(out[p.edges] < 0).sum(1) == 1]
+    near = to_ventricle[at].mean(1)
+    line = p.v[at].mean(1)[(near < 0.0065) & (near < to_atrium[at].mean(1)) & (ear[at].mean(1) > 0.002)]
+    band = both(off(line, p.v) - 0.0045, out, 0.002 - ear)
+    lab = p.pieces(band < 0)
+    return tidy(p, band, np.bincount(lab[lab >= 0], weights=p.area[lab >= 0]).max() / 3)
 
 
 def interatrial_sulcus(R, pid):

@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_organs/organs_full.glb",
-   "triangles": 251230,
-   "vertices": 125413,
-   "bytes": 9067360,
+   "triangles": 250342,
+   "vertices": 124969,
+   "bytes": 9035392,
    "bbox": {
     "min": [
      -0.131565,
@@ -80,12 +80,12 @@
    "triangles": {
     "low": 1458,
     "medium": 3646,
-    "full": 9992
+    "full": 9980
    },
    "vertices": {
     "low": 727,
     "medium": 1821,
-    "full": 4994
+    "full": 4988
    },
    "bbox": {
     "min": [
@@ -113,12 +113,12 @@
    "triangles": {
     "low": 1326,
     "medium": 3318,
-    "full": 9416
+    "full": 9408
    },
    "vertices": {
     "low": 645,
     "medium": 1641,
-    "full": 4690
+    "full": 4686
    },
    "bbox": {
     "min": [
@@ -146,12 +146,12 @@
    "triangles": {
     "low": 1624,
     "medium": 4062,
-    "full": 11640
+    "full": 11604
    },
    "vertices": {
     "low": 810,
     "medium": 2029,
-    "full": 5818
+    "full": 5800
    },
    "bbox": {
     "min": [
@@ -641,12 +641,12 @@
    "triangles": {
     "low": 2230,
     "medium": 5576,
-    "full": 11736
+    "full": 11692
    },
    "vertices": {
     "low": 1117,
     "medium": 2790,
-    "full": 5870
+    "full": 5848
    },
    "bbox": {
     "min": [
@@ -674,12 +674,12 @@
    "triangles": {
     "low": 1920,
     "medium": 4804,
-    "full": 11370
+    "full": 11278
    },
    "vertices": {
     "low": 962,
     "medium": 2404,
-    "full": 5687
+    "full": 5641
    },
    "bbox": {
     "min": [
@@ -707,12 +707,12 @@
    "triangles": {
     "low": 2660,
     "medium": 6654,
-    "full": 13244
+    "full": 13036
    },
    "vertices": {
     "low": 1332,
     "medium": 3329,
-    "full": 6624
+    "full": 6520
    },
    "bbox": {
     "min": [
@@ -740,12 +740,12 @@
    "triangles": {
     "low": 2552,
     "medium": 6382,
-    "full": 13560
+    "full": 13332
    },
    "vertices": {
     "low": 1278,
     "medium": 3193,
-    "full": 6782
+    "full": 6668
    },
    "bbox": {
     "min": [
@@ -773,12 +773,12 @@
    "triangles": {
     "low": 2726,
     "medium": 6814,
-    "full": 13500
+    "full": 13240
    },
    "vertices": {
     "low": 1365,
     "medium": 3409,
-    "full": 6752
+    "full": 6622
    },
    "bbox": {
     "min": [
