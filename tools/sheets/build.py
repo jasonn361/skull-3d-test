@@ -58,7 +58,9 @@ WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns d
 BACK = [*m(0, 'tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius', 'extensor_digitorum_brevis', 'extensor_hallucis_brevis', 'dorsal_interossei', 'inferior_extensor_retinaculum'), *['metatarsal_%d_r' % i for i in range(1, 6)], 'cuboid_r', 'navicular_r', 'medial_cuneiform_r', 'intermediate_cuneiform_r', 'lateral_cuneiform_r', 'talus_r', 'calcaneus_r']
 BEFORE_TOES = lambda S: S[..., 2] < np.maximum(.060 + .42 * (S[..., 0] + .095), .059)   # noqa: E731    behind the heads of the metatarsals
 FOOT_ROUND = dict(p=(-.082, .040, -.035), q=(-.095, -.012, .072), up=(0, 1, 0), sides=(-70, 105), wide=80 * MM, where=BEFORE_TOES)      # positive: the outer side
-THEN = {'arm': [((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
+PALM_BOX = dict(lo=(-.295, .762, .03), hi=(-.235, .842, .075), n=(0, 0, 1))
+THEN = {'arm': [(m(0, 'lumbricals_hand', 'flexor_digitorum_superficialis', 'flexor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_digiti_minimi_brevis_hand', 'abductor_digiti_minimi_hand', 'opponens_digiti_minimi'), front, PALM_BOX, {PALM: dict(gap=.05 * MM, below=2 * MM, deep=2 * MM, soft=2.5 * MM, bell=0)}),
+                ((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
                 (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)})],
         'leg': [(BACK, around, FOOT_ROUND, {'nerve.superficial_fibular_r': FOOT}), (BACK + ['nerve.superficial_fibular_r', 'nerve.sural_r'], around, FOOT_ROUND, {BACK_VEINS: FOOT})]}
 
@@ -157,7 +159,7 @@ def cut_palmaris(F, level, kept, marks):
     M = {'v': d['POSITION'].astype(float), 'f': d['indices']}
     fields = {k: field_of_mark(M, r[level]) for k, r in marks.items() if k.startswith('muscle.palmaris_longus.') and level in r}
     nd, nf, n = split(d, arm.PALM_CUT - d['POSITION'][:, 1].astype(float), fields); f = nd['indices'][:n]
-    # close the end: a fan round the middle of each ring of open edges
+    # close the end: a fan round the middle of each ring of open edges, with points of its own, so that the tendon is shaded up to its edge as it was
     e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); there = {tuple(x) for x in e.tolist()}; rim = {a: b for a, b in e.tolist() if (b, a) not in there and abs(nd['POSITION'][a, 1] - arm.PALM_CUT) < 1e-6 and abs(nd['POSITION'][b, 1] - arm.PALM_CUT) < 1e-6}
     cap = []; add = {k: [] for k in nd if k != 'indices'}
     while rim:
@@ -166,13 +168,13 @@ def cut_palmaris(F, level, kept, marks):
             ring.append(rim[ring[-1]])
         for x in ring:
             rim.pop(x, None)
-        c = len(nd['POSITION']) + len(add['POSITION'])
+        c = len(nd['POSITION']) + len(add['POSITION']); r = len(ring)
         for k in add:
-            add[k].append(nd[k][ring].mean(0))
-        cap += [(b, a, c) for a, b in zip(ring, ring[1:] + ring[:1])]
+            add[k] += [*nd[k][ring], nd[k][ring].mean(0)]
+        cap += [(c + (i + 1) % r, c + i, c + r) for i in range(r)]
     nd = {k: np.concatenate([nd[k], add[k]]) if k != 'indices' else np.concatenate([f, np.array(cap, np.int64)]) for k in nd}
     used = np.unique(nd['indices']); at = np.full(len(nd['POSITION']), -1); at[used] = np.arange(len(used)); out = {k: v[used] for k, v in nd.items() if k != 'indices'}; out['indices'] = at[nd['indices']]
-    F['parts'][PALMARIS] = out; F['new'].add(PALMARIS); n0 = len(nd['POSITION']) - len(add['POSITION'])
+    F['parts'][PALMARIS] = out; F['was'][PALMARIS] = out['POSITION'].astype(float); F['new'].add(PALMARIS); n0 = len(nd['POSITION']) - len(add['POSITION'])
     for k, v in nf.items():
         w = np.concatenate([v[:n0], np.full(len(add['POSITION']), .005)])[used]; reg = region_from_field({'v': out['POSITION'], 'f': out['indices']}, w) if (w < 0).any() else None
         if reg:
@@ -235,7 +237,9 @@ def add_node(j, pid, like):
     j['meshes'].append({'name': pid, 'primitives': [q]} if 'name' in j['meshes'][0] else {'primitives': [q]}); j['nodes'].append({'name': pid, 'extras': {'part_id': pid}, 'mesh': len(j['meshes']) - 1}); j['scenes'][j.get('scene', 0)]['nodes'].append(len(j['nodes']) - 1)
 
 
-def blank(V, F):
+def blank(V, F, cut=None):
+    """a new part without its shading; cut: the height of a flat end, whose faces get points of their own"""
+    k = (np.abs(V[F][..., 1] - cut) < 1e-6).all(1) if cut else np.zeros(len(F), bool); u, at = np.unique(F[k], return_inverse=True); F = F.copy(); F[k] = len(V) + at.reshape(-1, 3); V = np.concatenate([V, V[u]])
     n = len(V); return dict(POSITION=V.astype(np.float32), NORMAL=np.zeros((n, 3), np.float32), COLOR_0=np.zeros((n, 4), np.uint16), _SNORMAL=np.zeros((n, 3), np.float32), _AUX=np.ones((n, 4), np.float32), indices=F)
 
 
@@ -253,7 +257,7 @@ def build(limb):
     for lv in LEVELS:
         X = L[lv].files['muscles']
         for pid, q in sheets.items():
-            (V, F), up = finish.build(q, P[lv], lv); made.setdefault(pid, {})[lv] = len(F); X['parts'][pid] = blank(V, F); X['new'].add(pid)
+            (V, F), up = finish.build(q, P[lv], lv); made.setdefault(pid, {})[lv] = len(F); X['parts'][pid] = blank(V, F, arm.PALM_CUT if pid == PALM else None); X['was'][pid] = X['parts'][pid]['POSITION'].astype(float); X['new'].add(pid)
             print(f'{lv:6} {pid[7:-2]:34} {len(F):6} triangles, closed {trimesh.Trimesh(V, F, process=False).is_watertight}, lifted by up to {max(up) * 1e3:.2f} mm')
             for on, how in LIES_ON.get(pid, {}).items():
                 L[lv].ride(on, [s['out'] for s in q if 'out' in s and s.get('top', True)], way=WAY.get(pid), **how)
@@ -276,7 +280,7 @@ def build(limb):
     full = L['full']; hard = cKDTree(np.concatenate([v for v, _ in full.bones.values()]))
     for k, F in full.files.items():
         for x in sorted(F['new']):
-            if x in F['was'] and x != PALMARIS:
+            if x not in mine and x != PALMARIS:
                 marks[k].follow(x, F['was'][x], F['parts'][x], hard)
         if any(L[lv].files[k]['new'] for lv in LEVELS):
             marks[k].write()
