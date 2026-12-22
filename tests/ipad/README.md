@@ -11,6 +11,7 @@ landscape 1080x810), with touch only, and go through:
 | `card` | a tap on a bone opens its card, every tab shows something, X closes it |
 | `notes` | a new lined page is saved the moment it opens; finger drawing is saved; a sticky note is added and saved; the scroll handle and one-finger scrolling move the page; after a reload every page, stroke and sticky note is still there |
 | `notesbar` | the note page's bar in each 3D mode (3D off, the small window dragged under the menus, split, full screen): every menu, strip and panel is opened by a real tap (the 3D menu by a hold) and must lie on top at every point, also with the text row showing; in full screen the tools, finger drawing, the menus and the 3D button answer, Add and the eraser's "Clear page" are dimmed, Undo and Redo show on the 3D at once, Escape closes a menu, then the full screen, never the page; after leaving and a reload every stroke and page is still there |
+| `picroom` | a new picture on a note page lies on free paper: with writing in the middle of the page a stroke on the split 3D, the small window's camera and a photo each bring a picture that covers nothing, and an empty page still gets it in the middle; a picture dragged over writing, then moved, made smaller, turned and deleted takes only what was drawn on it, the writing that was there first stays exactly as it was, and Undo puts everything back; a page written full takes no picture: the stroke stays on the 3D, a Vietnamese message says why and its button brings a new page that takes the stroke; after a reload every page, stroke and picture is still there (the search for the free place itself: `node tests/page_room.mjs`) |
 | `fillin` | a fill-in (label) page makes all its figure pages at once, no "Next figures" button, Show answers works |
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
@@ -52,6 +53,12 @@ node tests/ipad/run.mjs --site <build>/site --out <build>/ipad-tests || exit 1
 
 Bump the release number first (`node tools/bump_version.mjs patch|minor|major`, see `VERSIONING.md`)
 and check it with `node tools/bump_version.mjs --check`.
+
+Notes are never lost by an update: put the live build in `ROOT/old` and the build about to be published in `ROOT/new`
+(links are fine) and run `node tests/ipad/notes_gate.mjs ROOT`; its last line is `NOTES GATE: PASS` or `FAIL`. Pages made
+by touch on the old build must be byte for byte the same after the new one has opened them. Pages whose picture lies over
+writing that was there before it (put there by the old build, dragged there, and with some words recoloured afterwards)
+are then changed on the new build: moved, made smaller, turned, deleted, each time undone, with every stroke accounted for.
 
 A machine without a GPU draws the 3D view with SwiftShader (the default flags). On a PC with a
 GPU, `--gpu` uses it and is faster. The whole run takes about 8 minutes in the cloud.
