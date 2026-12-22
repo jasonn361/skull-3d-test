@@ -168,7 +168,7 @@ class LandmarkFeature {
     css.rel = 'stylesheet';
     // the page's ?v= stamp (this module was loaded through the import map with it)
     css.href = new URL( 'css/landmarks.css' + new URL( import.meta.url ).search, document.baseURI ).href;
-    css.addEventListener( 'load', () => this.host.layout( false, false ), { once: true } );
+    css.addEventListener( 'load', () => { this.host.layout( false, false ); this.app.tree.ui.settle(); }, { once: true } );
     document.head.append( css );
 
     const row = element( 'div', 'menu-row' );
@@ -711,7 +711,7 @@ class LandmarkFeature {
     const regions = this.app.tree.ui.groups;
     const regionNames = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) );
     list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameCap( bone ) ) );
-    if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( ' · ' ) ) );
+    if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( '\u00A0· ' ) ) );
     return list;
   }
 }

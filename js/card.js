@@ -205,9 +205,10 @@ export class SectionCard {
     const up = inView ? () => { if ( ! own ) further(); } : () => { fill(); if ( ! own && this.tail ) scroller.scrollTop = place(); };
     for ( const name of moves ) scroller.addEventListener( name, touched, { capture: true, passive: true } );
     this.untouch = () => { for ( const name of moves ) scroller.removeEventListener( name, touched, { capture: true } ); };
+    // (watched: the section, and the overview over it, which is shorter once the Relations are read)
     this.tail = new ResizeObserver( up );
     up();
-    this.tail?.observe( entry.panel );
+    for ( const el of [ entry.panel, this.main ] ) this.tail?.observe( el );
   }
   endTail() {
     this.tail?.disconnect();

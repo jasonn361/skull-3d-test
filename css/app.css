@@ -344,7 +344,7 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #stage-foot.views-least .views-six button { flex: 1 1 auto; min-width: 0; padding: 0 2px; }
 #stage-foot.views-own .reset { position: absolute; right: 0; bottom: calc(100% + 8px); }
 #stage-foot.views-own #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
-#stage-foot.views-own .spread-amount-word { display: none; }
+#stage-foot:is(.views-own, .foot-narrow) .spread-amount-word { display: none; }
 @media (max-width: 699px) { #stage-foot.views-own .views-six button { font-size: 13px; } }
 #stage-foot.views-gone .views-six { display: none; }
 #stage-foot.views-gone #views { justify-content: flex-end; }
@@ -410,18 +410,18 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 /* the quiet lines under the name: other names, the Latin name, where the part belongs, its side */
 .card-meta { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .card-meta p { margin: 0; }
-/* (the other names and the Latin name take a line each; where the part belongs and its side share one when they fit) */
+/* (the other names and the Latin name take a line each; where the part belongs and its side run on as one text) */
 #card-alt, #card-latin { flex: 1 1 100%; }
+#card-place { min-width: 0; }
 .card-meta [hidden] { display: none; }
 #card-alt:empty { display: none; }
 .latin-line i { font-style: italic; color: var(--text); }
 #card-path .sep { margin: 0 5px; opacity: 0.75; }
-#card-path:not(:empty):has(+ #card-facts:not(:empty))::after { content: "·"; margin-left: 6px; opacity: 0.75; }
-#card-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 0; }
-#card-facts:empty { display: none; }
+#card-path:not(:empty):has(+ #card-facts > :not([hidden]))::after { content: "·"; margin-left: 6px; opacity: 0.75; }
+#card-path:not([hidden]), #card-facts { display: inline; margin: 0 6px 0 0; }
 #card-facts dt { color: var(--muted); }
 #card-facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-#card-facts > div { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+#card-facts > div { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; margin-right: 6px; }
 #card-facts > div:not(:last-child) dd::after { content: "·"; margin-left: 6px; opacity: 0.75; }
 /* (the group and the side read without their labels; a screen reader still gets them) */
 #card-facts dt.quiet { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1368,7 +1368,7 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
   /* the quiet lines: the names first, then where the part belongs and its side on a line of their own */
   #card-alt, #card-latin { margin-right: 8px; }
   .card-meta::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
-  #card-path, #card-facts { order: 2; }
+  #card-place { order: 2; }
   .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-actions button { justify-content: flex-start; padding: 4px 10px; font-size: 13.5px; white-space: normal; }
   #btn-apart > svg { justify-self: start; }

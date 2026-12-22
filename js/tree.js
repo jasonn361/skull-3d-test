@@ -155,6 +155,12 @@ export class PartsTree {
     this.rows = new Map(); // part id -> { el, name, eye, prog, parent, said (its own names), rec, num, find, short, part, node }
     this.provider = null;
     this.branches = new Map(); // part id -> its landmark rows
+    // the row last brought into sight ( part, child: the id of a landmark of it ) and where the list stood then: it stays in
+    // sight (settle) while the list's window or its rows change, until the student touches the list
+    this.shownAt = null;
+    for ( const type of [ 'pointerdown', 'wheel', 'keydown' ] ) this.root.addEventListener( type, () => { this.shownAt = null; }, { capture: true, passive: true } );
+    new ResizeObserver( () => this.settle() ).observe( this.root );
+    document.fonts?.addEventListener?.( 'loadingdone', () => this.settle() );
   }
 
   // The rows a region or group shows, after drawing rules 1 and 2; `cards`: its own card and the
@@ -517,9 +523,8 @@ export class PartsTree {
     if ( ! branch?.rows.some( ( row ) => row.id === childId ) ) return;
     this.autoOpen.add( branch.id );
     this.reveal( partId, false );
-    const row = Array.from( branch.children.children ).find( ( e ) => e.dataset.childId === childId );
-    if ( scroll ) this._scrollRow( row );
-    return row;
+    if ( scroll ) this._show( partId, childId );
+    return this._rowOf( partId, childId );
   }
 
   _layerNames( layer ) {
@@ -616,6 +621,7 @@ export class PartsTree {
     }
     this._counts();
     for ( const branch of this.branches.values() ) this._refreshBranch( branch );
+    this._settleSoon();
   }
 
   // The count of a region, layer or group: its parts ("7"), "6/7" while some are hidden; while
@@ -789,8 +795,13 @@ export class PartsTree {
 
   // Scrolls the tree (only the tree) so the row is in full view; a heading or an intro right
   // above the top edge is never left cut in half.
-  scrollTo( id ) {
-    this._scrollRow( this.rows.get( id )?.el );
+  scrollTo( id ) { this._show( id ); }
+  _show( part, child = null ) {
+    this._scrollRow( this._rowOf( part, child ) );
+    this.shownAt = { part, child, top: this.root.scrollTop };
+  }
+  _rowOf( part, child ) {
+    return child ? [ ...( this.branches.get( part )?.children.children || [] ) ].find( ( e ) => e.dataset.childId === child ) : this.rows.get( part )?.el;
   }
   // the middle of a part's row stands inside the list's window now
   inView( id ) {
@@ -821,5 +832,19 @@ export class PartsTree {
       else d = cut.bottom - edge;
     }
     if ( d ) box.scrollTop += d;
+  }
+
+  // The list's window or the height of its rows changed (the legend came under it, the layers took another row, a name
+  // takes two lines beside its new mark, the font): the row last brought into sight is brought there again.
+  settle() {
+    const at = this.shownAt, box = this.root;
+    if ( ! at || Math.abs( at.top - box.scrollTop ) >= 1 ) return;
+    const row = this._rowOf( at.part, at.child );
+    if ( ! row?.getClientRects().length || ! box.clientHeight ) return;
+    const r = row.getBoundingClientRect(), w = box.getBoundingClientRect();
+    if ( r.top < w.top || r.bottom > w.bottom ) this._show( at.part, at.child );
+  }
+  _settleSoon() {
+    if ( this.shownAt ) this._settling ||= requestAnimationFrame( () => { this._settling = 0; this.settle(); } );
   }
 }

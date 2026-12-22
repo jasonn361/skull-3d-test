@@ -85,14 +85,28 @@ const FADE_ALPHA = 0.08;
 // cartilage parts (the larynx) are switched with the bones
 export const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
 const fadeMats = new Map();
+// (redesign) on the light page a pale see-through part was hardly there: its colour is darker then, its faces a little
+// clearer and its edges stronger, so many of them over one another do not turn murky
+let fadePale = false;
+function fadeTone( m, hex ) {
+  m.uniforms.uColor.value.set( hex ).multiplyScalar( fadePale ? 0.4 : 1 );
+  m.uniforms.uAlpha.value = fadePale ? 0.05 : FADE_ALPHA;
+  m.uniforms.uEdge.value = fadePale ? 0.42 : 0.22;
+}
+function fadeTheme( theme ) {
+  if ( fadePale === ( theme === 'light' ) ) return;
+  fadePale = theme === 'light';
+  for ( const [ hex, m ] of fadeMats ) fadeTone( m, hex );
+}
 function fadeMaterial( hex ) {
   if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
   const m = new THREE.ShaderMaterial( {
-    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: { value: FADE_ALPHA } },
+    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: { value: FADE_ALPHA }, uEdge: { value: 0.22 } },
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), uAlpha + 0.22 * f * f );\n#include <colorspace_fragment>\n}',
+    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; uniform float uEdge; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), uAlpha + uEdge * f * f );\n#include <colorspace_fragment>\n}',
     transparent: true, depthWrite: false, side: THREE.DoubleSide,
   } );
+  fadeTone( m, hex );
   fadeMats.set( hex, m );
   return m;
 }
@@ -1167,6 +1181,7 @@ export class Viewer {
   setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
+    fadeTheme( this.theme );
     this.applyColours();
     this.requestRender();
   }

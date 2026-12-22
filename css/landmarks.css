@@ -132,7 +132,8 @@
 }
 
 .landmark-meta dd { margin: 0; }
-.landmark-meta dd::before { content: "·"; margin-right: 6px; opacity: 0.75; }
+/* (the dot stands after the words before it, so that no line begins with one) */
+.landmark-meta :is(dt:first-child, dd:not(:last-child))::after { content: "·"; margin-left: 6px; opacity: 0.75; }
 .landmark-meta dt ~ dt { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .landmark-description { margin: 0 0 8px; }

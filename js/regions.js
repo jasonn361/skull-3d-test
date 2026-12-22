@@ -284,6 +284,7 @@ export class LandmarkRegions {
     this.overlay = null;   // { mesh, part, level, shown: [ record ], index: Map id -> n, cuts: Map id -> { tris: Map, g } }
     this.builds = 0;
     this.labels = [];
+    this.sizes = new ResizeObserver( () => this._resized() );
     this.layer = document.createElement( 'div' );
     this.layer.id = 'landmark-labels';
     this.layer.setAttribute( 'aria-hidden', 'true' );
@@ -656,6 +657,7 @@ export class LandmarkRegions {
   _buildLabels() {
     this.layer.replaceChildren();
     this.labels = [];
+    this.sizes.disconnect();
     const o = this.overlay;
     if ( ! o ) return;
     for ( const record of o.shown ) {
@@ -674,8 +676,20 @@ export class LandmarkRegions {
       this.layer.append( node );
       this.labels.push( { record, node, text, note: !! note, w: 0, h: 0, shown: false, side: 0, box: null, covered: false, spot: null, fresh: false } );
     }
-    for ( const label of this.labels ) { label.w = label.text.offsetWidth; label.h = label.text.offsetHeight; }
+    for ( const label of this.labels ) { label.w = label.text.offsetWidth; label.h = label.text.offsetHeight; this.sizes.observe( label.text ); }
     this._syncSelected();
+  }
+
+  // A name has another size once the font has come (its place was chosen for the size before, and a long one ran
+  // under the card): measured and placed again.
+  _resized() {
+    let changed = false;
+    for ( const label of this.labels ) {
+      const w = label.text.offsetWidth, h = label.text.offsetHeight;
+      if ( ! w || ( w === label.w && h === label.h ) ) continue;
+      label.w = w; label.h = h; changed = true;
+    }
+    if ( changed ) this._labelsSoon();
   }
 
   _labelsSoon() { this._placeLabels( true ); }

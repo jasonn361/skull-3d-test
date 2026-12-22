@@ -1932,8 +1932,9 @@ function syncStep() {
   path.textContent = '';
   const way = [];
   for ( let g = row?.parent; g; g = g.parent ) if ( g.node.kind !== 'layer' && g.nm.textContent ) way.unshift( g.nm.textContent );
-  // (several regions with their ligaments: the list's group is the kind of part itself, which stands next in the line)
-  if ( way.at( - 1 ) === $( 'card-facts' ).querySelector( 'dt.quiet + dd' )?.textContent ) way.pop();
+  // (the kind of part, first of the facts that stand next in the line, is not said again after a way that names it)
+  const kind = $( 'card-facts' ).firstElementChild;
+  if ( kind ) kind.hidden = way.includes( kind.querySelector( 'dt.quiet + dd' )?.textContent );
   way.forEach( ( name, i ) => {
     if ( i ) { const sep = document.createElement( 'span' ); sep.className = 'sep'; sep.setAttribute( 'aria-hidden', 'true' ); sep.textContent = '›'; path.append( sep ); }
     path.append( name );
@@ -2236,7 +2237,7 @@ const cardState = {
 // still too wide Reset stands over the row's end (the list open too: no room for the six at all). Their widths are measured once for each language (and again when the
 // font has come).
 const viewsWidth = new Map();
-const VIEWS_FIT = [ 'views-tight', 'views-least', 'views-own', 'views-gone' ];
+const VIEWS_FIT = [ 'views-tight', 'views-least', 'views-own', 'views-gone', 'foot-narrow' ];
 function fitViews( width, mayGo ) {
   const foot = $( 'stage-foot' ), six = $( 'views' ).querySelector( '.views-six' ), reset = $( 'views' ).querySelector( '.reset' );
   const own = $( 'review-apart' ), more = own && own.getClientRects().length && getComputedStyle( own ).position !== 'absolute' ? 1 : 0; // ("Spread apart" of a review question; on a phone it stands over the row)
@@ -2262,6 +2263,7 @@ function fitViews( width, mayGo ) {
   foot.classList.toggle( 'views-gone', gone );
   foot.classList.toggle( 'views-least', over && ! gone );
   foot.classList.toggle( 'views-own', over && ! gone && w.least > width - 12 );
+  foot.classList.toggle( 'foot-narrow', width < 320 ); // (the spread's slider keeps its length, without its words)
 }
 // the width of a button that says one of two words ("Spread apart" / "Put back"), with the longer of them
 function ownWidth( b ) {
@@ -2271,8 +2273,9 @@ function ownWidth( b ) {
   word.textContent = was;
   return Math.max( w, w2 );
 }
-// the side card's width: 340 px on an iPad sideways (1080), between 320 and 420
-const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( 320, 0.315 * W ) ) );
+// the side card's width: 340 px on an iPad sideways (1080), at most 420; at least 338, so that its four chips stand in
+// one row in English too (320 on a phone on its side, where they are smaller)
+const cardWidth = ( W ) => Math.round( Math.min( 420, Math.max( W < 900 ? 320 : 338, 0.315 * W ) ) );
 // the rail's width while it is a column at the left edge (0: no rail there)
 const railWidth = () => { const r = $( 'rail' ); return r && r.getClientRects().length && r.offsetHeight > r.offsetWidth ? r.offsetLeft + r.offsetWidth : 0; };
 // the sheet in two columns (the overview left, the other sections right): upright, a sheet at least 700 px wide
