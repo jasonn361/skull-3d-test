@@ -114,7 +114,7 @@ LABEL = {
     'bulbospongiosus': ('ép hành dương vật', 'compresses the bulb of the penis'),
     'ischiocavernosus': ('ép trụ dương vật', 'compresses the crus of the penis'),
     'superficial_transverse_perineal': ('co cơ', 'contraction'),
-    'deep_transverse_perineal': ('giữ vững thể đáy chậu', 'supports the perineal body'),
+    'deep_transverse_perineal': ('giữ vững trung tâm gân đáy chậu', 'supports the perineal body'),
     'external_urethral_sphincter': ('thắt niệu đạo màng', 'constricts the membranous urethra'),
 }
 VSIDE = {'r': ('bên phải', 'right'), 'l': ('bên trái', 'left')}
