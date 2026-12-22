@@ -1544,6 +1544,35 @@ export const CHECKS = [
     },
   },
   {
+    // (person 2026-12-18: "some buttons make the view switch angles too much like show all") The view is turned by hand,
+    // then the card's buttons are tapped: they may move nearer or further, but look from the same side.
+    id: 'keepangle', title: "The card's buttons keep the angle of view", orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const [ sec, id ] of [ [ 'skull', 'mandible' ], [ 'leg_muscles_view', 'muscle.soleus_r' ] ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec );
+        await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } ); await L.dismissHints( p );
+        const rows = await p.evaluate( async ( id ) => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+          v.renderer.render = () => {};   // (only the camera is read: no pictures drawn)
+          const settle = async () => { await wait( 700 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } };
+          const side = () => v.camera.position.clone().sub( v.controls.target ).normalize();
+          app.pickFromList( id ); await settle();
+          const c = v.controls.target, r = v.camera.position.distanceTo( c );
+          v.camera.position.set( c.x + r * 0.62, c.y + r * 0.35, c.z - r * 0.7 ); v.camera.lookAt( c ); v.controls.update(); v.framed = false; await settle();
+          const out = [];
+          for ( const b of [ 'btn-isolate', 'btn-showall', 'btn-apart', 'btn-apart', 'btn-hide', 'btn-showall' ] ) {
+            const a = side(), e = document.getElementById( b );
+            if ( e.disabled || e.hidden ) { out.push( [ b, null ] ); continue; }
+            e.click(); await settle();
+            out.push( [ b, + ( Math.acos( Math.min( 1, a.dot( side() ) ) ) * 180 / Math.PI ).toFixed( 1 ), v.shownCount() ] );
+          }
+          return out; }, id );
+        t.ok( rows.length === 6 && rows.every( ( [ , deg ] ) => deg !== null && deg < 3 ), sec + ' (' + id + '): "Only this", "Show all", "Hide" and the spread keep the angle', JSON.stringify( rows ) );
+        await ctx.close();
+      }
+    },
+  },
+  {
     // (2026-12-22, found on live 9.26.1: from the skull with the jaw picked to the lower limb alone, the old camera
     // was carried over and the stage was empty until Reset) After every kind of change in the picker the model is in
     // view: a wholly different region opens exactly as it does when opened by itself; a region taken away from under
