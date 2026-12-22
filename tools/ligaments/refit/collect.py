@@ -5,12 +5,14 @@ In:  WORK/<joint>_{full,medium,low}.pkl   {"lig.<id>": (points in mm, triangles)
 Out: shapes/<region>.npz   <level>/<part id>__v float32 in metres, <level>/<part id>__f uint16,
      <level>/<part id>__o 1 on the outer face, 0 on the inner one (lines.py: no ink line on the inner face's edge)
 A joint given later wins where two joints refit the same part. Parts already in the file and not in the joints
-given are kept. apply.py puts the shapes into the model build."""
+given are kept, as long as fit/tuck_apply.py has not been over the file (MARK): after that give all joints of the region.
+apply.py puts the shapes into the model build."""
 import os, pickle, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get('REFIT_WORK', '/tmp/eng')
 region, joints = sys.argv[1], sys.argv[2:]
+MARK = 'mark/tucked'
 
 
 def flat(n, f):
@@ -22,7 +24,8 @@ def flat(n, f):
 
 
 path = os.path.join(HERE, 'shapes', region + '.npz')
-out = dict(np.load(path)) if os.path.exists(path) else {}
+old = dict(np.load(path)) if os.path.exists(path) else {}
+out = {} if MARK in old else dict(old)
 for j in joints:
     for lv in ('full', 'medium', 'low'):
         top = pickle.load(open(os.path.join(WORK, f'{j}_{lv}_top.pkl'), 'rb'))
@@ -35,6 +38,8 @@ for j in joints:
             used, g = np.unique(f, return_inverse=True); v, f, o = v[used], g.reshape(f.shape), o[used]
             assert len(v) < 65536
             out[f'{lv}/{k}__v'] = v; out[f'{lv}/{k}__f'] = f.astype(np.uint16); out[f'{lv}/{k}__o'] = o.astype(np.uint8)
+lost = sorted({k for k in old if k.startswith('full/')} - set(out))
+if lost: sys.exit('the file went through fit/tuck_apply.py: give all joints of the region. Missing: ' + ' '.join(k[5:-3] for k in lost if k.endswith('__v')))
 os.makedirs(os.path.dirname(path), exist_ok=True)
 np.savez_compressed(path, **{k: out[k] for k in sorted(out)})
 ids = sorted({k.split('/')[1][:-3] for k in out})

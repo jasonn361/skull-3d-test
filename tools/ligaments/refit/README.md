@@ -1,0 +1,76 @@
+# Refitted ligaments
+
+The source (Z-Anatomy) draws every ligament on its own. Put together, many ran through each other, through their
+capsule or meniscus, or through the bone, and two sheets in the same place flickered. Here every ligament and capsule
+of the seven ligament layers is laid out once more **in the real order of the layers**, along its own path and between
+its own attachments (2026-12-22, thread "Fix overlapping ligaments").
+
+    bone < cartilage to come < menisci, discs, labrum < capsule < ligaments on the capsule < muscles and tendons
+
+`shapes/<region>.npz` holds the result for the app's three detail levels, and the model build uses it:
+
+| file | what it does |
+| --- | --- |
+| `apply.py` | puts the shapes over the plainly reduced source parts (step 2b of `tools/muscles/run_all.sh`) |
+| `after_build.sh` | after the models are written: splits the larynx off the spine (`split_larynx.py`), turns inside-out surfaces (`tools/outward/turn.py`), chooses the ink lines (`lines.py`) and bakes them |
+| `collect.py` | puts the fitted joints into `shapes/<region>.npz` |
+| `fit/` | the fit itself; only needed when a joint is to be changed |
+
+**Rebuild a layer** (shapes as they are): `LAYER=ligament REGION=<region> NO_PREVIEW=1 GT_MODULES=<dir>/ sh tools/muscles/run_all.sh [blend]`,
+then the content, landmarks and questions of the layer (`tools/ligaments/build_content.py` for the leg, `build_region.py`
+for the others, `tools/soft_landmarks`, `tools/soft_questions`, `tools/layer_check.py`). The registry entry of each ligament
+layer in `index.html` carries `"baked_lines": true`.
+
+## Fitting a joint
+
+    cd tools/ligaments/refit/fit                 # python with numpy, scipy, bpy, libigl, embreex, manifold3d, trimesh, scikit-image, fast_simplification, pymeshfix
+    python sources.py                            # once: closed copies of the source shapes (needs raw.npz of the ligament builds)
+    sh run.sh knee                               # fit_knee.py, then the three levels side by side (lv.py); logs in REFIT_WORK
+    python ../collect.py lower_limb knee hip ankle foot toes
+    sh tuck_all.sh                               # muscles on: the ligaments give way under tendons (tuck.py), then the last tiny spots (specks.py)
+    python tuck_apply.py lower_limb              # those points into shapes/lower_limb.npz (once after every collect.py)
+
+The folders are set in `fit/paths.py`. The source of the ligaments is the raw build (`raw.npz`); the bones and the old ligaments the checks compare with come from a
+checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866a35` (9.27.0). Joints of each file (a later joint wins where two hold the same part):
+
+| region | joints |
+| --- | --- |
+| lower_limb | knee hip ankle foot toes |
+| upper_limb | wrist shoulder sc elbow fingers |
+| thorax | sternum ribs |
+| vertebral_column | spine larynx (one build; the larynx becomes its own layer afterwards) |
+| pelvis | pelvis (needs `spine` for the lower edge of the anterior ligament) |
+| skull | jaw |
+
+## How it works
+
+1. **What lies under it.** Bones, and where joint cartilage is planned also those sheets, are joined to one closed solid (`room.py`, `mend.py`).
+2. **Solids** (menisci, discs, labrum, cruciate ligaments, cords) are cut free from the bone on a fine grid (`fields.py`, `implicit.py`, `cords.py`).
+3. **Capsules** are one skin: the source's outer face, pushed out smoothly until it clears bone, cartilage and menisci; its rims are carried 1.3 mm into
+   the bone they end on, so no gap opens. When it is written out it gets an inner face 0.3 mm inside.
+4. **Bands** are laid from deep to superficial: the source's outer face, lifted smoothly until it lies 0.45 to 0.5 mm over bone and cartilage and 0.35 mm over deeper
+   parts; both ends run into the bone or end on a smooth line on it. A few bands whose source is broken are rebuilt from their own fibres (`ruled.py`),
+   the yellow ligaments from the laminae they join (`flava.py`), the plates in the midline from the spinous processes (`midline.py`).
+5. **Levels** (`World.level` in `world.py`). The app shows one detail level for the whole view, so the order must hold inside each level: every outer face is reduced and then laid again
+   on that level's own bones and deeper parts, evened out (`rough.py`, `polish.py`, `unfold.py`), the best of several tries is kept, then it gets its thickness back.
+6. **Muscles on** (`tuck.py`). Where a small patch of a ligament would show through a tendon that lies on it, the ligament and everything under it is pressed a little nearer to the bone,
+   in proportion. Never more than 1.5 mm (2.2 on the light level), never into the bone or a deeper part. The spine and ribs need none: there the ligaments show in the midline,
+   between the muscles of both sides.
+7. **Tiny spots** (`specks.py`). Where a hair of a bone or of a deeper ligament still shows inside the surface of another one, the upper face is raised there, at most 0.5 mm.
+
+## Checks (`fit/check_*.py`)
+
+| script | finds |
+| --- | --- |
+| `check_pairs.py <joint> [level]` | ligaments that run into each other or into a bone |
+| `check_through.py <region> <level> <joints>` | bone showing through a ligament, on the old models, before and after `tuck.py` |
+| `check_muscles.py <region> <level> <joints>` | ligaments showing through a muscle, with the place |
+| `check_nerves.py <region> <level> <joints>` | nerves hidden by a ligament more than before |
+| `check_closed.py` | parts that are not closed or face inwards, in the written models |
+
+## Good to know
+
+- Z-Anatomy's object "Lateral temporomandibular ligament.r" lies on the left; `tools/muscles/regions/skull_ligament.py` swaps the two.
+- A refitted sheet gets no ink lines of its own (the outline draws its border); a solid keeps the folds that can be seen; cords and thin plates get none (`lines.py`).
+- Landmark areas depend on the points of the models: after a change of shapes run `tools/soft_landmarks/build.py` for the layer again.
+- The levels share no points, so a landmark area is worked out for each level.

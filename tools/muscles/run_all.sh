@@ -9,7 +9,10 @@ WORK=${2:-$DEF}
 PREV=${3:-/mnt/project-files/muscles/previews/}
 [ -f "$WORK/raw.npz" ] && [ -z "$FORCE_EXTRACT" ] || "$PY" -I "$HERE/extract.py" "$BLEND" "$WORK"
 "$PY" -I "$HERE/decimate.py" "$WORK"
+# ligaments: the shapes that were laid out in their real order take the place of the plainly reduced ones (tools/ligaments/refit)
+[ "$LAYER" != ligament ] || "$PY" -I "$HERE/../ligaments/refit/apply.py" "$WORK" "${REGION:-lower_limb}"
 "$PY" -I "$HERE/bake.py" "$WORK"
 node "$HERE/write_glb.mjs" "$WORK"
 "$PY" -I "$HERE/check.py"
+[ "$LAYER" != ligament ] || PY="$PY" sh "$HERE/../ligaments/refit/after_build.sh" "${REGION:-lower_limb}"
 [ -n "$NO_PREVIEW" ] || "$PY" -I "$HERE/preview.py" "$PREV"
