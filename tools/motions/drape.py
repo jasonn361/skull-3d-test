@@ -400,7 +400,7 @@ class Scene:
         self.acting = {p for src in ('muscles', 'helps') for p, l in self.data.get(src, {}).items() if on & set(l)}
         self.bones = C.load_bones()
 
-    def turns(self, t, lead=1.0): return C.plan(self.data, self.pid, t, self.scale * lead)
+    def turns(self, t, lead=1.0): return C.plan(self.data, self.data['muscles'][self.pid], t, self.scale * lead)
 
     def groups(self, T):
         """the moving bones by the turn they share: [[bones], turn]"""

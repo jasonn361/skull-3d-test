@@ -339,6 +339,18 @@ export class LandmarkRegions {
     this.viewer.requestRender();
   }
 
+  // (2026-12-22) Quiet: the colours and names step back while their muscle plays in red (js/feat_landmarks.js). Nothing is
+  // taken down, so all is as it was when the Play is over.
+  setQuiet( on ) {
+    if ( !! this.quiet === !! on ) return;
+    this.quiet = !! on;
+    this._showOverlay();
+    this._placeLabels( true );
+    this.viewer.requestRender();
+  }
+
+  _showOverlay() { for ( const mesh of this.overlay ? [ this.overlay.mesh, ...this.overlay.soft.map( ( soft ) => soft.mesh ) ] : [] ) mesh.visible = ! this.quiet; }
+
   _drop() {
     const o = this.overlay;
     if ( ! o ) return;
@@ -576,6 +588,7 @@ export class LandmarkRegions {
     }
     this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, soft };
     this.builds ++;
+    this._showOverlay();
     this._buildLabels();
     this._syncSelected();
   }
@@ -687,7 +700,7 @@ export class LandmarkRegions {
     const o = this.overlay;
     if ( ! o || ! this.labels.length ) return;
     const viewer = this.viewer, camera = viewer.camera, mesh = o.mesh.parent;
-    if ( ! mesh || ! mesh.visible ) { for ( const label of this.labels ) this._hide( label ); return; }
+    if ( ! mesh || ! mesh.visible || this.quiet ) { for ( const label of this.labels ) this._hide( label ); return; }
     mesh.updateWorldMatrix( true, false );
     const W = viewer.width, H = viewer.height, ins = viewer.insets;
     const free = { l: ins.left + 4, r: W - ins.right - 4, t: ins.top + 4, b: H - ins.bottom - 4 };
@@ -812,7 +825,7 @@ export class LandmarkRegions {
   regionAt( x, y ) {
     const o = this.overlay;
     const mesh = o?.mesh.parent;
-    if ( ! mesh?.visible ) return null;
+    if ( ! mesh?.visible || this.quiet ) return null;
     const viewer = this.viewer;
     const rect = viewer.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2( ( x - rect.left ) / rect.width * 2 - 1, - ( y - rect.top ) / rect.height * 2 + 1 );

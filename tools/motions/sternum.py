@@ -14,7 +14,8 @@ the rigid move that best carries the cartilages' sternal ends (their points with
 where their ribs take them (least squares, Kabsch). What the Play already does to the sternum (it hangs on T3) is put
 right by one turn and one slide after everything else (joint "sternum", order 99 / 99.5), written into the layer's
 motions.json (sternum_follow__*). A rib muscle of one side plays the ribs of both sides (they meet at the sternum).
-Idempotent; run after the layer builders and tools/motions/primary.py:   python3 tools/motions/sternum.py
+Idempotent; run after the layer builders and tools/motions/primary.py, shoulder.py, known.py:
+    python3 tools/motions/sternum.py [layer ...] [--muscle ID,ID]     (minutes for each; --muscle: only theirs anew)
 """
 import json, os, re, sys
 import numpy as np, trimesh
@@ -50,8 +51,13 @@ def kabsch(P, Q):
     return R, cq - R @ cp
 
 
-def clean(d):
+def clean(d, only=None):
     """earlier runs' moves out (idempotent)"""
+    if only:
+        for mid in only & set(d.get('muscles', {})): d['muscles'][mid] = [x for x in d['muscles'][mid] if not x.startswith(FOLLOW[0])]
+        used = {x for l in d['muscles'].values() for x in l}
+        for k in [k for k in d['motions'] if k.startswith(FOLLOW[0]) and k not in used]: del d['motions'][k]
+        return
     for mid in d.get('muscles', {}):
         d['muscles'][mid] = [d['motions'][x].get('base_motion', x) if x.startswith('rib_turn__') and x in d['motions'] else x
                              for x in d['muscles'][mid] if not x.startswith(FOLLOW[:3])]
@@ -62,15 +68,27 @@ def clean(d):
 RIBS_R = [f'rib_{i}_r' for i in range(1, 13)]
 
 
-def under(probe, T, Ms, bone='scapula_r'):
-    """deepest the shoulder blade (or the clavicle) goes into a rib, or a rib into it, past where it is at rest"""
-    I = np.eye(4)
-    out = 0
-    for r in RIBS_R:
-        if r not in probe.pts: continue
-        out = max(out, probe.depth(bone, Ms, r, T.get(r, I)) - probe.depth(bone, I, r, I),
-                  probe.depth(r, T.get(r, I), bone, Ms) - probe.depth(r, I, bone, I))
+LIMIT = 0.0002
+hot = list(RIBS_R)   # (the rib that was in the way last is asked first: most tries fail at once)
+REST = {}
+
+
+def deeper(probe, T, a, b):
+    """how much deeper a goes into b, or b into a, than at rest"""
+    I, out = np.eye(4), -1.0
+    for x, y in ((a, b), (b, a)):
+        if (x, y) not in REST: REST[x, y] = probe.depth(x, I, y, I)
+        out = max(out, probe.depth(x, T.get(x, I), y, T.get(y, I)) - REST[x, y])
     return out
+
+
+def under(probe, T, bone='scapula_r'):
+    """does the shoulder blade (or the clavicle) go deeper into a rib, or a rib into it, than at rest?"""
+    for r in list(hot):
+        if r in probe.pts and deeper(probe, T, bone, r) >= LIMIT:
+            hot.remove(r); hot.insert(0, r)
+            return True
+    return False
 
 
 def lift(probe, d, mid, sc, moving, sc_pivot, key):
@@ -78,10 +96,9 @@ def lift(probe, d, mid, sc, moving, sc_pivot, key):
     the costoclavicular ligament ties it to the first rib, which carries it up (Wikipedia "Costoclavicular
     ligament"); None when it needs none"""
     I = np.eye(4)
-    def worst():
-        return max(under(probe, T, T.get('clavicle_r', I), 'clavicle_r') for T in (C.plan(d, mid, t, sc) for t in (0.5, 1)))
-    if worst() < 0.0002: return None
-    T1 = C.plan(d, mid, 1, sc)
+    def clear(): return not any(under(probe, C.plan(d, d['muscles'][mid], t, sc), 'clavicle_r') for t in (1, 0.5))
+    if clear(): return None
+    T1 = C.plan(d, d['muscles'][mid], 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([sc_pivot], T1.get('clavicle_r', I))[0]]
     lst = d['muscles'][mid]
     for deg in (0.5, 1, 1.5, 2, 3, 4, 6):
@@ -91,7 +108,7 @@ def lift(probe, d, mid, sc, moving, sc_pivot, key):
                      'name': {'vi': 'xương đòn đi theo xương sườn I', 'en': 'the clavicle carried by the first rib'},
                      'moving': moving, 'order': 99.65}
                 d['motions'][key] = g; d['muscles'][mid] = lst + [key]
-                ok = worst() < 0.0002
+                ok = clear()
                 d['muscles'][mid] = lst; del d['motions'][key]
                 if ok: return g
     print('  no lift clears', mid)
@@ -102,19 +119,14 @@ def glide(probe, d, mid, sc, girdle, ac, key):
     """the least turn of the shoulder blade (and the arm on it) at the acromioclavicular joint, as the Play has
     taken that joint at its end, that keeps it off the ribs all the way; None when it needs none"""
     I = np.eye(4)
-    def ac_joint(T):
-        Ms, Mc = T.get('scapula_r', I), T.get('clavicle_r', I)
-        return max(probe.depth('scapula_r', Ms, 'clavicle_r', Mc) - probe.depth('scapula_r', I, 'clavicle_r', I),
-                   probe.depth('clavicle_r', Mc, 'scapula_r', Ms) - probe.depth('clavicle_r', I, 'scapula_r', I))
-    def worst():
+    def clear():
         # off the ribs, and the acromioclavicular joint's surfaces within the clip check's joint margin (1.5 mm)
-        out = 0
-        for t in (0.5, 1):
-            T = C.plan(d, mid, t, sc)
-            out = max(out, under(probe, T, T.get('scapula_r', I)), ac_joint(T) - 0.0012)
-        return out
-    if worst() < 0.0002: return None
-    T1 = C.plan(d, mid, 1, sc)
+        for t in (1, 0.5):
+            T = C.plan(d, d['muscles'][mid], t, sc)
+            if deeper(probe, T, 'scapula_r', 'clavicle_r') - 0.0012 >= LIMIT or under(probe, T): return False
+        return True
+    if clear(): return None
+    T1 = C.plan(d, d['muscles'][mid], 1, sc)
     pivot = [round(float(x), 6) for x in trimesh.transform_points([ac], T1.get('clavicle_r', I))[0]]
     JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']['acromioclavicular_r']
     JA, JL = JJ['axis'], JJ['along']
@@ -126,7 +138,7 @@ def glide(probe, d, mid, sc, girdle, ac, key):
                      'kind': 'follow', 'name': {'vi': 'xương vai trượt trên thành ngực', 'en': 'the shoulder blade gliding on the chest wall'},
                      'moving': girdle, 'order': 99.7}
                 d['motions'][key] = g; d['muscles'][mid] = lst + [key]
-                ok = worst() < 0.0002
+                ok = clear()
                 d['muscles'][mid] = lst; del d['motions'][key]
                 if ok: return g
     print('  no glide clears', mid)
@@ -144,11 +156,13 @@ def main():
     JJ = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['joints']
     girdle, ac = JJ['acromioclavicular_r']['moving'], np.array(JJ['acromioclavicular_r']['pivot'])
     scp = np.array(json.load(open(os.path.join(ROOT, 'content', 'joints.json')))['motions']['sternoclavicular_elevation']['pivot'])
-    for L in (sys.argv[1:] or LAYERS):
+    args, only, seen = sys.argv[1:], None, {}
+    if '--muscle' in args: i = args.index('--muscle'); only = set(args[i + 1].split(',')); args = args[:i] + args[i + 2:]
+    for L in (args or LAYERS):
         p = os.path.join(ROOT, 'content', L, 'motions.json')
         if not os.path.exists(p): continue
         d = json.load(open(p))
-        clean(d)
+        clean(d, only)
         # the ribs of both sides meet at the sternum: a rib muscle of one side plays the ribs of both sides, and its
         # fellow of the other side, sharing the movement, squeezes with it
         for mid in list(d.get('muscles', {})):
@@ -159,8 +173,16 @@ def main():
             if mine and theirs: d['muscles'][mid] += [x for x in theirs if x not in d['muscles'][mid]]
         n = 0
         for mid, lst in d.get('muscles', {}).items():
+            if only and mid not in only: continue
             sc = (d.get('scale') or {}).get(mid, 1)
-            T = C.plan(d, mid, 1, sc)
+            # (the same movement as an earlier muscle's: the same moves)
+            key, base = (json.dumps(sorted(lst)), sc), mid.replace('muscle.', '')
+            if key in seen:
+                d.setdefault('joints', {})['sternum'] = seen[key][1]
+                for k, m in seen[key][0].items(): d['motions'][f'sternum_follow__{base}_{k}'] = m; d['muscles'][mid] = d['muscles'][mid] + [f'sternum_follow__{base}_{k}']
+                n += 1
+                continue
+            T = C.plan(d, d['muscles'][mid], 1, sc)
             if not any(k in T for k in E): continue
             I = np.eye(4)
             P = np.vstack([E[k] for k in E])
@@ -176,7 +198,6 @@ def main():
             ang = float(np.degrees(np.linalg.norm(rv)))
             if ang < 0.02 and np.linalg.norm(dv) < 0.0002: continue
             ax = rv / np.linalg.norm(rv) if np.linalg.norm(rv) > 1e-12 else np.array([1.0, 0, 0])
-            base = mid.replace('muscle.', '')
             d.setdefault('joints', {})['sternum'] = {'pivot': [round(float(x), 5) for x in c], 'axis': [1.0, 0.0, 0.0], 'along': [0.0, -1.0, 0.0],
                                                      'band': 0.02, 'order': 99}
             name = {'vi': 'xương ức đi theo các xương sườn', 'en': 'the sternum carried by the ribs'}
@@ -207,6 +228,7 @@ def main():
                 d['motions'][f'sternum_follow__{base}_glide'] = g
                 d['muscles'][mid].append(f'sternum_follow__{base}_glide')
                 print('  glides', mid, g['axis'], g['to'])
+            seen[key] = ({k.rsplit('_', 1)[1]: d['motions'][k] for k in d['muscles'][mid] if k.startswith(FOLLOW[0])}, d['joints']['sternum'])
             n += 1
         json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(L, 'sternum follows in', n)

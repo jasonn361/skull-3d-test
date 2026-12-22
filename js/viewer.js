@@ -81,19 +81,24 @@ const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
+// (what goes see-through for a Play lies in many layers over its muscle: all of them together take no more than this share
+// of the muscle's colour, and one alone is drawn with at most FRONT_ALPHA. What the muscle pulls along is to be seen moving:
+// it takes more, and keeps its lines)
+const FRONT_TAKES = 0.3, FRONT_ALPHA = 0.13, LED_TAKES = 0.5;
 // a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
 // cartilage parts (the larynx) are switched with the bones
 export const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
-const fadeMats = new Map();
-function fadeMaterial( hex ) {
-  if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
+const fadeMats = new Map(), frontAlpha = { value: FRONT_ALPHA }, ledAlpha = { value: LED_TAKES };
+function fadeMaterial( hex, front = '' ) {   // (front: 'front' or 'led', see setSeeThrough)
+  const key = hex + '|' + front;
+  if ( fadeMats.has( key ) ) return fadeMats.get( key );
   const m = new THREE.ShaderMaterial( {
-    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: { value: FADE_ALPHA } },
+    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: front === 'led' ? ledAlpha : front ? frontAlpha : { value: FADE_ALPHA } },
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), uAlpha + 0.22 * f * f );\n#include <colorspace_fragment>\n}',
-    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), ' + ( front ? 'uAlpha * ( 1.0 + 2.0 * f * f )' : 'uAlpha + 0.22 * f * f' ) + ' );\n#include <colorspace_fragment>\n}',
+    transparent: true, depthWrite: false, side: front ? THREE.FrontSide : THREE.DoubleSide,
   } );
-  fadeMats.set( hex, m );
+  fadeMats.set( key, m );
   return m;
 }
 
@@ -1349,6 +1354,19 @@ export class Viewer {
     return true;
   }
 
+  // Parts that go see-through because they lie in front of a deep muscle that plays: a Map of part id -> a colour (null: the
+  // see-through layers' own), or null when the Play is over; layers: how many of them lie over the muscle on average; led:
+  // { ids, layers }, those among them that the muscle pulls along. Nothing is hidden by it, and no choice of the person is changed.
+  setSeeThrough( parts, layers = 1, led = null ) {
+    const next = parts?.size ? parts : null, key = ( m ) => ( m ? [ ...m ].map( ( [ id, c ] ) => id + ( c || '' ) + ( m.led?.has( id ) ? '+' : '' ) ).sort().join() : '' );
+    const share = ( takes, n ) => 1 - Math.pow( 1 - takes, 1 / Math.max( 1, n ) );
+    if ( next ) { next.led = led?.ids; frontAlpha.value = Math.min( FRONT_ALPHA, share( FRONT_TAKES, layers ) ); ledAlpha.value = share( LED_TAKES, led?.layers ?? 1 ); }
+    if ( key( next ) === key( this.seeThrough ) ) return;
+    this.seeThrough = next;
+    this.applyVisibility();
+    this.requestRender( true );
+  }
+
   applyVisibility() {
     let shown = 0;
     for ( const p of this.parts.values() ) {
@@ -1357,16 +1375,19 @@ export class Viewer {
       const asked = !! this._asked?.has( p.def.id ); // (setAsked)
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
-      const faded = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
+      // (or what lies in front of a deep muscle while its Play runs: js/play_view.js; it counts as shown)
+      const front = show && ! asked && this.seeThrough?.has( p.def.id ) ? this.seeThrough.led?.has( p.def.id ) ? 'led' : 'front' : '', away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
         ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
-      p.mesh.visible = show;
-      if ( faded !== !! p.faded ) {
-        p.faded = faded;
-        p.mesh.material = faded ? fadeMaterial( p.def.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( p.def.layer ) ? '#B9A27A' : '#E9DFC6' ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
-        if ( faded ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
+      const faded = away || !! front, look = ! faded ? null : front && this.seeThrough.get( p.def.id ) || ( p.def.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( p.def.layer ) ? '#B9A27A' : '#E9DFC6' );
+      p.mesh.visible = show; p.away = away;
+      const as = look && look + front;
+      if ( faded !== !! p.faded || as !== ( p.fadedAs ?? null ) ) {
+        p.faded = faded; p.fadedAs = as;
+        p.mesh.material = faded ? fadeMaterial( look, front ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
+        if ( faded && front !== 'led' ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
         p.mesh.renderOrder = faded ? 2 : 0;
       }
-      if ( show && ! faded && ! p.aux ) shown ++;
+      if ( show && ! away && ! p.aux ) shown ++;
     }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
@@ -1433,7 +1454,7 @@ export class Viewer {
   _shownRadius() {
     let s = null;
     for ( const [ id, p ] of this.parts ) {
-      if ( ! p.mesh || ! p.mesh.visible || p.faded ) continue;
+      if ( ! p.mesh || ! p.mesh.visible || p.away ) continue;
       const g = p.mesh.geometry;
       if ( ! g.boundingSphere ) g.computeBoundingSphere();
       if ( ! g.boundingSphere || g.boundingSphere.isEmpty() ) continue;
@@ -1794,7 +1815,7 @@ export class Viewer {
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
     return true;
   }
-  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.faded ) n ++; return n; }
+  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.away ) n ++; return n; }
   // triangles of the parts shown, per level (from the manifest), for the detail governor
   shownTriangles() {
     const t = { low: 0, medium: 0, full: 0 };
@@ -2781,7 +2802,7 @@ export class Viewer {
     if ( this.stressCount !== 1 ) return null;
     let one = null;
     for ( const [ k, p ] of this.parts ) {
-      if ( ! p.mesh || ! p.mesh.visible || p.faded ) continue;
+      if ( ! p.mesh || ! p.mesh.visible || p.away ) continue;
       if ( one ) return null;
       one = k;
     }
@@ -2813,7 +2834,7 @@ export class Viewer {
   // surface points of the parts shown, for framing them together: one part as _partPoints, several
   // up to about 6000 in all (every part thinned by the same stride, so in proportion to its size)
   _shownPoints() {
-    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.faded && ! p.missing );
+    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.away && ! p.missing );
     if ( ! shown.length ) return null;
     if ( shown.length === 1 ) return this._partPoints( shown[ 0 ][ 0 ] );
     let total = 0;

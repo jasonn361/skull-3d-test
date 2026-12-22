@@ -38,6 +38,14 @@ export class LandmarkCurves {
     this._rebuild();
   }
 
+  // (the lines step back while their muscle plays in red: js/feat_landmarks.js)
+  setQuiet( on ) {
+    if ( !! this.quiet === !! on ) return;
+    this.quiet = !! on;
+    for ( const item of this.shown.values() ) item.group.visible = ! this.quiet;
+    this.viewer.requestRender?.();
+  }
+
   _clear() {
     for ( const item of this.shown.values() ) {
       item.group.removeFromParent();
@@ -79,6 +87,7 @@ export class LandmarkCurves {
         group.add( inkMesh, tube, pick );
       }
       group.userData.landmarkCurve = id;
+      group.visible = ! this.quiet;
       mesh.add( group );
       this.shown.set( id, { group, mat, ink, level, picks, marks } );
     }
@@ -105,7 +114,7 @@ export class LandmarkCurves {
   hit( x, y ) {
     const picks = [];
     for ( const item of this.shown.values() ) picks.push( ...item.picks );
-    if ( ! picks.length ) return null;
+    if ( ! picks.length || this.quiet ) return null;
     const viewer = this.viewer;
     const rect = viewer.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2( ( x - rect.left ) / rect.width * 2 - 1, - ( y - rect.top ) / rect.height * 2 + 1 );

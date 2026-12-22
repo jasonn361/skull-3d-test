@@ -1,15 +1,17 @@
 """No bone passes through another bone while a muscle's Play runs (2026-12-19, the person: "some animations like
 the fingers are clipping with each other").
 
-For every muscle in every content/<layer>/motions.json, the bones are turned the way js/muscle_motion.js turns them
+For every muscle in every content/<layer>/motions.json, and every group of muscles that has a Play of its own there
+("plays", tools/motions/groups.py), the bones are turned the way js/muscle_motion.js turns them
 (its motions in joint order, furthest out first; angle = (from + (to - from) * t) * scale) at t = 0, 0.1 .. 1. At each
 step, for each moved bone and each other bone whose boxes meet, the moved bone's surface points that lie inside the
 other bone are found and their depth measured. Bones already touching at rest (joint surfaces) may keep that overlap;
 a pair fails when its depth grows more than TOL past its depth at rest.
 
-usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID]    last line: "CLIP CHECK: PASS|FAIL"
+usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID,ID]    last line: "CLIP CHECK: PASS|FAIL"
 """
-import json, sys, os, logging, re
+import json, sys, os, logging, multiprocessing, re
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')   # (small matrices: more threads only wait for one another)
 logging.getLogger("trimesh").setLevel(logging.ERROR)
 import numpy as np, trimesh
 from scipy.spatial import cKDTree
@@ -49,9 +51,9 @@ def rot(p, axis, deg):
     return R
 
 
-def plan(data, mid, t, scale):
+def plan(data, motions, t, scale):
     """bone id -> 4x4 at t, the engine's way"""
-    ms = [dict(id=x, **data['motions'][x]) for x in data['muscles'].get(mid, []) if x in data['motions']]
+    ms = [dict(id=x, **data['motions'][x]) for x in motions if x in data['motions']]
     ms = [m for m in ms if m.get('joint') in data.get('joints', {}) and m.get('kind') != 'contract']
     ms.sort(key=lambda m: m.get('order', data['joints'][m['joint']].get('order', 0)))
     out = {}
@@ -62,7 +64,7 @@ def plan(data, mid, t, scale):
             M = trimesh.transformations.translation_matrix(np.asarray(m['slide']) * at)
         else:
             M = rot(np.asarray(m.get('pivot') or j['pivot']), m.get('axis') or j['axis'], at)
-        for b in m.get('moving') or j.get('moving') or []:
+        for b in carried(m, j):
             out[b] = M @ out[b] if b in out else M
     return out
 
@@ -174,69 +176,85 @@ def boxes(bones, T):
     return out
 
 
-def main():
-    args = sys.argv[1:]
-    only = None
-    if '--muscle' in args:
-        i = args.index('--muscle'); only = args[i + 1]; args = args[:i] + args[i + 2:]
-    layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
-    bones = load_bones(twins=True)
-    twins = {b for b, m in bones.items() if m.metadata.get('twin')}
-    probe = Probe(bones)
-    cart = Cartilages(bones)
-    rest_box = boxes(bones, {})
-    rest = {}
-    I = np.eye(4)
+def carried(m, j):
+    """the bones a motion moves (js/muscle_motion.js moving(): the left arm goes with the trunk as the right one does)"""
+    l = m.get('moving') or j.get('moving') or []
+    return l + [t for t in (re.sub(r'_r$', '_l', b) for b in l) if t in TWINS and t not in l] if 'manubrium' in l else l
+
+
+def worst_of(job):
+    """what runs into what, and how far, while these motions of a layer play; None: nothing does"""
+    layer, motions, sc = job
+    data, bones, probe, cart, I = DATA[layer], BONES, PROBE, CART, np.eye(4)
 
     def rest_depth(a, b):
         k = (a, b)
-        if k not in rest: rest[k] = (probe.depth(a, I, b, I), probe.near(a, b))
-        return rest[k]
+        if k not in REST: REST[k] = (probe.depth(a, I, b, I), probe.near(a, b))
+        return REST[k]
 
-    bad = 0; seen = {}
+    worst = None
+    for k in range(STEPS + 1):
+        T = plan(data, motions, k / STEPS, sc)
+        if not T: break
+        near = [b for b in bones if b not in TWINS] if TWINS.isdisjoint(T) else list(bones)   # (the left arm is there only for the Plays that move it)
+        bent = {c: cart.mesh(c, T) for c in cart.active(T)}
+        bx = boxes({b: bones[b] for b in T if b in bones and b not in bent}, T)
+        for c, m in bent.items(): bx[c] = (m.bounds[0], m.bounds[1])
+        for a in list(T) + [c for c in bent if c not in T]:
+            if a not in bones: continue
+            for b in near:
+                if b == a: continue
+                Tb = T.get(b, I)
+                if a not in bent and b not in bent and b in T and np.allclose(T[b], T[a], atol=1e-9): continue
+                lo1, hi1 = bx[a]; lo2, hi2 = bx[b] if b in bx else REST_BOX[b]
+                if np.any(lo1 > hi2) or np.any(lo2 > hi1): continue
+                r0, joint = rest_depth(a, b)
+                # bones that meet at rest (a joint's surfaces) may slide up to TOL deeper; bones apart at rest
+                # (two fingers, a bone and the ribs) must not meet by more than GAP
+                if a in bent or b in bent:
+                    Pa = bent[a].vertices if a in bent else trimesh.transform_points(probe.pts[a], T.get(a, I))
+                    if b in bent: d = depth_world(Pa, bent[b]) - r0
+                    else: d = depth_world(trimesh.transform_points(Pa, np.linalg.inv(Tb)), bones[b]) - r0  # (b's own mesh: its ray cache kept)
+                else:
+                    d = probe.depth(a, T[a], b, Tb) - r0
+                if d > (TOL if joint else GAP) and (worst is None or d > worst[0]): worst = (d, a, b, k / STEPS)
+    return worst and '%s goes %.1f mm into %s at t=%.1f' % (worst[1], worst[0] * 1000, worst[2], worst[3])
+
+
+BONES, TWINS, PROBE, CART, REST_BOX, DATA, REST = {}, set(), None, None, {}, {}, {}
+
+
+def main():
+    global PROBE, CART
+    args, only = sys.argv[1:], None
+    if '--muscle' in args:
+        i = args.index('--muscle'); only = set(args[i + 1].split(',')); args = args[:i] + args[i + 2:]
+    layers = args or ['lower_limb_muscles', 'upper_limb_muscles', 'neck_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles']
+    BONES.update(load_bones(twins=True))
+    TWINS.update(b for b, m in BONES.items() if m.metadata.get('twin'))
+    PROBE, CART = Probe(BONES), Cartilages(BONES)
+    REST_BOX.update(boxes(BONES, {}))
+    todo = []
     for layer in layers:
-        data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
-        shard = os.environ.get('SHARD')  # i/n: every n-th muscle from the i-th (to run in parallel)
-        for x, mid in enumerate(sorted(data.get('muscles', {}))):
-            if only and mid != only: continue
-            if shard and x % int(shard.split('/')[1]) != int(shard.split('/')[0]): continue
-            sc = (data.get('scale') or {}).get(mid, 1)
-            key = (json.dumps(sorted(data['muscles'][mid])), sc)
-            if key in seen:  # same motions, same result (the two sides share none; muscles with one action share it)
-                if seen[key]: bad += 1; print('FAIL', layer, mid, seen[key])
-                continue
-            worst = None
-            for k in range(STEPS + 1):
-                T = plan(data, mid, k / STEPS, sc)
-                if not T: break
-                near = [b for b in bones if b not in twins] if twins.isdisjoint(T) else list(bones)   # (the left arm is there only for the Plays that move it)
-                bent = {c: cart.mesh(c, T) for c in cart.active(T)}
-                world = lambda x: bent[x] if x in bent else None
-                bx = boxes({b: bones[b] for b in T if b in bones and b not in bent}, T)
-                for c, m in bent.items(): bx[c] = (m.bounds[0], m.bounds[1])
-                for a in list(T) + [c for c in bent if c not in T]:
-                    if a not in bones: continue
-                    for b in near:
-                        if b == a: continue
-                        Tb = T.get(b, I)
-                        if a not in bent and b not in bent and b in T and np.allclose(T[b], T[a], atol=1e-9): continue
-                        lo1, hi1 = bx[a]; lo2, hi2 = bx[b] if b in bx else rest_box[b]
-                        if np.any(lo1 > hi2) or np.any(lo2 > hi1): continue
-                        r0, joint = rest_depth(a, b)
-                        # bones that meet at rest (a joint's surfaces) may slide up to TOL deeper; bones apart at rest
-                        # (two fingers, a bone and the ribs) must not meet by more than GAP
-                        if a in bent or b in bent:
-                            Pa = bent[a].vertices if a in bent else trimesh.transform_points(probe.pts[a], T.get(a, I))
-                            if b in bent: d = depth_world(Pa, bent[b]) - r0
-                            else: d = depth_world(trimesh.transform_points(Pa, np.linalg.inv(Tb)), bones[b]) - r0  # (b's own mesh: its ray cache kept)
-                        else:
-                            d = probe.depth(a, T[a], b, Tb) - r0
-                        if d > (TOL if joint else GAP) and (worst is None or d > worst[0]): worst = (d, a, b, k / STEPS)
-            msg = None
-            if worst: msg = '%s goes %.1f mm into %s at t=%.1f' % (worst[1], worst[0] * 1000, worst[2], worst[3])
-            seen[key] = msg
-            if msg: bad += 1; print('FAIL', layer, mid, msg)
-            else: print('ok  ', layer, mid)
+        DATA[layer] = data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
+        plays = {mid: (l, [mid]) for mid, l in data.get('muscles', {}).items()}
+        plays |= {g: (p['motions'], p['acting']) for g, p in (data.get('plays') or {}).items()}
+        for mid in sorted(plays):
+            if only and mid not in only: continue
+            motions, acting = plays[mid]
+            sc = [data['scale'][m] for m in acting if (data.get('scale') or {}).get(m)]
+            todo.append((layer, mid, (layer, tuple(motions), min(sc or [1]))))
+    # a muscle of the trunk takes a minute or more: as many side by side as there are cores (JOBS=n: n of them)
+    # (the same motions, the same result: worked out once)
+    jobs = list(dict.fromkeys(job for *_, job in todo))
+    n = min(int(os.environ.get('JOBS') or os.cpu_count() or 1), len(jobs)) or 1
+    out, bad = {}, 0
+    with multiprocessing.get_context('fork').Pool(n) as pool:
+        got = zip(jobs, pool.imap(worst_of, jobs))
+        for layer, mid, job in todo:
+            while job not in out: done, msg = next(got); out[done] = msg
+            if out[job]: bad += 1
+            print('FAIL' if out[job] else 'ok  ', layer, mid, *([out[job]] if out[job] else []), flush=True)
     print('%d failing' % bad)
     print('CLIP CHECK: ' + ('FAIL' if bad else 'PASS'))
     sys.exit(1 if bad else 0)

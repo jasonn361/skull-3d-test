@@ -141,18 +141,22 @@ def main():
             if miss:
                 problems.append((rid, eid, miss))
     # (2026-12-19) no joint turns past its range and no bone spins (tools/motions/range_check.py)
-    import subprocess
-    rc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/motions/range_check.py')], capture_output=True, text=True)
-    if rc.returncode:
-        print(rc.stdout.strip())
-        problems.append(('motions', 'range', ['joint turns within range']))
     # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
     # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
-    if not os.environ.get('NO_CLIP'):
-        cc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/motions/clip_check.py')], capture_output=True, text=True)
-        if cc.returncode:
-            print('\n'.join(l for l in cc.stdout.splitlines() if l.startswith(('FAIL', 'CLIP'))))
-            problems.append(('motions', 'clip', ['no bone runs into another']))
+    import subprocess
+    # (2026-12-22) and several layers together play the same as each on its own (tools/motions/merge_check.py)
+    checks = [('range', 'joint turns within range'), ('merge', 'the same Play in a view of several layers'), ('clip', 'no bone runs into another')]
+    for name, what in checks[:-1] if os.environ.get('NO_CLIP') else checks:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, f'tools/motions/{name}_check.py')], capture_output=True, text=True)
+        if not r.returncode:
+            continue
+        if f'{name.upper()} CHECK:' in r.stdout:
+            print('\n'.join(l for l in r.stdout.splitlines() if l.startswith(('FAIL', 'OVER', name.upper()))))
+            problems.append(('motions', name, [what]))
+        else:   # (it stopped before it could check anything, as a rule for want of a Python package: that is no fault of a Play)
+            print(f'tools/motions/{name}_check.py did not run: ' + (r.stderr.strip().splitlines() or ['no message'])[-1])
+            print('  it needs: pip install numpy scipy trimesh embreex')
+            problems.append(('motions', name, [f'a result: the check "{what}" did not run']))
     if problems:
         by = {}
         for rid, eid, miss in problems:
