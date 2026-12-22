@@ -329,7 +329,9 @@ export function vietnameseOnScreen( page ) {
 export function textProblems( page, proper ) {
   return page.evaluate( ( proper ) => {
     const P = new Set( proper );
-    const RAW = /\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b|\b[a-z]+\.[a-z]+(?:_[a-z0-9]+)+\b/;
+    // a code id or key: snake_case (show_all), a dotted id (muscle.rectus_femoris), and a dotted id whose
+    // underscores a builder turned into spaces ("... vào cartilage.costal 5": 22 landmark names, 2026-12-22)
+    const RAW = /\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b|\b[a-z]+\.[a-z]+(?:_[a-z0-9]+)+\b|(?<![\p{L}\p{N}_.@/-])[a-z]{3,}\.[a-z]{3,}(?![\p{L}\p{N}_./-])/u;
     const ROMAN = /^(?=[IVXLC])M*(C[MD]|D?C{0,3})(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$/;
     const WORD = /[\p{L}][\p{L}\p{M}'’]*/gu;
     const okCap = ( w ) => w.length === 1 || w === w.toUpperCase() || ROMAN.test( w ) || /\p{Lu}.*\p{Lu}/u.test( w ) || P.has( w ) || P.has( w.replace( /['’]s$/, '' ) );

@@ -31,6 +31,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'pelvis'))
 from geom import region_from_field, region_area_mm2, field_of_mark, r5  # noqa: E402
+sys.path.insert(0, HERE)
+import attach_names  # noqa: E402  (the names of the attachment landmarks: no model work, so it has its own check)
 
 TAG = 'made by tools/soft_landmarks/build.py'
 LEVELS = ('full', 'medium', 'low')
@@ -433,8 +435,7 @@ def build(rid, work):
                     continue
                 bc = C.get(content_id(bone)) or {}
                 bvi, ben = bone_names(content_id(bone))
-                pieces.append((f'{entity}.attachment_{content_id(bone)}',
-                               (f'chỗ bám {lower_first(mvi)} vào {bvi}', f'attachment of {lower_first(men)} to the {ben}'),
+                pieces.append((f'{entity}.attachment_{content_id(bone)}', attach_names.attachment_names(mvi, men, bvi, ben),
                                'core', f, [], 'contact'))
         for h in SUB.get(part, []) + SUB.get(entity, []):
             f = head_fields(rid, part, h['source_object'], work)
@@ -476,20 +477,10 @@ def build(rid, work):
     return report, len(cards)
 
 
-BONE_CARDS = {}
-
-
 def bone_names(cid):
-    if not BONE_CARDS:
-        for rid in BONE_REGIONS:
-            p = os.path.join(ROOT, 'content', rid, 'cards.json')
-            if os.path.exists(p):
-                for c in read(f'content/{rid}/cards.json')['cards']:
-                    BONE_CARDS.setdefault(c['id'], c)
-    c = BONE_CARDS.get(cid)
-    if not c:
-        return cid.replace('_', ' '), cid.replace('_', ' ')
-    return lower_first(c['names']['vi']), lower_first(c['names']['en'])
+    # the app's own names of the part (its card's, else its entity's: the costal cartilages have no card each);
+    # never its id: a part with no name stops the build (attach_names.py, 2026-12-22)
+    return attach_names.bone_names(cid, BONE_REGIONS)
 
 
 def main():
