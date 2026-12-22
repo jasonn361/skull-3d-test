@@ -997,7 +997,7 @@ export class Viewer {
           p.mesh = new THREE.Mesh( g, this.fallback ? p.toonMat : p.mat );
           p.mesh.userData.partId = id;
           p.mesh.matrixAutoUpdate = false;
-          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth' );
+          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth', p.def.layer === 'nerve' || p.def.layer === 'vessel' );
           p.mesh.layers.enable( ID_LAYER );
           p.hullMesh = new THREE.Mesh( g, p.hullMat );
           p.hullMesh.layers.set( HULL_LAYER );
