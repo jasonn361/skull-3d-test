@@ -4,7 +4,11 @@
 // 2026-12-22: 71 of 158 parts of the leg were shown from a side where others cover them.)
 // The surfaces are taken as dots spread evenly over them, and looked at from ROUND sides at three heights as small
 // pictures: a dot of the part shows where no other part drawn has a dot in front of it.
+// In a view of both halves of the body the way from its middle to the part is the side the part lies on. That side stays
+// where the part shows well enough, and before it is left the side found is looked at once more with the triangles
+// themselves (look of js/play_view.js): the dots have gaps, and a part that lies deep shows through them.
 import * as THREE from 'three';
+import { look as seen } from './play_view.js';
 
 const DOT = 0.004;              // (metres) what is drawn has one dot for each square of this size
 const FINEST = 0.004, COARSEST = 0.01, CELLS = 12;   // (metres) the pictures' cells: the part is so many of them long, within these sizes
@@ -14,6 +18,8 @@ const ROUND = 16, STEP = 2 * Math.PI / ROUND;
 const FRONT = 0.25;             // seen about as well from two sides (a lone bone): from the front
 const STRAIGHT = 0.6;           // a part in the body's midline is seen straight from the front, or from behind, when at least this share shows there of what shows from its best side
 const ENOUGH = 0.5;             // the usual side stays when at least this share shows there of what shows from the best one
+const OPEN = 0.2;               // ... and it is left only for a side where at least this share of the part really shows
+const SURE = 0.003, LEAST = 24, MOST = 96;   // the look that makes sure of it: its cells (metres), and how many of them the part is long
 
 const kept = new WeakMap();     // the dots of a model at one level of detail
 
@@ -40,7 +46,8 @@ function dotsOf( g, each ) {
 const boxOf = ( at, box = new THREE.Box3(), v = new THREE.Vector3() ) => { for ( let i = 0; i < at.length; i += 6 ) box.expandByPoint( v.fromArray( at, i ) ); return box; };
 const along = ( p, i, a ) => p[ i ] * a.x + p[ i + 1 ] * a.y + p[ i + 2 ] * a.z;
 
-// ids: the part, or several looked at together; usual: a side that stays as long as the part shows well enough from there.
+// ids: the part, or several looked at together; usual: a side that stays as long as the part shows well enough from there,
+// and when no other side really shows more of it (a part that lies deep).
 // { theta, phi } in the section's frame, within its phiClamp; null when nothing of the part can be seen.
 // (Everything counts where it lies at rest, also the layers that go see-through for the part selected before.)
 export function openSide( viewer, ids, usual = null ) {
@@ -99,8 +106,21 @@ export function openSide( viewer, ids, usual = null ) {
   let best = null, most = 0;
   const halves = shows.slice( 0, ROUND ).map( ( _, k ) => half( k ) );
   halves.forEach( ( h, k ) => { const s = h.sum * ( 1 + FRONT * Math.cos( k * STEP ) ); if ( s > most ) { most = s; best = h; } } );
-  if ( best && Math.abs( box.min.x + box.max.x ) < 0.15 * ( box.max.x - box.min.x ) ) {
-    for ( const k of [ 0, ROUND / 2 ] ) if ( halves[ k ].sum >= STRAIGHT ** 3 * best.sum ) return { theta: k * STEP, phi: halves[ k ].phi };
+  if ( ! best ) return null;
+  let side = { theta: best.theta, phi: best.phi };
+  if ( Math.abs( box.min.x + box.max.x ) < 0.15 * ( box.max.x - box.min.x ) ) {
+    for ( const k of [ 0, ROUND / 2 ] ) if ( halves[ k ].sum >= STRAIGHT ** 3 * best.sum ) { side = { theta: k * STEP, phi: halves[ k ].phi }; break; }
   }
-  return best && { theta: best.theta, phi: best.phi };
+  // The usual side is left only for one where the part really shows, and twice as much of it: the dots let a part that
+  // lies deep be seen through the gaps between them (a sheet with one dot a cell has holes in a third of its cells; in the
+  // skull with all its layers 70 parts inside the voice box and the eye sockets left their side for nothing). So the two
+  // sides are looked at once more, triangle by triangle, as a Play's view is found (fine cells: the ligaments inside the
+  // joints of the ribs' heads are twelve bands of a few millimetres along the whole chest).
+  if ( usual ) {
+    const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, eye = ( s ) => new THREE.Vector3().setFromSphericalCoords( 1, s.phi, s.theta ).applyQuaternion( viewer.frameQi );
+    const cells = THREE.MathUtils.clamp( Math.ceil( Math.max( ...box.getSize( new THREE.Vector3() ).toArray() ) / SURE ), LEAST, MOST );
+    const there = seen( viewer, ids, eye( side ), drawn, cells );
+    if ( there.shown < OPEN * there.own || seen( viewer, ids, eye( usual ), drawn, cells ).shown >= ENOUGH * there.shown ) return usual;
+  }
+  return side;
 }

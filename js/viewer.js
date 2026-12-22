@@ -3008,8 +3008,9 @@ export class Viewer {
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
-  // side ({ theta, phi }; without it the side they can be seen from, js/side.js): { theta, phi, radius, target }
-  poseOf( ids, side = null ) {
+  // side ({ theta, phi }; without it the side they can be seen from, js/side.js, or with open: false the side they lie on,
+  // whatever covers them there): { theta, phi, radius, target }
+  poseOf( ids, side = null, { open = true } = {} ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const all = one ? null : this._pointsOf( ids );
@@ -3031,8 +3032,8 @@ export class Viewer {
       // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
       // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind.
       const limb = Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
-      const open = ! fixed && openSide( this, ids, limb ? null : { theta: flip * theta, phi } );
-      if ( open ) { theta = flip * open.theta; phi = open.phi; }
+      const seen = open && ! fixed && openSide( this, ids, limb ? null : { theta: flip * theta, phi } );
+      if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
     // sphere: a set share of the free area, the distance kept within the section's limits, so a

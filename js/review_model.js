@@ -261,7 +261,9 @@ export class ReviewModel {
   // (not for a "tap it" question, where that would point at the answer).
   frameSeen( ids, { ms = 350, closer = false } = {} ) {
     const v = this.viewer, cut = v.section.selectFocus; // a cut view: framed and turned as its builder set for each part
-    const usual = v.poseOf( ids );
+    // (the way from the middle of the view to the part, not the side a pick finds, js/side.js: the six views are tried from
+    // here, and a part deep in a joint is asked from the side it lies on)
+    const usual = v.poseOf( ids, null, { open: false } );
     // a small bone is asked with its neighbours in view (a selection frames it closer)
     const far = ( pose ) => ( cut ? pose : { ...pose, radius: Math.max( pose.radius, SEEN_MIN_DISTANCE ) } );
     const eyeOf = ( pose ) => v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
