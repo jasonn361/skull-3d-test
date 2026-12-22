@@ -29,16 +29,16 @@
     ],
     "max": [
      0.021823,
-     1.507436,
+     1.507435,
      0.034484
     ]
    }
   },
   "medium": {
    "file": "models/larynx_ligaments/ligaments_medium.glb",
-   "triangles": 3452,
-   "vertices": 1762,
-   "bytes": 151580,
+   "triangles": 3432,
+   "vertices": 1752,
+   "bytes": 150860,
    "bbox": {
     "min": [
      -0.021822,
@@ -47,16 +47,16 @@
     ],
     "max": [
      0.021823,
-     1.507436,
+     1.507435,
      0.034484
     ]
    }
   },
   "full": {
    "file": "models/larynx_ligaments/ligaments_full.glb",
-   "triangles": 6196,
-   "vertices": 3134,
-   "bytes": 250492,
+   "triangles": 6140,
+   "vertices": 3106,
+   "bytes": 248472,
    "bbox": {
     "min": [
      -0.021822,
@@ -65,7 +65,7 @@
     ],
     "max": [
      0.021823,
-     1.507436,
+     1.507435,
      0.034484
     ]
    }
@@ -81,29 +81,29 @@
    "triangles": {
     "low": 456,
     "medium": 888,
-    "full": 1532
+    "full": 1508
    },
    "vertices": {
     "low": 228,
     "medium": 444,
-    "full": 766
+    "full": 754
    },
    "bbox": {
     "min": [
      -0.021031,
      1.485561,
-     0.001598
+     0.001576
     ],
     "max": [
      0.021039,
-     1.507436,
-     0.032824
+     1.507435,
+     0.032823
     ]
    },
    "center": [
     4e-06,
     1.496498,
-    0.017211
+    0.0172
    ]
   },
   {
@@ -279,13 +279,13 @@
    ],
    "triangles": {
     "low": 84,
-    "medium": 236,
-    "full": 460
+    "medium": 216,
+    "full": 428
    },
    "vertices": {
     "low": 42,
-    "medium": 118,
-    "full": 230
+    "medium": 108,
+    "full": 214
    },
    "bbox": {
     "min": [
@@ -296,13 +296,13 @@
     "max": [
      0.009087,
      1.460818,
-     0.017727
+     0.017295
     ]
    },
    "center": [
     -6e-06,
     1.457139,
-    0.010352
+    0.010136
    ]
   },
   {
