@@ -802,6 +802,8 @@ const SECTION_TEXT = {
   np_photo_failed: {"vi": "Không mở được ảnh này.", "en": "This photo could not be opened."},
   np_pic_full: {"vi": "Trang đã có đủ 3 hình", "en": "This page has 3 pictures already"},
   np_pic_max: {"vi": "Mỗi trang tối đa {n} hình", "en": "At most {n} pictures a page"},
+  np_pic_no_room: {"vi": "Trang này không còn chỗ trống cho hình.", "en": "This page has no free space for a picture."},
+  np_drawn_kept: {"vi": "Nét vừa vẽ vẫn ở trên mô hình 3D.", "en": "What you drew stays on the 3D model."},
   np_pic_failed: {"vi": "Chưa thêm được hình. Thử lại sau.", "en": "The picture could not be added. Try again later."},
   np_pic_alt: {"vi": "Hình phần này trên mô hình 3D", "en": "Picture of this part on the 3D model"},
   np_pic_missing: {"vi": "Không mở được hình này", "en": "This picture could not be opened"},

@@ -1960,14 +1960,18 @@ export class Ink {
   insideRecs(b) { return b ? this._inside(b) : []; }
   // 2026-12-17: a stroke drawn elsewhere (the notes' split / full 3D view) put on the page with the
   // pen's or highlighter's current colour and width: one ordinary stroke, one undo step
-  addStroke(points, hl) {
+  // (look: { colour, width } it was drawn with, when that is not the pen's now)
+  addStroke(points, hl, look) {
     if (!points || points.length < 1 || this.count >= K.MAX_STROKES) return null;
-    const sel = this.sel[hl ? 'highlighter' : 'pen'];
-    const stroke = { hlc: this.stamp(), tool: hl ? 'highlighter' : 'pen', colour: sel.c, width: sel.w, smooth: K.SMOOTH, press: false,
+    const { colour, width } = look || this.penNow(hl);
+    const stroke = { hlc: this.stamp(), tool: hl ? 'highlighter' : 'pen', colour, width, smooth: K.SMOOTH, press: false,
       points: points.map((p, i) => ({ x: q4(clamp(p.x, 0, this.sheet.w)), y: q4(clamp(p.y, 0, this.sheet.h)), p: 0.5, t: Math.max(0, Math.round(p.t != null ? p.t : i * 8)) })) };
     for (let i = 1; i < stroke.points.length; i++) if (stroke.points[i].t < stroke.points[i - 1].t) stroke.points[i].t = stroke.points[i - 1].t;
     return this._commit(stroke);
   }
+  penNow(hl) { const sel = this.sel[hl ? 'highlighter' : 'pen']; return { colour: sel.c, width: sel.w }; }
+  // a stroke that is not on the page (nor stored), for paintRec: look { hl, colour, width }
+  looseRec(points, look) { return this._mkRec({ hlc: '', tool: look.hl ? 'highlighter' : 'pen', colour: look.colour, width: look.width, smooth: K.SMOOTH, press: false, points: points.map(p => ({ ...p, p: 0.5 })) }); }
   penLook(hl) { const sel = this.sel[hl ? 'highlighter' : 'pen'], tab = hl ? PALETTE.highlighter : PALETTE.pen; return { col: tab.colours[sel.c] || tab.colours[0], W: tab.widths[sel.w] != null ? tab.widths[sel.w] : tab.widths[hl ? 0 : 1], alpha: hl ? K.HL_ALPHA : 1 }; }
   // the box from was made the size of to: the strokes inside it are stretched with it (one undo step)
   reshape(from, to, boxAct) {
