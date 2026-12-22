@@ -222,6 +222,629 @@
     "en": "transverse arytenoid"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "muscle.sternocleidomastoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ ức đòn chũm",
+    "en": "sternocleidomastoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.omohyoid",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ vai móng",
+    "en": "omohyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.scalenus_anterior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ bậc thang trước",
+    "en": "scalenus anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.longus_colli",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ dài cổ",
+    "en": "longus colli"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_capitis_lateralis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thẳng đầu bên",
+    "en": "rectus capitis lateralis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_capitis_posterior_minor",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thẳng đầu sau bé",
+    "en": "rectus capitis posterior minor"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.obliquus_capitis_superior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chéo đầu trên",
+    "en": "obliquus capitis superior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.obliquus_capitis_inferior",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ chéo đầu dưới",
+    "en": "obliquus capitis inferior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.body",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "thân xương hàm dưới",
+    "en": "body of mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm dưới",
+    "en": "mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "manubrium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "cán ức",
+    "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "clavicle.sternal_end",
+   "layer": "bone",
+   "external": true,
+   "part": "clavicle",
+   "names": {
+    "vi": "đầu ức",
+    "en": "sternal end"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "clavicle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đòn",
+    "en": "clavicle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mastoid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm chũm",
+    "en": "mastoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.superior_nuchal_line",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "đường gáy trên",
+    "en": "superior nuchal line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.body",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "thân xương móng",
+    "en": "body of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương móng",
+    "en": "hyoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scapula.superior_border",
+   "layer": "bone",
+   "external": true,
+   "part": "scapula",
+   "names": {
+    "vi": "bờ trên",
+    "en": "superior border"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scapula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương vai",
+    "en": "scapula"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn I",
+    "en": "costal cartilage 1"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.thyroid_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn giáp",
+    "en": "thyroid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.greater_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "sừng lớn xương móng",
+    "en": "greater horn of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.anterior_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "củ trước mỏm ngang đốt sống cổ",
+    "en": "anterior tubercle of the transverse process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ IV",
+    "en": "C4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6.carotid_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c6",
+   "names": {
+    "vi": "củ cảnh",
+    "en": "carotid tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VI",
+    "en": "C6 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.body",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "thân đốt sống ngực",
+    "en": "body of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.anterior_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "củ trước đốt đội",
+    "en": "anterior tubercle of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt đội",
+    "en": "atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.body",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "thân đốt trục",
+    "en": "body of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt trục",
+    "en": "axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.basilar_part",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "phần nền xương chẩm",
+    "en": "basilar part of occipital bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.lateral_mass",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "khối bên đốt đội",
+    "en": "lateral mass of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "mỏm ngang đốt đội",
+    "en": "transverse process of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.condyle",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "lồi cầu chẩm",
+    "en": "occipital condyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1.scalene_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_1",
+   "names": {
+    "vi": "củ cơ bậc thang trước",
+    "en": "scalene tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn I",
+    "en": "first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mỏm ngang đốt trục",
+    "en": "transverse process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VII",
+    "en": "transverse process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VII",
+    "en": "C7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.posterior_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "củ sau mỏm ngang đốt sống cổ",
+    "en": "posterior tubercle of the transverse process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_1.body",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_1",
+   "names": {
+    "vi": "thân sườn I",
+    "en": "body of the first rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2.body",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_2",
+   "names": {
+    "vi": "thân sườn II",
+    "en": "body of the second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn II",
+    "en": "second rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.spinous_process",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mỏm gai đốt trục",
+    "en": "spinous process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.inferior_nuchal_line",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "đường gáy dưới",
+    "en": "inferior nuchal line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas.posterior_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "atlas",
+   "names": {
+    "vi": "củ sau đốt đội",
+    "en": "posterior tubercle of the atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone.pterygoid_hamulus",
+   "layer": "bone",
+   "external": true,
+   "part": "sphenoid_bone",
+   "names": {
+    "vi": "móc chân bướm",
+    "en": "pterygoid hamulus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sphenoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bướm",
+    "en": "sphenoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible.mylohyoid_line",
+   "layer": "bone",
+   "external": true,
+   "part": "mandible",
+   "names": {
+    "vi": "đường hàm – móng",
+    "en": "mylohyoid line"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone.pharyngeal_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "occipital_bone",
+   "names": {
+    "vi": "củ hầu",
+    "en": "pharyngeal tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hyoid_bone.lesser_horn",
+   "layer": "bone",
+   "external": true,
+   "part": "hyoid_bone",
+   "names": {
+    "vi": "sừng nhỏ xương móng",
+    "en": "lesser horn of hyoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.cricoid_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn nhẫn",
+    "en": "cricoid cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.styloid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm trâm",
+    "en": "styloid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hard_palate",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "khẩu cái cứng",
+    "en": "hard palate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm trên",
+    "en": "maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "larynx.arytenoid_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn phễu",
+    "en": "arytenoid cartilage"
+   },
+   "vi_status": "checked"
   }
  ]
 }

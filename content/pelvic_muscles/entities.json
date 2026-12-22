@@ -131,6 +131,70 @@
    "members": [
     "muscle.external_anal_sphincter"
    ]
+  },
+  {
+   "id": "hip_bone.pubis",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "xương mu",
+    "en": "pubis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gai ngồi",
+    "en": "ischial spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "coccyx",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cụt",
+    "en": "coccyx"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischiopubic_ramus",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "ngành ngồi mu",
+    "en": "ischiopubic ramus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "ụ ngồi",
+    "en": "ischial tuberosity"
+   },
+   "vi_status": "checked"
   }
  ]
 }

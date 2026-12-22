@@ -197,8 +197,20 @@ class RelationsFeature {
   partOf( id ) {
     const entity = this.index.entity( id );
     if ( ! entity || entity.layer === 'joint' ) return null;
-    const part = modelPartId( this.index.boneOf( id ) || id, this.viewer.parts );
-    return part && ! this.viewer.parts.get( part )?.missing ? part : null;
+    return this.inModel( this.index.boneOf( id ) || id );
+  }
+
+  // a part of the model she can see. Not one that failed to load, nor a bone of another region that is there for
+  // the movements alone (viewer aux: the vertebrae in the view of the trunk muscles)
+  drawn( key ) {
+    const part = this.viewer.parts.get( key );
+    return !! part && ! part.missing && ! part.aux;
+  }
+
+  // the part of the model with this id, or its right or left one
+  inModel( id ) {
+    const key = modelPartId( id, this.viewer.parts );
+    return this.drawn( key ) ? key : null;
   }
 
   // the name of what a row's arrow opens: a whole by its card's name, a part by its own name (the bone a place is
@@ -317,14 +329,14 @@ class RelationsFeature {
   }
 
   // the parts of the page's model that a thing is: itself, or both sides of a pair
-  modelParts( id ) { return [ id, id + '_r', id + '_l' ].filter( ( key ) => this.viewer.parts.has( key ) && ! this.viewer.parts.get( key ).missing ); }
+  modelParts( id ) { return [ id, id + '_r', id + '_l' ].filter( ( key ) => this.drawn( key ) ); }
 
   // A space or a joint is painted on the bones it lies on (tools/joint_marks: one landmark card, a piece on each
   // bone): the landmark that opens it, on the card's own bone where it has a piece there, else on a bone of the
   // same side. Null: the page's model does not show it.
   markOf( id ) {
     const own = this.viewer.selected || '', side = own.match( /_[rl]$/ )?.[ 0 ] || '';
-    const list = ( this.landmarks?.byCard.get( id ) || [] ).filter( ( { part } ) => this.viewer.parts.has( part ) && ! this.viewer.parts.get( part ).missing );
+    const list = ( this.landmarks?.byCard.get( id ) || [] ).filter( ( { part } ) => this.drawn( part ) );
     return list.find( ( { part } ) => part === own ) || list.find( ( { part } ) => side && part.endsWith( side ) ) || list[ 0 ] || null;
   }
 
@@ -360,8 +372,8 @@ class RelationsFeature {
     const found = this.foundOf( id );
     if ( ! found ) return found;
     // (a bone that two regions hold, the hip bone of the pelvis and of the lower limb: the one of this view)
-    const here = modelPartId( found.part || found.id, this.viewer.parts );
-    if ( here && ! this.viewer.parts.get( here )?.missing ) return { parts: [ here ] };
+    const here = this.inModel( found.part || found.id );
+    if ( here ) return { parts: [ here ] };
     return found.held ? null : { found };
   }
 
@@ -888,7 +900,7 @@ class RelationsFeature {
   joining( id ) {
     const out = new Map();
     for ( const bone of this.index.articulating( id, this.depth ) ) {
-      const part = modelPartId( bone, this.viewer.parts );
+      const part = this.inModel( bone );
       if ( part && part !== this.viewer.selected ) out.set( part, RELATION_COLOURS.joins );
     }
     return out;

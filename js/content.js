@@ -262,9 +262,10 @@ const GROUP_OF_LAYER = { bone: 'joints', joint: 'joints', ligament: 'ligaments',
   vessel: 'vessels', space: 'spaces', organ: 'spaces', surface: 'clinical', clinical: 'clinical' };
 const shownStatus = ( status ) => status === 'cross_checked';
 
-// The group a row stands in on a card: that of the far end's layer; on a muscle's own card the bone places it is
-// attached to are its attachments, not "joints".
-const groupOn = ( layer, far ) => ( far === 'bone' && layer === 'muscle' ? 'attachments' : GROUP_OF_LAYER[ far ] );
+// The group a row stands in on a card: that of the far end's layer; where the card's muscle or ligament is attached
+// (a bone, or the pubic symphysis) is its attachments. The bone it only runs on or lies next to is not.
+const ATTACHED = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
+const groupOn = ( type, side, far ) => ( side === 'a' && ATTACHED.has( type ) ? 'attachments' : GROUP_OF_LAYER[ far ] );
 
 export class RelationIndex {
   // types: relation_types.json; entities, relations: the pack's files; cards, facts: Maps of the
@@ -293,7 +294,11 @@ export class RelationIndex {
         put( card.id, kind ? { layer: kind, names: card.names } : { layer: 'bone', names: card.names, part: card.part, landmark: true, depth: card.depth } );
       }
     }
+    // (a row that names a thing of another pack, "external", tools/relations/names.py: where that pack is loaded too,
+    // its card says it)
+    const carded = new Set( [ ...cards.values() ].filter( ( card ) => [ 'bone', 'group', 'landmark' ].includes( card.type ) ).map( ( card ) => card.id ) );
     for ( const row of entities?.entities || [] ) {
+      if ( row.external === true && carded.has( row.id ) ) continue;
       if ( row.card ) {
         const known = this.entities.get( row.id );
         if ( known ) Object.assign( known, { layer: row.layer || known.layer, members: row.members || known.members } );
@@ -434,7 +439,7 @@ export class RelationIndex {
       const side = onA ? 'a' : 'b';
       if ( ! onA && ! onB ) continue;
       const own = rel[ side ], other = rel[ side === 'a' ? 'b' : 'a' ];
-      const group = groupOn( this.entities.get( id )?.layer, this.entities.get( other ).layer );
+      const group = groupOn( rel.type, side, this.entities.get( other ).layer );
       if ( ! group ) continue;
       // a place is a landmark of this card; a member of a group card is a place too; a set's
       // place is its member on this bone
@@ -451,7 +456,8 @@ export class RelationIndex {
 
   // One row per thing on a card: a joint reached through several surfaces of the bone is ONE row
   // that lists the surfaces (places); the same checked sentence (one fact, or one clinical text)
-  // is never shown twice; one clinical heading (place) is one row. On a group's card a muscle that reaches
+  // is never shown twice; one clinical heading (place) is one row; two packs that each say how the same two things
+  // are related (the clavicle's own row and the conoid ligament's) are one row with both sentences. On a group's card a muscle that reaches
   // several of its bones (the four smaller toes) is one row that lists them. view.rels holds every stored
   // row the view stands for (the first is view.rel); view.places every place.
   merge( views, onGroup = false ) {
@@ -462,7 +468,8 @@ export class RelationIndex {
       const { rel } = view;
       const key = rel.type === 'articulates_at' && view.side === 'a' ? 'joint|' + rel.b
         : rel.type === 'clinical' ? 'clinical|' + view.other + '|' + ( rel.fact || rel.text?.en || rel.id )
-        : onGroup ? [ rel.type, view.side, view.other, rel.fact || rel.id ].join( '|' ) : null;
+        : onGroup ? [ rel.type, view.side, view.other, rel.fact || rel.id ].join( '|' )
+        : [ rel.type, view.side, view.own, view.other ].join( '|' );
       const first = key ? byKey.get( key ) : null;
       if ( ! first ) {
         if ( key ) byKey.set( key, view );
@@ -470,6 +477,8 @@ export class RelationIndex {
         continue;
       }
       first.rels.push( rel );
+      // (the row is core when one of its stored rows is)
+      if ( rel.type !== 'articulates_at' && rel.type !== 'clinical' && first.rel.depth !== 'core' && rel.depth === 'core' ) first.rel = rel;
       if ( view.place && ! first.places.includes( view.place ) ) first.places.push( view.place );
       for ( const other of view.others ) if ( ! first.others.includes( other ) ) first.others.push( other );
       if ( ! first.place && first.places.length ) first.place = first.places[ 0 ];
@@ -503,13 +512,13 @@ export class RelationIndex {
   }
 
   // The groups a card can have rows in at all, by the closed list of relation types (relation_types.json: the
-  // layers each end may have). Only a muscle is attached somewhere: an artery's card has no "Attachments" to
-  // come later (coordinator, 2026-12-22).
+  // layers each end may have). Only a muscle or a ligament is attached somewhere: an artery's card has no
+  // "Attachments" to come later (coordinator, 2026-12-22).
   groupsFor( id ) {
     const layer = this.entities.get( id )?.layer, out = new Set();
-    for ( const { a = [], b = [] } of Object.values( this.types ) ) {
-      if ( a.includes( layer ) ) for ( const far of b ) out.add( groupOn( layer, far ) );
-      if ( b.includes( layer ) ) for ( const far of a ) out.add( groupOn( layer, far ) );
+    for ( const [ type, { a = [], b = [] } ] of Object.entries( this.types ) ) {
+      if ( a.includes( layer ) ) for ( const far of b ) out.add( groupOn( type, 'a', far ) );
+      if ( b.includes( layer ) ) for ( const far of a ) out.add( groupOn( type, 'b', far ) );
     }
     const has = this.counts( id, 'all' );
     return RELATION_GROUPS.filter( ( group ) => ! out.size || out.has( group ) || has[ group ] );

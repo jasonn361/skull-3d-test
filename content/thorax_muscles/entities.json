@@ -201,6 +201,338 @@
    "members": [
     "muscle.quadratus_lumborum"
    ]
+  },
+  {
+   "id": "vertebra_c7.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c7",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ VII",
+    "en": "transverse process of C7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ VII",
+    "en": "C7 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm ngang đốt sống ngực",
+    "en": "transverse process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VII",
+    "en": "seventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_12",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XII",
+    "en": "twelfth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn V",
+    "en": "fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VI",
+    "en": "sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_5.costal_groove",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_5",
+   "names": {
+    "vi": "rãnh sườn V",
+    "en": "costal groove of the fifth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "xiphoid_process",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "mỏm mũi kiếm",
+    "en": "xiphoid process"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn II",
+    "en": "costal cartilage 2"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_6",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VI",
+    "en": "costal cartilage 6"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_7",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn VII",
+    "en": "costal cartilage 7"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng I",
+    "en": "L1 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng II",
+    "en": "L2 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng III",
+    "en": "L3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "joint.pubic_symphysis",
+   "layer": "joint",
+   "external": true,
+   "names": {
+    "vi": "khớp mu",
+    "en": "pubic symphysis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cartilage.costal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn sườn V",
+    "en": "costal cartilage 5"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_crest",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "mào mu",
+    "en": "pubic crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.anterior_superior_iliac_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gai chậu trước trên",
+    "en": "anterior superior iliac spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "củ mu",
+    "en": "pubic tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_10",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn X",
+    "en": "tenth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_11",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn XI",
+    "en": "eleventh rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pecten_pubis",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "đường lược xương mu",
+    "en": "pecten pubis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.transverse_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng",
+    "en": "transverse process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.body",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "thân sườn VI",
+    "en": "body of the sixth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9.body",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_9",
+   "names": {
+    "vi": "thân sườn IX",
+    "en": "body of the ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_9",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn IX",
+    "en": "ninth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_8",
+   "names": {
+    "vi": "góc sườn VIII",
+    "en": "angle of the eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sườn VIII",
+    "en": "eighth rib"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "rib_6.angle",
+   "layer": "bone",
+   "external": true,
+   "part": "rib_6",
+   "names": {
+    "vi": "góc sườn VI",
+    "en": "angle of the sixth rib"
+   },
+   "vi_status": "checked"
   }
  ]
 }

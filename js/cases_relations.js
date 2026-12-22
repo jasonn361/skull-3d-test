@@ -62,10 +62,13 @@ export async function runCases( app, { check, stage, out } ) {
   };
   const countOf = ( group ) => Number( panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-count` )?.textContent );
 
+  // a part of this model, not a bone of another region that only the movements need
+  const drawn = ( part ) => !! part && viewer.parts.has( part ) && ! viewer.parts.get( part ).missing && ! viewer.parts.get( part ).aux;
+  const seenPart = ( bone ) => { const part = modelPartId( bone, viewer.parts ); return drawn( part ) ? part : null; };
   // the parts of this model that have rows, richest first
   const cards = [ ...viewer.parts.keys() ]
     .map( ( part ) => ( { part, id: contentPartId( part ), views: index.relationsFor( contentPartId( part ), 'all' ) } ) )
-    .filter( ( card ) => card.views.length && ! viewer.parts.get( card.part )?.missing )
+    .filter( ( card ) => card.views.length && drawn( card.part ) )
     .sort( ( a, b ) => b.views.length - a.views.length );
   evidence.cards = cards.length;
   test( 'relations: the pack is loaded and parts of the model have rows', index.rows.length > 0 && cards.length > 0, { rows: index.rows.length, cards: cards.length } );
@@ -230,12 +233,12 @@ export async function runCases( app, { check, stage, out } ) {
     const order = all( panel, '.rel-grp' ).map( ( box ) => box.dataset.group );
     test( 'relations: the groups stand in one order, and only the ones this kind of card can never have rows in are left out', order.join() === index.groupsFor( top.id ).join()
       && RELATION_GROUPS.every( ( group ) => order.includes( group ) || ! index.counts( top.id, 'all' )[ group ] ), order );
-    // "Attachments" stands on a muscle's card alone: a bone, a ligament, a nerve or a vessel is attached nowhere
-    // (coordinator, 2026-12-22), and no group with rows is ever left out
+    // "Attachments" stands on the card of a muscle or a ligament alone: a bone, a nerve or a vessel is attached
+    // nowhere (coordinator, 2026-12-22), and no group with rows is ever left out
     const kinds = new Map(), groupBad = [];
     for ( const card of cards ) {
       const layer = index.entity( card.id )?.layer, drawn = index.groupsFor( card.id );
-      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
+      if ( drawn.includes( 'attachments' ) !== ( layer === 'muscle' || layer === 'ligament' ) || card.views.some( ( view ) => ! drawn.includes( view.group ) ) ) groupBad.push( card.id );
       if ( ! kinds.has( layer ) ) kinds.set( layer, card );
     }
     for ( const [ layer, card ] of kinds ) {
@@ -244,7 +247,7 @@ export async function runCases( app, { check, stage, out } ) {
       if ( boxes.join() !== index.groupsFor( card.id ).join() ) groupBad.push( layer + ' ' + card.id + ': ' + boxes.join() );
     }
     await show( top.part );
-    test( 'relations: only a muscle has the group of its attachments, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
+    test( 'relations: only a muscle or a ligament has the group of its attachments, and no card leaves out a group that has rows', ! groupBad.length, { bad: groupBad.slice( 0, 8 ), kinds: [ ...kinds.keys() ] } );
     if ( narrow ) test( 'relations: every group is closed until it is tapped', ! panel.querySelector( '.rel-grp.open' ) && ! panel.querySelector( '.rel-row' ) );
     else test( 'relations: two columns show the first group that has rows', panel.querySelectorAll( '.rel-grp.cur' ).length === 1 && rowsOf( feature.current ).length > 0, { current: feature.current } );
     const depthBad = [];
@@ -391,7 +394,6 @@ export async function runCases( app, { check, stage, out } ) {
     const listRead = await until( () => unloaded( top.id ) !== undefined, 15000 );
     // a far end that the app shows in 3D: a part of this page's model, a space or a joint painted on its bones, or a
     // thing of a layer or a region that is not loaded (the list of the part search)
-    const drawn = ( part ) => !! part && viewer.parts.has( part ) && ! viewer.parts.get( part ).missing;
     const inPage = ( end ) => drawn( modelPartId( index.boneOf( end ) || end, viewer.parts ) ) || ( app.landmarks?.byCard.get( end ) || [] ).some( ( entry ) => drawn( entry.part ) );
     const away = ( end ) => [ end, index.entity( end ) ? index.boneOf( end ) : null ].some( ( id ) => { const hit = id && unloaded( id ); return !! hit && ! hit.held; } );
     // a far end that names a whole is asked through its parts: content/relation_types.json "wholes" (the quadriceps:
@@ -419,7 +421,7 @@ export async function runCases( app, { check, stage, out } ) {
             const { to, whole, found, where, mark: spot } = go.dataset, hit = found ? unloaded( found ) : null;
             const entry = spot ? app.landmarks?.byId.get( spot ) : null, says = card.views.find( ( item ) => item.rel.id === row.dataset.rel );
             const place = !! entry && drawn( entry.part ) && [ says.other, ...says.others ].includes( entry.card.id );
-            const here = !! to && viewer.parts.has( to ) && to !== card.part;
+            const here = drawn( to ) && to !== card.part;
             const set = !! whole && wholeCard( whole ) && feature.target( says )?.parts.every( ( id ) => viewer.parts.has( id ) );
             const there = !! hit && ! hit.held && where === ( hit.near ? 'layer' : 'region' );
             if ( there ) far ++;
@@ -562,11 +564,11 @@ export async function runCases( app, { check, stage, out } ) {
     // ---- show on model ----
     stage( 'relations: show on model' );
     setDepth( 'all' );
-    const jointed = cards.find( ( card ) => { feature.cardId = card.id; return index.articulating( card.id, 'all' ).some( ( bone ) => modelPartId( bone, viewer.parts ) ); } );
+    const jointed = cards.find( ( card ) => { feature.cardId = card.id; return index.articulating( card.id, 'all' ).some( seenPart ); } );
     if ( jointed ) {
       setOnModel( true );
       await show( jointed.part, 'joints' );
-      const wantTints = index.articulating( jointed.id, 'all' ).map( ( bone ) => modelPartId( bone, viewer.parts ) ).filter( ( part ) => part && part !== jointed.part ).sort();
+      const wantTints = index.articulating( jointed.id, 'all' ).map( seenPart ).filter( ( part ) => part && part !== jointed.part ).sort();
       const tints = viewer._tints ? [ ...viewer._tints.keys() ].sort() : [];
       const colours = viewer._tints ? [ ...new Set( [ ...viewer._tints.values() ].map( ( tone ) => '#' + ( tone?.base?.getHex ? tone.base.getHex() : Number( tone?.base ?? tone ) ).toString( 16 ).padStart( 6, '0' ).toUpperCase() ) ) ] : [];
       evidence.tinted = tints.length;

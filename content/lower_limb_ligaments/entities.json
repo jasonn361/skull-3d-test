@@ -452,6 +452,458 @@
     "en": "plantar ligaments of the interphalangeal joints of the foot"
    },
    "vi_status": "draft"
+  },
+  {
+   "id": "lig.iliofemoral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chậu đùi",
+    "en": "iliofemoral ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.acetabular_labrum",
+   "layer": "ligament",
+   "names": {
+    "vi": "sụn viền ổ cối",
+    "en": "acetabular labrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.transverse_acetabular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng ngang ổ cối",
+    "en": "transverse acetabular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.head_of_femur",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chỏm đùi",
+    "en": "ligament of the head of the femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.tibial_collateral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bên chày",
+    "en": "tibial collateral ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.fibular_collateral",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bên mác",
+    "en": "fibular collateral ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.anterior_cruciate",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chéo trước",
+    "en": "anterior cruciate ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.posterior_cruciate",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng chéo sau",
+    "en": "posterior cruciate ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.medial_meniscus",
+   "layer": "ligament",
+   "names": {
+    "vi": "sụn chêm trong",
+    "en": "medial meniscus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.lateral_meniscus",
+   "layer": "ligament",
+   "names": {
+    "vi": "sụn chêm ngoài",
+    "en": "lateral meniscus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.patellar",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng bánh chè",
+    "en": "patellar ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.interosseous_membrane_leg",
+   "layer": "ligament",
+   "names": {
+    "vi": "màng gian cốt cẳng chân",
+    "en": "interosseous membrane of the leg"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.deltoid",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng delta",
+    "en": "deltoid (medial) ligament of the ankle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.anterior_talofibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên mác trước",
+    "en": "anterior talofibular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.calcaneofibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng gót mác",
+    "en": "calcaneofibular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.posterior_talofibular",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên mác sau",
+    "en": "posterior talofibular ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.interosseous_talocalcaneal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng sên gót gian cốt",
+    "en": "interosseous talocalcaneal ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.long_plantar",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng dài ở gan chân",
+    "en": "long plantar ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "talus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sên",
+    "en": "talus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "calcaneus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương gót",
+    "en": "calcaneus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "navicular",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương ghe",
+    "en": "navicular"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cuboid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hộp",
+    "en": "cuboid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân II",
+    "en": "second metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân III",
+    "en": "third metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân IV",
+    "en": "fourth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "medial_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm trong",
+    "en": "medial cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "intermediate_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm giữa",
+    "en": "intermediate cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lateral_cuneiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chêm ngoài",
+    "en": "lateral cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân I",
+    "en": "first metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân V",
+    "en": "fifth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân I",
+    "en": "proximal phalanx of the 1st toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân II",
+    "en": "proximal phalanx of the 2nd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân III",
+    "en": "proximal phalanx of the 3rd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân IV",
+    "en": "proximal phalanx of the 4th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón chân V",
+    "en": "proximal phalanx of the 5th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân II",
+    "en": "middle phalanx of the 2nd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân III",
+    "en": "middle phalanx of the 3rd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân IV",
+    "en": "middle phalanx of the 4th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón chân V",
+    "en": "middle phalanx of the 5th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân I",
+    "en": "distal phalanx of the 1st toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân II",
+    "en": "distal phalanx of the 2nd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân III",
+    "en": "distal phalanx of the 3rd toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân IV",
+    "en": "distal phalanx of the 4th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón chân V",
+    "en": "distal phalanx of the 5th toe"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đùi",
+    "en": "femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "patella",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bánh chè",
+    "en": "patella"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chày",
+    "en": "tibia"
+   },
+   "vi_status": "checked"
   }
  ]
 }

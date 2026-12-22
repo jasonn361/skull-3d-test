@@ -13,10 +13,15 @@
 //   - a row names bones it is not about: a joint row that would list every bone of a joint that many share ("rib V
 //     articulates with rib I"), its own bone, or a bone the pack has no name for; a muscle, a joint or a neighbour
 //     said of a whole group, which then stands on the card of every bone of it ("inserts on" all five metatarsals)
+//   - a row is left out without a word: its pack has no name for one of its ends, so a view with that pack and
+//     without the one that has the thing does not list it (tools/relations/names.py writes the names)
+//   - a part is filed under another layer than its own, so its rows stand under the wrong heading
+//   - a card lists the same two things twice, or painted.py --check or names.py --check finds something to write
 //     node tools/relations/check.mjs        exit 0 pass / 1 fail; last line "RELATIONS: PASS|FAIL"
 //     node tools/relations/check.mjs -v     also lists what the app does not have in 3D yet, by layer
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { RelationIndex, contentPartId, langOk } from '../../js/content.js';
 import { FindIndex } from '../../js/find_index.js';
@@ -123,12 +128,16 @@ for ( const [ id, group ] of groups ) if ( group.parts.size ) for ( const name o
 
 // ---- every row of every card
 const missing = new Map();   // a far end the app does not have in 3D -> the number of rows that say so
+const listedOnce = new Map();
 let asked = 0, arrows = 0;
 const unlisted = new Map();
 for ( const part of parts.keys() ) {
   if ( ! index.entity( part ) ) continue;
   for ( const view of index.relationsFor( part, 'all' ) ) {
     if ( view.rel.type === 'clinical' ) continue;
+    const same = [ part, view.group, view.rel.type, view.side, view.own, view.other ].join( ' ' );
+    if ( listedOnce.has( same ) ) bad( 'the card of ' + part + ' lists ' + view.other + ' twice (' + view.rel.type + '): ' + listedOnce.get( same ) + ', ' + view.rel.id );
+    listedOnce.set( same, view.rel.id );
     const ends = view.others.length ? view.others : [ view.other ];   // (js/feat_relations.js farEnds)
     asked ++;
     if ( ends.some( inApp ) ) {
@@ -193,12 +202,22 @@ for ( const id of ends ) {
 // ---- the bones a row names. Every pack by itself: its rows, with the names it has
 const sides = new Set( defs.filter( ( def ) => /_r$/.test( def.id ) && defs.some( ( d ) => d.id === def.id.replace( /_r$/, '_l' ) ) ).map( ( def ) => contentPartId( def.id ) ) );
 const home = ( id ) => index.boneOf( id ) || id;
+const LAYER = { muscle: 'muscle', lig: 'ligament', nerve: 'nerve', artery: 'vessel', vein: 'vessel' };   // by the first word of a part's id
 const ONE_BONE = new Set( [ 'origin', 'insertion', 'attaches_to', 'articulates_at', 'borders' ] );
 for ( const pack of packs ) {
   const mine = new RelationIndex( { types, cards: new Map( pack.own.map( ( card ) => [ card.id, card ] ) ), facts: new Map( pack.said.map( ( fact ) => [ fact.id, fact ] ) ), parts: pack.defs,
     entities: { entities: pack.named }, relations: { relations: pack.rows } } );
+  const kept = new Set( mine.rows.map( ( row ) => row.id ) ), fact = new Map( pack.said.map( ( x ) => [ x.id, x ] ) );
+  for ( const def of pack.defs ) {
+    const id = contentPartId( def.id ), is = LAYER[ id.split( '.' )[ 0 ] ] || 'bone', filed = mine.entity( id )?.layer;
+    if ( pack.rows.length && filed !== is ) bad( pack.id + ': ' + id + ' is filed as ' + filed + ', not as ' + is + ': its rows stand under the wrong heading (run tools/relations/names.py)' );
+  }
   for ( const row of pack.rows ) {
     const at = pack.id + ': ' + row.id;
+    // (a row whose fact is not cross-checked is hidden on purpose)
+    if ( ! kept.has( row.id ) && ( row.fact ? fact.get( row.fact )?.status : row.status ) === 'cross_checked' ) {
+      bad( at + ': left out: ' + ( types.types[ row.type ] ? 'the pack has no name for ' + [ row.a, row.b ].filter( ( end ) => ! mine.entity( end ) ).join( ', ' ) + ' (run tools/relations/names.py)' : 'no such type of row: ' + row.type ) );
+    }
     if ( ONE_BONE.has( row.type ) ) for ( const end of [ row.a, row.b ] ) {
       if ( groups.has( end ) && cards.get( end )?.type === 'group' && groups.get( end ).parts.size > 1 && index.entity( end )?.group ) {
         bad( at + ': says it of ' + end + ' as a whole, so it stands on the card of each of its ' + groups.get( end ).parts.size + ' parts: name the bones it is true of' );
@@ -219,6 +238,12 @@ for ( const pack of packs ) {
       if ( back.length && ! back.some( ( x ) => index.others( x ).some( ( y ) => home( y ) === home( row.a ) ) ) ) bad( at + ': faces ' + id + ', whose own row at this joint does not face ' + home( row.a ) );
     }
   }
+}
+
+// ---- the two tools that keep the names true
+for ( const tool of [ 'painted.py', 'names.py' ] ) {
+  const run = spawnSync( 'python3', [ path.join( ROOT, 'tools/relations', tool ), '--check' ], { encoding: 'utf8' } );
+  if ( run.status !== 0 ) bad( 'tools/relations/' + tool + ' --check: ' + ( run.error?.message || ( run.stdout + run.stderr ).trim().split( '\n' ).slice( 0, 6 ).join( ' | ' ).slice( 0, 600 ) ) );
 }
 
 if ( process.argv.includes( '-v' ) ) {

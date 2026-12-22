@@ -659,6 +659,570 @@
     "en": "internal iliac vein"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gluteus_maximus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mông lớn",
+    "en": "gluteus maximus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gluteus_medius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mông nhỡ",
+    "en": "gluteus medius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gluteus_minimus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mông bé",
+    "en": "gluteus minimus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tensor_fasciae_latae",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ căng mạc đùi",
+    "en": "tensor fasciae latae"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.piriformis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ hình lê",
+    "en": "piriformis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superior_gemellus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ sinh đôi trên",
+    "en": "superior gemellus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.quadratus_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ vuông đùi",
+    "en": "quadratus femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.obturator_externus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bịt ngoài",
+    "en": "obturator externus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.sartorius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ may",
+    "en": "sartorius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.rectus_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ thẳng đùi",
+    "en": "rectus femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.vastus_lateralis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ rộng ngoài",
+    "en": "vastus lateralis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.vastus_medialis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ rộng trong",
+    "en": "vastus medialis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.vastus_intermedius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ rộng giữa",
+    "en": "vastus intermedius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.pectineus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ lược",
+    "en": "pectineus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép dài",
+    "en": "adductor longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép ngắn",
+    "en": "adductor brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_magnus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép lớn",
+    "en": "adductor magnus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gracilis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ thon",
+    "en": "gracilis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.biceps_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "đầu dài cơ nhị đầu đùi",
+    "en": "long head of biceps femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.short_head_of_biceps_femoris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "đầu ngắn cơ nhị đầu đùi",
+    "en": "short head of biceps femoris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.semitendinosus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bán gân",
+    "en": "semitendinosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.semimembranosus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bán màng",
+    "en": "semimembranosus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tibialis_anterior",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ chày trước",
+    "en": "tibialis anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi các ngón chân dài",
+    "en": "extensor digitorum longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_hallucis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón chân cái dài",
+    "en": "extensor hallucis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.fibularis_tertius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mác ba",
+    "en": "fibularis tertius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.fibularis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mác dài",
+    "en": "fibularis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.fibularis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ mác ngắn",
+    "en": "fibularis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.gastrocnemius",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ bụng chân",
+    "en": "gastrocnemius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.plantaris",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gan chân",
+    "en": "plantaris"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.soleus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ dép",
+    "en": "soleus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.popliteus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khoeo",
+    "en": "popliteus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tibialis_posterior",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ chày sau",
+    "en": "tibialis posterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón chân dài",
+    "en": "flexor digitorum longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_hallucis_longus",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón chân cái dài",
+    "en": "flexor hallucis longus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_digitorum_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi các ngón chân ngắn",
+    "en": "extensor digitorum brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.extensor_hallucis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ duỗi ngón chân cái ngắn",
+    "en": "extensor hallucis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_hallucis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ giạng ngón chân cái",
+    "en": "abductor hallucis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digitorum_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp các ngón chân ngắn",
+    "en": "flexor digitorum brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_hallucis_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón chân cái ngắn",
+    "en": "flexor hallucis brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.abductor_digiti_minimi",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ giạng ngón chân út",
+    "en": "abductor digiti minimi"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.quadratus_plantae",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ vuông gan chân",
+    "en": "quadratus plantae"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.flexor_digiti_minimi_brevis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ gấp ngón chân út ngắn",
+    "en": "flexor digiti minimi brevis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.adductor_hallucis",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ khép ngón chân cái",
+    "en": "adductor hallucis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.dorsal_interossei",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt mu chân",
+    "en": "dorsal interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.plantar_interossei",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "các cơ gian cốt gan chân",
+    "en": "plantar interossei"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "space.greater_sciatic_foramen",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "lỗ ngồi lớn",
+    "en": "greater sciatic foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "space.popliteal_fossa",
+   "layer": "space",
+   "external": true,
+   "names": {
+    "vi": "hố khoeo",
+    "en": "popliteal fossa"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia.medial_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "tibia",
+   "names": {
+    "vi": "mắt cá trong",
+    "en": "medial malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chày",
+    "en": "tibia"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_5.base",
+   "layer": "bone",
+   "external": true,
+   "part": "metatarsal_5",
+   "names": {
+    "vi": "nền xương đốt bàn chân V",
+    "en": "base of the fifth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metatarsal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đốt bàn chân V",
+    "en": "fifth metatarsal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.medial_epicondyle",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "mỏm trên lồi cầu trong",
+    "en": "medial epicondyle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đùi",
+    "en": "femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula.lateral_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "fibula",
+   "names": {
+    "vi": "mắt cá ngoài",
+    "en": "lateral malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mác",
+    "en": "fibula"
+   },
+   "vi_status": "checked"
   }
  ]
 }
