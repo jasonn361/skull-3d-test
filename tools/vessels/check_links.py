@@ -18,11 +18,11 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'muscles'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import WORK  # noqa: E402
+import config  # noqa: E402
 
 D = importlib.import_module('data_' + sys.argv[1])
 SLACK = 0.004            # metres beyond the two radii
-LINES = json.load(open(os.path.join(WORK, 'lines.json')))
+LINES = json.load(open(os.path.join(os.environ.get('WORK') or config.WORK, 'lines.json')))
 
 
 def dense(lines, step=0.001):

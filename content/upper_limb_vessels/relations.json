@@ -1,0 +1,1048 @@
+{
+ "version": 1,
+ "pack": "upper_limb_vessels",
+ "about": "vessel -> vessel (branch_of, continuation_of, tributary_of), muscle -> artery (supplied_by) and vessel -> bone landmark or space (passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.artery.axillary.continuation_of.artery.subclavian",
+   "type": "continuation_of",
+   "a": "artery.axillary",
+   "b": "artery.subclavian",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_axillary.origin"
+  },
+  {
+   "id": "r.artery.superior_thoracic.branch_of.artery.axillary",
+   "type": "branch_of",
+   "a": "artery.superior_thoracic",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_superior_thoracic.origin"
+  },
+  {
+   "id": "r.artery.thoracoacromial.branch_of.artery.axillary",
+   "type": "branch_of",
+   "a": "artery.thoracoacromial",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_thoracoacromial.origin"
+  },
+  {
+   "id": "r.artery.lateral_thoracic.branch_of.artery.axillary",
+   "type": "branch_of",
+   "a": "artery.lateral_thoracic",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_lateral_thoracic.origin"
+  },
+  {
+   "id": "r.artery.subscapular.branch_of.artery.axillary",
+   "type": "branch_of",
+   "a": "artery.subscapular",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_subscapular.origin"
+  },
+  {
+   "id": "r.artery.circumflex_scapular.branch_of.artery.subscapular",
+   "type": "branch_of",
+   "a": "artery.circumflex_scapular",
+   "b": "artery.subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_circumflex_scapular.origin"
+  },
+  {
+   "id": "r.artery.thoracodorsal.branch_of.artery.subscapular",
+   "type": "branch_of",
+   "a": "artery.thoracodorsal",
+   "b": "artery.subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_thoracodorsal.origin"
+  },
+  {
+   "id": "r.artery.anterior_circumflex_humeral.branch_of.artery.axillary",
+   "type": "branch_of",
+   "a": "artery.anterior_circumflex_humeral",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_anterior_circumflex_humeral.origin"
+  },
+  {
+   "id": "r.artery.posterior_circumflex_humeral.branch_of.artery.axillary",
+   "type": "branch_of",
+   "a": "artery.posterior_circumflex_humeral",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_posterior_circumflex_humeral.origin"
+  },
+  {
+   "id": "r.artery.brachial.continuation_of.artery.axillary",
+   "type": "continuation_of",
+   "a": "artery.brachial",
+   "b": "artery.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_brachial.origin"
+  },
+  {
+   "id": "r.artery.deep_brachial.branch_of.artery.brachial",
+   "type": "branch_of",
+   "a": "artery.deep_brachial",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_deep_brachial.origin"
+  },
+  {
+   "id": "r.artery.middle_collateral.branch_of.artery.deep_brachial",
+   "type": "branch_of",
+   "a": "artery.middle_collateral",
+   "b": "artery.deep_brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_middle_collateral.origin"
+  },
+  {
+   "id": "r.artery.radial_collateral.branch_of.artery.deep_brachial",
+   "type": "branch_of",
+   "a": "artery.radial_collateral",
+   "b": "artery.deep_brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_radial_collateral.origin"
+  },
+  {
+   "id": "r.artery.superior_ulnar_collateral.branch_of.artery.brachial",
+   "type": "branch_of",
+   "a": "artery.superior_ulnar_collateral",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_superior_ulnar_collateral.origin"
+  },
+  {
+   "id": "r.artery.inferior_ulnar_collateral.branch_of.artery.brachial",
+   "type": "branch_of",
+   "a": "artery.inferior_ulnar_collateral",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_inferior_ulnar_collateral.origin"
+  },
+  {
+   "id": "r.artery.ulnar.branch_of.artery.brachial",
+   "type": "branch_of",
+   "a": "artery.ulnar",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_ulnar.origin"
+  },
+  {
+   "id": "r.artery.ulnar_recurrent.branch_of.artery.ulnar",
+   "type": "branch_of",
+   "a": "artery.ulnar_recurrent",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_ulnar_recurrent.origin"
+  },
+  {
+   "id": "r.artery.common_interosseous.branch_of.artery.ulnar",
+   "type": "branch_of",
+   "a": "artery.common_interosseous",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_common_interosseous.origin"
+  },
+  {
+   "id": "r.artery.anterior_interosseous.branch_of.artery.common_interosseous",
+   "type": "branch_of",
+   "a": "artery.anterior_interosseous",
+   "b": "artery.common_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_anterior_interosseous.origin"
+  },
+  {
+   "id": "r.artery.posterior_interosseous.branch_of.artery.common_interosseous",
+   "type": "branch_of",
+   "a": "artery.posterior_interosseous",
+   "b": "artery.common_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_posterior_interosseous.origin"
+  },
+  {
+   "id": "r.artery.recurrent_interosseous.branch_of.artery.posterior_interosseous",
+   "type": "branch_of",
+   "a": "artery.recurrent_interosseous",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_recurrent_interosseous.origin"
+  },
+  {
+   "id": "r.artery.superficial_palmar_arch.continuation_of.artery.ulnar",
+   "type": "continuation_of",
+   "a": "artery.superficial_palmar_arch",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_superficial_palmar_arch.origin"
+  },
+  {
+   "id": "r.artery.common_palmar_digital.branch_of.artery.superficial_palmar_arch",
+   "type": "branch_of",
+   "a": "artery.common_palmar_digital",
+   "b": "artery.superficial_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_common_palmar_digital.origin"
+  },
+  {
+   "id": "r.artery.proper_palmar_digital.branch_of.artery.common_palmar_digital",
+   "type": "branch_of",
+   "a": "artery.proper_palmar_digital",
+   "b": "artery.common_palmar_digital",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_proper_palmar_digital.origin"
+  },
+  {
+   "id": "r.artery.proper_palmar_digital.branch_of.artery.superficial_palmar_arch",
+   "type": "branch_of",
+   "a": "artery.proper_palmar_digital",
+   "b": "artery.superficial_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_proper_palmar_digital.origin"
+  },
+  {
+   "id": "r.artery.radial.branch_of.artery.brachial",
+   "type": "branch_of",
+   "a": "artery.radial",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_radial.origin"
+  },
+  {
+   "id": "r.artery.radial_recurrent.branch_of.artery.radial",
+   "type": "branch_of",
+   "a": "artery.radial_recurrent",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_radial_recurrent.origin"
+  },
+  {
+   "id": "r.artery.first_dorsal_metacarpal.branch_of.artery.radial",
+   "type": "branch_of",
+   "a": "artery.first_dorsal_metacarpal",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_first_dorsal_metacarpal.origin"
+  },
+  {
+   "id": "r.artery.princeps_pollicis.branch_of.artery.radial",
+   "type": "branch_of",
+   "a": "artery.princeps_pollicis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_princeps_pollicis.origin"
+  },
+  {
+   "id": "r.artery.radialis_indicis.branch_of.artery.radial",
+   "type": "branch_of",
+   "a": "artery.radialis_indicis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_radialis_indicis.origin"
+  },
+  {
+   "id": "r.artery.deep_palmar_arch.continuation_of.artery.radial",
+   "type": "continuation_of",
+   "a": "artery.deep_palmar_arch",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_deep_palmar_arch.origin"
+  },
+  {
+   "id": "r.artery.palmar_metacarpal.branch_of.artery.deep_palmar_arch",
+   "type": "branch_of",
+   "a": "artery.palmar_metacarpal",
+   "b": "artery.deep_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_palmar_metacarpal.origin"
+  },
+  {
+   "id": "r.artery.dorsal_metacarpal.branch_of.artery.radial",
+   "type": "branch_of",
+   "a": "artery.dorsal_metacarpal",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_dorsal_metacarpal.origin"
+  },
+  {
+   "id": "r.artery.dorsal_metacarpal.branch_of.artery.ulnar",
+   "type": "branch_of",
+   "a": "artery.dorsal_metacarpal",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_dorsal_metacarpal.origin"
+  },
+  {
+   "id": "r.artery.dorsal_digital_hand.branch_of.artery.dorsal_metacarpal",
+   "type": "branch_of",
+   "a": "artery.dorsal_digital_hand",
+   "b": "artery.dorsal_metacarpal",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_dorsal_digital_hand.origin"
+  },
+  {
+   "id": "r.vein.axillary.tributary_of.vein.subclavian",
+   "type": "tributary_of",
+   "a": "vein.axillary",
+   "b": "vein.subclavian",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_axillary.origin"
+  },
+  {
+   "id": "r.vein.basilic.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.basilic",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_basilic.origin"
+  },
+  {
+   "id": "r.vein.brachial.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.brachial",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_brachial.origin"
+  },
+  {
+   "id": "r.vein.cephalic.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.cephalic",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_cephalic.origin"
+  },
+  {
+   "id": "r.vein.thoracoacromial.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.thoracoacromial",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_thoracoacromial.origin"
+  },
+  {
+   "id": "r.vein.lateral_thoracic.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.lateral_thoracic",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_lateral_thoracic.origin"
+  },
+  {
+   "id": "r.vein.subscapular.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.subscapular",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_subscapular.origin"
+  },
+  {
+   "id": "r.vein.anterior_circumflex_humeral.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.anterior_circumflex_humeral",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_anterior_circumflex_humeral.origin"
+  },
+  {
+   "id": "r.vein.posterior_circumflex_humeral.tributary_of.vein.axillary",
+   "type": "tributary_of",
+   "a": "vein.posterior_circumflex_humeral",
+   "b": "vein.axillary",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_posterior_circumflex_humeral.origin"
+  },
+  {
+   "id": "r.vein.circumflex_scapular.tributary_of.vein.subscapular",
+   "type": "tributary_of",
+   "a": "vein.circumflex_scapular",
+   "b": "vein.subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_circumflex_scapular.origin"
+  },
+  {
+   "id": "r.vein.thoracodorsal.tributary_of.vein.subscapular",
+   "type": "tributary_of",
+   "a": "vein.thoracodorsal",
+   "b": "vein.subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_thoracodorsal.origin"
+  },
+  {
+   "id": "r.vein.deep_brachial.tributary_of.vein.brachial",
+   "type": "tributary_of",
+   "a": "vein.deep_brachial",
+   "b": "vein.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_deep_brachial.origin"
+  },
+  {
+   "id": "r.vein.radial.tributary_of.vein.brachial",
+   "type": "tributary_of",
+   "a": "vein.radial",
+   "b": "vein.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_radial.origin"
+  },
+  {
+   "id": "r.vein.ulnar.tributary_of.vein.brachial",
+   "type": "tributary_of",
+   "a": "vein.ulnar",
+   "b": "vein.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_ulnar.origin"
+  },
+  {
+   "id": "r.vein.anterior_interosseous.tributary_of.vein.ulnar",
+   "type": "tributary_of",
+   "a": "vein.anterior_interosseous",
+   "b": "vein.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_anterior_interosseous.origin"
+  },
+  {
+   "id": "r.vein.posterior_interosseous.tributary_of.vein.ulnar",
+   "type": "tributary_of",
+   "a": "vein.posterior_interosseous",
+   "b": "vein.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_posterior_interosseous.origin"
+  },
+  {
+   "id": "r.vein.deep_palmar_arch.tributary_of.vein.radial",
+   "type": "tributary_of",
+   "a": "vein.deep_palmar_arch",
+   "b": "vein.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_deep_palmar_arch.origin"
+  },
+  {
+   "id": "r.vein.deep_palmar_arch.tributary_of.vein.ulnar",
+   "type": "tributary_of",
+   "a": "vein.deep_palmar_arch",
+   "b": "vein.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_deep_palmar_arch.origin"
+  },
+  {
+   "id": "r.vein.palmar_metacarpal.tributary_of.vein.deep_palmar_arch",
+   "type": "tributary_of",
+   "a": "vein.palmar_metacarpal",
+   "b": "vein.deep_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_palmar_metacarpal.origin"
+  },
+  {
+   "id": "r.vein.superficial_palmar_arch.tributary_of.vein.ulnar",
+   "type": "tributary_of",
+   "a": "vein.superficial_palmar_arch",
+   "b": "vein.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_superficial_palmar_arch.origin"
+  },
+  {
+   "id": "r.vein.superficial_palmar_arch.tributary_of.vein.radial",
+   "type": "tributary_of",
+   "a": "vein.superficial_palmar_arch",
+   "b": "vein.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_superficial_palmar_arch.origin"
+  },
+  {
+   "id": "r.vein.palmar_digital.tributary_of.vein.superficial_palmar_arch",
+   "type": "tributary_of",
+   "a": "vein.palmar_digital",
+   "b": "vein.superficial_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_palmar_digital.origin"
+  },
+  {
+   "id": "r.vein.dorsal_metacarpal.tributary_of.vein.dorsal_venous_network_hand",
+   "type": "tributary_of",
+   "a": "vein.dorsal_metacarpal",
+   "b": "vein.dorsal_venous_network_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_dorsal_metacarpal.origin"
+  },
+  {
+   "id": "r.vein.dorsal_digital_hand.tributary_of.vein.dorsal_metacarpal",
+   "type": "tributary_of",
+   "a": "vein.dorsal_digital_hand",
+   "b": "vein.dorsal_metacarpal",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_dorsal_digital_hand.origin"
+  },
+  {
+   "id": "r.vein.dorsal_digital_hand.tributary_of.vein.dorsal_venous_network_hand",
+   "type": "tributary_of",
+   "a": "vein.dorsal_digital_hand",
+   "b": "vein.dorsal_venous_network_hand",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_dorsal_digital_hand.origin"
+  },
+  {
+   "id": "r.vein.median_cubital.tributary_of.vein.basilic",
+   "type": "tributary_of",
+   "a": "vein.median_cubital",
+   "b": "vein.basilic",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_median_cubital.origin"
+  },
+  {
+   "id": "r.vein.median_antebrachial.tributary_of.vein.basilic",
+   "type": "tributary_of",
+   "a": "vein.median_antebrachial",
+   "b": "vein.basilic",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_median_antebrachial.origin"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.supplied_by.artery.thoracoacromial",
+   "type": "supplied_by",
+   "a": "muscle.pectoralis_major",
+   "b": "artery.thoracoacromial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.pectoralis_major.thoracoacromial"
+  },
+  {
+   "id": "r.muscle.pectoralis_minor.supplied_by.artery.thoracoacromial",
+   "type": "supplied_by",
+   "a": "muscle.pectoralis_minor",
+   "b": "artery.thoracoacromial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.pectoralis_minor.thoracoacromial"
+  },
+  {
+   "id": "r.muscle.subclavius.supplied_by.artery.thoracoacromial",
+   "type": "supplied_by",
+   "a": "muscle.subclavius",
+   "b": "artery.thoracoacromial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.subclavius.thoracoacromial"
+  },
+  {
+   "id": "r.muscle.serratus_anterior.supplied_by.artery.lateral_thoracic",
+   "type": "supplied_by",
+   "a": "muscle.serratus_anterior",
+   "b": "artery.lateral_thoracic",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.serratus_anterior.lateral_thoracic"
+  },
+  {
+   "id": "r.muscle.deltoid.supplied_by.artery.posterior_circumflex_humeral",
+   "type": "supplied_by",
+   "a": "muscle.deltoid",
+   "b": "artery.posterior_circumflex_humeral",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.deltoid.posterior_circumflex_humeral"
+  },
+  {
+   "id": "r.muscle.teres_minor.supplied_by.artery.circumflex_scapular",
+   "type": "supplied_by",
+   "a": "muscle.teres_minor",
+   "b": "artery.circumflex_scapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.teres_minor.circumflex_scapular"
+  },
+  {
+   "id": "r.muscle.teres_major.supplied_by.artery.circumflex_scapular",
+   "type": "supplied_by",
+   "a": "muscle.teres_major",
+   "b": "artery.circumflex_scapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.teres_major.circumflex_scapular"
+  },
+  {
+   "id": "r.muscle.subscapularis.supplied_by.artery.subscapular",
+   "type": "supplied_by",
+   "a": "muscle.subscapularis",
+   "b": "artery.subscapular",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.subscapularis.subscapular"
+  },
+  {
+   "id": "r.muscle.latissimus_dorsi.supplied_by.artery.thoracodorsal",
+   "type": "supplied_by",
+   "a": "muscle.latissimus_dorsi",
+   "b": "artery.thoracodorsal",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.latissimus_dorsi.thoracodorsal"
+  },
+  {
+   "id": "r.muscle.biceps_brachii.supplied_by.artery.brachial",
+   "type": "supplied_by",
+   "a": "muscle.biceps_brachii",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.biceps_brachii.brachial"
+  },
+  {
+   "id": "r.muscle.coracobrachialis.supplied_by.artery.brachial",
+   "type": "supplied_by",
+   "a": "muscle.coracobrachialis",
+   "b": "artery.brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.coracobrachialis.brachial"
+  },
+  {
+   "id": "r.muscle.brachialis.supplied_by.artery.radial_recurrent",
+   "type": "supplied_by",
+   "a": "muscle.brachialis",
+   "b": "artery.radial_recurrent",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.brachialis.radial_recurrent"
+  },
+  {
+   "id": "r.muscle.triceps_brachii.supplied_by.artery.deep_brachial",
+   "type": "supplied_by",
+   "a": "muscle.triceps_brachii",
+   "b": "artery.deep_brachial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.triceps_brachii.deep_brachial"
+  },
+  {
+   "id": "r.muscle.brachioradialis.supplied_by.artery.radial_recurrent",
+   "type": "supplied_by",
+   "a": "muscle.brachioradialis",
+   "b": "artery.radial_recurrent",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.brachioradialis.radial_recurrent"
+  },
+  {
+   "id": "r.muscle.pronator_teres.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.pronator_teres",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.pronator_teres.ulnar"
+  },
+  {
+   "id": "r.muscle.palmaris_longus.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.palmaris_longus",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.palmaris_longus.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_ulnaris.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_carpi_ulnaris",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_carpi_ulnaris.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_superficialis.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_digitorum_superficialis",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_digitorum_superficialis.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_radialis.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_carpi_radialis.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_carpi_radialis.supplied_by.artery.radial",
+   "type": "supplied_by",
+   "a": "muscle.flexor_carpi_radialis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_carpi_radialis.radial"
+  },
+  {
+   "id": "r.muscle.flexor_digitorum_profundus.supplied_by.artery.anterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.flexor_digitorum_profundus",
+   "b": "artery.anterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_digitorum_profundus.anterior_interosseous"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_longus.supplied_by.artery.anterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.flexor_pollicis_longus",
+   "b": "artery.anterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_pollicis_longus.anterior_interosseous"
+  },
+  {
+   "id": "r.muscle.pronator_quadratus.supplied_by.artery.anterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.pronator_quadratus",
+   "b": "artery.anterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.pronator_quadratus.anterior_interosseous"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_longus.supplied_by.artery.radial",
+   "type": "supplied_by",
+   "a": "muscle.extensor_carpi_radialis_longus",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_carpi_radialis_longus.radial"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_radialis_brevis.supplied_by.artery.radial",
+   "type": "supplied_by",
+   "a": "muscle.extensor_carpi_radialis_brevis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_carpi_radialis_brevis.radial"
+  },
+  {
+   "id": "r.muscle.extensor_carpi_ulnaris.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.extensor_carpi_ulnaris",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_carpi_ulnaris.ulnar"
+  },
+  {
+   "id": "r.muscle.supinator.supplied_by.artery.radial_recurrent",
+   "type": "supplied_by",
+   "a": "muscle.supinator",
+   "b": "artery.radial_recurrent",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.supinator.radial_recurrent"
+  },
+  {
+   "id": "r.muscle.supinator.supplied_by.artery.recurrent_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.supinator",
+   "b": "artery.recurrent_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.supinator.recurrent_interosseous"
+  },
+  {
+   "id": "r.muscle.anconeus.supplied_by.artery.recurrent_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.anconeus",
+   "b": "artery.recurrent_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.anconeus.recurrent_interosseous"
+  },
+  {
+   "id": "r.muscle.extensor_digitorum.supplied_by.artery.posterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.extensor_digitorum",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_digitorum.posterior_interosseous"
+  },
+  {
+   "id": "r.muscle.extensor_digiti_minimi.supplied_by.artery.posterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.extensor_digiti_minimi",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_digiti_minimi.posterior_interosseous"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_longus.supplied_by.artery.posterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.abductor_pollicis_longus",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.abductor_pollicis_longus.posterior_interosseous"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_brevis.supplied_by.artery.posterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.extensor_pollicis_brevis",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_pollicis_brevis.posterior_interosseous"
+  },
+  {
+   "id": "r.muscle.extensor_pollicis_longus.supplied_by.artery.posterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.extensor_pollicis_longus",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_pollicis_longus.posterior_interosseous"
+  },
+  {
+   "id": "r.muscle.extensor_indicis.supplied_by.artery.posterior_interosseous",
+   "type": "supplied_by",
+   "a": "muscle.extensor_indicis",
+   "b": "artery.posterior_interosseous",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.extensor_indicis.posterior_interosseous"
+  },
+  {
+   "id": "r.muscle.abductor_pollicis_brevis.supplied_by.artery.radial",
+   "type": "supplied_by",
+   "a": "muscle.abductor_pollicis_brevis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.abductor_pollicis_brevis.radial"
+  },
+  {
+   "id": "r.muscle.flexor_pollicis_brevis.supplied_by.artery.radial",
+   "type": "supplied_by",
+   "a": "muscle.flexor_pollicis_brevis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_pollicis_brevis.radial"
+  },
+  {
+   "id": "r.muscle.opponens_pollicis.supplied_by.artery.radial",
+   "type": "supplied_by",
+   "a": "muscle.opponens_pollicis",
+   "b": "artery.radial",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.opponens_pollicis.radial"
+  },
+  {
+   "id": "r.muscle.adductor_pollicis.supplied_by.artery.deep_palmar_arch",
+   "type": "supplied_by",
+   "a": "muscle.adductor_pollicis",
+   "b": "artery.deep_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.adductor_pollicis.deep_palmar_arch"
+  },
+  {
+   "id": "r.muscle.abductor_digiti_minimi_hand.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.abductor_digiti_minimi_hand",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.abductor_digiti_minimi_hand.ulnar"
+  },
+  {
+   "id": "r.muscle.flexor_digiti_minimi_brevis_hand.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.flexor_digiti_minimi_brevis_hand",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.flexor_digiti_minimi_brevis_hand.ulnar"
+  },
+  {
+   "id": "r.muscle.opponens_digiti_minimi.supplied_by.artery.ulnar",
+   "type": "supplied_by",
+   "a": "muscle.opponens_digiti_minimi",
+   "b": "artery.ulnar",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.opponens_digiti_minimi.ulnar"
+  },
+  {
+   "id": "r.muscle.lumbricals_hand.supplied_by.artery.superficial_palmar_arch",
+   "type": "supplied_by",
+   "a": "muscle.lumbricals_hand",
+   "b": "artery.superficial_palmar_arch",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.lumbricals_hand.superficial_palmar_arch"
+  },
+  {
+   "id": "r.muscle.palmar_interossei.supplied_by.artery.palmar_metacarpal",
+   "type": "supplied_by",
+   "a": "muscle.palmar_interossei",
+   "b": "artery.palmar_metacarpal",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.palmar_interossei.palmar_metacarpal"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.supplied_by.artery.dorsal_metacarpal",
+   "type": "supplied_by",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "artery.dorsal_metacarpal",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.dorsal_interossei_hand.dorsal_metacarpal"
+  },
+  {
+   "id": "r.muscle.dorsal_interossei_hand.supplied_by.artery.palmar_metacarpal",
+   "type": "supplied_by",
+   "a": "muscle.dorsal_interossei_hand",
+   "b": "artery.palmar_metacarpal",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.supply.dorsal_interossei_hand.palmar_metacarpal"
+  },
+  {
+   "id": "r.artery.axillary.borders.clavicle.body",
+   "type": "borders",
+   "a": "artery.axillary",
+   "b": "clavicle.body",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_axillary.origin"
+  },
+  {
+   "id": "r.artery.axillary.borders.rib_1",
+   "type": "borders",
+   "a": "artery.axillary",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_axillary.origin"
+  },
+  {
+   "id": "r.artery.anterior_circumflex_humeral.runs_on.humerus.surgical_neck",
+   "type": "runs_on",
+   "a": "artery.anterior_circumflex_humeral",
+   "b": "humerus.surgical_neck",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_anterior_circumflex_humeral.function"
+  },
+  {
+   "id": "r.artery.anterior_circumflex_humeral.runs_on.humerus.intertubercular_sulcus",
+   "type": "runs_on",
+   "a": "artery.anterior_circumflex_humeral",
+   "b": "humerus.intertubercular_sulcus",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_anterior_circumflex_humeral.ascending_branch"
+  },
+  {
+   "id": "r.artery.posterior_circumflex_humeral.runs_on.humerus.surgical_neck",
+   "type": "runs_on",
+   "a": "artery.posterior_circumflex_humeral",
+   "b": "humerus.surgical_neck",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_posterior_circumflex_humeral.function"
+  },
+  {
+   "id": "r.artery.deep_brachial.runs_on.humerus.radial_groove",
+   "type": "runs_on",
+   "a": "artery.deep_brachial",
+   "b": "humerus.radial_groove",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_deep_brachial.function"
+  },
+  {
+   "id": "r.artery.superior_ulnar_collateral.borders.humerus.medial_epicondyle",
+   "type": "borders",
+   "a": "artery.superior_ulnar_collateral",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_superior_ulnar_collateral.function"
+  },
+  {
+   "id": "r.artery.inferior_ulnar_collateral.borders.humerus.medial_epicondyle",
+   "type": "borders",
+   "a": "artery.inferior_ulnar_collateral",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_inferior_ulnar_collateral.function"
+  },
+  {
+   "id": "r.artery.ulnar_recurrent.borders.humerus.medial_epicondyle",
+   "type": "borders",
+   "a": "artery.ulnar_recurrent",
+   "b": "humerus.medial_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_ulnar_recurrent.function"
+  },
+  {
+   "id": "r.artery.recurrent_interosseous.borders.humerus.lateral_epicondyle",
+   "type": "borders",
+   "a": "artery.recurrent_interosseous",
+   "b": "humerus.lateral_epicondyle",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_recurrent_interosseous.function"
+  },
+  {
+   "id": "r.artery.anterior_interosseous.borders.lig.interosseous_membrane_forearm",
+   "type": "borders",
+   "a": "artery.anterior_interosseous",
+   "b": "lig.interosseous_membrane_forearm",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_anterior_interosseous.function"
+  },
+  {
+   "id": "r.artery.posterior_interosseous.borders.lig.interosseous_membrane_forearm",
+   "type": "borders",
+   "a": "artery.posterior_interosseous",
+   "b": "lig.interosseous_membrane_forearm",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_posterior_interosseous.function"
+  },
+  {
+   "id": "r.artery.ulnar.borders.pisiform",
+   "type": "borders",
+   "a": "artery.ulnar",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_ulnar.function"
+  },
+  {
+   "id": "r.artery.radial.passes_through.space.anatomical_snuffbox",
+   "type": "passes_through",
+   "a": "artery.radial",
+   "b": "space.anatomical_snuffbox",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_radial.function"
+  },
+  {
+   "id": "r.artery.deep_palmar_arch.runs_on.metacarpal_2.base",
+   "type": "runs_on",
+   "a": "artery.deep_palmar_arch",
+   "b": "metacarpal_2.base",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_deep_palmar_arch.function"
+  },
+  {
+   "id": "r.artery.deep_palmar_arch.runs_on.metacarpal_3.base",
+   "type": "runs_on",
+   "a": "artery.deep_palmar_arch",
+   "b": "metacarpal_3.base",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_deep_palmar_arch.function"
+  },
+  {
+   "id": "r.artery.deep_palmar_arch.runs_on.metacarpal_4.base",
+   "type": "runs_on",
+   "a": "artery.deep_palmar_arch",
+   "b": "metacarpal_4.base",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.artery_deep_palmar_arch.function"
+  },
+  {
+   "id": "r.vein.axillary.borders.rib_1",
+   "type": "borders",
+   "a": "vein.axillary",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_axillary.origin"
+  },
+  {
+   "id": "r.vein.anterior_circumflex_humeral.runs_on.humerus.surgical_neck",
+   "type": "runs_on",
+   "a": "vein.anterior_circumflex_humeral",
+   "b": "humerus.surgical_neck",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_anterior_circumflex_humeral.function"
+  },
+  {
+   "id": "r.vein.deep_brachial.runs_on.humerus.radial_groove",
+   "type": "runs_on",
+   "a": "vein.deep_brachial",
+   "b": "humerus.radial_groove",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_deep_brachial.function"
+  },
+  {
+   "id": "r.vein.anterior_interosseous.borders.lig.interosseous_membrane_forearm",
+   "type": "borders",
+   "a": "vein.anterior_interosseous",
+   "b": "lig.interosseous_membrane_forearm",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_anterior_interosseous.function"
+  },
+  {
+   "id": "r.vein.cephalic.passes_through.space.anatomical_snuffbox",
+   "type": "passes_through",
+   "a": "vein.cephalic",
+   "b": "space.anatomical_snuffbox",
+   "depth": "core",
+   "fact": "f.upper_limb_vessels.vein_cephalic.snuffbox"
+  }
+ ],
+ "notes": []
+}

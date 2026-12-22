@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_vessels/vessels_low.glb",
-   "triangles": 21938,
-   "vertices": 11231,
-   "bytes": 883968,
+   "triangles": 21948,
+   "vertices": 11236,
+   "bytes": 884328,
    "bbox": {
     "min": [
      -0.334,
@@ -38,7 +38,7 @@
    "file": "models/upper_limb_vessels/vessels_medium.glb",
    "triangles": 59978,
    "vertices": 30251,
-   "bytes": 2253792,
+   "bytes": 2253796,
    "bbox": {
     "min": [
      -0.33421,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/upper_limb_vessels/vessels_full.glb",
-   "triangles": 81640,
-   "vertices": 41082,
-   "bytes": 3033720,
+   "triangles": 81792,
+   "vertices": 41158,
+   "bytes": 3039192,
    "bbox": {
     "min": [
      -0.334271,
@@ -148,18 +148,18 @@
     "built:deltoid_branch"
    ],
    "triangles": {
-    "low": 520,
-    "medium": 1830,
-    "full": 2912
+    "low": 528,
+    "medium": 1852,
+    "full": 2936
    },
    "vertices": {
-    "low": 270,
-    "medium": 925,
-    "full": 1466
+    "low": 274,
+    "medium": 936,
+    "full": 1478
    },
    "bbox": {
     "min": [
-     -0.186743,
+     -0.186748,
      1.275636,
      -0.030801
     ],
@@ -170,7 +170,7 @@
     ]
    },
    "center": [
-    -0.108092,
+    -0.108094,
     1.347333,
     0.011545
    ]
@@ -181,31 +181,31 @@
     "Lateral thoracic artery.r"
    ],
    "triangles": {
-    "low": 398,
-    "medium": 1404,
+    "low": 402,
+    "medium": 1410,
     "full": 2168
    },
    "vertices": {
-    "low": 203,
-    "medium": 706,
+    "low": 205,
+    "medium": 709,
     "full": 1088
    },
    "bbox": {
     "min": [
-     -0.131565,
-     1.184725,
-     -0.013909
+     -0.131142,
+     1.184721,
+     -0.014188
     ],
     "max": [
-     -0.114966,
-     1.373649,
-     0.06606
+     -0.114983,
+     1.375906,
+     0.066059
     ]
    },
    "center": [
-    -0.123266,
-    1.279187,
-    0.026075
+    -0.123062,
+    1.280313,
+    0.025935
    ]
   },
   {
@@ -214,12 +214,12 @@
     "Subscapular artery.r"
    ],
    "triangles": {
-    "low": 204,
+    "low": 206,
     "medium": 216,
     "full": 216
    },
    "vertices": {
-    "low": 104,
+    "low": 105,
     "medium": 110,
     "full": 110
    },
@@ -315,12 +315,12 @@
    ],
    "triangles": {
     "low": 258,
-    "medium": 908,
+    "medium": 906,
     "full": 912
    },
    "vertices": {
     "low": 133,
-    "medium": 458,
+    "medium": 457,
     "full": 460
    },
    "bbox": {
@@ -347,12 +347,12 @@
     "Posterior circumflex humeral artery.r"
    ],
    "triangles": {
-    "low": 320,
+    "low": 322,
     "medium": 624,
     "full": 624
    },
    "vertices": {
-    "low": 162,
+    "low": 163,
     "medium": 314,
     "full": 314
    },
@@ -480,12 +480,12 @@
     "Radial collateral artery.r#0<@-.2440,1.1080,-.0245"
    ],
    "triangles": {
-    "low": 282,
+    "low": 284,
     "medium": 672,
     "full": 672
    },
    "vertices": {
-    "low": 143,
+    "low": 144,
     "medium": 338,
     "full": 338
    },
@@ -514,12 +514,12 @@
    ],
    "triangles": {
     "low": 308,
-    "medium": 1082,
+    "medium": 1080,
     "full": 1464
    },
    "vertices": {
     "low": 156,
-    "medium": 543,
+    "medium": 542,
     "full": 734
    },
    "bbox": {
@@ -584,12 +584,12 @@
     "Dorsal metacarpal arteries.r#1"
    ],
    "triangles": {
-    "low": 698,
+    "low": 700,
     "medium": 2240,
     "full": 2240
    },
    "vertices": {
-    "low": 359,
+    "low": 360,
     "medium": 1130,
     "full": 1130
    },
@@ -618,31 +618,31 @@
     "built:anterior_ulnar_recurrent_artery"
    ],
    "triangles": {
-    "low": 260,
-    "medium": 800,
-    "full": 800
+    "low": 230,
+    "medium": 806,
+    "full": 928
    },
    "vertices": {
-    "low": 134,
-    "medium": 404,
-    "full": 404
+    "low": 119,
+    "medium": 407,
+    "full": 468
    },
    "bbox": {
     "min": [
-     -0.222253,
-     1.0492,
-     -0.043166
+     -0.220934,
+     1.057241,
+     -0.043168
     ],
     "max": [
-     -0.198,
-     1.11991,
-     -0.017608
+     -0.19809,
+     1.119837,
+     -0.018192
     ]
    },
    "center": [
-    -0.210126,
-    1.084555,
-    -0.030387
+    -0.209512,
+    1.088539,
+    -0.03068
    ]
   },
   {
@@ -686,12 +686,12 @@
    ],
    "triangles": {
     "low": 432,
-    "medium": 1520,
+    "medium": 1518,
     "full": 2280
    },
    "vertices": {
     "low": 220,
-    "medium": 764,
+    "medium": 763,
     "full": 1144
    },
    "bbox": {
@@ -718,13 +718,13 @@
     "built:posterior_interosseous_artery"
    ],
    "triangles": {
-    "low": 262,
-    "medium": 926,
+    "low": 264,
+    "medium": 924,
     "full": 1104
    },
    "vertices": {
-    "low": 133,
-    "medium": 465,
+    "low": 134,
+    "medium": 464,
     "full": 554
    },
    "bbox": {
@@ -784,12 +784,12 @@
     "Superficial palmar arch.r#0<@-.2805,.8200,.0375"
    ],
    "triangles": {
-    "low": 202,
+    "low": 204,
     "medium": 408,
     "full": 408
    },
    "vertices": {
-    "low": 103,
+    "low": 104,
     "medium": 206,
     "full": 206
    },
@@ -850,13 +850,13 @@
     "Proper palmar digital arteries.r#3,4,5,6,7,8,9"
    ],
    "triangles": {
-    "low": 538,
-    "medium": 1894,
+    "low": 540,
+    "medium": 1892,
     "full": 4976
    },
    "vertices": {
-    "low": 283,
-    "medium": 961,
+    "low": 284,
+    "medium": 960,
     "full": 2502
    },
    "bbox": {
@@ -886,12 +886,12 @@
     "Dorsal carpal anastomosis.r"
    ],
    "triangles": {
-    "low": 722,
+    "low": 724,
     "medium": 2200,
     "full": 2200
    },
    "vertices": {
-    "low": 369,
+    "low": 370,
     "medium": 1108,
     "full": 1108
    },
@@ -953,12 +953,12 @@
     "Dorsal digital arteries of hand.r#7"
    ],
    "triangles": {
-    "low": 220,
+    "low": 222,
     "medium": 778,
     "full": 1472
    },
    "vertices": {
-    "low": 114,
+    "low": 115,
     "medium": 393,
     "full": 740
    },
@@ -988,12 +988,12 @@
    ],
    "triangles": {
     "low": 228,
-    "medium": 804,
+    "medium": 802,
     "full": 1120
    },
    "vertices": {
     "low": 118,
-    "medium": 406,
+    "medium": 405,
     "full": 564
    },
    "bbox": {
@@ -1055,12 +1055,12 @@
    ],
    "triangles": {
     "low": 172,
-    "medium": 606,
+    "medium": 604,
     "full": 624
    },
    "vertices": {
     "low": 94,
-    "medium": 311,
+    "medium": 310,
     "full": 320
    },
    "bbox": {
@@ -1088,12 +1088,12 @@
    ],
    "triangles": {
     "low": 198,
-    "medium": 698,
+    "medium": 696,
     "full": 1056
    },
    "vertices": {
     "low": 105,
-    "medium": 355,
+    "medium": 354,
     "full": 534
    },
    "bbox": {
@@ -1154,12 +1154,12 @@
    ],
    "triangles": {
     "low": 322,
-    "medium": 1136,
+    "medium": 1134,
     "full": 2912
    },
    "vertices": {
     "low": 175,
-    "medium": 582,
+    "medium": 581,
     "full": 1470
    },
    "bbox": {
@@ -1230,19 +1230,19 @@
    },
    "bbox": {
     "min": [
-     -0.126049,
+     -0.126047,
      1.29945,
-     -0.000417
+     -0.000415
     ],
     "max": [
      -0.106179,
-     1.388663,
-     0.050806
+     1.38866,
+     0.050805
     ]
    },
    "center": [
-    -0.116114,
-    1.344056,
+    -0.116113,
+    1.344055,
     0.025195
    ]
   },
@@ -1253,30 +1253,30 @@
    ],
    "triangles": {
     "low": 346,
-    "medium": 1216,
+    "medium": 1214,
     "full": 1920
    },
    "vertices": {
     "low": 175,
-    "medium": 610,
+    "medium": 609,
     "full": 962
    },
    "bbox": {
     "min": [
-     -0.131722,
-     1.190078,
-     -0.003548
+     -0.131752,
+     1.189431,
+     -0.003545
     ],
     "max": [
-     -0.117019,
-     1.368025,
-     0.052366
+     -0.117024,
+     1.368032,
+     0.052165
     ]
    },
    "center": [
-    -0.12437,
-    1.279052,
-    0.024409
+    -0.124388,
+    1.278731,
+    0.02431
    ]
   },
   {
@@ -1385,12 +1385,12 @@
    ],
    "triangles": {
     "low": 268,
-    "medium": 944,
+    "medium": 942,
     "full": 1008
    },
    "vertices": {
     "low": 138,
-    "medium": 476,
+    "medium": 475,
     "full": 508
    },
    "bbox": {
@@ -1450,12 +1450,12 @@
     "Brachial veins.r"
    ],
    "triangles": {
-    "low": 768,
+    "low": 770,
     "medium": 1080,
     "full": 1080
    },
    "vertices": {
-    "low": 386,
+    "low": 387,
     "medium": 542,
     "full": 542
    },
@@ -1549,12 +1549,12 @@
     "Ulnar veins.r"
    ],
    "triangles": {
-    "low": 586,
+    "low": 588,
     "medium": 1248,
     "full": 1248
    },
    "vertices": {
-    "low": 295,
+    "low": 296,
     "medium": 626,
     "full": 626
    },
@@ -1583,12 +1583,12 @@
    ],
    "triangles": {
     "low": 368,
-    "medium": 1292,
+    "medium": 1290,
     "full": 1584
    },
    "vertices": {
     "low": 186,
-    "medium": 648,
+    "medium": 647,
     "full": 794
    },
    "bbox": {
@@ -1616,12 +1616,12 @@
    ],
    "triangles": {
     "low": 324,
-    "medium": 1142,
+    "medium": 1140,
     "full": 1440
    },
    "vertices": {
     "low": 164,
-    "medium": 573,
+    "medium": 572,
     "full": 722
    },
    "bbox": {
@@ -1714,12 +1714,12 @@
     "Superficial venous palmar arch.r"
    ],
    "triangles": {
-    "low": 262,
+    "low": 264,
     "medium": 656,
     "full": 656
    },
    "vertices": {
-    "low": 133,
+    "low": 134,
     "medium": 330,
     "full": 330
    },
@@ -1747,13 +1747,13 @@
     "Palmar digital veins.r"
    ],
    "triangles": {
-    "low": 742,
-    "medium": 2610,
+    "low": 744,
+    "medium": 2606,
     "full": 6832
    },
    "vertices": {
-    "low": 397,
-    "medium": 1331,
+    "low": 398,
+    "medium": 1329,
     "full": 3442
    },
    "bbox": {
@@ -1848,12 +1848,12 @@
    ],
    "triangles": {
     "low": 652,
-    "medium": 2294,
+    "medium": 2290,
     "full": 7728
    },
    "vertices": {
     "low": 346,
-    "medium": 1167,
+    "medium": 1165,
     "full": 3884
    },
    "bbox": {
@@ -1913,12 +1913,12 @@
     "Cephalic vein.r"
    ],
    "triangles": {
-    "low": 1134,
+    "low": 1136,
     "medium": 3048,
     "full": 3048
    },
    "vertices": {
-    "low": 569,
+    "low": 570,
     "medium": 1526,
     "full": 1526
    },

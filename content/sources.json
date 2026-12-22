@@ -13883,6 +13883,834 @@
    "licence": "read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "tma-upper-limb-arteries",
+   "title": "Arterial Supply to the Upper Limb",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/vessels/arteries/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-upper-limb-veins",
+   "title": "Venous Drainage of the Upper Limb",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/vessels/veins/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-arteries-upper-limb",
+   "title": "Arteries of the upper limb (anatomy tables)",
+   "publisher": "University of Arkansas for Medical Sciences",
+   "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/artery-tables/arteries-of-the-upper-limb/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "uams-veins-upper-limb",
+   "title": "Selected veins of the upper limb (anatomy tables)",
+   "publisher": "University of Arkansas for Medical Sciences",
+   "url": "https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/vein-tables/selected-veins-of-the-upper-limb/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-upper-limb-veins",
+   "title": "Anatomy, Shoulder and Upper Limb, Veins (StatPearls)",
+   "publisher": "StatPearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546676/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-axillary-vein",
+   "title": "Axillary vein",
+   "publisher": "Radiopaedia",
+   "url": "https://radiopaedia.org/articles/axillary-vein-1",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-arterial-supply-hand",
+   "title": "Arterial supply to the hand",
+   "publisher": "Radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/arterial-supply-to-the-hand-1",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-axillary-vein",
+   "title": "Axillary vein (Kenhub)",
+   "publisher": "Kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/axillary-vein",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-brachial-vein",
+   "title": "The brachial vein (Kenhub)",
+   "publisher": "Kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/the-brachial-vein",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-axillary-artery",
+   "title": "The axillary artery (Kenhub)",
+   "publisher": "Kenhub",
+   "url": "https://kenhub.com/en/library/anatomy/the-axillary-artery",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-cubital-fossa",
+   "title": "The Cubital Fossa",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/cubital-fossa/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-anatomical-snuffbox",
+   "title": "The Anatomical Snuffbox",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/anatomical-snuffbox/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-quadrangular-space",
+   "title": "Quadrangular Space",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/quadrangular-space/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-triangular-space",
+   "title": "Triangular Space",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/triangular-space/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-triangular-interval",
+   "title": "Triangular Interval",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/triangular-interval/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-13378872",
+   "title": "Profunda Brachii Vein Revisited",
+   "publisher": "PubMed Central",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13378872/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "core-250625228",
+   "title": "Head and Neck Reconstruction with Free Flaps Based on the Thoracodorsal System",
+   "publisher": "CORE",
+   "url": "https://core.ac.uk/download/250625228.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dc-thoracodorsal-vein",
+   "title": "Thoracodorsal vein (DocCheck Flexikon)",
+   "publisher": "DocCheck",
+   "url": "https://flexikon.doccheck.com/de/Corpus:Thoracodorsal_vein",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "brainscape-axillary-artery",
+   "title": "Branches of the axillary artery (Brainscape flashcards)",
+   "publisher": "Brainscape",
+   "url": "https://www.brainscape.com/flashcards/4290049/packs/6423726",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sdn-anatomy-mnemonics",
+   "title": "Anatomy mnemonics (Student Doctor Network)",
+   "publisher": "Student Doctor Network",
+   "url": "https://forums.studentdoctor.net/threads/anatomy-mnemonics.307356/page-2",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "osmosis-cubital-fossa",
+   "title": "Cubital fossa (Osmosis)",
+   "publisher": "Osmosis",
+   "url": "https://www.osmosis.org/answers/cubital-fossa",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-thoracoacromial-vein",
+   "title": "Thoracoacromial vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/thoracoacromial-vein/23673",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-circumflex-scapular-vein",
+   "title": "Circumflex scapular vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/circumflex-scapular-vein-right/24138",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-subscapular-vein",
+   "title": "Subscapular vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/subscapular-vein/20730",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-thoracodorsal-vein",
+   "title": "Thoracodorsal vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/thoracodorsal-vein-left/21756",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-circumflex-humeral-vein",
+   "title": "Anterior circumflex humeral vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/anterior-circumflex-humeral-vein-left/20721",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-circumflex-humeral-vein",
+   "title": "Posterior circumflex humeral vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/posterior-circumflex-humeral-vein-left/19094",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-brachial-vein",
+   "title": "Deep brachial vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/deep-brachial-vein-right/23003",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-thoracic-vein",
+   "title": "Lateral thoracic vein (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/lateral-thoracic-vein/20295",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-interosseous-veins",
+   "title": "Anterior interosseous veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/anterior-interosseous-veins-right/17315",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-posterior-interosseous-veins",
+   "title": "Posterior interosseous veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/posterior-interosseous-veins-left/23577",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-deep-venous-palmar-arch",
+   "title": "Deep venous palmar arch (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/deep-venous-palmar-arch-right/23680",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superficial-venous-palmar-arch",
+   "title": "Superficial venous palmar arch (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/superficial-venous-palmar-arch-right/23964",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-palmar-metacarpal-veins",
+   "title": "Palmar metacarpal veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/palmar-metacarpal-veins/19594",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-palmar-digital-veins",
+   "title": "Palmar digital veins (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/palmar-digital-veins/23916",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intercapitular-veins-of-hand",
+   "title": "Intercapitular veins of hand (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/intercapitular-veins-of-hand-right/21666",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsal-digital-veins-of-hand",
+   "title": "Dorsal digital veins of hand (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/veins/dorsal-digital-veins-of-hand/21343",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-dorsal-metacarpal-arteries",
+   "title": "Dorsal metacarpal arteries (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/dorsal-metacarpal-arteries/24107",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-circumflex-humeral-artery",
+   "title": "Anterior circumflex humeral artery (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/anterior-circumflex-humeral-artery/20091",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-ulnar-collateral-artery",
+   "title": "Inferior ulnar collateral artery (Elsevier Complete Anatomy)",
+   "publisher": "Elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/inferior-ulnar-collateral-artery/17817",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-axillary-artery",
+   "title": "Axillary artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Axillary_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-thoracic-artery",
+   "title": "Superior thoracic artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_thoracic_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thoracoacromial-artery",
+   "title": "Thoracoacromial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thoracoacromial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-thoracic-artery",
+   "title": "Lateral thoracic artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_thoracic_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-subscapular-artery",
+   "title": "Subscapular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Subscapular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-circumflex-scapular-artery",
+   "title": "Circumflex scapular artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Circumflex_scapular_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thoracodorsal-artery",
+   "title": "Thoracodorsal artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thoracodorsal_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-humeral-circumflex-artery",
+   "title": "Anterior humeral circumflex artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_humeral_circumflex_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-humeral-circumflex-artery",
+   "title": "Posterior humeral circumflex artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_humeral_circumflex_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-brachial-artery",
+   "title": "Brachial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brachial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-artery-of-arm",
+   "title": "Deep artery of arm (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_artery_of_arm",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-medial-collateral-artery",
+   "title": "Medial collateral artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_collateral_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-ulnar-collateral-artery",
+   "title": "Superior ulnar collateral artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_ulnar_collateral_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-ulnar-collateral-artery",
+   "title": "Inferior ulnar collateral artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_ulnar_collateral_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ulnar-artery",
+   "title": "Ulnar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ulnar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-ulnar-recurrent-artery",
+   "title": "Anterior ulnar recurrent artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_ulnar_recurrent_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-ulnar-recurrent-artery",
+   "title": "Posterior ulnar recurrent artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_ulnar_recurrent_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-common-interosseous-artery",
+   "title": "Common interosseous artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_interosseous_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-interosseous-artery",
+   "title": "Anterior interosseous artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_interosseous_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-interosseous-artery",
+   "title": "Posterior interosseous artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_interosseous_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-interosseous-recurrent-artery",
+   "title": "Interosseous recurrent artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Interosseous_recurrent_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-palmar-arch",
+   "title": "Superficial palmar arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_palmar_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-common-palmar-digital-arteries",
+   "title": "Common palmar digital arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Common_palmar_digital_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-proper-palmar-digital-arteries",
+   "title": "Proper palmar digital arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Proper_palmar_digital_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmar-carpal-branch-of-ulnar-artery",
+   "title": "Palmar carpal branch of ulnar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmar_carpal_branch_of_ulnar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-palmar-branch-of-ulnar-artery",
+   "title": "Deep palmar branch of ulnar artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_palmar_branch_of_ulnar_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-radial-artery",
+   "title": "Radial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-radial-recurrent-artery",
+   "title": "Radial recurrent artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radial_recurrent_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmar-carpal-branch-of-radial-artery",
+   "title": "Palmar carpal branch of radial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmar_carpal_branch_of_radial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-palmar-branch-of-radial-artery",
+   "title": "Superficial palmar branch of radial artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_palmar_branch_of_radial_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-carpal-arch",
+   "title": "Dorsal carpal arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_carpal_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-metacarpal-arteries",
+   "title": "Dorsal metacarpal arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_metacarpal_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-princeps-pollicis-artery",
+   "title": "Princeps pollicis artery (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Princeps_pollicis_artery",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-radial-artery-of-index-finger",
+   "title": "Radial artery of index finger (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radial_artery_of_index_finger",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-palmar-arch",
+   "title": "Deep palmar arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_palmar_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmar-metacarpal-arteries",
+   "title": "Palmar metacarpal arteries (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmar_metacarpal_arteries",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-axillary-vein",
+   "title": "Axillary vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Axillary_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-thoracic-vein",
+   "title": "Lateral thoracic vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_thoracic_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-brachial-veins",
+   "title": "Brachial veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brachial_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-radial-veins",
+   "title": "Radial veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Radial_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ulnar-veins",
+   "title": "Ulnar veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ulnar_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-deep-venous-palmar-arch",
+   "title": "Deep venous palmar arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Deep_venous_palmar_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superficial-venous-palmar-arch",
+   "title": "Superficial venous palmar arch (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superficial_venous_palmar_arch",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmar-digital-veins",
+   "title": "Palmar digital veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmar_digital_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cephalic-vein",
+   "title": "Cephalic vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cephalic_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-basilic-vein",
+   "title": "Basilic vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basilic_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-median-cubital-vein",
+   "title": "Median cubital vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Median_cubital_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-median-antebrachial-vein",
+   "title": "Median antebrachial vein (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Median_antebrachial_vein",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-venous-network-of-hand",
+   "title": "Dorsal venous network of hand (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_venous_network_of_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dorsal-metacarpal-veins",
+   "title": "Dorsal metacarpal veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_metacarpal_veins",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-intercapitular-veins-of-the-hand",
+   "title": "Intercapitular veins of the hand (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Intercapitular_veins_of_the_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-surgical-neck-of-the-humerus",
+   "title": "Surgical neck of the humerus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Surgical_neck_of_the_humerus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

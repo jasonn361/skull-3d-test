@@ -17,6 +17,7 @@ PROFUNDA = (-.2095, 1.2200, -.0485)                               # where the de
 FORK = (-.2215, 1.0770, -.0180)                                   # where the brachial artery divides, in front of brachialis
 EPICONDYLE = (-.2440, 1.1080, -.0245)                             # radial collateral and radial recurrent artery meet
 BEHIND = (-.2028, 1.0920, -.0425)                                 # superior ulnar collateral and posterior ulnar recurrent artery meet
+RECURRENT = (-.2174, 1.0607, -.0217)                              # where the ulnar recurrent artery divides
 INNER = (-.1985, 1.1195, -.0258)                                  # inferior ulnar collateral and anterior ulnar recurrent artery meet
 INTEROSSEOUS = (-.2350, 1.0370, -.0262)                           # where the common interosseous artery divides
 SUPINATOR = (-.2408, 1.0180, -.0330)                              # the recurrent interosseous artery leaves at supinator's lower border
@@ -39,16 +40,16 @@ ROUTES = {
     # behind the middle of the clavicle on the first rib, behind pectoralis minor with the cords around it, then in front of
     # subscapularis, latissimus dorsi and teres major, coracobrachialis on its outer side
     'Axillary artery.r#0': {'way': [(-.0967, 1.4026, -.0053), (-.1034, 1.3983, -.0054), (-.1099, 1.3937, -.0055), (-.1163, 1.3889, -.0060), (-.1234, 1.3820, -.0074), (-.1291, 1.3741, -.0094)]},
-    # it leaves above pectoralis minor and comes forward through the clavipectoral fascia; its pectoral branch runs down between
-    # the two pectoral muscles
-    'Thoraco-acromial artery.r#0': {'on': {'start': ('Axillary artery.r#0', (-.1120, 1.3922, -.0056))}, 'way': [
-        'start', (-.1120, 1.3922, -.0056), (-.1130, 1.3932, -.0010), ACROMIAL, 'end']},
+    # it leaves behind the upper edge of pectoralis minor (the second part of the axillary artery), turns forward round that edge
+    # and comes through the clavipectoral fascia; its pectoral branch runs down between the two pectoral muscles
+    'Thoraco-acromial artery.r#0': {'on': {'start': ('Axillary artery.r#0', (-.1200, 1.3851, -.0070))}, 'way': [
+        'start', (-.1200, 1.3851, -.0070), (-.1165, 1.3885, -.0030), (-.1140, 1.3918, .0008), ACROMIAL, 'end']},
     'Pectoral branches of thoraco-acromial artery.r#0': {'on': {'start': ('Thoraco-acromial artery.r#0', ACROMIAL)}, 'way': [
         'start', ACROMIAL, (-.1165, 1.3840, .0085), (-.1185, 1.3770, .0130), (-.1190, 1.3700, .0215), (-.1175, 1.3580, .0315), (-.1170, 1.3500, .0350), (-.1180, 1.3400, .0385), (-.1200, 1.3300, .0425),
         (-.1220, 1.3150, .0475), (-.1230, 1.3000, .0510), (-.1245, 1.2870, .0535)]},
     # behind pectoralis minor, along its outer border to the side of the chest
-    'Lateral thoracic artery.r#0': {'on': {'start': ('Axillary artery.r#0', (-.1300, 1.3725, -.0097))}, 'way': [
-        'start', (-.1300, 1.3725, -.0097), (-.1285, 1.3700, -.0140), (-.1245, 1.3665, -.0135), (-.1200, 1.3620, -.0085), (-.1190, 1.3570, -.0010), (-.1165, 1.3520, .0060), (-.1160, 1.3460, .0120), (-.1170, 1.3400, .0170)]},
+    'Lateral thoracic artery.r#0': {'on': {'start': ('Axillary artery.r#0', (-.1289, 1.3750, -.0095))}, 'way': [
+        'start', (-.1289, 1.3750, -.0095), (-.1282, 1.3710, -.0138), (-.1245, 1.3665, -.0135), (-.1200, 1.3620, -.0085), (-.1190, 1.3570, -.0010), (-.1165, 1.3520, .0060), (-.1160, 1.3460, .0120), (-.1170, 1.3400, .0170)]},
     # the largest branch: from the third part along the lower border of subscapularis; it divides into the circumflex scapular
     # artery, through the triangular space round the outer border of the scapula into infraspinatus' fossa, and the thoracodorsal
     # artery, down with its nerve to latissimus dorsi
@@ -94,8 +95,10 @@ ROUTES = {
     'Superior ulnar collateral artery.r#0': {'on': {'start': ('Brachial artery.r#0', (-.1742, 1.2450, -.0290))}, 'way': [
         'start', (-.1742, 1.2450, -.0290), (-.1765, 1.2380, -.0335), (-.1793, 1.2250, -.0362), (-.1805, 1.2150, -.0367), (-.1808, 1.2050, -.0372), (-.1810, 1.1950, -.0380), (-.1815, 1.1850, -.0390),
         (-.1825, 1.1600, -.0425), (-.1845, 1.1350, -.0453), (-.1890, 1.1250, -.0467), (-.1935, 1.1150, -.0477), (-.1990, 1.1050, -.0465), BEHIND, 'end']},
-    '(Ulnar recurrent artery).r#0': {'on': {'start': ('Superior ulnar collateral artery.r#0', BEHIND), 'end': ('Ulnar artery.r#0', (-.2222, 1.0500, -.0195))}, 'way': [
-        'start', BEHIND, (-.1998, 1.0800, -.0410), (-.1995, 1.0700, -.0390), (-.2003, 1.0600, -.0360), (-.2030, 1.0530, -.0310), (-.2100, 1.0490, -.0245), (-.2160, 1.0485, -.0205), (-.2222, 1.0500, -.0195), 'end']},
+    # (it leaves the ulnar artery just below the elbow, in front of flexor digitorum profundus and behind superficialis, and soon
+    # gives off its anterior branch: RECURRENT, DRAWN)
+    '(Ulnar recurrent artery).r#0': {'on': {'start': ('Superior ulnar collateral artery.r#0', BEHIND), 'end': ('Ulnar artery.r#0', (-.2205, 1.0622, -.0186))}, 'way': [
+        'start', BEHIND, (-.1998, 1.0800, -.0410), (-.1997, 1.0700, -.0387), (-.2010, 1.0620, -.0353), (-.2055, 1.0580, -.0322), (-.2108, 1.0578, -.0288), (-.2145, 1.0590, -.0250), RECURRENT, (-.2205, 1.0622, -.0186), 'end']},
     # on the front of brachialis behind the median nerve to the inner side, where it meets the anterior ulnar recurrent artery in
     # front of the medial epicondyle (its branch to the back: DRAWN)
     'Inferior ulnar collateral artery.r#0': {'on': {'start': ('Brachial artery.r#0', (-.1975, 1.1450, -.0137))}, 'way': [
@@ -321,9 +324,10 @@ DRAWN = {
     'built:posterior_branches_of_inferior_ulnar_collateral_artery': {'r': (.0008, .0006), 'lines': [
         [(-.1940, 1.1290, -.0220), (-.1922, 1.1295, -.0285), (-.1925, 1.1300, -.0370), (-.1985, 1.1300, -.0445), (-.2080, 1.1300, -.0478), (-.2170, 1.1300, -.0505), (-.2245, 1.1300, -.0528)],
         [(-.1925, 1.1300, -.0370), (-.1905, 1.1250, -.0415), (-.1890, 1.1180, -.0478)]]},
-    # from the start of the ulnar artery up between brachialis and pronator teres to the inferior ulnar collateral artery
-    'built:anterior_ulnar_recurrent_artery': {'r': (.0009, .0006), 'lines': [[
-        (-.2215, 1.0620, -.0185), (-.2170, 1.0660, -.0195), (-.2125, 1.0740, -.0195), (-.2090, 1.0850, -.0192), (-.2095, 1.0980, -.0195), (-.2080, 1.1050, -.0200), (-.2050, 1.1110, -.0220), INNER]]},
+    # from the short trunk of the ulnar recurrent artery up between brachialis and pronator teres to the inferior ulnar collateral
+    # artery; the thinner one of its two branches
+    'built:anterior_ulnar_recurrent_artery': {'r': (.0006, .0005), 'lines': [[
+        RECURRENT, (-.2165, 1.0650, -.0203), (-.2145, 1.0700, -.0196), (-.2125, 1.0740, -.0195), (-.2090, 1.0850, -.0192), (-.2095, 1.0980, -.0195), (-.2080, 1.1050, -.0200), (-.2050, 1.1110, -.0220), INNER]]},
     # on the front of the interosseous membrane with its nerve between flexor digitorum profundus and flexor pollicis longus;
     # behind pronator quadratus one branch goes on to the front of the wrist, the other through the membrane to the arch at its back
     'built:anterior_interosseous_artery': {'r': (.0010, .0006), 'lines': [

@@ -4,6 +4,16 @@
 "ta": "A02.1.00.028",
 "ta_en": "anterior fontanelle"
 },
+"artery.anterior_circumflex_humeral": {
+"la": "a. circumflexa humeri anterior",
+"ta": "A12.2.09.016",
+"ta_en": "anterior circumflex humeral artery"
+},
+"artery.anterior_interosseous": {
+"la": "a. interossea anterior",
+"ta": "A12.2.09.048",
+"ta_en": "anterior interosseous artery"
+},
 "artery.anterior_lateral_malleolar": {
 "la": "a. malleolaris anterior lateralis",
 "ta": "A12.2.16.045",
@@ -34,15 +44,45 @@
 "ta": "A12.2.16.051",
 "ta_en": "arcuate artery"
 },
+"artery.axillary": {
+"la": "arteria axillaris",
+"ta": "A12.2.09.002",
+"ta_en": "axillary artery"
+},
+"artery.brachial": {
+"la": "arteria brachialis",
+"ta": "A12.2.09.018",
+"ta_en": "brachial artery"
+},
+"artery.circumflex_scapular": {
+"la": "a. circumflexa scapulae",
+"ta": "A12.2.09.015",
+"ta_en": "circumflex scapular artery"
+},
 "artery.common_carotid": {
 "la": "arteria carotis communis",
 "ta": "A12.2.04.006",
 "ta_en": "common carotid artery"
 },
+"artery.common_interosseous": {
+"la": "a. interossea communis",
+"ta": "A12.2.09.047",
+"ta_en": "common interosseous artery"
+},
+"artery.common_palmar_digital": {
+"la": "aa. digitales palmares communes",
+"ta": "A12.2.09.057",
+"ta_en": "common palmar digital arteries"
+},
 "artery.common_plantar_digital": {
 "la": "aa. digitales plantares communes",
 "ta": "A12.2.16.068",
 "ta_en": "common plantar digital arteries"
+},
+"artery.deep_brachial": {
+"la": "a. profunda brachii",
+"ta": "A12.2.09.020",
+"ta_en": "profunda brachii artery"
 },
 "artery.deep_external_pudendal": {
 "la": "a. pudenda externa profunda",
@@ -53,6 +93,11 @@
 "la": "arteria profunda femoris",
 "ta": "A12.2.16.020",
 "ta_en": "deep artery of thigh"
+},
+"artery.deep_palmar_arch": {
+"la": "arcus palmaris profundus",
+"ta": "A12.2.09.038",
+"ta_en": "deep palmar arch"
 },
 "artery.deep_plantar": {
 "la": "a. plantaris profunda",
@@ -68,6 +113,11 @@
 "la": "a. descendens genus",
 "ta": "A12.2.16.017",
 "ta_en": "descending genicular artery"
+},
+"artery.dorsal_metacarpal": {
+"la": "aa. metacarpales dorsales",
+"ta": "A12.2.09.034",
+"ta_en": "dorsal metacarpal arteries"
 },
 "artery.dorsal_metatarsal": {
 "la": "aa. metatarsales dorsales",
@@ -124,6 +174,11 @@
 "ta": "A12.2.16.039",
 "ta_en": "inferior medial genicular artery"
 },
+"artery.inferior_ulnar_collateral": {
+"la": "a. collateralis ulnaris inferior",
+"ta": "A12.2.09.026",
+"ta_en": "inferior ulnar collateral artery"
+},
 "artery.internal_carotid": {
 "la": "arteria carotis interna",
 "ta": "A12.2.06.001",
@@ -154,6 +209,11 @@
 "ta": "A12.2.16.049",
 "ta_en": "lateral tarsal artery"
 },
+"artery.lateral_thoracic": {
+"la": "a. thoracica lateralis",
+"ta": "A12.2.09.011",
+"ta_en": "lateral thoracic artery"
+},
 "artery.lesser_palatine": {
 "la": "aa. palatinae minores",
 "ta": "A12.2.05.086",
@@ -179,6 +239,11 @@
 "ta": "A12.2.16.050",
 "ta_en": "medial tarsal arteries"
 },
+"artery.middle_collateral": {
+"la": "a. collateralis media",
+"ta": "A12.2.09.023",
+"ta_en": "medial collateral artery"
+},
 "artery.middle_genicular": {
 "la": "a. media genus",
 "ta": "A12.2.16.036",
@@ -198,6 +263,11 @@
 "la": "arteria ophthalmica",
 "ta": "A12.2.06.016",
 "ta_en": "ophthalmic artery"
+},
+"artery.palmar_metacarpal": {
+"la": "aa. metacarpales palmares",
+"ta": "A12.2.09.039",
+"ta_en": "palmar metacarpal arteries"
 },
 "artery.perforating": {
 "la": "aa. perforantes",
@@ -219,6 +289,11 @@
 "ta": "A12.2.09.017",
 "ta_en": "posterior circumflex humeral artery"
 },
+"artery.posterior_interosseous": {
+"la": "a. interossea posterior",
+"ta": "A12.2.09.050",
+"ta_en": "posterior interosseous artery"
+},
 "artery.posterior_superior_alveolar": {
 "la": "a. alveolaris superior posterior",
 "ta": "A12.2.05.075",
@@ -234,10 +309,40 @@
 "ta": "A12.2.16.044",
 "ta_en": "posterior tibial recurrent artery"
 },
-"artery.profunda_brachii": {
-"la": "a. profunda brachii",
-"ta": "A12.2.09.020",
-"ta_en": "profunda brachii artery"
+"artery.princeps_pollicis": {
+"la": "a. princeps pollicis",
+"ta": "A12.2.09.036",
+"ta_en": "princeps pollicis artery"
+},
+"artery.proper_palmar_digital": {
+"la": "aa. digitales palmares propriae",
+"ta": "A12.2.09.058",
+"ta_en": "proper palmar digital arteries"
+},
+"artery.radial": {
+"la": "arteria radialis",
+"ta": "A12.2.09.027",
+"ta_en": "radial artery"
+},
+"artery.radial_collateral": {
+"la": "a. collateralis radialis",
+"ta": "A12.2.09.024",
+"ta_en": "radial collateral artery"
+},
+"artery.radial_recurrent": {
+"la": "a. recurrens radialis",
+"ta": "A12.2.09.028",
+"ta_en": "radial recurrent artery"
+},
+"artery.radialis_indicis": {
+"la": "a. radialis indicis",
+"ta": "A12.2.09.037",
+"ta_en": "radialis indicis artery"
+},
+"artery.recurrent_interosseous": {
+"la": "a. interossea recurrens",
+"ta": "A12.2.09.052",
+"ta_en": "recurrent interosseous artery"
 },
 "artery.sphenopalatine": {
 "la": "a. sphenopalatina",
@@ -248,6 +353,11 @@
 "la": "arteria subclavia",
 "ta": "A12.2.08.001",
 "ta_en": "subclavian artery"
+},
+"artery.subscapular": {
+"la": "a. subscapularis",
+"ta": "A12.2.09.013",
+"ta_en": "subscapular artery"
 },
 "artery.superficial_circumflex_iliac": {
 "la": "a. circumflexa ilium superficialis",
@@ -264,6 +374,11 @@
 "ta": "A12.2.16.013",
 "ta_en": "superficial external pudendal artery"
 },
+"artery.superficial_palmar_arch": {
+"la": "arcus palmaris superficialis",
+"ta": "A12.2.09.056",
+"ta_en": "superficial palmar arch"
+},
 "artery.superior_gluteal": {
 "la": "a. glutea superior",
 "ta": "A12.2.15.013",
@@ -279,10 +394,35 @@
 "ta": "A12.2.16.035",
 "ta_en": "superior medial genicular artery"
 },
+"artery.superior_thoracic": {
+"la": "a. thoracica superior",
+"ta": "A12.2.09.004",
+"ta_en": "superior thoracic artery"
+},
+"artery.superior_ulnar_collateral": {
+"la": "a. collateralis ulnaris superior",
+"ta": "A12.2.09.025",
+"ta_en": "superior ulnar collateral artery"
+},
 "artery.sural": {
 "la": "aa. surales",
 "ta": "A12.2.16.037",
 "ta_en": "sural arteries"
+},
+"artery.thoracodorsal": {
+"la": "a. thoracodorsalis",
+"ta": "A12.2.09.014",
+"ta_en": "thoracodorsal artery"
+},
+"artery.ulnar": {
+"la": "arteria ulnaris",
+"ta": "A12.2.09.041",
+"ta_en": "ulnar artery"
+},
+"artery.ulnar_recurrent": {
+"la": "a. recurrens ulnaris",
+"ta": "A12.2.09.042",
+"ta_en": "ulnar recurrent artery"
 },
 "artery.vertebral": {
 "la": "arteria vertebralis",
@@ -6304,15 +6444,60 @@
 "ta": "A02.4.06.004",
 "ta_en": "tuberosity of ulna"
 },
+"vein.anterior_circumflex_humeral": {
+"la": "v. circumflexa humeri anterior",
+"ta": "A12.3.08.010",
+"ta_en": "anterior circumflex humeral vein"
+},
+"vein.anterior_interosseous": {
+"la": "vv. interosseae anteriores",
+"ta": "A12.3.08.032",
+"ta_en": "anterior interosseous veins"
+},
 "vein.anterior_tibial": {
 "la": "vv. tibiales anteriores",
 "ta": "A12.3.11.031",
 "ta_en": "anterior tibial veins"
 },
+"vein.axillary": {
+"la": "vena axillaris",
+"ta": "A12.3.08.005",
+"ta_en": "axillary vein"
+},
+"vein.basilic": {
+"la": "v. basilica",
+"ta": "A12.3.08.018",
+"ta_en": "basilic vein"
+},
+"vein.brachial": {
+"la": "vv. brachiales",
+"ta": "A12.3.08.029",
+"ta_en": "brachial veins"
+},
+"vein.cephalic": {
+"la": "v. cephalica",
+"ta": "A12.3.08.015",
+"ta_en": "cephalic vein"
+},
+"vein.circumflex_scapular": {
+"la": "v. circumflexa scapulae",
+"ta": "A12.3.08.007",
+"ta_en": "circumflex scapular vein"
+},
 "vein.deep_femoral": {
 "la": "v. profunda femoris",
 "ta": "A12.3.11.024",
 "ta_en": "profunda femoris vein"
+},
+"vein.deep_palmar_arch": {
+"la": "arcus venosus palmaris profundus",
+"ta": "A12.3.08.034",
+"ta_en": "deep venous palmar arch"
+},
+"vein.dorsal_metacarpal": {
+"la": "vv. metacarpales dorsales",
+"ta": "A12.3.08.025",
+"ta_en": "dorsal metacarpal veins"
 },
 "vein.dorsal_metatarsal": {
 "la": "vv. metatarsales dorsales",
@@ -6323,6 +6508,11 @@
 "la": "arcus venosus dorsalis pedis",
 "ta": "A12.3.11.012",
 "ta_en": "dorsal venous arch of foot"
+},
+"vein.dorsal_venous_network_hand": {
+"la": "rete venosum dorsale manus",
+"ta": "A12.3.08.023",
+"ta_en": "dorsal venous network of hand"
 },
 "vein.external_iliac": {
 "la": "vena iliaca externa",
@@ -6379,15 +6569,40 @@
 "ta": "A12.3.11.026",
 "ta_en": "lateral circumflex femoral veins"
 },
+"vein.lateral_thoracic": {
+"la": "v. thoracica lateralis",
+"ta": "A12.3.08.011",
+"ta_en": "lateral thoracic vein"
+},
 "vein.medial_circumflex_femoral": {
 "la": "vv. circumflexae femoris mediales",
 "ta": "A12.3.11.025",
 "ta_en": "medial circumflex femoral veins"
 },
+"vein.median_antebrachial": {
+"la": "v. mediana antebrachii",
+"ta": "A12.3.08.020",
+"ta_en": "median antebrachial vein"
+},
+"vein.median_cubital": {
+"la": "v. mediana cubiti",
+"ta": "A12.3.08.019",
+"ta_en": "median cubital vein"
+},
 "vein.obturator": {
 "la": "vv. obturatoriae",
 "ta": "A12.3.10.007",
 "ta_en": "obturator veins"
+},
+"vein.palmar_digital": {
+"la": "vv. digitales palmares",
+"ta": "A12.3.08.027",
+"ta_en": "palmar digital veins"
+},
+"vein.palmar_metacarpal": {
+"la": "vv. metacarpales palmares",
+"ta": "A12.3.08.035",
+"ta_en": "palmar metacarpal veins"
 },
 "vein.perforating": {
 "la": "vv. perforantes",
@@ -6414,10 +6629,25 @@
 "ta": "A12.3.11.028",
 "ta_en": "popliteal vein"
 },
+"vein.posterior_circumflex_humeral": {
+"la": "v. circumflexa humeri posterior",
+"ta": "A12.3.08.009",
+"ta_en": "posterior circumflex humeral vein"
+},
+"vein.posterior_interosseous": {
+"la": "vv. interosseae posteriores",
+"ta": "A12.3.08.033",
+"ta_en": "posterior interosseous veins"
+},
 "vein.posterior_tibial": {
 "la": "vv. tibiales posteriores",
 "ta": "A12.3.11.032",
 "ta_en": "posterior tibial veins"
+},
+"vein.radial": {
+"la": "vv. radiales",
+"ta": "A12.3.08.031",
+"ta_en": "radial veins"
 },
 "vein.small_saphenous": {
 "la": "v. saphena parva",
@@ -6429,6 +6659,11 @@
 "ta": "A12.3.08.002",
 "ta_en": "subclavian vein"
 },
+"vein.subscapular": {
+"la": "v. subscapularis",
+"ta": "A12.3.08.006",
+"ta_en": "subscapular vein"
+},
 "vein.superficial_circumflex_iliac": {
 "la": "v. circumflexa ilium superficialis",
 "ta": "A12.3.11.005",
@@ -6439,6 +6674,11 @@
 "ta": "A12.3.11.006",
 "ta_en": "superficial epigastric vein"
 },
+"vein.superficial_palmar_arch": {
+"la": "arcus venosus palmaris superficialis",
+"ta": "A12.3.08.026",
+"ta_en": "superficial venous palmar arch"
+},
 "vein.superior_gluteal": {
 "la": "vv. gluteae superiores",
 "ta": "A12.3.10.005",
@@ -6448,6 +6688,16 @@
 "la": "vena ophthalmica superior",
 "ta": "A12.3.06.102",
 "ta_en": "superior ophthalmic vein"
+},
+"vein.thoracodorsal": {
+"la": "v. thoracodorsalis",
+"ta": "A12.3.08.008",
+"ta_en": "thoracodorsal vein"
+},
+"vein.ulnar": {
+"la": "vv. ulnares",
+"ta": "A12.3.08.030",
+"ta_en": "ulnar veins"
 },
 "vein.vertebral": {
 "la": "v. vertebralis",

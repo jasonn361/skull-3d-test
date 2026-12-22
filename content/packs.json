@@ -133,6 +133,10 @@
   {
    "id": "cut_ulna",
    "url": "content/cut_ulna/pack.json"
+  },
+  {
+   "id": "upper_limb_vessels",
+   "url": "content/upper_limb_vessels/pack.json"
   }
  ]
 }
