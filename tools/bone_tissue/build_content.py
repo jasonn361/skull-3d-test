@@ -522,8 +522,8 @@ def region(cfg, rep, facts, by_about):
                                  else {p: rep['full']['piece_box'] for p in ('bc_articular_cartilage', 'bc_periosteum', 'bc_spongy_bone', 'bc_epiphyseal_line', 'bc_endosteum') if p in ids} if rep['full'].get('piece_box') else {},
                       'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front', 'spine': 'front'}[v[6]]) for p, v in row_of.items() if p in ids}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
-    if spine:       # the joint cartilage shows best on the cut across, the thin end plates on the cut disc; all else is framed whole
-        entry['view']['partBox'] = {'bc_articular_cartilage': rep['full']['boxes']['across'], 'bc_cartilage_end_plate': rep['full']['disc_box']}
+    if spine:       # the thin end plates are framed on the cut disc; all else is framed whole
+        entry['view']['partBox'] = {'bc_cartilage_end_plate': rep['full']['disc_box']}
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
     reg['groups'] = [g for g in reg['groups'] if g != 'tissue']

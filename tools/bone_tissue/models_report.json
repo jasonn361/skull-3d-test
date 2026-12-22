@@ -13441,5 +13441,973 @@
    },
    "triangles": 37841
   }
+ },
+ "cut_spine_l3_l4": {
+  "low": {
+   "bytes": 436520,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 12002,
+     "vertices": 12080,
+     "bbox": {
+      "min": [
+       -0.090794,
+       -0.018361,
+       -0.044418
+      ],
+      "max": [
+       0.090719,
+       0.065597,
+       0.044418
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 15640,
+     "vertices": 20628,
+     "bbox": {
+      "min": [
+       -0.090131,
+       -0.011708,
+       -0.0008
+      ],
+      "max": [
+       0.064044,
+       0.057024,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2220,
+     "vertices": 2253,
+     "bbox": {
+      "min": [
+       -0.090546,
+       -0.012005,
+       -0.0006
+      ],
+      "max": [
+       0.064215,
+       0.057473,
+       -0.0006
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_basivertebral_vein": {
+     "triangles": 3902,
+     "vertices": 4498,
+     "bbox": {
+      "min": [
+       -0.0827,
+       0.004053,
+       -0.0008
+      ],
+      "max": [
+       -0.051494,
+       0.05277,
+       0.0001
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_vertebral_canal": {
+     "triangles": 224,
+     "vertices": 172,
+     "bbox": {
+      "min": [
+       -0.053226,
+       0.011936,
+       -0.00042
+      ],
+      "max": [
+       0.048401,
+       0.040866,
+       0.00042
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_anulus_fibrosus": {
+     "triangles": 12223,
+     "vertices": 16544,
+     "bbox": {
+      "min": [
+       -0.090188,
+       -0.065811,
+       -0.047645
+      ],
+      "max": [
+       0.069377,
+       0.065219,
+       0.023076
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "rings"
+     ]
+    },
+    "bc_nucleus_pulposus": {
+     "triangles": 5500,
+     "vertices": 5816,
+     "bbox": {
+      "min": [
+       -0.083307,
+       -0.05962,
+       -0.047744
+      ],
+      "max": [
+       0.060147,
+       0.058354,
+       0.0004
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "rings"
+     ]
+    },
+    "bc_cartilage_end_plate": {
+     "triangles": 3824,
+     "vertices": 3234,
+     "bbox": {
+      "min": [
+       -0.087153,
+       0.02013,
+       -0.01927
+      ],
+      "max": [
+       0.065571,
+       0.061838,
+       0.01927
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.anterior_longitudinal": {
+     "triangles": 1987,
+     "vertices": 2725,
+     "bbox": {
+      "min": [
+       -0.091522,
+       -0.009213,
+       -0.032587
+      ],
+      "max": [
+       0.06469,
+       0.066561,
+       0.034021
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.posterior_longitudinal": {
+     "triangles": 1585,
+     "vertices": 2239,
+     "bbox": {
+      "min": [
+       -0.055293,
+       1e-06,
+       -0.027187
+      ],
+      "max": [
+       0.05865,
+       0.055501,
+       0.028416
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 2559,
+     "vertices": 10410,
+     "bbox": {
+      "min": [
+       -0.090771,
+       -0.01839,
+       -0.044447
+      ],
+      "max": [
+       0.090748,
+       0.065626,
+       0.044447
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 1509,
+     "vertices": 2121,
+     "bbox": {
+      "min": [
+       -0.04375,
+       0.007057,
+       -0.015821
+      ],
+      "max": [
+       0.058486,
+       0.041678,
+       0.013023
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.interspinous": {
+     "triangles": 978,
+     "vertices": 1176,
+     "bbox": {
+      "min": [
+       -0.033386,
+       -0.015155,
+       -0.023952
+      ],
+      "max": [
+       0.047638,
+       0.031825,
+       0.002615
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.supraspinous": {
+     "triangles": 1544,
+     "vertices": 2438,
+     "bbox": {
+      "min": [
+       -0.008761,
+       -0.019786,
+       -0.032486
+      ],
+      "max": [
+       0.049051,
+       0.032415,
+       0.000929
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0915,
+     -0.0124,
+     -0.0444,
+     -0.0044,
+     0.0598,
+     0.0444
+    ],
+    "across": [
+     0.0019,
+     -0.0198,
+     -0.0414,
+     0.0907,
+     0.0666,
+     0.0345
+    ],
+    "rings": [
+     -0.0472,
+     -0.0658,
+     -0.0477,
+     0.0472,
+     -0.0255,
+     0.0
+    ]
+   },
+   "times": 2.5,
+   "disc_box": [
+    -0.0922,
+    0.0162,
+    -0.002,
+    -0.0515,
+    0.0329,
+    0.001
+   ],
+   "triangles": 65697
+  },
+  "medium": {
+   "bytes": 562872,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 19405,
+     "vertices": 19298,
+     "bbox": {
+      "min": [
+       -0.090794,
+       -0.018361,
+       -0.044418
+      ],
+      "max": [
+       0.090719,
+       0.065788,
+       0.044418
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 22472,
+     "vertices": 29364,
+     "bbox": {
+      "min": [
+       -0.090196,
+       -0.011837,
+       -0.0008
+      ],
+      "max": [
+       0.068682,
+       0.05715,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4869,
+     "vertices": 5722,
+     "bbox": {
+      "min": [
+       -0.090438,
+       -0.011962,
+       -0.0006
+      ],
+      "max": [
+       0.068689,
+       0.057346,
+       -0.0006
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_basivertebral_vein": {
+     "triangles": 4152,
+     "vertices": 4794,
+     "bbox": {
+      "min": [
+       -0.0827,
+       0.004262,
+       -0.0008
+      ],
+      "max": [
+       -0.051494,
+       0.05277,
+       0.0001
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_vertebral_canal": {
+     "triangles": 280,
+     "vertices": 212,
+     "bbox": {
+      "min": [
+       -0.053145,
+       0.011936,
+       -0.000399
+      ],
+      "max": [
+       0.048401,
+       0.040866,
+       0.000399
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_anulus_fibrosus": {
+     "triangles": 12903,
+     "vertices": 17576,
+     "bbox": {
+      "min": [
+       -0.090188,
+       -0.065811,
+       -0.047645
+      ],
+      "max": [
+       0.069377,
+       0.065219,
+       0.023076
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "rings"
+     ]
+    },
+    "bc_nucleus_pulposus": {
+     "triangles": 5596,
+     "vertices": 5930,
+     "bbox": {
+      "min": [
+       -0.083307,
+       -0.05962,
+       -0.047744
+      ],
+      "max": [
+       0.060147,
+       0.058354,
+       0.0004
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "rings"
+     ]
+    },
+    "bc_cartilage_end_plate": {
+     "triangles": 3872,
+     "vertices": 3306,
+     "bbox": {
+      "min": [
+       -0.087153,
+       0.02013,
+       -0.01927
+      ],
+      "max": [
+       0.065571,
+       0.061838,
+       0.01927
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.anterior_longitudinal": {
+     "triangles": 2985,
+     "vertices": 3867,
+     "bbox": {
+      "min": [
+       -0.091522,
+       -0.00924,
+       -0.0326
+      ],
+      "max": [
+       0.064695,
+       0.066561,
+       0.03404
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.posterior_longitudinal": {
+     "triangles": 1788,
+     "vertices": 2512,
+     "bbox": {
+      "min": [
+       -0.055293,
+       1e-06,
+       -0.027187
+      ],
+      "max": [
+       0.05865,
+       0.055513,
+       0.028367
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 3196,
+     "vertices": 17005,
+     "bbox": {
+      "min": [
+       -0.090771,
+       -0.01839,
+       -0.044447
+      ],
+      "max": [
+       0.090748,
+       0.065818,
+       0.044447
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 1841,
+     "vertices": 2453,
+     "bbox": {
+      "min": [
+       -0.04375,
+       0.007063,
+       -0.016294
+      ],
+      "max": [
+       0.058642,
+       0.041678,
+       0.013023
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.interspinous": {
+     "triangles": 1070,
+     "vertices": 1318,
+     "bbox": {
+      "min": [
+       -0.033386,
+       -0.015155,
+       -0.023952
+      ],
+      "max": [
+       0.048034,
+       0.031825,
+       0.002615
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.supraspinous": {
+     "triangles": 1578,
+     "vertices": 2492,
+     "bbox": {
+      "min": [
+       -0.008761,
+       -0.019786,
+       -0.032486
+      ],
+      "max": [
+       0.049051,
+       0.032415,
+       0.000929
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0915,
+     -0.0124,
+     -0.0444,
+     -0.0044,
+     0.0598,
+     0.0444
+    ],
+    "across": [
+     0.0019,
+     -0.0198,
+     -0.0414,
+     0.0907,
+     0.0666,
+     0.0347
+    ],
+    "rings": [
+     -0.0472,
+     -0.0658,
+     -0.0477,
+     0.0472,
+     -0.0255,
+     0.0
+    ]
+   },
+   "times": 2.5,
+   "disc_box": [
+    -0.0922,
+    0.0162,
+    -0.002,
+    -0.0515,
+    0.0329,
+    0.001
+   ],
+   "triangles": 86007
+  },
+  "full": {
+   "bytes": 739480,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 34278,
+     "vertices": 33750,
+     "bbox": {
+      "min": [
+       -0.090794,
+       -0.018361,
+       -0.044418
+      ],
+      "max": [
+       0.090719,
+       0.065788,
+       0.044418
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 31320,
+     "vertices": 40788,
+     "bbox": {
+      "min": [
+       -0.090217,
+       -0.011779,
+       -0.0008
+      ],
+      "max": [
+       0.068695,
+       0.057154,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 5075,
+     "vertices": 7399,
+     "bbox": {
+      "min": [
+       -0.090366,
+       -0.01175,
+       -0.0006
+      ],
+      "max": [
+       0.068667,
+       0.05729,
+       -0.0006
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_basivertebral_vein": {
+     "triangles": 5394,
+     "vertices": 6236,
+     "bbox": {
+      "min": [
+       -0.0827,
+       0.004466,
+       -0.0008
+      ],
+      "max": [
+       -0.051494,
+       0.052822,
+       0.0001
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_vertebral_canal": {
+     "triangles": 336,
+     "vertices": 252,
+     "bbox": {
+      "min": [
+       -0.053226,
+       0.011936,
+       -0.000364
+      ],
+      "max": [
+       0.048401,
+       0.040866,
+       0.000364
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_anulus_fibrosus": {
+     "triangles": 13955,
+     "vertices": 19172,
+     "bbox": {
+      "min": [
+       -0.090188,
+       -0.065811,
+       -0.047645
+      ],
+      "max": [
+       0.069377,
+       0.065219,
+       0.023076
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "rings"
+     ]
+    },
+    "bc_nucleus_pulposus": {
+     "triangles": 5900,
+     "vertices": 6290,
+     "bbox": {
+      "min": [
+       -0.083339,
+       -0.05962,
+       -0.047744
+      ],
+      "max": [
+       0.060147,
+       0.058354,
+       0.0004
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "rings"
+     ]
+    },
+    "bc_cartilage_end_plate": {
+     "triangles": 3932,
+     "vertices": 3396,
+     "bbox": {
+      "min": [
+       -0.087153,
+       0.02013,
+       -0.01927
+      ],
+      "max": [
+       0.065571,
+       0.061838,
+       0.01927
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.anterior_longitudinal": {
+     "triangles": 3143,
+     "vertices": 4035,
+     "bbox": {
+      "min": [
+       -0.091522,
+       -0.00924,
+       -0.0326
+      ],
+      "max": [
+       0.064695,
+       0.066561,
+       0.03404
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.posterior_longitudinal": {
+     "triangles": 2222,
+     "vertices": 3060,
+     "bbox": {
+      "min": [
+       -0.055293,
+       -8.3e-05,
+       -0.027234
+      ],
+      "max": [
+       0.058694,
+       0.055652,
+       0.028603
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 4453,
+     "vertices": 31027,
+     "bbox": {
+      "min": [
+       -0.090771,
+       -0.018391,
+       -0.044448
+      ],
+      "max": [
+       0.090749,
+       0.065818,
+       0.044448
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.ligamenta_flava": {
+     "triangles": 2112,
+     "vertices": 2834,
+     "bbox": {
+      "min": [
+       -0.043791,
+       0.006919,
+       -0.016956
+      ],
+      "max": [
+       0.058621,
+       0.041652,
+       0.013014
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.interspinous": {
+     "triangles": 1204,
+     "vertices": 1516,
+     "bbox": {
+      "min": [
+       -0.033386,
+       -0.015155,
+       -0.023952
+      ],
+      "max": [
+       0.048018,
+       0.031825,
+       0.002615
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.supraspinous": {
+     "triangles": 1570,
+     "vertices": 2480,
+     "bbox": {
+      "min": [
+       -0.008761,
+       -0.019786,
+       -0.032486
+      ],
+      "max": [
+       0.049051,
+       0.032415,
+       0.000929
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0915,
+     -0.0124,
+     -0.0444,
+     -0.0044,
+     0.0598,
+     0.0444
+    ],
+    "across": [
+     0.0019,
+     -0.0198,
+     -0.0414,
+     0.0907,
+     0.0666,
+     0.0346
+    ],
+    "rings": [
+     -0.0472,
+     -0.0658,
+     -0.0477,
+     0.0472,
+     -0.0255,
+     0.0
+    ]
+   },
+   "times": 2.5,
+   "disc_box": [
+    -0.0922,
+    0.0162,
+    -0.002,
+    -0.0515,
+    0.0329,
+    0.001
+   ],
+   "triangles": 114894
+  }
  }
 }

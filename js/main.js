@@ -2186,6 +2186,8 @@ function updateInsets( animate = true, framing = true ) {
     // upright: the drawer floats over the model (see framingStarts); the card or the speed panel
     // at the bottom, else the corner row
     if ( drawerOpen() && uprightInset ) left = dw + 48 + 6;
+    // a cut view's pieces stand side by side and fill a phone's width: they keep clear of the parts list's tab
+    else if ( W < 600 && viewer.section?.cutOf ) left = 48;
     bottom = H - ( ( sheet ? sheet.top : corner.top ) - app.top ) + 6;
   }
   placeToasts( { app, W, H, left, right, bottom, wide, sheet, corner } );
