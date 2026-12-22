@@ -277,6 +277,10 @@
   {
    "id": "cut_spine_c1_c2",
    "url": "content/cut_spine_c1_c2/pack.json"
+  },
+  {
+   "id": "cut_patella",
+   "url": "content/cut_patella/pack.json"
   }
  ]
 }

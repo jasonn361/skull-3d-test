@@ -37707,5 +37707,436 @@
    "times": 2.5,
    "triangles": 241299
   }
+ },
+ "cut_patella": {
+  "low": {
+   "bytes": 121124,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 4506,
+     "vertices": 4623,
+     "bbox": {
+      "min": [
+       -0.036585,
+       -0.021444,
+       -0.02612
+      ],
+      "max": [
+       0.037761,
+       0.019889,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 5478,
+     "vertices": 7314,
+     "bbox": {
+      "min": [
+       -0.031926,
+       -0.017482,
+       -0.0008
+      ],
+      "max": [
+       0.034732,
+       0.016973,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 1649,
+     "vertices": 1548,
+     "bbox": {
+      "min": [
+       -0.032254,
+       -0.018071,
+       -0.0006
+      ],
+      "max": [
+       0.036486,
+       0.017223,
+       -0.0006
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 1225,
+     "vertices": 3006,
+     "bbox": {
+      "min": [
+       -0.028075,
+       -0.012736,
+       -0.025833
+      ],
+      "max": [
+       0.037474,
+       0.020184,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_quadriceps_tendon": {
+     "triangles": 3136,
+     "vertices": 4920,
+     "bbox": {
+      "min": [
+       -0.038008,
+       -0.021876,
+       -0.025177
+      ],
+      "max": [
+       0.036818,
+       0.032955,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.patellar": {
+     "triangles": 1460,
+     "vertices": 2123,
+     "bbox": {
+      "min": [
+       -0.036336,
+       -0.036045,
+       -0.022464
+      ],
+      "max": [
+       -0.017358,
+       0.001929,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.038,
+     -0.036,
+     -0.0261,
+     -0.0116,
+     0.033,
+     0.0
+    ],
+    "across": [
+     -0.006,
+     -0.0127,
+     -0.0238,
+     0.0378,
+     0.0124,
+     0.0
+    ]
+   },
+   "triangles": 17454
+  },
+  "medium": {
+   "bytes": 191004,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 9136,
+     "vertices": 8597,
+     "bbox": {
+      "min": [
+       -0.036626,
+       -0.021529,
+       -0.026151
+      ],
+      "max": [
+       0.037792,
+       0.019918,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 7812,
+     "vertices": 10278,
+     "bbox": {
+      "min": [
+       -0.031957,
+       -0.017862,
+       -0.0008
+      ],
+      "max": [
+       0.035519,
+       0.017035,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 2562,
+     "vertices": 2873,
+     "bbox": {
+      "min": [
+       -0.032193,
+       -0.018018,
+       -0.0006
+      ],
+      "max": [
+       0.036599,
+       0.017228,
+       -0.0006
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 2597,
+     "vertices": 6688,
+     "bbox": {
+      "min": [
+       -0.028024,
+       -0.012752,
+       -0.02597
+      ],
+      "max": [
+       0.037611,
+       0.020191,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_quadriceps_tendon": {
+     "triangles": 5368,
+     "vertices": 8752,
+     "bbox": {
+      "min": [
+       -0.03778,
+       -0.021806,
+       -0.025087
+      ],
+      "max": [
+       0.036728,
+       0.032955,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.patellar": {
+     "triangles": 2482,
+     "vertices": 3849,
+     "bbox": {
+      "min": [
+       -0.025812,
+       -0.036045,
+       -0.022464
+      ],
+      "max": [
+       -0.017358,
+       -0.009297,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0378,
+     -0.036,
+     -0.0262,
+     -0.0116,
+     0.033,
+     0.0
+    ],
+    "across": [
+     -0.0061,
+     -0.0128,
+     -0.0238,
+     0.0378,
+     0.0124,
+     0.0
+    ]
+   },
+   "triangles": 29957
+  },
+  "full": {
+   "bytes": 338192,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 20833,
+     "vertices": 18892,
+     "bbox": {
+      "min": [
+       -0.036622,
+       -0.021557,
+       -0.026159
+      ],
+      "max": [
+       0.037799,
+       0.019979,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 12072,
+     "vertices": 15936,
+     "bbox": {
+      "min": [
+       -0.032061,
+       -0.017551,
+       -0.0008
+      ],
+      "max": [
+       0.036497,
+       0.017103,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 2941,
+     "vertices": 3898,
+     "bbox": {
+      "min": [
+       -0.032159,
+       -0.018001,
+       -0.0006
+      ],
+      "max": [
+       0.036593,
+       0.017201,
+       -0.0006
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 6638,
+     "vertices": 16370,
+     "bbox": {
+      "min": [
+       -0.028023,
+       -0.012809,
+       -0.025934
+      ],
+      "max": [
+       0.037575,
+       0.020216,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_quadriceps_tendon": {
+     "triangles": 9351,
+     "vertices": 18587,
+     "bbox": {
+      "min": [
+       -0.037799,
+       -0.021938,
+       -0.024543
+      ],
+      "max": [
+       0.036145,
+       0.032955,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.patellar": {
+     "triangles": 5782,
+     "vertices": 9109,
+     "bbox": {
+      "min": [
+       -0.025817,
+       -0.036045,
+       -0.022464
+      ],
+      "max": [
+       -0.017352,
+       -0.009297,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0378,
+     -0.036,
+     -0.0262,
+     -0.0115,
+     0.033,
+     0.0
+    ],
+    "across": [
+     -0.006,
+     -0.0128,
+     -0.0239,
+     0.0378,
+     0.0124,
+     0.0
+    ]
+   },
+   "triangles": 57617
+  }
  }
 }

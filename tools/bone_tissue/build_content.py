@@ -96,6 +96,7 @@ PARTS = {
     'bc_sacral_hiatus': ('lỗ cùng', 'sacral hiatus', ['khe cùng'], [], '#E58FB8', '#6FB7A8', 'spine', False),
     'bc_anulus_fibrosus': ('vòng sợi', 'anulus fibrosus', ['bao xơ', 'vòng xơ'], ['annulus fibrosus'], '#CDBE9E', '#E0A86A', 'spine', False),
     'bc_nucleus_pulposus': ('nhân tủy', 'nucleus pulposus', ['nhân nhầy', 'nhân keo'], [], '#A9C7C4', '#8FD0C0', 'spine', False),
+    'bc_quadriceps_tendon': ('gân cơ tứ đầu đùi', 'quadriceps tendon', ['gân tứ đầu đùi'], ['quadriceps femoris tendon'], '#D9DDDF', '#C79BE8', 'patella', False),
     'bc_cartilage_end_plate': ('mâm sụn', 'cartilage end plate', ['tấm sụn tận cùng'], ['cartilaginous end plate'], '#8FC4DE', '#8F9FE0', 'spine', False),
 }
 # real tissue is not one flat colour: red marrow holds islands of fat, yellow marrow is a little uneven
@@ -106,6 +107,7 @@ GROUPS = [
     ('long', 'bc_long_bone_model', ('Xương dài cắt dọc', 'Long bone cut lengthwise'), ('xương dài (cắt dọc)', 'long bone (cut lengthwise)')),
     ('compact', 'bc_compact_bone_model', ('Xương đặc phóng to', 'Compact bone, enlarged'), ('xương đặc và xương xốp', 'compact and spongy bone')),
     ('flat', 'bc_flat_bone_model', ('Xương dẹt: vòm sọ', 'Flat bone: skull vault'), ('xương dẹt (vòm sọ)', 'flat bone (skull vault)')),
+    ('patella', 'bc_patella_model', ('Xương bánh chè', 'Patella'), ('xương bánh chè (cắt dọc và cắt ngang)', 'patella (cut lengthwise and across)')),
 ]
 # The cut views (person, 2026-12-18 and 2026-12-21: no "inside bone" page; every part carries its own textbook cut,
 # opened from its card with "See inside"). Each view is a small region hidden from the region picker ("cut_of": the
@@ -172,9 +174,16 @@ for _a, _b in zip(SPINE, SPINE[1:]):
 # the sacrum with the coccyx (tools/bone_tissue/sacrum_cut.py), opened from both and from the disc between them
 REGIONS.append({'sec': 'cut_sacrum', 'label': {'vi': 'Bên trong xương cùng cụt', 'en': 'Inside the sacrum and coccyx'}, 'groups': [], 'shared': True, 'spine': ('s1', None),
                 'card': None, 'cut_of': ['sacrum', 'coccyx', 'lig.sacrococcygeal'], 'home': 'vertebral_column', 'group': 'trunk', 'find': []})
-# the ligaments of the spine's views are the ligament layer's own parts: their cards and facts are copied from there at every
+# the kneecap (tools/bone_tissue/patella_cut.py)
+REGIONS.append({'sec': 'cut_patella', 'label': {'vi': 'Bên trong xương bánh chè', 'en': 'Inside the patella'}, 'groups': [], 'shared': True,
+                'card': 'bc_patella_model', 'cut_of': ['patella_r', 'patella_l'], 'home': 'lower_limb', 'group': 'limbs', 'find': []})
+# the ligaments of these views are the ligament layer's own parts: their cards and facts are copied from there at every
 # build, so that both places say the same; their rows in the index and their other names stay the layer's
-LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments'}
+LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments', 'cut_patella': 'lower_limb_ligaments'}
+HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella'}      # (the home of the cards that only these views have, by the group in PARTS)
+# what a view's parts are apart from bone tissue: the classes of the ligament layer and of the muscles' tendons
+CLASSES = {'cut_patella': ({'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}, 'tendon': {'en': 'Tendons', 'vi': 'Gân'}, 'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
+                           {'bc_quadriceps_tendon': 'tendon', 'lig.patellar': 'ligament'})}
 YELLOW = {'lig.ligamenta_flava': '#DDC57A'}     # (its colour in life; the ligament layer draws all ligaments in one tone)
 # research facts not used, and why (owner's rules)
 SKIP_FACTS = {
@@ -283,6 +292,20 @@ def spine_note(cid, cfg, times):
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
+def patella_note(cid):
+    own = {
+        'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc ở nền, ở đỉnh và ở hai bờ xương chỉ là gần đúng.',
+                            'en': 'In this view, the thickness of the compact bone at the base, at the apex and at the two borders is approximate.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'bc_quadriceps_tendon': {'vi': 'Hình chỉ có phần cuối của gân; độ dày của lớp sợi ở mặt trước xương chỉ là gần đúng.',
+                                 'en': 'Only the end of the tendon is shown; the thickness of its fibres on the front of the bone is approximate.'},
+        'lig.patellar': {'vi': 'Hình chỉ có phần trên của dây chằng.', 'en': 'Only the upper part of the ligament is shown.'},
+    }
+    where = {'vi': 'Bên trái: cắt dọc, mặt trước của xương ở bên trái. Bên phải: cắt ngang ở khoảng giữa chiều cao, nhìn từ trên xuống, mặt trước của xương ở phía trên.',
+             'en': 'Left: cut lengthwise, the front of the bone on the left. Right: cut across at about half its height, seen from above, the front of the bone at the top.'}
+    return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
+
+
 # parts best seen on the block's top face (the cross-section of the osteons)
 PROXIMAL_FRAME = []  # every picked part is framed whole (both ends of the femur where the part sits in both)
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
@@ -324,6 +347,13 @@ def main():
     only_in.update({f['id']: f['where'] for f in R5['facts']})
     for k, v in R5['not_in'].items():
         not_in.setdefault(k, []).extend(v['views'])
+    # the kneecap's view, in the same way
+    R6 = json.load(open(os.path.join(HERE, 'facts_research_6.json'), encoding='utf-8'))
+    R['sources'] += R6['sources']
+    R['facts'] += R6['facts']
+    only_in.update({f['id']: f['where'] for f in R6['facts']})
+    for k, v in R6['not_in'].items():
+        not_in.setdefault(k, []).extend(v['views'])
     assert not set(not_in) - {f['id'] for f in R['facts']}, not_in
     pub = {s['id']: s['publisher'] for s in R['sources']}
     pub.update({'=' + s['id']: s['publisher'] for s in read('content/sources.json')['sources']})
@@ -364,16 +394,18 @@ def region(cfg, rep, facts, by_about):
     global SEC, LABEL, REGION_CARD
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
     spine = cfg.get('spine')
-    if spine:                                    # (the parts of the ligament layer keep their own home)
-        layer, groups_here = LIGAMENTS['cut_sacrum' if SEC == 'cut_sacrum' else 'cut_spine'], {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS)
+    layer = LIGAMENTS.get(SEC) or (LIGAMENTS['cut_spine'] if spine else None)
+    if layer:                                    # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
-        home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' or PARTS.get(cid, [None] * 7)[6] == 'spine' else 'bone_tissue' if cid in PARTS else layer
+        home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' else SEC if cid == REGION_CARD else HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else layer
+        note_of = (lambda cid: spine_note(cid, cfg, times)) if spine else patella_note
     else:
         home = lambda cid: 'bone_tissue' if cfg.get('shared') else HOME.get(cid, SEC)
+    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else []
     ids = list(rep['full']['parts'])
     row_of = dict(PARTS)
     lent = {}
-    if spine:
+    if layer:
         lent = {c['id']: c for c in read('content', layer, 'cards.json')['cards']}
         for q in read('models', layer, 'manifest.json')['parts']:
             pid = re.sub(r'_[rl]$', '', q['id'])     # (a pair of them is one part of the cut)
@@ -387,7 +419,7 @@ def region(cfg, rep, facts, by_about):
             out = json.loads(json.dumps(lent[cid]))
             for f in by_about.get(cid, []):
                 out['text'][f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-            out['scale_note'] = spine_note(cid, cfg, times)
+            out['scale_note'] = note_of(cid)
             return out
         names = dict(names)  # stored lower case like every other name; the page capitalises it where it stands alone (tools/caps)
         fs = by_about.get(cid, [])
@@ -400,8 +432,8 @@ def region(cfg, rep, facts, by_about):
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
-        if spine:
-            note = spine_note(cid, cfg, times)
+        if layer:
+            note = note_of(cid)
         elif cfg.get('shared'):
             note = (SPONGY_RAY if cfg.get('ray') else SPONGY_HERE) if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
             rough = approx(cid, cfg)
@@ -465,8 +497,8 @@ def region(cfg, rep, facts, by_about):
     m = {k: base[k] for k in ('version', 'units', 'up', 'orientation', 'anime_look', 'ui_text')}
     m['section'] = SEC
     m['data_version'] = '2026-12-17.1'
-    m['classes'] = {cid: {'en': label['en'], 'vi': label['vi']} for cid, label, _g in own_groups} or {'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}}
-    class_of = {p: cid for cid, _l, gids in own_groups for p in gids}
+    m['classes'], class_of = CLASSES.get(SEC) or ({cid: {'en': label['en'], 'vi': label['vi']} for cid, label, _g in own_groups} or {'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}},
+                                                  {p: cid for cid, _l, gids in own_groups for p in gids})
     m['vertex_data'] = {'about': 'Code-made models (tools/bone_tissue/build_models.py): _SNORMAL is the plain normal and _AUX is 1, 1, 1, 1 (no baked shadow, no border lines from distance); COLOR_0 white.'}
     m['licence'] = 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).'
     full = rep['full']['parts']
@@ -498,6 +530,9 @@ def region(cfg, rep, facts, by_about):
     if SEC == 'cut_sacrum':
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/sacrum_cut.py): the sacrum and the coccyx with the disc between them, '
                          'cut lengthwise in the median plane, and the sacrum cut across through its first foramina.')
+    if SEC == 'cut_patella':
+        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/patella_cut.py): the kneecap with the ends of the quadriceps tendon and of the patellar ligament, '
+                         'cut lengthwise beside its ridge, and the kneecap cut across at about half its height.')
     write(m, 'models', SEC, 'manifest.json')
 
     pack = {'version': 1, 'id': SEC, 'section': SEC, 'label': LABEL,
@@ -509,7 +544,7 @@ def region(cfg, rep, facts, by_about):
     write({'version': 1, 'cards': cards}, 'content', SEC, 'cards.json')
     have_cards = {c['id'] for c in cards}
     told = {q for c in cards if c['id'] in lent for v in c['text'].values() for t in v for q in t['facts_in_text']}
-    write({'version': 1, 'facts': [f for f in facts if f['about'] in have_cards] + ([f for f in lent_facts if f['id'] in told] if spine else []), 'muscles': []}, 'content', SEC, 'facts.json')
+    write({'version': 1, 'facts': [f for f in facts if f['about'] in have_cards] + ([f for f in lent_facts if f['id'] in told] if layer else []), 'muscles': []}, 'content', SEC, 'facts.json')
     write({'version': 1, 'about': 'No memory tips yet: only real, sourced tips are shown (owner, 2026-12-08).', 'parts': {}}, 'content', SEC, 'tips.json')
     write({'version': 1, 'item_names': {}, 'questions': questions}, 'content', SEC, 'questions.json')
     write({'version': 1, 'pack': SEC, 'entities': []}, 'content', SEC, 'entities.json')
@@ -571,7 +606,7 @@ def region(cfg, rep, facts, by_about):
                       'partBox': {p: [0.115, -0.05, -0.06, 0.255, 0.05, 0.03] for p in ('bc_diploe', 'bc_red_marrow', 'bc_diploic_vein')} if SEC == 'cut_flat_bone'
                                  # a thin long bone's fine layers are framed on its enlarged end
                                  else {p: rep['full']['piece_box'] for p in ('bc_articular_cartilage', 'bc_periosteum', 'bc_spongy_bone', 'bc_epiphyseal_line', 'bc_endosteum') if p in ids} if rep['full'].get('piece_box') else {},
-                      'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'long': 'front', 'compact': 'home', 'flat': 'front', 'spine': 'front'}[v[6]]) for p, v in row_of.items() if p in ids}},
+                      'partView': {p: ('back' if p == 'bc_nutrient_foramen' else 'top' if p in TOP_VIEW else {'compact': 'home'}.get(v[6], 'front')) for p, v in row_of.items() if p in ids}},
              'review': {'skip_kinds': [], 'skip_ids': []}}
     if spine:       # a picked part is framed on whole pieces, so that the picture stays put from part to part: on the two at the top,
                     # the veins on the lengthwise one, the thin end plates on its disc; the parts of the enlarged rings on all three
@@ -593,6 +628,10 @@ def region(cfg, rep, facts, by_about):
             frame.update(bc_basivertebral_vein=bx['half'], bc_cartilage_end_plate=disc + (disc[1] - disc[0]) * [[-0.15], [0.15]])
             frame.update({p: both(*bx.values()) for p in ('bc_anulus_fibrosus', 'bc_nucleus_pulposus')})
         entry['view']['partBox'] = {p: np.round(b, 4).ravel().tolist() for p, b in frame.items()}
+        entry['view']['focusSphereFill'] = 0.85
+    if SEC == 'cut_patella':      # (the same: on both cuts, the ligament on the one that shows it)
+        bx = rep['full']['boxes']
+        entry['view']['partBox'] = {p: bx['half'] if p == 'lig.patellar' else [*np.minimum(bx['half'], bx['across'])[:3].tolist(), *np.maximum(bx['half'], bx['across'])[3:].tolist()] for p in ids}
         entry['view']['focusSphereFill'] = 0.85
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs

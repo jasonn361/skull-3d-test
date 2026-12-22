@@ -1,0 +1,361 @@
+{
+ "about": "The kneecap's view (region cut_patella, tools/bone_tissue/patella_cut.py): facts of its own (two publishers or more each; a source with = in front is one the app already has), shared facts that it leaves out, and what the drawing is measured from (2026-12-22).",
+ "facts": [
+  {
+   "id": "f.bc_patella_model.build",
+   "about": "bc_patella_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Xương bánh chè chủ yếu là xương xốp, bên ngoài được bọc bởi một lớp xương đặc.",
+    "en": "The patella is mainly spongy bone, covered by a layer of compact bone."
+   },
+   "sources": [
+    "gray-patella",
+    "=kh-patella"
+   ]
+  },
+  {
+   "id": "f.bc_patella_model.in_tendon",
+   "about": "bc_patella_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Xương bánh chè nằm trong gân cơ tứ đầu đùi: gân bám vào nền xương, còn từ đỉnh xương có dây chằng bánh chè đi xuống.",
+    "en": "The patella lies in the tendon of quadriceps femoris: the tendon attaches to its base, and from its apex the patellar ligament runs down."
+   },
+   "sources": [
+    "=kh-patella",
+    "=tma-patella",
+    "=wp-patella"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.patella",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Ở xương bánh chè, lớp xương đặc ở mặt trước dày hơn lớp nằm dưới sụn khớp ở mặt sau.",
+    "en": "In the patella the compact bone in front is thicker than the layer under the joint cartilage at the back."
+   },
+   "sources": [
+    "cazenave-patella",
+    "tanpowpong-patella",
+    "hoechel-patella"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.patella",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Trong xương bánh chè, các bè xương đi từ mặt khớp về phía trước, vuông góc với mặt khớp; sát mặt trước, chúng chạy dọc theo mặt trước.",
+    "en": "In the patella the trabeculae run forward from the joint surface, at right angles to it; close to the front they run along the front surface."
+   },
+   "sources": [
+    "gray-patella",
+    "takechi-knee",
+    "fukuzawa-patella"
+   ]
+  },
+  {
+   "id": "f.bc_yellow_marrow.limbs",
+   "about": "bc_yellow_marrow",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Ở người trưởng thành, phần lớn tủy trong các xương ở chi là tủy vàng.",
+    "en": "In adults most of the marrow in the bones of the limbs is yellow marrow."
+   },
+   "sources": [
+    "rp-marrow",
+    "malkiewicz-marrow",
+    "=bt-hwang-2007"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.patella",
+   "about": "bc_articular_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Sụn khớp của xương bánh chè thuộc loại dày nhất cơ thể.",
+    "en": "The joint cartilage of the patella is among the thickest in the body."
+   },
+   "sources": [
+    "rp-patella",
+    "learnmuscles-patella",
+    "anatomyapp-patella",
+    "=wp-patella"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.patella_where",
+   "about": "bc_articular_cartilage",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Ở xương bánh chè, sụn khớp phủ phần lớn mặt sau; phần dưới cùng của mặt sau không có sụn.",
+    "en": "On the patella it covers most of the back of the bone; the lowest part of the back has none."
+   },
+   "sources": [
+    "rp-patella",
+    "jarraya-patella",
+    "=wp-patella"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.patella_middle",
+   "about": "bc_articular_cartilage",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Ở xương bánh chè, sụn khớp dày nhất ở khoảng giữa mặt khớp.",
+    "en": "On the patella it is thickest around the middle of the joint surface."
+   },
+   "sources": [
+    "eckstein-patella",
+    "=wp-patella"
+   ]
+  },
+  {
+   "id": "f.bc_quadriceps_tendon.identity",
+   "about": "bc_quadriceps_tendon",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Gân cơ tứ đầu đùi là gân chung của cả bốn phần của cơ tứ đầu đùi.",
+    "en": "The quadriceps tendon is the common tendon of all four parts of quadriceps femoris."
+   },
+   "sources": [
+    "imaios-quadriceps-tendon",
+    "rp-quadriceps-tendon",
+    "els-quadriceps-tendon"
+   ]
+  },
+  {
+   "id": "f.bc_quadriceps_tendon.base",
+   "about": "bc_quadriceps_tendon",
+   "kind": "attachment",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Gân bám vào nền xương bánh chè.",
+    "en": "It attaches to the base of the patella."
+   },
+   "sources": [
+    "imaios-quadriceps-tendon",
+    "=wp-patella",
+    "=tma-patella",
+    "=kh-patella"
+   ]
+  },
+  {
+   "id": "f.bc_quadriceps_tendon.front",
+   "about": "bc_quadriceps_tendon",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_patella"
+   ],
+   "text": {
+    "vi": "Một phần sợi của gân đi qua mặt trước xương bánh chè rồi nối tiếp với dây chằng bánh chè.",
+    "en": "Some of its fibres pass over the front of the patella and carry on into the patellar ligament."
+   },
+   "sources": [
+    "els-quadriceps-tendon",
+    "waligora-quadriceps",
+    "gray-patella"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_patella"
+   ],
+   "why": "no two sources state it for the kneecap"
+  },
+  "f.bc_spongy_bone.location": {
+   "views": [
+    "cut_patella"
+   ],
+   "why": "it is about the long bones; the view has its own fact"
+  },
+  "f.bc_yellow_marrow.location": {
+   "views": [
+    "cut_patella"
+   ],
+   "why": "the kneecap has no marrow cavity; the view has its own fact"
+  }
+ },
+ "sources": [
+  {
+   "id": "gray-patella",
+   "title": "The patella (Gray's Anatomy, 1918)",
+   "publisher": "grays-anatomy-1918",
+   "url": "https://www.theodora.com/anatomy/the_patella.html",
+   "lang": "en"
+  },
+  {
+   "id": "cazenave-patella",
+   "title": "Cazenave M, Radovčić D. The Neanderthal patellae from Krapina (Croatia): a comparative investigation of their endostructural conformation and distinctive features compared to the extant human condition. American Journal of Biological Anthropology 2023;181(1):118-129",
+   "publisher": "american-journal-of-biological-anthropology",
+   "url": "https://repository.up.ac.za/server/api/core/bitstreams/1c86949a-b87b-4872-90c7-0ba2b5b42945/content",
+   "lang": "en"
+  },
+  {
+   "id": "tanpowpong-patella",
+   "title": "Tanpowpong T et al. A cadaveric study of the location and morphology of the central patellar ridge for bone-patellar tendon-bone graft. Journal of Orthopaedic Surgery and Research 2021;16:92",
+   "publisher": "journal-of-orthopaedic-surgery-and-research",
+   "url": "https://josr-online.biomedcentral.com/articles/10.1186/s13018-021-02244-5",
+   "lang": "en"
+  },
+  {
+   "id": "hoechel-patella",
+   "title": "Hoechel S, Wirz D, Müller-Gerbl M. Density and strength distribution in the human subchondral bone plate of the patella. International Orthopaedics 2012;36:1827-1834",
+   "publisher": "international-orthopaedics",
+   "url": "https://core.ac.uk/download/159152828.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "fukuzawa-patella",
+   "title": "Fukuzawa K. A study on patellar trabeculae. Journal of The Showa Medical Association 1983;43(4):459-470",
+   "publisher": "showa-university",
+   "url": "https://www.jstage.jst.go.jp/article/jsma1939/43/4/43_4_459/_article/-char/en",
+   "lang": "en"
+  },
+  {
+   "id": "takechi-knee",
+   "title": "Takechi H. Trabecular architecture of the knee joint. Acta Orthopaedica Scandinavica 1977;48:673-681",
+   "publisher": "acta-orthopaedica",
+   "url": "https://actaorthop.org/actao/article/download/29313/34193/82781",
+   "lang": "en"
+  },
+  {
+   "id": "rp-marrow",
+   "title": "Bone marrow (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/bone-marrow",
+   "lang": "en"
+  },
+  {
+   "id": "malkiewicz-marrow",
+   "title": "Małkiewicz A, Dziedzic M. Bone marrow reconversion – imaging of physiological changes in bone marrow. Polish Journal of Radiology 2012;77(4):45-50",
+   "publisher": "polish-journal-of-radiology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3529711",
+   "lang": "en"
+  },
+  {
+   "id": "rp-patella",
+   "title": "Patella (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/24732",
+   "lang": "en"
+  },
+  {
+   "id": "learnmuscles-patella",
+   "title": "Patella (Learn Muscles, glossary)",
+   "publisher": "learnmuscles",
+   "url": "https://learnmuscles.com/glossary/patella/",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-patella",
+   "title": "Patella (Anatomy.app)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/patella",
+   "lang": "en"
+  },
+  {
+   "id": "jarraya-patella",
+   "title": "Jarraya M et al. Imaging of patellar fractures. Insights into Imaging 2017;8(1):49-57",
+   "publisher": "insights-into-imaging",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5265199",
+   "lang": "en"
+  },
+  {
+   "id": "eckstein-patella",
+   "title": "Eckstein F, Müller-Gerbl M, Putz R. Distribution of subchondral bone density and cartilage thickness in the human patella. Journal of Anatomy 1992;180:425-433",
+   "publisher": "journal of anatomy",
+   "url": "https://epub.ub.uni-muenchen.de/7845/1/Putz_Reinhard_7845.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "imaios-quadriceps-tendon",
+   "title": "Tendon of quadriceps femoris muscle (IMAIOS e-Anatomy)",
+   "publisher": "imaios",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/tendon-of-quadriceps-femori-muscle-137779948",
+   "lang": "en"
+  },
+  {
+   "id": "rp-quadriceps-tendon",
+   "title": "Quadriceps tendon (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/quadriceps-tendon",
+   "lang": "en"
+  },
+  {
+   "id": "els-quadriceps-tendon",
+   "title": "Tendon of quadriceps femoris muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/tendon-of-quadriceps-femoris-muscle/19818",
+   "lang": "en"
+  },
+  {
+   "id": "waligora-quadriceps",
+   "title": "Waligora AC, Johanson NA, Hirsch BE. Clinical anatomy of the quadriceps femoris and extensor apparatus of the knee. Clinical Orthopaedics and Related Research 2009;467(12):3297-3306",
+   "publisher": "clinical-orthopaedics-and-related-research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911",
+   "lang": "en"
+  }
+ ],
+ "notes": [
+  "How much of the back is joint surface: two thirds (Kenhub), three quarters (Radiopaedia, Wikipedia, Jarraya 2017), four fifths (VTT book, p. 102). The sources differ, so the card gives no share. Drawn: the lowest quarter bare.",
+  "Whether the patella's cartilage is the thickest of all: yes for Radiopaedia and Learn Muscles, 'among the thickest' for Wikipedia and Anatomy.app. The card says what all four support.",
+  "The three layers of the quadriceps tendon (rectus femoris in front, vastus medialis and lateralis in the middle, vastus intermedius behind) are the textbook picture, but Waligora 2009 found it in 3 of 20 knees only: not stated, and the tendon is drawn as one.",
+  "The marrow of the patella itself is not named by any source found; that the marrow of an adult's limb bones is mostly yellow is."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows; mm unless stated. No card states these unless a fact above does.",
+  "front_wall": "4.04 (sd 1.01) in the middle, 4.77 (sd 0.98) in front of the ridge, which lies 4.4 medial of the middle (Tanpowpong 2021, cadavers); thicker than behind (Cazenave 2023). Drawn: 4.4-4.5 at most, thinner toward the ends and the borders (approximate: the card says so)",
+  "back_wall": "0.1-1.0 under the cartilage, thickest on the lateral side, thinner toward the rim (Hoechel 2012). Drawn: 0.9-1.4, at the upper end of that so that it can be seen",
+  "cartilage": "highest values 3.0-5.5, in a strip that runs from the lateral to the medial side halfway between the upper and the lower border (Eckstein 1992, https://epub.ub.uni-muenchen.de/7845/1/Putz_Reinhard_7845.pdf); in one slice across 5.1 on the medial facet, 5.0 on the lateral one, 4.7 at the ridge (240 persons of 7 to 18 years, https://pmc.ncbi.nlm.nih.gov/articles/PMC8128992); up to 5 (Radiopaedia), 6 at most (Wikipedia); 2-5.5 (https://www.wheelessonline.com/bones/spine/anatomy-of-patella/). Drawn: in the cut across 5.0 at most, 4.1 on average; in the cut lengthwise 4.6 and 3.4; over the whole joint surface 4.9 and 2.8",
+  "joint_surface": "12 cm2 (Wikipedia). Drawn: 12.8 cm2",
+  "trabeculae": "first group square to the joint surface running to the front, second group along the front (about 4 mm apart at their spread), a net in frontal sections (Takechi 1977, Fukuzawa 1983, Gray). Drawn thicker and further apart than real: the card says so",
+  "quadriceps_tendon": "8.5 thick (18 knees, https://pmc.ncbi.nlm.nih.gov/articles/PMC8445542). Drawn: 8.5 at its upper end",
+  "front_fibres": "no thickness found. Drawn: 1.0 (approximate: the card says so)",
+  "patellar_ligament": "5.1-5.5 near the patella, 3.6-4.0 in the middle, 4.9-5.0 at the tibia (https://pmc.ncbi.nlm.nih.gov/articles/PMC8471213). Drawn: the model's own, 4.0-4.5"
+ }
+}

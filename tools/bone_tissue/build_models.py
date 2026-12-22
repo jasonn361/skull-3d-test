@@ -32,6 +32,7 @@ from atlas_cut import TIMES, atlas_view
 from femur_cut import femur_cut, trabecular_holes
 from long_cut import SPECS, long_bone_cut, ray_cut
 from parietal_cut import BLOCK_K, parietal_block, parietal_cut
+from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
@@ -52,6 +53,10 @@ LEVELS = {
 LEVELS['low']['spine'] = dict(tsides=4, h=0.0075, seam=0.0034, tol=0.00025, sp=0.0021, st=0.0005)
 LEVELS['medium']['spine'] = dict(tsides=5, h=0.0045, seam=0.0020, tol=0.00016, sp=0.0017, st=0.00042)
 LEVELS['full']['spine'] = dict(tsides=6, h=0.0030, seam=0.0012, tol=0.0001, sp=0.0014, st=0.00036)
+# the kneecap's view (patella_cut.py), as in the spine's
+LEVELS['low']['patella'] = dict(tsides=4, h=0.0040, seam=0.0024, tol=0.0002, sp=0.0016, st=0.00046)
+LEVELS['medium']['patella'] = dict(tsides=5, h=0.0024, seam=0.0016, tol=0.00013, sp=0.0013, st=0.0004)
+LEVELS['full']['patella'] = dict(tsides=6, h=0.0014, seam=0.0010, tol=0.00008, sp=0.0011, st=0.00034)
 
 # ------------------------------------------------------------------ 1. long bone (y up, cut face in z = 0, facing +z)
 L = 0.40          # length (m)
@@ -540,7 +545,11 @@ for _a, _b in SPINE:
 REGIONS['cut_spine_c1_c2'] = [(_p, lambda lv, rng, p=_p: atlas_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across', 'frontal', 'joint'))]
 # the sacrum with the coccyx: cut lengthwise in the middle, and across through its first foramina (sacrum_cut.py)
 REGIONS['cut_sacrum'] = [(_p, lambda lv, rng, p=_p: sacrum_view(lv['spine'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
+# the kneecap: cut lengthwise beside its ridge, with the ends of the quadriceps tendon and the patellar ligament, and cut across
+# at half its height (patella_cut.py)
+REGIONS['cut_patella'] = [(_p, lambda lv, rng, p=_p: patella_view(lv['patella'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
 SPINAL = ('cut_spine', 'cut_sacrum')
+BOXED = (*SPINAL, 'cut_patella')          # (their pieces come already in place; parts can be framed on one of them)
 for _p in ('half', 'across', 'rings', 'frontal', 'joint'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
@@ -555,7 +564,7 @@ def build(level, region):
         for pid, m in fn(lv, rng).items():
             m = m.transformed(PLACE[piece])
             key = JOIN.get(pid, pid)
-            if piece.endswith('_piece') or region.startswith(SPINAL):      # a piece's box: parts can be framed on it (build_content.py)
+            if piece.endswith('_piece') or region.startswith(BOXED):      # a piece's box: parts can be framed on it (build_content.py)
                 lo, hi = m.box()
                 bx = PIECE_BOX.setdefault((level, region, piece), [lo, hi])
                 bx[0], bx[1] = np.minimum(bx[0], lo), np.maximum(bx[1], hi)
@@ -578,6 +587,7 @@ ORDER = {
     ],
     # flat bone (its periosteum and red marrow are the same parts as the long bone's)
     'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
+    'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage', 'bc_quadriceps_tendon', 'lig.patellar'],
 }
 
 
@@ -599,11 +609,11 @@ def build_region(region):
                                  'bbox': {k: [round(float(v), 6) for v in q] for k, q in zip(('min', 'max'), m.box())},
                                  'pieces': sorted(PIECE_OF.get((region, pid), []))}
         box_of = {k[2]: [round(float(v), 4) for v in np.concatenate(b)] for k, b in PIECE_BOX.items() if k[:2] == (level, region)}
-        if region.startswith(SPINAL):
+        if region.startswith(BOXED):
             rep['boxes'] = box_of
             if region == 'cut_spine_c1_c2':
                 rep['times'] = TIMES
-            elif region != 'cut_sacrum':
+            elif region.startswith('cut_spine'):
                 rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
         elif box_of:
             rep['piece_box'] = next(iter(box_of.values()))
