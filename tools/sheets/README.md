@@ -67,6 +67,9 @@ Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and ve
   a bone rises under it, it is lifted as far as that rises. The biceps sheet starts on the biceps tendon and goes with
   it: straight fibres run from there to its end on the forearm, so it stays taut when the elbow bends (`_heldBy`). The
   flexor retinaculum of the hand and the sheets of palm and sole follow the nearest bones, like every other soft part.
+- They are pale all over: `build.py` writes the tendon mark, and `WHOLE` in `tools/tendons/manual.py` keeps it when
+  `tools/tendons/apply.py` runs again. They have no single bone of origin, so `WITHOUT` in `tools/soft_questions/ends.py`
+  leaves them out of the "which bone" questions.
 - A landmark is a place the book names: what the sheet is fixed to, the six compartments of the wrist, the limbs of the Y
   at the ankle, the bands to the fingers and toes. `tools/soft_landmarks/build.py` leaves them alone (`attach_extra.json`).
 - A row "passes beneath" (`passes_under`) stands on the card of what runs there and on the strap's, there in the order of

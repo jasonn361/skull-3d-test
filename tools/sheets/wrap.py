@@ -62,8 +62,8 @@ class Under:
             i0 = np.where(self.w == k)[0]; d, i = t.query(q, k=4, distance_upper_bound=reach); ok = np.isfinite(d[:, 0])
             if not ok.any():
                 continue
-            j = i0[np.minimum(i, len(i0) - 1)]; w = np.where(np.isfinite(d), 1, 0); n = unit((self.n[j] * w[..., None]).sum(1)); u = q - self.p[j[:, 0]]; s = np.where((u * n).sum(1) < 0, -1, 1) * d[:, 0]
-            far = np.where(ok & (s < -.4 * MM))[0]
+            j = i0[np.minimum(i, len(i0) - 1)]; w = np.where(np.isfinite(d), 1, 0); n = unit((self.n[j] * w[..., None]).sum(1)); u = q - self.p[j[:, 0]]; h = (u * n).sum(1); s = np.where(h < 0, -1, 1) * d[:, 0]
+            far = np.where(ok & ((s < -.4 * MM) | ((h < 0) & (h > -.97 * d[:, 0]))))[0]               # beyond an edge the normal does not tell inside from outside
             if len(far):
                 s[far[~inside(self.meshes[k], q[far])]] *= -1
             b = ok & (s < D); D[b] = s[b]; G[b] = n[b]; K[b] = k

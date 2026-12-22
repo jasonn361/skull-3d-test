@@ -53,8 +53,8 @@ def course(P, name):
 
 
 def radius_edge(P):
-    """the front edge of the radius down to its styloid process"""
-    return np.array([(lambda s: s[np.argmax(s @ [-.6, 0, .8])])(section(P, ['radius_r'], y)) for y in np.linspace(.8815, .8585, 7)])
+    """the front edge of the radius down to its styloid process, where the radial collateral ligament of the wrist begins"""
+    return np.array([(lambda s: s[np.argmax(s @ [-.6, 0, .8])])(section(P, ['radius_r'], y)) for y in np.linspace(.8815, .8620, 7)])
 
 
 def wrist_back(P):
@@ -66,7 +66,7 @@ def wrist_back(P):
     B = onto(P, ['triquetrum_r', 'pisiform_r', 'lig.ulnar_collateral_wrist_r'], np.c_[np.full(len(yz), -.225), yz], [-1, 0, 0])
     A, B = line(A, rows, 6), line(B, rows, 6); c0 = np.array([-.262, .86, .012])
     S, _ = strap(U, A, B, [0, 0, -1], .5 * MM, cols, (['radius_r'], ['triquetrum_r', 'pisiform_r', 'lig.ulnar_collateral_wrist_r']), floor=(-4 * MM, -.3 * MM))
-    free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, free=free)
+    free, e = ends(S, over=4 * MM); S, _ = lift(S, c0, U, .3 * MM, soft=(6, 2.5), free=free)          # an even band: a tendon's edge lifts it broadly
     return [dict(S=S, T=.95 * MM * ramp(rows, .2, .35)[:, None] * np.interp(e, [0, 2.5 * MM], [.4, 1]), c0=c0, under=under, size=dict(full=(42, 52), medium=(14, 26), low=(6, 15)), seed=1, over=4 * MM)]
 
 
