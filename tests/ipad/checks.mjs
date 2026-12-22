@@ -1729,4 +1729,51 @@ export const CHECKS = [
       t.ok( points > 500, 'points of other layers on moving bones were looked at (' + points + ')' );
     },
   },
+  {
+    // (2026-12-22, found on live 9.26.1: from the skull with the jaw picked to the lower limb alone, the old camera
+    // was carried over and the stage was empty until Reset) After every kind of change in the picker the model is in
+    // view: a wholly different region opens exactly as it does when opened by itself; a region taken away from under
+    // the camera opens the start view; a region added keeps the view (the check keepview has the details of that).
+    id: 'inview', title: 'After any change in the picker the model is in view', orientations: [ 'portrait' ],
+    async run( t ) {
+      const ready = async ( p ) => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 4000 );
+        await p.waitForFunction( () => { const v = window.skullApp.viewer, still = ! v._offT && ! v.tween; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 20000, polling: 300 } ).catch( () => {} ); };
+      const state = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, c = v.camera; c.updateMatrixWorld(); const V = c.position.clone();
+        const shown = [ ...v.parts.values() ].filter( ( q ) => q.mesh && ! q.hidden && ! q.aux && q.def.center );
+        const seen = shown.filter( ( q ) => { V.fromArray( q.def.center ).project( c ); return Math.abs( V.x ) < 1 && Math.abs( V.y ) < 1 && V.z > - 1 && V.z < 1; } ).length;
+        return { sec: window.skullApp.section.id, shown: shown.length, seen, sel: v.selected, cam: c.position.toArray().concat( v.controls.target.toArray() ) }; } );
+      const change = async ( p, taps ) => {
+        const before = await p.evaluate( () => window.skullApp.section.id );
+        await p.tap( '#section-btn' ); await p.waitForTimeout( 800 );
+        for ( const r of taps ) { await p.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await p.waitForTimeout( 400 ); }
+        await p.tap( '.picker-go' );
+        await p.waitForFunction( ( b ) => window.skullApp?.section?.id && window.skullApp.section.id !== b && window.skullApp.viewer?.parts?.size > 0, before, { timeout: 90000 } ).catch( () => {} );
+        await ready( p );
+      };
+      const fresh = async ( sec ) => { const { ctx, page } = await t.open( '?section=' + sec ); await ready( page ); const s = await state( page ); await ctx.close(); return s; };
+      const near = ( a, b ) => a.cam.every( ( x, i ) => Math.abs( x - b.cam[ i ] ) < 0.01 );
+      // [ start, part picked there, the regions tapped in the picker, what must hold ]
+      const CASES = [
+        [ 'skull', 'mandible', [ 'skull', 'lower_limb' ], 'own' ],
+        [ 'mix-upper_limb--bone-muscle', 'humerus_r', [ 'upper_limb', 'skull' ], 'own' ],
+        [ 'mix-upper_limb-lower_limb--bone', 'humerus_r', [ 'upper_limb' ], 'seen' ],
+        [ 'mix-upper_limb-lower_limb--bone', 'femur_r', [ 'upper_limb' ], 'kept' ],
+        [ 'upper_limb', 'humerus_r', [ 'thorax' ], 'kept' ],
+      ];
+      for ( const [ sec, pick, taps, want ] of CASES ) {
+        const { ctx, page: p } = await t.open( '?section=' + sec );
+        await ready( p ); await L.dismissHints( p );
+        await p.evaluate( async ( id ) => { const app = window.skullApp, v = app.viewer; app.pickFromList( id ); await new Promise( ( r ) => setTimeout( r, 3500 ) ); if ( v.apart?.on ) v.setApart( false, 0 ); }, pick );
+        await p.waitForTimeout( 1500 );
+        await change( p, taps );
+        const s = await state( p ), what = sec + ' (' + pick + ' picked), ' + taps.join( ' + ' ) + ' tapped';
+        t.ok( s.sec !== sec, what + ': another view opens (' + s.sec + ')' );
+        t.ok( s.seen > 0, what + ': the model is in view', s.seen + ' of ' + s.shown + ' parts in the picture' );
+        if ( want === 'own' ) { const f = await fresh( s.sec ); t.ok( near( s, f ) && s.seen === f.seen, what + ': a wholly different region opens with its own start view', s.seen + ' of ' + s.shown + ' in view; opened by itself ' + f.seen + ' of ' + f.shown ); }
+        if ( want === 'kept' ) t.ok( s.sel === pick, what + ': the selected part stays selected', String( s.sel ) );
+        await t.shot( 'inview-' + sec.replace( /[^a-z_]+/g, '-' ) + '-' + pick, p );
+        await ctx.close();
+      }
+    },
+  },
 ];

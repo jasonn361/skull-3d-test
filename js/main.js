@@ -961,20 +961,26 @@ function carryView() {
     const v = viewer, c = v.camera, sel = v.selected || null;
     const kind = sel && v._spreadKind( sel ), mine = sel ? [ ...v.parts ].filter( ( [ k, p ] ) => ! p.aux && v._spreadKind( k ) === kind ) : [];
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
-    sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), selected: sel, only,
+    sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
       apart: !! v.apart?.on, scale: v.spreadScale || 1,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
-// the carried view, once (not older than a minute: a page opened later starts as usual)
+// the regions a view is made of (a picker choice, a joined view, or one region)
+function regionsOf( id ) { return window.SkullMix?.selectionOf( REGISTRY, id )?.regions || [ id ]; }
+// the carried view, once (not older than a minute: a page opened later starts as usual). (2026-12-22, found on live
+// 9.26.1: from the skull to the lower limb the old camera looked at empty space) Only between views that share a
+// region: adding or removing regions and layers keeps the view; a wholly different choice opens with its own.
 function takeView() {
   try {
     const raw = sessionStorage.getItem( CARRY_KEY );
     if ( ! raw ) return null;
     sessionStorage.removeItem( CARRY_KEY );
     const d = JSON.parse( raw );
-    return d && Date.now() - d.at < 60000 ? d : null;
+    if ( ! d || Date.now() - d.at >= 60000 ) return null;
+    const now = regionsOf( section.id );
+    return ( d.regions || [] ).some( ( r ) => now.includes( r ) ) ? d : null;
   } catch ( e ) { return null; }
 }
 
@@ -2355,6 +2361,7 @@ function applyViewPresets() {
     }
     if ( carried?.cam ) {
       const c = viewer.camera, k = carried.cam;
+      const start = { p: c.position.toArray(), up: c.up.toArray(), t: viewer.controls.target.toArray(), zoom: c.zoom, min: viewer.controls.minDistance, tween: viewer.tween, name: viewer._viewName };
       // (the closest look allowed is worked out again for what is shown now, so it does not push the carried view back;
       // a view allowed where it came from is allowed here: the same part is selected)
       viewer._zoomLimit?.();
@@ -2365,6 +2372,15 @@ function applyViewPresets() {
       c.lookAt( viewer.controls.target ); viewer.controls.update();
       viewer.tween = null;   // ("only this" put back above starts a move to frame the part: not wanted here)
       viewer._viewName = null;
+      // (the region the camera looked at was taken away, the arm from arm + leg: nothing of what is left is in the
+      // picture) then the new view's own start, not an empty stage
+      c.updateMatrixWorld(); const V = new THREE.Vector3();
+      const seen = [ ...viewer.parts.values() ].some( ( q ) => { if ( ! q.mesh || q.hidden || q.aux || ! q.def.center ) return false; V.fromArray( q.def.center ).project( c ); return Math.abs( V.x ) < 1 && Math.abs( V.y ) < 1 && V.z > - 1 && V.z < 1; } );
+      if ( ! seen ) {
+        c.position.fromArray( start.p ); c.up.fromArray( start.up ); viewer.controls.target.fromArray( start.t ); viewer.controls.minDistance = start.min;
+        c.zoom = start.zoom; c.updateProjectionMatrix(); c.lookAt( viewer.controls.target ); viewer.controls.update();
+        viewer.tween = start.tween; viewer._viewName = start.name;
+      }
       window.__skull.carriedView = carried;   // (the checks read it)
     }
     viewer.requestRender();
