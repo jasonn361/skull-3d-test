@@ -289,6 +289,8 @@ html.no3d #fps { display: none; }
 #parts-tab svg, #stage-search svg { flex: none; }
 #stage-search { width: 46px; min-width: 46px; padding: 0; }
 body.list-open #parts-tab, body.list-open #stage-search { display: none; }
+/* (a phone's: the last block of this file) */
+#btn-layers, #layer-pop:empty { display: none; }
 /* the layer toggles (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer):
    one chip per layer the regions offer, each with the layer's colour */
 #layer-bar { flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -338,7 +340,6 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #stage-foot.views-tight .views-six button { padding: 0 4px; }
 #stage-foot.views-gone .views-six { display: none; }
 #stage-foot.views-gone #views { justify-content: flex-end; }
-@media (max-width: 599px) { .views-six { flex: 0 1 auto; min-width: 0; } }
 #views .reset {
   flex: none; width: 46px; min-width: 46px; height: 46px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; color: var(--text);
   background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
@@ -876,8 +877,14 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
   #card:not(.peek):not(.measuring):not(.dragging), #card:not(.peek):not(.measuring):not(.dragging) :is(#sheet-handle, .card-head, #card-tabs) { background-color: color-mix(in srgb, var(--panel-solid) 99.6%, transparent); }
   #card:not(.peek):not(.measuring) #card-body { flex: none; min-height: auto; overflow: visible; }
   #card:not(.peek) #sheet-handle, #card:not(.peek) .card-head, #card:not(.peek) #card-tabs { position: sticky; z-index: 3; background: var(--panel-solid); }
-  #card:not(.peek) #sheet-handle { top: 0; }
+  /* (over the sheet's whole width: at its two edges the rules and words scrolling under them showed) */
+  #card:not(.peek) :is(#sheet-handle, .card-head, #card-tabs) { margin-left: calc(-1 * var(--card-pad)); margin-right: calc(-1 * var(--card-pad)); }
+  #card:not(.peek) :is(.card-head, #card-tabs) { padding-left: var(--card-pad); padding-right: var(--card-pad); }
+  #card:not(.peek) #sheet-handle { top: 0; width: calc(100% + 2 * var(--card-pad)); }
   #card:not(.peek) .card-head { top: var(--sh-handle, 24px); }
+  /* what is brought into view (a menu that opens in a section, a row that takes the focus) stops under
+     them, not behind them: the title of "New notes page" stood behind the chips */
+  #card:not(.peek) { scroll-padding-top: calc(var(--sh-handle, 24px) + var(--sh-head, 0px) + var(--sh-tabs, 0px) + 6px); }
   /* (one column: the chips stay under the name while the sections scroll) */
   #card:not(.peek) #card-tabs { top: calc(var(--sh-handle, 24px) + var(--sh-head, 0px)); margin-top: 0; padding-top: 12px; }
   /* a sheet at least 700 px wide: the overview on the left, the other sections on the right (the
@@ -1241,4 +1248,89 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
 @media (forced-colors: active) {
   .home-card, button.home-region, .home-layers .picker-layer, .home-streak { border: 1px solid ButtonText; }
   button.home-region.cur, .home-layers .picker-layer.on { border: 3px solid Highlight; }
+}
+
+/* ==== a phone, or an iPad's slide-over and narrow split (js/main.js PHONE, the same string). As drawn for the
+   redesign: the rail is a bar at the window's foot, what stands beside the model on a larger screen is a page over it
+   (the parts list; My notes and the review's dashboard in their own style files), the layers open from one button, and
+   the card stays a sheet, above the bar. ==== */
+@media (max-width: 599px) {
+  :root { --rail-w: 0px; --tabs-h: 58px; --stage-l: 0px; --stage-b: calc(var(--tabs-h) + var(--safe-b)); }
+  /* the bar: the four places and Display (the languages and the look's switch stand in its menu) */
+  #rail {
+    right: 0; top: auto; width: auto; height: calc(var(--tabs-h) + var(--safe-b)); flex-direction: row; gap: 2px;
+    padding: 4px calc(var(--safe-r) + 6px) calc(var(--safe-b) + 4px) calc(var(--safe-l) + 6px);
+    border-right: 0; border-top: 1px solid var(--line); overflow: hidden; touch-action: none;
+  }
+  #rail .rail-btn { flex: 1 1 0; width: auto; min-height: 49px; padding: 4px 0 3px; gap: 3px; }
+  #rail :is(.rail-gap, #fps, #btn-lang, #btn-reload) { display: none; }
+  #rail .rv-dot { right: calc(50% - 17px); }
+  /* the top strip: the list's button at the left; the search and the layers at the right */
+  #topbar { top: calc(var(--safe-t) + 8px); left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); }
+  #topbar :is(#parts-tab, #stage-search) { order: 0; }
+  #btn-layers:not([hidden]) {
+    position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; min-width: 46px; min-height: 46px; padding: 0; border-radius: 23px;
+    color: var(--text); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  body.list-open #btn-layers { display: none; }
+  #btn-layers[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
+  #layers-on { position: absolute; right: -3px; top: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center; color: #fff; background: var(--hl); }
+  #layers-on:empty { display: none; }
+  #layer-pop { position: absolute; z-index: 30; padding: 10px 12px 14px; background: var(--panel-solid); overflow-y: auto; animation: pop-in var(--t-pop) var(--ease-out); }
+  #layer-pop #layer-bar { gap: 8px; }
+  #layer-pop .layer-bar-k { display: block; width: 100%; }
+  #layer-pop :is(.layer-bar-chip, .layer-bar-cover) { min-height: 44px; border-radius: 22px; }
+  /* the parts list: a page over the model, down to the bar (or the on-screen keyboard) */
+  #parts-drawer {
+    left: 0; right: 0; width: auto; bottom: max(calc(var(--tabs-h) + var(--safe-b)), var(--kb, 0px));
+    border: 0; border-radius: 0; box-shadow: none;
+  }
+  .drawer-head { padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 10px) 10px calc(var(--safe-l) + 10px); }
+  /* (a page is closed, not folded away) */
+  #drawer-close svg { display: none; }
+  #drawer-close::before { content: "\2715"; font-size: 17px; }
+  /* the stage's foot: the six views share the row beside Reset */
+  #stage-foot { left: calc(max(var(--stage-l, 0px), var(--safe-l)) + 10px); right: calc(max(var(--stage-r, 0px), var(--safe-r)) + 10px); bottom: calc(var(--stage-b, 0px) + 10px); }
+  .views-six { flex: 1 1 auto; min-width: 0; }
+  #views .views-six button { flex: 1 1 auto; min-width: 0; padding: 0 2px; }
+  body.sheet-tall #stage-foot { display: none; }
+  /* the card: the steps through the parts and its two buttons in one row, the name under them over the whole width */
+  #card { left: 0; bottom: calc(var(--tabs-h) + var(--safe-b)); padding: 0 calc(var(--safe-r) + 16px) 10px calc(var(--safe-l) + 16px); }
+  .card-head { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "step fold close" "title title title"; row-gap: 6px; }
+  .card-head:has(#card-step[hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
+  /* the quiet lines: the names first, then where the part belongs and its side on a line of their own */
+  .card-meta { gap: 0 14px; }
+  .card-meta::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+  #card-path, #card-facts { order: 2; }
+  .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-actions button { justify-content: flex-start; padding: 4px 10px; font-size: 13.5px; white-space: normal; }
+  /* (peek: the steps and the name; the buttons come with the next height) */
+  #card.peek .card-actions { display: none; }
+  /* the Display menu: the languages side by side, the look's switch at the end of its label's line */
+  #display-menu { animation-name: pop-in; }
+  #lang-row #lang-seg { flex-direction: row; padding: 3px; border-radius: 14px; background: var(--hover); }
+  #lang-row #lang-seg button { flex: 1 1 0; min-width: 0; min-height: 44px; justify-content: center; gap: 6px; padding: 0 6px; }
+  #lang-row :is(.lang-code, .lang-name) { flex: none; }
+  #lang-row .lang-code { display: none; }
+  #lang-row #lang-seg button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+  #lang-row #lang-seg button[aria-pressed="true"] .lang-tick { display: none; }
+  #lang-row #lang-seg button .lang-tick { display: none; }
+  #mode-row { display: flex; align-items: center; justify-content: space-between; }
+  #mode-row #mode-toggle { width: 60px; }
+  /* the Study page: down to the bar */
+  #home { left: 0; bottom: max(calc(var(--tabs-h) + var(--safe-b)), var(--kb, 0px)); }
+  #home-foot { padding-bottom: 10px; }
+  /* (one region under the other: two in a row broke "Xương đầu mặt" onto two lines) */
+  .home-regions { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  button.home-region { min-height: 84px; gap: 12px; padding: 8px 14px 8px 8px; }
+  .home-region-pic { width: 52px; height: 68px; }
+  html[data-page="home"] .toast { left: 50%; bottom: calc(var(--tabs-h) + var(--safe-b) + 82px); max-width: calc(100% - 24px); }
+  #speed { left: 10px; bottom: calc(var(--tabs-h) + var(--safe-b) + 10px); }
+}
+/* the narrowest windows (320 px: an iPad's slide-over, a small phone): the list's button and "next" are their
+   pictures alone */
+@media (max-width: 359px) {
+  #parts-tab { width: 46px; padding: 0; }
+  #parts-tab > span, #step-next-name { display: none; }
+  #step-next { width: 44px; padding: 0; justify-content: center; }
 }

@@ -444,3 +444,42 @@ body.rv-focus #views .rv-apart[aria-pressed="true"] { background: color-mix(in s
   .rv-bar i { forced-color-adjust: none; background: Highlight; }
 }
 @media (prefers-reduced-motion: reduce) { .rv-bar i { transition: none; } }
+
+/* ==== a phone (js/main.js PHONE, the same string) ==== */
+@media (max-width: 599px) {
+  /* the dashboard is a page over the model, down to the bar */
+  body:not(.rv-focus) #review-panel {
+    left: 0; top: 0; bottom: calc(var(--tabs-h) + var(--safe-b)); height: auto;
+    padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 10px) 0 calc(var(--safe-l) + 16px); border: 0; border-radius: 0; box-shadow: none;
+  }
+  /* a round: its top line in two rows (the bar, the number and the score under the name), one answer under the other */
+  body.rv-focus #review-panel { --rv-gap: 14px; --rv-low: clamp(300px, 52vh, 470px); }
+  body.rv-focus #review-panel[data-page="ask-many"] { --rv-low: clamp(320px, 60vh, 560px); }
+  body.rv-focus #review-panel[data-page="answers"] { --rv-low: clamp(320px, 58vh, 560px); }
+  body.rv-focus #review-panel:is([data-page="result"], [data-page="end"]) { --rv-low: clamp(320px, 66vh, 620px); }
+  body.rv-focus .rv-head { flex-wrap: wrap; gap: 8px 10px; min-height: 60px; padding-top: calc(var(--safe-t) + 8px); padding-bottom: 8px; }
+  body.rv-focus .rv-title { flex: 1 1 0; }
+  body.rv-focus .rv-head:has(.rv-bar) .rv-title { flex-basis: calc(100% - 110px); }
+  .rv-head > .rv-bar { order: 1; flex: 1 1 80px; }
+  .rv-head > :is(.rv-count, .rv-live) { order: 2; }
+  body.rv-focus .rv-stage { border-radius: 20px; }
+  body.rv-focus .rv-body { padding-top: 12px; }
+  body.rv-focus .rv-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.rv-focus .rv-option { min-height: 50px; border-radius: 16px; }
+  body.rv-focus .rv-prompt { margin-bottom: 12px; }
+  body.rv-focus .rv-tf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* "Tách ra" stands over the end of the views' row: beside them there is no room */
+  body.rv-focus #views { position: relative; }
+  body.rv-focus .rv-apart { position: absolute; right: 0; bottom: calc(100% + 8px); }
+  /* the line that no part can be picked: after the answers when no button stands under them (over them, it hid two of
+     four on a small phone); a refused tap shows it at the top in any case */
+  body.rv-focus .rv-foot:not(:has(.rv-acts > button:not([hidden]))) { position: static; margin-top: 4px; box-shadow: none; }
+  body.rv-focus .rv-foot:not(:has(.rv-acts > button:not([hidden])))::before { display: none; }
+  body.rv-focus .rv-foot:has(.rv-acts > button:not([hidden])) .rv-lock { display: none; }
+}
+@media (max-width: 359px) {
+  /* (320 px: the six views take a row of their own, "Tách ra" and Reset the one above) */
+  body.rv-focus #views { flex-wrap: wrap; justify-content: flex-end; }
+  body.rv-focus .views-six { order: 3; flex: 1 0 100%; }
+  body.rv-focus .rv-apart { position: static; }
+}

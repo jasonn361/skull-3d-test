@@ -99,7 +99,7 @@ span.note-thumb.small .note-thumb-pic { padding: 3px; border-radius: 8px; }
 .note-bg-words { display: flex; flex-direction: column; align-items: center; min-width: 0; font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
 .note-bg-sub, .note-bg-off { font-size: 11px; color: var(--muted); }
 .note-bg-row:disabled { opacity: 0.6; }
-.note-bg-row:focus-visible, .note-bg-row:focus { outline: 2px solid var(--focus); outline-offset: 0; }
+.note-bg-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; } /* (not after a finger's tap: the first row looked chosen) */
 @media (max-width: 519px) { .note-bg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* (redesign) in the card the kinds of page are a list: a small picture, then the name and what it gives on
    whole lines. The Notes section is 260 to 310 px wide there (the inspector's column, or the right half of
@@ -299,6 +299,8 @@ body.my-notes-open #card { visibility: hidden; }
   pointer-events: none; will-change: transform;
 }
 .np-go-band[hidden] { display: none; }
+/* (a phone: the scroll handle at the right edge lay over "New page" and took its taps) */
+@media (max-width: 599px) { .np-go-band { padding-right: calc(var(--safe-r) + 52px); } }
 /* (redesign) less than a line of a band in view (a sheet that just fits its area): its words wait, never half a line of them */
 .np-go-band.peek .np-go { opacity: 0; }
 .np-go {
@@ -675,6 +677,11 @@ html.np-split #parts-tab { visibility: hidden; }
 @media (hover: hover) { .np-full-snap:hover { background: #1f56c4; } }
 .np-full-pin { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 650; border: 1.5px solid var(--hl); color: var(--hl-ink); }
 .np-full-pin[aria-pressed="true"] { background: var(--hl); color: #fff; }
+/* (a phone: "Chụp vào trang" broke over two lines in half the row; each takes the width its words need) */
+@media (max-width: 599px) {
+  #np-full:not(.split) .np-full-words { flex: 1 1 calc(100% - 60px); }
+  #np-full:not(.split) :is(.np-full-pin, .np-full-snap) { flex: 1 1 auto; padding: 0 10px; gap: 6px; white-space: nowrap; }
+}
 .np-full-close { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 0; }
 @media (hover: hover) { .np-full-close:hover { background: var(--hover); } }
 html.np-split #app { right: 50%; }
@@ -884,3 +891,13 @@ html #note-page #np-tools { grid-column: 1 / -1; grid-row: 2; margin: 0 -8px 0 -
 html.np-split #note-page #np-bar { grid-template-rows: 64px 56px; }
 @media (max-width: 767px) { html #note-page #np-pagehead { margin: 0; padding: 0 0 0 4px; } }
 @media (max-width: 700px) { html #note-page #np-pagehead .np-title { display: none; } }
+
+/* ==== a phone (js/main.js PHONE, the same string): My notes is a page over the model, down to the bar; a note page
+   takes the whole window (its own button goes back) ==== */
+@media (max-width: 599px) {
+  #my-notes {
+    left: 0; top: 0; bottom: calc(var(--tabs-h) + var(--safe-b)); height: auto;
+    padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 14px) 0 calc(var(--safe-l) + 16px); border: 0; border-radius: 0; box-shadow: none;
+  }
+  html.np-open #rail { display: none; }
+}

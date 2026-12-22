@@ -11,7 +11,8 @@
 //
 // side 'under' (the default): under the button, right- or left-aligned to it. side 'beside' (a
 // button of the side rail): right of the button, top on top, or bottom on bottom for a button in
-// the lower half of the window. A button that is not on the page just now (the region's button
+// the lower half of the window (a phone, where the rail is a bar at the window's foot: above that bar, as wide
+// as the window). A button that is not on the page just now (the region's button
 // while the parts list is folded away) is replaced by the first of `also` that is: the menu then
 // opens beside that one.
 export class DisplayMenu {
@@ -85,6 +86,13 @@ export class DisplayMenu {
       if ( cr.left - ar.left < W / 2 && cr.right - ar.left > W / 2 && cr.top - ar.top - 8 - 8 >= 240 ) floor = cr.top - ar.top - 8;
     }
     const style = { width: w + 'px', right: 'auto', left: '', top: 'auto', bottom: 'auto', maxHeight: '' };
+    const rail = side === 'beside' ? el.closest( '#rail' ) : null, bar = rail && rail.offsetWidth > rail.offsetHeight ? rail.getBoundingClientRect() : null;
+    if ( bar ) {
+      const wide = Math.min( 440, W - 16 ), bottom = Math.round( ar.bottom - bar.top + 8 ), left = ( W - wide ) / 2;
+      Object.assign( this.menu.style, style, { width: wide + 'px', left: left + 'px', bottom: bottom + 'px', maxHeight: Math.max( 120, H - bottom - 8 ) + 'px' } );
+      this.menu.style.setProperty( '--pop-o', Math.round( ( br.left + br.right ) / 2 - ar.left - left ) + 'px 100%' );
+      return;
+    }
     if ( side === 'beside' ) {
       style.left = fit( br.right - ar.left + 8 ) + 'px';
       if ( ( br.top + br.bottom ) / 2 - ar.top > H / 2 ) {

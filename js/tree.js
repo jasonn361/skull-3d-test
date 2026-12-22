@@ -125,7 +125,7 @@ const el = ( tag, cls ) => { const e = document.createElement( tag ); if ( cls )
 const other = () => ( getLang() === 'vi' ? 'en' : 'vi' );
 
 export class PartsTree {
-  // opts: { root, none, manifest, viewer: () => viewer, onPick( id ), onEye( ids, hidden ), onSave( openIds ), beforeTap(),
+  // opts: { root, none, manifest, viewer: () => viewer, onPick( id ), onEye( ids, hidden ), onSave( openIds ), beforeTap(), beforeOpen() (a landmark's row),
   //   content: () => the section's content or null, depth: () => 'core' | 'all', layers: () => the layer list or null,
   //   onCard( cardId, names ), onGroupOpen( regionId, partIds ), progress: () => Map of part id -> 'new' | 'learning' | 'known', or null }
   constructor( opts ) {
@@ -400,7 +400,7 @@ export class PartsTree {
         button.append( names );
       }
       button.prepend( el( 'span', 'slot' ) );
-      button.addEventListener( 'click', () => { this.o.beforeTap?.(); child.pick(); } );
+      button.addEventListener( 'click', () => { this.o.beforeTap?.(); this.o.beforeOpen?.(); child.pick(); } );
       children.append( button );
     }
   }
