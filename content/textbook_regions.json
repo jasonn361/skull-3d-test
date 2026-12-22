@@ -688,6 +688,16 @@
     "vein.superficial_epigastric",
     "vein.superior_gluteal"
    ]
+  },
+  "ear_bones": {
+   "region": "skull",
+   "layer": "bone",
+   "textbook": "VTT chương 6, 6.2.2.2 Tai giữa > 6.2.2.2.3 Chuỗi xương con (trang 144 đến 147); Y Hà Nội bài 15 Tai; TA98 A15.3.02.033 to .052, ossicula auditus",
+   "parts": [
+    "malleus",
+    "incus",
+    "stapes"
+   ]
   }
  }
 }
