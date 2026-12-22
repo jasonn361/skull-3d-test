@@ -21,7 +21,7 @@ from fingers import lane  # noqa: E402
 UP, MID, LOW = (-.0440, 1.4515, -.0030), (-.0440, 1.4435, -.0022), (-.0450, 1.4350, -.0015)       # where the trunks begin
 UP2, MID2, LOW2 = (-.0830, 1.4180, -.0112), (-.0829, 1.4160, -.0075), (-.0819, 1.4142, -.0050)   # where each divides
 LAT, POST, MED = (-.1045, 1.4047, -.0038), (-.1040, 1.4040, -.0086), (-.0965, 1.4027, -.0110)    # where the cords begin
-LAT2, POST2, MED2 = (-.1345, 1.3735, -.0093), (-.1310, 1.3720, -.0150), (-.1285, 1.3690, -.0100)  # and end
+LAT2, POST2, MED2 = (-.1352, 1.3739, -.0091), (-.1310, 1.3720, -.0150), (-.1278, 1.3685, -.0100)  # and end
 JOIN = (-.1440, 1.3560, -.0085)                                                                    # where the median nerve's roots meet
 FORK = (-.2390, 1.1000, -.0222)                                                                    # where the radial nerve divides
 SKIN = (-.1800, 1.1650, -.0165)                                                                    # where the medial cutaneous nerve of the forearm divides, under the skin
@@ -56,13 +56,17 @@ ROUTES = {
     # The anterior divisions of the superior and the middle trunk make the lateral cord, that of the inferior trunk the medial
     # cord, the three posterior ones the posterior cord. Z-Anatomy leads the inferior trunk's posterior division to the lateral cord
     'Anterior division of superior trunk of brachial plexus.r#0': {
-        'on': {'start': ('built:lateral_cord#0', LAT), 'end': ('Superior trunk of brachial plexus.r#0', UP2)}, 'way': ['start', LAT, (-.1006, 1.4064, -.0073), (-.0965, 1.4074, -.0111), (-.0927, 1.4089, -.0135), (-.0890, 1.4143, -.0142), UP2, 'end'], 'r': .0010},
+        'on': {'start': ('built:lateral_cord#0', LAT), 'end': ('Superior trunk of brachial plexus.r#0', UP2)}, 'way': [
+            'start', LAT, (-.1010, 1.4064, -.0075), (-.0980, 1.4076, -.0098), (-.0950, 1.4088, -.0120), (-.0920, 1.4108, -.0132), (-.0890, 1.4130, -.0140), (-.0860, 1.4153, -.0132), UP2, 'end'], 'r': .0010},
     'Posterior division of superior trunk of brachial plexus.r#0': {
-        'on': {'start': ('Superior trunk of brachial plexus.r#0', UP2), 'end': ('Posterior cord of brachial plexus.r#0', POST)}, 'way': ['start', UP2, (-.0897, 1.4155, -.0160), (-.0926, 1.4087, -.0159), (-.0965, 1.4074, -.0137), (-.1003, 1.4059, -.0111), POST, 'end'], 'r': .0010},
+        'on': {'start': ('Superior trunk of brachial plexus.r#0', UP2), 'end': ('Posterior cord of brachial plexus.r#0', POST)}, 'way': [
+            'start', UP2, (-.0860, 1.4170, -.0145), (-.0890, 1.4150, -.0161), (-.0920, 1.4122, -.0162), (-.0950, 1.4093, -.0154), (-.0980, 1.4067, -.0134), (-.1010, 1.4052, -.0110), POST, 'end'], 'r': .0010},
     'Anterior division of middle trunk of brachial plexus.r#0': {
-        'on': {'start': ('built:lateral_cord#0', LAT), 'end': ('Middle trunk of brachial plexus.r#0', MID2)}, 'way': ['start', LAT, (-.1003, 1.4059, -.0055), (-.0961, 1.4067, -.0087), (-.0923, 1.4082, -.0114), (-.0882, 1.4130, -.0124), MID2, 'end'], 'r': .0010},
+        'on': {'start': ('built:lateral_cord#0', LAT), 'end': ('Middle trunk of brachial plexus.r#0', MID2)}, 'way': [
+            'start', LAT, (-.1010, 1.4056, -.0059), (-.0980, 1.4066, -.0080), (-.0950, 1.4077, -.0099), (-.0920, 1.4102, -.0112), (-.0890, 1.4122, -.0118), (-.0860, 1.4143, -.0100), MID2, 'end'], 'r': .0010},
     'Posterior division of middle trunk of brachial plexus.r#0': {
-        'on': {'start': ('Middle trunk of brachial plexus.r#0', MID2), 'end': ('Posterior cord of brachial plexus.r#0', POST)}, 'way': ['start', MID2, (-.0874, 1.4116, -.0106), (-.0914, 1.4068, -.0139), (-.0955, 1.4057, -.0125), (-.0998, 1.4051, -.0103), POST, 'end'], 'r': .0010},
+        'on': {'start': ('Middle trunk of brachial plexus.r#0', MID2), 'end': ('Posterior cord of brachial plexus.r#0', POST)}, 'way': [
+            'start', MID2, (-.0860, 1.4135, -.0090), (-.0890, 1.4104, -.0105), (-.0920, 1.4081, -.0111), (-.0950, 1.4062, -.0113), (-.0980, 1.4050, -.0107), (-.1010, 1.4045, -.0096), POST, 'end'], 'r': .0010},
     'Anterior division of inferior trunk of brachial plexus.r#0': {
         'on': {'start': ('Inferior trunk of brachial plexus.r#0', LOW2), 'end': ('built:medial_cord#0', MED)}, 'way': ['start', LOW2, (-.0858, 1.4090, -.0059), (-.0904, 1.4050, -.0079), (-.0941, 1.4034, -.0097), MED, 'end'], 'r': .0010},
     'Posterior division of inferior trunk of brachial plexus.r#0': {
@@ -95,7 +99,7 @@ ROUTES = {
     # from the lateral cord forward in front of the axillary vessels, above pectoralis minor, to the back of pectoralis major
     # (Z-Anatomy runs it and all its branches over the front of the muscle, under the skin; see ORDER)
     'Lateral pectoral nerve.r#0': {'on': {'start': ('built:lateral_cord#0', (-.1067, 1.4032, -.0039))}, 'way': [
-        'start', (-.1067, 1.4032, -.0039), (-.1095, 1.4000, .0005), (-.1115, 1.3955, .0040), (-.1118, 1.3900, .0060), (-.1115, 1.3840, .0110), PECT, (-.1095, 1.3680, .0310), (-.1060, 1.3550, .0362), (-.1010, 1.3420, .0447),
+        'start', (-.1067, 1.4032, -.0039), (-.1090, 1.4000, .0005), (-.1105, 1.3955, .0040), (-.1108, 1.3900, .0060), (-.1110, 1.3840, .0110), PECT, (-.1095, 1.3680, .0310), (-.1060, 1.3550, .0362), (-.1010, 1.3420, .0447),
         (-.0950, 1.3310, .0538), (-.0870, 1.3220, .0624), (-.0780, 1.3140, .0708), (-.0690, 1.3080, .0784), (-.0600, 1.3040, .0839), (-.0500, 1.3010, .0889), (-.0400, 1.2990, .0920), 'end']},
     'Lateral pectoral nerve.r#1': {'on': {'start': ('Lateral pectoral nerve.r#0', PECT)}, 'way': [
         'start', PECT, (-.1135, 1.3620, .0297), (-.1165, 1.3480, .0325), (-.1195, 1.3330, .0395), (-.1215, 1.3180, .0444), (-.1230, 1.3030, .0500), (-.1235, 1.2900, .0545), (-.1225, 1.2780, .0606), (-.1195, 1.2680, .0674), (-.1150, 1.2600, .0738), 'end']},
@@ -103,8 +107,8 @@ ROUTES = {
         'start', (-.1205, 1.3250, .0424), (-.1150, 1.3150, .0501), (-.1080, 1.3060, .0586), (-.1000, 1.2980, .0671), (-.0910, 1.2920, .0756), (-.0810, 1.2870, .0831), 'end']},
     'Lateral pectoral nerve.r#3': {'on': {'start': ('Lateral pectoral nerve.r#1', (-.1232, 1.2970, .0518))}, 'way': [
         'start', (-.1232, 1.2970, .0518), (-.1250, 1.2850, .0560), (-.1250, 1.2700, .0615), (-.1240, 1.2550, .0660), (-.1220, 1.2420, .0722), (-.1190, 1.2320, .0791), 'end']},
-    'Lateral pectoral nerve.r#4': {'on': {'start': ('Lateral pectoral nerve.r#0', (-.1115, 1.3955, .0040))}, 'way': [
-        'start', (-.1115, 1.3955, .0040), (-.1050, 1.3935, .0045), (-.0975, 1.3915, .0095), (-.0900, 1.3890, .0165), 'end']},
+    'Lateral pectoral nerve.r#4': {'on': {'start': ('Lateral pectoral nerve.r#0', (-.1105, 1.3955, .0040))}, 'way': [
+        'start', (-.1105, 1.3955, .0040), (-.1050, 1.3935, .0045), (-.0975, 1.3915, .0095), (-.0900, 1.3890, .0165), 'end']},
     # from the medial cord forward between the axillary artery and vein into pectoralis minor, through it to pectoralis major.
     # Z-Anatomy takes it from the inferior trunk above the clavicle
     'Medial pectoral nerve.r#1': {'on': {'start': ('built:medial_cord#0', (-.1142, 1.3855, -.0098))}, 'way': [
@@ -194,6 +198,8 @@ ROUTES = {
     # Z-Anatomy lets it leave at the wrist
     'Dorsal branch of ulnar nerve.r#1': {'on': {'start': ('Ulnar nerve.r#1', (-.2355, .9130, .0092))}, 'way': [
         'start', (-.2355, .9130, .0092), (-.2352, .9020, .0095), (-.2348, .8900, .0092), (-.2352, .8780, .0112), (-.2370, .8680, .0138), (-.2388, .8600, .0142)]},
+    # (its branch to the ring and the little finger: under the skin, on the inner side of the dorsal metacarpal artery)
+    'Dorsal branch of ulnar nerve.r#1+': {'way': [(-.2450, .8114, .0197), (-.2450, .8000, .0226), (-.2452, .7930, .0245), (-.2455, .7880, .0262), (-.2460, .7835, .0283), 'end']},
     # beside the pisiform it divides: the superficial branch goes on to the fingers, the deep one with the deep branch of the
     # ulnar artery between abductor and flexor digiti minimi, through opponens, along the deep palmar arch behind the tendons.
     # Z-Anatomy calls the nerve so from 4 cm further up
@@ -271,8 +277,8 @@ ROUTES = {
         'start', SKIN, (-.1785, 1.1520, -.0215), (-.1790, 1.1380, -.0250), (-.1810, 1.1250, -.0280), (-.1830, 1.1120, -.0305)]},
     # the smallest branch of the plexus: medial to the vein, down the inner side of the arm to the skin above the elbow.
     # Z-Anatomy runs it across the front of coracobrachialis
-    'Medial brachial cutaneous nerve.r#0': {'on': {'start': ('built:medial_cord#0', (-.1205, 1.3795, -.0100))}, 'way': [
-        'start', (-.1205, 1.3795, -.0100), (-.1225, 1.3700, -.0145), (-.1270, 1.3580, -.0160), (-.1325, 1.3450, -.0172), (-.1378, 1.3300, -.0190), (-.1432, 1.3150, -.0206), (-.1482, 1.3000, -.0216),
+    'Medial brachial cutaneous nerve.r#0': {'on': {'start': ('built:medial_cord#0', (-.1199, 1.3790, -.0101))}, 'way': [
+        'start', (-.1199, 1.3790, -.0101), (-.1225, 1.3700, -.0145), (-.1270, 1.3580, -.0160), (-.1325, 1.3450, -.0172), (-.1378, 1.3300, -.0190), (-.1432, 1.3150, -.0206), (-.1482, 1.3000, -.0216),
         (-.1530, 1.2850, -.0218), (-.1572, 1.2700, -.0198), (-.1598, 1.2560, -.0178), (-.1622, 1.2450, -.0205), (-.1655, 1.2350, -.0265), (-.1672, 1.2250, -.0340), (-.1690, 1.2130, -.0430), (-.1708, 1.2000, -.0525)]},
 }
 
@@ -290,20 +296,26 @@ DORSAL = {
     'Dorsal digital branches of radial nerve.r': [(1, 'ulnar'), (2, 'radial'), (2, 'ulnar'), (3, 'radial'), (3, 'ulnar'), (4, 'radial'), (1, 'radial')],
     'Dorsal digital branches of ulnar nerve.r': [(5, 'radial'), (5, 'ulnar'), (4, 'ulnar')],
 }
+# (where a nerve comes to its finger past the artery: at the back of the hand it lies under the skin, the artery on the
+# interossei; in front it crosses from behind the artery to the front of it)
+BEFORE = {
+    'Dorsal digital branches of radial nerve.r#5': [(-.2662, .7898, .0220), (-.2648, .7850, .0236), (-.2636, .7800, .0264), (-.2624, .7745, .0312), (-.2610, .7691, .0361)],
+    'Proper palmar digital branches of ulnar nerve.r#0': [(-.2474, .7800, .0428), (-.2458, .7765, .0457)],
+}
 for group, what in ((PALMAR, 'nerve'), (DORSAL, 'dorsal nerve')):
     for obj, lines in group.items():
         for k, (digit, side) in enumerate(lines):
             first = 1 if (digit, side, what) == (1, 'radial', 'nerve') else 0          # (it crosses the thumb's tendon first)
             last = {'nerve': None, 'dorsal nerve': 7 if digit == 5 else 5}[what]
             line = f'{obj}#{k}'
-            ROUTES[line + '+' if line in ROUTES else line] = {'way': lane(digit, side, what, first, last) + ['end']}
+            ROUTES[line + '+' if line in ROUTES else line] = {'way': BEFORE.get(line, []) + lane(digit, side, what, 1 if line in BEFORE else first, last) + ['end']}
 
 DRAWN = {
     # the anterior divisions of the superior and middle trunk joined: above pectoralis minor and behind it on the outer side of
     # the axillary artery, to the muscle's lower border
-    'built:lateral_cord': {'r': .0015, 'lines': [[LAT, (-.1088, 1.4016, -.0041), (-.1132, 1.3981, -.0045), (-.1195, 1.3918, -.0058), (-.1266, 1.3847, -.0075), LAT2]]},
+    'built:lateral_cord': {'r': .0015, 'lines': [[LAT, (-.1088, 1.4016, -.0041), (-.1132, 1.3981, -.0045), (-.1195, 1.3918, -.0058), (-.1272, 1.3851, -.0073), LAT2]]},
     # the inferior trunk's anterior division: above pectoralis minor behind the artery, behind the muscle on its inner side
-    'built:medial_cord': {'r': .0015, 'lines': [[MED, (-.1034, 1.3975, -.0114), (-.1095, 1.3915, -.0112), (-.1142, 1.3855, -.0098), (-.1205, 1.3795, -.0100), MED2]]},
+    'built:medial_cord': {'r': .0015, 'lines': [[MED, (-.1034, 1.3975, -.0114), (-.1095, 1.3915, -.0112), (-.1142, 1.3855, -.0098), (-.1199, 1.3790, -.0101), MED2]]},
     # the median nerve's roots, either side of the axillary artery below pectoralis minor, the medial one across its front
     'built:median_lateral_root': {'r': .0012, 'lines': [[LAT2, (-.1388, 1.3645, -.0082), JOIN]]},
     'built:median_medial_root': {'r': .0012, 'lines': [[MED2, (-.1322, 1.3650, -.0068), (-.1380, 1.3603, -.0064), JOIN]]},
