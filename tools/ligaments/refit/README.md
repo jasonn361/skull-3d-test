@@ -113,7 +113,7 @@ What is left after that is real: where a joint closes fully, a capsule would fol
 The two lighter levels have few points at an end, so there `fit/check_hold.py` lists some ends that give way by 2 to 4 mm at the end of one movement. As of 10.2.x: none of 1,067 on the full
 level; on medium the thyroepiglottic ligament on the epiglottis (raised larynx) and the plantar plate of the third toe on its metatarsal (toes bent up, 4 mm2); on low the ischiofemoral ligament
 on the femur (hip bent), the discs of the jaw on the mandible (jaw to one side) and the disc of the sternoclavicular joint on the clavicle (shoulder drawn back), all three inside their capsules,
-the anterior longitudinal and the nuchal ligament on the atlas (neck turned), and the dorsal radiocarpal ligament on the scaphoid (4 mm2). A new item in that list on the full level is a fault.
+the anterior longitudinal and the nuchal ligament on the atlas (neck turned), the dorsal radiocarpal ligament on the scaphoid and the arcuate popliteal ligament on the tibia (knee fully bent; 4 mm2 each). A new item in that list on the full level is a fault.
 
 ## Checks (`fit/check_*.py`)
 
