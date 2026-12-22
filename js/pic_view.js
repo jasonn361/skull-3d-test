@@ -507,11 +507,12 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     turn, zoom, pan,
     redraw() { ask(); },
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
-    // the JPEG and lets the canvas go)
-    still( long, k ) {
+    // the JPEG and lets the canvas go). m: as this camera ({ p, t, up, fov }) sees it; the view itself stays
+    still( long, k, m = null ) {
       const w = aspect >= 1 ? long : Math.max( 24, Math.round( long * aspect ) ), h = aspect >= 1 ? Math.max( 24, Math.round( long / aspect ) ) : long;
-      const out = document.createElement( 'canvas' );
+      const out = document.createElement( 'canvas' ), own = { ...st };
       try {
+        if ( m ) Object.assign( st, { p: new THREE.Vector3().fromArray( m.p ), t: new THREE.Vector3().fromArray( m.t ), up: new THREE.Vector3().fromArray( m.up ).normalize(), fov: m.fov } );
         place( w, h, k );
         aim( w / h );
         v.renderNow();
@@ -520,7 +521,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         paint( x, out.width, out.height );
         x.drawImage( v.canvas, 0, 0, out.width, out.height );
         if ( opts.names ) drawNames( x, out.width, out.height, k, Math.min( w, h ) );
-      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { place( cw, ch, ratio ); }
+      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { Object.assign( st, own ); place( cw, ch, ratio ); }
       return out;
     },
     // the viewer as it was: camera, size, scene, look; its own frames again

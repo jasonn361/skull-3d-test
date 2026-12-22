@@ -3,6 +3,7 @@
 import * as L from './lib.mjs';
 import { carriedCheck } from './layers_fn.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
+import { noteHand, over } from './notes_hand.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -568,6 +569,146 @@ export const CHECKS = [
       t.ok( ! lost.length && ! lostPages.length, 'after a reload every page, stroke and sticky note is still there', JSON.stringify( { lost, lostPages } ) );
       const mine = await L.visible( p, '#my-notes-quick' );
       if ( mine ) { await L.dismissHints( p ); await mine.tap(); await p.waitForTimeout( 1500 ); await t.shot( 'my-notes-after-reload' ); }
+    },
+  },
+  {
+    // (2026-12-22, live 9.28.0) A new picture on a note page, whatever brought it (a stroke or a note on the split or
+    // full screen 3D, a camera button, a photo), landed in the middle of what showed, on top of what was written there.
+    // And every stroke inside a picture's frame went along when it was moved, made smaller or turned, and was erased
+    // with it: also writing that was there before the picture.
+    // Here by real touches: with writing in the middle, a stroke on the split 3D, the small window's camera and a
+    // photo each bring a picture to a free place (so do a new sticky note and a new checklist, which had the same
+    // fault); an empty page still gets it in the middle. A picture dragged over
+    // writing, then moved, made smaller, turned and deleted takes only what was drawn on it, and Undo puts everything
+    // back. A page written full takes no picture: the stroke stays on the 3D, a message says why, and its button
+    // brings a new page that takes the stroke. (Where the free place is: node tests/page_room.mjs. Pages made on the
+    // live version: notes_gate.mjs.)
+    id: 'picroom', title: 'Notes: a new picture or note goes where the page is free, and writing that was there first is never taken along or erased with it',
+    async run( t ) {
+      const p = t.page, J = JSON.stringify, h = noteHand( p ), ok = ( c, what, more ) => t.ok( c, what, more );
+      if ( ! await openNotePage( t, rx( 'kẻ dòng', 'lined' ) ) ) return;
+      const inside = ( s, r ) => Object.keys( s.strokes ).filter( ( id ) => { const q = s.strokes[ id ]; return q[ 0 ] >= r[ 0 ] - 3 && q[ 2 ] <= r[ 2 ] + 3 && q[ 1 ] >= r[ 1 ] - 3 && q[ 3 ] <= r[ 3 ] + 3; } );
+      // the picture that came between a and b lies on nothing, and nothing that was there changed
+      const clear = ( a, b, what, strokes = 0 ) => {
+        const fresh = h.pics( b ).filter( ( x ) => ! a.boxes[ x.id ] ), q = fresh[ 0 ];
+        t.ok( fresh.length === 1, what + ' brings one picture', J( { before: h.pics( a ).length, after: h.pics( b ).length, notice: b.notice } ) );
+        if ( ! q ) return null;
+        const hit = [ ...Object.values( a.strokes ), ...Object.values( a.boxes ).map( ( x ) => x.rect ) ].filter( ( r ) => over( r, q.rect ) );
+        t.ok( ! hit.length && q.rect[ 0 ] >= 0 && q.rect[ 1 ] >= 0 && q.rect[ 2 ] <= a.sheet[ 0 ] && q.rect[ 3 ] <= a.sheet[ 1 ], what + ': the picture lies on free paper', hit.length + ' of what is on the page lies under it; picture ' + J( q.rect ) );
+        t.ok( Object.keys( a.strokes ).every( ( id ) => J( a.strokes[ id ] ) === J( b.strokes[ id ] ) ) && Object.keys( a.boxes ).every( ( id ) => J( a.boxes[ id ] ) === J( b.boxes[ id ] ) ), what + ': everything on the page is where it was' );
+        if ( strokes ) t.ok( inside( b, q.rect ).length === strokes && Object.keys( b.strokes ).length === Object.keys( a.strokes ).length + strokes, what + ': the stroke lies on the picture', J( { onIt: inside( b, q.rect ).length, strokes: [ Object.keys( a.strokes ).length, Object.keys( b.strokes ).length ] } ) );
+        return q;
+      };
+      // an empty page: in the middle of what shows, as it always was
+      await h.pen();
+      t.ok( await h.mode( 'mini' ), 'the small 3D window opens' );
+      const e0 = await h.read();
+      await h.tap( '#np-mini-snap' );
+      const e1 = await h.until( ( s ) => h.pics( s ).length === 1 ), e = h.pics( e1 )[ 0 ], area = await p.locator( '#np-area' ).boundingBox(), v = e0.view;
+      const mid = e && [ ( area.width / 2 - v.ox ) / v.scale - ( e.rect[ 0 ] + e.rect[ 2 ] ) / 2, ( area.height / 2 - v.oy ) / v.scale - ( e.rect[ 1 ] + e.rect[ 3 ] ) / 2 ];
+      t.ok( !! mid && Math.abs( mid[ 0 ] ) < 2 && Math.abs( mid[ 1 ] ) < 2, 'an empty page gets its picture in the middle of what shows', J( { picture: e && e.rect, off: mid } ) );
+      await h.undo();
+      t.ok( ! h.pics( await h.read() ).length, 'Undo takes it off again' );
+      await h.off();
+
+      // three rows of writing in the middle, then a picture each way
+      const rows = [];
+      for ( const y of [ 520, 560, 600 ] ) for ( const x of [ 180, 330, 480 ] ) rows.push( [ x, y, 110 ] );
+      const older = await h.write( rows );
+      t.ok( older.length === rows.length, 'nine words written with a finger in the middle of the page', older.length );
+      // a sticky note and a checklist from the Add menu: on free paper too
+      for ( const [ what, id ] of [ [ 'a sticky note', '#np-add-sticky' ], [ 'a checklist', '#np-add-checklist' ] ] ) {
+        const had = await h.read();
+        await h.tap( '.np-tool[data-tool="add"]' ); await h.tap( id, 600 );
+        await p.keyboard.type( 'Ôn lại' ); await h.wait( 300 );
+        const typing = await L.onTop( p, '.np-box-edit' ), others = typing && Object.keys( typing.cover ).filter( ( x ) => ! /^\.np-box-(grip|del)/.test( x ) ); // (its own grips stand on its edges)
+        await p.touchscreen.tap( 30, p.viewportSize().height - 30 ); await h.wait( 500 );
+        const now = await h.read(), box = Object.keys( now.boxes ).filter( ( x ) => ! had.boxes[ x ] ).map( ( x ) => now.boxes[ x ].rect )[ 0 ];
+        const hit = box ? Object.values( had.strokes ).filter( ( r ) => over( r, box ) ).length : - 1;
+        t.ok( !! box && ! hit && Object.keys( had.strokes ).every( ( x ) => J( had.strokes[ x ] ) === J( now.strokes[ x ] ) ), what + ' lies on free paper, the writing is where it was', J( { box, onStrokes: hit } ) );
+        t.ok( !! typing && ! others.length && typing.box[ 1 ] > 100 && typing.box[ 1 ] + typing.box[ 3 ] < p.viewportSize().height, what + ' is typed in where it shows', J( typing ) );
+        if ( id === '#np-add-sticky' ) await t.shot( 'picroom-sticky' );
+        await h.undo();
+        t.ok( J( ( await h.read() ).boxes ) === J( had.boxes ), 'Undo takes ' + what + ' off again' );
+      }
+      t.ok( await h.mode( 'split' ), 'the split 3D opens' );
+      let a = await h.read();
+      await h.on3d( 0.42, 0.42, 0.58, 0.5 );
+      let b = await h.until( ( s ) => h.pics( s ).length === 1 && Object.keys( s.strokes ).length > Object.keys( a.strokes ).length );
+      const first = clear( a, b, 'a stroke on the split 3D', 1 );
+      await t.shot( 'picroom-split' );
+      await h.off();
+      await h.mode( 'mini' );
+      a = await h.read();
+      await h.tap( '#np-mini-snap' );
+      b = await h.until( ( s ) => h.pics( s ).length === 2 );
+      clear( a, b, 'the small window\'s camera' );
+      await h.off();
+      const jpg = await p.evaluate( () => { const c = document.createElement( 'canvas' ); c.width = 800; c.height = 600; const x = c.getContext( '2d' ); x.fillStyle = '#2f8f6b'; x.fillRect( 0, 0, 800, 600 ); return c.toDataURL( 'image/jpeg', 0.8 ).split( ',' )[ 1 ]; } );
+      a = await h.read();
+      const chooser = p.waitForEvent( 'filechooser', { timeout: 8000 } );
+      await h.tap( '.np-tool[data-tool="add"]' ); await h.tap( '#np-add-photo' );
+      await ( await chooser ).setFiles( { name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from( jpg, 'base64' ) } );
+      b = await h.until( ( s ) => h.pics( s ).length === 3 );
+      clear( a, b, 'a photo' );
+      await t.shot( 'picroom-three-pictures' );
+      await h.undo(); await h.undo();
+
+      // the 3D picture dragged over the writing by hand, one more stroke on it; then it is changed in each way
+      if ( first ) {
+        t.ok( await h.choose( first.id ), 'a tap with the text tool chooses the picture' );
+        const r = first.rect;
+        await h.move( first.id, 322 - r[ 0 ], 500 - r[ 1 ] );
+        let s = await h.read();
+        const q = h.pics( s )[ 0 ], under = older.filter( ( id ) => inside( s, q.rect ).includes( id ) );
+        t.ok( under.length >= 4 && older.every( ( id ) => s.strokes[ id ] ), 'the picture is dragged over the writing (' + under.length + ' words under it), all of it still there', J( { picture: q.rect, under: under.length } ) );
+        const more = await h.write( [ [ q.rect[ 0 ] + 20, q.rect[ 3 ] - 14, 90 ] ] );
+        s = await h.read();
+        const own = inside( s, q.rect ).filter( ( id ) => ! older.includes( id ) );
+        t.ok( more.length === 1 && own.length === 2, 'two strokes were drawn on the picture itself (one on the 3D, one on the page)', J( { own: own.length, more: more.length } ) );
+        await h.changePicture( ok, 'a picture over writing', older, own );
+        await t.shot( 'picroom-over-writing' );
+        // deleted for good: the page is as the writing left it
+        if ( await h.choose( h.pics( await h.read() )[ 0 ].id ) ) await h.remove();
+        s = await h.read();
+        t.ok( ! h.pics( s ).length && J( Object.keys( s.strokes ).sort() ) === J( [ ...older ].sort() ), 'the picture deleted for good: all the writing is on the page and nothing else', J( Object.keys( s.strokes ).length ) );
+        await t.shot( 'picroom-picture-deleted' );
+      }
+
+      // a page written full
+      const lines = await p.evaluate( async () => {
+        const g = ( await import( './js/note_page.js' ) ).openPage(), W = g.page.sheet.w, H = g.page.sheet.h;
+        let n = 0;
+        for ( let y = 40; y < H - 10; y += 40 ) { const q = []; for ( let k = 0; k <= 60; k ++ ) q.push( { x: 24 + ( W - 48 ) * k / 60, y: y + 8 * Math.sin( k * 1.7 ), t: k * 8 } ); if ( g.ink.addStroke( q, 0 ) ) n ++; }
+        return n;
+      } );
+      await h.mode( 'split' );
+      a = await h.read();
+      await h.on3d( 0.42, 0.42, 0.58, 0.5, 2500 );
+      b = await h.read();
+      t.ok( lines > 20 && ! h.pics( b ).length && J( b.strokes ) === J( a.strokes ), 'a page written full: a stroke on the 3D brings no picture and changes nothing on the page', J( { pictures: h.pics( b ).length, strokes: [ Object.keys( a.strokes ).length, Object.keys( b.strokes ).length ] } ) );
+      t.ok( b.paint > a.paint, 'the stroke stays on the 3D', J( [ a.paint, b.paint ] ) );
+      t.ok( b.notice === 'Trang này không còn chỗ trống cho hình. Nét vừa vẽ vẫn ở trên mô hình 3D. Trang mới', 'a message in Vietnamese says why, with a "New page" button', b.notice );
+      const top = b.notice ? await L.onTop( p, '#notice' ) : null, tools = await L.onTop( p, '#np-full .np-full-head' );
+      t.ok( !! top && top.top === top.points && !! tools && tools.top === tools.points, 'the message lies on top and leaves the 3D\'s buttons free', J( [ top, tools ] ) );
+      await t.shot( 'picroom-full-page' );
+      await h.undo(); const u = await h.read(); await h.redo(); const w = await h.read();
+      t.ok( u.paint === a.paint && w.paint === b.paint && J( w.strokes ) === J( a.strokes ), 'Undo takes that stroke off the 3D, Redo puts it back', J( [ a.paint, b.paint, u.paint, w.paint ] ) );
+      await h.on3d( 0.45, 0.6, 0.6, 0.55, 1200 );
+      const button = await p.locator( '#notice button' ).tap( { timeout: 4000 } ).then( () => true, () => false );
+      if ( button ) { await h.wait( 500 ); await h.tap( '#np-new-menu [data-bg="lined"]' ); }
+      const n = await h.until( ( s ) => s.id !== a.id && h.pics( s ).length === 1 && Object.keys( s.strokes ).length === 2, 15000 ), np = n && h.pics( n )[ 0 ];
+      t.ok( button && !! np && n.id !== a.id && inside( n, np.rect ).length === 2 && n.shown === 'split' && n.paint > 0, 'its button brings a new page, whose picture has both strokes on it', J( n && { newPage: n.id !== a.id, pictures: h.pics( n ).length, strokes: Object.keys( n.strokes ).length, shown: n.shown } ) );
+      await t.shot( 'picroom-new-page' );
+
+      // leave and reload: every page, stroke and picture is still there
+      await h.wait( 1200 );
+      const kept = await L.notesStore( p );
+      await p.tap( '.np-back' ).catch( () => {} ); await p.waitForTimeout( 800 );
+      await p.reload(); await L.waitReady( p );
+      const after = await L.notesStore( p ), lost = [ 'pages', 'blobs' ].flatMap( ( k ) => kept[ k ].filter( ( x ) => ! x.deleted && ! after[ k ].some( ( y ) => y.id === x.id && ! y.deleted ) ) );
+      t.ok( ! lost.length && kept.pages.length === 2, 'after a reload every page, stroke and picture is still there', J( lost ) );
+      t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
     },
   },
   {
@@ -1482,9 +1623,11 @@ export const CHECKS = [
             const kinds = f.saved.kinds;
             f.saved.kinds = [ 'point_it' ];
             f.saved.scope = 'custom'; f.saved.focus = 'bone:humerus';
-            f.beginQuiz( 'quick' );
+            // (one of its 24 "tap it" questions asks for the whole bone: a quiz that happens to open with that one is
+            // drawn again, 2026-12-22; until then this check failed by chance about once in 24 runs)
+            let v = null;
+            for ( let i = 0; i < 9 && v?.mark?.type !== 'landmark'; i ++ ) { f.beginQuiz( 'quick' ); v = f.seq?.current(); }
             f.saved.kinds = kinds;
-            const v = f.seq?.current();
             await new Promise( ( ok ) => setTimeout( ok, 1500 ) );
             const d = lm.regions.display;
             return { kind: v?.kind, type: v?.mark?.type, ids: d.ids.length, names: d.names, part: d.part };
