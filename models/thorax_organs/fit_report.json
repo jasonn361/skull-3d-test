@@ -4,28 +4,28 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 7990,
+   "triangles": 7994,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 7996,
+   "triangles": 7992,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_ventricle",
    "ok": true,
-   "triangles": 9992,
+   "triangles": 9988,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 9996,
+   "triangles": 9988,
    "pinched_edges": 0
   },
   {
@@ -385,35 +385,35 @@
    "what": "organ.left_atrium in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.11
+   "furthest_out_mm": -1.12
   },
   {
    "check": "inside",
    "what": "organ.right_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.38
+   "furthest_out_mm": -1.45
   },
   {
    "check": "inside",
    "what": "organ.left_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.28
+   "furthest_out_mm": -1.36
   },
   {
    "check": "inside",
    "what": "organ.tricuspid_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -7.75
+   "furthest_out_mm": -7.87
   },
   {
    "check": "inside",
    "what": "organ.mitral_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -9.45
+   "furthest_out_mm": -10.06
   },
   {
    "check": "inside",
@@ -1303,28 +1303,28 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 3654,
+   "triangles": 3646,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 3306,
+   "triangles": 3318,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_ventricle",
    "ok": true,
-   "triangles": 4076,
+   "triangles": 4062,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 4136,
+   "triangles": 4124,
    "pinched_edges": 0
   },
   {
@@ -1338,7 +1338,7 @@
    "check": "closed",
    "what": "organ.mitral_valve",
    "ok": true,
-   "triangles": 1382,
+   "triangles": 1380,
    "pinched_edges": 0
   },
   {
@@ -1359,7 +1359,7 @@
    "check": "closed",
    "what": "organ.pericardium",
    "ok": true,
-   "triangles": 5052,
+   "triangles": 5054,
    "pinched_edges": 0
   },
   {
@@ -1373,7 +1373,7 @@
    "check": "closed",
    "what": "organ.right_main_bronchus",
    "ok": true,
-   "triangles": 1370,
+   "triangles": 1372,
    "pinched_edges": 0
   },
   {
@@ -1387,7 +1387,7 @@
    "check": "closed",
    "what": "organ.right_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 2528,
+   "triangles": 2530,
    "pinched_edges": 0
   },
   {
@@ -1415,56 +1415,56 @@
    "check": "closed",
    "what": "organ.left_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 3288,
+   "triangles": 3290,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_superior_lobe",
    "ok": true,
-   "triangles": 5574,
+   "triangles": 5576,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 4802,
+   "triangles": 4804,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6650,
+   "triangles": 6654,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 6382,
+   "triangles": 6384,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6812,
+   "triangles": 6814,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 10968,
+   "triangles": 10974,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 10744,
+   "triangles": 10748,
    "pinched_edges": 0
   },
   {
@@ -1691,28 +1691,28 @@
    "what": "organ.right_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.35
+   "furthest_out_mm": -1.38
   },
   {
    "check": "inside",
    "what": "organ.left_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.27
+   "furthest_out_mm": -1.31
   },
   {
    "check": "inside",
    "what": "organ.tricuspid_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -7.76
+   "furthest_out_mm": -7.84
   },
   {
    "check": "inside",
    "what": "organ.mitral_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -9.31
+   "furthest_out_mm": -9.98
   },
   {
    "check": "inside",
@@ -2609,28 +2609,28 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 1462,
+   "triangles": 1458,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 1322,
+   "triangles": 1326,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_ventricle",
    "ok": true,
-   "triangles": 1630,
+   "triangles": 1624,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 1654,
+   "triangles": 1648,
    "pinched_edges": 0
   },
   {
@@ -2651,7 +2651,7 @@
    "check": "closed",
    "what": "organ.pulmonary_valve",
    "ok": true,
-   "triangles": 516,
+   "triangles": 518,
    "pinched_edges": 0
   },
   {
@@ -2693,7 +2693,7 @@
    "check": "closed",
    "what": "organ.right_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 1010,
+   "triangles": 1012,
    "pinched_edges": 0
   },
   {
@@ -2721,7 +2721,7 @@
    "check": "closed",
    "what": "organ.left_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 1314,
+   "triangles": 1316,
    "pinched_edges": 0
   },
   {
@@ -2756,21 +2756,21 @@
    "check": "closed",
    "what": "organ.left_lung_inferior_lobe",
    "ok": true,
-   "triangles": 2724,
+   "triangles": 2726,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 4386,
+   "triangles": 4388,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 4296,
+   "triangles": 4298,
    "pinched_edges": 0
   },
   {
@@ -2948,7 +2948,7 @@
    "what": "organ.right_lung_superior_lobe in organ.pleura_r",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -0.39
+   "furthest_out_mm": -0.42
   },
   {
    "check": "inside",
@@ -2983,42 +2983,42 @@
    "what": "organ.right_atrium in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.5
+   "furthest_out_mm": -1.18
   },
   {
    "check": "inside",
    "what": "organ.left_atrium in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.04
+   "furthest_out_mm": -1.18
   },
   {
    "check": "inside",
    "what": "organ.right_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.32
+   "furthest_out_mm": -1.23
   },
   {
    "check": "inside",
    "what": "organ.left_ventricle in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.06
+   "furthest_out_mm": -1.15
   },
   {
    "check": "inside",
    "what": "organ.tricuspid_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -7.71
+   "furthest_out_mm": -8.0
   },
   {
    "check": "inside",
    "what": "organ.mitral_valve in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -9.01
+   "furthest_out_mm": -9.98
   },
   {
    "check": "inside",
