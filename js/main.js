@@ -2019,7 +2019,10 @@ function wireCard() {
   // the open sheet scrolls as one (css/app.css, "content first"): the handle, the name and the tabs
   // stay on top at their own heights, read here
   if ( window.ResizeObserver ) {
-    const tops = () => { el.style.setProperty( '--sh-handle', handle.offsetHeight + 'px' ); el.style.setProperty( '--sh-head', head.offsetHeight + 'px' ); };
+    const tops = () => {
+      el.style.setProperty( '--sh-handle', handle.offsetHeight + 'px' ); el.style.setProperty( '--sh-head', head.offsetHeight + 'px' );
+      el.style.setProperty( '--sh-tabs', ( $( 'card-tabs' )?.offsetHeight || 68 ) + 'px' );   // (for what stays under them: css/relations.css)
+    };
     const ro = new ResizeObserver( tops );
     ro.observe( handle ); ro.observe( head );
   }

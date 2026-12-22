@@ -23,7 +23,9 @@
 .rel-two .rel-tools, .rel-two .rel-regions, .rel-two .rel-legend { grid-column: 1 / -1; }
 .rel-two .rel-tools { justify-content: flex-start; gap: 4px 18px; }
 .rel-two .rel-groups { grid-column: 1; }
-.rel-two .rel-right { grid-column: 2; }
+/* (under the card's handle, name and tabs, which stay on top: the rows of a heading tapped low in the list opened
+   above the part of the sheet that shows, so the tap seemed to do nothing) */
+.rel-two .rel-right { grid-column: 2; position: sticky; top: calc(var(--sh-handle, 28px) + var(--sh-head, 0px) + var(--sh-tabs, 68px)); }
 .rel-tools .seg { box-shadow: none; background: var(--hover); border: 0; }
 .rel-tools .seg button { min-height: 40px; font-variant-numeric: tabular-nums; }
 .rel-onmodel.menu-toggle { width: auto; min-height: 44px; gap: 8px; padding: 0 4px 0 8px; font-size: 14px; }
