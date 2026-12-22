@@ -714,7 +714,10 @@ class RelationsFeature {
     const key = JSON.stringify( [ part, tints ? [ ...tints.keys() ] : null, paint ? [ paint.ids, paint.selected, paint.colours ? [ ...paint.colours.values() ] : null ] : null ] );
     if ( key === this.painted ) return;
     this.painted = key;
-    this.viewer.setTints( tints );
+    // (only what it tinted itself is cleared: its first call, a moment after the page opens, took the red and amber off
+    // a muscle whose Play was already on)
+    if ( tints || this.tinting ) this.viewer.setTints( tints );
+    this.tinting = !! tints;
     this.paint = paint;
     const lm = this.landmarks;
     if ( lm ) { lm.relationPaint = paint; lm.sync(); }

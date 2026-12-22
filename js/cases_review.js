@@ -1,7 +1,7 @@
 // Self-test cases of the daily review "Ôn tập" and the Questions tab (lean 1b plan, pass 3).
 // The cases use their own stores (memory, or a throw-away IndexedDB database), so the notes'
 // cases that run after them find her progress store as it was.
-import { fold } from './questions.js';
+import { fold, NAME_PROMPTS } from './questions.js';
 import { openStore } from './store.js';
 import { filterQuestions, shortDate } from './progress.js';
 import { addDays } from './review.js';
@@ -603,7 +603,7 @@ async function askItem( f, bone, item, kind ) {
 // frames it. A landmark with no region would be asked with nothing to look at: none must exist.
 async function namedHighlight( app, f, { check, stage, out } ) {
   stage( 'review: name it says highlighted, and the highlight shows' );
-  const keys = [ 'q_name_it', 'q_name_it_bone', 'q_name_it_group', 'q_name_it_tooth', 'q_name_it_teeth' ];
+  const keys = NAME_PROMPTS;
   const bad = [];
   for ( const k of keys ) {
     if ( ! /tô sáng/i.test( textIn( k, 'vi' ) ) ) bad.push( k + ' vi' );
@@ -621,6 +621,30 @@ async function namedHighlight( app, f, { check, stage, out } ) {
     if ( v && /^q_name_it_(bone|group)$/.test( v.prompt || '' ) && ! v.promptText ) asBone.push( q.id );
   }
   check( 'name it: no tooth or group of teeth is asked as a bone', ! asBone.length, asBone.slice( 0, 5 ).join( ' ' ) );
+  // only a bone is asked as a bone, and each kind's wording goes only to parts of that kind
+  // (2026-12-22: a cartilage, a muscle, a ligament and a nerve were asked as "which bone").
+  // What a part is comes from the model's manifest here (its layer; a tooth by its material), not
+  // from the engine's own answer; a group is judged by every member.
+  const WORD = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
+    q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve' };
+  const isA = new Map();
+  for ( const p of app.manifest?.parts || [] ) { const id = p.id.replace( /_[rl]$/, '' ); if ( ! isA.has( id ) ) isA.set( id, p.material === 'tooth' ? 'tooth' : p.layer || 'bone' ); }
+  const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
+  // And the wording never gives the answer away: with choices, another choice is of the named kind
+  // too ("which cartilages" above three groups of ribs would leave one answer); with one proposed
+  // answer, true or false, that answer is of the named kind.
+  const miscalled = [], alone = [];
+  for ( const q of f.engine.q.values() ) {
+    const v = f.engine.view( q, {} );
+    const word = v && ! v.promptText ? WORD[ v.prompt ] : null;
+    if ( ! word ) continue;
+    const parts = ( f.engine.cards.get( q.item ) || {} ).type === 'group' ? ( f.engine.groups[ q.item ]?.parts || [] ) : [ q.item ];
+    if ( ! parts.length || parts.some( ( part ) => partIs( part ) !== word ) ) miscalled.push( q.id + ' as ' + word );
+    if ( Array.isArray( v.options ) && v.options.length > 1 && ! v.options.some( ( o ) => o.key !== q.item && f.engine.kind( o.key ) === word ) ) alone.push( q.id + ' the only ' + word );
+    if ( v.kind === 'true_false' && f.engine.kind( v.claim ) !== word ) alone.push( q.id + ' ' + word + ' or ' + v.claim );
+  }
+  check( 'name it: only a bone is asked as a bone; a tooth, a cartilage, a muscle, a ligament and a nerve each by its own kind', ! miscalled.length, miscalled.slice( 0, 5 ).join( ' ' ) );
+  check( 'name it: the wording never gives the answer away (a named kind has another choice of that kind)', ! alone.length, alone.slice( 0, 5 ).join( ' ' ) );
   const lm = app.landmarks;
   if ( ! lm ) return;
   const v = f.viewer;
