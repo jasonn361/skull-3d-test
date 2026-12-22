@@ -4,6 +4,21 @@ import { renderAka, renderLatin } from './content.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
+// How far the part card is scrolled. Its body scrolls on a wide screen, the whole sheet on an upright one (css/app.css
+// "the upright sheet, content first"): both are read and set, the one that does not scroll stays at 0. With nothing
+// given the card goes to its top (another part, another tab, a landmark). A place it already has is not set again: that
+// would stop a flick on an iPad.
+const CARD_SCROLLS = [ 'card', 'card-body' ];
+export const cardScroll = () => CARD_SCROLLS.map( ( id ) => $( id ).scrollTop );
+export const scrollCard = ( to = [ 0, 0 ] ) => CARD_SCROLLS.map( $ ).forEach( ( box, i ) => { if ( box.scrollTop !== to[ i ] ) box.scrollTop = to[ i ]; } );
+// The card at its top, but on the upright sheet, which shows a few lines, with this element of it right under the
+// rows that stay on top.
+export function leadCard( first ) {
+  scrollCard();
+  const sheet = $( 'card' ), tabs = $( 'card-tabs' );
+  if ( first && tabs && getComputedStyle( sheet ).overflowY === 'auto' ) sheet.scrollTop = first.getBoundingClientRect().top - tabs.getBoundingClientRect().bottom;
+}
+
 // Teeth in arch order as seen from the front: right side back-to-front, then left front-to-back.
 function toothRank( fdi ) {
   const q = Math.floor( fdi / 10 ), n = fdi % 10;

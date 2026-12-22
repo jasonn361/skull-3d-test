@@ -1,6 +1,6 @@
 // Start-up and wiring between the 3D view and the page controls.
 import { Viewer, THREE } from './viewer.js';
-import { initText, setLang, getLang, t, textIn, applyText, nameOf, fill } from './i18n.js';
+import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
@@ -442,7 +442,7 @@ async function start() {
   syncViewMark( viewer.viewName() );
   applyDetail( 'start' );
 
-  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo,
+  const host = { params, savedSettings: studySettings, setSetting: saveStudySetting, selectPart, jumpTo, jumpToMark, findUnloaded, openFound, openWhole,
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
@@ -460,7 +460,8 @@ async function start() {
       if ( ! viewer.firstFrameAt ) await new Promise( ( resolve ) => viewer.on( 'firstframe', resolve ) );
       const content = await contentReady;
       if ( SELFTEST && params.get( 'packs' ) ) section.packsUrl = 'test-assets/' + params.get( 'packs' ).replace( /[^\w-]/g, '' ) + '/packs.json';
-      const index = await loadRelations( section, { content, parts: manifest.parts } );
+      const near = window.SkullMix?.membersOf( REGISTRY, regionsOf( section.id ), window.SkullMix.LAYERS ) || [];
+      const index = await loadRelations( section, { content, parts: manifest.parts, near } );
       if ( ! index ) return null;
       await app.featuresReady;
       const { mountRelations } = await import( './feat_relations.js' );
@@ -928,7 +929,9 @@ function switchUrl( entry, select = null, extra = null ) {
   // a part found in another region (the search's "In other regions"): the new page opens it
   if ( select ) p.select = select;
   // brief 38: a note page's band of the other region: its Notes tab and that page (tab, notes)
-  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
+  // (whole: a row of the Relations tab that names a whole of the other view, js/feat_relations.js openAsked; side:
+  // the side of the part whose row it is, see partFor)
+  if ( extra ) for ( const k of [ 'tab', 'notes', 'pic', 'off', 'from', 'fsel', 'whole', 'side' ] ) if ( typeof extra[ k ] === 'string' && extra[ k ] ) p[ k ] = extra[ k ];
   if ( drawerOpen() ) {
     p.panel = 'parts';
     const find = $( 'parts-search' ).value.slice( 0, 80 );
@@ -998,12 +1001,56 @@ function switchSection( entry, select = null, extra = null ) {
 // A thing the search found that this page has not loaded (js/find_index.js): the view that shows it, opened with
 // it selected. In a region of the view, its layer is added to the view (as the layer's own button does); in
 // another region that region is opened, with its layer when the thing is not of the bones' model.
+// (hit.whole: the thing is the first part of this whole, which the new view opens; hit.side: the side of the part
+// whose row leads to it, '_l' or '_r': js/feat_relations.js)
 function openFound( hit ) {
-  if ( hit.near && addLayer?.( hit.layer, hit.id ) ) return;
+  const extra = { whole: hit.whole || null, side: hit.side === '_l' ? 'l' : null };
+  if ( hit.near && addLayer?.( hit.layer, hit.id, extra ) ) return;
   const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
   const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
   const entry = id && sectionById( id );
-  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? null : { off: offFor( id, layers ) } );
+  if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? extra : { off: offFor( id, layers ), ...extra } );
+}
+
+// A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as
+// the part search lists it (js/find_index.js hit: held is true when a pack of this page has it), so the row
+// opens it the way a hit of the search opens (openFound). Null when the app has none. Undefined when that is
+// not known: the list is being read (again() is called once it is in) or it could not be read.
+function findUnloaded( id, again ) {
+  const index = others?.index;
+  if ( ! index ) return null;
+  if ( ! index.entries ) { const read = index.load(); if ( again ) read.then( again, () => {} ); return undefined; }
+  return index.entries.length ? index.hit( id, others.view ) : undefined;
+}
+
+// A row of the Relations tab that names a whole the app has a card for (the carpal bones, the upper teeth, the
+// iliopsoas: js/feat_relations.js wholeOf). The whole is shown as the review shows a group of parts
+// (js/review_model.js tintParts): nothing selected, so the model is in one piece, its parts shown; the feature
+// tints them and brings them into view. Its card opens as it does from the parts list. The way back is kept as
+// for a jump to a part: the back button of the card returns to the part and its row (coordinator, 2026-12-22:
+// "open that whole and light up all of it").
+function openWhole( card, ids, back = true ) {
+  const from = back ? viewer.selected : null, parts = ids.filter( ( id ) => viewer.parts.has( id ) );
+  const type = sectionCard?.content?.cards.get( card )?.type;
+  if ( ( back && ! from ) || ! parts.length || ( type !== 'group' && type !== 'region' ) || featureAction( 'blockPartPick' ) ) return false;
+  const lock = window.skullApp?.partLock;
+  if ( lock ) { partLocked( lock ); return false; }
+  if ( back ) navStack.push( { part: from, tab: sectionCard.active || null, state: relationsFeature()?.snapshot() || null } );
+  while ( navStack.length > 5 ) navStack.shift();
+  jumping = true;
+  try {
+    viewer.setPartsHidden( parts.filter( ( id ) => viewer.parts.get( id ).hidden ), false );
+    viewer.select( null );
+    // the model in one piece, as during the review: a whole is seen where it is (going back selects the part
+    // again, which spreads the model again if that is how she has it)
+    if ( viewer.apartPending ) viewer.cancelApartSoon();
+    if ( viewer.apart.on ) viewer.setApart( false, 0 );
+  } finally { jumping = false; }
+  sectionCard.openGroup( card, manifest, state, null );
+  cardSelected();
+  syncBack();
+  updateInsets();
+  return true;
 }
 
 // content/layers.json, once: the names of the layers (tree headings, picker rows, layer buttons)
@@ -1023,7 +1070,7 @@ const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers :
 // The layer buttons of the Parts panel and the layer bar in the view (two layers or more): a layer on or off
 // (person, 2026-12-17: only these toggles hide a layer, "Show all" does not bring it back)
 let layerBar = null;
-let addLayer = null; // ( layer, select ): the view with that layer added, opened (with a part selected); false when there is none
+let addLayer = null; // ( layer, select, extra ): the view with that layer added, opened (with a part selected, or a whole opened); false when there is none
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
   const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
@@ -1038,13 +1085,14 @@ function wireLayerChips() {
   for ( const l of section.layers || [] ) offered.add( l );
   const loaded = ( id ) => partsOf( id ).length > 0;
   // (select: a part found by the search in a layer that is not in the view, opened in the new one with that part
-  // selected and in view. Either way the view as it stands goes along: carry, see carryView)
-  addLayer = ( id, select = null ) => {
+  // selected and in view; extra: { whole, side }, the whole it stands for, opened there, and the side it is opened
+  // on: see openFound. Either way the view as it stands goes along: carry, see carryView)
+  addLayer = ( id, select = null, extra = null ) => {
     const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
     const target = M?.resolve( REGISTRY, sel.regions, on );
     const entry = target && sectionById( target );
     if ( ! entry || entry === section ) return false;
-    switchSection( entry, select, { off: offFor( target, on ), carry: true } );
+    switchSection( entry, select, { off: offFor( target, on ), carry: true, ...extra } );
     return true;
   };
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
@@ -1568,11 +1616,34 @@ function jumpTo( id ) {
   syncBack();
   return true;
 }
+// The same for a landmark (a space or a joint painted on the bones): it opens as it does from the parts list, and
+// the way back leads to the row, on another bone or on the same one, and to the model as it was: the bones that the
+// place hid (one that its neighbours cover is shown on its bone alone) and the spread come back.
+function jumpToMark( id ) {
+  const from = viewer.selected, lm = window.skullApp?.landmarks, lock = window.skullApp?.partLock;
+  if ( ! from || ! lm?.byId.has( id ) || featureAction( 'blockPartPick' ) ) return false;
+  if ( lock ) { partLocked( lock ); return false; }
+  const step = { part: from, tab: sectionCard?.active || null, state: relationsFeature()?.snapshot() || null, mark: id, apart: viewer.apart.on };
+  const shown = viewer.shownNow();
+  jumping = true;
+  let ok = false;
+  try { ok = lm.select( id, { source: 'relation' } ); } finally { jumping = false; }
+  if ( ! ok ) return false;
+  if ( shown.ids.some( ( key ) => viewer.parts.get( key ).hidden ) ) step.shown = shown;
+  navStack.push( step );
+  while ( navStack.length > 5 ) navStack.shift();
+  syncBack();
+  return true;
+}
 function goBack() {
   const step = navStack.pop();
   if ( ! step ) return;
   jumping = true;
+  const lm = window.skullApp?.landmarks;
+  if ( step.mark && lm?.active === step.mark ) lm.clearSelection();
+  if ( step.shown ) viewer.showAgain( step.shown );
   try { if ( selectPart( step.part ) ) viewer.focusPart( step.part ); } finally { jumping = false; }
+  if ( step.apart && ! viewer.apart.on && ! viewer.apartPending ) viewer.setApartSoon();
   if ( step.tab && step.tab !== 'relations' ) sectionCard?.showTab( step.tab );
   if ( step.state ) relationsFeature()?.restore( step.state );
   syncBack();
@@ -1588,9 +1659,13 @@ function syncBack() {
     back.type = 'button';
     back.id = 'card-back';
     back.addEventListener( 'click', goBack );
-    $( 'card' ).querySelector( '.card-head' ).before( back );
+    // (above the name, in the card's head: upright the head stays on top while the sheet scrolls)
+    const row = document.createElement( 'div' );
+    row.className = 'card-back-row';
+    row.append( back );
+    $( 'card' ).querySelector( '.card-head' ).prepend( row );
   }
-  const text = fill( t( 'rel_back' ), { name: nameOf( viewer.parts.get( step.part )?.def ) } );
+  const text = fill( t( 'rel_back' ), { name: nameCap( viewer.parts.get( step.part )?.def ) } );
   if ( back.textContent !== text ) back.textContent = text;
   back.dataset.to = step.part;
   if ( back.hidden ) { back.hidden = false; updateInsets(); }
@@ -1601,12 +1676,20 @@ function syncBack() {
 function openGroupCard( id, names ) {
   if ( featureAction( 'blockPartPick' ) ) return;
   if ( ! sectionCard?.openGroup( id, manifest, state, names ) ) return;
+  forgetWhole();
   cardSelected();
   updateInsets();
 }
+// With nothing selected the way back belongs to the whole a row opened (openWhole): it goes when that card is
+// closed or another group's card is opened.
+function forgetWhole() {
+  if ( viewer.selected || ! navStack.length ) return;
+  navStack.length = 0;
+  syncBack();
+}
 
 function closeCard() {
-  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  if ( sectionCard?.closeGroup() ) { forgetWhole(); onSelect( viewer.selected, true ); }
   else viewer.select( null );
 }
 
@@ -1763,7 +1846,7 @@ function cardSelected() {
   if ( ! cardState.first ) cardState.want = null;
   cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
   cardState.first = false;
-  $( 'card-body' ).scrollTop = 0;
+  ui.scrollCard();
 }
 
 // The heights a sheet can take now; while the drawer is open the sheet goes no higher than half.
@@ -1933,7 +2016,10 @@ function wireCard() {
   // the open sheet scrolls as one (css/app.css, "content first"): the handle, the name and the tabs
   // stay on top at their own heights, read here
   if ( window.ResizeObserver ) {
-    const tops = () => { el.style.setProperty( '--sh-handle', handle.offsetHeight + 'px' ); el.style.setProperty( '--sh-head', head.offsetHeight + 'px' ); };
+    const tops = () => {
+      el.style.setProperty( '--sh-handle', handle.offsetHeight + 'px' ); el.style.setProperty( '--sh-head', head.offsetHeight + 'px' );
+      el.style.setProperty( '--sh-tabs', ( $( 'card-tabs' )?.offsetHeight || 68 ) + 'px' );   // (for what stays under them: css/relations.css)
+    };
     const ro = new ResizeObserver( tops );
     ro.observe( handle ); ro.observe( head );
   }
@@ -2386,12 +2472,13 @@ function applyViewPresets() {
 }
 
 // A select= id as a model part: the part itself, else the part of that entity id (a pair: the right
-// one, as the leg is the right leg), else a landmark's bone (<part>.<landmark>; feat_landmarks.js
-// then opens the landmark itself)
+// one, as the leg is the right leg; side=l: the left one, where the model has it), else a landmark's bone
+// (<part>.<landmark>; feat_landmarks.js then opens the landmark itself)
 function partFor( id ) {
   if ( ! id || viewer.parts.has( id ) ) return id;
+  const sides = params.get( 'side' ) === 'l' ? [ '_l', '_r' ] : [ '_r', '_l' ];
   for ( const base of [ id, id.split( '.' )[ 0 ] ] ) {
-    for ( const c of [ base, base + '_r', base + '_l' ] ) if ( viewer.parts.has( c ) ) return c;
+    for ( const c of [ base, ...sides.map( ( side ) => base + side ) ] ) if ( viewer.parts.has( c ) ) return c;
   }
   return id;
 }

@@ -25,6 +25,7 @@ const BESIDE_DISTANCE = 0.15;    // metres: a place looked at past its bone's ne
 const TOO_LITTLE = 500;          // CSS px2: a landmark that shows less than this even from near is looked at from another side
 const CLEAR_PX = 12;             // CSS px: a place stays this far from the bars and the panel
 const SEEN_THROUGH = 0.15;       // what shows through the parts that cover it counts this much of what nothing covers
+const WHOLE_RAYS = 6;            // parts of a whole whose visibility is asked (frameWhole)
 export const TAP_UNIT_MM = 1000;    // the model is in metres; the engine judges taps in mm
 // brief 62 (the ribcage: both sides are real parts): a landmark of a side part carries its side in its id
 // (rib_6_r.tubercle) while its card and its questions use the content id (rib_6.tubercle). The tap answers
@@ -301,6 +302,30 @@ export class ReviewModel {
     v.flyTo( pose, ms );
     // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
     // there when something covers the asked part
+  }
+  // several parts framed together, by the same rule (a whole: js/feat_relations.js openWhole): from the side the
+  // model is seen from now when half of them shows from there, else the first of the six views that shows most.
+  // At most WHOLE_RAYS parts are asked, spread over the whole (the ribs' cartilages are twenty).
+  frameWhole( ids, ms = 350 ) {
+    const v = this.viewer, step = Math.max( 1, ids.length / WHOLE_RAYS );
+    const asked = [];
+    for ( let i = 0; i < ids.length; i += step ) asked.push( ids[ Math.floor( i ) ] );
+    const share = ( side ) => {
+      const fit = v.regionFit( ids, side );
+      if ( ! fit ) return 0;
+      return this.seenShare( asked, fit.target, v._fromFrame( new THREE.Spherical( fit.radius, side.phi, side.theta ) ).add( fit.target ) );
+    };
+    let best = { ...v._direction(), share: 0 };
+    best.share = share( best );
+    for ( const name of best.share < 0.5 ? [ 'front', 'right', 'left', 'back', 'top', 'below' ] : [] ) {
+      const view = v.section.views[ name ];
+      if ( ! view ) continue;
+      const side = { theta: v._viewTheta( view ), phi: view.phi }, seen = share( side );
+      if ( seen > best.share + 0.05 ) best = { ...side, share: seen };
+      if ( best.share >= 0.5 ) break;
+    }
+    this.lastFrame = best;
+    return v.frameRegion( ids, ms, best );
   }
   // about 60 surface points (world space) of the asked parts, as [ mesh, point ], each part with its share of them
   pointsOf( ids ) {

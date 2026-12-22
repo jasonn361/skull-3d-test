@@ -94,7 +94,7 @@ leg_rel = read('content/lower_limb/relations.json')['relations']
 
 parts, cards, entities, facts = [], [], [], []
 # the info block and tips (tools/ligaments/lig_info.py)
-from lig_info import INFO, SOURCES as INFO_SOURCES, COPY_TIPS, TIPS_SEARCHED
+from lig_info import ATTACH, INFO, SOURCES as INFO_SOURCES, COPY_TIPS, TIPS_SEARCHED
 
 
 def after_colon(s):
@@ -211,8 +211,8 @@ write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (t
 write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Ligaments the lower limb data does not name (tools/ligaments/build_content.py).', 'entities': entities})
 _rel = [{'id': f'r.l.{n}.{b}', 'type': 'attaches_to', 'a': 'lig.' + n, 'b': b, 'depth': 'core', 'fact': f'f.l.{n}.o'}
-        for n, bones in list(_foot.ATTACH.items()) + list(_knee.ATTACH.items()) for b in bones]
-write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "the foot's ligaments and the knee extras: the bones each attaches to (tools/ligaments/foot_data.py, knee_data.py); the other leg ligaments are named by the lower limb's own rows", 'relations': _rel, 'notes': []})
+        for n, bones in list(ATTACH.items()) + list(_foot.ATTACH.items()) + list(_knee.ATTACH.items()) for b in bones]
+write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "where the ligaments attach that the lower limb's own rows do not name (tools/ligaments/lig_info.py, foot_data.py, knee_data.py)", 'relations': _rel, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                         'features': {'relations': True},

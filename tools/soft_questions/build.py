@@ -26,6 +26,9 @@ from ends import ENDS, NOT_ASKED, ALSO_NAMED, WITHOUT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
+import attach_names  # noqa: E402  (which regions have the bones: no inside view)
+
 TAG = 'tools/soft_questions'
 
 

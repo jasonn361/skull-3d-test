@@ -110,6 +110,261 @@
     "en": "intercornual ligament"
    },
    "vi_status": "draft"
+  },
+  {
+   "id": "lig.sacrotuberous",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng ụ ngồi",
+    "en": "sacrotuberous ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.sacrospinous",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng gai ngồi",
+    "en": "sacrospinous ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.pelvic_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "mặt chậu hông xương cùng",
+    "en": "pelvic surface of the sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cùng",
+    "en": "sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.auricular_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "diện nhĩ",
+    "en": "auricular surface"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.sacral_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "lồi củ cùng",
+    "en": "sacral tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.iliac_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "lồi củ chậu",
+    "en": "iliac tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.dorsal_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "mặt lưng xương cùng",
+    "en": "dorsal surface of the sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.posterior_superior_iliac_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gai chậu sau trên",
+    "en": "posterior superior iliac spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "ụ ngồi",
+    "en": "ischial tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.ischial_spine",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gai ngồi",
+    "en": "ischial spine"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l5",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng V",
+    "en": "transverse process of the L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng V",
+    "en": "L5 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.iliac_crest_inner_lip",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "mép trong mào chậu",
+    "en": "inner lip of the iliac crest"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.obturator_foramen",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "lỗ bịt",
+    "en": "obturator foramen"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.symphysial_surface",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "mặt khớp mu",
+    "en": "symphysial surface"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pubic_tubercle",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "củ mu",
+    "en": "pubic tubercle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.inferior_pubic_ramus",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "ngành dưới xương mu",
+    "en": "inferior pubic ramus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.apex",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "đỉnh xương cùng",
+    "en": "apex of the sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "coccyx.base",
+   "layer": "bone",
+   "external": true,
+   "part": "coccyx",
+   "names": {
+    "vi": "nền xương cụt",
+    "en": "base of the coccyx"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "coccyx",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cụt",
+    "en": "coccyx"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.sacral_cornu",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "sừng cùng",
+    "en": "sacral cornu"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "coccyx.coccygeal_cornu",
+   "layer": "bone",
+   "external": true,
+   "part": "coccyx",
+   "names": {
+    "vi": "sừng cụt",
+    "en": "coccygeal cornu"
+   },
+   "vi_status": "checked"
   }
  ]
 }
