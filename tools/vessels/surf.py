@@ -14,6 +14,9 @@ FILES = {
     'lower_limb': {'bones': ['models/lower_limb/lower_limb_full.glb'],
                    'soft': ['models/lower_limb_muscles/muscles_full.glb', 'models/lower_limb_ligaments/ligaments_full.glb'],
                    'nerves': ['models/lower_limb_nerves/nerves_full.glb'],
+                   # what the leg's vessels and nerves pass on their way in the neighbouring regions
+                   'near_bones': [('models/vertebral_column/vertebral_column_full.glb', 'vertebra_l', 'sacrum', 'coccyx')],
+                   'near_muscles': ['models/thorax_muscles/muscles_full.glb', 'models/pelvic_muscles/muscles_full.glb'],
                    'landmarks': 'models/lower_limb/landmarks.json'},
 }
 
@@ -90,8 +93,10 @@ def closest_on_triangles(p, t):
 
 
 def glb(path):
+    """The meshes of a file by name; of (file, name, ...) only those whose names begin so."""
+    path, *only = [path] if isinstance(path, str) else path
     sc = trimesh.load(os.path.join(ROOT, path), process=False)
-    return dict(sc.geometry.items())
+    return {k: g for k, g in sc.geometry.items() if not only or k.startswith(tuple(only))}
 
 
 class Model:

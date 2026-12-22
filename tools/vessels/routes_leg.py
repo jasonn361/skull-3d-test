@@ -15,6 +15,8 @@ ORDER: "<object>" or "<object>#<line>" -> {'skin': the direction to the skin ('b
 BESIDE: textbook relations the check measures on the finished vessels:
    (vessel, (height, height), vessel / bone / muscle / ligament / nerve, at most this many mm from centre line to centre
    line or to the surface, the relation)
+ROWS: the order in which the structures of a place lie: (('y', height) = the plane it is read in, the direction, the
+   structures in that order, the relation)
 EXCEPT: what the check accepts: (vessel, structure) with the reason beside it.
 
 The relations: Y Hà Nội, "Mạch máu chi trên và mạch máu chi dưới" (testyhoc.vn), 2.1.1 to 2.1.9; Gray's 1918 through
@@ -235,6 +237,8 @@ BESIDE = [
     ('vein.femoral', (.880, .570), 'artery.femoral', 16.0, 'the vein lies beside, then behind the artery'),
     ('vein.deep_femoral', (.815, .610), 'artery.deep_femoral', 12.0, 'a deep vein runs with the artery of its name'),
 ]
+
+ROWS = []
 
 EXCEPT = [
     # the nerve model's fault, not the vein's: it runs the saphenous nerve medial to the femoral vessels in the groin

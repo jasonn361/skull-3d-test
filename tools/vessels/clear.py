@@ -30,7 +30,7 @@ STEP = 0.001        # lines are worked on at 1 mm
 
 class Bones:
     def __init__(self, region):
-        self.m = Model(FILES[region]['bones'])
+        self.m = Model(FILES[region]['bones'] + FILES[region].get('near_bones', []))
         self.names = sorted(self.m.g)
         self.box = {b: (np.asarray(self.m.g[b].vertices).min(0), np.asarray(self.m.g[b].vertices).max(0)) for b in self.names}
 
