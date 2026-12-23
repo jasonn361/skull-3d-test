@@ -1,0 +1,84 @@
+// The movement of the card that is open is made ready while the page rests, before anyone asks for it (2026-12-23, the steady
+// 60 frames a second goal): worked out at some places (js/play_poses.js), and those sent to the graphics chip (js/together.js pose,
+// js/inner-lines.js forPlay), which then puts every picture of it together by itself. One movement at a time, for the muscles'
+// Plays (js/motion_ui.js) and the joints' movements (js/joint_motion.js).
+// Asked for before that is done, a Play waits for it: a moment later and even is better than at once and by fits and starts.
+import { PlayPoses } from './play_poses.js';
+
+const REST_MS = 6;       // of work at a time while nothing is drawn; ASKED_MS: while someone waits for it, too
+const ASKED_MS = 12;
+const BUSY_MS = 6;       // the least in a frame that is drawn, once someone waits for it
+const WAIT_MS = 2000;    // a Play waits no longer than this
+const STAND_MS = 160;    // the movement has stood still for so long: its very place, not one put together from the poses round it
+
+export const motionAhead = ( viewer ) => ( viewer.motionAhead ||= new MotionAhead( viewer ) );
+
+class MotionAhead {
+
+  constructor( viewer ) {
+    this.v = viewer;
+    this.off = viewer.opts?.poses === false;   // (poses=0 in the address: the engine does every frame itself, as before)
+    this.key = null;       // what the movement is known by
+    this.m = null;         // its motion
+    this.done = false;     // all there is to do for it is done
+    this.asked = 0;        // when it was asked for (it plays, or waits to), 0: it is not
+    this._timer = this._stand = 0;
+    viewer.on( 'lines', () => this.soon( 60 ) );   // (other lines have come on screen: js/inner-lines.js)
+  }
+
+  // this movement from now on. after: not before that is there
+  take( key, m, after = null ) {
+    if ( this.off || this.m === m ) return;
+    this.drop();
+    this.key = key; this.m = m;
+    if ( after ) after.then( () => { if ( this.m === m ) this.soon( 60 ); } ); else this.soon( 60 );
+  }
+  of( key ) { return key !== null && this.key === key ? this.m : null; }
+
+  // nobody can ask for it any more
+  drop() {
+    if ( ! this.m ) return;
+    clearTimeout( this._timer ); clearTimeout( this._stand );
+    this.m.poses = null;
+    this.key = this.m = null; this.done = false; this.asked = 0;
+    this.v.together?.unpose(); this.v.innerLines?.dropPlay();
+  }
+
+  // its parts have other shapes now (a level of detail came or went)
+  relevel() { if ( this.m ) { this.done = false; this.soon( 60 ); } }
+
+  // it is to play, and goes on until stands() or drop()
+  play() { if ( ! this.m ) return; clearTimeout( this._stand ); this.asked = performance.now(); this.soon( 0 ); }
+  // must it wait a little still?
+  get waits() { return !! this.asked && ! this.done && performance.now() - this.asked < WAIT_MS; }
+
+  // It stands still (paused, or the slider let go)
+  stands() {
+    this.asked = 0;
+    clearTimeout( this._stand );
+    this._stand = setTimeout( () => { const m = this.m; if ( m?.keys && m.plan.size && m.poses.hold( m.t, m.lead ) ) this.soon( 0 ); }, STAND_MS );
+  }
+
+  soon( ms ) { if ( this.m ) { clearTimeout( this._timer ); this._timer = setTimeout( this._work, ms ); } }
+
+  _work = () => {
+    const v = this.v, m = this.m, asked = !! this.asked;
+    if ( ! m ) return;
+    // (first what someone waits for: a finger, the spread's plan, another movement's end)
+    if ( v.together?._bend ) { this.soon( 10 ); return; }
+    if ( v.suspended || ! v.level || ! v.treesReady || v._fingers.size && ! asked || v._planJob || v._turn || v.apartPending || v._motionParts && ! m.plan.size ) { this.soon( 80 ); return; }
+    const ms = v._raf ? v._spareMs() || ( asked ? BUSY_MS : 0 ) : asked ? ASKED_MS : REST_MS;
+    try {
+      const poses = m.poses ||= new PlayPoses( m );
+      poses.relines();
+      if ( ms && poses.go( ms ) ) {
+        if ( v.together?.pose( poses ) ) { this.soon( 0 ); return; }   // (its bent parts are on their way)
+        v.innerLines?.forPlay( poses );
+        this.done = true;
+        if ( ! asked && m.keys && m.plan.size ) { if ( poses.holds( m.t, m.lead ) ) m.set( m.t ); else this.stands(); }   // (it stands still: shown from its very own pose, once that is there)
+        return;
+      }
+    } catch ( e ) { console.error( 'a movement could not be worked out ahead: ' + ( e && e.message ) ); m.poses = null; this.done = true; return; }
+    this.soon( v._raf ? 4 : 0 );
+  };
+}

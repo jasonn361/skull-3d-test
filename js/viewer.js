@@ -2014,6 +2014,7 @@ export class Viewer {
   }
 
   pickables() {
+    this._motionFresh?.();   // (a Play whose bent parts lie on the graphics chip: their points as they are now, js/muscle_motion.js _light)
     const out = [];
     for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.faded ) out.push( p.mesh );
     return out;
@@ -4133,7 +4134,15 @@ export class Viewer {
   }
 
   // the outlines' map of the parts alone, as the next frame would draw it (js/selftime.js times it)
-  mapNow() { this.ink.prepass( this._surfaces(), this.together.begin( this.camera ) ? this.together : null ); }
+  mapNow() { this.ink.prepass( this._surfaces(), this._begin() ); }
+
+  // the parts that are drawn together, sorted for this frame (js/together.js); null: every part on its own (and then each
+  // with its own points, also those that a Play bends: js/muscle_motion.js _light)
+  _begin( hulls = false ) {
+    if ( this.together.begin( this.camera, hulls ) ) return this.together;
+    this._motionFresh?.();
+    return null;
+  }
 
   renderNow() {
     if ( this._viewName ) this._checkViewName();
@@ -4144,13 +4153,12 @@ export class Viewer {
     // the ink outlines: the parts' off-screen picture first; the hulls only when the ink is off
     const ink = this.ink;
     let inkOn = ink.active;
-    // the parts that are drawn together, sorted for this frame (js/together.js); null: every part on its own
-    let together = this.together.begin( this.camera, ! inkOn ) ? this.together : null;
+    let together = this._begin( ! inkOn );
     if ( inkOn ) {
       try { ink.prepass( this._surfaces(), together ); }
       catch ( e ) {
         ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) );
-        together = this.together.begin( this.camera, true ) ? this.together : null;
+        together = this._begin( true );
       }
     }
     const drawScene = () => { if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };

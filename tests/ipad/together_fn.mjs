@@ -38,7 +38,7 @@ export const togetherSame = () => {
   v.requestRender = () => {};
   try {
     const B = draw( false ), facts = T.facts(), A = draw( true );
-    const out = { on: facts.on, parts: facts.parts, alone: facts.alone, calls: B.calls, before: A.calls, drawn: count( A.a, new Uint8Array( A.a.length ) ), differ: count( A.a, B.a ), others: 0, by: 0, at: [], map: 0, ties: 0 };
+    const out = { on: facts.on, parts: facts.parts, alone: facts.alone, bent: facts.bent, posed: facts.posed, calls: B.calls, before: A.calls, drawn: count( A.a, new Uint8Array( A.a.length ) ), differ: count( A.a, B.a ), others: 0, by: 0, at: [], map: 0, ties: 0 };
     const inMap = A.m ? count( A.m, B.m ) : 0;
     if ( out.differ || inMap ) {
       const C = draw( true, true ), o = others( A.a, B.a, C.a, W, 3 );

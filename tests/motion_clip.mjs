@@ -12,8 +12,8 @@
 // (2026-12-22: everything at the finest level of detail, LEVEL=low|medium for another. At whatever level had arrived
 // the same overlap counted 5 points or 83)
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share } from './motion_opts.mjs';
-const url = new URL(process.argv[2]), only = process.argv.slice(3), MAX_SHARE = +(process.env.MAX_SHARE || 20);
+import { noDraw, share, byEngine } from './motion_opts.mjs';
+const url = new URL(byEngine(process.argv[2])), only = process.argv.slice(3), MAX_SHARE = +(process.env.MAX_SHARE || 20);
 url.searchParams.set('level', process.env.LEVEL || 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));

@@ -9,4 +9,7 @@ if ( ! ( n >= 1 && k >= 1 && k <= n ) ) throw new Error( 'PART must be like 1/3,
 export const at = Number( process.env.AT ?? 1 );
 if ( ! ( at > 0 && at <= 1 ) ) throw new Error( 'AT must lie between 0 and 1, not ' + process.env.AT );
 export const part = [ k, n ];
+// They read where each point is as the engine (js/muscle_motion.js) puts it, so the engine has to do every frame: in the app the
+// graphics chip puts a Play together from places worked out ahead (js/play_ahead.js; iPad check "playchip" holds it to the engine's).
+export const byEngine = ( url ) => { const u = new URL( url ); if ( ! u.searchParams.has( 'poses' ) ) u.searchParams.set( 'poses', '0' ); return u.href; };
 export const share = ( ids ) => ids.filter( ( id, i ) => i % n === k - 1 );

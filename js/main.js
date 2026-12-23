@@ -368,6 +368,7 @@ async function start() {
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
       lighter: params.get( 'lighter' ) !== '0', // (js/lighter.js: 0 = every moving picture from the full lists)
       together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
+      poses: params.get( 'poses' ) !== '0', // (poses=0: the engine does every frame of a Play itself: js/play_ahead.js)
       moveStart: savedMove,
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
