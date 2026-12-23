@@ -43,7 +43,8 @@ from scipy.sparse.linalg import splu
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lib  # noqa: E402
-from pace import within  # noqa: E402
+from crew import Crew  # noqa: E402
+from pace import BEYOND, counting, within  # noqa: E402
 
 MM = 0.001
 STEP = (1.5 * MM, 3.0 * MM)   # a station every 1.2 radii of the tube, between these
@@ -76,6 +77,7 @@ JOIN = 1e6                    # the tie between a line and the one it starts fro
 PRESS, STRETCH, BEND = 0.15, 4.0, 1.0   # a line may be pressed to this share of its length, drawn out to this many lengths, bent to this many radii of its tube (the muscles themselves are drawn out as far: at the inner side of the thigh, where they pass from the hip bone to the femur)
 PRESS_PLAY = 0.05             # ... and to this share in a Play that bends several joints at once (a line that keeps PRESS there too lies further off its muscles when the hip bends alone)
 SAFE = 0.9                    # of what these allow, a line's shares change by this much at most (a movement is not a straight line)
+FULL = 0.6                    # a step this near to what PRESS and STRETCH allow has no room left (no_room()): the lines keep to SAFE of it, and to less where they folded all the same
 MEAN = (3.0 * MM, 8.0 * MM)   # a line this near a bone goes round a joint with the bone; from this far off it goes the short way, as the muscles do (js/follow_tube.js)
 MEAN_EVEN = 15 * MM           # ... and passes from the one to the other over about this length
 HELD = 1e5                    # what the finding of a station counts that is held to the one bone it lies on: it keeps its shares
@@ -85,17 +87,20 @@ TOO_FAST = 0.1                # ... from this much faster than allowed on
 SOME = 0.01                   # a bone with less than this on a whole line is not one of the line's
 SAME = 0.01                   # (not for shares that differ by less than this from those it was worked out for)
 ANEW = 0.25                   # it is worked out for all movements where the shares have changed by more than this since; else for those alone
+LOT = 48                      # ... for so many steps of a line at a time
 CLOSE = 2.0                   # ... that came within this many times of the limit
-SETTLED = 0.003               # a line whose neighbours and trunk ask for shares that differ by less than this from what they asked for before is left as it is
+SETTLED = 0.003               # shares that differ by less than this from those a line was worked out with before are not worked out again
 AGAIN = 3                     # the limit on a line's shares goes with the shares: it is worked out this often at most, each time for those that came out
 ON_BONE = 3.0 * MM            # a tube this near a bone lies on it (the app's check: a point within 2.5 mm)
 DRIFT = 3.5 * MM              # how far it may then end from where the bone takes it (the app's check: 5 mm)
+OFF_BONE = 5.0 * MM           # ... which is this
+CLEAR = 1.3                   # a place has no room to stay with its bone if it would still end this many times further off (no_room())
 HOLD = 0.8                    # ... and to this share of that it is brought back
 BETWEEN = 8 * MM              # another bone this near (to the far side of the tube too) that goes another way: the place lies between two bones
 ROUNDER = 0.1                 # ... and by how much less of the short way round the joint it then takes, each round, for every such mm
 DEEPER = 1.0 * MM             # how much deeper than at rest a tube may end in a bone
 NEAR_AXIS = 40 * MM           # a place is near a joint if its two bones take it no further apart than this
-ROUNDS = 20
+ROUNDS, CALM = 20, 3          # ... and from this round on only what folds, is drawn out or comes off its bone is seen to
 
 
 # ------------------------------------------------------------------ the lines and their stations
@@ -210,6 +215,14 @@ class Bones:
         self.turning = np.abs(self.T - np.eye(4)).max(axis=(2, 3)) > 1e-9
         self.press = np.array(press)
 
+    def passed(self, S):
+        """The bones that a line only runs past (lib.SETS[..]['past']): (station, bone)."""
+        out = np.zeros((S.n, len(self.bones)), bool)
+        for parts, bones in lib.SETS[self.set].get('past', []):
+            of = np.array([bool(re.fullmatch(parts, l['part'])) for l in S.lines])
+            out |= of[S.line][:, None] & np.array([bool(re.fullmatch(bones, b)) for b in self.bones])[None, :]
+        return out
+
     def distances(self, S, reach=None):
         """D[station, bone]: how far the bone's nearest point is (inf beyond `reach`)."""
         reach = FAR if reach is None else reach
@@ -249,12 +262,7 @@ class Around(Bones):
             if m:
                 self.apart[k] = np.isin(owner, m)
         Bones.__init__(self, name, self.ids, plays=True)
-        # the bones a line only runs past (lib.SETS[..]['past']): (station, bone)
-        self.open, self.far = lib.SETS[name].get('open', True), lib.SETS[name].get('far', FAR)
-        self.past = np.zeros((S.n, len(self.bones)), bool)
-        for parts, bones in lib.SETS[name].get('past', []):
-            of = np.array([bool(re.fullmatch(parts, l['part'])) for l in S.lines])
-            self.past |= of[S.line][:, None] & np.array([bool(re.fullmatch(bones, b)) for b in self.bones])[None, :]
+        self.open, self.far, self.past = lib.SETS[name].get('open', True), lib.SETS[name].get('far', FAR), self.passed(S)
 
 
 def own_digits(S, A, D):
@@ -403,10 +411,13 @@ def three(W, X, A):
 
 
 class Trial:
-    """Every movement tried on the stations."""
+    """Every movement tried on the stations. Whether a station leaves a bone it lies on, or ends up in one, is asked of the
+    bone it goes with most (and its own one, lab) and of those that a joint joins to it: what lies between two toes keeps
+    to its toe."""
 
-    def __init__(self, S, A, D):
-        self.S, self.A = S, A
+    def __init__(self, S, A, D, lab=None):
+        self.S, self.A, self.lab = S, A, lab
+        self.block, self.joined = blocks_of(A)
         gap = D - S.R[:, None]
         # (station, bone) pairs: the bones a station lies on, those near enough to count as "between two bones", those
         # it could end up in
@@ -448,6 +459,10 @@ class Trial:
     def run(self, I, W, links):
         S, A = self.S, self.A
         moves = np.flatnonzero(A.turning[:, np.unique(I)].any(axis=1))
+        own = self.joined[self.block[I[:, 0]]]                          # (station, block of bones)
+        if self.lab is not None:
+            own = own | self.joined[self.block[self.lab]]
+        lies_on, goes_in = own[self.os, self.block[self.ob]], own[self.cs, self.block[self.cb]]
         press, press_at = np.ones(len(S.ei)), np.full(len(S.ei), -1)   # the least length left of each step, along the way its ends' own turns carry it (and in which movement): under 0 it is folded back
         tight = np.zeros(len(S.ei))                                     # by how much it is pressed, against what the movement may (over 1: too much)
         stretch = np.ones(len(S.ei))                                    # and the most length
@@ -477,7 +492,7 @@ class Trial:
             cross = np.maximum(cross, np.minimum(lgap, 0) - (np.linalg.norm(X[li] - X[lj], axis=1) - S.R[li] - S.R[lj]))
             # a station on a bone stays with it, unless it lies between two bones that part (on a bone that stays still too:
             # when the elbow bends the humerus does, and the forearm carries nothing off it)
-            sel = np.flatnonzero(A.turning[m, self.ob] | (A.turning[m, I] & (W > 0)).any(axis=1)[self.os])
+            sel = np.flatnonzero(lies_on & (A.turning[m, self.ob] | (A.turning[m, I] & (W > 0)).any(axis=1)[self.os]))
             if len(sel):
                 s, b = self.os[sel], self.ob[sel]
                 want = at(A.T[m, b], S.X[s])
@@ -490,7 +505,7 @@ class Trial:
                 drift[s[o][more]], drift_to[s[o][more]], drift_at[s[o][more]] = far[o][more], b[o][more], m
             # nor does a tube end deeper in a bone than it lay at rest
             y = at(self.inv[m, self.cb], X[self.cs])
-            sel = np.flatnonzero(np.abs(y - S.X[self.cs]).max(axis=1) > 1e-7)
+            sel = np.flatnonzero(goes_in & (np.abs(y - S.X[self.cs]).max(axis=1) > 1e-7))
             if len(sel):
                 s, b = self.cs[sel], self.cb[sel]
                 far = self.depth(b, y[sel], S.R[s]) - self.rest_in[sel]
@@ -830,36 +845,88 @@ def paces(X, mean, A, K, gid, P, cache, key):
     half draws it out. (With the limit that holds for every stage of the change the vessels of the arm left the scapula
     only half way down to the elbow, and lay 5 cm beside the muscles they run between.)"""
     c = parted(X, A, K, gid, cache, key)
-    if 'rate' not in c or not np.array_equal(mean, c['mean']) or np.abs(P - c['full']).max() > ANEW:
-        c['near'], c['full'], c['mean'] = slice(None), P, mean.copy()                 # (all the movements)
-    elif np.abs(P - c['at']).max() < SAME:
-        return c['rate']
-    T, Q, least = (x[c['near']] for x in (c['T'], c['Q'], c['least']))
-    each = rates(X, mean, P, T, Q, least)
-    out = each.min(axis=0, initial=np.inf)
-    if isinstance(c['near'], slice):                                                  # (from here on those that may set the limit)
-        c['near'] = np.flatnonzero((each <= CLOSE * np.minimum(out, 10 / CLOSE)).any(axis=(1, 2, 3)))
-    c['at'], c['rate'] = P, np.minimum(SAFE * out, 10).astype(float)
+    n = len(P) - 1
+    if 'rate' not in c:
+        c['rate'], c['lots'] = np.zeros((n, *2 * P.shape[1:])), {}
+    counts = counting(P, np.zeros(len(P), bool))
+    # a piece of the line at a time, each with the blocks that count there: a line from the neck to the hand passes thirty,
+    # six or seven at a time, and what the fingers do is nothing to it at the shoulder
+    for a in range(0, n, LOT):
+        s, e = slice(a, min(a + LOT, n) + 1), slice(a, min(a + LOT, n))
+        here = np.flatnonzero(counts[s].any(axis=0))
+        p, l = P[s][:, here], c['lots'].get(a)
+        p = p / p.sum(axis=1)[:, None]
+        if l is None or not np.array_equal(here, l['here']):
+            T = c['T'][:, here]
+            rows = np.unique(np.round(np.c_[T.reshape(len(T), -1), c['least']], 6), axis=0, return_index=True)[1]
+            rows = rows[np.ptp(T[rows], axis=1).max(axis=(1, 2), initial=0) > 1e-9]             # (the movements in which these blocks part)
+            l = c['lots'][a] = {'here': here, 'rows': rows, 'full': None}
+            c['rate'][e] = 0
+        if l['full'] is None or not np.array_equal(mean[s], l['mean']) or np.abs(p - l['full']).max() > ANEW:
+            l['near'], l['full'], l['mean'] = l['rows'], p, mean[s].copy()       # (all the movements)
+        elif np.abs(p - l['at']).max() < SAME:
+            continue
+        T, Q, least = c['T'][l['near']][:, here], c['Q'][l['near']][:, here], c['least'][l['near']]
+        each = rates(X[s], mean[s], p, T, Q, least)
+        out = each.min(axis=0, initial=np.inf)
+        if len(l['near']) == len(l['rows']):                          # (from here on those that may set the limit)
+            l['near'] = l['near'][(each <= CLOSE * np.minimum(out, 10 / CLOSE)).any(axis=(1, 2, 3))]
+        l['at'] = p
+        c['rate'][np.ix_(np.arange(a, e.stop), here, here)] = np.minimum(SAFE * out, 10)
     return c['rate']
 
 
+def turns(X, A, K, gid):
+    """How a line's blocks go in the movements in which any of them moves: their turns (movement, block, 4, 4), every
+    different one once; how far each may press the line; how many movements it stands for; and where each block takes
+    the stations X (movement, station, block, 3)."""
+    Kr = K[[np.flatnonzero(gid == g)[0] for g in range(gid.max() + 1)]]             # (one bone stands for its block)
+    moves = np.flatnonzero(A.turning[:, Kr].any(axis=1))
+    T = A.T[moves][:, Kr]
+    _, one, many = np.unique(np.round(np.c_[T.reshape(len(moves), -1), A.press[moves]], 6), axis=0, return_index=True, return_counts=True)
+    T = T[one]
+    return T, A.press[moves][one], many, np.einsum('mgij,sj->msgi', T[..., :3, :3], X) + T[:, None, :, :3, 3]
+
+
+def leverage(X, A, K, gid):
+    """How far every two blocks of a line take each station apart at most, in any movement (station, block, block)."""
+    at, n = turns(X, A, K, gid)[3].astype(np.float32), gid.max() + 1
+    lever = np.zeros((len(X), n, n))
+    for g in range(n - 1):
+        d = at[:, :, g + 1:] - at[:, :, g:g + 1]
+        lever[:, g, g + 1:] = lever[:, g + 1:, g] = np.sqrt(np.einsum('msgi,msgi->msg', d, d).max(axis=0, initial=0))
+    return lever
+
+
 def parted(X, A, K, gid, cache, key):
-    """What paces() needs of a line's blocks, kept from round to round: their turns in every movement in which they go
-    different ways (T, Q; least: how far each may press the line), and how far every two of them take each station apart
-    at most, in any movement (lever: station, block, block)."""
-    ng, n = gid.max() + 1, len(X)
+    """What paces() and within() need of a line's blocks, kept from round to round: their turns in every movement in which
+    they go different ways (T, Q; least: how far each may press the line), and how far every two of them take each
+    station apart, squared, summed over the movements (apart: station, block, block)."""
     if key not in cache or cache[key]['K'] != tuple(K):
-        Kr = K[[np.flatnonzero(gid == g)[0] for g in range(ng)]]                    # (one bone stands for its block)
-        moves = np.flatnonzero(A.turning[:, Kr].any(axis=1))
-        T = A.T[moves][:, Kr]
-        same = np.unique(np.round(np.c_[T.reshape(len(moves), -1), A.press[moves]], 6), axis=0, return_index=True)[1]
-        T = T[same]
-        at = np.einsum('mgij,sj->msgi', T[..., :3, :3], X) + T[:, None, :, :3, 3]
-        lever = np.zeros((n, ng, ng))
-        for g, h in itertools.combinations(range(ng), 2):
-            lever[:, g, h] = lever[:, h, g] = np.linalg.norm(at[:, :, g] - at[:, :, h], axis=2).max(axis=0, initial=0)
-        cache[key] = {'K': tuple(K), 'T': T, 'Q': lib.dual(T), 'least': A.press[moves][same], 'lever': lever}
+        T, least, many, at = turns(X, A, K, gid)
+        at = at * np.sqrt(many)[:, None, None, None]
+        G = np.einsum('msgi,mshi->sgh', at, at)
+        sq = np.einsum('sgg->sg', G)
+        cache[key] = {'K': tuple(K), 'T': T, 'Q': lib.dual(T), 'least': least, 'apart': np.maximum(sq[:, :, None] + sq[:, None, :] - 2 * G, 0)}
     return cache[key]
+
+
+def pace(X, A, kept, k, K, M, f, c, held, main, mean, ease, well):
+    """The shares f of the line k (its stations X, its bones K, M the block of each, main the first bone of each block)
+    within the limit, with three blocks a station, and by how much more than allowed they change over every step.
+    c: how much a station counts; held: those that keep their shares: between two of them the line changes as fast
+    as it takes; mean: how much of the short way each takes; ease: how much of the limit a step may use; well: see
+    within()."""
+    P, gid = f @ M, M.argmax(axis=1)
+    of, rate, Q = parted(X, A, K, gid, kept, k), np.inf, P
+    for turn in range(AGAIN):                                         # (what is allowed goes with the shares: so it is asked again for those that came out)
+        was, rate = Q, np.minimum(rate, ease * paces(X, mean, A, K, gid, Q, kept, k))
+        Q, more, of['three'] = within(P, c, rate, of['apart'], held, of.get('three'), well and turn == AGAIN - 1)
+        if np.abs(Q - was).max() < 0.02 and not (well and more.max(initial=0) > BEYOND):
+            break
+    g = f * (np.where(P > 1e-9, Q / np.maximum(P, 1e-9), 0) @ M.T)    # each bone by its block
+    g[:, main] += np.where(P > 1e-9, 0, Q)                            # (a block that had no share there: its main bone on this line)
+    return g, more
 
 
 def rates(X, mean, P, T, Q, least, lot=48):
@@ -1064,7 +1131,7 @@ def at_ends(I, w, ends, S, A):
     return I, w
 
 
-def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squeeze):
+def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squeeze, crew):
     """The shares W, changing along every line no faster than leaves it whole.
 
     Where a line passes from one bone to the next, the two bones take its stations apart, and the shares decide how that
@@ -1081,8 +1148,8 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
     has exactly that line's shares there, or the branch would slide along its trunk and come off it: the lines are gone
     through once more, a trunk before its branches, each with those ends held to what its trunk has there. What a line
     is changed by in this way is spread along it as its shares are (along: what ties the two stations of every step).
-    Lines that run on into one another are one here (chains, of runs()). cache: what paces() found, kept from round to
-    round. Gives the shares, and by how much they change faster than allowed over every step (of paced())."""
+    Lines that run on into one another are one here (chains, of runs()). cache: the levers, kept from round to round;
+    crew: works out several lines at a time (pace()). Gives the shares, and by how much they change faster than allowed over every step (of paced())."""
     la, lb, lc, lt, lk = side
     pull = tie[lk]
     whole, order, inner = chains
@@ -1120,7 +1187,9 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
         M = np.zeros((len(K), gid.max() + 1))
         M[np.arange(len(K)), gid] = 1
         P = own_of(s, K) @ M
-        lever = parted(S.X[s], A, K, gid, cache, k)['lever']
+        if k not in cache or cache[k][0] != tuple(K):
+            cache[k] = tuple(K), leverage(S.X[s], A, K, gid)
+        lever = cache[k][1]
         near = np.where(there(P)[:, None, :], lever, 0).max(axis=(1, 2))      # (how far the blocks that have a share there take a station apart)
         held = conf[s] >= HELD
         reach[s] = np.maximum(np.where(near > 0, near, lever.max(axis=(1, 2))), 5 * MM)
@@ -1128,16 +1197,8 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
         hard = 1e6 * w.max()                                              # (what a held station counts)
         w = np.where(held, hard, w)
         main = np.array([np.flatnonzero(gid == g)[W[s][:, K[gid == g]].sum(axis=0).argmax()] for g in range(M.shape[1])])
-        key = ('apart', k)
-        if key not in cache or cache[key][0] != tuple(K):
-            T = A.T[A.turning[:, K].any(axis=1)][:, K[[np.flatnonzero(gid == g)[0] for g in range(M.shape[1])]]]
-            at = np.einsum('mgij,sj->smgi', T[..., :3, :3], S.X[s]) + T[None, ..., :3, 3]      # (where each block takes the stations in every movement)
-            G2 = np.einsum('smgi,smhi->sgh', at, at)
-            sq = np.einsum('sgg->sg', G2)
-            cache[key] = tuple(K), np.maximum(sq[:, :, None] + sq[:, None, :] - 2 * G2, 0)
-        apart = cache[key][1]
         hold = np.where(S.line[s[1:]] == S.line[s[:-1]], along[step[np.minimum(s[1:], s[:-1])]], DRAWN) * 0.5 * (reach[s][1:] ** 2 + reach[s][:-1] ** 2)
-        lines.append((k, s, K, M, w, hold, held, hard, main, apart))
+        lines.append((k, s, K, M, w, hold, held, hard, main))
     # first every line alone, then, the lightest first, each with the lines beside it as they stand: where a long line
     # and a short one run side by side, the short one gives way (what leaving its own shares costs a line is the sum
     # over its stations)
@@ -1156,7 +1217,8 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
         if e.stop > e.start:
             a, t = spot[la[e]], lt[e][:, None]
             by = pull[e] * np.maximum(reach[la[e]], reach[lb[e]]) ** 2
-            np.add.at(off, a, by[:, None] * ((1 - t) * (G - W)[lb[e]][:, K] + t * (G - W)[lc[e]][:, K]))
+            had = lambda i: G[i][:, K] - W[i][:, K]                   # (what they had to leave theirs by)
+            np.add.at(off, a, by[:, None] * ((1 - t) * had(lb[e]) + t * had(lc[e])))
             np.add.at(c, a, by)
         if given:
             a, lead, hard = given
@@ -1166,54 +1228,82 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
         return f / f.sum(axis=1)[:, None], c
 
     over = np.zeros(len(S.ei))                                        # (by how much more than allowed the shares change over every step)
-    kept = cache.setdefault('kept', {})                               # (the blocks every run's stations kept the last time)
+    entry, asked = {x[0]: x for x in lines}, cache.setdefault('asked', {})
+    crew.share_out({k: len(s) * M.shape[1] ** 2 for k, s, K, M, *_ in lines})
 
-    def pace(k, s, K, f, c, M, held, main, apart):
-        """A line's shares f (each station by its weight c) within the allowance, with three blocks a station; between two
-        places where it is held, as fast as it takes."""
-        P, same = f @ M, S.line[s[1:]] == S.line[s[:-1]]
+    def beside_it(k):
+        """The lines whose shares drawn() looks at."""
+        e = slice(tied[k], tied[k + 1])
+        return ({*run[lb[e]]} | {*run[lc[e]]}) - {k}
+
+    def task(k, looks, shares, last=False, after=lambda: None):
+        """For crew.go(): the line k with the shares and weights that shares() gives (and which of its stations keep theirs).
+        Where they are all but those it was asked for before, in this round or the last, what came out then is taken.
+        last: what comes out stays, so where it changes too fast every way is tried."""
+        _, s, K, M, _, _, _, _, main = entry[k]
+        same = S.line[s[1:]] == S.line[s[:-1]]                        # (not the steps from one line of a run to the next)
         at = step[np.minimum(s[1:], s[:-1])]
-        ease, rate, Q = np.where(same, squeeze[at], 1)[:, None, None], np.inf, P
-        for turn in range(AGAIN):                                     # (what is allowed goes with the shares: so it is asked again for those that came out)
-            was, rate = Q, np.minimum(rate, ease * paces(S.X[s], S.mean[s], A, K, M.argmax(axis=1), Q, cache, k))
-            Q, more, kept[k] = within(P, c, rate, apart, held, kept.get(k))
-            if np.abs(Q - was).max() < 0.02:
-                break
-        over[at[same]] = more[same]
-        P = f @ M
-        g = f * (np.where(P > 1e-9, Q / np.maximum(P, 1e-9), 0) @ M.T)          # each bone by its block
-        g[:, main] += np.where(P > 1e-9, 0, Q)                                   # (a block that had no share there: its main bone on this line)
-        return g
 
-    asked = {}
-    def settle(k, s, K, f, c, M, held, main, apart):
-        """pace(), unless the run was asked for all but the same shares the last time."""
-        if k not in asked or np.abs(f - asked[k][0]).max() > SETTLED or not np.array_equal(held, asked[k][1]):
-            asked[k] = f, held
-            G[s[:, None], K] = pace(k, s, K, f, c, M, held, main, apart)
+        def ask():
+            f, c, held = shares()
+            new = f, np.log(c), S.mean[s], held, np.where(same, squeeze[at], 1)
+            for bones, old, found, well in asked.get(k, ()):
+                if (well or not last or found[1].max(initial=0) <= BEYOND) and bones == tuple(K) and all(np.abs(a - b).max() <= SETTLED * x for a, b, x in zip(new, old, (1, 10, 3))) and all(map(np.array_equal, new[3:], old[3:])):
+                    return put(found)
+            asked[k] = [[tuple(K), new, None, last], *asked.get(k, ())[:9]]
+            return K, M, f, c, held, main, S.mean[s], new[4][:, None, None], last
 
-    for turn in range(4):
-        for k, s, K, M, w, hold, held, hard, main, apart in lines:
-            if turn and tied[k] == tied[k + 1]:
-                continue
-            f, c = drawn(k, s, K, w, hold) if turn else (own_of(s, K), w)
-            settle(k, s, K, f, c, M, held, main, apart)
-    # the ends: a trunk before its branches (twice: in a ring of lines that end in one another, the first has to start
-    # from one that is gone through after it)
-    entry = {x[0]: x for x in lines}
-    for k in np.r_[order, order] if len(ea) else ():
-        e = np.flatnonzero((run[ea] == k) & ~inner)
-        if not len(e):
-            continue
-        lead = (1 - et[e])[:, None] * G[eb[e]] + et[e][:, None] * G[ec[e]]
-        if k in entry:
-            _, s, K, M, w, hold, held, hard, main, apart = entry[k]
+        def put(found):
+            G[s[:, None], K], more = found
+            over[at[same]] = more[same]
+            after()
+
+        def take(found):
+            asked[k][0][2] = found
+            put(found)
+        return k, looks, ask, take
+
+    def alone(k):
+        _, s, K, _, w, _, held, _, _ = entry[k]
+        return task(k, set(), lambda: (own_of(s, K), w, held))
+
+    def together(k, last):
+        _, s, K, _, w, hold, held, _, _ = entry[k]
+        return task(k, beside_it(k), lambda: (*drawn(k, s, K, w, hold), held), last)
+
+    def from_trunk(k, e, last):
+        """The line k with its ends e as its trunks are there."""
+        trunks, lead = ({*run[eb[e]]} | {*run[ec[e]]}) - {k}, np.zeros((len(e), G.shape[1]))
+
+        def look():
+            lead[:] = (1 - et[e])[:, None] * G[eb[e]] + et[e][:, None] * G[ec[e]]
+
+        def set_ends():
+            G[ea[e]] = lead
+
+        def shares():
+            look()
+            _, s, K, _, w, hold, held, hard, _ = entry[k]
             a = spot[ea[e]]
             f, c = drawn(k, s, K, w, hold, (a, lead[:, K], hard))
             f[a], held = lead[:, K], held.copy()
             held[a] = True
-            settle(k, s, K, f, c, M, held, main, apart)
-        G[ea[e]] = lead
+            return f, c, held
+
+        def ends_alone():
+            look()
+            set_ends()
+
+        return task(k, beside_it(k) | trunks, shares, last, set_ends) if k in entry else (k, trunks, ends_alone, None)
+
+    # the ends: a trunk before its branches (twice: in a ring of lines that end in one another, the first has to start
+    # from one that is gone through after it)
+    of = {k: np.flatnonzero((run[ea] == k) & ~inner) for k in order} if len(ea) else {}
+    crew.go([alone(x[0]) for x in lines])
+    for turn in range(3):
+        crew.go([together(x[0], turn == 2 and not len(of.get(x[0], ()))) for x in lines])
+    for last in (False, True):
+        crew.go([from_trunk(k, of[k], last) for k in order if len(of.get(k, ()))])
     for _ in range(3 if len(ea) else 0):
         G[ea] = (1 - et)[:, None] * G[eb] + et[:, None] * G[ec]
     G = np.maximum(G, 0)
@@ -1303,6 +1393,44 @@ def loosen(S, whole, held, over):
     return out & held
 
 
+def no_room(S, A, D, I, w, t, ends, runs, off, far):
+    """Which of the stations `off`, that end off the bone they lie on, have no room to stay with it. One way along its
+    run such a station comes to where the line goes with that bone, and on the way there the shares change about as fast
+    as they may: with all the room that is left on it the station would still end more than `far` off. The other way
+    the line goes over to another bone, or to the line it starts from, and does not come back first: one that only leaves
+    its bone for a while had room to stay."""
+    out = np.zeros(S.n, bool)
+    W = np.zeros((S.n, len(A.bones)))
+    np.add.at(W, (np.arange(S.n)[:, None], I), w)
+    tight = np.ones(S.n)                            # (of the step to the next station; two lines that run on meet in one place)
+    tight[S.ei] = np.maximum(t['tight'], (t['stretch'] - 1) / (STRETCH - 1))
+    trunk = np.isin(np.arange(S.n), ends[0])
+    for run in runs:
+        for i in np.flatnonzero(np.isin(run, off)):
+            b, m = t['drift_to'][run[i]], t['drift_at'][run[i]]
+            for s, back in ((run[i:], run[i::-1]), (run[i::-1], run[i:])):
+                gap = np.linalg.norm(lib.placed(S.X[s], I[s], w[s], S.mean[s], A.T[m]) - (S.X[s] @ A.T[m, b, :3, :3].T + A.T[m, b, :3, 3]), axis=1)
+                there = np.flatnonzero(gap <= far)
+                if not len(there):
+                    continue
+                s = s[:there[0] + 1]
+                same = S.line[s[1:]] == S.line[s[:-1]]
+                used = np.where(same, tight[np.minimum(s[1:], s[:-1])], 1)
+                change = np.where(same, np.abs(np.diff(W[s, b])), 0)
+                full = used >= FULL / 2
+                if not full.any():
+                    continue
+                left = (change[full] / used[full]).max() * np.maximum(1 - used / FULL, 0).sum()
+                if gap[0] * (1 - left / max(1 - W[s[0], b], 1e-6)) <= far:
+                    continue
+                share = W[back, b]
+                other = trunk[back] | (D[back, I[back, 0]] < D[back, b])
+                gone = np.flatnonzero(other)
+                if len(gone) and (share[:gone[0] + 1] <= np.minimum.accumulate(share[:gone[0] + 1]) + 0.02).all():
+                    out[run[i]] = True
+    return out
+
+
 def solve(S, A, D, say=print):
     n = S.n
     digit, others, names = own_digits(S, A, D)
@@ -1315,7 +1443,6 @@ def solve(S, A, D, say=print):
     on = np.flatnonzero(digit >= 0)
     phalanx = np.array([lib.digit_of(b) != '' for b in A.bones])
     lab[on] = np.where(phalanx[None, :], D[on], np.inf).argmin(axis=1)
-    ours = lambda b: joined[block[lab], block[b]]                     # a bone that a joint joins to the station's own (or that never parts from it)
     # each station's own finding, among its own bone and those joined to it (in the open: among all that are near). Where
     # next to nothing lies beside a station (a vein in the open fat), it goes as the app moves a part that brings no shares:
     # with its five nearest bones, each by its distance to the fourth power (the three that count most). What little there
@@ -1361,10 +1488,11 @@ def solve(S, A, D, say=print):
         most = np.where(of, np.minimum(most, u * u * (3 - 2 * u)), most)
     S.mean = short_way(S, D, links, tie, ends, most)
     lever = np.maximum(levers(S, A, D, W0) / LEVER, 1) ** 2           # each bone's share counts by how far that bone would take the station from its place
-    T = Trial(S, A, D)
+    T = Trial(S, A, D, lab)
     tree, mids = cKDTree(S.X), 0.5 * (S.X[S.ei] + S.X[S.ej])
     was, stuck, eline = np.zeros(len(S.ei)), np.zeros(len(S.ei), bool), S.line[S.ei]
-    loose = np.zeros(n, bool)                                         # (see loosen())
+    loose, best, scores = np.zeros(n, bool), None, []                 # (see loosen(); the best round so far)
+    crew = Crew(lambda kept, k, *what: pace(S.X[chains[0][k]], A, kept, k, *what))
     squeeze = np.ones(len(S.ei))                                      # (how much of what paces() allows a step may use: less where it was pressed or drawn out all the same)
     for rnd in range(ROUNDS):
         i, j, g = np.r_[S.ei, li], np.r_[S.ej, lj], np.r_[along * more, tie]
@@ -1376,20 +1504,34 @@ def solve(S, A, D, say=print):
             W[:, k] = splu((L + iron + sp.diags(c)).tocsc()).solve(c * W0[:, k])
         W = np.where(A.past, 0, np.maximum(W, 0))                     # (nor by way of a line beside it, which that bone does carry)
         W /= W.sum(axis=1)[:, None]
-        W, over = gentle(S, A, W, conf, side, tie, along * more, end, block, far, ends, chains, squeeze)
+        W, over = gentle(S, A, W, conf, side, tie, along * more, end, block, far, ends, chains, squeeze, crew)
         I, w = notch(S, A, *three(W, S.X, A), block, free, far3, conf, ends, order)
         t = T.run(I, w, links)
         t['cross'] = np.where(alike > 0.5, t['cross'], 0)             # (only lines of one bundle: two toes pressed together are the bones' affair)
-        # (a station is held to a bone only if that bone is one of its own: between two toes it keeps to its toe)
-        fold, torn, off, deep, into = t['tight'] > 1, t['stretch'] > STRETCH, (t['drift'] > DRIFT) & ours(t['drift_to']), (t['deep'] > DEEPER) & ours(t['deep_in']), t['cross'] > 0.7 * MM
+        fold, torn, off, deep, into = t['tight'] > 1, t['stretch'] > STRETCH, t['drift'] > DRIFT, t['deep'] > DEEPER, t['cross'] > 0.7 * MM
+        none = no_room(S, A, D, I, w, t, ends, chains[0], np.flatnonzero(off), CLEAR * OFF_BONE)
+        off &= ~none
+        left = off & (t['drift'] > OFF_BONE)                          # (what check.py would find)
+        left &= ~no_room(S, A, D, I, w, t, ends, chains[0], np.flatnonzero(left), OFF_BONE)
         sharp = np.full(n, np.inf)
         sharp[T.mid] = t['sharp']
         sharp = np.minimum(sharp[S.ei], sharp[S.ej])
         kink = sharp < BEND
         say(f'  round {rnd}: pressed {int(fold.sum())} steps (least {t["press"].min():.2f}), stretched {int(torn.sum())} (most {t["stretch"].max():.2f}), '
-            f'bent {int((t["sharp"] < BEND).sum())} (sharpest {t["sharp"].min():.2f} radii), off their bone {int(off.sum())} (most {t["drift"][off].max(initial=0) / MM:.1f} mm), '
+            f'off their bone {int(left.sum())} (most {t["drift"][left].max(initial=0) / MM:.1f} mm; nearly {int((off & ~left).sum())}; without room to stay {int(none.sum())}, {t["drift"][none].max(initial=0) / MM:.1f} mm), '
+            f'bent {int((t["sharp"] < BEND).sum())} (sharpest {t["sharp"].min():.2f} radii), '
             f'deeper in a bone {int(deep.sum())} (most {t["deep"][deep].max(initial=0) / MM:.1f} mm), lines into one another {int(into.sum())} (most {t["cross"].max(initial=0) / MM:.1f} mm)')
+        score = int((fold | torn).sum()), int(left.sum()), int(off.sum() + kink.sum() + deep.sum() + into.sum())
+        scores.append(score)
+        if best is None or score < best[0]:
+            best = score, (W, I, w, t, conf.copy(), S.mean)
+        drawn = none
+        if rnd >= CALM:                                               # (what the first rounds could not better is left, or it would go on moving what is good by now)
+            kink[:] = deep[:] = into[:] = False
+            off, drawn = left, none & ~loose
         if rnd == ROUNDS - 1 or not (fold.any() or torn.any() or kink.any() or off.any() or deep.any() or into.any()):
+            break
+        if rnd > CALM + 1 and len(set(scores[-3:])) == 1:             # (nor does anything change any more)
             break
         # a fold, a stretch, a kink: the shares are evened out further round it, by as much as it takes (the change of the
         # shares along the line has to come down by `need`; a change spread over k times the length is 1 / k as steep)
@@ -1415,13 +1557,14 @@ def solve(S, A, D, say=print):
         more = np.minimum(more * grow, MORE)
         # a line that leaves the bone it lies on is held to it (to the bones, where it lies on more than one): as much as
         # brings it back to its place there and no more (held to that bone alone, it folds where its next stations are not)
-        loose |= loosen(S, chains[0], conf >= HELD, over)
+        before = loose
+        loose = loose | none | loosen(S, chains[0], conf >= HELD, over)
         conf[loose] = np.minimum(conf[loose], DRAWN)
         one = off & (T.lies == 1) & ~loose
         less = np.minimum(HOLD * DRIFT / np.maximum(t['drift'][one], 1e-9), 1)[:, None]
         W0[one] = less * W[one]
         W0[one, t['drift_to'][one]] += 1 - less[:, 0]
-        some = off & ~one
+        some = (off & ~one) | drawn                                   # (and where there is no room to hold it, it is brought as near as there is)
         W0[some] = 0.5 * W[some]
         W0[some, t['drift_to'][some]] += 0.5
         conf[one] = HELD
@@ -1442,6 +1585,8 @@ def solve(S, A, D, say=print):
         conf[only] = np.minimum(np.maximum(conf[only], 10) * 3, DRAWN)
         # two lines of a bundle that go into one another are tied more closely
         tie[into] = np.maximum(tie[into], np.minimum(np.maximum(tie[into], 5) * 3, 1e4))
+    crew.close()
+    W, I, w, t, conf, S.mean = best[1]
     return W, (I, w), t, {'conf': conf, 'links': links, 'lab': lab, 'mean': S.mean}
 
 

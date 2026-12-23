@@ -8,27 +8,78 @@ from scipy.linalg import lapack
 FIRM = 1e4      # what a change beyond the allowance costs, against leaving the heaviest station its own shares: it is gone beyond only where there is no other way
 SLOWEST = 2e-3  # an allowance smaller than this counts as this
 SOME = 0.02     # a block with this share of a station is there
+LITTLE = 0.005  # ... and with this it counts,
+WIDE = 40       # ... so many stations further on too: a change from one block to another may take that long
 BEYOND = 0.05   # where the shares change by this much more than allowed, other ways to three blocks a station are looked for (pressed_out())
 AROUND = (12, 30)           # ... and the places near a step that is too fast (this many stations) are tried elsewhere, with what lies this far round it
 PUSH = (0.01, 4, 300, 10)   # ... a fourth block is made dearer round by round: from the first of these (1: what leaving its own shares costs the heaviest station), this many times each round, up to this, for so many rounds
 
 
-def within(P, w, rate, apart, hard, before=None):
+def counting(P, hard):
+    """Where each block counts (station, block): where a station has a share of it, and WIDE stations to both sides."""
+    out = (P >= LITTLE) | (hard[:, None] & (P > 0))
+    total = np.vstack([np.zeros((1, P.shape[1]), int), np.cumsum(out, axis=0)])
+    i = np.arange(len(P))
+    return total[np.minimum(i + WIDE + 1, len(P))] > total[np.maximum(i - WIDE, 0)]
+
+
+def lanes(there):
+    """The blocks, each where it is there (station, block), put into as few lanes as there are blocks at one place, for a
+    line from the neck to the hand passes thirty: (station, lane), the block that has the lane there (-1: none)."""
+    runs = []
+    for b in range(there.shape[1]):
+        edge = np.flatnonzero(np.diff(np.r_[False, there[:, b], False].astype(int)))
+        runs += [(first, last, b) for first, last in zip(edge[::2], edge[1::2])]
+    out = []
+    for first, last, b in sorted(runs):
+        lane = next((l for l in out if (l[first:last] < 0).all()), None)
+        if lane is None:
+            lane = np.full(len(there), -1)
+            out.append(lane)
+        lane[first:last] = b
+    return np.array(out).T
+
+
+def within(P, w, rate, apart, hard, before=None, well=True):
     """The shares P (station, block) of one line within the allowance (rate, see paced()) and with three blocks a station:
     (the shares, by how much more than allowed they change over every step, the blocks each station keeps). w: how much
     leaving its shares costs a station; apart: see kept_three(); hard: the stations that keep theirs; before: the
-    blocks kept the last time, if any, which are tried where the first choice goes too fast."""
+    blocks kept the last time, if any, which are tried where the first choice goes too fast; well: whether other choices
+    are looked for there too, which takes a hundred times longer."""
+    n, q = P.shape
+    there = counting(P, hard)
+    if q > 3:                                                         # (what is left of a block far from where it counts goes to the one most like it)
+        P = folded(P, there, apart, np.zeros(n, bool))
+    lane = lanes(there)
+    if lane.shape[1] > 0.8 * q:
+        return chosen(P, w, rate, apart, hard, before, np.ones(P.shape, bool), well)
+    # in lanes: a step passes shares between two lanes whose blocks it has at both of its stations
+    i, real = np.arange(n)[:, None], lane >= 0
+    stay = np.where(real[1:] & (lane[1:] == lane[:-1]), lane[1:], -1)
+    both = (stay[:, :, None] >= 0) & (stay[:, None, :] >= 0)
+    X, more, may = chosen(np.where(real, P[i, lane], 0), w, np.where(both, rate[i[:-1, :, None], stay[:, :, None], stay[:, None, :]], 0),
+                          np.where(real[:, :, None] & real[:, None, :], apart[i[:, :, None], lane[:, :, None], lane[:, None, :]], 4 * apart.max()),
+                          hard, None if before is None or before.shape != P.shape else real & before[i, lane], real, well)
+    out, kept = np.zeros(P.shape), np.zeros(P.shape, bool)
+    k, l = np.nonzero(real)
+    out[k, lane[k, l]], kept[k, lane[k, l]] = X[k, l], may[k, l]
+    return out / out.sum(axis=1)[:, None], more, kept
+
+
+def chosen(P, w, rate, apart, hard, before, real, well):
+    """within(), of the blocks that may have a share at each station (real)."""
     def tried(may):
+        may = may & real
         return *paced(folded(P, may, apart, hard), w, rate, may, hard), may
 
     best = tried(kept_three(P, w, rate, apart, hard))
     if P.shape[1] > 3 and best[1].max(initial=0) > BEYOND:
-        if before is not None and before.shape == P.shape:
+        if before is not None and before.shape == P.shape and before.any(axis=1).all():
             best = min(best, tried(before), key=lambda x: x[1].max())
-        if best[1].max() > BEYOND:
-            best = min(best, tried(pressed_out(P, w, rate, apart, hard)), key=lambda x: x[1].max())
-        if best[1].max() > BEYOND:
-            best = min(best, tried(moved_apart(P, w, rate, apart, hard, *best)), key=lambda x: x[1].max())
+        if well and best[1].max() > BEYOND:
+            best = min(best, tried(pressed_out(P, w, rate, apart, hard, real)), key=lambda x: x[1].max())
+        if well and best[1].max() > BEYOND:
+            best = min(best, tried(moved_apart(P, w, rate, apart, hard, *best, real)), key=lambda x: x[1].max())
     return best
 
 
@@ -104,13 +155,13 @@ def kept_three(P, w, rate, apart, hard):
     return has[out]
 
 
-def pressed_out(P, w, rate, apart, hard):
+def pressed_out(P, w, rate, apart, hard, every):
     """The same choice by another way, for a line that has too little room with the first one: near its end a vein of the
     chest wall passes from the ribs to the shoulder blade, the first thoracic vertebra and the arm within a few
     centimetres, one after the other, and how early each change has to begin is seen only when all of them are reckoned
     together. So the shares are first brought within the allowance with every block there is, and then what a station has
-    of a fourth block is made dearer round by round (PUSH), until it is gone: the changes move apart by themselves."""
-    every = np.ones(P.shape, bool)
+    of a fourth block is made dearer round by round (PUSH), until it is gone: the changes move apart by themselves.
+    every: the blocks that may have a share at each station."""
     X, push = paced(P, w, rate, every, hard)[0], PUSH[0]
     for _ in range(PUSH[3]):
         may = kept_three(X, w, rate, apart, hard)
@@ -121,10 +172,11 @@ def pressed_out(P, w, rate, apart, hard):
     return kept_three(X, w, rate, apart, hard)
 
 
-def moved_apart(P, w, rate, apart, hard, X, more, may):
+def moved_apart(P, w, rate, apart, hard, X, more, may, real):
     """The same choice once more, from one that is nearly good (may, with its shares X that still change too fast over some
     steps: more): the places near those steps where one set of blocks takes over from another are moved along the line, or
-    a set that lasts for a short way only is left out, whatever helps most, until it is slow enough or nothing helps."""
+    a set that lasts for a short way only is left out, whatever helps most, until it is slow enough or nothing helps.
+    real: the blocks that may have a share at each station."""
     n, may, X, more = len(P), may.copy(), X.copy(), more.copy()
     for _ in range(AROUND[0]):
         e = int(more.argmax())
@@ -152,7 +204,9 @@ def moved_apart(P, w, rate, apart, hard, X, more, may):
                 m[c + 1:d + 1] = may[lo + other]
                 ways.append(m)
         best = (float((more[lo:hi - 1] ** 2).sum()), None, None, None)
-        for m in ways:
+        for m in (m & real[s] for m in ways):
+            if not m.any(axis=1).all():
+                continue
             K = np.flatnonzero((want > 1e-3).any(axis=0) | m.any(axis=0))        # (the blocks that are there)
             if (want[ends][:, np.setdiff1d(np.arange(P.shape[1]), K)] > 0).any():
                 K = np.arange(P.shape[1])
@@ -276,6 +330,8 @@ def paced(P, w, rate, may, hard, dear=0):
         after = (float(((X + t * dX) * (z + t * dz)).sum()) + float(((F + t * dF) * (Z + t * dZ)).sum()) + float(((s + t * ds) * (u + t * du)).sum())) / count
         aim = (after / mu) ** 3 * mu
         dX, dy, dl, dF, dz, dZ, du, ds = step(fr * (X * z + dX * dz - aim), two * (F * Z + dF * dZ - aim), s * u + ds * du - aim)
+        if not all(np.isfinite(v).all() for v in (dX, dy, dl, dF, dz, dZ, du, ds)):      # (as near as the numbers go)
+            break
         t = min(far(v[m], dv[m]) for v, dv, m in ((X, dX, free), (F, dF, two > 0), (z, dz, free), (Z, dZ, two > 0), (u, du, slice(None)), (s, ds, slice(None))))
         X, y, lam, F, z, Z, u, s = X + t * dX, y + t * dy, lam + t * dl, F + t * dF, z + t * dz, Z + t * dZ, u + t * du, s + t * ds
     X = np.where(hard[:, None], P, np.where(X < 1e-6, 0, X))

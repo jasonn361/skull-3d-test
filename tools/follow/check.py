@@ -11,9 +11,9 @@ line folds, comes off its trunk or leaves its bone in any movement of content/jo
    the finest models hold them, at its end and three times on the way there:
    - a line that starts from another, or ends in it, stays on it;
    - a line that lies on a bone stays with it, on one that does not move too (tests/layers_move.mjs asks this in the app
-     of the bones that move: 5 mm), if it goes with that
-     bone or one that a joint joins to it (the artery of the second toe passes the first phalanx of the big one at 2 mm)
-     and has room to: where it goes over from one bone to the next and is pressed or drawn out as far as it may be on the
+     of the bones that move: 5 mm), if it goes with that bone or one that a joint joins to it (the artery of the second
+     toe passes the first phalanx of the big one at 2 mm; SETS in lib.py names more bones that lines only pass, and more
+     that they pass between) and has room to: where it goes over from one bone to the next and is pressed or drawn out as far as it may be on the
      whole of the way, it lies off the first bone at the one end of it and off the second at the other (in front of the
      bent elbow, where the humerus and the radius come together and the radial nerve lies on both);
    - no line is folded back on itself but for a few short steps, none is drawn out much further than the muscles are.
@@ -28,8 +28,7 @@ import shares  # noqa: E402
 
 MM = 0.001
 FORK = 1.0 * MM        # how far the end of a branch may come off its trunk
-OFF_BONE = 5.0 * MM    # how far a line may end from where the bone it lies on takes it
-FULL = 0.9             # ... unless it has no room to: a step of a line that is this near to its limits has none left (shares.SAFE)
+OFF_BONE = 5.0 * MM    # how far a line may end from where the bone it lies on takes it, unless it has no room to stay with it (shares.no_room)
 FOLDED = 1 / 1000      # of all steps along the lines, how many may fold back on themselves (in the fold of the groin or behind a bent knee the muscles do)
 LONGEST = 1.1 * shares.STRETCH
 WAY = (0.25, 0.5, 0.75)   # how far on the way every movement and every Play is held too
@@ -116,44 +115,6 @@ def forks(S, A, I, w, ends):
     return worst, at
 
 
-def no_room(S, A, D, I, w, t, ends, runs, off):
-    """Which of the stations `off`, that end off the bone they lie on, have no room to stay with it. One way along its
-    run such a station comes to where the line goes with that bone, and on the way there the shares change about as fast
-    as they may: with all the room that is left on it the station would still end more than OFF_BONE off. The other way
-    the line goes over to another bone, or to the line it starts from, and does not come back first: one that only leaves
-    its bone for a while had room to stay."""
-    out = np.zeros(S.n, bool)
-    W = np.zeros((S.n, len(A.bones)))
-    np.add.at(W, (np.arange(S.n)[:, None], I), w)
-    tight = np.ones(S.n)                            # (of the step to the next station; two lines that run on meet in one place)
-    tight[S.ei] = np.maximum(t['tight'], (t['stretch'] - 1) / (shares.STRETCH - 1))
-    trunk = np.isin(np.arange(S.n), ends[0])
-    for run in runs:
-        for i in np.flatnonzero(np.isin(run, off)):
-            b, m = t['drift_to'][run[i]], t['drift_at'][run[i]]
-            for s, back in ((run[i:], run[i::-1]), (run[i::-1], run[i:])):
-                gap = np.linalg.norm(lib.placed(S.X[s], I[s], w[s], S.mean[s], A.T[m]) - (S.X[s] @ A.T[m, b, :3, :3].T + A.T[m, b, :3, 3]), axis=1)
-                there = np.flatnonzero(gap <= OFF_BONE)
-                if not len(there):
-                    continue
-                s = s[:there[0] + 1]
-                same = S.line[s[1:]] == S.line[s[:-1]]
-                used = np.where(same, tight[np.minimum(s[1:], s[:-1])], 1)
-                change = np.where(same, np.abs(np.diff(W[s, b])), 0)
-                full = used >= FULL / 2
-                if not full.any():
-                    continue
-                left = (change[full] / used[full]).max() * np.maximum(1 - used / FULL, 0).sum()
-                if gap[0] * (1 - left / max(1 - W[s[0], b], 1e-6)) <= OFF_BONE:
-                    continue
-                share = W[back, b]
-                other = trunk[back] | (D[back, I[back, 0]] < D[back, b])
-                gone = np.flatnonzero(other)
-                if len(gone) and (share[:gone[0] + 1] <= np.minimum.accumulate(share[:gone[0] + 1]) + 0.02).all():
-                    out[run[i]] = True
-    return out
-
-
 def check(name):
     bad = []
     say = lambda text: bad.append(text)
@@ -163,20 +124,15 @@ def check(name):
     I, w, S.mean = models(name, S, A.bones, say)
     if not bad:
         links = shares.side_links(S)
-        D = A.distances(S)
+        D = np.where(A.passed(S), np.inf, A.distances(S))
         t = shares.Trial(S, A, D).run(I, w, links)
         where = lambda s: f'{S.lines[S.line[s]]["part"]} at {np.round(S.X[s], 3).tolist()}'
         ends, runs = starts(S, links)
         off, at = forks(S, A, I, w, ends)
         for e in np.flatnonzero(off > FORK):
             say(f'{where(ends[0][e])}: comes {off[e] / MM:.1f} mm off the line it starts from ({A.ids[at[e]]})')
-        block, _ = shares.blocks_of(A)
-        ours = block[:, None] == block[None, :]
-        for j in J['joints'].values():
-            k = [A.bones.index(b) for b in j.get('bones') or [] if b in A.bones]
-            ours[np.ix_(k, k)] = True
-        on = np.where(ours[I[:, 0], t['drift_to']], t['drift'], 0.0)
-        free = no_room(S, A, D, I, w, t, ends, runs, np.flatnonzero(on > OFF_BONE))
+        on = t['drift']
+        free = shares.no_room(S, A, D, I, w, t, ends, runs, np.flatnonzero(on > OFF_BONE), OFF_BONE)
         between, on = on[free], np.where(free, 0.0, on)
         for s in np.flatnonzero(on > OFF_BONE):
             say(f'{where(s)}: ends {on[s] / MM:.1f} mm from where {A.bones[t["drift_to"][s]]} takes it, on which it lies ({A.ids[t["drift_at"][s]]})')

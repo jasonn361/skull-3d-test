@@ -25,7 +25,8 @@ bones round it). The commands below are the leg's; for another set its name and 
     NODE_PATH=$(npm root -g) node tools/follow/record.mjs http://127.0.0.1:8765/ \
       mix-vertebral_column-thorax-pelvis-lower_limb--bone-muscle /tmp/follow_lower_limb
                                                                 # what the muscles there do in every movement (2 minutes)
-    OMP_NUM_THREADS=3 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes)
+    OMP_NUM_THREADS=1 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes;
+                                                                # works on all cores but one, FOLLOW_JOBS=n: on n)
     $PY tools/follow/check.py                                   # every set that is built; must end FOLLOW: PASS (1 minute)
     NODE_PATH=$(npm root -g) node tests/motion_width.mjs \
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-nerve-vessel"         # MOTION WIDTH: PASS
@@ -51,6 +52,7 @@ along with what was moved since the version REV.
 - lib.py: the sets, model files in and out, the joints' turns, the hose reckoned as js/follow_tube.js does.
 - pace.py: how fast the shares may change along a line, and which three bones each place keeps where more than three
   carry it (a small quadratic program a line; used by shares.py).
+- crew.py: works out several lines at a time and comes to what one after the other would come to (used by shares.py).
 - lines/: the middle lines the models' shares were worked out with (check.py reads them).
 
 In a model file: `extras.follow` = the bones a part goes with; `extras.tube` = its middle lines (per line its number of
@@ -107,7 +109,16 @@ From the arm, whose lines pass from the neck and the chest over the shoulder bla
 - Between two bones that come together there may be no room: with the elbow bent, the front of the humerus and of the
   radius meet, and a nerve that lies on both would be folded up between them. It lifts off both, up to 18 mm in the middle.
   check.py tells this from a line that simply leaves its bone: there is no room where the line is pressed or drawn out as
-  far as it may be all the way to where it goes with that bone.
+  far as it may be all the way to where it goes with that bone. Such a place is not let go: it is drawn to its bone as near
+  as the line may come.
+- The limits are worked out for the shares as they are, and every line looks at the lines beside it, so one pass does not
+  settle it. Each round tries every movement and tightens the limit where a line folded. The first three rounds move
+  everything; from then on only what folds, is drawn out too far or is off its bone by check.py's own rule is touched, or
+  a line that had become good is spoilt again by its neighbour. It ends when nothing of that is left, and the best round
+  is kept.
+- A line may only lie on a bone all the way if there is a way from that bone to the next one. Nothing joined the ulna to
+  the wrist (no movement turns the one against the other by itself), so the back branch of the ulnar nerve went to the hand
+  by way of the radius and hung 13 mm off the ulna when the forearm turned (`joins`: ulna to the bones beside it).
 - A line has to stay on a bone that stands still as well. When the elbow bends the humerus does not move, and a radial nerve
   that left it for the forearm was not noticed as long as only the bones that move were asked about.
 - Look at what the app does with the muscles before judging the lines: until PR 116 the biceps' tendon sheet stood still in

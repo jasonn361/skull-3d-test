@@ -54,8 +54,9 @@ SETS = {
                  (ARM_BUNDLE + r'|vein\.cephalic_r', r'rib_([2-9]|1\d)_r'),
                  (ARM_BUNDLE + r'|(artery|vein)\.(superior_thoracic|lateral_thoracic|thoracodorsal)_r|nerve\.(long_thoracic|thoracodorsal)_r', r'clavicle_r')],
         # the scapula glides on the chest wall without a joint, and what comes from the neck or the armpit passes from the
-        # one to the other; what lies on the chest wall passes from rib to rib
-        'joins': [('scapula_r', r'rib_\d+_r|vertebra_(c\d|t1)')] + [(f'rib_{i}_r', f'rib_{i + 1}_r') for i in range(1, 12)],
+        # one to the other; what lies on the chest wall passes from rib to rib; a disc and a ligament, not a joint, lie
+        # between the ulna and the wrist, where the back branch of the ulnar nerve goes over to the hand
+        'joins': [('scapula_r', r'rib_\d+_r|vertebra_(c\d|t1)'), ('ulna_r', r'(lunate|triquetrum|pisiform)_r')] + [(f'rib_{i}_r', f'rib_{i + 1}_r') for i in range(1, 12)],
         'open': False,
         'far': 0.15,
         # the armpit's front, back and inner wall do not carry what runs through it to the arm: the two big muscles that
