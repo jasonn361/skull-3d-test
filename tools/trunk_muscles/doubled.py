@@ -9,6 +9,10 @@
   longus colli       2,278 triangles of the close-up model (and their like on the light ones) lie twice in the same place: one
                      of the two goes.
 
+Semispinalis capitis itself is put right in two places: the atlas frays the upper border of the right one into slivers, so the right
+one is the left one mirrored (the two lay half a millimetre apart), and its back goes out by up to 0.9 mm where rectus
+capitis posterior major came through it (BUMP).
+
 The strip: WAY is its middle line on the right side, found once as the widest way between its neighbours; from there it is moved
 into the middle of the room there is (centred) and every point of its skin stops CLEAR mm short of the nearest neighbour
 (room). Two things are not neighbours: spinalis cervicis up to y FREE, because the two arise together, and the flange of the
@@ -54,6 +58,7 @@ TENDON = 1563.5          # mm: above this height both heads are tendon, on the o
                          # atlas' doubled body (the shape of semispinalis capitis it came from has no such faces: tools/tendons/manual.py)
 RAMP = 20.0              # mm each side of the border (tools/tendons/apply.py SOFT)
 SHADE = 1425.0           # mm: above it the shadow between spinalis and semispinalis is worked out again
+BUMP = 8.4, 1526.4, 10.0, 0.9              # mm: how far from the midline, height, reach, how far out
 
 
 def unit(v):
@@ -98,8 +103,25 @@ def first_of_head(d):
     return first_of(d, 1564, 1600)
 
 
+def run_of_head(d):
+    """the first triangle of the part's body on the occiput, and the one after its last"""
+    a = first_of_head(d); return next((int(i[0]), int(i[-1]) + 1) for i in runs(d) if i[0] == a)
+
+
+def capitis(P, s):
+    """semispinalis of one side with its head part put right, and which of its points moved (BUMP)"""
+    d = P[f'muscle.semispinalis_{s}']; f = np.asarray(d['indices']).reshape(-1, 3); a, b = run_of_head(d)
+    if s == 'r':       # its own parts of the chest and of the neck, the left one's part of the head
+        o = P['muscle.semispinalis_l']; g = np.asarray(o['indices']).reshape(-1, 3); g = g[slice(*run_of_head(o))][:, ::-1]; mine, i = np.unique(np.vstack([f[:a], f[b:]]), return_inverse=True); its, k = np.unique(g, return_inverse=True); i = i.reshape(-1, 3)
+        flip = {'POSITION': (-1, 1, 1), 'NORMAL': (-1, 1, 1), '_SNORMAL': (-1, 1, 1)}; d = {c: np.vstack([np.asarray(d[c], float)[mine], np.asarray(o[c], float)[its] * flip.get(c, 1)]) for c in d if c != 'indices'}
+        f = np.vstack([i[:a], k.reshape(-1, 3) + len(mine), i[a:]]); b = a + len(g)
+    x = np.asarray(d['POSITION'], float) * 1000; own = np.zeros(len(x), bool); own[f[a:b]] = True; r = np.hypot(np.abs(x[:, 0]) - BUMP[0], x[:, 1] - BUMP[1]) / BUMP[2]
+    out = own & (np.asarray(d['NORMAL'], float)[:, 2] < -0.3 * np.abs(np.asarray(d['NORMAL'], float)).max()) & (r < 1); x[out, 2] -= BUMP[3] * (1 - r[out] ** 2) ** 2
+    return {**d, 'POSITION': x / 1000, 'indices': f}, out
+
+
 def neighbours():
-    B, N, L = pack(BACK), pack(NECK), pack('vertebral_column_ligaments'); V = pack('vertebral_column'); out = []
+    B, N, L = {**pack(BACK), 'muscle.semispinalis_r': capitis(atlas('full'), 'r')[0]}, pack(NECK), pack('vertebral_column_ligaments'); V = pack('vertebral_column'); out = []
     for n in ('semispinalis', 'multifidus', 'rotatores', 'splenius_capitis', 'splenius_cervicis', 'interspinales', 'longissimus'):
         out.append(solid(B[f'muscle.{n}_r']))
     d = B['muscle.spinalis_r']; own = solid(d, np.arange(first_of_head(d))); out.append(own.submesh([np.flatnonzero(own.triangles_center[:, 1] > FREE)], append=True))
@@ -162,13 +184,12 @@ def joined(d, m, left):
 def far(full, low):
     """semispinalis with a light head part made from the close-up one (FAR triangles, cut along the border of its tendon): in the atlas'
     light shape the points of that part lie at its two ends only, so no border can be drawn on it"""
-    run = lambda d: next((int(i[0]), int(i[-1]) + 1) for i in runs(d) if i[0] == first_of_head(d))   # noqa: E731
-    a, b = run(full); m = trimesh.Trimesh(np.asarray(full['POSITION'], float), np.asarray(full['indices'])[a:b], process=False); m.merge_vertices(merge_tex=True, merge_norm=True); m.remove_unreferenced_vertices()
+    a, b = run_of_head(full); m = trimesh.Trimesh(np.asarray(full['POSITION'], float), np.asarray(full['indices'])[a:b], process=False); m.merge_vertices(merge_tex=True, merge_norm=True); m.remove_unreferenced_vertices()
     x, f = fast_simplification.simplify(m.vertices.astype(np.float32), m.faces.astype(np.int32), target_count=FAR, agg=7); lab = trimesh.graph.connected_component_labels(trimesh.Trimesh(x, f, process=False).face_adjacency, node_count=len(f))
     d = {'POSITION': x.astype(float) * 1000, 'indices': f[lab == np.bincount(lab).argmax()]}
     for more in (0, RAMP):
         d, _ = split(d, manual.on_the_occiput(d['POSITION'] / 1000) * 1000 + more, 1.0)
-    a, b = run(low); f = np.asarray(low['indices']); old = np.vstack([f[:a], f[b:]]); used, back = np.unique(old, return_inverse=True); back = back.reshape(-1, 3); x = d['POSITION'] / 1000
+    a, b = run_of_head(low); f = np.asarray(low['indices']); old = np.vstack([f[:a], f[b:]]); used, back = np.unique(old, return_inverse=True); back = back.reshape(-1, 3); x = d['POSITION'] / 1000
     out = {k: np.vstack([np.asarray(low[k], float)[used], np.zeros((len(x), np.asarray(low[k]).shape[1]))]) for k in low if k != 'indices'}; out['POSITION'][len(used):] = x; out['COLOR_0'][len(used):, 3] = np.round((1 - manual._mark(manual.on_the_occiput(x))) * 65535)
     return {**out, 'indices': np.vstack([back[:a], d['indices'] + len(used), back[a:]])}, len(used)
 
@@ -184,13 +205,12 @@ def once(d):
 
 
 def made():
-    ring, r, q = strip(); out = {}; full = pack(BACK)
+    ring, r, q = strip(); out = {}
     for level in LEVELS:
-        P = pack(BACK, level); m = closed(light(ring, level))
+        P = pack(BACK, level); A = atlas(level); m = closed(light(ring, level))
         for s in 'rl':
             out[level, f'muscle.spinalis_{s}'] = joined(P[f'muscle.spinalis_{s}'], m, s == 'l'); by = f'muscle.semispinalis_{s}'
-            if level == 'low':
-                out[level, by] = far(full[by], atlas(level)[by])
+            out[level, by] = far(out['full', by][0], A[by]) if level == 'low' else capitis(A, s)
     return ring, r, q, out
 
 
@@ -250,12 +270,12 @@ def main():
             path = os.path.join(ROOT, 'models', folder, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); new = {}
             if folder == BACK:
                 for s in 'rl':
-                    pid, by = f'muscle.spinalis_{s}', f'muscle.semispinalis_{s}'; P[pid] = new[pid] = out[level, pid][0]; P[by] = new[by] = out[level, by][0] if (level, by) in out else P[by]
+                    pid, by = f'muscle.spinalis_{s}', f'muscle.semispinalis_{s}'; P[pid] = new[pid] = out[level, pid][0]; P[by] = new[by] = out[level, by][0]
                 was = {pid: {k: np.array(d[k]) for k in ('NORMAL', '_SNORMAL', '_AUX', 'COLOR_0')} for pid, d in new.items()}; shade(B, P, new, level)
                 for pid, d in new.items():      # what did not change keeps its looks; near the strip the shadow is new: the copy lay on semispinalis
-                    n = out[level, pid][1] if (level, pid) in out else len(d['POSITION']); far = np.flatnonzero(d['POSITION'][:n, 1] * 1000 < SHADE)
+                    n = out[level, pid][1]; same = np.arange(n) if np.ndim(n) == 0 else np.flatnonzero(~n); far = same[d['POSITION'][same, 1] * 1000 < SHADE]
                     for k, x in was[pid].items():
-                        i = far if k == '_AUX' else np.arange(n); d[k] = np.array(d[k], float); d[k][i] = x[i]
+                        i = far if k == '_AUX' else same; d[k] = np.array(d[k], float); d[k][i] = x[i]
             else:
                 for s in 'rl':
                     pid = f'muscle.longus_colli_{s}'; d = once(P[pid])
