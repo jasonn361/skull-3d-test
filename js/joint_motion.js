@@ -40,7 +40,6 @@ export class JointMotion extends MuscleMotion {
       else if ( list.some( ( m ) => off.has( m ) ) ) this.stretched.add( id );
     }
   }
-  get starts() { return 0; } // (one that starts away from rest stands there at once: there is no way to it)
 }
 
 // the range two sources agree on, as words: "about 120–132°", "about 40°"
