@@ -90,8 +90,15 @@ export async function waitReady( page ) {
   await page.waitForTimeout( 2000 );
 }
 
-// The "add to Home Screen" hint is a real first-visit card; a user taps "Got it".
+// The "add to Home Screen" hint is a real first-visit card; a user taps "Got it". It comes 4 s after the page has loaded
+// (js/install_hint.js). An app that is ready before that had the hint come up in the middle of a check, under a finger of a
+// pinch: so a hint that is still to come is waited for.
 export async function dismissHints( page ) {
+  await page.waitForFunction( () => {
+    if ( document.querySelector( '.ih-ok' ) || localStorage.getItem( 'install_hint' ) ) return true;
+    const loaded = performance.getEntriesByType( 'navigation' )[ 0 ]?.loadEventEnd;
+    return loaded > 0 && performance.now() - loaded > 5500;
+  }, null, { timeout: 10000 } ).catch( () => {} );
   for ( const sel of [ '.ih-ok' ] ) {
     const l = page.locator( sel );
     for ( let i = 0; i < await l.count(); i ++ ) if ( await l.nth( i ).isVisible() ) { await l.nth( i ).tap().catch( () => {} ); await page.waitForTimeout( 300 ); }

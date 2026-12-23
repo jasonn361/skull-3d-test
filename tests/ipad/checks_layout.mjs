@@ -250,7 +250,7 @@ export const LAYOUT_CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const calm = async () => { await p.waitForTimeout( 900 ); await p.waitForFunction( () => { const v = window.skullApp?.viewer, still = v?.level && ! v.moving && ! v._offT && ! v.tween && ! v._planJob && ! v._ap?.anim; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 90000, polling: 200 } ); };
+      const calm = async () => { await p.waitForTimeout( 900 ); await p.waitForFunction( () => { const v = window.skullApp?.viewer, still = v?.level && ! v.moving && ! v._offT && ! v.tween && ! v._planJob && ! v._turn && ! v._ap?.anim; window.__still = still ? ( window.__still || 0 ) + 1 : 0; return window.__still >= 3; }, null, { timeout: 90000, polling: 200 } ); };
       const view = async ( layer ) => { await p.waitForFunction( ( l ) => window.skullApp?.section?.id?.includes( l ) && window.skullApp.viewer?.parts?.size > 0 && window.skullApp.viewer.level, layer, { timeout: 90000 } ); await L.waitReady( p ); await calm(); };
       // the picked part's points on the screen, and the open list's right edge
       const state = () => p.evaluate( () => {
