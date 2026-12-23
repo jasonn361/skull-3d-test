@@ -80,6 +80,7 @@ def paced(P, w, rate, may, hard):
     n, q = P.shape
     keep = may | hard[:, None]
     P = np.where(keep, P, 0)
+    P = P / P.sum(axis=1)[:, None]                                    # (to the last digit: if the shares of a held station sum to 1.00002, there is no way that fits)
     d = np.diff(P, axis=0)
     cost = 1 / np.maximum(rate, SLOWEST) * ~np.eye(q, dtype=bool)
     # (quickly done where it is within the allowance as it is: what one block gains comes from the others by their losses)
@@ -123,7 +124,7 @@ def paced(P, w, rate, may, hard):
         rb = (F * cost).sum(axis=(1, 2)) - u / FIRM + s - 1
         mu = (float((X * z).sum()) + float((F * Z).sum()) + float((s * u).sum())) / count
         big = max(1, u.max())                                         # (where there is no way within the allowance, it pulls thousands of times harder)
-        if mu < 1e-9 * big and max(np.abs(re).max(), np.abs(rs).max(), np.abs(rb).max()) < 1e-7 and max(np.abs(rd).max(), np.abs(rf).max()) < 1e-6 * big:
+        if mu < 1e-9 * big and max(np.abs(re).max(), np.abs(rs).max(), np.abs(rb).max()) < 1e-7 and max(np.abs(rd).max(), np.abs(rf).max()) < 1e-6 * big or mu < 1e-13 * big:
             break
         D = two * F / np.maximum(Z, 1e-300)
         a = net(D * cost)

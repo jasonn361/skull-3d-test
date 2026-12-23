@@ -26,6 +26,9 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 ARM_BUNDLE = (r'(artery|vein)\.(axillary|subscapular|circumflex_scapular|(anterior|posterior)_circumflex_humeral|(deep_)?brachial|basilic)_r'
               r'|nerve\.((superior|middle|inferior)_trunk|(lateral|medial|posterior)_cord|((upper|lower)_sub|supra|dorsal_)scapular'
               r'|musculocutaneous|median|ulnar|radial|axillary|medial_cutaneous_(arm|forearm))_r')
+# what lies beyond the armpit has no part of the trunk's bones, though the hanging arm lies against the chest
+ARM_BEYOND = (r'(artery|vein)\.((superior|inferior)_ulnar_collateral|(radial|middle)_collateral|radial|ulnar|\w*recurrent|\w*interosseous'
+              r'|\w*palmar\w*|\w*digital\w*|\w*metacarpal|\w*_hand|princeps_pollicis|radialis_indicis|median_(antebrachial|cubital))_r')
 SETS = {
     'lower_limb': {
         'layers': [('lower_limb_vessels', 'vessels'), ('lower_limb_nerves', 'nerves')],
@@ -47,6 +50,7 @@ SETS = {
         # of the chest wall, and the clavicle in front of it rises off it when the shoulder is lifted. (What a trunk goes
         # with its branches have to be allowed too: they start with its shares.)
         'past': [(r'.*', r'.*_l|vertebra_(t([2-9]|1\d)|l\d)|sacrum|coccyx|manubrium|sternum_body|xiphoid_process'),
+                 (ARM_BEYOND, r'rib_.*|vertebra_.*|clavicle_r'),
                  (ARM_BUNDLE + r'|vein\.cephalic_r', r'rib_([2-9]|1\d)_r'),
                  (ARM_BUNDLE + r'|(artery|vein)\.(superior_thoracic|lateral_thoracic|thoracodorsal)_r|nerve\.(long_thoracic|thoracodorsal)_r', r'clavicle_r')],
         # the scapula glides on the chest wall without a joint, and what comes from the neck or the armpit passes from the
@@ -54,9 +58,12 @@ SETS = {
         'joins': [('scapula_r', r'rib_\d+_r|vertebra_(c\d|t1)')] + [(f'rib_{i}_r', f'rib_{i + 1}_r') for i in range(1, 12)],
         'open': False,
         'far': 0.15,
-        # the two big muscles that reach from the trunk to the arm are the armpit's front and back wall: they stretch when
-        # the arm is raised, and what runs between them stays with the humerus
-        'apart': [(ARM_BUNDLE, r'muscle\.(pectoralis_major|latissimus_dorsi)_r')],
+        # the armpit's front, back and inner wall do not carry what runs through it to the arm: the two big muscles that
+        # reach from the trunk to the arm stretch when it is raised, the serratus anterior stays on the ribs, and the
+        # vessels and nerves go with the humerus and the two muscles on its side of the armpit
+        # (and two parts that the app leaves where they are when a joint moves, 2026-12-23: see the README)
+        'apart': [(ARM_BUNDLE, r'muscle\.(pectoralis_major|latissimus_dorsi|serratus_anterior)_r'),
+                  (r'.*', r'muscle\.(bicipital_aponeurosis|palmaris_longus)_r')],
     },
     'trunk': {
         'layers': [('thorax_nerves', 'nerves')],
