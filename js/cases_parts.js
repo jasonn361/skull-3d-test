@@ -86,7 +86,7 @@ const WANT = {
   },
 };
 
-export async function runPartsCases( app, { check, stage, out } ) {
+export async function runPartsCases( app, { check, stage, out, tapBox } ) {
   const { viewer, manifest, section } = app;
   const want = WANT[ section.id ];
   stage( 'parts panel' );
@@ -251,9 +251,10 @@ export async function runPartsCases( app, { check, stage, out } ) {
         [ ...byLevel.values() ].every( ( v ) => v.x.size === 1 && v.dot.size === 1 ) && [ ...heads.values() ].every( ( v ) => v.size === 1 ) && ! noSecond.length && ! noSecondGroup.length, f.columns );
     }
 
-    // 12. sizes: rows 44 px tall, eyes and chevrons 44 x 44, the card links 44 px, no text under 12 px
+    // 12. sizes: rows 44 px tall, eyes and chevrons 44 x 44, the card links 44 px (what a finger can hit: the
+    // see-through area around a small one counts), no text under 12 px
     {
-      const rect = ( e ) => e.getBoundingClientRect();
+      const rect = ( e ) => ( e.matches( '.eye, .chev, .lk' ) ? tapBox( e ) : e.getBoundingClientRect() );
       const small = [ ...root.querySelectorAll( '.tr, .eye, .chev, .lk, .part-name' ) ].filter( visible ).filter( ( e ) => {
         const r = rect( e );
         if ( e.matches( '.eye' ) ) return r.width < 41.5 || r.height < 43.5;
@@ -267,8 +268,8 @@ export async function runPartsCases( app, { check, stage, out } ) {
       test( 'every row at least 44 px tall, eyes and chevrons 44 x 44, card links 44 px, no text under 12 px, nothing wider than the drawer', ! small.length && ! tiny.length && ! wide, f.sizes );
     }
 
-    // 8. the intro lines: the first core sentence of the region's or group's card, at most two
-    //    lines, one link per card that opens it; never a memory tip in the drawer
+    // 8. the intro lines: the first core sentence of the region's or group's card, whole, one link
+    //    per card that opens it; never a memory tip in the drawer
     {
       const tipBoxes = root.querySelectorAll( '.tip, .tip-list, .tr-tip, .tree-region-note, .tree-card-row, .tr-link, .tree-home' ).length;
       const intros = [ ...ui.groups.values() ].filter( ( g ) => g.intro );
@@ -279,8 +280,8 @@ export async function runPartsCases( app, { check, stage, out } ) {
           const { box, txt, buttons, cards } = g.intro;
           // (a card with no checked sentence yet, the skull's teeth: no line, only the link)
           const first = cards.map( ( c ) => content.sentences( content.cards.get( c.id ), 'core' )[ 0 ] ).find( Boolean );
-          const lines = Math.round( txt.getBoundingClientRect().height / parseFloat( getComputedStyle( txt ).lineHeight ) );
-          if ( ! visible( box ) || box !== g.kids.firstElementChild || ( first ? txt.textContent !== first[ lang ] : ! txt.hidden ) || lines > 2 || ! buttons.every( ( x ) => visible( x.b ) ) ) bad.push( g.node.id );
+          const cut = ! txt.hidden && ( txt.scrollHeight > txt.clientHeight + 1 || txt.scrollWidth > txt.clientWidth + 1 );
+          if ( ! visible( box ) || box !== g.kids.firstElementChild || ( first ? txt.textContent !== first[ lang ] : ! txt.hidden ) || cut || ! buttons.every( ( x ) => visible( x.b ) ) ) bad.push( g.node.id );
         }
         const regions = raw.nodes.filter( ( n ) => n.card ).map( ( n ) => n.id );
         const linkIds = ( id ) => ui.groups.get( id )?.intro?.buttons.map( ( x ) => x.card.id ) || [];
@@ -298,7 +299,7 @@ export async function runPartsCases( app, { check, stage, out } ) {
         }
         const cardsOfType = [ ...content.cards.values() ].filter( ( c ) => ( c.type === 'region' || c.type === 'group' ) && ! ( want.unlinked || [] ).includes( c.id ) ).map( ( c ) => c.id );
         f.intro = { tipBoxes, intros: intros.map( ( g ) => g.node.id ), bad, ankle: linkIds( 'ankle' ), opens, closed: $( 'card' ).hidden, cardsOfType };
-        test( 'every region with a card opens with its intro (the card\'s first core sentence, two lines at most, first in the box); the ankle links its two cards; every region and group card is linked once and each link opens its card; no tip box',
+        test( 'every region with a card opens with its intro (the card\'s first core sentence, whole, first in the box); the ankle links its two cards; every region and group card is linked once and each link opens its card; no tip box',
           tipBoxes === 0 && regions.length > 0 && regions.every( ( id ) => ui.groups.get( id )?.intro ) && ! bad.length
           && ( section.id !== 'lower_limb' || J( linkIds( 'ankle' ) ) === J( [ 'region.ankle', 'tarsals' ] ) )
           && same( opens.map( ( x ) => x[ 0 ] ), cardsOfType ) && opens.every( ( x ) => x[ 1 ] ) && f.intro.closed, f.intro );

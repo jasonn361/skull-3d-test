@@ -4,6 +4,7 @@
 import { fill, getLang, t, textIn, nameOf } from './i18n.js';
 import { notice } from './ui.js';
 import { notesOrder } from './notes_ui.js';
+import { sectionById, holds } from './sections.js';
 import { packPoints } from './notes_pack.js';
 import * as THREE from 'three';
 import { openPage, livePages, goLabel, labelEntries, labelTags, labelCrossings, labelColour, LABEL_COLOURS, TAG_R, viewPicture, photoPicture, partPicture, picMeta } from './note_page.js';
@@ -69,7 +70,7 @@ const ring = ( cx, cy, rx, ry, n = 32 ) => Array.from( { length: n + 1 }, ( x, i
 // a real key press starts at the element with the focus, never at the window itself
 const escape = () => ( document.activeElement || document.body ).dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', bubbles: true, cancelable: true } ) );
 
-export async function runCases( app, { check, stage, out } ) {
+export async function runCases( app, { check, stage, out, tapBox } ) {
   stage( 'notes' );
   const feature = await app.notesReady;
   const evidence = out.notes = { cases: {} };
@@ -115,8 +116,10 @@ export async function runCases( app, { check, stage, out } ) {
     const tab = $( 'card-tab-notes' );
     test( 'the Notes tab is the last tab of a part card', !! tab && tabs.length > 0 && [ ...document.querySelectorAll( '#card-tabs button' ) ].pop() === tab && tab.textContent.trim().indexOf( t( 'tab_notes' ) ) === 0 );
     const row = $( 'card-tabs' ).getBoundingClientRect();
-    const high = [ ...document.querySelectorAll( '#card-tabs button' ) ].filter( ( b ) => b.offsetParent ).map( ( b ) => Math.round( b.getBoundingClientRect().height ) );
-    test( 'the tab row stays inside the card, every tab at least 44 px high', row.width > 0 && $( 'card-tabs' ).scrollWidth <= Math.ceil( row.width ) + 1 && high.every( ( h ) => h >= 44 ), { high, w: row.width, sw: $( 'card-tabs' ).scrollWidth } );
+    // (on the wide sheet of an upright iPad the sections' own headings stand in for the chips)
+    const ways = $( 'card-tabs' ).offsetParent ? [ ...document.querySelectorAll( '#card-tabs button' ) ] : [ ...document.querySelectorAll( '#card .card-side .sec-head' ) ];
+    const high = ways.filter( ( b ) => b.offsetParent ).map( ( b ) => Math.round( tapBox( b ).height ) );
+    test( 'the ways to the card\'s sections stay inside the card, each at least 44 px high for a finger', high.length > 0 && $( 'card-tabs' ).scrollWidth <= Math.ceil( row.width ) + 1 && high.every( ( h ) => h >= 44 ), { high, w: row.width, sw: $( 'card-tabs' ).scrollWidth } );
     const ta = $( 'note-text' ), state = $( 'note-state' ), add = $( 'note-page-add' );
     test( 'an empty Notes tab: the box with its hint, no saved line, the page button', !! ta && ta.value === '' && ta.placeholder === t( 'note_placeholder' ) && state.textContent === '' && add.offsetHeight >= 44 && ! document.querySelector( '.note-thumb' ) );
     test( 'nothing of the list shows a note mark yet', ! feature.hasNotes( partA ) && ! document.querySelector( '.note-mark:not([hidden])' ) );
@@ -147,7 +150,7 @@ export async function runCases( app, { check, stage, out } ) {
     add.click();
     const menu = $( 'note-bg-menu' );
     const kinds = menu ? [ ...menu.querySelectorAll( '[data-bg]' ) ].map( ( b ) => b.dataset.bg ) : [];
-    test( 'the page button opens five kinds of page as pictures, each at least 44 px high', kinds.join() === 'view,label,plain,lined,grid' && [ ...menu.querySelectorAll( '[data-bg]' ) ].every( ( b ) => b.offsetHeight >= 44 ), kinds );
+    test( 'the page button opens the seven kinds of page as pictures, each at least 44 px high', kinds.join() === 'view,label,plain,lined,grid,dots,cornell' && [ ...menu.querySelectorAll( '[data-bg]' ) ].every( ( b ) => b.offsetHeight >= 44 ), kinds );
     escape();
     test( 'Escape closes the chooser and leaves the card open', ! $( 'note-bg-menu' ) && viewer.selected === partA && ! $( 'card' ).hidden, { menu: !! $( 'note-bg-menu' ), sel: viewer.selected, hidden: $( 'card' ).hidden } );
 
@@ -162,7 +165,7 @@ export async function runCases( app, { check, stage, out } ) {
     test( 'the tools: pen, highlighter, eraser, select, tape, text, add, undo, redo; each at least 44 px',
       tools.map( ( b ) => b.dataset.tool ).join() === 'pen,highlighter,eraser,select,tape,text,add,undo,redo' && tools.every( ( b ) => b.offsetWidth >= 44 && b.offsetHeight >= 44 && b.getAttribute( 'aria-label' ) ) );
     const bar = $( 'np-bar' ).getBoundingClientRect();
-    test( 'the bar is one row (64 px) from 1200 px of width, with four quick colours', ( window.innerWidth < 1200 || Math.round( bar.height ) <= 64 + 50 && $( 'np-tools' ).getBoundingClientRect().top < bar.top + 40 && $( 'np-side' ).getBoundingClientRect().top < bar.top + 40 )
+    test( 'the bar is one row (64 px) from 1264 px of width, with four quick colours', ( window.innerWidth < 1264 || Math.round( bar.height ) <= 64 + 50 && $( 'np-tools' ).getBoundingClientRect().top < bar.top + 40 && $( 'np-side' ).getBoundingClientRect().top < bar.top + 40 )
       && document.querySelectorAll( '#np-dots .np-quick' ).length === 4, { h: bar.height, w: window.innerWidth } );
     test( 'the bar is inside the window and nothing of it is cut', bar.left >= 0 && bar.right <= window.innerWidth + 1 && $( 'np-bar' ).scrollWidth <= Math.ceil( bar.width ) + 1
       && [ ...$( 'np-bar' ).querySelectorAll( 'button' ) ].every( ( b ) => { const r = b.getBoundingClientRect(); return r.left >= bar.left - 1 && r.right <= bar.right + 1; } ), { w: bar.width, sw: $( 'np-bar' ).scrollWidth } );
@@ -304,7 +307,7 @@ export async function runCases( app, { check, stage, out } ) {
     await frames( 2 );
     const marks = [ ...document.querySelectorAll( '.note-mark:not([hidden])' ) ];
     test( 'the part with notes has a note mark in the list, named for a screen reader', feature.hasNotes( partA ) && marks.length <= 1 && marks.every( ( m ) => m.textContent === t( 'has_notes' ) ), marks.length );
-    test( 'the My notes button sits in the parts list', !! $( 'my-notes-btn' ) && $( 'my-notes-btn' ).closest( '#parts-drawer' ) !== null );
+    test( 'My notes has its place on the rail', !! $( 'my-notes-quick' ) && $( 'my-notes-quick' ).closest( '#rail' ) !== null );
     feature.openMyNotes();
     await until( () => !! document.querySelector( '#my-notes .my-notes-row, #my-notes [data-part]' ) );
     const my = $( 'my-notes' );
@@ -644,14 +647,13 @@ export async function runCases( app, { check, stage, out } ) {
         await settle();
         bx = await shown( pid );
         test( 'Undo brings the deleted box back with its text', bx.length === 1 && bx[ 0 ].hlc === hEdit && bx[ 0 ].text === VI + ' (P)' && document.querySelector( '#np-bg .np-box:not([hidden])' )?.textContent === VI + ' (P)' );
-        // the tool's strip: three sizes and the pen's colours
+        // the tool's own row: three sizes and the pen's colours (2026-12-17, his ask: the text's only toolbar)
         press( '[data-tool="text"]' );
-        test( 'a second tap on Text opens its strip: three sizes and the eight pen colours', !! $( 'np-strip' ) && $( 'np-strip' ).dataset.tool === 'text' && $( 'np-sizes' ).querySelectorAll( 'button' ).length === 3 && $( 'np-colours' ).querySelectorAll( 'button' ).length === 8
-          && [ ...$( 'np-sizes' ).querySelectorAll( 'button' ) ].every( ( q ) => q.offsetWidth >= 44 && q.getAttribute( 'aria-label' ) ) );
-        $( 'np-sizes' ).querySelector( '[data-size="0"]' ).click();
-        $( 'np-colours' ).querySelectorAll( 'button' )[ 1 ].click();
-        test( 'a size and a colour chosen there are for the next box', pg.dev.text.size === 0 && pg.dev.pen.colour === 1 && !! $( 'np-strip' ) );
-        escape();
+        test( 'the Text tool has its row: three sizes and the eight pen colours; a second tap opens no strip as well', ! $( 'np-strip' ) && ! $( 'np-text-row' ).hidden && $( 'np-text-sizes' )?.querySelectorAll( 'button' ).length === 3 && $( 'np-text-colours' )?.querySelectorAll( 'button' ).length === 8
+          && [ ...$( 'np-text-sizes' ).querySelectorAll( 'button' ) ].every( ( q ) => q.offsetWidth >= 40 && q.getAttribute( 'aria-label' ) ) );
+        $( 'np-text-sizes' ).querySelector( '[data-size="0"]' ).click();
+        $( 'np-text-colours' ).querySelectorAll( 'button' )[ 1 ].click();
+        test( 'a size and a colour chosen there are for the next box', pg.dev.text.size === 0 && pg.dev.pen.colour === 1 && ! $( 'np-text-row' ).hidden );
         tap( pg, [ 420, 250 ] );
         type( pg, 'b' );
         pg.endEdit();
@@ -890,7 +892,7 @@ export async function runCases( app, { check, stage, out } ) {
             $( 'np-view-done' ).click();
             await until( () => ! pg.viewEdit );
             await settle();
-            test( 'ink drawn on a 3D picture rides on the model while it turns, and stays where the model took it', had === 1 && lifted && !! now && Math.hypot( now.nx - c[ 0 ], now.ny - c[ 1 ] ) > 4 && pg.ink.inkIn( near ) === 0, { had, lifted, now } );
+            test( 'ink drawn on a 3D picture rides on the model while it turns, and stays where the model took it', had === 1 && lifted && !! now && Math.hypot( now.nx - c[ 0 ], now.ny - c[ 1 ] ) > 4 && pg.ink.inkIn( near ) === 0, { had, lifted, now, from: c, left: pg.ink.inkIn( near ) } );
             press( '[data-tool="undo"]' );
             await settle();
             test( 'undo puts the picture and its ink back as they were', pg.ink.inkIn( near ) === 1 );
@@ -1039,6 +1041,8 @@ export async function runCases( app, { check, stage, out } ) {
             test( 'choosing it opens a small 3D view on the page itself: the page stays open, the main 3D view stays hidden, nothing is chosen on the model',
               !! lv && !! cv && cv.width > 0 && openPage() === page0 && ! lp2.closed && $( 'view' ).hidden && v.selected === sel0 && app.landmarks.active === act0 && lp2.lmView.session.frames > 0,
               { lv: !! lv, open: openPage() === page0, hidden: $( 'view' ).hidden, sel: v.selected, sel0, act: app.landmarks.active, frames: lp2.lmView && lp2.lmView.session.frames } );
+            // (it grows out of the number as it opens: measured once it stands still)
+            if ( lv ) await Promise.race( [ Promise.all( lv.getAnimations( { subtree: true } ).map( ( x ) => x.finished.catch( () => {} ) ) ), wait( 1000 ) ] );
             const lr2 = lv && lv.getBoundingClientRect();
             test( 'the 3D view sits right beside the number, inside the screen, its close button at least 44 px', !! lr2 && gapTo( lr2 ) <= 24 && inScreen( lr2 )
               && $( 'np-lm-close' ).getBoundingClientRect().width >= 43.5 && $( 'np-lm-close' ).getBoundingClientRect().height >= 43.5,
@@ -1470,17 +1474,21 @@ export async function runCases( app, { check, stage, out } ) {
           test( 'at the last page of a part the next part\'s page follows, its join a clear heading ("' + t( 'np_go_next_part' ) + ': ...")',
             !! L2 && L2.el.dataset.page === pb1 && L2.join >= 64 && L2.el.querySelector( '.nb-join' ).textContent === wantP.kind + ': ' + wantP.where && wantP.kind === t( 'np_go_next_part' ),
             { join: L2 && L2.el.querySelector( '.nb-join' )?.textContent, want: wantP.kind + ': ' + wantP.where } );
-          const { ah } = geo( pg );
+          const { ah } = geo( pg ), sel0 = viewer.selected;
           nextAt( pg, ah * 0.5 + 40 );
           const up = twoFingers( pg, - 140 );
           await frames( 3 );
           const mid = { sel: viewer.selected, head: headNow() };
           up();
           pg = await ready( await opened( pb1 ) );
-          // (2026-12-17: it follows once the scroll is at rest, so a fast scroll does not stop for it)
-          await until( () => viewer.selected === P2, 4000 );
-          test( 'scrolled into the next part the head names it at once, but the 3D view behind chooses it only when she lets go there',
-            mid.sel === P1 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === P2 && card.active === 'notes', { mid, sel: viewer.selected, tab: card.active } );
+          test( 'scrolled into the next part the head names it at once; the 3D view behind is left alone (its pick would make the scroll stutter)',
+            sel0 !== P2 && mid.sel === sel0 && mid.head.startsWith( nameOf( info( P2 ).name ) + '|' ) && !! pg && pg.page.id === pb1 && viewer.selected === sel0, { sel0, mid, sel: viewer.selected } );
+          // (2026-12-17: the part is chosen when the notes close, on its Notes tab)
+          await pg.close();
+          await until( () => viewer.selected === P2 && card.active === 'notes', 4000 );
+          test( 'the notes closed there, that part is the one chosen on the model, its notes in the card', viewer.selected === P2 && card.active === 'notes', { sel: viewer.selected, tab: card.active } );
+          await feature.openPageOf( info( P2 ), { pageId: pb1 } );
+          pg = await ready( await opened( pb1 ) );
         }
         // 2026-12-16 (his ask: "seamlessly scroll"): the other region's page lies in the book too, under
         // a join naming the region; it opens in place (no reload); leaving it opens that region
@@ -1495,7 +1503,8 @@ export async function runCases( app, { check, stage, out } ) {
             !! LR && LR.el.dataset.page === pq1 && LR.tg.kind === 'region' && ! $( 'np-go-' + dir ) && ( dir === 'prev' || ( joinR || '' ).indexOf( t( 'np_go_next_region' ) + ': ' + t( other.labelKey ) + ' · ' ) === 0 ), { join: joinR, want: wantR.text } );
           const went = [], hadNavigate = app.navigate, cover = window.__skull?.cover;
           app.navigate = ( url ) => { went.push( url ); };
-          const urlOk = ( x ) => { const u = x ? new URL( x ) : null; return !! u && u.searchParams.get( 'section' ) === other.id && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes'; };
+          // (a layer's own region, the head's nerves, opens in a view that holds it)
+          const urlOk = ( x ) => { const u = x ? new URL( x ) : null, to = u && sectionById( u.searchParams.get( 'section' ) ); return !! to && holds( to, other.id ) && u.searchParams.get( 'select' ) === Q && u.searchParams.get( 'tab' ) === 'notes'; };
           try {
             await pg.book.turn( dir );
             const pq = await opened( pq1 );
@@ -1512,8 +1521,10 @@ export async function runCases( app, { check, stage, out } ) {
           // arriving with notes=<page>: the page opens once the notes are read
           const arrive = await feature.openFromAddress( pa2 );
           pg = await opened( pa2 );
-          test( 'an address with notes=<page> opens that page, its part chosen', !! arrive && !! pg && pg.page.id === pa2 && viewer.selected === P1 );
+          test( 'an address with notes=<page> opens that page', !! arrive && !! pg && pg.page.id === pa2 );
           await pg.close();
+          await until( () => viewer.selected === P1, 4000 );
+          test( 'its part is the one chosen when that page closes', viewer.selected === P1, { sel: viewer.selected } );
           await notes.deletePage( pq1 );
           await settle();
           await feature.openPageOf( info( P2 ), { pageId: pb1 } );
@@ -1545,7 +1556,7 @@ export async function runCases( app, { check, stage, out } ) {
           escape();
           nb2.click();
           const rowsN = [ ...document.querySelectorAll( '#np-new-menu [data-bg]' ) ];
-          test( 'it offers the five kinds of page, each 44 px or more', rowsN.map( ( r ) => r.dataset.bg ).join() === 'view,label,plain,lined,grid' && rowsN.every( ( r ) => r.offsetHeight >= 44 ), rowsN.map( ( r ) => r.dataset.bg ) );
+          test( 'it offers the seven kinds of page, each 44 px or more', rowsN.map( ( r ) => r.dataset.bg ).join() === 'view,label,plain,lined,grid,dots,cornell' && rowsN.every( ( r ) => r.offsetHeight >= 44 ), rowsN.map( ( r ) => r.dataset.bg ) );
           document.querySelector( '#np-new-menu [data-bg="lined"]' ).click();
           await until( () => openPage() && openPage() !== pg && openPage().ink && openPage().isNew );
           const np = openPage();

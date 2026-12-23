@@ -11,7 +11,7 @@ export async function rectusOpen( { picks, group } ) {
   const map = JSON.parse( document.querySelector( 'script[type=importmap]' ).textContent ).imports, get = ( f ) => import( new URL( map[ './js/' + f ] || './js/' + f, location.href ).href );
   const { look } = await get( 'play_view.js' ), Vec = v.camera.position.constructor;
   const RECTUS = [ 'muscle.rectus_abdominis_r', 'muscle.rectus_abdominis_l' ], front = new Vec( 0, 0, 1 );
-  const still = async () => { for ( let i = 0, n = 0; i < 100 && n < 3; i ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending && ! v._pulse ? n + 1 : 0; } };
+  const still = async () => { for ( let i = 0, n = 0; i < 100 && n < 3; i ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn && ! v.apartPending && ! v._pulse ? n + 1 : 0; } };
   const full = async () => { const b = document.getElementById( 'motion-play' ), g = document.getElementById( 'motion-range' ); if ( ! b || ! g ) return false; b.click(); await wait( 300 ); b.click(); g.value = '1'; g.dispatchEvent( new Event( 'input' ) ); await wait( 300 ); return true; };
   const rest = () => { const g = document.getElementById( 'motion-range' ); if ( g ) { g.value = '0'; g.dispatchEvent( new Event( 'input' ) ); } };
   const state = ( name ) => {

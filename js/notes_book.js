@@ -16,6 +16,7 @@ const $ = ( id ) => document.getElementById( id );
 // the joins between two pages (css px): pages of one part, a new part
 export const JOIN = { page: 44, part: 76, region: 76 };
 const STOP = 96; // the region stop (and the first / last page's band: GO_ROOM)
+const BAND_WORDS = 40; // px of a band in view from which its words show
 const MAX_PIX = 2600000; // device pixels of one page picture at most
 const ARROW = { next: '<path d="M7 10l5 5 5-5"/>', prev: '<path d="M7 14l5-5 5 5"/>' };
 const reduceMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
@@ -97,6 +98,7 @@ export class Book {
     this.band = { prev: null, next: null }; // a stop (another region) or an end (no page): its element
     this.room = null;
     this.on = false; // the book scrolls only at the page's own scale (a pinch zoom is the page alone)
+    this.headW = 0; // the width the heads between the pages were measured at
     this.inView = null; // the page mostly in view when it is not the open one: 'prev' | 'next' | null
     this.ask = 0;
     this.pullF = { prev: 0, next: 0 };
@@ -140,7 +142,7 @@ export class Book {
       if ( tg && ( tg.kind === 'page' || tg.kind === 'part' || tg.kind === 'region' ) ) {
         if ( ! this.leaf[ dir ] ) this.makeLeaf( dir, tg );
         else this.leaf[ dir ].tg = tg;
-      } else this.band[ dir ] = this.makeBand( dir, tg );
+      } else { this.band[ dir ] = this.makeBand( dir, tg ); this.fitHead( dir ); }
     }
     if ( this.carry ) { const c = this.carry; this.carry = null; if ( ! this.leaf[ c.dir ] || this.leaf[ c.dir ].tg.page !== c.page ) { c.canvas.remove(); free( c.canvas ); } }
     this.syncRoom( true );
@@ -169,6 +171,7 @@ export class Book {
     const join = dir === 'next' ? this.joinEl( kind, tg ) : this.joinEl( kind, { kind, i: pg.index || 1, name: pg.part.name, labelKey: this.go && this.go.here && this.go.here.labelKey } );
     const L = { tg, el: box, canvas: null, sheet: null, s: 0, w: 0, h: 0, join: JOIN[ kind ], joinEl: join, ready: false };
     this.leaf[ dir ] = L;
+    pg.area.append( box );
     // a Pencil or a mouse on the next page: that page opens (she meant to write there)
     box.addEventListener( 'pointerdown', ( e ) => { if ( e.pointerType !== 'touch' && L.ready ) { e.preventDefault(); this.turn( dir ); } } );
     const c = this.carry;
@@ -177,7 +180,6 @@ export class Book {
       L.label = c.label;
       this.fillLeaf( L, c.sheet, c.s, c.canvas );
     } else this.loadLeaf( L ).catch( () => {} );
-    pg.area.append( box );
     return L;
   }
   fillLeaf( L, sheet, s, canvas ) {
@@ -206,6 +208,7 @@ export class Book {
     const dir = L.el.dataset.dir;
     L.el.replaceChildren( ...( dir === 'next' ? [ L.joinEl, canvas ] : [ canvas, L.joinEl ] ) );
     L.ready = true;
+    this.fitHead( dir );
     this.syncRoom( true );
     if ( this.pg.goView ) this.place( this.pg.goView );
   }
@@ -330,6 +333,21 @@ export class Book {
     pg.area.append( band );
     return band;
   }
+  // the room of the head between two pages, and of the one over the very first page: on a narrow
+  // screen a long name takes four lines, more than the usual height
+  fitHead( dir ) {
+    const L = this.leaf[ dir ], b = this.band[ dir ];
+    const need = ( box, sel ) => { box.hidden = false; const h = box.querySelector( sel ); return h ? h.offsetHeight + 8 : 0; };
+    if ( L && L.ready ) { L.join = Math.max( JOIN[ L.tg.kind ], need( L.el, '.nb-join-head' ) ); L.joinEl.style.height = L.join + 'px'; }
+    const first = b && b.querySelector( '.np-go-first' );
+    if ( first ) {
+      // (over the very first page only GO_ROOM shows at the start: a head that needs more goes without its region,
+      // then without the line under it, which "Page 1" says as well)
+      first.classList.remove( 'short', 'alone' );
+      for ( const less of [ 'short', 'alone' ] ) if ( need( b, '.np-go-first' ) > GO_ROOM ) first.classList.add( less );
+      b.style.height = Math.max( GO_ROOM, need( b, '.np-go-first' ) ) + 'px';
+    }
+  }
   sizeOf( dir ) {
     const L = this.leaf[ dir ];
     if ( L ) return L.ready ? L.join + L.h : L.join;
@@ -351,8 +369,10 @@ export class Book {
   // every view of the sheet: the pages and bands follow it; the head names the page mostly in view
   place( v ) {
     const pg = this.pg;
+    if ( this.on && v.aw !== this.headW ) { this.headW = v.aw; this.fitHead( 'prev' ); this.fitHead( 'next' ); } // (turned, or a 3D picture beside the page)
     this.syncRoom( false, v );
     const on = this.on;
+    const vis = ( dir ) => ( this.band[ dir ] && on ? Math.max( 0, Math.min( this.sizeOf( dir ), dir === 'next' ? v.ah - ( v.oy + v.h ) : v.oy ) ) : 0 );
     for ( const dir of [ 'prev', 'next' ] ) {
       const L = this.leaf[ dir ], b = this.band[ dir ], size = this.sizeOf( dir );
       const y = dir === 'next' ? v.oy + v.h : v.oy - size;
@@ -362,10 +382,12 @@ export class Book {
         L.el.style.height = size + 'px';
         if ( L.canvas ) L.canvas.style.marginLeft = Math.round( ( v.aw - L.w ) / 2 ) + 'px';
       }
-      if ( b ) { b.hidden = ! on; b.style.transform = 'translateY(' + Math.round( y ) + 'px)'; }
+      if ( b ) {
+        b.hidden = ! on; b.style.transform = 'translateY(' + Math.round( y ) + 'px)';
+        b.classList.toggle( 'peek', vis( dir ) < BAND_WORDS );
+      }
     }
     // the pill and the quiet lines step out of a band that shows
-    const vis = ( dir ) => ( this.band[ dir ] && on ? Math.max( 0, Math.min( this.sizeOf( dir ), dir === 'next' ? v.ah - ( v.oy + v.h ) : v.oy ) ) : 0 );
     pg.wrap?.style.setProperty( '--np-go-t', Math.round( vis( 'prev' ) ) + 'px' );
     pg.wrap?.style.setProperty( '--np-go-b', Math.round( vis( 'next' ) ) + 'px' );
     // the page mostly in view

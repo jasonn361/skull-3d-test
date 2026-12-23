@@ -100,6 +100,7 @@ export async function runSelfTest( app ) {
   // every stage starts with the parts unmoved: a spread is switched off at once
   const stage = ( name ) => { viewer.setApart( false, 0 ); out.stage = name; pre.textContent = JSON.stringify( { running: name, now: Math.round( performance.now() ), date: Date.now() - Math.round( performance.timeOrigin ), frames: viewer.frameCount, trees: viewer.treesReady, level: viewer.level } ); };
   const check = ( name, pass, detail ) => { out.checks = ( out.checks || 0 ) + 1; if ( ! pass ) { out.ok = false; out.failures.push( name + ( detail ? ': ' + detail : '' ) ); } };
+  const hooks = { check, stage, out, readFrame, tapBox }; // what the case files get
   const forcedToon = new URLSearchParams( location.search ).get( 'shader' ) === 'toon';
   // the sheet's height at the first selection of the visit (checked in the stage 'card')
   viewer.on( 'select', ( id ) => { if ( id && ! ( 'firstSheet' in out ) ) out.firstSheet = app.sheet.height; } );
@@ -116,13 +117,23 @@ export async function runSelfTest( app ) {
     out.style = viewer.style;
     // what the address asked for, as the page took it (option runs read this)
     out.startState = { query: location.search, lang: app.state.lang, look: app.state.look, theme: app.state.theme, outlines: app.state.outlines, level: viewer.level, fallback: !! viewer.fallback,
-      drawer: ! document.getElementById( 'parts-drawer' ).hidden };
+      drawer: ! document.getElementById( 'parts-drawer' ).hidden, listFolded: !! app.state.listFolded, listStays: matchMedia( app.WIDE ).matches && ! matchMedia( app.FEW ).matches };
     // how many times the parts tree's rows were built once its file is in (checked in the stage 'layout')
     await app.treeReady;
     out.treeBuildsAtStart = app.tree.builds;
     out.viewNameAtStart = viewer.viewName(); // checked in the stage 'view mark'
     // the view buttons drawn as pressed at the start (checked in the stage 'layout')
     out.viewMarkAtStart = [ ...document.querySelectorAll( '#views button' ) ].filter( ( b ) => b.getAttribute( 'aria-pressed' ) === 'true' ).map( ( b ) => b.dataset.view );
+    // &stages=layout,card: only these, for work on one piece of the page (tests/ipad/README.md)
+    const only = ( new URLSearchParams( location.search ).get( 'stages' ) || '' ).split( ',' ).filter( Boolean );
+    if ( only.length ) {
+      const file = ( url ) => async () => ( await import( url ) ).runCases( app, hooks );
+      const all = { 'view mark': () => runViewMarkCases( app, check, out ), layout: () => runLayoutCases( app, check, out ), card: () => runCardCases( app, check, out ),
+        section: () => runSectionCases( app, hooks ), regions: file( './cases_regions.js' ), language: file( './cases_language.js' ),
+        features: async () => { for ( const url of app.section.caseModules || [] ) await file( url )(); }, notes: file( './notes_cases.js' ), parts: () => runPartsCases( app, hooks ) };
+      for ( const name of only ) { stage( name ); if ( all[ name ] ) await all[ name ](); else check( 'stage ' + name + ' exists', false, Object.keys( all ).join( ', ' ) ); }
+      return finish();
+    }
     // the crash guard's marker as the page found it (a marker left by an earlier visit stays: the
     // guard is off in the self-test)
     let riskAtStart = null;
@@ -517,22 +528,23 @@ export async function runSelfTest( app ) {
         const drawerOpen = () => ! $( 'parts-drawer' ).hidden;
         // the tab acts like a keyboard press here (a synthetic click has no pointer)
         const setDrawer = ( open ) => { if ( drawerOpen() !== open ) $( 'parts-tab' ).click(); };
-        const cardPlace = () => {
-          const barB = R( 'topbar' ).bottom, H = innerHeight;
-          return matchMedia( app.WIDE ).matches ? { top: barB + 8, bottom: H - 12 } : { top: barB + 140, bottom: H - 41 };
-        };
+        // (redesign) wide, the card is the window's right column; upright, a sheet on the window's bottom edge
+        // that leaves the model 140 px under the stage's top strip
+        const cardPlace = () => ( matchMedia( app.WIDE ).matches ? { top: 0, bottom: innerHeight } : { top: stripBottom() + 140, bottom: innerHeight } );
         const layoutRule = () => {
-          const bad = [], c = R( 'card' ), d = drawerOpen() ? R( 'parts-drawer' ) : null, tb = R( 'parts-tab' );
+          const bad = [], c = R( 'card' ), d = drawerOpen() ? R( 'parts-drawer' ) : null, w = matchMedia( app.WIDE ).matches;
           const inWin = ( r ) => r.left >= - 0.5 && r.top >= - 0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5;
           if ( ! inWin( c ) ) bad.push( 'card leaves the window' );
-          if ( d && ! inWin( d ) ) bad.push( 'drawer leaves the window' );
-          if ( ! inWin( tb ) ) bad.push( 'tab leaves the window' );
-          if ( d && overlap( c, d ) ) bad.push( 'card over drawer' );
-          if ( overlap( c, tb ) ) bad.push( 'card over tab' );
-          for ( const id of [ 'corner', 'topbar' ] ) {
-            if ( overlap( c, R( id ) ) ) bad.push( 'card over ' + id );
-            if ( d && overlap( d, R( id ) ) ) bad.push( 'drawer over ' + id );
-            if ( overlap( tb, R( id ) ) ) bad.push( 'tab over ' + id );
+          if ( d && ! inWin( d ) ) bad.push( 'list leaves the window' );
+          if ( d && overlap( c, d ) ) bad.push( 'card over list' );
+          if ( overlap( c, R( 'rail' ) ) ) bad.push( 'card over the rail' );
+          if ( d && overlap( d, R( 'rail' ) ) ) bad.push( 'list over the rail' );
+          // the stage's strips: the chips at its top, the views at its foot (upright the open list lies over them)
+          for ( const el of stageControls() ) {
+            const r = el.getBoundingClientRect(), name = el.id || el.className;
+            if ( ! inWin( r ) ) bad.push( name + ' leaves the window' );
+            if ( overlap( c, r ) ) bad.push( 'card over ' + name );
+            if ( d && w && overlap( d, r ) ) bad.push( 'list over ' + name );
           }
           return bad;
         };
@@ -1229,12 +1241,15 @@ export async function runSelfTest( app ) {
           viewer.requestRender();
           await home();
           let spot = null, apart = - 1;
-          for ( let y = r.top + 20; y < r.bottom - 20 && apart < 3; y += 10 ) {
-            for ( let x = r.left + 20; x < r.right - 20 && apart < 3; x += 10 ) {
+          for ( let y = r.top + 20; y < r.bottom - 20 && apart < 2; y += 10 ) {
+            for ( let x = r.left + 20; x < r.right - 20 && apart < 2; x += 10 ) {
               const id = pickFrom( dry.down, x, y );
               if ( ! id ) continue;
-              const s = ( pickFrom( dry.down, x + 4, y + 2 ) !== id ) + ( pickFrom( dry.lift, x, y ) !== id ) + ( pickFrom( dry.lift, x + 4, y + 2 ) !== id );
-              if ( s > apart ) { apart = s; spot = [ x, y ]; }
+              // (the wobble's own 4 px are judged on the teeth above; well inside the part, because the second run's
+              // camera is not quite the first one's)
+              const s = ( pickFrom( dry.lift, x, y ) !== id ) + ( pickFrom( dry.lift, x + 4, y + 2 ) !== id );
+              const steady = s > apart && [ [ - 8, 0 ], [ 8, 0 ], [ 0, - 8 ], [ 0, 8 ] ].every( ( [ dx, dy ] ) => pickFrom( dry.down, x + dx, y + dy ) === id );
+              if ( steady ) { apart = s; spot = [ x, y ]; }
             }
           }
           const g = spot ? glideTap( spot[ 0 ], spot[ 1 ] ) : null;
@@ -1650,8 +1665,10 @@ export async function runSelfTest( app ) {
             r.openStates.push( f );
             await wait( 450 ); // the menu's swallowing of the next click ends (400 ms after the press)
           }
-          check( 'with the drawer or the Display menu open: Escape ends the selection after closing them, one per press',
-            r.openStates.every( ( f ) => f.esc.presses === 1 + f.drawer + f.menu && f.esc.selected === null && f.esc.cardHidden && ! f.esc.drawer && ! f.esc.menu ), JSON.stringify( r.openStates.map( ( f ) => f.esc ) ) );
+          // (beside the rail the list is part of the page: Escape leaves it as it is; upright it lies over the stage and closes)
+          const beside = matchMedia( app.WIDE ).matches;
+          check( 'with the drawer or the Display menu open: Escape ends the selection after closing them, one per press (a list beside the rail stays)',
+            r.openStates.every( ( f ) => f.esc.presses === 1 + ( f.drawer && ! beside ) + f.menu && f.esc.selected === null && f.esc.cardHidden && f.esc.drawer === ( f.drawer && beside ) && ! f.esc.menu ), JSON.stringify( r.openStates.map( ( f ) => f.esc ) ) );
           check( 'with the drawer or the Display menu open: the card\'s X and "Hide" on the selected part close the card; the drawer stays as it was',
             r.openStates.every( ( f ) => f.x.selected === null && f.x.cardHidden && f.x.drawer === f.drawer && f.hide.selected === null && f.hide.cardHidden && f.hide.hidden && f.hide.drawer === f.drawer ), JSON.stringify( r.openStates.map( ( f ) => [ f.x, f.hide ] ) ) );
           check( 'with the drawer or the Display menu open: a tap on the selected part keeps it and its card',
@@ -2685,6 +2702,22 @@ export async function runSelfTest( app ) {
         step( 500 );
         f.afterRest = c.dampingFactor;
         for ( let i = 0; i < 3000 && viewer._wasMoving; i ++ ) step( 16.7 );
+        // a flick: where the turn ends is known at its release (viewer._endDir), whatever the frames take; the last pixels
+        // are covered in a fixed time, nothing is left of the turn, and nothing moves after it
+        const px = 2 * Math.PI / c.domElement.clientHeight, away = ( a, b ) => Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) );
+        g.ends = [ [ 16.7, 1.2, 0.3 ], [ 33.3, - 2.2, - 0.4 ], [ 100, 0.6, 0.2 ] ].map( ( [ dt, l, u ] ) => {
+          viewer.camera.position.copy( pos0 ); c.target.copy( tgt0 ); viewer.camera.lookAt( tgt0 );
+          c._sphericalDelta.set( 0, 0, 0 ); c.update();
+          c._sphericalDelta.theta = 0.1;
+          viewer._glide = { l: l * px, u: u * px, px: 0, py: 0, z: 0 };
+          viewer._wasMoving = true; viewer._frameAt = ts; viewer._gapMs = dt;
+          const want = viewer._endDir();
+          let n = 0, slow = 0;
+          for ( ; n < 3000 && ( viewer._glide || c._sphericalDelta.theta || c._sphericalDelta.phi ); n ++ ) { step( dt ); if ( ! viewer._glide ) slow ++; }
+          const end = viewer._eyeDir(), seen = viewer._gliding;
+          for ( let i = 0; i < 4; i ++ ) step( 150 );
+          return { dt, off: + away( want, end ).toFixed( 4 ), endMs: Math.round( slow * dt ), seen, later: + away( end, viewer._eyeDir() ).toFixed( 6 ) };
+        } );
         for ( const k in f ) f[ k ] = + f[ k ].toFixed( 4 );
         for ( const k of [ 'g6', 'g16', 'g100' ] ) g[ k ].turn = + g[ k ].turn.toFixed( 4 );
       } finally {
@@ -2701,6 +2734,7 @@ export async function runSelfTest( app ) {
       check( 'glide: a frame 1000 ms after the one before is damped as one of 250 ms', Math.abs( f.at1000 - ( 1 - Math.pow( 0.86, 250 / 16.7 ) ) ) < 1e-4, JSON.stringify( g ) );
       check( 'glide: the same release turns as far at 6, 16.7 and 100 ms frames (within 5 %)', turns.every( ( x ) => Math.abs( x ) > 0.2 ) && Math.max( ...turns.map( Math.abs ) ) <= 1.05 * Math.min( ...turns.map( Math.abs ) ), JSON.stringify( g ) );
       check( 'glide: with 100 ms frames the page is at rest within 1.5 s of the release', g.g100.restMs <= 1500, JSON.stringify( g ) );
+      check( 'glide: the end of a flick\'s turn is known at its release, and the view stops there at once and for good', g.ends.length === 3 && g.ends.every( ( x ) => x.off < 0.02 && x.endMs <= 600 && ! x.seen && x.later < 1e-4 ), JSON.stringify( g.ends ) );
       await untilRest( viewer );
     }
 
@@ -3081,7 +3115,6 @@ export async function runSelfTest( app ) {
   return finish();
 
   async function sectionCases() {
-    const hooks = { check, stage, out, readFrame };
     await runSectionCases( app, hooks );
     // brief 06 B4: the region picker, the Region line, the layer buttons, the search in other regions
     await ( await import( './cases_regions.js' ) ).runCases( app, hooks );
@@ -3767,6 +3800,37 @@ async function runViewMarkCases( app, check, out ) {
 // the search, the Escape order, the credits link, the 44 px targets and the new strings. Synthetic
 // events only: real touch and mouse input is checked by the 'layoutinput' scenario of
 // tools/cdp_run.py.
+// (redesign) the page's frame: the rail at the left (a phone: at the foot), the parts list beside it, the
+// model's stage with its strips (#topbar at the top, #stage-foot with the views), the card at the right
+// (wide) or as a sheet over the stage's foot (upright)
+const onPage = ( el ) => !! el && ! el.hidden && el.getClientRects().length > 0;
+const stageControls = () => [ ...document.querySelectorAll( '#topbar > *, #views' ) ].filter( ( el ) => onPage( el ) && el.offsetHeight > 0 );
+const stripBottom = () => Math.max( 0, ...[ ...document.querySelectorAll( '#topbar > *' ) ].filter( ( el ) => onPage( el ) && el.offsetHeight > 0 ).map( ( el ) => el.getBoundingClientRect().bottom ) );
+// what a finger can hit of a control: its box, and the see-through area some small ones have around it (a chip's or an
+// eye's ::after, a link's ::before)
+function tapBox( el ) {
+  const r = el.getBoundingClientRect(), b = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+  for ( const part of [ '::before', '::after' ] ) {
+    const c = getComputedStyle( el, part );
+    if ( c.content === 'none' || c.position !== 'absolute' ) continue;
+    const over = ( side ) => Math.max( 0, - ( parseFloat( c[ side ] ) || 0 ) );
+    b.left = Math.min( b.left, r.left - over( 'left' ) ); b.top = Math.min( b.top, r.top - over( 'top' ) );
+    b.right = Math.max( b.right, r.right + over( 'right' ) ); b.bottom = Math.max( b.bottom, r.bottom + over( 'bottom' ) );
+  }
+  return { ...b, width: b.right - b.left, height: b.bottom - b.top };
+}
+// a menu or a card at rest (they come in with a short movement)
+const atRest = ( el ) => Promise.race( [ Promise.all( el.getAnimations( { subtree: true } ).map( ( a ) => a.finished.catch( () => {} ) ) ), wait( 1500 ) ] );
+// the credits are a row of the Display menu: its button on the rail is in reach wherever the page is, and with the
+// menu open the row itself
+function creditsInReach( log, where ) {
+  const a = document.getElementById( where === 'menu' ? 'menu-credits' : 'btn-display' );
+  if ( where === 'menu' ) a.scrollIntoView( { block: 'nearest' } );
+  const r = a.getBoundingClientRect(), hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 ), ok = !! hit && a.contains( hit );
+  log[ where ] = ok ? a.id : ( hit ? hit.id || hit.className || hit.tagName : 'none' );
+  return ok;
+}
+
 async function runLayoutCases( app, check, out ) {
   const { viewer, manifest } = app;
   const { t, fill, textIn } = await import( './i18n.js' );
@@ -3793,60 +3857,50 @@ async function runLayoutCases( app, check, out ) {
   viewer.on( 'visibility', () => { if ( listening ) vis.n ++; } );
   const lang0 = app.state.lang;
   const setLangTo = async ( l ) => { document.querySelector( `#lang-seg button[data-lang="${ l }"]` ).click(); await nextFrame(); };
-  const creditsOk = ( where ) => {
-    const a = $( 'credits-link' ), r = rect( a );
-    const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
-    const ok = !! hit && a.contains( hit );
-    ( o.credits ||= {} )[ where ] = ok ? 'link' : ( hit ? hit.id || hit.className || hit.tagName : 'none' );
-    return ok;
-  };
+  const creditsOk = ( where ) => creditsInReach( o.credits ||= {}, where );
   const raw = await ( await fetch( 'content/skull/tree.json' ) ).json();
   try {
     await app.treeReady;
+    await Promise.race( [ Promise.all( [ app.featuresReady, app.notesReady ] ), wait( 15000 ) ] ); // (the rail's "Notes" and "Review")
     viewer.select( null );
     viewer.showAll?.();
     viewer.reset( 0 );
     land();
     await setDrawer( false );
-    check( 'credits link reachable (nothing open)', creditsOk( 'none' ), J( o.credits ) );
+    check( 'credits in reach (nothing open)', creditsOk( 'none' ), J( o.credits ) );
 
-    // ---- the top bar: one row at 810 px and wider in both languages, nothing cut off ----
-    o.topbar = {};
+    // ---- the rail and the stage's strips: in the window, nothing cut off, the six views in one row, in both languages ----
+    o.frame = {};
     for ( const l of [ 'vi', 'en' ] ) {
       await setLangTo( l );
-      const bar = $( 'topbar' ), W = document.documentElement.clientWidth;
-      const parts = [ document.querySelector( '#topbar .brand' ), $( 'views' ), $( 'btn-display' ), $( 'lang-seg' ) ].map( rect );
-      const btns = [ ...document.querySelectorAll( '#views button' ) ].map( rect );
-      const f = o.topbar[ l ] = {
-        rows: [ Math.round( Math.max( ...parts.map( ( r ) => r.top ) ) ), Math.round( Math.min( ...parts.map( ( r ) => r.bottom ) ) ) ],
-        viewTops: [ ...new Set( btns.map( ( r ) => Math.round( r.top ) ) ) ], right: Math.round( Math.max( ...parts.map( ( r ) => r.right ) ) ), W,
-        overflow: bar.scrollWidth - bar.clientWidth, height: Math.round( rect( bar ).height ),
-      };
-      const oneRow = f.rows[ 0 ] < f.rows[ 1 ] && f.viewTops.length === 1;
-      check( 'top bar: one row (' + l + '), nothing cut off or outside the window', ( W < 810 || oneRow ) && f.right <= W && f.overflow <= 0
-        && document.documentElement.scrollWidth <= W, J( f ) );
-      // Reset's spoken name and tooltip; its word and the Display button's word: shown wide and
-      // upright from 810 px, icons only under that (upright); the developer's read-out never upright
-      const reset = document.querySelector( '#views .reset' ), shown = ( el ) => el.getClientRects().length > 0 && getComputedStyle( el ).display !== 'none';
-      const g = f.words = { aria: reset.getAttribute( 'aria-label' ), title: reset.title, resetWord: shown( reset.querySelector( '.reset-word' ) ), displayWord: shown( $( 'btn-display' ).querySelector( '.display-word' ) ),
-        displayAria: $( 'btn-display' ).getAttribute( 'aria-label' ), triShown: shown( $( 'tri-count' ) ), dev: document.documentElement.classList.contains( 'dev' ) };
-      const words = wide;
-      check( 'top bar (' + l + '): Reset named "' + t( 'reset_full' ) + '"; the words of Reset and Display ' + ( words ? 'shown' : 'hidden (icons only)' ) + '; the developer read-out ' + ( wide ? 'under the title (dev=1)' : 'hidden upright' ),
-        g.aria === t( 'reset_full' ) && g.title === t( 'reset_full' ) && g.displayAria === t( 'display' ) && g.resetWord === words && g.displayWord === words && ( wide ? g.triShown === g.dev : ! g.triShown ), J( g ) );
+      const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+      const rail = [ ...document.querySelectorAll( '#rail button' ) ].filter( visible ), six = [ ...document.querySelectorAll( '#views button:not(.reset)' ) ].filter( visible );
+      const reset = document.querySelector( '#views .reset' );
+      const off = ( el ) => { const r = rect( el ); return r.left < - 0.5 || r.top < - 0.5 || r.right > W + 0.5 || r.bottom > H + 0.5; };
+      const f = o.frame[ l ] = { rail: rail.length, six: six.length, tops: [ ...new Set( six.map( ( b ) => Math.round( rect( b ).top ) ) ) ],
+        bad: [ ...rail, ...six, reset, ...stageControls() ].filter( ( el ) => off( el ) || el.scrollWidth > el.clientWidth + 1 ).map( ( el ) => el.id || el.dataset.view || el.className ),
+        page: [ document.documentElement.scrollWidth, W ] };
+      check( 'the rail, the top strip and the views (' + l + '): inside the window, nothing cut off, the six views in one row',
+        f.rail >= 5 && f.six === 6 && f.tops.length === 1 && ! f.bad.length && f.page[ 0 ] <= W, J( f ) );
+      // the spoken names; every place of the rail has its word; the developer's read-out stands in the list (dev=1)
+      const g = f.names = { aria: reset.getAttribute( 'aria-label' ), title: reset.title, display: $( 'btn-display' ).getAttribute( 'aria-label' ),
+        words: [ 'rail-home', 'rail-model', 'my-notes-quick', 'btn-review', 'btn-display' ].map( ( id ) => $( id )?.querySelector( '.rail-word' )?.textContent || '' ),
+        dev: document.documentElement.classList.contains( 'dev' ), tri: visible( $( 'tri-count' ) ) };
+      check( 'the frame (' + l + '): Reset named "' + t( 'reset_full' ) + '", Display named, a word under every place of the rail; the developer read-out only with dev=1',
+        g.aria === t( 'reset_full' ) && g.title === t( 'reset_full' ) && g.display === t( 'display' ) && g.words.every( Boolean ) && ( g.dev || ! g.tri ), J( g ) );
     }
     await setLangTo( lang0 );
 
-    // ---- the drawer starts closed (unless the address opens it); the tab in the middle of the free height ----
+    // ---- the list at the start: open beside the rail when wide (unless it was folded away), closed upright and on a phone's side ----
     {
       const q = new URLSearchParams( location.search ), asked = q.get( 'drawer' ) === '1' || q.get( 'panel' ) === 'parts';
-      const tab = $( 'parts-tab' ), tr = rect( tab ), bar = rect( $( 'topbar' ) ), corner = rect( $( 'corner' ) );
-      const f = o.tabMiddle = { start: out.startState.drawer, asked, compact: tab.classList.contains( 'compact' ), mid: Math.round( tr.top + tr.height / 2 ), want: Math.round( ( bar.bottom + corner.top ) / 2 ) };
-      check( 'drawer: closed at the start (unless drawer=1 or panel=parts); the tab in the middle of the free height', f.start === asked && ( f.compact || Math.abs( ( tr.top + tr.height / 2 ) - ( bar.bottom + corner.top ) / 2 ) <= 1 ), J( f ) );
+      const f = o.listAtStart = { open: out.startState.drawer, asked, stays: out.startState.listStays, folded: out.startState.listFolded };
+      check( 'list: at the start open beside the rail (wide, not folded away before), else closed (unless drawer=1 or panel=parts)', f.open === ( asked || ( f.stays && ! f.folded ) ), J( f ) );
       // touch-action of the panels and the model (section 12)
       const ta = ( id ) => getComputedStyle( $( id ) ).touchAction;
-      const g = o.touchAction = { tree: ta( 'parts-tree' ), body: ta( 'card-body' ), menu: ta( 'display-menu' ), view: ta( 'view' ), tab: ta( 'parts-tab' ), handle: ta( 'sheet-handle' ) };
-      check( 'touch-action: the tree, the card body and the Display menu pan-y; the model and the tab none' + ( wide ? '' : '; the sheet\'s handle none' ),
-        g.tree === 'pan-y' && g.body === 'pan-y' && g.menu === 'pan-y' && g.view === 'none' && g.tab === 'none' && ( wide || g.handle === 'none' ), J( g ) );
+      const g = o.touchAction = { tree: ta( 'parts-tree' ), body: ta( 'card-body' ), menu: ta( 'display-menu' ), view: ta( 'view' ), handle: ta( 'sheet-handle' ) };
+      check( 'touch-action: the tree, the card body and the Display menu pan-y; the model none' + ( wide ? '' : '; the sheet\'s handle none' ),
+        g.tree === 'pan-y' && g.body === 'pan-y' && g.menu === 'pan-y' && g.view === 'none' && ( wide || g.handle === 'none' ), J( g ) );
     }
 
     // ---- the view mark drawn on the buttons (aria-pressed), Reset never ----
@@ -3876,10 +3930,13 @@ async function runLayoutCases( app, check, out ) {
       const f = o.menu = {};
       btn.click();
       await nextFrame();
+      await atRest( menu );
       const mr = rect( menu ), br = rect( btn ), W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
       f.open = { hidden: menu.hidden, expanded: btn.getAttribute( 'aria-expanded' ), controls: btn.getAttribute( 'aria-controls' ), box: [ mr.left, mr.top, mr.right, mr.bottom ].map( Math.round ), btnRight: Math.round( br.right ) };
-      check( 'menu: the button opens it under itself, right-aligned, at most 320 px wide, on screen', ! menu.hidden && f.open.expanded === 'true' && f.open.controls === 'display-menu'
-        && mr.width <= 320.5 && mr.left >= 0 && mr.right <= W + 0.5 && mr.bottom <= H + 0.5 && mr.top >= br.bottom - 0.5 && ( Math.abs( mr.right - br.right ) <= 1 || mr.right >= W - 9 ), J( f.open ) );
+      // (redesign) beside its button on the rail; on a phone, where the rail is a bar at the foot, above that bar
+      const bar = matchMedia( app.PHONE ).matches;
+      check( 'menu: the button opens it ' + ( bar ? 'above the bar' : 'beside itself, at most 320 px wide' ) + ', on screen', ! menu.hidden && f.open.expanded === 'true' && f.open.controls === 'display-menu'
+        && ( bar || mr.width <= 320.5 ) && mr.left >= 0 && mr.top >= - 0.5 && mr.right <= W + 0.5 && mr.bottom <= H + 0.5 && ( bar ? mr.bottom <= br.top + 0.5 : mr.left >= br.right - 0.5 ), J( f.open ) );
       // its rows, in order, each at least 44 px; the picture view was dropped, so no row for it
       const rows = [ ...menu.querySelectorAll( '.menu-row, .menu-link' ) ].filter( visible );
       f.rows = rows.map( ( r ) => [ r.id || r.className, Math.round( rect( r ).height ) ] );
@@ -3889,7 +3946,7 @@ async function runLayoutCases( app, check, out ) {
         rows.length >= 4 && rows.every( ( r ) => rect( r ).height >= 43.5 ) && targets.every( ( b ) => rect( b ).height >= 43.5 )
         && ! f.pictureRow && $( 'menu-credits' ).getAttribute( 'href' ) === 'credits.html'
         && menu.getAttribute( 'aria-label' ) === t( 'display_menu' ), J( f ) );
-      check( 'credits link reachable (menu open)', creditsOk( 'menu' ), J( o.credits ) );
+      check( 'credits in reach (menu open)', creditsOk( 'menu' ), J( o.credits ) );
       // each setting changes and the menu stays open
       const s0 = { look: app.state.look, outlines: app.state.outlines, theme: app.state.theme };
       document.querySelector( `#look-seg button:not([data-look="${ s0.look }"])` ).click();
@@ -3978,13 +4035,13 @@ async function runLayoutCases( app, check, out ) {
         document.body.click();
         f.afterNextDown = seen.clicks - before;
         document.body.dispatchEvent( pe( 'pointerup', 5, 5 ) );
-        // the credits link: closes the menu, the press is not stopped
+        // (redesign) on another place of the rail: it only closes the menu too
         btn.click();
-        const lr = rect( $( 'credits-link' ) );
-        const cd = pe( 'pointerdown', lr.left + 5, lr.top + 5 );
-        $( 'credits-link' ).dispatchEvent( cd );
-        f.credits = { closed: menu.hidden, prevented: cd.defaultPrevented, closedByPress: app.menu.closedByPress - closed0 };
-        $( 'credits-link' ).dispatchEvent( pe( 'pointerup', lr.left + 5, lr.top + 5 ) );
+        const rb = $( 'rail-home' ), lr = rect( rb ), cd = pe( 'pointerdown', lr.left + 5, lr.top + 5 );
+        rb.dispatchEvent( cd );
+        rb.dispatchEvent( pe( 'pointerup', lr.left + 5, lr.top + 5 ) );
+        rb.click();
+        f.rail = { closed: menu.hidden, prevented: cd.defaultPrevented, page: document.documentElement.dataset.page || 'model', closedByPress: app.menu.closedByPress - closed0 };
       } finally {
         cv.removeEventListener( 'pointerdown', onCanvas );
         window.removeEventListener( 'click', onClick );
@@ -3996,31 +4053,31 @@ async function runLayoutCases( app, check, out ) {
         && f.outsideView.closed && ! f.outsideView.flying && f.outsideView.pressed !== 'true', J( [ f.outsideX, f.outsideView ] ) );
       check( 'menu: the swallowed click ends 400 ms after the pointerup, or at once at the next press', f.within400 === 0 && f.afterSwallow === 1 && f.afterNextDown === 1,
         J( [ f.within400, f.afterSwallow, f.afterNextDown ] ) );
-      check( 'menu: a press on the corner\'s credits link closes it and is not stopped', f.credits.closed && ! f.credits.prevented && f.credits.closedByPress === 6, J( f.credits ) );
+      check( 'menu: a press on another place of the rail only closes it', f.rail.closed && f.rail.prevented && f.rail.page !== 'home' && f.rail.closedByPress === 7, J( f.rail ) );
       viewer.select( null );
       land();
     }
 
-    // ---- the tab and the drawer ----
+    // ---- the list and the chip that opens it (the chip shows while the list is closed) ----
     {
-      const tab = $( 'parts-tab' ), drawer = $( 'parts-drawer' ), f = o.drawer = {};
-      const dw = wide ? ( document.documentElement.clientWidth > 1180 ? 320 : 300 ) : Math.min( 320, Math.floor( document.documentElement.clientWidth * 0.85 ) );
+      const tab = $( 'parts-tab' ), drawer = $( 'parts-drawer' ), f = o.drawer = {}, phone = matchMedia( app.PHONE ).matches;
+      const railR = phone ? 0 : Math.round( rect( $( 'rail' ) ).right ), W0 = document.documentElement.clientWidth;
+      const dw = phone ? W0 : wide ? ( W0 > 1180 ? 300 : 260 ) : Math.min( 320, Math.floor( ( W0 - railR ) * 0.85 ) );
       viewer.reset( 0 );
       land();
       const ins0 = { ...viewer.insets };
       await setDrawer( true );
       await flight();
-      const dr = rect( drawer ), tr = rect( tab ), cr = rect( $( 'corner' ) ), br = rect( $( 'topbar' ) );
-      f.open = { width: Math.round( dr.width ), dw, top: Math.round( dr.top ), barB: Math.round( br.bottom ), bottom: Math.round( dr.bottom ), cornerTop: Math.round( cr.top ),
-        tab: [ tr.left, tr.top, tr.width, tr.height ].map( Math.round ), drawerRight: Math.round( dr.right ), expanded: tab.getAttribute( 'aria-expanded' ), controls: tab.getAttribute( 'aria-controls' ),
-        label: tab.getAttribute( 'aria-label' ), left: viewer.insets.left, left0: ins0.left };
-      check( 'drawer: opened by the tab; its width; from under the top bar to 8 px above the corner row; the tab on its right edge',
-        Math.abs( dr.width - dw ) <= 1 && dr.top >= br.bottom - 0.5 && Math.abs( ( cr.top - 8 ) - dr.bottom ) <= 1.5 && Math.abs( tr.left - ( dr.right - 1 ) ) <= 1.5
+      const dr = rect( drawer );
+      f.open = { width: Math.round( dr.width ), dw, left: Math.round( dr.left ), railR, top: Math.round( dr.top ), bottom: Math.round( dr.bottom ), foot: phone ? Math.round( rect( $( 'rail' ) ).top ) : innerHeight,
+        expanded: tab.getAttribute( 'aria-expanded' ), controls: tab.getAttribute( 'aria-controls' ), label: tab.getAttribute( 'aria-label' ), inset: viewer.insets.left, inset0: ins0.left };
+      check( 'list: opened by its chip; its width; beside the rail from the window\'s top to its foot (a phone: the whole stage)',
+        Math.abs( dr.width - dw ) <= 1 && Math.abs( dr.left - railR ) <= 1 && dr.top <= 0.5 && Math.abs( dr.bottom - f.open.foot ) <= 1
         && f.open.expanded === 'true' && f.open.controls === 'parts-drawer' && f.open.label === t( 'parts_close' ), J( f.open ) );
-      // wide: the free area starts right of the drawer and its tab; upright: opening moves nothing
-      check( wide ? 'drawer (wide): left inset = drawer + tab + 6 while open' : 'drawer (upright): opening it moves nothing (left inset 0)',
-        wide ? Math.abs( viewer.insets.left - ( dw + 54 ) ) <= 0.5 && ins0.left === 0 : viewer.insets.left === 0, J( f.open ) );
-      check( 'credits link reachable (drawer open)', creditsOk( 'drawer' ), J( o.credits ) );
+      // wide: the free area starts right of the list; upright: opening moves nothing
+      check( wide ? 'list (wide): the left inset = the rail and the list while open, the rail alone while closed' : 'list (upright): opening it moves nothing (the left inset stays the rail)',
+        Math.abs( ins0.left - railR ) <= 0.5 && Math.abs( viewer.insets.left - ( wide ? railR + dw : railR ) ) <= 0.5, J( f.open ) );
+      check( 'credits in reach (drawer open)', creditsOk( 'drawer' ), J( o.credits ) );
       // upright: a framing that starts while the drawer is open frames right of it, until it closes
       if ( ! wide ) {
         document.querySelector( '#views button[data-view="front"]' ).click();
@@ -4030,7 +4087,7 @@ async function runLayoutCases( app, check, out ) {
         await setDrawer( false );
         f.upright.leftClosed = viewer.insets.left;
         check( 'drawer (upright): a view pressed while it is open frames right of it; closed, the inset is 0 again',
-          Math.abs( leftAfterView - ( dw + 54 ) ) <= 0.5 && f.upright.leftClosed === 0, J( f.upright ) );
+          phone ? leftAfterView === 0 && f.upright.leftClosed === 0 : Math.abs( leftAfterView - ( railR + dw + 6 ) ) <= 0.5 && Math.abs( f.upright.leftClosed - railR ) <= 0.5, J( f.upright ) );
         await setDrawer( true );
       }
       // wide: a picked part is framed again in the new free area when the drawer opens or closes
@@ -4045,11 +4102,11 @@ async function runLayoutCases( app, check, out ) {
         const b = outlineBox( viewer ), ins = viewer.insets, W = viewer.width, H = viewer.height;
         f.reframed = { box: [ b.x0, b.y0, b.x1, b.y1 ].map( Math.round ), ins: [ ins.left, ins.top, ins.right, ins.bottom ].map( Math.round ), W, H,
           drawerBottom: Math.round( rect( drawer ).bottom ), cardTop: $( 'card' ).offsetTop + Math.round( rect( $( 'app' ) ).top ) };
-        // upright with the card open, the drawer stops 6 px above the card's top
-        check( 'drawer (upright): with the card open it ends above the card', wide || f.reframed.drawerBottom <= f.reframed.cardTop - 5, J( f.reframed ) );
+        // upright with the card open, the list ends at the sheet's top (a phone's list is a page over it)
+        check( 'drawer (upright): with the card open it ends above the card', wide || phone || f.reframed.drawerBottom <= f.reframed.cardTop + 1, J( f.reframed ) );
         check( 'drawer: a picked part stays framed in the free area when it opens (whole skull inside, clear of the drawer when wide)',
-          b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1 && ( ! wide || ins.left > dw ), J( f.reframed ) );
-        check( 'credits link reachable (drawer and card open)', creditsOk( 'drawerCard' ), J( o.credits ) );
+          b.x0 >= ins.left - 1 && b.y0 >= ins.top - 1 && b.x1 <= W - ins.right + 1 && b.y1 <= H - ins.bottom + 1 && ( ! wide || ins.left >= railR + dw ), J( f.reframed ) );
+        check( 'credits in reach (drawer and card open)', creditsOk( 'drawerCard' ), J( o.credits ) );
         viewer.select( null );
         land();
       }
@@ -4071,12 +4128,11 @@ async function runLayoutCases( app, check, out ) {
       await setDrawer( false );
       f.closeAndTap.labelClosed = tab.getAttribute( 'aria-label' );
       check( 'drawer: the X closes it; the tab acts on a tap (within 10 px), not on a drag', byX && ! afterDrag && afterTap && f.closeAndTap.labelClosed === t( 'parts_open' ), J( f.closeAndTap ) );
-      // the tab: 48 x 148 (compact 48 x 100 under 172 px of free height), in the middle of the free height
-      const tr3 = rect( tab ), free = rect( $( 'corner' ) ).top - rect( $( 'topbar' ) ).bottom;
-      f.tab = { box: [ tr3.left, tr3.top, tr3.width, tr3.height ].map( Math.round ), free: Math.round( free ), compact: tab.classList.contains( 'compact' ) };
-      check( 'tab: 48 x 148 at the left edge (compact 48 x 100 when the free height is under 172 px), the count "' + manifest.parts.length + '"',
-        tr3.left <= 0.5 && Math.abs( tr3.width - 48 ) <= 1 && Math.abs( tr3.height - ( f.tab.compact ? 100 : 148 ) ) <= 1 && f.tab.compact === ( free < 172 )
-        && $( 'parts-count' ).textContent === String( manifest.parts.length ), J( f.tab ) );
+      // the chip: 44 px or more, at the start of the stage's top strip, with its word unless the window is narrow; the count of the parts in the list's head
+      const tr3 = rect( tab );
+      f.tab = { box: [ tr3.left, tr3.top, tr3.width, tr3.height ].map( Math.round ), railR, word: visible( tab.querySelector( '.tab-word' ) ), count: $( 'parts-count' ).textContent };
+      check( 'list: its chip at the start of the stage\'s top strip (upright: at its end), 44 px high; the count "' + manifest.parts.length + '" in the list\'s head',
+        ( wide || phone ? tr3.left >= railR && tr3.left <= railR + 16 : tr3.right >= W0 - 16 && tr3.right <= W0 ) && tr3.top >= 0 && tr3.top <= 16 && tr3.height >= 43.5 && tr3.width >= 43.5 && f.tab.count === String( manifest.parts.length ), J( f.tab ) );
     }
 
     // ---- the tree ----
@@ -4258,7 +4314,7 @@ async function runLayoutCases( app, check, out ) {
       ui.userOpen = new Set( [ 'neurocranium', 'teeth', 'teeth_upper', 'teeth_q1' ] );
       ui._applyOpen();
       const small = [ ...$( 'parts-drawer' ).querySelectorAll( 'button, .tr, input' ) ].filter( visible ).filter( ( e ) => {
-        const r = rect( e );
+        const r = tapBox( e );
         if ( e.matches( '.part-name, .tr' ) ) return r.height < 43.5;
         if ( e.matches( 'input' ) ) return r.height < 43.5;
         return r.height < 43.5 || r.width < 43.5;
@@ -4369,7 +4425,10 @@ async function runLayoutCases( app, check, out ) {
       esc(); f.push( st() );
       await settle( viewer );
       const J0 = ( s ) => [ s.menu, !! s.text, s.drawer, s.card ].map( Number ).join( '' );
-      check( 'Escape closes one thing per press: the menu, the search text (prevented), the drawer, the card', f.map( J0 ).join( ' ' ) === '1111 0111 0011 0001 0000' && prevented, J( f ) );
+      // (redesign: a list that stands beside the stage stays; one that lies over it is closed before the card)
+      const stays = wide && ! matchMedia( app.FEW ).matches;
+      check( 'Escape closes one thing per press: the menu, the search text (prevented), ' + ( stays ? 'the card (the list beside the stage stays)' : 'the drawer, the card' ),
+        f.map( J0 ).join( ' ' ) === ( stays ? '1111 0111 0011 0010 0010' : '1111 0111 0011 0001 0000' ) && prevented, J( f ) );
     }
 
     // ---- the keep-hint line opens the drawer and scrolls the tree to the selected part ----
@@ -4428,11 +4487,11 @@ async function runLayoutCases( app, check, out ) {
       check( 'live regions: the hint and the notice are role=status, polite', J( g.hint ) === J( [ 'status', 'polite' ] ) && J( g.notice ) === J( [ 'status', 'polite' ] ), J( g ) );
     }
 
-    // ---- 44 px targets in the top bar and on the tab ----
+    // ---- 44 px targets on the rail and the stage's strips ----
     {
-      const small = [ ...document.querySelectorAll( '#topbar button, #parts-tab' ) ].filter( visible ).filter( ( e ) => rect( e ).height < 43.5 || rect( e ).width < 43.5 )
+      const small = [ ...document.querySelectorAll( '#topbar button, #rail button, #views button' ) ].filter( visible ).filter( ( e ) => tapBox( e ).height < 43.5 || tapBox( e ).width < 43.5 )
         .map( ( e ) => ( e.id || e.dataset.view || e.dataset.lang || e.className ) + ' ' + Math.round( rect( e ).width ) + 'x' + Math.round( rect( e ).height ) );
-      check( 'top bar buttons and the tab at least 44 x 44', ! small.length, small.join( '; ' ) );
+      check( 'the buttons of the rail, the top strip and the views at least 44 x 44', ! small.length, small.join( '; ' ) );
     }
 
     // ---- every new string in both languages ----
@@ -4500,24 +4559,22 @@ async function runCardCases( app, check, out ) {
   // the tip box's "More" of the card shown now (js/tips_view.js); it opens and closes per card
   const tipToggle = () => document.querySelector( '#card .tipbox-more-toggle' );
   const setTip = ( open ) => { const b = tipToggle(); if ( b && ( b.getAttribute( 'aria-expanded' ) === 'true' ) !== open ) b.click(); };
-  const barB = () => R( 'topbar' ).bottom;
+  const barB = stripBottom;
   const overlap = ( a, b ) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
   const inside = ( r, c ) => r.top >= c.top - 1 && r.bottom <= c.bottom + 1 && r.left >= c.left - 1 && r.right <= c.right + 1 && r.height > 0;
   const visible = ( el ) => !! el && el.getClientRects().length > 0 && R( el ).height > 0;
   const coarse = matchMedia( '(hover: none), (pointer: coarse)' ).matches;
-  const creditsOk = ( where ) => {
-    const a = $( 'credits-link' ), r = R( a );
-    const hit = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
-    const ok = !! hit && a.contains( hit );
-    ( o.credits ||= {} )[ where ] = ok ? 'link' : ( hit ? hit.id || hit.className || hit.tagName : 'none' );
-    return ok;
-  };
-  // the four buttons and the line under them: inside the card and the window, no label cut, no
+  const creditsOk = ( where ) => creditsInReach( o.credits ||= {}, where );
+  // the buttons that show and the line under them (where it shows): inside the card and the window, no label cut, no
   // text under 13 px, 44 px high (the line: 44 px on a touch screen)
+  // (the open sheet scrolls as one, "content first": the line at its end is measured scrolled into view)
   const controlsBad = () => {
     const c = R( card ), bad = [];
-    for ( const b of [ ...btns, hint ] ) {
+    for ( const b of [ ...btns, hint ].filter( visible ) ) {
+      const at = card.scrollTop;
+      if ( b === hint ) b.scrollIntoView( { block: 'nearest' } );
       const r = R( b );
+      card.scrollTop = at;
       if ( ! inside( r, c ) || r.bottom > innerHeight + 0.5 || r.top < 0 ) bad.push( b.id + ' outside' );
       if ( b !== hint && b.scrollWidth > b.clientWidth + 0.5 ) bad.push( b.id + ' cut' );
       if ( parseFloat( getComputedStyle( b ).fontSize ) < 13 ) bad.push( b.id + ' text under 13 px' );
@@ -4533,7 +4590,7 @@ async function runCardCases( app, check, out ) {
   // a spot of the canvas with no part under it, in the free area and clear of every panel
   const emptySpot = () => {
     const r = R( viewer.canvas ), ins = viewer.insets;
-    const panels = [ 'card', 'parts-drawer', 'parts-tab', 'topbar', 'corner' ].map( $ ).filter( visible ).map( R );
+    const panels = [ ...[ 'card', 'parts-drawer', 'rail', 'spread-amount' ].map( $ ).filter( visible ), ...stageControls() ].map( R );
     for ( const [ fx, fy ] of [ [ 0.1, 0.1 ], [ 0.9, 0.1 ], [ 0.1, 0.9 ], [ 0.9, 0.9 ], [ 0.5, 0.04 ], [ 0.04, 0.5 ], [ 0.96, 0.5 ] ] ) {
       const x = r.left + ins.left + fx * ( r.width - ins.left - ins.right ), y = r.top + ins.top + fy * ( r.height - ins.top - ins.bottom );
       if ( viewer.pick( x, y ) === null && ! panels.some( ( p ) => x >= p.left && x <= p.right && y >= p.top && y <= p.bottom ) ) return [ x, y ];
@@ -4605,26 +4662,26 @@ async function runCardCases( app, check, out ) {
       for ( const l of [ 'vi', 'en' ] ) {
         await setLangTo( l );
         await still();
-        const tops = [ ...new Set( btns.map( ( b ) => Math.round( R( b ).top ) ) ) ];
+        const four = btns.slice( 0, 4 ), tops = [ ...new Set( four.map( ( b ) => Math.round( R( b ).top ) ) ) ];
         f.langs[ l ] = { bad: controlsBad(), rows: tops.length, twoRows: document.querySelector( '#card .card-actions' ).classList.contains( 'two-rows' ),
           widths: btns.map( ( b ) => [ b.scrollWidth, b.clientWidth ] ) };
       }
       await setLangTo( lang0 );
       const rowsOk = ( l ) => ( wide ? f.langs[ l ].rows === 2 : f.langs[ l ].rows === ( f.langs[ l ].twoRows ? 2 : 1 ) );
       check( 'card: Hide, Only this, Spread apart, Show all (third: spread); every label whole, 13 px or more, 44 px high, inside the card, in both languages; '
-        + ( wide ? 'two rows of two' : 'one row when they fit' ), J( f.order ) === J( [ 'btn-hide', 'btn-isolate', 'btn-apart', 'btn-showall' ] )
+        + ( wide ? 'two rows of two' : 'one row when they fit' ), J( f.order.slice( 0, 4 ) ) === J( [ 'btn-hide', 'btn-isolate', 'btn-apart', 'btn-showall' ] )
         && ! f.langs.vi.bad.length && ! f.langs.en.bad.length && rowsOk( 'vi' ) && rowsOk( 'en' ) && ( wide || innerWidth < 700 || ! f.langs.vi.twoRows ), J( f ) );
     }
 
     if ( wide ) {
       // ---- wide: the side card, its fold, the auto-fold ----
-      const W = innerWidth, H = innerHeight, cw = Math.min( 440, Math.max( 340, 0.34 * W ) );
+      const W = innerWidth, H = innerHeight, cw = parseFloat( getComputedStyle( document.documentElement ).getPropertyValue( '--card-w' ) ), low = matchMedia( app.FEW ).matches;
       {
         const c = R( card );
-        const f = o.side = { card: [ c.left, c.top, c.right, c.bottom, c.width ].map( Math.round ), cw: Math.round( cw ), barB: Math.round( barB() ), ins: { ...viewer.insets } };
-        check( 'side card (wide): from under the top bar to 12 px above the bottom, clamp(340, 34vw, 440) wide; right inset = card + 12',
-          Math.abs( c.width - cw ) <= 1 && Math.abs( c.bottom - ( H - 12 ) ) <= 1 && c.top >= barB() && c.top <= barB() + 12 && Math.abs( c.right - ( W - 12 ) ) <= 1
-          && Math.abs( viewer.insets.right - ( cw + 12 ) ) <= 1.5, J( f ) );
+        const f = o.side = { card: [ c.left, c.top, c.right, c.bottom, c.width ].map( Math.round ), cw: Math.round( cw ), ins: { ...viewer.insets } };
+        // (redesign) the window's right column, 31.5 % of its width but 320 to 420 px; the stage ends at its left edge
+        check( 'side card (wide): the window\'s right column from top to bottom, 320 to 420 px wide; right inset = the card',
+          Math.abs( c.width - cw ) <= 1 && cw >= 320 && cw <= 420 && c.top <= 0.5 && Math.abs( c.bottom - H ) <= 1 && Math.abs( c.right - W ) <= 1 && Math.abs( viewer.insets.right - cw ) <= 1.5, J( f ) );
       }
       // the user's fold: the chevron; a box of the head, the buttons and the line; the inset 0; framed again
       {
@@ -4632,16 +4689,15 @@ async function runCardCases( app, check, out ) {
         foldBtn.click();
         await flight();
         await still();
-        const c = R( card ), hr = R( hint );
-        const f = o.fold = { folded: card.classList.contains( 'folded' ), body: visible( body ), top: [ Math.round( top0 ), Math.round( c.top ) ], bottom: Math.round( c.bottom ), hintBottom: Math.round( hr.bottom ),
+        const c = R( card ), hr = R( document.querySelector( '#card .card-actions' ) );
+        const f = o.fold = { folded: card.classList.contains( 'folded' ), body: visible( body ), top: [ Math.round( top0 ), Math.round( c.top ) ], bottom: Math.round( c.bottom ), buttonsBottom: Math.round( hr.bottom ),
           right: viewer.insets.right, expanded: foldBtn.getAttribute( 'aria-expanded' ), label: foldBtn.getAttribute( 'aria-label' ) === t( 'card_unfold' ), bad: controlsBad(), outline: outlineIn() };
-        check( 'side card: the chevron folds it to its head, buttons and line (at the top, the body gone), right inset 0, the part framed again in the wider area',
-          f.folded && ! f.body && Math.abs( c.top - top0 ) <= 1 && c.bottom - hr.bottom <= 16 && f.right === 0 && f.expanded === 'false' && f.label && ! f.bad.length && f.outline.ok, J( f ) );
+        check( 'side card: the chevron folds it to its head and buttons (a box at the top right, the body gone), right inset 0, the part framed again in the wider area',
+          f.folded && ! f.body && c.top >= top0 && c.top - top0 <= 16 && c.right <= W && c.width <= 340.5 && c.bottom - hr.bottom <= 16 && f.right === 0 && f.expanded === 'false' && f.label && ! f.bad.length && f.outline.ok, J( f ) );
         // the fold is for this visit only: nothing new in the saved settings
         const savedKeys = Object.keys( JSON.parse( app.savedSettings || '{}' ) );
-        check( 'side card: the fold is not saved (the saved settings hold only lang, look, outlines, theme, tipOpen, open)',
-          savedKeys.every( ( k ) => [ 'lang', 'look', 'outlines', 'theme', 'tipOpen', 'open' ].includes( k ) ), J( savedKeys ) );
-        check( 'credits link reachable (side card folded)', creditsOk( 'folded' ), J( o.credits ) );
+        check( 'side card: the fold is not saved (no key of its own among the saved settings)', ! savedKeys.some( ( k ) => /card|fold$/i.test( k ) ), J( savedKeys ) );
+        check( 'credits in reach (side card folded)', creditsOk( 'folded' ), J( o.credits ) );
         const e = await emptyTap( 'folded' );
         check( 'a tap on empty space keeps the folded card folded and everything else', ! e, e );
         // the user's fold lasts for the visit: another part, the card closed and opened again
@@ -4657,51 +4713,50 @@ async function runCardCases( app, check, out ) {
         await flight();
         const g = o.unfold = { kept: [ a1, a2 ], folded: card.classList.contains( 'folded' ), right: viewer.insets.right, expanded: foldBtn.getAttribute( 'aria-expanded' ) };
         check( 'side card: the user\'s fold stays for another part and a card opened again; a tap on the name opens it (inset back)',
-          a1 && a2 && ! g.folded && Math.abs( g.right - ( cw + 12 ) ) <= 1.5 && g.expanded === 'true', J( g ) );
+          a1 && a2 && ! g.folded && Math.abs( g.right - cw ) <= 1.5 && g.expanded === 'true', J( g ) );
       }
-      // the auto-fold at this width, from the numbers (free = W - (drawer + 54) - (card + 12))
+      // the auto-fold at this width, from the numbers (free = the window less the rail, the list and the card)
       {
-        const dw = W > 1180 ? 320 : 300, free = W - ( dw + 54 ) - ( cw + 12 );
+        const free = W - R( 'rail' ).right - ( matchMedia( app.PHONE ).matches ? W : W > 1180 ? 300 : 260 ) - cw;
         await setDrawer( true );
         await flight();
         const f = o.autoFold = { W, free: Math.round( free ), folds: free < 340, folded: card.classList.contains( 'folded' ), right: viewer.insets.right };
         check( 'side card: auto-fold at ' + W + ' px (free width ' + Math.round( free ) + ': ' + ( free < 340 ? 'folded' : 'not folded' ) + ')', f.folded === f.folds, J( f ) );
-        check( 'credits link reachable (drawer and side card open)', creditsOk( 'drawerSide' ), J( o.credits ) );
+        check( 'credits in reach (drawer and side card open)', creditsOk( 'drawerSide' ), J( o.credits ) );
         await setDrawer( false );
       }
     } else {
       // ---- upright: the sheet ----
       const W = innerWidth, H = innerHeight;
       check( 'sheet: the first selection of the visit opened it at half', out.firstSheet === 'half', J( out.firstSheet ) );
+      // (redesign) from the rail to the window's right edge, on the window's foot (a phone: on the bar); the views stand on it
+      const phone = matchMedia( app.PHONE ).matches, foot = phone ? Math.round( R( 'rail' ).top ) : H, side = phone ? 0 : Math.round( R( 'rail' ).right );
       const place = ( tag ) => {
-        const c = R( card ), hs = app.sheet.heights(), name = app.sheet.height;
-        return { tag, name, hs, c: [ c.left, c.top, c.right, c.bottom ].map( Math.round ), h: card.offsetHeight, bottomInset: Math.round( viewer.insets.bottom ),
-          ok: Math.abs( c.left - 12 ) <= 1 && Math.abs( c.right - ( W - 12 ) ) <= 1 && Math.abs( c.bottom - ( H - 41 ) ) <= 1 && !! hs && Math.abs( card.offsetHeight - hs[ name ] ) <= 1
-            && Math.abs( viewer.insets.bottom - ( H - c.top + 6 ) ) <= 1.5 };
+        const c = R( card ), hs = app.sheet.heights(), name = app.sheet.height, v = onPage( $( 'views' ) ) ? R( 'views' ) : null;
+        return { tag, name, hs, c: [ c.left, c.top, c.right, c.bottom ].map( Math.round ), h: card.offsetHeight, views: v && [ v.top, v.bottom ].map( Math.round ), bottomInset: Math.round( viewer.insets.bottom ),
+          ok: Math.abs( c.left - side ) <= 1 && Math.abs( c.right - W ) <= 1 && Math.abs( c.bottom - foot ) <= 1 && !! hs && Math.abs( card.offsetHeight - hs[ name ] ) <= 1
+            && ( ! v || v.bottom <= c.top + 0.5 ) && Math.abs( viewer.insets.bottom - ( H - ( v ? v.top : c.top ) + 6 ) ) <= 1.5 };
       };
-      const corner = () => {
-        const k = R( 'corner' ), c = R( card );
-        return ! overlap( k, c ) && k.bottom <= H + 0.5 && k.top >= c.bottom - 0.5;
-      };
+      // the stage's strips and the rail keep clear of the sheet at every height
+      const clear = () => { const c = R( card ); return ! overlap( R( 'rail' ), c ) && stageControls().every( ( el ) => ! overlap( R( el ), c ) ); };
       let tallNow = false;
       // half: content-sized ("at most"), two columns when 700 px wide, the model's bottom inset from it
       {
         const p = place( 'half' ), hs = p.hs;
-        // the section card's Overview: its first column (name facts, tip box, sentences), its second (the fact lines)
-        const colA = document.querySelector( '#card .section-overview-info' ), colB = document.querySelector( '#card .section-overview-facts' );
-        const facts = colA ? R( colA ) : R( 'card-facts' ), tip = colB ? R( colB ) : facts;
-        const f = o.half = { ...p, two: card.classList.contains( 'two-col' ), cols: [ Math.round( facts.right ), Math.round( tip.left ) ], scroll: [ body.scrollHeight, body.clientHeight ], half46: Math.round( H / 3 ) };
+        // (redesign) the overview at the left, the open section (Landmarks, Relations or Notes) at the right
+        const colA = document.querySelector( '#card .card-main' ), colB = document.querySelector( '#card .card-side' );
+        const f = o.half = { ...p, two: card.classList.contains( 'two-col' ), cols: [ colA, colB ].map( ( e ) => ( visible( e ) ? [ R( e ).left, R( e ).right ].map( Math.round ) : null ) ), scroll: [ body.scrollHeight, body.clientHeight ], half46: phone ? hs.half : Math.round( H / 3 ) };
         card.classList.add( 'measuring' ); // the card's own height, set by its content
         f.natural = card.offsetHeight;
         card.classList.remove( 'measuring' );
-        check( 'sheet: at half, 12 px from each side, 41 px above the bottom; the model\'s bottom inset from its settled height', p.name === 'half' && p.ok, J( f ) );
+        check( 'sheet: at half, from the rail to the window\'s edge, on its foot; the views on it; the model\'s bottom inset above the views', p.name === 'half' && p.ok, J( f ) );
         // a card longer than 46 % (the section card's Overview) already has tall; a short one has not
         tallNow = hs.tall !== null;
         check( 'sheet: heights are "at most": half no taller than its content and than a third of the height; tall only when the content is longer than half (' + ( tallNow ? 'long' : 'short' ) + ' card)',
           hs.peek < hs.half && hs.half <= f.half46 + 1 && hs.half <= f.natural + 1
           && ( tallNow ? Math.abs( hs.half - f.half46 ) <= 1 && f.natural > f.half46 : body.scrollHeight <= body.clientHeight + 1 ), J( f ) );
-        check( 'sheet: two columns (the name, tip and sentences left, the fact lines right) when at least 700 px wide', card.offsetWidth < 700 ? ! f.two : f.two && ( ! colB || f.cols[ 1 ] > f.cols[ 0 ] ), J( f ) );
-        check( 'sheet: the corner strip is under the sheet, never under it; credits reachable (half)', corner() && creditsOk( 'half' ), J( o.credits ) );
+        check( 'sheet: two columns (the overview left, the open section right) when at least 700 px wide', card.offsetWidth < 700 ? ! f.two : f.two && !! f.cols[ 0 ] && ( ! f.cols[ 1 ] || f.cols[ 1 ][ 0 ] >= f.cols[ 0 ][ 1 ] - 1 ), J( f ) );
+        check( 'sheet: the rail and the stage\'s strips keep clear of it; credits in reach (half)', clear() && creditsOk( 'half' ), J( o.credits ) );
         const e = await emptyTap( 'half' );
         check( 'a tap on empty space with the sheet at half changes nothing', ! e, e );
       }
@@ -4712,7 +4767,7 @@ async function runCardCases( app, check, out ) {
         const p = place( 'peek' );
         const f = o.peek = { ...p, body: visible( body ), bad: controlsBad(), expanded: foldBtn.getAttribute( 'aria-expanded' ), label: foldBtn.getAttribute( 'aria-label' ) === t( 'card_unfold' ) };
         check( 'sheet: the chevron takes it to peek: no body; the four buttons and the keep-hint line in view', p.name === 'peek' && p.ok && ! f.body && ! f.bad.length && f.expanded === 'false' && f.label, J( f ) );
-        check( 'sheet: the corner strip and credits at peek', corner() && creditsOk( 'peek' ), J( o.credits ) );
+        check( 'sheet: the rail, the strips and the credits at peek', clear() && creditsOk( 'peek' ), J( o.credits ) );
         const e = await emptyTap( 'peek' );
         check( 'a tap on empty space with the sheet at peek changes nothing', ! e, e );
         // the height used last is kept for the next part (never taller than half)
@@ -4739,18 +4794,16 @@ async function runCardCases( app, check, out ) {
         body.append( long );
         window.dispatchEvent( new Event( 'resize' ) );
         await nextFrame();
-        const hs = app.sheet.heights(), tallWant = Math.round( H - 41 - barB() - 140 );
-        const f = o.long = { hs, half46: Math.round( H / 3 ), tallWant, name: app.sheet.height };
+        const hs = app.sheet.heights(), views = $( 'views' ).offsetHeight + 18, tallWant = Math.round( foot - barB() - ( phone ? 120 : 140 + views ) );
+        const f = o.long = { hs, half46: phone ? hs.half : Math.round( H / 3 ), tallWant, name: app.sheet.height };
         keyTap( handle );
         await still();
-        const c = R( card ), tab = $( 'parts-tab' );
-        f.tall = { ...place( 'tall' ), top: Math.round( c.top ), want: Math.round( barB() + 140 ), bad: controlsBad(), scrolls: body.scrollHeight > body.clientHeight + 1, compact: tab.classList.contains( 'compact' ),
-          tabClear: R( tab ).bottom <= c.top + 0.5 };
-        check( 'sheet: with a long body, half is a third of the height and tall\'s top 140 px under the top bar; the body scrolls, the buttons and the line stay',
+        const c = R( card );
+        f.tall = { ...place( 'tall' ), top: Math.round( c.top ), want: Math.round( foot - tallWant ), bad: controlsBad(), scrolls: [ body, card ].some( ( e ) => e.scrollHeight > e.clientHeight + 1 ) };
+        check( 'sheet: with a long body, half is a third of the height and tall leaves the model 140 px between the strip and the views; the body scrolls, the buttons and the line stay',
           Math.abs( hs.half - f.half46 ) <= 1 && Math.abs( hs.tall - tallWant ) <= 1 && f.name === 'half' && f.tall.name === 'tall' && f.tall.ok && Math.abs( c.top - f.tall.want ) <= 1
           && ! f.tall.bad.length && f.tall.scrolls, J( f ) );
-        check( 'tab: compact (and clear of the sheet) when the sheet is tall', f.tall.compact && f.tall.tabClear, J( f.tall ) );
-        check( 'sheet: the corner strip and credits when tall', corner() && creditsOk( 'tall' ), J( o.credits ) );
+        check( 'sheet: the rail, the strips and the credits when tall', clear() && creditsOk( 'tall' ), J( o.credits ) );
         const e = await emptyTap( 'tall' );
         check( 'a tap on empty space with the sheet tall changes nothing', ! e, e );
         viewer.select( 'frontal_bone' );
@@ -4963,7 +5016,7 @@ async function runCardCases( app, check, out ) {
       const lang = row( 'lang' );
       await setLangTo( lang0 );
       check( 'spread: a view button and the language change nothing of it (button still "Put back")', view && lang && rows.view.on && rows.lang.on, J( [ rows.view, rows.lang ] ) );
-      check( 'credits link reachable (spread)', creditsOk( 'spread' ), J( o.credits ) );
+      check( 'credits in reach (spread)', creditsOk( 'spread' ), J( o.credits ) );
       // nothing selected: the button off; greyed with stress copies
       viewer.select( null );
       await flight();

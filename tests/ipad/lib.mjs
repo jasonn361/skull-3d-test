@@ -38,7 +38,7 @@ export function serve( root ) {
 }
 
 export const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
-export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 } };
+export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 }, phone: { width: 390, height: 844 }, phone_side: { width: 844, height: 390 } };
 // GPU-less machines (the cloud) draw WebGL with SwiftShader; a real GPU can be used with --gpu
 export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
 
@@ -90,8 +90,15 @@ export async function waitReady( page ) {
   await page.waitForTimeout( 2000 );
 }
 
-// The "add to Home Screen" hint is a real first-visit card; a user taps "Got it".
+// The "add to Home Screen" hint is a real first-visit card; a user taps "Got it". It comes 4 s after the page has loaded
+// (js/install_hint.js). An app that is ready before that had the hint come up in the middle of a check, under a finger of a
+// pinch: so a hint that is still to come is waited for.
 export async function dismissHints( page ) {
+  await page.waitForFunction( () => {
+    if ( document.querySelector( '.ih-ok' ) || localStorage.getItem( 'install_hint' ) ) return true;
+    const loaded = performance.getEntriesByType( 'navigation' )[ 0 ]?.loadEventEnd;
+    return loaded > 0 && performance.now() - loaded > 5500;
+  }, null, { timeout: 10000 } ).catch( () => {} );
   for ( const sel of [ '.ih-ok' ] ) {
     const l = page.locator( sel );
     for ( let i = 0; i < await l.count(); i ++ ) if ( await l.nth( i ).isVisible() ) { await l.nth( i ).tap().catch( () => {} ); await page.waitForTimeout( 300 ); }
@@ -102,6 +109,54 @@ export async function visible( page, sel ) {
   const l = page.locator( sel ), n = await l.count();
   for ( let i = 0; i < n; i ++ ) if ( await l.nth( i ).isVisible().catch( () => false ) ) return l.nth( i );
   return null;
+}
+
+// ---- where the page keeps its main buttons
+// The parts list: open or closed. Its own button stands on the stage while it is closed, its X inside it.
+export async function setList( page, open ) {
+  if ( await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) === open ) return;
+  await page.tap( open ? '#parts-tab' : '#drawer-close', { timeout: 10000 } ); await page.waitForTimeout( 600 );
+}
+// The region picker: its button is the head of the parts list
+export async function openRegions( page ) { await setList( page, true ); await page.tap( '#section-btn' ); await page.waitForTimeout( 900 ); }
+// The region picker's rows tapped in turn, then "Show"; the list is closed again where it lies over the model (upright)
+export async function pickRegions( page, regions ) {
+  await openRegions( page );
+  for ( const r of regions ) { await page.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await page.waitForTimeout( 400 ); }
+  await page.tap( '.picker-go' ); await page.waitForTimeout( 300 );
+  const { width, height } = page.viewportSize();
+  if ( width < height ) await setList( page, false ).catch( () => {} );
+}
+// The card's sections (overview, landmarks, relations, notes): a row of chips over them; on the wide sheet of an
+// upright iPad, where the overview stands beside the others, each section's own heading instead.
+export async function cardTabs( page ) {
+  return page.evaluate( () => { const shown = ( e ) => !! e && e.getClientRects().length > 0;
+    return [ ...document.querySelectorAll( '[id^=card-tab-]' ) ].filter( ( b ) => shown( b ) || shown( document.getElementById( b.id.replace( '-tab-', '-sec-' ) ) ) )
+      .map( ( b ) => ( { id: b.id.replace( 'card-tab-', '' ), name: b.textContent.trim() } ) ); } );
+}
+export async function openCardTab( page, id, wait = 700 ) {
+  const head = page.locator( '#card-sec-' + id );
+  if ( await page.locator( '#card-tab-' + id ).isVisible().catch( () => false ) || ! await head.isVisible().catch( () => false ) ) await page.tap( '#card-tab-' + id, { timeout: 15000 } );
+  else if ( await head.getAttribute( 'aria-expanded' ) !== 'true' ) await head.tap( { timeout: 15000 } );
+  await page.waitForTimeout( wait );
+}
+// The language: a menu on the rail; on a phone in the Display menu
+export async function setLanguage( page, lang ) {
+  await page.tap( await page.locator( '#btn-lang' ).isVisible() ? '#btn-lang' : '#btn-display' ); await page.waitForTimeout( 400 );
+  await page.locator( '#lang-seg button[data-lang="' + lang + '"]' ).tap(); await page.waitForTimeout( 1500 );
+}
+
+// the message that a newer version is live (js/update_check.js): the page is told of one
+export async function newVersion( page ) {
+  await page.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
+  await page.evaluate( () => window.skullApp.update.check() );
+  await page.unroute( '**/index.html' );
+}
+// The review, shut: its X steps back one place at a time (the answers of a test, then the dashboard, then the page)
+export async function closeReview( page ) {
+  for ( let i = 0; i < 4 && await page.evaluate( () => ! document.getElementById( 'review-panel' )?.hidden ); i ++ ) {
+    await page.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await page.waitForTimeout( 400 );
+  }
 }
 
 // ---- touch gestures (Chrome DevTools touch events: real touchstart/move/end and pointer events)
@@ -159,6 +214,25 @@ export async function diff( page, a, b ) {
     for ( let i = 0; i < da.length; i += 4 ) if ( Math.abs( da[ i ] - db[ i ] ) + Math.abs( da[ i + 1 ] - db[ i + 1 ] ) + Math.abs( da[ i + 2 ] - db[ i + 2 ] ) > 40 ) n ++;
     return n / ( da.length / 4 );
   }, [ a, b ] );
+}
+// a fill-in page with its answers shown: the numbers of the lines to write on that cannot be told from the paper (each
+// line lies just above its answer; it is looked for right of the words)
+export async function faintLines( page ) {
+  return page.evaluate( async ( s ) => {
+    const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = 'data:image/png;base64,' + s; } );
+    const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const g = c.getContext( '2d' ); g.drawImage( im, 0, 0 );
+    const light = ( x, y ) => { const d = g.getImageData( x, y, 1, 1 ).data; return ( d[ 0 ] + d[ 1 ] + d[ 2 ] ) / 3; };
+    const out = [], paper = document.getElementById( 'np-wrap' );
+    document.querySelectorAll( '.np-label-answer' ).forEach( ( a, i ) => {
+      const r = a.getBoundingClientRect(), k = r.width / parseFloat( a.style.width ), x = Math.round( r.left + r.width * 0.9 ), y = r.top - 2.5 * k;
+      if ( y < 10 || y > innerHeight - 10 || x > innerWidth - 2 || ! paper.contains( document.elementFromPoint( x, y ) ) ) return;
+      const bare = light( x, Math.round( y - 9 * k ) );
+      let d = 0;
+      for ( let yy = Math.floor( y - 3 * k ); yy <= Math.ceil( y + 2 * k ); yy ++ ) d = Math.max( d, bare - light( x, yy ) );
+      if ( d < 5 ) out.push( i + 1 );
+    } );
+    return out;
+  }, await shot( page ) );
 }
 // a point on the bone (cream coloured, not the grey mirror), well inside it, within `box`
 export async function bonePoint( page, box ) {
@@ -402,7 +476,8 @@ export function textProblems( page, proper ) {
     const missing = window.__skull?.missingText || new Set();
     for ( const e of document.querySelectorAll( 'body *' ) ) {
       if ( skip( e ) ) continue;
-      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 ).map( ( n ) => n.textContent ).join( ' ' ).trim();
+      // (the mark between two names has an element of its own: "Vai › Khớp ức – đòn" on the card is two names, no sentence)
+      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 || n.nodeType === 1 && n.classList.contains( 'sep' ) ).map( ( n ) => n.textContent ).join( ' ' ).trim();
       const vis = shown( e );
       if ( vis && own && RAW.test( own ) ) out.raw.add( own.slice( 0, 80 ) );
       if ( vis ) for ( const a of [ 'aria-label', 'title', 'placeholder' ] ) { const v = e.getAttribute( a ); if ( v && RAW.test( v ) ) out.raw.add( a + ': ' + v.slice( 0, 80 ) ); }

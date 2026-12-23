@@ -44,5 +44,5 @@ export const markNow = async () => {
 export const markRest = async () => {
   const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
   await wait( 60 );
-  for ( let i = 0, n = 0; i < 400 && n < 5; i ++ ) { await wait( 50 ); n = v.tween || v._ap.anim || v._planJob || v._apartWait || v._offT || v._kivWant || v._moving ? 0 : n + 1; }
+  for ( let i = 0, n = 0; i < 400 && n < 5; i ++ ) { await wait( 50 ); n = v.tween || v._ap.anim || v._planJob || v._turn || v._apartWait || v._offT || v._kivWant || v._moving ? 0 : n + 1; }
 };
