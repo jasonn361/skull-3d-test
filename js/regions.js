@@ -42,7 +42,10 @@ void main() {
   vTint = tint;
   vP = position;
   vN = normalMatrix * normal;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+  // worked out in the same steps as the part's own surface (cel-material.js), so that the two depths differ by the
+  // offset alone: on a flat face that looks straight at the viewer the rounding of other steps hid the paint
+  vec4 mv = modelViewMatrix * vec4( position, 1.0 );
+  gl_Position = projectionMatrix * mv;
 }`;
 
 const FRAGMENT = /* glsl */ `
