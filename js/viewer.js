@@ -21,6 +21,10 @@ let meshoptDecoder = null;
 
 // the glide after a flick (see the controls' 'end'): speeds in screen px per ms, times in ms
 const GLIDE = { tau: 260, tauZoom: 200, start: 0.25, stop: 0.02, max: 4, lastMs: 60, windowMs: 100, minTravel: 12 };
+// the end of a turn (_land): of what the damping still holds (it falls by 14 % per frame at 60 a second) the last LAND_PX
+// on screen are covered in LAND_MS, twice the damping's own time: a move that slows evenly from the same speed takes that
+// long for the same way, and then it stands. Under SEEN_PX a move is not seen.
+const LAND_PX = 8, LAND_MS = 2 * 16.7 / - Math.log( 0.86 ), SEEN_PX = 0.5;
 const MESHOPT_URL = new URL( '../vendor/three/addons/libs/meshopt_' + ( new URLSearchParams( location.search ).get( 'models' ) === 'broken' ? 'missing' : 'decoder' ) + '.module.js', import.meta.url ).href; // ?models=broken: a missing file, to test the fallback
 function glbNeedsMeshopt( buffer ) {
   try {
@@ -426,6 +430,8 @@ export class Viewer {
     // the model, a flight or a tap stops it at once.
     this._glide = null;
     this._flick = { log: [], dist: 0 };
+    this._landing = { ms: 0, theta: 0, phi: 0, pan: new THREE.Vector3() }; // what the last frame left of a turn, and the time it still has (_land)
+    this._gapMs = 16.7; this._workMs = 0; // the last frame: ms since the one before it, ms of the page's own work in it (_spareMs)
     const logged = ( n, k, get ) => {
       const f = controls[ n ].bind( controls );
       controls[ n ] = ( ...a ) => {
@@ -2100,10 +2106,37 @@ export class Viewer {
   }
 
   // the direction from the model to the eye (model space), at the end of a flight that runs
-  _eyeDir() {
-    const d = this._direction(), s = Math.sin( d.phi );
+  _eyeDir( d = this._direction() ) {
+    const s = Math.sin( d.phi );
     const v = new THREE.Vector3( s * Math.sin( d.theta ), Math.cos( d.phi ), s * Math.cos( d.theta ) );
     return v.applyQuaternion( this.frameQ.clone().invert() ).transformDirection( this.root.matrixWorld.clone().invert() ).toArray();
+  }
+  // The same at the end of whatever turns the view now: a flight, the glide after a flick, the damping's rest. It is known
+  // as soon as the fingers let go: both are fixed falls, and neither the frame rate nor _land() changes how far they go.
+  // (Within a degree when the frames come slower than now, further off only where the turn goes over a pole: what is
+  // worked out for this end looks once more where the view really stands.)
+  _endDir() { return this._eyeDir( this._endAngles() ); }
+  _endAngles() {
+    const s = this._direction(), c = this.controls;
+    if ( this.tween ) return s;
+    const dt = this._gapMs, share = 1 - Math.pow( 0.86, dt / 16.7 ); // (frames as they come now)
+    let left = c._sphericalDelta.theta, down = c._sphericalDelta.phi, sign = this.flipped ? - 1 : 1;
+    // a frame's share k of what is left; past a pole as makeSafe() takes it
+    const step = ( k ) => {
+      s.theta += left * k; s.phi += down * k; left *= 1 - k; down *= 1 - k;
+      if ( s.phi < 0 || s.phi > PI ) { s.phi = s.phi < 0 ? - s.phi : 2 * PI - s.phi; s.theta += PI; left *= - 1; down *= - 1; sign *= - 1; }
+    };
+    if ( this._glide ) {
+      const g = { ...this._glide }, k = Math.exp( - dt / GLIDE.tau ), kz = Math.exp( - dt / GLIDE.tauZoom ), m = GLIDE.tau * ( 1 - k );
+      do {
+        left -= sign * g.l * m; down -= sign * g.u * m;
+        g.l *= k; g.u *= k; g.px *= k; g.py *= k; g.z *= kz;
+        step( share );
+      } while ( this._glideSpeed( g ) >= GLIDE.stop );
+    }
+    for ( let i = 0; i < 660 / dt; i ++ ) step( share );
+    step( 1 );
+    return s;
   }
 
   // The camera was turned to the selected part right after it was selected (a pick from the
@@ -3465,6 +3498,32 @@ export class Viewer {
     if ( this._glideSpeed( g ) < GLIDE.stop ) this._glide = null;
     return true;
   }
+  // How far (CSS px, about) the damping's rest still takes the corner of the picture: of a turn, of a sideways move.
+  _leftPx() {
+    const c = this.controls, d = c._sphericalDelta;
+    const px = 2 * this.camera.position.distanceTo( c.target ) * Math.tan( this.camera.fov * PI / 360 ) / this.height; // (metres, at the target)
+    return Math.hypot( d.theta, d.phi ) * Math.hypot( this.width, this.height ) / 2 + c._panOffset.length() / px;
+  }
+  // the view still turns or moves so that it is seen: a flight, a glide, the end of a turn (the parts' own moves do not
+  // count: see moving)
+  get _gliding() { return !! ( this.tween || this._glide || this._leftPx() > SEEN_PX ); }
+  // The end of a turn. The damping takes the same share of the rest every frame, so the rest never ends. The controls call
+  // too small a step a standstill, so the view waited for its sharp frame, found there that the small steps had added up,
+  // moved again and waited again: a pixel's creep three times over, and the rest half a second late. So the last few
+  // pixels, once nothing adds to them, are covered in a fixed time, slowing as evenly as before, and nothing is left.
+  // Sets this frame's damping; true while there is a rest after it.
+  _land( dt ) {
+    const c = this.controls, d = c._sphericalDelta, o = c._panOffset, L = this._landing;
+    if ( ! d.theta && ! d.phi && ! o.x && ! o.y && ! o.z ) { L.ms = 0; return false; }
+    // (added to since the last frame: by a finger, the glide)
+    if ( d.theta !== L.theta || d.phi !== L.phi || ! o.equals( L.pan ) ) L.ms = 0;
+    else if ( ! L.ms && this._leftPx() <= LAND_PX ) L.ms = LAND_MS;
+    if ( ! L.ms ) return true;
+    const k = Math.max( 0, L.ms - dt ) / L.ms;
+    c.dampingFactor = 1 - k * k;
+    L.ms = Math.max( 0, L.ms - dt );
+    return L.ms > 0;
+  }
 
   requestRender( moving = false ) {
     if ( moving ) this._moving = true;
@@ -3477,6 +3536,11 @@ export class Viewer {
       if ( this._raf && ! document.hidden ) { cancelAnimationFrame( this._raf ); this.rafStalls = ( this.rafStalls || 0 ) + 1; this._frame(); }
     }, 250 );
   }
+
+  // How long (ms) one turn of other work on the page may take right after a drawn frame while the model moves, so that the
+  // next frame is on time: a third of what the last frame left free. About 4 at 60 frames a second, up to 10 where the
+  // graphics chip is what frames wait for. One such turn per drawn frame (_afterDrawn).
+  _spareMs() { return Math.max( 3, Math.min( 10, ( Math.min( 50, this._gapMs ) - this._workMs ) / 3 ) ); }
 
   _frame = ( ts ) => {
     this._raf = 0;
@@ -3503,7 +3567,9 @@ export class Viewer {
     if ( this.tween ) { this._glide = null; again = this._stepTween( now ) || again; moving = true; }
     else {
       if ( this._glide && this._stepGlide( dt ) ) { again = true; moving = true; }
-      if ( this.controls.update() ) { again = true; moving = true; }
+      const rest = this._land( dt );
+      if ( this.controls.update() || rest ) { again = true; moving = true; }
+      this._landing.theta = this.controls._sphericalDelta.theta; this._landing.phi = this.controls._sphericalDelta.phi; this._landing.pan.copy( this.controls._panOffset );
     }
     if ( ! this.tween && this._stepPivot( dt ) ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
@@ -3531,6 +3597,7 @@ export class Viewer {
     else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;
     this._endAt = performance.now();
+    this._gapMs = dt; this._workMs = this._endAt - now;
     // frame rate of motion, after the drawing, so that nothing here can cost a drawn frame;
     // nothing is counted while the context is lost (nothing is drawn then)
     const meter = this.fpsMeter;
