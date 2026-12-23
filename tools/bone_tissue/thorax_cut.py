@@ -22,7 +22,7 @@ from shapely.ops import unary_union
 
 from cut_face import DEEP, _area, fitted, under
 from femur_cut import clip_back, read_part, section, smooth_outline, trabecular_holes, vertex_normals
-from geom import Mesh, merge, polys_of, prism, scale, translate, tube
+from geom import Mesh, merge, plate, polys_of, prism, scale, translate, tube
 from joint_surface import cut_sides, dots, sheet, sides
 from spine_cut import GAP, ROOT, Frame, Parts, between, cut_solid, largest, lined_in, surface, welded
 from tooth_cut import between as layer, lean
@@ -448,14 +448,15 @@ def half(lv, rng, kind):
             skins[k] = skins.get(k, Polygon()).union(g)
     for k, g in skins.items():
         layers[k] = band(g, J, solid, 0.4 * lv['tol']) if k == 'bc_sternocostal_capsule' else _area(g.difference(solid))
-    return faced(frame, lv, layers, NAMES, rooms, behind, true, soft, ('lining', 'cavity', 'ligament'), 'cavity')
+    return faced(frame, lv, layers, NAMES, rooms, behind, true, soft, ('lining', 'cavity', 'ligament'), ('cavity',))
 
 
-def faced(frame, lv, layers, names, rooms, behind, true, soft, joint=(), hollow=None, deep=DEEP):
+def faced(frame, lv, layers, names, rooms, behind, true, soft, joint=(), hollow=(), deep=DEEP, apart=None):
     """A piece cut along a frame's plane or a saw. layers: the shapes on its cut face, laid flat; names: the part that each of them
     is; rooms: what the walls of its bones leave free; behind: [(part, mesh)], what lies behind the cut; true: the sections of the
     bones as the models have them, soft: [(part, section)] those of the others; joint: the layers that lie in a joint's room, and
-    hollow, its cavity; deep: so far the layers of the face reach behind it."""
+    hollow, its cavities; deep: so far the layers of the face reach behind it; apart: where every bone is a part of its own, with all
+    its layers: {part: its outline on the face}; true tells their sections by the same names then."""
     out = Parts()
     drawn = fitted(layers, min(lv['tol'], 0.3 * lv['st']), 0.4 * MM)
     slack = min(0.1 * MM + 2 * lv['astray'], 0.65 * deep)              # (so far the drawn faces may run beside the bent cut: less than the marrow's floor lies behind them)
@@ -463,12 +464,17 @@ def faced(frame, lv, layers, names, rooms, behind, true, soft, joint=(), hollow=
     room = unary_union([drawn[k] for k in joint if k in drawn])
     for k, m in behind:
         out.put(k, sunk(m, faces, room, deep + 1.2 * slack) if isinstance(frame, Saw) else m)
-    out.bone(drawn, rooms, true, deep, lv['tol'] * 1.2)
+    if apart is None:
+        out.bone(drawn, rooms, true, deep, lv['tol'] * 1.2)
+    else:
+        for name, g in apart.items():
+            one = Parts()
+            one.bone({**drawn, **{k: _area(unary_union([q for q in polys_of(drawn[k]) if g.intersects(q.representative_point())])) for k in ('wall', 'struts', 'spaces')}}, rooms, [true[name]], deep, lv['tol'] * 1.2)
+            one['bc_red_marrow'].line[:] = 1.0                        # (the spaces are told apart by their tone alone)
+            out.put(name, *one.values())
     for k, g in drawn.items():
-        if k == hollow:
-            out.put(names[k], prism(g, -0.7 * deep, -0.7 * deep, bottom=False, walls=False))
-        elif k not in ('wall', 'struts', 'spaces') and not g.is_empty:
-            out.put(names.get(k, k), prism(g, -deep, 0.0))
+        if k not in ('wall', 'struts', 'spaces') and not g.is_empty:
+            out.put(names.get(k, k), plate(g, -0.7 * deep, HAIR) if k in hollow else prism(g, -deep, 0.0))
     for k, g in soft:                                                 # (where the true section goes on beyond what is drawn)
         out.put(k, prism(_area(g.difference(unary_union(list(drawn.values())))), -HAIR, -HAIR, bottom=False, walls=False))
     return {k: frame.bent(m, slack) if isinstance(frame, Saw) else m for k, m in out.items() if len(m.tri)}
@@ -539,31 +545,32 @@ def slice_(lv, rng, kind):
     own = unary_union([bones, *(g for k, g in layers.items() if k != 'bc_sternocostal_capsule')])
     if 'bc_sternocostal_capsule' in layers:
         layers['bc_sternocostal_capsule'] = band(layers['bc_sternocostal_capsule'], layers, own, 0.4 * tol).intersection(window)
-    return slab({'spaces': spaces, 'struts': rooms.difference(spaces), 'wall': bones.difference(rooms), **layers}, NAMES, rooms, window, lv, rng, 'cavity')
+    return slab({'spaces': spaces, 'struts': rooms.difference(spaces), 'wall': bones.difference(rooms), **layers}, NAMES, rooms, window, lv, rng, ('cavity',))
 
 
-def slab(layers, names, rooms, window, lv, rng, hollow=None, times=TIMES):
+def slab(layers, names, rooms, window, lv, rng, hollow=(), times=TIMES, marrow='bc_red_marrow'):
     """A slice, enlarged: layers, names, rooms and hollow as in faced; window: the rectangle that it was cut out of a cut with (None:
-    the bone goes all through it); times: how many times larger than real."""
+    the bone goes all through it); times: how many times larger than real; marrow: the part that the marrow is."""
     out = Parts()
     sp, st, tol = 0.5 * lv['sp'], 0.33 * lv['st'], 0.3 * lv['tol']
     deep = 0.4 * MM
     drawn = fitted(layers, min(tol, 0.3 * st), 0.4 * MM)
-    marrow = under(drawn['spaces'], rooms, Polygon(), 1.2 * tol)
-    empty = {'bc_red_marrow': marrow, **({names[hollow]: drawn.get(hollow, Polygon())} if hollow else {})}
     for k, g in drawn.items():
+        if g.is_empty or k == 'spaces':
+            continue
         if k == 'struts':
             out.put('bc_spongy_bone', prism(g, -deep, 0.0), prism(g, -SLICE, deep - SLICE))
-        elif k not in ('spaces', hollow) and not g.is_empty:
+        elif k in hollow:                                             # (a cavity runs through the slice: one plate in its middle closes it)
+            out.put(names.get(k, k), plate(g, -SLICE / 2, HAIR))
+        else:
             out.put({'wall': 'bc_compact_bone'}.get(k) or names.get(k, k), prism(g, -SLICE, 0.0))
-    for k, g in empty.items():
-        if not g.is_empty:
-            z = -0.75 * deep if k == 'bc_red_marrow' else -SLICE / 2   # (the cavity runs through the slice: one plate in its middle closes it)
-            out.put(k, prism(g, z, z, bottom=False, walls=False), prism(g, -SLICE - z, -SLICE - z, top=False, walls=False))
+    g, z = under(drawn['spaces'], rooms, Polygon(), 1.2 * tol), -0.75 * deep
+    if not g.is_empty:
+        out.put(marrow, prism(g, z, z, bottom=False, walls=False), prism(g, -SLICE - z, -SLICE - z, top=False, walls=False))
     if window is not None:
         bone, core = edges(rooms, window, SLICE, deep, sp, st, 1.2 * tol, rng)
         out.put('bc_spongy_bone', bone)
-        out.put('bc_red_marrow', core)
+        out.put(marrow, core)
     return {k: m.transformed(scale(times)) for k, m in out.items()}
 
 

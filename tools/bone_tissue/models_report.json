@@ -66187,7 +66187,7 @@
  },
  "cut_sternum": {
   "low": {
-   "bytes": 897480,
+   "bytes": 903424,
    "parts": {
     "manubrium": {
      "triangles": 96,
@@ -66529,13 +66529,13 @@
      ]
     },
     "bc_sternocostal_cavity": {
-     "triangles": 639,
-     "vertices": 664,
+     "triangles": 1122,
+     "vertices": 1165,
      "bbox": {
       "min": [
        -0.128036,
        -0.076712,
-       -0.006
+       -0.00608
       ],
       "max": [
        0.071536,
@@ -66644,10 +66644,10 @@
     ]
    },
    "times": 4,
-   "triangles": 112622
+   "triangles": 113105
   },
   "medium": {
-   "bytes": 1274756,
+   "bytes": 1281756,
    "parts": {
     "manubrium": {
      "triangles": 120,
@@ -66989,13 +66989,13 @@
      ]
     },
     "bc_sternocostal_cavity": {
-     "triangles": 784,
-     "vertices": 765,
+     "triangles": 1398,
+     "vertices": 1351,
      "bbox": {
       "min": [
        -0.128036,
        -0.076712,
-       -0.006
+       -0.00608
       ],
       "max": [
        0.071536,
@@ -67104,10 +67104,10 @@
     ]
    },
    "times": 4,
-   "triangles": 163167
+   "triangles": 163781
   },
   "full": {
-   "bytes": 1656844,
+   "bytes": 1666212,
    "parts": {
     "manubrium": {
      "triangles": 144,
@@ -67449,13 +67449,13 @@
      ]
     },
     "bc_sternocostal_cavity": {
-     "triangles": 1135,
-     "vertices": 1029,
+     "triangles": 2078,
+     "vertices": 1843,
      "bbox": {
       "min": [
        -0.128036,
        -0.076712,
-       -0.006
+       -0.00608
       ],
       "max": [
        0.071536,
@@ -67564,7 +67564,7 @@
     ]
    },
    "times": 4,
-   "triangles": 217854
+   "triangles": 218797
   }
  },
  "cut_rib_6": {

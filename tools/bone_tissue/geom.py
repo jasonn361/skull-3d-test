@@ -170,6 +170,21 @@ def prism(shape, z0, z1, frame=None, smooth_deg=40, top=True, bottom=True, walls
     return out.oriented()
 
 
+def plate(shape, z, thick):
+    """shape as in prism: a field at the height z that is seen from both sides, its back so much lower. The normals of the back
+    point outward along the field: the app draws the outline of a picked part by pushing its back faces out along their normals,
+    so the line goes all round the field."""
+    out = Mesh()
+    for poly in polys_of(shape):
+        poly = orient(poly, 1.0)
+        verts, tris = triangulate(poly)
+        out.add(Mesh(np.column_stack([verts, np.full(len(verts), z)]), np.tile([0, 0, 1.0], (len(verts), 1)), tris))
+        n = np.vstack([_ring_normals(np.asarray(r.coords)[:-1], 180)[1] for r in (poly.exterior, *poly.interiors)])
+        n = np.column_stack([n, np.full(len(n), -0.3)])
+        out.add(Mesh(np.column_stack([verts, np.full(len(verts), z - thick)]), n / np.linalg.norm(n, axis=1, keepdims=True), tris[:, [0, 2, 1]]))
+    return out.oriented()
+
+
 def _wall(ring, z0, z1, smooth_deg):
     n = len(ring)
     en, ns, ne = _ring_normals(ring, smooth_deg)
