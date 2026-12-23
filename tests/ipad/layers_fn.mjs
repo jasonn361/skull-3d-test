@@ -37,11 +37,19 @@ export const carriedCheck = async (what) => {
     // (the artery of the second toe runs 2 mm beside the first phalanx of the big toe, and stays when that is raised)
     app.joints?.load(() => {}); for (let w = 0; w < 100 && app.joints && !app.joints.data; w++) await wait(50);
     const kin = Object.values(app.joints?.data?.joints || {}).map((j) => j.bones || []), as1 = (a, b) => { const A = v.parts.get(a)?.mesh?.matrix.elements, B = v.parts.get(b)?.mesh?.matrix.elements; return A && B && A.every((x, i) => Math.abs(x - B[i]) < 1e-9); };
+    // ... nor about one that its model names as only run past (tools/follow/lib.py says which and why, `past`: the trunks of
+    // the brachial plexus and the axillary vessels lie on the first rib, and the collarbone in front of them rises off them
+    // when the shoulder is lifted)
+    const past = (g, b) => !!g.userData.past?.includes(b);
+    // ... and where the line goes over from one bone to the next it may be as far from the one as its share of the other
+    // says (in front of the bent elbow there is no room for the radial nerve to stay on the humerus and on the radius:
+    // tools/follow/check.py looks whether there was)
+    const over = (own, p, b, wants) => { const t = own?.tube; if (!t) return 0; const s = Math.floor(t.at[p]), w = [t.w[s * 2] / 65535, t.w[s * 2 + 1] / 65535]; w.push(Math.max(0, 1 - w[0] - w[1])); let mine = 0, far = 0; const l = w.map((x, j) => [own.bones[t.i[s * 4 + j]], x]); for (const [c, x] of l) if (c === b) mine += x; else if (x > 0) { const q = wants(c); if (q) far += x * q; } return mine >= 0.1 ? far : 0; };
     const passes = (own, p, b) => { const t = own?.tube; if (!t || !kin.length) return false; const mine = own.bones[t.i[Math.floor(t.at[p]) * 4]]; return mine !== b && !as1(mine, b) && !kin.some((l) => l.includes(mine) && l.includes(b)); };
     for (const [k, q] of soft) {
       // the resting shape: the engine keeps it on a bent geometry (a motion may begin away from rest, the hip bent
       // before the gluteus maximus straightens it, so the shape at the slider's start is not the resting one)
-      const g0 = q.mesh.geometry, r0 = g0.userData.bent && g0.userData.restPos ? g0.userData.restPos : g0.getAttribute('position').array, now = q.mesh.geometry.getAttribute('position').array, W = q.mesh.matrix.elements; let worst = 0, on = 0;
+      const g0 = q.mesh.geometry, r0 = g0.userData.bent && g0.userData.restPos ? g0.userData.restPos : g0.getAttribute('position').array, now = q.mesh.geometry.getAttribute('position').array, W = q.mesh.matrix.elements; let worst = 0, from = '', on = 0;
       // a ligament that brings its own shares (js/follow_shares.js) goes by those: a point that belongs to one bone, as its
       // ends do, must be where that bone took it, also when the bone stood still
       const own = g0.userData.follow;
@@ -67,16 +75,17 @@ export const carriedCheck = async (what) => {
         // (a point at a joint, with another bone within 8 mm that ends more than 5 mm away from the first, lies between
         // the two, as a capsule does: not counted; tests/motion_attach.mjs has the same rule for muscles)
         const by = [...nearB].sort((a, b) => (isMoved.has(bones[b[0]][0]) - isMoved.has(bones[a[0]][0])) || a[1] - b[1]).map(([bi]) => bi);
-        if (passes(own, i / 3, bones[by[0]][0])) continue;
+        if (passes(own, i / 3, bones[by[0]][0]) || past(g0, bones[by[0]][0])) continue;
         const wants = by.map((bi) => ap(bones[bi][1].mesh.matrix.elements, x, y, z));
         if (wants.some((w) => Math.hypot(w[0] - wants[0][0], w[1] - wants[0][1], w[2] - wants[0][2]) > 0.005)) continue;
         on++; pts++;
         const want = wants[0], got = ap(W, now[i], now[i + 1], now[i + 2]);
         const miss = Math.hypot(want[0] - got[0], want[1] - got[1], want[2] - got[2]);
-        worst = Math.max(worst, miss);
+        const free = miss > 0.005 ? over(own, i / 3, bones[by[0]][0], (c) => { const M = v.parts.get(c)?.mesh?.matrix.elements, q = M ? ap(M, x, y, z) : [x, y, z]; return Math.hypot(want[0] - q[0], want[1] - q[1], want[2] - q[2]); }) : 0;
+        if (miss - free > worst) { worst = miss - free; from = bones[by[0]][0].replace(/^\w+\./, ''); }
       }
       if (on) layers.add(q.def.layer);
-      if (worst > 0.005) left.push(k + ' ' + (worst * 1000).toFixed(0) + ' mm');
+      if (worst > 0.005) left.push(k + ' ' + (worst * 1000).toFixed(0) + ' mm off ' + from);
     }
     rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
     return { id, moved_bones: went, lost: [...new Set([...lostAt0, ...lostAt1])].join(', '), layers: [...layers], points: pts, left: left.length, e: left.slice(0, 6) };
