@@ -3359,6 +3359,21 @@
 "ta": "A04.7.02.024",
 "ta_en": "articularis genus"
 },
+"muscle.auricularis_anterior": {
+"la": "m. auricularis anterior",
+"ta": "A04.1.03.020",
+"ta_en": "auricularis anterior"
+},
+"muscle.auricularis_posterior": {
+"la": "m. auricularis posterior",
+"ta": "A04.1.03.022",
+"ta_en": "auricularis posterior"
+},
+"muscle.auricularis_superior": {
+"la": "m. auricularis superior",
+"ta": "A04.1.03.021",
+"ta_en": "auricularis superior"
+},
 "muscle.biceps_brachii": {
 "la": "m. biceps brachii",
 "ta": "A04.6.02.013",
@@ -4169,6 +4184,11 @@
 "ta": "A04.3.02.104",
 "ta_en": "splenius cervicis"
 },
+"muscle.stapedius": {
+"la": "m. stapedius",
+"ta": "A15.3.02.062",
+"ta_en": "stapedius"
+},
 "muscle.sternocleidomastoid": {
 "la": "m. sternocleidomastoideus",
 "ta": "A04.2.01.008",
@@ -4263,6 +4283,11 @@
 "la": "m. tensor fasciae latae",
 "ta": "A04.7.02.010",
 "ta_en": "tensor fasciae latae"
+},
+"muscle.tensor_tympani": {
+"la": "m. tensor tympani",
+"ta": "A15.3.02.061",
+"ta_en": "tensor tympani"
 },
 "muscle.teres_major": {
 "la": "m. teres major",

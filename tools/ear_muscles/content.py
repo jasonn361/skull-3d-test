@@ -80,7 +80,7 @@ def main():
         names = [W.MUSCLES[n]['names'] for n in members]
         f = {'id': f'f.{gid}.members', 'about': gid, 'kind': 'identity', 'text': {'vi': f'{vi} gồm: ' + ', '.join(a for a, _ in names) + '.', 'en': f'{en}: ' + ', '.join(b for _, b in names) + '.'},
              'depth': 'core', 'status': 'cross_checked', 'sources': refs(sources)}
-        facts.append(f)
+        facts.append(f); d['index']['entities'][gid] = {'pack': HEAD, 'layer': 'muscle', 'vi': vi[0].lower() + vi[1:], 'en': en[0].lower() + en[1:], 'in3d': False, 'group': True}
         cards.append({'id': gid, 'type': 'group', 'names': {'vi': vi, 'vi_alt': [], 'en': en, 'vi_draft': False}, 'home': region, 'also': [], 'text': {'core': [{**f['text'], 'facts_in_text': [f['id']]}], 'extra': []},
                       'facts': [f['id']]})
     for name, m in W.MUSCLES.items():

@@ -69,6 +69,10 @@ ENDS = {
     'depressor_anguli_oris': 'mandible |',
     'depressor_labii_inferioris': 'mandible |',
     'mentalis': 'mandible |',
+    # ear
+    'auricularis_posterior': 'temporal_bone |',
+    'tensor_tympani': 'sphenoid_bone | malleus',
+    'stapedius': 'temporal_bone | stapes',
     # chewing, floor of the mouth, tongue
     'temporalis': 'temporal_bone parietal_bone frontal_bone sphenoid_bone | mandible',      # the bones of the temporal fossa
     'masseter': 'zygomatic_bone maxilla temporal_bone | mandible',                          # the zygomatic arch, the maxilla
@@ -176,6 +180,7 @@ ENDS = {
 
 NOT_ASKED = {
     ('obliquus_capitis_inferior', 'origin'): 'the VTT book prints the atlas for it (p. 36), every other source the axis',
+    ('tensor_tympani', 'origin'): 'the VTT book names the cartilage of the auditory tube alone (p. 147), and its canal lies in the temporal bone',
 }
 
 ALSO_NAMED = {
@@ -237,10 +242,10 @@ WITHOUT = {
         'innermost_intercostals subcostales transversus_thoracis diaphragm sternocleidomastoid longus_colli digastric occipitalis orbicularis_oculi '
         'orbicularis_oris buccinator flexor_carpi_ulnaris flexor_digitorum_superficialis palmar_interossei dorsal_interossei_hand '
         'extensor_digitorum_longus tibialis_posterior dorsal_interossei plantar_interossei'),
-    'an end on a cartilage of the larynx, the eyeball, skin, a fascia or another tendon': (
+    'an end on a cartilage of the larynx or the ear, the eyeball, skin, a fascia or another tendon': (
         'cremaster bulbospongiosus sternothyroid inferior_pharyngeal_constrictor palatopharyngeus cricothyroid posterior_crico_arytenoid '
         'lateral_crico_arytenoid thyro_arytenoid oblique_arytenoid transverse_arytenoid superior_rectus inferior_rectus medial_rectus lateral_rectus '
-        'frontalis temporoparietalis risorius platysma palmaris_brevis lumbricals_hand lumbricals'),
+        'frontalis temporoparietalis auricularis_anterior auricularis_superior risorius platysma palmaris_brevis lumbricals_hand lumbricals'),
     'not a muscle': (
         'inguinal_ligament linea_alba rectus_sheath common_tendinous_ring epicranial_aponeurosis iliotibial_tract calcaneal_tendon '
         'bicipital_aponeurosis palmar_aponeurosis flexor_retinaculum_hand extensor_retinaculum_hand superior_extensor_retinaculum '

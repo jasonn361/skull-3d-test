@@ -134,8 +134,8 @@ MUSCLES = {
 
 GROUPS = {
     'middle_ear': {'vi': 'tai giữa', 'en': 'middle ear', 'la': 'auris media', 'facts': [
-        ('list', 'parts', 'core', 'Tai giữa là khoang chứa khí nằm trong phần đá xương thái dương, giữa màng nhĩ và tai trong; trong khoang có chuỗi xương con. Mô hình này chỉ có ba xương con.',
-         'The middle ear is an air-filled space in the petrous part of the temporal bone, between the eardrum and the inner ear; it holds the auditory ossicles. This model has the three ossicles only.', [VTT, YHN, TMA])]},
+        ('list', 'parts', 'core', 'Tai giữa là khoang chứa khí nằm trong phần đá xương thái dương, giữa màng nhĩ và tai trong; trong khoang có chuỗi xương con. Mô hình này có ba xương con và hai cơ của chúng.',
+         'The middle ear is an air-filled space in the petrous part of the temporal bone, between the eardrum and the inner ear; it holds the auditory ossicles. This model has the three ossicles and their two muscles.', [VTT, YHN, TMA])]},
     'auditory_ossicles': {'vi': 'chuỗi xương con', 'en': 'auditory ossicles', 'la': 'ossicula auditus', 'facts': [
         ('list', 'parts', 'core', 'Chuỗi xương con có ba xương, từ ngoài vào trong: xương búa, xương đe và xương bàn đạp.',
          'The three auditory ossicles are, from outside to inside, the malleus, the incus and the stapes.', [VTT, YHN, TMA, KH, WPO]),

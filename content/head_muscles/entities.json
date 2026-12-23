@@ -1055,6 +1055,49 @@
     "en": "hypoglossal nerve"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "ear.auricular_cartilage.helix",
+   "layer": "bone",
+   "external": true,
+   "part": "ear.auricular_cartilage",
+   "names": {
+    "vi": "gờ nhĩ luân",
+    "en": "helix"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ear.auricular_cartilage",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "sụn loa tai",
+    "en": "auricular cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ear.auricular_cartilage.concha",
+   "layer": "bone",
+   "external": true,
+   "part": "ear.auricular_cartilage",
+   "names": {
+    "vi": "xoắn tai",
+    "en": "concha of auricle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.petrous_part",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "phần đá",
+    "en": "petrous part"
+   },
+   "vi_status": "checked"
   }
  ]
 }

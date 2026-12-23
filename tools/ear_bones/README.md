@@ -19,5 +19,5 @@ Order of a rebuild:
    `across.mjs`, `check.mjs`.
 
 Manifest `close`: the share of the free area an ear bone takes when it is picked (js/viewer.js `poseOf`).
-Limits: the skull's temporal bone has no carved middle ear, so the bones sit inside solid bone; the eardrum, the muscles and
-the ligaments of the middle ear are not drawn. The thin tip of the malleus's anterior process is not in the scan: its base is marked.
+Limits: the skull's temporal bone has no carved middle ear, so the bones sit inside solid bone; the eardrum and the
+ligaments of the middle ear are not drawn (its two muscles are among the head's muscles: tools/ear_muscles). The thin tip of the malleus's anterior process is not in the scan: its base is marked.

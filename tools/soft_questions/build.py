@@ -68,7 +68,7 @@ def facts_of(region):
 
 # ---- which bone a muscle arises from or inserts on
 
-BONE_REGIONS = ['skull', 'vertebral_column', 'thorax', 'upper_limb', 'pelvis', 'lower_limb']
+BONE_REGIONS = ['skull', 'ear_bones', 'vertebral_column', 'thorax', 'upper_limb', 'pelvis', 'lower_limb']
 VERTEBRAE = ['atlas', 'axis'] + [f'vertebra_c{i}' for i in range(3, 8)] + [f'vertebra_t{i}' for i in range(1, 13)] + [f'vertebra_l{i}' for i in range(1, 6)]
 SPINE = {n: v for n, v in zip([f'{k}{i}' for k, m in (('C', 7), ('T', 12), ('L', 5)) for i in range(1, m + 1)], VERTEBRAE)}
 FAMILIES = [('rib', r'rib_'), ('vertebra', r'atlas$|axis$|vertebra_'), ('sternum', r'manubrium$|sternum_body$|xiphoid_process$'),
