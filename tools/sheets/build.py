@@ -44,6 +44,7 @@ PALMARIS, PALM = 'muscle.palmaris_longus_r', 'muscle.palmar_aponeurosis_r'
 CUT = (PALMARIS, *quadriceps.HEADS, quadriceps.TRACT)      # muscles that are cut off where a sheet begins (landmarks.py paints their insertions anew), and the iliotibial tract
 PIECE, LAID = os.path.join(HERE, 'palm_piece.npz'), os.path.join(HERE, 'laid.json')
 CLEAR = dict(gap=.15 * MM)                      # what crosses a strap runs so far above it
+RISES = dict(CLEAR, bell=2.6)                   # the ulnar nerve comes up from between the flexors over a good two centimetres, not in a step
 ARISES = dict(gap=-.3 * MM, below=0, deep=0, tube=1.5 * MM, soft=2 * MM)      # what arises from it sits so deep in it
 DEEP = dict(gap=.15 * MM, below=9 * MM)         # the source model has this nerve of the skin under the tendons
 SKIN = dict(gap=.15 * MM, below=.8 * MM, deep=2 * MM)
@@ -53,7 +54,7 @@ BESIDE = (*BACK_VEINS, 'nerve.saphenous_r')     # the nerve runs beside the grea
 FOLLOWS = dict.fromkeys((BACK_VEINS, BESIDE), ('vein.intercapitular_foot_r', 'vein.dorsal_digital_foot_r'))      # what only goes along: they come up from the sole and from the toes
 LIES_ON = {
     'muscle.extensor_retinaculum_hand_r': {'nerve.radial_r': CLEAR, 'nerve.ulnar_r': CLEAR},
-    'muscle.flexor_retinaculum_hand_r': {'nerve.ulnar_r': CLEAR, 'nerve.median_r': CLEAR, **m(dict(CLEAR, tube=4 * MM), 'palmaris_longus'), **m(ARISES, 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi')},
+    'muscle.flexor_retinaculum_hand_r': {'nerve.ulnar_r': RISES, 'nerve.median_r': CLEAR, **m(dict(CLEAR, tube=4 * MM), 'palmaris_longus'), **m(ARISES, 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'flexor_digiti_minimi_brevis_hand', 'opponens_digiti_minimi')},
     'muscle.superior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': CLEAR, BESIDE: CLEAR},
     'muscle.inferior_extensor_retinaculum_r': {'nerve.superficial_fibular_r': DEEP, 'nerve.sural_r': CLEAR, BESIDE: CLEAR},
     'muscle.superior_fibular_retinaculum_r': {'nerve.sural_r': CLEAR, BACK_VEINS: CLEAR},

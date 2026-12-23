@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_nerves/nerves_low.glb",
-   "triangles": 13974,
-   "vertices": 7203,
-   "bytes": 546644,
+   "triangles": 14120,
+   "vertices": 7276,
+   "bytes": 553288,
    "bbox": {
     "min": [
      -0.336613,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_nerves/nerves_medium.glb",
-   "triangles": 39990,
-   "vertices": 20211,
-   "bytes": 1483316,
+   "triangles": 40034,
+   "vertices": 20233,
+   "bytes": 1486296,
    "bbox": {
     "min": [
      -0.336582,
@@ -64,7 +64,7 @@
    "file": "models/upper_limb_nerves/nerves_full.glb",
    "triangles": 79700,
    "vertices": 40066,
-   "bytes": 2912956,
+   "bytes": 2914356,
    "bbox": {
     "min": [
      -0.336578,
@@ -710,8 +710,8 @@
    "material": "nerve",
    "source_object": "Ulnar nerve.r, Muscular branches of ulnar nerve.r, Palmar branch of ulnar nerve.r, Dorsal branch of ulnar nerve.r, Dorsal digital branches of ulnar nerve.r, Superficial branch of ulnar nerve.r, Deep branch of ulnar nerve.r, Common palmar digital branches of ulnar nerve.r#0,1, Proper palmar digital branches of ulnar nerve.r",
    "triangles": {
-    "low": 1672,
-    "medium": 5350,
+    "low": 1742,
+    "medium": 5370,
     "full": 10660
    },
    "bbox": {
@@ -744,7 +744,7 @@
    "material": "nerve",
    "source_object": "Radial nerve.r, Muscular branches of radial nerve.r, Inferior lateral brachial cutaneous nerve.r, Posterior antebrachial cutaneous nerve.r, Superficial branch of radial nerve.r, Dorsal digital branches of radial nerve.r, Deep branch of radial nerve.r, Posterior interosseous nerve of forearm.r",
    "triangles": {
-    "low": 1688,
+    "low": 1764,
     "medium": 5402,
     "full": 20300
    },
@@ -847,7 +847,7 @@
    "source_object": "Medial antebrachial cutaneous nerve.r, Anterior branch of medial antebrachial cutaneous nerve.r, Posterior branch of medial antebrachial cutaneous nerve.r",
    "triangles": {
     "low": 762,
-    "medium": 2440,
+    "medium": 2464,
     "full": 6160
    },
    "bbox": {
