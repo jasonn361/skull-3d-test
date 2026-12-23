@@ -318,7 +318,7 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 /* ---- the stage's foot: the spread's slider while spread, then the six views and Reset ---- */
 #stage-foot {
   position: absolute; z-index: 9;
-  left: calc(var(--foot-l, var(--stage-l, 64px)) + 12px); right: calc(max(var(--stage-r, 0px), var(--safe-r)) + 12px);
+  left: calc(var(--foot-l, var(--stage-l, 64px)) + 12px); right: calc(max(var(--foot-r, var(--stage-r, 0px)), var(--safe-r)) + 12px);
   bottom: calc(max(var(--stage-b, 0px), var(--safe-b)) + 12px);
   display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
 }
@@ -335,7 +335,7 @@ html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
 #views button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); font-weight: 650; }
 /* short of room (main.js fitViews): the six closer together; beside a list open on an upright screen they go
    until it closes, rather than stand half under it */
-#stage-foot.views-tight { left: calc(var(--foot-l, var(--stage-l, 64px)) + 6px); right: calc(max(var(--stage-r, 0px), var(--safe-r)) + 6px); }
+#stage-foot.views-tight { left: calc(var(--foot-l, var(--stage-l, 64px)) + 6px); right: calc(max(var(--foot-r, var(--stage-r, 0px)), var(--safe-r)) + 6px); }
 #stage-foot.views-tight .views-six button { padding: 0 4px; }
 #stage-foot.views-least #views { width: 100%; position: relative; }
 #stage-foot.views-least .views-six { flex: 1 1 auto; min-width: 0; }

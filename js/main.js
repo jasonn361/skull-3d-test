@@ -545,7 +545,11 @@ async function start() {
   app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); } } );
 
   // the new-version banner: a check on focus and every ten minutes (the self-test only gets the hooks)
-  import( './update_check.js' ).then( ( m ) => { app.update = m.startUpdateCheck( { current: VERSION, auto: ! SELFTEST } ); } ).catch( ( e ) => console.warn( 'update check not loaded:', e.message ) );
+  import( './update_check.js' ).then( ( m ) => {
+    app.update = m.startUpdateCheck( { current: VERSION, auto: ! SELFTEST } );
+    // (it lies over the top of the stage: "Put back", the arrows and the names on the model keep clear of it)
+    new MutationObserver( () => { aroundNotices(); viewer.requestRender(); } ).observe( app.update.banner, { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
+  } ).catch( ( e ) => console.warn( 'update check not loaded:', e.message ) );
   if ( SELFTEST ) {
     const { runSelfTest } = await import( './selftest.js' );
     runSelfTest( window.skullApp );
@@ -1434,7 +1438,7 @@ function wireControls() {
     syncApart();
   } );
   railArrows = new RailArrows( {
-    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'btn-putback' ) ],
+    layer: $( 'rails' ), viewer, avoid: () => [ $( 'card' ), $( 'rail' ), $( 'parts-tab' ), $( 'stage-search' ), $( 'layer-bar' ), $( 'cut-bar' ), $( 'parts-drawer' ), $( 'views' ), $( 'spread-amount' ), $( 'hint' ), $( 'notice' ), $( 'update-banner' ), $( 'btn-putback' ) ],
     // the arrows went away with the keyboard focus: to the card's spread button, else the model
     focusOut: () => { const b = $( 'btn-apart' ); return ! $( 'card' ).hidden && ! b.disabled && b.getClientRects().length ? b : $( 'view' ); },
     // a tap on "back in place": a second tap of a double tap where it stood picks nothing
@@ -1442,15 +1446,17 @@ function wireControls() {
   } );
   // the landmark names keep clear of the arrows (regions.js reads this when it places them)
   // the landmark names keep clear of the arrow buttons and, wide, of a folded side card (the model
-  // then uses the whole width, so a name could slide under it: audit row 6)
+  // then uses the whole width, so a name could slide under it: audit row 6), and of the message
+  // that a newer version is live
   viewer.labelAvoid = () => {
-    const boxes = ( railArrows.boxes || [] ).concat( putBackBox || [], footBoxes ), card = $( 'card' );
-    if ( ! isWide() || card.hidden || ! card.classList.contains( 'folded' ) ) return boxes;
-    const c = $( 'view' ).getBoundingClientRect(), r = card.getBoundingClientRect();
-    return boxes.concat( [ { l: r.left - c.left - 8, t: r.top - c.top - 8, r: r.right - c.left + 8, b: r.bottom - c.top + 8 } ] );
+    const boxes = ( railArrows.boxes || [] ).concat( putBackBox || [], footBoxes ), card = $( 'card' ), news = $( 'update-banner' );
+    const over = [ isWide() && ! card.hidden && card.classList.contains( 'folded' ) ? card : null, news && ! news.hidden ? news : null ].filter( Boolean );
+    if ( ! over.length ) return boxes;
+    const c = $( 'view' ).getBoundingClientRect();
+    return boxes.concat( over.map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 ).map( ( r ) => ( { l: r.left - c.left - 8, t: r.top - c.top - 8, r: r.right - c.left + 8, b: r.bottom - c.top + 8 } ) ) );
   };
   // a hint or a notice came or went (no frame is drawn for that): the arrows keep clear of it
-  for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( () => { placePutBack(); railArrows.layout(); } ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
+  for ( const id of [ 'hint', 'notice' ] ) new MutationObserver( aroundNotices ).observe( $( id ), { attributes: true, attributeFilter: [ 'hidden' ], childList: true } );
   wireCard();
   // (redesign) the card's stepper: the part before or after this one, in the order of the parts list
   $( 'step-prev' ).addEventListener( 'click', () => step( - 1 ) );
@@ -2197,6 +2203,8 @@ function placeFootBoxes( app = $( 'app' ).getBoundingClientRect() ) {
   if ( JSON.stringify( now ) !== JSON.stringify( footBoxes ) ) { footBoxes = now; viewer?.requestRender(); }
 }
 let putBackBox = null; // where it stands on the stage: the names on the model keep clear of it
+// a hint, a notice or the message that a newer version is live came or went: what floats on the stage keeps clear of it
+function aroundNotices() { placePutBack(); railArrows?.layout(); }
 function placePutBack() {
   const b = $( 'btn-putback' );
   if ( ! b || ! viewer ) return;
@@ -2222,12 +2230,14 @@ function placePutBack() {
   b.hidden = false;
   const app = $( 'app' ).getBoundingClientRect(), W = app.width, H = app.height, ins = viewer.insets;
   const w = b.offsetWidth, h = b.offsetHeight;
-  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'display-menu', 'speed', 'views', 'spread-amount' ]
+  const boxes = [ 'rail', 'parts-tab', 'stage-search', 'layer-bar', 'cut-bar', 'parts-drawer', 'card', 'hint', 'notice', 'update-banner', 'display-menu', 'speed', 'views', 'spread-amount' ]
     .map( ( id ) => $( id ) ).filter( ( el ) => el && ! el.hidden && el.getClientRects().length )
     .map( ( el ) => el.getBoundingClientRect() ).filter( ( r ) => r.width > 0 && r.height > 0 )
     .map( ( r ) => ( { l: r.left - app.left, r: r.right - app.left, t: r.top - app.top, b: r.bottom - app.top } ) );
   const g = PUTBACK_GAP, fl = ins.left, fr = W - ins.right, ft = ins.top, fb = H - ins.bottom;
-  const spots = [ [ fr - g - w, ft + g ], [ fr - g - w, fb - g - h ], [ fl + g, ft + g ], [ fl + g, fb - g - h ] ]
+  // (where the message that a newer version is live reaches into the first corner, on a phone, the button stands under it)
+  const news = $( 'update-banner' ), under = news && ! news.hidden ? news.getBoundingClientRect().bottom - app.top + g : 0;
+  const spots = [ [ fr - g - w, ft + g ], ...( under ? [ [ fr - g - w, Math.max( under, ft + g ) ] ] : [] ), [ fr - g - w, fb - g - h ], [ fl + g, ft + g ], [ fl + g, fb - g - h ] ]
     .map( ( [ x, y ] ) => [ Math.max( g, Math.min( x, W - g - w ) ), Math.max( g, Math.min( y, H - g - h ) ) ] );
   const clear = ( [ x, y ] ) => boxes.every( ( r ) => x + w + 6 <= r.l || x - 6 >= r.r || y + h + 6 <= r.t || y - 6 >= r.b );
   const [ x, y ] = spots.find( clear ) || spots[ 0 ];
@@ -2764,7 +2774,10 @@ function updateInsets( animate = true, framing = true ) {
   if ( frame ) stageR = topR = Math.round( W - ( frame.right - app.left ) );
   root.setProperty( '--stage-r', stageR + 'px' );
   root.setProperty( '--top-r', topR + 'px' );
-  fitViews( W - footL - stageR, footUnder );
+  // (a phone on its side: the folded card reaches down to the stage's foot, which then ends before it as the top strip does)
+  const footR = wide && few ? topR : stageR;
+  root.setProperty( '--foot-r', footR + 'px' );
+  fitViews( W - footL - footR, footUnder );
   // the top strip's bottom (0: nothing stands in it): panels under it start there (the notes' and
   // the review's panels read --bar-b), and the tallest sheet keeps clear of it
   const strip = [ ...$( 'topbar' ).children ].filter( ( el ) => ! el.hidden && el.getClientRects().length && el.offsetHeight > 0 );

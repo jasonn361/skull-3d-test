@@ -391,6 +391,18 @@ export const LAYOUT_CHECKS = [
         t.ok( ! p.problems.length, w + 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
         await ctx.close();
       }
+      // the install hint of a browser tab stands whole on the screen; beside a card there is no room for it (its first line
+      // stood past the top edge): it waits until the card closes
+      for ( const size of [ 'phone', 'phone_side' ] ) {
+        const { ctx, page: p } = await t.open( '?section=upper_limb&home=0&lang=vi', null, size ), seen = {};
+        const hint = () => p.evaluate( () => { const e = document.getElementById( 'install-hint' ); if ( ! e || ! e.getClientRects().length ) return 'away'; const r = e.getBoundingClientRect(); return r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight ? 'whole' : 'cut ' + [ r.left, r.top, r.right, r.bottom ].map( Math.round ); } );
+        await p.waitForSelector( '#install-hint', { timeout: 20000 } ).catch( () => {} ); await p.waitForTimeout( 400 ); seen.model = await hint();
+        await p.evaluate( () => window.skullApp.pickFromList( 'clavicle_r' ) ); await p.waitForTimeout( 1200 ); seen.card = await hint();
+        await p.evaluate( () => document.getElementById( 'card-close' ).click() ); await p.waitForTimeout( 500 ); seen.closed = await hint();
+        await p.evaluate( () => document.getElementById( 'rail-home' ).click() ); await p.waitForTimeout( 600 ); seen.study = await hint();
+        t.ok( seen.model === 'whole' && seen.card === 'away' && seen.closed === 'whole' && seen.study === 'whole', size + ': the install hint is whole on the model and on the Study page, and waits beside a card', j( seen ) );
+        await ctx.close();
+      }
     },
   },
   {
@@ -407,7 +419,12 @@ export const LAYOUT_CHECKS = [
           await p.evaluate( () => { const v = window.skullApp?.viewer; if ( v?.renderNow && document.documentElement.dataset.page !== 'home' ) try { v.renderNow(); } catch ( e ) { /* no 3D */ } } );
           const a = await p.evaluate( fitAudit ); counts[ name ] = a.count;
           for ( const i of a.issues ) if ( i.kind !== 'hscroll' && ! ( i.kind === 'ellipsis' && /np-bar|np-place/.test( i.key ) ) ) found.push( name + ': ' + i.kind + ' "' + i.text + '" ' + i.key + ( i.with ? ' ~ ' + i.with : '' ) + ( i.px ? ' (' + i.px + ' px)' : '' ) );
-          if ( a.pageWide ) found.push( name + ': the page is ' + a.pageWide + ' px wide' ); };
+          if ( a.pageWide ) found.push( name + ': the page is ' + a.pageWide + ' px wide' );
+          // (what stands on the stage side by side: none of it may lie on another, also where no word is covered)
+          for ( const x of await p.evaluate( () => { if ( document.documentElement.dataset.page === 'home' ) return []; const B = [], out = [];
+            for ( const s of [ '#card', '#spread-amount', '#views .views-six', '#views .reset', '#update-banner', '#btn-putback', '#parts-tab', '#stage-search' ] ) { const e = document.querySelector( s ); if ( ! e || ! e.getClientRects().length || getComputedStyle( e ).visibility === 'hidden' ) continue; const r = e.getBoundingClientRect(); if ( r.width ) B.push( [ s, r ] ); }
+            for ( let i = 0; i < B.length; i ++ ) for ( let k = i + 1; k < B.length; k ++ ) { const [ m, a ] = B[ i ], [ n, b ] = B[ k ]; if ( Math.min( a.right, b.right ) - Math.max( a.left, b.left ) > 1 && Math.min( a.bottom, b.bottom ) - Math.max( a.top, b.top ) > 1 ) out.push( m + ' lies on ' + n ); }
+            return out; } ) ) found.push( name + ': ' + x ); };
         const { ctx: c0, page: h } = await t.open( '?lang=' + lang, setup, size ); await scan( h, 'home' ); await c0.close();
         const { ctx, page: p } = await t.open( '?section=upper_limb&select=clavicle_r&lang=' + lang, setup, size );
         const go = async ( name, fn ) => { try { await fn(); await scan( p, name ); } catch ( e ) { found.push( name + ': could not get there (' + String( e.message ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
@@ -417,7 +434,8 @@ export const LAYOUT_CHECKS = [
         await go( 'new version', async () => { await p.waitForFunction( () => !! window.skullApp.update ); await L.newVersion( p );
           const n = await p.$$eval( '#update-banner > *', ( es ) => es.map( ( e ) => { const r = document.createRange(); r.selectNodeContents( e ); return new Set( [ ...r.getClientRects() ].map( ( c ) => Math.round( c.top ) ) ).size; } ) );
           if ( n.length !== 3 || n.some( ( k ) => k !== 1 ) ) found.push( 'new version: the message, its button and its X take ' + n.join( ', ' ) + ' lines' ); } );
-        await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
+        // (it stays up through the menus, the list, My notes and the Study page: it may not lie over any of them)
+        if ( await L.visible( p, '#card-fold' ) ) { await go( 'card folded', () => click( p, '#card-fold' ) ); await click( p, '#card-fold' ); }
         await go( 'display', () => click( p, '#btn-display' ) ); await p.keyboard.press( 'Escape' );
         if ( await L.visible( p, '#btn-lang' ) ) { await go( 'languages', () => click( p, '#btn-lang' ) ); await p.keyboard.press( 'Escape' ); }
         if ( await L.visible( p, '#btn-layers' ) ) { await go( 'layers', () => click( p, '#btn-layers' ) ); await p.keyboard.press( 'Escape' ); }
@@ -428,6 +446,9 @@ export const LAYOUT_CHECKS = [
           for ( const n of two ) found.push( 'regions: "' + n + '" stands on two lines beside its layers' ); } ); await p.keyboard.press( 'Escape' );
         if ( size !== 'landscape' ) await L.setList( p, false ).catch( () => {} );
         await go( 'my notes', () => click( p, '#my-notes-quick' ) );
+        await go( 'study, new version', async () => { await click( p, '#rail-home' ); await p.waitForTimeout( 500 );
+          if ( ! await L.visible( p, '#update-banner' ) ) found.push( 'study: the message that a newer version is live is not there' ); } );
+        await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} ); await click( p, '#rail-model' ); await p.waitForTimeout( 500 );
         await go( 'review', async () => { await click( p, '#btn-review' ); await p.waitForTimeout( 900 ); } );
         for ( const i of [ 1, 2, 3 ] ) await go( 'review ' + ( i + 1 ), () => p.evaluate( ( i ) => document.querySelectorAll( '.dash-nav-btn' )[ i ].click(), i ) );
         await go( 'question', async () => { await p.evaluate( () => { document.querySelectorAll( '.dash-nav-btn' )[ 0 ].click(); document.getElementById( 'review-start' ).click(); } ); await p.waitForTimeout( 900 ); } );
