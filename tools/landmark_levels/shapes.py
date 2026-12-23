@@ -45,17 +45,18 @@ NOTE = {'vi': 'Vị trí thay đổi tùy người.', 'en': 'Position varies fro
 
 def drawn(where, l, old, model, part, line):
     """What repaint.renew() gives, for a landmark drawn as a line: on every level its places lie 1.5 mm apart and 0.4 mm over
-    the bone, and its area is only a dot that the line hides, for its name and its pin."""
-    l, mark, curve = dict(l), dict(old), {}
+    the bone, and its area is only a dot for its name and its pin (js/regions.js paints nothing of it). A line across an
+    unpaired bone has both in the middle."""
+    l, mark, curve = dict(l), dict(old), {}; across = part[-2:] not in ('_r', '_l') and np.ptp(np.sign(np.array(line)[[0, -1], 0])) == 2
     for lv in B.LEVELS:
         m = B.meshes(model, lv)[part]; q, _, t = trimesh.proximity.closest_point(m['mesh'], along(line, 0.0015)); n = calmed(m['mesh'].face_normals[t], 2)
         curve[lv] = [[B.r5(x) for x in q + 0.0004 * n / np.linalg.norm(n, axis=1)[:, None]]]; x = np.array(curve[lv][0]); k = len(x) // 3
-        corner = m['v'][cKDTree(x[k:-k]).query(m['v'])[0].argmin()]; mark[lv] = P.region_from_field(m, np.linalg.norm(m['v'] - corner, axis=1) - 0.0008, soft_mm=0.6)
+        corner = m['v'][cKDTree(x[abs(x[:, 0]) < 0.003] if across else x[k:-k]).query(m['v'])[0].argmin()]; mark[lv] = P.region_from_field(m, np.linalg.norm(m['v'] - corner, axis=1) - 0.0008, soft_mm=0.6)
         if lv == 'full':
-            i = np.linalg.norm(x - corner, axis=1).argmin(); l['p'], l['n'] = B.r5(x[i]), [round(float(a), 3) for a in n[i] / np.linalg.norm(n[i])]
+            i = (abs(x[:, 0]) if across else np.linalg.norm(x - corner, axis=1)).argmin(); was_at = l['p']; l['p'], l['n'] = B.r5(x[i]), [round(float(a), 3) for a in n[i] / np.linalg.norm(n[i])]
     was, now = (np.vstack([along(np.array(c['full'][0]), 0.0003)]) for c in (l['curve'], curve)); off = max(cKDTree(a).query(b)[0].max() for a, b in ((was, now), (now, was)))
     long = np.linalg.norm(np.diff(now, axis=0), axis=1).sum(); l['curve'] = curve; mark['a'], mark['mm2'] = [[*l['p'], *l['n']]], round(long * 1800, 1)
-    return (None, None, '') if off < SAME else (l, mark, f'{where}: a line of {long * 1000:.0f} mm, up to {off * 1000:.1f} mm from where it was')
+    return (None, None, '') if off < SAME and not (across and np.linalg.norm(np.array(was_at) - l['p']) > SAME) else (l, mark, f'{where}: a line of {long * 1000:.0f} mm, up to {off * 1000:.1f} mm from where it was')
 
 
 def band(where, l, old, model, part, lines):
