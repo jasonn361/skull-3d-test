@@ -508,6 +508,56 @@ export function tendonOnly( mat ) {
   return m;
 }
 
+// The same look for many parts drawn in one go (js/together.js). A point knows its part (color.r: the part's number, a
+// value the look itself has no use for), and where the part stands is read from a table: the model-view matrix that
+// three.js would have given the part, so the point lands on the very same spot. places: that table (a uniform); tones: a
+// table with the five tones of every part, for looks in which each part has its own (null: they are settings, as ever).
+export const TONE_NAMES = [ 'uBase', 'uMid', 'uShade', 'uCavity', 'uLine' ];
+export const PLACE_GLSL = /* glsl */`
+uniform highp sampler2D uPlaces; // four texels a part: the three rows of its model-view matrix, then its numbers
+ivec2 partAt( float number ) { int i = int( number * 65535.0 + 0.5 ); return ivec2( ( i & 63 ) << 2, i >> 6 ); }
+mat4 placeOf( ivec2 at ) {
+  vec4 x = texelFetch( uPlaces, at, 0 ), y = texelFetch( uPlaces, at + ivec2( 1, 0 ), 0 ), z = texelFetch( uPlaces, at + ivec2( 2, 0 ), 0 );
+  return mat4( x.x, y.x, z.x, 0.0, x.y, y.y, z.y, 0.0, x.z, y.z, z.z, 0.0, x.w, y.w, z.w, 1.0 );
+}`;
+export function celTogether( like, places, tones = null ) {
+  const swap = ( src, a, b ) => { if ( src.split( a ).length !== 2 ) throw new Error( 'the look for parts drawn together no longer fits the parts\' own: ' + a.trim().slice( 0, 60 ) ); return src.replace( a, () => b ); };
+  const m = like.clone();
+  m.name = 'cel-together';
+  m.stencilRef = 0;
+  let vertex = swap( like.vertexShader, 'void main() {\n', PLACE_GLSL + '\nvoid main() {\n  mat4 place = placeOf( partAt( color.r ) );\n' )
+    .replaceAll( 'modelViewMatrix', 'place' ).replaceAll( 'normalMatrix', 'mat3( place )' );
+  let fragment = swap( like.fragmentShader, 'void main() {\n', '// drawn-together\nvoid main() {\n' );
+  if ( tones ) {
+    // (the part's number to the pixels, which read its tones: five colours for every point would be far more to carry)
+    vertex = swap( vertex, PLACE_GLSL + '\nvoid main() {\n', PLACE_GLSL + '\nvarying float vPart;\nvoid main() {\n  vPart = floor( color.r * 65535.0 + 0.5 );\n' );
+    for ( const k of TONE_NAMES ) fragment = swap( fragment, `uniform vec3 ${ k };`, `vec3 ${ k };` );
+    fragment = swap( fragment, '// drawn-together\nvoid main() {\n', '// drawn-together\nvarying float vPart;\nuniform highp sampler2D uTones; // eight texels a part: its tones\nvoid main() {\n  int part = int( vPart + 0.5 );\n  ivec2 tone = ivec2( ( part & 31 ) << 3, part >> 5 );\n'
+      + TONE_NAMES.map( ( k, i ) => `  ${ k } = texelFetch( uTones, tone + ivec2( ${ i }, 0 ), 0 ).rgb;\n` ).join( '' ) );
+  }
+  m.vertexShader = vertex;
+  m.fragmentShader = fragment;
+  // (settings of its own, copied; those that all looks share stay shared)
+  m.uniforms = { ...m.uniforms, ...shared, uPlaces: places };
+  if ( tones ) { for ( const k of TONE_NAMES ) delete m.uniforms[ k ]; m.uniforms.uTones = tones; }
+  return m;
+}
+
+// The pale see-through look of the layers beside the one in question (js/viewer.js fadeMaterial), for many parts of several
+// colours drawn in one go: colours is the list of them, a part's own one stands in the table of places. The other settings
+// are the very same ones, so what changes them there reaches these too.
+export function fadeTogether( like, places, colours ) {
+  const swap = ( src, a, b ) => { if ( src.split( a ).length !== 2 ) throw new Error( 'the see-through look for parts drawn together no longer fits the parts\' own: ' + a.trim().slice( 0, 60 ) ); return src.replace( a, () => b ); };
+  const m = like.clone();
+  m.name = 'fade-together';
+  m.vertexShader = 'attribute vec4 color;\n' + swap( like.vertexShader, 'void main(){', PLACE_GLSL + '\nvarying float vHue;\nvoid main(){ ivec2 at = partAt( color.r ); mat4 place = placeOf( at ); vHue = texelFetch( uPlaces, at + ivec2( 3, 0 ), 0 ).z;' )
+    .replaceAll( 'modelViewMatrix', 'place' ).replaceAll( 'normalMatrix', 'mat3( place )' );
+  m.fragmentShader = '// drawn-together\n' + swap( swap( like.fragmentShader, 'uniform vec3 uColor;', `uniform vec3 uColours[ ${ colours.value.length } ]; varying float vHue;` ), 'void main(){', 'void main(){ vec3 uColor = uColours[ int( vHue + 0.5 ) ];' );
+  m.uniforms = { ...like.uniforms, uPlaces: places, uColours: colours };
+  delete m.uniforms.uColor;
+  return m;
+}
+
 // Before each frame (see inner-lines.js, which calls it): look values that follow what is shown.
 export function frameLook( viewer ) {
   let open = 0;

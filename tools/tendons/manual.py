@@ -239,6 +239,19 @@ for _m in ('lumbricals', 'dorsal_interossei', 'plantar_interossei'):
     RULES['muscle.' + _m] = _toe_tendons
 
 
+SHORT_EXTENSOR = np.array([(-.1145, .0385, .0370), (-.1030, .0480, .0425), (-.0938, .0490, .0495)])    # the three slips, outer one first
+
+
+def short_toe_extensor(p, n, src, pid, region):
+    """Three tendons to the middle toes ("ends in tendons": Gray; YHN's plate of the back of the foot). The source marks only their upper
+    face and leaves the ends at the toes red: pale all round from the place where its mark begins on each slip."""
+    q = _right(p); slip = (q[:, 0] > -.1088).astype(int) + (q[:, 0] > -.0984)
+    return _mark((q - SHORT_EXTENSOR[slip]) @ np.array([-.10, -.46, .88]))
+
+
+RULES['muscle.extensor_digitorum_brevis'] = short_toe_extensor
+
+
 def superior_oblique(p, n, src, pid, region):
     """A round tendon from about 10 mm before the pulley, through it and back to the eyeball (Gray and Wikipedia
     "Extraocular muscles": tendinous about 10 mm before the pulley; TMA and StatPearls: the tendon passes through it)."""

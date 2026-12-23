@@ -3,6 +3,7 @@
 import sys, json, os
 from paths import WORK, REPO, CARTILAGES
 import numpy as np, follow as F, follow_region as R
+from scipy.spatial import cKDTree
 
 region, level = sys.argv[1:3]
 N = np.load(os.path.join(REPO, "tools", "ligaments", "refit", "shapes", f"follow_{region}.npz"))
@@ -30,14 +31,14 @@ for g, (js, poses) in R.GROUPS[region].items():
         key = f"{level}|{k}"
         if key not in names or k not in L:
             continue
-        v = N[key + "|v"].astype(float)
-        f = F.weld(*L[k][:2])[1]
-        if len(v) != len(F.weld(*L[k][:2])[0]):
-            print("changed shape", k)
+        v, f = F.weld(*L[k][:2])[:2]
+        far, at = cKDTree(N[key + "|v"].astype(float)).query(v)  # (crumbs.py moves points: the shares' points stand in another order then)
+        if len(v) != len(N[key + "|v"]) or far.max() > 0.03:
+            print("changed shape", k, round(float(far.max()), 2))
             continue
         nm = names[key]
-        I = N[key + "|i"].astype(int)
-        w = N[key + "|w"] / 65535.0
+        I = N[key + "|i"][at].astype(int)
+        w = N[key + "|w"][at] / 65535.0
         W = np.c_[w, np.maximum(0, 1 - w.sum(1))]
         X = np.zeros((len(v), len(nm)))
         [np.add.at(X, (np.arange(len(v)), I[:, j]), W[:, j]) for j in range(3)]

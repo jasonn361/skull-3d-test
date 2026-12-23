@@ -47,15 +47,17 @@ export class DetailGovernor {
 
   // triangles: { low, medium, full } of the whole model; start: { L, s, heavy, useless } (each of
   // L and s that is not 0, 1 or 2 takes its default: L 1, s 2; heavy: { 'L,s': n } and useless:
-  // { scale: n, level: n } are the counts of the marks from an earlier visit, see _carry); log:
-  // optional, log( text ) gets one short line for every change of state (the page's detail=log
-  // option).
-  constructor( { triangles, start, log } = {} ) {
+  // { scale: n, level: n } are the counts of the marks from an earlier visit, see _carry); most: a
+  // richer level of the whole model with more triangles than this is not tried (js/main.js: what a
+  // tablet's memory takes; fps say nothing about it); log: optional, log( text ) gets one short
+  // line for every change of state (the page's detail=log option).
+  constructor( { triangles, start, most, log } = {} ) {
     // Copies only: the governor keeps no reference to what it was given.
     const t = triangles && typeof triangles === 'object' ? triangles : {};
     // Without valid triangle counts nothing can be compared: then every part set is drawn at
     // the governed level itself and every movement counts as representative.
     this._tri = LEVELS.every( ( n ) => isNumber( t[ n ] ) && t[ n ] > 0 ) ? LEVELS.map( ( n ) => t[ n ] ) : null;
+    this._most = isNumber( most ) && most > 0 ? most : Infinity;
     const st = start && typeof start === 'object' ? start : {};
     this._L = isIndex( st.L ) ? st.L : START.L;
     this._s = isIndex( st.s ) ? st.s : START.s;
@@ -377,10 +379,11 @@ export class DetailGovernor {
     return null;
   }
 
-  // Blocked: the level cannot be loaded, or a heavy state is at most as rich on both axes (if
-  // that one is too slow, a richer one is too).
+  // Blocked: the level cannot be loaded or is too much for this device, or a heavy state is at most
+  // as rich on both axes (if that one is too slow, a richer one is too).
   _blocked( L, s, now ) {
     if ( ! this._ok[ L ] ) return true;
+    if ( L > this._L && this._tri && this._tri[ L ] > this._most ) return true;
     for ( const k in this._heavy ) {
       const [ hL, hs ] = k.split( ',' ).map( Number );
       if ( hL <= L && hs <= s && this._active( this._heavy[ k ], now ) ) return true;

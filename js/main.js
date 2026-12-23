@@ -6,7 +6,7 @@ import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
 import { DetailGovernor } from './detail.js';
 import { readMove } from './movesize.js';
-import { StageTimer, timeLine } from './selftime.js';
+import { StageTimer, timeLine, fasterApart } from './selftime.js';
 import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guard.js';
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
@@ -363,6 +363,8 @@ async function start() {
       section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
+      // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
+      together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
       moveStart: savedMove,
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -682,6 +684,13 @@ const detailText = () => {
   return JSON.stringify( { v: 2, L: v.L, s: v.s, h: v.heavy, u: [ v.useless.scale, v.useless.level ] } );
 };
 
+// (2026-12-23) With its parts drawn together (js/together.js) even the whole body turns fast enough for the governor to
+// try the next level, and with every layer on the detailed one has 2 million triangles: some 80 MB to load and a few
+// hundred to hold, more than a tablet with 3 GB gives a page. Such a device does not try more than this for a whole view.
+// (Few parts of it shown alone still come in full detail, as ever: governor.wanted.)
+const TRY_MOST = 1000000;
+const smallMemory = navigator.deviceMemory ? navigator.deviceMemory <= 4 : navigator.maxTouchPoints > 1; // (Safari does not say how much there is)
+
 // A new governor from a saved state (null: as on a first visit). Also used by the self-test
 // (skullApp.detail.restart) to start from a given saved text, as a reload would.
 function startGovernor( start ) {
@@ -689,6 +698,7 @@ function startGovernor( start ) {
   governor = new DetailGovernor( {
     triangles: { low: tri( 'low' ), medium: tri( 'medium' ), full: tri( 'full' ) },
     start,
+    most: smallMemory ? TRY_MOST : Infinity,
     log: DETAIL_LOG ? ( text ) => console.log( text ) : null,
   } );
   // the levels the crash guard does not allow in this visit (banned, or held back by a ban of a
@@ -2792,11 +2802,18 @@ function wirePointer() {
   canvas.addEventListener( 'pointerdown', ( e ) => {
     downs.set( e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp, button: e.button, pen: e.pointerType === 'pen', left: inSheetLeft( e.clientX, e.clientY ) } );
     if ( downs.size > 1 ) multi = true;
+    // (what a tap here would ask for is worked out from now on; not in the review, where a tap answers)
+    if ( downs.size === 1 && e.isTrusted && e.button === 0 && ! document.body.classList.contains( 'reviewing' ) ) viewer.tapAhead( e.clientX, e.clientY ); else viewer.tapOff();
   } );
+  window.addEventListener( 'pointermove', ( e ) => {
+    const d = viewer._tap && downs.get( e.pointerId );
+    if ( d && Math.hypot( e.clientX - d.x, e.clientY - d.y ) > 8 ) viewer.tapOff();
+  }, { passive: true } );
   window.addEventListener( 'pointerup', ( e ) => {
     penUp( e );
     const d = downs.get( e.pointerId );
     downs.delete( e.pointerId );
+    let picked = null; // (the part this tap picked)
     if ( d && ! multi && d.button === 0 && e.timeStamp - d.t <= 300 && Math.hypot( e.clientX - d.x, e.clientY - d.y ) <= 8 ) {
       // only a part changes the selection: a tap on empty space (often a slip while turning the
       // model) keeps the part and its card; the card's X (or Escape) closes it. A tap that moved
@@ -2813,6 +2830,7 @@ function wirePointer() {
             featureAction( 'beforePartPick', pick );
             // (the highlight first, the card right after it. In the review a pick is a choice made there: at once. A made-up tap, the self-test's, as well)
             selectPart( pick, { soon: e.isTrusted && ! document.body.classList.contains( 'reviewing' ) } );
+            picked = pick;
           }
         }
         // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
@@ -2820,12 +2838,14 @@ function wirePointer() {
       }
     }
     if ( ! downs.size ) multi = false;
+    viewer.tapOff( picked );
   } );
   // a palm resting on the screen is cancelled by the system, often only after the Pencil has
   // landed: with only pens left down, the Pencil's tap is a tap again
   window.addEventListener( 'pointercancel', ( e ) => {
     penUp( e );
     downs.delete( e.pointerId );
+    viewer.tapOff();
     if ( ! downs.size || [ ...downs.values() ].every( ( d ) => d.pen ) ) multi = false;
   } );
   // no page zoom, no double-tap zoom, no context menu on the model
@@ -3183,6 +3203,7 @@ function speedFacts() {
     [ 'Last frame', `${ v.lastInfo.triangles.toLocaleString( 'en-GB' ) } triangles drawn (outlines included), ${ v.lastInfo.calls } draw calls, ${ v.lastRenderMs.toFixed( 2 ) } ms in render` ],
     [ 'Frame rate, moving', v.fpsMeter.value ? v.fpsMeter.value.toFixed( 1 ) + ' fps' + ( v.fpsMeter.live ? '' : ' (last movement)' ) : '-' ],
     [ 'Moving picture', moveLine() ],
+    [ 'Parts drawn together', togetherLine() ],
     [ 'Timed while idle', stageTimer?.result ? timeLine( stageTimer.result ) : stageTimer ? stageTimer.state + ( stageTimer.why ? ' (' + stageTimer.why + ')' : '' ) : '-' ],
     [ 'Parts shown', `${ v.shownCount() } of ${ manifest.parts.length }` + ( v.stressCount > 1 ? `, ${ v.stressCount } copies` : '' ) ],
     [ 'First frame', timings.firstFrame ? ms( timings.firstFrame ) + ' after navigation start' : '-' ],
@@ -3194,6 +3215,11 @@ function speedFacts() {
     [ 'Context lost / restored', `${ v.contextLost } / ${ v.contextRestored }` ],
     [ 'Previous visit', S.prevCrash ? 'ended unexpectedly' : 'closed normally' ],
   ];
+}
+// how the parts are drawn, in one line (js/together.js)
+function togetherLine() {
+  const f = viewer.together.facts();
+  return f.on ? `${ f.parts } parts in ${ f.draws } draws (${ f.runs } runs), ${ f.alone } on their own; their row made in ${ f.ms } ms` : 'no, one by one' + ( f.why ? ' (' + f.why + ')' : '' );
 }
 // the moving picture's two ladders in one line (js/movesize.js)
 function moveLine() {

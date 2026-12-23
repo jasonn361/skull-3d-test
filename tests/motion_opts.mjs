@@ -8,4 +8,5 @@ if ( ! ( n >= 1 && k >= 1 && k <= n ) ) throw new Error( 'PART must be like 1/3,
 // AT=0.5 holds every movement halfway instead of at its end: what one watches is the way there.
 export const at = Number( process.env.AT ?? 1 );
 if ( ! ( at > 0 && at <= 1 ) ) throw new Error( 'AT must lie between 0 and 1, not ' + process.env.AT );
+export const part = [ k, n ];
 export const share = ( ids ) => ids.filter( ( id, i ) => i % n === k - 1 );

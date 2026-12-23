@@ -32,6 +32,7 @@ layer in `index.html` carries `"baked_lines": true`.
     python ../collect.py lower_limb knee hip ankle foot toes
     sh tuck_all.sh                               # muscles on: the ligaments give way under tendons (tuck.py), then the last tiny spots (specks.py)
     python tuck_apply.py lower_limb              # those points into shapes/lower_limb.npz (once after every collect.py)
+    sh crumbs_all.sh lower_limb                  # crumbs of a ligament that came out of its bone again go back in (crumbs.py); when the movement below is worked out already, its points move along
 
 The folders are set in `fit/paths.py`. The source of the ligaments is the raw build (`raw.npz`); the bones and the old ligaments the checks compare with come from a
 checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866a35` (9.27.0). Joints of each file (a later joint wins where two hold the same part):
@@ -39,9 +40,9 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 | region | joints |
 | --- | --- |
 | lower_limb | knee hip ankle foot toes |
-| upper_limb | wrist shoulder sc elbow fingers |
-| thorax | sternum ribs |
-| vertebral_column | spine larynx (one build; the larynx becomes its own layer afterwards) |
+| upper_limb | wrist fingers elbow shoulder sc hand plates forearm |
+| thorax | sternum ribs second_rib rib_spaces lumbocostal |
+| vertebral_column | spine larynx neck larynx_joints (one build; the larynx becomes its own layer afterwards) |
 | pelvis | pelvis symphysis |
 | skull | jaw |
 
@@ -56,7 +57,7 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    parts; both ends run into the bone or end on a smooth line on it. A few bands whose source is broken are rebuilt from their own fibres (`ruled.py`),
    the yellow ligaments from the laminae they join (`flava.py`), the plates in the midline from the spinous processes (`midline.py`). Where the source draws a row of
    small ligaments as loose tiles over the joint line (the carpometacarpal ones), each becomes one strap from bone to bone (`STRAPS` in `fit_wrist.py`);
-   the radial collateral ligament of the wrist, three sheets joined along one line in the source, is a strap to the trapezium over a slip to the scaphoid (`radial`). The wrist's capsule, in the
+   the radial collateral ligament of the wrist, three sheets joined along one line in the source, is a strap to the trapezium over a slip to the scaphoid (`radial`). The bands from the forearm to the wrist bones follow courses of their own (`COURSES`, see "The wrist set right"). The wrist's capsule, in the
    source a bag over the whole carpus down to the metacarpal bones that hides every ligament there, ends at the first carpal row and at the ulna's head, 3 mm past the joint surfaces (`ends`). Pieces of one ligament
    that cross each other keep the source's order (`check_order.py`). The rim of the shoulder socket has one even inner edge (`even_rim` in `fit_shoulder.py`), and the capsule of the sternoclavicular joint
    ends along a smooth line inside the trunk's bones, which are not there when the arm is shown alone (`even_end` in `fit_sc.py`). A free edge that runs towards the bone gets no flap down to it (`side=True`: the membranes between the front ribs).
@@ -64,13 +65,64 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    on that level's own bones and deeper parts, evened out (`rough.py`, `polish.py`, `unfold.py`), the best of several tries is kept, then it gets its thickness back.
 6. **Muscles on** (`tuck.py`). Where a small patch of a ligament would show through a tendon that lies on it, the ligament and everything under it is pressed a little nearer to the bone,
    in proportion. Never more than 1.5 mm (2.2 on the light level), never into the bone or a deeper part. The spine and ribs need none: there the ligaments show in the midline,
-   between the muscles of both sides.
+   between the muscles of both sides. Parts that lie on each other must take their moves from one and the same run: when a new part is added to a joint, its capsule gives way under it as well,
+   and with the capsule's old moves the capsule stood out of the new part in spots (the palmar plates of the fingers).
+   The joint cartilage counts as a deeper part too: a face that lies over a sheet of `REFIT_CARTILAGES` is not pressed into it. At the thumb's base joint 19 mm² of cartilage had come through the
+   capsule that way. So `REFIT_CARTILAGES` must be the checkout whose sheets are live, for this step, for the movement and for the checks.
 7. **Tiny spots** (`specks.py`). Where a hair of a bone or of a deeper ligament still shows inside the surface of another one, the upper face is raised there, at most 0.5 mm.
    The external intercostal membranes are raised over the internal intercostal muscles behind them in the same way (`COVER`, at most 1.6 mm).
 8. **Undersides** (`under.py`, called by `tuck_apply.py`). A ligament that lies on a capsule has its underside inside the capsule's 0.3 mm, never beyond its inner face, where it would
    show with the bones hidden.
 9. **Long thin bands** (`SPLIT` in `tuck_apply.py`): the supraspinous and the deep transverse metatarsal ligament get more points beside the bones they hold. Their shape stays,
    but the attachment marks need triangles there that are not longer than the mark.
+
+10. **Crumbs** (`crumbs.py`). A ligament ends inside the bone it holds. Where the bone's face is uneven, a crumb of it, up to 2 mm2, came out again beyond its border, ringed in ink.
+   The points round it go a little further in, at most 1.2 mm. `EVEN` there gives a band that was cut narrower its straight sides back on every level (the upper end of the anterior longitudinal ligament).
+   Its moves belong to the shapes they were worked out for: after any change of the shapes work them out again before `apply`, which puts them in once.
+
+## Ligaments the source atlas lacks
+
+The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sources: thread "Fix overlapping ligaments", 2026-12-23). They are made here alone:
+
+- In `tools/muscles/regions/<region>_ligament.py` such a part is listed as "... (refit)" (`SHAPED` in `tools/muscles/parts.py`): the build takes no object for it and `apply.py` puts its shape in.
+  A part whose raw shape is taken out of another one's object changes the triangles of every plain part of that layer (they share one budget by area), so those parts belong in `shapes/` too.
+- A module that lays its parts into the finished world of another joint names that joint in `BASE` and has a function `given(k, record)`: the finished levels of the others, only there for the new ones to lie on.
+  `NEW` = the parts it makes, `OUT` = what it writes (new ones and those it changes), `CUT` = parts of the other joint that lose a wrong piece, `JOIN` = a body laid on its own that belongs to
+  another part, `SPLIT` = a body of a finished part that becomes a part of its own. Run the joint named in `BASE` first.
+- `fit_forearm.py`, `fit_second_rib.py`, `fit_lumbocostal.py` and `fit_rib_spaces.py` write their three levels themselves (no `lv.py`), the last one from the finished levels of sternum and ribs.
+
+| module | laid into | makes |
+| --- | --- | --- |
+| `fit_neck.py` | spine | capsules of the facet joints (C2 to S1), of the lateral atlantoaxial and of the atlanto-occipital joints; lateral atlanto-occipital ligament, membranes between atlas and axis in front and behind, upright bands of the cruciform ligament. Again: the upper end of the anterior longitudinal ligament; the yellow and interspinous ligaments without a piece between atlas and axis |
+| `fit_hand.py` | wrist | saddle joint of the thumb: capsule, anterior oblique, posterior oblique, dorsoradial and first intermetacarpal ligament; interosseous carpometacarpal, radiate carpal and dorsal ulnocarpal ligament. Again: the radiocarpal and palmar ulnocarpal bands and the ulnar collateral ligament of the wrist; the tiles of the thumb leave the ligaments of the fingers II to V |
+| `fit_plates.py` | fingers | palmar ligaments of the metacarpophalangeal joints, the deep transverse metacarpal ligament again on their edges |
+| `fit_forearm.py` | (none) | the oblique cord again, on both bones |
+| `fit_second_rib.py` | (none) | the ligament inside the second sternocostal joint |
+| `fit_rib_spaces.py` | sternum, ribs | both intercostal membranes of the first space. Again: the internal ones of the spaces 2 to 11 and the external one of the third, up to the edge of the intercostal muscles (drawn anew in 11.0.0) that take over from them; towards the spine the internal ones join the outer border of the superior costotransverse ligament, behind the intercostal nerve |
+| `fit_lumbocostal.py` | (none) | the lumbocostal ligament again, from the lower border of rib 12 to the end of the transverse process of L1, behind the diaphragm (it stood in it) |
+| `fit_larynx_joints.py` | larynx | the ceratocricoid ligaments; the capsules of the cricothyroid and cricoarytenoid joints again, round the joints |
+
+A new part of the larynx goes into `models/larynx_ligaments/manifest.json` (its id is enough) before the spine is built: `split_larynx.py` gives every other new part to the spine. Parts that are already there keep their colour (`build_region.py`).
+
+## The wrist set right
+
+The source atlas has the hand 5 to 9 mm too far toward the little finger; the app's bones, tendons and nerves were set right afterwards (`tools/wrist`). The ligaments followed:
+
+- **The tools know which wrist they have** (`place.right()`): on a checkout with the corrected bones `geo.region()` gives its own arm bones instead of those of `REFIT_SOURCE`, and `raws.py` takes the source's
+  ligaments along, each point by what the bones round it do (`place.carried`; the three that hold only radius and ulna stay). The joint cartilage that needs room has to be moved too, once:
+  `python place.py OUT`, then `REFIT_ROOM=OUT`.
+- **Bands from the forearm to the carpus** bent with the wrong places in the source. They are laid anew like tape (`tape.py`: `over` for a straight band, `fan` for a sheet with several slips along their own lines) over a taut
+  skin that bridges the hollows between the bones: `COURSES` in `fit_wrist.py` holds for every slip the points its middle runs through and its width there. `GROUND` names the deeper ligament that skin is stretched over too;
+  without it a band folds where it crosses the end of that ligament.
+- **The capsule** is made anew as well (`bag`): one even skin 0.5 mm over radius, ulna, disc, the first carpal row and their cartilage, pressed under the ligaments that lie on it, with an even border (`ends`, `PAST`).
+  Its pouch between radius and ulna ends in front of the interosseous membrane's lower tip. `REFIT_ROOM` has to hold the cartilage that is live beside the wanted sheets: where the live one is thicker it came through the capsule.
+- **`settle.py`** brought both into the finished arm without fitting it all again: the 19 ligaments between bones of the hand went along by the one shift of the hand, points and stored shares; the 16 that run over the wrist came
+  anew; all of them then gave way under the tendons as they lie now. Every place may be moved once only, the file carries a mark (`mark/wrist`).
+  `LINE` there gives single points of a band back to its straight side on the light levels, where one point out of line makes a hook (the radial collateral ligament's slip to the scaphoid).
+  `shares shoulder` takes over the shares of another group too: when the movements of its joints in `content/joints.json` changed, its ligaments were worked out again as well.
+
+The bundle in one go: `fit_wrist.py`, `fit_hand.py`, `lv.py wrist|hand LEVEL`, `settle.py place`, `settle.py tuck LEVEL`, `settle.py apply`, the models, `follow_region.py upper_limb LEVEL wrist`, `settle.py shares`, the crumbs, the models.
+Whoever fits the whole arm again (`collect.py` with all joints) needs `fit_fingers.py`, `fit_plates.py` and the others run on the corrected checkout too.
 
 ## When a joint bends (`js/follow_shares.js`)
 
@@ -85,7 +137,9 @@ and where a bone or a deeper ligament would come through it in one of the app's 
   `redo=a,b` works out only these ligaments and what lies on them and keeps the rest of the file that is there; `joints=<file>` takes other movements than `content/joints.json`;
   `tag=<text>` writes into a file of its own (`fw_<region>_<group><text>_<level>.pkl`), for a trial; `redo=glued` works out again the ligaments that are part of the wall they lie on;
   `how=<level>` takes for each ligament the way that served best on that level (from its log); `way=<ligament>:<slide>:<on>,...` sets the way of single ligaments by hand, for a trial.
-- `fit/follow_collect.py <region>` brings it into the form the app reads, three bones a point: `shapes/follow_<region>.npz`.
+  `jobs=<n>` works out that many ligaments side by side, with the same result. What lies on a changed ligament, and every ligament whose shape is another than in the file, is worked out again too.
+  It reads the shapes from the models in `models/`: **build the models first** (step `run_all.sh`), then the shares, then the models again.
+- `fit/follow_collect.py <region>` brings it into the form the app reads, three bones a point: `shapes/follow_<region>.npz`. Points that a last clean-up moved by a hair since then go along.
 - `put_shares.py <region>` writes it into the models (attributes `_FOLLOW_I`, `_FOLLOW_W`, and the list of bones in the primitive's extras); `after_build.sh` calls it.
 - `fit/check_hold.py <region> <level>` lists attachments that lose hold of their bone in a movement (more than 1.5 mm from their place on it). `check_shares.py` looks at the written models:
   every part has its shares on all three levels, every bone in them is one the app has, and every end that has its attachment place on the model (`models/<region>_ligaments/landmarks.json`)
@@ -103,8 +157,15 @@ What holds a ligament (`holders` in `follow.py`):
   the capsule does and folds along with it. Worked out on their own, the bands on the shoulder capsule came off it and bunched up when the arm was raised. One exception: a band at the rim
   of a capsule that another joint moves (the radioulnar ligaments at the rim of the wrist capsule, in pronation) would be taken into a bone by the wall; where holding it by its own ends,
   with no point moved on its own, lets less than half of that through, it goes by its own ends.
+  `OWN` in `follow_region.py` names bands that go by their own ends although they lie on a wall: the dorsal radioulnar ligament (it twisted into points when the forearm turned) and
+  the palmar radiocarpal one (the capsule's sharp fold tore it when the hand was bent to the palm). `way=` does the same for a trial. Look at a trial in pictures too: the dorsal radiocarpal and the
+  palmar ulnocarpal band let less bone through that way, but the capsule under them came through in more places, so they stay part of the wall.
 - The lists at the top hold the exceptions: `ONLY` and `LOOSE` (the ring round the head of the radius stays on the ulna while the radius turns in it, and leads only where it would come through),
   `NOT`, `SEAT` (a ligament that ends on another ligament), `SOFT`.
+- `FIRM` in `follow.py`: near these bones a ligament lies still and goes with them alone. The new capsule of the wrist was drawn along with the hand over the edge of the radius, so the lower end of the
+  radius came through it when the hand was bent up or down (1,137 mm3 over all poses, 659 in the capsule before); with the firm hold the fold lies beyond that edge (221 mm3). Tried at the shoulder and
+  the elbow too: no better there. The dorsal radioulnar ligament's end bridges a hollow of the radius: its middle, 2 mm off the bone, went with the ulna when the forearm turned.
+  The palmar radiocarpal one stays with the radius for its first 3.6 mm, so it turns where the hand turns and not at the bone's edge.
 - `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.
@@ -119,7 +180,7 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 
 | script | finds |
 | --- | --- |
-| `check_pairs.py <joint> [level]` | ligaments that run into each other or into a bone |
+| `check_pairs.py <joint> [level]` | ligaments that run into each other or into a bone (`MOST=<n>` lists more of them; run it over all joints of a region at once, too: a new part may cross one of another joint) |
 | `check_through.py <region> <level> <joints>` | bone showing through a ligament, on the old models, before and after `tuck.py` |
 | `check_muscles.py <region> <level> <joints>` | ligaments showing through a muscle, with the place |
 | `check_nerves.py <region> <level> <joints>` | nerves hidden by a ligament more than before |
@@ -127,6 +188,7 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 | `check_order.py [region ...]` | pieces of one ligament that lie the other way round than in the source |
 | `check_inside.py <region> <level>` | undersides that come through the inner face of a capsule, seen with the bones hidden |
 | `check_outline.py <region> [level] [checkout]` | thin spikes and notches in a ligament's visible outline, seen from 26 sides |
+| `check_levels.py [region ...]` | a light version that does not lie where the full one lies, or lacks a piece of it (a band of the wrist once stood 90 cm away on the light level, closed and with its shares, so no other check saw it) |
 
 ## Good to know
 

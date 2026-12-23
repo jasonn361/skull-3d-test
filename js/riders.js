@@ -44,11 +44,11 @@ export class Riders {
     for ( const [ id, bones ] of this.on ) {
       const p = v.parts.get( id ), goes = this.goes( id );
       const off = bones.map( ( b ) => {
-        const key = id + '|' + b, f = from.get( key ), t = goes ? a.to.get( b ) : null;
+        const key = id + '|' + b, f = from.get( key ), to = goes ? a.to.get( b ) : null, t = to && to.clone().multiplyScalar( v._spreadK( b ) );
         if ( ! t && ( done || ! f ) ) return null;
-        const o = done ? t.clone() : ( f || ZERO ).clone().lerp( t || ZERO, e );
+        const o = done ? t : ( f || ZERO ).clone().lerp( t || ZERO, e );
         next.set( key, o );
-        return o.clone().multiplyScalar( v._spreadK( b ) );
+        return o.clone();
       } );
       this.off.set( id, off );
       if ( p.mesh ) this._place( id, p, off );
@@ -60,7 +60,7 @@ export class Riders {
   _place( id, p, off ) {
     const own = this.v._ap.cur.get( id ), whole = off.every( ( o ) => ( o || ZERO ).distanceTo( off[ 0 ] || ZERO ) < SAME );
     // (whole: all its bones stand alike, so the sheet goes in one piece, on its own matrix as any part)
-    const at = _p.copy( own || ZERO ).multiplyScalar( own ? this.v._spreadK( id ) : 1 ).add( whole && off[ 0 ] || ZERO );
+    const at = _p.copy( own || ZERO ).add( whole && off[ 0 ] || ZERO );
     if ( at.distanceTo( _q.setFromMatrixPosition( p.mesh.matrix ) ) > 0 ) {
       p.mesh.matrix.makeTranslation( at.x, at.y, at.z );
       p.hullMesh.matrix.copy( p.mesh.matrix );

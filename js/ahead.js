@@ -10,6 +10,7 @@
 // rest with no finger down, one program a frame; the frames that an opening draws anyway do for most of them, and
 // where none comes one is asked for. A material given here stays, and its program with it.
 import * as THREE from 'three';
+import { asRuns } from './together.js';
 
 const SOON_MS = 700;   // no frame came by itself for so long: one is asked for
 const BEHIND = 50;     // metres
@@ -18,15 +19,17 @@ export class DrawnAhead {
 
   constructor( viewer ) {
     this.viewer = viewer;
-    this.left = [];    // { material, points, later }: still to be drawn
+    this.left = [];    // { material, points, later, layer, runs }: still to be drawn
     this.done = [];
     this.timer = 0;
   }
 
   // material: the one something will be drawn with, or one just like it; points: what each point of that thing has
-  // besides its place ( name: how many numbers ), or none given: the points of a part; later: nothing a first tap needs
-  add( material, points = null, later = false ) {
-    this.left.push( { material, points, later } );
+  // besides its place ( name: how many numbers ), or none given: the points of a part; later: nothing a first tap needs;
+  // layer: the picture it is for (0: what one sees; the outlines' map: edge-ink.js ID_LAYER); runs: it draws parts
+  // together (js/together.js), which three.js makes a program of its own for
+  add( material, points = null, later = false, { layer = 0, runs = false } = {} ) {
+    this.left.push( { material, points, later, layer, runs } );
     this.left.sort( ( a, b ) => a.later - b.later );
     this._soon();
   }
@@ -52,6 +55,8 @@ export class DrawnAhead {
     mesh.matrixWorldNeedsUpdate = true;
     mesh.frustumCulled = false;
     mesh.raycast = () => {};
+    mesh.layers.set( job.layer );
+    if ( job.runs ) { asRuns( mesh, 1 ); mesh._multiDrawCounts[ 0 ] = 3; mesh._multiDrawCount = 1; }
     scene.add( mesh );
     try { draw(); }
     finally { mesh.removeFromParent(); geometry.dispose(); this._soon(); }

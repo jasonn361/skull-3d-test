@@ -20,7 +20,7 @@ export async function everyPlay( tendonsOf = {} ) {
   const tones = [ ...v.parts.values() ].flatMap( ( p ) => [ p.mat.uniforms.uTendonCol, p.mat.uniforms.uTendonShade ] ).map( ( u ) => [ u, u.value.getHex() ] );
   const tendons = () => {
     const ratio = r.getPixelRatio(); r.setPixelRatio( 1 );
-    const w = g.drawingBufferWidth, h = g.drawingBufferHeight, shot = () => { v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return a; };
+    const w = g.drawingBufferWidth, h = g.drawingBufferHeight, shot = () => { if ( v.together ) v.together.stale = true; v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return a; };   // (stale: the colours are changed here behind the page's back)
     const a = shot(); for ( const [ u ] of tones ) u.value.set( '#00c000' );
     const b = shot(); for ( const [ u, was ] of tones ) u.value.setHex( was );
     r.setPixelRatio( ratio );
@@ -76,7 +76,7 @@ export async function tendonsSeen( { id, tendons } ) {
   button().click(); await wait( 700 ); button().click(); await still();
   const ratio = r.getPixelRatio(); r.setPixelRatio( 1 );   // (a point of the picture to a CSS pixel)
   const w = g.drawingBufferWidth, h = g.drawingBufferHeight;
-  const shot = () => { v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return a; };
+  const shot = () => { if ( v.together ) v.together.stale = true; v.renderNow(); const a = new Uint8Array( w * h * 4 ); g.readPixels( 0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, a ); return a; };   // (stale: the colours are changed here behind the page's back)
   const weight = ( k ) => {
     const u = v.parts.get( k ).mat.uniforms, pale = [ u.uTendonCol, u.uTendonShade ], was = pale.map( ( x ) => x.value.getHex() ), a = shot();
     for ( const x of pale ) x.value.set( '#00c000' );

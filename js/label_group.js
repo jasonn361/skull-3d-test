@@ -19,6 +19,7 @@ import * as THREE from 'three';
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
 import { shared } from './cel-material.js';
 import { takeStill, canTakeStill } from './still.js';
+import { atRest } from './places.js';
 import { labelKit, labelColour, el, button } from './note_page.js';
 
 const DEG = Math.PI / 180;
@@ -421,8 +422,8 @@ export function withRest( app, ids, fn ) {
       const p = v.parts.get( id );
       if ( ! p || ! p.mesh ) continue;
       was.push( [ p, p.mesh.matrix.clone() ] );
-      p.mesh.matrix.identity(); p.mesh.matrixWorldNeedsUpdate = true;
-      if ( p.hullMesh ) { p.hullMesh.matrix.identity(); p.hullMesh.matrixWorldNeedsUpdate = true; }
+      atRest( id, p.mesh.matrix, app ); p.mesh.matrixWorldNeedsUpdate = true;
+      if ( p.hullMesh ) { p.hullMesh.matrix.copy( p.mesh.matrix ); p.hullMesh.matrixWorldNeedsUpdate = true; }
       p.mesh.updateMatrixWorld( true );
     }
     if ( shared.uApart ) shared.uApart.value = 0;

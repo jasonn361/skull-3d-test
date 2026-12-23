@@ -34,6 +34,14 @@ const MIN_RUN_MUSCLE = 0.025;
 // or a vessel is a smooth tube: the edges between its facets are no folds. Drawn as lines, three or
 // four of them ran along a branch two pixels wide and left nothing of its colour. They take none.
 const SMOOTH = new Set( [ 'nerve', 'vessel' ] );
+// (2026-12-23: "stray lines everywhere") so is a muscle with a belly: its shade shows the folds. As ink, what came
+// out of a fold here and there were loose strokes across the back and the thigh. The tendons and sheets, pale all over,
+// keep their edges.
+const fleshy = ( g ) => {
+  const c = g.getAttribute( 'color' );   // (alpha: 1 belly, 0 tendon, see tools/tendons)
+  for ( let i = 0; c?.itemSize === 4 && i < c.count; i ++ ) if ( c.getW( i ) > 0.5 ) return true;
+  return false;
+};
 const NO_LINES = { n: 0, a: new Float32Array( 0 ), b: new Float32Array( 0 ), n1: new Float32Array( 0 ), n2: new Float32Array( 0 ) };
 // The table of the parts, a float texture: a column for each part, rows of PART_COLS parts, two texels
 // each (its offset and 1 = drawn; below it its ink). A view may hold any number of parts. (2026-12-22:
@@ -353,7 +361,7 @@ export class InnerLines {
         const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && material !== 'muscle' && this.baked.get( this.ids[ job.i ] );
         if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
         if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
-        job.found.push( [ job.i, plain || SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+        job.found.push( [ job.i, plain || SMOOTH.has( material ) || ( material === 'muscle' && fleshy( g ) ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
       job.i ++;
     }
@@ -480,7 +488,9 @@ export class InnerLines {
     };
     for ( const [ id, p ] of v.parts ) {
       const s = this.slot.get( id ), at = ( Math.floor( s / PART_COLS ) * 2 * PART_COLS + s % PART_COLS ) * 4;
-      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible ? 1 : 0;
+      // (a bone turned to where it once stood, for an older page's picture, js/places.js: without its fine lines, which
+      // only shift with a part)
+      const on = p.hullMesh && p.hullMesh.visible && p.mesh.visible && ( p.hullMesh.matrix.elements[ 0 ] === 1 || v._motionParts?.has( id ) ) ? 1 : 0;
       if ( table[ at + 3 ] !== on ) { table[ at + 3 ] = on; changed = true; }
       if ( ! on ) continue;
       const e = p.hullMesh.matrix.elements; // the part's offset (a translation; Spread apart)
