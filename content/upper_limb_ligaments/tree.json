@@ -150,6 +150,7 @@
         "lig.ulnar_collateral_wrist",
         "lig.dorsal_radiocarpal",
         "lig.palmar_radiocarpal",
+        "lig.dorsal_ulnocarpal",
         "lig.palmar_ulnocarpal"
        ]
       },
@@ -162,6 +163,7 @@
        },
        "card": "lg_intercarpal",
        "children": [
+        "lig.radiate_carpal",
         "lig.dorsal_intercarpal",
         "lig.palmar_intercarpal",
         "lig.interosseous_intercarpal",
@@ -195,7 +197,24 @@
        "card": "lgg.carpometacarpal",
        "children": [
         "lig.dorsal_carpometacarpal",
-        "lig.palmar_carpometacarpal"
+        "lig.palmar_carpometacarpal",
+        "lig.interosseous_carpometacarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_carpometacarpal_thumb",
+       "label": {
+        "vi": "Khớp cổ tay – đốt bàn tay ngón cái",
+        "en": "Carpometacarpal joint of the thumb"
+       },
+       "card": "lgg.carpometacarpal_thumb",
+       "children": [
+        "lig.thumb_carpometacarpal_capsule",
+        "lig.anterior_oblique_thumb",
+        "lig.posterior_oblique_thumb",
+        "lig.dorsoradial_thumb",
+        "lig.first_intermetacarpal"
        ]
       },
       {
@@ -223,6 +242,7 @@
        "children": [
         "lig.metacarpophalangeal_capsules",
         "lig.collateral_metacarpophalangeal",
+        "lig.palmar_metacarpophalangeal",
         "lig.deep_transverse_metacarpal"
        ]
       },

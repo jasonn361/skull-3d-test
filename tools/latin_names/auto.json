@@ -2114,6 +2114,11 @@
 "ta": "A03.6.10.602",
 "ta_en": "dorsal tarsometatarsal ligaments"
 },
+"lig.dorsal_ulnocarpal": {
+"la": "lig. ulnocarpale dorsale",
+"ta": "A03.5.11.005",
+"ta_en": "dorsal ulnocarpal ligament"
+},
 "lig.external_intercostal_membrane": {
 "la": "membrana intercostalis externa",
 "ta": "A03.3.01.002",
@@ -2374,6 +2379,11 @@
 "ta": "A03.5.11.403",
 "ta_en": "palmar metacarpal ligaments"
 },
+"lig.palmar_metacarpophalangeal": {
+"la": "ligg. palmaria",
+"ta": "A03.5.11.503",
+"ta_en": "palmar ligaments"
+},
 "lig.palmar_radiocarpal": {
 "la": "lig. radiocarpale palmare",
 "ta": "A03.5.11.004",
@@ -2513,6 +2523,11 @@
 "la": "lig. collaterale carpi radiale",
 "ta": "A03.5.11.008",
 "ta_en": "radial collateral ligament of wrist joint"
+},
+"lig.radiate_carpal": {
+"la": "lig. carpi radiatum",
+"ta": "A03.5.11.103",
+"ta_en": "radiate carpal ligament"
 },
 "lig.radiate_head_of_rib": {
 "la": "lig. radiatum capitis costae",

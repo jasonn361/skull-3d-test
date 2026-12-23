@@ -1,4 +1,4 @@
-"""Ribs at the spine: the fans of the rib heads, the bands between ribs and transverse processes."""
+"""Ribs at the spine: the fans of the rib heads, the bands between ribs and transverse processes (the one from rib 12 to the first lumbar vertebra: fit_lumbocostal.py)."""
 
 from world import *
 from fit_sc import ribbon, turned
@@ -14,7 +14,7 @@ def strip(a, b, wa, wb, n=16, m=9):
 
 
 def ends(W, k, s):
-    """rib k: the crest and the lower border of its neck, the back of its tubercle; the transverse process of its own vertebra and of the one above"""
+    """rib k: the crest of its neck, the back of its tubercle; the transverse process of its own vertebra and of the one above"""
     sg = 1 if s == "l" else -1
     v, f = refine(*W.mesh(f"rib_{k}_{s}"), 1.5)
     ax = sg * v[:, 0]
@@ -29,7 +29,6 @@ def ends(W, k, s):
     r["axis"] = a
     y = nk[:, 1] - ((nk - r["neck"]) @ a) * a[1]
     r["crest"] = nk[y > np.percentile(y, 88)].mean(0)
-    r["low"] = nk[y < np.percentile(y, 12)].mean(0)
 
     def process(name):
         v, f = refine(*W.mesh(name), 1.5)
@@ -96,25 +95,15 @@ def fit(W):
         join = lambda P: (np.vstack([p[0] for p in P]), np.vstack([p[1] + sum(len(x[0]) for x in P[:i]) for i, p in enumerate(P)]))
         g("superior_costotransverse_" + s, ["internal_intercostal_membrane_" + s], src=join(sup), faces=lambda v, f: sup, lay=2.0, soft=0.5)
         g("lateral_costotransverse_" + s, src=join(lat), faces=lambda v, f: lat, lay=4.0, short=0, soft=0.8)
-        v, f = W.mesh("vertebra_l1")
-        sg = r["sg"]
-        ax = sg * v[:, 0]
-        tip = v[ax > ax.max() - 4].mean(0)
-        c = r["low"]
-        d = (tip - c) / np.linalg.norm(tip - c)
-        u = r["axis"] - d * (r["axis"] @ d)
-        q = turned(*strip(c - d * 1.4, tip + d * 1.0, 4.5 * u / np.linalg.norm(u), 3.0 * u / np.linalg.norm(u)), (0, 0, -1))
-        g("lumbocostal_" + s, src=q, faces=lambda v, f: [q], lay=2.0, soft=0.6)
 
 
-n = lambda a, b, c, d: {
+n = lambda a, b, c: {
     **{f"radiate_head_of_rib_{s}": a for s in "rl"},
     **{f"superior_costotransverse_{s}": b for s in "rl"},
     **{f"lateral_costotransverse_{s}": c for s in "rl"},
-    **{f"lumbocostal_{s}": d for s in "rl"},
 }
 m = lambda a: {f"internal_intercostal_membrane_{s}": a for s in "rl"}
-TARGETS = {"full": m(1300) | n(1900, 1200, 1100, 130), "medium": m(800) | n(1100, 760, 700, 84), "low": m(400) | n(620, 420, 390, 44)}
+TARGETS = {"full": m(1300) | n(1900, 1200, 1100), "medium": m(800) | n(1100, 760, 700), "low": m(400) | n(620, 420, 390)}
 if __name__ == "__main__":
     W = World("thorax", members=["thorax", "vertebral_column", "vertebral_column_ligaments"])
     fit(W)

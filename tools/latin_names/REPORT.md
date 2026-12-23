@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1825 entities have a Latin name; 220 have none (TA98 has no term, or held).
+1829 entities have a Latin name; 225 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -156,9 +156,14 @@
 - lateral_cuneiform.cuboid_facet: facet for the cuboid
 - lateral_cuneiform.metatarsal_3_facet: facet for the third metatarsal
 - lateral_cuneiform.navicular_facet: facet for the navicular
+- lig.anterior_oblique_thumb: anterior oblique ligament of the carpometacarpal joint of the thumb
 - lig.dorsal_radioulnar: dorsal radio-ulnar ligament
+- lig.dorsoradial_thumb: dorsoradial ligament of the carpometacarpal joint of the thumb
+- lig.first_intermetacarpal: first intermetacarpal ligament
 - lig.intercornual: intercornual ligament
+- lig.interosseous_carpometacarpal: interosseous carpometacarpal ligaments
 - lig.palmar_radioulnar: palmar radio-ulnar ligament
+- lig.posterior_oblique_thumb: posterior oblique ligament of the carpometacarpal joint of the thumb
 - lig.sacrococcygeal: sacrococcygeal disc
 - lig.sacroiliac: sacroiliac ligaments
 - m_abdominal_anterolateral: muscles of the anterolateral abdominal wall

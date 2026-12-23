@@ -353,6 +353,7 @@ class Skin:
         box = (p.v0.min(0) - 4, p.v0.max(0) + 4)
         un = [NearSheet(S) for S in under if (S.v.min(0) < box[1]).all() and (S.v.max(0) > box[0]).all()]
         ov = [NearSheet(S) for S in over if (S.v.min(0) < box[1]).all() and (S.v.max(0) > box[0]).all()]
+        v = p.v0
         for it in range(n):
             al = 0.12 if it >= n - 10 else 0.5
             u2 = p.W @ u

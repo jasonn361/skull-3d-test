@@ -15,7 +15,17 @@ D = {
 
 def raw(r):
     z = np.load(f"{BUILD}/{D[r]}/raw.npz")
-    return {k[:-3]: (z[k] * 1000.0, z[k[:-3] + "__f"].astype(np.int64)) for k in z.files if k.endswith("__v")}
+    out = {k[:-3]: (z[k] * 1000.0, z[k[:-3] + "__f"].astype(np.int64)) for k in z.files if k.endswith("__v")}
+    if r == "upper_limb":
+        import place
+
+        star, own = out.pop("lig.radiate_carpal_r", None), "lig.palmar_intercarpal_r"
+        if star:  # (an object of its own in the build; fit_wrist.py lays it together with the palmar intercarpal ligaments, fit_hand.py takes it out of them again)
+            out[own] = (np.vstack([star[0], out[own][0]]), np.vstack([star[1], out[own][1] + len(star[0])]))
+
+        if place.right():  # (the source has the hand in the wrong place, tools/wrist)
+            out = {k: (v if k in place.STAY else place.carried(v), f) for k, (v, f) in out.items()}
+    return out
 
 
 if __name__ == "__main__":
