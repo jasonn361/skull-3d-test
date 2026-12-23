@@ -357,8 +357,8 @@ ROW_BY_ROW = {'muscle.external_intercostals', 'muscle.internal_intercostals', 'm
 AT_RIM = {'muscle.external_oblique': (0.006, 0.005), 'muscle.internal_oblique': (0.006, 0.005), 'muscle.transversus_abdominis': (0.006, 0.005),
           'muscle.diaphragm': (0.016, 0.006), 'muscle.pyramidalis': (0.006, 0.003), 'muscle.transversus_thoracis': (0.0055, 0.004)}
 # (a dome with a rounded border and no sharp rim: its rim is its lowest ring; the bones it lies on flat, painted by touch as in
-# paint(), and how deep past the closest gap the touch reaches, m: the crura of the diaphragm are 5 mm thick, both faces count)
-DOMES = {'muscle.diaphragm': ('vertebra_l', 0.007)}
+# paint(), and how deep past the closest gap the touch reaches, m: the crura of the diaphragm are 5 to 7 mm thick, both faces count)
+DOMES = {'muscle.diaphragm': ('vertebra_l', 0.0085)}
 PLACE = 0.015
 # regions whose muscles are drawn as sheets with triangles of 6 to 20 mm: the edge of a painted area is stored to the scale of
 # the triangles (region_from_field span), or a band a few mm wide gets teeth
@@ -421,11 +421,29 @@ def lowest_ring(rid, part, lv='full'):
     g = (n * (v - c)).sum(axis=1) / np.maximum(np.linalg.norm(n, axis=1) * np.linalg.norm(v - c, axis=1), 1e-15)
     out = []; down = n[:, 1] / np.maximum(np.linalg.norm(n, axis=1), 1e-15)
     for t in f[(g[f] > 0).any(axis=1) & (g[f] <= 0).any(axis=1)]:      # the line crosses this triangle: from one of its edges to another
-        if down[t].mean() > -0.3:                                      # (the fold beside the spine, not the lower border)
-            continue
+        if down[t].mean() > -0.3 and v[t][:, 2].mean() < c[2]:         # (the fold beside the spine, not the lower border; in front the
+            continue                                                   # border climbs steeply to the xiphoid process)
         a, b = [v[i] + (v[j] - v[i]) * g[i] / (g[i] - g[j]) for i, j in zip(t, np.roll(t, -1)) if (g[i] > 0) != (g[j] > 0)]
         out.append(a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.001) + 1))[:, None])
     return np.concatenate(out)
+
+
+def without_scraps(m, f, P, least=60.0):
+    """f without the scraps (up to `least` mm2) of paint on the face turned away from the bones (their points P): the touch only
+    just comes through there, where a crus is at its thickest"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    far = ((P[cKDTree(P).query(m['v'])[1]] - m['v']) * m['n']).sum(axis=1) < 0
+    _, same = np.unique(np.round(m['v'], 6), axis=0, return_inverse=True); same = same.ravel(); n = int(same.max()) + 1
+    k = np.zeros(n, bool); k[same[far & (f < 0)]] = True; t = same[m['f']]; e = np.vstack([t[:, :2], t[:, 1:], t[:, [2, 0]]]); e = e[k[e].all(axis=1)]
+    lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)[1][same]
+    out = f.copy()
+    for b in np.unique(lab[k[same]]):
+        here = lab == b
+        if shown_mm2(m, np.where(here, f, 0.001)) < least:
+            out[here] = np.maximum(out[here], 0.0002)
+    return out
 
 
 def paint_rim(rid, part, targets, others, kind, points):
@@ -455,7 +473,10 @@ def paint_rim(rid, part, targets, others, kind, points):
     if touch:
         d = {lv: field_to(np.vstack(touch), meshes(rid, lv)[part]['v']) for lv in LEVELS}; near = float(d['full'].min())
         if near <= GAP_MAX:
-            gap = min(gap, near); f = {lv: np.minimum(f[lv], d[lv] - (near + deep)) if f else d[lv] - (near + deep) for lv in LEVELS}
+            top = np.vstack(touch)[:, 1].max()        # (nothing higher than the uppermost of these bones lies on them)
+            d = {lv: np.maximum(d[lv] - (near + deep), meshes(rid, lv)[part]['v'][:, 1] - top) for lv in LEVELS}
+            d = {lv: without_scraps(meshes(rid, lv)[part], d[lv], np.vstack(touch)) for lv in LEVELS}
+            gap = min(gap, near); f = {lv: np.minimum(f[lv], d[lv]) if f else d[lv] for lv in LEVELS}
     return f, gap
 
 
