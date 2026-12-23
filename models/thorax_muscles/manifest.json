@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 14190,
-   "vertices": 7905,
-   "bytes": 601300,
+   "triangles": 14294,
+   "vertices": 7957,
+   "bytes": 605052,
    "bbox": {
     "min": [
      -0.140406,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 37878,
-   "vertices": 20201,
-   "bytes": 1481452,
+   "triangles": 38294,
+   "vertices": 20409,
+   "bytes": 1496428,
    "bbox": {
     "min": [
      -0.140991,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 123432,
-   "vertices": 63780,
-   "bytes": 4609772,
+   "triangles": 124632,
+   "vertices": 64380,
+   "bytes": 4652976,
    "bbox": {
     "min": [
      -0.140919,
@@ -1079,9 +1079,9 @@
    "material": "muscle",
    "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 152,
-    "medium": 516,
-    "full": 1796
+    "low": 256,
+    "medium": 932,
+    "full": 2996
    },
    "bbox": {
     "min": [

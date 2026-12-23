@@ -18,7 +18,22 @@ Method: everything is unrolled round the middle axis of the body, so that a shee
 from the front, y: the height) and the radius of its two faces there. It starts from the sheets of the source build (git
 SOURCE), so it can run again at any time. The left side is the right one mirrored.
 
-    /tmp/v/bin/python -I tools/trunk_muscles/belly_wall.py"""
+The muscle in front of them and the strip in the middle (2026-12-23; the source's rectus is full of small pits, its slips end in
+teeth, and its light models had a step at the outer edge):
+
+  rectus abdominis       front and back are the smooth planes that fit the source's heights, so its bellies and furrows stay; its
+                         rim is one even line with a rounded slip on each of the cartilages 5, 6 and 7 (VTT p. 61); the rows of its
+                         mesh follow the rim and the borders of the pale tendinous intersections (class Rectus)
+  linea alba             the same on both sides, as wide as the gap between the two recti; it ends above in the outline of the
+                         xiphoid process and below on the pubic symphysis (linea_alba)
+
+    /tmp/v/bin/python -I tools/trunk_muscles/belly_wall.py [part ...]      (rectus_abdominis, linea_alba, ...; without a name: all)
+After the rectus or the linea alba, in this order (to a file, not into `head`, which would stop the first of them halfway):
+    python -I tools/tendons/apply.py thorax_muscles --only rectus_abdominis,linea_alba
+    WORK=/tmp/none python tools/soft_landmarks/build.py thorax_muscles --only <both sides: muscle.rectus_abdominis_r,..._l, pyramidalis, linea_alba>
+    python -I tools/trunk_muscles/intersections_content.py --paint
+    python tools/trunk_muscles/hems.py and what its own description names (the pectoralis major lies on the rectus)
+    python -I tools/outward/turn.py thorax_muscles --check;  python -I tools/tendons/even.py --check;  ONLY=thorax_muscles python tools/baked_lines/bake.py"""
 import io, json, os, subprocess, sys, tempfile
 import numpy as np
 import shapely
@@ -347,7 +362,7 @@ def linea_alba(abs_, level):
         t = np.arange(xi.vertices[:, 1].min() + 0.5, 1240.0, 0.5); tip = np.array([np.abs(cut(xi, y)[:, 0]).max() for y in t]); own = np.clip((ys - 850) / 20, 0, 1); bone = np.interp(ys, [t[0], 1233], [104.8, 107.0]); on = np.clip((ys - 1196) / (t[0] - 1196), 0, 1); on = on * on * (3 - 2 * on)
         w = src[:, 0] * (1 - own) + (np.interp(ys, k, inner) + 0.7) * own; z = src[:, 1] * (1 - own) + np.interp(ys, k, high) * own; abs_.strip = ys, *(gaussian_filter1d(a, 6, mode='nearest') for a in (w, z * (1 - on) + bone * on, src[:, 2])); abs_.tip = np.maximum.accumulate(tip), t + 0.7
     ys, w, front, back = abs_.strip; top = lambda x: np.interp(np.abs(x), *abs_.tip); at_ = lambda a, y: np.interp(y, ys, a)   # noqa: E731
-    c, step, across = {'full': (1.5, 8.0, ((-1, 1), (-1, 0.3), (-1, 0), (-0.5, 0), (0, 0))), 'medium': (1.2, 16.0, ((-1, 1), (-1, 0), (0, 0))), 'low': (0.0, 32.0, ((-1, 0), (0, 0)))}[level]; across = list(across) + [(-a, b) for a, b in across[-2::-1]]      # (one face from edge to edge: the part of the half width, the part of the round corner)
+    c, step, across = {'full': (1.5, 8.0, ((-1, 1), (-1, 0.3), (-1, 0), (-0.8, 0), (-0.6, 0), (-0.4, 0), (-0.2, 0), (0, 0))), 'medium': (1.2, 16.0, ((-1, 1), (-1, 0), (-0.67, 0), (-0.33, 0), (0, 0))), 'low': (0.0, 32.0, ((-1, 0), (-0.5, 0), (0, 0)))}[level]; across = list(across) + [(-a, b) for a, b in across[-2::-1]]      # (one face from edge to edge: the part of the half width, the part of the round corner)
     rows = np.r_[np.arange(843.0, 1190.0, step), np.linspace(1190, top(0), {'full': 6, 'medium': 4, 'low': 2}[level])]; n = len(across); V = []
     for r in rows:
         bend = np.clip((r - 1180) / (top(0) - 1180), 0, 1); bend = bend * bend * (3 - 2 * bend); ring = []
