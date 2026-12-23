@@ -21,10 +21,10 @@ const r = await p.evaluate(jointButtons, { at, part, only: only.length ? only : 
 await b.close();
 const bad = new Set(), known = new Set(), pass = process.env.KNOWN === '0' ? {} : KNOWN;
 for (const [what, l] of [['its end is off its bone by', r.ends || []], ['is away from where its bones go by', r.away || []]]) {
-  const by = new Map(); for (const [m, id, mm, bone] of l) by.set(id, [...(by.get(id) || []), [mm, m, bone]]);
+  const by = new Map(); for (const [m, id, mm, bone, place] of l) by.set(id, [...(by.get(id) || []), [mm, m, bone, place]]);
   for (const [id, x] of by) {
     x.sort((a, c) => c[0] - a[0]); (pass[id] ? known : bad).add(id);
-    console.log(`${pass[id] ? 'known: ' : ''}${id} ${what} ${x[0][0]} mm (${x[0][2]}) with ${x.slice(0, 4).map((y) => y[1] + (y === x[0] ? '' : ' ' + y[0])).join(', ')}${x.length > 4 ? ' and ' + (x.length - 4) + ' other buttons' : ''}${pass[id] ? ': ' + pass[id] : ''}`);
+    console.log(`${pass[id] ? 'known: ' : ''}${id} ${what} ${x[0][0]} mm (${x[0][2]}; at rest at ${x[0][3]}) with ${x.slice(0, 4).map((y) => y[1] + (y === x[0] ? '' : ' ' + y[0])).join(', ')}${x.length > 4 ? ' and ' + (x.length - 4) + ' other buttons' : ''}${pass[id] ? ': ' + pass[id] : ''}`);
   }
 }
 if (errs.length) console.log('page errors:', errs.slice(0, 3));
