@@ -115,6 +115,8 @@ def need_sources(key, what, refs):
         problems.append(f'{key} {what}: needs two known sources {refs} (unknown {bad})')
 
 
+MAN = f'models/{MID}/manifest.json'
+old_colour = {p['id']: p['color'] for p in read(MAN)['parts'] if 'color' in p} if os.path.exists(os.path.join(ROOT, MAN)) else {}   # (a part keeps its colour when others join the layer)
 done = set()
 for p in sorted(report['parts'], key=lambda p: (order[key_of(p['id'])[0]], p['id'])):
     pid = p['id']
@@ -133,7 +135,7 @@ for p in sorted(report['parts'], key=lambda p: (order[key_of(p['id'])[0]], p['id
         draft = e.get('draft', not e.get('src'))
     gi = next(i for i, (r, gs) in enumerate(D.TREE.items()) for g in gs if key in g[3])
     parts.append(dress({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': side, 'en': cap(en), 'vi': cap(vi),
-                  'color': CODED[(gi * 2 + order[key]) % len(CODED)], 'natural': None, 'material': 'ligament',
+                  'color': old_colour.get(pid) or CODED[(gi * 2 + order[key]) % len(CODED)], 'natural': None, 'material': 'ligament',
                   'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}))
     if key in done:
         continue
@@ -200,7 +202,7 @@ if problems:
 
 lv = report['levels']
 write(f'models/{MID}/manifest.json', {
-    'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
+    'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': getattr(D, 'DATA_VERSION', '2026-12-18.1'),   # (raise it in data_<region>.py when the models change: a note's picture of an older one is then drawn again, js/still.js)
     'orientation': bman.get('orientation'), 'bbox': lv['full']['bbox'],
     'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
     'classes': classes(parts),

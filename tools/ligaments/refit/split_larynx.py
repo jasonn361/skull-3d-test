@@ -12,7 +12,10 @@ SRC, LEVELS = 'vertebral_column_ligaments', ('full', 'medium', 'low')
 M = lambda r, n: os.path.join(ROOT, 'models', r, n)
 rep = json.load(open(M(SRC, 'build_report.json'), encoding='utf-8')); built = [p['id'] for p in rep['parts']]
 ids = {r: [p['id'] for p in json.load(open(M(r, 'manifest.json'), encoding='utf-8'))['parts']] for r in (SRC, 'larynx_ligaments')}
-if sorted(built) != sorted(ids[SRC] + ids['larynx_ligaments']): sys.exit('the build does not hold exactly the parts of the two layers: ' + str(sorted(set(built) ^ set(ids[SRC] + ids['larynx_ligaments']))))
+lost = sorted(set(ids[SRC] + ids['larynx_ligaments']) - set(built))
+if lost: sys.exit('the build lacks parts of the two layers: ' + str(lost))
+new = [p for p in built if p not in set(ids[SRC] + ids['larynx_ligaments'])]; ids[SRC] += new   # (a new part belongs to the spine; a new one of the larynx goes into that layer's manifest first)
+if new: print('new parts of the spine, now run tools/ligaments/build_region.py vertebral_column:', new)
 tmp = tempfile.mkdtemp()
 for lv in LEVELS: shutil.copy(M(SRC, f'ligaments_{lv}.glb'), tmp)
 for r, keep in ids.items():

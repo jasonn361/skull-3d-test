@@ -485,8 +485,8 @@
    "tendon_share": 0.118
   },
   "muscle.extensor_digitorum_brevis_r": {
-   "from": "source",
-   "tendon_share": 0.091
+   "from": "textbook border",
+   "tendon_share": 0.308
   },
   "muscle.extensor_digitorum_longus_r": {
    "from": "source",
@@ -1043,7 +1043,7 @@
    "tendon_share": 0.0
   },
   "muscle.linea_alba": {
-   "from": "source",
+   "from": "whole",
    "tendon_share": 1.0
   },
   "muscle.pyramidalis_l": {
@@ -1064,11 +1064,11 @@
   },
   "muscle.rectus_abdominis_l": {
    "from": "textbook border",
-   "tendon_share": 0.224
+   "tendon_share": 0.142
   },
   "muscle.rectus_abdominis_r": {
    "from": "textbook border",
-   "tendon_share": 0.224
+   "tendon_share": 0.142
   },
   "muscle.subcostales_l": {
    "from": "none",

@@ -17,6 +17,7 @@ import { openShare, makePicture, shareFileName, shareWays, wrapText } from './no
 import { Book, forgetLeaf } from './notes_book.js';
 import { latinOf, nowId } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
+import { PLACES, isOld, spotNow, spotThen, viewNow, sameModel, asThen } from './places.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
 export const ONE_ROW_MIN = 760; // from this window width the header and the tools share one row (the iPad upright: 810)
@@ -1194,8 +1195,17 @@ function keepKept( id ) {
     if ( text === '{}' ) localStorage.removeItem( KEPT_KEY ); else if ( text.length < KEPT_MAX ) localStorage.setItem( KEPT_KEY, text );
   } catch ( e ) { /* this visit only */ }
 }
-// those of a page that belong on this 3D (as its pictures do: fullFits)
-const keptOn = ( id, f, section ) => keptOf( id ).filter( ( k ) => ! k.off && k.part === f.meta.part && k.section === section );
+// those of a page that belong on this 3D (as its pictures do: fullFits). One kept by an older build stays on its
+// spot of the model (js/places.js)
+function keptOn( id, f, app ) {
+  const list = keptOf( id ).filter( ( k ) => ! k.off && k.part === f.meta.part && k.section === app.section.id );
+  for ( const k of list ) if ( isOld( k ) ) {
+    if ( k.a ) k.a = { ...spotNow( { p: k.a.p, n: k.a.n }, f.meta.soloParts || [ k.part ], app ), on: k.a.on };
+    k.cam = viewNow( { ...f.meta, cam: k.cam, places: 0 }, app ).cam;
+    k.places = PLACES;
+  }
+  return list;
+}
 export function openPage() { return current; }
 // the pointers of the bar's tools on the split / full 3D (2026-12-17): the pen and the highlighter draw
 // (a pencil, a mouse, or a finger while "draw with finger" is on); the text tool's tap pins a note.
@@ -1535,13 +1545,13 @@ class NotePage {
     const { app, notes } = this, bg = this.page.bg || {};
     if ( bg.kind !== 'view' ) return lookOf( this.page );
     const here = bg.view && bg.view.section === app.section.id;
-    this.modelChanged = !! here && bg.model !== modelVersion( app );
+    this.modelChanged = !! here && ! sameModel( bg, modelVersion( app ), bg.label ? bg.label.group?.parts || [ this.page.part ] : [ ...app.viewer.parts.keys() ], app );
     if ( r.hasStill ) {
       const rec = await readBlob( notes, 'still:' + this.page.id.slice( 5 ) );
       if ( rec && rec.jpeg instanceof Uint8Array ) return { kind: 'img', url: bytesUrl( rec.jpeg ), revoke: true };
     }
     if ( here && ! this.modelChanged && ! this.offModel && canTakeStill( app ) && this.label && this.label.v >= 2 ) {
-      const still = this.label.v === 3 ? paintGroup( app, this.label, this.page.sheet ) : paintFigures( app, this.label, this.page.sheet, this.page.part );
+      const still = asThen( bg.view, app, () => ( this.label.v === 3 ? paintGroup( app, this.label, this.page.sheet ) : paintFigures( app, this.label, this.page.sheet, this.page.part ) ) );
       if ( still ) {
         notes.writeStill( this.page.id, { w: still.w, h: still.h, model: bg.model, jpeg: dataUrlBytes( still.url ) } );
         return { kind: 'img', url: still.url };
@@ -1552,8 +1562,8 @@ class NotePage {
       v.spreadOnSelect = false;
       try {
         showView( app, { ...bg.view, look: { ...bg.view.look, mode: null, outlines: null } } );
-        still = this.label ? paintLabel( app, this.label, this.page.sheet, bg.view.w && bg.view.h ? { w: bg.view.w, h: bg.view.h } : null )
-          : takeStill( app, { w: this.page.sheet.w, h: this.page.sheet.h } );
+        still = asThen( bg.view, app, () => ( this.label ? paintLabel( app, this.label, this.page.sheet, bg.view.w && bg.view.h ? { w: bg.view.w, h: bg.view.h } : null )
+          : takeStill( app, { w: this.page.sheet.w, h: this.page.sheet.h } ) ) );
       } finally {
         showView( app, { ...was, look: null } );
         Object.assign( v, { spreadOnSelect: spread, focusId, framed, placed } );
@@ -2758,7 +2768,7 @@ class NotePage {
     this.syncModes();
     if ( this.keptHere( f ).length ) this.landKept( f );
   }
-  keptHere( f = this.full ) { return f ? keptOn( this.page.id, f, this.app.section.id ) : []; }
+  keptHere( f = this.full ) { return f ? keptOn( this.page.id, f, this.app ) : []; }
   adoptFull( c ) {
     const f = this.full = { el: c.el, session: c.session, lease: null, meta: c.meta, off: [], kind: c.kind, part: c.part, ink: c.el.querySelector( '.np-full-ink' ), adopted: true };
     c.el.id = 'np-full';
@@ -2815,11 +2825,14 @@ class NotePage {
     for ( const b of this.boxes.values() ) {
       if ( ! this.fullFits( f, b ) ) continue;
       const meta = this.picView( b ), top = b.top ?? b.y, H = b.w * b.pic.ar, pc = { ...meta.cam, aspect: 1 / b.pic.ar };
+      // (a picture from before the wrist was set right: where that camera sees the same of the part now, js/places.js)
+      const now = isOld( meta ) ? { ...viewNow( meta, this.app ).cam, aspect: pc.aspect } : pc;
       for ( const rec of this.ink.insideRecs( [ b.x, top, b.x + b.w, top + H ], this.inkOf( b ) ) ) {
         const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
+        const x = ( cx - b.x ) / b.w, y = ( cy - top ) / H;
         let a = null;
-        try { a = sess.anchorFor( pc, ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
-        const z0 = a ? camDepth( pc, a.p ) : 0;
+        try { a = now !== pc && sess.anchorThen( pc, x, y ) || sess.anchorFor( now, x, y ); } catch ( e ) { a = null; }
+        const z0 = a ? a.z ?? camDepth( now, a.p ) : 0;
         if ( ! a || z0 <= 0 ) continue;
         out.push( { rec, cx, cy, a, P: H / ( 2 * z0 * Math.tan( ( pc.fov || 30 ) * Math.PI / 360 ) ) } );
       }
@@ -2878,14 +2891,14 @@ class NotePage {
     try { a = sess.anchorAt( cx / W, cy / H ); } catch ( e ) { a = null; }
     // kept on the 3D until it lies on the picture, so that none is lost: the next one drawn while the first one's
     // picture is still being made, or any on a page that takes no picture
-    keptOf( this.page.id ).push( { part: f.meta.part, section: this.app.section.id, hl: L.hl ? 1 : 0, colour: pen.colour, width: pen.width, pts: L.pts.map( ( q ) => [ q.x, q.y, q.t ] ), W, H, cam: sess.cam, a, cx, cy } );
+    keptOf( this.page.id ).push( { part: f.meta.part, section: this.app.section.id, hl: L.hl ? 1 : 0, colour: pen.colour, width: pen.width, pts: L.pts.map( ( q ) => [ q.x, q.y, q.t ] ), W, H, cam: sess.cam, a, cx, cy, places: PLACES } );
     f.inkKey = null;
     return this.landKept( f );
   }
   // the strokes kept on the 3D go onto the page's 3D picture of the part (pic, when it is known). A page without one
   // gets it now, as the first of them was drawn. When the page takes none they stay on the 3D, each with an undo step
   async landKept( f, pic = null ) {
-    const id = this.page.id, list = keptOf( id ), section = this.app.section.id, waiting = () => keptOn( id, f, section );
+    const id = this.page.id, list = keptOf( id ), waiting = () => keptOn( id, f, this.app );
     const show = () => { if ( this.full ) { this.full.inkKey = null; this.fullInk( this.full ); } };
     if ( this.landing || ! waiting().length ) { show(); return; }
     this.landing = true;
@@ -2923,7 +2936,8 @@ class NotePage {
     if ( ! meta ) return null;
     const { W, H, cam, a, cx, cy } = L, top = pic.top ?? pic.y, Hh = pic.w * pic.pic.ar, pc = { ...meta.cam, aspect: 1 / pic.pic.ar };
     let sx = cx / W, sy = cy / H, k = H / Hh;
-    const z1 = a ? camDepth( cam, a.p ) : 0, z0 = a ? camDepth( pc, a.p ) : 0, sp = a && camSpot( pc, a.p, a.n );
+    const at = a && this.spotOn( meta, { ...a, places: PLACES } );
+    const z1 = a ? camDepth( cam, a.p ) : 0, z0 = a ? camDepth( pc, at.p ) : 0, sp = a && camSpot( pc, at.p, at.n );
     if ( sp && z0 > 0 && z1 > 0 ) {
       sx = sp.x; sy = sp.y;
       const Pf = H / ( 2 * z1 * Math.tan( ( cam.fov || 30 ) * Math.PI / 360 ) ), P = Hh / ( 2 * z0 * Math.tan( ( pc.fov || 30 ) * Math.PI / 360 ) );
@@ -2934,7 +2948,7 @@ class NotePage {
   }
   // what was drawn on the 3D (f) of the page before and found no room there: this new page takes it
   takeKept( from, f ) {
-    const list = keptOn( from, f, this.app.section.id );
+    const list = keptOn( from, f, this.app );
     if ( ! list.length || this.closed || from === this.page.id ) return;
     keptOf( this.page.id ).push( ...list.map( ( { step, ...k } ) => k ) );
     keepKept( this.page.id );
@@ -3017,6 +3031,9 @@ class NotePage {
     return null;
   }
   pinsOf( pic ) { const r = this.rootOf( pic.hlc ); return [ ...this.boxes.values() ].filter( ( b ) => b.at && b.at.box === r ); }
+  // a spot of the model as a 3D picture shows it (meta: how that was drawn): one from before the wrist was set right
+  // has the hand where it stood then (js/places.js)
+  spotOn( meta, at ) { return isOld( meta ) ? spotThen( at, this.partIds, this.app ) : spotNow( at, this.partIds, this.app ); }
   // cam: the live camera while the picture is being turned (else the one it was drawn with)
   placePins( pic, cam ) {
     const shown = pinsShown();
@@ -3027,7 +3044,7 @@ class NotePage {
       const p = pic || this.picOfPin( b ), meta = p && this.picView( p ), c = cam || ( meta && meta.cam );
       const e = b === editing ? this.edit.ta : b.el;
       if ( ! b.dot ) { b.dot = el( 'span', 'np-pin-dot' ); b.dot.setAttribute( 'aria-hidden', 'true' ); this.boxLayer.append( b.dot ); }
-      const sp = p && c && camSpot( c, b.at.p, b.at.n );
+      const at = p && c && ( cam ? spotNow( b.at, this.partIds, this.app ) : this.spotOn( meta, b.at ) ), sp = at && camSpot( c, at.p, at.n );
       const ph = p ? p.w * p.pic.ar : 0, top = p ? ( p.top ?? p.y ) : 0;
       const inside = sp && sp.x >= 0 && sp.x <= 1 && sp.y >= 0 && sp.y <= 1;
       if ( ! inside ) { b.dot.hidden = true; if ( b.el ) b.el.classList.add( 'np-pin-lost' ); b.lx = undefined; continue; }
@@ -3089,11 +3106,11 @@ class NotePage {
   // a note pinned at hit ({ p, n } on the part) of the 3D picture pic: its words beside the spot, typed at once
   pinOn( pic, hit ) {
     if ( this.closed || ! pic || ! pic.hlc || this.boxes.get( pic.hlc ) !== pic ) return;
-    const meta = this.picView( pic ), sp = meta && camSpot( meta.cam, hit.p, hit.n );
+    const meta = this.picView( pic ), at = { box: this.rootOf( pic.hlc ), p: hit.p, n: hit.n, places: PLACES }, on = meta && this.spotOn( meta, at ), sp = on && camSpot( meta.cam, on.p, on.n );
     const size = TEXT_SIZES[ this.dev.text.size ] || TEXT_SIZES[ 1 ], top = pic.top ?? pic.y;
     const x = Math.round( pic.x + ( sp ? sp.x : 0.5 ) * pic.w + 14 ), y = Math.round( top + ( sp ? sp.y : 0.5 ) * pic.w * pic.pic.ar );
     const box = { hlc: null, prev: null, x: Math.min( x, this.page.sheet.w - 60 ), y, w: Math.max( 80, Math.min( 200, Math.round( pic.w * 0.6 ) ) ), text: '', colour: this.dev.pen.colour, size,
-      at: { box: this.rootOf( pic.hlc ), p: hit.p, n: hit.n }, clash: false, el: null };
+      at, clash: false, el: null };
     const r = this.boxStored( this.notes.addBox( this.page, { x: box.x, y: box.y, w: box.w, text: '', colour: box.colour, size, at: box.at } ) );
     this.adopt( box, r.box );
     this.openEdit( box );
@@ -4279,7 +4296,8 @@ class NotePage {
     if ( this.edit ) this.endEdit();
     this.cancelShape();
     this.ink.flush();
-    const ed = this.viewEdit = { box: b, meta, session: null, layer: null, bar: null, off: [] };
+    // (one from before the wrist was set right: its view goes with the bone, js/places.js; was: the camera it was taken with)
+    const ed = this.viewEdit = { box: b, meta: viewNow( meta, this.app ), was: isOld( meta ) ? { ...meta.cam, aspect: 1 / b.pic.ar } : null, session: null, layer: null, bar: null, off: [] };
     this.closeMini();
     if ( this.split ) $( 'view' ).style.visibility = 'hidden';
     this.unchoosePic();
@@ -4340,7 +4358,7 @@ class NotePage {
     let session = null;
     const long = meta.kind === 'view' ? Math.round( VIEW_LONG / 1.5 ) : PIC_LONG;
     const opts = { pinPart: this.partIds, names: lmPart ? () => this.lmNames( lmPart ) : null, onPin: ( hit ) => this.pinNote( hit ), onFrame: ( cam ) => { if ( this.viewEdit === ed ) { this.placePins( b, cam ); this.drawRiders( ed, cam ); } } };
-    try { session = mod.openViewEdit( this.app, meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long, opts ); } catch ( e ) { session = null; }
+    try { session = mod.openViewEdit( this.app, ed.meta, canvas, 1 / ar, { w: b.w * s, h: b.w * ar * s }, long, opts ); } catch ( e ) { session = null; }
     if ( this.closed || this.viewEdit !== ed ) { if ( session ) session.close(); return false; }
     if ( ! session ) { this.endViewEdit( false, true ); notice( t( 'np_view_off' ), 4000 ); return false; }
     ed.session = session;
@@ -4372,8 +4390,8 @@ class NotePage {
     ed.riders = recs.map( ( rec ) => {
       const cx = ( rec.x0 + rec.x1 ) / 2, cy = ( rec.y0 + rec.y1 ) / 2;
       let a = null;
-      try { a = sess.anchorAt( ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
-      const z0 = a && f ? camDepth( cam, a.p ) : 0;
+      try { a = ed.was && sess.anchorThen( ed.was, ( cx - b.x ) / b.w, ( cy - top ) / H ) || sess.anchorAt( ( cx - b.x ) / b.w, ( cy - top ) / H ); } catch ( e ) { a = null; }
+      const z0 = a && f ? a.z ?? camDepth( cam, a.p ) : 0;
       return { rec, cx, cy, a, z0, now: null };
     } );
     ed.riderRecs = recs;
@@ -4790,7 +4808,7 @@ class NotePage {
     const bg = this.page.bg || {};
     if ( bg.kind !== 'view' && ! this.label ) row( 'np_look', 'palette', () => this.openLook() ).id = 'np-look-row';
     if ( bg.kind === 'view' && bg.view && bg.view.section === this.app.section.id && ! this.offModel ) {
-      row( 'np_back_view', 'view', () => { const view = bg.view; this.close().then( () => { showView( this.app, view ); this.host.layout?.(); } ); } );
+      row( 'np_back_view', 'view', () => { const view = bg.view; this.close().then( () => { showView( this.app, viewNow( view, this.app ) ); this.host.layout?.(); } ); } );
     }
     const gone = this.erasedBoxes();
     if ( this.ink.hasErased() || gone.length ) row( gone.length ? 'np_restore_erased_text' : 'np_restore_erased', 'restore', () => { this.closePopup(); this.restoreErased(); this.syncTools(); } );
@@ -5421,7 +5439,7 @@ export function picMeta( app, kind, partId, shot ) {
   if ( ! shot || ! shot.from || ! app.viewer ) return null;
   const cv = currentView( app ), v = app.viewer;
   const out = { v: 1, kind, section: app.section.id, part: partId, selected: cv.selected || null, hidden: cv.hidden || [],
-    apart: { on: !! cv.apart.on, id: cv.apart.id || null }, look: { mode: cv.look.mode, theme: cv.look.theme, outlines: !! cv.look.outlines },
+    apart: { on: !! cv.apart.on, id: cv.apart.id || null }, look: { mode: cv.look.mode, theme: cv.look.theme, outlines: !! cv.look.outlines }, places: PLACES,
     cam: shot.cam ? cropCamera( shot.cam, shot.dist, shot.from, shot.crop ) : cropCamera( v.camera, v.camera.position.distanceTo( v.controls.target ), shot.from, shot.crop ) };
   if ( kind === 'part' && shot.cam ) {
     out.solo = partId;

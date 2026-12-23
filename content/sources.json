@@ -15350,6 +15350,150 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "kh-trapeziometacarpal-joint",
+   "title": "Trapeziometacarpal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://kenhub.com/en/library/anatomy/trapeziometacarpal-joint",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "kh-midcarpal-joint",
+   "title": "Midcarpal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/midcarpal-joint",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "kh-mcp-joints",
+   "title": "Metacarpophalangeal (MCP) joints (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-dorsal-ulnocarpal",
+   "title": "Dorsal ulnocarpal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/dorsal-ulnocarpal-ligament/21969",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "wikism-dorsal-ulnocarpal",
+   "title": "Dorsal ulnocarpal ligament (WikiSM)",
+   "publisher": "wikism",
+   "url": "https://wikism.org/Dorsal_Ulnocarpal_Ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-triquetrocapitate",
+   "title": "Triquetrocapitate ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/triquetrocapitate-ligament/24887",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-thumb-cmc-capsule",
+   "title": "Articular capsule of carpometacarpal joint of thumb (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb/articular-capsule-of-carpometacarpal-joint-of-thumb/22607",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "gray-intercarpal",
+   "title": "Intercarpal articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intercarpal_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "gray-carpometacarpal",
+   "title": "Carpometacarpal articulations (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/carpometacarpal_articulations.html",
+   "lang": "en",
+   "use": "cite",
+   "licence": "public domain"
+  },
+  {
+   "id": "vjst-khop-thang-ban",
+   "title": "Xác định vai trò giữ vững khớp thang bàn của dây chằng chéo trước và dây chằng mặt lưng bên quay (Võ Bảo Duy, Lê Ngọc Quyên, Tạp chí Khoa học và Công nghệ Việt Nam, 2023)",
+   "publisher": "vjst",
+   "url": "https://b.vjst.vn/index.php/ban_b/article/view/2244",
+   "lang": "vi",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "pmc-8817812",
+   "title": "First carpometacarpal joint anatomy and osteoarthritis: MR imaging overview (Kamalasekar et al., Indian J Radiol Imaging, 2022)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8817812",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "pmc-3935621",
+   "title": "The thumb carpometacarpal joint: anatomy, hormones, and biomechanics (Ladd et al., Instr Course Lect, 2013)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3935621/",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "pmc-8328541",
+   "title": "Thumb carpometacarpal joint pathoanatomy: a computed tomography-based study (Al-Tawil et al., J Wrist Surg, 2021)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328541",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "abjs-tmc-ligaments",
+   "title": "The stabilising effect of the anterior oblique ligament to prevent directional subluxation at the trapeziometacarpal joint of the thumb (McCann et al., Arch Bone Jt Surg, 2018)",
+   "publisher": "abjs",
+   "url": "https://abjs.mums.ac.ir/article_10307_d0c013d0c18656c4cad271fdd464c3be.pdf",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "nakamura-cmc-2001",
+   "title": "The ligament and skeletal anatomy of the second through fifth carpometacarpal joints and adjacent structures (Nakamura et al., J Hand Surg Am, 2001)",
+   "publisher": "pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11721245",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "wp-dorsal-ulnocarpal-ligament",
+   "title": "Dorsal ulnocarpal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dorsal_ulnocarpal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }

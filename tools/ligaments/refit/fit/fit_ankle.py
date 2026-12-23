@@ -1,10 +1,30 @@
 """Membrane between tibia and fibula, ankle and subtalar joint: every band laid on the bones, deep ones first."""
 
+import os, sys
 from world import *
+
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import shapes  # (tools/ligaments/shapes.py)
 
 BN = ["tibia_r", "fibula_r", "talus_r", "calcaneus_r", "navicular_r"]
 B = "bone:" + "+".join(BN)
 CA = ["distal_tibia", "fibular_facet_of_tibia", "lateral_malleolus", "trochlea_of_talus", "subtalar", "talocalcaneonavicular"]
+
+
+def to_navicular(i, v, f):
+    """The front sheet of the deltoid ligament (tibionavicular part). In the source it ends on the side of the talus, 7 mm short of the navicular. It keeps its line on the front edge of the malleolus
+    and runs out from there to the inner face of the navicular at its tuberosity, and just behind that to the edge of the plantar calcaneonavicular ligament, where the source's sheet ends.
+    """
+    if i:
+        return v, f
+    line = lambda P, n: np.stack(
+        [np.interp(np.linspace(0, 1, n), np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))] / np.linalg.norm(np.diff(P, axis=0), axis=1).sum(), P[:, k]) for k in range(3)], 1
+    )
+    top = np.array([(-54.3, 84.8, -25.5), (-54.9, 82.1, -26.4), (-55.4, 79.9, -27.2), (-55.8, 78.6, -27.9), (-55.9, 77.1, -29.0), (-56.0, 76.5, -29.8)])
+    low = np.array([(-57.2, 65.5, -8.6), (-54.3, 61.0, -8.4), (-53.4, 57.6, -8.8), (-54.4, 54.8, -10.2), (-56.4, 55.4, -14.5), (-57.7, 56.6, -20.0), (-58.6, 56.9, -26.0), (-59.1, 57.5, -30.0)])
+    a, b = line(top, 19), line(low, 19)
+    m = shapes.sheet(a, b, 1.0, nv=17)
+    return np.asarray(m.vertices), np.asarray(m.faces)
 
 
 def fit(W):
@@ -55,7 +75,7 @@ def fit(W):
     g("interosseous_talocalcaneal_r")
     g("posterior_tibiofibular_r", order=lambda Q: [1, 0])
     g("anterior_tibiofibular_r")
-    g("deltoid_r", order=lambda Q: [0, 3, 1, 2])
+    g("deltoid_r", order=lambda Q: [0, 3, 1, 2], edit=to_navicular)
     g("anterior_talofibular_r", ["anterior_tibiofibular_r"])
     g("posterior_talofibular_r", ["posterior_tibiofibular_r"])
     g("lateral_talocalcaneal_r")
@@ -71,7 +91,7 @@ TARGETS = {
         interosseous_talocalcaneal_r=240,
         posterior_tibiofibular_r=420,
         anterior_tibiofibular_r=300,
-        deltoid_r=760,
+        deltoid_r=960,
         anterior_talofibular_r=130,
         posterior_talofibular_r=130,
         lateral_talocalcaneal_r=110,

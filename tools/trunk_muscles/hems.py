@@ -21,9 +21,10 @@ The shape is read from git (SOURCE), so the tool can run again at any time; ever
 again when the belly wall changes. tools/tendons/apply.py leaves this mark alone (manual.py, CARRIED).
 
     /tmp/v/bin/python tools/trunk_muscles/hems.py [--check]      (numpy, scipy, shapely 2.1, trimesh, embreex)
+then  python -I tools/tendons/even.py upper_limb_muscles
 then  WORK=<any folder> python tools/soft_landmarks/build.py upper_limb_muscles --only muscle.pectoralis_major_r
 then  python tools/outward/turn.py upper_limb_muscles --check
---check writes nothing and exits 1 when the stored models are not what the tool makes."""
+--check writes nothing and exits 1 when the stored models are not what the tool makes (the pale mark is even.py's to check)."""
 import json, os, subprocess, sys, tempfile
 import numpy as np
 import shapely
@@ -306,7 +307,7 @@ def main():
         path = os.path.join(ROOT, DIR, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); p, f, mark = new[level]; old = P[PART]
         if B is None:
             have = np.asarray(old['POSITION'], float)
-            if have.shape != p.shape or np.abs(have - p).max() > 2e-6 or np.abs(np.asarray(old['COLOR_0'])[:, 3].astype(float) - mark).max() > 2 or not np.array_equal(np.asarray(old['indices']).reshape(-1, 3), f): bad.append(level)
+            if have.shape != p.shape or np.abs(have - p).max() > 2e-6 or not np.array_equal(np.asarray(old['indices']).reshape(-1, 3), f): bad.append(level)
             continue
         put = {PART: {**{k: x for k, x in old.items() if k not in ('POSITION', 'indices', 'COLOR_0')}, 'POSITION': p, 'indices': f.ravel(), 'COLOR_0': np.stack([mark] * 4, 1)}}; P[PART] = put[PART]
         shade(B, P, put, level, BEHIND); IX.write_glb(path, j, b, put); note['triangles'][level] = len(f); print(level, 'written')

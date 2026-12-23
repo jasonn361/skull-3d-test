@@ -40,9 +40,10 @@ Run it after any rebuild of the muscles, ligaments, nerves or vessels of the arm
 the packs from their own tables and drop these parts. The models go first, one limb at a time:
 
 ```
-python3 -I tools/tendons/apply.py lower_limb_muscles --only semimembranosus,semitendinosus,gracilis,vastus_intermedius      # their tendon marks (once)
+python3 -I tools/tendons/apply.py lower_limb_muscles --only semimembranosus,semitendinosus,gracilis,vastus_intermedius,extensor_digitorum_brevis      # their tendon marks (once)
 python3 -I tools/sheets/build.py arm              # needs numpy, scipy, trimesh, embreex, shapely, manifold3d, mapbox_earcut
 python3 -I tools/sheets/build.py leg
+python3 -I tools/tendons/even.py                  # the last step of all that write tendon marks: their borders run evenly (half a minute)
 python3 tools/sheets/content.py
 python3 -I tools/sheets/landmarks.py arm leg
 python3 tools/relations/painted.py; python3 tools/relations/muscles.py; python3 tools/relations/names.py

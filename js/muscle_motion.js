@@ -16,6 +16,8 @@
 //   sheets:   { part id: { ends: [ { at: [[x,y,z], ...], on: bone id, over: [muscle part ids], reach } ] } }
 //               a retinaculum or an aponeurosis: each end stays on what it is fixed to (see _sheets below)
 //             { part id: { clear: bone id } }: a thin tendon that goes with the bones as a muscle does, kept off that one (see _above)
+//   lifts:    { motion id: [ { part, at, reach, by, from, to } ] }: where a sheet gives way to the muscle under it (see _giveWay)
+//   stand_ins: { bone id: [x, y, z, ... (mm)] }: points of bones that are not in every view of these muscles (see _standIns)
 //   onto:     { muscle part id: [sheets] }: a muscle that ends on a sheet, not on a bone, rides on that one's bones; on a
 //             tendon that is kept off a bone (clear) it also goes with the tendon where it lies on it (see _rideOn)
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
@@ -185,11 +187,13 @@ export class MuscleMotion {
     return out;
   }
 
+  // how far a motion is at t: degrees, or the share of a slide
+  _at( m, t ) { return ( ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t ) * ( this.scale ?? 1 ) * this.lead; }
   _turn( m, t ) {
     const j = this.data.joints[ m.joint ];
     // (a motion may turn about its own point: the jaw opens about the line through its two foramina)
     const p = new THREE.Vector3( ...( m.pivot || j.pivot ) ), axis = new THREE.Vector3( ...( m.axis || j.axis ) ).normalize();
-    const at = ( ( m.from ?? 0 ) + ( ( m.to ?? 0 ) - ( m.from ?? 0 ) ) * t ) * ( this.scale ?? 1 ) * this.lead;
+    const at = this._at( m, t );
     // a slide (the jaw pushed forward): no turn, the share `at` (0..1) of the way m.slide
     if ( m.slide ) return new THREE.Matrix4().makeTranslation( m.slide[ 0 ] * at, m.slide[ 1 ] * at, m.slide[ 2 ] * at );
     const deg = at;
@@ -366,7 +370,7 @@ export class MuscleMotion {
       if ( ! bones?.length ) continue;
       e.skin = { bones, M: new Map() };
       e.M = null; // (the bones' own turns carry it)
-      for ( const b of e.skin.bones ) e.skin.M.set( b.id, plan.get( b.id )?.M || null );
+      for ( const b of e.skin.bones ) e.skin.M.set( b.id, ( b.away ? turn( b.id ) : plan.get( b.id )?.M ) || null );
     }
     // (joint-surface cartilage, 2026-12-22) a part that lies on bones and says so (the model list's "on",
     // tools/cartilage) goes with them and with nothing else: on one bone, or on bones that all turn alike, it takes
@@ -411,7 +415,50 @@ export class MuscleMotion {
     for ( const c of this.contracts ) get( c.muscle ).k *= c.swell ?? 1;
     if ( this.drape ) for ( const id of this.drape.parts.keys() ) if ( this.parts.has( id ) ) plan.set( id, { M: null, bends: [], k: 0, drape: this.drape } );
     if ( this.data.sheets ) this._sheets( plan );
+    if ( this.data.lifts ) this._giveWay( plan, t );
     return plan;
+  }
+
+  // (2026-12-23) Where a movement brings a muscle out through the sheet that lies over it (the gluteus medius through the
+  // iliotibial tract as the thigh goes out), the sheet gives way, as it does in life. data.lifts (tools/motions/lifts.py): for a
+  // movement, the places where that happens:
+  //   part: the sheet; at: the middle of the place; reach: how far from there nothing is left of it (m); by: how far and which
+  //   way the sheet is raised in the middle; from, to: the turn in degrees at which it begins and at which it is whole
+  // It is the resting sheet that is raised, before the bones take it along, so all the rest is done to it as ever
+  _giveWay( plan, t ) {
+    for ( const m of this.motions ) for ( const l of this.data.lifts[ m.id ] || [] ) {
+      const k = smooth( 0, 1, ( this._at( m, t ) - l.from ) / ( l.to - l.from ) );
+      if ( k <= 0 || ! this.parts.get( l.part )?.mesh ) continue;
+      let e = plan.get( l.part );
+      if ( ! e ) plan.set( l.part, e = { M: null, bends: [], k: 0 } );   // (it lies still otherwise: the platysma as the hyoid bone rises)
+      if ( ! e.drape && ! e.sheet && ! e.own ) ( e.lifts ||= [] ).push( { l, k } );
+    }
+  }
+  // a resting point R0, added to P: raised
+  _raise( lifts, R0, P ) {
+    for ( const { l: { at, by, reach }, k } of lifts ) {
+      const x = R0.x - at[ 0 ], y = R0.y - at[ 1 ], z = R0.z - at[ 2 ], u = 1 - ( x * x + y * y + z * z ) / ( reach * reach );
+      if ( u > 0 ) { const f = u * u * k; P.x += by[ 0 ] * f; P.y += by[ 1 ] * f; P.z += by[ 2 ] * f; }
+    }
+    return P;
+  }
+  // rows of resting points (and their normals, square to the raised surface) raised, in rows kept for the next picture
+  _raised( lifts, pos, nrm ) {
+    const kept = ( this._ups ||= new WeakMap() ), up = kept.get( pos ) || kept.set( pos, { pos: pos.slice(), nrm: nrm?.slice() } ).get( pos );
+    up.pos.set( pos );
+    if ( nrm ) up.nrm.set( nrm );
+    for ( const { l: { at, by, reach }, k } of lifts ) for ( let i = 0; i < pos.length; i += 3 ) {
+      const x = pos[ i ] - at[ 0 ], y = pos[ i + 1 ] - at[ 1 ], z = pos[ i + 2 ] - at[ 2 ], u = 1 - ( x * x + y * y + z * z ) / ( reach * reach );
+      if ( u <= 0 ) continue;
+      const f = u * u * k, N = up.nrm;
+      up.pos[ i ] += by[ 0 ] * f; up.pos[ i + 1 ] += by[ 1 ] * f; up.pos[ i + 2 ] += by[ 2 ] * f;
+      if ( ! nrm ) continue;
+      const s = 4 * u * k / ( reach * reach ) * ( N[ i ] * by[ 0 ] + N[ i + 1 ] * by[ 1 ] + N[ i + 2 ] * by[ 2 ] );
+      N[ i ] += x * s; N[ i + 1 ] += y * s; N[ i + 2 ] += z * s;
+      const q = Math.sqrt( N[ i ] * N[ i ] + N[ i + 1 ] * N[ i + 1 ] + N[ i + 2 ] * N[ i + 2 ] ) || 1;
+      N[ i ] /= q; N[ i + 1 ] /= q; N[ i + 2 ] /= q;
+    }
+    return up;
   }
 
   // The retinacula and aponeuroses (2026-12-22): a strap across a joint does not go with the bones it happens to lie
@@ -1329,6 +1376,7 @@ export class MuscleMotion {
   // the same without the pulls of others: by its bones, its own shortening and swelling
   _bendOwn( part, e, R0, P ) {
     P.copy( R0 );
+    if ( e.lifts ) this._raise( e.lifts, R0, P );
     if ( e.k ) this._swell( part, e.k, R0, P );
     if ( e.contract ) {
       const { c, t, joins } = e.contract;
@@ -1502,6 +1550,12 @@ export class MuscleMotion {
       if ( m < R * R ) near.add( bid );
       if ( Math.sqrt( m ) < 0.004 ) out.add( bid );
     }
+    // (a stand-in's points lie 8 mm apart)
+    for ( const [ bid, tree ] of part.def.layer === 'muscle' ? this._standIns() : [] ) {
+      let m = 0.008 * 0.008;
+      if ( ! this._beside( id, bid ) ) for ( let i = 0; i < rest.length && m === 0.008 * 0.008; i += 3 ) m = tree.near( rest[ i ], rest[ i + 1 ], rest[ i + 2 ], m );
+      if ( m < 0.008 * 0.008 ) near.add( bid );
+    }
     for ( const s of this.data.onto?.[ id ] || [] ) { const q = this.parts.get( s ); if ( q ) for ( const x of this._touching( s, q ) ) { out.add( x ); near.add( x ); } }
     return ( part._touch = out );
   }
@@ -1636,7 +1690,18 @@ export class MuscleMotion {
       const tree = this._tree( q ), n = tree.count( lo, hi );
       if ( n ) out.push( { id, tree, lo, hi, whole: n === tree.n && n <= 4000, take: n > 4000 ? this._sample( tree, this._restOf( q ), lo, hi, n ) : null } );
     }
+    if ( part.def.layer === 'muscle' ) for ( const [ id, tree ] of this._standIns() ) {
+      if ( ! counts( id ) ) continue;
+      const n = tree.count( lo, hi );
+      if ( n ) out.push( { id, tree, lo, hi, whole: n === tree.n, take: null, away: true } );
+    }
     return out;
+  }
+  // (2026-12-23) bones that are no part of this view but hold muscles that are (data.stand_ins, tools/motions/stand_ins.py: the
+  // breastbone, the collarbones... under the skull's own neck muscles): some points of each stand for it. Without them the lower
+  // ends of the neck's straps had nothing to stay with and went along with the hyoid bone and the head
+  _standIns() {
+    return ( this._absent ||= Object.entries( this.data.stand_ins || {} ).filter( ( [ id ] ) => ! this.parts.has( id ) ).map( ( [ id, mm ] ) => [ id, new PointTree( Float32Array.from( mm, ( x ) => x / 1000 ) ) ] ) );
   }
   // (every so manieth of a bone's n points in a box, so that 4000 are left: a mark for each point, in the tree's order)
   _sample( tree, pos, lo, hi, n ) {
@@ -1935,7 +2000,7 @@ export class MuscleMotion {
       if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
       part.hullMesh.matrix.copy( part.mesh.matrix );
       part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides ) this._bendMesh( id, part, e );
+      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides || e.lifts ) this._bendMesh( id, part, e );
       else this._restoreMesh( id );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
@@ -2016,7 +2081,7 @@ export class MuscleMotion {
   // for the jaw's joint: 100 of them, all still): nothing to bend, once its weights are known
   // (and one that follows bones none of which turns in this motion: the face's muscles over the still skull)
   _lies( e, ix ) {
-    if ( e.k || e.contract || e.pull || e.rides ) return false;
+    if ( e.k || e.contract || e.pull || e.rides || e.lifts ) return false;
     if ( e.skin ) return e.skin.bones.every( ( b ) => ! e.skin.M.get( b.id ) );
     return e.bends.length > 0 && e.bends.every( ( b ) => { const a = ix.bw?.get( b.j ); return a && a.left <= 0 && a.max === 0; } );
   }
@@ -2029,16 +2094,17 @@ export class MuscleMotion {
     vx.ix = this._ix( part, vx ); vx.part = part;
     if ( this._lies( e, vx.ix ) ) { this._vx = null; return false; }
     const f = e.skin && ! e.drape && this._flat( part, e.skin, s.pos );
+    const up = e.lifts ? this._raised( e.lifts, s.pos, s.nrm ) : s;
     if ( e.drape ) e.drape.mesh( id, s.pos, s.nrm, pos, nrm );
     else if ( e.own ) e.own.move( s.pos, s.nrm, pos, nrm );
-    else if ( this._follows( e ) ) { this._carry( e.skin, f, s.pos, pos ); if ( nrm && s.nrm ) this._carryNormals( e.skin, f, s.nrm, nrm ); }
+    else if ( this._follows( e ) ) { this._carry( e.skin, f, up.pos, pos ); if ( nrm && s.nrm ) this._carryNormals( e.skin, f, up.nrm, nrm ); }
     else for ( let i = from; i < to; i ++ ) {
       vx.i = i;
       R0.fromArray( s.pos, i * 3 );
       this._bendPoint( part, e, R0, P );
       P.toArray( pos, i * 3 );
       if ( nrm && s.nrm && ! e.sheet && ! e.above && ! e.rides ) {
-        N.fromArray( s.nrm, i * 3 );
+        N.fromArray( up.nrm, i * 3 );
         if ( e.skin ) {   // (the normal turns with the two bones that carry the point most, each by its share: with the nearest
           // alone a muscle bent over the knee fell into a light and a dark half with a ragged edge between them)
           const at = f.at[ i ], k = f.k[ at ], two = k < 0.98 && f.at[ i + 1 ] - at > 1, m = e.skin.by[ f.b[ at ] ].m || STILL, o = two ? e.skin.by[ f.b[ at + 1 ] ].m || STILL : m;
@@ -2160,12 +2226,12 @@ export class MuscleMotion {
   _bentEnds( id, part, e, src, dst, to ) {
     const n = src.length / 3;
     if ( e.own ) { e.own.lines( this._rest( id, part.mesh.geometry ).pos, src, dst, to ); return; }
-    if ( ! ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides ) ) { if ( e.M ) this._turnEnds( e.M, src, dst, 0, to, n ); else dst.set( src, to ); return; }
+    if ( ! ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides || e.lifts ) ) { if ( e.M ) this._turnEnds( e.M, src, dst, 0, to, n ); else dst.set( src, to ); return; }
     // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
     const vx = this._vx = { g: src, n, i: 0, part: null, ix: null }, P = new THREE.Vector3(), R0 = new THREE.Vector3();
     vx.ix = this._ix( part, vx ); vx.part = part;
     const f = e.skin && ! e.drape && this._flat( part, e.skin, src );
-    if ( this._follows( e ) ) this._carry( e.skin, f, src, dst, to );
+    if ( this._follows( e ) ) this._carry( e.skin, f, e.lifts ? this._raised( e.lifts, src ).pos : src, dst, to );
     else for ( let i = 0; i < n; i ++ ) {
       vx.i = i;
       R0.fromArray( src, i * 3 );

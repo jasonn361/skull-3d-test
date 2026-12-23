@@ -11,7 +11,8 @@ Courses (leg): routes_leg.py brings every stretch that Z-Anatomy has in another 
 course (ROUTES) and draws the nerves it lacks (DRAWN: inferior gluteal, to obturator internus and superior gemellus,
 lateral sural cutaneous, the intermediate cutaneous nerve of the thigh, the sciatic nerve's L4 and S3 roots). The tool is
 tools/vessels/planes.py with LAYER=nerve; its check must end NERVE LAYERS: PASS. The vessels are built round the nerves,
-so after any change here the vessels' whole list runs too (tools/vessels/README.md).
+so after any change here the vessels' whole list runs too (tools/vessels/README.md). The arm has its own routes_arm.py. Way
+points read off cross sections are good to a millimetre or two: STIFF there draws the smoothest line that passes near them.
 Traps in the source: it takes the femoral, obturator and lateral femoral cutaneous nerves from L1 to L3 (the books: L2 to
 L4); "Medial crural cutaneous branches of saphenous nerve" is in truth a branch of the femoral nerve to the upper inner
 thigh, the true ones are "Saphenous nerve.r#2" and "#3"; the infrapatellar branch runs below the tibial tuberosity; the
@@ -41,7 +42,15 @@ leg.py: which Z-Anatomy objects make each part ("Obj", "Obj#0,1" = its lines 0 a
 
 Arm and trunk: the same steps with REGION=upper_limb / thorax, `build_content.py arm|trunk`, `landmarks.py
 upper_limb_nerves|thorax_nerves`, `soft_questions/build.py upper_limb_nerves|thorax_nerves`.
-- arm: data_arm.py, arm.py, arm_build.py (cords, median roots, musculocutaneous, axillary, ulnar in its groove).
+- arm: data_arm.py, arm.py, routes_arm.py (the courses, neck to finger tips, and what Z-Anatomy lacks: lateral and medial
+  cord, the median nerve's two roots, the long thoracic nerve's root from C7). The source's hand stands too far toward the
+  little finger: tools/vessels/wrist.py takes its lines along to where tools/wrist has set our bones and tendons; the way
+  points are places of our own model. Traps in the source: the roots run behind
+  scalenus medius; the posterior division of the inferior trunk goes to the lateral cord; the median and the ulnar nerve run
+  inside coracobrachialis and biceps; the radial nerve gives its triceps branches at the elbow and the posterior cutaneous
+  nerve of the forearm starts there, too; the anterior interosseous nerve starts above pronator teres; the ulnar nerve runs
+  outside flexor carpi ulnaris; the branch between median and ulnar nerve crosses the flexor retinaculum at the wrist (the
+  books: the upper forearm); the thoracodorsal nerve passes behind teres major.
 - trunk: data_trunk.py, trunk.py, routes_trunk.py (the course: each intercostal nerve in the groove under its rib, between the
   internal and the innermost intercostals, the lower ones on between internal oblique and transversus abdominis, the subcostal
   one along rib XII; all measured on this model's ribs and muscles by tools/vessels/wall.py), trunk_build.py (the left side,

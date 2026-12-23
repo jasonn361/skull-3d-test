@@ -6,7 +6,7 @@ import sys, os, json
 import numpy as np
 import bpy, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parts import PARTS
+from parts import PARTS, SHAPED
 from config import WORK as WORK_DEFAULT
 
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
@@ -18,6 +18,7 @@ bpy.ops.wm.open_mainfile(filepath=BLEND)
 dg = bpy.context.evaluated_depsgraph_get()
 out, report = {}, {}
 for pid, names in PARTS:
+    if pid in SHAPED: continue
     vs, fs, off, info = [], [], 0, []
     for name in names:
         ob = bpy.data.objects.get(name)
@@ -51,4 +52,4 @@ if ob is not None:
     report['_femur_check'] = {'min': a.min(0).round(4).tolist(), 'max': a.max(0).round(4).tolist()}
 np.savez_compressed(os.path.join(WORK, 'raw.npz'), **out)
 json.dump(report, open(os.path.join(WORK, 'raw_report.json'), 'w'), indent=1)
-print('parts', len(PARTS), 'triangles', sum(len(out[p + '__f']) for p, _ in PARTS), 'femur', report.get('_femur_check'))
+print('parts', len(report) - ('_femur_check' in report), 'triangles', sum(len(out[k]) for k in out if k.endswith('__f')), 'femur', report.get('_femur_check'))

@@ -1741,6 +1741,62 @@
    "neighbours": []
   },
   {
+   "id": "f.l.dorsal_ulnocarpal.o",
+   "about": "lig.dorsal_ulnocarpal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng trụ cổ tay mu tay",
+    "en": "dorsal ulnocarpal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng trụ cổ tay mu tay chạy ở mặt mu cổ tay, từ mỏm trâm trụ tới xương tháp.",
+    "en": "Attachments: the dorsal ulnocarpal ligament runs on the back of the wrist from the styloid process of the ulna to the triquetrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-dorsal-ulnocarpal"
+    },
+    {
+     "ref": "wikism-dorsal-ulnocarpal"
+    },
+    {
+     "ref": "wp-dorsal-ulnocarpal-ligament"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsal_ulnocarpal.a",
+   "about": "lig.dorsal_ulnocarpal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng trụ cổ tay mu tay",
+    "en": "dorsal ulnocarpal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng tăng cường mặt sau bao khớp cổ tay ở phía trụ.",
+    "en": "Function: it strengthens the back of the wrist joint capsule on the ulnar side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-dorsal-ulnocarpal"
+    },
+    {
+     "ref": "wikism-dorsal-ulnocarpal"
+    },
+    {
+     "ref": "kh-wrist-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.palmar_ulnocarpal.o",
    "about": "lig.palmar_ulnocarpal",
    "kind": "attachment",
@@ -1794,6 +1850,59 @@
    "neighbours": []
   },
   {
+   "id": "f.l.radiate_carpal.o",
+   "about": "lig.radiate_carpal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng tia cổ tay",
+    "en": "radiate carpal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: các dải của dây chằng tia cổ tay tỏa ra như tia ở mặt gan tay, từ chỏm xương cả tới các xương xung quanh, phần lớn tới xương thuyền, xương nguyệt và xương tháp.",
+    "en": "Attachments: the bands of the radiate carpal ligament spread like rays on the palm side from the head of the capitate to the bones around it, most of them to the scaphoid, lunate and triquetrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-radiate-carpal-ligament"
+    },
+    {
+     "ref": "kh-midcarpal-joint"
+    },
+    {
+     "ref": "gray-intercarpal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.radiate_carpal.a",
+   "about": "lig.radiate_carpal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng tia cổ tay",
+    "en": "radiate carpal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: cùng các dây chằng gan tay khác của khối xương cổ tay, dây chằng giữ vững khớp giữa cổ tay.",
+    "en": "Function: with the other palmar ligaments of the carpal bones it steadies the midcarpal joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-midcarpal-joint"
+    },
+    {
+     "ref": "els-triquetrocapitate"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.dorsal_intercarpal.o",
    "about": "lig.dorsal_intercarpal",
    "kind": "attachment",
@@ -1803,7 +1912,7 @@
     "en": "dorsal intercarpal ligaments"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng gian cổ tay mu tay bắt ngang mặt mu khối xương cổ tay, từ xương thuyền và xương thang qua xương nguyệt tới xương tháp.",
+    "vi": "Chỗ bám: dây chằng gian cổ tay mu tay bắt ngang mặt mu khối xương cổ tay, từ xương thuyền và xương thê qua xương nguyệt tới xương tháp.",
     "en": "Attachments: the dorsal intercarpal ligaments cross the back of the carpus, from the scaphoid and trapezoid across the lunate to the triquetrum."
    },
    "depth": "core",
@@ -1853,8 +1962,8 @@
     "en": "palmar intercarpal ligaments"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng gian cổ tay gan tay là những dải ngắn bắt ngang mặt gan tay các xương cổ tay; nhiều dải tỏa ra từ xương cả tới xương thuyền, xương nguyệt và xương tháp (dây chằng tia cổ tay).",
-    "en": "Attachments: the palmar intercarpal ligaments are short bands across the palm side of the carpal bones; many fan out from the capitate to the scaphoid, lunate and triquetrum (the radiate carpal ligament)."
+    "vi": "Chỗ bám: dây chằng gian cổ tay gan tay là những dải ngắn bắt ngang mặt gan tay các xương cổ tay, từ xương này sang xương kế bên.",
+    "en": "Attachments: the palmar intercarpal ligaments are short bands across the palm side of the carpal bones, from one bone to the next."
    },
    "depth": "core",
    "status": "cross_checked",
@@ -1864,9 +1973,6 @@
     },
     {
      "ref": "kh-intercarpal-joints"
-    },
-    {
-     "ref": "wp-radiate-carpal-ligament"
     }
    ],
    "neighbours": []
@@ -2153,6 +2259,324 @@
    "neighbours": []
   },
   {
+   "id": "f.l.interosseous_carpometacarpal.o",
+   "about": "lig.interosseous_carpometacarpal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng cổ tay đốt bàn tay gian cốt",
+    "en": "interosseous carpometacarpal ligaments"
+   },
+   "text": {
+    "vi": "Chỗ bám: hai dải ngắn và dày nằm sâu giữa các xương: một dải từ xương cả tới nền xương bàn tay III, một dải từ xương móc tới nền xương bàn tay IV.",
+    "en": "Attachments: two short, thick bands lie deep between the bones: one from the capitate to the base of the third metacarpal, one from the hamate to the base of the fourth metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-cmc-joints"
+    },
+    {
+     "ref": "gray-carpometacarpal"
+    },
+    {
+     "ref": "wp-carpometacarpal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.interosseous_carpometacarpal.a",
+   "about": "lig.interosseous_carpometacarpal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng cổ tay đốt bàn tay gian cốt",
+    "en": "interosseous carpometacarpal ligaments"
+   },
+   "text": {
+    "vi": "Chức năng: chúng cùng các dây chằng gan tay và mu tay giữ vững các khớp cổ tay – đốt bàn tay.",
+    "en": "Function: they help the palmar and dorsal ligaments to steady the carpometacarpal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-cmc-joints"
+    },
+    {
+     "ref": "nakamura-cmc-2001"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.thumb_carpometacarpal_capsule.o",
+   "about": "lig.thumb_carpometacarpal_capsule",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "bao khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "articular capsule of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chỗ bám: bao khớp bám quanh bờ các mặt khớp của xương thang và của nền xương bàn tay I.",
+    "en": "Attachments: the capsule is attached around the edges of the joint surfaces of the trapezium and of the base of the first metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapeziometacarpal-joint"
+    },
+    {
+     "ref": "gray-carpometacarpal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.thumb_carpometacarpal_capsule.a",
+   "about": "lig.thumb_carpometacarpal_capsule",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "bao khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "articular capsule of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chức năng: bao khớp lỏng và được tăng cường bởi các dây chằng ở phía trước, phía sau và ở bên.",
+    "en": "Function: the capsule is loose, and ligaments in front, behind and at the side strengthen it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapeziometacarpal-joint"
+    },
+    {
+     "ref": "gray-carpometacarpal"
+    },
+    {
+     "ref": "els-thumb-cmc-capsule"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_oblique_thumb.o",
+   "about": "lig.anterior_oblique_thumb",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chéo trước khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "anterior oblique ligament of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng chéo trước chạy chếch ở mặt gan tay, từ củ xương thang tới phía trụ của nền xương bàn tay I.",
+    "en": "Attachments: the anterior oblique ligament runs on the palm side from the tubercle of the trapezium obliquely to the inner (ulnar) side of the base of the first metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-carpometacarpal-joint"
+    },
+    {
+     "ref": "pmc-8817812"
+    },
+    {
+     "ref": "kh-trapeziometacarpal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_oblique_thumb.a",
+   "about": "lig.anterior_oblique_thumb",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chéo trước khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "anterior oblique ligament of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng căng ra khi duỗi ngón cái.",
+    "en": "Function: it tightens when the thumb is extended."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapeziometacarpal-joint"
+    },
+    {
+     "ref": "wp-carpometacarpal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_oblique_thumb.o",
+   "about": "lig.posterior_oblique_thumb",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng chéo sau khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "posterior oblique ligament of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng chéo sau chạy chếch từ mặt mu tay của xương thang tới phía trụ của nền xương bàn tay I.",
+    "en": "Attachments: the posterior oblique ligament runs from the back of the trapezium obliquely to the inner (ulnar) side of the base of the first metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapeziometacarpal-joint"
+    },
+    {
+     "ref": "wp-carpometacarpal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.posterior_oblique_thumb.a",
+   "about": "lig.posterior_oblique_thumb",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng chéo sau khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "posterior oblique ligament of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chức năng: đây là một trong các dây chằng chắc ở mặt mu tay của khớp, giữ cho nền xương bàn tay I không trượt ra sau.",
+    "en": "Function: it is one of the strong ligaments on the back of the joint that keep the base of the first metacarpal from slipping backwards."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "pmc-3935621"
+    },
+    {
+     "ref": "pmc-8817812"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsoradial_thumb.o",
+   "about": "lig.dorsoradial_thumb",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng mặt lưng bên quay khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "dorsoradial ligament of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng mặt lưng bên quay chạy ở mặt mu tay của khớp, về phía quay, từ xương thang tới nền xương bàn tay I.",
+    "en": "Attachments: the dorsoradial ligament runs on the back of the joint, on the radial side, from the trapezium to the base of the first metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-carpometacarpal-joint"
+    },
+    {
+     "ref": "pmc-8817812"
+    },
+    {
+     "ref": "pmc-3935621"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.dorsoradial_thumb.a",
+   "about": "lig.dorsoradial_thumb",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng mặt lưng bên quay khớp cổ tay – đốt bàn tay ngón cái",
+    "en": "dorsoradial ligament of the carpometacarpal joint of the thumb"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng dày hơn dây chằng chéo trước và giữ cho nền xương bàn tay I không trượt ra sau.",
+    "en": "Function: it is thicker than the anterior oblique ligament and keeps the base of the first metacarpal from slipping backwards."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "pmc-3935621"
+    },
+    {
+     "ref": "pmc-8328541"
+    },
+    {
+     "ref": "vjst-khop-thang-ban"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.first_intermetacarpal.o",
+   "about": "lig.first_intermetacarpal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gian đốt bàn tay thứ nhất",
+    "en": "first intermetacarpal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng gian đốt bàn tay thứ nhất nối phía quay của nền xương bàn tay II với phía trụ của nền xương bàn tay I.",
+    "en": "Attachments: the first intermetacarpal ligament joins the radial side of the base of the second metacarpal to the ulnar side of the base of the first metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-carpometacarpal-joint"
+    },
+    {
+     "ref": "pmc-8328541"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.first_intermetacarpal.a",
+   "about": "lig.first_intermetacarpal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gian đốt bàn tay thứ nhất",
+    "en": "first intermetacarpal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng giữ nền xương bàn tay I ở sát xương bàn tay II và góp phần giữ vững khớp của ngón cái.",
+    "en": "Function: it holds the base of the first metacarpal close to the second and helps to steady the joint of the thumb."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "pmc-8328541"
+    },
+    {
+     "ref": "abjs-tmc-ligaments"
+    },
+    {
+     "ref": "wp-carpometacarpal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.l.dorsal_metacarpal.o",
    "about": "lig.dorsal_metacarpal",
    "kind": "attachment",
@@ -2398,6 +2822,56 @@
     },
     {
      "ref": "wp-metacarpophalangeal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.palmar_metacarpophalangeal.o",
+   "about": "lig.palmar_metacarpophalangeal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng gan tay khớp đốt bàn – đốt ngón tay",
+    "en": "palmar ligaments of the metacarpophalangeal joints"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng gan tay (tấm gan tay) là một tấm dày ở mặt gan tay của mỗi khớp đốt bàn – đốt ngón tay, bám chắc vào nền đốt ngón gần và chỉ bám lỏng vào xương bàn tay.",
+    "en": "Attachments: the palmar ligament (palmar plate) is a thick plate on the palm side of each metacarpophalangeal joint, fixed firmly to the base of the proximal phalanx and only loosely to the metacarpal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-mcp-joints"
+    },
+    {
+     "ref": "wp-palmar-plate"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.palmar_metacarpophalangeal.a",
+   "about": "lig.palmar_metacarpophalangeal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng gan tay khớp đốt bàn – đốt ngón tay",
+    "en": "palmar ligaments of the metacarpophalangeal joints"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng hạn chế duỗi quá mức các khớp đốt bàn – đốt ngón tay.",
+    "en": "Function: it limits overextension of the metacarpophalangeal joints."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-mcp-joints"
+    },
+    {
+     "ref": "wp-palmar-plate"
     }
    ],
    "neighbours": []
