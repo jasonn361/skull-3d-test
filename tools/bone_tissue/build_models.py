@@ -35,6 +35,7 @@ from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
+from rib_cut import RIBS, pieces as rib_pieces, rib_view
 from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
 from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts, pale as limb_pale, marks as limb_marks, heads as limb_heads, areas as limb_areas
@@ -565,6 +566,12 @@ REGIONS['cut_patella'] = [(_p, lambda lv, rng, p=_p: patella_view(lv['patella'],
 # the breastbone: cut from side to side with the ends of its costal cartilages, cut lengthwise in the middle, and enlarged the
 # joint of the second costal cartilage and a slice across the body (thorax_cut.py)
 REGIONS['cut_sternum'] = [(_p, lambda lv, rng, p=_p: sternum_view(lv['thorax'], rng, p), 31 + _i) for _i, _p in enumerate(STERNUM_PIECES)]
+# the ribs, each with its costal cartilage: cut lengthwise along its curve, and enlarged the joint with the cartilage and a slice
+# across the shaft (rib_cut.py), made from the right rib
+for _n in RIBS:
+    REGIONS[f'cut_rib_{_n}'] = [(_p, lambda lv, rng, n=_n, p=_p: rib_view(lv['thorax'], rng, n, p), 31 + _i) for _i, _p in enumerate(rib_pieces(_n))]
+RIB_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_costal_groove', 'vein.intercostal', 'artery.intercostal', *(f'nerve.intercostal_{_n}' for _n in RIBS),
+             *(CARTILAGE % _n for _n in RIBS), 'bc_perichondrium', 'bc_rib_head_cartilage', 'bc_rib_tubercle_cartilage']
 # the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
 for _n in TEETH:
     REGIONS['cut_tooth_' + _n] = [(_p, lambda lv, rng, n=_n, p=_p: tooth_view(lv['tooth'], rng, n, p), 31 + _i) for _i, _p in enumerate(('whole', 'edge'))]
@@ -577,7 +584,7 @@ for _lv in LEVELS:
 for _k in LIMBS:
     REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: limb_view(lv['limb'], rng, k, p), 31 + _i) for _i, _p in enumerate(('slice', 'piece'))]
 SPINAL = ('cut_spine', 'cut_sacrum')
-BOXED = (*SPINAL, 'cut_patella', 'cut_sternum', 'cut_tooth', *LIMBS)          # (their pieces come already in place; parts can be framed on one of them)
+BOXED = (*SPINAL, 'cut_patella', 'cut_sternum', 'cut_rib', 'cut_tooth', *LIMBS)          # (their pieces come already in place; parts can be framed on one of them)
 for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge', 'slice', 'piece'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
@@ -628,7 +635,7 @@ def build_level(job):
     out_dir = os.path.join(ROOT, 'models', region)
     os.makedirs(out_dir, exist_ok=True)
     parts = build(level, region)
-    order = ORDER.get(region) or (limb_order(region, parts) if region in LIMBS else [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else LONG_ORDER) if p in parts])
+    order = ORDER.get(region) or (limb_order(region, parts) if region in LIMBS else [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else RIB_ORDER if region.startswith('cut_rib') else LONG_ORDER) if p in parts])
     missing = set(order) ^ set(parts)
     assert not missing, (region, missing)
     rows = [(pid, parts[pid]) for pid in order]
@@ -646,7 +653,7 @@ def build_level(job):
             rep['times'] = TIMES
         elif region.startswith('cut_spine'):
             rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
-        elif region == 'cut_sternum':
+        elif region.startswith(('cut_sternum', 'cut_rib')):
             rep['times'] = THORAX_TIMES
         elif region in LIMBS:
             rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
