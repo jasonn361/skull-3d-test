@@ -214,6 +214,8 @@ const SECTION_TEXT = {
   region_neck: {"vi": "Cổ", "en": "Neck"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
   tab_landmarks: {"vi": "Mốc", "en": "Landmarks"},
+  // (said to a screen reader: a section of the card, opened before its content has come)
+  sec_wait: {"vi": "Đang tải…", "en": "Loading…"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},
   card_tabs: {"vi": "Các mục của thẻ", "en": "Card sections"},
   landmarks_open: {"vi": "Mở danh sách mốc của {name}", "en": "Open the landmark list of {name}"},
@@ -254,6 +256,8 @@ const SECTION_TEXT = {
   landmark_alone_tooth: {"vi": "Răng hoặc xương bên cạnh che mốc này, nên đang hiện riêng {name}.", "en": "A neighbouring tooth or bone covers this landmark, so {name} is shown alone."},
   landmark_none_tooth: {"vi": "Răng này chưa có mốc nào được đặt tên.", "en": "This tooth has no named landmarks yet."},
   landmark_none_core_tooth: {"vi": "Răng này không có mốc cốt lõi; chọn “Đầy đủ” để xem các mốc mở rộng.", "en": "This tooth has no core landmarks; choose “Full detail” to see the extra ones."},
+  landmark_none_part: {"vi": "Phần này chưa có mốc nào được đặt tên.", "en": "This part has no named landmarks yet."},
+  landmark_none_core_part: {"vi": "Phần này không có mốc cốt lõi; chọn “Đầy đủ” để xem các mốc mở rộng.", "en": "This part has no core landmarks; choose “Full detail” to see the extra ones."},
   landmark_none: {"vi": "Xương này chưa có mốc nào được đặt tên.", "en": "This bone has no named landmarks yet."},
   landmark_none_core: {"vi": "Xương này không có mốc cốt lõi; chọn “Đầy đủ” để xem các mốc mở rộng.", "en": "This bone has no core landmarks; choose “Full detail” to see the extra ones."},
   landmark_no_extra: {"vi": "Xương này không có mốc mở rộng: “Đầy đủ” cũng chính là “Cốt lõi”.", "en": "This bone has no extra landmarks: “Full detail” shows the same as “Core”."},

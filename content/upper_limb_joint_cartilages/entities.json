@@ -1,0 +1,487 @@
+{
+ "version": 1,
+ "pack": "upper_limb_joint_cartilages",
+ "about": "Joint cartilage of the upper limb: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "cart.sternal_end_of_clavicle",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp đầu ức xương đòn",
+    "vi_alt": [],
+    "en": "articular cartilage of the sternal end of the clavicle"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.acromioclavicular",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp cùng vai – đòn",
+    "vi_alt": [],
+    "en": "articular cartilage of the acromioclavicular joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.head_of_humerus",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp chỏm xương cánh tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the humerus"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.glenoid_cavity",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp ổ chảo",
+    "vi_alt": [],
+    "en": "articular cartilage of the glenoid cavity"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.distal_humerus",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp đầu dưới xương cánh tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the distal end of the humerus"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.proximal_ulna",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp đầu trên xương trụ",
+    "vi_alt": [],
+    "en": "articular cartilage of the proximal end of the ulna"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.head_of_radius",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp chỏm xương quay",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the radius"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.head_of_ulna",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp chỏm xương trụ",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the ulna"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.ulnar_notch_of_radius",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp khuyết trụ xương quay",
+    "vi_alt": [],
+    "en": "articular cartilage of the ulnar notch of the radius"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.carpal_surface_of_radius",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của mặt khớp cổ tay xương quay",
+    "vi_alt": [],
+    "en": "articular cartilage of the carpal articular surface of the radius"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.proximal_carpal_row",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp hàng trên xương cổ tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the proximal row of carpal bones"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.intercarpal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp gian cổ tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the intercarpal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.carpometacarpal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp cổ tay – bàn tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the carpometacarpal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.intermetacarpal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp gian đốt bàn tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the intermetacarpal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.metacarpophalangeal",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp đốt bàn – đốt ngón tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the metacarpophalangeal joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.interphalangeal_hand",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp gian đốt ngón tay",
+    "vi_alt": [],
+    "en": "articular cartilage of the interphalangeal joints of the hand"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "clavicle",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đòn",
+    "en": "clavicle"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scapula",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương vai",
+    "en": "scapula"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "humerus",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cánh tay",
+    "en": "humerus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ulna",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương trụ",
+    "en": "ulna"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "radius",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương quay",
+    "en": "radius"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "scaphoid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thuyền",
+    "en": "scaphoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lunate",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương nguyệt",
+    "en": "lunate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "triquetrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương tháp",
+    "en": "triquetrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "pisiform",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương đậu",
+    "en": "pisiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thang",
+    "en": "trapezium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "trapezoid",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thê",
+    "en": "trapezoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "capitate",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cả",
+    "en": "capitate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hamate",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương móc",
+    "en": "hamate"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay I",
+    "en": "first metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay II",
+    "en": "second metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay III",
+    "en": "third metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay IV",
+    "en": "fourth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "metacarpal_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bàn tay V",
+    "en": "fifth metacarpal"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay I",
+    "en": "proximal phalanx of the thumb"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay II",
+    "en": "proximal phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay III",
+    "en": "proximal phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay IV",
+    "en": "proximal phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "proximal_phalanx_hand_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt gần ngón tay V",
+    "en": "proximal phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay II",
+    "en": "middle phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay III",
+    "en": "middle phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay IV",
+    "en": "middle phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "middle_phalanx_hand_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt giữa ngón tay V",
+    "en": "middle phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_1",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón tay I",
+    "en": "distal phalanx of the thumb"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_2",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón tay II",
+    "en": "distal phalanx of the index finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón tay III",
+    "en": "distal phalanx of the middle finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón tay IV",
+    "en": "distal phalanx of the ring finger"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "distal_phalanx_hand_5",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt xa ngón tay V",
+    "en": "distal phalanx of the little finger"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

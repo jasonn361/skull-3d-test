@@ -784,6 +784,71 @@
 "ta": "A02.4.10.007",
 "ta_en": "shaft of phalanx"
 },
+"ear.auricular_cartilage": {
+"la": "cartilago auriculae",
+"ta": "A15.3.01.004",
+"ta_en": "auricular cartilage"
+},
+"ear.auricular_cartilage.antihelix": {
+"la": "antihelix",
+"ta": "A15.3.01.009",
+"ta_en": "antihelix"
+},
+"ear.auricular_cartilage.antitragus": {
+"la": "antitragus",
+"ta": "A15.3.01.016",
+"ta_en": "antitragus"
+},
+"ear.auricular_cartilage.cavity_of_concha": {
+"la": "cavitas conchae",
+"ta": "A15.3.01.015",
+"ta_en": "cavity of concha"
+},
+"ear.auricular_cartilage.concha": {
+"la": "concha auriculae",
+"ta": "A15.3.01.013",
+"ta_en": "concha of auricle"
+},
+"ear.auricular_cartilage.crura_of_antihelix": {
+"la": "crura antihelicis",
+"ta": "A15.3.01.011",
+"ta_en": "crura of antihelix"
+},
+"ear.auricular_cartilage.crus_of_helix": {
+"la": "crus helicis",
+"ta": "A15.3.01.006",
+"ta_en": "crus of helix"
+},
+"ear.auricular_cartilage.cymba_conchae": {
+"la": "cymba conchae",
+"ta": "A15.3.01.014",
+"ta_en": "cymba conchae"
+},
+"ear.auricular_cartilage.helix": {
+"la": "helix",
+"ta": "A15.3.01.005",
+"ta_en": "helix"
+},
+"ear.auricular_cartilage.intertragic_incisure": {
+"la": "incisura intertragica",
+"ta": "A15.3.01.019",
+"ta_en": "intertragic incisure"
+},
+"ear.auricular_cartilage.scapha": {
+"la": "scapha",
+"ta": "A15.3.01.012",
+"ta_en": "scapha"
+},
+"ear.auricular_cartilage.tragus": {
+"la": "tragus",
+"ta": "A15.3.01.017",
+"ta_en": "tragus"
+},
+"ear.auricular_cartilage.triangular_fossa": {
+"la": "fossa triangularis",
+"ta": "A15.3.01.010",
+"ta_en": "triangular fossa"
+},
 "ethmoid_bone.cribriform_plate": {
 "la": "lamina cribrosa",
 "ta": "A02.1.07.002",
@@ -828,6 +893,11 @@
 "la": "concha nasalis superior",
 "ta": "A02.1.07.013",
 "ta_en": "superior nasal concha"
+},
+"external_ear": {
+"la": "auris externa",
+"ta": "A15.3.01.001",
+"ta_en": "external ear"
 },
 "femur": {
 "la": "femur",
@@ -1833,6 +1903,11 @@
 "la": "os cuneiforme laterale",
 "ta": "A02.5.15.001",
 "ta_en": "lateral cuneiform"
+},
+"lgg.atlanto_axial_lateral": {
+"la": "articulatio atlantoaxialis lateralis",
+"ta": "A03.2.05.001",
+"ta_en": "lateral atlanto-axial joint"
 },
 "lig.acetabular_labrum": {
 "la": "labrum acetabuli",
@@ -4204,6 +4279,11 @@
 "ta": "A02.1.10.001",
 "ta_en": "nasal bone"
 },
+"nasal_cartilages": {
+"la": "cartilagines nasi",
+"ta": "A06.1.01.006",
+"ta_en": "nasal cartilages"
+},
 "nasolacrimal_canal": {
 "la": "canalis nasolacrimalis",
 "ta": "A02.1.00.085",
@@ -4568,6 +4648,31 @@
 "la": "nervus vestibulocochlearis [VIII]",
 "ta": "A14.2.01.121",
 "ta_en": "vestibulocochlear nerve [VIII]"
+},
+"nose.major_alar_cartilage": {
+"la": "cartilago alaris major",
+"ta": "A06.1.01.007",
+"ta_en": "major alar cartilage"
+},
+"nose.major_alar_cartilage.lateral_crus": {
+"la": "crus laterale",
+"ta": "A06.1.01.010",
+"ta_en": "lateral crus"
+},
+"nose.major_alar_cartilage.medial_crus": {
+"la": "crus mediale",
+"ta": "A06.1.01.008",
+"ta_en": "medial crus"
+},
+"nose.septal_cartilage": {
+"la": "cartilago septi nasi",
+"ta": "A06.1.01.013",
+"ta_en": "septal nasal cartilage"
+},
+"nose.septal_cartilage.posterior_process": {
+"la": "processus posterior",
+"ta": "A06.1.01.015",
+"ta_en": "posterior process"
 },
 "occipital_bone": {
 "la": "os occipitale",
