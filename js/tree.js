@@ -446,16 +446,20 @@ export class PartsTree {
 
   _refreshBranch( branch ) {
     const { children, row, toggle, id, node, rows, lv } = branch;
-    const words = this.filter ? this.filter.split( ' ' ) : [];
-    const available = rows.filter( ( child ) => child.visible?.() !== false );
-    const shown = words.length ? available.filter( ( child ) => this._childMatches( child ) && this._firstOfWhole( child, id ) ) : available;
-    const open = ! row.hidden && !! shown.length && this.isOpen( id );
-    children.hidden = ! open;
-    // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
-    toggle.hidden = ! available.length;
-    toggle.setAttribute( 'aria-expanded', String( open ) );
-    const name = nameOf( this.byId.get( node.id ) );
-    toggle.setAttribute( 'aria-label', fill( t( open ? 'landmarks_close' : 'landmarks_open' ), { name } ) );
+    const words = this.filter ? this.filter.split( ' ' ) : [], there = ( child ) => child.visible?.() !== false;
+    // (a closed branch only asks whether it has anything to open)
+    const may = ! row.hidden && this.isOpen( id );
+    const shown = ! may ? [] : words.length ? rows.filter( ( child ) => there( child ) && this._childMatches( child ) && this._firstOfWhole( child, id ) ) : rows.filter( there );
+    const open = !! shown.length, any = open || rows.some( there );
+    const state = getLang() + ( open ? '|open' : any ? '|closed' : '|none' );
+    if ( branch.state !== state ) {
+      branch.state = state;
+      children.hidden = ! open;
+      // no landmark to show: the chevron leaves, its slot stays (see the style sheet)
+      toggle.hidden = ! any;
+      toggle.setAttribute( 'aria-expanded', String( open ) );
+      toggle.setAttribute( 'aria-label', fill( t( open ? 'landmarks_close' : 'landmarks_open' ), { name: nameOf( this.byId.get( node.id ) ) } ) );
+    }
     if ( ! open ) return;
     const key = getLang() + '|' + shown.map( ( child ) => child.id ).join( '|' );
     if ( branch.rendered === key ) return;
@@ -662,9 +666,15 @@ export class PartsTree {
     // page: until then each has its place, unseen, so that no row moves when they are in
     const progress = this.o.progress?.() || null, soon = ! progress && this.o.progressComes?.() ? 'wait' : '', notesSoon = !! this.o.notesCome?.();
     for ( const r of this.rows.values() ) {
-      const id = r.part.id;
-      const p = r.part, shown = this._shown( v, id );
-      const state = progress?.get( id ) || soon;
+      const id = r.part.id, shown = this._shown( v, id );
+      const state = progress?.get( id ) || soon, label = this.labelIn( id, lang ), noted = !! this.o.hasNotes?.( id );
+      // the Draft mark is for the authors only (?dev=1)
+      const unsure = SHOW_DRAFTS && lang === 'vi' && !! content?.draftName( id, this.data.groupCards );
+      // (a row is written only when something it says has changed: a pick changes two rows of 900, and writing them all
+      // held the picture back by 15 ms at every tap. All that the lines below write must be in this key.)
+      const key = [ lang, shown, sel === id, state, noted, unsure, shown && shownAll <= 1, label ].join( '|' );
+      if ( r.key === key ) continue;
+      r.key = key;
       if ( ( r.prog.dataset.prog || '' ) !== state ) {
         r.prog.hidden = ! state;
         if ( state ) r.prog.dataset.prog = state; else delete r.prog.dataset.prog;
@@ -673,22 +683,20 @@ export class PartsTree {
         const said = t( state === 'known' ? 'dash_lg_known' : state === 'learning' ? 'dash_lg_learning' : 'dash_lg_fresh' );
         if ( r.prog.title !== said ) { r.prog.title = said; r.prog.setAttribute( 'aria-label', said ); r.prog.setAttribute( 'role', 'img' ); }
       }
-      const label = this.labelIn( id, lang );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       writeName( nm, label );
       const subText = '';   // one language only: no second name
       if ( sub.textContent !== subText ) { sub.textContent = subText; sub.lang = second; sub.hidden = ! subText || subText === label; }
       r.name.querySelector( '.tag' ).textContent = shown ? '' : t( 'hidden' );
       // stage 3a: the note mark of a part that has notes (the page gives hasNotes; absent: no mark)
-      const mark = r.name.querySelector( '.note-mark' ), noted = !! this.o.hasNotes?.( id );
+      const mark = r.name.querySelector( '.note-mark' );
       if ( mark.hidden === noted ) { mark.hidden = ! noted; mark.textContent = noted ? t( 'has_notes' ) : ''; }
       else if ( noted && mark.textContent !== t( 'has_notes' ) ) mark.textContent = t( 'has_notes' );
       r.el.classList.toggle( 'is-hidden', ! shown );
       r.el.classList.toggle( 'on', sel === id );
       r.name.setAttribute( 'aria-pressed', sel === id ? 'true' : 'false' );
       const draft = r.name.querySelector( '.tree-name-draft' );
-      // the Draft mark is for the authors only (?dev=1)
-      draft.hidden = ! SHOW_DRAFTS || lang !== 'vi' || ! content?.draftName( id, this.data.groupCards );
+      draft.hidden = ! unsure;
       if ( ! draft.hidden ) draft.textContent = t( 'tag_draft' );
       const full = ( r.num ? r.num + ' ' : '' ) + label;
       this._setEye( r.eye, shown ? 'on' : 'off', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: full } ) );
@@ -697,31 +705,36 @@ export class PartsTree {
     }
     for ( const g of this.groups.values() ) {
       if ( g.node.kind === 'layer' ) g.names = this._layerNames( g.node.layer );
-      const nm = nameOf( g.names );
-      writeName( g.nm, nm );
-      const subText = '';   // one language only
-      if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
-      g.sub.hidden = ! subText || subText === nm;
+      const nm = nameOf( g.names ), open = this.isOpen( g.node.id );
       const total = this._on( g ).length, shown = g.parts.filter( ( id ) => this._shown( v, id ) ).length;
-      // (a heading whose parts are all hidden is struck through like their rows)
-      g.row.classList.toggle( 'is-hidden', shown === 0 );
-      this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
-      // hiding the group would leave no part on screen
-      g.eye.disabled = shown > 0 && shown >= shownAll;
       const notes = g.node.kind === 'layer' ? null : this.o.groupNotes?.( g.node.id );
       // (a group of one part, or of its two sides, has no notes of its own: js/notes_ui.js groupNotes)
       const wait = notes == null && notesSoon && g.node.kind !== 'layer' && new Set( g.parts.map( ( id ) => id.replace( /_[rl]$/, '' ) ) ).size > 1;
-      g.gn.hidden = notes == null && ! wait;
-      g.gn.toggleAttribute( 'data-wait', wait );
-      if ( notes != null ) {
-        const n = notes ? String( notes ) : '+';
-        const nEl = g.gn.lastElementChild;
-        if ( nEl.textContent !== n ) nEl.textContent = n;
-        g.gn.classList.toggle( 'has', notes > 0 );
-        const label = fill( t( notes ? 'group_notes_open_of' : 'group_notes_new_of' ), { name: nm, n: notes } );
-        if ( g.gn.getAttribute( 'aria-label' ) !== label ) { g.gn.setAttribute( 'aria-label', label ); g.gn.title = label; }
+      // (as for the rows: written only when something it says has changed)
+      const key = [ lang, open, shown === 0, shown < total, shown >= shownAll, notes, wait, nm ].join( '|' );
+      if ( g.key !== key ) {
+        g.key = key;
+        writeName( g.nm, nm );
+        const subText = '';   // one language only
+        if ( g.sub.textContent !== subText ) { g.sub.textContent = subText; g.sub.lang = second; }
+        g.sub.hidden = ! subText || subText === nm;
+        // (a heading whose parts are all hidden is struck through like their rows)
+        g.row.classList.toggle( 'is-hidden', shown === 0 );
+        this._setEye( g.eye, shown === 0 ? 'off' : shown < total ? 'half' : 'on', fill( t( shown ? 'eye_hide' : 'eye_show' ), { name: nm } ) );
+        // hiding the group would leave no part on screen
+        g.eye.disabled = shown > 0 && shown >= shownAll;
+        g.gn.hidden = notes == null && ! wait;
+        g.gn.toggleAttribute( 'data-wait', wait );
+        if ( notes != null ) {
+          const n = notes ? String( notes ) : '+';
+          const nEl = g.gn.lastElementChild;
+          if ( nEl.textContent !== n ) nEl.textContent = n;
+          g.gn.classList.toggle( 'has', notes > 0 );
+          const label = fill( t( notes ? 'group_notes_open_of' : 'group_notes_new_of' ), { name: nm, n: notes } );
+          if ( g.gn.getAttribute( 'aria-label' ) !== label ) { g.gn.setAttribute( 'aria-label', label ); g.gn.title = label; }
+        }
+        g.chev.setAttribute( 'aria-label', fill( t( open ? 'group_close' : 'group_open' ), { name: nm } ) );
       }
-      g.chev.setAttribute( 'aria-label', fill( t( this.isOpen( g.node.id ) ? 'group_close' : 'group_open' ), { name: nm } ) );
       if ( g.intro ) this._fillIntro( g, content );
     }
     if ( turned ) this._layersTurned();
@@ -754,7 +767,9 @@ export class PartsTree {
 
   _applyOpen() {
     for ( const g of this.groups.values() ) {
-      const open = this.isOpen( g.node.id );
+      const open = this.isOpen( g.node.id ), state = getLang() + ( open ? '|open|' : '|closed|' ) + nameOf( g.names );
+      if ( g.state === state ) continue;
+      g.state = state;
       g.kids.hidden = ! open;
       g.row.classList.toggle( 'open', open );
       g.chev.setAttribute( 'aria-expanded', String( open ) );
@@ -873,6 +888,7 @@ export class PartsTree {
     this._order( led.size ? led : null );
     for ( const g of this.groups.values() ) {
       g.el.hidden = ! vis.has( g );
+      g.state = null; // (opened here: written again by _applyOpen)
       g.kids.hidden = false;
       g.eye.hidden = true;
       g.row.classList.add( 'open' );
