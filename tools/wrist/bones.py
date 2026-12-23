@@ -246,17 +246,21 @@ def tool(name, *path):
 
 
 def joints():
-    """the pieces of the joints and spaces, painted where the bones now face each other (tools/joint_marks/build.py and
-    tools/joints/cards.py; the pieces away from the wrist come out as they are)"""
+    """the pieces of the spaces (carpal tunnel, snuffbox), painted where the bones now face each other (tools/joint_marks/build.py;
+    the pieces away from the wrist come out as they are). The joint surfaces go with their bones: they are the ground of their
+    cartilage, painted again by tools/cartilage/repaint.py once the sheets are fitted to the bones"""
     J, K = tool('joint_marks', 'joint_marks', 'build.py'), tool('joint_cards', 'joints', 'cards.py')
     rows = [J.build_region('upper_limb', J.ITEMS['upper_limb']),
             K.jm.build_region('upper_limb', {c: v[:3] for c, v in K.ITEMS['upper_limb'].items()})]
     p, q = os.path.join(D, 'landmarks.json'), os.path.join(D, 'landmark_regions.json')
     L, R = json.load(open(p, encoding='utf-8')), json.load(open(q, encoding='utf-8'))
     here = {x['id']: x for x in L['landmarks']}
+    sheets = tool('joint_areas', 'cartilage', 'joint_areas.py').CARDS
     for recs, marks, _ in rows:
         for x in recs:
             k = x['id']
+            if k.split('@')[0] in sheets:
+                continue
             new = {f: v for f, v in marks[k].items() if f != 'c'}              # (its colour stays)
             old = R['marks'][k]
             if any(old[f] != v for f, v in new.items()):

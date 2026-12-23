@@ -335,6 +335,89 @@ export const CHECKS = [
     },
   },
   {
+    // (person, 2026-12-22: "Just interacting with the model in general is laggy and slow") all of a pick's work stood between
+    // the finger's lift and the picture with the highlight: the card, the list, the landmarks' names, and on an iPad the
+    // chip's programs, which are made when something is drawn with them for the first time
+    id: 'tapfirst', title: 'A tap draws its highlight first, the card and the list follow, and no program is made at it', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle-nerve',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      // 1. the programs are made while the app is left alone after it opened (js/ahead.js)
+      await p.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
+      const programs = () => p.evaluate( () => ( { last: Math.max( ...window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.id ) ), names: window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.name ) } ) );
+      const calm = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 150 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = ! v.moving && ! v._raf && ! v._pulse && ! v._planJob && ! v._turn && ! v.apartPending ? n + 1 : 0; } } );
+      const made = await programs();
+      const ahead = await p.evaluate( () => ( { left: window.skullApp.viewer.ahead.left.length, done: window.skullApp.viewer.ahead.done.length } ) );
+      t.ok( ahead.left === 0 && ahead.done >= 5 && [ 'xray', 'outline', 'landmark regions' ].every( ( n ) => made.names.includes( n ) ), 'soon after opening every program a first tap needs is made (' + ahead.done + ' ahead, ' + ahead.left + ' left)', JSON.stringify( made.names ) );
+      // 2. a tap low on the leg, where the card's sheet comes up: in this order the highlight, the card, the list
+      const pt = await p.evaluate( () => {
+        const v = window.skullApp.viewer, c = document.getElementById( 'view' );
+        for ( let y = innerHeight - 220; y > 200; y -= 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 6, y ) && id === v.pick( x - 6, y ) && document.elementFromPoint( x, y + 8 ) === c ) return { x, y, id }; }
+        return null;
+      } );
+      t.ok( !! pt, 'a part is on screen to tap' );
+      if ( ! pt ) return;
+      await p.evaluate( () => {
+        const v = window.skullApp.viewer, log = window.__log = [], tree = window.skullApp.tree.ui, refresh = tree.refresh;
+        v.on( 'frame', () => log.push( v.selected && v.selRim.visible ? 'lit' : 'frame' ) );
+        v.on( 'select', () => log.push( 'told' ) );
+        tree.refresh = function ( ...a ) { log.push( 'list' ); return refresh.apply( this, a ); };
+        for ( const k of [ 'mousedown', 'click' ] ) window.addEventListener( k, ( e ) => log.push( k + ' on ' + ( e.target.id || e.target.className || e.target.tagName ) ), true );
+        const show = v.select; v.select = function ( ...a ) { log.push( 'picked' ); return show.apply( this, a ); };
+      } );
+      await p.touchscreen.tap( pt.x, pt.y );
+      await p.waitForTimeout( 1500 ); await calm();
+      const seen = await p.evaluate( () => ( { log: window.__log.slice(), id: window.skullApp.viewer.selected, card: ! document.getElementById( 'card' ).hidden, name: document.getElementById( 'card-name' ).textContent, on: [ ...window.skullApp.tree.ui.rows ].filter( ( [ , r ] ) => r.el.classList.contains( 'on' ) ).map( ( [ id ] ) => id ) } ) );
+      const at = ( what, from = 0 ) => seen.log.indexOf( what, from ), short = seen.log.filter( ( x, i, a ) => x !== a[ i - 1 ] ).slice( 0, 12 ).join( ', ' );
+      t.ok( seen.id === pt.id && at( 'lit' ) > at( 'picked' ) && at( 'told' ) > at( 'lit' ), 'a tap on ' + pt.id + ': the frame with its highlight is drawn before the page is told of the pick (' + short + ')' );
+      t.ok( at( 'list', at( 'picked' ) ) > at( 'lit', at( 'told' ) ) && at( 'lit', at( 'told' ) ) > 0, 'the card has its turn then, and the parts list the one after the next frame' );
+      t.ok( seen.card && !! seen.name && seen.on.join() === pt.id, 'the card and the list then show that part (' + seen.name + '; ' + seen.on.join() + ')' );
+      const stray = seen.log.filter( ( x ) => / on /.test( x ) && ! / on view$/.test( x ) );
+      t.ok( ! stray.length, 'the tap\'s own late mouse events reach the model, not a button that came under the finger with the card', stray.join( ', ' ) );
+      await t.shot( 'tapped' );
+      const after = await programs();
+      t.ok( after.last === made.last, 'no program was made at the tap', after.names.join() );
+      // 3. what comes in that moment finds the page told; a pick by anything but a tap is told at once
+      const quick = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), told = [], drawn = v._afterDrawn;
+        v.on( 'select', ( id ) => told.push( id ) );
+        const [ a, b, c, d ] = [ ...v.parts.keys() ].filter( ( id ) => id !== v.selected );
+        v._afterDrawn = () => {};                       // (no frame tells the page here)
+        v.select( a, { soon: true } ); const before = told.length;
+        window.dispatchEvent( new PointerEvent( 'pointerdown', { pointerId: 77 } ) ); window.dispatchEvent( new PointerEvent( 'pointerup', { pointerId: 77 } ) );
+        const finger = told.join();
+        v.select( b, { soon: true } ); await wait( 400 ); const timer = told.join();
+        v.select( c, { soon: true } ); v.select( d ); const instead = told.join();
+        v.select( null, { soon: true } ); v.select( null ); const taken = told.map( String ).join();
+        v._afterDrawn = drawn;
+        await wait( 400 );
+        return { ok: before === 0 && finger === a && timer === [ a, b ].join() && instead === [ a, b, d ].join() && taken === [ a, b, d, 'null' ].join() && told.length === 4, told, before, finger, timer, instead };
+      } );
+      t.ok( quick.ok, 'a finger set down or a key at once tells the page first; no frame for a quarter of a second does too; a pick by the list or the app is told at once and takes the place of an untold one', JSON.stringify( quick ) );
+      // 4. the programs stay: bones with drawn lines picked one after the other, a layer switched off and on, "Only this"
+      const steps = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), last = () => Math.max( ...v.renderer.info.programs.map( ( q ) => q.id ) );
+        const lined = [ ...new Set( [ ...app.landmarks.curves.byId.values() ].map( ( r ) => r.part ) ) ].slice( 0, 3 ), out = { lined, from: last() };
+        for ( const id of [ ...lined, null, ...lined ] ) { v.select( id ); await wait( 500 ); }
+        out.lines = last();
+        v.setLayerOff( 'muscle', true ); await wait( 900 ); v.setLayerOff( 'muscle', false ); await wait( 900 );
+        out.layer = last();
+        v.select( lined[ 0 ] || 'femur_r' ); await wait( 300 ); v.isolate( v.selected ); await wait( 900 ); v.showAll(); await wait( 900 );
+        out.only = last();
+        return out;
+      } );
+      t.ok( steps.lined.length > 1 && steps.lines === steps.from, 'bones with drawn lines, picked one after the other: no program is made again (' + steps.lined.join( ', ' ) + ')', JSON.stringify( steps ) );
+      t.ok( steps.layer === steps.from, 'nor when a layer is switched off and on', JSON.stringify( steps ) );
+      t.ok( steps.only === steps.from, 'nor for "Only this" and "Show all"', JSON.stringify( steps ) );
+      // 5. and then nothing is drawn any more
+      await p.evaluate( () => window.skullApp.viewer.select( null ) ); await calm(); await p.waitForTimeout( 1500 );
+      const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 4000 );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 4 s)' );
+    },
+  },
+  {
     // (perf pass 2, 2026-12-18: "super laggy even with muscles + bones + all regions") the whole body with every layer:
     // the page's work after it opened is over soon (no spread worked out ahead), the detailed copy is not loaded ahead,
     // a frame's own work and a muscle's motion frame fit their budgets
@@ -471,7 +554,7 @@ export const CHECKS = [
             // parts have moved, the selected part's blue shape and outline are drawn through whatever covers it.)
             while ( ! ( v._ap.on && v._ap.id === id ) && performance.now() - t0 < 60000 ) await wait( 20 );
             const on = performance.now() - t0;
-            const faded = [ ...v.parts.values() ].filter( ( p ) => p.mesh?.visible && p.faded ).length;
+            const faded = [ ...v.parts.values() ].filter( ( p ) => p.mesh?.visible && p.faded && ! p.def.on ).length; // (not the cartilage over a picked bone's painted joint surfaces: check cartfade)
             const rim = !! ( v.selected === id && v.selRim?.visible ), through = !! ( v.xray?.visible && v.xray.geometry === v.parts.get( id ).mesh.geometry );
             while ( ! ( v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob && ! v._turn ) && performance.now() - t0 < 60000 ) await wait( 100 );
             const came = performance.now() - t0;
@@ -990,6 +1073,55 @@ export const CHECKS = [
       const st = await L.notesStore( p );
       const label = st.pages.filter( ( x ) => ! x.deleted );
       if ( m ) t.ok( label.length >= + m[ 2 ], 'all ' + m[ 2 ] + ' figure pages made at once (' + label.length + ' saved)' );
+      // (2026-12-23: with a second sheet the bar went on saying 1/1)
+      const bar = ( await p.locator( '#np-place' ).textContent().catch( () => '' ) || '' ).trim(), own = label.filter( ( x ) => x.part === label[ 0 ].part ).length;
+      t.ok( bar.replace( /\s/g, '' ) === '1/' + own, 'the page\'s bar counts them all (' + bar + ')', own + ' pages of this part' );
+      // a number on a figure is a button (2026-12-23). A finger needs room: its tap up to 22 px from the middle is the
+      // number's; the Pencil and a finger that draws write right beside it, a finger that scrolls may begin on it
+      const page = () => p.evaluate( async () => {
+        const g = ( await import( './js/note_page.js' ) ).openPage(), v = innerHeight;
+        const hits = [ ...document.querySelectorAll( '.np-tag-hit' ) ].map( ( b ) => { const r = b.getBoundingClientRect(); return { n: b.dataset.n, x: r.left + r.width / 2, y: r.top + r.height / 2 }; } );
+        // the place 19 px to the side of a number, where no other is as near
+        const beside = hits.flatMap( ( h ) => [ -19, 19 ].map( ( d ) => ( { n: h.n, on: [ h.x, h.y ], x: h.x + d, y: h.y, d } ) ) )
+          .filter( ( q ) => q.y > 150 && q.y < v - 120 && hits.every( ( o ) => o.n === q.n || Math.hypot( o.x - q.x, o.y - q.y ) > 26 ) );
+        return { hits, beside, lines: g.ink.recs.filter( ( r ) => ! r.erased ).length, finger: !! g.ink.finger, oy: g.ink.getView().oy };
+      } );
+      const says = async () => {
+        await p.waitForTimeout( 450 );
+        const head = await p.locator( '#np-tag-menu .np-menu-head' ).textContent( { timeout: 1500 } ).catch( () => '' ) || '';
+        if ( head ) { await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 400 ); }
+        return head.match( /\d+/ )?.[ 0 ] || '';
+      };
+      const tapBeside = async ( who ) => {
+        const a = await page(), q = a.beside[ 0 ];
+        await p.touchscreen.tap( q.x, q.y );
+        const n = await says(), b = await page();
+        t.ok( n === q.n && b.lines === a.lines, who + ': a tap 19 px beside the number ' + q.n + ' is the number\'s, no dot', JSON.stringify( { says: n, lines: [ a.lines, b.lines ] } ) );
+        return q;
+      };
+      const a0 = await page();
+      t.ok( a0.hits.length > 1 && a0.beside.length > 0 && a0.finger, 'numbers on the figures, and a finger that draws', JSON.stringify( a0 ) );
+      if ( a0.beside.length ) {
+        const q = await tapBeside( 'finger drawing on' ), way = Math.sign( q.d );
+        const near = a0.hits.flatMap( ( a, k ) => a0.hits.slice( k + 1 ).map( ( b ) => [ Math.hypot( a.x - b.x, a.y - b.y ), a, b ] ) ).filter( ( r ) => Math.min( r[ 1 ].y, r[ 2 ].y ) > 150 && Math.max( r[ 1 ].y, r[ 2 ].y ) < p.viewportSize().height - 120 ).sort( ( a, b ) => a[ 0 ] - b[ 0 ] )[ 0 ];
+        for ( const h of near ? near.slice( 1 ) : [] ) { await p.touchscreen.tap( h.x, h.y ); const n = await says(); t.ok( n === h.n, 'of the two numbers closest to each other a tap on ' + h.n + ' is its own', n || 'no menu' ); }
+        await L.fingerPath( p, L.line( q.x, q.y, q.x + way * 40, q.y + 24 ) ); await p.waitForTimeout( 500 );
+        const a1 = await page();
+        t.ok( a1.lines === a0.lines + 1, 'a line the finger begins there is drawn', JSON.stringify( [ a0.lines, a1.lines ] ) );
+        await L.penPath( p, L.line( q.x, q.y + 3, q.x + way * 40, q.y + 30 ) ); await p.waitForTimeout( 500 );
+        const a2 = await page();
+        t.ok( a2.lines === a1.lines + 1 && ! a2.finger, 'and one the Pencil begins there (fingers scroll from then on)', JSON.stringify( { lines: [ a1.lines, a2.lines ], finger: a2.finger } ) );
+        for ( let k = 0; k < 2; k ++ ) { await p.tap( '.np-tool[data-tool="undo"]' ); await p.waitForTimeout( 300 ); }
+        await tapBeside( 'finger drawing off' );
+        const h = ( await page() ).beside[ 0 ].on;
+        await L.slowDrag( p, h, [ h[ 0 ], h[ 1 ] - 90 ] ); await p.waitForTimeout( 700 );
+        const a3 = await page(), n3 = await says();
+        t.ok( a2.oy - a3.oy > 40 && ! n3 && a3.lines === a0.lines, 'a scroll may begin on a number', JSON.stringify( { moved: a2.oy - a3.oy, menu: n3, lines: a3.lines } ) );
+        const h4 = a3.beside[ 0 ];
+        await p.touchscreen.tap( ...h4.on );
+        t.ok( await says() === h4.n, 'and a tap on it is still its own' );
+        await L.slowDrag( p, [ h[ 0 ], 400 ], [ h[ 0 ], 560 ] ); await p.waitForTimeout( 700 );
+      }
       t.ok( ! await L.visible( p, 'button:text-matches("Hình tiếp|Next figures", "i")' ), 'no "Next figures" button (pages scroll)' );
       await t.shot( 'label-page' );
       const ans = await L.visible( p, '#np-answers' );
@@ -1030,6 +1162,44 @@ export const CHECKS = [
       t.ok( finished, 'the review runs to its end and returns to the dashboard (' + steps + ' taps; ' + [ ...kinds ].join( ', ' ) + ')' );
       t.ok( ! await L.visible( p, 'button:text-matches("Remembered|Not yet|Đã nhớ|Chưa nhớ", "i")' ), 'no "Remembered / Not yet" self-rating' );
       await t.shot( 'review-done' );
+    },
+  },
+  {
+    // (2026-12-23) A landmark can have an area on several parts: the left and the right hip bone, both bones of a suture, all
+    // those round a hollow. The review looked for the right one's area alone, so a tap on the left ilium was marked wrong
+    // unless it lay close to its pin. Here every area of every landmark a "tap it" question asks for gets a tap on the
+    // painted triangle that lies furthest from its pins. (The crown of another tooth is not the one asked for.)
+    id: 'everyside', title: 'A tap on the asked landmark is right on every bone it lies on, left and right', orientations: [ 'portrait' ],
+    async run( t ) {
+      for ( const section of [ 'pelvis', 'skull', 'mix-thorax--bone-muscle-ligament' ] ) {
+        const { ctx, page: p } = await t.open( '?section=' + section + '&level=low' );
+        await p.waitForFunction( () => window.skullApp?.review?.engine?.q?.size && window.skullApp.landmarks?.regions && window.skullApp.viewer.level, null, { timeout: 240000 } );
+        const r = await p.evaluate( () => {
+          const { viewer: v, review: f, landmarks: lm } = window.skullApp, off = [], Place = lm.regions.byId.values().next().value.anchor.constructor; let asked = 0, areas = 0;
+          for ( const q of f.engine.q.values() ) {
+            if ( q.kind !== 'point_it' || f.engine.items.get( q.item )?.type !== 'landmark' ) continue;
+            asked ++;
+            for ( const e of lm.byCard.get( q.item ) || [] ) {
+              const rec = lm.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, home = e.card.part;
+              if ( ! rec || ! mesh || home.startsWith( 'tooth' ) && home !== e.part ) continue;
+              const cut = lm.regions._cut( rec, v.level, mesh.geometry ), at = mesh.geometry.getAttribute( 'position' ), pins = [ rec.anchor, ...( lm.pins.byPart.get( e.part ) || [] ).filter( ( x ) => x.record.id === e.id ).map( ( x ) => x.local ) ];
+              let best = null;
+              for ( let n = 0; n < ( cut?.tris?.length || 0 ); n ++ ) {
+                if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) ) continue;
+                const mid = new Place(); for ( const i of [ 0, 1, 2 ] ) mid.addScaledVector( new Place().fromBufferAttribute( at, cut.corners[ n * 3 + i ] ), 1 / 3 );
+                const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, face: cut.tris[ n ] };
+              }
+              if ( ! best ) continue;
+              areas ++;
+              const area = f.model.areaHit( q.item, e.part, mesh, best.face, best.mid );
+              if ( ! f.engine.judge( q, { tap: { part: e.part.replace( /_[rl]$/, '' ), landmark: null, dist: null, anchor: null, area } } ).ok ) off.push( q.item + ' on ' + e.part );
+            }
+          }
+          return { asked, areas, off };
+        } );
+        t.ok( r.areas > r.asked / 2 && ! r.off.length, section + ': a tap in the ' + r.areas + ' areas of the ' + r.asked + ' landmarks asked for is right', r.off.length + ' wrong: ' + r.off.slice( 0, 8 ).join( ', ' ) );
+        await ctx.close();
+      }
     },
   },
   {
@@ -1301,7 +1471,8 @@ export const CHECKS = [
       };
       const state = ( page ) => page.evaluate( () => {
         const app = window.skullApp, n = document.getElementById( 'notice' );
-        const larynx = [ ...( app?.viewer?.parts?.values() || [] ) ].filter( ( p ) => /larynx|cartilage|thyroid|cricoid|arytenoid|epiglott/i.test( p.def?.id || '' ) );
+        // (only the larynx's own parts: the nose and the ears have cartilages too, and those files are not held back here)
+        const larynx = [ ...( app?.viewer?.parts?.values() || [] ) ].filter( ( p ) => /^larynx\./.test( p.def?.id || '' ) );
         return { failed: !! window.__skull?.failed, failText: document.getElementById( 'fail' )?.innerText || '',
           members: ( app?.section?.members || [] ).map( ( m ) => m.id ), notice: n && ! n.hidden ? n.innerText : '',
           noticeButton: !! n?.querySelector( 'button' ), drawnLarynx: larynx.filter( ( p ) => p.mesh && ! p.missing ).length };
@@ -1663,6 +1834,8 @@ export const CHECKS = [
       const repo = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..' );
       const trees = spawnSync( process.execPath, [ path.join( repo, 'tests', 'parts_trees.mjs' ) ], { encoding: 'utf8' } );
       t.ok( trees.status === 0, 'data: no view\'s parts list falls back to plain groups (tests/parts_trees.mjs)', ( trees.stdout || trees.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
+      const colours = spawnSync( process.execPath, [ path.join( repo, 'tests', 'tissue_colours.mjs' ) ], { encoding: 'utf8' } );
+      t.ok( colours.status === 0, 'data: cartilage, ligaments, joint capsules and bone have colours that are easy to tell apart (tests/tissue_colours.mjs)', ( colours.stdout || colours.stderr || '' ).trim().split( '\n' ).slice( - 8 ).join( ' | ' ) );
       const ids = await t.page.evaluate( () => ( window.__skull?.registry?.regions || [] ).filter( ( r ) => r.status === 'ready' ).map( ( r ) => r.id ) );
       t.ok( ids.length > 0, 'the region list is readable (' + ids.join( ', ' ) + ')' );
       for ( const id of ids ) {
@@ -2005,10 +2178,10 @@ export const CHECKS = [
         muscle: [ /^Cơ /, /\bmuscle\b/i ], ligament: [ /^Dây chằng /, /\bligament\b/i ], nerve: [ /^Dây thần kinh /, /\bnerve\b/i ], vessel: [ /^Mạch máu /, /\bblood vessel\b/i ], part: [ /^(Những )?phần /i, /\bparts?\b/i ] };
       const BONE = [ /xương/i, /\bbones?\b/i ];
       // the kinds each view must have questions of (a view that lost them cannot pass): the skull with the
-      // larynx's cartilages and the teeth; the thorax with every soft layer and the rib cartilages (asked as
-      // "which parts": their other choices are groups of ribs, so "which cartilages" would give the answer away); the leg
-      // with its arteries and veins
-      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'part' ] ],
+      // larynx's cartilages and the teeth; the thorax with every soft layer, the cartilage of its joints and the rib
+      // cartilages (these are asked as "which parts": their other choices are groups of ribs, so "which cartilages"
+      // would give the answer away); the leg with its arteries and veins
+      const VIEWS = [ [ 'mix-skull--bone', [ 'bone', 'tooth', 'cartilage' ] ], [ 'mix-thorax--bone-muscle-ligament-nerve', [ 'bone', 'muscle', 'ligament', 'nerve', 'cartilage', 'part' ] ],
         [ 'mix-lower_limb--bone-vessel', [ 'bone', 'vessel' ] ] ];
       const ready = ( p ) => p.waitForFunction( () => window.skullApp?.review?.runner && window.skullApp.review.engine?.q?.size && ! document.getElementById( 'btn-review' )?.hidden, null, { timeout: 90000 } ).catch( () => {} );
       for ( const [ id, need ] of VIEWS ) {
@@ -2027,7 +2200,7 @@ export const CHECKS = [
             const KIND = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
               q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel', q_name_it_part: 'part', q_name_it_parts: 'part' };
             const isA = new Map();
-            for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.layer || 'bone' ); }
+            for ( const part of window.skullApp.manifest.parts ) { const k = part.id.replace( /_[rl]$/, '' ); if ( ! isA.has( k ) ) isA.set( k, part.material === 'tooth' ? 'tooth' : part.class === 'joint_cartilage' ? 'cartilage' : part.layer || 'bone' ); }
             const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
             const wrong = [], alone = [], unknown = [], used = {}, sample = {};
             for ( const q of e.q.values() ) {
@@ -3034,7 +3207,9 @@ export const CHECKS = [
           for ( let i = 0, n = 0; i < 300 && n < 4; i ++ ) { await wait( 150 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; }
           let far = 0, who = ''; for ( const [ id, p ] of v.parts ) { const o = v._apOff( id ); if ( ! p.mesh || ! o ) continue; const d = 1000 * o.length(); if ( d > far ) { far = d; who = id; } }
           const W = v._world(), to = new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) );
-          return { on: v.apart.on, moved: v._ap.to.size, far, who, put: ! v._apOff( sel ) || v._apOff( sel ).length() < 1e-6, covered: Math.round( 100 * W.covered( sel, v._ap.plan?.eye || W.eye, to ) ), faded: [ ...v.parts.values() ].filter( ( q ) => q.mesh?.visible && q.faded ).length };
+          return { on: v.apart.on, moved: v._ap.to.size, far, who, put: ! v._apOff( sel ) || v._apOff( sel ).length() < 1e-6, covered: Math.round( 100 * W.covered( sel, v._ap.plan?.eye || W.eye, to ) ),
+            // (the cartilage over the joint surfaces painted on a picked bone is thin on purpose: check cartfade)
+            faded: [ ...v.parts.values() ].filter( ( q ) => q.mesh?.visible && q.faded && ! q.def.on ).length };
         }, sel );
         t.ok( r.on && r.moved > 0 && r.put && r.far <= most, `${ sel }: picked, it stays put and the chest opens around it, no part farther than ${ most } mm (${ r.moved } parts, ${ r.far.toFixed( 0 ) } mm)`, JSON.stringify( r ) );
         t.ok( r.covered <= 20 && r.faded === 0, `${ sel }: it is seen (${ r.covered }% of it covered, at most 20), and no layer is drawn see-through`, JSON.stringify( r ) );
@@ -3119,7 +3294,10 @@ export const CHECKS = [
             if ( ! others ) out.calm ++;
             // nothing that goes ends in the selected part (more of it in there than at home)
             for ( const [ k, o ] of P.to ) if ( W.hits( k, o, sel, [ 0, 0, 0 ] ) ) out.inside.push( sel + ': ' + k );
-            const c = W.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
+            // (in squares that fit the part, 1.5 mm for the smallest: at 3 mm the ring the eye muscles come from counted as
+            // covered by the nerve beside it, 78%, while the picture shows all of it)
+            const F = Object.create( W ); F.R = { ...W.R, seeCell: Math.min( W.R.seeCell, Math.max( 0.0015, W.parts.get( sel ).R / 14 ) ) }; F._views = new Map();
+            const c = F.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
             const key = ( k ) => ( P.to.get( k ) || [ 0, 0, 0 ] ).map( ( x ) => Math.round( x * 1e5 ) ).join();
             for ( const g of W.groups ) { const l = [ g.base, ...g.members ].filter( ( k ) => k !== sel && W.parts.has( k ) ); if ( g.base !== sel && new Set( l.map( key ) ).size > 1 ) out.torn.push( sel + ': ' + g.base ); }
             if ( P.left.length ) out.left.push( sel );
@@ -3156,7 +3334,7 @@ export const CHECKS = [
             const drawn = ( k ) => { const e = v.parts.get( k ).mesh.matrix.elements; return Math.hypot( e[ 12 ] - at( k )[ 0 ] * v._spreadK( k ), e[ 13 ] - at( k )[ 1 ] * v._spreadK( k ), e[ 14 ] - at( k )[ 2 ] * v._spreadK( k ) ); };
             const way = W.out.get( sel ), dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ];
             out.push( { sel, ms, on: v.apart.on, moved: to.size, put: ! to.has( sel ), own: [ ...to.keys() ].filter( ( k ) => W.homeOf( k ) === home ).length, others: [ ...to.keys() ].filter( ( k ) => W.homeOf( k ) !== home ).length,
-              covered: Math.round( 100 * W.covered( sel, v._ap.plan.eye, to, ( k ) => ! v.parts.get( k )?.mesh?.visible ) ), faded: [ ...v.parts.values() ].filter( ( q ) => q.mesh?.visible && q.faded ).length,
+              covered: Math.round( 100 * W.covered( sel, v._ap.plan.eye, to, ( k ) => ! v.parts.get( k )?.mesh?.visible ) ), faded: [ ...v.parts.values() ].filter( ( q ) => q.mesh?.visible && q.faded && ! q.def.on ).length, // (not the cartilage over a picked bone's painted joint surfaces: check cartfade)
               off: Math.round( 1e4 * Math.max( 0, ...[ ...to.keys() ].filter( ( k ) => v.parts.get( k )?.mesh ).map( drawn ) ) ) / 10, jaw: sel === 'tooth_11' && way ? Math.round( 1000 * dot( at( 'mandible' ), way ) ) : null } );
           }
         } finally { v.renderer.render = render; v.setApart( false, 0 ); }
@@ -3815,6 +3993,147 @@ export const CHECKS = [
         t.ok( after.line && after.rim && after.xray, 'after that picture is closed the cut view still has its blue line', JSON.stringify( after ) );
         await ctx.close();
       } ].map( ( f ) => f() ) );
+    },
+  },
+  {
+    // (joint-surface cartilage, 2026-12-22) A sheet of cartilage lies on the very places a bone's joint landmarks are painted
+    // on. While a bone's landmarks are coloured its sheets go see-through, on both sides where both are painted, and a tap
+    // goes through them to the landmark; as soon as nothing is painted they are solid again.
+    id: 'cartfade', title: 'Cartilage steps back while the landmarks of its bone are coloured, and comes back', orientations: [ 'portrait' ],
+    async run( t ) {
+      const look = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, c = [ ...v.parts.values() ].filter( ( q ) => q.def.class === 'joint_cartilage' ), d = window.skullApp.landmarks.regions.display;
+        return { sel: v.selected, painted: d?.part || null, place: d?.selected || null, bare: [ ...( v._bare || [] ) ], faded: c.filter( ( q ) => q.faded ).map( ( q ) => q.def.id ), shown: c.filter( ( q ) => q.mesh?.visible ).length, all: c.length }; } );
+      const open = async ( section, bone ) => {
+        const { ctx, page: p } = await t.open( '?section=' + section );
+        await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && window.skullApp.landmarks, null, { timeout: 240000 } ); await L.dismissHints( p );
+        const first = await look( p ); t.ok( first.all > 0 && first.shown === first.all && ! first.faded.length, section + ': at first every sheet of cartilage is solid', JSON.stringify( first ) );
+        await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), bone ); await p.waitForTimeout( 1500 ); await L.openCardTab( p, 'landmarks', 1500 );
+        const on = await look( p ); t.ok( on.painted === bone && on.bare.length > 0 && on.bare.every( ( id ) => on.faded.includes( id ) ), section + ': the landmarks of ' + bone + ' are coloured and its cartilage is see-through', JSON.stringify( on ) );
+        return { ctx, p };
+      };
+      // (a landmark that a neighbouring bone covers leaves its bone alone in the view: all of them back first)
+      const back = async ( p, name ) => { await p.evaluate( () => { const v = window.skullApp.viewer; v.showAll(); v.select( null ); } ); await p.waitForTimeout( 1200 ); const s = await look( p ); t.ok( ! s.bare.length && ! s.faded.length, name + ': nothing chosen, every sheet is solid again', JSON.stringify( s ) ); };
+      const leg = await open( 'mix-lower_limb--bone-ligament', 'femur_r' ), place = 'femur.patellar_surface', p = leg.p;
+      // (the kneecap lies in front of the place: the bone is shown alone first, with the card's own button)
+      await p.evaluate( () => window.skullApp.viewer.isolate( 'femur_r' ) ); await p.waitForTimeout( 2200 );
+      const at = await p.evaluate( ( id ) => { const a = window.skullApp, v = a.viewer, q = a.landmarks.pins.worldPoint( id ).project( v.camera ), r = v.canvas.getBoundingClientRect(); return { x: r.left + ( q.x + 1 ) / 2 * r.width, y: r.top + ( 1 - q.y ) / 2 * r.height }; }, place );
+      await p.touchscreen.tap( at.x, at.y ); await p.waitForTimeout( 1500 );
+      const hit = await look( p ); t.ok( hit.sel === 'femur_r' && hit.place === place, 'a tap on the patellar surface goes through its cartilage', JSON.stringify( hit ) );
+      await t.shot( 'cartfade-femur', p );
+      await p.evaluate( () => window.skullApp.landmarks.setGlobal( false ) ); await p.waitForTimeout( 900 );
+      const off = await look( p ); t.ok( ! off.bare.length, 'landmark colours switched off: its cartilage is no longer held back', JSON.stringify( off ) );
+      await p.evaluate( () => window.skullApp.landmarks.setGlobal( true ) ); await p.waitForTimeout( 900 );
+      await back( p, 'leg' ); await leg.ctx.close();
+      const pelvis = await open( 'mix-pelvis--bone-ligament', 'hip_bone_r' );
+      await pelvis.p.evaluate( () => window.skullApp.landmarks.select( 'joint.pubic_symphysis@hip_bone_r' ) ); await pelvis.p.waitForTimeout( 2200 );
+      const both = await look( pelvis.p ); t.ok( [ 'r', 'l' ].every( ( s ) => both.bare.includes( 'cart.symphysial_surface_' + s ) ), 'the pubic symphysis, painted on both hip bones: the cartilage of both is see-through', JSON.stringify( both ) );
+      await t.shot( 'cartfade-symphysis', pelvis.p );
+      await back( pelvis.p, 'pelvis' ); await pelvis.ctx.close();
+    },
+  },
+  {
+    // (joint-surface cartilage, 2026-12-23) With everything around the picked part opening up (11.1.0) the bones of a joint go
+    // apart, and a sheet of cartilage that lies on several of them (all finger joints are one part) was moved as one piece: its
+    // pieces hung in the air up to 5 cm beside their bones. Each run of its points, and each of its ink lines, goes with its own
+    // bone (js/riders.js). Measured against the same mesh put back: points and lines have to have gone as far as the bone.
+    id: 'cartspread', title: 'Spread: cartilage goes with the bone it lies on, piece by piece, and can be picked there; picked, it stays', orientations: [ 'portrait' ],
+    async run( t ) {
+      const inPage = () => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
+        const sheets = [ ...v.parts ].filter( ( [ , p ] ) => p.def.on ).map( ( [ id, p ] ) => [ id, p, typeof p.def.on === 'string' ? null : p.def.on ] );
+        const way = ( id ) => { const p = v.parts.get( id ); return p?.mesh ? p.mesh.matrix.elements.slice( 12, 15 ) : [ 0, 0, 0 ]; }, len = ( a ) => Math.hypot( ...a );
+        const points = ( p ) => p.mesh.geometry.getAttribute( 'position' ).array;
+        const T = window.__cart = {
+          wait, sheets, way, len,
+          async still( most = 20000 ) { const t0 = performance.now(); while ( performance.now() - t0 < most && ( v._planJob || v._ap.anim || v._apartWait || v.tween ) ) await wait( 30 ); await wait( 60 ); },
+          // the ink lines of a sheet on screen: [ the list, from, how many ]
+          lines( id ) { const g = v.innerLines.mesh.geometry, S = g.getAttribute( 'aPart' )?.array, s = v.innerLines.slot.get( id ); if ( ! S ) return null; const i = S.indexOf( s ); return i < 0 ? null : [ g, i, S.lastIndexOf( s ) + 1 - i ]; },
+          async inked( most = 60000 ) { const t0 = performance.now(); while ( performance.now() - t0 < most && ! ( v.innerLines.mesh.visible && ! v.innerLines._job && v.innerLines.levels.get( v.level )?.raw === false && v.innerLines.levels.get( v.level ).geom === v.innerLines.mesh.geometry && sheets.every( ( [ id ] ) => T.lines( id ) ) ) ) { v.requestRender(); await wait( 120 ); } return v.innerLines.mesh.visible; }, // (not requestRender( true ): that counts as moving, and lines are laid only at rest)
+          // where everything is now, and for the sheets how far each bone they lie on went
+          take() { return new Map( sheets.map( ( [ id, p, on ] ) => { const L = T.lines( id ), P = points( p ), cut = ( k ) => L && L[ 0 ].getAttribute( k ).array.slice( L[ 1 ] * 3, ( L[ 1 ] + L[ 2 ] ) * 3 );
+            return [ id, { own: way( id ), P: P.slice(), g: L && L[ 0 ], a: cut( 'aA' ), b: cut( 'aB' ), runs: ( on ? Object.values( on ).find( ( r ) => r.reduce( ( n, x ) => n + x[ 1 ], 0 ) * 3 === P.length ) : [ [ p.def.on, P.length / 3 ] ] ).map( ( [ b, k ] ) => [ b, k, way( b ) ] ),
+              inks: ( p.def.on_lines || [ [ typeof p.def.on === 'string' ? p.def.on : '', L ? L[ 2 ] : 0 ] ] ).map( ( [ b, k ] ) => [ b, k, way( b ) ] ) } ]; } ) ); },
+          // the farthest any point or line end stands from where its own bone took it (mm); centre: the part spread around, which stays
+          off( now, home, centre ) {
+            const out = { mm: 0, at: '', went: 0, lines: 0, runs: 0 };
+            for ( const [ id, N ] of now ) {
+              const H = home.get( id );
+              const see = ( list, A, B, what ) => { let i = 0; for ( const [ b, k, w0 ] of list ) { const w = id === centre ? [ 0, 0, 0 ] : w0; if ( len( w ) > 1e-6 ) out.went = Math.max( out.went, 1000 * len( w ) ); out[ what ] ++; for ( const e = i + k * 3; i < e; i += 3 ) { const d = 1000 * Math.hypot( A[ i ] + N.own[ 0 ] - B[ i ] - w[ 0 ], A[ i + 1 ] + N.own[ 1 ] - B[ i + 1 ] - w[ 1 ], A[ i + 2 ] + N.own[ 2 ] - B[ i + 2 ] - w[ 2 ] ); if ( d > out.mm || Number.isNaN( d ) ) { out.mm = d; out.at = id + ' on ' + b + ' (' + what + ')'; } } } };
+              see( N.runs, N.P, H.P, 'runs' );
+              if ( N.g && N.g === H.g ) { see( N.inks, N.a, H.a, 'lines' ); see( N.inks, N.b, H.b, 'lines' ); }
+            }
+            return { ...out, mm: + out.mm.toFixed( 4 ), went: Math.round( out.went ) };
+          },
+          home() { return sheets.every( ( [ id, p ] ) => ! len( way( id ) ) && ! p.mesh.geometry.userData.bent && p.mesh.frustumCulled ); },
+          // the ends of the lines that lie off their sheet's surface at home (mm, the farthest)
+          onSurface() { let far = 0, n = 0; const q = v.controls.target.clone(), hit = { point: q.clone(), distance: 0, faceIndex: - 1 }; for ( const [ id, p ] of sheets ) { const L = T.lines( id ), tree = p.mesh.geometry.boundsTree; if ( ! L || ! tree ) continue; const A = L[ 0 ].getAttribute( 'aA' ).array; for ( let i = L[ 1 ]; i < L[ 1 ] + L[ 2 ]; i += 5 ) { q.fromArray( A, i * 3 ); const h = tree.closestPointToPoint( q, hit ); n ++; far = Math.max( far, h ? 1000 * h.distance : 99 ); } } return { far: + far.toFixed( 2 ), n }; },
+        };
+        return sheets.length;
+      };
+      await Promise.all( [
+        // [ view, picks: a bone, a ligament or another bone, a sheet on one bone, a sheet on several ]
+        [ 'mix-upper_limb--bone-ligament', [ 'capitate_r', 'lig.palmar_radiocarpal_r', 'cart.head_of_humerus_r', 'cart.interphalangeal_hand_r' ] ],
+        [ 'mix-thorax--bone-ligament', [ 'rib_5_l', 'rib_9_r', 'cart.clavicular_notch_r', 'cart.heads_of_ribs_l' ] ],
+      ].map( async ( [ section, picks ] ) => {
+        const { ctx, page: p } = await t.open( '?section=' + section + '&level=low' ); await L.dismissHints( p );
+        const n = await p.evaluate( inPage ), inked = await p.evaluate( () => window.__cart.inked() );
+        t.ok( n > 0 && inked, section + ': its ' + n + ' sheets of cartilage and their ink are on screen' );
+        const known = await p.evaluate( ( ids ) => ids.filter( ( id ) => ! window.skullApp.viewer.parts.has( id ) ), picks ); t.ok( ! known.length, section + ': the parts to pick are there', known.join( ', ' ) );
+        // the mesh as it is before anything was spread: what "Put back" has to give again, to the bit
+        await p.evaluate( () => { window.__cart.first = window.__cart.take(); } );
+        for ( const id of picks ) {
+          const r = await p.evaluate( async ( id ) => {
+            const v = window.skullApp.viewer, C = window.__cart; v.setApart( false, 0 ); v.select( id ); await C.still(); if ( ! v.apart.on ) v.setApart( true, 0 ); await C.still();
+            const now = C.take(), wide = ( v.setSpreadScale( 2 ), C.take() ), on = v.apart.on && v.apart.id === id; v.setSpreadScale( 1 );
+            v.setApart( false, 0 ); const home = C.take(), bones = [ ...now.values() ].flatMap( ( x ) => x.runs ).filter( ( x ) => C.len( x[ 2 ] ) > 0.002 ).length;
+            return { on, one: C.off( now, home, id ), two: C.off( wide, home, id ), back: C.home(), bones, inWorld: [ ...v._world().parts.keys() ].filter( ( k ) => v.parts.get( k ).def.on ).length };
+          }, id );
+          t.ok( r.on && r.bones > 3 && r.one.mm < 0.01 && r.one.lines > 0, section + ', around ' + id + ': every piece of cartilage and its ink went as far as its own bone', JSON.stringify( r ) );
+          t.ok( r.two.mm < 0.01 && r.two.went > r.one.went, section + ', around ' + id + ': also with the slider at twice as far', JSON.stringify( r.two ) );
+          t.ok( r.back && r.inWorld === 0, section + ', around ' + id + ': put back they lie at home; the planner knows only the bones', JSON.stringify( { back: r.back, inWorld: r.inWorld } ) );
+        }
+        const same = await p.evaluate( () => { const C = window.__cart, a = C.take(); let bad = 0; for ( const [ id, N ] of a ) { const H = C.first.get( id ); for ( const [ x, y ] of [ [ N.P, H.P ], [ N.a, H.a ], [ N.b, H.b ] ] ) if ( N.g === H.g ) for ( let i = 0; i < x.length; i ++ ) if ( x[ i ] !== y[ i ] ) bad ++; } return bad; } );
+        t.ok( same === 0, section + ': after all of it every point and every line is exactly where it was at first', String( same ) );
+        // on the way: at each step of the glide every piece is with its bone (the steps are set here, a slow machine may draw none)
+        const glide = await p.evaluate( async ( [ id, other ] ) => {
+          const v = window.skullApp.viewer, C = window.__cart, home = C.take(), seen = [];
+          const go = async ( to ) => { v.select( to ); await C.still(); if ( ! v.apart.on ) v.setApart( true, 0 ); await C.still(); };
+          const steps = ( from, u0, centre ) => { for ( const e of [ 0.2, 0.5, 0.9 ] ) { v._apartShow( e, from, u0 ); const o = C.off( C.take(), home, centre ); if ( o.went > 1 ) seen.push( o.mm ); } v._apartShow( 1, from, u0 ); };
+          await go( id ); steps( new Map(), 0, id );
+          // (from one part's spread to another's: every piece leaves from where it stood)
+          const from = new Map( [ ...v._ap.cur ].map( ( [ k, x ] ) => [ k, x.clone() ] ) ); await go( other ); steps( from, 1, other );
+          v.setApart( false, 0 ); return { steps: seen.length, worst: Math.max( 0, ...seen ), back: C.home() };
+        }, [ picks[ 0 ], picks[ 1 ] ] );
+        t.ok( glide.steps === 6 && glide.worst < 0.01 && glide.back, section + ': on the way there and from one part to the next too', JSON.stringify( glide ) );
+        // a tap on a piece that went (the chest's lie behind the ribs, out of a finger's reach from the front)
+        if ( section.includes( 'upper_limb' ) ) {
+        await p.evaluate( async ( id ) => { const v = window.skullApp.viewer; v.select( id ); await window.__cart.still(); if ( ! v.apart.on ) v.setApart( true, 0 ); await window.__cart.still(); }, picks[ 0 ] );
+        const spot = await p.evaluate( () => {
+          const v = window.skullApp.viewer, C = window.__cart, r = v.canvas.getBoundingClientRect(), q = v.controls.target.clone(); let tried = 0;
+          for ( const [ id, part, on ] of C.sheets ) { if ( ! on ) continue; const A = part.mesh.geometry.getAttribute( 'position' ).array, runs = C.take().get( id ).runs; let i = 0;
+            for ( const [ b, k, w ] of runs ) { for ( const e = i + k * 3; i < e; i += 3 ) { if ( i % 21 || C.len( w ) < 0.005 ) continue; q.fromArray( A, i ).applyMatrix4( part.mesh.matrixWorld ).project( v.camera ); const x = r.left + ( q.x + 1 ) / 2 * r.width, y = r.top + ( 1 - q.y ) / 2 * r.height; if ( x < r.left + 60 || x > r.right - 60 || y < r.top + 90 || y > r.bottom - 90 || document.elementFromPoint( x, y ) !== v.canvas ) continue; tried ++; if ( v.pick( x, y ) === id && v.pick( x + 1, y + 1 ) === id && v.pick( x - 1, y - 1 ) === id ) return { id, b, x, y, went: Math.round( 1000 * C.len( w ) ), tried }; } } }
+          return { tried };
+        } );
+        t.ok( !! spot.id, section + ': a piece of cartilage that went with its bone can be hit where it stands', JSON.stringify( spot ) );
+        await t.shot( 'cartspread-arm', p );
+        if ( spot.id ) {
+          await p.touchscreen.tap( spot.x, spot.y ); await p.waitForTimeout( 500 );
+          const got = await p.evaluate( async ( id ) => { const v = window.skullApp.viewer, C = window.__cart; await C.still(); const now = C.take(), sel = v.selected, on = v.apart.on, at = v.apart.id, bones = now.get( id ).runs.filter( ( x ) => C.len( x[ 2 ] ) > 0.002 ).length; v.setApart( false, 0 ); const home = C.take(); return { sel, on, at, bones, off: C.off( now, home, id ) }; }, spot.id );
+          t.ok( got.sel === spot.id && got.on && got.at === spot.id && got.bones > 0 && got.off.mm < 0.01, section + ': tapped there it is picked, lies at home, and its bones went away from it', JSON.stringify( got ) );
+        }
+        }
+        // another level of detail comes on screen while the view is spread: the same on its mesh, with its own ink
+        const level = await p.evaluate( async ( id ) => {
+          const a = window.skullApp, v = a.viewer, C = window.__cart; v.setApart( false, 0 ); v.select( id ); await C.still(); if ( ! v.apart.on ) v.setApart( true, 0 ); await C.still();
+          await a.setLevel( 'medium' ); for ( let i = 0; i < 300 && ( v.level !== 'medium' || ! v.treesReady ); i ++ ) await C.wait( 100 ); const inked = await C.inked();
+          const now = C.take(); v.setApart( false, 0 ); const home = C.take(), skin = C.onSurface();
+          await a.setLevel( 'low' ); for ( let i = 0; i < 300 && v.level !== 'low'; i ++ ) await C.wait( 50 ); const low = C.take(); let old = 0; for ( const [ s, N ] of low ) { const H = C.first.get( s ); for ( let i = 0; i < N.P.length; i ++ ) if ( N.P[ i ] !== H.P[ i ] ) old ++; }
+          return { was: 'medium', inked, skin, old, ...C.off( now, home, id ), back: C.home() };
+        }, picks[ 0 ] );
+        t.ok( level.inked && level.mm < 0.01 && level.lines > 0 && level.runs > 0, section + ': another level of detail loaded meanwhile stands the same', JSON.stringify( level ) );
+        t.ok( level.skin.n > 0 && level.skin.far < 1 && level.old === 0 && level.back, section + ': its ink lies on the cartilage once put back, and the level left behind was put right', JSON.stringify( level ) );
+        await ctx.close();
+      } ) );
     },
   },
   {

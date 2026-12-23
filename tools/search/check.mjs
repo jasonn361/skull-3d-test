@@ -127,8 +127,9 @@ for ( const [ text, want ] of GOLD ) {
   const row = ( id, card, rec ) => ( { id, part: id, card, landmark: false, vi: id, en: id, rec, pick: () => {}, pack: 'pelvis', layer: 'bone' } );
   const hip = [ 'hip_bone_r', 'hip_bone_l' ].map( ( id ) => row( id, 'hip_bone', byId.get( 'hip_bone' ).rec ) );
   const turned = index.find( 'xuong chau', { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: hip } );
-  if ( turned.near.map( ( h ) => h.id ).join() !== 'hip_bone_r,hip_bone_l' || turned.near.some( ( h ) => h.region !== 'pelvis' || ! h.here ) || turned.far.some( ( h ) => h.id === 'hip_bone' ) )
-    bad( 'pelvis, bones off, "xuong chau": both hip bones near, in the pelvis, and not again in another region (got ' + JSON.stringify( [ turned.near.map( ( h ) => h.id + ' ' + h.region ), turned.far.map( ( h ) => h.id ) ] ) + ')' );
+  // (after them what else in the pelvis has those words in its name: the cartilage of the hip bone's joint surface)
+  if ( turned.near.slice( 0, 2 ).map( ( h ) => h.id ).join() !== 'hip_bone_r,hip_bone_l' || turned.near.some( ( h, i ) => h.region !== 'pelvis' || !! h.here !== i < 2 ) || [ ...turned.near, ...turned.far ].some( ( h ) => h.id === 'hip_bone' ) )
+    bad( 'pelvis, bones off, "xuong chau": both hip bones near and first, in the pelvis, and not again in another layer or region (got ' + JSON.stringify( [ turned.near.map( ( h ) => h.id + ' ' + h.region ), turned.far.map( ( h ) => h.id ) ] ) + ')' );
   const own = Array.from( { length: 20 }, ( _, i ) => row( 'x' + i, 'x' + i, { score: ( p ) => ( p.words[ 0 ] === '36' ? 9000 : 0 ) } ) );
   const rowsOnly = { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: own };
   if ( index.find( '36', rowsOnly ).near.length !== 20 || index.find( 'xuong chau', rowsOnly ).near.some( ( h ) => h.here ) ) bad( 'parts that are turned off: all of them that fit by their own rule should be offered, and no others' );

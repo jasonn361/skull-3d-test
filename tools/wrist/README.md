@@ -55,13 +55,14 @@ wrists have it; the flexor retinaculum and the short abductor of the thumb begin
 |---|---|
 | `moved.py` | the moves: where a place, a direction or a soft part goes, for either arm; whether the bones of a model stand right already |
 | `glb_edit.py` | changes numbers in a model's file where they stand |
-| `bones.py` | the bones at every level, the packed twins (`solids.mjs`), the other arm's outline, landmarks, painted areas, drawn lines, spread shapes, the joints' pivots and axes |
+| `bones.py` | the bones at every level, the packed twins, the other arm's outline, landmarks, painted areas, drawn lines, spread shapes (`solids.mjs`) |
 | `muscles.py` | the muscles and tendons, their landmarks and lines, the lower piece of the palmaris longus, the palmaris brevis' own Play |
 | `plays.py` | the Plays of the arm turn about the joints where `content/joints.json` has them now |
 | `places.py` | writes the table of `js/places.js`: where notes made before find their bone |
 
-`tools/sheets` then lays the straps of the wrist and the sheet of the palm on the result, `tools/ligaments` and the cartilage are
-fitted to the bones, `tools/nerves` and `tools/vessels` lead their parts past the wrist (they use `moved.py` too).
+`tools/sheets` then lays the straps of the wrist and the sheet of the palm on the result, `tools/ligaments` and `tools/cartilage`
+are fitted to the bones (its `repaint.py` paints the joint surfaces from the sheets), `tools/nerves` and `tools/vessels` lead
+their parts past the wrist (they use `moved.py` too).
 
 ## Order
 
@@ -69,6 +70,7 @@ Everything has been moved once and must not be moved again. Only after a rebuild
 
 ```
 python3 tools/wrist/bones.py              # does nothing on bones that stand right (numpy, scipy, trimesh, embreex, node with meshoptimizer)
+python3 tools/joints/build.py             # the pivots and axes of the wrist and hand (it measures every joint: keep what else it changes only on purpose)
 python3 -I tools/wrist/muscles.py         # refuses a second run (also shapely, manifold3d, mapbox_earcut)
 python3 tools/wrist/plays.py              # as often as wanted; --check only looks
 python3 -I tools/sheets/build.py arm      # and the rest of the order in tools/sheets/README.md

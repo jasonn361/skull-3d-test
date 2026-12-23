@@ -1,0 +1,217 @@
+{
+ "version": 2,
+ "section": {
+  "id": "upper_limb_joint_cartilages"
+ },
+ "label": {
+  "vi": "Sụn khớp chi trên",
+  "en": "Joint cartilage of the upper limb"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_shoulder",
+   "label": {
+    "vi": "Vai",
+    "en": "Shoulder"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_sternoclavicular",
+       "label": {
+        "vi": "Khớp ức – đòn",
+        "en": "Sternoclavicular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.sternal_end_of_clavicle"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_acromioclavicular",
+       "label": {
+        "vi": "Khớp cùng vai – đòn",
+        "en": "Acromioclavicular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.acromioclavicular"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_glenohumeral",
+       "label": {
+        "vi": "Khớp vai",
+        "en": "Shoulder joint"
+       },
+       "join": true,
+       "children": [
+        "cart.head_of_humerus",
+        "cart.glenoid_cavity"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_forearm",
+   "label": {
+    "vi": "Cẳng tay",
+    "en": "Forearm"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_elbow",
+       "label": {
+        "vi": "Khớp khuỷu",
+        "en": "Elbow joint"
+       },
+       "join": true,
+       "children": [
+        "cart.distal_humerus",
+        "cart.proximal_ulna",
+        "cart.head_of_radius"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_distal_radioulnar",
+       "label": {
+        "vi": "Khớp quay – trụ dưới",
+        "en": "Distal radioulnar joint"
+       },
+       "join": true,
+       "children": [
+        "cart.head_of_ulna",
+        "cart.ulnar_notch_of_radius"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_wrist",
+   "label": {
+    "vi": "Cổ tay",
+    "en": "Wrist"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_radiocarpal",
+       "label": {
+        "vi": "Khớp quay – cổ tay",
+        "en": "Radiocarpal joint"
+       },
+       "join": true,
+       "children": [
+        "cart.carpal_surface_of_radius",
+        "cart.proximal_carpal_row"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_intercarpal",
+       "label": {
+        "vi": "Các khớp gian cổ tay",
+        "en": "Intercarpal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.intercarpal"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_hand",
+   "label": {
+    "vi": "Bàn tay",
+    "en": "Hand"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_carpometacarpal",
+       "label": {
+        "vi": "Khớp cổ tay – bàn tay",
+        "en": "Carpometacarpal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.carpometacarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_intermetacarpal",
+       "label": {
+        "vi": "Các khớp gian đốt bàn tay",
+        "en": "Intermetacarpal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.intermetacarpal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_metacarpophalangeal",
+       "label": {
+        "vi": "Khớp đốt bàn – đốt ngón tay",
+        "en": "Metacarpophalangeal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.metacarpophalangeal"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_interphalangeal_hand",
+       "label": {
+        "vi": "Khớp gian đốt ngón tay",
+        "en": "Interphalangeal joints of the hand"
+       },
+       "join": true,
+       "children": [
+        "cart.interphalangeal_hand"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

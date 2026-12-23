@@ -1,0 +1,520 @@
+{
+ "version": 1,
+ "pack": "lower_limb_joint_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.cart.acetabulum.hip_bone",
+   "type": "covers",
+   "a": "cart.acetabulum",
+   "b": "hip_bone",
+   "depth": "core",
+   "fact": "f.cart.acetabulum.o"
+  },
+  {
+   "id": "r.cart.femoral_head.femur",
+   "type": "covers",
+   "a": "cart.femoral_head",
+   "b": "femur",
+   "depth": "core",
+   "fact": "f.cart.femoral_head.o"
+  },
+  {
+   "id": "r.cart.femoral_condyles.femur",
+   "type": "covers",
+   "a": "cart.femoral_condyles",
+   "b": "femur",
+   "depth": "core",
+   "fact": "f.cart.femoral_condyles.o"
+  },
+  {
+   "id": "r.cart.tibial_plateau.tibia",
+   "type": "covers",
+   "a": "cart.tibial_plateau",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.cart.tibial_plateau.o"
+  },
+  {
+   "id": "r.cart.patella.patella",
+   "type": "covers",
+   "a": "cart.patella",
+   "b": "patella",
+   "depth": "core",
+   "fact": "f.cart.patella.o"
+  },
+  {
+   "id": "r.cart.fibular_facet_of_tibia.tibia",
+   "type": "covers",
+   "a": "cart.fibular_facet_of_tibia",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.cart.fibular_facet_of_tibia.o"
+  },
+  {
+   "id": "r.cart.head_of_fibula.fibula",
+   "type": "covers",
+   "a": "cart.head_of_fibula",
+   "b": "fibula",
+   "depth": "core",
+   "fact": "f.cart.head_of_fibula.o"
+  },
+  {
+   "id": "r.cart.distal_tibia.tibia",
+   "type": "covers",
+   "a": "cart.distal_tibia",
+   "b": "tibia",
+   "depth": "core",
+   "fact": "f.cart.distal_tibia.o"
+  },
+  {
+   "id": "r.cart.lateral_malleolus.fibula",
+   "type": "covers",
+   "a": "cart.lateral_malleolus",
+   "b": "fibula",
+   "depth": "core",
+   "fact": "f.cart.lateral_malleolus.o"
+  },
+  {
+   "id": "r.cart.trochlea_of_talus.talus",
+   "type": "covers",
+   "a": "cart.trochlea_of_talus",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.cart.trochlea_of_talus.o"
+  },
+  {
+   "id": "r.cart.subtalar.talus",
+   "type": "covers",
+   "a": "cart.subtalar",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.cart.subtalar.o"
+  },
+  {
+   "id": "r.cart.subtalar.calcaneus",
+   "type": "covers",
+   "a": "cart.subtalar",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.cart.subtalar.o"
+  },
+  {
+   "id": "r.cart.talocalcaneonavicular.talus",
+   "type": "covers",
+   "a": "cart.talocalcaneonavicular",
+   "b": "talus",
+   "depth": "core",
+   "fact": "f.cart.talocalcaneonavicular.o"
+  },
+  {
+   "id": "r.cart.talocalcaneonavicular.navicular",
+   "type": "covers",
+   "a": "cart.talocalcaneonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.cart.talocalcaneonavicular.o"
+  },
+  {
+   "id": "r.cart.talocalcaneonavicular.calcaneus",
+   "type": "covers",
+   "a": "cart.talocalcaneonavicular",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.cart.talocalcaneonavicular.o"
+  },
+  {
+   "id": "r.cart.calcaneocuboid.calcaneus",
+   "type": "covers",
+   "a": "cart.calcaneocuboid",
+   "b": "calcaneus",
+   "depth": "core",
+   "fact": "f.cart.calcaneocuboid.o"
+  },
+  {
+   "id": "r.cart.calcaneocuboid.cuboid",
+   "type": "covers",
+   "a": "cart.calcaneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.cart.calcaneocuboid.o"
+  },
+  {
+   "id": "r.cart.cuneonavicular.navicular",
+   "type": "covers",
+   "a": "cart.cuneonavicular",
+   "b": "navicular",
+   "depth": "core",
+   "fact": "f.cart.cuneonavicular.o"
+  },
+  {
+   "id": "r.cart.cuneonavicular.medial_cuneiform",
+   "type": "covers",
+   "a": "cart.cuneonavicular",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.cuneonavicular.o"
+  },
+  {
+   "id": "r.cart.cuneonavicular.intermediate_cuneiform",
+   "type": "covers",
+   "a": "cart.cuneonavicular",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.cuneonavicular.o"
+  },
+  {
+   "id": "r.cart.cuneonavicular.lateral_cuneiform",
+   "type": "covers",
+   "a": "cart.cuneonavicular",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.cuneonavicular.o"
+  },
+  {
+   "id": "r.cart.intercuneiform.medial_cuneiform",
+   "type": "covers",
+   "a": "cart.intercuneiform",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.intercuneiform.o"
+  },
+  {
+   "id": "r.cart.intercuneiform.intermediate_cuneiform",
+   "type": "covers",
+   "a": "cart.intercuneiform",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.intercuneiform.o"
+  },
+  {
+   "id": "r.cart.intercuneiform.lateral_cuneiform",
+   "type": "covers",
+   "a": "cart.intercuneiform",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.intercuneiform.o"
+  },
+  {
+   "id": "r.cart.cuneocuboid.lateral_cuneiform",
+   "type": "covers",
+   "a": "cart.cuneocuboid",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.cuneocuboid.o"
+  },
+  {
+   "id": "r.cart.cuneocuboid.cuboid",
+   "type": "covers",
+   "a": "cart.cuneocuboid",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.cart.cuneocuboid.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.medial_cuneiform",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "medial_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.intermediate_cuneiform",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "intermediate_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.lateral_cuneiform",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "lateral_cuneiform",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.cuboid",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "cuboid",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.metatarsal_1",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.metatarsal_2",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.metatarsal_3",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.metatarsal_4",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.tarsometatarsal.metatarsal_5",
+   "type": "covers",
+   "a": "cart.tarsometatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.cart.tarsometatarsal.o"
+  },
+  {
+   "id": "r.cart.intermetatarsal.metatarsal_2",
+   "type": "covers",
+   "a": "cart.intermetatarsal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.cart.intermetatarsal.o"
+  },
+  {
+   "id": "r.cart.intermetatarsal.metatarsal_3",
+   "type": "covers",
+   "a": "cart.intermetatarsal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.cart.intermetatarsal.o"
+  },
+  {
+   "id": "r.cart.intermetatarsal.metatarsal_4",
+   "type": "covers",
+   "a": "cart.intermetatarsal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.cart.intermetatarsal.o"
+  },
+  {
+   "id": "r.cart.intermetatarsal.metatarsal_5",
+   "type": "covers",
+   "a": "cart.intermetatarsal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.cart.intermetatarsal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.metatarsal_1",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "metatarsal_1",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.metatarsal_2",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "metatarsal_2",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.metatarsal_3",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "metatarsal_3",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.metatarsal_4",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "metatarsal_4",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.metatarsal_5",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "metatarsal_5",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.proximal_phalanx_1",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.proximal_phalanx_2",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.proximal_phalanx_3",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.proximal_phalanx_4",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.proximal_phalanx_5",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.metatarsophalangeal.sesamoids_foot",
+   "type": "covers",
+   "a": "cart.metatarsophalangeal",
+   "b": "sesamoids_foot",
+   "depth": "core",
+   "fact": "f.cart.metatarsophalangeal.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.proximal_phalanx_1",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "proximal_phalanx_1",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.proximal_phalanx_2",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "proximal_phalanx_2",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.proximal_phalanx_3",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "proximal_phalanx_3",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.proximal_phalanx_4",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "proximal_phalanx_4",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.proximal_phalanx_5",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "proximal_phalanx_5",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.middle_phalanx_2",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "middle_phalanx_2",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.middle_phalanx_3",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "middle_phalanx_3",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.middle_phalanx_4",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "middle_phalanx_4",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.middle_phalanx_5",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "middle_phalanx_5",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.distal_phalanx_1",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "distal_phalanx_1",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.distal_phalanx_2",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "distal_phalanx_2",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.distal_phalanx_3",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "distal_phalanx_3",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.distal_phalanx_4",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "distal_phalanx_4",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_foot.distal_phalanx_5",
+   "type": "covers",
+   "a": "cart.interphalangeal_foot",
+   "b": "distal_phalanx_5",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_foot.o"
+  }
+ ],
+ "notes": []
+}

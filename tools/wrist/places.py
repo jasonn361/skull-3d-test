@@ -2,11 +2,10 @@
 
 Every bone of the near row: its move as three rows of a matrix (a place p in the model's metres goes to R p + t). Every wrist
 bone: the middle and half the size of its box as it stood before (which bone of a group a pinned note lies on, while the arm is
-not loaded). The arm's models: their version now, and WAS, the versions before (each with a commit that has it) that differ in
-these places only, but for OTHER: tendons and nerves that bend, parts drawn anew, landmarks painted anew. That list is found by
-comparing the files.
-Run it once more when a version changes on the way to the release of this correction, never after it: a model that changes
-later in another way is another model for the pages made before.
+not loaded). The arm's models: their version now and in the releases before (WAS), which differ in these places only, but for
+OTHER: tendons and nerves that bend, parts drawn anew, landmarks painted anew. That list is found by comparing the files.
+Run it once more when a release goes out before the one with this correction (a line in WAS) or a model changes on the way there,
+never after it: a model that changes later in another way is another model for the pages made before.
 
     python3 tools/wrist/places.py [--check]"""
 import json
@@ -24,12 +23,8 @@ from glb_edit import Glb  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 PLACES = os.path.join(ROOT, 'js', 'places.js')
-WAS = {
-    'upper_limb': {'2026-12-15.1': '3084e995'},
-    'upper_limb_muscles': {'2026-12-18.1': '3084e995'},
-    'upper_limb_ligaments': {'2026-12-18.1': '3084e995'},
-    'upper_limb_nerves': {'2026-12-18.1': '3084e995'},
-}
+WAS = {'11.2.0': '3084e995', '11.3.0': '3c91495e'}
+REGIONS = ('upper_limb', 'upper_limb_muscles', 'upper_limb_ligaments', 'upper_limb_nerves')
 SAME = 0.0003  # metres: a part whose places all fit to this only moved
 WRIST = ('scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate')
 
@@ -46,12 +41,12 @@ def places(path):
 def compare():
     """what did more than move since the versions before: parts and landmarks"""
     other = set()
-    for region, was in WAS.items():
+    for region in REGIONS:
         folder = 'models/' + region
         model = json.load(open(os.path.join(ROOT, folder, 'manifest.json'), encoding='utf-8'))['levels']['full']['file']
         now, paint = places(os.path.join(ROOT, model)), json.load(open(os.path.join(ROOT, folder, 'landmark_regions.json')))['marks']
         part_of = {x['id']: x['part'] for x in json.load(open(os.path.join(ROOT, folder, 'landmarks.json'), encoding='utf-8'))['landmarks']}
-        for rev in was.values():
+        for rev in WAS.values():
             with tempfile.NamedTemporaryFile(suffix='.glb') as f:
                 f.write(then(rev, model))
                 f.flush()
@@ -87,9 +82,11 @@ def table():
         lo, hi = p.min(0), p.max(0)
         rows.append('  %s_r: %s,' % (b, json.dumps([round(float(x), 5) for x in (*(lo + hi) / 2, *(hi - lo) / 2)])))
     rows += ['};', 'const OTHER = new Set( %s );' % json.dumps(compare()), 'const MODELS = {']
-    for r in WAS:
-        now = json.load(open(os.path.join(ROOT, 'models', r, 'manifest.json'), encoding='utf-8'))['data_version']
-        rows.append('  %s: %s,' % (r, json.dumps([now, *(v for v in WAS[r] if v != now)])))
+    for r in REGIONS:
+        path = 'models/%s/manifest.json' % r
+        row = [json.load(open(os.path.join(ROOT, path), encoding='utf-8'))['data_version']]
+        row += [json.loads(then(rev, path))['data_version'] for rev in WAS.values()]
+        rows.append('  %s: %s,' % (r, json.dumps(list(dict.fromkeys(row)))))
     return '\n'.join(rows + ['};'])
 
 
