@@ -518,8 +518,10 @@ export class PartsTree {
     const cardOf = ( child ) => child.whole || String( child.id ).split( '@' )[ 0 ];
     for ( const [ id, branch ] of this.branches ) if ( ! this.off.has( id ) ) for ( const child of branch.rows ) here.add( cardOf( child ) );
     for ( const id of this.off ) {
-      // (as its row says it, in the page language; a short name says too little away from its group: the whole one)
-      const r = this.rows.get( id ), base = contentPartId( id ), name = ( r.num ? r.num + ' ' : '' ) + ( r.short ? nameOf( r.part ) : r.name.querySelector( '.nm' ).textContent );
+      // (as its row says it, in the page language; a short name says too little away from its group: the whole one. Its
+      // number goes first unless the name says it too: "C3 Đốt sống cổ III", but "Cervical vertebra C3")
+      const r = this.rows.get( id ), base = contentPartId( id ), said = r.short ? nameOf( r.part ) : r.name.querySelector( '.nm' ).textContent;
+      const name = r.num && ! said.split( /[^\p{L}\d]+/u ).includes( r.num ) ? r.num + ' ' + said : said;
       out.push( { id, part: id, card: base, landmark: false, vi: name, en: name, rec: { score: ( words, sure ) => this._rowScore( r, words, sure ) }, pick: () => this.o.onPick( id ) } );
       for ( const child of this.branches.get( id )?.rows || [] ) {
         const card = cardOf( child ), had = marks.get( card );
