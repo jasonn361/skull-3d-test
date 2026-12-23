@@ -701,8 +701,9 @@ def store(rid, part, f_by_lv, ci, z=Z, look=None):
     real = inside[np.abs(mf['n'][inside] - [0, 1, 0]).max(axis=1) > 1e-6]   # (a point whose faces cancel each other has the bake's stand-in normal)
     pick = real if len(real) else inside
     if look:
-        look = np.array(look, float) * (-1 if part.endswith('_l') else 1, 1, 1); look /= np.linalg.norm(look); facing = mf['n'][pick] @ look
-        free = facing > facing.max() - 0.1; free[free] = clear(mf, pick[free], look); pick = pick[free] if free.any() else pick[facing > facing.max() - 0.1]; c = mf['v'][pick].mean(axis=0)
+        near = np.array(look[3:], float) * (-1 if part.endswith('_l') else 1, 1, 1) if len(look) > 3 else None
+        look = np.array(look[:3], float) * (-1 if part.endswith('_l') else 1, 1, 1); look /= np.linalg.norm(look); facing = mf['n'][pick] @ look
+        free = facing > facing.max() - 0.1; free[free] = clear(mf, pick[free], look); pick = pick[free] if free.any() else pick[facing > facing.max() - 0.1]; c = mf['v'][pick].mean(axis=0) if near is None else near
     vi = pick[np.argmin(np.linalg.norm(mf['v'][pick] - c, axis=1))]
     p, n = mf['v'][vi], mf['n'][vi] / (np.linalg.norm(mf['n'][vi]) + 1e-12)
     mkd['a'] = [[*r5(p), *[round(float(x), 3) for x in n]]]
@@ -718,10 +719,11 @@ lower_first = attach_names.lower_first
 
 
 # from where an area is best looked at (card id: that way, for the right side; the page opens a landmark facing the place its name
-# stands on). Without an entry the name stands in the middle of the area, whichever way the muscle faces there
+# stands on), and, where the middle of a bent area is no good place for its name, the place (three more numbers, m). Without an
+# entry the name stands in the middle of the area, whichever way the muscle faces there
 LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.semispinalis.insertion': (0.0, 0.0, -1.0),
         'muscle.latissimus_dorsi.origin': (0.0, 0.0, -1.0),
-        'muscle.pectoralis_major.origin': (0.0, 0.0, 1.0), 'muscle.pectoralis_major.insertion': (-0.6, 0.0, 0.8),
+        'muscle.pectoralis_major.origin': (0.35, 0.15, 0.9, -0.02, 1.32, 0.1), 'muscle.pectoralis_major.insertion': (-0.6, 0.0, 0.8),
         'muscle.pectoralis_major.clavicular_head': (-0.2, 0.0, 1.0), 'muscle.pectoralis_major.sternocostal_head': (-0.2, 0.0, 1.0),
         'muscle.pectoralis_major.abdominal_part': (-0.4, 0.0, 0.9)}
 
