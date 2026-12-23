@@ -424,7 +424,7 @@ async function start() {
   // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
   viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
-  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
+  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); viewer.playAhead(); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
   import( './joint_motion.js' ).then( ( m ) => { app.joints = m.mountJointMotion( viewer, app ); } ).catch( ( e ) => console.warn( 'joints not loaded:', e.message ) );
   viewer.on( 'select', ( id, moving ) => onSelect( id, false, moving ) );

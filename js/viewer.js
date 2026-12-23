@@ -11,6 +11,7 @@ import { fetchRetry } from './net.js';
 import { takeShares, mirrorShares } from './follow_shares.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
+import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the first tap
 import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
@@ -709,6 +710,10 @@ export class Viewer {
     this.root.add( this.xray );
     // these three mark one part; a question about several parts has a set for each (_markSet), with the same materials
     this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, part: null } ];
+    // what the first tap draws with is made ready before it (js/ahead.js)
+    this.ahead = new DrawnAhead( this );
+    for ( const m of [ this.xray, this.selRim ] ) this.ahead.add( m.material ); // (selLine has selRim's program)
+    if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // ("Only this" leaves the other layers pale)
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
     // the ink outlines: drawn from what is on screen, so a line holds where parts touch or overlap;
     // while they are drawn the hulls are not (the hulls' 'visible' still says which parts have an outline)
@@ -722,6 +727,7 @@ export class Viewer {
     } );
     canvas.addEventListener( 'webglcontextrestored', () => {
       this.contextRestored ++;
+      this.ahead.again();
       this.emit( 'context', { lost: false } );
       this.requestRender();
     } );
@@ -733,7 +739,7 @@ export class Viewer {
   }
 
   on( name, fn ) { ( this.listeners[ name ] ||= [] ).push( fn ); }
-  emit( name, data ) { ( this.listeners[ name ] || [] ).forEach( ( fn ) => fn( data ) ); }
+  emit( name, ...data ) { ( this.listeners[ name ] || [] ).forEach( ( fn ) => fn( ...data ) ); }
 
   // the part framed on its own: exactly one part shown and the framing marker set (else null)
   get fitId() { return this.framed ? this._soloPart() : null; }
@@ -1435,6 +1441,12 @@ export class Viewer {
     this.seeThrough = next;
     this.applyVisibility();
     this.requestRender( true );
+  }
+
+  // (what such a part is drawn with, made ready before the first Play: js/ahead.js)
+  playAhead() {
+    const p = [ ...this.parts.values() ].find( ( q ) => q.def.material === 'muscle' );
+    if ( p ) for ( const m of [ fadeMaterial( fadeColour( p.def ), true ), tendonOnly( p.mat ) ] ) this.ahead.add( m, null, true );
   }
 
   // (it goes where the part's own mesh goes, and has its shape: also while a Play bends it, and on another level of detail)
@@ -3765,7 +3777,8 @@ export class Viewer {
     this._dyn = this.moveSize[ this._dynKind ].step;
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
-    this.renderNow();
+    if ( moving || this._restTimer || pulsing || this._fingers.size ) this.renderNow();
+    else this.ahead.drawWith( () => this.renderNow() );
     if ( again ) this.requestRender( true );
     else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;
