@@ -819,9 +819,9 @@ def carried(q, P):
 
 def paces(X, mean, A, K, gid, P, cache, key):
     """Along one line (its stations X and how much of the short way each takes, its bones K, gid the block of each, P
-    (station, block) the blocks' shares): by how much each block's share may rise and fall over every step (step, block),
-    and each block's lever at every station (station, block): how far it takes the place away from the line's other
-    blocks there, at most, in any movement.
+    (station, block) the blocks' shares): how much of its share every block may pass to every other over each step
+    (step, to, from; pace.py works with that), and each block's lever at every station (station, block): how far it takes
+    the place away from the line's other blocks there, at most, in any movement.
 
     Where the share of block g rises by ds over one step at the cost of block h, the far end of the step is carried
     ds * v further than the near end's own shares carry it, v being how fast the place moves as the share passes from h
@@ -837,12 +837,7 @@ def paces(X, mean, A, K, gid, P, cache, key):
         cache[key] = {'K': tuple(K), 'mean': mean.copy(), 'T': A.T[moves][:, Kr], 'least': A.press[moves], 'rise': np.full((n - 1, ng, ng), UNTRIED),
                       'lever': np.zeros((n, ng, ng)), 'from': np.zeros((ng, ng), int), 'to': np.zeros((ng, ng), int)}     # (from, to: the steps every two blocks were tried at)
     c = cache[key]
-    # the blocks that have a share at a station (or next to it): a block's share passes to it from those, or from it to those
-    some = P >= 0.02
-    here = some.copy()
-    for k in (1, 2):
-        here[k:] |= some[:-k]
-        here[:-k] |= some[k:]
+    here = there(P)
     sums = np.vstack([np.zeros((1, ng), int), np.cumsum(here, axis=0)])
     i = np.arange(n)
     wide = sums[np.minimum(i + AROUND + 1, n)] - sums[np.maximum(i - AROUND, 0)] > 0
@@ -861,14 +856,19 @@ def paces(X, mean, A, K, gid, P, cache, key):
         c['lever'][a:b, g, h] = far
         c['lever'][a + 1:b + 1, g, h] = np.maximum(c['lever'][a + 1:b + 1, g, h], far)
         c['lever'][:, h, g] = c['lever'][:, g, h]
-    rise, lever = c['rise'], c['lever']
-    eye = np.eye(ng, dtype=bool)
-    near = (here[1:] | here[:-1])[:, None, :] & ~eye                                  # (step, g, h): h is there, and is not g
-    none = ~near.any(axis=2, keepdims=True) & ~eye
-    up = np.where(near | none, rise, np.inf).min(axis=2)
-    down = np.where(near | none, rise.transpose(0, 2, 1), np.inf).min(axis=2)
+    lever = c['lever']
     reach = np.where(here[:, None, :], lever, 0).max(axis=2)
-    return np.minimum(SAFE * up, 10), np.minimum(SAFE * down, 10), np.where(reach > 0, reach, lever.max(axis=2))
+    return np.minimum(SAFE * c['rise'], 10), np.where(reach > 0, reach, lever.max(axis=2))
+
+
+def there(P):
+    """The blocks that have a share at a station (or next to it), for the shares P (station, block)."""
+    some = P >= 0.02
+    here = some.copy()
+    for k in (1, 2):
+        here[k:] |= some[:-k]
+        here[:-k] |= some[k:]
+    return here
 
 
 def pace_of(X, mean, Tg, Th, least):
@@ -1118,7 +1118,7 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains):
         M = np.zeros((len(K), gid.max() + 1))
         M[np.arange(len(K)), gid] = 1
         P = own_of(s, K) @ M
-        lever = paces(S.X[s], S.mean[s], A, K, gid, P, cache, k)[2]
+        lever = paces(S.X[s], S.mean[s], A, K, gid, P, cache, k)[1]
         held = conf[s] >= HELD
         reach[s] = np.maximum(lever.max(axis=1), 5 * MM)
         w = conf[s] * reach[s] ** 2
@@ -1166,13 +1166,13 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains):
         """A line's shares f (each station by its weight c) within the allowance, with three blocks a station; between two
         places where it is held, as fast as it takes."""
         P = f @ M
-        up, down, _ = paces(S.X[s], S.mean[s], A, K, M.argmax(axis=1), P, cache, k)
-        may = kept_three(P, c, up, down, apart, held)
+        rate = paces(S.X[s], S.mean[s], A, K, M.argmax(axis=1), P, cache, k)[0]
+        may = kept_three(P, c, rate, apart, held)
         if not may.all():                                             # (what a block that is left out had goes to the one most like it)
             to = np.where(may[:, None, :], apart, np.inf).argmin(axis=2)
             rest, P = np.where(may | held[:, None], 0, P), np.where(may | held[:, None], P, 0)
             np.add.at(P, (np.arange(len(P))[:, None], to), rest)
-        Q, more = paced(P, c, up, down, may, held)
+        Q, more = paced(P, c, rate, may, held)
         same = S.line[s[1:]] == S.line[s[:-1]]
         over[step[np.minimum(s[1:], s[:-1])[same]]] = more[same]
         P = f @ M
@@ -1240,7 +1240,11 @@ def notch(S, A, I, w, block, free, cache, conf, ends, order):
             held[a] = True
         if not np.isfinite(h).any():
             continue
-        up, down, _ = paces(S.X[s], S.mean[s], A, K, gid, P, cache, k)
+        rate, here = paces(S.X[s], S.mean[s], A, K, gid, P, cache, k)[0], there(P)
+        eye = np.eye(P.shape[1], dtype=bool)
+        near = (here[1:] | here[:-1])[:, None, :] & ~eye              # (step, g, h): h is there, and is not g
+        near |= ~near.any(axis=2, keepdims=True) & ~eye
+        up, down = (np.where(near, r, np.inf).min(axis=2) for r in (rate, rate.transpose(0, 2, 1)))
         U, V = np.zeros(P.shape), np.zeros(P.shape)
         U[1:], V[1:] = np.cumsum(up, axis=0), np.cumsum(down, axis=0)
         top = np.minimum(U + np.minimum.accumulate(h - U, axis=0), np.minimum.accumulate((h + V)[::-1], axis=0)[::-1] - V)
