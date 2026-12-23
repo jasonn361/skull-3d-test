@@ -1,0 +1,165 @@
+{
+ "version": 1,
+ "about": "what the names mean (tools/ear_bones/data.py)",
+ "parts": {
+  "malleus": {
+   "names": {
+    "vi": "xương búa",
+    "vi_alt": [],
+    "en": "malleus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "malleus.t1",
+     "subject": "malleus",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "gray1918-auditory-ossicles"
+       },
+       {
+        "ref": "wp-ossicles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên theo hình dạng: xương búa có chỏm và cán như một cái búa, cán búa gõ theo màng nhĩ.",
+      "en": "The name is the shape: malleus is Latin for hammer. It has a head and a handle, and the handle moves with the eardrum."
+     },
+     "why": {
+      "vi": "Chỏm và cán cũng là tên hai phần chính của xương.",
+      "en": "Head and handle are also the names of its two main parts."
+     },
+     "refers_to": [
+      "f.malleus.eardrum",
+      "f.malleus.incus",
+      "malleus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "incus": {
+   "names": {
+    "vi": "xương đe",
+    "vi_alt": [],
+    "en": "incus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "incus.t1",
+     "subject": "incus",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "wp-incus"
+       },
+       {
+        "ref": "gray1918-auditory-ossicles"
+       },
+       {
+        "ref": "wp-ossicles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Búa gõ lên đe: xương búa đứng trước, xương đe nhận rung động từ nó rồi truyền sang xương bàn đạp.",
+      "en": "The hammer strikes the anvil: incus is Latin for anvil, and it takes the vibrations from the malleus and hands them to the stapes."
+     },
+     "why": {
+      "vi": "Thứ tự búa, đe, bàn đạp cũng là thứ tự từ ngoài vào trong.",
+      "en": "Hammer, anvil, stirrup is also the order from outside to inside."
+     },
+     "refers_to": [
+      "f.incus.identity",
+      "incus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "stapes": {
+   "names": {
+    "vi": "xương bàn đạp",
+    "vi_alt": [],
+    "en": "stapes"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "stapes.t1",
+     "subject": "stapes",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tma-middle-ear"
+       },
+       {
+        "ref": "wp-stapes"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Hãy hình dung bàn đạp yên ngựa: hai trụ là hai nhánh, nền là chỗ đặt chân và nằm trong cửa sổ bầu dục.",
+      "en": "Picture a stirrup, which is what stapes means: the two limbs are its sides, and the base is where the foot rests, set in the oval window."
+     },
+     "why": {
+      "vi": "Giữa hai trụ và nền là một lỗ hở, giống như ở bàn đạp thật.",
+      "en": "The two limbs and the base enclose an opening, as in a real stirrup."
+     },
+     "refers_to": [
+      "f.stapes.shape",
+      "f.stapes.window",
+      "stapes"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {}
+}

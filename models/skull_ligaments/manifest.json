@@ -13,67 +13,67 @@
  },
  "bbox": {
   "min": [
-   -0.060192,
+   -0.05994,
    1.504003,
-   -0.000507
+   -0.001113
   ],
   "max": [
-   0.060192,
-   1.581588,
+   0.059961,
+   1.581331,
    0.032096
   ]
  },
  "levels": {
   "low": {
    "file": "models/skull_ligaments/ligaments_low.glb",
-   "triangles": 3192,
-   "vertices": 1620,
-   "bytes": 134956,
+   "triangles": 1864,
+   "vertices": 956,
+   "bytes": 99256,
    "bbox": {
     "min": [
-     -0.060192,
-     1.504003,
-     -0.000507
+     -0.060017,
+     1.504009,
+     -0.001382
     ],
     "max": [
-     0.060192,
-     1.581588,
-     0.032096
+     0.060053,
+     1.5815,
+     0.032182
     ]
    }
   },
   "medium": {
    "file": "models/skull_ligaments/ligaments_medium.glb",
-   "triangles": 6264,
-   "vertices": 3156,
-   "bytes": 245608,
+   "triangles": 3544,
+   "vertices": 1796,
+   "bytes": 166620,
    "bbox": {
     "min": [
-     -0.060192,
+     -0.060004,
      1.504003,
-     -0.000507
+     -0.001155
     ],
     "max": [
-     0.060192,
-     1.581588,
+     0.060005,
+     1.58138,
      0.032096
     ]
    }
   },
   "full": {
    "file": "models/skull_ligaments/ligaments_full.glb",
-   "triangles": 6264,
-   "vertices": 3156,
-   "bytes": 245608,
+   "triangles": 5860,
+   "vertices": 2954,
+   "bytes": 259308,
    "bbox": {
     "min": [
-     -0.060192,
+     -0.05994,
      1.504003,
-     -0.000507
+     -0.001113
     ],
     "max": [
-     0.060192,
-     1.581588,
+     0.059961,
+     1.581331,
      0.032096
     ]
    }
@@ -94,30 +94,30 @@
    "en": "Capsule of the TMJ",
    "vi": "Bao khớp (khớp thái dương – hàm dưới)",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsule of temporomandibular joint.l",
    "triangles": {
-    "low": 552,
-    "medium": 1800,
-    "full": 1800
+    "low": 536,
+    "medium": 1020,
+    "full": 1620
    },
    "bbox": {
     "min": [
-     0.034584,
-     1.566688,
-     0.000966
+     0.034601,
+     1.566457,
+     -0.001113
     ],
     "max": [
-     0.057438,
-     1.579587,
-     0.015652
+     0.057755,
+     1.581056,
+     0.016109
     ]
    },
    "center": [
-    0.046011,
-    1.573138,
-    0.008309
+    0.046178,
+    1.573756,
+    0.007498
    ]
   },
   {
@@ -128,30 +128,30 @@
    "en": "Capsule of the TMJ",
    "vi": "Bao khớp (khớp thái dương – hàm dưới)",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#93A9B8",
    "material": "ligament",
    "source_object": "Articular capsule of temporomandibular joint.r",
    "triangles": {
-    "low": 552,
-    "medium": 1800,
-    "full": 1800
+    "low": 556,
+    "medium": 1004,
+    "full": 1616
    },
    "bbox": {
     "min": [
-     -0.057438,
-     1.566688,
-     0.000966
+     -0.057793,
+     1.566432,
+     -0.001055
     ],
     "max": [
-     -0.034584,
-     1.579587,
-     0.015652
+     -0.03466,
+     1.58126,
+     0.01612
     ]
    },
    "center": [
-    -0.046011,
-    1.573138,
-    0.008309
+    -0.046227,
+    1.573846,
+    0.007533
    ]
   },
   {
@@ -166,26 +166,26 @@
    "material": "ligament",
    "source_object": "Articular disc of temporomandibular joint.l",
    "triangles": {
-    "low": 288,
-    "medium": 288,
-    "full": 288
+    "low": 124,
+    "medium": 246,
+    "full": 420
    },
    "bbox": {
     "min": [
-     0.035103,
-     1.568117,
-     0.000992
+     0.034803,
+     1.568842,
+     0.000863
     ],
     "max": [
-     0.054419,
-     1.581588,
-     0.014927
+     0.054089,
+     1.581331,
+     0.014724
     ]
    },
    "center": [
-    0.044761,
-    1.574852,
-    0.007959
+    0.044446,
+    1.575087,
+    0.007793
    ]
   },
   {
@@ -200,26 +200,26 @@
    "material": "ligament",
    "source_object": "Articular disc of temporomandibular joint.r",
    "triangles": {
-    "low": 288,
-    "medium": 288,
-    "full": 288
+    "low": 124,
+    "medium": 250,
+    "full": 420
    },
    "bbox": {
     "min": [
-     -0.054419,
-     1.568117,
-     0.000992
+     -0.054072,
+     1.568703,
+     0.000878
     ],
     "max": [
-     -0.035103,
-     1.581588,
-     0.014927
+     -0.034846,
+     1.581289,
+     0.014698
     ]
    },
    "center": [
-    -0.044761,
-    1.574852,
-    0.007959
+    -0.044459,
+    1.574996,
+    0.007788
    ]
   },
   {
@@ -234,26 +234,26 @@
    "material": "ligament",
    "source_object": "Lateral temporomandibular ligament.l",
    "triangles": {
-    "low": 76,
-    "medium": 76,
-    "full": 76
+    "low": 44,
+    "medium": 108,
+    "full": 184
    },
    "bbox": {
     "min": [
-     -0.060192,
-     1.557413,
-     0.007246
+     0.04677,
+     1.557829,
+     0.00746
     ],
     "max": [
-     -0.04624,
-     1.579097,
-     0.020146
+     0.059961,
+     1.578437,
+     0.019659
     ]
    },
    "center": [
-    -0.053216,
-    1.568255,
-    0.013696
+    0.053366,
+    1.568133,
+    0.01356
    ]
   },
   {
@@ -268,26 +268,26 @@
    "material": "ligament",
    "source_object": "Lateral temporomandibular ligament.r",
    "triangles": {
-    "low": 76,
-    "medium": 76,
-    "full": 76
+    "low": 44,
+    "medium": 108,
+    "full": 188
    },
    "bbox": {
     "min": [
-     0.04624,
-     1.557413,
-     0.007246
+     -0.05994,
+     1.557829,
+     0.007461
     ],
     "max": [
-     0.060192,
-     1.579097,
-     0.020146
+     -0.04677,
+     1.57844,
+     0.019665
     ]
    },
    "center": [
-    0.053216,
-    1.568255,
-    0.013696
+    -0.053355,
+    1.568135,
+    0.013563
    ]
   },
   {
@@ -302,26 +302,26 @@
    "material": "ligament",
    "source_object": "Sphenomandibular ligament.l",
    "triangles": {
-    "low": 284,
-    "medium": 288,
-    "full": 288
+    "low": 44,
+    "medium": 112,
+    "full": 204
    },
    "bbox": {
     "min": [
-     0.031238,
-     1.543625,
-     0.008138
+     0.03201,
+     1.54608,
+     0.00859
     ],
     "max": [
-     0.041991,
-     1.569387,
-     0.022375
+     0.038593,
+     1.569095,
+     0.021458
     ]
    },
    "center": [
-    0.036615,
-    1.556506,
-    0.015257
+    0.035302,
+    1.557588,
+    0.015024
    ]
   },
   {
@@ -336,26 +336,26 @@
    "material": "ligament",
    "source_object": "Sphenomandibular ligament.r",
    "triangles": {
-    "low": 284,
-    "medium": 288,
-    "full": 288
+    "low": 44,
+    "medium": 112,
+    "full": 200
    },
    "bbox": {
     "min": [
-     -0.041991,
-     1.543625,
-     0.008138
+     -0.038574,
+     1.546168,
+     0.008589
     ],
     "max": [
-     -0.031238,
-     1.569387,
-     0.022375
+     -0.03201,
+     1.569095,
+     0.021471
     ]
    },
    "center": [
-    -0.036615,
-    1.556506,
-    0.015257
+    -0.035292,
+    1.557631,
+    0.01503
    ]
   },
   {
@@ -370,26 +370,26 @@
    "material": "ligament",
    "source_object": "Stylomandibular ligament.l",
    "triangles": {
-    "low": 44,
-    "medium": 44,
-    "full": 44
+    "low": 36,
+    "medium": 52,
+    "full": 112
    },
    "bbox": {
     "min": [
-     0.036836,
-     1.528476,
-     -0.000507
+     0.036686,
+     1.528848,
+     0.000256
     ],
     "max": [
-     0.040732,
-     1.557636,
-     0.010964
+     0.040133,
+     1.55737,
+     0.01069
     ]
    },
    "center": [
-    0.038784,
-    1.543056,
-    0.005229
+    0.03841,
+    1.543109,
+    0.005473
    ]
   },
   {
@@ -404,26 +404,26 @@
    "material": "ligament",
    "source_object": "Stylomandibular ligament.r",
    "triangles": {
-    "low": 44,
-    "medium": 44,
-    "full": 44
+    "low": 36,
+    "medium": 52,
+    "full": 112
    },
    "bbox": {
     "min": [
-     -0.040732,
-     1.528476,
-     -0.000507
+     -0.040133,
+     1.528848,
+     0.000256
     ],
     "max": [
-     -0.036836,
-     1.557636,
-     0.010964
+     -0.036686,
+     1.55737,
+     0.010691
     ]
    },
    "center": [
-    -0.038784,
-    1.543056,
-    0.005229
+    -0.03841,
+    1.543109,
+    0.005473
    ]
   },
   {
@@ -438,26 +438,26 @@
    "material": "ligament",
    "source_object": "Pterygospinous ligament.l",
    "triangles": {
-    "low": 12,
-    "medium": 12,
-    "full": 12
+    "low": 36,
+    "medium": 36,
+    "full": 52
    },
    "bbox": {
     "min": [
-     0.028125,
-     1.564364,
-     0.008865
+     0.028569,
+     1.564601,
+     0.009225
     ],
     "max": [
-     0.031254,
-     1.569473,
-     0.022167
+     0.031268,
+     1.569338,
+     0.021787
     ]
    },
    "center": [
-    0.029689,
-    1.566918,
-    0.015516
+    0.029918,
+    1.566969,
+    0.015506
    ]
   },
   {
@@ -472,26 +472,26 @@
    "material": "ligament",
    "source_object": "Pterygospinous ligament.r",
    "triangles": {
-    "low": 12,
-    "medium": 12,
-    "full": 12
+    "low": 36,
+    "medium": 36,
+    "full": 52
    },
    "bbox": {
     "min": [
-     -0.031254,
-     1.564364,
-     0.008865
+     -0.031268,
+     1.564601,
+     0.009225
     ],
     "max": [
-     -0.028125,
-     1.569473,
-     0.022167
+     -0.028568,
+     1.569338,
+     0.021787
     ]
    },
    "center": [
-    -0.029689,
-    1.566918,
-    0.015516
+    -0.029918,
+    1.566969,
+    0.015506
    ]
   },
   {
@@ -506,9 +506,9 @@
    "material": "ligament",
    "source_object": "Stylohyoid ligament.l",
    "triangles": {
-    "low": 340,
-    "medium": 624,
-    "full": 624
+    "low": 102,
+    "medium": 204,
+    "full": 340
    },
    "bbox": {
     "min": [
@@ -540,9 +540,9 @@
    "material": "ligament",
    "source_object": "Stylohyoid ligament.r",
    "triangles": {
-    "low": 340,
-    "medium": 624,
-    "full": 624
+    "low": 102,
+    "medium": 204,
+    "full": 340
    },
    "bbox": {
     "min": [
@@ -574,6 +574,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/skull_ligaments/landmarks.json",
-  "count": 24
+  "count": 26
  }
 }

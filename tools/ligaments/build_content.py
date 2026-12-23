@@ -83,7 +83,7 @@ import knee_data as _knee
 TREE['knee'][0][3].extend(_knee.KNEE)
 NEW.update(_knee.NEW)
 HOME = {m: region for region, groups in TREE.items() for g in groups for m in g[3]}
-NATURAL = '#C9D0D2'   # ligaments: a silvery white, set apart from the cream of bone
+from tones import tone
 CODED = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']
 
 report = read(f'models/{MID}/build_report.json')
@@ -94,7 +94,7 @@ leg_rel = read('content/lower_limb/relations.json')['relations']
 
 parts, cards, entities, facts = [], [], [], []
 # the info block and tips (tools/ligaments/lig_info.py)
-from lig_info import INFO, SOURCES as INFO_SOURCES, COPY_TIPS, TIPS_SEARCHED
+from lig_info import ATTACH, INFO, SOURCES as INFO_SOURCES, COPY_TIPS, TIPS_SEARCHED
 
 
 def after_colon(s):
@@ -131,7 +131,7 @@ for i, p in enumerate(report['parts']):
                          'vi_status': 'checked' if checked else 'draft'})
     group = next(gi for gi, (r, gs) in enumerate(TREE.items()) for g in gs if name in g[3])
     parts.append({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': 'R', 'en': en[0].upper() + en[1:], 'vi': vi[0].upper() + vi[1:],
-                  'color': CODED[(group * 2 + i) % len(CODED)], 'natural': NATURAL, 'material': 'ligament',
+                  'color': CODED[(group * 2 + i) % len(CODED)], 'natural': tone(pid), 'material': 'ligament',
                   'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
     # the card: the lower limb's cross-checked facts behind this ligament's relation rows
     seen, core, extra = set(), [], []
@@ -211,8 +211,8 @@ write(C + 'tips.json', {'version': 1, 'about': 'memory tips two sources share (t
 write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
 write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': 'Ligaments the lower limb data does not name (tools/ligaments/build_content.py).', 'entities': entities})
 _rel = [{'id': f'r.l.{n}.{b}', 'type': 'attaches_to', 'a': 'lig.' + n, 'b': b, 'depth': 'core', 'fact': f'f.l.{n}.o'}
-        for n, bones in list(_foot.ATTACH.items()) + list(_knee.ATTACH.items()) for b in bones]
-write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "the foot's ligaments and the knee extras: the bones each attaches to (tools/ligaments/foot_data.py, knee_data.py); the other leg ligaments are named by the lower limb's own rows", 'relations': _rel, 'notes': []})
+        for n, bones in list(ATTACH.items()) + list(_foot.ATTACH.items()) + list(_knee.ATTACH.items()) for b in bones]
+write(C + 'relations.json', {'version': 1, 'pack': MID, 'about': "where the ligaments attach that the lower limb's own rows do not name (tools/ligaments/lig_info.py, foot_data.py, knee_data.py)", 'relations': _rel, 'notes': []})
 write(C + 'pack.json', {'version': 1, 'id': MID, 'section': MID, 'label': tree['label'],
                         'files': {k: k + '.json' for k in ('tree', 'cards', 'facts', 'tips', 'questions', 'entities', 'relations')},
                         'features': {'relations': True},

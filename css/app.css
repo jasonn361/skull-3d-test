@@ -1,11 +1,21 @@
-/* Skull test page. Two themes; the canvas is transparent over a CSS gradient. */
+/* Giải phẫu 3D. Two looks (dark, light); the canvas is transparent over the body's background.
+   The page (the 2026-12 redesign): a rail on the left (the app's places and its settings), the
+   parts list beside it, the 3D stage, and the card on the right (a sheet at the bottom when the
+   window is upright). main.js places them: --stage-l/-r/-t/-b are the stage's edges, --drawer-w
+   and --card-w the widths of the list and the card. */
 :root {
+  /* the stage (behind the model): painted once, on the body */
   --bg1: #232A36; --bg2: #12151B;
-  /* a soft light patch behind the model so its dark outline still reads */
-  --bg-spot: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(120, 136, 160, 0.32), rgba(120, 136, 160, 0) 70%);
-  --panel: rgba(28, 34, 44, 0.9);
-  --panel-solid: #1C222C;
-  --line: rgba(255, 255, 255, 0.09);
+  /* a soft light patch behind the model so its dark outline still reads; its middle is the free stage's (the edges are
+     main.js's: beside an open list or card, above an upright sheet) */
+  --spot-at: calc(var(--stage-l, 0px) + (100% - var(--stage-l, 0px) - var(--stage-r, 0px)) / 2) calc((100% - var(--stage-b, 0px)) * 0.48);
+  --bg-spot: radial-gradient(ellipse 60% 55% at var(--spot-at), rgba(120, 136, 160, 0.32), rgba(120, 136, 160, 0) 70%);
+  /* the frame around the stage: the rail, the parts list, the Home page */
+  --chrome: #161A21;
+  /* --panel: what floats over the model; --panel-solid: the card, the menus, the tiles on the frame */
+  --panel: rgba(28, 34, 44, 0.92);
+  --panel-solid: #1E242E;
+  --line: rgba(255, 255, 255, 0.1);
   --text: #E9EDF3;
   --muted: #A3AEBC;
   --hover: rgba(255, 255, 255, 0.07);
@@ -15,8 +25,10 @@
   --hl: #2f6fdf; --hl-ink: #8db8ff;
   --focus: #7CC4FF;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-s: 0 1px 3px rgba(0, 0, 0, 0.32);
   --r: 14px;
   --t: 170ms;
+  --rail-w: 64px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -27,16 +39,18 @@
   --hl-ink: #1f56c4;
   --bg1: #F4F6F9; --bg2: #DDE3EA;
   /* a soft cool grey patch behind the model, so the cream bone does not sit on near-white */
-  --bg-spot: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(150, 165, 188, 0.26), rgba(150, 165, 188, 0) 72%);
-  --panel: rgba(255, 255, 255, 0.92);
+  --bg-spot: radial-gradient(ellipse 60% 55% at var(--spot-at), rgba(150, 165, 188, 0.26), rgba(150, 165, 188, 0) 72%);
+  --chrome: #F6F2EA;
+  --panel: rgba(255, 255, 255, 0.94);
   --panel-solid: #FFFFFF;
-  --line: rgba(20, 30, 45, 0.1);
-  --text: #18202B;
-  --muted: #566170;
-  --hover: rgba(20, 30, 45, 0.06);
-  --on-bg: #1C2530; --on-text: #FFFFFF;
+  --line: rgba(72, 56, 24, 0.14);
+  --text: #1E2228;
+  --muted: #5C6470;
+  --hover: rgba(120, 96, 40, 0.09);
+  --on-bg: #1E2228; --on-text: #FFFFFF;
   --focus: #0A64C2;
-  --shadow: 0 6px 22px rgba(40, 55, 75, 0.16);
+  --shadow: 0 6px 20px rgba(60, 48, 24, 0.14);
+  --shadow-s: 0 1px 2px rgba(60, 48, 24, 0.12);
   color-scheme: light;
 }
 
@@ -48,7 +62,7 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 body {
-  font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  font: 15px/1.4 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   color: var(--text);
   background: var(--bg-spot) fixed, linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%) fixed;
   transition: background var(--t), color var(--t);
@@ -61,7 +75,7 @@ body {
 }
 #view:active { cursor: grabbing; }
 /* keyboard users see where focus is (a tap or click draws no ring) */
-#view:focus-visible { outline: 3px solid var(--accent, #ff5a1f); outline-offset: -3px; }
+#view:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .muted { color: var(--muted); }
 [hidden] { display: none !important; }
 /* developer items (triangle count, speed test) only with ?dev=1 */
@@ -94,7 +108,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; white-space: nowrap; }
 .seg button { padding: 0 12px; }
 
-/* ---- top bar ---- */
+/* ---- the loading bar ---- */
 #progress {
   position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 30;
   pointer-events: none; transition: opacity 300ms;
@@ -102,44 +116,473 @@ button:disabled { opacity: 0.45; cursor: default; }
 #progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 120ms linear; }
 #progress.done { opacity: 0; }
 
-/* three columns: the title, the view row, the controls. The two outer columns are equally wide
-   while there is room, so the view row stands in the middle of the window; when room is short
-   the title's column gives way first and the row stands between the two, never under them */
+/* ---- the rail: the app's places, then the settings (Display, the language, the frame rate) ---- */
+#rail {
+  position: absolute; z-index: 16; left: 0; top: 0; bottom: 0; width: calc(var(--safe-l) + var(--rail-w));
+  padding: calc(var(--safe-t) + 8px) 4px calc(var(--safe-b) + 6px) calc(var(--safe-l) + 4px);
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+  background: var(--chrome); border-right: 1px solid var(--line);
+  overflow-x: hidden; overflow-y: auto; scrollbar-width: none; touch-action: pan-y;
+  transition: background-color var(--t), border-color var(--t);
+}
+#rail::-webkit-scrollbar { display: none; }
+.rail-btn {
+  flex: none; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 100%; min-width: 0; min-height: 56px; padding: 6px 0 5px; border-radius: 12px;
+  font-size: 11.5px; font-weight: 500; line-height: 1.2; color: var(--muted);
+}
+.rail-btn svg { flex: none; }
+.rail-word { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* where you are, or the menu that is open: a raised tile, the word in the selection blue */
+#rail .rail-btn[aria-current="page"], #rail .rail-btn[aria-expanded="true"] {
+  background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+}
+.rail-gap { flex: 1 1 8px; min-height: 8px; }
+/* (a note page is open: the Display menu and the language are not offered beside it: js/note_page.js modal) */
+#rail .rail-btn[inert] { opacity: 0.38; }
+/* the look's switch at the rail's foot: light on the left (the sun), dark on the right (the moon). A tap slides
+   the knob over and turns the sun into the moon: transform and opacity only, so nothing is laid out or painted
+   again for it. html[data-theme] holds the state and is set before the first paint: nothing moves at launch. */
+#mode-toggle {
+  flex: none; align-self: center; display: grid; place-items: center; width: 56px; min-height: 44px; padding: 0;
+  border-radius: 12px; background: transparent; color: var(--text); -webkit-tap-highlight-color: transparent;
+}
+.mode-track {
+  position: relative; display: block; width: 46px; height: 26px; border-radius: 13px;
+  background: var(--hover); box-shadow: inset 0 0 0 1px var(--line);
+}
+.mode-knob {
+  position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--panel-solid); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--line);
+  transition: transform 340ms cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.mode-knob svg { grid-area: 1 / 1; display: block; transition: transform 340ms cubic-bezier(0.4, 0, 0.2, 1), opacity 160ms linear; }
+.mode-moon { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+html[data-theme="dark"] .mode-knob { transform: translateX(20px); }
+html[data-theme="dark"] .mode-sun { opacity: 0; transform: rotate(90deg) scale(0.4); }
+html[data-theme="dark"] .mode-moon { opacity: 1; transform: none; }
+/* the language in use, under the globe: its code, the same in every language */
+#btn-lang .rail-word { font-size: 12.5px; font-weight: 650; letter-spacing: 0.02em; }
+/* frame rate while the model moves (see FpsMeter in viewer.js); in the quiet colour between movements; it
+   never takes a touch */
+#fps {
+  flex: none; align-self: center; padding-top: 2px; font-size: 10.5px; line-height: 1.2; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--muted); pointer-events: none;
+}
+#fps.live { color: var(--text); }
+html.no3d #fps { display: none; }
+
+/* ---- the parts list: beside the rail. Wide, it is part of the frame and the stage starts at its
+   right edge; upright (further down) it lies over the stage. Its fold button puts it away. ---- */
+#parts-drawer {
+  position: absolute; z-index: 12;
+  left: calc(var(--safe-l) + var(--rail-w)); top: 0; bottom: var(--kb, 0px);
+  width: var(--drawer-w, 260px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--chrome); border-right: 1px solid var(--line); touch-action: none;
+  transition: background-color var(--t), border-color var(--t);
+}
+.drawer-head { flex: none; padding: calc(var(--safe-t) + 10px) 10px 10px; }
+.drawer-top { display: flex; align-items: flex-start; gap: 8px; }
+#title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 16px; font-weight: 650; }
+/* the region's name: opens the region and layer picker */
+#section-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 46px; padding: 0 12px 0 10px;
+  border-radius: 12px; text-align: left; background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+}
+#section-btn:focus-visible { outline-offset: -2px; }
+#section-btn[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
+.section-ico { flex: none; color: var(--muted); }
+#section-btn[aria-expanded="true"] .section-ico { color: inherit; }
+.section-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* name too long for its room (main.js fitTitle): it takes the lines it needs, a little smaller, and the
+   button grows with it. Never cut: a view of several regions and layers is named in full
+   ("Xương đầu mặt + cột sống + chi trên + cơ + dây chằng + thần kinh"), where two lines ended in "…" */
+#section-btn.two { padding-top: 7px; padding-bottom: 7px; }
+#section-btn.two .section-name { white-space: normal; overflow: visible; font-size: 15px; line-height: 1.15; overflow-wrap: normal; }
+#section-btn.tight .section-chevron { display: none; }
+.section-chevron {
+  flex: none; width: 8px; height: 8px; margin: -4px 2px 0 0;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+#drawer-close {
+  flex: none; width: 46px; min-height: 46px; padding: 0; border-radius: 12px; color: var(--muted);
+  background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+}
+/* the developer's read-out (dev=1) */
+#tri-count { display: block; margin: 4px 4px 0; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* (the old "Region" line: the region's name above does its job) */
+#region-row { display: none; }
+.search {
+  display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-left: 14px; min-height: 44px;
+  border-radius: 22px; background: var(--panel-solid); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted);
+}
+.search:focus-within { outline: 2px solid var(--focus); outline-offset: 0; }
+.search svg { flex: none; }
+/* 16 px: a smaller field makes Safari zoom the page when it takes focus */
+#parts-search {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; background: transparent;
+  font: inherit; font-size: 16px; color: var(--text); user-select: text; -webkit-user-select: text; touch-action: manipulation;
+}
+#parts-search::placeholder { color: var(--muted); opacity: 1; }
+/* (no clear button yet: the words keep off the pill's round end) */
+.search:has(#search-clear[hidden]) #parts-search { padding-right: 12px; }
+#search-clear { border-radius: 50%; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* the layers, while the list is open beside the rail (main.js moves the layer bar here) */
+#layer-slot { margin-top: 10px; }
+#layer-slot:empty { display: none; }
+/* (the old layer buttons of the list: the layer bar is the one layer control now) */
+#layer-chips { display: none !important; }
+/* (My notes is the rail's "Ghi chú" now; the list's own button is kept for the code: js/notes_ui.js) */
+#parts-drawer #my-notes-btn { display: none; }
+.tree-head {
+  flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding: 9px 16px 3px 14px; border-top: 1px solid var(--line);
+}
+#drawer-title { margin: 0; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+#parts-count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* only the tree scrolls */
+#parts-tree {
+  flex: 1 1 auto; min-height: 0; padding: 2px 6px 10px; overflow-y: auto;
+  overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+}
+#parts-none { flex: none; margin: 8px 16px 16px; font-size: 15px; }
+/* what the marks in front of the parts mean (the review's progress) */
+#tree-legend {
+  flex: none; display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: auto; padding: 8px 10px calc(var(--safe-b) + 8px);
+  border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted);
+}
+#tree-legend[hidden] { display: none; }
+#tree-legend .lg { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#tree-legend .prog { width: 13px; height: 13px; }
+
+/* ---- the stage's top strip: over the model, between the stage's edges (main.js). The chip that
+   opens the parts list and the search button show while the list is put away. ---- */
 #topbar {
-  position: absolute; z-index: 14;
-  top: calc(var(--safe-t) + 10px); left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px);
-  display: grid; grid-template-columns: minmax(60px, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 10px;
-  pointer-events: none;
+  position: absolute; z-index: 9;
+  top: calc(var(--stage-t, 0px) + var(--safe-t) + 10px);
+  /* (--foot-l: upright, the open list lies over the stage's left part; the strip then begins beside it, so that Close of
+     "See inside" can always be tapped) */
+  left: calc(var(--foot-l, var(--stage-l, 64px)) + 12px); right: calc(max(var(--top-r, 0px), var(--safe-r)) + 12px);
+  display: flex; align-items: flex-start; gap: 8px; pointer-events: none;
 }
 #topbar > * { pointer-events: auto; }
-/* the title gives way first: cut with an ellipsis, never wrapping the controls */
-.brand { justify-self: start; max-width: 100%; flex: 0 1 auto; display: flex; flex-direction: column; justify-content: center; min-width: 72px; min-height: 52px; padding: 4px 14px; }
-.brand h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* the developer's read-out (dev=1) never widens the title block: no width of its own */
-#tri-count { display: block; width: 0; min-width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-controls { justify-self: end; flex: none; display: flex; gap: 8px; margin-left: auto; }
-/* reload (shown only when the page runs as a Home Screen app): a round button */
-#btn-reload { width: 52px; min-height: 52px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; }
-#btn-reload[hidden] { display: none; }
+#topbar > .bar-gap { flex: 1 1 0; min-width: 0; pointer-events: none; }
+#parts-tab, #stage-search, #cut-back {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px 0 13px; border-radius: 22px; white-space: nowrap;
+  font-size: 14.5px; font-weight: 600; color: var(--text);
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow); touch-action: none;
+}
+#parts-tab svg, #stage-search svg { flex: none; }
+#stage-search { width: 46px; min-width: 46px; padding: 0; }
+body.list-open #parts-tab, body.list-open #stage-search { display: none; }
+/* (a phone's: the last block of this file) */
+#btn-layers, #layer-pop:empty { display: none; }
+/* the layer toggles (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer):
+   one chip per layer the regions offer, each with the layer's colour */
+#layer-bar { flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#layer-bar[hidden] { display: none; }
+.layer-bar-k { display: none; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+#layer-slot .layer-bar-k { display: block; width: 100%; margin: 0 4px 0; }
+.layer-bar-chip {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 40px; padding: 0 9px;
+  border-radius: 20px; border: 1.5px solid var(--line); background: var(--panel-solid); color: var(--text);
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-s);
+}
+/* 44 px to the finger */
+.layer-bar-chip::after { content: ""; position: absolute; inset: -3px 0; }
+.layer-bar-chip .name { opacity: 0.8; }
+.layer-bar-chip.on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); }
+.layer-bar-chip.on .name { opacity: 1; }
+/* a layer's mark on its button (here, on the Study page, in the region picker): a dot in the layer's colour, and while
+   the layer is on a larger one with a tick. Its box is the same either way and so is the name's weight: a button never
+   changes its size, so none moves to another row under the finger. */
+.layer-mark {
+  position: relative; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--layer-c, var(--muted));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); transform: scale(0.72); transition: transform 0.16s var(--ease-out);
+}
+.on > .layer-mark { transform: none; }
+.layer-mark::after {
+  content: ""; position: absolute; left: 5px; top: 2.5px; box-sizing: border-box; width: 4px; height: 7.5px; opacity: 0; transform: rotate(42deg);
+  border: solid var(--layer-tick, var(--panel-solid)); border-width: 0 2px 2px 0;
+}
+.on > .layer-mark::after { opacity: 1; }
+#topbar .layer-bar-chip { box-shadow: var(--shadow); }
+/* a cut view ("See inside"): the way back to the model */
+#cut-bar { flex: none; display: flex; align-items: center; }
+#cut-bar[hidden] { display: none; }
+#cut-back { padding: 0 16px; border: 0; background: var(--on-bg); color: var(--on-text); font-weight: 650; cursor: pointer; }
 
-/* ---- view row (in the top bar, centred): six views, a divider, Reset ---- */
-#views { flex: none; justify-self: center; margin: 0; display: inline-flex; align-items: stretch; padding: 3px; gap: 2px; }
-#views button { min-width: 44px; padding: 0 11px; }
-#views .views-sep { flex: none; width: 1px; margin: 7px 3px; background: var(--line); }
-#views .reset { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-#views .reset svg, #btn-display svg { flex: none; }
-#btn-display { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 14px; border-radius: var(--r); }
-#btn-display[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
+/* ---- the stage's foot: the spread's slider while spread, then the six views and Reset ---- */
+#stage-foot {
+  position: absolute; z-index: 9;
+  left: calc(var(--foot-l, var(--stage-l, 64px)) + 12px); right: calc(max(var(--foot-r, var(--stage-r, 0px)), var(--safe-r)) + 12px);
+  bottom: calc(max(var(--stage-b, 0px), var(--safe-b)) + 12px);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+}
+#stage-foot > * { pointer-events: auto; }
+html.no3d #stage-foot, html.no3d #rail, html.no3d #topbar { display: none; }
+#views { flex: none; max-width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* (a question's own "Spread apart", js/feat_review.js, stands among them: unseen, also while its style sheet is on its way) */
+.rv-apart { display: none; }
+.views-six {
+  flex: none; display: inline-flex; padding: 3px; gap: 1px; border-radius: 26px; white-space: nowrap;
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+#views button { min-width: 44px; padding: 0 9px; border-radius: 22px; font-size: 14px; font-weight: 500; color: var(--muted); }
+#views button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); font-weight: 650; }
+/* short of room (main.js fitViews): the six closer together; beside a list open on an upright screen they go
+   until it closes, rather than stand half under it */
+#stage-foot.views-tight { left: calc(var(--foot-l, var(--stage-l, 64px)) + 6px); right: calc(max(var(--foot-r, var(--stage-r, 0px)), var(--safe-r)) + 6px); }
+#stage-foot.views-tight .views-six button { padding: 0 4px; }
+#stage-foot.views-least #views { width: 100%; position: relative; }
+#stage-foot.views-least .views-six { flex: 1 1 auto; min-width: 0; }
+#stage-foot.views-least .views-six button { flex: 1 1 auto; min-width: 0; padding: 0 2px; }
+#stage-foot.views-own .reset { position: absolute; right: 0; bottom: calc(100% + 8px); }
+#stage-foot.views-own #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
+#stage-foot:is(.views-own, .foot-narrow) .spread-amount-word { display: none; }
+@media (max-width: 699px) { #stage-foot.views-own .views-six button { font-size: 13px; } }
+#stage-foot.views-gone .views-six { display: none; }
+#stage-foot.views-gone #views { justify-content: flex-end; }
+#views .reset {
+  flex: none; width: 46px; min-width: 46px; height: 46px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; color: var(--text);
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+/* the spread's slider (touch: a tall thumb, the whole pill a target) */
+#spread-amount {
+  display: flex; align-items: center; gap: 10px; width: min(100%, 440px); min-height: 48px; padding: 0 16px; border-radius: 24px;
+  background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 14px;
+}
+#spread-amount[hidden], body.stage-short #spread-amount { display: none; }
+#spread-amount .spread-amount-word { flex: none; color: var(--muted); }
+#spread-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--hl); touch-action: pan-x; }
+#spread-value { flex: none; min-width: 2.6em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* ---- Display menu: under its button, right-aligned to it (placed by menu.js) ---- */
+/* ---- the card: the right side of the window, top to bottom (wide); a sheet at the bottom
+   (upright, further down). Its head: the stepper through the parts, the name; then the quiet lines,
+   the buttons, the jump chips; the sections scroll. ---- */
+#card {
+  --card-pad: 14px;
+  position: absolute; z-index: 10; right: 0; top: 0; bottom: 0;
+  width: calc(var(--card-w, 340px) + var(--safe-r));
+  padding: calc(var(--safe-t) + 10px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 8px) 14px;
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  background: var(--panel-solid); border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  animation: appear var(--t) ease-out;
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+#card .card-head, #card .card-meta, #card .card-actions { flex: none; }
+.card-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "step close" "title fold";
+  align-items: center; column-gap: 6px; row-gap: 8px;
+}
+/* no stepper (a group's card, or the parts list not read yet): the name beside the X */
+.card-head:has(#card-step[hidden]) { grid-template-areas: "title close" "title fold"; row-gap: 0; }
+.card-head:has(#card-step[hidden]) #card-fold { display: none; }
+#card.folded .card-head:has(#card-step[hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
+#card.folded .card-head:has(#card-step[hidden]) #card-fold { display: inline-grid; }
+.card-title { grid-area: title; min-width: 0; cursor: pointer; }
+#card-step { grid-area: step; display: flex; align-items: center; gap: 4px; min-width: 0; }
+#card-step[hidden] { display: none; }
+#card-close { grid-area: close; }
+#card-fold { grid-area: fold; align-self: start; color: var(--muted); }
+#step-pos { flex: none; margin-right: 2px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#step-prev, #step-next, #card-close, #card-fold { flex: none; border-radius: 22px; background: var(--hover); }
+#step-prev, #card-close, #card-fold { width: 44px; padding: 0; display: inline-grid; place-items: center; }
+#step-next { flex: 0 1 auto; min-width: 44px; display: inline-flex; align-items: center; gap: 1px; padding: 6px 4px 6px 10px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: left; }
+/* (a name is never cut: a long one takes a second line) */
+/* (its words stay whole: "talocal-caneal" was; the one kind too long for the pill is divided by softName() in js/ui.js) */
+#step-next-name { min-width: 0; overflow-wrap: break-word; }
+#step-next svg { flex: none; }
+/* the longest names ("Collateral ligaments of the interphalangeal joints of the foot"): the count on a line of its own */
+#card-step.long { flex-wrap: wrap; row-gap: 2px; }
+#card-step.long #step-pos { flex-basis: 100%; margin: 0; }
+#card-step.long #step-next { flex: 1 1 0; justify-content: space-between; }
+@media (hover: hover) { #step-prev:hover, #step-next:hover, #card-close:hover, #card-fold:hover { background: var(--line); } }
+/* the fold chevron: points down while the card is open (it folds or lowers it), up while folded */
+.fold-chev { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--t); }
+#card-fold[aria-expanded="false"] .fold-chev { transform: translateY(2px) rotate(-135deg); }
+.card-head h2 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+/* the quiet lines under the name: other names, the Latin name, where the part belongs, its side */
+.card-meta { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.card-meta p { margin: 0; }
+/* (the other names and the Latin name take a line each; where the part belongs and its side run on as one text) */
+#card-alt, #card-latin { flex: 1 1 100%; }
+#card-place { min-width: 0; }
+.card-meta [hidden] { display: none; }
+#card-alt:empty { display: none; }
+.latin-line i { font-style: italic; color: var(--text); }
+#card-path .sep { margin: 0 5px; opacity: 0.75; }
+#card-path:not(:empty):has(+ #card-facts > :not([hidden]))::after { content: "·"; margin-left: 6px; opacity: 0.75; }
+#card-path:not([hidden]), #card-facts { display: inline; margin: 0 6px 0 0; }
+#card-facts dt { color: var(--muted); }
+#card-facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#card-facts > div { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; margin-right: 6px; }
+#card-facts > div:not(:last-child) dd::after { content: "·"; margin-left: 6px; opacity: 0.75; }
+/* (the group and the side read without their labels; a screen reader still gets them) */
+#card-facts dt.quiet { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 10px; font-size: 13.5px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* the buttons: two in a row, the last one alone takes the row */
+.card-actions { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px; margin-top: 12px; }
+.card-actions[hidden] { display: none; }
+.card-actions button:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) { grid-column: 1 / -1; }
+.card-actions button {
+  min-width: 0; display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px;
+  padding: 4px 8px; border-radius: 12px; background: var(--hover);
+  font-size: 13.5px; font-weight: 500; line-height: 1.25; text-align: left; white-space: normal;
+}
+.card-actions button[hidden] { display: none; }
+.card-actions button[data-wait] { visibility: hidden; }
+.card-actions button svg { flex: none; }
+/* (a label is never cut: one that does not fit its half of the row takes two lines) */
+.card-actions button > span { min-width: 0; overflow-wrap: break-word; }
+/* (and one that needs a little more than its share of the row gets it: "Xem bên trong" stood on two lines where
+   "See inside" stood on one) */
+@media (min-width: 1000px) { .card-actions { grid-template-columns: minmax(max-content, 0.9fr) minmax(max-content, 1.1fr); } }
+@media (min-width: 1000px) and (max-width: 1060px) { .card-actions button { gap: 5px; padding: 4px 6px; } }
+@media (hover: hover) { .card-actions button:hover { background: var(--line); } }
+/* the spread button says "Spread apart" or "Put back" and is always as wide as the longer of the two (data-other
+   holds the word that is not shown: main.js): pressing it neither moves the other buttons nor turns one row into two */
+#btn-apart:not([hidden]) { display: inline-grid; grid-template-columns: auto auto; align-content: center; row-gap: 0; }
+#btn-apart::after { content: attr(data-other); grid-column: 2; height: 0; overflow: hidden; visibility: hidden; }
+/* "Spread apart" on: "Put back", drawn in the selection colour */
+#btn-apart[aria-pressed="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); box-shadow: inset 0 0 0 1.5px var(--hl); }
+/* the jump chips: one tap opens a section of the card and brings it into view */
+/* (they share the whole row, so each word has the same room at its sides: 10 px like a layer's chip from the 356 px
+   card on (js/main.js cardWidth), with the words at 13 px, 14 px where the card or the phone is wider. The relations'
+   count stands at the section's own head, not in its chip) */
+#card-tabs { flex: none; display: flex; flex-wrap: wrap; gap: 8px 4px; margin-top: 12px; padding-bottom: 10px; }
+#card-tabs .tab-count { display: none; }
+#card-tabs[hidden] { display: none; }
+#card-tabs button {
+  flex: 1 1 auto; position: relative; min-width: 44px; min-height: 36px; padding: 0 6px; border-radius: 18px;
+  font-size: clamp(13px, calc(13px + (var(--card-w, 356px) - 356px) / 16), 14px); font-weight: 650; white-space: nowrap; background: transparent; box-shadow: inset 0 0 0 1px var(--line);
+}
+/* 44 px to the finger */
+#card-tabs button::after { content: ""; position: absolute; inset: -4px 0; }
+#card-tabs button[aria-selected="true"] { background: var(--on-bg); color: var(--on-text); box-shadow: none; }
+.tab-count { margin-left: 2px; font-weight: 500; opacity: 0.75; }
+/* the sections scroll; the name, the buttons and the chips stay */
+#card-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--card-pad)); padding: 0 var(--card-pad); border-top: 1px solid var(--line);
+  /* the room of a scrollbar is kept whether one shows or not: the text never rewraps when it comes or goes */
+  scrollbar-gutter: stable;
+}
+/* a slim scrollbar in the panels on a laptop (touch screens draw their own; older Safari ignores this) */
+#card-body, #display-menu, #parts-tree, .my-notes-body, #speed { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+/* the overview, then the other sections (side by side on a wide sheet: see upright) */
+.card-main, .card-side { min-width: 0; }
+/* (--tail: the room left free under the last sections, so that each heading can come up to the top: card.js scrollToTab) */
+.card-side { margin: 0 calc(-1 * var(--card-pad)); padding: 0 var(--card-pad) var(--tail, 0px); border-top: 1px solid var(--line); }
+.card-side:empty { display: none; }
+.card-sec { margin: 0 calc(-1 * var(--card-pad)); padding: 0 var(--card-pad); }
+.card-sec + .card-sec { border-top: 1px solid var(--line); }
+.card-sec[hidden] { display: none; }
+.sec-head {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0 2px; border-radius: 10px;
+  text-align: left; font-size: 15px; font-weight: 700; background: transparent;
+}
+h3.sec-head { margin: 0; }
+.sec-head .chev-i { flex: none; width: 8px; height: 8px; margin: 0 6px 0 5px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform var(--t); color: var(--muted); }
+.sec-head[aria-expanded="true"] .chev-i { transform: translateY(-2px) rotate(45deg); }
+.sec-n { margin-left: auto; padding: 1px 8px; border-radius: 10px; background: var(--hover); font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sec-n:empty { display: none; }
+.sec-panel { padding: 0 0 12px; }
+.sec-panel[hidden] { display: none; }
+/* a group's card: one section, no heading */
+#card.group-card .sec-head { display: none; }
+#card.group-card .sec-panel { padding-top: 12px; }
+/* the overview's sentences as a list; the clinical ones under their own small heading */
+.section-lines { margin: 0 0 10px; padding-left: 18px; }
+.section-lines li { margin: 0 0 7px; }
+.section-lines li::marker { color: var(--hl); }
+.section-lines-k { margin: 12px 0 6px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.section-lines-k + .section-lines li::marker { color: var(--muted); }
+/* a muscle's facts, each kind under its label */
+.fact-table { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; }
+.fact-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 9px 12px; }
+.fact-row + .fact-row { border-top: 1px solid var(--line); }
+.fact-row dt { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.fact-row dd { margin: 0; }
+.fact-row dd p { margin: 0; overflow-wrap: break-word; }
+.fact-row dd p + p { margin-top: 5px; }
+/* folded (wide): a box of the head and the buttons at the top right of the stage */
+#card.folded {
+  top: calc(var(--safe-t) + 10px); bottom: auto; right: calc(var(--safe-r) + 12px); width: min(var(--card-w, 340px), 340px);
+  padding: 10px 12px 12px 14px; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+#card.folded #card-body, #card.folded #card-tabs, #card.folded .card-meta, #card.folded #keep-hint { display: none; }
+/* the handle exists only on the sheet (upright) */
+#sheet-handle { display: none; }
+/* "Spread apart": the arrows that slide the selected part, over the model and under every panel */
+#rails { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+#rails button {
+  position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none;
+  background: var(--panel-solid); color: var(--text); border: 0; box-shadow: inset 0 0 0 2px var(--hl), var(--shadow);
+  will-change: transform;
+}
+#rails .rail-arrow, #rails .rail-home { width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+#rails .rail-arrow { cursor: grab; }
+#rails .rail-arrow.held { cursor: grabbing; background: color-mix(in srgb, var(--hl) 30%, var(--panel-solid)); }
+/* at the end of its rail: fainter */
+#rails .rail-arrow.end svg { opacity: 0.55; }
+/* "back in place": a small round button beside the arrow, the same size and look (a return arrow) */
+#rails .rail-home { cursor: pointer; }
+#rails .rail-home:active { background: color-mix(in srgb, var(--hl) 30%, var(--panel-solid)); }
+#rails button[hidden] { display: none; }
+/* the floating "Put back": while parts are off their home and the card shows no "Put back" of its
+   own (placed by main.js, clear of the panels; the arrows keep clear of it) */
+#btn-putback {
+  position: absolute; left: 0; top: 0; z-index: 9; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 16px 0 12px; border-radius: 24px; white-space: nowrap; font-weight: 600;
+  background: var(--panel-solid); color: var(--text); box-shadow: inset 0 0 0 2px var(--hl), var(--shadow);
+}
+#btn-putback svg { flex: none; }
+#btn-putback:active { background: color-mix(in srgb, var(--hl) 30%, var(--panel-solid)); }
+#card-tip { margin-top: 10px; }
+/* the quiet line under the sections (how to keep several parts; opens the parts list) */
+#keep-hint {
+  flex: none; display: block; width: 100%; min-width: 0; min-height: 36px; margin-top: 4px; padding: 4px 2px;
+  text-align: left; font-size: 13px; line-height: 1.35; color: var(--muted); background: transparent; border-radius: 6px;
+}
+#keep-hint[hidden] { display: none; }
+@media (hover: hover) { #keep-hint:hover { background: transparent; color: var(--text); text-decoration: underline; } }
+/* a touch screen has no hover: the line is always underlined there, so it reads as something to
+   tap, and it is as tall as the other buttons of the card */
+@media (hover: none), (pointer: coarse) { #keep-hint { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; } }
+
+/* ---- Display menu: beside its button at the foot of the rail (placed by menu.js) ---- */
 #display-menu {
   position: absolute; z-index: 30; top: 70px; right: 12px; width: 320px;
   display: flex; flex-direction: column; gap: 4px; padding: 8px;
   background: var(--panel-solid); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  animation: rise var(--t) ease-out;
+  animation: pop-in var(--t-pop) var(--ease-out);
 }
+/* (the frame rate, the reload button and the Display button in the rail: see the rail) */
+/* the languages: a small menu beside the rail's language button; the one in use is ticked */
+#lang-menu { position: absolute; z-index: 30; left: 72px; bottom: 12px; width: 232px; display: flex; flex-direction: column; gap: 4px; padding: 8px; background: var(--panel-solid); animation: pop-in var(--t-pop) var(--ease-out); }
+#lang-menu .menu-label { margin: 4px 0 2px; }
+#lang-seg { display: flex; flex-direction: column; gap: 2px; }
+#lang-seg button {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px 0 12px;
+  text-align: left; font-size: 15px; background: transparent; color: var(--text);
+}
+#lang-seg .lang-name { flex: 1 1 auto; min-width: 0; }
+#lang-seg .lang-code { flex: none; font-size: 12px; font-weight: 650; letter-spacing: 0.03em; color: var(--muted); }
+#lang-seg .lang-tick { flex: none; color: var(--hl-ink); visibility: hidden; }
+#lang-seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--hl) 12%, transparent); color: var(--hl-ink); font-weight: 650; }
+#lang-seg button[aria-pressed="true"] .lang-code { color: inherit; }
+#lang-seg button[aria-pressed="true"] .lang-tick { visibility: visible; }
+@media (hover: hover) { #lang-seg button:not([aria-pressed="true"]):hover { background: var(--hover); } }
 .menu-row { display: flex; flex-direction: column; gap: 4px; padding: 4px 2px; }
 .menu-label { padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.menu-note { margin: 2px 6px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
 #display-menu .seg { display: flex; box-shadow: none; background: var(--hover); white-space: normal; }
 #display-menu .seg button { flex: 1 1 auto; padding: 4px 8px; line-height: 1.25; }
 .menu-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0 8px; text-align: left; }
@@ -160,108 +603,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 #menu-version { margin: 4px 10px 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 #display-menu .menu-row:last-of-type { padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 
-/* ---- name card: the whole right side (wide), a sheet at the bottom (upright); placed on its own ---- */
-#card {
-  position: absolute; z-index: 10;
-  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 12px);
-  /* a third of the screen, like the review panel (his ask, 2026-12-16): the model keeps the other two thirds */
-  width: max(320px, calc((100vw - var(--safe-l) - var(--safe-r)) / 3 - 12px));
-}
-/* the card never grows past its place: its middle (facts and memory tip) scrolls, name and buttons stay */
-#card {
-  padding: 12px 12px 12px 16px; animation: rise var(--t) ease-out;
-  min-height: 0; overflow: hidden; display: flex; flex-direction: column;
-}
-#card .card-head, #card .card-actions { flex: none; }
-#card-body {
-  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  -webkit-overflow-scrolling: touch; margin-right: -6px; padding-right: 6px;
-  /* the room of a scrollbar is kept whether one shows or not: the text never rewraps when it
-     comes or goes (it stayed, with "More" cut, after the parts list was closed) */
-  scrollbar-gutter: stable;
-}
-/* a slim scrollbar in the panels on a laptop (touch screens draw their own; older Safari ignores this) */
-#card-body, #display-menu, #parts-tree, .my-notes-body, #speed { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
-/* folded (wide): a box of the head, the buttons and the line under them, at the top of the right side */
-#card.folded { bottom: auto; }
-#card.folded #card-body { display: none; }
-/* the handle exists only on the sheet (upright) */
-#sheet-handle { display: none; }
-.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.card-title { flex: 1 1 auto; min-width: 0; cursor: pointer; }
-.card-head .icon { flex: none; }
-/* the fold chevron: points down while the card is open (it folds or lowers it), up while folded */
-.fold-chev { width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--t); }
-#card-fold[aria-expanded="false"] .fold-chev { transform: translateY(2px) rotate(-135deg); }
-#card-fold { color: var(--muted); }
-.card-head h2 { margin: 6px 0 2px; font-size: 19px; font-weight: 650; line-height: 1.25; }
-#card-alt { margin: 0 0 6px; font-size: 13.5px; }
-#card-latin { margin: 0 0 6px; font-size: 13.5px; }
-.latin-line i { font-style: italic; }
-#card-facts, .facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 6px 0 10px; font-size: 13.5px; }
-#card-facts { font-size: 15px; margin-bottom: 0; }
-#card-facts dt, .facts dt { color: var(--muted); }
-#card-facts dd, .facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
-.card-actions { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
-/* the gap above the buttons sits outside the scrolling middle, so a card squeezed by a few px
-   does not get a scrollbar for nothing but a margin */
-#card .card-actions { margin-top: 10px; }
-/* the four buttons: two rows of two (wide); one row of four on the sheet when they fit (main.js) */
-#card .card-actions { display: grid; grid-template-columns: 1fr 1fr; }
-#card .card-actions button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 4px 8px;
-  line-height: 1.25; white-space: nowrap;
-}
-#card .card-actions button svg { flex: none; }
-/* the spread's slider, under the buttons while spread (touch: a tall thumb, the whole row a target) */
-#spread-amount { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 44px; flex: none; }
-#spread-amount[hidden] { display: none; }
-#spread-amount .spread-amount-word { flex: none; color: var(--muted); }
-#spread-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: #6FD3F2; touch-action: pan-x; }
-#spread-value { flex: none; min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
-/* "Spread apart" on: "Put back", drawn in the selection colour */
-#btn-apart[aria-pressed="true"] { background: rgba(111, 211, 242, 0.16); color: var(--text); box-shadow: inset 0 0 0 2px #6FD3F2; }
-:root[data-theme="light"] #btn-apart[aria-pressed="true"] { background: rgba(10, 120, 170, 0.1); box-shadow: inset 0 0 0 2px #0A78AA; }
-/* "Spread apart": the arrows that slide the selected part, over the model and under every panel */
-#rails { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
-#rails button {
-  position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none;
-  background: var(--panel-solid); color: var(--text); border: 0; box-shadow: inset 0 0 0 2px #6FD3F2, var(--shadow);
-  will-change: transform;
-}
-:root[data-theme="light"] #rails button { box-shadow: inset 0 0 0 2px #0A78AA, var(--shadow); }
-#rails .rail-arrow, #rails .rail-home { width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
-#rails .rail-arrow { cursor: grab; }
-#rails .rail-arrow.held { cursor: grabbing; background: rgba(111, 211, 242, 0.3); }
-/* at the end of its rail: fainter, still 3:1 or more on both backgrounds (dark 5.1, light 3.75) */
-#rails .rail-arrow.end svg { opacity: 0.55; }
-/* "back in place": a small round button beside the arrow, the same size and look (a return arrow) */
-#rails .rail-home { cursor: pointer; }
-#rails .rail-home:active { background: rgba(111, 211, 242, 0.3); }
-#rails button[hidden] { display: none; }
-/* the floating "Put back": while parts are off their home and the card shows no "Put back" of its
-   own (placed by main.js, clear of the panels; the arrows keep clear of it) */
-#btn-putback {
-  position: absolute; left: 0; top: 0; z-index: 9; display: inline-flex; align-items: center; gap: 8px;
-  min-height: 48px; padding: 0 16px 0 12px; border-radius: 24px; white-space: nowrap; font-weight: 600;
-  background: var(--panel-solid); color: var(--text); box-shadow: inset 0 0 0 2px #6FD3F2, var(--shadow);
-}
-#btn-putback svg { flex: none; }
-:root[data-theme="light"] #btn-putback { box-shadow: inset 0 0 0 2px #0A78AA, var(--shadow); }
-#btn-putback:active { background: rgba(111, 211, 242, 0.3); }
-#card-tip { margin-top: 10px; }
-/* the quiet line under the buttons (how to keep several parts; opens the parts list); with the
-   buttons, it never scrolls away */
-#keep-hint {
-  flex: none; display: block; width: 100%; min-width: 0; min-height: 36px; margin-top: 4px; padding: 4px 2px;
-  text-align: left; font-size: 13px; line-height: 1.35; color: var(--muted); background: transparent; border-radius: 6px;
-}
-@media (hover: hover) { #keep-hint:hover { background: transparent; color: var(--text); text-decoration: underline; } }
-/* a touch screen has no hover: the line is always underlined there, so it reads as something to
-   tap, and it is as tall as the other buttons of the card */
-@media (hover: none), (pointer: coarse) { #keep-hint { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; } }
-
 /* ---- memory tip (name card and parts list) ---- */
 .tip {
   --tip-tint: rgba(255, 210, 63, 0.08); --tip-edge: rgba(255, 210, 63, 0.55); --tip-ink: #FFD23F;
@@ -281,59 +622,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 .tip-toggle .chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--t); }
 .tip-toggle[aria-expanded="true"] .chev { transform: rotate(225deg) translate(-1px, -1px); }
-/* in the parts list: smaller, the bulb in front of the hook */
-.card-actions button { background: var(--hover); flex: 1 1 auto; }
-@media (hover: hover) { .card-actions button:hover { background: var(--line); } }
 
-/* ---- parts tab (left edge) and drawer (placed by main.js: --tab-top, --drawer-top ...) ---- */
-#parts-tab {
-  position: absolute; z-index: 13;
-  left: calc(var(--safe-l) + var(--tab-left, 0px)); top: var(--tab-top, calc(50% - 74px));
-  width: 48px; height: 148px; min-width: 48px; padding: 10px 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  background: var(--panel); border: 1px solid var(--line); border-left: 0; border-radius: 0 14px 14px 0;
-  box-shadow: var(--shadow); touch-action: none;
-}
-#parts-tab.open { background: var(--panel-solid); }
-#parts-tab .tab-ico { flex: none; }
-/* the word reads from bottom to top */
-#parts-tab .tab-word {
-  -webkit-writing-mode: vertical-rl; writing-mode: vertical-rl; transform: rotate(180deg);
-  font-size: 14.5px; font-weight: 600; white-space: nowrap; line-height: 1;
-}
-#parts-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-#parts-tab.compact { height: 100px; }
-#parts-tab.compact .tab-word { display: none; }
-#parts-drawer {
-  position: absolute; z-index: 12;
-  left: var(--safe-l); top: var(--drawer-top, 70px); bottom: max(var(--drawer-bottom, 64px), var(--kb, 0px));
-  width: var(--drawer-w, 300px);
-  display: flex; flex-direction: column; overflow: hidden;
-  background: var(--panel-solid); border: 1px solid var(--line); border-left: 0; border-radius: 0 14px 14px 0;
-  box-shadow: var(--shadow); touch-action: none;
-}
-.drawer-head { flex: none; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); }
-.drawer-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-#drawer-title { margin: 0; font-size: 17px; font-weight: 650; }
-.search {
-  display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-left: 12px; min-height: 46px;
-  border-radius: 10px; background: var(--hover); border: 1px solid var(--line); color: var(--muted);
-}
-.search:focus-within { outline: 2px solid var(--focus); outline-offset: 0; }
-.search svg { flex: none; }
-/* 16 px: a smaller field makes Safari zoom the page when it takes focus */
-#parts-search {
-  flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: none; background: transparent;
-  font: inherit; font-size: 16px; color: var(--text); user-select: text; -webkit-user-select: text; touch-action: manipulation;
-}
-#parts-search::placeholder { color: var(--muted); opacity: 1; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* only the tree scrolls */
-#parts-tree {
-  flex: 1 1 auto; min-height: 0; padding: 4px 6px 10px; overflow-y: auto;
-  overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
-}
-#parts-none { flex: none; margin: 8px 16px 16px; font-size: 15px; }
 /* ONE row for every section and every level:
    [chevron slot 34][colour dot][number chip] name / small second name [count][eye] */
 .tr { display: flex; align-items: center; min-height: 44px; padding-left: calc(var(--lv, 0) * 12px); border-radius: 10px; }
@@ -346,7 +635,9 @@ button:disabled { opacity: 0.45; cursor: default; }
 .tr .chev[aria-expanded="true"] .chev-i { transform: translateY(-2px) rotate(45deg); }
 .tr .num { flex: none; min-width: 26px; margin-right: 8px; padding: 1px 5px; border-radius: 7px; background: var(--hover); text-align: center; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .tr .names { flex: 1 1 auto; min-width: 0; padding: 5px 6px 5px 0; line-height: 1.25; overflow-wrap: break-word; text-align: left; }
-.tr .names .nm { display: block; font-size: 15px; }
+.tr .names .nm { display: block; font-size: 15px; text-wrap: balance; } /* (a name on two lines: about equally long, no "II" or "tay" alone on the second) */
+/* where a very long word may be divided (js/ui.js softName) */
+.soft::before { content: "\00AD"; }
 .tr .names .sub { display: block; font-size: 12px; color: var(--muted); }
 .tr-group .names { cursor: pointer; }
 .tr-group .nm { font-weight: 650; }
@@ -370,7 +661,10 @@ button:disabled { opacity: 0.45; cursor: default; }
 .part-name[aria-pressed] { background: transparent; color: inherit; }
 /* "Hidden" is spoken, not shown: the struck-through muted name and the crossed eye show it */
 .part-name .tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.tr-part.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
+.tr-part.is-hidden .nm, .tr-group.is-hidden .nm { color: var(--muted); text-decoration: line-through; }
+/* every layer off: the line that says so stands where the first row would */
+#parts-off { flex: none; margin: 14px 16px 16px; font-size: 15px; }
+#parts-tree:has(~ #parts-off:not([hidden])) { flex: none; padding: 0; }
 .tr-part.on { background: var(--on-bg); color: var(--on-text); }
 .tr-part.on .eye, .tr-part.on .chev { color: inherit; }
 .tr-part.on .sub { color: inherit; opacity: 0.85; }
@@ -383,20 +677,68 @@ button:disabled { opacity: 0.45; cursor: default; }
 /* the intro: first thing inside an open region or group that has a card. Two lines of the
    card's own text, then a link to each card (44 px to the finger: it reaches up over the text) */
 .intro { margin: 0 8px 4px calc(var(--lv, 0) * 12px + 34px); padding: 7px 10px 2px; border-radius: 4px 10px 10px 4px; border-left: 3px solid var(--line); background: var(--hover); font-size: 13px; line-height: 1.38; }
-.intro .txt { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* (redesign) the sentence is shown whole: cut after two lines with "…" it did not fit its own box */
+.intro .txt { margin: 0; }
 .intro .links { display: flex; flex-wrap: wrap; gap: 0 14px; }
-.intro .lk { min-width: 44px; height: 44px; margin-top: -20px; padding: 0 0 7px; display: inline-flex; align-items: flex-end; font-size: 13px; font-weight: 600; color: var(--focus); text-align: left; background: transparent; }
-.intro .txt[hidden] + .links .lk { margin-top: -12px; }
+/* (the 44 px to tap reach up over the sentence; the link's own box is its text, so a name of two lines never
+   lies over the sentence) */
+.intro .lk { position: relative; min-width: 44px; min-height: 0; padding: 4px 0 7px; display: inline-block; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--focus); text-align: left; background: transparent; }
+.intro .lk::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100%; min-height: 44px; }
 .intro .lk::after { content: "\00a0\203a"; }
+/* several cards (the teeth, the wrist, the ankle): a chip for each. 34 px and 10 px between them: 44 px to the finger,
+   and no chip's area lies over another chip (as lines of text, a tap opened the card of the line below) */
+.intro .links.many { gap: 10px 8px; align-items: center; padding: 6px 0 9px; }
+.intro .links .k { width: 100%; margin-bottom: -5px; font-weight: 600; color: var(--muted); }
+.intro .links .k[hidden] { display: none; }
+.intro .links.many .lk { min-height: 34px; padding: 6px 12px; border-radius: 17px; background: var(--panel-solid); box-shadow: inset 0 0 0 1px var(--line); }
+.intro .links.many .lk::before { inset: -5px -4px; height: auto; min-height: 0; }
 #parts-tree.filtering .tr-group .chev { visibility: hidden; }
 #parts-tree.filtering .tr-group .names { cursor: default; }
 /* (the group eyes are away while searching: the count keeps clear of the edge) */
 #parts-tree.filtering .tr-group .cnt { margin-right: 12px; }
 
+/* ---- the rows in the new frame: closer together sideways (the list is 260 px wide), the selected
+   row in the selection blue, a progress mark in front of each part ---- */
+.tr { padding-left: calc(var(--lv, 0) * 8px); }
+.tr .slot { width: 28px; }
+/* a chevron is 44 px wide to the finger and 28 px in the row: its last 16 px lie over what follows */
+.tr .chev { margin-right: -16px; padding: 0 16px 0 0; }
+.intro { margin-left: calc(var(--lv, 0) * 8px + 28px); }
+.tr .names .nm, .part-name { font-size: 14px; }
+.tr-region .names .nm { font-size: 14.5px; }
+.intro { font-size: 12.5px; }
+.intro .lk, .intro .links .k { font-size: 12.5px; }
+/* the eye: narrower in the row, still 44 px to the finger */
+.tr .eye { position: relative; width: 34px; min-width: 34px; }
+.tr .eye::after { content: ""; position: absolute; inset: 0 -5px; }
+/* a group's own notes: a small note mark with a plus on the row of an open group; a group that has
+   notes shows their number on its row always */
+.tr .tr-gnotes {
+  position: relative; width: 30px; min-width: 0; height: 30px; margin: 7px 0 7px 2px; padding: 0; gap: 0; justify-content: center;
+  border: 0; border-radius: 9px; color: var(--muted); font-size: 12px;
+}
+.tr .tr-gnotes::after { content: ""; position: absolute; inset: -7px -2px -7px -12px; } /* (44 px to the finger: the rest over the count beside it) */
+.tr .tr-gnotes.has { width: auto; padding: 0 6px; gap: 2px; color: var(--hl-ink); background: color-mix(in srgb, var(--hl) 12%, transparent); }
+.tr-group:not(:has(.chev[aria-expanded="true"])) .tr-gnotes:not(.has) { display: none; }
+.tr-part.on { background: var(--hl); color: #fff; }
+#parts-tree .tr.on button:focus-visible { outline-color: #fff; }
+/* the part's colour dot only says something while each bone has its own colour (Display: colour by bone) */
+:root:not([data-look="coded"]) .tr-part .dot { display: none; }
+/* the progress with a part (the review's own numbers): not yet studied, learning, known well */
+.prog { flex: none; display: inline-block; width: 15px; height: 15px; border-radius: 50%; box-shadow: inset 0 0 0 1.6px var(--muted); }
+.prog[hidden] { display: none; }
+.prog[data-prog="wait"], .tr .tr-gnotes[data-wait] { visibility: hidden; }
+.prog[data-prog="learning"] { box-shadow: inset 0 0 0 1.6px var(--hl); background: linear-gradient(90deg, var(--hl) 50%, transparent 50%); }
+.prog[data-prog="known"] { box-shadow: none; background: var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.3 8.3l2.5 2.5 4.9-5.3'/%3E%3C/svg%3E") center / 13px 13px no-repeat; }
+.tr-part .prog { margin-right: 8px; }
+.tr-part.on .prog { box-shadow: inset 0 0 0 1.6px #fff; }
+.tr-part.on .prog[data-prog="learning"] { background: linear-gradient(90deg, #fff 50%, transparent 50%); }
+.tr-part.on .prog[data-prog="known"] { box-shadow: none; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232f6fdf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.3 8.3l2.5 2.5 4.9-5.3'/%3E%3C/svg%3E"); }
+
 /* ---- speed panel ---- */
 #speed {
   position: absolute; z-index: 20;
-  right: calc(var(--safe-r) + 12px); top: calc(var(--bar-b, 62px) + 10px); bottom: calc(var(--safe-b) + 12px);
+  right: calc(var(--safe-r) + 12px); top: calc(var(--safe-t) + 66px); bottom: calc(var(--safe-b) + 12px);
   width: 380px; padding: 10px 12px 12px 16px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
   animation: rise var(--t) ease-out; background: var(--panel-solid);
   user-select: text; -webkit-user-select: text;
@@ -427,23 +769,28 @@ html.t-wait [data-t] { visibility: hidden; }
   pointer-events: none; transition: opacity 300ms;
 }
 .toast.fade { opacity: 0; }
+/* the install card (install_hint.js) keeps to the stage too: beside the rail, clear of the card */
+#install-hint.toast { max-width: min(560px, var(--toast-w, calc(100% - 24px))); }
 /* a notice in both languages: one line each */
 #notice .line { display: block; }
 /* the hint goes above a notice shown at the same time */
 #hint:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
-/* 2026-12-16 (his ask): the first hint sits under the view buttons, larger */
-#hint.under-views { top: var(--hint-top); bottom: auto; left: var(--hint-x); display: flex; align-items: center; gap: 12px;
+/* 2026-12-16 (his ask): the first hint stands by the view buttons, larger (they are at the stage's foot now: above them) */
+#hint.under-views { top: auto; bottom: var(--hint-b, 84px); left: var(--hint-x); display: flex; align-items: center; gap: 12px;
   font-size: 20px; font-weight: 600; line-height: 1.3; padding: 16px 26px 16px 20px; border-radius: 20px; border-width: 2px; }
 #hint.under-views::before { content: ""; flex: none; width: 34px; height: 34px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 12.5V5.6a1.6 1.6 0 0 1 3.2 0v5'/%3E%3Cpath d='M12.7 10.3a1.5 1.5 0 0 1 3 0v1.2'/%3E%3Cpath d='M15.7 11.2a1.5 1.5 0 0 1 3 0v3.6a6.2 6.2 0 0 1-6.2 6.2h-.6a5.4 5.4 0 0 1-4.4-2.3l-2.6-3.6a1.5 1.5 0 0 1 2.4-1.8l2.2 2.4'/%3E%3Cpath d='M6.5 6.5a5 5 0 0 1 9-1'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 12.5V5.6a1.6 1.6 0 0 1 3.2 0v5'/%3E%3Cpath d='M12.7 10.3a1.5 1.5 0 0 1 3 0v1.2'/%3E%3Cpath d='M15.7 11.2a1.5 1.5 0 0 1 3 0v3.6a6.2 6.2 0 0 1-6.2 6.2h-.6a5.4 5.4 0 0 1-4.4-2.3l-2.6-3.6a1.5 1.5 0 0 1 2.4-1.8l2.2 2.4'/%3E%3Cpath d='M6.5 6.5a5 5 0 0 1 9-1'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (max-width: 600px) { #hint.under-views { font-size: 17px; padding: 12px 18px 12px 14px; } #hint.under-views::before { width: 28px; height: 28px; } }
-#hint.under-views:has(~ #notice:not([hidden])) { bottom: auto; }
+#hint.under-views:has(~ #notice:not([hidden])) { bottom: calc(var(--toast-b, 60px) + 76px); }
 #notice.has-action { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 16px; }
 #notice.has-action button { flex: none; white-space: nowrap; background: var(--on-bg); color: var(--on-text); border-radius: 999px; min-height: 40px; }
 .loading {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5;
+  /* in the middle of the stage */
+  position: absolute; left: calc((var(--stage-l, 64px) + 100% - var(--stage-r, 0px)) / 2); top: 50%; transform: translate(-50%, -50%); z-index: 5;
   color: var(--muted); font-size: 15px; pointer-events: none; transition: opacity 250ms;
+  /* (on a small pill of its own: no words stand bare on the page background, whatever picture it may carry) */
+  padding: 8px 16px; border-radius: 20px; background: var(--panel); white-space: nowrap;
 }
 .loading.gone { opacity: 0; }
 #no3d {
@@ -458,116 +805,146 @@ html.t-wait [data-t] { visibility: hidden; }
 #no3d .no3d-retry { margin-top: 6px; background: var(--on-bg); color: var(--on-text); border-radius: 999px; padding: 0 20px; }
 .no3d-retry-alt { font-weight: normal; opacity: 0.8; }
 .no3d-retry-main { font-weight: 600; }
-html.no3d #topbar, html.no3d #display-menu, html.no3d #parts-tab, html.no3d #parts-drawer, html.no3d #card, html.no3d .loading, html.no3d #hint { display: none; }
+html.no3d #display-menu, html.no3d #parts-drawer, html.no3d #card, html.no3d .loading, html.no3d #hint { display: none; }
 #selftest { position: absolute; left: 0; bottom: 0; max-width: 40vw; max-height: 30vh; overflow: auto; font-size: 10px; z-index: 60; background: var(--panel-solid); margin: 0; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* ---- how menus come and go (redesign), in one place ----
+   A menu grows out of the corner at its button and fades in (pop-in; --pop-o: that corner, set by the code that
+   places it), and fades out when it closes. Only opacity and transform move, for 160 ms at most: the browser
+   does that without laying out or painting the page again, and the 3D view is not asked for a frame.
+   - A menu that is hidden and shown (the Display menu, the regions, the languages) fades out by a transition
+     that keeps it on screen until it ends (transition-behavior: allow-discrete; Safari 18, Chrome 117). An
+     older browser closes it at once, as before. The page's own logic sees it closed at once either way.
+   - A popup that is taken off the page (the note page's strips and menus: js/ui.js leave) plays pop-out first.
+   prefers-reduced-motion turns all of it off (the rule below). */
+:root { --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --t-pop: 160ms; --t-out: 110ms; }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97); } }
+#display-menu, #section-list, #lang-menu { transform-origin: var(--pop-o, 0 0); }
+@supports (transition-behavior: allow-discrete) {
+  #display-menu, #section-list, #lang-menu {
+    transition: opacity var(--t-out) var(--ease-in), transform var(--t-out) var(--ease-in), display var(--t-out) allow-discrete;
+  }
+  /* (animation: none: a menu closed while it is still coming in goes at once. A browser starts no fade
+     out of a running animation, and without this it would come in to the end and then vanish.) */
+  #display-menu[hidden], #section-list[hidden], #lang-menu[hidden] { animation: none; opacity: 0; transform: scale(0.97); pointer-events: none; }
+}
+.pop-out { animation: pop-out var(--t-out) var(--ease-in) forwards !important; pointer-events: none !important; }
+/* the look changes (light, dark): every colour at once, in one frame. The short fades of single buttons and
+   panels are off for it (main.js applyTheme sets html.look-flip for two frames); the switch's knob is the one
+   thing that moves. */
+html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.look-flip ::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* a section switch is a navigation: browsers that can, fade between the two pages themselves (the cover in
    index.html is the same picture on both sides); the others ignore the rule */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 
-/* ---- upright: every window that is not wide; wide = (min-width: 900px) and (min-aspect-ratio: 1/1),
-   the same string as WIDE in main.js ---- */
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .brand { padding: 4px 10px; min-width: 60px; }
-  .brand h1 { font-size: 17px; }
-  #tri-count { display: none; }
-  #views button { padding: 0 9px; }
-  /* under 810 px: icons only; Reset and Display keep their names for screen readers (aria-label).
-     From 810 px (the iPad held upright) both words fit beside their icons in one row, in both
-     languages. */
-  @media (max-width: 809px) {
-    #views .reset-word, #btn-display .display-word { display: none; }
-    #btn-display { padding: 0; width: 52px; justify-content: center; }
+/* ---- upright: every window that is not wide, WIDE in main.js being
+   (min-width: 900px) and (min-aspect-ratio: 1/1), (min-width: 600px) and (max-height: 480px) ---- */
+@media (max-width: 599px), (max-width: 899px) and (min-height: 481px), (max-aspect-ratio: 999/1000) and (min-height: 481px) {
+  /* the parts list lies over the stage: from the top down to the sheet (main.js: --drawer-bottom) */
+  #parts-drawer {
+    bottom: max(var(--drawer-bottom, 0px), var(--kb, 0px)); border-bottom: 1px solid var(--line);
+    border-radius: 0 0 16px 0; box-shadow: var(--shadow);
   }
-  @media (min-width: 810px) { #btn-display { padding: 0 12px; } }
-  /* with the reload button in the bar (Home Screen app) Display is an icon here, so the title keeps its room */
-  #btn-reload:not([hidden]) + #btn-display .display-word { display: none; }
-  html.standalone #views button { padding: 0 7px; }
-  #btn-reload:not([hidden]) + #btn-display { padding: 0; width: 52px; justify-content: center; }
-  .seg button { padding: 0 10px; }
-  /* the card is a sheet at the bottom, 36 px up (the corner strip is under it); main.js sets its
-     height (peek, half, tall: each at most what its content needs) */
+  #tree-legend { padding-bottom: 8px; }
+  /* the views at the stage's left, Reset at its right */
+  #stage-foot { align-items: stretch; }
+  #views { justify-content: space-between; }
+  #spread-amount { align-self: center; }
+  /* the list's chip stands with the search button, at the right */
+  #topbar #stage-search { order: 4; }
+  #topbar #parts-tab { order: 5; }
+  /* the card is a sheet at the bottom, beside the rail; main.js sets its height (peek, a third,
+     tall: each at most what its content needs) */
   #card {
-    left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); width: auto;
-    top: auto; bottom: calc(var(--safe-b) + 36px); max-height: none;
-    padding: 0 16px 10px; border-radius: 18px 18px 14px 14px; overflow: visible; background: var(--panel-solid);
+    --card-pad: 16px;
+    left: calc(var(--safe-l) + var(--rail-w)); right: 0; top: auto; bottom: 0; width: auto; max-height: none;
+    padding: 0 calc(var(--safe-r) + 16px) calc(var(--safe-b) + 10px) 16px;
+    border-left: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.14); overflow: visible;
   }
-  /* the grab handle: a short bar in a 44 px strip; the handle and the head move the sheet */
+  /* the grab handle: a short bar in its strip; the handle and the head move the sheet */
   #sheet-handle {
     display: flex; align-items: center; justify-content: center; flex: none;
-    width: 100%; min-height: 44px; height: 44px; padding: 0; border-radius: 14px 14px 0 0;
+    width: 100%; min-height: 24px; height: 24px; padding: 0; border-radius: 18px 18px 0 0; background: transparent;
     touch-action: none; cursor: grab;
   }
-  /* 6 px between the handle's strip and the chevron and the X under it */
-  #card .card-head .icon { margin-top: 6px; }
-  #sheet-handle .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--muted); opacity: 0.7; }
+  #sheet-handle .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--muted); opacity: 0.6; }
+  /* 6 px between the grab strip and the X and chevron: a press on the strip never lands on them */
+  #card .card-head { padding-top: 6px; }
   @media (hover: hover) { #sheet-handle:hover { background: transparent; } }
-  #card .card-head { touch-action: none; }
+  /* the head in one row: the name, the stepper, the chevron, the X */
+  .card-head, .card-head:has(#card-step[hidden]) {
+    grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "title step fold close";
+    row-gap: 0; padding-bottom: 4px; touch-action: none;
+  }
+  .card-head:has(#card-step[hidden]) #card-fold { display: inline-grid; }
+  #card-fold { align-self: center; }
   #card .card-head .card-title { cursor: grab; }
-  /* peek: the handle, the head, the buttons and the line under them; no body */
-  #card.peek #card-body { display: none !important; }
-  /* a sheet at least 700 px wide: facts left, memory tip right, scrolling together */
-  #card.two-col #card-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; align-content: start; }
-  #card.two-col #card-tip { margin-top: 6px; }
+  #step-next { max-width: 200px; }
+  /* the quiet lines in one row */
+  .card-meta { margin-top: 0; }
+  #card-alt, #card-latin { flex: 0 1 auto; margin-right: 12px; }
+  /* the buttons in one row; two rows of three when a label does not fit (main.js) */
+  .card-actions { display: flex; flex-wrap: nowrap; gap: 6px; margin-top: 10px; }
+  .card-actions button { flex: 1 1 auto; justify-content: center; padding: 4px 6px; font-size: 14px; white-space: nowrap; }
+  /* (the sign and the word stay together in the button's middle) */
+  #btn-apart > svg { justify-self: end; }
+  #btn-apart > span { justify-self: start; }
+  #btn-apart::after { grid-column: 1 / -1; padding-left: 24px; }
+  .card-actions.fit-test button { flex: 0 0 auto; }
+  .card-actions.two-rows { flex-wrap: wrap; }
+  .card-actions.two-rows button { flex: 1 1 calc(33.333% - 4px); }
+  /* peek: the handle, the head and the buttons; no body */
+  #card.peek #card-body, #card.peek #card-tabs, #card.peek .card-meta, #card.peek #keep-hint { display: none !important; }
   /* sizes for the heights are read with the body at its natural size */
   #card.measuring { height: auto !important; }
   #card.measuring #card-body { flex: none; overflow: visible; }
-  /* the four buttons in one row; two rows of two when a label does not fit (main.js) */
-  #card .card-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #card .card-actions.two-rows { grid-template-columns: 1fr 1fr; }
+  #card.measuring .card-side { padding-bottom: 0; }
   /* while it is dragged up, the sheet's colour reaches down to its resting bottom */
-  #card::after {
-    content: ""; display: none; position: absolute; left: -1px; right: -1px; top: calc(100% - 14px);
-    background: var(--panel-solid); border: 1px solid var(--line); border-top: 0; pointer-events: none;
-  }
-  #card.dragging.drag-up::after { display: block; height: calc(var(--sheet-under, 0px) + 14px); }
+  #card::after { content: ""; display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--panel-solid); pointer-events: none; }
+  #card.dragging.drag-up::after { display: block; height: var(--sheet-under, 0px); }
   /* (no rule may change the card's animation while it is dragged: when such a rule goes, on the
      release, the entrance animation starts again from opacity 0 and the sheet blinks) */
   #card.settling { transition: transform 160ms ease-out; }
   /* comfortable line length across the wide card */
   .tip-hook, .tip-more { max-width: 62ch; }
-  #speed { left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); width: auto; top: auto; bottom: calc(var(--safe-b) + 36px); max-height: min(52%, calc(100% - var(--bar-b, 62px) - 140px)); }
-}
-/* phones (not a target): the view row may wrap onto a second line */
-@media (max-width: 699px) {
-  #topbar { grid-template-columns: minmax(60px, 1fr) auto; row-gap: 6px; }
-  #views { grid-column: 1 / -1; grid-row: 2; justify-self: center; max-width: 100%; flex-wrap: wrap; justify-content: center; margin: 0; }
-}
-
-/* ---- bottom left corner: credits link and frame-rate readout ---- */
-#corner {
-  position: absolute; z-index: 10;
-  left: calc(var(--safe-l) + 12px); bottom: calc(var(--safe-b) + 17px);
-  display: flex; align-items: center; gap: 4px;
-  pointer-events: none;
-}
-#credits-link {
-  pointer-events: auto;
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; padding: 0 12px; border-radius: 10px;
-  font-size: 13.5px; color: var(--muted); text-decoration: none;
-  touch-action: manipulation; transition: background-color var(--t), color var(--t);
-}
-#credits-link svg { flex: none; }
-@media (hover: hover) { #credits-link:hover { color: var(--text); background: var(--hover); text-decoration: underline; } }
-#credits-link:focus { outline: none; }
-#credits-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; color: var(--text); }
-/* frame rate while the model moves (see FpsMeter in viewer.js); dimmed between movements; it
-   never takes a touch, so a drag can start on it */
-#fps {
-  flex: none; min-width: 68px; padding: 3px 8px; border-radius: 8px;
-  font-size: 12.5px; line-height: 1.3; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap;
-  color: var(--muted); background: var(--panel); border: 1px solid var(--line);
-  transition: background-color var(--t), border-color var(--t);
-}
-#fps.live { color: var(--text); }
-html.no3d #corner { display: none; }
-/* upright: a strip at the very bottom, under the card */
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  #corner { bottom: calc(var(--safe-b) + 1px); left: calc(var(--safe-l) + 10px); }
-  #credits-link { min-height: 32px; padding: 0 10px; font-size: 13px; }
+  /* The sheet scrolls as one (bug sweep 2026-12-19, the owner's pick: "keep a third"): the handle and
+     the name stay on top, everything else scrolls under them. During a drag the sheet does not scroll
+     (the strip under a sheet dragged up must show). */
+  #card:not(.peek):not(.measuring):not(.dragging) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+  /* (where it stands is set by the app: Chromium, unlike an iPad, would move it when the way back appears above the name) */
+  #card { overflow-anchor: none; }
+  /* (2026-12-21, person: "you remove the blue highlight". A solid sheet that scrolls made Chromium count the 3D
+     picture above it as covered and leave its top undrawn after a pick: the picked bone and its blue outline
+     vanished. A sheet a hair short of solid (0.4%, the same colour to the eye), and its sticky top rows, are not counted as covering.) */
+  #card:not(.peek):not(.measuring):not(.dragging), #card:not(.peek):not(.measuring):not(.dragging) :is(#sheet-handle, .card-head, #card-tabs) { background-color: color-mix(in srgb, var(--panel-solid) 99.6%, transparent); }
+  #card:not(.peek):not(.measuring) #card-body { flex: none; min-height: auto; overflow: visible; }
+  #card:not(.peek) #sheet-handle, #card:not(.peek) .card-head, #card:not(.peek) #card-tabs { position: sticky; z-index: 3; background: var(--panel-solid); }
+  /* (over the sheet's whole width: at its two edges the rules and words scrolling under them showed) */
+  #card:not(.peek) :is(#sheet-handle, .card-head, #card-tabs) { margin-left: calc(-1 * var(--card-pad)); margin-right: calc(-1 * var(--card-pad)); }
+  #card:not(.peek) :is(.card-head, #card-tabs) { padding-left: var(--card-pad); padding-right: var(--card-pad); }
+  #card:not(.peek) #sheet-handle { top: 0; width: calc(100% + 2 * var(--card-pad)); }
+  #card:not(.peek) .card-head { top: var(--sh-handle, 24px); }
+  /* what is brought into view (a menu that opens in a section, a row that takes the focus) stops under
+     them, not behind them: the title of "New notes page" stood behind the chips */
+  #card:not(.peek) { scroll-padding-top: calc(var(--sh-handle, 24px) + var(--sh-head, 0px) + var(--sh-tabs, 0px) + 6px); }
+  /* (one column: the chips stay under the name while the sections scroll) */
+  #card:not(.peek) #card-tabs { top: calc(var(--sh-handle, 24px) + var(--sh-head, 0px)); margin-top: 0; padding-top: 12px; }
+  /* a sheet at least 700 px wide: the overview on the left, the other sections on the right (the
+     first of them open); no chips, the sections' own headings do their job */
+  /* (the sheet is as wide as the window) */
+  #card-tabs button { font-size: clamp(13px, calc(13px + (100vw - 360px) / 15), 14px); }
+  #card.two-col #card-tabs { display: none; }
+  #card.two-col #card-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: stretch; margin: 12px -16px 0; padding: 0; }
+  #card.two-col .card-main { padding: 12px 16px 0; }
+  #card.two-col .card-main .sec-head { display: none; }
+  #card.two-col .card-side { margin: 0; padding: 0 16px; border-top: 0; border-left: 1px solid var(--line); }
+  #card.two-col.no-side #card-body { grid-template-columns: minmax(0, 1fr); }
+  #card.two-col #keep-hint { margin-top: 0; }
+  #speed { left: calc(var(--safe-l) + var(--rail-w) + 10px); right: calc(var(--safe-r) + 10px); width: auto; top: auto; bottom: calc(var(--safe-b) + 10px); max-height: min(52%, calc(100% - 150px)); }
 }
 
 /* ---- a forced-colours (high contrast) theme: the states drawn only with a background get the
@@ -585,31 +962,12 @@ html.no3d #corner { display: none; }
   #parts-tree .tr.on button:focus-visible { outline-color: HighlightText; }
 }
 
-/* ---- section switch, in the top bar and the parts drawer ---- */
-.brand { min-width: 96px; max-width: 100%; padding: 3px; }
-#section-btn {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  min-height: 44px; width: 100%; min-width: 0; padding: 0 10px;
-}
-#section-btn:focus-visible { outline-offset: -2px; }
-#section-btn[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
-/* name too long for its room (main.js fitTitle): the chevron goes, the name keeps the space */
-#section-btn.tight { gap: 0; }
-#section-btn.tight .section-chevron { display: none; }
-.section-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-/* a name that does not fit on one line takes two, a little smaller (main.js fitTitle) */
-#section-btn.two { padding: 0 4px 0 6px; gap: 5px; }
-#section-btn.two .section-name { white-space: normal; font-size: 15px; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: normal; text-align: left; }
-.section-chevron {
-  flex: none; width: 8px; height: 8px; margin: -4px 2px 0 0;
-  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
-}
-/* ---- the region picker (brief 06 B4): under the title button, placed by menu.js (maxWidth 600) ---- */
+/* ---- the region picker (brief 06 B4): under the region's name in the parts list, placed by menu.js (maxWidth 600) ---- */
 #section-list {
   position: absolute; z-index: 30; left: calc(var(--safe-l) + 12px); top: 70px;
   width: min(600px, calc(100% - var(--safe-l) - var(--safe-r) - 24px));
-  padding: 8px 12px 14px; background: var(--panel-solid);
-  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; animation: rise var(--t) ease-out;
+  padding: 8px 12px 0; background: var(--panel-solid);
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; animation: pop-in var(--t-pop) var(--ease-out);
 }
 html.no3d #section-list { display: none; }
 .picker-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 6px; }
@@ -621,106 +979,93 @@ html.no3d #section-list { display: none; }
 .picker-svg .rg path { stroke-width: 1.5; stroke-linejoin: round; }
 .picker-svg .rg.base path, .picker-svg .rg.soon path { fill: rgba(163, 174, 188, 0.12); stroke: rgba(163, 174, 188, 0.32); }
 .picker-svg .rg.ready path { fill: rgba(239, 228, 200, 0.55); stroke: rgba(239, 228, 200, 0.9); cursor: pointer; }
-.picker-svg .rg.cur path { fill: rgba(110, 193, 255, 0.55); stroke: #6EC1FF; stroke-width: 2.5; }
+.picker-svg .rg.cur path { fill: color-mix(in srgb, var(--hl) 48%, transparent); stroke: var(--hl-ink); stroke-width: 2.5; }
 .picker-svg .rg.line path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
 .picker-svg .rg.line.soon path { stroke: rgba(163, 174, 188, 0.3); stroke-dasharray: 2 5; }
-.picker-hint { margin: 8px 0 0; min-height: 2.7em; font-size: 12px; line-height: 1.35; text-align: center; color: var(--muted); }
+.picker-hint { margin: 8px 0 0; min-height: 2.7em; font-size: 13px; line-height: 1.35; text-align: center; color: var(--muted); }
 .picker-hint.said { color: var(--text); font-weight: 600; }
-.picker-male { margin: 6px 0 0; font-size: 12px; line-height: 1.35; text-align: center; color: var(--muted); }
-.picker-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.picker-group { margin: 10px 8px 2px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.picker-male { margin: 6px 0 0; font-size: 13px; line-height: 1.35; text-align: center; color: var(--muted); }
+.picker-list { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin-right: 4px; } /* (the chosen row ends where the line and the button under it end) */
+.picker-group { margin: 10px 8px 2px; font-size: 13px; font-weight: 650; color: var(--muted); }
 .picker-group:first-child { margin-top: 2px; }
 .picker-row {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 12px; border-radius: 10px;
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 5px 12px; border-radius: 14px;
   text-align: left; font-size: 16px; background: transparent; color: var(--text);
 }
 @media (hover: hover) { .picker-row:not(.cur):not(.soon):hover { background: var(--hover); } }
-.picker-row.cur { background: var(--on-bg); color: var(--on-text); font-weight: 650; }
+.picker-row.cur { background: color-mix(in srgb, var(--hl) 12%, var(--panel-solid)); color: var(--hl-ink); font-weight: 650; box-shadow: inset 0 0 0 1.5px var(--hl); }
 .picker-row.soon { color: var(--muted); cursor: default; }
 .picker-row.said .picker-tag.soon { border-style: solid; color: var(--text); }
-.picker-name { flex: 1 1 auto; min-width: 0; }
-.picker-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex: none; }
-.picker-tag { padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 500; background: var(--hover); }
-.picker-row.cur .picker-tag { background: rgba(0, 0, 0, 0.08); }
+/* the name keeps its line; the layers of a region that has many share two */
+.picker-name { flex: none; }
+.picker-tags { flex: 1 1 0; min-width: 0; margin: 0 -2px; line-height: 1; text-align: right; text-wrap: balance; }
+.picker-tag { display: inline-block; vertical-align: middle; margin: 2px; padding: 2px 8px; border-radius: 99px; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--muted); background: var(--hover); }
+.picker-row.cur .picker-tag { color: inherit; background: color-mix(in srgb, var(--hl) 14%, transparent); }
 .picker-tag.soon { background: transparent; border: 1px dashed var(--line); }
+.picker-dots { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.picker-row.cur .picker-dots { color: inherit; }
 .picker-check { flex: none; width: 18px; text-align: right; }
 /* the region and layer picker (2026-12-17): tick boxes, the layers, the Show button */
 .picker-box { flex: none; width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--muted); display: inline-flex; align-items: center; justify-content: center; }
-.picker-row.cur .picker-box { background: #4EA3F5; border-color: #4EA3F5; }
-.picker-row.cur .picker-box::after { content: '✓'; font-size: 13px; font-weight: 800; color: #0C1220; }
+.picker-row.cur .picker-box { background: var(--hl); border-color: var(--hl); }
+.picker-row.cur .picker-box::after { content: '✓'; font-size: 13px; font-weight: 800; color: #fff; }
 .picker-row.soon .picker-box { border-style: dashed; opacity: 0.6; }
 .picker-layers { margin: 12px 4px 0; padding-top: 10px; border-top: 1px solid var(--line); }
 .picker-layers-head { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
 .picker-layer-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.picker-layer { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 15px; background: var(--hover); color: var(--text); border: 1px solid transparent; cursor: pointer; }
-.picker-layer.on { background: var(--on-bg); color: var(--on-text); font-weight: 650; }
-.picker-layer.off { opacity: 0.55; }
-.picker-layer.soon { background: transparent; border: 1px dashed var(--line); color: var(--muted); cursor: default; }
 .picker-layer-soon::before { content: '· '; }
-.picker-layer-tick:empty { display: none; }
-.picker-layer-note { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); }
-.picker-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 4px 2px; }
+.picker-layer-note { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
+/* (always in reach: with many layers, and on a phone, the picker is longer than the screen; its lines fade out under this one) */
+.picker-foot {
+  position: sticky; z-index: 1; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 -12px; padding: 14px 16px 16px; background: linear-gradient(transparent, var(--panel-solid) 14px);
+}
 .picker-sum { font-size: 14px; color: var(--muted); }
-.picker-go { min-height: 44px; padding: 0 28px; border-radius: 22px; border: none; font: inherit; font-size: 16px; font-weight: 700; background: #4EA3F5; color: #0C1220; cursor: pointer; }
+.picker-go { min-height: 44px; padding: 0 28px; border-radius: 22px; border: none; font: inherit; font-size: 16px; font-weight: 600; background: var(--hl); color: #fff; cursor: pointer; }
+@media (hover: hover) { .picker-go:not(:disabled):hover { background: color-mix(in srgb, var(--hl) 88%, #000); } }
 .picker-go:disabled { opacity: 0.4; cursor: default; }
 :root[data-theme="light"] .picker-svg .rg.ready path { fill: rgba(196, 170, 112, 0.45); stroke: rgba(150, 122, 62, 0.9); }
 :root[data-theme="light"] .picker-svg .rg.base path, :root[data-theme="light"] .picker-svg .rg.soon path { fill: rgba(90, 100, 115, 0.1); stroke: rgba(90, 100, 115, 0.35); }
 :root[data-theme="light"] .picker-svg .rg.line.soon path { stroke: rgba(90, 100, 115, 0.4); }
-:root[data-theme="light"] .picker-svg .rg.cur path { stroke: #0A78AA; }
-/* narrow windows: the figure above the list, smaller */
-@media (max-width: 520px) {
-  .picker-body { grid-template-columns: 1fr; }
+:root[data-theme="light"] .picker-svg .rg.cur path { fill: color-mix(in srgb, var(--hl) 48%, transparent); stroke: var(--hl-ink); }
+/* narrow windows: the figure above the list, smaller; a region's layers under its name */
+@media (max-width: 599px) {
+  .picker-body { grid-template-columns: minmax(0, 1fr); }
   .picker-svg { width: 96px; }
+  .picker-hint { min-height: 0; }
+  .picker-list { margin-left: 4px; }
+  .picker-row { flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; }
+  .picker-name { flex: 1 1 calc(100% - 40px); }
+  .picker-tags { flex: 1 1 100%; text-align: left; text-wrap: wrap; padding-left: 30px; }
+  .picker-dots { flex: 1 1 100%; padding-left: 30px; }
 }
-/* the "Region" line of the Parts panel: opens the picker */
-#region-row {
-  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 6px 0 0; padding: 0 12px;
-  border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); text-align: left; font-size: 15px;
-}
-#region-row[aria-expanded="true"] { border-color: #6EC1FF; }
-.region-row-k { flex: none; color: var(--muted); font-size: 13px; }
-.region-row-v { flex: 1 1 auto; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.region-row-c { flex: none; color: var(--muted); font-size: 20px; line-height: 1; }
-/* the layer buttons (two layers or more): on, some hidden (half), off */
-#layer-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; }
-.layer-chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 99px;
-  border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 15px;
-}
-.layer-chip.on, .layer-chip.some { background: var(--on-bg); color: var(--on-text); border-color: transparent; font-weight: 600; }
-.layer-chip.some { background: transparent; color: var(--text); border-color: var(--on-bg); }
-.layer-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
-.layer-chip.on .layer-dot { background: currentColor; }
-.layer-chip.some .layer-dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 /* search results in the other regions, under the tree (which then takes only its own height); #parts-first: those
    of them that go before the tree (what a typed short form stands for, when the tree's rows only share its letters) */
 #parts-drawer.has-other #parts-tree { flex: 0 1 auto; }
-#parts-other, #parts-first { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 8px 12px; }
+#parts-other, #parts-first { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 4px 12px; }
 #parts-first { padding-bottom: 0; }
-.other-head { display: flex; align-items: center; gap: 8px; margin: 10px 4px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.other-head { display: flex; align-items: center; gap: 8px; margin: 10px 8px 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .other-head::before, .other-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* (the name has the row's width and its place stands under it: beside its place a longer name broke into three lines
+   in the narrow list, and one row ran into the next) */
 .other-hit {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px; border-radius: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 8px;
+  width: 100%; min-height: 48px; padding: 6px 8px; border-radius: 10px;
   background: transparent; color: var(--text); text-align: left; font-size: 15px;
 }
 @media (hover: hover) { .other-hit:hover { background: var(--hover); } }
-.other-name { flex: 1 1 auto; min-width: 0; }
-.other-where { flex: none; max-width: 45%; color: var(--muted); font-size: 13px; text-align: right; }
-.other-go { flex: none; color: var(--muted); font-size: 20px; line-height: 1; }
+.other-name { min-width: 0; line-height: 1.3; text-wrap: balance; }
+.other-where { grid-column: 1; min-width: 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.other-go { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); font-size: 20px; line-height: 1; }
 
-/* ---- optional section Overview, using the same card frame ---- */
-#card-tabs { display: flex; flex: none; gap: 2px; margin-bottom: 8px; }
-#card-tabs button { flex: 1 1 0; min-width: 0; padding: 4px 6px; font-size: 15px; background: var(--hover); }
-#card-tabs button[aria-selected="true"] { background: var(--on-bg); color: var(--on-text); }
-#card.folded #card-tabs, #card.peek #card-tabs { display: none; }
-#card.section-card.two-col #card-body { display: block; }
-#card.two-col .section-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+/* ---- the card's Overview section ---- */
 .section-overview h3 { margin: 12px 0 6px; font-size: 15px; }
-.section-overview #card-facts { margin-bottom: 12px; }
 #card-depth { margin: 2px 2px 6px; box-shadow: none; }
 .section-description, .section-fact { margin: 0 0 8px; overflow-wrap: break-word; }
 .section-scale-note { margin: 4px 0 8px; font-size: 0.9em; font-style: italic; color: var(--muted); }
-.section-fact-lines { margin: 10px 0; padding-left: 20px; }
+/* (as the lines above them: the same place, the same dots) */
+.section-fact-lines { margin: 10px 0; padding-left: 18px; }
+.section-fact-lines li::marker { color: var(--hl); }
 .section-card-badge, .tree-name-draft {
   display: inline-block; padding: 1px 6px; border: 1px solid var(--line); border-radius: 8px;
   font-size: 12px; font-weight: 500; color: var(--muted);
@@ -751,7 +1096,6 @@ html.no3d #section-list { display: none; }
   font-size: 13.5px; font-weight: 600; color: var(--tip-ink); background: transparent;
 }
 .tipbox-clean { margin-top: 6px !important; padding-left: 10px; border-left: 2px solid var(--tip-edge); font-size: 14.5px; line-height: 1.42; }
-#card.two-col .section-overview > :only-child { grid-column: 1 / -1; }
 @media (forced-colors: active) {
   #section-list [aria-current="true"], #card-tabs button[aria-selected="true"] {
     forced-color-adjust: none; background: Highlight; color: HighlightText;
@@ -762,45 +1106,6 @@ html.no3d #section-list { display: none; }
 .tr.on .tree-name-draft { color: inherit; }
 .tree-name-draft { flex: none; }
 
-/* ---- layout pass (2026-12-14): one 12 px edge, centred rows, roomier card ---- */
-/* the card's head: the name and its two buttons on one centre line */
-.card-head { align-items: center; min-height: 44px; }
-.card-head h2 { margin: 0; }
-#card-tabs { gap: 6px; margin-bottom: 10px; }
-/* clear space between the name block and the tab row (the owner's ask, 2026-12-15) */
-#card-tabs { margin-top: 14px; }
-/* wide: the card starts level with the parts list */
-#card { top: calc(var(--bar-b, 62px) + 8px); }
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  /* the sheet and the corner strip keep the top bar's 12 px edge */
-  #card { left: calc(var(--safe-l) + 12px); right: calc(var(--safe-r) + 12px); top: auto; bottom: calc(var(--safe-b) + 41px); }
-  #corner { left: calc(var(--safe-l) + 12px); }
-  /* a shorter grab strip (the head under it moves the sheet too), no step between it and the head */
-  #sheet-handle { min-height: 28px; height: 28px; }
-  #card .card-head .icon { margin-top: 0; }
-  /* 6 px between the grab strip and the X and chevron: a press on the strip never lands on them */
-  #card .card-head { padding-top: 6px; }
-  /* Display is an icon up to 900 px: both sides of the bar are then equally wide and the view row
-     stands in the middle of the screen */
-  #views .reset-word, #btn-display .display-word { display: none; }
-  #btn-display { padding: 0; width: 52px; justify-content: center; }
-  #topbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  #views .reset { min-width: 44px; padding: 0; }
-}
-/* a phone: the view row is one full row of seven equal places, never two lines; the card's
-   buttons are words only so all four fit; the parts list lies over the card */
-@media (max-width: 699px) {
-  #topbar { grid-template-columns: minmax(0, 1fr) auto; }
-  #views { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; flex-wrap: nowrap; }
-  #views .views-sep { display: none; }
-  #views button { min-width: 0; padding: 0; font-size: 14px; }
-  #card { padding: 0 12px 10px; }
-  #card .card-actions button { padding: 4px 2px; font-size: 14px; }
-  #card .card-actions button svg { display: none; }
-  #keep-hint { display: none; }
-  #card-tabs button { font-size: 14px; padding: 4px 2px; }
-  #parts-drawer { bottom: max(44px, var(--kb, 0px)); }
-}
 /* 2026-12-17 (his ask): every button with a press-and-hold menu shows it: a small corner triangle
    (as iPadOS marks such buttons) */
 .has-hold { position: relative; }
@@ -829,56 +1134,351 @@ html.no3d #section-list { display: none; }
 .joint-move.is-current { border-color: var(--hl); box-shadow: inset 0 0 0 1px var(--hl); }
 .joint-moves .motion-range { display: block; width: 100%; margin-top: 6px; accent-color: var(--hl); }
 /* a muscle's action on its card (js/motion_ui.js, soft tissue 2026-12-17) */
-.motion-row { margin-top: 10px; padding: 8px 10px; border-top: 1px solid var(--line); }
-.motion-row .motion-name { display: block; color: var(--muted); line-height: 1.4; }
-.motion-row .motion-why { display: block; margin-top: 4px; line-height: 1.4; }
-.motion-controls { display: flex; align-items: center; gap: 10px; margin-top: 4px; min-height: 44px; }
-.motion-play { flex: none; min-height: 44px; min-width: 110px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; color: var(--focus); }
-.motion-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: #E0786C; touch-action: pan-x; }
-.motion-switches { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+.motion-row { margin: 0 0 12px; padding: 10px 14px 12px; border-radius: 12px; background: var(--hover); }
+.motion-row .motion-name { display: block; font-weight: 650; line-height: 1.4; }
+.motion-row .motion-why { display: block; margin-top: 7px; line-height: 1.4; }
+.motion-controls { display: flex; align-items: center; gap: 14px; margin-top: 7px; min-height: 44px; }
+.motion-play { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--hl); color: #fff; font-weight: 600; white-space: nowrap; }
+@media (hover: hover) { .motion-play:hover { background: color-mix(in srgb, var(--hl) 88%, #000); } }
+.motion-play svg { flex: none; }
+/* (both words lie over each other, so the button is as wide as the longer one) */
+.motion-play-words { display: grid; }
+.motion-play-words > span { grid-area: 1 / 1; text-align: left; }
+.motion-play:not(.playing) .at-play, .motion-play.playing .at-rest { visibility: hidden; }
+.motion-more[hidden] { display: none; }
+.motion-range { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; accent-color: var(--hl); touch-action: pan-x; }
+.motion-switches { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; }
 .motion-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-.motion-switch input { width: 22px; height: 22px; accent-color: #E0786C; }
+.motion-switch input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--hl); }
 .motion-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 14px; }
 .motion-key { display: inline-flex; align-items: center; gap: 6px; }
 .motion-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 
-/* the layer toggles in the view (person, 2026-12-17: one tap turns a layer on or off; only they hide a layer) */
-/* (2026-12-22: under the top bar however many rows it takes: in a narrow window, Split View or a phone, the view row is a
-   second row and lay over these buttons. Chips that do not fit in one line go on to the next, whole) */
-#layer-bar { position: absolute; z-index: 9; /* with the 3D view's own controls, under the card, drawer, notes and menus (2026-12-18) */ top: max(calc(var(--safe-t) + 74px), calc(var(--bar-b, 62px) + 12px)); left: calc(var(--safe-l) + 12px); max-width: calc(100% - var(--safe-l) - var(--safe-r) - 24px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 26px; }
-#layer-bar[hidden] { display: none; }
-/* a cut view ("See inside"): what is cut open, and the way back to the model */
-#cut-bar { position: absolute; z-index: 9; top: max(calc(var(--safe-t) + 74px), calc(var(--bar-b, 62px) + 12px)); left: calc(var(--safe-l) + 12px); display: flex; align-items: center; padding: 5px; border-radius: 26px; }
-#cut-bar[hidden] { display: none; }
-/* the open parts panel covers the left edge: the bar moves beside it, so that Close can always be tapped */
-body:has(#parts-drawer:not([hidden])) #cut-bar { left: min(calc(var(--safe-l) + var(--drawer-w, 300px) + 12px), calc(100% - 150px)); }
-#cut-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: var(--on-bg); color: var(--on-text); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
-#card .card-actions #btn-inside { grid-column: 1 / -1; background: var(--hl); color: #fff; font-weight: 650; border-color: transparent; }
-#card .card-actions #btn-inside[hidden] { display: none; }
-.layer-bar-k { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 2px; }
-.layer-bar-chip, .layer-bar-cover { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
-.layer-bar-chip.on, .layer-bar-cover.on { background: var(--on-bg); color: var(--on-text); border-color: transparent; font-weight: 650; }
-.layer-bar-chip .tick:empty, .layer-bar-cover .tick:empty, .layer-bar-cover[hidden] { display: none; }
-.layer-bar-cover { margin-left: 6px; }
-.layer-bar-cover:not(.on) .name { opacity: 0.75; }
-#layer-bar .layer-bar-chip:not(.on) { background: transparent; color: var(--text); opacity: 1; }
-#layer-bar .layer-bar-chip:not(.on) .name { opacity: 0.75; }
+/* ---- the Study page ("Học", js/home.js): today's review, the part last studied, the numbers, the regions and
+   layers as cards. It lies over the stage beside the rail while html[data-page="home"] (set before the
+   first paint by index.html); its frame is the chrome, its cards the tiles on it. ---- */
+#home {
+  position: absolute; z-index: 13; left: calc(var(--safe-l) + var(--rail-w)); top: 0; right: 0; bottom: var(--kb, 0px);
+  display: none; flex-direction: column; background: var(--chrome); color: var(--text); outline: none;
+  transition: background-color var(--t), color var(--t);
+}
+html[data-page="home"] #home { display: flex; }
+html.no3d #home { display: none; }
+/* the rail's mark before main.js sets it: Study is the page in view */
+html[data-page="home"] #rail #rail-home { background: var(--panel-solid); color: var(--hl-ink); font-weight: 700; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); }
+html[data-page="home"] #rail #rail-model:not([aria-expanded="true"]) { background: transparent; color: var(--muted); font-weight: 500; box-shadow: none; }
+/* nothing of the stage is said over the Study page */
+html[data-page="home"] #hint, html[data-page="home"] .loading, html[data-page="home"] #btn-putback { display: none; }
+/* a message while the Study page shows (a region that is coming, the first visit's card): in its middle, above its foot */
+html[data-page="home"] .toast { left: calc(50% + (var(--safe-l) + var(--rail-w)) / 2); bottom: calc(var(--safe-b) + 82px); max-width: calc(100% - var(--safe-l) - var(--rail-w) - 24px); }
+#home-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; touch-action: pan-y;
+  padding: calc(var(--safe-t) + 14px) calc(var(--safe-r) + 20px) 22px 20px;
+}
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin: 0 0 12px; }
+#home-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.home-streak {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 8px 15px 8px 12px; border-radius: 20px;
+  background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); font-size: 14.5px; font-weight: 600; white-space: nowrap;
+}
+.home-cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.home-side { display: grid; gap: 12px; min-width: 0; }
+.home-card {
+  display: block; width: 100%; min-width: 0; padding: 18px; border-radius: 18px; text-align: left;
+  background: var(--panel-solid); color: inherit; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+  transition: background-color var(--t), box-shadow var(--t);
+}
+.home-eyebrow { display: block; margin: 0 0 2px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.home-h { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.home-line { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.home-note { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+button.home-primary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 23px;
+  background: var(--hl); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center;
+}
+#home-start { margin-top: 14px; }
+#home-start[data-wait] { visibility: hidden; }
+@media (hover: hover) { button.home-primary:not(:disabled):hover { background: color-mix(in srgb, var(--hl) 88%, #000); } }
+button.home-primary:disabled { background: var(--hl); opacity: 0.45; }
 
-/* ---- the upright sheet, content first (bug sweep 2026-12-19, the owner's pick: "keep a third, content
-   first"): the card stays a third of the screen and scrolls as one, so the tab's text comes straight
-   under the tabs and the buttons, the spread slider and the hint follow it; the handle, the name and
-   the tabs stay on top. Peek (no body) and the height measuring are as before; during a drag the sheet
-   does not scroll (the strip under a sheet dragged up must show). ---- */
-@media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  #card:not(.peek):not(.measuring):not(.dragging) { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
-  /* (2026-12-21, person: "you remove the blue highlight". A solid sheet that scrolls made Chromium count the 3D
-     picture above it as covered and leave its top undrawn after a pick: the picked bone and its blue outline
-     vanished. A sheet a hair short of solid (0.4%, the same colour to the eye), and its sticky top rows, are not counted as covering.) */
-  #card:not(.peek):not(.measuring):not(.dragging), #card:not(.peek):not(.measuring):not(.dragging) :is(#sheet-handle, .card-head, #card-tabs) { background-color: color-mix(in srgb, var(--panel-solid) 99.6%, transparent); }
-  #card:not(.peek):not(.measuring) #card-body { flex: none; min-height: auto; overflow: visible; }
-  #card:not(.peek) #sheet-handle, #card:not(.peek) .card-head, #card:not(.peek) #card-tabs { position: sticky; z-index: 3; background: var(--panel-solid); }
-  #card:not(.peek) #sheet-handle { top: 0; }
-  #card:not(.peek) .card-head { top: var(--sh-handle, 28px); }
-  /* the tabs' gaps are padding here, so nothing shows through above or under them while it scrolls */
-  #card:not(.peek) #card-tabs { top: calc(var(--sh-handle, 28px) + var(--sh-head, 0px)); margin-top: 0; margin-bottom: 0; padding-top: 14px; padding-bottom: 10px; }
+/* "continue": the part last studied, its way and its place among its group's parts */
+button#home-last { display: flex; align-items: center; gap: 12px; padding: 12px; cursor: pointer; }
+@media (hover: hover) { button#home-last:hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--hl); } }
+.home-last-pic, .home-region-pic {
+  flex: none; position: relative; display: block; overflow: hidden; border-radius: 12px;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+}
+.home-last-pic { width: 76px; height: 88px; }
+.home-last-pic img, .home-region-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home-last-words { flex: 1 1 auto; min-width: 0; display: block; }
+.home-last-name { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; }
+.home-last-way { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.home-last-way .sep { margin: 0 6px; opacity: 0.7; }
+.home-last-step { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.home-last-step .home-bar { flex: 0 1 56px; }
+.home-last-go {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text);
+}
+/* a thin bar: known well in the selection blue, being learned in its tint */
+.home-bar { display: flex; height: 4px; min-width: 24px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.home-bar-known { flex: none; width: 0; background: var(--hl); }
+.home-bar-learning { flex: none; width: 0; background: color-mix(in srgb, var(--hl) 38%, transparent); }
+
+/* the numbers: days in a row, answers today, the right share of 7 days, items known well */
+#home-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+.home-stat { min-width: 0; }
+.home-stat p { margin: 0; }
+.home-stat-n { font-size: 20px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.home-stat-w { margin-top: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+
+/* the regions and layers */
+#home-pick { min-width: 0; }
+.home-pick-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 2px 0 4px; }
+.home-pick-hint { margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.home-pick-hint.said { color: var(--text); font-weight: 600; }
+.home-group { margin: 12px 0 6px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.home-regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 10px; }
+button.home-region {
+  display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 108px; padding: 8px 10px 8px 8px; border-radius: 16px; text-align: left;
+  background: var(--panel-solid); color: inherit; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); cursor: pointer;
+  transition: background-color var(--t), box-shadow var(--t);
+}
+@media (hover: hover) { button.home-region:not(.soon):hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px color-mix(in srgb, var(--hl) 55%, var(--line)); } }
+button.home-region.cur { box-shadow: var(--shadow-s), inset 0 0 0 2px var(--hl); }
+button.home-region.soon { cursor: default; opacity: 0.6; }
+.home-region-pic { width: 56px; height: 92px; }
+.home-tick {
+  position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--panel-solid); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 38%, transparent);
+}
+.home-region.cur .home-tick {
+  box-shadow: none; background: var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.4 11.4l3 3 6.2-6.6'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+}
+.home-region.soon .home-tick { display: none; }
+.home-region-words { flex: 1 1 auto; min-width: 0; display: block; }
+.home-region-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
+.home-region.cur .home-region-name { color: var(--hl-ink); }
+.home-region-layers { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 13px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+/* (these dots stand in the region picker's rows too, when a region has more layers than its row can name; more than fit
+   beside the number take a second line) */
+.layer-dots { display: flex; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; gap: 3px; }
+.layer-dots + span { flex: none; }
+.layer-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--layer-c, currentColor); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+.home-region .home-bar { margin-top: 9px; }
+.home-region-prog { display: block; margin-top: 5px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+/* a low window (an iPad 768 px high, or its browser's bars): lower cards, so that the layers under them are in view */
+@media (min-width: 900px) and (max-height: 790px) {
+  .home-group { margin-top: 9px; }
+  button.home-region { min-height: 94px; padding-top: 7px; padding-bottom: 7px; }
+  .home-region-pic { width: 52px; height: 80px; }
+  .home-region .home-bar { margin-top: 7px; }
+}
+/* the layer chips: the layer's mark (its colour, a tick while it is on) and its name */
+.home-layers { display: flex; flex-wrap: wrap; gap: 8px; }
+/* (the same in the region picker of the parts list) */
+:is(.home-layers, .picker-layer-chips) .picker-layer {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px; border-radius: 22px; border: 0;
+  background: var(--panel-solid); color: var(--text); font-size: 15px; font-weight: 600; box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+}
+:is(.home-layers, .picker-layer-chips) .picker-layer-soon { margin-left: -4px; }
+:is(.home-layers, .picker-layer-chips) .picker-layer.on {
+  background: color-mix(in srgb, var(--hl) 13%, var(--panel-solid)); color: var(--hl-ink);
+  box-shadow: inset 0 0 0 1.5px var(--hl);
+}
+:is(.home-layers, .picker-layer-chips) .picker-layer.off { opacity: 0.55; }
+:is(.home-layers, .picker-layer-chips) .picker-layer.soon { background: var(--panel-solid); border: 0; color: var(--muted); opacity: 0.85; cursor: default; }
+:is(.home-layers, .picker-layer-chips) .picker-layer.soon .layer-mark { background: color-mix(in srgb, var(--muted) 70%, transparent); box-shadow: none; }
+@media (hover: hover) { :is(.home-layers, .picker-layer-chips) .picker-layer:not(.soon):not(.on):hover { background: var(--panel-solid); box-shadow: var(--shadow-s), inset 0 0 0 1px color-mix(in srgb, var(--hl) 55%, var(--line)); } }
+.home-layer-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+
+/* the foot: the model is a male body (said here, where the regions are chosen), the choice in words, "Show" */
+#home-foot {
+  flex: none; display: flex; align-items: center; gap: 10px 16px; min-height: 68px;
+  padding: 10px calc(var(--safe-r) + 20px) calc(var(--safe-b) + 10px) 20px;
+  background: var(--panel-solid); border-top: 1px solid var(--line);
+  transition: background-color var(--t), border-color var(--t);
+}
+.home-male { flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.home-male svg { flex: none; margin-top: 1px; }
+.home-sum { flex: none; font-size: 15px; font-weight: 600; white-space: nowrap; }
+#home-go { flex: none; min-width: 78px; }
+
+/* upright (or a narrow window): one column. Today and "continue" side by side, the numbers in one row */
+@media (max-width: 599px), (max-width: 899px) and (min-height: 481px), (max-aspect-ratio: 999/1000) and (min-height: 481px) {
+  .home-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .home-side { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: stretch; }
+  #home-stats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 12px 6px; }
+  #home-stats .home-stat { padding: 0 12px; }
+  #home-stats .home-stat + .home-stat { border-left: 1px solid var(--line); }
+  /* only one of the two cards there: it takes the row */
+  .home-side > .home-card:only-child, #home-today:has(+ #home-last[hidden]), #home-today[hidden] + #home-last { grid-column: 1 / -1; }
+  #home-pick { margin-top: 6px; }
+}
+@media (max-width: 640px) {
+  #home-scroll { padding-left: 14px; padding-right: calc(var(--safe-r) + 14px); }
+  .home-side { grid-template-columns: minmax(0, 1fr); }
+  #home-stats { grid-template-columns: 1fr 1fr; gap: 14px 0; }
+  #home-stats .home-stat:nth-child(odd) { border-left: 0; }
+  .home-regions { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
+  #home-foot { flex-wrap: wrap; padding-left: 14px; padding-right: calc(var(--safe-r) + 14px); }
+  .home-male { flex-basis: 100%; }
+  .home-sum { margin-left: auto; }
+}
+@media (forced-colors: active) {
+  .home-card, button.home-region, .picker-layer, .home-streak { border: 1px solid ButtonText; }
+  button.home-region.cur, .picker-row.cur, .picker-layer.on { border: 3px solid Highlight; }
+}
+
+/* the layers behind one button of the top strip, where the strip has no room for them: a phone, upright or on its side
+   (js/main.js FEW, the same string) */
+@media (max-width: 599px), (max-height: 480px) {
+  #btn-layers:not([hidden]) {
+    position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 46px; min-width: 46px; min-height: 46px; padding: 0; border-radius: 23px;
+    color: var(--text); background: var(--panel-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  #btn-layers[aria-expanded="true"] { background: var(--on-bg); color: var(--on-text); }
+  #layers-on { position: absolute; right: -3px; top: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; font-size: 11.5px; font-weight: 700; line-height: 19px; text-align: center; color: #fff; background: var(--hl); }
+  #layers-on:empty { display: none; }
+  #layer-pop { position: absolute; z-index: 30; padding: 10px 12px 14px; background: var(--panel-solid); overflow-y: auto; animation: pop-in var(--t-pop) var(--ease-out); }
+  #layer-pop #layer-bar { gap: 8px; }
+  #layer-pop .layer-bar-k { display: block; width: 100%; }
+  #layer-pop .layer-bar-chip { min-height: 44px; border-radius: 22px; }
+}
+/* ==== a phone, or an iPad's slide-over and narrow split (js/main.js PHONE, the same string). As drawn for the
+   redesign: the rail is a bar at the window's foot, what stands beside the model on a larger screen is a page over it
+   (the parts list; My notes and the review's dashboard in their own style files), the layers open from one button, and
+   the card stays a sheet, above the bar. ==== */
+@media (max-width: 599px) {
+  :root { --rail-w: 0px; --tabs-h: 58px; --stage-l: 0px; --stage-b: calc(var(--tabs-h) + var(--safe-b)); }
+  /* the bar: the four places and Display (the languages and the look's switch stand in its menu) */
+  #rail {
+    right: 0; top: auto; width: auto; height: calc(var(--tabs-h) + var(--safe-b)); gap: 2px;
+    padding: 4px calc(var(--safe-r) + 6px) calc(var(--safe-b) + 4px) calc(var(--safe-l) + 6px);
+    border-right: 0; border-top: 1px solid var(--line); overflow: hidden; touch-action: none;
+  }
+  #rail .rail-btn { width: auto; min-height: 49px; padding: 4px 0 3px; gap: 3px; }
+  #rail :is(.rail-gap, #fps, #btn-lang, #btn-reload) { display: none; }
+  #rail .rv-dot { right: calc(50% - 17px); }
+  /* the open list lies over the stage and holds the layers itself; what is said about the model waits meanwhile */
+  body.list-open :is(#btn-layers, #hint) { display: none; }
+  /* (My notes and Review come a moment after the page: each button has its own place in the bar, so nothing moves when
+     they come in) */
+  #rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #rail > .rail-btn { grid-row: 1; }
+  #rail > #rail-home { grid-column: 1; }
+  #rail > #rail-model { grid-column: 2; }
+  #rail > #my-notes-quick { grid-column: 3; }
+  #rail > #btn-review { grid-column: 4; }
+  #rail > #btn-display { grid-column: 5; }
+  #rail .rail-btn[hidden] { display: flex; visibility: hidden; }
+  /* the top strip: the list's button at the left; the search and the layers' button at the right */
+  #topbar { top: calc(var(--safe-t) + 8px); left: calc(var(--safe-l) + 10px); right: calc(var(--safe-r) + 10px); }
+  #topbar :is(#parts-tab, #stage-search) { order: 0; }
+  /* the parts list: a page over the model, down to the bar (or the on-screen keyboard) */
+  #parts-drawer {
+    left: 0; right: 0; width: auto; bottom: max(calc(var(--tabs-h) + var(--safe-b)), var(--kb, 0px));
+    border: 0; border-radius: 0; box-shadow: none;
+  }
+  .drawer-head { padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 10px) 10px calc(var(--safe-l) + 10px); }
+  /* (a page is closed, not folded away) */
+  #drawer-close svg { display: none; }
+  #drawer-close::before { content: "\2715"; font-size: 17px; }
+  /* the stage's foot: the six views share the row beside Reset */
+  #stage-foot { left: calc(max(var(--stage-l, 0px), var(--safe-l)) + 10px); right: calc(max(var(--stage-r, 0px), var(--safe-r)) + 10px); bottom: calc(var(--stage-b, 0px) + 10px); }
+  .views-six { flex: 1 1 auto; min-width: 0; }
+  #views .views-six button { flex: 1 1 auto; min-width: 0; padding: 0 2px; }
+  body.sheet-tall #stage-foot { display: none; }
+  /* the card: the steps through the parts and its two buttons in one row, the name under them over the whole width */
+  #card { left: 0; bottom: calc(var(--tabs-h) + var(--safe-b)); padding: 0 calc(var(--safe-r) + 16px) 10px calc(var(--safe-l) + 16px); }
+  .card-head { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "step fold close" "title title title"; row-gap: 6px; }
+  .card-head:has(#card-step[hidden]) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "title fold close"; }
+  /* the quiet lines: the names first, then where the part belongs and its side on a line of their own */
+  #card-alt, #card-latin { margin-right: 8px; }
+  .card-meta::before { content: ""; order: 1; flex: 0 0 100%; height: 0; }
+  #card-place { order: 2; }
+  .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-actions button { justify-content: flex-start; padding: 4px 10px; font-size: 13.5px; white-space: normal; }
+  #btn-apart > svg { justify-self: start; }
+  #btn-apart::after { grid-column: 2; padding-left: 0; }
+  /* (peek: the steps and the name; the buttons come with the next height) */
+  #card.peek .card-actions { display: none; }
+  /* (the chip above it says "Overview" already: its first lines, a muscle's Play among them, stand higher) */
+  #card .card-sec[data-sec="overview"] > .sec-head { display: none; }
+  #card-panel-overview { padding-top: 12px; }
+  /* the Display menu: the languages side by side, the look's switch at the end of its label's line */
+  #display-menu { animation-name: pop-in; }
+  #lang-row #lang-seg { flex-direction: row; padding: 3px; border-radius: 14px; background: var(--hover); }
+  #lang-row #lang-seg button { flex: 1 1 0; min-width: 0; min-height: 44px; justify-content: center; gap: 6px; padding: 0 6px; }
+  #lang-row :is(.lang-code, .lang-name) { flex: none; }
+  #lang-row .lang-code { display: none; }
+  #lang-row #lang-seg button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+  #lang-row #lang-seg button[aria-pressed="true"] .lang-tick { display: none; }
+  #lang-row #lang-seg button .lang-tick { display: none; }
+  #mode-row { display: flex; align-items: center; justify-content: space-between; }
+  #mode-row #mode-toggle { width: 60px; }
+  /* the Study page: down to the bar */
+  #home { left: 0; bottom: max(calc(var(--tabs-h) + var(--safe-b)), var(--kb, 0px)); }
+  #home-foot { padding-bottom: 10px; }
+  /* (one region under the other: two in a row broke "Xương đầu mặt" onto two lines) */
+  .home-regions { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  button.home-region { min-height: 84px; gap: 12px; padding: 8px 14px 8px 8px; }
+  .home-region-pic { width: 52px; height: 68px; }
+  html[data-page="home"] .toast { left: 50%; bottom: calc(var(--tabs-h) + var(--safe-b) + 82px); max-width: calc(100% - 24px); }
+  #speed { left: 10px; bottom: calc(var(--tabs-h) + var(--safe-b) + 10px); }
+}
+/* a phone on its side: the rail's places closer together, so that all of them stand in it; the card stands at the side
+   (js/main.js WIDE) and scrolls as one, its name on top */
+@media (min-width: 600px) and (max-height: 480px) {
+  #rail { gap: 2px; padding-top: calc(var(--safe-t) + 4px); padding-bottom: calc(var(--safe-b) + 4px); }
+  .rail-btn, #btn-lang { min-height: 46px; padding: 4px 0 3px; gap: 2px; }
+  #rail :is(#fps, #btn-reload) { display: none; }
+  #card:not(.folded) { display: block; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-top: 0; }
+  /* (what is brought into view stops under the head) */
+  #card:not(.folded) { scroll-padding-top: calc(var(--sh-head, 100px) + 6px); }
+  #card:not(.folded) #card-body { overflow: visible; }
+  #card:not(.folded) .card-head {
+    position: sticky; z-index: 3; top: 0; row-gap: 4px; margin: 0 calc(-1 * var(--card-pad)); padding: calc(var(--safe-t) + 8px) var(--card-pad) 6px;
+    background: var(--panel-solid);
+  }
+  /* one panel at a time: the open parts list takes the turn of the card (or of My notes, or the review's dashboard);
+     with both there was no room left for the model. It is back once the list closes */
+  body.list-open :is(#card, #my-notes, #review-panel) { display: none; }
+}
+/* the 320 px card of a phone on its side: the four English section names in one row, 7 px beside each word */
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 480px) {
+  #card-tabs { column-gap: 3px; }
+  #card-tabs button { font-size: 12.5px; }
+}
+/* a low window: what a search finds is one list that scrolls as one under the search field (the parts list and the
+   hits outside the view, each a box of its own, showed half a row each) */
+@media (max-height: 480px) {
+  #parts-drawer.has-other { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  #parts-drawer.has-other .drawer-head { position: sticky; z-index: 2; top: 0; background: var(--chrome); }
+  #parts-drawer.has-other :is(#parts-first, #parts-tree, #parts-other) { flex: none; overflow: visible; }
+  #parts-drawer.has-other #tree-legend { display: none; }
+}
+/* a small phone (360 px), and the 320 px card of a phone on its side: the card's two buttons in a row keep their
+   words on one line */
+@media (max-width: 379px), (min-width: 600px) and (max-height: 480px) { .card-actions button { gap: 5px; padding: 4px 8px; font-size: 13px; } }
+@media (min-width: 600px) and (max-height: 480px) { .card-actions { grid-template-columns: auto auto; gap: 6px; } .card-actions button { padding: 4px 7px; } }
+/* the narrowest windows (320 px: an iPad's slide-over, a small phone): the list's button and "next" are their
+   pictures alone, the card's buttons their words alone */
+@media (max-width: 359px) {
+  /* the six views take the whole row (beside Reset their words ran together); Reset and the spread's slider stand over it */
+  #stage-foot #views { width: 100%; position: relative; }
+  #stage-foot .reset { position: absolute; right: 0; bottom: calc(100% + 8px); }
+  #stage-foot #spread-amount { width: calc(100% - 54px); margin-right: 54px; padding: 0 12px; }
+  #stage-foot .spread-amount-word { display: none; }
+  .card-actions button svg { display: none; }
+  /* the card's section names in two rows of two */
+  #card-tabs button { flex: 1 1 40%; font-size: 14px; }
+  #parts-tab { width: 46px; padding: 0; }
+  #parts-tab > span, #step-next-name { display: none; }
+  #step-next { width: 44px; padding: 0; justify-content: center; }
+}
+@media (min-width: 600px) and (max-width: 666px) and (max-height: 480px) {
+  #parts-tab { width: 46px; padding: 0; }
+  #parts-tab > span { display: none; }
 }

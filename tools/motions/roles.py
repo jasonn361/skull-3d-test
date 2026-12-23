@@ -254,6 +254,6 @@ ROLES = {
     'external_urethral_sphincter': (PE, 'Keeps the urethra closed until one chooses to pass urine.', 'Giữ niệu đạo khép cho đến khi chủ động tiểu tiện.', [('urethra',), ('sphincter',)]),
     'bulbospongiosus': (PE, 'Empties the last drops of urine and semen from the urethra.', 'Tống những giọt nước tiểu và tinh dịch cuối cùng ra khỏi niệu đạo.', [('urethra',), ('bulbospongiosus',)]),
     'ischiocavernosus': (PE, 'Helps keep the penis erect.', 'Góp phần duy trì sự cương dương vật.', [('erect',), ('ischiocavernosus',)]),
-    'superficial_transverse_perineal': (PE, 'Steadies the perineal body, the central point of the perineum.', 'Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.', [('perineal body',), ('transverse perine',)]),
-    'deep_transverse_perineal': (PE, 'Steadies the perineal body, the central point of the perineum.', 'Giữ vững thể đáy chậu, điểm trung tâm của đáy chậu.', [('perineal body',), ('transverse perine',)]),
+    'superficial_transverse_perineal': (PE, 'Steadies the perineal body, the central point of the perineum.', 'Giữ vững trung tâm gân đáy chậu, điểm chính giữa của đáy chậu.', [('perineal body',), ('transverse perine',)]),
+    'deep_transverse_perineal': (PE, 'Steadies the perineal body, the central point of the perineum.', 'Giữ vững trung tâm gân đáy chậu, điểm chính giữa của đáy chậu.', [('perineal body',), ('transverse perine',)]),
 }

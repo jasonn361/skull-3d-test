@@ -284,6 +284,7 @@ export class LandmarkRegions {
     this.overlay = null;   // { mesh, part, level, shown: [ record ], index: Map id -> n, cuts: Map id -> { tris: Map, g } }
     this.builds = 0;
     this.labels = [];
+    this.sizes = new ResizeObserver( () => this._resized() );
     this.layer = document.createElement( 'div' );
     this.layer.id = 'landmark-labels';
     this.layer.setAttribute( 'aria-hidden', 'true' );
@@ -327,8 +328,6 @@ export class LandmarkRegions {
     const key = ( d ) => d.part + '|' + d.ids.join() + '|' + ( d.colours ? d.ids.map( ( id ) => d.colours.get( id ) || '' ).join() : '' ) + '|' + ( d.names === false ? 0 : 1 );
     const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang, colours, names };
     if ( ! next.ids.length ) next.part = null;
-    // (a part with a window, the flat muscles over the abs: whole while its landmarks are painted, so that they show)
-    if ( next.part !== old?.part ) this.viewer.setWindowWhole?.( next.part ? [ next.part ] : [] );
     this.display = next;
     if ( key( old ) !== key( next ) ) {
       this._drop();
@@ -338,6 +337,18 @@ export class LandmarkRegions {
     this._placeLabels( true );
     this.viewer.requestRender();
   }
+
+  // (2026-12-22) Quiet: the colours and names step back while their muscle plays in red (js/feat_landmarks.js). Nothing is
+  // taken down, so all is as it was when the Play is over.
+  setQuiet( on ) {
+    if ( !! this.quiet === !! on ) return;
+    this.quiet = !! on;
+    this._showOverlay();
+    this._placeLabels( true );
+    this.viewer.requestRender();
+  }
+
+  _showOverlay() { for ( const mesh of this.overlay ? [ this.overlay.mesh, ...this.overlay.soft.map( ( soft ) => soft.mesh ) ] : [] ) mesh.visible = ! this.quiet; }
 
   _drop() {
     const o = this.overlay;
@@ -576,6 +587,7 @@ export class LandmarkRegions {
     }
     this.overlay = { mesh: paint, part, level: viewer.level, shown: shown.filter( ( record ) => cuts.has( record.id ) ), index, starts, cuts, soft };
     this.builds ++;
+    this._showOverlay();
     this._buildLabels();
     this._syncSelected();
   }
@@ -656,6 +668,7 @@ export class LandmarkRegions {
   _buildLabels() {
     this.layer.replaceChildren();
     this.labels = [];
+    this.sizes.disconnect();
     const o = this.overlay;
     if ( ! o ) return;
     for ( const record of o.shown ) {
@@ -674,8 +687,20 @@ export class LandmarkRegions {
       this.layer.append( node );
       this.labels.push( { record, node, text, note: !! note, w: 0, h: 0, shown: false, side: 0, box: null, covered: false, spot: null, fresh: false } );
     }
-    for ( const label of this.labels ) { label.w = label.text.offsetWidth; label.h = label.text.offsetHeight; }
+    for ( const label of this.labels ) { label.w = label.text.offsetWidth; label.h = label.text.offsetHeight; this.sizes.observe( label.text ); }
     this._syncSelected();
+  }
+
+  // A name has another size once the font has come (its place was chosen for the size before, and a long one ran
+  // under the card): measured and placed again.
+  _resized() {
+    let changed = false;
+    for ( const label of this.labels ) {
+      const w = label.text.offsetWidth, h = label.text.offsetHeight;
+      if ( ! w || ( w === label.w && h === label.h ) ) continue;
+      label.w = w; label.h = h; changed = true;
+    }
+    if ( changed ) this._labelsSoon();
   }
 
   _labelsSoon() { this._placeLabels( true ); }
@@ -687,10 +712,12 @@ export class LandmarkRegions {
     const o = this.overlay;
     if ( ! o || ! this.labels.length ) return;
     const viewer = this.viewer, camera = viewer.camera, mesh = o.mesh.parent;
-    if ( ! mesh || ! mesh.visible ) { for ( const label of this.labels ) this._hide( label ); return; }
+    if ( ! mesh || ! mesh.visible || this.quiet ) { for ( const label of this.labels ) this._hide( label ); return; }
     mesh.updateWorldMatrix( true, false );
     const W = viewer.width, H = viewer.height, ins = viewer.insets;
-    const free = { l: ins.left + 4, r: W - ins.right - 4, t: ins.top + 4, b: H - ins.bottom - 4 };
+    // (coverLeft: the parts list open over the model on an upright screen; coverTop: the layers' chips in two rows;
+    // main.js updateInsets)
+    const free = { l: Math.max( ins.left, viewer.coverLeft || 0 ) + 4, r: W - ins.right - 4, t: Math.max( ins.top, viewer.coverTop || 0 ) + 4, b: H - ins.bottom - 4 };
     const eye = camera.getWorldPosition( new THREE.Vector3() );
     const normalMatrix = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );
     const now = performance.now();
@@ -812,7 +839,7 @@ export class LandmarkRegions {
   regionAt( x, y ) {
     const o = this.overlay;
     const mesh = o?.mesh.parent;
-    if ( ! mesh?.visible ) return null;
+    if ( ! mesh?.visible || this.quiet ) return null;
     const viewer = this.viewer;
     const rect = viewer.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2( ( x - rect.left ) / rect.width * 2 - 1, - ( y - rect.top ) / rect.height * 2 + 1 );

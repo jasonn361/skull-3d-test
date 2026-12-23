@@ -4,15 +4,100 @@
 "ta": "A02.1.00.028",
 "ta_en": "anterior fontanelle"
 },
+"artery.anterior_lateral_malleolar": {
+"la": "a. malleolaris anterior lateralis",
+"ta": "A12.2.16.045",
+"ta_en": "anterior lateral malleolar artery"
+},
+"artery.anterior_medial_malleolar": {
+"la": "a. malleolaris anterior medialis",
+"ta": "A12.2.16.046",
+"ta_en": "anterior medial malleolar artery"
+},
 "artery.anterior_superior_alveolar": {
 "la": "aa. alveolares superiores anteriores",
 "ta": "A12.2.05.079",
 "ta_en": "anterior superior alveolar arteries"
 },
+"artery.anterior_tibial": {
+"la": "arteria tibialis anterior",
+"ta": "A12.2.16.042",
+"ta_en": "anterior tibial artery"
+},
+"artery.anterior_tibial_recurrent": {
+"la": "a. recurrens tibialis anterior",
+"ta": "A12.2.16.043",
+"ta_en": "anterior tibial recurrent artery"
+},
+"artery.arcuate": {
+"la": "a. arcuata",
+"ta": "A12.2.16.051",
+"ta_en": "arcuate artery"
+},
 "artery.common_carotid": {
 "la": "arteria carotis communis",
 "ta": "A12.2.04.006",
 "ta_en": "common carotid artery"
+},
+"artery.common_plantar_digital": {
+"la": "aa. digitales plantares communes",
+"ta": "A12.2.16.068",
+"ta_en": "common plantar digital arteries"
+},
+"artery.deep_external_pudendal": {
+"la": "a. pudenda externa profunda",
+"ta": "A12.2.16.014",
+"ta_en": "deep external pudendal artery"
+},
+"artery.deep_femoral": {
+"la": "arteria profunda femoris",
+"ta": "A12.2.16.020",
+"ta_en": "deep artery of thigh"
+},
+"artery.deep_plantar": {
+"la": "a. plantaris profunda",
+"ta": "A12.2.16.054",
+"ta_en": "deep plantar artery"
+},
+"artery.deep_plantar_arch": {
+"la": "arcus plantaris profundus",
+"ta": "A12.2.16.065",
+"ta_en": "deep plantar arch"
+},
+"artery.descending_genicular": {
+"la": "a. descendens genus",
+"ta": "A12.2.16.017",
+"ta_en": "descending genicular artery"
+},
+"artery.dorsal_metatarsal": {
+"la": "aa. metatarsales dorsales",
+"ta": "A12.2.16.052",
+"ta_en": "dorsal metatarsal arteries"
+},
+"artery.dorsalis_pedis": {
+"la": "arteria dorsalis pedis",
+"ta": "A12.2.16.048",
+"ta_en": "dorsalis pedis artery"
+},
+"artery.external_iliac": {
+"la": "arteria iliaca externa",
+"ta": "A12.2.16.002",
+"ta_en": "external iliac artery"
+},
+"artery.femoral": {
+"la": "arteria femoralis",
+"ta": "A12.2.16.010",
+"ta_en": "femoral artery"
+},
+"artery.fibular": {
+"la": "arteria fibularis",
+"ta": "A12.2.16.071",
+"ta_en": "fibular artery"
+},
+"artery.genicular_anastomosis": {
+"la": "rete articulare genus",
+"ta": "A12.2.16.040",
+"ta_en": "genicular anastomosis"
 },
 "artery.greater_palatine": {
 "la": "a. palatina major",
@@ -24,15 +109,50 @@
 "ta": "A12.2.05.056",
 "ta_en": "inferior alveolar artery"
 },
+"artery.inferior_gluteal": {
+"la": "a. glutea inferior",
+"ta": "A12.2.15.018",
+"ta_en": "inferior gluteal artery"
+},
+"artery.inferior_lateral_genicular": {
+"la": "a. inferior lateralis genus",
+"ta": "A12.2.16.038",
+"ta_en": "inferior lateral genicular artery"
+},
+"artery.inferior_medial_genicular": {
+"la": "a. inferior medialis genus",
+"ta": "A12.2.16.039",
+"ta_en": "inferior medial genicular artery"
+},
 "artery.internal_carotid": {
 "la": "arteria carotis interna",
 "ta": "A12.2.06.001",
 "ta_en": "internal carotid artery"
 },
+"artery.internal_iliac": {
+"la": "arteria iliaca interna",
+"ta": "A12.2.15.001",
+"ta_en": "internal iliac artery"
+},
 "artery.labyrinthine": {
 "la": "a. labyrinthi",
 "ta": "A12.2.08.020",
 "ta_en": "labyrinthine artery"
+},
+"artery.lateral_circumflex_femoral": {
+"la": "a. circumflexa lateralis femoris",
+"ta": "A12.2.16.027",
+"ta_en": "lateral circumflex femoral artery"
+},
+"artery.lateral_plantar": {
+"la": "arteria plantaris lateralis",
+"ta": "A12.2.16.064",
+"ta_en": "lateral plantar artery"
+},
+"artery.lateral_tarsal": {
+"la": "a. tarsalis lateralis",
+"ta": "A12.2.16.049",
+"ta_en": "lateral tarsal artery"
 },
 "artery.lesser_palatine": {
 "la": "aa. palatinae minores",
@@ -49,6 +169,21 @@
 "ta": "A12.2.16.021",
 "ta_en": "medial circumflex femoral artery"
 },
+"artery.medial_plantar": {
+"la": "arteria plantaris medialis",
+"ta": "A12.2.16.061",
+"ta_en": "medial plantar artery"
+},
+"artery.medial_tarsal": {
+"la": "aa. tarsales mediales",
+"ta": "A12.2.16.050",
+"ta_en": "medial tarsal arteries"
+},
+"artery.middle_genicular": {
+"la": "a. media genus",
+"ta": "A12.2.16.036",
+"ta_en": "middle genicular artery"
+},
 "artery.middle_meningeal": {
 "la": "a. meningea media",
 "ta": "A12.2.05.061",
@@ -64,6 +199,21 @@
 "ta": "A12.2.06.016",
 "ta_en": "ophthalmic artery"
 },
+"artery.perforating": {
+"la": "aa. perforantes",
+"ta": "A12.2.16.031",
+"ta_en": "perforating arteries"
+},
+"artery.plantar_metatarsal": {
+"la": "aa. metatarsales plantares",
+"ta": "A12.2.16.066",
+"ta_en": "plantar metatarsal arteries"
+},
+"artery.popliteal": {
+"la": "arteria poplitea",
+"ta": "A12.2.16.033",
+"ta_en": "popliteal artery"
+},
 "artery.posterior_circumflex_humeral": {
 "la": "a. circumflexa humeri posterior",
 "ta": "A12.2.09.017",
@@ -73,6 +223,16 @@
 "la": "a. alveolaris superior posterior",
 "ta": "A12.2.05.075",
 "ta_en": "posterior superior alveolar artery"
+},
+"artery.posterior_tibial": {
+"la": "arteria tibialis posterior",
+"ta": "A12.2.16.055",
+"ta_en": "posterior tibial artery"
+},
+"artery.posterior_tibial_recurrent": {
+"la": "a. recurrens tibialis posterior",
+"ta": "A12.2.16.044",
+"ta_en": "posterior tibial recurrent artery"
 },
 "artery.profunda_brachii": {
 "la": "a. profunda brachii",
@@ -88,6 +248,41 @@
 "la": "arteria subclavia",
 "ta": "A12.2.08.001",
 "ta_en": "subclavian artery"
+},
+"artery.superficial_circumflex_iliac": {
+"la": "a. circumflexa ilium superficialis",
+"ta": "A12.2.16.012",
+"ta_en": "superficial circumflex iliac artery"
+},
+"artery.superficial_epigastric": {
+"la": "a. epigastrica superficialis",
+"ta": "A12.2.16.011",
+"ta_en": "superficial epigastric artery"
+},
+"artery.superficial_external_pudendal": {
+"la": "a. pudenda externa superficialis",
+"ta": "A12.2.16.013",
+"ta_en": "superficial external pudendal artery"
+},
+"artery.superior_gluteal": {
+"la": "a. glutea superior",
+"ta": "A12.2.15.013",
+"ta_en": "superior gluteal artery"
+},
+"artery.superior_lateral_genicular": {
+"la": "a. superior lateralis genus",
+"ta": "A12.2.16.034",
+"ta_en": "superior lateral genicular artery"
+},
+"artery.superior_medial_genicular": {
+"la": "a. superior medialis genus",
+"ta": "A12.2.16.035",
+"ta_en": "superior medial genicular artery"
+},
+"artery.sural": {
+"la": "aa. surales",
+"ta": "A12.2.16.037",
+"ta_en": "sural arteries"
 },
 "artery.vertebral": {
 "la": "arteria vertebralis",
@@ -153,6 +348,11 @@
 "la": "foramen vertebrale",
 "ta": "A02.2.01.011",
 "ta_en": "vertebral foramen"
+},
+"auditory_ossicles": {
+"la": "ossicula auditus",
+"ta": "A02.1.17.001",
+"ta_en": "auditory ossicles"
 },
 "axis.anterior_articular_facet_of_dens": {
 "la": "facies articularis anterior",
@@ -1224,6 +1424,31 @@
 "ta": "A02.1.16.001",
 "ta_en": "hyoid bone"
 },
+"incus": {
+"la": "incus",
+"ta": "A15.3.02.038",
+"ta_en": "incus"
+},
+"incus.body": {
+"la": "corpus incudis",
+"ta": "A15.3.02.039",
+"ta_en": "body of incus"
+},
+"incus.lenticular_process": {
+"la": "processus lenticularis",
+"ta": "A15.3.02.041",
+"ta_en": "lenticular process"
+},
+"incus.long_limb": {
+"la": "crus longum",
+"ta": "A15.3.02.040",
+"ta_en": "long limb"
+},
+"incus.short_limb": {
+"la": "crus breve",
+"ta": "A15.3.02.042",
+"ta_en": "short limb"
+},
 "inferior_nasal_concha": {
 "la": "concha nasalis inferior",
 "ta": "A02.1.08.001",
@@ -1323,6 +1548,16 @@
 "la": "articulatio coxae",
 "ta": "A03.6.07.001",
 "ta_en": "hip joint"
+},
+"joint.incudomallear": {
+"la": "articulatio incudomallearis",
+"ta": "A15.3.02.050",
+"ta_en": "incudomallear joint"
+},
+"joint.incudostapedial": {
+"la": "articulatio incudostapedialis",
+"ta": "A15.3.02.051",
+"ta_en": "incudostapedial joint"
 },
 "joint.intercarpal": {
 "la": "articulationes carpi",
@@ -1425,9 +1660,9 @@
 "ta_en": "sagittal suture"
 },
 "joint.spheno_occipital": {
-"la": "synchondrosis",
-"ta": "A03.0.00.016",
-"ta_en": "synchondrosis"
+"la": "synchondrosis sphenooccipitalis",
+"ta": "A03.1.05.002",
+"ta_en": "spheno-occipital synchondrosis"
 },
 "joint.sphenofrontal_suture": {
 "la": "sutura sphenofrontalis",
@@ -1478,6 +1713,21 @@
 "la": "articulatio temporomandibularis",
 "ta": "A03.1.07.001",
 "ta_en": "temporomandibular joint"
+},
+"joint.temporozygomatic_suture": {
+"la": "sutura temporozygomatica",
+"ta": "A03.1.02.024",
+"ta_en": "temporozygomatic suture"
+},
+"joint.transverse_palatine_suture": {
+"la": "sutura palatina transversa",
+"ta": "A03.1.02.033",
+"ta_en": "transverse palatine suture"
+},
+"joint.tympanostapedial": {
+"la": "syndesmosis tympanostapedialis",
+"ta": "A15.3.02.052",
+"ta_en": "tympanostapedial syndesmosis"
 },
 "joint.xiphisternal": {
 "la": "symphysis xiphosternalis",
@@ -2364,6 +2614,36 @@
 "ta": "A09.5.00.004",
 "ta_en": "muscles of urogenital triangle"
 },
+"malleus": {
+"la": "malleus",
+"ta": "A15.3.02.043",
+"ta_en": "malleus"
+},
+"malleus.anterior_process": {
+"la": "processus anterior",
+"ta": "A15.3.02.048",
+"ta_en": "anterior process"
+},
+"malleus.handle": {
+"la": "manubrium mallei",
+"ta": "A15.3.02.044",
+"ta_en": "handle of malleus"
+},
+"malleus.head": {
+"la": "caput mallei",
+"ta": "A15.3.02.045",
+"ta_en": "head of malleus"
+},
+"malleus.lateral_process": {
+"la": "processus lateralis",
+"ta": "A15.3.02.047",
+"ta_en": "lateral process"
+},
+"malleus.neck": {
+"la": "collum mallei",
+"ta": "A15.3.02.046",
+"ta_en": "neck of malleus"
+},
 "mandible": {
 "la": "mandibula",
 "ta": "A02.1.15.001",
@@ -2758,6 +3038,11 @@
 "la": "ossa metatarsi",
 "ta": "A02.5.17.001",
 "ta_en": "metatarsals [I - V]"
+},
+"middle_ear": {
+"la": "auris media",
+"ta": "A15.3.02.001",
+"ta_en": "middle ear"
 },
 "middle_phalanx_2.base": {
 "la": "basis phalangis",
@@ -3573,6 +3858,11 @@
 "la": "m. rectus abdominis",
 "ta": "A04.5.01.001",
 "ta_en": "rectus abdominis"
+},
+"muscle.rectus_abdominis.tendinous_intersections": {
+"la": "intersectiones tendineae",
+"ta": "A04.5.01.002",
+"ta_en": "tendinous intersections"
 },
 "muscle.rectus_capitis_anterior": {
 "la": "m. rectus capitis anterior",
@@ -5459,6 +5749,31 @@
 "ta": "A02.1.00.097",
 "ta_en": "sphenopalatine foramen"
 },
+"stapes": {
+"la": "stapes",
+"ta": "A15.3.02.033",
+"ta_en": "stapes"
+},
+"stapes.anterior_limb": {
+"la": "crus anterius",
+"ta": "A15.3.02.035",
+"ta_en": "anterior limb"
+},
+"stapes.base": {
+"la": "basis stapedis",
+"ta": "A15.3.02.037",
+"ta_en": "base of stapes"
+},
+"stapes.head": {
+"la": "caput stapedis",
+"ta": "A15.3.02.034",
+"ta_en": "head of stapes"
+},
+"stapes.posterior_limb": {
+"la": "crus posterius",
+"ta": "A15.3.02.036",
+"ta_en": "posterior limb"
+},
 "sternum": {
 "la": "sternum",
 "ta": "A02.3.03.001",
@@ -6094,25 +6409,145 @@
 "ta": "A02.4.06.004",
 "ta_en": "tuberosity of ulna"
 },
+"vein.anterior_tibial": {
+"la": "vv. tibiales anteriores",
+"ta": "A12.3.11.031",
+"ta_en": "anterior tibial veins"
+},
+"vein.deep_femoral": {
+"la": "v. profunda femoris",
+"ta": "A12.3.11.024",
+"ta_en": "profunda femoris vein"
+},
+"vein.dorsal_metatarsal": {
+"la": "vv. metatarsales dorsales",
+"ta": "A12.3.11.013",
+"ta_en": "dorsal metatarsal veins"
+},
+"vein.dorsal_venous_arch_foot": {
+"la": "arcus venosus dorsalis pedis",
+"ta": "A12.3.11.012",
+"ta_en": "dorsal venous arch of foot"
+},
+"vein.external_iliac": {
+"la": "vena iliaca externa",
+"ta": "A12.3.10.024",
+"ta_en": "external iliac vein"
+},
+"vein.external_pudendal": {
+"la": "vv. pudendae externae",
+"ta": "A12.3.11.004",
+"ta_en": "external pudendal veins"
+},
+"vein.femoral": {
+"la": "v. femoralis",
+"ta": "A12.3.11.023",
+"ta_en": "femoral vein"
+},
+"vein.fibular": {
+"la": "vv. fibulares",
+"ta": "A12.3.11.033",
+"ta_en": "fibular veins"
+},
+"vein.genicular": {
+"la": "vv. geniculares",
+"ta": "A12.3.11.030",
+"ta_en": "genicular veins"
+},
+"vein.great_saphenous": {
+"la": "v. saphena magna",
+"ta": "A12.3.11.003",
+"ta_en": "great saphenous vein"
+},
+"vein.inferior_gluteal": {
+"la": "vv. gluteae inferiores",
+"ta": "A12.3.10.006",
+"ta_en": "inferior gluteal veins"
+},
 "vein.inferior_petrosal_sinus": {
 "la": "sinus petrosus inferior",
 "ta": "A12.3.05.113",
 "ta_en": "inferior petrosal sinus"
+},
+"vein.internal_iliac": {
+"la": "vena iliaca interna",
+"ta": "A12.3.10.004",
+"ta_en": "internal iliac vein"
 },
 "vein.internal_jugular": {
 "la": "vena jugularis interna",
 "ta": "A12.3.05.001",
 "ta_en": "internal jugular vein"
 },
+"vein.lateral_circumflex_femoral": {
+"la": "vv. circumflexae femoris laterales",
+"ta": "A12.3.11.026",
+"ta_en": "lateral circumflex femoral veins"
+},
+"vein.medial_circumflex_femoral": {
+"la": "vv. circumflexae femoris mediales",
+"ta": "A12.3.11.025",
+"ta_en": "medial circumflex femoral veins"
+},
 "vein.obturator": {
 "la": "vv. obturatoriae",
 "ta": "A12.3.10.007",
 "ta_en": "obturator veins"
 },
+"vein.perforating": {
+"la": "vv. perforantes",
+"ta": "A12.3.11.027",
+"ta_en": "perforating veins"
+},
+"vein.plantar_digital": {
+"la": "vv. digitales plantares",
+"ta": "A12.3.11.018",
+"ta_en": "plantar digital veins"
+},
+"vein.plantar_metatarsal": {
+"la": "vv. metatarsales plantares",
+"ta": "A12.3.11.017",
+"ta_en": "plantar metatarsal veins"
+},
+"vein.plantar_venous_arch": {
+"la": "arcus venosus plantaris",
+"ta": "A12.3.11.016",
+"ta_en": "plantar venous arch"
+},
+"vein.popliteal": {
+"la": "v. poplitea",
+"ta": "A12.3.11.028",
+"ta_en": "popliteal vein"
+},
+"vein.posterior_tibial": {
+"la": "vv. tibiales posteriores",
+"ta": "A12.3.11.032",
+"ta_en": "posterior tibial veins"
+},
+"vein.small_saphenous": {
+"la": "v. saphena parva",
+"ta": "A12.3.11.010",
+"ta_en": "small saphenous vein"
+},
 "vein.subclavian": {
 "la": "vena subclavia",
 "ta": "A12.3.08.002",
 "ta_en": "subclavian vein"
+},
+"vein.superficial_circumflex_iliac": {
+"la": "v. circumflexa ilium superficialis",
+"ta": "A12.3.11.005",
+"ta_en": "superficial circumflex iliac vein"
+},
+"vein.superficial_epigastric": {
+"la": "v. epigastrica superficialis",
+"ta": "A12.3.11.006",
+"ta_en": "superficial epigastric vein"
+},
+"vein.superior_gluteal": {
+"la": "vv. gluteae superiores",
+"ta": "A12.3.10.005",
+"ta_en": "superior gluteal veins"
 },
 "vein.superior_ophthalmic": {
 "la": "vena ophthalmica superior",

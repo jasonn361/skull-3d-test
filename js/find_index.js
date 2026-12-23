@@ -29,7 +29,7 @@ const HARD = new Set( [ 'bone', 'tooth', 'cartilage' ] );
 // Every thing the search can open, in the order of content/index.json:
 //   { id, vi, en, region (the region it belongs to), pack (the registry region that holds its model: the region
 //     itself, or a layer region), layer (the layer to have on: 'bone' for all that comes with the bones),
-//     landmark (true: a place on a part), rec (js/search_match.js record), order }
+//     landmark (true: a place on a part), part (the part a place is on, else null), rec (js/search_match.js record), order }
 // registry: content/registry.json as the page has it; index, book: the two files' data; alt, latin: the tables
 // of js/content.js (a Map each, or null).
 export function makeEntries( registry, index, book, alt = null, latin = null ) {
@@ -59,7 +59,7 @@ export function makeEntries( registry, index, book, alt = null, latin = null ) {
       if ( ! at ) continue;
     }
     const a = alt?.get( id );
-    out.push( { id, vi: e.vi || '', en: e.en || '', region: at.region, pack: at.pack, layer: at.layer, landmark: !! e.part && ! layerOf.has( id ),
+    out.push( { id, vi: e.vi || '', en: e.en || '', region: at.region, pack: at.pack, layer: at.layer, landmark: !! e.part && ! layerOf.has( id ), part: e.part || null,
       rec: record( [ e.vi, e.en, ...( a?.vi || [] ), ...( a?.en || [] ) ], [ latin?.get( id ) ] ), order: out.length } );
   }
   return out;
@@ -82,6 +82,7 @@ export class FindIndex {
       const get = ( what ) => Promise.resolve().then( () => this.read( what ) ).catch( () => null );
       this.loading = Promise.all( [ 'index', 'book', 'alt', 'latin', 'short' ].map( get ) ).then( ( [ index, book, alt, latin, short ] ) => {
         this.short = short || null;
+        this.named = index?.entities || {};
         this.entries = makeEntries( this.registry, index, book, alt, latin );
       } );
     }
@@ -91,20 +92,53 @@ export class FindIndex {
   // a region's place in the registry (head to toe): equal hits list the higher region first
   rank( id ) { const i = ( this.registry?.regions || [] ).findIndex( ( r ) => r.id === id ); return i < 0 ? 1e6 : i; }
 
+  // the region of a view (its regions: their ids) that a member of it belongs to: itself, or the one it is a layer of
+  regionOf( pack, regions ) {
+    const of = ( this.registry?.regions || [] ).find( ( r ) => r.id === pack )?.layer_of || [];
+    return [ pack, ...of ].find( ( id ) => regions?.includes( id ) ) || regions?.[ 0 ] || pack;
+  }
+
   // The hits for a text, best first. view: { packs: the packs the page has loaded (a Set; their things are in
   // its own list), regions: the regions of the view }. A hit is an entry with its score and near (true: in a
   // region of the view, in a layer that is not loaded). Two lists, each at most `limit` long: near, then far.
   // Within a list: what a typed short form itself stands for before what only shares its first letters (lead,
   // js/search_match.js leadPlan), how well the text fits, a part before a landmark, head to toe, then the file's order.
   // sureOnly: no guesses (the page's own list already found what fits surely); vi: the page shows Vietnamese.
-  find( text, view, { limit = 8, sureOnly = false, vi = true } = {} ) {
+  // (2026-12-22) What the page has loaded but does not show, because its layer is turned off, is not in the page's own
+  // list either: view.rows, those parts and their landmarks (js/tree.js offRows: { id, part: the model's part, card,
+  // landmark, on, of, vi, en, rec, pick, pack: the member of the view that holds the part, layer }). They are near, marked
+  // here (true), and stand before what is not loaded. The page's own list shows everything that fits, so all of it is
+  // listed: only what is not loaded counts for the limit. hereOnly: nothing but these (a text of one character).
+  find( text, view, { limit = 8, sureOnly = false, vi = true, hereOnly = false } = {} ) {
     if ( ! this.entries ) return { near: [], far: [], sure: true };
     const packs = view?.packs || new Set(), regions = new Set( view?.regions || [] );
-    const pool = this.entries.filter( ( x ) => ! packs.has( x.pack ) );
+    const rows = view?.rows || [], held = new Set( rows.map( ( x ) => x.card ) );
+    // (a bone that two regions share is filed under one of them: the pelvis has the hip bone, a part of the leg's files)
+    const pool = hereOnly ? [] : this.entries.filter( ( x ) => ! packs.has( x.pack ) && ! held.has( x.id ) );
+    // (a landmark on several parts: on both sides of a bone or on a kind of tooth, that bone or tooth; over several bones,
+    // as the pelvic inlet, the region its card belongs to and not the first bone's, or none when that is not in the view)
+    const regionOf = ( x ) => { const own = x.landmark && ! x.on ? this.hit( x.card )?.region : ''; return own === '' ? this.regionOf( x.pack, view.regions ) : regions.has( own ) ? own : null; };
+    const onOf = ( x ) => x.on || ( x.of && this.named[ x.of ]?.[ vi ? 'vi' : 'en' ] ) || '';
+    rows.forEach( ( x, i ) => pool.push( { ...x, here: true, on: onOf( x ), region: regionOf( x ), order: i } ) );
     const r = search( text, pool, ( x ) => x.rec, this.short, sureOnly, vi );
-    const hits = r.hits.map( ( { item, score, lead } ) => ( { ...item, score, lead, near: regions.has( item.region ) } ) )
-      .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
+    const hits = r.hits.map( ( { item, score, lead } ) => ( { ...item, score, lead, near: !! item.here || regions.has( item.region ) } ) )
+      .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || ( b.here ? 1 : 0 ) - ( a.here ? 1 : 0 ) || ( a.here ? b.score % 10 - a.score % 10 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
         || this.rank( a.region ) - this.rank( b.region ) || a.order - b.order );
-    return { near: hits.filter( ( h ) => h.near ).slice( 0, limit ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
+    let n = 0;
+    return { near: hits.filter( ( h ) => h.near && ( h.here || ++ n <= limit ) ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
+  }
+
+  // The thing with this id as the list holds it, for a row of a card that leads to a part of another layer or
+  // region (the Relations tab, js/feat_relations.js), which opens it as a hit of the search opens: a hit as
+  // find() gives one, with near (in a region of the view) and held (true: in a pack the page has loaded, so
+  // there is nothing to open). Null when the app has no such thing, or before the list is read.
+  hit( id, view ) {
+    if ( ! this.entries ) return null;
+    if ( ! this.byId ) {
+      this.byId = new Map();
+      for ( const e of this.entries ) if ( ! this.byId.has( e.id ) ) this.byId.set( e.id, e );
+    }
+    const e = this.byId.get( id );
+    return e ? { ...e, score: 0, lead: false, near: new Set( view?.regions || [] ).has( e.region ), held: !! view?.packs?.has( e.pack ) } : null;
   }
 }

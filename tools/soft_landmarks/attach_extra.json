@@ -1844,19 +1844,7 @@
    "rib_9",
    "rib_10",
    "rib_11",
-   "rib_12",
-   "vertebra_t1",
-   "vertebra_t2",
-   "vertebra_t3",
-   "vertebra_t4",
-   "vertebra_t5",
-   "vertebra_t6",
-   "vertebra_t7",
-   "vertebra_t8",
-   "vertebra_t9",
-   "vertebra_t10",
-   "vertebra_t11",
-   "vertebra_t12"
+   "rib_12"
   ]
  },
  "lig.anterior_sacroiliac": {

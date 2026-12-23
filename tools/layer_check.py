@@ -15,6 +15,7 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
   + what it does ("function"); nerve = origin ("origin") + what it supplies ("function"); vessel = origin ("origin") +
   what it supplies ("function"); organ = "function". A card's "subtype" narrows it: "tendon"/"fascia" = attachments +
   function, "aponeurosis"/"ring" = function only;
+- muscles: the red of tools/muscle_colours/colours.json in the manifest ("Colour by bone": muscles that touch differ);
 - memory tips looked for: content/<region>/tips.json has the entity under "parts" (its tips, each on a real source
   or on the card's facts, like the bones' tips) or under "checked" (the sources searched, where no real tip exists).
 Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--quiet]
@@ -81,6 +82,7 @@ def main():
         for k in range(2, len(parts)):
             owners['.'.join(parts[:k])] = True
     extra = json.load(open(os.path.join(ROOT, 'tools', 'soft_landmarks', 'attach_extra.json'), encoding='utf-8'))
+    reds = read('tools/muscle_colours/colours.json')
     # (parts with no bony attachment of their own, listed with "attachments": []; parts with no action of their own,
     # listed in the motions file's "static": tendons, aponeuroses)
     no_marks = {k for k, v in extra.items() if isinstance(v, dict) and v.get('attachments') == []}
@@ -129,6 +131,9 @@ def main():
                 miss.append('memory tips looked for')
             if p.get('layer') == 'muscle' and pid not in motions and pid not in static and eid not in static:
                 miss.append('animation')
+            # (2026-12-22, the person: "The new one is good") in "Colour by bone" muscles that touch have different reds
+            if p.get('material') == 'muscle' and p.get('color') != reds.get(eid):
+                miss.append('its red (tools/muscle_colours/apply.py)')
             # (2026-12-18, the person: the Play row says what the muscle moves and why it matters) a muscle that moves a
             # joint shows its own action words (motions.json "labels", not every joint's movement), and every muscle
             # has its role (content/muscle_roles.json, tools/motions/check_roles.py) or is listed as looked for
@@ -141,18 +146,22 @@ def main():
             if miss:
                 problems.append((rid, eid, miss))
     # (2026-12-19) no joint turns past its range and no bone spins (tools/motions/range_check.py)
-    import subprocess
-    rc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/motions/range_check.py')], capture_output=True, text=True)
-    if rc.returncode:
-        print(rc.stdout.strip())
-        problems.append(('motions', 'range', ['joint turns within range']))
     # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
     # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
-    if not os.environ.get('NO_CLIP'):
-        cc = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/motions/clip_check.py')], capture_output=True, text=True)
-        if cc.returncode:
-            print('\n'.join(l for l in cc.stdout.splitlines() if l.startswith(('FAIL', 'CLIP'))))
-            problems.append(('motions', 'clip', ['no bone runs into another']))
+    import subprocess
+    # (2026-12-22) and several layers together play the same as each on its own (tools/motions/merge_check.py)
+    checks = [('range', 'joint turns within range'), ('merge', 'the same Play in a view of several layers'), ('clip', 'no bone runs into another')]
+    for name, what in checks[:-1] if os.environ.get('NO_CLIP') else checks:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, f'tools/motions/{name}_check.py')], capture_output=True, text=True)
+        if not r.returncode:
+            continue
+        if f'{name.upper()} CHECK:' in r.stdout:
+            print('\n'.join(l for l in r.stdout.splitlines() if l.startswith(('FAIL', 'OVER', name.upper()))))
+            problems.append(('motions', name, [what]))
+        else:   # (it stopped before it could check anything, as a rule for want of a Python package: that is no fault of a Play)
+            print(f'tools/motions/{name}_check.py did not run: ' + (r.stderr.strip().splitlines() or ['no message'])[-1])
+            print('  it needs: pip install numpy scipy trimesh embreex')
+            problems.append(('motions', name, [f'a result: the check "{what}" did not run']))
     if problems:
         by = {}
         for rid, eid, miss in problems:

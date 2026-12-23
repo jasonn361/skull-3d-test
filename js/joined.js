@@ -21,6 +21,10 @@ function joinTwo( a, b ) {
     const seen = new Set( a.map( key ) );
     const out = a.slice();
     for ( const x of b ) {
+      // (2026-12-22) the same layer of one heading in two members is one layer, its groups one after the other: the
+      // outer ear's cartilage and the middle ear's bones under one "Tai" (two layers of one kind are no valid tree)
+      const same = x && x.kind === 'layer' && x.join !== true ? out.findIndex( ( y ) => y && y.kind === 'layer' && y.layer === x.layer ) : - 1;
+      if ( same >= 0 ) { out[ same ] = { ...out[ same ], children: joinTwo( out[ same ].children, x.children ) }; continue; }
       const h = head( x ), at = h ? out.findIndex( ( y ) => head( y ) === h ) : - 1;
       if ( at >= 0 ) { out[ at ] = { ...out[ at ], children: joinTwo( out[ at ].children, x.children ) }; continue; }
       const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); }
@@ -94,6 +98,7 @@ export const allUrls = ( url ) => ( Array.isArray( url ) ? url : url ? [ url ] :
 // the other, each level a list of its members' files (the viewer loads them all and takes every part),
 // the bounds of them all, and the region's own ghost (the neighbours of the whole, not of each member).
 export function joinManifests( section, list ) {
+  if ( section.playBones ) return withPlayParts( section, list );
   // (a copy: with one member the join is that member's own object, whose levels are read below)
   const m = { ...joinJson( list ) };
   m.section = section.id;
@@ -132,6 +137,24 @@ export function joinManifests( section, list ) {
   }
   if ( section.ghostModel ) m.ghost = { ...section.ghostModel };
   else delete m.ghost;
+  return m;
+}
+
+// (2026-12-22) a view of muscles without the bones layer (js/sections.js playBones): its list is made from its own members
+// alone, so the view is what it is without those bones; the bones' files come along with each level, and their parts stand
+// apart, for the Play's reckoning only (js/muscle_motion.js): playParts: [ { def, aux: a bone of a region around } ], the same
+// bones as with the bones layer on
+function withPlayParts( section, list ) {
+  const n = section.members.length, m = joinManifests( { ...section, playBones: null, auxMembers: null, auxMirror: null }, list.slice( 0, n ) );
+  const aux = section.auxMembers || [], own = aux.filter( ( s ) => section.playBones.includes( s.id ) );   // (they come first)
+  if ( ! own.length ) return m;   // (none of them could be had: a Play then moves what is in the view)
+  const bones = joinManifests( { id: section.id, members: own, auxMembers: aux.slice( own.length ), auxMirror: section.auxMirror }, list.slice( n ) );
+  const mine = new Set( m.parts.map( ( p ) => p.id ) );
+  m.playParts = [ ...bones.parts.map( ( def ) => ( { def, aux: false } ) ), ...( bones.auxParts || [] ).map( ( def ) => ( { def, aux: true } ) ) ].filter( ( p ) => ! mine.has( p.def.id ) );
+  for ( const [ name, level ] of Object.entries( m.levels ) ) {
+    const more = bones.levels[ name ];
+    if ( more ) m.levels[ name ] = { ...level, files: [ ...level.files, ...more.files ], bytes: level.bytes + more.bytes };
+  }
   return m;
 }
 

@@ -93,7 +93,7 @@
    "side": "R",
    "en": "Trapezius (right)",
    "vi": "Cơ thang (phải)",
-   "color": "#A23C33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Descending part of trapezius muscle.r, Transverse part of trapezius muscle.r, Ascending part of trapezius muscle.r",
    "triangles": {
@@ -126,7 +126,7 @@
    "side": "R",
    "en": "Latissimus dorsi (right)",
    "vi": "Cơ lưng rộng (phải)",
-   "color": "#C85A4C",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Latissimus dorsi muscle.r",
    "triangles": {
@@ -159,7 +159,7 @@
    "side": "R",
    "en": "Rhomboid major (right)",
    "vi": "Cơ trám lớn (phải)",
-   "color": "#9A3A30",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Rhomboid major muscle.r",
    "triangles": {
@@ -192,7 +192,7 @@
    "side": "R",
    "en": "Rhomboid minor (right)",
    "vi": "Cơ trám bé (phải)",
-   "color": "#C0544A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Rhomboid minor muscle.r",
    "triangles": {
@@ -225,7 +225,7 @@
    "side": "R",
    "en": "Levator scapulae (right)",
    "vi": "Cơ nâng vai (phải)",
-   "color": "#C0544A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Levator scapulae.r",
    "triangles": {
@@ -258,7 +258,7 @@
    "side": "R",
    "en": "Serratus posterior superior (right)",
    "vi": "Cơ răng sau trên (phải)",
-   "color": "#9A3A30",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Serratus posterior superior muscle.r",
    "triangles": {
@@ -291,7 +291,7 @@
    "side": "R",
    "en": "Serratus posterior inferior (right)",
    "vi": "Cơ răng sau dưới (phải)",
-   "color": "#C85A4C",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Serratus posterior inferior muscle.r",
    "triangles": {
@@ -324,7 +324,7 @@
    "side": "R",
    "en": "Splenius capitis (right)",
    "vi": "Cơ gối đầu (phải)",
-   "color": "#B8473D",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Splenius capitis muscle.r",
    "triangles": {
@@ -357,7 +357,7 @@
    "side": "R",
    "en": "Splenius cervicis (right)",
    "vi": "Cơ gối cổ (phải)",
-   "color": "#A23C33",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Splenius colli muscle.r",
    "triangles": {
@@ -390,7 +390,7 @@
    "side": "R",
    "en": "Iliocostalis (right)",
    "vi": "Cơ chậu sườn (phải)",
-   "color": "#C0544A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Iliocostalis lumborum muscle.r, Iliocostalis thoracis muscle.r, Iliocostalis colli muscle.r",
    "triangles": {
@@ -423,7 +423,7 @@
    "side": "R",
    "en": "Longissimus (right)",
    "vi": "Cơ dài (phải)",
-   "color": "#C85A4C",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Longissimus thoracis muscle.r, Longissimus colli muscle.r, Longissimus capitis muscle.r",
    "triangles": {
@@ -456,7 +456,7 @@
    "side": "R",
    "en": "Spinalis (right)",
    "vi": "Cơ gai (phải)",
-   "color": "#C0544A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Spinalis thoracis muscle.r, Spinalis colli muscle.r, Spinalis capitis muscle.r",
    "triangles": {
@@ -489,7 +489,7 @@
    "side": "R",
    "en": "Semispinalis (right)",
    "vi": "Cơ bán gai (phải)",
-   "color": "#A23C33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Semispinalis thoracis muscle.r, Semispinalis colli muscle.r, Semispinalis capitis muscle.r",
    "triangles": {
@@ -522,7 +522,7 @@
    "side": "R",
    "en": "Multifidus (right)",
    "vi": "Cơ nhiều chân (phải)",
-   "color": "#9A3A30",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Multifidus lumborum muscle.r, Multifidus thoracis muscle.r, Multifidus colli muscle.r",
    "triangles": {
@@ -555,7 +555,7 @@
    "side": "R",
    "en": "Rotatores (right)",
    "vi": "Các cơ xoay (phải)",
-   "color": "#B8473D",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Rotatores.r",
    "triangles": {
@@ -588,7 +588,7 @@
    "side": "R",
    "en": "Interspinales (right)",
    "vi": "Các cơ gian gai (phải)",
-   "color": "#C0544A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Interspinales lumborum muscles.r, Interspinales thoracis muscles.r, Interspinales colli muscles.r",
    "triangles": {
@@ -621,7 +621,7 @@
    "side": "R",
    "en": "Intertransversarii (right)",
    "vi": "Các cơ gian ngang (phải)",
-   "color": "#B8473D",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Ventral parts of lateral intertransversarii lumborum muscles.r, Dorsal parts of lateral intertransversarii lumborum muscles.r",
    "triangles": {
@@ -654,7 +654,7 @@
    "side": "L",
    "en": "Trapezius (left)",
    "vi": "Cơ thang (trái)",
-   "color": "#A23C33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Descending part of trapezius muscle.l, Transverse part of trapezius muscle.l, Ascending part of trapezius muscle.l",
    "triangles": {
@@ -687,7 +687,7 @@
    "side": "L",
    "en": "Latissimus dorsi (left)",
    "vi": "Cơ lưng rộng (trái)",
-   "color": "#C85A4C",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Latissimus dorsi muscle.l",
    "triangles": {
@@ -720,7 +720,7 @@
    "side": "L",
    "en": "Rhomboid major (left)",
    "vi": "Cơ trám lớn (trái)",
-   "color": "#9A3A30",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Rhomboid major muscle.l",
    "triangles": {
@@ -753,7 +753,7 @@
    "side": "L",
    "en": "Rhomboid minor (left)",
    "vi": "Cơ trám bé (trái)",
-   "color": "#C0544A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Rhomboid minor muscle.l",
    "triangles": {
@@ -786,7 +786,7 @@
    "side": "L",
    "en": "Levator scapulae (left)",
    "vi": "Cơ nâng vai (trái)",
-   "color": "#C0544A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Levator scapulae.l",
    "triangles": {
@@ -819,7 +819,7 @@
    "side": "L",
    "en": "Serratus posterior superior (left)",
    "vi": "Cơ răng sau trên (trái)",
-   "color": "#9A3A30",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Serratus posterior superior muscle.l",
    "triangles": {
@@ -852,7 +852,7 @@
    "side": "L",
    "en": "Serratus posterior inferior (left)",
    "vi": "Cơ răng sau dưới (trái)",
-   "color": "#C85A4C",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Serratus posterior inferior muscle.l",
    "triangles": {
@@ -885,7 +885,7 @@
    "side": "L",
    "en": "Splenius capitis (left)",
    "vi": "Cơ gối đầu (trái)",
-   "color": "#B8473D",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Splenius capitis muscle.l",
    "triangles": {
@@ -918,7 +918,7 @@
    "side": "L",
    "en": "Splenius cervicis (left)",
    "vi": "Cơ gối cổ (trái)",
-   "color": "#A23C33",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Splenius colli muscle.l",
    "triangles": {
@@ -951,7 +951,7 @@
    "side": "L",
    "en": "Iliocostalis (left)",
    "vi": "Cơ chậu sườn (trái)",
-   "color": "#C0544A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Iliocostalis lumborum muscle.l, Iliocostalis thoracis muscle.l, Iliocostalis colli muscle",
    "triangles": {
@@ -984,7 +984,7 @@
    "side": "L",
    "en": "Longissimus (left)",
    "vi": "Cơ dài (trái)",
-   "color": "#C85A4C",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Longissimus thoracis muscle.l, Longissimus colli muscle.l, Longissimus capitis muscle.l",
    "triangles": {
@@ -1017,7 +1017,7 @@
    "side": "L",
    "en": "Spinalis (left)",
    "vi": "Cơ gai (trái)",
-   "color": "#C0544A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Spinalis thoracis muscle.l, Spinalis colli muscle.l, Spinalis capitis muscle.l",
    "triangles": {
@@ -1050,7 +1050,7 @@
    "side": "L",
    "en": "Semispinalis (left)",
    "vi": "Cơ bán gai (trái)",
-   "color": "#A23C33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Semispinalis thoracis muscle.l, Semispinalis colli muscle.l, Semispinalis capitis muscle.l",
    "triangles": {
@@ -1083,7 +1083,7 @@
    "side": "L",
    "en": "Multifidus (left)",
    "vi": "Cơ nhiều chân (trái)",
-   "color": "#9A3A30",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Multifidus lumborum muscle.l, Multifidus thoracis muscle.l, Multifidus colli muscle.l",
    "triangles": {
@@ -1116,7 +1116,7 @@
    "side": "L",
    "en": "Rotatores (left)",
    "vi": "Các cơ xoay (trái)",
-   "color": "#B8473D",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Rotatores.l",
    "triangles": {
@@ -1149,7 +1149,7 @@
    "side": "L",
    "en": "Interspinales (left)",
    "vi": "Các cơ gian gai (trái)",
-   "color": "#C0544A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Interspinales lumborum muscles.l, Interspinales thoracis muscles.l, Interspinales colli muscles.l",
    "triangles": {
@@ -1182,7 +1182,7 @@
    "side": "L",
    "en": "Intertransversarii (left)",
    "vi": "Các cơ gian ngang (trái)",
-   "color": "#B8473D",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Ventral parts of lateral intertransversarii lumborum muscles.l, Dorsal parts of lateral intertransversarii lumborum muscles.l",
    "triangles": {

@@ -38,7 +38,7 @@ export function serve( root ) {
 }
 
 export const IPAD_UA = 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
-export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 } };
+export const ORIENTATIONS = { portrait: { width: 810, height: 1080 }, landscape: { width: 1080, height: 810 }, phone: { width: 390, height: 844 }, phone_side: { width: 844, height: 390 } };
 // GPU-less machines (the cloud) draw WebGL with SwiftShader; a real GPU can be used with --gpu
 export const launchArgs = ( gpu ) => gpu ? [] : [ '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist' ];
 
@@ -104,6 +104,54 @@ export async function visible( page, sel ) {
   return null;
 }
 
+// ---- where the page keeps its main buttons
+// The parts list: open or closed. Its own button stands on the stage while it is closed, its X inside it.
+export async function setList( page, open ) {
+  if ( await page.evaluate( () => ! document.getElementById( 'parts-drawer' ).hidden ) === open ) return;
+  await page.tap( open ? '#parts-tab' : '#drawer-close', { timeout: 10000 } ); await page.waitForTimeout( 600 );
+}
+// The region picker: its button is the head of the parts list
+export async function openRegions( page ) { await setList( page, true ); await page.tap( '#section-btn' ); await page.waitForTimeout( 900 ); }
+// The region picker's rows tapped in turn, then "Show"; the list is closed again where it lies over the model (upright)
+export async function pickRegions( page, regions ) {
+  await openRegions( page );
+  for ( const r of regions ) { await page.tap( '.picker-list .picker-row[data-region="' + r + '"]' ); await page.waitForTimeout( 400 ); }
+  await page.tap( '.picker-go' ); await page.waitForTimeout( 300 );
+  const { width, height } = page.viewportSize();
+  if ( width < height ) await setList( page, false ).catch( () => {} );
+}
+// The card's sections (overview, landmarks, relations, notes): a row of chips over them; on the wide sheet of an
+// upright iPad, where the overview stands beside the others, each section's own heading instead.
+export async function cardTabs( page ) {
+  return page.evaluate( () => { const shown = ( e ) => !! e && e.getClientRects().length > 0;
+    return [ ...document.querySelectorAll( '[id^=card-tab-]' ) ].filter( ( b ) => shown( b ) || shown( document.getElementById( b.id.replace( '-tab-', '-sec-' ) ) ) )
+      .map( ( b ) => ( { id: b.id.replace( 'card-tab-', '' ), name: b.textContent.trim() } ) ); } );
+}
+export async function openCardTab( page, id, wait = 700 ) {
+  const head = page.locator( '#card-sec-' + id );
+  if ( await page.locator( '#card-tab-' + id ).isVisible().catch( () => false ) || ! await head.isVisible().catch( () => false ) ) await page.tap( '#card-tab-' + id, { timeout: 15000 } );
+  else if ( await head.getAttribute( 'aria-expanded' ) !== 'true' ) await head.tap( { timeout: 15000 } );
+  await page.waitForTimeout( wait );
+}
+// The language: a menu on the rail; on a phone in the Display menu
+export async function setLanguage( page, lang ) {
+  await page.tap( await page.locator( '#btn-lang' ).isVisible() ? '#btn-lang' : '#btn-display' ); await page.waitForTimeout( 400 );
+  await page.locator( '#lang-seg button[data-lang="' + lang + '"]' ).tap(); await page.waitForTimeout( 1500 );
+}
+
+// the message that a newer version is live (js/update_check.js): the page is told of one
+export async function newVersion( page ) {
+  await page.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
+  await page.evaluate( () => window.skullApp.update.check() );
+  await page.unroute( '**/index.html' );
+}
+// The review, shut: its X steps back one place at a time (the answers of a test, then the dashboard, then the page)
+export async function closeReview( page ) {
+  for ( let i = 0; i < 4 && await page.evaluate( () => ! document.getElementById( 'review-panel' )?.hidden ); i ++ ) {
+    await page.evaluate( () => document.querySelector( '#review-panel .rv-x' )?.click() ); await page.waitForTimeout( 400 );
+  }
+}
+
 // ---- touch gestures (Chrome DevTools touch events: real touchstart/move/end and pointer events)
 async function cdp( page ) { return page._cdp || ( page._cdp = await page.context().newCDPSession( page ) ); }
 // The touches are sent on a clock, without waiting for each to be handled: a software-drawn page
@@ -124,6 +172,19 @@ export const line = ( x0, y0, x1, y1, n = 14 ) => Array.from( { length: n + 1 },
 // a slow drag (the picture follows and stops) and a quick flick (it should keep gliding)
 export const slowDrag = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 20 ), 30, 400 );
 export const flick = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 10 ), 16, 0 );
+// two fingers brought together in the middle of the model's free area, `times` times: zooms out
+export async function pinchOut( page, times = 4 ) {
+  const c = await cdp( page );
+  for ( let i = 0; i < times; i ++ ) {
+    const m = await page.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return { x: ( r.left + n.left + r.right - n.right ) / 2, y: ( r.top + n.top + r.bottom - n.bottom ) / 2, r: 0.28 * Math.min( r.width - n.left - n.right, r.height - n.top - n.bottom ) }; } );
+    const at = ( r ) => [ { x: m.x - r, y: m.y - r, id: 1, radiusX: 6, radiusY: 6, force: 1 }, { x: m.x + r, y: m.y + r, id: 2, radiusX: 6, radiusY: 6, force: 1 } ];
+    await c.send( 'Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at( m.r ) } );
+    for ( let k = 1; k <= 10; k ++ ) await c.send( 'Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at( m.r + ( 10 - m.r ) * k / 10 ) } );
+    await page.waitForTimeout( 150 );
+    await c.send( 'Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] } );
+    await page.waitForTimeout( 200 );
+  }
+}
 // how far the camera turns (degrees) in `ms` from now: the one look inside the app the tests take
 export async function turnDuring( page, ms ) {
   const cam = () => page.evaluate( () => { const v = window.skullApp && window.skullApp.viewer; if ( ! v ) return null; const c = v.camera.position, t = v.controls ? v.controls.target : { x: 0, y: 0, z: 0 }; return [ c.x - t.x, c.y - t.y, c.z - t.z ]; } );
@@ -146,6 +207,25 @@ export async function diff( page, a, b ) {
     for ( let i = 0; i < da.length; i += 4 ) if ( Math.abs( da[ i ] - db[ i ] ) + Math.abs( da[ i + 1 ] - db[ i + 1 ] ) + Math.abs( da[ i + 2 ] - db[ i + 2 ] ) > 40 ) n ++;
     return n / ( da.length / 4 );
   }, [ a, b ] );
+}
+// a fill-in page with its answers shown: the numbers of the lines to write on that cannot be told from the paper (each
+// line lies just above its answer; it is looked for right of the words)
+export async function faintLines( page ) {
+  return page.evaluate( async ( s ) => {
+    const im = await new Promise( ( ok ) => { const i = new Image(); i.onload = () => ok( i ); i.src = 'data:image/png;base64,' + s; } );
+    const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const g = c.getContext( '2d' ); g.drawImage( im, 0, 0 );
+    const light = ( x, y ) => { const d = g.getImageData( x, y, 1, 1 ).data; return ( d[ 0 ] + d[ 1 ] + d[ 2 ] ) / 3; };
+    const out = [], paper = document.getElementById( 'np-wrap' );
+    document.querySelectorAll( '.np-label-answer' ).forEach( ( a, i ) => {
+      const r = a.getBoundingClientRect(), k = r.width / parseFloat( a.style.width ), x = Math.round( r.left + r.width * 0.9 ), y = r.top - 2.5 * k;
+      if ( y < 10 || y > innerHeight - 10 || x > innerWidth - 2 || ! paper.contains( document.elementFromPoint( x, y ) ) ) return;
+      const bare = light( x, Math.round( y - 9 * k ) );
+      let d = 0;
+      for ( let yy = Math.floor( y - 3 * k ); yy <= Math.ceil( y + 2 * k ); yy ++ ) d = Math.max( d, bare - light( x, yy ) );
+      if ( d < 5 ) out.push( i + 1 );
+    } );
+    return out;
+  }, await shot( page ) );
 }
 // a point on the bone (cream coloured, not the grey mirror), well inside it, within `box`
 export async function bonePoint( page, box ) {
@@ -389,7 +469,8 @@ export function textProblems( page, proper ) {
     const missing = window.__skull?.missingText || new Set();
     for ( const e of document.querySelectorAll( 'body *' ) ) {
       if ( skip( e ) ) continue;
-      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 ).map( ( n ) => n.textContent ).join( ' ' ).trim();
+      // (the mark between two names has an element of its own: "Vai › Khớp ức – đòn" on the card is two names, no sentence)
+      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 || n.nodeType === 1 && n.classList.contains( 'sep' ) ).map( ( n ) => n.textContent ).join( ' ' ).trim();
       const vis = shown( e );
       if ( vis && own && RAW.test( own ) ) out.raw.add( own.slice( 0, 80 ) );
       if ( vis ) for ( const a of [ 'aria-label', 'title', 'placeholder' ] ) { const v = e.getAttribute( a ); if ( v && RAW.test( v ) ) out.raw.add( a + ': ' + v.slice( 0, 80 ) ); }

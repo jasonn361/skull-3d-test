@@ -19,12 +19,14 @@ export const BLUE = '#6EC1FF';      // the viewer's selection blue
 const SEEN_MIN_DISTANCE = 0.42;  // metres: the camera's least distance for a part asked on the model, its neighbours in view
 const SEEN_SIZE = 0.15;          // a part asked by name takes at least this share of the free area (a small ligament comes closer)
 const SEEN_NEAREST = 0.2;        // metres: but never closer than this
+const CLOSE_LOOK = 0.0251;        // metres: how close the camera may come to the ear bones shown on their own
 const PLACE_MIN_DISTANCE = 0.22; // metres: the same for a landmark (a tubercle of a rib: closer than a part, its bone is known)
 const ALONE_ENOUGH = 1000;       // CSS px2: a landmark on a bone shown alone is come closer to only this far (the bone tells where it is)
 const BESIDE_DISTANCE = 0.15;    // metres: a place looked at past its bone's neighbours is not come closer to than this, or they are out of view
 const TOO_LITTLE = 500;          // CSS px2: a landmark that shows less than this even from near is looked at from another side
 const CLEAR_PX = 12;             // CSS px: a place stays this far from the bars and the panel
 const SEEN_THROUGH = 0.15;       // what shows through the parts that cover it counts this much of what nothing covers
+const WHOLE_RAYS = 6;            // parts of a whole whose visibility is asked (frameWhole)
 export const TAP_UNIT_MM = 1000;    // the model is in metres; the engine judges taps in mm
 // brief 62 (the ribcage: both sides are real parts): a landmark of a side part carries its side in its id
 // (rib_6_r.tubercle) while its card and its questions use the content id (rib_6.tubercle). The tap answers
@@ -59,11 +61,13 @@ export class ReviewModel {
 
   // ---- the view before and after the panel ----
   save() {
-    const v = this.viewer;
+    const v = this.viewer, lm = this.app.landmarks;
     this.saved = {
+      whole: v.isWhole(), insets: { ...v.insets }, framed: v.framed,
       part: v.selected,
-      // the landmark she had open on its card (put back when the panel closes)
-      landmark: this.app.landmarks && this.app.landmarks.active || null,
+      // the landmark she had open on its card (put back when the panel closes), and what stepped aside for it (all of it
+      // is there for the questions)
+      landmark: lm && lm.active || null, stand: lm && lm.active && lm.stand ? lm.stand() : null,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
       // a spread still being prepared counts as on (it would start under the questions)
       apart: v.apart.on || v.apartPending,
@@ -93,12 +97,23 @@ export class ReviewModel {
     v.spreadOnSelect = s.spreadOnSelect;
     const lm = this.app.landmarks;
     if ( lm && s.landmark && s.part && v.selected === s.part && lm.active !== s.landmark ) lm.select( s.landmark, { source: 'pin', ms: 0 } );
+    const stand = lm && lm.active === s.landmark && s.stand;
+    if ( stand ) lm.standAgain( stand );
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
     v._pivotHold = s.hold;
+    v.framed = s.framed;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
-    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone() }, 0 );
+    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone(), placed: stand && stand.placed, back: true }, 0 );
+    // (the spread put back may leave the bone somewhere else than where the camera was put)
+    if ( stand && stand.placed ) { stand.placed.at = stand.at; stand.placed.follow( 0 ); }
+  }
+  // The dashboard: a model that stood whole on the screen stands whole in the part the panel leaves free too, from the
+  // side it was seen from. (Where the panel covers the whole screen, a phone, nothing moves.)
+  standWhole() {
+    const s = this.saved, v = this.viewer;
+    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( v._toFrame( s.pos.clone().sub( s.target ) ) );
   }
 
   // parts shown for one question are hidden again when it ends
@@ -109,6 +124,7 @@ export class ReviewModel {
     if ( this.alone && n ) n.hidden = true;
     if ( this.alone ) { v.setPartsHidden( this.alone, false ); this.alone = null; }
     this.way = null;
+    if ( v.closeLook === CLOSE_LOOK ) v.setCloseLook( 0 );
     v.setAsked( null );
   }
 
@@ -148,7 +164,7 @@ export class ReviewModel {
     const beside = others.filter( ( [ , p ] ) => layer( p.def ) === layer( def ) ), left = known && beside.length < others.length && pins.shown( id, pose, drawn( beside ) );
     let keep = left && clear( left ) ? beside : [];
     if ( keep.length ) elsewhere( left, beside );
-    else if ( turn ) {
+    else if ( turn && ! def.close ) {   // (an ear bone: no way past the bone it lies in)
       const near = this.beside( entry.part );
       this.way = pins.wayPast( id, pose, drawn( beside ), { near, closest: closest( near ) } );
       if ( this.way ) keep = beside;
@@ -169,12 +185,16 @@ export class ReviewModel {
 
   // The view of an asked landmark: the side that shows it, its bone framed; a place too small to make out from there
   // (the pit of the femur's head) is come closer to, its end of the bone still around it. whole: the bone stays framed.
-  showLandmark( entry, { ms = 350, whole = false } = {} ) {
+  // both: of a landmark on both sides of a bone (a vertebra's tubercles) both stay in view, unless it is too small then.
+  // way: how far its part has still to go (viewer.wayLeft): seen from there
+  showLandmark( entry, { ms = 350, whole = false, both = false, way = null } = {} ) {
     const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = pins.focusPose( id, { asked: true, way: this.way } );
     if ( ! pose ) return;
     if ( this.way ) pose.radius = Math.max( pose.radius, this.beside( entry.part ) );
-    const shown = pins.shown( id, pose ), ball = shown?.ball, seen = ! whole && shown && ( shown.all ?? shown.own );
+    const shown = pins.shown( id, pose, null, both ), seen = ! whole && shown && ( shown.all ?? shown.own );
     const enough = v.shownCount() === 1 ? ALONE_ENOUGH : LANDMARK_ENOUGH;
+    let ball = shown?.ball;
+    if ( both && ball && seen * ( pose.radius / Math.min( pose.radius, v.ballDistance( ball.radius, 0.6 ) ) ) ** 2 < TOO_LITTLE ) ball = pins.shown( id, pose ).ball;
     if ( ball && seen && seen < enough ) {
       // straight along the line of sight: from another side its bone may hide it
       const line = v._toFrame( pins.eyeOf( pose ).sub( ball.center ) );
@@ -185,14 +205,19 @@ export class ReviewModel {
       }
     }
     if ( ball && this.clearOfBars( pose, ball ) ) v._pivotHold = entry.part;
+    if ( way ) pose.target = pose.target.clone().add( way );
     v.focusId = null;
+    if ( v.framed === 'whole' ) v.framed = false;
     v.flyTo( pose, ms );
   }
 
   // the part of the picture that no bar and not the panel covers, in CSS px of the canvas
   freeBox() {
     const v = this.viewer, ins = v.insets, canvas = v.canvas.getBoundingClientRect();
-    const bars = [ 'layer-bar', 'cut-bar' ].map( ( id ) => document.getElementById( id )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
+    // (they lie over the model only in its top strip: the open parts list holds the layer buttons meanwhile, and a round
+    // of questions puts the strip away)
+    const strip = document.body.classList.contains( 'rv-focus' ) ? null : document.getElementById( 'topbar' );
+    const bars = [ '#layer-bar', '#cut-bar' ].map( ( s ) => strip?.querySelector( s )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
     return { left: ins.left, right: v.width - ins.right, top: Math.max( ins.top, ...bars.map( ( b ) => b.bottom - canvas.top ) ), bottom: v.height - ins.bottom };
   }
   // The same for whole parts: a thigh muscle framed as a selection frames it had its upper end under the layer buttons,
@@ -204,7 +229,10 @@ export class ReviewModel {
     const px = v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ); // CSS px of a metre seen from a metre
     const midX = ( ins.left + v.width - ins.right ) / 2, midY = ( ins.top + v.height - ins.bottom ) / 2;
     const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), p = new THREE.Vector3();
-    let changed = false;
+    // (a flight stops at the view's farthest distance: the pose is moved over for where it ends)
+    const most = v.controls.maxDistance;
+    let changed = pose.radius > most;
+    if ( changed ) pose.radius = most;
     for ( let pass = 0; pass < 4 && points.length; pass ++ ) {
       const eye = v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
       new THREE.Matrix4().lookAt( eye, pose.target, v.section.frame ).extractBasis( x, y, z ); // (a flight ends upright)
@@ -215,7 +243,7 @@ export class ReviewModel {
         left = Math.min( left, sx ); right = Math.max( right, sx ); top = Math.min( top, sy ); bottom = Math.max( bottom, sy ); far = Math.max( far, d );
       }
       const size = Math.max( ( right - left ) / ( free.right - free.left ), ( bottom - top ) / ( free.bottom - free.top ) );
-      if ( size > 1.001 ) { pose.radius *= size; changed = true; continue; } // (measured again from there)
+      if ( size > 1.001 && pose.radius < most ) { pose.radius = Math.min( most, pose.radius * size ); changed = true; continue; } // (measured again from there)
       const over = ( a, b, from, to ) => ( a < from ? from - a : b > to ? to - b : 0 );
       const dx = over( left, right, free.left, free.right ), dy = over( top, bottom, free.top, free.bottom );
       if ( Math.abs( dx ) < 0.5 && Math.abs( dy ) < 0.5 ) break;
@@ -260,7 +288,9 @@ export class ReviewModel {
   // (not for a "tap it" question, where that would point at the answer).
   frameSeen( ids, { ms = 350, closer = false } = {} ) {
     const v = this.viewer, cut = v.section.selectFocus; // a cut view: framed and turned as its builder set for each part
-    const usual = v.poseOf( ids );
+    // (the way from the middle of the view to the part, not the side a pick finds, js/side.js: the six views are tried from
+    // here, and a part deep in a joint is asked from the side it lies on)
+    const usual = v.poseOf( ids, null, { open: false } );
     // a small bone is asked with its neighbours in view (a selection frames it closer)
     const far = ( pose ) => ( cut ? pose : { ...pose, radius: Math.max( pose.radius, SEEN_MIN_DISTANCE ) } );
     const eyeOf = ( pose ) => v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
@@ -298,9 +328,34 @@ export class ReviewModel {
     }
     this.lastFrame = { theta: pose.theta, phi: pose.phi, share: best.share };
     v.focusId = null;
+    if ( v.framed === 'whole' ) v.framed = false;
     v.flyTo( pose, ms );
     // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
     // there when something covers the asked part
+  }
+  // several parts framed together, by the same rule (a whole: js/feat_relations.js openWhole): from the side the
+  // model is seen from now when half of them shows from there, else the first of the six views that shows most.
+  // At most WHOLE_RAYS parts are asked, spread over the whole (the ribs' cartilages are twenty).
+  frameWhole( ids, ms = 350 ) {
+    const v = this.viewer, step = Math.max( 1, ids.length / WHOLE_RAYS );
+    const asked = [];
+    for ( let i = 0; i < ids.length; i += step ) asked.push( ids[ Math.floor( i ) ] );
+    const share = ( side ) => {
+      const fit = v.regionFit( ids, side );
+      if ( ! fit ) return 0;
+      return this.seenShare( asked, fit.target, v._fromFrame( new THREE.Spherical( fit.radius, side.phi, side.theta ) ).add( fit.target ) );
+    };
+    let best = { ...v._direction(), share: 0 };
+    best.share = share( best );
+    for ( const name of best.share < 0.5 ? [ 'front', 'right', 'left', 'back', 'top', 'below' ] : [] ) {
+      const view = v.section.views[ name ];
+      if ( ! view ) continue;
+      const side = { theta: v._viewTheta( view ), phi: view.phi }, seen = share( side );
+      if ( seen > best.share + 0.05 ) best = { ...side, share: seen };
+      if ( best.share >= 0.5 ) break;
+    }
+    this.lastFrame = best;
+    return v.frameRegion( ids, ms, best );
   }
   // about 60 surface points (world space) of the asked parts, as [ mesh, point ], each part with its share of them
   pointsOf( ids ) {
@@ -362,10 +417,23 @@ export class ReviewModel {
     this.showParts( parts, among ? [ ...v.parts ].filter( ( [ , p ] ) => layers.has( partLayer( p.def ) ) ).map( ( [ id ] ) => id ) : parts );
     v.setTints( null );
     this.deselect();
-    this.frameSeen( [ parts[ 0 ] ] );
+    if ( ! this.closeSet( parts[ 0 ], among ) ) this.frameSeen( [ parts[ 0 ] ] );
     // the regions of this detail level, for the tap on an area landmark
     const r = this.app.landmarks?.regions;
     if ( r && v.level && ! r.loaded.has( v.level ) && r.load ) r.loadLevel( v.level ).catch( () => {} );
+  }
+  // "Tap the malleus": no tap reaches an ear bone through the bone round it, so the small bones of its side (manifest
+  // "close") are shown without the rest until the question ends, and framed together. "Tap the neck of the malleus"
+  // (among false): that bone alone fills the view (aloneIfCovered takes the others away)
+  closeSet( part, among ) {
+    const v = this.viewer, def = v.parts.get( part )?.def;
+    if ( ! def?.close ) return false;
+    const all = [ ...v.parts ].filter( ( [ , p ] ) => ! p.hidden ), set = all.filter( ( [ , p ] ) => p.def.close && p.def.side === def.side && ( among || p.def === def ) ).map( ( [ id ] ) => id );
+    const gone = all.map( ( [ id ] ) => id ).filter( ( id ) => ! set.includes( id ) );
+    if ( among && gone.length && v.setPartsHidden( gone, true ) ) this.alone = ( this.alone || [] ).concat( gone );
+    v.setCloseLook( CLOSE_LOOK );
+    v.flyTo( v.poseOf( set.length > 1 ? set : [ part, part ], null, { open: false } ), 350 );   // (the review keeps its side: frameSeen)
+    return true;
   }
   // nothing selected, and the pivot's glide back to the model's middle (after a deselection) is
   // dropped: it would undo the framing of the asked part (viewer._stepPivot)

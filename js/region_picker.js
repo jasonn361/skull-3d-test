@@ -42,6 +42,23 @@ export function layerOf( part ) {
   return part?.layer || ( part?.material === 'tooth' ? 'tooth' : 'bone' );
 }
 
+// A layer's button carries the layer's own colour (its mark, css/app.css .layer-mark: a dot, a tick on it while the
+// layer is on). The tick is dark on a light colour and white on a dark one.
+function markLayer( button, colour ) {
+  const style = button.style;
+  if ( ! /^#[0-9a-f]{6}$/i.test( colour || '' ) ) { style.removeProperty( '--layer-c' ); style.removeProperty( '--layer-tick' ); return; }
+  if ( style.getPropertyValue( '--layer-c' ) === colour ) return;
+  const bright = [ 0.2126, 0.7152, 0.0722 ].reduce( ( sum, share, i ) => sum + share * ( parseInt( colour.slice( 1 + 2 * i, 3 + 2 * i ), 16 ) / 255 ) ** 2.2, 0 );
+  style.setProperty( '--layer-c', colour );
+  style.setProperty( '--layer-tick', bright > 0.3 ? '#15181d' : '#fff' );
+}
+
+// What a layer's button says (short, js/main.js layerShort); where that is not the layer's full name, the full one is
+// read out. after: a word that follows it on the button.
+function nameLayer( button, name, short, after = '' ) {
+  if ( name && short !== name ) button.setAttribute( 'aria-label', name + ( after && ', ' + after ) ); else button.removeAttribute( 'aria-label' );
+}
+
 // The region and layer picker (person, 2026-12-17; mockups approved the same day): the student ticks one or
 // more regions (rows or figure shapes) and, apart from them, the layers to show; "Show" opens that choice
 // (js/mix.js names it: a registry entry when one is exactly that choice, else a joined view made in the page).
@@ -49,11 +66,15 @@ export function layerOf( part ) {
 // their own any more: they are what ticking their regions and layers opens, and their old addresses still work.
 // A region shown only on its own (the inside of bone) unticks the rest, and the rest untick it.
 const MIX = () => ( typeof window !== 'undefined' && window.SkullMix ) || null;
+const NAMED = 5; // so many layers of a region are named in its row
 export class RegionPicker {
   // panel: the picker's element (#section-list); registry: the boot's block; current: the region id;
   // layerName(id): a layer's name or ''; onPick(id): a choice to open (a region id or a mix id); onClose()
-  constructor( { panel, registry, current, layerName, onPick, onClose, layersOff } ) {
+  // extra: colour( id ), short( id ): a layer's colour and its name on a button; and what a picker drawn another way needs
+  // (the Study page's cards, js/home.js), set before the first build
+  constructor( { panel, registry, current, layerName, onPick, onClose, layersOff, extra } ) {
     this.panel = panel;
+    this.extra = extra || {};
     this.layersOff = layersOff;
     this.registry = registry || { regions: [] };
     this.current = current;
@@ -74,6 +95,10 @@ export class RegionPicker {
     this.layersOn = new Set( [ ...has ].filter( ( l ) => ! off.includes( l ) ) );
     if ( ! this.layersOn.size ) this.layersOn.add( 'bone' );
   }
+
+  // the class of a region's row, and the hint's own words (the Study page draws cards and has no figure)
+  get rowClass() { return 'picker-row'; }
+  hintText() { return t( 'picker_hint' ); }
 
   // the picker's rows: the regions that are not made of other regions (nor a choice made in the page)
   get regions() { return ( this.registry.regions || [] ).filter( ( r ) => r && typeof r.id === 'string' && r.label && ! ( r.members && r.members.length ) && ! r.mix && r.status !== 'member' && ! r.cut_of ); }  // (a cut view opens from its part's card, not from here)
@@ -106,7 +131,7 @@ export class RegionPicker {
     const body = el( 'div', 'picker-body' );
     const fig = el( 'div', 'picker-fig' );
     fig.append( this.figure() );
-    this.hint = el( 'p', 'picker-hint', t( 'picker_hint' ) );
+    this.hint = el( 'p', 'picker-hint', this.hintText() );
     this.hint.setAttribute( 'aria-live', 'polite' );
     fig.append( this.hint );
     // the model is a male body (the owner's ask, 2026-12-15): said once, under the hint
@@ -169,10 +194,14 @@ export class RegionPicker {
     const box = el( 'span', 'picker-box' );
     box.setAttribute( 'aria-hidden', 'true' );
     b.append( box, el( 'span', 'picker-name', nameOf( r.label ) ) );
-    const tags = el( 'span', 'picker-tags' );
-    if ( ready ) for ( const id of MIX()?.layersOf( this.registry, r.id ) || r.layers || [] ) { const n = this.layerName( id ); if ( n ) tags.append( el( 'span', 'picker-tag', n ) ); }
-    else tags.append( el( 'span', 'picker-tag soon', t( 'picker_soon' ) ) );
-    b.append( tags );
+    // (a region with more layers than two lines of names hold: the dots of the Study page's cards, in every row)
+    if ( ready && this.regions.some( ( x ) => this.ready( x ) && this.layerIds( x ).length > NAMED ) ) b.append( this.layerDots( r, 'picker-dots' ) );
+    else {
+      const tags = el( 'span', 'picker-tags' );
+      if ( ready ) for ( const id of this.layerIds( r ) ) { const n = this.shortName( id ); if ( n ) tags.append( el( 'span', 'picker-tag', n ) ); }
+      else tags.append( el( 'span', 'picker-tag soon', t( 'picker_soon' ) ) );
+      b.append( tags );
+    }
     if ( ! ready ) b.setAttribute( 'aria-disabled', 'true' );
     b.addEventListener( 'click', () => this.choose( r ) );
     return b;
@@ -211,10 +240,25 @@ export class RegionPicker {
     return MIX()?.resolve( this.registry, [ ...this.ticked ], layers ) || ( this.ticked.size === 1 ? [ ...this.ticked ][ 0 ] : null );
   }
 
+  shortName( id ) { return this.extra.short?.( id ) || this.layerName( id ); }
+
+  // the layers a region has (those whose names are known; the bones always)
+  layerIds( r ) { return ( MIX()?.layersOf( this.registry, r.id ) || r.layers || [ 'bone' ] ).filter( ( id ) => id === 'bone' || this.layerName( id ) ); }
+
+  // the same in one line: a dot in each layer's colour, and how many there are
+  layerDots( r, cls ) {
+    const ids = this.layerIds( r ), line = el( 'span', cls ), dots = el( 'span', 'layer-dots' );
+    dots.setAttribute( 'aria-hidden', 'true' );
+    for ( const id of ids ) { const d = el( 'span' ); d.style.setProperty( '--layer-c', this.extra.colour?.( id ) || 'currentColor' ); dots.append( d ); }
+    line.append( dots, el( 'span', null, fill( t( ids.length === 1 ? 'home_layers_1' : 'home_layers_n' ), { n: ids.length } ) ) );
+    line.title = ids.map( ( id ) => this.layerName( id ) ).filter( Boolean ).join( ', ' );
+    return line;
+  }
+
   // rows, shapes, layer chips and the Show button as the ticks are
   sync() {
     const p = this.panel;
-    for ( const b of p.querySelectorAll( '.picker-row[data-region]' ) ) {
+    for ( const b of p.querySelectorAll( '.' + this.rowClass + '[data-region]' ) ) {
       const on = this.ticked.has( b.dataset.region );
       b.classList.toggle( 'cur', on );
       if ( b.getAttribute( 'role' ) === 'checkbox' ) b.setAttribute( 'aria-checked', String( on ) );
@@ -229,22 +273,26 @@ export class RegionPicker {
       const c = el( 'button', 'picker-layer' );
       c.type = 'button';
       c.dataset.layer = id;
-      const name = this.layerName( id ) || id;
+      const name = this.layerName( id ) || id, short = this.shortName( id ) || id;
       if ( ! anywhere.has( id ) ) {
         c.classList.add( 'soon' );
         c.setAttribute( 'aria-disabled', 'true' );
-        c.append( el( 'span', 'picker-layer-name', name ), el( 'span', 'picker-layer-soon', t( 'picker_soon' ).toLowerCase() ) );
+        const soon = t( 'picker_soon' ).toLowerCase();
+        c.append( el( 'span', 'layer-mark' ), el( 'span', 'picker-layer-name', short ), el( 'span', 'picker-layer-soon', soon ) );
+        nameLayer( c, name, short, soon );
         c.addEventListener( 'click', () => this.say( fill( t( 'picker_soon_said' ), { name } ) ) );
       } else {
         const on = this.layersOn.has( id ), usable = have.has( id );
         c.classList.toggle( 'on', on && usable );
         c.classList.toggle( 'off', ! usable );
         c.setAttribute( 'aria-pressed', String( on && usable ) );
-        c.append( el( 'span', 'picker-layer-tick', on && usable ? '✓' : '' ), el( 'span', 'picker-layer-name', name ) );
+        c.append( el( 'span', 'layer-mark' ), el( 'span', 'picker-layer-name', short ) );
+        nameLayer( c, name, short );
         c.addEventListener( 'click', () => this.toggleLayer( id ) );
         if ( ! usable || ( on && this.ticked.size && [ ...this.ticked ].some( ( r ) => ! ( MIX()?.layersOf( this.registry, r ) || [] ).includes( id ) ) ) )
           notes.push( fill( t( 'picker_layer_only' ), { layer: name, regions: anywhere.get( id ).map( ( r ) => nameOf( r.label ).toLowerCase() ).join( ', ' ) } ) );
       }
+      markLayer( c, this.extra.colour?.( id ) );
       this.layerBox.append( c );
     }
     this.layerNote.textContent = notes.join( ' ' );
@@ -267,8 +315,8 @@ export class RegionPicker {
     this.said = region || true;
     this.hint.textContent = text;
     this.hint.classList.add( 'said' );
-    this.panel.querySelectorAll( '.picker-row.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
-    if ( region ) this.panel.querySelector( `.picker-row[data-region="${ region }"]` )?.classList.add( 'said' );
+    this.panel.querySelectorAll( '.' + this.rowClass + '.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
+    if ( region ) this.panel.querySelector( `.${ this.rowClass }[data-region="${ region }"]` )?.classList.add( 'said' );
     clearTimeout( this.saidTimer );
     this.saidTimer = setTimeout( () => this.unsay(), 2200 );
   }
@@ -277,9 +325,9 @@ export class RegionPicker {
     clearTimeout( this.saidTimer );
     this.said = null;
     if ( ! this.hint ) return;
-    this.hint.textContent = t( 'picker_hint' );
+    this.hint.textContent = this.hintText();
     this.hint.classList.remove( 'said' );
-    this.panel.querySelectorAll( '.picker-row.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
+    this.panel.querySelectorAll( '.' + this.rowClass + '.said' ).forEach( ( x ) => x.classList.remove( 'said' ) );
   }
 
   // the words again (the language changed, the layer names arrived); the ticks stay
@@ -290,56 +338,40 @@ export class RegionPicker {
 // loaded is turned on or off where it is (only these toggles hide a layer); one that is not (the leg's
 // muscles while only its bones are open) opens the same regions with it.
 export class LayerBar {
-  // box: #layer-bar; layers(): the layer ids to offer; loaded(id); isOff(id); setOff(id, off); add(id); layerName(id)
+  // box: #layer-bar; layers(): the layer ids to offer; loaded(id); isOff(id); setOff(id, off); add(id); layerName(id);
+  // short(id): its name on the button; colour(id): the colour of the layer's dot; onSync(): after every change of the
+  // buttons (these three optional)
   constructor( opts ) { Object.assign( this, opts ); this.build(); }
   build() {
     const box = this.box, ids = this.layers();
     box.textContent = '';
-    const cover = !! this.cover?.shown();
-    box.hidden = ids.length < 2 && ! cover;
-    if ( box.hidden ) return;
-    if ( ids.length >= 2 ) box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
+    box.hidden = ids.length < 2;
+    if ( box.hidden ) { this.onSync?.(); return; }
+    box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
     for ( const id of ids ) {
       const c = el( 'button', 'layer-bar-chip' );
       c.type = 'button';
       c.dataset.layer = id;
-      c.append( el( 'span', 'tick' ), el( 'span', 'name', this.layerName( id ) || '' ) );
+      c.append( el( 'span', 'layer-mark' ), el( 'span', 'name' ) );
       c.addEventListener( 'click', () => {
         if ( ! this.loaded( id ) ) { this.add( id ); return; }
         this.setOff( id, ! this.isOff( id ) );
         this.sync();
       } );
-      if ( ids.length >= 2 ) box.append( c );
-    }
-    // one more switch, in the same style: a cover that opens (the rectus sheath over the abs)
-    if ( this.cover ) {
-      const c = el( 'button', 'layer-bar-cover' );
-      c.type = 'button';
-      c.append( el( 'span', 'tick' ), el( 'span', 'name', '' ) );
-      c.addEventListener( 'click', () => { this.cover.toggle(); this.sync(); } );
       box.append( c );
     }
     this.sync();
   }
   sync() {
-    const cv = this.box.querySelector( '.layer-bar-cover' );
-    if ( cv ) {
-      const shown = this.cover.shown(), on = this.cover.isOn();
-      cv.hidden = ! shown;
-      cv.classList.toggle( 'on', on );
-      cv.setAttribute( 'aria-pressed', String( on ) );
-      cv.querySelector( '.tick' ).textContent = on ? '✓' : '';
-      cv.querySelector( '.name' ).textContent = this.cover.name();
-      if ( shown && this.box.hidden ) this.box.hidden = false;
-    }
     for ( const c of this.box.querySelectorAll( '.layer-bar-chip' ) ) {
       const id = c.dataset.layer, on = this.loaded( id ) && ! this.isOff( id );
       c.classList.toggle( 'on', on );
       c.setAttribute( 'aria-pressed', String( on ) );
-      c.querySelector( '.tick' ).textContent = on ? '✓' : '';
-      const n = this.layerName( id );
-      if ( n ) c.querySelector( '.name' ).textContent = n;
+      const n = this.layerName( id ), short = this.short?.( id ) || n;
+      if ( n ) { c.querySelector( '.name' ).textContent = short; nameLayer( c, n, short ); }
+      markLayer( c, this.colour?.( id ) );
     }
+    this.onSync?.();
   }
 }
 
@@ -406,9 +438,10 @@ export class OtherRegions {
   // box: #parts-other; none: #parts-none; drawer: #parts-drawer; index: the FindIndex; view: { packs, regions }
   // (what the page has loaded and the regions it shows); regions: the registry's regions; layerName( id ): a
   // layer's name in the page language; needLayers(): a promise, kept when those names are in; onGo( hit ):
-  // open the view that shows the hit, with it selected
-  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit = 8 } ) {
-    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit } );
+  // open the view that shows the hit, with it selected; notShown(): what is loaded but turned off, { rows }
+  // (js/find_index.js find): it is not in the parts list, so it is listed here
+  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, notShown, limit = 8 } ) {
+    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, notShown, limit } );
     this.token = 0;
     this.text = '';
     this.sure = false;
@@ -426,12 +459,15 @@ export class OtherRegions {
     this.text = text;
     this.sure = !! sure;
     this.follows = !! follows;
-    if ( wordsOf( text ).join( '' ).length < 2 ) { this.show( { near: [], far: [] } ); return; }
+    // (one character says too little to look everywhere, but the parts list itself takes it, "6" for the first molars:
+    // so what is in the page and only turned off is found by it too)
+    const size = wordsOf( text ).join( '' ).length, here = this.notShown?.();
+    if ( ! size || ( size < 2 && ! here ) ) { this.show( { near: [], far: [] } ); return; }
     if ( ! this.index.entries ) await this.index.load();
     if ( token !== this.token ) return;
-    const found = this.index.find( text, this.view, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en' } );
+    const found = this.index.find( text, { ...this.view, ...this.notShown?.() }, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en', hereOnly: size < 2 } );
     // a hit in a layer says which: the layers' names are asked for first
-    if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' ) ) await this.needLayers?.();
+    if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' || h.here ) ) await this.needLayers?.();
     if ( token !== this.token ) return;
     this.show( found );
   }
@@ -440,6 +476,7 @@ export class OtherRegions {
     this.found = found;
     this.hits = [ ...found.near, ...found.far ];
     this.drawer?.classList.toggle( 'has-other', !! this.hits.length );
+    if ( this.drawer ) this.drawer.scrollTop = 0; // (a low window: the panel is the one scroller then, css/app.css)
     // The lists stand under the tree. But what a typed short form itself stands for goes before the tree when
     // the tree's own rows only share its first letters ("mcl" on the Vietnamese page with the ligaments off:
     // the ligament, then the tree's mấu chuyển lớn, then mào củ lớn of another region). The panel is read in
@@ -476,10 +513,12 @@ export class OtherRegions {
         const n = ( getLang() === 'en' ? hit.en : hit.vi ) || hit.en || hit.vi;
         // where: the region, and the layer when the thing is not of the bones' model ("Chi dưới · dây chằng":
         // one label, so the layer goes on in lower case); in a view of one region a hit of that region says
-        // its layer alone (the region is the one on the page)
-        const layer = hit.layer !== 'bone' ? this.layerName?.( hit.layer ) || '' : '';
-        const here = hit.near && layer && this.view.regions.length === 1;
-        const where = here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
+        // its layer alone (the region is the one on the page). What is loaded but turned off says its layer always,
+        // the bones too: it is what is off
+        const layer = hit.layer !== 'bone' || hit.here ? this.layerName?.( hit.layer ) || '' : '';
+        const here = layer && ( ! hit.region || ( hit.near && this.view.regions.length === 1 ) );
+        // (a landmark of what is turned off: the part it is on, "T9 Đốt sống ngực IX", which several share a name on)
+        const where = hit.on ? hit.on.charAt( 0 ).toUpperCase() + hit.on.slice( 1 ) : here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
         b.append( el( 'span', 'other-name', n.charAt( 0 ).toUpperCase() + n.slice( 1 ) ), el( 'span', 'other-where', where ) );
         const c = el( 'span', 'other-go', '›' );
         c.setAttribute( 'aria-hidden', 'true' );
