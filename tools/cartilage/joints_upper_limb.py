@@ -78,8 +78,11 @@ THICKNESS_SOURCES = {
 # edges of those sides show on the model's bones, and the outlines follow them:
 #   scaphoid the "narrow, rough groove, which runs the entire length of the bone" at the back, the rough and narrow outer
 #            side and the front with its tubercle carry none (Gray 1918; Elsevier, "Palmar surface of scaphoid bone": rough,
-#            non-articular). The groove is 4 to 9 mm wide in 43 bones (Ahrend et al. 2021, J Orthop Surg Res
-#            16:216), 3.5 to 6 mm here, and cartilage covers 70 to 80 % of the bone (the same study), 78 % here, not 86.
+#            non-articular). The source takes the front of the lower end for the trapezium's facet and leaves a part of the
+#            real one bare, which lies below and to the outside. Three real wrists, held against the bone (tools/wrist),
+#            show which neighbour each side of it faces, and the outlines follow them. The groove is 4 to 9 mm wide in 43
+#            bones (Ahrend et al. 2021, J Orthop Surg Res 16:216), 3 to 6 mm here until it runs out at its inner end,
+#            and cartilage covers 70 to 80 % of the bone (the same paper), 66 % here, where the source marks 84.
 #   lunate   its front and its back are rough, for ligaments, the front the larger one (Gray; Elsevier, "Palmar surface of
 #            lunate bone", "Dorsal surface of lunate bone")
 _ELBOW = {'point': (-0.2150, 1.1026, -0.0343), 'axis': (0.980, -0.145, 0.136)}         # through the middles of the trochlea and the capitulum
@@ -89,18 +92,24 @@ EDITS = {
     'radius_r': [side(point=(-0.2384, 1.0873, -0.0313), axis=(-0.014, 0.996, 0.083), toward=(-0.758, -0.015, -0.652), degrees=116,
                       edge=((-0.23890, 1.08998, -0.02905), (0.057, 0.967, -0.249)), corner=0.002)],
     'scapula_r': [under('lig.glenoid_labrum_r')],
-    'scaphoid_r': [rough((-0.2826, 0.8551, 0.0197), (-0.2833, 0.8561, 0.0235), (-0.2837, 0.8575, 0.0302), (-0.2820, 0.8585, 0.0339),
+    'scaphoid_r': [rough((-0.2826, 0.8551, 0.0197), (-0.2833, 0.8561, 0.0235), (-0.2837, 0.8575, 0.0302), (-0.2820, 0.8585, 0.0339),       # the groove, outer side
                          (-0.2831, 0.8571, 0.0325), (-0.2838, 0.8550, 0.0291), (-0.2835, 0.8528, 0.0251), (-0.2807, 0.8517, 0.0217)),
-                   rough((-0.2826, 0.8551, 0.0197), (-0.2807, 0.8517, 0.0217), (-0.2774, 0.8505, 0.0217), (-0.2775, 0.8498, 0.0196), (-0.2778, 0.8518, 0.0152)),
-                   rough((-0.2836, 0.8567, 0.0279), (-0.2826, 0.8589, 0.0315), (-0.2789, 0.8605, 0.0330), (-0.2779, 0.8583, 0.0342), (-0.2817, 0.8577, 0.0345), (-0.2837, 0.8552, 0.0294)),
-                   rough((-0.2819, 0.8587, 0.0332), (-0.2805, 0.8593, 0.0304), (-0.2761, 0.8589, 0.0281), (-0.2765, 0.8581, 0.0333), (-0.2797, 0.8586, 0.0349))],
+                   rough((-0.2826, 0.8551, 0.0197), (-0.2807, 0.8517, 0.0217), (-0.2774, 0.8505, 0.0217), (-0.2775, 0.8498, 0.0196), (-0.2778, 0.8518, 0.0152)),    # its middle, at the back
+                   rough((-0.2771, 0.8503, 0.0159), (-0.2762, 0.8486, 0.0170), (-0.2739, 0.8487, 0.0168), (-0.2719, 0.8498, 0.0153),       # its inner end
+                         (-0.2713, 0.8506, 0.0136), (-0.2723, 0.8506, 0.0131), (-0.2742, 0.8496, 0.0141)),
+                   rough((-0.2828, 0.8575, 0.0331), (-0.2822, 0.8590, 0.0230), (-0.2791, 0.8600, 0.0252), (-0.2762, 0.8593, 0.0263), (-0.2742, 0.8586, 0.0258), (-0.2786, 0.8558, 0.0344)),    # the tubercle
+                   rough((-0.2742, 0.8586, 0.0258), (-0.2735, 0.8551, 0.0282), (-0.2748, 0.8499, 0.0316), (-0.2768, 0.8515, 0.0332), (-0.2786, 0.8558, 0.0344), (-0.2772, 0.8596, 0.0317)),    # the front below it
+                   rough((-0.2744, 0.8598, 0.0246), (-0.2744, 0.8562, 0.0294), (-0.2767, 0.8580, 0.0336), (-0.2810, 0.8582, 0.0348),       # the hollow above it
+                         (-0.2835, 0.8576, 0.0311), (-0.2836, 0.8549, 0.0266), (-0.2830, 0.8578, 0.0243)),
+                   rough((-0.2831, 0.8557, 0.0216), (-0.2811, 0.8594, 0.0249), (-0.2826, 0.8592, 0.0284), (-0.2824, 0.8589, 0.0323),       # its outer side
+                         (-0.2826, 0.8578, 0.0333), (-0.2835, 0.8552, 0.0260), (-0.2826, 0.8547, 0.0230))],
     'lunate_r': [rough((-0.2692, 0.8595, 0.0234), (-0.2607, 0.8596, 0.0274), (-0.2572, 0.8585, 0.0260), (-0.2637, 0.8521, 0.0266), (-0.2690, 0.8514, 0.0267), (-0.2713, 0.8551, 0.0265)),
                  rough((-0.2542, 0.8598, 0.0206), (-0.2583, 0.8577, 0.0157), (-0.2621, 0.8561, 0.0137), (-0.2619, 0.8497, 0.0145), (-0.2613, 0.8497, 0.0147)),
                  rough((-0.2599, 0.8569, 0.0148), (-0.2670, 0.8553, 0.0134), (-0.2670, 0.8494, 0.0136), (-0.2597, 0.8498, 0.0152))],
 }
 # Facets that the source leaves out (surface_rules.py; the check that both bones of a joint carry a facet found them):
-#   scaphoid    the inner part of its lower surface, for the trapezoid, beside the trapezium's (Gray 1918; Elsevier, "Trapezoid
-#               articular facet of scaphoid bone")
+#   scaphoid    its lower surface for the trapezium and, inside of it, the trapezoid (Gray 1918; Elsevier, "Trapezoid
+#               articular facet of scaphoid bone"), and the narrow one for the lunate on its inner side (Gray)
 #   lunate      the flat crescent on its outer side for the scaphoid (Gray; Wikipedia, "Lunate bone")
 #   triquetrum  the outer, rounded part of its upper surface, for the articular disc of the wrist (Gray 1918, "a lateral convex
 #               articular portion which articulates with the triangular articular disk of the wrist"; Wikipedia, "Wrist",
@@ -111,7 +120,7 @@ EDITS = {
 #               between the third and the fourth, one between the fourth and the fifth (Gray; Kenhub, "Metacarpal bones").
 #               On the model they are where the bases lie against each other
 MORE = {
-    'scaphoid_r': [across('trapezoid_r', 0.005)],
+    'scaphoid_r': [across('trapezoid_r', 0.005), against('trapezium_r', 0.005), flat((-0.2772, 0.8488, 0.0306), 35), against('lunate_r', 0.004)],
     'lunate_r': [flat((-0.2686, 0.8574, 0.0197), 28)],
     'triquetrum_r': [against('lig.distal_radioulnar_disc_r', 0.010)],
     'trapezium_r': [against('metacarpal_2_r', 0.002)],
