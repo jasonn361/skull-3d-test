@@ -1,4 +1,4 @@
-"""The three ear bones, from the OpenEar scan to the app's skull (thread "Add the ear bones", 2026-12-22).
+"""The three ear bones, from the OpenEar scan to the app's skull (thread "Add the ear bones", 2026-12-22; placed anew 2026-12-23).
 
     python3 tools/ear_bones/fit.py <folder with the OpenEar ZETA .ply files>   -> tools/ear_bones/data/ossicles.npz
 
@@ -6,49 +6,39 @@ Source: OpenEar library, specimen ZETA (a real adult right ear, micro-sliced and
 doi:10.5281/zenodo.1473724, CC BY 4.0. Files 07_3D_Models/{03_Malleus,04_Incus,05_Stapes}.ply (millimetres).
 
 Nothing is reshaped: the bones keep their true size and the way they sit against each other. Only the specimen as a
-whole is turned and moved (a rigid fit) so that four places of its temporal bone lie on the same places of the app's
-temporal bone (temporal_bone_r):
-    the far end of the internal acoustic meatus, the stylomastoid foramen (the facial nerve's way out),
-    the carotid canal, the inner end of the bony ear canal.
-They then lie within 3 mm of the app's own marks (printed). The app's internal meatus is dug 2 to 4 mm too deep, so the
-chain is moved the last bit (CLEAR) until the stapes has bone round it there. The left ear is the mirror of the right.
+whole is turned and moved (TURN, MOVE), so that its inner ear lies where that of the app's temporal bone would be: place.py
+finds that with a second real skull, whose temporal bone fits the app's. The eardrum then lies at the inner end of the
+app's bony ear canal, the nerve of the inner ear begins at the bottom of its internal acoustic meatus and the internal
+carotid artery lies in its carotid canal. The left ear is the mirror of the right.
+(Until 2026-12-23 four openings of the temporal bone, read by eye, gave the place: 4 to 5 mm too far in, low and forward, and
+turned by 11 degrees, with the stapes in the cochlea. before() takes a place back there.)
 The stapes, scanned near the limit of the resolution, has its voxel steps smoothed (Taubin, no shrinking)."""
 import os, sys
 import numpy as np, trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = {'malleus': '03_Malleus', 'incus': '04_Incus', 'stapes': '05_Stapes'}
-# specimen axes -> the app's (x to the left, y up, z forward): its z points inward, its y down, its x forward
-AXES = np.array([[0, 0, 1], [0, -1, 0], [1, 0, 0]], float)
-# (app mm, specimen mm after AXES)
-MARKS = {'internal acoustic meatus': ((-31, 1581.8, -10.5), (37, -21.5, 19)),
-         'stylomastoid foramen': ((-42, 1563.1, -13.8), (25.9, -35.5, 17.8)),
-         'carotid canal': ((-24.1, 1574.3, 0.4), (45.5, -29.5, 25)),
-         'external acoustic meatus': ((-39, 1576.3, -3.5), (30, -25.3, 25.8))}
-CLEAR = np.array([-1.2, -0.6, 0.6])
+# specimen mm -> app mm (x to the left, y up, z forward): point @ TURN.T + MOVE
+TURN = np.array([[-0.299961, 0.09842, 0.948861], [-0.119583, -0.990697, 0.064957], [0.946427, -0.093984, 0.30894]])
+MOVE = np.array([-67.728, 1603.939, -37.973])
+# the same until 2026-12-23
+WAS = np.array([[-0.286533, 0.097529, 0.953093], [0.070958, -0.989913, 0.122629], [0.955439, 0.102766, 0.276722]]), np.array([-64.653, 1595.146, -39.621])
 
 
-def rigid():
-    a = np.array([m[0] for m in MARKS.values()], float); o = np.array([m[1] for m in MARKS.values()], float)
-    ca, co = a.mean(0), o.mean(0)
-    U, _, Vt = np.linalg.svd((o - co).T @ (a - ca))
-    Q = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
-    t = ca - Q @ co
-    for k, d in zip(MARKS, np.linalg.norm(o @ Q.T + t - a, axis=1)):
-        print(f'{k}: {d:.1f} mm from the app\'s')
-    return Q @ AXES, t + CLEAR
+def before(X, way=False):
+    """Points of the right ear (app mm) where they lay until then; or directions (way) as they pointed."""
+    return (X if way else X - MOVE) @ TURN @ WAS[0].T + (0 if way else WAS[1])
 
 
 if __name__ == '__main__':
     src = sys.argv[1]
-    M, t = rigid()
     out = {}
     for k, stem in FILES.items():
         f = next(x for x in os.listdir(src) if stem in x)
         m = trimesh.load(os.path.join(src, f))
         if k == 'stapes':
             trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=0.53, iterations=6)
-        out[k + '__v'] = ((m.vertices @ M.T + t) / 1000).astype(np.float32)
+        out[k + '__v'] = ((m.vertices @ TURN.T + MOVE) / 1000).astype(np.float32)
         out[k + '__f'] = np.asarray(m.faces, np.int32)
         print(k, m.is_watertight, 'size mm', trimesh.bounds.oriented_bounds(m)[1].round(2), 'volume mm3', round(m.volume, 2))
     os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)

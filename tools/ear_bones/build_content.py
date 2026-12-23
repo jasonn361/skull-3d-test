@@ -194,7 +194,7 @@ def main():
         write(lm_file, {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []})
         write(f'models/{MID}/landmark_regions.json', {'version': 1, 'section': MID, 'palette': pal, 'marks': {}})
         write(f'models/{MID}/typical_area_patches.json', {'version': 1, 'section': MID, 'rings': 4, 'segs': 32, 'about': 'none yet', 'marks': {}})
-    write(f'models/{MID}/manifest.json', {'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-22.1', 'orientation': base['orientation'],
+    write(f'models/{MID}/manifest.json', {'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-23.1', 'orientation': base['orientation'],
           'bbox': rep['levels']['full']['bbox'], 'levels': rep['levels'], 'classes': D.CLASSES, 'parts': parts, 'vertex_data': rep.get('vertex_data'), 'licence': D.LICENCE,
           'source': rep['source'], 'landmarks': {'file': lm_file, 'count': len(read(lm_file)['landmarks'])}})
 

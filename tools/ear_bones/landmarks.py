@@ -21,12 +21,13 @@ sys.path[:0] = [HERE, os.path.join(HERE, '..', 'soft_landmarks')]
 import build as B  # noqa: E402  (meshes and the writers of the shared landmark tool)
 from geom import region_from_field, region_area_mm2, r5  # noqa: E402
 import data as D  # noqa: E402
+from fit import before  # noqa: E402
 
 COLOUR = [0, 5, 1, 3, 2, 1, 2, 4, 10, 9, 10, 7, 0, 4, 8, 11, 8]     # (places of the palette, in data.py's order; neighbours differ)
 TAG, SOFT = 'made by tools/ear_bones/landmarks.py', 0.3
 FULL = {b: B.meshes(D.MEMBER, 'full')[b + '_r'] for b in D.BONES}
 MID = np.vstack([m['v'] for m in FULL.values()]).mean(0)
-mm = lambda v: (v - MID) * 1000
+mm = lambda v: before((v - MID) * 1000, way=True)                     # (the rules are written for the way the ear was turned until 2026-12-23)
 P = {b: mm(m['v']) for b, m in FULL.items()}
 far = lambda p, q: cKDTree(np.atleast_2d(q)).query(p)[0]
 
