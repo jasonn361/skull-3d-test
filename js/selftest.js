@@ -2702,6 +2702,22 @@ export async function runSelfTest( app ) {
         step( 500 );
         f.afterRest = c.dampingFactor;
         for ( let i = 0; i < 3000 && viewer._wasMoving; i ++ ) step( 16.7 );
+        // a flick: where the turn ends is known at its release (viewer._endDir), whatever the frames take; the last pixels
+        // are covered in a fixed time, nothing is left of the turn, and nothing moves after it
+        const px = 2 * Math.PI / c.domElement.clientHeight, away = ( a, b ) => Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) );
+        g.ends = [ [ 16.7, 1.2, 0.3 ], [ 33.3, - 2.2, - 0.4 ], [ 100, 0.6, 0.2 ] ].map( ( [ dt, l, u ] ) => {
+          viewer.camera.position.copy( pos0 ); c.target.copy( tgt0 ); viewer.camera.lookAt( tgt0 );
+          c._sphericalDelta.set( 0, 0, 0 ); c.update();
+          c._sphericalDelta.theta = 0.1;
+          viewer._glide = { l: l * px, u: u * px, px: 0, py: 0, z: 0 };
+          viewer._wasMoving = true; viewer._frameAt = ts; viewer._gapMs = dt;
+          const want = viewer._endDir();
+          let n = 0, slow = 0;
+          for ( ; n < 3000 && ( viewer._glide || c._sphericalDelta.theta || c._sphericalDelta.phi ); n ++ ) { step( dt ); if ( ! viewer._glide ) slow ++; }
+          const end = viewer._eyeDir(), seen = viewer._gliding;
+          for ( let i = 0; i < 4; i ++ ) step( 150 );
+          return { dt, off: + away( want, end ).toFixed( 4 ), endMs: Math.round( slow * dt ), seen, later: + away( end, viewer._eyeDir() ).toFixed( 6 ) };
+        } );
         for ( const k in f ) f[ k ] = + f[ k ].toFixed( 4 );
         for ( const k of [ 'g6', 'g16', 'g100' ] ) g[ k ].turn = + g[ k ].turn.toFixed( 4 );
       } finally {
@@ -2718,6 +2734,7 @@ export async function runSelfTest( app ) {
       check( 'glide: a frame 1000 ms after the one before is damped as one of 250 ms', Math.abs( f.at1000 - ( 1 - Math.pow( 0.86, 250 / 16.7 ) ) ) < 1e-4, JSON.stringify( g ) );
       check( 'glide: the same release turns as far at 6, 16.7 and 100 ms frames (within 5 %)', turns.every( ( x ) => Math.abs( x ) > 0.2 ) && Math.max( ...turns.map( Math.abs ) ) <= 1.05 * Math.min( ...turns.map( Math.abs ) ), JSON.stringify( g ) );
       check( 'glide: with 100 ms frames the page is at rest within 1.5 s of the release', g.g100.restMs <= 1500, JSON.stringify( g ) );
+      check( 'glide: the end of a flick\'s turn is known at its release, and the view stops there at once and for good', g.ends.length === 3 && g.ends.every( ( x ) => x.off < 0.02 && x.endMs <= 600 && ! x.seen && x.later < 1e-4 ), JSON.stringify( g.ends ) );
       await untilRest( viewer );
     }
 
