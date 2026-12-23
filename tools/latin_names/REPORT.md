@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1803 entities have a Latin name; 167 have none (TA98 has no term, or held).
+1857 entities have a Latin name; 170 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -71,6 +71,7 @@
 ## No Latin line
 
 - artery.accessory_meningeal: accessory meningeal artery
+- artery.first_dorsal_metacarpal: first dorsal metacarpal artery
 - artery.mental: mental artery
 - atlas.tubercle_for_transverse_ligament: tubercle for the transverse ligament of the atlas
 - bc_articular_cartilage: articular cartilage
@@ -232,6 +233,8 @@
 - tooth.root_cervical_third: cervical third of the root
 - tooth.root_middle_third: middle third of the root
 - ulna.sublime_tubercle: sublime tubercle of the ulna
+- vein.deep_brachial: deep veins of arm
+- vein.dorsal_digital_hand: dorsal digital veins of hand
 - vein.inferior_alveolar: inferior alveolar vein
 - vein.lateral_plantar: lateral plantar veins
 - vein.medial_plantar: medial plantar veins

@@ -52,6 +52,9 @@ ZA = args[0] if args else '/tmp/vessels_za_lines.json'
 WORK = args[1] if len(args) > 1 else WORK_DEFAULT
 os.makedirs(WORK, exist_ok=True)
 za = json.load(open(ZA))
+if REGION == 'upper_limb':
+    import wrist
+    wrist.lines(za)  # (the source's hand stands beside its place)
 PIECES = [name for _, pieces in PARTS for name in pieces]
 SETTLED = False      # (planes.settled() has put the lines in their places)
 

@@ -320,7 +320,9 @@ for page in ('index.html', 'test.html'):
 
 # the vessel relation types
 RT, put = shared('content/relation_types.json')
-RT['types'].update(NEW_TYPES)
+for name, t in NEW_TYPES.items():     # (with the layers that other tools have added: the patellar ligament carries on the quadriceps tendon)
+    had = RT['types'].get(name, {})
+    RT['types'][name] = {**t, **{e: t[e] + [x for x in had.get(e, []) if x not in t[e]] for e in 'ab'}}
 put(RT)
 
 # the textbook gate: which region this layer belongs to and its exact parts

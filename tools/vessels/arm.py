@@ -14,9 +14,9 @@ at a landmark."""
 R = lambda n: n + '.r'
 # where one line of the source changes its name
 AXILLARY_END = '@-.1556,1.309,-.0187'       # the lower border of pectoralis major: from here on the brachial artery
-ARCH_ULNAR = '@-.2560,.8277,.0275'          # the ulnar artery's deep branch meets the deep palmar arch behind the flexor tendons
-ARCH_RADIAL = '@-.2845,.8340,.0275'         # the radial artery comes out between the heads of the first dorsal interosseous
-SUPERFICIAL_JOIN = '@-.2805,.8200,.0375'    # the radial artery's superficial palmar branch leaves the ball of the thumb
+ARCH_ULNAR = '@-.2613,.8261,.0306'          # the ulnar artery's deep branch meets the deep palmar arch behind the flexor tendons
+ARCH_RADIAL = '@-.2898,.8324,.0306'         # the radial artery comes out between the heads of the first dorsal interosseous
+SUPERFICIAL_JOIN = '@-.2858,.8184,.0406'    # the radial artery's superficial palmar branch leaves the ball of the thumb
 CARPAL_JOIN = '@-.2600,.8665,.0258'         # the two palmar carpal branches meet in the middle of the wrist
 RECURRENT_JOIN = '@-.2440,1.1080,-.0245'    # the radial collateral and the radial recurrent artery meet in front of the lateral epicondyle
 
