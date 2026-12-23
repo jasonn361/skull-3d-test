@@ -1346,7 +1346,7 @@
    "type": "passes_under",
    "a": "nerve.median",
    "b": "muscle.bicipital_aponeurosis",
-   "order": 1,
+   "order": 2,
    "depth": "core",
    "fact": "f.upper_limb_muscles.bicipital_aponeurosis.function"
   },
@@ -1439,6 +1439,15 @@
    },
    "depth": "core",
    "fact": "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+  },
+  {
+   "id": "r.artery.brachial.passes_under.muscle.bicipital_aponeurosis",
+   "type": "passes_under",
+   "a": "artery.brachial",
+   "b": "muscle.bicipital_aponeurosis",
+   "order": 1,
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.bicipital_aponeurosis.function"
   }
  ],
  "notes": []
