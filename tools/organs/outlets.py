@@ -12,6 +12,7 @@ import numpy as np
 from scipy import ndimage
 
 import sdf
+from mouths import Opened
 
 AXIS = np.array([[0.0256, 1.3122, 0.0338], [0.0268, 1.3165, 0.0318]])
 ACROSS = np.array([0.50, 0.13, 0.855])                   # from the left ventricle's side of the wall to the right one's
@@ -81,7 +82,10 @@ class Shared:
 
 
 def sharing(name, fitted):
-    """for tidy(): how the chamber `name` shares that wall (None for an atrium); fitted(name) -> (vertices, faces) of a chamber"""
+    """for tidy(): how the chamber `name` shares that wall, and the left atrium's vein mouths (mouths.py; None for the right atrium);
+    fitted(name) -> (vertices, faces) of a chamber"""
+    if name == 'left_atrium':
+        return Opened(*fitted(name))
     if not name.endswith('ventricle'):
         return None
     wall = Shared(fitted('right_ventricle'), fitted('left_ventricle'))

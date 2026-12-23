@@ -38,6 +38,7 @@ import build as SL  # noqa: E402  (tools/soft_landmarks/build.py: meshes, store,
 import sdf  # noqa: E402
 import borders  # noqa: E402
 from meshops import tube_mesh  # noqa: E402
+from mouths import END, MOUTHS  # noqa: E402
 from landmark_data import ROWS, RA, LA, RV, LV, TV, MV, PV, AV, RS, RM, RI, LS, LI  # noqa: E402
 from pieces import PIECES, members_at  # noqa: E402
 from sources import WORK as WORK_DEFAULT, load_src, safe, AORTIC, PULMONARY  # noqa: E402
@@ -650,10 +651,13 @@ def opening(R, pid, names):
     out = []
     p = R.part(pid)
     for name in names.split('|'):
+        if pid == LA:                                                            # (its veins' mouths are cut off flat where mouths.py says)
+            at, into, (wide, _) = MOUTHS['_'.join(name.lower().split()[:2])]
+            out.append(rim(p, np.array(at) + END * unit(np.array(into)), -unit(np.array(into)), reach=wide / 2 + 0.0035, depth=0.0045)); continue
         line, k = R.mouth(pid, name)
         a, b = line[max(k - 16, 0), :3], line[min(k + 16, len(line) - 1), :3]
         way = b - a if (b - a) @ (line[k, :3] - p.v.mean(0)) > 0 else a - b
-        out.append(rim(p, line[k, :3], unit(way), **({} if 'vena cava' in name else {'reach': 0.0095, 'depth': 0.008})))
+        out.append(rim(p, line[k, :3], unit(way)))
     return either(*out)
 
 

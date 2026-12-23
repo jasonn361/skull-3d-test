@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/thorax_digestive/organs_medium.glb",
-   "triangles": 3004,
-   "vertices": 1502,
-   "bytes": 110016,
+   "triangles": 3006,
+   "vertices": 1503,
+   "bytes": 110088,
    "bbox": {
     "min": [
      -0.010017,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/thorax_digestive/organs_full.glb",
-   "triangles": 7550,
-   "vertices": 3775,
-   "bytes": 273676,
+   "triangles": 7802,
+   "vertices": 3901,
+   "bytes": 282748,
    "bbox": {
     "min": [
      -0.010017,
@@ -79,13 +79,13 @@
    ],
    "triangles": {
     "low": 1202,
-    "medium": 3004,
-    "full": 7550
+    "medium": 3006,
+    "full": 7802
    },
    "vertices": {
     "low": 601,
-    "medium": 1502,
-    "full": 3775
+    "medium": 1503,
+    "full": 3901
    },
    "bbox": {
     "min": [

@@ -4,14 +4,14 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 9980,
+   "triangles": 10022,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 9408,
+   "triangles": 9422,
    "pinched_edges": 0
   },
   {
@@ -25,7 +25,7 @@
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 11626,
+   "triangles": 11632,
    "pinched_edges": 0
   },
   {
@@ -137,21 +137,21 @@
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 11278,
+   "triangles": 11274,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 13036,
+   "triangles": 13062,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 13332,
+   "triangles": 13330,
    "pinched_edges": 0
   },
   {
@@ -165,21 +165,21 @@
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 17976,
+   "triangles": 18084,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 18304,
+   "triangles": 18218,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.oesophagus_thoracic",
    "ok": true,
-   "triangles": 7550,
+   "triangles": 7802,
    "pinched_edges": 0
   },
   {
@@ -1099,7 +1099,7 @@
    "what": "organ.pleura_l in rib_7_l",
    "ok": true,
    "points_in": 0,
-   "deepest_mm": 0.23
+   "deepest_mm": 0.25
   },
   {
    "check": "apart",
@@ -1380,28 +1380,28 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 3648,
+   "triangles": 3650,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 3320,
+   "triangles": 3294,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_ventricle",
    "ok": true,
-   "triangles": 4066,
+   "triangles": 4068,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_ventricle",
    "ok": true,
-   "triangles": 4126,
+   "triangles": 4128,
    "pinched_edges": 0
   },
   {
@@ -1443,7 +1443,7 @@
    "check": "closed",
    "what": "organ.thymus",
    "ok": true,
-   "triangles": 998,
+   "triangles": 1000,
    "pinched_edges": 0
   },
   {
@@ -1464,14 +1464,14 @@
    "check": "closed",
    "what": "organ.left_main_bronchus",
    "ok": true,
-   "triangles": 1414,
+   "triangles": 1416,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_superior_lobar_bronchus",
    "ok": true,
-   "triangles": 2530,
+   "triangles": 2532,
    "pinched_edges": 0
   },
   {
@@ -1485,7 +1485,7 @@
    "check": "closed",
    "what": "organ.right_inferior_lobar_bronchus",
    "ok": true,
-   "triangles": 2832,
+   "triangles": 2834,
    "pinched_edges": 0
   },
   {
@@ -1506,56 +1506,56 @@
    "check": "closed",
    "what": "organ.right_lung_superior_lobe",
    "ok": true,
-   "triangles": 5580,
+   "triangles": 5582,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_middle_lobe",
    "ok": true,
-   "triangles": 4806,
+   "triangles": 4808,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6658,
+   "triangles": 6660,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 6388,
+   "triangles": 6390,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_inferior_lobe",
    "ok": true,
-   "triangles": 6818,
+   "triangles": 6822,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_r",
    "ok": true,
-   "triangles": 10980,
+   "triangles": 10984,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.pleura_l",
    "ok": true,
-   "triangles": 10754,
+   "triangles": 10758,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.oesophagus_thoracic",
    "ok": true,
-   "triangles": 3004,
+   "triangles": 3006,
    "pinched_edges": 0
   },
   {
@@ -1761,7 +1761,7 @@
    "what": "organ.left_atrium in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.05
+   "furthest_out_mm": -1.03
   },
   {
    "check": "inside",
@@ -2756,14 +2756,14 @@
    "check": "closed",
    "what": "organ.right_atrium",
    "ok": true,
-   "triangles": 1458,
+   "triangles": 1460,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_atrium",
    "ok": true,
-   "triangles": 1328,
+   "triangles": 1318,
    "pinched_edges": 0
   },
   {
@@ -2819,7 +2819,7 @@
    "check": "closed",
    "what": "organ.thymus",
    "ok": true,
-   "triangles": 398,
+   "triangles": 400,
    "pinched_edges": 0
   },
   {
@@ -2854,7 +2854,7 @@
    "check": "closed",
    "what": "organ.right_middle_lobar_bronchus",
    "ok": true,
-   "triangles": 624,
+   "triangles": 626,
    "pinched_edges": 0
   },
   {
@@ -2896,14 +2896,14 @@
    "check": "closed",
    "what": "organ.right_lung_inferior_lobe",
    "ok": true,
-   "triangles": 2662,
+   "triangles": 2664,
    "pinched_edges": 0
   },
   {
    "check": "closed",
    "what": "organ.left_lung_superior_lobe",
    "ok": true,
-   "triangles": 2554,
+   "triangles": 2556,
    "pinched_edges": 0
   },
   {
@@ -3137,7 +3137,7 @@
    "what": "organ.left_atrium in organ.pericardium",
    "ok": true,
    "points_out": 0,
-   "furthest_out_mm": -1.18
+   "furthest_out_mm": -1.2
   },
   {
    "check": "inside",
