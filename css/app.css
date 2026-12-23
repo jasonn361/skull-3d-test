@@ -296,8 +296,8 @@ body.list-open #parts-tab, body.list-open #stage-search { display: none; }
 :is(.layer-bar-chip, .layer-bar-cover)::after { content: ""; position: absolute; inset: -3px 0; }
 .layer-bar-cover[hidden] { display: none; }
 /* (its name may be longer than the parts list is wide) */
-.layer-bar-cover .name { text-align: left; line-height: 1.25; }
-:is(.layer-bar-chip, .layer-bar-cover) .name { opacity: 0.8; }
+.layer-bar-cover .name { padding: 3px 0; text-align: left; line-height: 1.25; }
+:is(.layer-bar-chip, .layer-bar-cover) .name { opacity: 0.8; text-wrap: balance; } /* (a name on two lines, "Màng phổi và ngoại tâm mạc": about equally long) */
 :is(.layer-bar-chip, .layer-bar-cover).on { border-color: var(--hl); background: color-mix(in srgb, var(--hl) 11%, var(--panel-solid)); color: var(--text); }
 :is(.layer-bar-chip, .layer-bar-cover).on .name { opacity: 1; }
 /* a layer's mark on its button (here, on the Study page, in the region picker): a dot in the layer's colour, and while
@@ -649,7 +649,7 @@ h3.sec-head { margin: 0; }
 .tr-region .names .nm { font-size: 15.5px; font-weight: 700; }
 /* a layer heading (only when its region has two layers or more): small capitals and a rule */
 .tr-layer .names { display: flex; align-items: center; gap: 8px; }
-.tr-layer .names .nm { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.tr-layer .names .nm { min-width: 0; font-size: 12px; font-weight: 700; color: var(--muted); } /* (a long system name takes two lines rather than run into its count) */
 .tr-layer .names::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .tr .cnt { flex: none; margin-left: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tr .tr-gnotes { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; min-width: 44px; margin: 6px 0 6px 6px; padding: 0 9px; border-radius: 10px; border: 1.5px dashed var(--hl); color: var(--hl-ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
