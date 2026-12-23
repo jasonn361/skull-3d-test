@@ -36,6 +36,9 @@ SWAP = {
     'lig.ulnar_collateral_wrist': ('dây chằng bên trụ cổ tay', 'dây chằng bên cổ tay trụ', '83', None),
     # (p. 339 has the old name for the muscle of a woman; the model is a man)
     'muscle.external_urethral_sphincter': ('cơ thắt niệu đạo', 'cơ thắt ngoài niệu đạo', '337', None),
+    # (the book's three parts of the muscle: "Phần đòn", "Phần ức sườn", "Phần bụng")
+    'muscle.pectoralis_major.clavicular_head': ('đầu đòn cơ ngực lớn', 'phần đòn cơ ngực lớn', '83', r'upper_limb\w*/.*'),
+    'muscle.pectoralis_major.sternocostal_head': ('đầu ức sườn cơ ngực lớn', 'phần ức sườn cơ ngực lớn', '83', r'upper_limb\w*/.*'),
     # (the book's ear chapter, three times "ĐM hàm"; the teeth's texts said so already. The artery has no card yet:
     #  its other name is kept on its row in content/skull/entities.json)
     'artery.maxillary': ('động mạch hàm trên', 'động mạch hàm', '155, 157, 160', None),

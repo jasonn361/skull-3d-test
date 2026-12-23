@@ -24,10 +24,24 @@
       ]
      },
      {
-      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     },
+     {
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
       ]
      },
      {
@@ -46,13 +60,6 @@
      }
     ],
     "extra": [
-     {
-      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
-      "facts_in_text": [
-       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
-      ]
-     },
      {
       "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
       "en": "Pectoralis major is supplied with blood by the pectoral branch of the thoracoacromial artery.",
@@ -2946,17 +2953,24 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
       "facts_in_text": [
        "f.clavicle.pectoralis_major"
       ]
      },
      {
-      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
       ]
      }
     ],
@@ -2964,7 +2978,8 @@
    },
    "facts": [
     "f.clavicle.pectoralis_major",
-    "f.upper_limb_muscles.pectoralis_major.origin.1"
+    "f.upper_limb_muscles.pectoralis_major.origin.1",
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
    ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "relations"
@@ -3012,16 +3027,28 @@
     "shoulder"
    ],
    "names": {
-    "vi": "đầu đòn cơ ngực lớn",
-    "vi_alt": [],
+    "vi": "phần đòn cơ ngực lớn",
+    "vi_alt": [
+     "đầu đòn cơ ngực lớn"
+    ],
     "en": "clavicular head of pectoralis major",
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3035,16 +3062,28 @@
     "shoulder"
    ],
    "names": {
-    "vi": "đầu ức sườn cơ ngực lớn",
-    "vi_alt": [],
+    "vi": "phần ức sườn cơ ngực lớn",
+    "vi_alt": [
+     "đầu ức sườn cơ ngực lớn"
+    ],
     "en": "sternocostal head of pectoralis major",
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.1"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3064,10 +3103,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },

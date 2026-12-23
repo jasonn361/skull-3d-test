@@ -3,20 +3,29 @@
   {
    "id": "clavicular_head",
    "en": "clavicular head",
-   "vi": "đầu đòn",
-   "source_object": "Clavicular head of pectoralis major muscle.r"
+   "vi": "phần đòn",
+   "source_object": "Clavicular head of pectoralis major muscle.r",
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+   ]
   },
   {
    "id": "sternocostal_head",
    "en": "sternocostal head",
-   "vi": "đầu ức sườn",
-   "source_object": "Sternocostal head of pectoralis major muscle.r"
+   "vi": "phần ức sườn",
+   "source_object": "Sternocostal head of pectoralis major muscle.r",
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.1"
+   ]
   },
   {
    "id": "abdominal_part",
    "en": "abdominal part",
    "vi": "phần bụng",
-   "source_object": "(Abdominal part of pectoralis major muscle).r"
+   "source_object": "(Abdominal part of pectoralis major muscle).r",
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
+   ]
   }
  ],
  "muscle.deltoid_r": [

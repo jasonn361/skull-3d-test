@@ -11,12 +11,15 @@
     "en": "pectoralis major"
    },
    "text": {
-    "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-    "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages."
+    "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+    "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "tma-pectoral-muscles"
     },
@@ -28,6 +31,35 @@
    "bones": [
     "sternum_body"
    ]
+  },
+  {
+   "id": "f.upper_limb_muscles.pectoralis_major.origin.2",
+   "about": "muscle.pectoralis_major",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ ngực lớn",
+    "en": "pectoralis major"
+   },
+   "text": {
+    "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+    "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
+     "ref": "wp-pectoralis-major"
+    }
+   ],
+   "neighbours": [],
+   "bones": []
   },
   {
    "id": "f.upper_limb_muscles.pectoralis_minor.origin.1",
@@ -5026,20 +5058,20 @@
     "en": "pectoralis major"
    },
    "text": {
-    "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-    "en": "Pectoralis major arises from the front of the inner third of the clavicle."
+    "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+    "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle."
    },
-   "depth": "extra",
+   "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-pectoral-muscles"
+    },
+    {
      "ref": "wp-clavicle"
-    },
-    {
-     "ref": "tma-clavicle"
-    },
-    {
-     "ref": "kh-clavicle"
     }
    ],
    "neighbours": [],

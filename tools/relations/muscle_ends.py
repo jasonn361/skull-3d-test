@@ -39,6 +39,7 @@ SPACES = ['kh-intercostal-muscles', 'tma-thoracic-cage-muscles']   # eleven inte
 MEDIAL, LATERAL = ('đầu trong', 'medial head'), ('đầu ngoài', 'lateral head')
 OBLIQUE, TRANSVERSE = ('đầu chéo', 'oblique head'), ('đầu ngang', 'transverse head')
 SUPERFICIAL, DEEP = ('đầu nông', 'superficial head'), ('đầu sâu', 'deep head')
+RIBS_PART = ('phần ức sườn', 'sternocostal head')
 BETWEEN = 'lig.interosseous_membrane_forearm'   # the membrane between the radius and the ulna
 HINDARM = [VTT, 'tma-posterior-forearm']
 RING, GALEA = 'muscle.common_tendinous_ring', 'muscle.epicranial_aponeurosis'
@@ -167,7 +168,11 @@ ENDS = {
         'insertion': [at('hyoid_bone.body', detail=('gân trung gian', 'intermediate tendon')), at('hyoid_bone.greater_horn', detail=('gân trung gian', 'intermediate tendon'))],
     },
     # ---- the arm
-    'pectoralis_major': {'origin': ['clavicle', 'manubrium', 'sternum_body', run('costal_cartilage', 1, 6)]},
+    'pectoralis_major': {   # (VTT p. 83: three parts; the sheath of rectus abdominis, not drawn, is the oblique's aponeurosis in front of the ribs)
+        'origin': ['clavicle', *(at(end, detail=RIBS_PART) for end in ('manubrium', 'sternum_body')), run('costal_cartilage', 1, 6, detail=RIBS_PART),
+                   *(at(end, detail=RIBS_PART) for end in ('rib_5', 'rib_6')),
+                   at('muscle.external_oblique', detail=('phần bụng', 'abdominal part'), fact='f.upper_limb_muscles.pectoralis_major.origin.2')],
+    },
     'pectoralis_minor': {'origin': [run('rib', 3, 5)]},
     'serratus_anterior': {'origin': [run('rib', 1, 8, but={'rib_2': 'rib_2.serratus_anterior_tuberosity'})]},
     'brachialis': {'insertion': ['ulna.tuberosity', at('ulna.coronoid_process', by=[VTT, 'wp-brachialis-muscle'])]},

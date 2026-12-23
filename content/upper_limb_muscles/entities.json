@@ -1343,6 +1343,16 @@
     "en": "base of the first metacarpal"
    },
    "vi_status": "checked"
+  },
+  {
+   "id": "muscle.external_oblique",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ chéo bụng ngoài",
+    "en": "external oblique"
+   },
+   "vi_status": "checked"
   }
  ]
 }
