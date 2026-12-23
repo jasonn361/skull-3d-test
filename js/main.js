@@ -19,6 +19,7 @@ import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
 import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
+import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
@@ -199,6 +200,7 @@ let slowTimer = 0;
 let slowNote = null; // the notice's first line while it is up
 let manifest, viewer, governor;
 let tree, menu, sectionMenu, langMenu, layerMenu, sectionCard, treeReady; // the parts tree (tree.js) and the menus (menu.js): Display, the regions, the languages, the layers (a phone)
+let themes = null; // the background chosen (js/themes.js)
 const closeMenus = ( but = null ) => { for ( const m of [ menu, sectionMenu, langMenu, layerMenu ] ) if ( m && m !== but ) m.close(); };
 let railArrows = null; // the spread's arrows (js/rails.js)
 let treeLayers = null; // content/layers.json: null = not asked for, undefined = on its way
@@ -335,6 +337,9 @@ async function start() {
   initText( manifest.ui_text, section.modelStrings );
   setLang( state.lang );
   applyTheme();
+  // the background picture (Display menu); nothing is stored in the self-test
+  themes = new Themes( { params, persist: ! SELFTEST, notice: ( key ) => ui.notice( t( key ), 5000 ) } );
+  themes.mount( $( 'display-menu' ) );
   applyText();
   refreshTree(); // the count on the tab (the tree itself comes with its file)
   treeReady = treeLoad.then( ( d ) => buildTree( d ) );
@@ -407,7 +412,7 @@ async function start() {
   } ) : Promise.resolve( null );
   // the memory tips come with the section's content (content/<pack>/tips.json, js/tips_view.js)
   const tipsReady = contentReady;
-  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
+  const app = window.skullApp = { viewer, manifest, state, section, sectionCard, contentReady, setLevel, setLook, setOutlines, themes, results, timings, tipsReady, spreadReady, version: VERSION, pickFromList,
     // (another module's opening or closing of the parts list is not the student's own choice: it is not remembered)
     showHome: () => setPage( 'home' ),
     setPartsOpen: ( open ) => setPartsOpen( open, { remember: false } ), setDrawerOpen: ( open ) => setPartsOpen( open, { remember: false } ),
@@ -2854,6 +2859,7 @@ function updateInsets( animate = true, framing = true ) {
   if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( listStays() && ! state.listFolded, { remember: false, layout: false } ); }
   lastWide = wide;
   placeSettings( phone );
+  themes?.glides( animate ); // (a background picture glides, or jumps, with the model: css/themes.css. Said before the stage's edges are set)
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
   const fromRight = ( box ) => Math.round( W - ( box.left - app.left ) );
   // (redesign) a round of the review fills the screen: the model stands in the review's frame, and the rail, the
