@@ -61,16 +61,23 @@ def decode_values(text):
     return [((c + 128) % 256 - 128) / 127 for c in raw]
 
 
-def region_from_field(mesh, f, soft_mm=1.2):
+def region_from_field(mesh, f, soft_mm=1.2, span=False):
     """A painted region of one level: the triangles where the field f (metres, < 0 inside) is inside at a corner,
-    with one value per used vertex (f / soft, clamped): the shader cuts the edge at zero."""
+    with one value per used vertex (f / soft, clamped): the shader cuts the edge at zero.
+    span: for a part whose triangles are wider than `soft` (a muscle drawn as a sheet, 6 to 20 mm). A clamped value puts the
+    cut halfway along every edge it crosses, so a band a few mm wide gets teeth as long as the triangles. Here the values are
+    divided by the largest the edge's own triangles reach, and the cut lies on the field's zero."""
     faces = mesh['f']
     inside = f < 0
     tri = np.nonzero(inside[faces].any(axis=1))[0]
     if not len(tri):
         return None
     verts = np.unique(faces[tri].ravel())
-    vals = np.clip(f[verts] / (soft_mm / 1000.0), -1, 1)
+    soft = soft_mm / 1000.0
+    if span:
+        edge = faces[tri][(~inside[faces[tri]]).any(axis=1)]
+        soft = max(soft, float(np.abs(f[edge]).max())) if len(edge) else soft
+    vals = np.clip(f[verts] / soft, -1, 1)
     return {'t': encode_runs(tri.tolist()), 'g': encode_values(vals.tolist())}
 
 
