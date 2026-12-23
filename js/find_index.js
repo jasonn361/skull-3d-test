@@ -82,6 +82,7 @@ export class FindIndex {
       const get = ( what ) => Promise.resolve().then( () => this.read( what ) ).catch( () => null );
       this.loading = Promise.all( [ 'index', 'book', 'alt', 'latin', 'short' ].map( get ) ).then( ( [ index, book, alt, latin, short ] ) => {
         this.short = short || null;
+        this.named = index?.entities || {};
         this.entries = makeEntries( this.registry, index, book, alt, latin );
       } );
     }
@@ -105,23 +106,26 @@ export class FindIndex {
   // sureOnly: no guesses (the page's own list already found what fits surely); vi: the page shows Vietnamese.
   // (2026-12-22) What the page has loaded but does not show, because its layer is turned off, is not in the page's own
   // list either: view.rows, those parts and their landmarks (js/tree.js offRows: { id, part: the model's part, card,
-  // landmark, vi, en, rec, pick, pack: the member of the view that holds the part, layer }). They are near, and marked
-  // here (true). The page's own list shows every part that fits, so every such part is listed: only the landmarks and
-  // what is not loaded count for the limit.
-  find( text, view, { limit = 8, sureOnly = false, vi = true } = {} ) {
+  // landmark, on, of, vi, en, rec, pick, pack: the member of the view that holds the part, layer }). They are near, marked
+  // here (true), and stand before what is not loaded. The page's own list shows everything that fits, so all of it is
+  // listed: only what is not loaded counts for the limit. hereOnly: nothing but these (a text of one character).
+  find( text, view, { limit = 8, sureOnly = false, vi = true, hereOnly = false } = {} ) {
     if ( ! this.entries ) return { near: [], far: [], sure: true };
     const packs = view?.packs || new Set(), regions = new Set( view?.regions || [] );
     const rows = view?.rows || [], held = new Set( rows.map( ( x ) => x.card ) );
     // (a bone that two regions share is filed under one of them: the pelvis has the hip bone, a part of the leg's files)
-    const pool = this.entries.filter( ( x ) => ! packs.has( x.pack ) && ! held.has( x.id ) );
-    // (among equals what is in the page comes before what is not loaded)
-    rows.forEach( ( x, i ) => pool.push( { ...x, here: true, region: this.regionOf( x.pack, view.regions ), order: i - rows.length } ) );
+    const pool = hereOnly ? [] : this.entries.filter( ( x ) => ! packs.has( x.pack ) && ! held.has( x.id ) );
+    // (a landmark on several parts: on both sides of a bone or on a kind of tooth, that bone or tooth; over several bones,
+    // as the pelvic inlet, the region its card belongs to and not the first bone's, or none when that is not in the view)
+    const regionOf = ( x ) => { const own = x.landmark && ! x.on ? this.hit( x.card )?.region : ''; return own === '' ? this.regionOf( x.pack, view.regions ) : regions.has( own ) ? own : null; };
+    const onOf = ( x ) => x.on || ( x.of && this.named[ x.of ]?.[ vi ? 'vi' : 'en' ] ) || '';
+    rows.forEach( ( x, i ) => pool.push( { ...x, here: true, on: onOf( x ), region: regionOf( x ), order: i } ) );
     const r = search( text, pool, ( x ) => x.rec, this.short, sureOnly, vi );
     const hits = r.hits.map( ( { item, score, lead } ) => ( { ...item, score, lead, near: !! item.here || regions.has( item.region ) } ) )
-      .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
+      .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || ( b.here ? 1 : 0 ) - ( a.here ? 1 : 0 ) || ( a.here ? b.score % 10 - a.score % 10 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
         || this.rank( a.region ) - this.rank( b.region ) || a.order - b.order );
     let n = 0;
-    return { near: hits.filter( ( h ) => h.near && ( ( h.here && ! h.landmark ) || ++ n <= limit ) ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
+    return { near: hits.filter( ( h ) => h.near && ( h.here || ++ n <= limit ) ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
   }
 
   // The thing with this id as the list holds it, for a row of a card that leads to a part of another layer or

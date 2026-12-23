@@ -427,10 +427,13 @@ export class OtherRegions {
     this.text = text;
     this.sure = !! sure;
     this.follows = !! follows;
-    if ( wordsOf( text ).join( '' ).length < 2 ) { this.show( { near: [], far: [] } ); return; }
+    // (one character says too little to look everywhere, but the parts list itself takes it, "6" for the first molars:
+    // so what is in the page and only turned off is found by it too)
+    const size = wordsOf( text ).join( '' ).length, here = this.notShown?.();
+    if ( ! size || ( size < 2 && ! here ) ) { this.show( { near: [], far: [] } ); return; }
     if ( ! this.index.entries ) await this.index.load();
     if ( token !== this.token ) return;
-    const found = this.index.find( text, { ...this.view, ...this.notShown?.() }, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en' } );
+    const found = this.index.find( text, { ...this.view, ...this.notShown?.() }, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en', hereOnly: size < 2 } );
     // a hit in a layer says which: the layers' names are asked for first
     if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' || h.here ) ) await this.needLayers?.();
     if ( token !== this.token ) return;
@@ -480,8 +483,9 @@ export class OtherRegions {
         // its layer alone (the region is the one on the page). What is loaded but turned off says its layer always,
         // the bones too: it is what is off
         const layer = hit.layer !== 'bone' || hit.here ? this.layerName?.( hit.layer ) || '' : '';
-        const here = hit.near && layer && this.view.regions.length === 1;
-        const where = here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
+        const here = layer && ( ! hit.region || ( hit.near && this.view.regions.length === 1 ) );
+        // (a landmark of what is turned off: the part it is on, "T9 Đốt sống ngực IX", which several share a name on)
+        const where = hit.on ? hit.on.charAt( 0 ).toUpperCase() + hit.on.slice( 1 ) : here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
         b.append( el( 'span', 'other-name', n.charAt( 0 ).toUpperCase() + n.slice( 1 ) ), el( 'span', 'other-where', where ) );
         const c = el( 'span', 'other-go', '›' );
         c.setAttribute( 'aria-hidden', 'true' );

@@ -1587,7 +1587,8 @@ export class Viewer {
   setLayerOff( layer, off ) {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
-    if ( off && this.selected && ! this._asked?.has( this.selected ) && partLayer( this.parts.get( this.selected )?.def ) === layer ) this.select( null );
+    // (a tooth goes with the bones too)
+    if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );

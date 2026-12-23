@@ -3017,7 +3017,7 @@ export const CHECKS = [
         return { by, drawn, ids: rows.map( ( e ) => e.dataset.id ), shown: rows.filter( seen ).map( ( e ) => e.dataset.id ),
           heads: [ ...root.querySelectorAll( '.tr-group' ) ].filter( seen ).map( ( e ) => e.querySelector( '.nm' ).textContent + ' ' + ( e.querySelector( '.cnt' )?.textContent || '' ) ),
           count: document.getElementById( 'parts-count' ).textContent, line: !! line && there( line ) && seen( line ) ? line.textContent : '',
-          hits: [ ...document.querySelectorAll( '#parts-drawer .other-hit' ) ].filter( seen ).map( ( e ) => e.dataset.id ), head: document.querySelector( '#parts-drawer .other-head' )?.textContent || '', selected: v.selected, off: [ ...v.layerOff ] };
+          hits: [ ...document.querySelectorAll( '#parts-drawer .other-hit' ) ].filter( seen ).map( ( e ) => e.dataset.id ), where: [ ...document.querySelectorAll( '#parts-drawer .other-hit' ) ].filter( seen ).map( ( e ) => e.querySelector( '.other-where' ).textContent ), head: document.querySelector( '#parts-drawer .other-head' )?.textContent || '', selected: v.selected, off: [ ...v.layerOff ] };
       } );
       // a real tap on the layer's button, wherever the page has it
       const layer = async ( id, q = p ) => {
@@ -3026,7 +3026,10 @@ export const CHECKS = [
         await q.waitForTimeout( 700 );
         return !! at;
       };
-      const type = async ( text, q = p ) => { await q.fill( '#parts-search', text ); await q.waitForTimeout( 900 ); };
+      // (what the search can open beyond the page is read at the first search: waited for, however busy the machine is)
+      const type = async ( text, q = p ) => { await q.fill( '#parts-search', text );
+        if ( text ) await q.waitForFunction( () => !! window.skullApp.regions().others.index.entries, null, { timeout: 60000 } ).catch( () => {} );
+        await q.waitForTimeout( 900 ); };
       await list();
       await p.evaluate( () => { for ( const e of [ ...document.querySelectorAll( '#parts-tree > .tg > .tr-group' ) ].slice( 1, 4 ) ) e.querySelector( '.nm' ).click(); } );
       await p.waitForTimeout( 400 );
@@ -3046,7 +3049,7 @@ export const CHECKS = [
       await type( '' );
       await layer( 'bone' );
       const none = await read();
-      t.ok( ! none.ids.length && ! none.heads.length && none.count === '0' && none.line === 'Mọi lớp đang tắt. Hãy bật một lớp để xem các phần.', 'both off: an empty list that says why', JSON.stringify( none ) );
+      t.ok( ! none.ids.length && ! none.heads.length && none.count === '0' && none.line === 'Không có phần nào đang hiện. Hãy bật một lớp để xem các phần.', 'both off: an empty list that says why', JSON.stringify( none ) );
       await t.shot( 'both-off', p );
       await layer( 'muscle' );
       const muscles = await read();
@@ -3069,7 +3072,7 @@ export const CHECKS = [
       await p.waitForFunction( () => window.skullApp.viewer.selected, null, { timeout: 15000 } ).catch( () => {} );
       await p.waitForTimeout( 1500 );
       const knee = await p.evaluate( () => ( { same: !! window.__same, selected: window.skullApp.viewer.selected, off: [ ...window.skullApp.viewer.layerOff ], parts: window.skullApp.manifest?.parts?.length, open: window.skullApp.landmarks?.active } ) );
-      t.ok( joint.hits.includes( 'joint.knee' ) && knee.same && /^(femur|tibia|patella)/.test( knee.selected ) && ! knee.off.length && /^joint\.knee/.test( knee.open || '' ), 'bones off, "khop goi": a tap on the knee joint turns the bones on and opens the joint, on the same page', JSON.stringify( { hits: joint.hits, ...knee } ) );
+      t.ok( joint.hits[ 0 ] === 'joint.knee' && knee.same && /^(femur|tibia|patella)/.test( knee.selected ) && ! knee.off.length && /^joint\.knee/.test( knee.open || '' ), 'bones off, "khop goi": a tap on the knee joint turns the bones on and opens the joint, on the same page', JSON.stringify( { hits: joint.hits, ...knee } ) );
       // a region's eye hides all of it, what is off included: it stays hidden when its other layer comes back
       await clean(); await list(); await type( '' ); await layer( 'muscle' );
       const eye = ( name ) => p.evaluate( ( name ) => { const g = [ ...document.querySelectorAll( '#parts-tree > .tg' ) ].find( ( e ) => e.querySelector( '.nm' ).textContent === name ); g?.querySelector( '.tr-group .eye' ).click(); return !! g; }, name );
@@ -3094,9 +3097,15 @@ export const CHECKS = [
         const bone = 'tibia_r'; box.scrollTop += top( row( bone ) ) - 2; await wait( 200 );
         const out = [ top( row( bone ) ) ], v = window.skullApp.viewer, at = box.scrollTop;
         for ( const off of [ true, false ] ) { v.setLayerOff( 'muscle', off ); await wait( 500 ); out.push( top( row( bone ) ) ); }
+        // (a window that holds only muscles: the list stays in their region, and at the same row when they come back)
+        const muscle = 'muscle.biceps_femoris_r', bones = [ 'femur_r', 'patella_r' ]; box.scrollTop += top( row( muscle ) ) - 2; await wait( 200 );
+        const was = top( row( muscle ) ); v.setLayerOff( 'muscle', true ); await wait( 500 );
+        const gone = bones.map( ( id ) => top( row( id ) ) ).some( ( y ) => y > - 120 && y < box.clientHeight ); v.setLayerOff( 'muscle', false ); await wait( 500 );
+        const only = { was, gone, back: top( row( muscle ) ) };
         box.style.overflowAnchor = '';
-        return { out, at };
+        return { out, at, only };
       } );
+      t.ok( held.only.gone && Math.abs( held.only.back - held.only.was ) <= 2, 'a list scrolled to the muscles alone stays beside them, and stands at the same row when they come back', JSON.stringify( held.only ) );
       t.ok( held.at > 100 && held.out.every( ( y ) => Math.abs( y - held.out[ 0 ] ) <= 2 ), 'the scrolled list keeps its place when a layer goes and comes back', JSON.stringify( held ) );
       t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 6 ).join( ' | ' ) );
       await ctx.close();
@@ -3130,6 +3139,13 @@ export const CHECKS = [
         await q.locator( '#parts-drawer .other-hit[data-id="tooth_13"]' ).tap( { timeout: 8000 } ).catch( () => {} );
         await q.waitForFunction( () => window.skullApp.viewer.selected, null, { timeout: 15000 } ).catch( () => {} );
         const b = await read( q );
+        await q.evaluate( () => { window.skullApp.viewer.select( null ); window.skullApp.viewer.setLayerOff( 'tooth', true ); } );
+        await list( q ); await type( '6', q );
+        const six = await read( q );
+        await type( 'got rang', q );
+        const heel = await read( q );
+        t.ok( six.hits.join() === 'tooth_16,tooth_26,tooth_36,tooth_46', 'teeth off, "6": the four first molars', JSON.stringify( six.hits ) );
+        t.ok( heel.hits.length === 6 && new Set( heel.where ).size === 6 && heel.where.every( ( w ) => /^Răng /.test( w ) ), 'teeth off, "got rang": the same place on six kinds of teeth, each with its tooth', JSON.stringify( heel.where ) );
         t.ok( [ 13, 23, 33, 43 ].every( ( n ) => a.hits.includes( 'tooth_' + n ) ) && ! a.ids.length && b.selected === 'tooth_13' && ! b.off.length && await q.evaluate( () => !! window.__same ), 'teeth off, "rang nanh": the four canines, and a tap brings the teeth back', JSON.stringify( { hits: a.hits, selected: b.selected, off: b.off } ) );
         await ctx.close();
       }
@@ -3143,6 +3159,12 @@ export const CHECKS = [
         const hip = await q.evaluate( () => [ ...document.querySelectorAll( '#parts-drawer .other-hit' ) ].map( ( e ) => e.dataset.id + '|' + e.querySelector( '.other-where' ).textContent ) );
         await type( 'dot song', q );
         const verts = await read( q );
+        await type( 'mom gai dot song nguc', q );
+        const spines = await read( q );
+        t.ok( spines.hits.length === 12 && new Set( spines.where ).size === 12 && spines.where[ 8 ] === 'T9 Đốt sống ngực IX', '"mom gai dot song nguc": all twelve, each with its vertebra', JSON.stringify( spines.where ) );
+        await type( 'eo chau tren', q );
+        const inlet = await read( q );
+        t.ok( inlet.hits[ 0 ] === 'pelvis.pelvic_inlet' && inlet.where[ 0 ] === 'Khung chậu · xương', 'the pelvic inlet, which begins on the sacrum, is in the pelvis', JSON.stringify( inlet.where ) );
         await off( 'bone', true ); await off( 'muscle', false );
         await type( 'co dung song', q );
         const erector = await read( q );

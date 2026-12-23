@@ -1020,6 +1020,7 @@ function openFound( hit ) {
 
 function openTurnedOff( hit ) {
   // (a review runs, or a note page holds the model to its own part: a tap picks nothing, so it turns nothing on)
+  blurSearch();
   if ( featureAction( 'blockPartPick' ) || window.skullApp?.partLock ) { pickFromTree( hit.part ); return; }
   for ( const layer of viewer.layersOffOf( hit.part ) ) viewer.setLayerOff( layer, false );
   hit.pick();
@@ -1638,6 +1639,7 @@ function jumpToMark( id ) {
   if ( ! from || ! lm?.byId.has( id ) || featureAction( 'blockPartPick' ) ) return false;
   if ( lock ) { partLocked( lock ); return false; }
   const step = { part: from, tab: sectionCard?.active || null, state: relationsFeature()?.snapshot() || null, mark: id, apart: viewer.apart.on };
+  for ( const layer of viewer.layersOffOf( lm.byId.get( id ).part ) ) viewer.setLayerOff( layer, false ); // (as a row that leads to a part does)
   const shown = viewer.shownNow();
   jumping = true;
   let ok = false;
@@ -1656,6 +1658,7 @@ function goBack() {
   const lm = window.skullApp?.landmarks;
   if ( step.mark && lm?.active === step.mark ) lm.clearSelection();
   if ( step.shown ) viewer.showAgain( step.shown );
+  for ( const layer of viewer.layersOffOf( step.part ) ) viewer.setLayerOff( layer, false ); // (turned off meanwhile)
   try { if ( selectPart( step.part ) ) viewer.focusPart( step.part ); } finally { jumping = false; }
   if ( step.apart && ! viewer.apart.on && ! viewer.apartPending ) viewer.setApartSoon();
   if ( step.tab && step.tab !== 'relations' ) sectionCard?.showTab( step.tab );

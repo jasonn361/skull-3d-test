@@ -132,6 +132,15 @@ for ( const [ text, want ] of GOLD ) {
   const own = Array.from( { length: 20 }, ( _, i ) => row( 'x' + i, 'x' + i, { score: ( p ) => ( p.words[ 0 ] === '36' ? 9000 : 0 ) } ) );
   const rowsOnly = { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: own };
   if ( index.find( '36', rowsOnly ).near.length !== 20 || index.find( 'xuong chau', rowsOnly ).near.some( ( h ) => h.here ) ) bad( 'parts that are turned off: all of them that fit by their own rule should be offered, and no others' );
+  // places that share a name say what they are on; one on several parts takes the name of what these are; a thing
+  // named as typed comes first, and nothing that is not loaded takes the place of what is
+  const place = ( id, card, on, of ) => ( { ...row( id, card, byId.get( id )?.rec ), landmark: true, on, of } );
+  const leg = { packs: new Set( [ 'lower_limb' ] ), regions: [ 'lower_limb' ], rows: [ { ...row( 'femur_r', 'femur', byId.get( 'femur' ).rec ), pack: 'lower_limb' },
+    { ...place( 'femur.neck', 'femur.neck', 'Xương đùi', 'femur' ), pack: 'lower_limb' }, { ...place( 'femur.head', 'femur.head', '', 'femur' ), pack: 'lower_limb' }, { ...place( 'joint.knee', 'joint.knee', '', 'joint' ), pack: 'lower_limb' } ] };
+  const thigh = index.find( 'dui', leg ).near, knee = index.find( 'khop goi', leg ).near;
+  if ( thigh.slice( 0, 3 ).map( ( h ) => h.id + ' ' + h.on.toLowerCase() ).join() !== 'femur_r ,femur.neck xương đùi,femur.head xương đùi' || thigh.length !== 11 ) bad( 'leg, bones off, "dui": the femur and its places first, each with its bone, then eight things that are not loaded (got ' + JSON.stringify( thigh.map( ( h ) => h.id + ' ' + ( h.on || '' ) ) ) + ')' );
+  if ( knee[ 0 ]?.id !== 'joint.knee' ) bad( 'leg, bones off, "khop goi": the knee joint should come first' );
+  if ( index.find( 'd', leg, { hereOnly: true } ).far.length || ! index.find( 'd', leg, { hereOnly: true } ).near.every( ( h ) => h.here ) ) bad( 'one character: only what is in the page' );
   const many = index.find( 'a', nowhere );
   if ( many.far.length > 8 ) bad( 'a list is longer than 8 hits (' + many.far.length + ')' );
   // a short form on the English page: not the first letters of a Vietnamese name as well (its row would show
