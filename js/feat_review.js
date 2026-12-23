@@ -261,7 +261,9 @@ class ReviewFeature {
     const id = this.card.group || this.cardId( this.card.context );
     return focusOf( this.engine, id );
   }
-  syncPartButton() {
+  // called by the page after every draw of the card, before it lays the page out: the button comes and goes with the card
+  afterCard() { this.syncPartButton( false ); }
+  syncPartButton( layout = true ) {
     const b = this.partButton;
     if ( ! b ) return;
     this.syncBackPill();
@@ -272,7 +274,7 @@ class ReviewFeature {
     if ( b.hidden === ! want ) return;
     b.hidden = ! want;
     // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
-    this.host.layout?.( false, false );
+    if ( layout ) this.host.layout?.( false, false );
   }
 
   // (redesign) How far each part of the model has got in the review, for the marks of the parts
