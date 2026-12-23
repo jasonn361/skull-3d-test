@@ -45,10 +45,10 @@ class Saw:
     """A cut that follows what it cuts, as a saw that is guided along it: a frame, and how high over the frame's plane the cut
     runs at each place (at: points in the frame that it passes through; soft: how freely, so that it runs smoothly). Called
     with points of the body it gives them with the cut laid flat at height 0; `bent` puts what was worked out there back to
-    where the cut runs in the frame."""
+    where the cut runs in the frame. lit: how far the light on the cut face follows its bend (0: evenly lit, as a flat one)."""
 
-    def __init__(self, frame, at, soft, step=2 * MM, edge=12 * MM):
-        self.frame = frame
+    def __init__(self, frame, at, soft, step=2 * MM, edge=12 * MM, lit=0.25):
+        self.frame, self.lit = frame, lit
         run = RBFInterpolator(at[:, :2] * 100, at[:, 2] * 100, smoothing=soft)
         x, y = (np.arange(a - edge, b + edge + step, step) for a, b in zip(at[:, :2].min(0), at[:, :2].max(0)))
         self.run = RectBivariateSpline(x, y, run(np.stack(np.meshgrid(x, y, indexing='ij'), 2).reshape(-1, 2) * 100).reshape(len(x), len(y)) / 100)
@@ -70,7 +70,7 @@ class Saw:
             return np.abs(self.run.ev(c[:, 0], c[:, 1]) - (self.run.ev(a[:, 0], a[:, 1]) + self.run.ev(b[:, 0], b[:, 1])) / 2)
         m = halved(m, lambda a, b: (far(a, b) > astray) | (np.linalg.norm(a - b, axis=1) > 20 * MM))
         x, y = m.pos[:, 0], m.pos[:, 1]
-        lean = np.where(m.nrm[:, 2] > 0.999, 0.25, 1.0) * m.nrm[:, 2]     # (the cut face itself is lit nearly as a flat one is: evenly, as a cut is drawn)
+        lean = np.where(m.nrm[:, 2] > 0.999, self.lit, 1.0) * m.nrm[:, 2]     # (the cut face itself is lit nearly as a flat one is: evenly, as a cut is drawn)
         n = np.column_stack([m.nrm[:, 0] - lean * self.run.ev(x, y, dx=1), m.nrm[:, 1] - lean * self.run.ev(x, y, dy=1), m.nrm[:, 2]])
         return Mesh(np.column_stack([x, y, m.pos[:, 2] + self.run.ev(x, y)]), unit(n), m.tri, m.pale, m.line)
 
@@ -451,24 +451,24 @@ def half(lv, rng, kind):
     return faced(frame, lv, layers, NAMES, rooms, behind, true, soft, ('lining', 'cavity', 'ligament'), 'cavity')
 
 
-def faced(frame, lv, layers, names, rooms, behind, true, soft, joint=(), hollow=None):
+def faced(frame, lv, layers, names, rooms, behind, true, soft, joint=(), hollow=None, deep=DEEP):
     """A piece cut along a frame's plane or a saw. layers: the shapes on its cut face, laid flat; names: the part that each of them
     is; rooms: what the walls of its bones leave free; behind: [(part, mesh)], what lies behind the cut; true: the sections of the
     bones as the models have them, soft: [(part, section)] those of the others; joint: the layers that lie in a joint's room, and
-    hollow, its cavity."""
+    hollow, its cavity; deep: so far the layers of the face reach behind it."""
     out = Parts()
     drawn = fitted(layers, min(lv['tol'], 0.3 * lv['st']), 0.4 * MM)
-    slack = 0.1 * MM + 2 * lv['astray']                                # (so far the drawn faces may run beside the bent cut)
+    slack = min(0.1 * MM + 2 * lv['astray'], 0.65 * deep)              # (so far the drawn faces may run beside the bent cut: less than the marrow's floor lies behind them)
     faces = shapely.MultiPolygon([q for g in (unary_union([drawn[k] for k in ('wall', 'struts', 'spaces')]), *(g for k, g in drawn.items() if k not in ('wall', 'struts', 'spaces'))) for q in polys_of(g)])
     room = unary_union([drawn[k] for k in joint if k in drawn])
     for k, m in behind:
-        out.put(k, sunk(m, faces, room, DEEP + 1.2 * slack) if isinstance(frame, Saw) else m)
-    out.bone(drawn, rooms, true, DEEP, lv['tol'] * 1.2)
+        out.put(k, sunk(m, faces, room, deep + 1.2 * slack) if isinstance(frame, Saw) else m)
+    out.bone(drawn, rooms, true, deep, lv['tol'] * 1.2)
     for k, g in drawn.items():
         if k == hollow:
-            out.put(names[k], prism(g, -0.7 * DEEP, -0.7 * DEEP, bottom=False, walls=False))
+            out.put(names[k], prism(g, -0.7 * deep, -0.7 * deep, bottom=False, walls=False))
         elif k not in ('wall', 'struts', 'spaces') and not g.is_empty:
-            out.put(names.get(k, k), prism(g, -DEEP, 0.0))
+            out.put(names.get(k, k), prism(g, -deep, 0.0))
     for k, g in soft:                                                 # (where the true section goes on beyond what is drawn)
         out.put(k, prism(_area(g.difference(unary_union(list(drawn.values())))), -HAIR, -HAIR, bottom=False, walls=False))
     return {k: frame.bent(m, slack) if isinstance(frame, Saw) else m for k, m in out.items() if len(m.tri)}

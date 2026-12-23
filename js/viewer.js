@@ -2990,7 +2990,8 @@ export class Viewer {
       const fixed = one && this.section.partView[ id ];
       const dir = pc.clone().sub( center );
       if ( fixed || dir.length() < 0.018 ) {
-        const view = this.section.views[ fixed || 'front' ];
+        // (a region names one of the six views or gives its own angles: a cut view's part on the slant of its back)
+        const view = fixed && typeof fixed === 'object' ? fixed : this.section.views[ fixed || 'front' ];
         theta = this._viewTheta( view );
         phi = view.phi;
       } else {

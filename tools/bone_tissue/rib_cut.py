@@ -17,7 +17,7 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.signal import fftconvolve
 from scipy.spatial import cKDTree
 from shapely.affinity import scale as s_scale, translate as s_translate
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, MultiPoint, Point, Polygon
 from shapely.ops import split, unary_union
 
 from cut_face import DEEP, _area
@@ -46,9 +46,8 @@ ARTERY = {3: 1.1, 4: 1.4, 5: 1.5, 6: 1.6, 7: 1.8, 8: 2.2, 9: 2.2}               
 VEIN, NERVE = 1.2, 0.85    # vein and nerve, as shares of the artery's breadth (approximate)
 PLACE = 0.40               # where a shaft with a groove is cut across: this share of its length from the head (in front of the angle, where vessels and nerve lie in the groove); the others in the middle
 LONG, WIDE = 9 * MM, 4 * MM                           # the enlarged joint: so far along the rib on either side of it, and so far beyond it to the sides
-
-
 ROOM = 7 * MM              # between the pieces of a view
+SHALLOW = {1: 0.25 * MM}   # how deep the marrow's spaces lie under the cut along a rib, if not DEEP: the model of the first one is only 0.9 mm thick at one place
 
 
 def middle(P, I, step=3 * MM):
@@ -119,7 +118,7 @@ class Rib:
         up *= np.sign(up[1])
         y = unit((np.array([0, 0, 1.0]) - up * up[2])[None])[0]
         self.frame = Frame([np.cross(y, up), y, up], o)
-        self.saw = Saw(self.frame, self._heights(), 0.1)
+        self.saw = Saw(self.frame, self._heights(), 0.1, lit=0.0)     # (it climbs with the cartilage: with less than even light the look's light step would run across it)
 
     def _heights(self):
         """Points that the cut along the rib passes through: the middle of its height, at places along it and beside them."""
@@ -182,6 +181,27 @@ class Rib:
                     self._seats[k] = lambda X, yes=cKDTree(q[on]), no=cKDTree(q[~on]): np.where(yes.query(X)[0] < no.query(X)[0], no.query(X)[0], -yes.query(X)[0])
         return self._seats
 
+    def looks(self, most=45):
+        """From which side the view shows what is left of those joint cartilages under the lengthwise cut, {part: the direction toward
+        the eye}: from straight behind (from below the rib) turned toward where they face, as far as the enlarged pieces do not
+        stand in the way."""
+        P, I = self.raw['rib']
+        out, c, back = {}, P[I].mean(1), np.array([0, 0, -1.0])
+        N = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]) @ self.frame.R.T
+        at = self.frame(c) + self.layout()['half'][:3, 3]
+        under = self.saw(c)[:, 2] < 0
+        for k, far in self.seats().items():
+            on = under & (far(c) > 0)
+            d = unit(N[on].sum(0)[None])[0]
+            side = unit((d - (d @ back) * back)[None])[0]
+            for turn in np.radians([*np.arange(min(most, np.degrees(np.arccos(d @ back))), 0, -5), 0]):
+                eye = np.cos(turn) * back + np.sin(turn) * side
+                past = at[on][:, :2] + TIMES * SLICE * np.tan(turn) * side[:2]     # (where the lines to the eye come out behind the enlarged pieces)
+                if not MultiPoint(np.vstack([at[on][:, :2], past])).convex_hull.buffer(1 * MM).intersects(self.beside):
+                    break
+            out[CARTILAGES[k]] = np.round(eye, 3).tolist()
+        return out
+
     def wall(self):
         """How thick the compact bone is along the outline of the lengthwise cut (see lined_in)."""
         p = shapely.get_coordinates(LineString(self.saw(self.mid['rib'])[:, :2]).segmentize(1 * MM))
@@ -200,8 +220,9 @@ class Rib:
         X, G, saw = self.closed(lv), self.shapes(), self.saw
         m, g = cut(*X['rib'], saw)
         behind, true, soft = [('bc_compact_bone', m)], [g], []
-        deep = section(saw(X['rib'][0]), X['rib'][1], 2, -DEEP).buffer(-0.15 * MM)
-        rooms, spaces = spongy(lined_in(G['rib'], self.wall()).intersection(deep), lv['sp'], lv['st'], rng)
+        deep = SHALLOW.get(self.n, DEEP)
+        bone = section(saw(X['rib'][0]), X['rib'][1], 2, -deep).buffer(-0.15 * MM)
+        rooms, spaces = spongy(lined_in(G['rib'], self.wall()).intersection(bone), lv['sp'], lv['st'], rng)
         layers = {'spaces': spaces, 'struts': rooms.difference(spaces), 'wall': G['rib'].difference(rooms)}
         if self.soft:
             m, g = cut(*X['cartilage'], saw, HAIR)
@@ -213,8 +234,7 @@ class Rib:
             m, g = Laid(*X['rib'], far, lambda d: sheet(d, SHEET, 0.03 * MM + 0.3 * lv['astray']), lv['seam']).behind(saw)
             behind.append((CARTILAGES[k], m))
             layers[CARTILAGES[k]] = _area(g.difference(solid))
-        return faced(saw, lv, layers, {}, rooms, behind, true, soft)
-
+        return faced(saw, lv, layers, {}, rooms, behind, true, soft, deep=deep)
 
     def joint_piece(self, lv, rng):
         """The joint between the rib and its cartilage from the lengthwise cut, enlarged, with the membrane that runs from the bone on
@@ -300,7 +320,6 @@ class Rib:
         layers.update(self.supply())
         return slab(layers, {}, rooms, None, lv, rng)
 
-
     # ---- where the pieces stand
     def layout(self):
         """Where the pieces of the view stand: the lengthwise cut round the origin, and in the room that its curve leaves, or beside
@@ -315,6 +334,7 @@ class Rib:
             best = min((self._place(shade, [(k, *todo[k]) for k in order]) for order in {tuple(todo), tuple(todo)[::-1]}), key=lambda r: r[0])[1]
             whole = unary_union([shade, *(s_translate(todo[k][0], *p) for k, p in best.items())]).bounds
             o = np.array([whole[0] + whole[2], whole[1] + whole[3]]) / 2
+            self.beside = unary_union([s_translate(todo[k][0], *(p - o)) for k, p in best.items()])
             self._layout = {'half': translate(*-o, 0.0), **{k: translate(*(p - o - TIMES * todo[k][1]), 0.0) for k, p in best.items()}}
         return self._layout
 

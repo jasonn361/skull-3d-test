@@ -1,0 +1,506 @@
+{
+ "about": "The ribs cut open (regions cut_rib_1 to cut_rib_12; tools/bone_tissue/rib_cut.py): facts on their bone, on the joint with the costal cartilage and those with the spine, and on what runs in the costal groove. Two publishers or more each; a source with = in front is one the app already has. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "medlineplus-flat-bones",
+   "title": "Flat bones (MedlinePlus, A.D.A.M.)",
+   "publisher": "medlineplus",
+   "url": "https://medlineplus.gov/ency/article/002366.htm",
+   "lang": "en"
+  },
+  {
+   "id": "opentextbc-bone",
+   "title": "Concepts of Biology, 1st Canadian edition, 19.2 Bone (BCcampus OpenEd)",
+   "publisher": "bccampus",
+   "url": "https://opentextbc.ca/biology/chapter/19-2-bone/",
+   "lang": "en"
+  },
+  {
+   "id": "pearson-bone-structure",
+   "title": "Bone structure and function: anatomy and physiology study guide (Pearson)",
+   "publisher": "pearson",
+   "url": "https://www.pearson.com/channels/anp/study-guides/bone-structure-and-function-anatomy-and-4",
+   "lang": "en"
+  },
+  {
+   "id": "gray-ribs",
+   "title": "The ribs (Gray's Anatomy, 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_ribs.html",
+   "lang": "en"
+  },
+  {
+   "id": "rp-rib",
+   "title": "Rib (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/rib?lang=us",
+   "lang": "en"
+  },
+  {
+   "id": "holcombe-2019",
+   "title": "Holcombe SA, Kang YS, Derstine BA, Wang SC, Agnew AM. Regional maps of rib cortical bone thickness and cross-sectional geometry. J Anat 2019;235:883-891",
+   "publisher": "journal of anatomy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31225915/",
+   "lang": "en"
+  },
+  {
+   "id": "hostetler-2019",
+   "title": "Hostetler ZS, Stitzel JD, Weaver AA. Comparing rib cortical bone thickness measurements from computed tomography (CT) and micro-CT. Comput Biol Med 2019;111:103330",
+   "publisher": "computers in biology and medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6785990",
+   "lang": "en"
+  },
+  {
+   "id": "basel-rib-cartilage",
+   "title": "Hyaline cartilage (rib) - University of Basel histology course",
+   "publisher": "university-of-basel",
+   "url": "https://tales.nmc.unibas.ch/en/histology-12/knorpel-allgemeine-histologie-41/hyaline-cartilage-rib-241",
+   "lang": "en"
+  },
+  {
+   "id": "kh-hyaline-histology",
+   "title": "Hyaline cartilage: histology (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/histology-of-hyaline-cartilage",
+   "lang": "en"
+  },
+  {
+   "id": "leeds-cartilage",
+   "title": "Cartilage and Bone: Cartilage - University of Leeds Histology Guide",
+   "publisher": "university-of-leeds",
+   "url": "https://www.histology.leeds.ac.uk/bone/cartilage.php",
+   "lang": "en"
+  },
+  {
+   "id": "gpnotebook-costochondral",
+   "title": "Costochondral joint (GPnotebook)",
+   "publisher": "gpnotebook",
+   "url": "https://gpnotebook.com/pages/surgery/costochondral-joint",
+   "lang": "en"
+  },
+  {
+   "id": "kh-intercostal-vessels",
+   "title": "Intercostal arteries and veins (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/intercostal-arteries-and-veins",
+   "lang": "en"
+  },
+  {
+   "id": "tma-thorax-vessels",
+   "title": "Thoracic wall vessels (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/thorax/vasculature/overview/",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-intercostal-veins",
+   "title": "Posterior intercostal veins (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_intercostal_veins",
+   "lang": "en"
+  },
+  {
+   "id": "rp-costovertebral",
+   "title": "Costovertebral joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/50870",
+   "lang": "en"
+  },
+  {
+   "id": "msd-thoracentesis",
+   "title": "How to do thoracentesis (MSD Manual, professional version)",
+   "publisher": "msd manual",
+   "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/how-to-do-pulmonary-procedures/how-to-do-thoracentesis",
+   "lang": "en"
+  },
+  {
+   "id": "lsu-thoracentesis",
+   "title": "Thoracentesis, procedure manual (LSU Health New Orleans)",
+   "publisher": "lsu health",
+   "url": "https://www.medschool.lsuhsc.edu/medical_education/Undergraduate/csi/Procedure%20Manual/thoracentesis.html",
+   "lang": "en"
+  },
+  {
+   "id": "mcmaster-thoracentesis",
+   "title": "Thoracentesis (McMaster Textbook of Internal Medicine)",
+   "publisher": "mcmaster textbook",
+   "url": "https://empendium.com/mcmtextbook/chapter/B31.IV.24.7.",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_rib_model.flat_bone",
+   "about": "bc_rib_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_*"
+   ],
+   "text": {
+    "vi": "Xương sườn là xương dẹt: một lớp xương đặc mỏng bọc quanh xương xốp.",
+    "en": "A rib is a flat bone: a thin layer of compact bone around spongy bone."
+   },
+   "sources": [
+    "medlineplus-flat-bones",
+    "opentextbc-bone",
+    "gray-ribs"
+   ]
+  },
+  {
+   "id": "f.bc_rib_model.no_cavity",
+   "about": "bc_rib_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_*"
+   ],
+   "text": {
+    "vi": "Tủy của xương sườn nằm giữa các bè xương; xương sườn không có ổ tủy.",
+    "en": "The marrow of a rib lies between the trabeculae; a rib has no marrow cavity."
+   },
+   "sources": [
+    "medlineplus-flat-bones",
+    "pearson-bone-structure"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.rib",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_*"
+   ],
+   "text": {
+    "vi": "Ở xương sườn, xương đặc chỉ là một lớp mỏng bọc quanh xương xốp.",
+    "en": "In a rib the compact bone is only a thin layer around the spongy bone."
+   },
+   "sources": [
+    "gray-ribs",
+    "rp-rib"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.rib_lung_side",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_rib_6"
+   ],
+   "text": {
+    "vi": "Ở khoảng giữa chiều dài xương sườn VI, lớp xương đặc ở phía phổi dày hơn ở mặt ngoài.",
+    "en": "About midway along the sixth rib the compact bone is thicker on the side of the lung than on the outside."
+   },
+   "sources": [
+    "holcombe-2019",
+    "hostetler-2019"
+   ]
+  },
+  {
+   "id": "f.bc_perichondrium.identity",
+   "about": "bc_perichondrium",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_1",
+    "cut_rib_2",
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9",
+    "cut_rib_10"
+   ],
+   "text": {
+    "vi": "Màng sụn là màng mô liên kết bọc mặt ngoài của sụn sườn.",
+    "en": "The perichondrium is the connective tissue membrane that covers the outside of the costal cartilage."
+   },
+   "sources": [
+    "basel-rib-cartilage",
+    "kh-hyaline-histology"
+   ]
+  },
+  {
+   "id": "f.bc_perichondrium.nutrition",
+   "about": "bc_perichondrium",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_rib_1",
+    "cut_rib_2",
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9",
+    "cut_rib_10"
+   ],
+   "text": {
+    "vi": "Sụn không có mạch máu riêng; các mạch máu của màng sụn nuôi dưỡng nó.",
+    "en": "Cartilage has no blood vessels of its own; the vessels of the perichondrium nourish it."
+   },
+   "sources": [
+    "kh-hyaline-histology",
+    "leeds-cartilage"
+   ]
+  },
+  {
+   "id": "f.bc_perichondrium.periosteum",
+   "about": "bc_perichondrium",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_rib_1",
+    "cut_rib_2",
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9",
+    "cut_rib_10"
+   ],
+   "text": {
+    "vi": "Ở khớp sườn – sụn sườn, màng sụn liền với màng xương của xương sườn.",
+    "en": "At the costochondral joint the perichondrium is continuous with the periosteum of the rib."
+   },
+   "sources": [
+    "=kh-costochondral-joint",
+    "gpnotebook-costochondral"
+   ]
+  },
+  {
+   "id": "f.bc_rib_head_cartilage.two",
+   "about": "bc_rib_head_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_2",
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9"
+   ],
+   "text": {
+    "vi": "Lớp sụn này phủ các mặt khớp của đầu sườn, nơi đầu sườn khớp với thân của hai đốt sống kề nhau.",
+    "en": "This cartilage covers the facets of the head of the rib, where it meets the bodies of two neighbouring vertebrae."
+   },
+   "sources": [
+    "=gray-costovertebral",
+    "=kh-costovertebral-joints",
+    "rp-costovertebral",
+    "=tyh-dai-cuong-khop"
+   ]
+  },
+  {
+   "id": "f.bc_rib_head_cartilage.one",
+   "about": "bc_rib_head_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_1",
+    "cut_rib_10",
+    "cut_rib_11",
+    "cut_rib_12"
+   ],
+   "text": {
+    "vi": "Lớp sụn này phủ mặt khớp của đầu sườn, nơi đầu sườn khớp với thân của một đốt sống.",
+    "en": "This cartilage covers the facet of the head of the rib, where it meets the body of a single vertebra."
+   },
+   "sources": [
+    "=gray-costovertebral",
+    "rp-costovertebral",
+    "=tyh-dai-cuong-khop"
+   ]
+  },
+  {
+   "id": "f.bc_rib_tubercle_cartilage.identity",
+   "about": "bc_rib_tubercle_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_rib_1",
+    "cut_rib_2",
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9",
+    "cut_rib_10"
+   ],
+   "text": {
+    "vi": "Lớp sụn này phủ mặt khớp của củ sườn, nơi củ sườn khớp với mỏm ngang của đốt sống cùng số.",
+    "en": "This cartilage covers the facet of the tubercle, where it meets the transverse process of the vertebra of the same number."
+   },
+   "sources": [
+    "=gray-costovertebral",
+    "=kh-costovertebral-joints",
+    "rp-costovertebral",
+    "=tyh-dai-cuong-khop"
+   ]
+  },
+  {
+   "id": "f.vein.intercostal.position",
+   "about": "vein.intercostal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9"
+   ],
+   "text": {
+    "vi": "Trong rãnh sườn, tĩnh mạch nằm trên cùng, phía trên động mạch và thần kinh.",
+    "en": "In the costal groove the vein lies highest, above the artery and the nerve."
+   },
+   "sources": [
+    "tma-thorax-vessels",
+    "=dartmouth-bha-thorax-skeleton",
+    "=kh-intercostal-veins"
+   ]
+  },
+  {
+   "id": "f.vein.intercostal.drains",
+   "about": "vein.intercostal",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9"
+   ],
+   "text": {
+    "vi": "Tĩnh mạch gian sườn dẫn lưu máu từ khoang gian sườn.",
+    "en": "The intercostal vein drains the intercostal space."
+   },
+   "sources": [
+    "wp-posterior-intercostal-veins",
+    "tma-thorax-vessels"
+   ]
+  },
+  {
+   "id": "f.artery.intercostal.position",
+   "about": "artery.intercostal",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9"
+   ],
+   "text": {
+    "vi": "Trong rãnh sườn, động mạch nằm giữa tĩnh mạch ở trên và thần kinh ở dưới.",
+    "en": "In the costal groove the artery lies between the vein above it and the nerve below it."
+   },
+   "sources": [
+    "kh-intercostal-vessels",
+    "tma-thorax-vessels",
+    "=dartmouth-bha-thorax-skeleton"
+   ]
+  },
+  {
+   "id": "f.artery.intercostal.supplies",
+   "about": "artery.intercostal",
+   "kind": "function",
+   "depth": "core",
+   "where": [
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9"
+   ],
+   "text": {
+    "vi": "Động mạch gian sườn cấp máu cho thành ngực.",
+    "en": "The intercostal artery supplies the wall of the chest."
+   },
+   "sources": [
+    "kh-intercostal-vessels",
+    "tma-thorax-vessels"
+   ]
+  },
+  {
+   "id": "f.bc_intercostal_bundle.needle",
+   "about": "bc_intercostal_bundle",
+   "kind": "clinical",
+   "depth": "extra",
+   "where": [
+    "cut_rib_3",
+    "cut_rib_4",
+    "cut_rib_5",
+    "cut_rib_6",
+    "cut_rib_7",
+    "cut_rib_8",
+    "cut_rib_9"
+   ],
+   "text": {
+    "vi": "Khi chọc hút dịch màng phổi, người ta đưa kim vào sát bờ trên của xương sườn để tránh bó mạch – thần kinh chạy ở bờ dưới.",
+    "en": "When fluid is drawn from the pleural cavity, the needle goes in close above the upper border of a rib, to avoid the vessels and the nerve that run along the lower border."
+   },
+   "sources": [
+    "msd-thoracentesis",
+    "lsu-thoracentesis",
+    "mcmaster-thoracentesis"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_rib_*"
+   ],
+   "why": "the osteons are not drawn here"
+  },
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_rib_*"
+   ],
+   "why": "it is about the long bones"
+  }
+ },
+ "notes": [
+  "The views. Three pieces: the right rib with its costal cartilage cut lengthwise along its own curve, midway between its upper and lower border, the lower half seen from above; and, 4 times larger than real, the costochondral joint from this same cut and the shaft cut across, seen from the front. Ribs 11 and 12 have no cartilage in the app's model, so no joint with it. The costal groove, and vein, artery and nerve in it, are drawn on the ribs on which the app marks a groove (3 to 9).",
+  "Borrowed. The joints with the cartilage and with the spine, the groove and the nerve say what the app already says of them (cards joint.costochondral, rib_N.head, rib_6.tubercle, rib_N.costal_groove, n_intercostal_nerves).",
+  "Left out because no two sources give it: how thick the cartilage of the head and the tubercle is; how deep the front end of the rib is hollowed; how wide vein and nerve are; on which side the compact bone is thicker in the other ribs than the sixth (each of them has one source at most); the cartilage caps on the tips of ribs 11 and 12, which the model does not have either.",
+  "Left out because it names what the app does not show yet: the veins into which the intercostal veins empty (azygos and hemiazygos veins), the aorta and the internal thoracic artery, from which the intercostal arteries come.",
+  "Vietnamese names. Màng sụn (perichondrium), rãnh sườn (costal groove, as the app's landmark), bó mạch – thần kinh gian sườn; sụn khớp đầu sườn and sụn khớp củ sườn as the layer of the joint cartilages names them."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/rib_cut.py); real mm. No card states these unless a fact above does.",
+  "compact_bone_across": "Upper side 1.14, lung side 1.38, lower side 0.99, outside 1.08: means of the left ribs 4 to 7 of six men at the side of the chest (Hostetler 2019, micro-CT). Drawn on all twelve (for the others approximate: the card says so).",
+  "compact_bone_along": "Lung side 1.4 and outside 0.9 in the middle of the rib (Holcombe 2019, the sixth ribs of 33 people: means 1.4, range 0.9 to 2.6, and 0.9, range 0.7 to 1.9). Toward both ends down to 0.6, under the costal cartilage and under joint cartilage 0.5 (approximate: the card says so).",
+  "costochondral_joint": "The front end is hollowed by 0.16 of its breadth and the end of the cartilage is round (shape: Kenhub, Radiopaedia; depth approximate: the card says so).",
+  "periosteum_perichondrium": "0.35, thicker than real (approximate: the cards say so).",
+  "joint_cartilage": "0.7 on the head and the tubercle; no measurement found (approximate: the cards say so). Where it lies: as the layer of the joint cartilages has it.",
+  "artery": "Breadth 1.1, 1.4, 1.5, 1.6, 1.8 and 2.2 in the spaces 3 to 8 at the right costal angles (Shurtleff E, Olinger A, Folia Morphol 2012, https://journals.viamedica.pl/folia_morphologica/article/download/19366/15929); the ninth as the eighth.",
+  "vein_nerve": "1.2 and 0.85 times the artery's breadth (approximate: the cards say so).",
+  "place_of_the_slice": "0.40 of the shaft's length from the head on the ribs with a groove, where the artery lies in it (it enters the groove about 25 mm beside the angle: Diagn Interv Radiol 2012;18:221); in the middle on the others.",
+  "trabeculae": "Drawn thicker and further apart than real: the card says so."
+ }
+}

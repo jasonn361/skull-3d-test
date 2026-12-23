@@ -35,7 +35,7 @@ from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
-from rib_cut import RIBS, pieces as rib_pieces, rib_view
+from rib_cut import RIBS, pieces as rib_pieces, rib, rib_view
 from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
 from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts, pale as limb_pale, marks as limb_marks, heads as limb_heads, areas as limb_areas
@@ -655,6 +655,8 @@ def build_level(job):
             rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
         elif region.startswith(('cut_sternum', 'cut_rib')):
             rep['times'] = THORAX_TIMES
+            if region.startswith('cut_rib'):
+                rep['looks'] = rib(int(region.split('_')[2])).looks()
         elif region in LIMBS:
             rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
             rep['pale'], rep['marks'], rep['heads'], rep['areas'] = limb_pale(region), limb_marks(region), limb_heads(region), limb_areas(region)

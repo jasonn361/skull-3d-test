@@ -67569,7 +67569,7 @@
  },
  "cut_rib_6": {
   "low": {
-   "bytes": 331912,
+   "bytes": 319044,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7849,
@@ -67835,10 +67835,22 @@
     ]
    },
    "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.567,
+     0.188,
+     -0.802
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.551,
+     -0.443,
+     -0.707
+    ]
+   },
    "triangles": 44559
   },
   "medium": {
-   "bytes": 419916,
+   "bytes": 402436,
    "parts": {
     "bc_compact_bone": {
      "triangles": 9386,
@@ -68104,10 +68116,22 @@
     ]
    },
    "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.567,
+     0.188,
+     -0.802
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.551,
+     -0.443,
+     -0.707
+    ]
+   },
    "triangles": 55687
   },
   "full": {
-   "bytes": 539128,
+   "bytes": 516512,
    "parts": {
     "bc_compact_bone": {
      "triangles": 12918,
@@ -68373,7 +68397,7724 @@
     ]
    },
    "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.567,
+     0.188,
+     -0.802
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.551,
+     -0.443,
+     -0.707
+    ]
+   },
    "triangles": 73280
+  }
+ },
+ "cut_rib_1": {
+  "low": {
+   "bytes": 215240,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 4224,
+     "vertices": 4715,
+     "bbox": {
+      "min": [
+       -0.040433,
+       -0.067642,
+       -0.012
+      ],
+      "max": [
+       0.073981,
+       0.051005,
+       0.002786
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 14888,
+     "vertices": 19280,
+     "bbox": {
+      "min": [
+       -0.035366,
+       -0.063657,
+       -0.012
+      ],
+      "max": [
+       0.07308,
+       0.050273,
+       0.002587
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1847,
+     "vertices": 2031,
+     "bbox": {
+      "min": [
+       -0.035301,
+       -0.063577,
+       -0.011916
+      ],
+      "max": [
+       0.073037,
+       0.050411,
+       0.002394
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3360,
+     "vertices": 5052,
+     "bbox": {
+      "min": [
+       -0.041608,
+       -0.069067,
+       -0.012
+      ],
+      "max": [
+       0.061648,
+       0.045395,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_1": {
+     "triangles": 3363,
+     "vertices": 4163,
+     "bbox": {
+      "min": [
+       -0.072692,
+       0.000991,
+       -0.012
+      ],
+      "max": [
+       0.058773,
+       0.069336,
+       0.001205
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1120,
+     "vertices": 1692,
+     "bbox": {
+      "min": [
+       -0.073973,
+       -0.000345,
+       -0.012
+      ],
+      "max": [
+       0.019139,
+       0.069667,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 111,
+     "vertices": 544,
+     "bbox": {
+      "min": [
+       0.016645,
+       -0.028966,
+       -0.002426
+      ],
+      "max": [
+       0.019291,
+       -0.021552,
+       0.000267
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 84,
+     "vertices": 553,
+     "bbox": {
+      "min": [
+       0.032435,
+       -0.038103,
+       0.000159
+      ],
+      "max": [
+       0.037433,
+       -0.036372,
+       0.002897
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     0.0166,
+     -0.0381,
+     -0.0042,
+     0.074,
+     0.0693,
+     0.0029
+    ],
+    "joint": [
+     -0.074,
+     -0.0286,
+     -0.012,
+     0.044,
+     0.0697,
+     0.0
+    ],
+    "across": [
+     -0.0016,
+     -0.0691,
+     -0.012,
+     0.0616,
+     -0.0379,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.671,
+     -0.224,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     0.039,
+     -0.498,
+     -0.866
+    ]
+   },
+   "triangles": 28997
+  },
+  "medium": {
+   "bytes": 272080,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 4778,
+     "vertices": 5455,
+     "bbox": {
+      "min": [
+       -0.040433,
+       -0.067642,
+       -0.012
+      ],
+      "max": [
+       0.073981,
+       0.051005,
+       0.002785
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 20076,
+     "vertices": 25894,
+     "bbox": {
+      "min": [
+       -0.035366,
+       -0.063657,
+       -0.012
+      ],
+      "max": [
+       0.07308,
+       0.050273,
+       0.002587
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2689,
+     "vertices": 4066,
+     "bbox": {
+      "min": [
+       -0.035178,
+       -0.063484,
+       -0.01185
+      ],
+      "max": [
+       0.072985,
+       0.050303,
+       0.002385
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3388,
+     "vertices": 5094,
+     "bbox": {
+      "min": [
+       -0.041608,
+       -0.069067,
+       -0.012
+      ],
+      "max": [
+       0.061648,
+       0.045395,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_1": {
+     "triangles": 3521,
+     "vertices": 4326,
+     "bbox": {
+      "min": [
+       -0.072692,
+       0.000991,
+       -0.012
+      ],
+      "max": [
+       0.058773,
+       0.069336,
+       0.001205
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1148,
+     "vertices": 1734,
+     "bbox": {
+      "min": [
+       -0.073973,
+       -0.000409,
+       -0.012
+      ],
+      "max": [
+       0.019139,
+       0.069667,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 206,
+     "vertices": 1118,
+     "bbox": {
+      "min": [
+       0.016497,
+       -0.028998,
+       -0.002463
+      ],
+      "max": [
+       0.019309,
+       -0.021289,
+       0.000282
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 115,
+     "vertices": 987,
+     "bbox": {
+      "min": [
+       0.03243,
+       -0.038143,
+       0.00015
+      ],
+      "max": [
+       0.037612,
+       -0.036487,
+       0.002882
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     0.0165,
+     -0.0381,
+     -0.0042,
+     0.074,
+     0.0693,
+     0.0029
+    ],
+    "joint": [
+     -0.074,
+     -0.0286,
+     -0.012,
+     0.044,
+     0.0697,
+     0.0
+    ],
+    "across": [
+     -0.0016,
+     -0.0691,
+     -0.012,
+     0.0616,
+     -0.0379,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.671,
+     -0.224,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     0.039,
+     -0.498,
+     -0.866
+    ]
+   },
+   "triangles": 35921
+  },
+  "full": {
+   "bytes": 343684,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 6403,
+     "vertices": 7467,
+     "bbox": {
+      "min": [
+       -0.040433,
+       -0.067667,
+       -0.012
+      ],
+      "max": [
+       0.073981,
+       0.051005,
+       0.002785
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 26674,
+     "vertices": 34511,
+     "bbox": {
+      "min": [
+       -0.035366,
+       -0.063657,
+       -0.012
+      ],
+      "max": [
+       0.07308,
+       0.050273,
+       0.002587
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3548,
+     "vertices": 5408,
+     "bbox": {
+      "min": [
+       -0.035236,
+       -0.063452,
+       -0.011803
+      ],
+      "max": [
+       0.072941,
+       0.050132,
+       0.002374
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3508,
+     "vertices": 5274,
+     "bbox": {
+      "min": [
+       -0.041608,
+       -0.069067,
+       -0.012
+      ],
+      "max": [
+       0.061648,
+       0.045395,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_1": {
+     "triangles": 3936,
+     "vertices": 4756,
+     "bbox": {
+      "min": [
+       -0.072692,
+       0.000991,
+       -0.012
+      ],
+      "max": [
+       0.058773,
+       0.069336,
+       0.001205
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1190,
+     "vertices": 1806,
+     "bbox": {
+      "min": [
+       -0.073973,
+       -0.000409,
+       -0.012
+      ],
+      "max": [
+       0.019139,
+       0.069667,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 284,
+     "vertices": 2125,
+     "bbox": {
+      "min": [
+       0.016457,
+       -0.029014,
+       -0.002517
+      ],
+      "max": [
+       0.01934,
+       -0.021266,
+       0.000282
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 166,
+     "vertices": 1940,
+     "bbox": {
+      "min": [
+       0.032436,
+       -0.03824,
+       3e-05
+      ],
+      "max": [
+       0.037583,
+       -0.036411,
+       0.002918
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     0.0165,
+     -0.0382,
+     -0.0042,
+     0.074,
+     0.0693,
+     0.0029
+    ],
+    "joint": [
+     -0.074,
+     -0.0286,
+     -0.012,
+     0.044,
+     0.0697,
+     0.0
+    ],
+    "across": [
+     -0.0016,
+     -0.0691,
+     -0.012,
+     0.0616,
+     -0.0379,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.671,
+     -0.224,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     0.039,
+     -0.498,
+     -0.866
+    ]
+   },
+   "triangles": 45709
+  }
+ },
+ "cut_rib_2": {
+  "low": {
+   "bytes": 267568,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 5771,
+     "vertices": 6758,
+     "bbox": {
+      "min": [
+       -0.04986,
+       -0.082896,
+       -0.012
+      ],
+      "max": [
+       0.079126,
+       0.059057,
+       0.003367
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 18964,
+     "vertices": 24566,
+     "bbox": {
+      "min": [
+       -0.045538,
+       -0.082276,
+       -0.012
+      ],
+      "max": [
+       0.078211,
+       0.054396,
+       0.003178
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1884,
+     "vertices": 2240,
+     "bbox": {
+      "min": [
+       -0.045497,
+       -0.082195,
+       -0.011916
+      ],
+      "max": [
+       0.078183,
+       0.054648,
+       0.002578
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3412,
+     "vertices": 5130,
+     "bbox": {
+      "min": [
+       -0.051073,
+       -0.054983,
+       -0.012
+      ],
+      "max": [
+       0.051765,
+       0.06044,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_2": {
+     "triangles": 4147,
+     "vertices": 4541,
+     "bbox": {
+      "min": [
+       -0.078383,
+       0.005446,
+       -0.012
+      ],
+      "max": [
+       0.033271,
+       0.081698,
+       0.004825
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 992,
+     "vertices": 1500,
+     "bbox": {
+      "min": [
+       -0.079126,
+       0.004062,
+       -0.012
+      ],
+      "max": [
+       -0.015098,
+       0.082892,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 82,
+     "vertices": 715,
+     "bbox": {
+      "min": [
+       -0.008016,
+       -0.06983,
+       -0.004175
+      ],
+      "max": [
+       -0.006681,
+       -0.060615,
+       0.000677
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 94,
+     "vertices": 726,
+     "bbox": {
+      "min": [
+       0.004813,
+       -0.082949,
+       -0.004251
+      ],
+      "max": [
+       0.00954,
+       -0.078425,
+       0.001058
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.008,
+     -0.0829,
+     -0.0068,
+     0.0791,
+     0.0709,
+     0.0048
+    ],
+    "joint": [
+     -0.0791,
+     -0.0127,
+     -0.012,
+     0.0096,
+     0.0829,
+     0.0
+    ],
+    "across": [
+     -0.0322,
+     -0.055,
+     -0.012,
+     0.0518,
+     -0.0148,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.705,
+     0.053,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.394,
+     -0.587,
+     -0.707
+    ]
+   },
+   "triangles": 35346
+  },
+  "medium": {
+   "bytes": 350112,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 7111,
+     "vertices": 8318,
+     "bbox": {
+      "min": [
+       -0.04986,
+       -0.082896,
+       -0.012
+      ],
+      "max": [
+       0.079126,
+       0.059057,
+       0.003367
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 25520,
+     "vertices": 32988,
+     "bbox": {
+      "min": [
+       -0.045592,
+       -0.082276,
+       -0.012
+      ],
+      "max": [
+       0.078211,
+       0.054396,
+       0.003178
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3469,
+     "vertices": 5191,
+     "bbox": {
+      "min": [
+       -0.045434,
+       -0.082191,
+       -0.01185
+      ],
+      "max": [
+       0.078115,
+       0.054253,
+       0.002563
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3432,
+     "vertices": 5160,
+     "bbox": {
+      "min": [
+       -0.051073,
+       -0.054983,
+       -0.012
+      ],
+      "max": [
+       0.051765,
+       0.06044,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_2": {
+     "triangles": 5066,
+     "vertices": 5171,
+     "bbox": {
+      "min": [
+       -0.078383,
+       0.005446,
+       -0.012
+      ],
+      "max": [
+       0.033271,
+       0.081698,
+       0.004825
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 992,
+     "vertices": 1500,
+     "bbox": {
+      "min": [
+       -0.079126,
+       0.004062,
+       -0.012
+      ],
+      "max": [
+       -0.015098,
+       0.082892,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 106,
+     "vertices": 1340,
+     "bbox": {
+      "min": [
+       -0.008014,
+       -0.070372,
+       -0.004682
+      ],
+      "max": [
+       -0.006562,
+       -0.060335,
+       0.000553
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 145,
+     "vertices": 1347,
+     "bbox": {
+      "min": [
+       0.00484,
+       -0.083108,
+       -0.004355
+      ],
+      "max": [
+       0.009643,
+       -0.078377,
+       0.001073
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.008,
+     -0.0831,
+     -0.0068,
+     0.0791,
+     0.0709,
+     0.0048
+    ],
+    "joint": [
+     -0.0791,
+     -0.0127,
+     -0.012,
+     0.0096,
+     0.0829,
+     0.0
+    ],
+    "across": [
+     -0.0322,
+     -0.055,
+     -0.012,
+     0.0518,
+     -0.0148,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.705,
+     0.053,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.394,
+     -0.587,
+     -0.707
+    ]
+   },
+   "triangles": 45841
+  },
+  "full": {
+   "bytes": 446648,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 9602,
+     "vertices": 11091,
+     "bbox": {
+      "min": [
+       -0.04986,
+       -0.0829,
+       -0.012
+      ],
+      "max": [
+       0.079126,
+       0.059057,
+       0.003367
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 33850,
+     "vertices": 43723,
+     "bbox": {
+      "min": [
+       -0.045592,
+       -0.082276,
+       -0.012
+      ],
+      "max": [
+       0.078211,
+       0.054437,
+       0.003178
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4457,
+     "vertices": 6815,
+     "bbox": {
+      "min": [
+       -0.045368,
+       -0.082147,
+       -0.011803
+      ],
+      "max": [
+       0.078073,
+       0.054403,
+       0.002558
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3560,
+     "vertices": 5352,
+     "bbox": {
+      "min": [
+       -0.051073,
+       -0.054983,
+       -0.012
+      ],
+      "max": [
+       0.051765,
+       0.06044,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_2": {
+     "triangles": 6912,
+     "vertices": 6336,
+     "bbox": {
+      "min": [
+       -0.078383,
+       0.005446,
+       -0.012
+      ],
+      "max": [
+       0.033271,
+       0.081698,
+       0.004825
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1052,
+     "vertices": 1590,
+     "bbox": {
+      "min": [
+       -0.079126,
+       0.004048,
+       -0.012
+      ],
+      "max": [
+       -0.015092,
+       0.082892,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 215,
+     "vertices": 2759,
+     "bbox": {
+      "min": [
+       -0.008099,
+       -0.071031,
+       -0.004612
+      ],
+      "max": [
+       -0.00655,
+       -0.060303,
+       0.000566
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 190,
+     "vertices": 2657,
+     "bbox": {
+      "min": [
+       0.004856,
+       -0.083193,
+       -0.004355
+      ],
+      "max": [
+       0.009696,
+       -0.078373,
+       0.001098
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0081,
+     -0.0832,
+     -0.0068,
+     0.0791,
+     0.0709,
+     0.0048
+    ],
+    "joint": [
+     -0.0791,
+     -0.0127,
+     -0.012,
+     0.0096,
+     0.0829,
+     0.0
+    ],
+    "across": [
+     -0.0322,
+     -0.055,
+     -0.012,
+     0.0518,
+     -0.0148,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.705,
+     0.053,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.394,
+     -0.587,
+     -0.707
+    ]
+   },
+   "triangles": 59838
+  }
+ },
+ "cut_rib_3": {
+  "low": {
+   "bytes": 231468,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 6866,
+     "vertices": 7750,
+     "bbox": {
+      "min": [
+       -0.048419,
+       -0.090641,
+       -0.012
+      ],
+      "max": [
+       0.054594,
+       0.076654,
+       0.002466
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 13720,
+     "vertices": 17824,
+     "bbox": {
+      "min": [
+       -0.047794,
+       -0.089833,
+       -0.012
+      ],
+      "max": [
+       0.052615,
+       0.074396,
+       0.002403
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1526,
+     "vertices": 1687,
+     "bbox": {
+      "min": [
+       -0.047759,
+       -0.089812,
+       -0.011916
+      ],
+      "max": [
+       0.052572,
+       0.074633,
+       0.001801
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2880,
+     "vertices": 4332,
+     "bbox": {
+      "min": [
+       -0.024094,
+       -0.068275,
+       -0.012
+      ],
+      "max": [
+       0.030627,
+       0.046526,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 408,
+     "vertices": 618,
+     "bbox": {
+      "min": [
+       0.004883,
+       -0.060413,
+       -0.012
+      ],
+      "max": [
+       0.024664,
+       -0.046263,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.019559,
+       -0.055978,
+       -0.012
+      ],
+      "max": [
+       0.024839,
+       -0.050698,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.01447,
+       -0.059088,
+       -0.012
+      ],
+      "max": [
+       0.01887,
+       -0.054688,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_3": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.009583,
+       -0.061323,
+       -0.012
+      ],
+      "max": [
+       0.013323,
+       -0.057583,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_3": {
+     "triangles": 3402,
+     "vertices": 4289,
+     "bbox": {
+      "min": [
+       -0.053906,
+       0.005146,
+       -0.012
+      ],
+      "max": [
+       0.003814,
+       0.090641,
+       0.005047
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 858,
+     "vertices": 1302,
+     "bbox": {
+      "min": [
+       -0.054555,
+       0.003796,
+       -0.012
+      ],
+      "max": [
+       -0.001095,
+       0.065699,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 44,
+     "vertices": 778,
+     "bbox": {
+      "min": [
+       -0.04786,
+       -0.07369,
+       -0.00363
+      ],
+      "max": [
+       -0.044747,
+       -0.065827,
+       0.001878
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 181,
+     "vertices": 950,
+     "bbox": {
+      "min": [
+       -0.035463,
+       -0.088908,
+       -0.006229
+      ],
+      "max": [
+       -0.030239,
+       -0.08232,
+       4.7e-05
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0484,
+     -0.0906,
+     -0.0092,
+     0.0546,
+     0.0906,
+     0.005
+    ],
+    "joint": [
+     -0.0546,
+     -0.007,
+     -0.012,
+     0.025,
+     0.0657,
+     0.0
+    ],
+    "across": [
+     -0.0197,
+     -0.0683,
+     -0.012,
+     0.0306,
+     -0.021,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.671,
+     0.223,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.506,
+     -0.493,
+     -0.707
+    ]
+   },
+   "triangles": 30353
+  },
+  "medium": {
+   "bytes": 288652,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 7916,
+     "vertices": 8907,
+     "bbox": {
+      "min": [
+       -0.048419,
+       -0.090785,
+       -0.012
+      ],
+      "max": [
+       0.054594,
+       0.076654,
+       0.002467
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 18300,
+     "vertices": 23648,
+     "bbox": {
+      "min": [
+       -0.047782,
+       -0.089833,
+       -0.012
+      ],
+      "max": [
+       0.052615,
+       0.074396,
+       0.002403
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2437,
+     "vertices": 3657,
+     "bbox": {
+      "min": [
+       -0.047686,
+       -0.089744,
+       -0.01185
+      ],
+      "max": [
+       0.052526,
+       0.074175,
+       0.001793
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2916,
+     "vertices": 4386,
+     "bbox": {
+      "min": [
+       -0.024094,
+       -0.068275,
+       -0.012
+      ],
+      "max": [
+       0.030627,
+       0.046526,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 408,
+     "vertices": 618,
+     "bbox": {
+      "min": [
+       0.004883,
+       -0.060413,
+       -0.012
+      ],
+      "max": [
+       0.024664,
+       -0.046263,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.019559,
+       -0.055978,
+       -0.012
+      ],
+      "max": [
+       0.024839,
+       -0.050698,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.01447,
+       -0.059088,
+       -0.012
+      ],
+      "max": [
+       0.01887,
+       -0.054688,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_3": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.009583,
+       -0.061323,
+       -0.012
+      ],
+      "max": [
+       0.013323,
+       -0.057583,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_3": {
+     "triangles": 4031,
+     "vertices": 4768,
+     "bbox": {
+      "min": [
+       -0.053906,
+       0.005146,
+       -0.012
+      ],
+      "max": [
+       0.003987,
+       0.090671,
+       0.005047
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 878,
+     "vertices": 1332,
+     "bbox": {
+      "min": [
+       -0.054555,
+       0.003746,
+       -0.012
+      ],
+      "max": [
+       -0.001095,
+       0.065699,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 70,
+     "vertices": 1536,
+     "bbox": {
+      "min": [
+       -0.047863,
+       -0.07368,
+       -0.003605
+      ],
+      "max": [
+       -0.044716,
+       -0.065468,
+       0.001895
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 219,
+     "vertices": 1643,
+     "bbox": {
+      "min": [
+       -0.035581,
+       -0.088901,
+       -0.006212
+      ],
+      "max": [
+       -0.030181,
+       -0.082293,
+       4.4e-05
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0484,
+     -0.0908,
+     -0.0092,
+     0.0546,
+     0.0907,
+     0.005
+    ],
+    "joint": [
+     -0.0546,
+     -0.007,
+     -0.012,
+     0.025,
+     0.0657,
+     0.0
+    ],
+    "across": [
+     -0.0197,
+     -0.0683,
+     -0.012,
+     0.0306,
+     -0.021,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.671,
+     0.223,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.506,
+     -0.493,
+     -0.707
+    ]
+   },
+   "triangles": 37643
+  },
+  "full": {
+   "bytes": 363300,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 10612,
+     "vertices": 11912,
+     "bbox": {
+      "min": [
+       -0.048419,
+       -0.090785,
+       -0.012
+      ],
+      "max": [
+       0.054603,
+       0.076733,
+       0.002467
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 24096,
+     "vertices": 31204,
+     "bbox": {
+      "min": [
+       -0.047782,
+       -0.089833,
+       -0.012
+      ],
+      "max": [
+       0.052615,
+       0.074396,
+       0.002403
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3121,
+     "vertices": 4773,
+     "bbox": {
+      "min": [
+       -0.047644,
+       -0.0897,
+       -0.011803
+      ],
+      "max": [
+       0.05248,
+       0.074269,
+       0.001789
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3020,
+     "vertices": 4542,
+     "bbox": {
+      "min": [
+       -0.024094,
+       -0.068275,
+       -0.012
+      ],
+      "max": [
+       0.030627,
+       0.046526,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 408,
+     "vertices": 618,
+     "bbox": {
+      "min": [
+       0.004883,
+       -0.060413,
+       -0.012
+      ],
+      "max": [
+       0.024664,
+       -0.046263,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.019559,
+       -0.055978,
+       -0.012
+      ],
+      "max": [
+       0.024839,
+       -0.050698,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.01447,
+       -0.059088,
+       -0.012
+      ],
+      "max": [
+       0.01887,
+       -0.054688,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_3": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.009583,
+       -0.061323,
+       -0.012
+      ],
+      "max": [
+       0.013323,
+       -0.057583,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_3": {
+     "triangles": 5540,
+     "vertices": 5786,
+     "bbox": {
+      "min": [
+       -0.053906,
+       0.005146,
+       -0.012
+      ],
+      "max": [
+       0.003987,
+       0.090671,
+       0.005047
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 914,
+     "vertices": 1386,
+     "bbox": {
+      "min": [
+       -0.054555,
+       0.003746,
+       -0.012
+      ],
+      "max": [
+       -0.001095,
+       0.065699,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 114,
+     "vertices": 3163,
+     "bbox": {
+      "min": [
+       -0.047866,
+       -0.073671,
+       -0.003594
+      ],
+      "max": [
+       -0.044711,
+       -0.065452,
+       0.001907
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 261,
+     "vertices": 3216,
+     "bbox": {
+      "min": [
+       -0.035581,
+       -0.088901,
+       -0.006215
+      ],
+      "max": [
+       -0.030189,
+       -0.082244,
+       4.2e-05
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0484,
+     -0.0908,
+     -0.0092,
+     0.0546,
+     0.0907,
+     0.005
+    ],
+    "joint": [
+     -0.0546,
+     -0.007,
+     -0.012,
+     0.025,
+     0.0657,
+     0.0
+    ],
+    "across": [
+     -0.0197,
+     -0.0683,
+     -0.012,
+     0.0306,
+     -0.021,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.671,
+     0.223,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.506,
+     -0.493,
+     -0.707
+    ]
+   },
+   "triangles": 48554
+  }
+ },
+ "cut_rib_4": {
+  "low": {
+   "bytes": 269436,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 7190,
+     "vertices": 8060,
+     "bbox": {
+      "min": [
+       -0.060591,
+       -0.100551,
+       -0.012
+      ],
+      "max": [
+       0.060731,
+       0.094609,
+       0.004696
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 17388,
+     "vertices": 22442,
+     "bbox": {
+      "min": [
+       -0.059991,
+       -0.099842,
+       -0.012
+      ],
+      "max": [
+       0.058466,
+       0.092763,
+       0.00468
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1858,
+     "vertices": 2130,
+     "bbox": {
+      "min": [
+       -0.059964,
+       -0.09983,
+       -0.011916
+      ],
+      "max": [
+       0.058432,
+       0.092998,
+       0.00408
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2754,
+     "vertices": 4146,
+     "bbox": {
+      "min": [
+       -0.025707,
+       -0.070901,
+       -0.012
+      ],
+      "max": [
+       0.032777,
+       0.067896,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 550,
+     "vertices": 834,
+     "bbox": {
+      "min": [
+       -0.004861,
+       -0.071539,
+       -0.012
+      ],
+      "max": [
+       0.017031,
+       -0.057901,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.011546,
+       -0.068172,
+       -0.012
+      ],
+      "max": [
+       0.018266,
+       -0.061452,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.005647,
+       -0.07195,
+       -0.012
+      ],
+      "max": [
+       0.011247,
+       -0.06635,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_4": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.000311,
+       -0.075434,
+       -0.012
+      ],
+      "max": [
+       0.005071,
+       -0.070674,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_4": {
+     "triangles": 4141,
+     "vertices": 5565,
+     "bbox": {
+      "min": [
+       -0.057544,
+       0.027676,
+       -0.012
+      ],
+      "max": [
+       0.016802,
+       0.100527,
+       0.000329
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 912,
+     "vertices": 1380,
+     "bbox": {
+      "min": [
+       -0.058375,
+       0.026292,
+       -0.012
+      ],
+      "max": [
+       0.004247,
+       0.077297,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 198,
+     "vertices": 1049,
+     "bbox": {
+      "min": [
+       -0.060896,
+       -0.075197,
+       -0.002648
+      ],
+      "max": [
+       -0.055034,
+       -0.063739,
+       0.004696
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 64,
+     "vertices": 827,
+     "bbox": {
+      "min": [
+       -0.045355,
+       -0.097169,
+       -0.005816
+      ],
+      "max": [
+       -0.03924,
+       -0.089707,
+       0.000838
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0609,
+     -0.1006,
+     -0.0103,
+     0.0607,
+     0.1005,
+     0.0047
+    ],
+    "joint": [
+     -0.0584,
+     0.0056,
+     -0.012,
+     0.0289,
+     0.0773,
+     0.0
+    ],
+    "across": [
+     -0.0142,
+     -0.0754,
+     -0.012,
+     0.0328,
+     -0.0142,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.638,
+     0.305,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.609,
+     -0.36,
+     -0.707
+    ]
+   },
+   "triangles": 35523
+  },
+  "medium": {
+   "bytes": 342240,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 8533,
+     "vertices": 9526,
+     "bbox": {
+      "min": [
+       -0.060591,
+       -0.100551,
+       -0.012
+      ],
+      "max": [
+       0.060876,
+       0.094609,
+       0.004696
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 23332,
+     "vertices": 30108,
+     "bbox": {
+      "min": [
+       -0.059991,
+       -0.099842,
+       -0.012
+      ],
+      "max": [
+       0.058466,
+       0.092763,
+       0.00468
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3140,
+     "vertices": 4758,
+     "bbox": {
+      "min": [
+       -0.059893,
+       -0.099746,
+       -0.01185
+      ],
+      "max": [
+       0.058381,
+       0.092868,
+       0.004078
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2794,
+     "vertices": 4206,
+     "bbox": {
+      "min": [
+       -0.025707,
+       -0.070901,
+       -0.012
+      ],
+      "max": [
+       0.032777,
+       0.067896,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 558,
+     "vertices": 846,
+     "bbox": {
+      "min": [
+       -0.004861,
+       -0.071539,
+       -0.012
+      ],
+      "max": [
+       0.017031,
+       -0.057901,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.011546,
+       -0.068172,
+       -0.012
+      ],
+      "max": [
+       0.018266,
+       -0.061452,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.005647,
+       -0.07195,
+       -0.012
+      ],
+      "max": [
+       0.011247,
+       -0.06635,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_4": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.000311,
+       -0.075434,
+       -0.012
+      ],
+      "max": [
+       0.005071,
+       -0.070674,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_4": {
+     "triangles": 4529,
+     "vertices": 5865,
+     "bbox": {
+      "min": [
+       -0.057544,
+       0.027676,
+       -0.012
+      ],
+      "max": [
+       0.016924,
+       0.100589,
+       0.000329
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 928,
+     "vertices": 1404,
+     "bbox": {
+      "min": [
+       -0.058375,
+       0.026292,
+       -0.012
+      ],
+      "max": [
+       0.004247,
+       0.077297,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 214,
+     "vertices": 1802,
+     "bbox": {
+      "min": [
+       -0.060868,
+       -0.075178,
+       -0.002812
+      ],
+      "max": [
+       -0.055033,
+       -0.063726,
+       0.004655
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 127,
+     "vertices": 1577,
+     "bbox": {
+      "min": [
+       -0.045361,
+       -0.097242,
+       -0.005878
+      ],
+      "max": [
+       -0.039282,
+       -0.089617,
+       0.000878
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0609,
+     -0.1006,
+     -0.0103,
+     0.0609,
+     0.1006,
+     0.0047
+    ],
+    "joint": [
+     -0.0584,
+     0.0056,
+     -0.012,
+     0.0289,
+     0.0773,
+     0.0
+    ],
+    "across": [
+     -0.0142,
+     -0.0754,
+     -0.012,
+     0.0328,
+     -0.0142,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.638,
+     0.305,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.609,
+     -0.36,
+     -0.707
+    ]
+   },
+   "triangles": 44623
+  },
+  "full": {
+   "bytes": 435312,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 11683,
+     "vertices": 12984,
+     "bbox": {
+      "min": [
+       -0.060591,
+       -0.100551,
+       -0.012
+      ],
+      "max": [
+       0.060876,
+       0.094609,
+       0.004696
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 30886,
+     "vertices": 39915,
+     "bbox": {
+      "min": [
+       -0.059991,
+       -0.099842,
+       -0.012
+      ],
+      "max": [
+       0.058466,
+       0.092763,
+       0.00468
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4072,
+     "vertices": 6226,
+     "bbox": {
+      "min": [
+       -0.059864,
+       -0.099704,
+       -0.011803
+      ],
+      "max": [
+       0.058332,
+       0.092649,
+       0.004077
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2910,
+     "vertices": 4380,
+     "bbox": {
+      "min": [
+       -0.025707,
+       -0.070932,
+       -0.012
+      ],
+      "max": [
+       0.032777,
+       0.067896,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 574,
+     "vertices": 870,
+     "bbox": {
+      "min": [
+       -0.004861,
+       -0.071539,
+       -0.012
+      ],
+      "max": [
+       0.017031,
+       -0.057901,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.011546,
+       -0.068172,
+       -0.012
+      ],
+      "max": [
+       0.018266,
+       -0.061452,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.005647,
+       -0.07195,
+       -0.012
+      ],
+      "max": [
+       0.011247,
+       -0.06635,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_4": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.000311,
+       -0.075434,
+       -0.012
+      ],
+      "max": [
+       0.005071,
+       -0.070674,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_4": {
+     "triangles": 5728,
+     "vertices": 6873,
+     "bbox": {
+      "min": [
+       -0.057544,
+       0.027676,
+       -0.012
+      ],
+      "max": [
+       0.016924,
+       0.100589,
+       0.000329
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 952,
+     "vertices": 1440,
+     "bbox": {
+      "min": [
+       -0.058375,
+       0.026288,
+       -0.012
+      ],
+      "max": [
+       0.004247,
+       0.077297,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 321,
+     "vertices": 3803,
+     "bbox": {
+      "min": [
+       -0.06087,
+       -0.075158,
+       -0.002812
+      ],
+      "max": [
+       -0.055034,
+       -0.063742,
+       0.00466
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 191,
+     "vertices": 3513,
+     "bbox": {
+      "min": [
+       -0.045391,
+       -0.097229,
+       -0.005877
+      ],
+      "max": [
+       -0.039295,
+       -0.089619,
+       0.000955
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0609,
+     -0.1006,
+     -0.0103,
+     0.0609,
+     0.1006,
+     0.0047
+    ],
+    "joint": [
+     -0.0584,
+     0.0056,
+     -0.012,
+     0.0289,
+     0.0773,
+     0.0
+    ],
+    "across": [
+     -0.0142,
+     -0.0754,
+     -0.012,
+     0.0328,
+     -0.0142,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.638,
+     0.305,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.609,
+     -0.36,
+     -0.707
+    ]
+   },
+   "triangles": 57785
+  }
+ },
+ "cut_rib_5": {
+  "low": {
+   "bytes": 277496,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 7591,
+     "vertices": 8441,
+     "bbox": {
+      "min": [
+       -0.064915,
+       -0.11035,
+       -0.014105
+      ],
+      "max": [
+       0.065079,
+       0.100873,
+       0.005877
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 17600,
+     "vertices": 22676,
+     "bbox": {
+      "min": [
+       -0.064207,
+       -0.10961,
+       -0.012
+      ],
+      "max": [
+       0.062765,
+       0.099023,
+       0.005793
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1920,
+     "vertices": 2122,
+     "bbox": {
+      "min": [
+       -0.064301,
+       -0.10957,
+       -0.0108
+      ],
+      "max": [
+       0.062733,
+       0.099235,
+       0.005161
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3200,
+     "vertices": 4818,
+     "bbox": {
+      "min": [
+       -0.016705,
+       -0.080119,
+       -0.012
+      ],
+      "max": [
+       0.041507,
+       0.067782,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 468,
+     "vertices": 708,
+     "bbox": {
+      "min": [
+       -0.000566,
+       -0.080722,
+       -0.012
+      ],
+      "max": [
+       0.021761,
+       -0.066401,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.016073,
+       -0.077084,
+       -0.012
+      ],
+      "max": [
+       0.023273,
+       -0.069884,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.009903,
+       -0.081249,
+       -0.012
+      ],
+      "max": [
+       0.015903,
+       -0.075249,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_5": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.004496,
+       -0.085279,
+       -0.012
+      ],
+      "max": [
+       0.009596,
+       -0.080179,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_5": {
+     "triangles": 5286,
+     "vertices": 7051,
+     "bbox": {
+      "min": [
+       -0.050757,
+       0.024778,
+       -0.012
+      ],
+      "max": [
+       0.03013,
+       0.11038,
+       0.004835
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1120,
+     "vertices": 1692,
+     "bbox": {
+      "min": [
+       -0.051665,
+       0.02341,
+       -0.012
+      ],
+      "max": [
+       0.019113,
+       0.086336,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 117,
+     "vertices": 975,
+     "bbox": {
+      "min": [
+       -0.064539,
+       -0.08675,
+       -0.000754
+      ],
+      "max": [
+       -0.060027,
+       -0.077983,
+       0.005881
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 150,
+     "vertices": 1015,
+     "bbox": {
+      "min": [
+       -0.049456,
+       -0.104791,
+       -0.00509
+      ],
+      "max": [
+       -0.040667,
+       -0.096817,
+       0.002389
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0649,
+     -0.1104,
+     -0.0141,
+     0.0651,
+     0.1104,
+     0.0059
+    ],
+    "joint": [
+     -0.0517,
+     0.001,
+     -0.012,
+     0.0415,
+     0.0863,
+     0.0
+    ],
+    "across": [
+     -0.0096,
+     -0.0853,
+     -0.012,
+     0.0315,
+     -0.0199,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.617,
+     0.346,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.465,
+     -0.532,
+     -0.707
+    ]
+   },
+   "triangles": 37920
+  },
+  "medium": {
+   "bytes": 347108,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 8588,
+     "vertices": 9547,
+     "bbox": {
+      "min": [
+       -0.064915,
+       -0.11035,
+       -0.014156
+      ],
+      "max": [
+       0.065115,
+       0.100873,
+       0.005877
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 23232,
+     "vertices": 29890,
+     "bbox": {
+      "min": [
+       -0.064314,
+       -0.10961,
+       -0.012
+      ],
+      "max": [
+       0.062765,
+       0.099023,
+       0.005793
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3112,
+     "vertices": 4697,
+     "bbox": {
+      "min": [
+       -0.064219,
+       -0.109514,
+       -0.0108
+      ],
+      "max": [
+       0.062675,
+       0.098573,
+       0.005179
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3224,
+     "vertices": 4854,
+     "bbox": {
+      "min": [
+       -0.016705,
+       -0.080119,
+       -0.012
+      ],
+      "max": [
+       0.041507,
+       0.067782,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 476,
+     "vertices": 720,
+     "bbox": {
+      "min": [
+       -0.000566,
+       -0.080722,
+       -0.012
+      ],
+      "max": [
+       0.021761,
+       -0.066401,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.016073,
+       -0.077084,
+       -0.012
+      ],
+      "max": [
+       0.023273,
+       -0.069884,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.009903,
+       -0.081249,
+       -0.012
+      ],
+      "max": [
+       0.015903,
+       -0.075249,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_5": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.004496,
+       -0.085279,
+       -0.012
+      ],
+      "max": [
+       0.009596,
+       -0.080179,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_5": {
+     "triangles": 5911,
+     "vertices": 7522,
+     "bbox": {
+      "min": [
+       -0.050757,
+       0.024778,
+       -0.012
+      ],
+      "max": [
+       0.03013,
+       0.110373,
+       0.004835
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1132,
+     "vertices": 1710,
+     "bbox": {
+      "min": [
+       -0.051665,
+       0.02341,
+       -0.012
+      ],
+      "max": [
+       0.019113,
+       0.086336,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 170,
+     "vertices": 1811,
+     "bbox": {
+      "min": [
+       -0.064691,
+       -0.086803,
+       -0.000754
+      ],
+      "max": [
+       -0.060016,
+       -0.077896,
+       0.005889
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 216,
+     "vertices": 1784,
+     "bbox": {
+      "min": [
+       -0.049349,
+       -0.104787,
+       -0.005086
+      ],
+      "max": [
+       -0.040696,
+       -0.096805,
+       0.002414
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0649,
+     -0.1104,
+     -0.0142,
+     0.0651,
+     0.1104,
+     0.0059
+    ],
+    "joint": [
+     -0.0517,
+     0.001,
+     -0.012,
+     0.0415,
+     0.0863,
+     0.0
+    ],
+    "across": [
+     -0.0096,
+     -0.0853,
+     -0.012,
+     0.0315,
+     -0.0199,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.617,
+     0.346,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.465,
+     -0.532,
+     -0.707
+    ]
+   },
+   "triangles": 46529
+  },
+  "full": {
+   "bytes": 442428,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 12057,
+     "vertices": 13334,
+     "bbox": {
+      "min": [
+       -0.064927,
+       -0.110355,
+       -0.014194
+      ],
+      "max": [
+       0.065148,
+       0.100873,
+       0.005877
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 30784,
+     "vertices": 39726,
+     "bbox": {
+      "min": [
+       -0.064314,
+       -0.10961,
+       -0.012
+      ],
+      "max": [
+       0.062769,
+       0.099023,
+       0.005793
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4003,
+     "vertices": 6147,
+     "bbox": {
+      "min": [
+       -0.064191,
+       -0.109472,
+       -0.0108
+      ],
+      "max": [
+       0.062632,
+       0.098977,
+       0.005173
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3340,
+     "vertices": 5028,
+     "bbox": {
+      "min": [
+       -0.016705,
+       -0.080119,
+       -0.012
+      ],
+      "max": [
+       0.041507,
+       0.067782,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 492,
+     "vertices": 744,
+     "bbox": {
+      "min": [
+       -0.000566,
+       -0.080722,
+       -0.012
+      ],
+      "max": [
+       0.021761,
+       -0.066401,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.016073,
+       -0.077084,
+       -0.012
+      ],
+      "max": [
+       0.023273,
+       -0.069884,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.009903,
+       -0.081249,
+       -0.012
+      ],
+      "max": [
+       0.015903,
+       -0.075249,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_5": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.004496,
+       -0.085279,
+       -0.012
+      ],
+      "max": [
+       0.009596,
+       -0.080179,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_5": {
+     "triangles": 7521,
+     "vertices": 8796,
+     "bbox": {
+      "min": [
+       -0.050757,
+       0.024778,
+       -0.012
+      ],
+      "max": [
+       0.03013,
+       0.110412,
+       0.004835
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1160,
+     "vertices": 1752,
+     "bbox": {
+      "min": [
+       -0.051665,
+       0.023398,
+       -0.012
+      ],
+      "max": [
+       0.019113,
+       0.086336,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 240,
+     "vertices": 3965,
+     "bbox": {
+      "min": [
+       -0.06472,
+       -0.086838,
+       -0.000742
+      ],
+      "max": [
+       -0.059985,
+       -0.077908,
+       0.00589
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 309,
+     "vertices": 3958,
+     "bbox": {
+      "min": [
+       -0.04943,
+       -0.104794,
+       -0.00509
+      ],
+      "max": [
+       -0.04066,
+       -0.096799,
+       0.002378
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0649,
+     -0.1104,
+     -0.0142,
+     0.0651,
+     0.1104,
+     0.0059
+    ],
+    "joint": [
+     -0.0517,
+     0.001,
+     -0.012,
+     0.0415,
+     0.0863,
+     0.0
+    ],
+    "across": [
+     -0.0096,
+     -0.0853,
+     -0.012,
+     0.0315,
+     -0.0199,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.617,
+     0.346,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.465,
+     -0.532,
+     -0.707
+    ]
+   },
+   "triangles": 60374
+  }
+ },
+ "cut_rib_7": {
+  "low": {
+   "bytes": 384728,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 7290,
+     "vertices": 8146,
+     "bbox": {
+      "min": [
+       -0.07763,
+       -0.115004,
+       -0.016624
+      ],
+      "max": [
+       0.07795,
+       0.082846,
+       0.00644
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 18516,
+     "vertices": 23888,
+     "bbox": {
+      "min": [
+       -0.076918,
+       -0.11425,
+       -0.012
+      ],
+      "max": [
+       0.07633,
+       0.080748,
+       0.006447
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1997,
+     "vertices": 2299,
+     "bbox": {
+      "min": [
+       -0.076882,
+       -0.114214,
+       -0.011916
+      ],
+      "max": [
+       0.076296,
+       0.080675,
+       0.005847
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3296,
+     "vertices": 4962,
+     "bbox": {
+      "min": [
+       -0.018137,
+       -0.086906,
+       -0.012
+      ],
+      "max": [
+       0.057993,
+       0.065959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 616,
+     "vertices": 930,
+     "bbox": {
+      "min": [
+       -0.011082,
+       -0.087506,
+       -0.012
+      ],
+      "max": [
+       0.008806,
+       -0.074979,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.006363,
+       -0.084816,
+       -0.012
+      ],
+      "max": [
+       0.015003,
+       -0.076176,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.001588,
+       -0.091977,
+       -0.012
+      ],
+      "max": [
+       0.008788,
+       -0.084777,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_7": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.005932,
+       -0.09397,
+       -0.012
+      ],
+      "max": [
+       0.000188,
+       -0.08785,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_7": {
+     "triangles": 26857,
+     "vertices": 21342,
+     "bbox": {
+      "min": [
+       -0.058793,
+       0.042728,
+       -0.019605
+      ],
+      "max": [
+       0.064007,
+       0.11512,
+       0.019378
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1062,
+     "vertices": 1608,
+     "bbox": {
+      "min": [
+       -0.021983,
+       0.041451,
+       -0.012
+      ],
+      "max": [
+       0.040766,
+       0.092687,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 152,
+     "vertices": 1019,
+     "bbox": {
+      "min": [
+       -0.076446,
+       -0.089945,
+       -0.002813
+      ],
+      "max": [
+       -0.071096,
+       -0.078796,
+       0.003713
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 60,
+     "vertices": 971,
+     "bbox": {
+      "min": [
+       -0.059288,
+       -0.103505,
+       -0.006541
+      ],
+      "max": [
+       -0.051503,
+       -0.097092,
+       -0.002366
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0776,
+     -0.115,
+     -0.0196,
+     0.0779,
+     0.1151,
+     0.0194
+    ],
+    "joint": [
+     -0.022,
+     0.0131,
+     -0.012,
+     0.058,
+     0.0927,
+     0.0
+    ],
+    "across": [
+     -0.0181,
+     -0.094,
+     -0.012,
+     0.0181,
+     -0.0089,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.639,
+     0.303,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.39,
+     0.098,
+     -0.916
+    ]
+   },
+   "triangles": 60314
+  },
+  "medium": {
+   "bytes": 494336,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 8491,
+     "vertices": 9454,
+     "bbox": {
+      "min": [
+       -0.07763,
+       -0.115004,
+       -0.016624
+      ],
+      "max": [
+       0.07812,
+       0.082846,
+       0.00644
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 24296,
+     "vertices": 31336,
+     "bbox": {
+      "min": [
+       -0.076983,
+       -0.11425,
+       -0.012
+      ],
+      "max": [
+       0.07633,
+       0.080748,
+       0.006447
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3268,
+     "vertices": 4915,
+     "bbox": {
+      "min": [
+       -0.076887,
+       -0.114162,
+       -0.01185
+      ],
+      "max": [
+       0.076261,
+       0.08054,
+       0.005847
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3344,
+     "vertices": 5034,
+     "bbox": {
+      "min": [
+       -0.018137,
+       -0.086906,
+       -0.012
+      ],
+      "max": [
+       0.057993,
+       0.065959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 624,
+     "vertices": 942,
+     "bbox": {
+      "min": [
+       -0.011082,
+       -0.087506,
+       -0.012
+      ],
+      "max": [
+       0.008806,
+       -0.074979,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.006363,
+       -0.084816,
+       -0.012
+      ],
+      "max": [
+       0.015003,
+       -0.076176,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.001588,
+       -0.091977,
+       -0.012
+      ],
+      "max": [
+       0.008788,
+       -0.084777,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_7": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.005932,
+       -0.09397,
+       -0.012
+      ],
+      "max": [
+       0.000188,
+       -0.08785,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_7": {
+     "triangles": 37826,
+     "vertices": 27095,
+     "bbox": {
+      "min": [
+       -0.058849,
+       0.042728,
+       -0.019434
+      ],
+      "max": [
+       0.064007,
+       0.11512,
+       0.019378
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1082,
+     "vertices": 1638,
+     "bbox": {
+      "min": [
+       -0.021983,
+       0.041451,
+       -0.012
+      ],
+      "max": [
+       0.040766,
+       0.092687,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 198,
+     "vertices": 1832,
+     "bbox": {
+      "min": [
+       -0.076488,
+       -0.089888,
+       -0.002998
+      ],
+      "max": [
+       -0.071094,
+       -0.078795,
+       0.003737
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 99,
+     "vertices": 1748,
+     "bbox": {
+      "min": [
+       -0.059264,
+       -0.103452,
+       -0.006542
+      ],
+      "max": [
+       -0.05145,
+       -0.096713,
+       -0.002333
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0776,
+     -0.115,
+     -0.0194,
+     0.0781,
+     0.1151,
+     0.0194
+    ],
+    "joint": [
+     -0.022,
+     0.0131,
+     -0.012,
+     0.058,
+     0.0927,
+     0.0
+    ],
+    "across": [
+     -0.0181,
+     -0.094,
+     -0.012,
+     0.0181,
+     -0.0089,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.639,
+     0.303,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.39,
+     0.098,
+     -0.916
+    ]
+   },
+   "triangles": 79696
+  },
+  "full": {
+   "bytes": 652276,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 12082,
+     "vertices": 13365,
+     "bbox": {
+      "min": [
+       -0.07763,
+       -0.115004,
+       -0.016635
+      ],
+      "max": [
+       0.07815,
+       0.082846,
+       0.006443
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 32040,
+     "vertices": 41296,
+     "bbox": {
+      "min": [
+       -0.07703,
+       -0.11425,
+       -0.012
+      ],
+      "max": [
+       0.07633,
+       0.080748,
+       0.006447
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 4209,
+     "vertices": 6453,
+     "bbox": {
+      "min": [
+       -0.076892,
+       -0.114112,
+       -0.011803
+      ],
+      "max": [
+       0.076192,
+       0.080486,
+       0.005847
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3506,
+     "vertices": 5274,
+     "bbox": {
+      "min": [
+       -0.018137,
+       -0.086906,
+       -0.012
+      ],
+      "max": [
+       0.057993,
+       0.065959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 648,
+     "vertices": 978,
+     "bbox": {
+      "min": [
+       -0.011082,
+       -0.087506,
+       -0.012
+      ],
+      "max": [
+       0.008806,
+       -0.074979,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.006363,
+       -0.084816,
+       -0.012
+      ],
+      "max": [
+       0.015003,
+       -0.076176,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.001588,
+       -0.091977,
+       -0.012
+      ],
+      "max": [
+       0.008788,
+       -0.084777,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_7": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.005932,
+       -0.09397,
+       -0.012
+      ],
+      "max": [
+       0.000188,
+       -0.08785,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_7": {
+     "triangles": 55093,
+     "vertices": 36549,
+     "bbox": {
+      "min": [
+       -0.058849,
+       0.042728,
+       -0.019434
+      ],
+      "max": [
+       0.064007,
+       0.115168,
+       0.019378
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1102,
+     "vertices": 1668,
+     "bbox": {
+      "min": [
+       -0.021983,
+       0.041451,
+       -0.012
+      ],
+      "max": [
+       0.040766,
+       0.092687,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 333,
+     "vertices": 4230,
+     "bbox": {
+      "min": [
+       -0.076559,
+       -0.08985,
+       -0.002998
+      ],
+      "max": [
+       -0.071088,
+       -0.078794,
+       0.003751
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 147,
+     "vertices": 3931,
+     "bbox": {
+      "min": [
+       -0.059281,
+       -0.103437,
+       -0.006542
+      ],
+      "max": [
+       -0.051452,
+       -0.096673,
+       -0.002295
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0776,
+     -0.115,
+     -0.0194,
+     0.0782,
+     0.1152,
+     0.0194
+    ],
+    "joint": [
+     -0.022,
+     0.0131,
+     -0.012,
+     0.058,
+     0.0927,
+     0.0
+    ],
+    "across": [
+     -0.0181,
+     -0.094,
+     -0.012,
+     0.0181,
+     -0.0089,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.639,
+     0.303,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.39,
+     0.098,
+     -0.916
+    ]
+   },
+   "triangles": 109628
+  }
+ },
+ "cut_rib_8": {
+  "low": {
+   "bytes": 285996,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 6825,
+     "vertices": 7636,
+     "bbox": {
+      "min": [
+       -0.079792,
+       -0.109988,
+       -0.016807
+      ],
+      "max": [
+       0.081096,
+       0.068938,
+       0.00614
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 15744,
+     "vertices": 20300,
+     "bbox": {
+      "min": [
+       -0.079081,
+       -0.109168,
+       -0.012
+      ],
+      "max": [
+       0.079191,
+       0.067128,
+       0.005982
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1786,
+     "vertices": 2029,
+     "bbox": {
+      "min": [
+       -0.07904,
+       -0.109132,
+       -0.011916
+      ],
+      "max": [
+       0.079164,
+       0.067364,
+       0.005391
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3038,
+     "vertices": 4590,
+     "bbox": {
+      "min": [
+       -0.022978,
+       -0.079836,
+       -0.012
+      ],
+      "max": [
+       0.060455,
+       0.054243,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 736,
+     "vertices": 1110,
+     "bbox": {
+      "min": [
+       -0.018311,
+       -0.080436,
+       -0.012
+      ],
+      "max": [
+       0.004192,
+       -0.06762,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.000327,
+       -0.079435,
+       -0.012
+      ],
+      "max": [
+       0.010887,
+       -0.068875,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.006167,
+       -0.08718,
+       -0.012
+      ],
+      "max": [
+       0.002633,
+       -0.07838,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_8": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.015458,
+       -0.088134,
+       -0.012
+      ],
+      "max": [
+       -0.007978,
+       -0.080654,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_8": {
+     "triangles": 10661,
+     "vertices": 12456,
+     "bbox": {
+      "min": [
+       -0.02072,
+       0.033054,
+       -0.021448
+      ],
+      "max": [
+       0.07543,
+       0.110464,
+       0.019104
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 988,
+     "vertices": 1494,
+     "bbox": {
+      "min": [
+       -0.006551,
+       0.031691,
+       -0.012
+      ],
+      "max": [
+       0.045905,
+       0.089095,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 157,
+     "vertices": 936,
+     "bbox": {
+      "min": [
+       -0.080193,
+       -0.082528,
+       -0.001446
+      ],
+      "max": [
+       -0.073205,
+       -0.072338,
+       0.006232
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 66,
+     "vertices": 864,
+     "bbox": {
+      "min": [
+       -0.065738,
+       -0.096618,
+       -0.007089
+      ],
+      "max": [
+       -0.056669,
+       -0.087996,
+       -0.001041
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0802,
+     -0.11,
+     -0.0214,
+     0.0811,
+     0.1105,
+     0.0191
+    ],
+    "joint": [
+     -0.0066,
+     0.0021,
+     -0.012,
+     0.0605,
+     0.0891,
+     0.0
+    ],
+    "across": [
+     -0.023,
+     -0.0881,
+     -0.012,
+     0.0129,
+     -0.0093,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.521,
+     0.478,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.251,
+     0.342,
+     -0.905
+    ]
+   },
+   "triangles": 40469
+  },
+  "medium": {
+   "bytes": 355096,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 8109,
+     "vertices": 9003,
+     "bbox": {
+      "min": [
+       -0.079792,
+       -0.109988,
+       -0.016947
+      ],
+      "max": [
+       0.081132,
+       0.068938,
+       0.006136
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 20964,
+     "vertices": 26998,
+     "bbox": {
+      "min": [
+       -0.079099,
+       -0.109168,
+       -0.012
+      ],
+      "max": [
+       0.079191,
+       0.067128,
+       0.006013
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2816,
+     "vertices": 4234,
+     "bbox": {
+      "min": [
+       -0.079003,
+       -0.109072,
+       -0.01185
+      ],
+      "max": [
+       0.079097,
+       0.067223,
+       0.005361
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3094,
+     "vertices": 4674,
+     "bbox": {
+      "min": [
+       -0.022978,
+       -0.079836,
+       -0.012
+      ],
+      "max": [
+       0.060455,
+       0.054243,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 748,
+     "vertices": 1128,
+     "bbox": {
+      "min": [
+       -0.018311,
+       -0.080436,
+       -0.012
+      ],
+      "max": [
+       0.004192,
+       -0.06762,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.000327,
+       -0.079435,
+       -0.012
+      ],
+      "max": [
+       0.010887,
+       -0.068875,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.006167,
+       -0.08718,
+       -0.012
+      ],
+      "max": [
+       0.002633,
+       -0.07838,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_8": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.015458,
+       -0.088134,
+       -0.012
+      ],
+      "max": [
+       -0.007978,
+       -0.080654,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_8": {
+     "triangles": 12426,
+     "vertices": 13536,
+     "bbox": {
+      "min": [
+       -0.02072,
+       0.033054,
+       -0.021448
+      ],
+      "max": [
+       0.07543,
+       0.110487,
+       0.019104
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1000,
+     "vertices": 1512,
+     "bbox": {
+      "min": [
+       -0.006551,
+       0.031655,
+       -0.012
+      ],
+      "max": [
+       0.045905,
+       0.089095,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 225,
+     "vertices": 1780,
+     "bbox": {
+      "min": [
+       -0.080152,
+       -0.083067,
+       -0.001492
+      ],
+      "max": [
+       -0.073102,
+       -0.072328,
+       0.006237
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 126,
+     "vertices": 1594,
+     "bbox": {
+      "min": [
+       -0.065758,
+       -0.096589,
+       -0.007108
+      ],
+      "max": [
+       -0.056639,
+       -0.087864,
+       -0.001048
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0802,
+     -0.11,
+     -0.0214,
+     0.0811,
+     0.1105,
+     0.0191
+    ],
+    "joint": [
+     -0.0066,
+     0.0021,
+     -0.012,
+     0.0605,
+     0.0891,
+     0.0
+    ],
+    "across": [
+     -0.023,
+     -0.0881,
+     -0.012,
+     0.0129,
+     -0.0093,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.521,
+     0.478,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.251,
+     0.342,
+     -0.905
+    ]
+   },
+   "triangles": 49976
+  },
+  "full": {
+   "bytes": 455800,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 11421,
+     "vertices": 12540,
+     "bbox": {
+      "min": [
+       -0.079792,
+       -0.109988,
+       -0.016947
+      ],
+      "max": [
+       0.081171,
+       0.068938,
+       0.006136
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 28132,
+     "vertices": 36230,
+     "bbox": {
+      "min": [
+       -0.079177,
+       -0.109168,
+       -0.012
+      ],
+      "max": [
+       0.079191,
+       0.067172,
+       0.006013
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3661,
+     "vertices": 5631,
+     "bbox": {
+      "min": [
+       -0.079039,
+       -0.10903,
+       -0.011803
+      ],
+      "max": [
+       0.07905,
+       0.06713,
+       0.005384
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3238,
+     "vertices": 4890,
+     "bbox": {
+      "min": [
+       -0.022978,
+       -0.079836,
+       -0.012
+      ],
+      "max": [
+       0.060455,
+       0.054243,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 768,
+     "vertices": 1158,
+     "bbox": {
+      "min": [
+       -0.018311,
+       -0.080436,
+       -0.012
+      ],
+      "max": [
+       0.004192,
+       -0.06762,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       0.000327,
+       -0.079435,
+       -0.012
+      ],
+      "max": [
+       0.010887,
+       -0.068875,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.006167,
+       -0.08718,
+       -0.012
+      ],
+      "max": [
+       0.002633,
+       -0.07838,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_8": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.015458,
+       -0.088134,
+       -0.012
+      ],
+      "max": [
+       -0.007978,
+       -0.080654,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_8": {
+     "triangles": 16305,
+     "vertices": 16239,
+     "bbox": {
+      "min": [
+       -0.02072,
+       0.033054,
+       -0.021448
+      ],
+      "max": [
+       0.07543,
+       0.11051,
+       0.019104
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1028,
+     "vertices": 1554,
+     "bbox": {
+      "min": [
+       -0.006551,
+       0.031655,
+       -0.012
+      ],
+      "max": [
+       0.045905,
+       0.089095,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 324,
+     "vertices": 3833,
+     "bbox": {
+      "min": [
+       -0.080152,
+       -0.083025,
+       -0.001491
+      ],
+      "max": [
+       -0.073085,
+       -0.072328,
+       0.006237
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 179,
+     "vertices": 3565,
+     "bbox": {
+      "min": [
+       -0.065749,
+       -0.096707,
+       -0.007108
+      ],
+      "max": [
+       -0.056684,
+       -0.087996,
+       -0.001041
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0802,
+     -0.11,
+     -0.0214,
+     0.0812,
+     0.1105,
+     0.0191
+    ],
+    "joint": [
+     -0.0066,
+     0.0021,
+     -0.012,
+     0.0605,
+     0.0891,
+     0.0
+    ],
+    "across": [
+     -0.023,
+     -0.0881,
+     -0.012,
+     0.0129,
+     -0.0093,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.521,
+     0.478,
+     -0.707
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.251,
+     0.342,
+     -0.905
+    ]
+   },
+   "triangles": 65524
+  }
+ },
+ "cut_rib_9": {
+  "low": {
+   "bytes": 285584,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 6323,
+     "vertices": 7084,
+     "bbox": {
+      "min": [
+       -0.08655,
+       -0.101405,
+       -0.016089
+      ],
+      "max": [
+       0.086495,
+       0.042651,
+       0.011443
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 14988,
+     "vertices": 19324,
+     "bbox": {
+      "min": [
+       -0.085949,
+       -0.100573,
+       -0.012
+      ],
+      "max": [
+       0.085161,
+       0.040586,
+       0.011165
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1713,
+     "vertices": 1939,
+     "bbox": {
+      "min": [
+       -0.085923,
+       -0.100537,
+       -0.011916
+      ],
+      "max": [
+       0.085137,
+       0.040785,
+       0.010548
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2646,
+     "vertices": 3990,
+     "bbox": {
+      "min": [
+       -0.033307,
+       -0.072717,
+       -0.012
+      ],
+      "max": [
+       0.056202,
+       0.033169,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 440,
+     "vertices": 666,
+     "bbox": {
+      "min": [
+       -0.018858,
+       -0.073331,
+       -0.012
+      ],
+      "max": [
+       -0.002935,
+       -0.059977,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.005708,
+       -0.072731,
+       -0.012
+      ],
+      "max": [
+       0.004852,
+       -0.062171,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.012359,
+       -0.080275,
+       -0.012
+      ],
+      "max": [
+       -0.003559,
+       -0.071475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_9": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.021897,
+       -0.081008,
+       -0.012
+      ],
+      "max": [
+       -0.014417,
+       -0.073528,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_9": {
+     "triangles": 13300,
+     "vertices": 12761,
+     "bbox": {
+      "min": [
+       0.011576,
+       0.021472,
+       -0.015636
+      ],
+      "max": [
+       0.086289,
+       0.102074,
+       0.00982
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1012,
+     "vertices": 1530,
+     "bbox": {
+      "min": [
+       0.010199,
+       0.021696,
+       -0.012
+      ],
+      "max": [
+       0.05678,
+       0.071708,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 278,
+     "vertices": 1134,
+     "bbox": {
+      "min": [
+       -0.087038,
+       -0.074508,
+       0.002423
+      ],
+      "max": [
+       -0.075521,
+       -0.058123,
+       0.011715
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 79,
+     "vertices": 861,
+     "bbox": {
+      "min": [
+       -0.069919,
+       -0.085564,
+       -0.005179
+      ],
+      "max": [
+       -0.059015,
+       -0.076832,
+       -0.001201
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.087,
+     -0.1014,
+     -0.0161,
+     0.0865,
+     0.1021,
+     0.0117
+    ],
+    "joint": [
+     0.0102,
+     -0.0119,
+     -0.012,
+     0.0568,
+     0.0717,
+     0.0
+    ],
+    "across": [
+     -0.0333,
+     -0.081,
+     -0.012,
+     0.0049,
+     -0.0037,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.554,
+     0.159,
+     -0.817
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.284,
+     0.108,
+     -0.953
+    ]
+   },
+   "triangles": 41247
+  },
+  "medium": {
+   "bytes": 367564,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 7582,
+     "vertices": 8343,
+     "bbox": {
+      "min": [
+       -0.08655,
+       -0.101405,
+       -0.016129
+      ],
+      "max": [
+       0.08651,
+       0.042651,
+       0.011443
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 19972,
+     "vertices": 25686,
+     "bbox": {
+      "min": [
+       -0.085949,
+       -0.100573,
+       -0.012
+      ],
+      "max": [
+       0.085161,
+       0.040586,
+       0.011165
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2683,
+     "vertices": 4049,
+     "bbox": {
+      "min": [
+       -0.085862,
+       -0.100477,
+       -0.01185
+      ],
+      "max": [
+       0.085066,
+       0.040722,
+       0.010539
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2678,
+     "vertices": 4038,
+     "bbox": {
+      "min": [
+       -0.033307,
+       -0.072717,
+       -0.012
+      ],
+      "max": [
+       0.056202,
+       0.033169,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 440,
+     "vertices": 666,
+     "bbox": {
+      "min": [
+       -0.018858,
+       -0.073331,
+       -0.012
+      ],
+      "max": [
+       -0.002935,
+       -0.059977,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.005708,
+       -0.072731,
+       -0.012
+      ],
+      "max": [
+       0.004852,
+       -0.062171,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.012359,
+       -0.080275,
+       -0.012
+      ],
+      "max": [
+       -0.003559,
+       -0.071475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_9": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.021897,
+       -0.081008,
+       -0.012
+      ],
+      "max": [
+       -0.014417,
+       -0.073528,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_9": {
+     "triangles": 18932,
+     "vertices": 15755,
+     "bbox": {
+      "min": [
+       0.011576,
+       0.021472,
+       -0.015803
+      ],
+      "max": [
+       0.086307,
+       0.102074,
+       0.00982
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1028,
+     "vertices": 1554,
+     "bbox": {
+      "min": [
+       0.010199,
+       0.021696,
+       -0.012
+      ],
+      "max": [
+       0.05678,
+       0.071708,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 368,
+     "vertices": 1971,
+     "bbox": {
+      "min": [
+       -0.087017,
+       -0.074525,
+       0.002425
+      ],
+      "max": [
+       -0.07562,
+       -0.058034,
+       0.011715
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 144,
+     "vertices": 1593,
+     "bbox": {
+      "min": [
+       -0.070047,
+       -0.085812,
+       -0.005275
+      ],
+      "max": [
+       -0.058864,
+       -0.076732,
+       -0.001143
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.087,
+     -0.1014,
+     -0.0161,
+     0.0865,
+     0.1021,
+     0.0117
+    ],
+    "joint": [
+     0.0102,
+     -0.0119,
+     -0.012,
+     0.0568,
+     0.0717,
+     0.0
+    ],
+    "across": [
+     -0.0333,
+     -0.081,
+     -0.012,
+     0.0049,
+     -0.0037,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.554,
+     0.159,
+     -0.817
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.284,
+     0.108,
+     -0.953
+    ]
+   },
+   "triangles": 54295
+  },
+  "full": {
+   "bytes": 474500,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 10788,
+     "vertices": 11799,
+     "bbox": {
+      "min": [
+       -0.086557,
+       -0.101405,
+       -0.016206
+      ],
+      "max": [
+       0.086533,
+       0.042649,
+       0.011443
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 26550,
+     "vertices": 34253,
+     "bbox": {
+      "min": [
+       -0.085949,
+       -0.100573,
+       -0.012
+      ],
+      "max": [
+       0.085161,
+       0.040586,
+       0.011165
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3436,
+     "vertices": 5266,
+     "bbox": {
+      "min": [
+       -0.085817,
+       -0.10043,
+       -0.011803
+      ],
+      "max": [
+       0.085022,
+       0.040474,
+       0.010504
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2806,
+     "vertices": 4230,
+     "bbox": {
+      "min": [
+       -0.033307,
+       -0.072717,
+       -0.012
+      ],
+      "max": [
+       0.056202,
+       0.033169,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "bc_costal_groove": {
+     "triangles": 460,
+     "vertices": 696,
+     "bbox": {
+      "min": [
+       -0.018858,
+       -0.073331,
+       -0.012
+      ],
+      "max": [
+       -0.002935,
+       -0.059977,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "vein.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.005708,
+       -0.072731,
+       -0.012
+      ],
+      "max": [
+       0.004852,
+       -0.062171,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "artery.intercostal": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.012359,
+       -0.080275,
+       -0.012
+      ],
+      "max": [
+       -0.003559,
+       -0.071475,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "nerve.intercostal_9": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.021897,
+       -0.081008,
+       -0.012
+      ],
+      "max": [
+       -0.014417,
+       -0.073528,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "cartilage.costal_9": {
+     "triangles": 25771,
+     "vertices": 19789,
+     "bbox": {
+      "min": [
+       0.011576,
+       0.021472,
+       -0.015709
+      ],
+      "max": [
+       0.086338,
+       0.102134,
+       0.00982
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1056,
+     "vertices": 1596,
+     "bbox": {
+      "min": [
+       0.010199,
+       0.021696,
+       -0.012
+      ],
+      "max": [
+       0.05678,
+       0.071708,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 545,
+     "vertices": 3960,
+     "bbox": {
+      "min": [
+       -0.087066,
+       -0.074505,
+       0.002429
+      ],
+      "max": [
+       -0.075542,
+       -0.058043,
+       0.011743
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 218,
+     "vertices": 3376,
+     "bbox": {
+      "min": [
+       -0.070045,
+       -0.0858,
+       -0.005318
+      ],
+      "max": [
+       -0.058887,
+       -0.076874,
+       -0.001106
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0871,
+     -0.1014,
+     -0.0162,
+     0.0865,
+     0.1021,
+     0.0117
+    ],
+    "joint": [
+     0.0102,
+     -0.0119,
+     -0.012,
+     0.0568,
+     0.0717,
+     0.0
+    ],
+    "across": [
+     -0.0333,
+     -0.081,
+     -0.012,
+     0.0049,
+     -0.0037,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.554,
+     0.159,
+     -0.817
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.284,
+     0.108,
+     -0.953
+    ]
+   },
+   "triangles": 72098
+  }
+ },
+ "cut_rib_10": {
+  "low": {
+   "bytes": 236596,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 5736,
+     "vertices": 6350,
+     "bbox": {
+      "min": [
+       -0.089701,
+       -0.088155,
+       -0.012714
+      ],
+      "max": [
+       0.089253,
+       0.027265,
+       0.01014
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 11940,
+     "vertices": 15442,
+     "bbox": {
+      "min": [
+       -0.089026,
+       -0.087313,
+       -0.012
+      ],
+      "max": [
+       0.088331,
+       0.025857,
+       0.009703
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1260,
+     "vertices": 1460,
+     "bbox": {
+      "min": [
+       -0.088978,
+       -0.087286,
+       -0.0108
+      ],
+      "max": [
+       0.088101,
+       0.025895,
+       0.009089
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3400,
+     "vertices": 5124,
+     "bbox": {
+      "min": [
+       -0.019613,
+       -0.065277,
+       -0.012
+      ],
+      "max": [
+       0.058277,
+       0.026056,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_10": {
+     "triangles": 11946,
+     "vertices": 10808,
+     "bbox": {
+      "min": [
+       0.022102,
+       0.01502,
+       -0.017432
+      ],
+      "max": [
+       0.089722,
+       0.088134,
+       0.0076
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1084,
+     "vertices": 1638,
+     "bbox": {
+      "min": [
+       0.020702,
+       0.014716,
+       -0.012
+      ],
+      "max": [
+       0.058925,
+       0.063799,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 271,
+     "vertices": 1024,
+     "bbox": {
+      "min": [
+       -0.090349,
+       -0.05918,
+       -0.00063
+      ],
+      "max": [
+       -0.077929,
+       -0.044994,
+       0.0104
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 33,
+     "vertices": 684,
+     "bbox": {
+      "min": [
+       -0.068136,
+       -0.072767,
+       -0.005056
+      ],
+      "max": [
+       -0.061298,
+       -0.068377,
+       -0.002491
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0903,
+     -0.0882,
+     -0.0174,
+     0.0897,
+     0.0881,
+     0.0104
+    ],
+    "joint": [
+     0.0176,
+     -0.0224,
+     -0.012,
+     0.0589,
+     0.0638,
+     0.0
+    ],
+    "across": [
+     -0.0196,
+     -0.0653,
+     -0.012,
+     0.0082,
+     -0.0013,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.582,
+     0.252,
+     -0.773
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.268,
+     -0.388,
+     -0.882
+    ]
+   },
+   "triangles": 35670
+  },
+  "medium": {
+   "bytes": 299200,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 6939,
+     "vertices": 7587,
+     "bbox": {
+      "min": [
+       -0.089701,
+       -0.088155,
+       -0.012738
+      ],
+      "max": [
+       0.089253,
+       0.027315,
+       0.01014
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 15988,
+     "vertices": 20586,
+     "bbox": {
+      "min": [
+       -0.089023,
+       -0.087313,
+       -0.012
+      ],
+      "max": [
+       0.088332,
+       0.025857,
+       0.009686
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2144,
+     "vertices": 3216,
+     "bbox": {
+      "min": [
+       -0.08899,
+       -0.087221,
+       -0.0108
+      ],
+      "max": [
+       0.088237,
+       0.025964,
+       0.009058
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3432,
+     "vertices": 5172,
+     "bbox": {
+      "min": [
+       -0.019613,
+       -0.065277,
+       -0.012
+      ],
+      "max": [
+       0.058277,
+       0.026056,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_10": {
+     "triangles": 14639,
+     "vertices": 12369,
+     "bbox": {
+      "min": [
+       0.022102,
+       0.01502,
+       -0.017564
+      ],
+      "max": [
+       0.089884,
+       0.088134,
+       0.0076
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1092,
+     "vertices": 1650,
+     "bbox": {
+      "min": [
+       0.020702,
+       0.014716,
+       -0.012
+      ],
+      "max": [
+       0.058925,
+       0.063799,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 394,
+     "vertices": 1802,
+     "bbox": {
+      "min": [
+       -0.090364,
+       -0.059419,
+       -0.000631
+      ],
+      "max": [
+       -0.077893,
+       -0.044682,
+       0.010402
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 70,
+     "vertices": 1322,
+     "bbox": {
+      "min": [
+       -0.06813,
+       -0.072747,
+       -0.005056
+      ],
+      "max": [
+       -0.061022,
+       -0.068267,
+       -0.002469
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0904,
+     -0.0882,
+     -0.0176,
+     0.0899,
+     0.0881,
+     0.0104
+    ],
+    "joint": [
+     0.0176,
+     -0.0224,
+     -0.012,
+     0.0589,
+     0.0638,
+     0.0
+    ],
+    "across": [
+     -0.0196,
+     -0.0653,
+     -0.012,
+     0.0082,
+     -0.0013,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.582,
+     0.252,
+     -0.773
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.268,
+     -0.388,
+     -0.882
+    ]
+   },
+   "triangles": 44698
+  },
+  "full": {
+   "bytes": 390240,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 9667,
+     "vertices": 10439,
+     "bbox": {
+      "min": [
+       -0.089702,
+       -0.088158,
+       -0.012775
+      ],
+      "max": [
+       0.089303,
+       0.027383,
+       0.01014
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 21168,
+     "vertices": 27298,
+     "bbox": {
+      "min": [
+       -0.089027,
+       -0.087313,
+       -0.012
+      ],
+      "max": [
+       0.088332,
+       0.025899,
+       0.009709
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2770,
+     "vertices": 4241,
+     "bbox": {
+      "min": [
+       -0.088889,
+       -0.087179,
+       -0.0108
+      ],
+      "max": [
+       0.088194,
+       0.025771,
+       0.009041
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 3540,
+     "vertices": 5334,
+     "bbox": {
+      "min": [
+       -0.019613,
+       -0.065277,
+       -0.012
+      ],
+      "max": [
+       0.058277,
+       0.026056,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "joint"
+     ]
+    },
+    "cartilage.costal_10": {
+     "triangles": 21924,
+     "vertices": 16501,
+     "bbox": {
+      "min": [
+       0.022102,
+       0.01502,
+       -0.017564
+      ],
+      "max": [
+       0.089884,
+       0.088134,
+       0.0076
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_perichondrium": {
+     "triangles": 1160,
+     "vertices": 1752,
+     "bbox": {
+      "min": [
+       0.020702,
+       0.014716,
+       -0.012
+      ],
+      "max": [
+       0.058925,
+       0.063799,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 585,
+     "vertices": 3484,
+     "bbox": {
+      "min": [
+       -0.090397,
+       -0.059428,
+       -0.000621
+      ],
+      "max": [
+       -0.077863,
+       -0.044682,
+       0.01042
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_rib_tubercle_cartilage": {
+     "triangles": 111,
+     "vertices": 2843,
+     "bbox": {
+      "min": [
+       -0.068122,
+       -0.072736,
+       -0.005051
+      ],
+      "max": [
+       -0.06102,
+       -0.068243,
+       -0.00244
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0904,
+     -0.0882,
+     -0.0176,
+     0.0899,
+     0.0881,
+     0.0104
+    ],
+    "joint": [
+     0.0176,
+     -0.0224,
+     -0.012,
+     0.0589,
+     0.0638,
+     0.0
+    ],
+    "across": [
+     -0.0196,
+     -0.0653,
+     -0.012,
+     0.0082,
+     -0.0013,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.582,
+     0.252,
+     -0.773
+    ],
+    "bc_rib_tubercle_cartilage": [
+     -0.268,
+     -0.388,
+     -0.882
+    ]
+   },
+   "triangles": 60925
+  }
+ },
+ "cut_rib_11": {
+  "low": {
+   "bytes": 117240,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 3604,
+     "vertices": 4107,
+     "bbox": {
+      "min": [
+       -0.077925,
+       -0.042197,
+       -0.012
+      ],
+      "max": [
+       0.079307,
+       0.042621,
+       0.003451
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 7952,
+     "vertices": 10272,
+     "bbox": {
+      "min": [
+       -0.077071,
+       -0.0413,
+       -0.012
+      ],
+      "max": [
+       0.07833,
+       0.041637,
+       0.003327
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 914,
+     "vertices": 933,
+     "bbox": {
+      "min": [
+       -0.077034,
+       -0.041275,
+       -0.0108
+      ],
+      "max": [
+       0.078288,
+       0.041606,
+       0.002739
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2152,
+     "vertices": 3246,
+     "bbox": {
+      "min": [
+       -0.025434,
+       -0.022985,
+       -0.012
+      ],
+      "max": [
+       0.003013,
+       0.037868,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 227,
+     "vertices": 816,
+     "bbox": {
+      "min": [
+       -0.078327,
+       -0.005123,
+       -0.004888
+      ],
+      "max": [
+       -0.067805,
+       0.000832,
+       0.002599
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0783,
+     -0.0422,
+     -0.0118,
+     0.0793,
+     0.0426,
+     0.0035
+    ],
+    "across": [
+     -0.0254,
+     -0.023,
+     -0.012,
+     0.003,
+     0.0379,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.373,
+     0.601,
+     -0.707
+    ]
+   },
+   "triangles": 14849
+  },
+  "medium": {
+   "bytes": 147596,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 4540,
+     "vertices": 5020,
+     "bbox": {
+      "min": [
+       -0.077911,
+       -0.042197,
+       -0.012
+      ],
+      "max": [
+       0.079307,
+       0.042621,
+       0.003451
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 10236,
+     "vertices": 13178,
+     "bbox": {
+      "min": [
+       -0.076979,
+       -0.0413,
+       -0.012
+      ],
+      "max": [
+       0.07833,
+       0.041637,
+       0.003354
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1343,
+     "vertices": 2024,
+     "bbox": {
+      "min": [
+       -0.07688,
+       -0.041219,
+       -0.0108
+      ],
+      "max": [
+       0.078236,
+       0.041165,
+       0.002749
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2168,
+     "vertices": 3270,
+     "bbox": {
+      "min": [
+       -0.025434,
+       -0.022985,
+       -0.012
+      ],
+      "max": [
+       0.003013,
+       0.037868,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 297,
+     "vertices": 1409,
+     "bbox": {
+      "min": [
+       -0.07843,
+       -0.005132,
+       -0.005114
+      ],
+      "max": [
+       -0.067826,
+       0.000943,
+       0.002593
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0784,
+     -0.0422,
+     -0.0118,
+     0.0793,
+     0.0426,
+     0.0035
+    ],
+    "across": [
+     -0.0254,
+     -0.023,
+     -0.012,
+     0.003,
+     0.0379,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.373,
+     0.601,
+     -0.707
+    ]
+   },
+   "triangles": 18584
+  },
+  "full": {
+   "bytes": 191344,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 6779,
+     "vertices": 7320,
+     "bbox": {
+      "min": [
+       -0.077911,
+       -0.042197,
+       -0.012
+      ],
+      "max": [
+       0.079307,
+       0.042621,
+       0.003451
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 13674,
+     "vertices": 17621,
+     "bbox": {
+      "min": [
+       -0.076979,
+       -0.041311,
+       -0.012
+      ],
+      "max": [
+       0.07833,
+       0.041637,
+       0.003363
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1764,
+     "vertices": 2704,
+     "bbox": {
+      "min": [
+       -0.076839,
+       -0.041175,
+       -0.0108
+      ],
+      "max": [
+       0.078199,
+       0.041499,
+       0.002741
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2258,
+     "vertices": 3402,
+     "bbox": {
+      "min": [
+       -0.025434,
+       -0.022985,
+       -0.012
+      ],
+      "max": [
+       0.003013,
+       0.037868,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 445,
+     "vertices": 2798,
+     "bbox": {
+      "min": [
+       -0.078527,
+       -0.005151,
+       -0.005115
+      ],
+      "max": [
+       -0.067834,
+       0.000948,
+       0.002597
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0785,
+     -0.0422,
+     -0.0118,
+     0.0793,
+     0.0426,
+     0.0035
+    ],
+    "across": [
+     -0.0254,
+     -0.023,
+     -0.012,
+     0.003,
+     0.0379,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.373,
+     0.601,
+     -0.707
+    ]
+   },
+   "triangles": 24920
+  }
+ },
+ "cut_rib_12": {
+  "low": {
+   "bytes": 89976,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 2555,
+     "vertices": 3025,
+     "bbox": {
+      "min": [
+       -0.056138,
+       -0.030877,
+       -0.012
+      ],
+      "max": [
+       0.057164,
+       0.028705,
+       0.001078
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 5808,
+     "vertices": 7566,
+     "bbox": {
+      "min": [
+       -0.055134,
+       -0.029941,
+       -0.012
+      ],
+      "max": [
+       0.056245,
+       0.023958,
+       0.00105
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 591,
+     "vertices": 672,
+     "bbox": {
+      "min": [
+       -0.055114,
+       -0.029916,
+       -0.0108
+      ],
+      "max": [
+       0.056325,
+       0.023864,
+       0.000447
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2072,
+     "vertices": 3108,
+     "bbox": {
+      "min": [
+       -0.016747,
+       -0.01554,
+       -0.012
+      ],
+      "max": [
+       0.018254,
+       0.030114,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 274,
+     "vertices": 801,
+     "bbox": {
+      "min": [
+       -0.056399,
+       0.002545,
+       -0.005889
+      ],
+      "max": [
+       -0.045075,
+       0.014554,
+       7e-06
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0564,
+     -0.0309,
+     -0.0065,
+     0.0572,
+     0.0146,
+     0.0011
+    ],
+    "across": [
+     -0.0167,
+     -0.0155,
+     -0.012,
+     0.0183,
+     0.0301,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.53,
+     0.327,
+     -0.782
+    ]
+   },
+   "triangles": 11300
+  },
+  "medium": {
+   "bytes": 112048,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 3101,
+     "vertices": 3651,
+     "bbox": {
+      "min": [
+       -0.056133,
+       -0.030877,
+       -0.012
+      ],
+      "max": [
+       0.057232,
+       0.028705,
+       0.001078
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 7480,
+     "vertices": 9692,
+     "bbox": {
+      "min": [
+       -0.055139,
+       -0.029941,
+       -0.012
+      ],
+      "max": [
+       0.056245,
+       0.023958,
+       0.00105
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 968,
+     "vertices": 1466,
+     "bbox": {
+      "min": [
+       -0.055058,
+       -0.029847,
+       -0.0108
+      ],
+      "max": [
+       0.056206,
+       0.023862,
+       0.000441
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2080,
+     "vertices": 3120,
+     "bbox": {
+      "min": [
+       -0.016747,
+       -0.01554,
+       -0.012
+      ],
+      "max": [
+       0.018254,
+       0.030114,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 447,
+     "vertices": 1319,
+     "bbox": {
+      "min": [
+       -0.056551,
+       0.002289,
+       -0.005885
+      ],
+      "max": [
+       -0.045145,
+       0.014561,
+       3.5e-05
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0566,
+     -0.0309,
+     -0.0065,
+     0.0572,
+     0.0146,
+     0.0011
+    ],
+    "across": [
+     -0.0167,
+     -0.0155,
+     -0.012,
+     0.0183,
+     0.0301,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.53,
+     0.327,
+     -0.782
+    ]
+   },
+   "triangles": 14076
+  },
+  "full": {
+   "bytes": 144352,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 4792,
+     "vertices": 5493,
+     "bbox": {
+      "min": [
+       -0.05614,
+       -0.03091,
+       -0.012
+      ],
+      "max": [
+       0.057247,
+       0.028714,
+       0.001078
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 9892,
+     "vertices": 12860,
+     "bbox": {
+      "min": [
+       -0.055175,
+       -0.029941,
+       -0.012
+      ],
+      "max": [
+       0.056245,
+       0.023958,
+       0.00105
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1265,
+     "vertices": 1925,
+     "bbox": {
+      "min": [
+       -0.054735,
+       -0.029804,
+       -0.0108
+      ],
+      "max": [
+       0.056108,
+       0.023758,
+       0.000443
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2152,
+     "vertices": 3228,
+     "bbox": {
+      "min": [
+       -0.016747,
+       -0.01554,
+       -0.012
+      ],
+      "max": [
+       0.018254,
+       0.030114,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_rib_head_cartilage": {
+     "triangles": 663,
+     "vertices": 2388,
+     "bbox": {
+      "min": [
+       -0.056579,
+       0.002286,
+       -0.005884
+      ],
+      "max": [
+       -0.045086,
+       0.014631,
+       4.1e-05
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0566,
+     -0.0309,
+     -0.0065,
+     0.0572,
+     0.0146,
+     0.0011
+    ],
+    "across": [
+     -0.0167,
+     -0.0155,
+     -0.012,
+     0.0183,
+     0.0301,
+     0.0
+    ]
+   },
+   "times": 4,
+   "looks": {
+    "bc_rib_head_cartilage": [
+     -0.53,
+     0.327,
+     -0.782
+    ]
+   },
+   "triangles": 18764
   }
  }
 }

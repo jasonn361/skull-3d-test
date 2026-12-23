@@ -361,6 +361,54 @@
   {
    "id": "cut_sternum",
    "url": "content/cut_sternum/pack.json"
+  },
+  {
+   "id": "cut_rib_6",
+   "url": "content/cut_rib_6/pack.json"
+  },
+  {
+   "id": "cut_rib_1",
+   "url": "content/cut_rib_1/pack.json"
+  },
+  {
+   "id": "cut_rib_2",
+   "url": "content/cut_rib_2/pack.json"
+  },
+  {
+   "id": "cut_rib_3",
+   "url": "content/cut_rib_3/pack.json"
+  },
+  {
+   "id": "cut_rib_4",
+   "url": "content/cut_rib_4/pack.json"
+  },
+  {
+   "id": "cut_rib_5",
+   "url": "content/cut_rib_5/pack.json"
+  },
+  {
+   "id": "cut_rib_7",
+   "url": "content/cut_rib_7/pack.json"
+  },
+  {
+   "id": "cut_rib_8",
+   "url": "content/cut_rib_8/pack.json"
+  },
+  {
+   "id": "cut_rib_9",
+   "url": "content/cut_rib_9/pack.json"
+  },
+  {
+   "id": "cut_rib_10",
+   "url": "content/cut_rib_10/pack.json"
+  },
+  {
+   "id": "cut_rib_11",
+   "url": "content/cut_rib_11/pack.json"
+  },
+  {
+   "id": "cut_rib_12",
+   "url": "content/cut_rib_12/pack.json"
   }
  ]
 }

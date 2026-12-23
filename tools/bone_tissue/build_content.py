@@ -121,6 +121,11 @@ PARTS = {
     'bc_sternocostal_capsule': ('bao khớp ức – sườn', 'capsule of the sternocostal joints', [], [], '#A8A49E', '#C79BE8', 'chest', False),
     'lig.intra_articular_sternocostal': ('dây chằng trong khớp ức – sườn', 'intra-articular sternocostal ligament', [], [], '#EDEBE7', '#E0A86A', 'chest', True),
     'bc_clavicular_notch_cartilage': ('sụn khớp khuyết đòn', 'articular cartilage of the clavicular notch', [], [], CARTILAGE, '#6FB7A8', 'chest', False),
+    # the ribs (names: facts_research_14.json, notes)
+    'bc_perichondrium': ('màng sụn', 'perichondrium', [], [], '#D9C9D6', '#C79BE8', 'rib', False),
+    'bc_rib_head_cartilage': ('sụn khớp đầu sườn', 'articular cartilage of the head of the rib', [], [], CARTILAGE, '#8F9FE0', 'rib', False),
+    'bc_rib_tubercle_cartilage': ('sụn khớp củ sườn', 'articular cartilage of the tubercle of the rib', [], [], CARTILAGE, '#6FB7A8', 'rib', False),
+    'bc_costal_groove': ('rãnh sườn', 'costal groove', [], [], '#3E9C74', '#3E9C74', 'rib', False),
     # the limbs cut across (names: facts_research_8.json, facts_research_9.json and facts_research_10.json, notes)
     'bc_crural_fascia': ('mạc nông cẳng chân', 'deep fascia of the leg', ['mạc cẳng chân'], ['crural fascia'], '#E8E4D6', '#8FB8E0', 'limb', False),
     'bc_anterior_intermuscular_septum_leg': ('vách gian cơ trước cẳng chân', 'anterior intermuscular septum of the leg', ['vách gian cơ cẳng chân trước'], ['anterior crural intermuscular septum'], '#E4DFCF', '#6FB7A8', 'limb', False),
@@ -147,8 +152,10 @@ PARTS = {
 NAMED = {'lig.periodontal': ('#D8A294', '#C79BE8'), **{'nerve.' + n: ('#E2C044', '#E0B526') for n in ('inferior_alveolar', 'incisive', 'anterior_superior_alveolar', 'middle_superior_alveolar', 'posterior_superior_alveolar')},
          **{'artery.' + n: ('#C8463C', '#D65A4E') for n in ('inferior_alveolar', 'anterior_superior_alveolar', 'posterior_superior_alveolar')}, 'vein.inferior_alveolar': ('#4A78B8', '#4370AE')}
 _index, _alt = read('content/index.json')['entities'], read('content/alt_names.json')['names']
-for _id, (_nat, _cod) in NAMED.items():
-    PARTS[_id] = (_index[_id]['vi'], _index[_id]['en'], _alt.get(_id, {}).get('vi', []), _alt.get(_id, {}).get('en', []), _nat, _cod, 'tooth', False)
+NAMED_RIB = {'vein.intercostal': ('#4A78B8', '#4370AE'), 'artery.intercostal': ('#C8463C', '#D65A4E')}
+for _group, _named in (('tooth', NAMED), ('rib', NAMED_RIB)):
+    for _id, (_nat, _cod) in _named.items():
+        PARTS[_id] = (_index[_id]['vi'], _index[_id]['en'], _alt.get(_id, {}).get('vi', []), _alt.get(_id, {}).get('en', []), _nat, _cod, _group, False)
 # real tissue is not one flat colour: red marrow holds islands of fat, yellow marrow is a little uneven
 MOTTLE = {'bc_red_marrow': {'color': '#C68A5A', 'k': 0.5, 'scale': 500},
           'bc_yellow_marrow': {'color': '#CFA764', 'k': 0.35, 'scale': 350}}
@@ -229,8 +236,8 @@ REGIONS.append({'sec': 'cut_patella', 'label': {'vi': 'Bên trong xương bánh 
                 'card': 'bc_patella_model', 'cut_of': ['patella_r', 'patella_l'], 'home': 'lower_limb', 'group': 'limbs', 'find': []})
 # the breastbone with the ends of the rib cartilages (tools/bone_tissue/thorax_cut.py), opened from each of its three parts. The
 # bones and the joints keep the cards of the chest's and the ligaments' layers; the groups are the textbook's joints
-CHEST_LAYERS = ('thorax', 'thorax_ligaments', 'upper_limb_ligaments')
-CHEST_HOME = 'cut_sternum'              # (the home of the cards that only the chest's views have)
+CHEST_LAYERS = ('thorax', 'thorax_ligaments', 'upper_limb_ligaments', 'thorax_nerves')
+CHEST_HOME = 'cut_sternum'              # (the home of the cards that only this view has)
 STERNUM_GROUPS = [
     ('sternum', None, ['manubrium', 'sternum_body', 'xiphoid_process', 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow']),
     ('bc_sternal_joints', ('Khớp giữa các phần của xương ức', 'Joints between the parts of the sternum'), ['bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage']),
@@ -240,9 +247,36 @@ STERNUM_GROUPS = [
 # what the app says on another card than the one that stands for it here: a costal cartilage has no card of its own (all of them
 # share one), the joints with the sternum are a place painted on the bone. (id here or its beginning: that card, the facts of it)
 CHEST_SAID = {'cartilage.costal_': ('costal_cartilages', ('f.costal_cartilages.identity', 'f.costal_cartilages.springy', 'f.costal_cartilages.ossify')),
-              'lgg.sternocostal': ('joint.sternocostal', ('f.manubrium.costal_notches.identity', 'f.sternum_body.costal_notches.identity', 'f.costal_cartilages.sternocostal'))}
+              'lgg.sternocostal': ('joint.sternocostal', ('f.manubrium.costal_notches.identity', 'f.sternum_body.costal_notches.identity', 'f.costal_cartilages.sternocostal')),
+              'bc_costochondral_joint': ('joint.costochondral', ('f.joint.costochondral.identity', 'f.joint.costochondral.no_movement')),
+              'lgg.costotransverse': ('rib_6.tubercle', ('f.rib_6.tubercle.costotransverse',)),
+              'bc_intercostal_bundle': ('rib_6.costal_groove', ('f.rib_6.costal_groove.contents',)),
+              'bc_costal_groove': ('rib_6.costal_groove', ('f.rib_6.costal_groove.identity', 'f.rib_6.costal_groove.contents')),
+              'nerve.intercostal_': ('n_intercostal_nerves', ('f.thorax_nerves.n_intercostal_nerves',))}
+
+
+def chest_said(cid, rib):
+    """That card and its facts, or None. What the joint of a rib's head says goes by the rib."""
+    if cid == 'lgg.costovertebral':
+        return (f'rib_{rib}.head', (f'f.rib_{rib}.head.identity',)) if rib in (1, 2, 10, 11, 12) else ('rib_6.head', ('f.rib_6.head.two_vertebrae', 'f.rib_6.head.synovial'))
+    return next((v for k, v in CHEST_SAID.items() if cid.startswith(k)), None)
+
+
 REGIONS.append({'sec': 'cut_sternum', 'label': {'vi': 'Bên trong xương ức', 'en': 'Inside the sternum'}, 'groups': [], 'shared': True, 'chest': STERNUM_GROUPS,
                 'card': None, 'cut_of': ['manubrium', 'sternum_body', 'xiphoid_process'], 'home': 'thorax', 'group': 'trunk', 'find': []})
+# the ribs with their costal cartilages (tools/bone_tissue/rib_cut.py): a view for each pair, opened from the ribs and from their
+# cartilages; groups: the bone, its joints, and what runs in the costal groove
+RIB_HOME = 'cut_rib_6'                  # (the home of the cards that only the ribs' views have: a typical rib)
+RIB_NAMES = [('I', 'first'), ('II', 'second'), ('III', 'third'), ('IV', 'fourth'), ('V', 'fifth'), ('VI', 'sixth'), ('VII', 'seventh'), ('VIII', 'eighth'), ('IX', 'ninth'), ('X', 'tenth'), ('XI', 'eleventh'), ('XII', 'twelfth')]
+for _n, (_vi, _en) in enumerate(RIB_NAMES, 1):
+    if os.path.exists(J('models', f'cut_rib_{_n}')):
+        REGIONS.append({'sec': f'cut_rib_{_n}', 'label': {'vi': 'Bên trong xương sườn ' + _vi, 'en': f'Inside the {_en} rib'}, 'groups': [], 'shared': True, 'rib': _n, 'chest': [
+            ('bc_rib_model', ('Xương sườn', 'Rib'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum']),
+            ('bc_costochondral_joint', ('Khớp sườn – sụn sườn', 'Costochondral joint'), [f'cartilage.costal_{_n}', 'bc_perichondrium']),
+            ('lgg.costovertebral', None, ['bc_rib_head_cartilage']),
+            ('lgg.costotransverse', None, ['bc_rib_tubercle_cartilage']),
+            ('bc_intercostal_bundle', ('Bó mạch – thần kinh gian sườn', 'Intercostal neurovascular bundle'), ['bc_costal_groove', 'vein.intercostal', 'artery.intercostal', f'nerve.intercostal_{_n}']),
+        ], 'card': None, 'cut_of': [f'{i}_{sd}' for i in [f'rib_{_n}'] + [f'cartilage.costal_{_n}'] * (_n <= 10) for sd in 'rl'], 'home': 'thorax', 'group': 'trunk', 'find': []})
 # the teeth (tools/bone_tissue/tooth_cut.py): one view for each kind of tooth, opened from the right one and the left one
 TOOTH = [q + k for q in '14' for k in '1234567']
 TOOTH_HOME = {'nerve.incisive': 'cut_tooth_41', 'nerve.anterior_superior_alveolar': 'cut_tooth_11', 'artery.anterior_superior_alveolar': 'cut_tooth_11', 'nerve.middle_superior_alveolar': 'cut_tooth_14',
@@ -438,7 +472,7 @@ for _k in _built:
 LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments', 'cut_patella': 'lower_limb_ligaments'}
 # (the jaw's canal and the sinus of the teeth's views are spaces of the skull: the same, with the colours they have here)
 SPACES = {'space.mandibular_canal': ('#3E9C74', '#3E9C74'), 'space.maxillary_sinus': ('#3E9C74', '#3E9C74')}
-HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella', 'chest': CHEST_HOME}      # (the home of the cards that only these views have, by the group in PARTS)
+HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella', 'chest': CHEST_HOME, 'rib': RIB_HOME}      # (the home of the cards that only these views have, by the group in PARTS)
 # what a view's parts are apart from bone tissue: the classes of the ligament layer and of the muscles' tendons
 CLASSES = {'cut_patella': ({'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}, 'tendon': {'en': 'Tendons', 'vi': 'Gân'}, 'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
                            {'bc_quadriceps_tendon': 'tendon', 'lig.patellar': 'ligament'})}
@@ -604,6 +638,48 @@ def sternum_frame(ids, boxes):
     return {p: np.round(b, 4).ravel().tolist() for p, b in frame.items()}, {'bc_clavicular_notch_cartilage': 'back'}
 
 
+RIB_SEATS = ('bc_rib_head_cartilage', 'bc_rib_tubercle_cartilage')        # (both lie under the rib as it is laid out here: seen from behind)
+
+
+def rib_note(cid, n, times):
+    own = {
+        'bc_compact_bone': {'vi': 'Trong hình, độ dày của xương đặc chỉ là gần đúng.', 'en': 'In this view, the thickness of the compact bone is approximate.'},
+        'bc_spongy_bone': {'vi': 'Các bè xương được vẽ to và thưa hơn thực tế để dễ nhìn.', 'en': 'The trabeculae are drawn thicker and further apart than real so that they can be seen.'},
+        'bc_periosteum': {'vi': 'Màng xương chỉ được vẽ ở hình phóng to; độ dày của nó chỉ là gần đúng.', 'en': 'The periosteum is drawn only where the view is enlarged; its thickness is approximate.'},
+        'bc_perichondrium': {'vi': 'Màng sụn chỉ được vẽ ở hình phóng to; độ dày của nó chỉ là gần đúng.', 'en': 'The perichondrium is drawn only where the view is enlarged; its thickness is approximate.'},
+        'bc_costochondral_joint': {'vi': 'Trong hình, độ lõm của đầu trước xương sườn chỉ là gần đúng.', 'en': 'In this view, how deep the front end of the rib is hollowed is approximate.'},
+        **{k: {'vi': CART_APPROX['vi'] + ' Các đốt sống không có trong hình. Khi chọn phần này, hình lật sang mặt dưới của xương sườn. Ở phía mặt cắt, các hình như sau.',
+               'en': CART_APPROX['en'] + ' The vertebrae are not shown. Picking this part turns the view over to the underside of the rib. On the side of the cut, the pictures are as follows.'} for k in RIB_SEATS},
+        **{k: {'vi': 'Các đốt sống không có trong hình.', 'en': 'The vertebrae are not shown.'} for k in ('lgg.costovertebral', 'lgg.costotransverse')},
+        'bc_costal_groove': {'vi': 'Trong hình, rãnh sườn được đánh dấu bằng một đường kẻ dọc theo lòng rãnh.', 'en': 'In this view the groove is marked by a line along its floor.'},
+        'bc_intercostal_bundle': {'vi': 'Các cơ phủ lên bó mạch – thần kinh không có trong hình.', 'en': 'The muscles that cover the vessels and the nerve are not shown.'},
+        'vein.intercostal': {'vi': 'Trong hình, bề rộng của tĩnh mạch chỉ là gần đúng.', 'en': 'In this view, the width of the vein is approximate.'},
+        'artery.intercostal': {'vi': 'Trong hình, bề rộng của động mạch chỉ là gần đúng.', 'en': 'In this view, the width of the artery is approximate.'},
+        f'nerve.intercostal_{n}': {'vi': 'Trong hình, bề rộng của thần kinh chỉ là gần đúng.', 'en': 'In this view, the width of the nerve is approximate.'},
+    }
+    where = {'vi': 'Hình lớn nhất: xương sườn bên phải được cắt dọc theo chiều cong của nó, nửa dưới nhìn từ trên xuống, phía trước của ngực ở phía trên. '
+                   f'Bên cạnh, vẽ lớn hơn thực tế khoảng {times:g} lần: ' + ('khớp giữa xương sườn và sụn sườn, lấy từ chính mặt cắt này; và ' if n <= 10 else '') + 'thân xương sườn cắt ngang, nhìn từ phía đầu trước, mặt ngoài ở bên trái.',
+             'en': 'Largest picture: the right rib cut lengthwise along its curve, the lower half seen from above, the front of the chest at the top. '
+                   f'Beside it, drawn about {times:g} times larger than real: ' + ('the joint between the rib and its costal cartilage, from this same cut; and ' if n <= 10 else '') + 'the shaft cut across, seen from its front end, its outer side on the left.'}
+    return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
+
+
+def rib_frame(ids, rep):
+    """What the picture shows of a picked part of a rib's view (view.partBox): all pieces, or the enlarged ones that show it; the
+    joint cartilages of the head and the tubercle, which are small, the rib's back end."""
+    bx = {k: np.reshape(v, (2, 3)) for k, v in rep['boxes'].items()}
+    both = lambda *q: np.array([np.min([b[0] for b in q], 0), np.max([b[1] for b in q], 0)])
+    frame = {p: both(*bx.values()) for p in ids}
+    frame['bc_periosteum'] = both(*(b for k, b in bx.items() if k != 'half'))
+    if 'joint' in bx:
+        frame['bc_perichondrium'] = bx['joint']
+    frame.update({p: bx['across'] for p in ids if p == 'bc_costal_groove' or p.split('.')[0] in ('vein', 'artery', 'nerve')})
+    seats = {p: np.array([rep['parts'][p]['bbox'][k] for k in ('min', 'max')]) for p in RIB_SEATS if p in ids}
+    frame.update({p: both(*seats.values()) + [[-0.012], [0.012]] for p in seats})
+    looks = {p: {'theta': round(float(np.arctan2(x, z)), 3), 'phi': round(float(np.arccos(y)), 3)} for p, (x, y, z) in rep['looks'].items()}
+    return {p: np.round(b, 4).ravel().tolist() for p, b in frame.items()}, looks
+
+
 TOOTH_BOTH = {'bc_enamel', 'bc_dentine', 'bc_cementum', 'lig.periodontal', 'bc_gingiva', 'bc_compact_bone'}       # (what both pieces of a tooth's view show)
 
 
@@ -752,7 +828,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's, the limbs' cut across and the chest's, in the same way
-    for n in (5, 6, 7, 8, 9, 10, 11, 12, 13):
+    for n in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -804,15 +880,15 @@ HOME = {'bc_periosteum': 'bone_tissue', 'bc_red_marrow': 'bone_tissue'}
 def region(cfg, rep, facts, by_about):
     global SEC, LABEL, REGION_CARD
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
-    spine, tooth, limb, chest = (cfg.get(k) for k in ('spine', 'tooth', 'limb', 'chest'))
+    spine, tooth, limb, chest, rib = (cfg.get(k) for k in ('spine', 'tooth', 'limb', 'chest', 'rib'))
     layer = 'skull' if tooth else LIGAMENTS.get(SEC) or (LIGAMENTS['cut_spine'] if spine else None)
     if limb:                                     # (what the limb's layers own keeps its home there; the bone's marrow, the femur's view)
         times = rep['full']['times']
         home = lambda cid: 'bone_tissue' if cid in PARTS and PARTS[cid][6] != 'limb' else LIMB_HOME[cid]
         note_of = lambda cid: limb_note(cid, cfg, times, rep['full']['cuts'], rep['full']['pale'], rep['full']['marks'], rep['full']['heads'])
     elif chest:
-        home = lambda cid: HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else CHEST_HOME
-        note_of = lambda cid: sternum_note(cid, rep['full']['times'])
+        home = lambda cid: HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else RIB_HOME if rib else CHEST_HOME
+        note_of = lambda cid: rib_note(cid, rib, rep['full']['times']) if rib else sternum_note(cid, rep['full']['times'])
     elif layer:                                  # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
         home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' else SEC if cid == REGION_CARD else HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else layer
@@ -824,7 +900,7 @@ def region(cfg, rep, facts, by_about):
     groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else TOOTH_GROUPS if tooth else limb['groups'] if limb else chest or []
     ids = list(rep['full']['parts'])
     row_of = dict(PARTS)
-    lent, lent_facts = {}, []
+    lent, lent_facts, borrowed = {}, [], {}       # (borrowed: the text that a card here takes from another card of those layers)
     if limb:                                     # the parts of the limb's layers: their own cards and facts, their own colours
         for pack in LIMB_LAYERS[limb['limb']]:
             theirs = {c['id']: c for c in read('content', pack, 'cards.json')['cards']}
@@ -849,21 +925,20 @@ def region(cfg, rep, facts, by_about):
             there = {**{c['id']: c for c in read('content', pack, 'cards.json')['cards']}, **there}
             lent_facts += read('content', pack, 'facts.json')['facts']
         lent = {cid: there[cid] for cid, _label, _gids in groups_here if cid in there}
-        for q in read('models', CHEST_LAYERS[0], 'manifest.json')['parts']:
+        for q in [q for pack in ('thorax', 'thorax_nerves') for q in read('models', pack, 'manifest.json')['parts']]:
             pid = re.sub(r'_[rl]$', '', q['id'])
             if pid not in ids or pid in lent:
                 continue
             soft = pid not in there              # (a costal cartilage)
-            lent[pid] = as_part(there[pid]) if not soft else {'id': pid, 'type': 'part', 'names': {'vi': _index[pid]['vi'], 'vi_alt': _alt.get(pid, {}).get('vi', []), 'en': _index[pid]['en'], 'vi_draft': False},
+            lent[pid] = there[pid] if q['class'] == 'nerve' else as_part(there[pid]) if not soft else {'id': pid, 'type': 'part', 'names': {'vi': _index[pid]['vi'], 'vi_alt': _alt.get(pid, {}).get('vi', []), 'en': _index[pid]['en'], 'vi_draft': False},
                                                               'home': there['costal_cartilages']['home'], 'also': [], 'text': {}, 'facts': []}
             n = lent[pid]['names']
-            row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], CARTILAGE if soft else PARTS['bc_compact_bone'][4], q['color'], 'chest', n['vi_draft'])
-        for cid in lent:
-            said = next((v for k, v in CHEST_SAID.items() if cid.startswith(k)), None)
+            row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], q['natural'] if q['class'] == 'nerve' else CARTILAGE if soft else PARTS['bc_compact_bone'][4], q['color'], 'chest', n['vi_draft'])
+        for cid in [*ids, *(g[0] for g in groups_here)]:
+            said = chest_said(cid, rib)
             if said:
-                text = {d: [t for t in rows if set(t['facts_in_text']) <= set(said[1])] for d, rows in there[said[0]]['text'].items()}
-                assert sorted(f for rows in text.values() for t in rows for f in t['facts_in_text']) == sorted(said[1]), (cid, said)
-                lent[cid] = {**lent[cid], 'text': text, **({'facts': list(said[1])} if 'facts' in lent[cid] else {})}
+                borrowed[cid] = {d: [t for t in rows if set(t['facts_in_text']) <= set(said[1])] for d, rows in there[said[0]]['text'].items()}
+                assert sorted(f for rows in borrowed[cid].values() for t in rows for f in t['facts_in_text']) == sorted(said[1]), (cid, said)
         row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
         assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
     elif layer:
@@ -882,17 +957,22 @@ def region(cfg, rep, facts, by_about):
     def card(cid, ctype, names):
         if cid in lent:                          # a part or a group of the ligament layer: its own card, with what is said here only
             out = json.loads(json.dumps(lent[cid]))
+            for d, rows in borrowed.get(cid, {}).items():
+                out['text'][d] = out['text'].get(d, []) + rows
+                if 'facts' in out:
+                    out['facts'] += [q for t in rows for q in t['facts_in_text']]
             for f in by_about.get(cid, []):
                 out['text'][f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
             out['scale_note'] = note_of(cid)
             return out
         names = dict(names)  # stored lower case like every other name; the page capitalises it where it stands alone (tools/caps)
         fs = by_about.get(cid, [])
-        assert any(f['depth'] == 'core' for f in fs), cid
-        text = {'core': [], 'extra': []}
+        text = {'core': [], 'extra': [], **{d: list(rows) for d, rows in borrowed.get(cid, {}).items()}}
+        told = [q for rows in text.values() for t in rows for q in t['facts_in_text']]
         for f in fs:
             text[f['depth']].append({'vi': f['text']['vi'], 'en': f['text']['en'], 'facts_in_text': [f['id']]})
-        out = {'id': cid, 'type': ctype, 'names': names, 'home': home(cid), 'also': [], 'text': text, 'facts': [f['id'] for f in fs]}
+        assert text['core'], cid
+        out = {'id': cid, 'type': ctype, 'names': names, 'home': home(cid), 'also': [], 'text': text, 'facts': told + [f['id'] for f in fs]}
         note = SCALE_NOTE.get(cid) or (BLOCK if PARTS.get(cid, [None] * 7)[6] == 'compact' else None)
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
@@ -1004,6 +1084,9 @@ def region(cfg, rep, facts, by_about):
     if SEC == 'cut_sternum':
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/thorax_cut.py): the breastbone with the ends of the rib cartilages, cut from side to side along the middle '
                          f'of its thickness and lengthwise in the median plane; the joint of the left second rib cartilage and the body cut across, both drawn {rep["full"]["times"]:g} times larger than real.')
+    if rib:
+        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/rib_cut.py): the right rib' + (' with its costal cartilage' if rib <= 10 else '') + ', cut lengthwise along its curve, the lower half seen from above; '
+                         + ('the joint between the two and the shaft cut across, both' if rib <= 10 else 'the shaft cut across,') + f' drawn {rep["full"]["times"]:g} times larger than real.')
     if tooth:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/tooth_cut.py): a tooth in its socket with the jaw around it, cut lengthwise and drawn 4 times larger than real, '
                          'and the edge of the gum on the side of the cheek or the lip, drawn 16 times larger than real.')
@@ -1017,7 +1100,7 @@ def region(cfg, rep, facts, by_about):
     write(tree, 'content', SEC, 'tree.json')
     write({'version': 1, 'cards': cards}, 'content', SEC, 'cards.json')
     have_cards = {c['id'] for c in cards}
-    told = {q for c in cards if c['id'] in lent for v in c['text'].values() for t in v for q in t['facts_in_text']}
+    told = {q for c in cards if c['id'] in lent or c['id'] in borrowed for v in c['text'].values() for t in v for q in t['facts_in_text']}
     write({'version': 1, 'facts': [f for f in facts if f['about'] in have_cards] + [f for f in lent_facts if f['id'] in told], 'muscles': []}, 'content', SEC, 'facts.json')
     write({'version': 1, 'about': 'No memory tips yet: only real, sourced tips are shown (owner, 2026-12-08).', 'parts': {}}, 'content', SEC, 'tips.json')
     write({'version': 1, 'item_names': {}, 'questions': questions}, 'content', SEC, 'questions.json')
@@ -1047,7 +1130,7 @@ def region(cfg, rep, facts, by_about):
             row.update({lang: row[lang][:1].lower() + row[lang][1:] for lang in ('vi', 'en')}, group=True)
         # an entry already there keeps its names as stored (tools/caps owns their case); only its pack follows
         old = idx['entities'].get(c['id'])
-        if c['id'] in NAMED and old['pack'] == 'skull':      # (named so far without being shown: a part of its own from here on)
+        if (c['id'] in NAMED or c['id'] in NAMED_RIB) and old['pack'] in ('skull', 'thorax'):      # (named so far without being shown: a part of its own from here on)
             old = {k: v for k, v in dict(old, in3d=True).items() if k != 'part'}
         idx['entities'][c['id']] = dict(old, pack=SEC) if old else row
     write_if_changed(idx, 'content', 'index.json')
@@ -1112,6 +1195,10 @@ def region(cfg, rep, facts, by_about):
         entry['view']['focusSphereFill'] = 0.85
     if SEC == 'cut_sternum':      # (the same)
         entry['view']['partBox'], turned = sternum_frame(ids, rep['full']['boxes'])
+        entry['view']['partView'].update(turned)
+        entry['view']['focusSphereFill'] = 0.85
+    if rib:                       # (the same)
+        entry['view']['partBox'], turned = rib_frame(ids, rep['full'])
         entry['view']['partView'].update(turned)
         entry['view']['focusSphereFill'] = 0.85
     if tooth:                     # (the same: what both pieces show, on both; what one of them shows, on that one)
