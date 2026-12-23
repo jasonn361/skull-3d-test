@@ -15,7 +15,7 @@ import { BLUE, ReviewModel } from './review_model.js'; // a whole is shown as th
 // red for origins (the colours of atlas attachment maps), a violet where a site has both; the
 // bones that join the selected one take a warm gold.
 export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both: '#6A2C91', joins: '#E9B949' };
-const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
+const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', beneath: '#3E8E9E', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
 // (no 'spaces': that group also holds glands, so its heading "Khoang, hố, tuyến" is the word used)
 const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', clinical: 'clinical' };
 // The heading of a group on a card of a given layer (the i18n key). "Cơ bám" (muscles attached) is said of a
@@ -25,7 +25,6 @@ const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscl
 export const groupKey = ( group, layer ) => 'rel_group_' + group + ( group === 'muscles' && ( layer === 'nerve' || layer === 'vessel' ) ? '_' + layer : '' );
 // the relations that name an end of the far thing: a muscle's origin and insertion, a ligament's attachments
 const END_TYPES = new Set( [ 'origin', 'insertion', 'attaches_to' ] );
-const TWO_COLUMN_MIN = 700; // CSS px: an upright iPad's sheet; a phone keeps one accordion
 const MANY = 4; // a far end of more parts than this gets a button for its first and its last one
 
 function element( tag, className, text ) {
@@ -67,7 +66,7 @@ class RelationsFeature {
     this.index = index;
     this.viewer = app.viewer;
     this.card = app.sectionCard || null;
-    this.open = null;      // the group that is open (null: none; two columns then show the first that has rows)
+    this.open = null;      // the group that is open (null: none)
     this.row = null;       // the id of the row whose detail is open
     this.active = false;   // plain card only: the Relations tab is the one shown
     this.painted = '';
@@ -99,12 +98,6 @@ class RelationsFeature {
     this.viewer.on( 'select', ( id ) => {
       if ( id !== this.lastPart ) { this.lastPart = id; this.row = null; }
       this.sync();
-    } );
-    let two = this.twoColumns();
-    addEventListener( 'resize', () => {
-      if ( two === this.twoColumns() ) return;
-      two = this.twoColumns();
-      if ( this.shown() ) this.host.refreshCard();
     } );
 
     // the address can open the tab, a group and a row (links, pictures, the self-test)
@@ -178,10 +171,6 @@ class RelationsFeature {
     if ( ! this.panel || this.panel.hidden || box.hidden || box.style.visibility === 'hidden' ) return false;
     if ( box.classList.contains( 'folded' ) || box.classList.contains( 'peek' ) ) return false;
     return this.card ? this.card.active === 'relations' && ! this.card.group : this.active;
-  }
-
-  twoColumns() {
-    return ! matchMedia( this.app.WIDE ).matches && $( 'app' ).clientWidth >= TWO_COLUMN_MIN;
   }
 
   // ---- what a row says ----
@@ -430,26 +419,20 @@ class RelationsFeature {
     const lang = getLang();
     const all = this.index.relationsFor( id, 'all' );
     const views = this.depth === 'all' ? all : all.filter( ( view ) => view.depth === 'core' );
-    const two = this.twoColumns();
-    const root = element( 'div', 'rel ' + ( two ? 'rel-two' : 'rel-one' ) );
+    const root = element( 'div', 'rel' );
     root.dataset.card = id;
-    root.dataset.layout = two ? 'two' : 'one';
-    const left = element( 'div', 'rel-left' );
-    root.append( left );
 
     const by = ( list, group ) => list.filter( ( view ) => view.group === group );
-    let current = this.open;
-    if ( two && ( ! current || ! by( views, current ).length ) ) current = RELATION_GROUPS.find( ( group ) => by( views, group ).length ) || current;
-    this.current = current;
+    const current = this.current = this.open;
     if ( this.row && ! views.some( ( view ) => view.rel.id === this.row && view.group === current ) ) this.row = null;
 
-    left.append( this.tools( { core: all.filter( ( view ) => view.depth === 'core' ).length, all: all.length } ) );
+    root.append( this.tools( { core: all.filter( ( view ) => view.depth === 'core' ).length, all: all.length } ) );
     const regions = this.regionsLine( part );
-    if ( regions ) left.append( regions );
+    if ( regions ) root.append( regions );
     const legend = this.legend( id, current );
-    if ( legend ) left.append( legend );
+    if ( legend ) root.append( legend );
     const groups = element( 'div', 'rel-groups' );
-    left.append( groups );
+    root.append( groups );
     // (a group this kind of card can never have rows in is left out: it does not "come later")
     for ( const group of this.index.groupsFor( id ) ) {
       const rows = by( views, group ), total = by( all, group ).length;
@@ -457,7 +440,7 @@ class RelationsFeature {
       box.dataset.group = group;
       const isOpen = current === group && rows.length > 0;
       if ( ! rows.length ) box.classList.add( 'empty' );
-      if ( isOpen ) box.classList.add( two ? 'cur' : 'open' );
+      if ( isOpen ) box.classList.add( 'open' );
       const head = button( '', 'rel-grp-head', () => this.toggleGroup( group ) );
       head.setAttribute( 'aria-expanded', String( isOpen ) );
       head.disabled = ! rows.length;
@@ -465,28 +448,19 @@ class RelationsFeature {
       dot.style.background = GROUP_DOT[ group ];
       const chev = element( 'span', 'rel-chev' );
       chev.setAttribute( 'aria-hidden', 'true' );
-      head.append( chev, dot, element( 'span', 'rel-grp-name', this.groupName( group ) ) );
+      // the name, and what is still to come under it (beside it, the name had 126 px of the 340 px card)
+      const words = element( 'span', 'rel-grp-words' );
+      words.append( element( 'span', 'rel-grp-name', this.groupName( group ) ) );
+      head.append( chev, dot, words );
       const more = ! total ? t( 'rel_later' ) : total > rows.length ? fill( t( 'rel_more_in_all' ), { n: total - rows.length } ) : '';
-      if ( more ) head.append( element( 'span', 'rel-more', more ) );
+      if ( more ) words.append( element( 'span', 'rel-more', more ) );
       // 0 under Core with more under All: the "+n in All" hint says it; no misleading "0"
       const count = element( 'span', 'rel-count', String( rows.length ) );
       if ( ! rows.length && total ) count.hidden = true;
       head.append( count );
       box.append( head );
-      if ( isOpen && ! two ) box.append( this.rowList( rows, group ) );
+      if ( isOpen ) box.append( this.rowList( rows, group ) );
       groups.append( box );
-    }
-    if ( two ) {
-      const right = element( 'div', 'rel-right' );
-      const rows = current ? by( views, current ) : [];
-      if ( rows.length ) {
-        const title = element( 'p', 'rel-title' );
-        const dot = element( 'span', 'rel-dot' );
-        dot.style.background = GROUP_DOT[ current ];
-        title.append( dot, this.groupName( current ) + ' · ' + rows.length );
-        right.append( title, this.rowList( rows, current ) );
-      }
-      root.append( right );
     }
     panel.append( root );
     panel.lang = lang;
@@ -499,12 +473,13 @@ class RelationsFeature {
     seg.setAttribute( 'role', 'group' );
     seg.setAttribute( 'aria-label', t( 'depth_label' ) );
     for ( const value of [ 'core', 'all' ] ) {
-      const control = button( t( 'depth_' + value ) + ' · ' + counts[ value ], null, () => {
+      const control = button( t( 'depth_' + value ), null, () => {
         if ( this.depth === value ) return;
         this.host.setSetting( 'depth', value );
         this.host.refreshCard();
         this.panel.querySelector( `#rel-depth [data-depth="${ value }"]` )?.focus( { preventScroll: true } );
       } );
+      control.append( ' ', element( 'span', 'landmark-count', String( counts[ value ] ) ) );
       control.dataset.depth = value;
       control.dataset.count = counts[ value ];
       control.setAttribute( 'aria-pressed', String( this.depth === value ) );
@@ -805,8 +780,7 @@ class RelationsFeature {
 
   // ---- actions ----
   toggleGroup( group ) {
-    const two = this.twoColumns();
-    this.open = ! two && this.current === group ? null : group;
+    this.open = this.current === group ? null : group;
     this.row = null;
     this.host.refreshCard();
     this.panel.querySelector( `.rel-grp[data-group="${ group }"] .rel-grp-head` )?.focus( { preventScroll: true } );

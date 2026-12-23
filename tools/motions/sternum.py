@@ -14,11 +14,14 @@ the rigid move that best carries the cartilages' sternal ends (their points with
 where their ribs take them (least squares, Kabsch). What the Play already does to the sternum (it hangs on T3) is put
 right by one turn and one slide after everything else (joint "sternum", order 99 / 99.5), written into the layer's
 motions.json (sternum_follow__*). A rib muscle of one side plays the ribs of both sides (they meet at the sternum).
+The shoulder blade goes along with the end of the collarbone and glides clear of the ribs and (2026-12-23) of the back's
+muscles that lie on them: the iliocostalis had come out through the blade.
 Idempotent; run after the layer builders and tools/motions/primary.py, shoulder.py, known.py:
     python3 tools/motions/sternum.py [layer ...] [--muscle ID,ID]     (minutes for each; --muscle: only theirs anew)
 """
 import json, os, re, sys
 import numpy as np, trimesh
+from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation as Rot
 sys.path.insert(0, os.path.dirname(__file__))
 import clip_check as C
@@ -91,6 +94,31 @@ def under(probe, T, bone='scapula_r'):
     return False
 
 
+# the muscles of the back that lie on the ribs under the shoulder blade
+FLESH = ['muscle.iliocostalis_r', 'muscle.serratus_posterior_superior_r']
+
+
+def flesh(bones):
+    """their points near the blade, each with the rib that carries it (the nearest one)"""
+    if 'points' not in REST:
+        s = trimesh.load(os.path.join(ROOT, 'models/back_muscles/muscles_full.glb')); P = []
+        for n in s.graph.nodes_geometry:
+            if n in FLESH: T, g = s.graph[n]; P.append(trimesh.transform_points(s.geometry[g].vertices, T))
+        P = np.vstack(P); lo, hi = bones['scapula_r'].bounds; P = P[np.all((P > lo - 0.03) & (P < hi + 0.03), axis=1)]
+        ribs = [r for r in RIBS_R if r in bones]; near = np.stack([cKDTree(bones[r].vertices).query(P)[0] for r in ribs])
+        REST['points'] = [(r, P[near.argmin(0) == i]) for i, r in enumerate(ribs)]
+        REST['in blade'] = pressed(bones, {})
+    return REST['points']
+
+
+def pressed(bones, T):
+    """how deep the deepest of these points lies in the blade, when the bones stand as T has them"""
+    I = np.eye(4); B = bones['scapula_r']; inv = np.linalg.inv(T.get('scapula_r', I)); lo, hi = B.bounds
+    Q = np.vstack([trimesh.transform_points(p, inv @ T.get(r, I)) for r, p in REST['points'] if len(p)]); Q = Q[np.all((Q > lo) & (Q < hi), axis=1)]
+    Q = Q[B.contains(Q)] if len(Q) else Q
+    return float(trimesh.proximity.closest_point(B, Q)[1].max()) if len(Q) else 0.0
+
+
 def lift(probe, d, mid, sc, moving, sc_pivot, key):
     """the least turn of the clavicle (and all on it) at the sternoclavicular joint that keeps it off the first ribs:
     the costoclavicular ligament ties it to the first rib, which carries it up (Wikipedia "Costoclavicular
@@ -117,13 +145,15 @@ def lift(probe, d, mid, sc, moving, sc_pivot, key):
 
 def glide(probe, d, mid, sc, girdle, ac, key):
     """the least turn of the shoulder blade (and the arm on it) at the acromioclavicular joint, as the Play has
-    taken that joint at its end, that keeps it off the ribs all the way; None when it needs none"""
-    I = np.eye(4)
+    taken that joint at its end, that keeps it off the ribs all the way, and off the back's muscles that lie on them; None
+    when it needs none"""
+    I = np.eye(4); flesh(probe.bones)
     def clear():
-        # off the ribs, and the acromioclavicular joint's surfaces within the clip check's joint margin (1.5 mm)
+        # off the ribs, and the acromioclavicular joint's surfaces within the clip check's joint margin (1.5 mm); the muscles on
+        # the ribs within half a millimetre of where they lie at rest
         for t in (1, 0.5):
             T = C.plan(d, d['muscles'][mid], t, sc)
-            if deeper(probe, T, 'scapula_r', 'clavicle_r') - 0.0012 >= LIMIT or under(probe, T): return False
+            if deeper(probe, T, 'scapula_r', 'clavicle_r') - 0.0012 >= LIMIT or under(probe, T) or pressed(probe.bones, T) > REST['in blade'] + 0.0005: return False
         return True
     if clear(): return None
     T1 = C.plan(d, d['muscles'][mid], 1, sc)

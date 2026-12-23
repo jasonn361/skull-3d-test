@@ -1,5 +1,5 @@
 {
- "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks).",
+ "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks). A joint-surface cartilage (cart.*, tools/cartilage): [] as well: no textbook names a part of a joint cartilage; the surfaces under it are the bones' own landmarks. The sheets of tools/sheets have [] too: tools/sheets/landmarks.py paints theirs. {origin_at|insertion_at: {soft part: [[the bones of one joint], ...]}}: an end that also lies on a soft part drawn as one piece for each joint, of which the textbook names some joints: whatever the rows name, each of these joints gets a patch of its own on the muscle, where it lies nearest to the pieces at these bones (adductor hallucis, transverse head: the plantar ligaments of the joints of toes 3 to 5, VTT p. 131).",
  "muscle.iliotibial_tract": {
   "origin": [
    "hip_bone.iliac_crest"
@@ -33,22 +33,22 @@
  },
  "muscle.rectus_femoris": {
   "insertion": [
-   "patella"
+   "muscle.quadriceps_tendon"
   ]
  },
  "muscle.vastus_lateralis": {
   "insertion": [
-   "patella"
+   "muscle.quadriceps_tendon"
   ]
  },
  "muscle.vastus_medialis": {
   "insertion": [
-   "patella"
+   "muscle.quadriceps_tendon"
   ]
  },
  "muscle.vastus_intermedius": {
   "insertion": [
-   "patella"
+   "muscle.quadriceps_tendon"
   ]
  },
  "muscle.short_head_of_biceps_femoris": {
@@ -121,16 +121,34 @@
  },
  "muscle.adductor_hallucis": {
   "origin": [
+   "cuboid",
+   "lateral_cuneiform",
    "metatarsal_2",
-   "metatarsal_3",
-   "metatarsal_4"
+   "metatarsal_3"
   ],
   "insertion": [
    "proximal_phalanx_1"
-  ]
+  ],
+  "origin_at": {
+   "lig.mtp_plantar": [
+    [
+     "metatarsal_3",
+     "proximal_phalanx_3"
+    ],
+    [
+     "metatarsal_4",
+     "proximal_phalanx_4"
+    ],
+    [
+     "metatarsal_5",
+     "proximal_phalanx_5"
+    ]
+   ]
+  }
  },
  "muscle.flexor_digiti_minimi_brevis": {
   "origin": [
+   "cuboid",
    "metatarsal_5"
   ],
   "insertion": [
@@ -769,16 +787,32 @@
  },
  "muscle.intertransversarii": {
   "origin": [
-   "vertebra_l2.transverse_process",
-   "vertebra_l3.transverse_process",
-   "vertebra_l4.transverse_process",
-   "vertebra_l5.transverse_process"
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "sacrum"
   ],
   "insertion": [
-   "vertebra_l1.transverse_process",
-   "vertebra_l2.transverse_process",
-   "vertebra_l3.transverse_process",
-   "vertebra_l4.transverse_process"
+   "atlas",
+   "axis",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_t12",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5"
   ]
  },
  "muscle.transversus_thoracis": {
@@ -884,10 +918,7 @@
  },
  "muscle.palmaris_longus": {
   "insertion": [
-   "metacarpal_2",
-   "metacarpal_3",
-   "metacarpal_4",
-   "metacarpal_5"
+   "muscle.palmar_aponeurosis"
   ]
  },
  "muscle.extensor_digiti_minimi": {
@@ -897,6 +928,7 @@
  },
  "muscle.palmar_interossei": {
   "insertion": [
+   "proximal_phalanx_hand_1",
    "proximal_phalanx_hand_2",
    "proximal_phalanx_hand_4",
    "proximal_phalanx_hand_5"
@@ -2290,5 +2322,230 @@
    "larynx.thyroid_cartilage",
    "larynx.cricoid_cartilage"
   ]
+ },
+ "muscle.bicipital_aponeurosis": {
+  "attachments": []
+ },
+ "muscle.palmar_aponeurosis": {
+  "attachments": []
+ },
+ "muscle.flexor_retinaculum_hand": {
+  "attachments": []
+ },
+ "muscle.extensor_retinaculum_hand": {
+  "attachments": []
+ },
+ "muscle.superior_extensor_retinaculum": {
+  "attachments": []
+ },
+ "muscle.inferior_extensor_retinaculum": {
+  "attachments": []
+ },
+ "muscle.superior_fibular_retinaculum": {
+  "attachments": []
+ },
+ "muscle.inferior_fibular_retinaculum": {
+  "attachments": []
+ },
+ "muscle.flexor_retinaculum_foot": {
+  "attachments": []
+ },
+ "muscle.plantar_aponeurosis": {
+  "attachments": []
+ },
+ "muscle.quadriceps_tendon": {
+  "attachments": []
+ },
+ "muscle.psoas_minor": {
+  "origin": [
+   "vertebra_t12",
+   "vertebra_l1"
+  ],
+  "insertion": [
+   "hip_bone.pecten_pubis",
+   "hip_bone.iliopubic_eminence"
+  ]
+ },
+ "muscle.articularis_genus": {
+  "origin": [
+   "femur"
+  ],
+  "insertion": [
+   "lig.knee_capsule"
+  ]
+ },
+ "muscle.palmaris_brevis": {
+  "origin": [
+   "muscle.palmar_aponeurosis",
+   "muscle.flexor_retinaculum_hand"
+  ],
+  "insertion": [
+   "skin"
+  ]
+ },
+ "muscle.platysma": {
+  "insertion": [
+   "mandible.mental_protuberance",
+   "mandible.mental_tubercle"
+  ]
+ },
+ "cart.acetabulum": {
+  "attachments": []
+ },
+ "cart.femoral_head": {
+  "attachments": []
+ },
+ "cart.femoral_condyles": {
+  "attachments": []
+ },
+ "cart.tibial_plateau": {
+  "attachments": []
+ },
+ "cart.patella": {
+  "attachments": []
+ },
+ "cart.fibular_facet_of_tibia": {
+  "attachments": []
+ },
+ "cart.head_of_fibula": {
+  "attachments": []
+ },
+ "cart.distal_tibia": {
+  "attachments": []
+ },
+ "cart.lateral_malleolus": {
+  "attachments": []
+ },
+ "cart.trochlea_of_talus": {
+  "attachments": []
+ },
+ "cart.subtalar": {
+  "attachments": []
+ },
+ "cart.talocalcaneonavicular": {
+  "attachments": []
+ },
+ "cart.calcaneocuboid": {
+  "attachments": []
+ },
+ "cart.cuneonavicular": {
+  "attachments": []
+ },
+ "cart.intercuneiform": {
+  "attachments": []
+ },
+ "cart.cuneocuboid": {
+  "attachments": []
+ },
+ "cart.tarsometatarsal": {
+  "attachments": []
+ },
+ "cart.intermetatarsal": {
+  "attachments": []
+ },
+ "cart.metatarsophalangeal": {
+  "attachments": []
+ },
+ "cart.interphalangeal_foot": {
+  "attachments": []
+ },
+ "cart.sternal_end_of_clavicle": {
+  "attachments": []
+ },
+ "cart.acromioclavicular": {
+  "attachments": []
+ },
+ "cart.head_of_humerus": {
+  "attachments": []
+ },
+ "cart.glenoid_cavity": {
+  "attachments": []
+ },
+ "cart.distal_humerus": {
+  "attachments": []
+ },
+ "cart.proximal_ulna": {
+  "attachments": []
+ },
+ "cart.head_of_radius": {
+  "attachments": []
+ },
+ "cart.head_of_ulna": {
+  "attachments": []
+ },
+ "cart.ulnar_notch_of_radius": {
+  "attachments": []
+ },
+ "cart.carpal_surface_of_radius": {
+  "attachments": []
+ },
+ "cart.proximal_carpal_row": {
+  "attachments": []
+ },
+ "cart.intercarpal": {
+  "attachments": []
+ },
+ "cart.carpometacarpal": {
+  "attachments": []
+ },
+ "cart.intermetacarpal": {
+  "attachments": []
+ },
+ "cart.metacarpophalangeal": {
+  "attachments": []
+ },
+ "cart.interphalangeal_hand": {
+  "attachments": []
+ },
+ "cart.mandibular_fossa": {
+  "attachments": []
+ },
+ "cart.head_of_mandible": {
+  "attachments": []
+ },
+ "cart.auricular_surface_of_sacrum": {
+  "attachments": []
+ },
+ "cart.auricular_surface_of_hip_bone": {
+  "attachments": []
+ },
+ "cart.symphysial_surface": {
+  "attachments": []
+ },
+ "cart.dens": {
+  "attachments": []
+ },
+ "cart.facet_for_dens": {
+  "attachments": []
+ },
+ "cart.superior_articular_surface_of_atlas": {
+  "attachments": []
+ },
+ "cart.lateral_atlanto_axial": {
+  "attachments": []
+ },
+ "cart.zygapophysial": {
+  "attachments": []
+ },
+ "cart.costal_facets": {
+  "attachments": []
+ },
+ "cart.transverse_costal_facets": {
+  "attachments": []
+ },
+ "cart.heads_of_ribs": {
+  "attachments": []
+ },
+ "cart.tubercles_of_ribs": {
+  "attachments": []
+ },
+ "cart.costal_notches": {
+  "attachments": []
+ },
+ "cart.clavicular_notch": {
+  "attachments": []
+ },
+ "cart.occipital_condyle": {
+  "attachments": []
  }
 }

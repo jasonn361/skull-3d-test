@@ -46,6 +46,10 @@ else:
     _src = os.path.join(HERE, 'regions', f'{REGION}_{LAYER}.py')
 _m = _load(_src)
 PARTS = _m.PARTS
+# (2026-12-22, the joint-surface cartilage: parts of the ligament layer that are a member region of their own) a
+# region file may name its own output folder and file stem: DIR, STEM
+DIR = getattr(_m, 'DIR', DIR)
+STEM = getattr(_m, 'STEM', STEM)
 BONES = getattr(_m, 'BONES', [f'models/{REGION}/{REGION}_{{level}}.glb'])
 BUDGET = getattr(_m, 'BUDGET', {'full': 68000, 'medium': 34000, 'low': 13600})
 MIN = getattr(_m, 'MIN', {'full': 420, 'medium': 260, 'low': 150})

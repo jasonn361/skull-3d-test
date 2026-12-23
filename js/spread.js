@@ -211,6 +211,13 @@ export function touching( A, B ) {
   return c >= 2;
 }
 
+// in a view of several layers (rule front) a part is asked for its solid only when its box (the model's) comes this
+// near to what is asked about: a solid may reach a cube beyond that box, and two parts touch up to a cube apart
+const LAX = 0.01;
+const EYES_KEPT = 8; // the plans made for that many eyes before this one stay (_planFor)
+// two boxes ( { min, max } ) no further apart than d along any axis
+const nearBoxes = ( A, B, d ) => ! ( A.min[ 0 ] > B.max[ 0 ] + d || B.min[ 0 ] > A.max[ 0 ] + d || A.min[ 1 ] > B.max[ 1 ] + d || B.min[ 1 ] > A.max[ 1 ] + d || A.min[ 2 ] > B.max[ 2 ] + d || B.min[ 2 ] > A.max[ 2 ] + d );
+
 // ---- the rules ----------------------------------------------------------------------------
 // gap: how far a part that touches the selected one leaves it: gapK x the half diagonal of the
 //   smaller of the two boxes, between gapMin and gapMax.
@@ -273,7 +280,25 @@ export const RULES = { even: 0, clear: 0, gapK: 0.5, gapMin: 0.004, gapMax: 0.01
   // showMost, showSoft: how far a part may go to uncover the selected one (see _unhide), a bone or a soft part;
   // showTries: how many places are looked at for that
   still: 0, calmTouch: 0.25, calmLeft: 0.08, calmPart: 0.5, calmFar: 0.028, calmHold: 0.35, calmFew: 20, calmGood: 80,
-  showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160, calmLoose: 10 };
+  showMost: 0.1, showSoft: 0.4, showOver: 2500, showTries: 160, calmLoose: 10,
+  // front: 1: a view of several layers as one world: only what stands in front of the selected part goes aside (see
+  // _front); the figures below are its own. frontOpen: before that, the selected part's region opens up around it:
+  // how far a part goes at most (0: not at all), frontReach: the distance at which it has gone about two thirds of that,
+  // frontOn: how much farther a bone goes at most to stand in no bone nearer to the selected part. frontEdge: the edge around the selected part that is kept clear too;
+  // frontTol: a part that hides less than this share of it (edge and all) does not count; frontSoft: a soft part
+  // (with its set) stays where it hides less than this share of the selected part's own picture; frontHard: so does
+  // a bone (with its group) before a soft part, times the root of how many times larger than that part it is in the
+  // picture: a bone takes along what lies on it, so the edge of one over the end of a muscle is no reason to move it
+  // (before a bone or a tooth every bone in front goes: the jaw off the root of a tooth); frontLeft: what all that
+  // stays may hide together; frontMost: how far a part may go; frontOwn: how much a
+  // way off a part's own line counts (0: the shortest way out), for a part whose middle is at least frontOff of the
+  // selected part's half width off its middle; frontPiece: what one piece more counts (metres of way), frontJoin: how
+  // near two parts' boxes are that may go as one piece; frontLift, frontLiftHard: how far a soft part, a rigid piece
+  // may come towards the eye (a soft part only where that sets it free, see liftAt), the latter in steps of frontLiftStep; frontHang: the most bones that follow a piece they
+  // hang on (0: none do: what is not in the way stays); frontTries: the ways tried for a rigid piece; frontPerLift, frontPerPart, frontPerBad: what a metre
+  // towards the eye, a bone taken along and a piece left standing in a bone count (metres of way)
+  front: 0, frontOpen: 0, frontReach: 0.09, frontOn: 0.04, frontEdge: 0.003, frontTol: 0.003, frontSoft: 0.01, frontHard: 0.05, frontLeft: 0.1, frontMost: 0.6, frontOwn: 0.6, frontOff: 0.25, frontPiece: 0.06, frontJoin: 0.006, frontLift: 0.03, frontLiftHard: 0.06, frontLiftStep: 0.006,
+  frontHang: 0, frontTries: 6, frontPerLift: 0.5, frontPerPart: 0.003, frontPerBad: 0.1 };
 
 const sub = ( a, b ) => [ a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ];
 const mix = ( a, b, t ) => [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ];
@@ -302,12 +327,19 @@ for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z 
 //     groups: [ { base: id, members: [ id, ... ] } ],        parts that move as one unit
 //     out: { id: [ x, y, z ] },                              a part's own way out (a direction)
 //     rules: { gapMax: 0.03, ... },                          the region's own values of RULES
+//     soft: [ id, ... ],                                     the soft parts (muscles, ligaments, nerves, vessels) of
+//                                                            a view of several layers (rule front)
+//     riders: [ { id, c, min, max, on: id } ],               parts that lie on others and go where those go (the
+//                                                            sheets of joint cartilage, js/riders.js): no parts of
+//                                                            the world, but for the one a spread is around (around)
 //     homes: [ { parts: [ id, ... ], rules, side, midline } ] }  a view of several regions: the parts of
 //                                                            each, with that region's own rules, side and
 //                                                            midline (js/joined.js joinSpread)
 //   Without it every part is its own unit, a way out is looked for by trying directions, and
 //   there is no symmetry rule.
 // solidOf( id ): the part's solid (see buildSolid), or null when it has no shape yet.
+// world.shown( id ), world.shownKey(): set by the viewer for a view of several layers (rule front): whether the part is
+//   drawn now, and a number that changes whenever that changes for any part (null: every part counts).
 // up: the direction taken when nothing else gives one.
 // eyes: the directions from the region towards the camera in its usual views ( [ [ x, y, z ] ] ;
 //   the data's `views` come first); with a midline their mirror images count too.
@@ -333,6 +365,7 @@ export class SpreadWorld {
     // without the selected part, what is left of a set goes in the pieces that still hang together
     this.sets = ( Array.isArray( data.units ) ? data.units : [] ).map( ( u ) => ( Array.isArray( u ) ? u : [] ).filter( ( k ) => this.parts.has( k ) ) ).filter( ( u ) => u.length > 1 );
     for ( const g of this.groups ) for ( const k of [ g.base, ...g.members ] ) this.groupOf.set( k, g );
+    this.soft = new Set( ( Array.isArray( data.soft ) ? data.soft : [] ).filter( ( k ) => this.parts.has( k ) ) );
     this.out = new Map();
     for ( const k of Object.keys( data.out || {} ) ) { const u = Array.isArray( data.out[ k ] ) && unit( data.out[ k ] ); if ( u && this.parts.has( k ) ) this.out.set( k, u ); }
     const ax = data.midline ? [ 'x', 'y', 'z' ].indexOf( data.midline.axis ) : - 1;
@@ -386,8 +419,11 @@ export class SpreadWorld {
     }
     this._solid = new Map();
     this._plans = new Map();
+    this._shelf = new Map(); // key -> [ sel, plan ]: the plans of the part spread around, for the eyes before this one (_planFor)
+    this.sel = null;         // that part (the viewer tells)
     this._views = new Map(); // what a part shows to an eye (see _seen)
     this.eye = null; this._eyeKey = '';
+    this.shown = null; this.shownKey = null;
     this._hidden = new Map();
     this._walls = new Map();
     this._all = null;
@@ -398,6 +434,26 @@ export class SpreadWorld {
     this._gap = new Map();
     this._hanging = null;
     this._scene = null;
+    this.riders = new Map( ( Array.isArray( data.riders ) ? data.riders : [] ).map( ( r ) => [ r.id, r ] ) );
+    this._around = new Map();
+  }
+
+  // The world for a spread around the part id: this one, or when id is one of the riders, the same with that one in it
+  // as a soft part of its bone's region. It has its own plans and lists (kept, for the next time), the solids are shared.
+  around( id ) {
+    const r = this.riders.get( id );
+    if ( ! r ) return this;
+    let W = this._around.get( id );
+    if ( W ) return W;
+    W = Object.create( this );
+    W.parts = new Map( this.parts ).set( id, { id, c: r.c.slice(), min: r.min.slice(), max: r.max.slice(), R: 0.5 * len( sub( r.max, r.min ) ) } );
+    W.soft = new Set( this.soft ).add( id );
+    W._homeOf = new Map( this._homeOf ).set( id, this._homeOf.get( r.on ) );
+    for ( const k of [ '_plans', '_shelf', '_views', '_hidden', '_walls', '_home', '_near', '_con', '_hits', '_gap' ] ) W[ k ] = new Map();
+    W._all = W._hanging = W._scene = null;
+    W.riders = new Map(); // (it is the world around this one)
+    this._around.set( id, W );
+    return W;
   }
 
   // the region the part comes from (see homes), and the rules that hold around it
@@ -447,7 +503,7 @@ export class SpreadWorld {
 
   solid( id ) {
     let s = this._solid.get( id );
-    if ( s === undefined ) { s = this.solidOf( id ) || null; if ( s ) { this._solid.set( id, s ); this._plans.clear(); this._hidden.clear(); this._hits.clear(); this._all = null; } }
+    if ( s === undefined ) { s = this.solidOf( id ) || null; if ( s ) { this._solid.set( id, s ); this._plans.clear(); this._shelf.clear(); this._hidden.clear(); this._hits.clear(); this._all = null; } }
     return s || null;
   }
 
@@ -456,17 +512,33 @@ export class SpreadWorld {
   // selection finds its spread ready.
   planned( sel ) { return run( this.plannedSteps( sel ) ); }
 
-  _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 ? this._eyeKey : '' ); }
+  // (shownKey: a view of several layers plans for the parts that are drawn, see _front; the viewer counts their changes)
+  _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 || this.R.front > 0 ? this._eyeKey : '' ) + ( this.shownKey ? '|' + this.shownKey() : '' ); }
+
+  // The plans go with their key. Those of the part spread around (sel, set by the viewer) stay for the last few eyes: a view
+  // turned there and back, or the buttons Front, Back, Front, are planned once each.
+  _planFor( key ) {
+    if ( this._plansKey === key ) return;
+    const p = this._plans.get( this.sel ), was = this._shelf.get( key );
+    if ( p ) { this._shelf.delete( this._plansKey ); this._shelf.set( this._plansKey, [ this.sel, p ] ); }
+    for ( const k of this._shelf.keys() ) { if ( this._shelf.size <= EYES_KEPT ) break; this._shelf.delete( k ); }
+    this._plans = new Map( was ? [ was ] : [] );
+    this._hidden.clear(); this._hits.clear(); this._plansKey = key;
+  }
 
   // the plan around sel is kept already (planned hands it out at once)
-  ready( sel ) { return this._plansKey === this._planKey() && this._plans.has( sel ); }
+  ready( sel ) { const key = this._planKey(); return this._plansKey === key ? this._plans.has( sel ) : this._shelf.get( key )?.[ 0 ] === sel; }
 
   // planned as steps (see _aside); its value is the plan
   *plannedSteps( sel ) {
-    const key = this._planKey();
-    if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._hits.clear(); this._plansKey = key; }
-    let p = this._plans.get( sel );
-    if ( ! p && this.R.aside > 0 ) {
+    this._planFor( this._planKey() );
+    const kept = this._plans; // (another eye may be asked about before these steps have ended)
+    let p = kept.get( sel );
+    if ( ! p && this.R.front > 0 ) {
+      // (a view of several layers: made for this very eye, with the solids it needs; kept until another solid is made)
+      p = yield* this._front( sel, this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ] );
+      if ( this.solid( sel ) ) kept.set( sel, p );
+    } else if ( ! p && this.R.aside > 0 ) {
       // (a mirrored pair: one side is worked out, the other is its mirror image)
       const tw = ! this.oneSided && this.twin.get( sel ), other = tw && this.solid( tw ) && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at;
       const eye = this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ], out = this.outer( sel );
@@ -474,7 +546,7 @@ export class SpreadWorld {
       // does not: the other side's is right only from the mirror of it)
       const both = ! out && ( ! this.many || ! this.mid || Math.abs( eye[ this.mid.axis ] ) < 1e-6 );
       p = other ? this.mirrorPlan( yield* this._aside( tw, both ? eye : this.mirror( eye ) ) ) : yield* this._aside( sel, eye );
-      if ( this.solid( sel ) && ! this.missing().length ) { this._plans.set( sel, p ); if ( tw && this.solid( tw ) && both ) this._plans.set( tw, this.mirrorPlan( p ) ); }
+      if ( this.solid( sel ) && ! this.missing().length ) { kept.set( sel, p ); if ( tw && this.solid( tw ) && both ) kept.set( tw, this.mirrorPlan( p ) ); }
     } else if ( ! p ) {
       // A mirrored pair spreads as mirror images of each other: both sides are worked out on
       // their own (the small differences of the two meshes can send their neighbours different
@@ -490,9 +562,9 @@ export class SpreadWorld {
         const fa = far( a ), fb = far( b );
         const keepA = fa > fb + 1e-6 || ( Math.abs( fa - fb ) <= 1e-6 && this.parts.get( sel ).c[ this.mid.axis ] >= this.mid.at );
         p = keepA ? a : this.mirrorPlan( b );
-        if ( this.solid( tw ) && ! this.missing().length ) this._plans.set( tw, keepA ? this.mirrorPlan( a ) : b );
+        if ( this.solid( tw ) && ! this.missing().length ) kept.set( tw, keepA ? this.mirrorPlan( a ) : b );
       } else p = this.plan( sel );
-      if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p );
+      if ( this.solid( sel ) && ! this.missing().length ) kept.set( sel, p );
     }
     return p;
   }
@@ -502,19 +574,24 @@ export class SpreadWorld {
   // (with several regions, and round the trunk, little goes and a rib may stand far in front of the selected part,
   // where a few degrees are centimetres: there the plan is made for the very direction, within two degrees)
   look( dir ) {
-    const u = dir && unit( dir );
-    if ( ! u ) return false;
-    if ( this.many ) {
-      if ( this.eye && dot( u, this.eye ) > 0.9994 ) return false;
-      if ( Math.abs( u[ this.mid.axis ] ) < 0.035 ) u[ this.mid.axis ] = 0;
-      this.eye = unit( u ); this._eyeKey = this.eye.map( ( x ) => x.toFixed( 4 ) ).join();
-      return true;
-    }
-    const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) ), key = q.map( ( x ) => x.toFixed( 2 ) ).join();
-    if ( key === this._eyeKey ) return false;
-    this.eye = q; this._eyeKey = key;
+    const e = this.eyeOf( dir );
+    if ( ! e || e === this.eye ) return false;
+    this.eye = e; this._eyeKey = this._keyOf( e );
     return true;
   }
+  // The eye a plan for that direction is made for; `from` itself where it is no other one.
+  eyeOf( dir, from = this.eye ) {
+    const u = dir && unit( dir );
+    if ( ! u ) return from;
+    if ( this.many || this.R.front > 0 ) {
+      if ( from && dot( u, from ) > 0.9994 ) return from;
+      if ( this.mid && Math.abs( u[ this.mid.axis ] ) < 0.035 ) u[ this.mid.axis ] = 0;
+      return unit( u );
+    }
+    const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) );
+    return from && this._keyOf( q ) === this._keyOf( from ) ? from : q;
+  }
+  _keyOf( eye ) { return eye.map( ( x ) => x.toFixed( this.many || this.R.front > 0 ? 4 : 2 ) ).join(); }
 
   // What the parts ids show to the eye e: their surface cubes on a grid square to e, for every
   // square the depth of the cube nearest to the eye. axes: the grid's two directions.
@@ -561,14 +638,480 @@ export class SpreadWorld {
 
   // The share (0 to 1) of what the part sel shows to the eye that other parts cover, as they
   // stand (pos: id -> offset; skip( id ): a part that is not drawn).
-  covered( sel, dir, pos, skip = () => false ) {
+  covered( sel, dir, pos, skip ) { return run( this.coveredSteps( sel, dir, pos, skip ) ); }
+
+  // covered as steps, one for each part looked at; its value is the share
+  *coveredSteps( sel, dir, pos, skip = () => false ) {
     const e = unit( dir ), axes = this._axes( e ), c = this.R.seeCell, zero = [ 0, 0, 0 ], own = this._seen( [ sel ], e, axes ), over = new Set(), at = pos.get( sel ) || zero;
+    // (a view of several layers: a part whose box, where it stands, is beside the selected part's picture or behind
+    // it is not asked for its solid)
+    let lax = null;
+    if ( this.R.front > 0 ) {
+      const span = ( p, o, ax ) => { let lo = Infinity, hi = - Infinity; for ( let n = 0; n < 8; n ++ ) { const d = ( ( n & 1 ? p.max[ 0 ] : p.min[ 0 ] ) + o[ 0 ] ) * ax[ 0 ] + ( ( n & 2 ? p.max[ 1 ] : p.min[ 1 ] ) + o[ 1 ] ) * ax[ 1 ] + ( ( n & 4 ? p.max[ 2 ] : p.min[ 2 ] ) + o[ 2 ] ) * ax[ 2 ]; if ( d < lo ) lo = d; if ( d > hi ) hi = d; } return [ lo, hi ]; };
+      const S = this.parts.get( sel ), su = span( S, zero, axes[ 0 ] ), sw = span( S, zero, axes[ 1 ] ), sd = span( S, zero, e ), pad = 2 * c;
+      lax = ( k, v ) => { const p = this.parts.get( k ), a = span( p, v, axes[ 0 ] ), b = span( p, v, axes[ 1 ] ); return a[ 1 ] < su[ 0 ] - pad || a[ 0 ] > su[ 1 ] + pad || b[ 1 ] < sw[ 0 ] - pad || b[ 0 ] > sw[ 1 ] + pad || span( p, v, e )[ 1 ] < sd[ 0 ] - pad; };
+    }
     for ( const k of this.parts.keys() ) {
       if ( k === sel || skip( k ) ) continue;
+      if ( lax && lax( k, sub( pos.get( k ) || zero, at ) ) ) continue;
       const v = sub( pos.get( k ) || zero, at ), P = this._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / c ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / c ), dd = dot( v, e );
       for ( let i = 0; i < P.n; i ++ ) { const d = own.m.get( P.q[ i ] + by ); if ( d !== undefined && P.d[ i ] + dd > d + 2 * VOX ) over.add( P.q[ i ] + by ); }
+      yield;
     }
     return own.n ? over.size / own.n : 0;
+  }
+
+  // ---- a view of several layers: only what stands in front goes aside (rule front) -------------------
+  // (Person, 2026-12-22, of the whole body with every layer on: "The spread was never correct", "all regions should
+  // spread correctly when everything is all toggled on". Until then such a view spread one kind of parts at a time,
+  // the others drawn see-through: a picked bone moved the bones of its region under a haze of muscles, a picked
+  // muscle sent the muscles of its region flying one by one.)
+  // Bones, teeth, cartilage, muscles, ligaments, nerves and vessels are one world here (data.soft: the soft ones).
+  // The selected part stays. Only what stands in front of it, seen from the eye, goes: sideways in the picture, on
+  // its own line away from the selected part where that clears it soon, else the shortest way out, and no further
+  // than it has to. What lies together goes as one piece, where that costs less than each going its own way.
+  //   - Bones, teeth and cartilage go as rigid pieces. A piece comes towards the eye until it stands in no bone that
+  //     stays (frontLiftHard at most), and takes along the bones that would be left hanging in the air (the hand with
+  //     the radius; frontHang at most: a limb follows, half a body does not).
+  //   - A soft part held more by the bones that go than by those that stay rides with them, and so do the soft parts
+  //     held more by what goes than by what stays (a nerve between the arm's muscles).
+  //   - The soft parts in the way that did not go with a bone slide aside and come towards the eye a little
+  //     (frontLift at most), so that a sheet lies on what it slides over.
+  // What stands in front of nothing stays where it is, whatever region or layer it is of. Only shapes, places and
+  // the eye are used. A solid is asked for only where a part's box says it may matter, so a pick does not wait
+  // for the solids of the whole body.
+  // As steps (see _aside): a generator that yields every few milliseconds; its value is the plan.
+  *_front( sel, from ) {
+    const t0 = now(), self = this, R = this.R, S = this.parts.get( sel ), A = this.solid( sel ), zero = [ 0, 0, 0 ];
+    const plan = { sel, to: new Map(), kind: new Map(), units: [], rails: [], boxed: true, way: null, hidden: 0, wide: 1, stops: [], pushes: [], left: [], rounds: 0, shift: null, pull: 0, aside: true, near: true, front: true, over: 0, pieces: [], went: [], ms: { near: 0, way: 0, ripple: 0, rails: 0, total: 0 } };
+    if ( ! A || ! S ) return plan;
+    const e = unit( from || this.eyes[ 0 ] || [ 0, 0, 1 ] ), [ u, w ] = this._axes( e );
+    plan.eye = e.slice();
+    let mark = now();
+    const due = () => now() - mark > 3; // (then: yield, and mark = now())
+    const c = clamp( S.R / 14, 0.0015, 0.004 ), K = ( i, j ) => ( i + 8192 ) * 16384 + ( j + 8192 );
+    const NDIR = 16, WAYS = Array.from( { length: NDIR }, ( _, n ) => [ Math.cos( 2 * Math.PI * n / NDIR ), Math.sin( 2 * Math.PI * n / NDIR ) ] );
+    const isSoft = ( k ) => this.soft.has( k );
+    // (a part that is not drawn, hidden or of a layer that is off, stands in nobody's way and holds nothing)
+    const here = ( k ) => ! this.shown || this.shown( k );
+    // what a part shows to the eye: per cell of the picture its nearest and its farthest depth
+    const projs = new Map();
+    const proj = ( k ) => {
+      let r = projs.get( k );
+      if ( r !== undefined ) return r;
+      const B = this.solid( k );
+      if ( ! B ) { projs.set( k, null ); return null; }
+      const m = new Map(), lo = [], hi = [], I = [], J = [];
+      for ( let n = 0, p = B.pts, N = B.m * 3; n < N; n += 3 ) {
+        const x = p[ n ], y = p[ n + 1 ], z = p[ n + 2 ];
+        const i = Math.round( ( x * u[ 0 ] + y * u[ 1 ] + z * u[ 2 ] ) / c ), j = Math.round( ( x * w[ 0 ] + y * w[ 1 ] + z * w[ 2 ] ) / c ), d = x * e[ 0 ] + y * e[ 1 ] + z * e[ 2 ], q = K( i, j ), at = m.get( q );
+        if ( at === undefined ) { m.set( q, lo.length ); lo.push( d ); hi.push( d ); I.push( i ); J.push( j ); }
+        else { if ( d < lo[ at ] ) lo[ at ] = d; if ( d > hi[ at ] ) hi[ at ] = d; }
+      }
+      r = { lo, hi, I, J, n: lo.length };
+      projs.set( k, r );
+      return r;
+    };
+    // a part's box in the picture (cells) and its nearest depth, from its corners
+    const boxes = new Map(), pad = Math.ceil( LAX / c );
+    const boxOf = ( k ) => {
+      let b = boxes.get( k );
+      if ( b ) return b;
+      const p = this.parts.get( k );
+      let i0 = Infinity, i1 = - Infinity, j0 = Infinity, j1 = - Infinity, d1 = - Infinity;
+      for ( let n = 0; n < 8; n ++ ) { const x = [ n & 1 ? p.max[ 0 ] : p.min[ 0 ], n & 2 ? p.max[ 1 ] : p.min[ 1 ], n & 4 ? p.max[ 2 ] : p.min[ 2 ] ], i = dot( x, u ) / c, j = dot( x, w ) / c, d = dot( x, e ); if ( i < i0 ) i0 = i; if ( i > i1 ) i1 = i; if ( j < j0 ) j0 = j; if ( j > j1 ) j1 = j; if ( d > d1 ) d1 = d; }
+      boxes.set( k, ( b = { i0: i0 - pad, i1: i1 + pad, j0: j0 - pad, j1: j1 + pad, d1: d1 + LAX } ) ); // (a solid may reach a little beyond the model's box)
+      return b;
+    };
+    // the selected part's picture (own), and the same with an edge around it that is kept clear too (SM)
+    const mine0 = proj( sel ), own = new Map(), SM = new Map(), edge = Math.max( 1, Math.round( R.frontEdge / c ) );
+    let si0 = Infinity, si1 = - Infinity, sj0 = Infinity, sj1 = - Infinity, sBack = Infinity;
+    for ( let n = 0; n < mine0.n; n ++ ) {
+      const h = mine0.hi[ n ]; if ( h < sBack ) sBack = h;
+      own.set( K( mine0.I[ n ], mine0.J[ n ] ), h );
+      for ( let a = - edge; a <= edge; a ++ ) for ( let b = - edge; b <= edge; b ++ ) { const q = K( mine0.I[ n ] + a, mine0.J[ n ] + b ), v = SM.get( q ); if ( v === undefined || h > v ) SM.set( q, h ); }
+      si0 = Math.min( si0, mine0.I[ n ] - edge ); si1 = Math.max( si1, mine0.I[ n ] + edge ); sj0 = Math.min( sj0, mine0.J[ n ] - edge ); sj1 = Math.max( sj1, mine0.J[ n ] + edge );
+    }
+    const sR = 0.5 * Math.hypot( si1 - si0, sj1 - sj0 ), cS = S.c, tol = Math.max( 1, Math.round( R.frontTol * SM.size ) );
+    // what always goes together (the data's groups and sets); the selected part's own members stay with it
+    const unitOf = new Map(), mine = new Set( [ sel ] );
+    for ( const g of this.groups ) { const all = [ g.base, ...g.members ]; if ( g.base === sel ) { for ( const k of all ) mine.add( k ); continue; } const l = all.filter( ( k ) => k !== sel ); if ( l.length > 1 ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l ); }
+    for ( const s of this.sets ) { const l = s.filter( ( k ) => k !== sel ); if ( l.length > 1 ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l ); }
+    const idsOf = ( k ) => { let l = unitOf.get( k ); if ( ! l ) unitOf.set( k, ( l = [ k ] ) ); return l; };
+    const off = new Map(), O = ( k ) => off.get( k ) || zero;
+    const keep = [ ...mine ].filter( ( k ) => here( k ) ); // (the selected part with its own members: nothing that goes may end in them)
+    const cellsOf = ( k ) => { const o = O( k ); return [ Math.round( dot( o, u ) / c ), Math.round( dot( o, w ) / c ), dot( o, e ) ]; };
+    // how many cells of the part k, moved by ( di, dj ) cells and dd towards the eye, stand in front of the selected part (up to stop)
+    const cover = ( k, di, dj, dd, stop = Infinity ) => {
+      const b = boxOf( k );
+      if ( b.i1 + di < si0 - 1 || b.i0 + di > si1 + 1 || b.j1 + dj < sj0 - 1 || b.j0 + dj > sj1 + 1 || b.d1 + dd < sBack ) return 0;
+      const P = proj( k );
+      if ( ! P ) return 0;
+      let n = 0;
+      for ( let x = 0; x < P.n; x ++ ) { const s = SM.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX && ++ n >= stop ) break; }
+      return n;
+    };
+    // ---- 0. everything around the selected part opens up (rule frontOpen. Person, 2026-12-23, of the two ways shown
+    // to them, this one and "only what is in the way moves": "I think b look better".) Each part of the selected
+    // part's own region, with what always goes together with it, goes away from the selected part on its own line,
+    // from that part's middle through its own: the farther off it is the farther it goes, frontOpen at most. So the
+    // order is kept and every part comes a little apart from its neighbours. The other regions stay where they are.
+    // What then still stands in front of the selected part goes aside as below, from where it stands by now.
+    if ( R.frontOpen > 0 ) {
+      const home = this.homeOf( sel ), done = new Set(), opened = [];
+      const inFront = ( ids, o ) => { const a = Math.round( dot( o, u ) / c ), b = Math.round( dot( o, w ) / c ), d = dot( o, e ); let n = 0; for ( const x of ids ) if ( here( x ) ) n += cover( x, a, b, d ); return n; };
+      // (how many cells of the selected part's own picture the parts ids lie over at home, however thinly: a sheet of
+      // muscle on a bone is before it by less than cover counts, and is seen before it all the same)
+      const liesOn = ( ids ) => { let n = 0; for ( const x of ids ) { if ( ! here( x ) ) continue; const b = boxOf( x ); if ( b.i1 < si0 - 1 || b.i0 > si1 + 1 || b.j1 < sj0 - 1 || b.j0 > sj1 + 1 || b.d1 < sBack ) continue; const P = proj( x ); if ( ! P ) continue; for ( let i = 0; i < P.n; i ++ ) { const s = own.get( K( P.I[ i ], P.J[ i ] ) ); if ( s !== undefined && P.hi[ i ] > s ) n ++; } } return n; };
+      for ( const k of this.parts.keys() ) {
+        if ( mine.has( k ) || done.has( k ) || this.homeOf( k ) !== home ) continue;
+        if ( due() ) { yield; mark = now(); }
+        const ids = idsOf( k ); let cu = [ 0, 0, 0 ];
+        for ( const x of ids ) { cu = plus3( cu, this.parts.get( x ).c ); done.add( x ); }
+        const r = sub( mul( cu, 1 / ids.length ), cS ), d = len( r );
+        if ( d < 1e-6 ) continue;
+        let o = mul( r, R.frontOpen * ( 1 - Math.exp( - d / R.frontReach ) ) / d );
+        const over = this.crosses( ids, o );
+        if ( over ) { const sd = home.side; o[ sd.axis ] -= sd.s * over; } // (not over to the body's other half, see crosses)
+        // (the opening puts nothing in front of the selected part that is not there at home: such a part, one in the
+        // hollow of a deltoid say, goes only as far on its line as it stays out of the way. A part that lies on the
+        // selected part, the forehead's muscle on the frontal bone, is before it at home: it opens like the rest, and
+        // goes aside below)
+        if ( inFront( ids, o ) > tol && inFront( ids, zero ) <= tol && liesOn( ids ) <= tol ) { let q = zero; for ( const f of [ 0.75, 0.5, 0.25 ] ) { const o2 = mul( o, f ); if ( inFront( ids, o2 ) <= tol ) { q = o2; break; } } o = q; }
+        if ( still( o ) ) continue;
+        for ( const x of ids ) off.set( x, o );
+        opened.push( { ids, hard: ids.filter( ( x ) => ! isSoft( x ) && here( x ) ), d, o, dir: mul( r, 1 / d ) } );
+      }
+      // (A part's own line is drawn through its middle. So two bones that lie in each other, the jaws or the small
+      // bones inside the face, can be sent into one another, and a part beside a long selected part, a shin bone
+      // beside a muscle of the calf, into the selected part itself. Such a one goes on along its line, frontOn at
+      // most, to where it stands in nothing it must not stand in; where that does not free it, it goes less far
+      // than the opening would send it. A bone must stand in no bone nearer to the selected part than itself; no
+      // part, soft or not, in the selected part.)
+      opened.sort( ( a, b ) => a.d - b.d );
+      const set = keep.slice(), stepOn = 0.004;
+      for ( const U of opened ) {
+        const inOne = ( o ) => { for ( const a of U.ids ) { if ( ! here( a ) ) continue; for ( const b of isSoft( a ) ? keep : set ) if ( this.hits( a, o, b, O( b ) ) ) return true; } return false; };
+        const tries = [ U.o ];
+        for ( let t = stepOn; t <= R.frontOn + 1e-9; t += stepOn ) tries.push( plus3( U.o, mul( U.dir, t ) ) );
+        for ( const f of [ 0.75, 0.5, 0.25, 0 ] ) tries.push( mul( U.o, f ) );
+        for ( const o of tries ) {
+          if ( due() ) { yield; mark = now(); }
+          if ( inOne( o ) || ( o !== U.o && this.crosses( U.ids, o ) ) ) continue;
+          if ( o !== U.o ) for ( const x of U.ids ) off.set( x, o );
+          break;
+        }
+        set.push( ...U.hard );
+      }
+    }
+    // ---- what stands in front of the selected part
+    // (how many cells of the selected part's own picture the part k hides, where it stands)
+    const hides = ( k ) => { const P = proj( k ), [ di, dj, dd ] = cellsOf( k ); let n = 0; for ( let x = 0; x < P.n; x ++ ) { const s = own.get( K( P.I[ x ] + di, P.J[ x ] + dj ) ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX ) n ++; } return n; };
+    const front = new Map(); // unit (its id list) -> [ cells in front, cells of the selected part's own picture it hides, cells of the pictures of its parts that are in front ]
+    for ( const k of this.parts.keys() ) {
+      if ( mine.has( k ) || ! here( k ) ) continue;
+      if ( due() ) { yield; mark = now(); }
+      const n = cover( k, ...cellsOf( k ) );
+      if ( n > tol ) { const ids = idsOf( k ), b = front.get( ids ) || [ 0, 0, 0 ]; b[ 0 ] += n; b[ 1 ] += hides( k ); b[ 2 ] += proj( k ).n; front.set( ids, b ); }
+    }
+    // What hides a sliver stays (see frontSoft, frontHard). All that stays may hide frontLeft of the selected part
+    // together; beyond that the largest of them go too.
+    const blocks = new Map(), slivers = [], softSel = isSoft( sel ); // unit -> cells in front, of those that go
+    for ( const [ ids, [ n, n0, size ] ] of front ) {
+      const need = ! ids.some( ( k ) => ! isSoft( k ) ) ? R.frontSoft : softSel ? R.frontHard * Math.sqrt( Math.max( 1, size / own.size ) ) : 0;
+      if ( n0 >= need * own.size ) blocks.set( ids, n ); else slivers.push( [ ids, n, n0 ] );
+    }
+    slivers.sort( ( a, b ) => b[ 2 ] - a[ 2 ] );
+    for ( let sum = slivers.reduce( ( a, x ) => a + x[ 2 ], 0 ); slivers.length && sum > R.frontLeft * own.size; ) { const x = slivers.shift(); sum -= x[ 2 ]; blocks.set( x[ 0 ], x[ 1 ] ); }
+    // the least number of cells along dir at which none of ids (brought towards the eye by up) covers the selected part
+    const smax = Math.ceil( R.frontMost / c );
+    const clearAt = function* ( ids, dir, from = 1, up = 0 ) {
+      const at = ids.map( cellsOf );
+      for ( let s = from; s <= smax; s ++ ) {
+        const a = Math.round( s * dir[ 0 ] ), b = Math.round( s * dir[ 1 ] );
+        let hit = false;
+        for ( let x = 0; x < ids.length && ! hit; x ++ ) hit = cover( ids[ x ], at[ x ][ 0 ] + a, at[ x ][ 1 ] + b, at[ x ][ 2 ] + up, 1 ) > 0;
+        if ( ! hit ) return s;
+        if ( due() ) { yield; mark = now(); }
+      }
+      return Infinity;
+    };
+    // each one's own line: from the selected part's middle through its own, in the picture
+    const lam = R.frontOwn, pref = ( U, dir ) => 1 + ( U.ownDir ? lam * ( 1 - ( dir[ 0 ] * U.ownDir[ 0 ] + dir[ 1 ] * U.ownDir[ 1 ] ) ) : 0 );
+    const units = [];
+    for ( const [ ids, n ] of blocks ) {
+      let cu = [ 0, 0, 0 ]; const lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
+      for ( const k of ids ) { const p = this.parts.get( k ), o = O( k ); cu = plus3( cu, plus3( p.c, o ) ); for ( let a = 0; a < 3; a ++ ) { lo[ a ] = Math.min( lo[ a ], p.min[ a ] + o[ a ] ); hi[ a ] = Math.max( hi[ a ], p.max[ a ] + o[ a ] ); } }
+      const r = sub( mul( cu, 1 / ids.length ), cS ), r2 = [ dot( r, u ) / c, dot( r, w ) / c ], rl = Math.hypot( r2[ 0 ], r2[ 1 ] );
+      const U = { ids, n, lo, hi, ownDir: rl > R.frontOff * sR ? [ r2[ 0 ] / rl, r2[ 1 ] / rl ] : null, hard: ids.some( ( k ) => ! isSoft( k ) ), ts: [] };
+      for ( let d = 0; d < NDIR; d ++ ) U.ts.push( yield* clearAt( ids, WAYS[ d ] ) );
+      if ( ! U.ts.some( isFinite ) ) { plan.left.push( ...ids ); continue; }
+      units.push( U );
+    }
+    // What lies together goes together, where that costs less than each going its own way. What a piece costs: all of
+    // it goes as far as the member that has to go farthest, and every member counts that way by its parts and by how
+    // far the way is off its own line. One piece more costs frontPiece. (Counted by the piece alone, the whole chest
+    // went 18 cm as one block to show a ligament at the head of a rib: one piece, however many parts.)
+    const wayOf = ( list ) => { let d = - 1, cost = Infinity, far = 0; for ( let x = 0; x < NDIR; x ++ ) { let t = 0, sum = 0; for ( const U of list ) { if ( U.ts[ x ] > t ) t = U.ts[ x ]; sum += U.ids.length * pref( U, WAYS[ x ] ); } if ( t * sum < cost ) { cost = t * sum; d = x; far = t; } } return { d, cost, t: far }; };
+    const gap = R.frontJoin, nearBox = ( a, b ) => { for ( let x = 0; x < 3; x ++ ) if ( a.lo[ x ] > b.hi[ x ] + gap || b.lo[ x ] > a.hi[ x ] + gap ) return false; return true; };
+    const joined = function* ( list ) {
+      const P = list.map( ( U ) => ( { list: [ U ], ...wayOf( [ U ] ) } ) ), alpha = R.frontPiece / c;
+      const adj = ( a, b ) => a.list.some( ( x ) => b.list.some( ( y ) => nearBox( x, y ) ) );
+      for ( ;; ) {
+        let best = null;
+        for ( let i = 0; i < P.length; i ++ ) {
+          if ( due() ) { yield; mark = now(); }
+          for ( let j = i + 1; j < P.length; j ++ ) {
+            if ( ! adj( P[ i ], P[ j ] ) ) continue;
+            const m = wayOf( [ ...P[ i ].list, ...P[ j ].list ] ), gain = P[ i ].cost + P[ j ].cost + alpha - m.cost;
+            if ( gain > 0 && ( ! best || gain > best.gain ) ) best = { i, j, m, gain };
+          }
+        }
+        if ( ! best ) break;
+        P[ best.i ] = { list: [ ...P[ best.i ].list, ...P[ best.j ].list ], ...best.m };
+        P.splice( best.j, 1 );
+      }
+      return P;
+    };
+
+    // ---- 1. bones, teeth and cartilage in the way go as rigid pieces
+    const hardAll = [ ...this.parts.keys() ].filter( ( k ) => ! isSoft( k ) && here( k ) ), isHard = ( k ) => ! isSoft( k ), solidAll = hardAll.concat( keep.filter( isSoft ) );
+    const pieceOf = new Map(), hardPieces = []; // part -> the piece it goes with
+    const vecOf = ( dir, t, h = 0 ) => plus3( plus3( mul( u, Math.round( t * dir[ 0 ] ) * c ), mul( w, Math.round( t * dir[ 1 ] ) * c ) ), mul( e, h ) );
+    // the bones that would be left in the air once ids are gone: they touch the piece and reach, through what stays,
+    // neither the selected part nor more than frontHang others
+    const hangMost = Math.min( hardAll.length / 2, R.frontHang );
+    const hanging = function* ( ids ) {
+      const seen = new Map(), out = [], stays = ( k ) => isHard( k ) && here( k ) && ! ids.has( k ) && ! pieceOf.has( k );
+      for ( const m of [ ...ids ] ) {
+        if ( ! isHard( m ) ) continue;
+        for ( const n of yield* self._nearSteps( m ) ) {
+          if ( ! stays( n ) || seen.has( n ) ) continue;
+          const comp = [ n ]; seen.set( n, false ); let held = mine.has( n );
+          for ( let i = 0; i < comp.length && ! held; i ++ ) {
+            for ( const x of yield* self._nearSteps( comp[ i ] ) ) {
+              if ( ! stays( x ) ) continue;
+              if ( seen.has( x ) ) { if ( seen.get( x ) ) { held = true; break; } continue; }
+              seen.set( x, false ); comp.push( x );
+              if ( mine.has( x ) || comp.length > hangMost ) { held = true; break; }
+            }
+          }
+          if ( held ) for ( const x of comp ) seen.set( x, true ); else out.push( ...comp );
+        }
+      }
+      return out;
+    };
+    // how far a rigid piece has to come towards the eye, where it goes, to stand in no bone that stays and not in
+    // the selected part, whatever that is ( [ the lift, it still stands in one ] )
+    const liftHard = R.frontLiftHard, liftStep = R.frontLiftStep, farStep = Math.max( 1, Math.round( 2 * liftStep / c ) );
+    const liftOff = function* ( ids, dir, t ) {
+      const flat = vecOf( dir, t ), pairs = [];
+      for ( const m of ids ) {
+        if ( ! isHard( m ) && ! here( m ) ) continue;
+        const P = self.parts.get( m ), oa = plus3( O( m ), flat );
+        for ( const b of isHard( m ) ? solidAll : keep ) { // (a bone: in no bone that stays; any part of the piece: not in the selected part)
+          if ( ids.has( b ) ) continue;
+          const B = self.parts.get( b ), ob = O( b ); let apart = false;
+          for ( let x = 0; x < 3 && ! apart; x ++ ) { const up = e[ x ] * liftHard; apart = P.min[ x ] + oa[ x ] + Math.min( 0, up ) > B.max[ x ] + ob[ x ] + 0.002 || B.min[ x ] + ob[ x ] > P.max[ x ] + oa[ x ] + Math.max( 0, up ) + 0.002; }
+          if ( ! apart ) pairs.push( [ m, b ] );
+        }
+      }
+      for ( let h = 0; h <= liftHard + 1e-9; h += liftStep ) {
+        const up = mul( e, h ); let hit = false;
+        for ( let x = 0; x < pairs.length && ! hit; x ++ ) { if ( due() ) { yield; mark = now(); } hit = self.hits( pairs[ x ][ 0 ], plus3( plus3( O( pairs[ x ][ 0 ] ), flat ), up ), pairs[ x ][ 1 ], O( pairs[ x ][ 1 ] ) ); }
+        if ( ! hit ) return [ h, false ];
+      }
+      return [ liftHard, true ];
+    };
+    const grow = function* ( ids0, pf, dir, from, h0 ) {
+      const ids = new Set( ids0 );
+      for ( const x of yield* hanging( ids ) ) for ( const y of idsOf( x ) ) if ( ! ids.has( y ) && ! pieceOf.has( y ) && ! mine.has( y ) ) ids.add( y );
+      let t = from, h = h0, over = false;
+      for ( let round = 0; round < 6; round ++ ) {
+        const t2 = yield* clearAt( [ ...ids ], dir, t, h );
+        if ( ! isFinite( t2 ) ) return null;
+        const l = yield* liftOff( ids, dir, t2 ), h2 = Math.max( h0, l[ 0 ] ); over = l[ 1 ];
+        if ( t2 === t && h2 === h ) break;
+        t = t2; h = h2;
+      }
+      // (still in a bone that stays, however far it comes forward: it goes on along its way to where it is in none,
+      // frontPerBad farther at most: a bone does not stop inside another)
+      if ( over ) for ( let s = t + farStep, most = Math.min( smax, t + Math.round( R.frontPerBad / c ) ); s <= most; s += farStep ) {
+        const l = yield* liftOff( ids, dir, s );
+        if ( l[ 1 ] ) continue;
+        const h2 = Math.max( h0, l[ 0 ] );
+        if ( ( yield* clearAt( [ ...ids ], dir, s, h2 ) ) !== s ) continue;
+        t = s; h = h2; over = false;
+        break;
+      }
+      return { ids: [ ...ids ], dir, t, h, v: vecOf( dir, t, h ), over, cost: t * c * pf( dir ) + R.frontPerLift * h + R.frontPerPart * ( ids.size - ids0.length ) + ( over ? R.frontPerBad : 0 ) };
+    };
+    const cells = ( G ) => G.list.reduce( ( a, U ) => a + U.n, 0 );
+    for ( const G of ( yield* joined( units.filter( ( U ) => U.hard ) ) ).sort( ( a, b ) => cells( b ) - cells( a ) ) ) {
+      const ids0 = G.list.flatMap( ( U ) => U.ids ).filter( ( k ) => ! pieceOf.has( k ) );
+      if ( ! ids0.length ) continue;
+      const pf = ( dir ) => G.list.reduce( ( a, U ) => Math.max( a, pref( U, dir ) ), 1 ), far = ( d ) => G.list.reduce( ( a, U ) => Math.max( a, U.ts[ d ] ), 0 );
+      // its ways: the ones that clear it soonest near its own line, and the ways of the pieces that go already
+      const ways = WAYS.map( ( dir, d ) => ( { dir, t: far( d ), s: far( d ) * pf( dir ) } ) ).filter( ( x ) => isFinite( x.t ) ).sort( ( a, b ) => a.s - b.s ).slice( 0, R.frontTries );
+      for ( const P of hardPieces ) { const q = yield* clearAt( ids0, P.dir, 1, P.h ); if ( isFinite( q ) && q <= P.t ) ways.unshift( { dir: P.dir, t: P.t, with: P } ); }
+      let best = null;
+      for ( const x of ways ) {
+        const g = yield* grow( ids0, pf, x.dir, x.t, x.with ? x.with.h : 0 );
+        if ( ! g ) continue;
+        g.with = x.with && g.t === x.with.t && Math.abs( g.h - x.with.h ) < 1e-9 ? x.with : null;
+        if ( g.with ) g.cost -= R.frontPiece; // (going with a piece that goes anyway is no new piece)
+        if ( ! best || g.cost < best.cost ) best = g;
+      }
+      if ( ! best ) { plan.left.push( ...ids0 ); continue; }
+      const P = best.with || { ids: [], dir: best.dir, t: best.t, h: best.h, v: best.v, over: 0 };
+      if ( ! best.with ) hardPieces.push( P );
+      if ( best.over ) P.over ++;
+      for ( const k of best.ids ) { P.ids.push( k ); pieceOf.set( k, P ); off.set( k, plus3( O( k ), P.v ) ); }
+    }
+
+    // ---- 2. what lies on a piece that goes, goes with it
+    const coversAt = ( ids, v ) => { const a = Math.round( dot( v, u ) / c ), b = Math.round( dot( v, w ) / c ), up = dot( v, e ); for ( const k of ids ) { const [ di, dj, dd ] = cellsOf( k ); if ( cover( k, di + a, dj + b, dd + up, 1 ) ) return true; } return false; };
+    const fixed = new Set();
+    if ( hardPieces.length ) for ( let round = 0; round < 6; round ++ ) {
+      const cands = new Set(); let any = false;
+      for ( const k of [ ...pieceOf.keys() ] ) for ( const n of yield* this._nearSteps( k ) ) if ( isSoft( n ) && here( n ) && ! pieceOf.has( n ) && ! mine.has( n ) && ! fixed.has( n ) ) cands.add( idsOf( n ) );
+      for ( const ids of cands ) {
+        if ( ids.some( ( k ) => pieceOf.has( k ) || mine.has( k ) || isHard( k ) ) ) continue;
+        if ( due() ) { yield; mark = now(); }
+        const by = new Map(); let stay = 0, bones = 0;
+        for ( const k of ids ) yield* this._nearSteps( k );
+        for ( const k of ids ) for ( const [ n, x ] of this.con( k ) ) {
+          if ( ids.includes( n ) || ! here( n ) ) continue;
+          if ( round === 0 && isSoft( n ) ) continue; // (first the bones decide)
+          if ( isHard( n ) ) bones += x;
+          const P = pieceOf.get( n );
+          if ( P ) by.set( P, ( by.get( P ) || 0 ) + x ); else stay += x;
+        }
+        let P = null, n = 0; for ( const [ Q, x ] of by ) if ( x > n ) { n = x; P = Q; }
+        if ( ! P || n <= stay ) { if ( round === 0 && bones > 0 ) for ( const k of ids ) fixed.add( k ); continue; } // (held by bones that stay: it stays, whatever its neighbours do)
+        // (it would stand in the way there, or in the selected part: it finds its own way below, or stays)
+        if ( coversAt( ids, P.v ) || ids.some( ( k ) => here( k ) && keep.some( ( b ) => this.hits( k, plus3( O( k ), P.v ), b, zero ) ) ) ) { for ( const k of ids ) fixed.add( k ); continue; }
+        for ( const k of ids ) { pieceOf.set( k, P ); P.ids.push( k ); off.set( k, plus3( O( k ), P.v ) ); }
+        any = true;
+      }
+      if ( ! any && round > 0 ) break;
+    }
+    for ( const P of hardPieces ) { plan.pieces.push( P.ids.slice() ); plan.went.push( { ids: P.ids.slice(), v: P.v.slice(), hard: P.ids.filter( isHard ).length, far: P.t * c, lift: P.h, over: P.over } ); }
+
+    // ---- 3. the soft parts in the way that did not go with a bone
+    const softGroups = yield* joined( units.filter( ( U ) => ! U.hard && ! U.ids.some( ( k ) => pieceOf.has( k ) ) ) );
+    const flying = new Set(); for ( const G of softGroups ) for ( const U of G.list ) for ( const k of U.ids ) flying.add( k );
+    // a part that would stand in something where it goes comes towards the eye, as far as puts its front before that:
+    // a thin sheet stays on the bone it slides over. Where frontLift is not enough for that (a thick muscle among
+    // others) it stays at its depth: nearer the eye it would only stand before more.
+    const liftAt = function* ( ids, dir, t ) {
+      const a = Math.round( t * dir[ 0 ] ), b = Math.round( t * dir[ 1 ] );
+      let i0 = Infinity, i1 = - Infinity, j0 = Infinity, j1 = - Infinity, dBack = Infinity;
+      const front = new Map(); // the part's own front, where it will stand
+      for ( const k of ids ) { const Q = proj( k ), [ di, dj, dd ] = cellsOf( k ); if ( ! Q ) continue; for ( let x = 0; x < Q.n; x ++ ) { const i = Q.I[ x ] + di + a, j = Q.J[ x ] + dj + b, q = K( i, j ), f = Q.hi[ x ] + dd, v = front.get( q ); if ( v === undefined || f > v ) front.set( q, f ); if ( i < i0 ) i0 = i; if ( i > i1 ) i1 = i; if ( j < j0 ) j0 = j; if ( j > j1 ) j1 = j; if ( Q.lo[ x ] + dd < dBack ) dBack = Q.lo[ x ] + dd; } }
+      const over = []; // the cells of what stays that lie under it: [ its own front, the other's back, the other's front ]
+      for ( const k of self.parts.keys() ) {
+        if ( flying.has( k ) || k === sel || ! here( k ) ) continue;
+        const bx = boxOf( k ), [ di, dj, dd ] = cellsOf( k );
+        if ( bx.i1 + di < i0 || bx.i0 + di > i1 || bx.j1 + dj < j0 || bx.j0 + dj > j1 || bx.d1 + dd < dBack ) continue;
+        if ( due() ) { yield; mark = now(); }
+        const Q = proj( k ); if ( ! Q ) continue;
+        for ( let x = 0; x < Q.n; x ++ ) { const f = front.get( K( Q.I[ x ] + di, Q.J[ x ] + dj ) ); if ( f !== undefined && Q.hi[ x ] + dd > dBack ) over.push( f, Q.lo[ x ] + dd, Q.hi[ x ] + dd ); }
+      }
+      const most = R.frontLift;
+      let h = 0;
+      for ( let again = true, n = 0; again && n < 12 && h < most; n ++ ) { again = false; for ( let x = 0; x < over.length; x += 3 ) if ( over[ x + 1 ] < over[ x ] + h - VOX && over[ x + 2 ] + VOX > over[ x ] + h ) { h = over[ x + 2 ] + VOX - over[ x ]; again = true; } }
+      return h > most ? 0 : h;
+    };
+    // a group on the way dir, from t cells out: how far it goes, how far each of its units comes forward, and whether
+    // it still lies in the selected part there
+    const settle = function* ( G, dir, t ) {
+      const hs = G.list.map( () => 0 );
+      for ( let n = 0; n < 6; n ++ ) {
+        let t2 = t;
+        for ( let x = 0; x < G.list.length; x ++ ) {
+          const U = G.list[ x ];
+          hs[ x ] = yield* liftAt( U.ids, dir, t );
+          let q = yield* clearAt( U.ids, dir, t, hs[ x ] );
+          // (nearer the eye it would hide the selected part from farther out: a thick muscle round a bone. It comes
+          // forward only where that does not send it farther aside than it comes forward)
+          if ( hs[ x ] > 0 && ( q - t ) * c > hs[ x ] ) { hs[ x ] = 0; q = yield* clearAt( U.ids, dir, t, 0 ); }
+          if ( isFinite( q ) ) t2 = Math.max( t2, q );
+        }
+        if ( t2 === t ) break;
+        t = t2;
+      }
+      // (Out of the way it may still lie in the selected part: a nerve slid along a muscle crosses it elsewhere, a
+      // ligament slid off a vertebra's arch ends in its body. It goes on along its way to where it is in none of it,
+      // frontPerBad farther at most.)
+      const inSel = ( s ) => G.list.some( ( U, x ) => { const v = vecOf( dir, s, hs[ x ] ); return U.ids.some( ( k ) => here( k ) && keep.some( ( b ) => self.hits( k, plus3( O( k ), v ), b, zero ) ) ); } );
+      let bad = inSel( t );
+      if ( bad ) for ( let s = t + farStep, most = Math.min( smax, t + Math.round( R.frontPerBad / c ) ); s <= most; s += farStep ) {
+        if ( due() ) { yield; mark = now(); }
+        if ( inSel( s ) ) continue;
+        let clear = true;
+        for ( let x = 0; x < G.list.length && clear; x ++ ) clear = ( yield* clearAt( G.list[ x ].ids, dir, s, hs[ x ] ) ) === s;
+        if ( ! clear ) continue;
+        t = s; bad = false;
+        break;
+      }
+      return { dir, t, hs, bad };
+    };
+    for ( const G of softGroups ) {
+      let at = yield* settle( G, WAYS[ G.d ], G.t );
+      // (in the selected part on that way, as far as it may go: the next best ways are tried, frontTries of them, and
+      // one is taken that frees it no farther out than that. Else it stays on its own way: a part of the far side,
+      // seen through the body, would fly off to get out of a muscle it lies under.)
+      if ( at.bad ) {
+        const most = at.t + Math.round( R.frontPerBad / c );
+        const ways = WAYS.map( ( dir, d ) => { let t = 0, sum = 0; for ( const U of G.list ) { if ( U.ts[ d ] > t ) t = U.ts[ d ]; sum += U.ids.length * pref( U, dir ); } return { d, t, cost: t * sum }; } ).filter( ( x ) => x.d !== G.d && x.t <= most ).sort( ( a, b ) => a.cost - b.cost ).slice( 0, R.frontTries );
+        for ( const x of ways ) { const q = yield* settle( G, WAYS[ x.d ], x.t ); if ( ! q.bad && q.t <= most ) { at = q; break; } }
+      }
+      const { dir, t, hs } = at;
+      G.list.forEach( ( U, x ) => { const v = vecOf( dir, t, hs[ x ] ); for ( const k of U.ids ) off.set( k, plus3( O( k ), v ) ); } );
+      plan.pieces.push( G.list.flatMap( ( U ) => U.ids ) ); plan.went.push( { ids: G.list.flatMap( ( U ) => U.ids ), v: vecOf( dir, t ), hard: 0, far: t * c, lift: Math.max( 0, ...hs ), over: 0 } );
+    }
+    for ( const [ k, o ] of off ) if ( len( o ) > 1e-6 ) { plan.to.set( k, o.slice() ); plan.kind.set( k, blocks.has( idsOf( k ) ) ? 'front' : pieceOf.has( k ) ? 'with' : 'open' ); }
+    // (the plan's units, as the other plans have them: what went by one offset; a spread that goes on from where the
+    // parts stand reads them, see planFrom)
+    const byWay = new Map();
+    for ( const [ k, o ] of plan.to ) { const q = o.map( ( x ) => Math.round( x * 1e6 ) ).join(); if ( ! byWay.has( q ) ) byWay.set( q, { key: k, ids: [], v: o.slice(), kind: plan.kind.get( k ), rank: 1, wall: false, far: false } ); byWay.get( q ).ids.push( k ); }
+    plan.units = [ ...byWay.values() ];
+    // the rail: the free way of the selected part, for her own hand (its set way out, else the longest, towards the
+    // eye first), as in _goAside; only the parts whose boxes are within its reach are asked
+    const t1 = now(), R0 = this.rulesOf( sel ), L = clamp( R0.railK * S.R, R0.railMin, R0.railMax ), given = this.out.get( sel ) || null, onMid = this.onMid( sel );
+    const reach = [ ...this.parts.keys() ].filter( ( k ) => { if ( k === sel ) return false; const p = this.parts.get( k ), o = O( k ); for ( let x = 0; x < 3; x ++ ) if ( p.min[ x ] + o[ x ] > S.max[ x ] + L + LAX || S.min[ x ] - L - LAX > p.max[ x ] + o[ x ] ) return false; return true; } );
+    const ahead = onMid && this.mid ? unit( e.map( ( x, k ) => ( k === this.mid.axis ? 0 : x ) ) ) || e : e;
+    let rail = null;
+    for ( const d of [ ...( given ? [ given ] : [] ), ...DIRS.filter( ( x ) => ! onMid || Math.abs( x[ this.mid.axis ] ) < 1e-9 ).sort( ( a, b ) => dot( b, ahead ) - dot( a, ahead ) ) ] ) {
+      const most = Math.min( L, this.sideRoom( sel, zero, d ) );
+      let t = 0;
+      while ( t + R0.railStep <= most + 1e-9 ) {
+        const v = mul( d, t + R0.railStep );
+        let hit = false;
+        for ( let x = 0; x < reach.length && ! hit; x ++ ) { if ( due() ) { yield; mark = now(); } hit = this.hits( sel, v, reach[ x ], O( reach[ x ] ) ); }
+        if ( hit ) break;
+        t += R0.railStep;
+      }
+      const n = t >= most - R0.railStep ? most : t;
+      if ( n >= R0.railShort - 1e-9 && ( ! rail || n > rail.len + 1e-9 ) ) rail = { dir: d.slice(), len: n };
+      if ( rail && rail.len >= L - 1e-9 ) break;
+    }
+    if ( rail ) { plan.rails.push( rail ); plan.boxed = false; plan.way = { dir: rail.dir, given: rail.dir.every( ( x, k ) => !! given && x === given[ k ] ), blockers: [], tried: 1 }; }
+    plan.ms.rails = now() - t1;
+    // what is left in front of the selected part (a share of what it shows): the little things that each hide too little to go
+    const hid = new Set();
+    for ( const k of this.parts.keys() ) {
+      if ( mine.has( k ) || ! here( k ) ) continue;
+      const [ di, dj, dd ] = cellsOf( k ), b = boxOf( k );
+      if ( b.i1 + di < si0 - 1 || b.i0 + di > si1 + 1 || b.j1 + dj < sj0 - 1 || b.j0 + dj > sj1 + 1 || b.d1 + dd < sBack ) continue;
+      if ( due() ) { yield; mark = now(); }
+      const P = proj( k ); if ( ! P ) continue;
+      for ( let x = 0; x < P.n; x ++ ) { const q = K( P.I[ x ] + di, P.J[ x ] + dj ), s = own.get( q ); if ( s !== undefined && P.hi[ x ] + dd > s + 2 * VOX ) hid.add( q ); }
+    }
+    plan.over = own.size ? hid.size / own.size : 0;
+    plan.ms.total = now() - t0;
+    return plan;
   }
 
   // The other parts go aside. The selected part stays where it is. Every other part (a group of
@@ -1545,6 +2088,8 @@ export class SpreadWorld {
   hits( a, va, b, vb ) {
     const rx = va[ 0 ] - vb[ 0 ], ry = va[ 1 ] - vb[ 1 ], rz = va[ 2 ] - vb[ 2 ];
     if ( rx === 0 && ry === 0 && rz === 0 ) return false;
+    // (a view of several layers: two parts whose boxes are well apart there are not asked for their solids)
+    if ( this.R.front > 0 ) { const P = this.parts.get( a ), Q = this.parts.get( b ), d = LAX; if ( P.min[ 0 ] + rx > Q.max[ 0 ] + d || Q.min[ 0 ] > P.max[ 0 ] + rx + d || P.min[ 1 ] + ry > Q.max[ 1 ] + d || Q.min[ 1 ] > P.max[ 1 ] + ry + d || P.min[ 2 ] + rz > Q.max[ 2 ] + d || Q.min[ 2 ] > P.max[ 2 ] + rz + d ) return false; }
     const A = this.solid( a ), B = this.solid( b );
     if ( ! A || ! B ) return false;
     const h = A.h;
@@ -1581,14 +2126,22 @@ export class SpreadWorld {
   }
 
   // the parts that touch the part id
-  near( id ) {
+  near( id ) { return this._near.get( id ) || run( this._nearSteps( id ) ); }
+
+  // near as steps: a generator that yields after every part it had to look at closely (a broad muscle has
+  // dozens of neighbours, and each may need its solid made first); its value is the list
+  *_nearSteps( id ) {
     let n = this._near.get( id );
     if ( n ) return n;
     n = [];
-    const A = this.solid( id ), con = new Map();
+    const A = this.solid( id ), con = new Map(), P = this.parts.get( id ), lax = this.R.front > 0;
     if ( A ) for ( const k of this.parts.keys() ) {
+      // (a view of several layers: a part whose box is well off this one's is not asked for its solid, so that a
+      // pick does not wait for the solids of the whole body)
+      if ( lax && k !== id && ! nearBoxes( P, this.parts.get( k ), LAX ) ) continue;
       const B = k !== id && this.solid( k );
       if ( B && touching( A, B ) ) { n.push( k ); con.set( k, Math.max( 1, overlap( A, B ) + overlap( B, A ) ) ); }
+      if ( B ) yield;
     }
     this._near.set( id, n );
     this._con.set( id, con );
@@ -1767,7 +2320,7 @@ export class SpreadWorld {
   //   not asked against each other (optional; none by default).
   planFrom( sel, pos, again = false, hold = null ) {
     const t0 = now(), base = this.planned( sel ), R = this.rulesOf( sel ), step = R.railStep, zero = [ 0, 0, 0 ], S = this.parts.get( sel );
-    const ids = [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) );
+    const ids = this.R.front > 0 ? [ ...this.parts.keys() ] : [ ...this.parts.keys() ].filter( ( k ) => this.solid( k ) ); // (several layers: see hits)
     const v = new Map(), ver = new Map(), moved = new Set();
     const at = ( k ) => v.get( k ) || zero, bt = ( k ) => ( k === sel ? zero : base.to.get( k ) || zero );
     const plus = ( a, b ) => [ a[ 0 ] + b[ 0 ], a[ 1 ] + b[ 1 ], a[ 2 ] + b[ 2 ] ];
@@ -1874,7 +2427,7 @@ export class SpreadWorld {
   free( sel, off, pos ) {
     const zero = [ 0, 0, 0 ], g = this.groupOf.get( sel );
     for ( const k of this.parts.keys() ) {
-      if ( k === sel || ! this._solid.get( k ) ) continue;
+      if ( k === sel || ( ! ( this.R.front > 0 ) && ! this._solid.get( k ) ) ) continue; // (several layers: a solid is made when the boxes are near, see hits)
       if ( g && g === this.groupOf.get( k ) && ( g.base === sel || g.base === k ) ) continue;
       if ( this.hits( sel, off, k, pos.get( k ) || zero ) ) return false;
     }

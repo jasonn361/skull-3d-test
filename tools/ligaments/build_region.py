@@ -29,7 +29,7 @@ ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 D = importlib.import_module('data_' + sys.argv[1])
 MID, BR = D.MID, D.BONES_REGION
-from tones import tone
+from tones import classes, dress
 CODED = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']
 
 
@@ -134,9 +134,9 @@ for p in sorted(report['parts'], key=lambda p: (order[key_of(p['id'])[0]], p['id
         vi, en, alt = e['vi'], e['en'], list(e.get('alt', []))
         draft = e.get('draft', not e.get('src'))
     gi = next(i for i, (r, gs) in enumerate(D.TREE.items()) for g in gs if key in g[3])
-    parts.append({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': side, 'en': cap(en), 'vi': cap(vi),
-                  'color': old_colour.get(pid) or CODED[(gi * 2 + order[key]) % len(CODED)], 'natural': tone(pid), 'material': 'ligament',
-                  'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
+    parts.append(dress({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': side, 'en': cap(en), 'vi': cap(vi),
+                  'color': old_colour.get(pid) or CODED[(gi * 2 + order[key]) % len(CODED)], 'natural': None, 'material': 'ligament',
+                  'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}))
     if key in done:
         continue
     done.add(key)
@@ -205,7 +205,7 @@ write(f'models/{MID}/manifest.json', {
     'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
     'orientation': bman.get('orientation'), 'bbox': lv['full']['bbox'],
     'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
-    'classes': {'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
+    'classes': classes(parts),
     'parts': parts, 'vertex_data': report.get('vertex_data'), 'licence': bman.get('licence'), 'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0}})
 for f, body in (('landmarks.json', {'version': 1, 'section': MID, 'units': 'm', 'frame': 'manifest', 'landmarks': []}),

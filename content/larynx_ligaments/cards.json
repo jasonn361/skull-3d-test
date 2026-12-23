@@ -1,1 +1,1133 @@
-{"version":1,"cards":[{"id":"lig.cricothyroid_capsule","type":"ligament","names":{"vi":"bao khớp nhẫn giáp","vi_alt":[],"en":"capsule of the cricothyroid joint","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: bao khớp bọc khớp nhẫn giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.","en":"Attachments: the capsule surrounds the cricothyroid joint, between the inferior horn of the thyroid cartilage and the side of the cricoid cartilage.","facts_in_text":["f.l.cricothyroid_capsule.o"]},{"vi":"Chức năng: khớp cho sụn giáp nghiêng trên sụn nhẫn, làm thay đổi độ căng và độ dài của nếp thanh âm.","en":"Function: the joint lets the thyroid cartilage tilt on the cricoid, changing the tension and length of the vocal folds.","facts_in_text":["f.l.cricothyroid_capsule.a"]}],"extra":[]}},{"id":"lig.ceratocricoid","type":"ligament","names":{"vi":"dây chằng sừng nhẫn","vi_alt":[],"en":"ceratocricoid ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.","en":"Attachments: the ceratocricoid ligament is three small bands on each side, in front of, beside and behind the cricothyroid joint, from the edges of the inferior horn of the thyroid cartilage to the side and the back of the cricoid cartilage.","facts_in_text":["f.l.ceratocricoid.o"]},{"vi":"Chức năng: dây chằng tăng cường bao khớp nhẫn giáp và hạn chế hai sụn trượt lên nhau.","en":"Function: it strengthens the capsule of the cricothyroid joint and limits how far the two cartilages slide on each other.","facts_in_text":["f.l.ceratocricoid.a"]}],"extra":[]}},{"id":"lig.cricoarytenoid_capsule","type":"ligament","names":{"vi":"bao khớp nhẫn phễu","vi_alt":[],"en":"capsule of the cricoarytenoid joint","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: bao khớp bọc khớp nhẫn phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.","en":"Attachments: the capsule surrounds the cricoarytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage.","facts_in_text":["f.l.cricoarytenoid_capsule.o"]},{"vi":"Chức năng: khớp cho sụn phễu xoay và trượt, làm mở và khép nếp thanh âm.","en":"Function: the joint lets the arytenoid rotate and glide, opening and closing the vocal folds.","facts_in_text":["f.l.cricoarytenoid_capsule.a"]}],"extra":[]}},{"id":"lig.thyrohyoid_membrane","type":"ligament","names":{"vi":"màng giáp móng","vi_alt":[],"en":"thyrohyoid membrane","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: màng giáp móng đi từ bờ trên sụn giáp tới xương móng (bờ trên mặt sau thân và sừng lớn).","en":"Attachments: the thyrohyoid membrane runs from the upper border of the thyroid cartilage to the hyoid bone (the upper margin of the back of its body and greater horns).","facts_in_text":["f.l.thyrohyoid_membrane.o"]},{"vi":"Chức năng: phần bên mỏng của màng có bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên xuyên qua.","en":"Function: its thinner side parts are pierced by the superior laryngeal vessels and the internal branch of the superior laryngeal nerve.","facts_in_text":["f.l.thyrohyoid_membrane.a"]}],"extra":[]}},{"id":"lig.quadrangular_membrane","type":"ligament","names":{"vi":"màng tứ giác","vi_alt":[],"en":"quadrangular membrane","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: màng tứ giác căng giữa bờ bên sụn nắp (và góc sụn giáp) ở phía trước với sụn phễu ở phía sau.","en":"Attachments: the quadrangular membrane runs between the lateral margin of the epiglottis (and the thyroid angle) in front and the arytenoid cartilage behind.","facts_in_text":["f.l.quadrangular_membrane.o"]},{"vi":"Chức năng: bờ dưới tự do của màng dày lên tạo thành dây chằng tiền đình.","en":"Function: its free lower edge is thickened to form the vestibular ligament.","facts_in_text":["f.l.quadrangular_membrane.a"]}],"extra":[]}},{"id":"lig.conus_elasticus","type":"ligament","names":{"vi":"nón đàn hồi","vi_alt":["màng nhẫn thanh âm"],"en":"conus elasticus","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: nón đàn hồi đi từ bờ trên sụn nhẫn lên tới dây chằng thanh âm, phía trước bám vào sụn giáp, phía sau bám vào mỏm thanh âm sụn phễu.","en":"Attachments: the conus elasticus runs from the upper border of the cricoid cartilage up to the vocal ligament, attached in front to the thyroid cartilage and behind to the vocal process of the arytenoid.","facts_in_text":["f.l.conus_elasticus.o"]},{"vi":"Chức năng: bờ trên tự do của nón dày lên tạo thành dây chằng thanh âm.","en":"Function: its free upper edge is thickened to form the vocal ligament.","facts_in_text":["f.l.conus_elasticus.a"]}],"extra":[]}},{"id":"lig.median_thyrohyoid","type":"ligament","names":{"vi":"dây chằng giáp móng giữa","vi_alt":[],"en":"median thyrohyoid ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng giáp móng giữa là phần dày ở giữa của màng giáp móng, giữa sụn giáp và thân xương móng.","en":"Attachments: the median thyrohyoid ligament is the thick middle part of the thyrohyoid membrane, between the thyroid cartilage and the body of the hyoid bone.","facts_in_text":["f.l.median_thyrohyoid.o"]},{"vi":"Chức năng: đây là phần dày nhất của màng giáp móng.","en":"Function: it is the thickest part of the thyrohyoid membrane.","facts_in_text":["f.l.median_thyrohyoid.a"]}],"extra":[]}},{"id":"lig.lateral_thyrohyoid","type":"ligament","names":{"vi":"dây chằng giáp móng bên","vi_alt":[],"en":"lateral thyrohyoid ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng giáp móng bên là bờ sau dày lên của màng giáp móng, đi từ đầu sừng trên sụn giáp tới đầu sừng lớn xương móng.","en":"Attachments: the lateral thyrohyoid ligament is the thickened back edge of the thyrohyoid membrane, from the tip of the superior horn of the thyroid cartilage to the end of the greater horn of the hyoid bone.","facts_in_text":["f.l.lateral_thyrohyoid.o"]},{"vi":"Chức năng: trong dây chằng thường có một nhân sụn nhỏ là sụn thóc.","en":"Function: it often contains a small cartilage nodule, the triticeal cartilage.","facts_in_text":["f.l.lateral_thyrohyoid.a"]}],"extra":[]}},{"id":"lig.median_cricothyroid","type":"ligament","names":{"vi":"dây chằng nhẫn giáp","vi_alt":[],"en":"median cricothyroid ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng nhẫn giáp là phần trước dày của nón đàn hồi, nối cung sụn nhẫn với bờ dưới sụn giáp.","en":"Attachments: the median cricothyroid ligament is the thick front part of the cricothyroid ligament, joining the arch of the cricoid cartilage to the lower border of the thyroid cartilage.","facts_in_text":["f.l.median_cricothyroid.o"]},{"vi":"Chức năng: đây là màng được rạch khi mở màng nhẫn giáp cấp cứu để khai thông đường thở.","en":"Function: it is the membrane cut in an emergency cricothyrotomy to open the airway.","facts_in_text":["f.l.median_cricothyroid.a"]}],"extra":[]}},{"id":"lig.vestibular","type":"ligament","names":{"vi":"dây chằng tiền đình","vi_alt":[],"en":"vestibular ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng tiền đình đi từ mặt trong góc sụn giáp tới mặt trước ngoài sụn phễu, ở trên mỏm thanh âm một chút.","en":"Attachments: the vestibular ligament runs from the inner side of the thyroid angle to the anterolateral surface of the arytenoid cartilage, a little above the vocal process.","facts_in_text":["f.l.vestibular.o"]},{"vi":"Chức năng: được niêm mạc phủ, dây chằng tạo thành nếp tiền đình (dây thanh giả).","en":"Function: covered with mucous membrane it forms the vestibular fold (the false vocal cord).","facts_in_text":["f.l.vestibular.a"]}],"extra":[]}},{"id":"lig.vocal","type":"ligament","names":{"vi":"dây chằng thanh âm","vi_alt":[],"en":"vocal ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng thanh âm đi từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu.","en":"Attachments: the vocal ligament runs from the inner side of the thyroid angle to the vocal process of the arytenoid cartilage.","facts_in_text":["f.l.vocal.o"]},{"vi":"Chức năng: được niêm mạc phủ, dây chằng tạo thành nếp thanh âm, rung lên để phát ra tiếng.","en":"Function: covered with mucous membrane it forms the vocal fold, which vibrates to make the voice.","facts_in_text":["f.l.vocal.a"]}],"extra":[]}},{"id":"lig.thyroepiglottic","type":"ligament","names":{"vi":"dây chằng giáp nắp","vi_alt":[],"en":"thyroepiglottic ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng giáp nắp nối cuống sụn nắp với mặt trong sụn giáp.","en":"Attachments: the thyroepiglottic ligament joins the stalk of the epiglottis to the inner surface of the thyroid cartilage.","facts_in_text":["f.l.thyroepiglottic.o"]},{"vi":"Chức năng: dây chằng giữ đầu dưới sụn nắp vào sụn giáp.","en":"Function: it holds the lower end of the epiglottis to the thyroid cartilage.","facts_in_text":["f.l.thyroepiglottic.a"]}],"extra":[]}},{"id":"lig.hyoepiglottic","type":"ligament","names":{"vi":"dây chằng móng nắp","vi_alt":[],"en":"hyoepiglottic ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng móng nắp nối mặt trước sụn nắp với bờ trên thân xương móng.","en":"Attachments: the hyoepiglottic ligament joins the front surface of the epiglottis to the upper border of the body of the hyoid bone.","facts_in_text":["f.l.hyoepiglottic.o"]},{"vi":"Chức năng: khi soi thanh quản trực tiếp, nâng đáy lưỡi sẽ kéo sụn nắp ra trước qua dây chằng này.","en":"Function: in direct laryngoscopy, lifting the base of the tongue pulls the epiglottis forward through this ligament.","facts_in_text":["f.l.hyoepiglottic.a"]}],"extra":[]}},{"id":"lig.cricotracheal","type":"ligament","names":{"vi":"dây chằng nhẫn khí quản","vi_alt":[],"en":"cricotracheal ligament","vi_draft":true},"home":"larynx","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng nhẫn khí quản nối bờ dưới sụn nhẫn với bờ trên vòng sụn khí quản thứ nhất.","en":"Attachments: the cricotracheal ligament joins the lower border of the cricoid cartilage to the upper border of the first tracheal ring.","facts_in_text":["f.l.cricotracheal.o"]},{"vi":"Chức năng: dây chằng nối thanh quản với khí quản.","en":"Function: it joins the larynx to the trachea.","facts_in_text":["f.l.cricotracheal.a"]}],"extra":[]}},{"id":"lg_larynx_joints","type":"group","names":{"vi":"Các khớp thanh quản","vi_alt":[],"en":"Joints of the larynx","vi_draft":false},"home":"larynx","also":[],"text":{"core":[],"extra":[]}},{"id":"lg_larynx_membranes","type":"group","names":{"vi":"Các màng thanh quản","vi_alt":[],"en":"Membranes of the larynx","vi_draft":false},"home":"larynx","also":[],"text":{"core":[],"extra":[]}},{"id":"lg_larynx_ligaments","type":"group","names":{"vi":"Các dây chằng thanh quản","vi_alt":[],"en":"Ligaments of the larynx","vi_draft":false},"home":"larynx","also":[],"text":{"core":[],"extra":[]}},{"id":"lig.cricothyroid_capsule.attachment_larynx.cricoid_cartilage","type":"landmark","part":"lig.cricothyroid_capsule","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám bao khớp nhẫn giáp vào sụn nhẫn","vi_alt":[],"en":"attachment of capsule of the cricothyroid joint to the cricoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.cricothyroid_capsule.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.cricothyroid_capsule","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám bao khớp nhẫn giáp vào sụn giáp","vi_alt":[],"en":"attachment of capsule of the cricothyroid joint to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.ceratocricoid.attachment_larynx.cricoid_cartilage","type":"landmark","part":"lig.ceratocricoid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng sừng nhẫn vào sụn nhẫn","vi_alt":[],"en":"attachment of ceratocricoid ligament to the cricoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.ceratocricoid.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.ceratocricoid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng sừng nhẫn vào sụn giáp","vi_alt":[],"en":"attachment of ceratocricoid ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.cricoarytenoid_capsule.attachment_larynx.arytenoid_cartilage","type":"landmark","part":"lig.cricoarytenoid_capsule","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám bao khớp nhẫn phễu vào sụn phễu","vi_alt":[],"en":"attachment of capsule of the cricoarytenoid joint to the arytenoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.cricoarytenoid_capsule.attachment_larynx.cricoid_cartilage","type":"landmark","part":"lig.cricoarytenoid_capsule","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám bao khớp nhẫn phễu vào sụn nhẫn","vi_alt":[],"en":"attachment of capsule of the cricoarytenoid joint to the cricoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.thyrohyoid_membrane.attachment_hyoid_bone","type":"landmark","part":"lig.thyrohyoid_membrane","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám màng giáp móng vào xương móng","vi_alt":[],"en":"attachment of thyrohyoid membrane to the hyoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.thyrohyoid_membrane.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.thyrohyoid_membrane","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám màng giáp móng vào sụn giáp","vi_alt":[],"en":"attachment of thyrohyoid membrane to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.quadrangular_membrane.attachment_larynx.arytenoid_cartilage","type":"landmark","part":"lig.quadrangular_membrane","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám màng tứ giác vào sụn phễu","vi_alt":[],"en":"attachment of quadrangular membrane to the arytenoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.quadrangular_membrane.attachment_larynx.epiglottis","type":"landmark","part":"lig.quadrangular_membrane","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám màng tứ giác vào sụn nắp thanh môn","vi_alt":[],"en":"attachment of quadrangular membrane to the epiglottis","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.quadrangular_membrane.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.quadrangular_membrane","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám màng tứ giác vào sụn giáp","vi_alt":[],"en":"attachment of quadrangular membrane to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.conus_elasticus.attachment_larynx.cricoid_cartilage","type":"landmark","part":"lig.conus_elasticus","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám nón đàn hồi vào sụn nhẫn","vi_alt":[],"en":"attachment of conus elasticus to the cricoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.conus_elasticus.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.conus_elasticus","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám nón đàn hồi vào sụn giáp","vi_alt":[],"en":"attachment of conus elasticus to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.median_thyrohyoid.attachment_hyoid_bone","type":"landmark","part":"lig.median_thyrohyoid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng giáp móng giữa vào xương móng","vi_alt":[],"en":"attachment of median thyrohyoid ligament to the hyoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.median_thyrohyoid.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.median_thyrohyoid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng giáp móng giữa vào sụn giáp","vi_alt":[],"en":"attachment of median thyrohyoid ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.lateral_thyrohyoid.attachment_hyoid_bone","type":"landmark","part":"lig.lateral_thyrohyoid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng giáp móng bên vào xương móng","vi_alt":[],"en":"attachment of lateral thyrohyoid ligament to the hyoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.lateral_thyrohyoid.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.lateral_thyrohyoid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng giáp móng bên vào sụn giáp","vi_alt":[],"en":"attachment of lateral thyrohyoid ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.median_cricothyroid.attachment_larynx.cricoid_cartilage","type":"landmark","part":"lig.median_cricothyroid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng nhẫn giáp vào sụn nhẫn","vi_alt":[],"en":"attachment of median cricothyroid ligament to the cricoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.median_cricothyroid.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.median_cricothyroid","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng nhẫn giáp vào sụn giáp","vi_alt":[],"en":"attachment of median cricothyroid ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.vestibular.attachment_larynx.arytenoid_cartilage","type":"landmark","part":"lig.vestibular","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng tiền đình vào sụn phễu","vi_alt":[],"en":"attachment of vestibular ligament to the arytenoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.vestibular.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.vestibular","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng tiền đình vào sụn giáp","vi_alt":[],"en":"attachment of vestibular ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.vocal.attachment_larynx.arytenoid_cartilage","type":"landmark","part":"lig.vocal","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng thanh âm vào sụn phễu","vi_alt":[],"en":"attachment of vocal ligament to the arytenoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.vocal.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.vocal","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng thanh âm vào sụn giáp","vi_alt":[],"en":"attachment of vocal ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.thyroepiglottic.attachment_larynx.epiglottis","type":"landmark","part":"lig.thyroepiglottic","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng giáp nắp vào sụn nắp thanh môn","vi_alt":[],"en":"attachment of thyroepiglottic ligament to the epiglottis","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.thyroepiglottic.attachment_larynx.thyroid_cartilage","type":"landmark","part":"lig.thyroepiglottic","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng giáp nắp vào sụn giáp","vi_alt":[],"en":"attachment of thyroepiglottic ligament to the thyroid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.hyoepiglottic.attachment_hyoid_bone","type":"landmark","part":"lig.hyoepiglottic","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng móng nắp vào xương móng","vi_alt":[],"en":"attachment of hyoepiglottic ligament to the hyoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.hyoepiglottic.attachment_larynx.epiglottis","type":"landmark","part":"lig.hyoepiglottic","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng móng nắp vào sụn nắp thanh môn","vi_alt":[],"en":"attachment of hyoepiglottic ligament to the epiglottis","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.cricotracheal.attachment_larynx.cricoid_cartilage","type":"landmark","part":"lig.cricotracheal","kind":"area","depth":"core","regions":["larynx"],"names":{"vi":"chỗ bám dây chằng nhẫn khí quản vào sụn nhẫn","vi_alt":[],"en":"attachment of cricotracheal ligament to the cricoid cartilage","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"}]}
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "lig.cricothyroid_capsule",
+   "type": "ligament",
+   "names": {
+    "vi": "bao khớp nhẫn giáp",
+    "vi_alt": [],
+    "en": "capsule of the cricothyroid joint",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: bao khớp bọc khớp nhẫn giáp, giữa sừng dưới sụn giáp và mặt bên sụn nhẫn.",
+      "en": "Attachments: the capsule surrounds the cricothyroid joint, between the inferior horn of the thyroid cartilage and the side of the cricoid cartilage.",
+      "facts_in_text": [
+       "f.l.cricothyroid_capsule.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: khớp cho sụn giáp nghiêng trên sụn nhẫn, làm thay đổi độ căng và độ dài của nếp thanh âm.",
+      "en": "Function: the joint lets the thyroid cartilage tilt on the cricoid, changing the tension and length of the vocal folds.",
+      "facts_in_text": [
+       "f.l.cricothyroid_capsule.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.ceratocricoid",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng sừng nhẫn",
+    "vi_alt": [],
+    "en": "ceratocricoid ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng sừng nhẫn gồm ba dải nhỏ ở mỗi bên, nằm phía trước, phía bên và phía sau khớp nhẫn giáp, đi từ các bờ của sừng dưới sụn giáp tới mặt bên và mặt sau sụn nhẫn.",
+      "en": "Attachments: the ceratocricoid ligament is three small bands on each side, in front of, beside and behind the cricothyroid joint, from the edges of the inferior horn of the thyroid cartilage to the side and the back of the cricoid cartilage.",
+      "facts_in_text": [
+       "f.l.ceratocricoid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng tăng cường bao khớp nhẫn giáp và hạn chế hai sụn trượt lên nhau.",
+      "en": "Function: it strengthens the capsule of the cricothyroid joint and limits how far the two cartilages slide on each other.",
+      "facts_in_text": [
+       "f.l.ceratocricoid.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule",
+   "type": "ligament",
+   "names": {
+    "vi": "bao khớp nhẫn phễu",
+    "vi_alt": [],
+    "en": "capsule of the cricoarytenoid joint",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: bao khớp bọc khớp nhẫn phễu, giữa đáy sụn phễu và bờ trên mảnh sụn nhẫn.",
+      "en": "Attachments: the capsule surrounds the cricoarytenoid joint, between the base of the arytenoid cartilage and the upper border of the lamina of the cricoid cartilage.",
+      "facts_in_text": [
+       "f.l.cricoarytenoid_capsule.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: khớp cho sụn phễu xoay và trượt, làm mở và khép nếp thanh âm.",
+      "en": "Function: the joint lets the arytenoid rotate and glide, opening and closing the vocal folds.",
+      "facts_in_text": [
+       "f.l.cricoarytenoid_capsule.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.thyrohyoid_membrane",
+   "type": "ligament",
+   "names": {
+    "vi": "màng giáp móng",
+    "vi_alt": [],
+    "en": "thyrohyoid membrane",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: màng giáp móng đi từ bờ trên sụn giáp tới xương móng (bờ trên mặt sau thân và sừng lớn).",
+      "en": "Attachments: the thyrohyoid membrane runs from the upper border of the thyroid cartilage to the hyoid bone (the upper margin of the back of its body and greater horns).",
+      "facts_in_text": [
+       "f.l.thyrohyoid_membrane.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: phần bên mỏng của màng có bó mạch thanh quản trên và nhánh trong thần kinh thanh quản trên xuyên qua.",
+      "en": "Function: its thinner side parts are pierced by the superior laryngeal vessels and the internal branch of the superior laryngeal nerve.",
+      "facts_in_text": [
+       "f.l.thyrohyoid_membrane.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.quadrangular_membrane",
+   "type": "ligament",
+   "names": {
+    "vi": "màng tứ giác",
+    "vi_alt": [],
+    "en": "quadrangular membrane",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: màng tứ giác căng giữa bờ bên sụn nắp (và góc sụn giáp) ở phía trước với sụn phễu ở phía sau.",
+      "en": "Attachments: the quadrangular membrane runs between the lateral margin of the epiglottis (and the thyroid angle) in front and the arytenoid cartilage behind.",
+      "facts_in_text": [
+       "f.l.quadrangular_membrane.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: bờ dưới tự do của màng dày lên tạo thành dây chằng tiền đình.",
+      "en": "Function: its free lower edge is thickened to form the vestibular ligament.",
+      "facts_in_text": [
+       "f.l.quadrangular_membrane.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.conus_elasticus",
+   "type": "ligament",
+   "names": {
+    "vi": "nón đàn hồi",
+    "vi_alt": [
+     "màng nhẫn thanh âm"
+    ],
+    "en": "conus elasticus",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: nón đàn hồi đi từ bờ trên sụn nhẫn lên tới dây chằng thanh âm, phía trước bám vào sụn giáp, phía sau bám vào mỏm thanh âm sụn phễu.",
+      "en": "Attachments: the conus elasticus runs from the upper border of the cricoid cartilage up to the vocal ligament, attached in front to the thyroid cartilage and behind to the vocal process of the arytenoid.",
+      "facts_in_text": [
+       "f.l.conus_elasticus.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: bờ trên tự do của nón dày lên tạo thành dây chằng thanh âm.",
+      "en": "Function: its free upper edge is thickened to form the vocal ligament.",
+      "facts_in_text": [
+       "f.l.conus_elasticus.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.median_thyrohyoid",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng giáp móng giữa",
+    "vi_alt": [],
+    "en": "median thyrohyoid ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng giáp móng giữa là phần dày ở giữa của màng giáp móng, giữa sụn giáp và thân xương móng.",
+      "en": "Attachments: the median thyrohyoid ligament is the thick middle part of the thyrohyoid membrane, between the thyroid cartilage and the body of the hyoid bone.",
+      "facts_in_text": [
+       "f.l.median_thyrohyoid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: đây là phần dày nhất của màng giáp móng.",
+      "en": "Function: it is the thickest part of the thyrohyoid membrane.",
+      "facts_in_text": [
+       "f.l.median_thyrohyoid.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.lateral_thyrohyoid",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng giáp móng bên",
+    "vi_alt": [],
+    "en": "lateral thyrohyoid ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng giáp móng bên là bờ sau dày lên của màng giáp móng, đi từ đầu sừng trên sụn giáp tới đầu sừng lớn xương móng.",
+      "en": "Attachments: the lateral thyrohyoid ligament is the thickened back edge of the thyrohyoid membrane, from the tip of the superior horn of the thyroid cartilage to the end of the greater horn of the hyoid bone.",
+      "facts_in_text": [
+       "f.l.lateral_thyrohyoid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: trong dây chằng thường có một nhân sụn nhỏ là sụn thóc.",
+      "en": "Function: it often contains a small cartilage nodule, the triticeal cartilage.",
+      "facts_in_text": [
+       "f.l.lateral_thyrohyoid.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.median_cricothyroid",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng nhẫn giáp",
+    "vi_alt": [],
+    "en": "median cricothyroid ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng nhẫn giáp là phần trước dày của nón đàn hồi, nối cung sụn nhẫn với bờ dưới sụn giáp.",
+      "en": "Attachments: the median cricothyroid ligament is the thick front part of the cricothyroid ligament, joining the arch of the cricoid cartilage to the lower border of the thyroid cartilage.",
+      "facts_in_text": [
+       "f.l.median_cricothyroid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: đây là màng được rạch khi mở màng nhẫn giáp cấp cứu để khai thông đường thở.",
+      "en": "Function: it is the membrane cut in an emergency cricothyrotomy to open the airway.",
+      "facts_in_text": [
+       "f.l.median_cricothyroid.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.vestibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng tiền đình",
+    "vi_alt": [],
+    "en": "vestibular ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng tiền đình đi từ mặt trong góc sụn giáp tới mặt trước ngoài sụn phễu, ở trên mỏm thanh âm một chút.",
+      "en": "Attachments: the vestibular ligament runs from the inner side of the thyroid angle to the anterolateral surface of the arytenoid cartilage, a little above the vocal process.",
+      "facts_in_text": [
+       "f.l.vestibular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: được niêm mạc phủ, dây chằng tạo thành nếp tiền đình (dây thanh giả).",
+      "en": "Function: covered with mucous membrane it forms the vestibular fold (the false vocal cord).",
+      "facts_in_text": [
+       "f.l.vestibular.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.vocal",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng thanh âm",
+    "vi_alt": [],
+    "en": "vocal ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng thanh âm đi từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu.",
+      "en": "Attachments: the vocal ligament runs from the inner side of the thyroid angle to the vocal process of the arytenoid cartilage.",
+      "facts_in_text": [
+       "f.l.vocal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: được niêm mạc phủ, dây chằng tạo thành nếp thanh âm, rung lên để phát ra tiếng.",
+      "en": "Function: covered with mucous membrane it forms the vocal fold, which vibrates to make the voice.",
+      "facts_in_text": [
+       "f.l.vocal.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.thyroepiglottic",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng giáp nắp",
+    "vi_alt": [],
+    "en": "thyroepiglottic ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng giáp nắp nối cuống sụn nắp với mặt trong sụn giáp.",
+      "en": "Attachments: the thyroepiglottic ligament joins the stalk of the epiglottis to the inner surface of the thyroid cartilage.",
+      "facts_in_text": [
+       "f.l.thyroepiglottic.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng giữ đầu dưới sụn nắp vào sụn giáp.",
+      "en": "Function: it holds the lower end of the epiglottis to the thyroid cartilage.",
+      "facts_in_text": [
+       "f.l.thyroepiglottic.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.hyoepiglottic",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng móng nắp",
+    "vi_alt": [],
+    "en": "hyoepiglottic ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng móng nắp nối mặt trước sụn nắp với bờ trên thân xương móng.",
+      "en": "Attachments: the hyoepiglottic ligament joins the front surface of the epiglottis to the upper border of the body of the hyoid bone.",
+      "facts_in_text": [
+       "f.l.hyoepiglottic.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: khi soi thanh quản trực tiếp, nâng đáy lưỡi sẽ kéo sụn nắp ra trước qua dây chằng này.",
+      "en": "Function: in direct laryngoscopy, lifting the base of the tongue pulls the epiglottis forward through this ligament.",
+      "facts_in_text": [
+       "f.l.hyoepiglottic.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.cricotracheal",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng nhẫn khí quản",
+    "vi_alt": [],
+    "en": "cricotracheal ligament",
+    "vi_draft": true
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng nhẫn khí quản nối bờ dưới sụn nhẫn với bờ trên vòng sụn khí quản thứ nhất.",
+      "en": "Attachments: the cricotracheal ligament joins the lower border of the cricoid cartilage to the upper border of the first tracheal ring.",
+      "facts_in_text": [
+       "f.l.cricotracheal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng nối thanh quản với khí quản.",
+      "en": "Function: it joins the larynx to the trachea.",
+      "facts_in_text": [
+       "f.l.cricotracheal.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lg_larynx_joints",
+   "type": "group",
+   "names": {
+    "vi": "Các khớp thanh quản",
+    "vi_alt": [],
+    "en": "Joints of the larynx",
+    "vi_draft": false
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lg_larynx_membranes",
+   "type": "group",
+   "names": {
+    "vi": "Các màng thanh quản",
+    "vi_alt": [],
+    "en": "Membranes of the larynx",
+    "vi_draft": false
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lg_larynx_ligaments",
+   "type": "group",
+   "names": {
+    "vi": "Các dây chằng thanh quản",
+    "vi_alt": [],
+    "en": "Ligaments of the larynx",
+    "vi_draft": false
+   },
+   "home": "larynx",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.cricothyroid_capsule.attachment_larynx.cricoid_cartilage",
+   "type": "landmark",
+   "part": "lig.cricothyroid_capsule",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám bao khớp nhẫn giáp vào sụn nhẫn",
+    "vi_alt": [],
+    "en": "attachment of capsule of the cricothyroid joint to the cricoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.cricothyroid_capsule.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.cricothyroid_capsule",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám bao khớp nhẫn giáp vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of capsule of the cricothyroid joint to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.ceratocricoid.attachment_larynx.cricoid_cartilage",
+   "type": "landmark",
+   "part": "lig.ceratocricoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng sừng nhẫn vào sụn nhẫn",
+    "vi_alt": [],
+    "en": "attachment of ceratocricoid ligament to the cricoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.ceratocricoid.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.ceratocricoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng sừng nhẫn vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of ceratocricoid ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule.attachment_larynx.arytenoid_cartilage",
+   "type": "landmark",
+   "part": "lig.cricoarytenoid_capsule",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám bao khớp nhẫn phễu vào sụn phễu",
+    "vi_alt": [],
+    "en": "attachment of capsule of the cricoarytenoid joint to the arytenoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.cricoarytenoid_capsule.attachment_larynx.cricoid_cartilage",
+   "type": "landmark",
+   "part": "lig.cricoarytenoid_capsule",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám bao khớp nhẫn phễu vào sụn nhẫn",
+    "vi_alt": [],
+    "en": "attachment of capsule of the cricoarytenoid joint to the cricoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.thyrohyoid_membrane.attachment_hyoid_bone",
+   "type": "landmark",
+   "part": "lig.thyrohyoid_membrane",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám màng giáp móng vào xương móng",
+    "vi_alt": [],
+    "en": "attachment of thyrohyoid membrane to the hyoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.thyrohyoid_membrane.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.thyrohyoid_membrane",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám màng giáp móng vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of thyrohyoid membrane to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.quadrangular_membrane.attachment_larynx.arytenoid_cartilage",
+   "type": "landmark",
+   "part": "lig.quadrangular_membrane",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám màng tứ giác vào sụn phễu",
+    "vi_alt": [],
+    "en": "attachment of quadrangular membrane to the arytenoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.quadrangular_membrane.attachment_larynx.epiglottis",
+   "type": "landmark",
+   "part": "lig.quadrangular_membrane",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám màng tứ giác vào sụn nắp thanh môn",
+    "vi_alt": [],
+    "en": "attachment of quadrangular membrane to the epiglottis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.quadrangular_membrane.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.quadrangular_membrane",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám màng tứ giác vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of quadrangular membrane to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.conus_elasticus.attachment_larynx.cricoid_cartilage",
+   "type": "landmark",
+   "part": "lig.conus_elasticus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám nón đàn hồi vào sụn nhẫn",
+    "vi_alt": [],
+    "en": "attachment of conus elasticus to the cricoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.conus_elasticus.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.conus_elasticus",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám nón đàn hồi vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of conus elasticus to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.median_thyrohyoid.attachment_hyoid_bone",
+   "type": "landmark",
+   "part": "lig.median_thyrohyoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng giáp móng giữa vào xương móng",
+    "vi_alt": [],
+    "en": "attachment of median thyrohyoid ligament to the hyoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.median_thyrohyoid.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.median_thyrohyoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng giáp móng giữa vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of median thyrohyoid ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.lateral_thyrohyoid.attachment_hyoid_bone",
+   "type": "landmark",
+   "part": "lig.lateral_thyrohyoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng giáp móng bên vào xương móng",
+    "vi_alt": [],
+    "en": "attachment of lateral thyrohyoid ligament to the hyoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.lateral_thyrohyoid.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.lateral_thyrohyoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng giáp móng bên vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of lateral thyrohyoid ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.median_cricothyroid.attachment_larynx.cricoid_cartilage",
+   "type": "landmark",
+   "part": "lig.median_cricothyroid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng nhẫn giáp vào sụn nhẫn",
+    "vi_alt": [],
+    "en": "attachment of median cricothyroid ligament to the cricoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.median_cricothyroid.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.median_cricothyroid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng nhẫn giáp vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of median cricothyroid ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.vestibular.attachment_larynx.arytenoid_cartilage",
+   "type": "landmark",
+   "part": "lig.vestibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng tiền đình vào sụn phễu",
+    "vi_alt": [],
+    "en": "attachment of vestibular ligament to the arytenoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.vestibular.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.vestibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng tiền đình vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of vestibular ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.vocal.attachment_larynx.arytenoid_cartilage",
+   "type": "landmark",
+   "part": "lig.vocal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng thanh âm vào sụn phễu",
+    "vi_alt": [],
+    "en": "attachment of vocal ligament to the arytenoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.vocal.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.vocal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng thanh âm vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of vocal ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.thyroepiglottic.attachment_larynx.epiglottis",
+   "type": "landmark",
+   "part": "lig.thyroepiglottic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng giáp nắp vào sụn nắp thanh môn",
+    "vi_alt": [],
+    "en": "attachment of thyroepiglottic ligament to the epiglottis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.thyroepiglottic.attachment_larynx.thyroid_cartilage",
+   "type": "landmark",
+   "part": "lig.thyroepiglottic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng giáp nắp vào sụn giáp",
+    "vi_alt": [],
+    "en": "attachment of thyroepiglottic ligament to the thyroid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.hyoepiglottic.attachment_hyoid_bone",
+   "type": "landmark",
+   "part": "lig.hyoepiglottic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng móng nắp vào xương móng",
+    "vi_alt": [],
+    "en": "attachment of hyoepiglottic ligament to the hyoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.hyoepiglottic.attachment_larynx.epiglottis",
+   "type": "landmark",
+   "part": "lig.hyoepiglottic",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng móng nắp vào sụn nắp thanh môn",
+    "vi_alt": [],
+    "en": "attachment of hyoepiglottic ligament to the epiglottis",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.cricotracheal.attachment_larynx.cricoid_cartilage",
+   "type": "landmark",
+   "part": "lig.cricotracheal",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "larynx"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng nhẫn khí quản vào sụn nhẫn",
+    "vi_alt": [],
+    "en": "attachment of cricotracheal ligament to the cricoid cartilage",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  }
+ ]
+}

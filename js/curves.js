@@ -28,6 +28,8 @@ export class LandmarkCurves {
     this.shown = new Map();   // id -> { group, mat, ink, level, picks }
     this.display = { part: null, ids: [], selected: null, colours: null };
     this.ray = new THREE.Raycaster();
+    // every line is drawn with one plain program, which went with the last line shown: this material keeps it
+    if ( this.byId.size ) viewer.ahead?.add( new THREE.MeshBasicMaterial( { toneMapped: false } ), { normal: 3, uv: 2 } );
     viewer.on( 'level', () => this._rebuild() );
   }
 

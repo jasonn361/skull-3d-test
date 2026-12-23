@@ -31,14 +31,15 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch đùi cấp máu cho cơ may, cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.",
-      "en": "The femoral artery supplies sartorius, rectus femoris, vastus lateralis, vastus medialis and vastus intermedius.",
+      "vi": "Động mạch đùi cấp máu cho cơ may, cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong, cơ rộng giữa và cơ khớp gối.",
+      "en": "The femoral artery supplies sartorius, rectus femoris, vastus lateralis, vastus medialis, vastus intermedius and articularis genus.",
       "facts_in_text": [
        "f.lower_limb_vessels.supply.sartorius.femoral",
        "f.lower_limb_vessels.supply.rectus_femoris.femoral",
        "f.lower_limb_vessels.supply.vastus_lateralis.femoral",
        "f.lower_limb_vessels.supply.vastus_medialis.femoral",
-       "f.lower_limb_vessels.supply.vastus_intermedius.femoral"
+       "f.lower_limb_vessels.supply.vastus_intermedius.femoral",
+       "f.lower_limb_vessels.supply.articularis_genus.femoral"
       ]
      },
      {
@@ -1143,7 +1144,7 @@
       ]
      },
      {
-      "vi": "Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ giạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.",
+      "vi": "Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ dạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.",
       "en": "The medial plantar artery runs forwards along the medial side of the foot, at first under abductor hallucis and then between it and flexor digitorum brevis; it supplies the medial part of the sole.",
       "facts_in_text": [
        "f.lower_limb_vessels.artery_medial_plantar.function"
@@ -1152,7 +1153,7 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch gan chân trong cấp máu cho cơ giạng ngón chân cái, cơ gấp các ngón chân ngắn và cơ gấp ngón chân cái ngắn.",
+      "vi": "Động mạch gan chân trong cấp máu cho cơ dạng ngón chân cái, cơ gấp các ngón chân ngắn và cơ gấp ngón chân cái ngắn.",
       "en": "The medial plantar artery supplies abductor hallucis, flexor digitorum brevis and flexor hallucis brevis.",
       "facts_in_text": [
        "f.lower_limb_vessels.supply.abductor_hallucis.medial_plantar",
@@ -1193,7 +1194,7 @@
     ],
     "extra": [
      {
-      "vi": "Động mạch gan chân ngoài cấp máu cho cơ giạng ngón chân út, cơ vuông gan chân và cơ gấp ngón chân út ngắn.",
+      "vi": "Động mạch gan chân ngoài cấp máu cho cơ dạng ngón chân út, cơ vuông gan chân và cơ gấp ngón chân út ngắn.",
       "en": "The lateral plantar artery supplies abductor digiti minimi, quadratus plantae and flexor digiti minimi brevis.",
       "facts_in_text": [
        "f.lower_limb_vessels.supply.abductor_digiti_minimi.lateral_plantar",

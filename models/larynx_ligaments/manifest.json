@@ -94,7 +94,7 @@
    "en": "Capsule of the cricothyroid joint",
    "vi": "Bao khớp nhẫn giáp",
    "color": "#73B79A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Cricothyroid joint capsule (built).l",
    "triangles": {
@@ -128,7 +128,7 @@
    "en": "Capsule of the cricothyroid joint",
    "vi": "Bao khớp nhẫn giáp",
    "color": "#73B79A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Cricothyroid joint capsule (built).r",
    "triangles": {
@@ -162,7 +162,7 @@
    "en": "Ceratocricoid ligament",
    "vi": "Dây chằng sừng nhẫn",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Ceratocricoid ligament (refit).l",
    "triangles": {
@@ -196,7 +196,7 @@
    "en": "Ceratocricoid ligament",
    "vi": "Dây chằng sừng nhẫn",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Ceratocricoid ligament (refit).r",
    "triangles": {
@@ -230,7 +230,7 @@
    "en": "Capsule of the cricoarytenoid joint",
    "vi": "Bao khớp nhẫn phễu",
    "color": "#3F8C70",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Crico-arytenoid joint capsule (built).l",
    "triangles": {
@@ -264,7 +264,7 @@
    "en": "Capsule of the cricoarytenoid joint",
    "vi": "Bao khớp nhẫn phễu",
    "color": "#3F8C70",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Crico-arytenoid joint capsule (built).r",
    "triangles": {
@@ -298,7 +298,7 @@
    "en": "Thyrohyoid membrane",
    "vi": "Màng giáp móng",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Quadrangular membrane.r, Quadrangular membrane.l",
    "triangles": {
@@ -332,7 +332,7 @@
    "en": "Quadrangular membrane",
    "vi": "Màng tứ giác",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Quadrangular membrane (built).l",
    "triangles": {
@@ -366,7 +366,7 @@
    "en": "Quadrangular membrane",
    "vi": "Màng tứ giác",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Quadrangular membrane (built).r",
    "triangles": {
@@ -400,7 +400,7 @@
    "en": "Conus elasticus",
    "vi": "Nón đàn hồi",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Cricopharyngeal ligament.r, Cricopharyngeal ligament.l",
    "triangles": {
@@ -434,7 +434,7 @@
    "en": "Median thyrohyoid ligament",
    "vi": "Dây chằng giáp móng giữa",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Median thyrohyoid ligament",
    "triangles": {
@@ -468,7 +468,7 @@
    "en": "Lateral thyrohyoid ligament",
    "vi": "Dây chằng giáp móng bên",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral thyrohyoid ligament (built).l",
    "triangles": {
@@ -502,7 +502,7 @@
    "en": "Lateral thyrohyoid ligament",
    "vi": "Dây chằng giáp móng bên",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral thyrohyoid ligament (built).r",
    "triangles": {
@@ -536,7 +536,7 @@
    "en": "Median cricothyroid ligament",
    "vi": "Dây chằng nhẫn giáp",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Median cricothyroid ligament",
    "triangles": {
@@ -570,7 +570,7 @@
    "en": "Vestibular ligament",
    "vi": "Dây chằng tiền đình",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Vestibular ligament (built).l",
    "triangles": {
@@ -604,7 +604,7 @@
    "en": "Vestibular ligament",
    "vi": "Dây chằng tiền đình",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Vestibular ligament (built).r",
    "triangles": {
@@ -638,7 +638,7 @@
    "en": "Vocal ligament",
    "vi": "Dây chằng thanh âm",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Vocal ligament (built).l",
    "triangles": {
@@ -672,7 +672,7 @@
    "en": "Vocal ligament",
    "vi": "Dây chằng thanh âm",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Vocal ligament (built).r",
    "triangles": {
@@ -706,7 +706,7 @@
    "en": "Thyroepiglottic ligament",
    "vi": "Dây chằng giáp nắp",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Thyro-epiglottic ligament (built)",
    "triangles": {
@@ -740,7 +740,7 @@
    "en": "Hyoepiglottic ligament",
    "vi": "Dây chằng móng nắp",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Hyo-epiglottic ligament (built)",
    "triangles": {
@@ -774,7 +774,7 @@
    "en": "Cricotracheal ligament",
    "vi": "Dây chằng nhẫn khí quản",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Cricotracheal ligament (built)",
    "triangles": {

@@ -1,1 +1,546 @@
-{"version":1,"cards":[{"id":"lig.tmj_capsule","type":"ligament","names":{"vi":"bao khớp (khớp thái dương – hàm dưới)","vi_alt":[],"en":"capsule of the TMJ","vi_draft":false},"home":"facial_skeleton","also":[],"text":{"core":[{"vi":"Chỗ bám: bao khớp bám từ bờ hõm hàm dưới, bọc quanh củ khớp xương thái dương và bám vào cổ xương hàm dưới.","en":"Attachments: the capsule starts at the edges of the mandibular fossa, surrounds the articular tubercle of the temporal bone and attaches to the neck of the mandible.","facts_in_text":["f.l.tmj_capsule.o"]},{"vi":"Chức năng: bao khớp lỏng nên hàm dưới có thể trượt ra trước; phần ngoài của bao dày lên tạo thành dây chằng ngoài.","en":"Function: it is loose, so the jaw can glide forward; its outer part thickens into the lateral ligament.","facts_in_text":["f.l.tmj_capsule.a"]}],"extra":[]}},{"id":"lig.tmj_disc","type":"ligament","names":{"vi":"đĩa khớp (khớp thái dương – hàm dưới)","vi_alt":[],"en":"articular disc of the TMJ","vi_draft":false},"home":"facial_skeleton","also":[],"text":{"core":[{"vi":"Chỗ bám: đĩa khớp nằm giữa chỏm xương hàm dưới và hõm hàm dưới; bờ đĩa dính vào bao khớp.","en":"Attachments: the articular disc lies between the head of the mandible and the mandibular fossa; its edges are joined to the capsule.","facts_in_text":["f.l.tmj_disc.o"]},{"vi":"Chức năng: đĩa khớp chia khớp thành ổ khớp trên và ổ khớp dưới, mỗi ổ có màng hoạt dịch riêng.","en":"Function: it divides the joint into an upper and a lower cavity, each with its own synovial membrane.","facts_in_text":["f.l.tmj_disc.a"]}],"extra":[]}},{"id":"lig.lateral_temporomandibular","type":"ligament","names":{"vi":"dây chằng ngoài","vi_alt":["dây chằng thái dương hàm","dây chằng bên"],"en":"lateral (temporomandibular) ligament","vi_draft":false},"home":"facial_skeleton","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng ngoài là phần dày lên ở mặt ngoài bao khớp, đi từ củ khớp tới cổ xương hàm dưới.","en":"Attachments: the lateral ligament is the thickened outer part of the capsule, running from the articular tubercle to the neck of the mandible.","facts_in_text":["f.l.lateral_temporomandibular.o"]},{"vi":"Chức năng: dây chằng tăng cường phía ngoài khớp và góp phần ngăn trật khớp ra sau.","en":"Function: it strengthens the joint on the outer side and helps prevent the jaw dislocating backwards.","facts_in_text":["f.l.lateral_temporomandibular.a"]}],"extra":[]}},{"id":"lig.sphenomandibular","type":"ligament","names":{"vi":"dây chằng bướm – hàm dưới","vi_alt":["dây chằng bướm hàm"],"en":"sphenomandibular ligament","vi_draft":false},"home":"facial_skeleton","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng bướm – hàm dưới đi từ gai xương bướm tới lưỡi xương hàm dưới, ở phía trong khớp.","en":"Attachments: the sphenomandibular ligament runs from the spine of the sphenoid bone to the lingula of the mandible, on the inner side of the joint.","facts_in_text":["f.l.sphenomandibular.o"]},{"vi":"Chức năng: dây chằng nằm ở phía trong khớp, tách rời bao khớp, là dây chằng phụ (ngoài bao) của khớp.","en":"Function: it lies on the inner side of the joint, apart from the capsule, and is an accessory (extrinsic) ligament of the joint.","facts_in_text":["f.l.sphenomandibular.a"]}],"extra":[]}},{"id":"lig.stylomandibular","type":"ligament","names":{"vi":"dây chằng trâm – hàm dưới","vi_alt":["dây chằng trâm hàm"],"en":"stylomandibular ligament","vi_draft":false},"home":"facial_skeleton","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng trâm – hàm dưới đi từ mỏm trâm xương thái dương tới góc và bờ sau xương hàm dưới.","en":"Attachments: the stylomandibular ligament runs from the styloid process of the temporal bone to the angle and back border of the mandible.","facts_in_text":["f.l.stylomandibular.o"]},{"vi":"Chức năng: dây chằng là một dải mạc dày lên, chỉ là dây chằng phụ (ngoài bao) của khớp.","en":"Function: it is a thickened band of fascia and only an accessory (extrinsic) ligament of the joint.","facts_in_text":["f.l.stylomandibular.a"]}],"extra":[]}},{"id":"lig.pterygospinous","type":"ligament","names":{"vi":"dây chằng chân bướm – gai","vi_alt":[],"en":"pterygospinous ligament","vi_draft":true},"home":"neurocranium","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng chân bướm – gai đi từ bờ sau mảnh ngoài chân bướm tới gai xương bướm.","en":"Attachments: the pterygospinous ligament runs from the back border of the lateral pterygoid plate to the spine of the sphenoid bone.","facts_in_text":["f.l.pterygospinous.o"]},{"vi":"Chức năng: dây chằng đôi khi cốt hóa; khi đó nó khép một lỗ cho các nhánh của thần kinh hàm dưới đi tới các cơ nhai.","en":"Function: it sometimes turns to bone; it then closes a foramen through which branches of the mandibular nerve pass to the chewing muscles.","facts_in_text":["f.l.pterygospinous.a"]}],"extra":[]}},{"id":"lig.stylohyoid","type":"ligament","names":{"vi":"dây chằng trâm – móng","vi_alt":["dây chằng trâm móng"],"en":"stylohyoid ligament","vi_draft":false},"home":"neck","also":[],"text":{"core":[{"vi":"Chỗ bám: dây chằng trâm – móng đi từ đỉnh mỏm trâm xương thái dương tới sừng bé xương móng.","en":"Attachments: the stylohyoid ligament runs from the tip of the styloid process of the temporal bone to the lesser horn of the hyoid bone.","facts_in_text":["f.l.stylohyoid.o"]},{"vi":"Chức năng: dây chằng góp phần treo xương móng và là nguyên ủy của những thớ cao nhất của cơ khít hầu giữa.","en":"Function: it helps hang the hyoid bone and gives origin to the highest fibres of the middle pharyngeal constrictor.","facts_in_text":["f.l.stylohyoid.a"]}],"extra":[]}},{"id":"lgg.temporomandibular","type":"group","names":{"vi":"Khớp thái dương – hàm dưới","vi_alt":[],"en":"Temporomandibular joint","vi_draft":false},"home":"facial_skeleton","also":[],"text":{"core":[],"extra":[]}},{"id":"lig.tmj_capsule.attachment_mandible","type":"landmark","part":"lig.tmj_capsule","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám bao khớp (khớp thái dương – hàm dưới) vào xương hàm dưới","vi_alt":[],"en":"attachment of capsule of the TMJ to the mandible","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.tmj_capsule.attachment_temporal_bone","type":"landmark","part":"lig.tmj_capsule","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám bao khớp (khớp thái dương – hàm dưới) vào xương thái dương","vi_alt":[],"en":"attachment of capsule of the TMJ to the temporal bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.tmj_disc.attachment_mandible","type":"landmark","part":"lig.tmj_disc","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám đĩa khớp (khớp thái dương – hàm dưới) vào xương hàm dưới","vi_alt":[],"en":"attachment of articular disc of the TMJ to the mandible","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.tmj_disc.attachment_temporal_bone","type":"landmark","part":"lig.tmj_disc","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám đĩa khớp (khớp thái dương – hàm dưới) vào xương thái dương","vi_alt":[],"en":"attachment of articular disc of the TMJ to the temporal bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.lateral_temporomandibular.attachment_mandible","type":"landmark","part":"lig.lateral_temporomandibular","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám dây chằng ngoài vào xương hàm dưới","vi_alt":[],"en":"attachment of lateral (temporomandibular) ligament to the mandible","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.lateral_temporomandibular.attachment_temporal_bone","type":"landmark","part":"lig.lateral_temporomandibular","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám dây chằng ngoài vào xương thái dương","vi_alt":[],"en":"attachment of lateral (temporomandibular) ligament to the temporal bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.sphenomandibular.attachment_mandible","type":"landmark","part":"lig.sphenomandibular","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám dây chằng bướm – hàm dưới vào xương hàm dưới","vi_alt":[],"en":"attachment of sphenomandibular ligament to the mandible","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.sphenomandibular.attachment_sphenoid_bone","type":"landmark","part":"lig.sphenomandibular","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám dây chằng bướm – hàm dưới vào xương bướm","vi_alt":[],"en":"attachment of sphenomandibular ligament to the sphenoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.stylomandibular.attachment_mandible","type":"landmark","part":"lig.stylomandibular","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám dây chằng trâm – hàm dưới vào xương hàm dưới","vi_alt":[],"en":"attachment of stylomandibular ligament to the mandible","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.stylomandibular.attachment_temporal_bone","type":"landmark","part":"lig.stylomandibular","kind":"area","depth":"core","regions":["facial_skeleton"],"names":{"vi":"chỗ bám dây chằng trâm – hàm dưới vào xương thái dương","vi_alt":[],"en":"attachment of stylomandibular ligament to the temporal bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.pterygospinous.attachment_sphenoid_bone","type":"landmark","part":"lig.pterygospinous","kind":"area","depth":"core","regions":["neurocranium"],"names":{"vi":"chỗ bám dây chằng chân bướm – gai vào xương bướm","vi_alt":[],"en":"attachment of pterygospinous ligament to the sphenoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.stylohyoid.attachment_hyoid_bone","type":"landmark","part":"lig.stylohyoid","kind":"area","depth":"core","regions":["neck"],"names":{"vi":"chỗ bám dây chằng trâm – móng vào xương móng","vi_alt":[],"en":"attachment of stylohyoid ligament to the hyoid bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"},{"id":"lig.stylohyoid.attachment_temporal_bone","type":"landmark","part":"lig.stylohyoid","kind":"area","depth":"core","regions":["neck"],"names":{"vi":"chỗ bám dây chằng trâm – móng vào xương thái dương","vi_alt":[],"en":"attachment of stylohyoid ligament to the temporal bone","vi_draft":false},"text":{"core":[],"extra":[]},"facts":[],"source":"made by tools/soft_landmarks/build.py","found_by":"contact"}]}
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "lig.tmj_capsule",
+   "type": "ligament",
+   "names": {
+    "vi": "bao khớp (khớp thái dương – hàm dưới)",
+    "vi_alt": [],
+    "en": "capsule of the TMJ",
+    "vi_draft": false
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: bao khớp bám từ bờ hõm hàm dưới, bọc quanh củ khớp xương thái dương và bám vào cổ xương hàm dưới.",
+      "en": "Attachments: the capsule starts at the edges of the mandibular fossa, surrounds the articular tubercle of the temporal bone and attaches to the neck of the mandible.",
+      "facts_in_text": [
+       "f.l.tmj_capsule.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: bao khớp lỏng nên hàm dưới có thể trượt ra trước; phần ngoài của bao dày lên tạo thành dây chằng ngoài.",
+      "en": "Function: it is loose, so the jaw can glide forward; its outer part thickens into the lateral ligament.",
+      "facts_in_text": [
+       "f.l.tmj_capsule.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.tmj_disc",
+   "type": "ligament",
+   "names": {
+    "vi": "đĩa khớp (khớp thái dương – hàm dưới)",
+    "vi_alt": [],
+    "en": "articular disc of the TMJ",
+    "vi_draft": false
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: đĩa khớp nằm giữa chỏm xương hàm dưới và hõm hàm dưới; bờ đĩa dính vào bao khớp.",
+      "en": "Attachments: the articular disc lies between the head of the mandible and the mandibular fossa; its edges are joined to the capsule.",
+      "facts_in_text": [
+       "f.l.tmj_disc.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: đĩa khớp chia khớp thành ổ khớp trên và ổ khớp dưới, mỗi ổ có màng hoạt dịch riêng.",
+      "en": "Function: it divides the joint into an upper and a lower cavity, each with its own synovial membrane.",
+      "facts_in_text": [
+       "f.l.tmj_disc.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.lateral_temporomandibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng ngoài",
+    "vi_alt": [
+     "dây chằng thái dương hàm",
+     "dây chằng bên"
+    ],
+    "en": "lateral (temporomandibular) ligament",
+    "vi_draft": false
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng ngoài là phần dày lên ở mặt ngoài bao khớp, đi từ củ khớp tới cổ xương hàm dưới.",
+      "en": "Attachments: the lateral ligament is the thickened outer part of the capsule, running from the articular tubercle to the neck of the mandible.",
+      "facts_in_text": [
+       "f.l.lateral_temporomandibular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng tăng cường phía ngoài khớp và góp phần ngăn trật khớp ra sau.",
+      "en": "Function: it strengthens the joint on the outer side and helps prevent the jaw dislocating backwards.",
+      "facts_in_text": [
+       "f.l.lateral_temporomandibular.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.sphenomandibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng bướm – hàm dưới",
+    "vi_alt": [
+     "dây chằng bướm hàm"
+    ],
+    "en": "sphenomandibular ligament",
+    "vi_draft": false
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng bướm – hàm dưới đi từ gai xương bướm tới lưỡi xương hàm dưới, ở phía trong khớp.",
+      "en": "Attachments: the sphenomandibular ligament runs from the spine of the sphenoid bone to the lingula of the mandible, on the inner side of the joint.",
+      "facts_in_text": [
+       "f.l.sphenomandibular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng nằm ở phía trong khớp, tách rời bao khớp, là dây chằng phụ (ngoài bao) của khớp.",
+      "en": "Function: it lies on the inner side of the joint, apart from the capsule, and is an accessory (extrinsic) ligament of the joint.",
+      "facts_in_text": [
+       "f.l.sphenomandibular.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.stylomandibular",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng trâm – hàm dưới",
+    "vi_alt": [
+     "dây chằng trâm hàm"
+    ],
+    "en": "stylomandibular ligament",
+    "vi_draft": false
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng trâm – hàm dưới đi từ mỏm trâm xương thái dương tới góc và bờ sau xương hàm dưới.",
+      "en": "Attachments: the stylomandibular ligament runs from the styloid process of the temporal bone to the angle and back border of the mandible.",
+      "facts_in_text": [
+       "f.l.stylomandibular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng là một dải mạc dày lên, chỉ là dây chằng phụ (ngoài bao) của khớp.",
+      "en": "Function: it is a thickened band of fascia and only an accessory (extrinsic) ligament of the joint.",
+      "facts_in_text": [
+       "f.l.stylomandibular.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.pterygospinous",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng chân bướm – gai",
+    "vi_alt": [],
+    "en": "pterygospinous ligament",
+    "vi_draft": true
+   },
+   "home": "neurocranium",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng chân bướm – gai đi từ bờ sau mảnh ngoài chân bướm tới gai xương bướm.",
+      "en": "Attachments: the pterygospinous ligament runs from the back border of the lateral pterygoid plate to the spine of the sphenoid bone.",
+      "facts_in_text": [
+       "f.l.pterygospinous.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng đôi khi cốt hóa; khi đó nó khép một lỗ cho các nhánh của thần kinh hàm dưới đi tới các cơ nhai.",
+      "en": "Function: it sometimes turns to bone; it then closes a foramen through which branches of the mandibular nerve pass to the chewing muscles.",
+      "facts_in_text": [
+       "f.l.pterygospinous.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.stylohyoid",
+   "type": "ligament",
+   "names": {
+    "vi": "dây chằng trâm – móng",
+    "vi_alt": [
+     "dây chằng trâm móng"
+    ],
+    "en": "stylohyoid ligament",
+    "vi_draft": false
+   },
+   "home": "neck",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Chỗ bám: dây chằng trâm – móng đi từ đỉnh mỏm trâm xương thái dương tới sừng bé xương móng.",
+      "en": "Attachments: the stylohyoid ligament runs from the tip of the styloid process of the temporal bone to the lesser horn of the hyoid bone.",
+      "facts_in_text": [
+       "f.l.stylohyoid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: dây chằng góp phần treo xương móng và là nguyên ủy của những thớ cao nhất của cơ khít hầu giữa.",
+      "en": "Function: it helps hang the hyoid bone and gives origin to the highest fibres of the middle pharyngeal constrictor.",
+      "facts_in_text": [
+       "f.l.stylohyoid.a"
+      ]
+     }
+    ],
+    "extra": []
+   }
+  },
+  {
+   "id": "lgg.temporomandibular",
+   "type": "group",
+   "names": {
+    "vi": "Khớp thái dương – hàm dưới",
+    "vi_alt": [],
+    "en": "Temporomandibular joint",
+    "vi_draft": false
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "lig.tmj_capsule.attachment_mandible",
+   "type": "landmark",
+   "part": "lig.tmj_capsule",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám bao khớp (khớp thái dương – hàm dưới) vào xương hàm dưới",
+    "vi_alt": [],
+    "en": "attachment of capsule of the TMJ to the mandible",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.tmj_capsule.attachment_temporal_bone",
+   "type": "landmark",
+   "part": "lig.tmj_capsule",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám bao khớp (khớp thái dương – hàm dưới) vào xương thái dương",
+    "vi_alt": [],
+    "en": "attachment of capsule of the TMJ to the temporal bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.tmj_disc.attachment_mandible",
+   "type": "landmark",
+   "part": "lig.tmj_disc",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám đĩa khớp (khớp thái dương – hàm dưới) vào xương hàm dưới",
+    "vi_alt": [],
+    "en": "attachment of articular disc of the TMJ to the mandible",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.tmj_disc.attachment_temporal_bone",
+   "type": "landmark",
+   "part": "lig.tmj_disc",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám đĩa khớp (khớp thái dương – hàm dưới) vào xương thái dương",
+    "vi_alt": [],
+    "en": "attachment of articular disc of the TMJ to the temporal bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.lateral_temporomandibular.attachment_mandible",
+   "type": "landmark",
+   "part": "lig.lateral_temporomandibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng ngoài vào xương hàm dưới",
+    "vi_alt": [],
+    "en": "attachment of lateral (temporomandibular) ligament to the mandible",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.lateral_temporomandibular.attachment_temporal_bone",
+   "type": "landmark",
+   "part": "lig.lateral_temporomandibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng ngoài vào xương thái dương",
+    "vi_alt": [],
+    "en": "attachment of lateral (temporomandibular) ligament to the temporal bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.sphenomandibular.attachment_mandible",
+   "type": "landmark",
+   "part": "lig.sphenomandibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng bướm – hàm dưới vào xương hàm dưới",
+    "vi_alt": [],
+    "en": "attachment of sphenomandibular ligament to the mandible",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.sphenomandibular.attachment_sphenoid_bone",
+   "type": "landmark",
+   "part": "lig.sphenomandibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng bướm – hàm dưới vào xương bướm",
+    "vi_alt": [],
+    "en": "attachment of sphenomandibular ligament to the sphenoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.stylomandibular.attachment_mandible",
+   "type": "landmark",
+   "part": "lig.stylomandibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng trâm – hàm dưới vào xương hàm dưới",
+    "vi_alt": [],
+    "en": "attachment of stylomandibular ligament to the mandible",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.stylomandibular.attachment_temporal_bone",
+   "type": "landmark",
+   "part": "lig.stylomandibular",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "facial_skeleton"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng trâm – hàm dưới vào xương thái dương",
+    "vi_alt": [],
+    "en": "attachment of stylomandibular ligament to the temporal bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.pterygospinous.attachment_sphenoid_bone",
+   "type": "landmark",
+   "part": "lig.pterygospinous",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "neurocranium"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng chân bướm – gai vào xương bướm",
+    "vi_alt": [],
+    "en": "attachment of pterygospinous ligament to the sphenoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.stylohyoid.attachment_hyoid_bone",
+   "type": "landmark",
+   "part": "lig.stylohyoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "neck"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng trâm – móng vào xương móng",
+    "vi_alt": [],
+    "en": "attachment of stylohyoid ligament to the hyoid bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  },
+  {
+   "id": "lig.stylohyoid.attachment_temporal_bone",
+   "type": "landmark",
+   "part": "lig.stylohyoid",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "neck"
+   ],
+   "names": {
+    "vi": "chỗ bám dây chằng trâm – móng vào xương thái dương",
+    "vi_alt": [],
+    "en": "attachment of stylohyoid ligament to the temporal bone",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "source": "made by tools/soft_landmarks/build.py",
+   "found_by": "contact"
+  }
+ ]
+}

@@ -83,6 +83,10 @@
   "ligament": {
    "en": "Ligaments",
    "vi": "Dây chằng"
+  },
+  "fibrocartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
   }
  },
  "parts": [
@@ -94,7 +98,7 @@
    "en": "Anterior atlanto-occipital membrane",
    "vi": "Màng đội – chẩm trước",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior atlanto-occipital membrane (built)",
    "triangles": {
@@ -128,7 +132,7 @@
    "en": "Posterior atlanto-occipital membrane",
    "vi": "Màng đội – chẩm sau",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Posterior atlanto-occipital membrane (built)",
    "triangles": {
@@ -162,7 +166,7 @@
    "en": "Articular capsule of the atlanto-occipital joint",
    "vi": "Bao khớp đội – chẩm",
    "color": "#73B79A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Atlanto-occipital joint capsule (refit).l",
    "triangles": {
@@ -196,7 +200,7 @@
    "en": "Articular capsule of the atlanto-occipital joint",
    "vi": "Bao khớp đội – chẩm",
    "color": "#73B79A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Atlanto-occipital joint capsule (refit).r",
    "triangles": {
@@ -230,7 +234,7 @@
    "en": "Lateral atlanto-occipital ligament",
    "vi": "Dây chằng đội – chẩm bên",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral atlanto-occipital ligament (refit).l",
    "triangles": {
@@ -264,7 +268,7 @@
    "en": "Lateral atlanto-occipital ligament",
    "vi": "Dây chằng đội – chẩm bên",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral atlanto-occipital ligament (refit).r",
    "triangles": {
@@ -298,7 +302,7 @@
    "en": "Transverse ligament of the atlas",
    "vi": "Dây chằng ngang đốt đội",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Transverse ligament of atlas (built)",
    "triangles": {
@@ -332,7 +336,7 @@
    "en": "Longitudinal bands of the cruciate ligament of the atlas",
    "vi": "Các bó dọc của dây chằng hình chữ thập",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Longitudinal bands of cruciate ligament of atlas (refit)",
    "triangles": {
@@ -366,7 +370,7 @@
    "en": "Alar ligament",
    "vi": "Dây chằng cánh",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Alar ligament (built).l",
    "triangles": {
@@ -400,7 +404,7 @@
    "en": "Alar ligament",
    "vi": "Dây chằng cánh",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Alar ligament (built).r",
    "triangles": {
@@ -434,7 +438,7 @@
    "en": "Apical ligament of the dens",
    "vi": "Dây chằng đỉnh răng",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Apical ligament of dens (built)",
    "triangles": {
@@ -468,7 +472,7 @@
    "en": "Tectorial membrane",
    "vi": "Màng mái",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Tectorial membrane (built)",
    "triangles": {
@@ -502,7 +506,7 @@
    "en": "Anterior atlanto-axial membrane",
    "vi": "Màng đội – trục trước",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior atlanto-axial membrane (refit)",
    "triangles": {
@@ -536,7 +540,7 @@
    "en": "Posterior atlanto-axial membrane",
    "vi": "Màng đội – trục sau",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Posterior atlanto-axial membrane (refit)",
    "triangles": {
@@ -570,7 +574,7 @@
    "en": "Articular capsule of the lateral atlanto-axial joint",
    "vi": "Bao khớp đội – trục bên",
    "color": "#2F7F62",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Lateral atlanto-axial joint capsule (refit).l",
    "triangles": {
@@ -604,7 +608,7 @@
    "en": "Articular capsule of the lateral atlanto-axial joint",
    "vi": "Bao khớp đội – trục bên",
    "color": "#2F7F62",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Lateral atlanto-axial joint capsule (refit).r",
    "triangles": {
@@ -632,13 +636,13 @@
   },
   {
    "id": "lig.intervertebral_disc_c2_c3",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc C2–C3",
    "vi": "Đĩa gian đốt sống C2–C3",
-   "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc C2-C3, Nucleus pulposus C2-C3",
    "triangles": {
@@ -666,13 +670,13 @@
   },
   {
    "id": "lig.intervertebral_disc_c3_c4",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc C3–C4",
    "vi": "Đĩa gian đốt sống C3–C4",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc C3-C4, Nucleus pulposus C3-C4",
    "triangles": {
@@ -700,13 +704,13 @@
   },
   {
    "id": "lig.intervertebral_disc_c4_c5",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc C4–C5",
    "vi": "Đĩa gian đốt sống C4–C5",
-   "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc C4-C5, Nucleus pulposus C4-C5",
    "triangles": {
@@ -734,13 +738,13 @@
   },
   {
    "id": "lig.intervertebral_disc_c5_c6",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc C5–C6",
    "vi": "Đĩa gian đốt sống C5–C6",
-   "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc C5-C6, Nucleus pulposus C5-C6",
    "triangles": {
@@ -768,13 +772,13 @@
   },
   {
    "id": "lig.intervertebral_disc_c6_c7",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc C6–C7",
    "vi": "Đĩa gian đốt sống C6–C7",
-   "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc C6-C7, Nucleus pulposus C6-C7",
    "triangles": {
@@ -802,13 +806,13 @@
   },
   {
    "id": "lig.intervertebral_disc_c7_t1",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc C7–T1",
    "vi": "Đĩa gian đốt sống C7–T1",
-   "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc C7-T1, Nucleus pulposus C7-T1",
    "triangles": {
@@ -836,13 +840,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t1_t2",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T1–T2",
    "vi": "Đĩa gian đốt sống T1–T2",
-   "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T1-T2, Nucleus pulposus T1-T2",
    "triangles": {
@@ -870,13 +874,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t2_t3",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T2–T3",
    "vi": "Đĩa gian đốt sống T2–T3",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T2-T3, Nucleus pulposus T2-T3",
    "triangles": {
@@ -904,13 +908,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t3_t4",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T3–T4",
    "vi": "Đĩa gian đốt sống T3–T4",
-   "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T3-T4, Nucleus pulposus T3-T4",
    "triangles": {
@@ -938,13 +942,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t4_t5",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T4–T5",
    "vi": "Đĩa gian đốt sống T4–T5",
-   "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T4-T5, Nucleus pulposus T4-T5",
    "triangles": {
@@ -972,13 +976,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t5_t6",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T5–T6",
    "vi": "Đĩa gian đốt sống T5–T6",
-   "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T5-T6, Nucleus pulposus T5-T6",
    "triangles": {
@@ -1006,13 +1010,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t6_t7",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T6–T7",
    "vi": "Đĩa gian đốt sống T6–T7",
-   "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T6-T7, Nucleus pulposus T6-T7",
    "triangles": {
@@ -1040,13 +1044,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t7_t8",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T7–T8",
    "vi": "Đĩa gian đốt sống T7–T8",
-   "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T7-T8, Nucleus pulposus T7-T8",
    "triangles": {
@@ -1074,13 +1078,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t8_t9",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T8–T9",
    "vi": "Đĩa gian đốt sống T8–T9",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T8-T9, Nucleus pulposus T8-T9",
    "triangles": {
@@ -1108,13 +1112,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t9_t10",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T9–T10",
    "vi": "Đĩa gian đốt sống T9–T10",
-   "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T9-T10, Nucleus pulposus T9-T10",
    "triangles": {
@@ -1142,13 +1146,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t10_t11",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T10–T11",
    "vi": "Đĩa gian đốt sống T10–T11",
-   "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T10-T11, Nucleus pulposus T10-T11",
    "triangles": {
@@ -1176,13 +1180,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t11_t12",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T11–T12",
    "vi": "Đĩa gian đốt sống T11–T12",
-   "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T11-T12, Nucleus pulposus T11-T12",
    "triangles": {
@@ -1210,13 +1214,13 @@
   },
   {
    "id": "lig.intervertebral_disc_t12_l1",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc T12–L1",
    "vi": "Đĩa gian đốt sống T12–L1",
-   "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc T12-L1, Nucleus pulposus T12-L1",
    "triangles": {
@@ -1244,13 +1248,13 @@
   },
   {
    "id": "lig.intervertebral_disc_l1_l2",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc L1–L2",
    "vi": "Đĩa gian đốt sống L1–L2",
-   "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc L1-L2, Nucleus pulposus L1-L2",
    "triangles": {
@@ -1278,13 +1282,13 @@
   },
   {
    "id": "lig.intervertebral_disc_l2_l3",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc L2–L3",
    "vi": "Đĩa gian đốt sống L2–L3",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc L2-L3, Nucleus pulposus L2-L3",
    "triangles": {
@@ -1312,13 +1316,13 @@
   },
   {
    "id": "lig.intervertebral_disc_l3_l4",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc L3–L4",
    "vi": "Đĩa gian đốt sống L3–L4",
-   "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc L3-L4, Nucleus pulposus L3-L4",
    "triangles": {
@@ -1346,13 +1350,13 @@
   },
   {
    "id": "lig.intervertebral_disc_l4_l5",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc L4–L5",
    "vi": "Đĩa gian đốt sống L4–L5",
-   "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc L4-L5, Nucleus pulposus L4-L5",
    "triangles": {
@@ -1380,13 +1384,13 @@
   },
   {
    "id": "lig.intervertebral_disc_l5_s1",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Intervertebral disc L5–S1",
    "vi": "Đĩa gian đốt sống L5–S1",
-   "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Intervertebral disc L5-S1, Nucleus pulposus L5-S1",
    "triangles": {
@@ -1420,7 +1424,7 @@
    "en": "Anterior longitudinal ligament",
    "vi": "Dây chằng dọc trước",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior longitudinal ligament",
    "triangles": {
@@ -1454,7 +1458,7 @@
    "en": "Posterior longitudinal ligament",
    "vi": "Dây chằng dọc sau",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Posterior longitudinal ligament",
    "triangles": {
@@ -1488,7 +1492,7 @@
    "en": "Ligamenta flava",
    "vi": "Dây chằng vàng",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Ligamenta flava",
    "triangles": {
@@ -1522,7 +1526,7 @@
    "en": "Interspinous ligaments",
    "vi": "Dây chằng gian gai",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Interspinous ligaments",
    "triangles": {
@@ -1556,7 +1560,7 @@
    "en": "Supraspinous ligament",
    "vi": "Dây chằng trên gai",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Supraspinous ligament",
    "triangles": {
@@ -1590,7 +1594,7 @@
    "en": "Nuchal ligament",
    "vi": "Dây chằng gáy",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Nuchal ligament",
    "triangles": {
@@ -1624,7 +1628,7 @@
    "en": "Intertransverse ligaments",
    "vi": "Dây chằng gian ngang",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intertransverse ligaments.l",
    "triangles": {
@@ -1658,7 +1662,7 @@
    "en": "Intertransverse ligaments",
    "vi": "Dây chằng gian ngang",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intertransverse ligaments.r",
    "triangles": {
@@ -1692,7 +1696,7 @@
    "en": "Articular capsules of the facet (zygapophysial) joints",
    "vi": "Bao khớp của các khớp giữa các mỏm khớp",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Zygapophysial joint capsules (refit).l",
    "triangles": {
@@ -1726,7 +1730,7 @@
    "en": "Articular capsules of the facet (zygapophysial) joints",
    "vi": "Bao khớp của các khớp giữa các mỏm khớp",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Zygapophysial joint capsules (refit).r",
    "triangles": {

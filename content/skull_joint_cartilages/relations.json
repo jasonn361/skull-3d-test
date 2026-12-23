@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "pack": "skull_joint_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.cart.mandibular_fossa.temporal_bone",
+   "type": "covers",
+   "a": "cart.mandibular_fossa",
+   "b": "temporal_bone",
+   "depth": "core",
+   "fact": "f.cart.mandibular_fossa.o"
+  },
+  {
+   "id": "r.cart.head_of_mandible.mandible",
+   "type": "covers",
+   "a": "cart.head_of_mandible",
+   "b": "mandible",
+   "depth": "core",
+   "fact": "f.cart.head_of_mandible.o"
+  },
+  {
+   "id": "r.cart.occipital_condyle.occipital_bone",
+   "type": "covers",
+   "a": "cart.occipital_condyle",
+   "b": "occipital_bone",
+   "depth": "core",
+   "fact": "f.cart.occipital_condyle.o"
+  }
+ ],
+ "notes": []
+}

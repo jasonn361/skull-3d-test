@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "pack": "ear_cartilages",
+ "about": "Auricular cartilage: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "ear.auricular_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn loa tai",
+    "vi_alt": [
+     "sụn vành tai"
+    ],
+    "en": "auricular cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "external_ear",
+   "layer": "bone",
+   "names": {
+    "vi": "tai ngoài",
+    "vi_alt": [],
+    "en": "external ear"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.zygomatic_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm gò má (xương thái dương)",
+    "en": "zygomatic process of temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "temporal_bone.mastoid_process",
+   "layer": "bone",
+   "external": true,
+   "part": "temporal_bone",
+   "names": {
+    "vi": "mỏm chũm",
+    "en": "mastoid process"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

@@ -482,7 +482,8 @@ export class Engine {
   // The card says what the item is taught as, the model (partKinds) what the part is: a bone
   // card is a bone unless the model says its part is something else (a cartilage of the larynx
   // or of a rib), and a muscle, ligament or nerve card has that kind only when the model agrees
-  // (a tendon or a joint capsule does not). A group has the kind its members share.
+  // (a tendon or a joint capsule does not; the cartilage of a joint, shown with the ligaments, is a
+  // cartilage). A group has the kind its members share.
   kind( id ) {
     const c = this.cards.get( id );
     if ( c && c.type === 'landmark' ) return 'landmark';
@@ -507,7 +508,7 @@ export class Engine {
       const k = ofPart( id );
       return k === undefined ? 'bone' : k;
     }
-    if ( c.type === 'muscle' || c.type === 'ligament' || c.type === 'nerve' || c.type === 'vessel' ) return ! c.subtype && ofPart( id ) === c.type ? c.type : null;
+    if ( c.type === 'muscle' || c.type === 'ligament' || c.type === 'nerve' || c.type === 'vessel' ) { const k = ofPart( id ); return ! c.subtype && ( k === c.type || k === 'cartilage' ) ? k : null; }
     return null;
   }
   // The fixed prompt of a "name it" about the item, and of the identity questions that reuse it.

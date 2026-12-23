@@ -11,7 +11,7 @@ import { createRequire } from 'node:module'; const { chromium } = createRequire(
 import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
-p.on('pageerror', e => console.log('ERR', e.message));
+let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });   // (a Play that broke off in the middle has moved nothing away: 2026-12-23 that passed)
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(1500); await noDraw(p);
 await p.evaluate(async () => { const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')), C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); }; });
@@ -49,10 +49,14 @@ for (const id of ids) {
     const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {}, files = [];
     for (const u of [].concat(reg.motions || [])) files.push([u, await (await fetch(u)).json()]);
     const own = await (async () => {
-      const u = files.find(([, d]) => d.drape?.[id])?.[0]; if (!u) return null;
+      // (2026-12-23) the articularis genus lies on the femur from end to end and draws the top of the knee joint's capsule 11 mm up along
+      // it: its belly slides over the bone with the capsule, its painted origin is what has to stay
+      const slides = id === 'muscle.articularis_genus_r', u = files.find(([, d]) => d.drape?.[id] || (slides && d.muscles?.[id]))?.[0]; if (!u) return null;
       const marks = (await (await fetch(u.replace(/^content\//, 'models/').replace('motions.json', 'landmark_regions.json'))).json()).marks;
       const { decodeRuns } = await import(new URL('js/regions.js', location.href).href), base = id.replace(/_[rl]$/, ''), S = new Set();
-      for (const w of ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
+      // (an insertion that the muscle's own facts put on no bone is what it draws along: palmaris brevis, the skin of the hand)
+      const free = slides || (await (await fetch(u.replace('motions.json', 'facts.json'))).json()).facts.some((f) => f.relation === 'insertion' && [].concat(f.about).includes(base) && f.bones?.length === 0);
+      for (const w of free ? ['origin'] : ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
       return S;
     })();
     // (2026-12-22) motions.json "beside" and "ends" (tools/motions/carry.py): a muscle slides over a bone it only lies beside, and
@@ -66,7 +70,10 @@ for (const id of ids) {
     // (a ring that closes, the lips: its rim goes too)
     const V = v.camera.position.constructor, X = new V(), Y = new V(), S = {};
     const goes = (i, bi) => { const m = window.__mm, e = m?.plan.get(id), c = e?.contract; X.fromArray(rest, 3 * i);
-      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on?.some((b) => b.id === bones[bi][0]) && m._pullAt(part, q, X, S).w >= 0.5); };
+      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on?.some((b) => b.id === bones[bi][0]) && m._pullAt(part, q, X, S).w >= 0.5)
+        // (2026-12-23) a muscle that ends on a tendon which is kept clear of a bone (motions.json "onto"; "sheets": clear: the heads of the
+        // quadriceps on their tendon over the femur) slides over that bone with the tendon, within the nearer half of the tendon's reach
+        || !! (e?.rides && bones[bi][0] === m.data.sheets?.[e.rides.on.def.id]?.clear && m._rideAt(part, e.rides, X)?.near >= 0.5); };
     const measure = () => {
     const W = part.mesh.matrix.elements;
     const far = [];
@@ -130,5 +137,5 @@ for (const id of ids) {
 await b.close();
 const bad = rows.filter((r) => !r.norow && !r.missing && (r.drift_mm > 5 || r.deep_mm > 12));
 for (const r of bad) console.log('FAIL', r.id, 'drift', r.drift_mm, 'mm, inside', r.deep_mm, 'mm');
-console.log(bad.length ? `MOTION ATTACH: FAIL (${bad.length} of ${rows.length})` : `MOTION ATTACH: PASS (${rows.length} muscles)`);
-process.exit(bad.length ? 1 : 0);
+console.log(bad.length || errs ? `MOTION ATTACH: FAIL (${bad.length} of ${rows.length}, ${errs} page errors)` : `MOTION ATTACH: PASS (${rows.length} muscles)`);
+process.exit(bad.length || errs ? 1 : 0);

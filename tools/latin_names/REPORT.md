@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1803 entities have a Latin name; 176 have none (TA98 has no term, or held).
+1837 entities have a Latin name; 230 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -90,6 +90,59 @@
 - bc_periosteum_fibrous: fibrous layer of the periosteum
 - bc_sharpey_fibres: sharpey's fibres
 - bc_trabecula: trabecula
+- cart.acetabulum: articular cartilage of the acetabulum
+- cart.acromioclavicular: articular cartilage of the acromioclavicular joint
+- cart.auricular_surface_of_hip_bone: articular cartilage of the auricular surface of the hip bone
+- cart.auricular_surface_of_sacrum: articular cartilage of the auricular surface of the sacrum
+- cart.calcaneocuboid: articular cartilage of the calcaneocuboid joint
+- cart.carpal_surface_of_radius: articular cartilage of the carpal articular surface of the radius
+- cart.carpometacarpal: articular cartilage of the carpometacarpal joints
+- cart.clavicular_notch: articular cartilage of the clavicular notch
+- cart.costal_facets: articular cartilage of the costal facets of the thoracic vertebral bodies
+- cart.costal_notches: articular cartilage of the costal notches of the sternum
+- cart.cuneocuboid: articular cartilage of the cuneocuboid joint
+- cart.cuneonavicular: articular cartilage of the cuneonavicular joint
+- cart.dens: articular cartilage of the dens
+- cart.distal_humerus: articular cartilage of the distal end of the humerus
+- cart.distal_tibia: articular cartilage of the distal end of the tibia
+- cart.facet_for_dens: articular cartilage of the facet for the dens
+- cart.femoral_condyles: articular cartilage of the condyles of the femur
+- cart.femoral_head: articular cartilage of the head of the femur
+- cart.fibular_facet_of_tibia: articular cartilage of the fibular articular facet of the tibia
+- cart.glenoid_cavity: articular cartilage of the glenoid cavity
+- cart.head_of_fibula: articular cartilage of the head of the fibula
+- cart.head_of_humerus: articular cartilage of the head of the humerus
+- cart.head_of_mandible: articular cartilage of the head of the mandible
+- cart.head_of_radius: articular cartilage of the head of the radius
+- cart.head_of_ulna: articular cartilage of the head of the ulna
+- cart.heads_of_ribs: articular cartilage of the heads of the ribs
+- cart.intercarpal: articular cartilage of the intercarpal joints
+- cart.intercuneiform: articular cartilage of the intercuneiform joints
+- cart.intermetacarpal: articular cartilage of the intermetacarpal joints
+- cart.intermetatarsal: articular cartilage of the intermetatarsal joints
+- cart.interphalangeal_foot: articular cartilage of the interphalangeal joints of the foot
+- cart.interphalangeal_hand: articular cartilage of the interphalangeal joints of the hand
+- cart.lateral_atlanto_axial: articular cartilage of the lateral atlanto-axial joint
+- cart.lateral_malleolus: articular cartilage of the lateral malleolus
+- cart.mandibular_fossa: articular cartilage of the mandibular fossa and articular tubercle
+- cart.metacarpophalangeal: articular cartilage of the metacarpophalangeal joints
+- cart.metatarsophalangeal: articular cartilage of the metatarsophalangeal joints
+- cart.occipital_condyle: articular cartilage of the occipital condyle
+- cart.patella: articular cartilage of the patella
+- cart.proximal_carpal_row: articular cartilage of the proximal row of carpal bones
+- cart.proximal_ulna: articular cartilage of the proximal end of the ulna
+- cart.sternal_end_of_clavicle: articular cartilage of the sternal end of the clavicle
+- cart.subtalar: articular cartilage of the subtalar joint
+- cart.superior_articular_surface_of_atlas: articular cartilage of the superior articular surface of the atlas
+- cart.symphysial_surface: cartilage of the symphysial surface
+- cart.talocalcaneonavicular: articular cartilage of the talocalcaneonavicular joint
+- cart.tarsometatarsal: articular cartilage of the tarsometatarsal joints
+- cart.tibial_plateau: articular cartilage of the superior articular surfaces of the tibia
+- cart.transverse_costal_facets: articular cartilage of the transverse costal facets
+- cart.trochlea_of_talus: articular cartilage of the trochlea of the talus
+- cart.tubercles_of_ribs: articular cartilage of the tubercles of the ribs
+- cart.ulnar_notch_of_radius: articular cartilage of the ulnar notch of the radius
+- cart.zygapophysial: articular cartilage of the zygapophysial joints
 - cuboid.calcaneal_articular_surface: articular surface for the calcaneus
 - cuboid.lateral_cuneiform_facet: facet for the lateral cuneiform
 - cuboid.metatarsal_4_facet: facet for the fourth metatarsal
@@ -130,6 +183,7 @@
 - medial_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - medial_cuneiform.navicular_facet: facet for the navicular
 - metatarsal_1.sesamoid_grooves: grooves for the sesamoids
+- muscle.quadriceps_tendon: quadriceps tendon
 - navicular.cuboid_facet: facet for the cuboid
 - navicular.intermediate_cuneiform_facet: facet for the intermediate cuneiform
 - navicular.lateral_cuneiform_facet: facet for the lateral cuneiform

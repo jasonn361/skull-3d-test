@@ -156,6 +156,14 @@
     return label;
   }
 
+  // The name on the button over the parts list: the regions alone (the layers are buttons of their own under it). With
+  // every region on it says just that: the six names took five lines there.
+  function titleOf( reg, ids ) {
+    var every = regions( reg ).filter( function ( r ) { return isBase( r ) && ! alone( r ); } );
+    if ( every.length > 2 && ids.length === every.length ) return { vi: 'Cả ' + every.length + ' vùng', en: 'All ' + every.length + ' regions' };
+    return labelOf( reg, shown( reg, ids ), [], LAYER_NAMES );
+  }
+
   // The registry entry of a mix id (null when the id names no choice that can be shown). Everything is taken
   // from its members and from the entries already made for part of it: the trees that show a shared bone once
   // (the leg + pelvis view's), the ghost of the same bones, the muscles' actions.
@@ -166,7 +174,7 @@
     if ( resolve( reg, p.regions, p.layers ) !== id ) return null; // not the one name of a choice
     var ids = order( reg, p.regions ), layers = p.layers, members = membersOf( reg, ids, layers );
     var first = byId( reg, ids[ 0 ] ), rs = regions( reg ), i, j, r, m;
-    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, shown( reg, ids ), layers, LAYER_NAMES ), group: first.group,
+    var region = { id: id, mix: true, status: 'ready', label: labelOf( reg, shown( reg, ids ), layers, LAYER_NAMES ), title: titleOf( reg, ids ), group: first.group,
       members: members, layers: layers, features: [ 'landmarks', 'review' ], cases: [ 'landmarks', 'relations', 'review' ] };
     // the view and the review: the first region's, the review's skips of them all
     if ( first.view ) { region.view = {}; for ( var k in first.view ) if ( k !== 'framingCases' ) region.view[ k ] = first.view[ k ]; }

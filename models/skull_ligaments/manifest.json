@@ -83,6 +83,10 @@
   "ligament": {
    "en": "Ligaments",
    "vi": "Dây chằng"
+  },
+  "fibrocartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
   }
  },
  "parts": [
@@ -94,7 +98,7 @@
    "en": "Capsule of the TMJ",
    "vi": "Bao khớp (khớp thái dương – hàm dưới)",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of temporomandibular joint.l",
    "triangles": {
@@ -128,7 +132,7 @@
    "en": "Capsule of the TMJ",
    "vi": "Bao khớp (khớp thái dương – hàm dưới)",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of temporomandibular joint.r",
    "triangles": {
@@ -156,13 +160,13 @@
   },
   {
    "id": "lig.tmj_disc_l",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "L",
    "en": "Articular disc of the TMJ",
    "vi": "Đĩa khớp (khớp thái dương – hàm dưới)",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Articular disc of temporomandibular joint.l",
    "triangles": {
@@ -190,13 +194,13 @@
   },
   {
    "id": "lig.tmj_disc_r",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "R",
    "en": "Articular disc of the TMJ",
    "vi": "Đĩa khớp (khớp thái dương – hàm dưới)",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Articular disc of temporomandibular joint.r",
    "triangles": {
@@ -230,7 +234,7 @@
    "en": "Lateral (temporomandibular) ligament",
    "vi": "Dây chằng ngoài",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral temporomandibular ligament.r",
    "triangles": {
@@ -264,7 +268,7 @@
    "en": "Lateral (temporomandibular) ligament",
    "vi": "Dây chằng ngoài",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral temporomandibular ligament.l",
    "triangles": {
@@ -298,7 +302,7 @@
    "en": "Sphenomandibular ligament",
    "vi": "Dây chằng bướm – hàm dưới",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sphenomandibular ligament.l",
    "triangles": {
@@ -332,7 +336,7 @@
    "en": "Sphenomandibular ligament",
    "vi": "Dây chằng bướm – hàm dưới",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sphenomandibular ligament.r",
    "triangles": {
@@ -366,7 +370,7 @@
    "en": "Stylomandibular ligament",
    "vi": "Dây chằng trâm – hàm dưới",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Stylomandibular ligament.l",
    "triangles": {
@@ -400,7 +404,7 @@
    "en": "Stylomandibular ligament",
    "vi": "Dây chằng trâm – hàm dưới",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Stylomandibular ligament.r",
    "triangles": {
@@ -434,7 +438,7 @@
    "en": "Pterygospinous ligament",
    "vi": "Dây chằng chân bướm – gai",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Pterygospinous ligament.l",
    "triangles": {
@@ -468,7 +472,7 @@
    "en": "Pterygospinous ligament",
    "vi": "Dây chằng chân bướm – gai",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Pterygospinous ligament.r",
    "triangles": {
@@ -502,7 +506,7 @@
    "en": "Stylohyoid ligament",
    "vi": "Dây chằng trâm – móng",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Stylohyoid ligament.l",
    "triangles": {
@@ -536,7 +540,7 @@
    "en": "Stylohyoid ligament",
    "vi": "Dây chằng trâm – móng",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Stylohyoid ligament.r",
    "triangles": {

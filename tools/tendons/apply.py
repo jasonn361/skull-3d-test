@@ -5,7 +5,9 @@ Sources of the mark, in this order:
   1. tools/tendons/manual.py RULES[part id] (a border taken from textbook figures where the source has none)
   2. WHOLE: parts that are tendon or aponeurosis all over; EVEN: parts whose source border is evened out
   3. the nearest face of the Z-Anatomy source object (tools/tendons/extract.py): its 'Tendon' material
-Run: /tmp/v/bin/python -I tools/tendons/apply.py [region ...]   (default: every muscle region)
+Run: /tmp/v/bin/python -I tools/tendons/apply.py [region ...] [--only part,part]   (default: every muscle region)
+--only: these parts alone ("muscle.x_r" or just "x"), every other part's mark stays as it is; where the source's file is not at hand,
+the marks they have stand for the source's. Parts whose shape was changed after the source keep the marks they carry (manual.CARRIED).
 Idempotent (the alpha is rewritten from scratch). Writes tools/tendons/REPORT.json (per part: share marked, source)."""
 import sys, os, json
 import numpy as np
@@ -17,7 +19,7 @@ from intersections import read_glb, parts_of, write_glb
 import manual
 
 REGIONS = ['lower_limb_muscles', 'upper_limb_muscles', 'back_muscles', 'thorax_muscles', 'pelvic_muscles', 'head_muscles', 'neck_muscles']
-SRC = np.load(os.environ.get('TENDON_SOURCE', '/tmp/tendons/source.npz'))
+SOURCE = os.environ.get('TENDON_SOURCE', '/tmp/tendons/source.npz'); SRC = np.load(SOURCE) if os.path.exists(SOURCE) else None
 _prox = {}
 
 
@@ -61,19 +63,34 @@ def even(pid, mm):
     return at
 
 
+def bare(a):
+    """muscle.x of muscle.x_r, x_r or x"""
+    a = a if a.startswith('muscle.') else 'muscle.' + a
+    return a[:-2] if a.endswith(('_r', '_l')) else a
+
+
 def main():
-    regions = [a for a in sys.argv[1:] if not a.startswith('-')] or REGIONS
+    args = sys.argv[1:]; only = set()
+    if '--only' in args:
+        i = args.index('--only'); only = {bare(a) for a in args[i + 1].split(',')}; del args[i:i + 2]
+    elif SRC is None:
+        raise SystemExit(f'{SOURCE} is not there (tools/tendons/extract.py writes it)')
+    regions = [a for a in args if not a.startswith('-')] or REGIONS
     rp = os.path.join(HERE, 'REPORT.json')
     report = json.load(open(rp)) if os.path.exists(rp) else {}
     for region in regions:
-        rep = report[region] = {}
+        rep = report[region] = report.get(region, {}) if only else {}
         for level in ('full', 'medium', 'low'):
             path = os.path.join(ROOT, 'models', region, f'muscles_{level}.glb')
             j, binc = read_glb(path); P = parts_of(j, binc); new = {}
             for pid, d in P.items():
                 pts = d['POSITION'].astype(np.float64); nrm = d['NORMAL'].astype(np.float64)
-                base = pid[:-2] if pid.endswith(('_r', '_l')) else pid
-                src = source_mark(pid, pts)
+                base = bare(pid)
+                if base not in only if only else base in manual.CARRIED and d['COLOR_0'][:, 3].min() < 65535:
+                    if level == 'full' and not only:
+                        rep[pid] = {'tendon_share': round(float(np.mean(d['COLOR_0'][:, 3] < 32768)), 3), 'from': 'source, carried along'}
+                    continue
+                src = source_mark(pid, pts) if SRC is not None else 1 - d['COLOR_0'][:, 3] / 65535
                 how = 'source' if src is not None else 'none'
                 if src is None:
                     src = np.zeros(len(pts))

@@ -69,7 +69,7 @@ export async function everyPlay( tendonsOf = {} ) {
 export async function tendonsSeen( { id, tendons } ) {
   const app = window.skullApp, v = app.viewer, r = v.renderer, g = r.getContext(), wait = ( ms ) => new Promise( ( f ) => setTimeout( f, ms ) );
   const set = async ( t ) => { const e = document.getElementById( 'motion-range' ); e.value = String( t ); e.dispatchEvent( new Event( 'input' ) ); await wait( 60 ); };
-  const still = async () => { for ( let i = 0, n = 0; i < 100 && n < 3; i ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending && ! v._pulse ? n + 1 : 0; } };
+  const still = async () => { for ( let i = 0, n = 0; i < 100 && n < 3; i ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn && ! v.apartPending && ! v._pulse ? n + 1 : 0; } };
   app.pickFromList( id ); await still();
   const button = () => document.getElementById( 'motion-play' );
   if ( ! button() ) return null;

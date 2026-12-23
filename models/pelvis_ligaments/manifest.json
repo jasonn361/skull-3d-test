@@ -83,6 +83,10 @@
   "ligament": {
    "en": "Ligaments",
    "vi": "Dây chằng"
+  },
+  "fibrocartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
   }
  },
  "parts": [
@@ -94,7 +98,7 @@
    "en": "Anterior sacro-iliac ligament",
    "vi": "Dây chằng cùng chậu trước",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior sacro-iliac ligament.l",
    "triangles": {
@@ -128,7 +132,7 @@
    "en": "Anterior sacro-iliac ligament",
    "vi": "Dây chằng cùng chậu trước",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior sacro-iliac ligament.r",
    "triangles": {
@@ -162,7 +166,7 @@
    "en": "Interosseous sacro-iliac ligament",
    "vi": "Dây chằng cùng chậu gian cốt",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Interosseous sacro-iliac ligament.l",
    "triangles": {
@@ -196,7 +200,7 @@
    "en": "Interosseous sacro-iliac ligament",
    "vi": "Dây chằng cùng chậu gian cốt",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Interosseous sacro-iliac ligament.r",
    "triangles": {
@@ -230,7 +234,7 @@
    "en": "Posterior sacro-iliac ligament",
    "vi": "Dây chằng cùng chậu sau",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Posterior sacro-iliac ligament.l",
    "triangles": {
@@ -264,7 +268,7 @@
    "en": "Posterior sacro-iliac ligament",
    "vi": "Dây chằng cùng chậu sau",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Posterior sacro-iliac ligament.r",
    "triangles": {
@@ -298,7 +302,7 @@
    "en": "Sacrotuberous ligament",
    "vi": "Dây chằng cùng ụ ngồi",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sacrotuberous ligament.l",
    "triangles": {
@@ -332,7 +336,7 @@
    "en": "Sacrotuberous ligament",
    "vi": "Dây chằng cùng ụ ngồi",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sacrotuberous ligament.r",
    "triangles": {
@@ -366,7 +370,7 @@
    "en": "Sacrospinous ligament",
    "vi": "Dây chằng cùng gai ngồi",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sacrospinous ligament.l",
    "triangles": {
@@ -400,7 +404,7 @@
    "en": "Sacrospinous ligament",
    "vi": "Dây chằng cùng gai ngồi",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sacrospinous ligament.r",
    "triangles": {
@@ -434,7 +438,7 @@
    "en": "Iliolumbar ligament",
    "vi": "Dây chằng chậu thắt lưng",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Iliolumbar ligament.l",
    "triangles": {
@@ -468,7 +472,7 @@
    "en": "Iliolumbar ligament",
    "vi": "Dây chằng chậu thắt lưng",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Iliolumbar ligament.r",
    "triangles": {
@@ -502,7 +506,7 @@
    "en": "Obturator membrane",
    "vi": "Màng bịt",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Obturator membrane.l",
    "triangles": {
@@ -536,7 +540,7 @@
    "en": "Obturator membrane",
    "vi": "Màng bịt",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Obturator membrane.r",
    "triangles": {
@@ -564,13 +568,13 @@
   },
   {
    "id": "lig.interpubic_disc",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Interpubic disc",
    "vi": "Đĩa gian mu",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Interpubic disc, Pubic symphysis",
    "triangles": {
@@ -604,7 +608,7 @@
    "en": "Superior pubic ligament",
    "vi": "Dây chằng mu trên",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Superior pubic ligament",
    "triangles": {
@@ -638,7 +642,7 @@
    "en": "Inferior pubic ligament",
    "vi": "Dây chằng mu dưới",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Inferior pubic ligament",
    "triangles": {
@@ -666,13 +670,13 @@
   },
   {
    "id": "lig.sacrococcygeal",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "none",
    "en": "Sacrococcygeal disc",
    "vi": "Đĩa gian cùng – cụt",
-   "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Sacrococcygeal symphysis",
    "triangles": {
@@ -706,7 +710,7 @@
    "en": "Intercornual ligament",
    "vi": "Dây chằng gian sừng cùng – cụt",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intercornual ligament.l",
    "triangles": {
@@ -740,7 +744,7 @@
    "en": "Intercornual ligament",
    "vi": "Dây chằng gian sừng cùng – cụt",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intercornual ligament.r",
    "triangles": {
@@ -774,7 +778,7 @@
    "en": "Anterior sacrococcygeal ligament",
    "vi": "Dây chằng cùng – cụt trước",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior sacrococcygeal ligament (built)",
    "triangles": {
@@ -808,7 +812,7 @@
    "en": "Deep posterior sacrococcygeal ligament",
    "vi": "Dây chằng cùng – cụt sau sâu",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Deep posterior sacrococcygeal ligament (built)",
    "triangles": {
@@ -842,7 +846,7 @@
    "en": "Superficial posterior sacrococcygeal ligament",
    "vi": "Dây chằng cùng – cụt sau nông",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Superficial posterior sacrococcygeal ligament (built)",
    "triangles": {
@@ -876,7 +880,7 @@
    "en": "Lateral sacrococcygeal ligament",
    "vi": "Dây chằng cùng – cụt bên",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral sacrococcygeal ligament (built).l",
    "triangles": {
@@ -910,7 +914,7 @@
    "en": "Lateral sacrococcygeal ligament",
    "vi": "Dây chằng cùng – cụt bên",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral sacrococcygeal ligament (built).r",
    "triangles": {

@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "about": "memory tips made from the checked facts (tools/cartilage/data_joints_skull.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "cart.mandibular_fossa": [
+   "tma-synovial-joint",
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "pp-tmj-anatomy",
+   "tyh-dai-cuong-khop",
+   "vtt-bai-giang-giai-phau-2026",
+   "kh-atlanto-occipital-joint",
+   "wp-atlanto-occipital-joint"
+  ],
+  "cart.head_of_mandible": [
+   "tma-synovial-joint",
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "pp-tmj-anatomy",
+   "tyh-dai-cuong-khop",
+   "vtt-bai-giang-giai-phau-2026",
+   "kh-atlanto-occipital-joint",
+   "wp-atlanto-occipital-joint"
+  ],
+  "cart.occipital_condyle": [
+   "tma-synovial-joint",
+   "tma-temporomandibular-joint",
+   "kh-the-temporomandibular-joint",
+   "pp-tmj-anatomy",
+   "tyh-dai-cuong-khop",
+   "vtt-bai-giang-giai-phau-2026",
+   "kh-atlanto-occipital-joint",
+   "wp-atlanto-occipital-joint"
+  ]
+ }
+}

@@ -1,12 +1,23 @@
 # 3D anatomy study page
 
-This static site has a skull chapter and a right lower-limb chapter. Serve the `site` directory over HTTP and open `index.html`. The title button and the switch in the Parts drawer change chapter. `?section=skull` and `?section=lower_limb` open a specific chapter. The browser opens one model at a time and remembers the last chapter chosen and the last part selected in each. It opens at the chapter’s home angle.
+This static site has a skull chapter and a right lower-limb chapter. Serve the `site` directory over HTTP and open `index.html`. A plain start opens the Study page (`js/home.js`), whose cards open the regions; the button at the head of the parts list changes the regions and layers shown. `?section=skull` and `?section=lower_limb` open a specific chapter. The browser opens one model at a time and remembers the last chapter chosen and the last part selected in each. It opens at the chapter’s home angle.
 
-The lower-limb chapter has 32 bones with three detail levels, a searchable regional tree, and the faint mirror setting under Display. Choose Left or Right to place the faint comparison on that side and study the opposite leg. A bone's card has the tabs Overview, Landmarks, Relations, Questions and Notes. Its tree, bone descriptions, checked facts, tips and questions come from the content pack in `content/lower_limb/`. The model's credits are in its manifest and in [credits.html](credits.html).
+The lower-limb chapter has 32 bones with three detail levels, a searchable regional tree, and the faint mirror setting under Display. Choose Left or Right to place the faint comparison on that side and study the opposite leg. A bone's card shows its Overview and, under it, one of Landmarks, Relations and Notes. Its tree, bone descriptions, checked facts, tips and questions come from the content pack in `content/lower_limb/`. The model's credits are in its manifest and in [credits.html](credits.html).
 
 ## Release numbers
 
 Releases are numbered MAJOR.MINOR.PATCH (from 9.0.0) and bumped only with `node tools/bump_version.mjs patch|minor|major`; the rules are in [VERSIONING.md](VERSIONING.md). The number shows at the foot of the Display menu.
+
+## The page
+
+- **Rail** (`nav#rail`, left edge; along the bottom on a phone): Study, Model, Notes, Review, Display, light or dark, language, reload, frames per second. The language opens a small menu; Display opens beside its button (colouring, outlines, light, dark or auto, credits, release number).
+- **Study page** (`section#home`, `js/home.js`): today's review, the part looked at last, the numbers, and the regions with their layers.
+- **Parts list** (`aside#parts-drawer`): beside the model when the screen lies on its side (it can be folded, `listFolded`), over it when upright. Its head opens the region picker; the layer switches stand under the search. With the list folded, the layers and a search button stand in the strip over the model (`header#topbar`).
+- **Model**: the canvas fills the window and the panels lie over it. `updateInsets()` in `js/main.js` tells the viewer which part of the window is free (`viewer.setInsets`) and sets the widths the styles use (`--stage-l`, `--stage-r`, `--stage-b`, `--top-r`, `--drawer-w`, `--card-w`). The view buttons and the spread slider stand at its foot (`#stage-foot`).
+- **Card** (`section#card`, `js/card.js`): a column at the right, or a sheet with three heights when upright. It steps through the parts of its group.
+- **Review and mock exam**: a round of questions fills the screen, with the model in its own frame.
+- **Colours**: `data-theme="dark|light"` on `<html>`; every colour of the page's own parts is a custom property at the head of `css/app.css`.
+- Every label has to fit its box in Vietnamese and in English, without being cut or shrunk: `tests/ipad/fit_audit.mjs` measures it, the iPad check `fit` runs it.
 
 ## Adding a chapter
 
@@ -14,30 +25,28 @@ A chapter is data. `js/sections.js` has one object per chapter and the list `SEC
 
 ## Review (lower limb)
 
-The Review button in the top bar opens a panel of questions on the bones and landmarks of the chapter; a dot on it shows when some are due again. A day's review asks at most 40 items due again, plus up to 10 new ones; when more than 40 were due at the start of the day, new items pause for that day. The Questions tab of a card asks the same kinds about that bone only. The kinds:
+The Review button on the rail opens the questions on the bones and landmarks of the chapter; a dot on it shows when some are due again. A day's review asks at most 40 items due again, plus up to 10 new ones; when more than 40 were due at the start of the day, new items pause for that day. “Review this part” on a card asks the same kinds about that part only. The kinds:
 
 - **Choice and fill in:** four answers to pick from, or a sentence with a blank to type.
 - **True or false:** a choice question with one proposed answer; True or False.
 - **Choose all:** "choose every landmark on this bone" from six names; only names that do not give their bone away are offered, and the wrong ones are landmarks of other bones.
-- **Name it:** a landmark is lit in orange on the model, or a bone is tinted blue, and its name is picked from four (or typed, with the `Gõ tên` / Type the name switch; tone marks are not needed). Meanwhile the landmark labels are hidden, and a bone asked by name is not selected, so neither the card nor the tree shows its name; while the panel is open the card is hidden.
+- **Name it:** a landmark is lit in orange on the model, or a bone is tinted blue, and its name is picked from four (or typed, with the `Gõ tên` / Type the name switch; tone marks are not needed). Meanwhile the landmark labels are hidden, and a bone asked by name is not selected, so neither the card nor the tree shows its name; while questions run the card is closed.
 - **Tap it:** the name is given and the answer is a tap on the model. A tap is right on the landmark's painted area, or when the landmark nearest the tap is the one asked and the tap is within 8 mm of it. A landmark hidden by another bone is asked on its bone alone.
 
-During a question the asked part is shown even if it was hidden, and the spread is off. When the panel closes, the hidden parts, the spread, the selection and the camera come back as they were. Core asks only the main landmarks; Full detail asks them all. Progress is stored in the browser's own storage on this device (IndexedDB) and nothing is sent anywhere.
+During a question the asked part is shown even if it was hidden, and the spread is off. When the review closes, the hidden parts, the spread, the selection and the camera come back as they were. Core asks only the main landmarks; Full detail asks them all. Progress is stored in the browser's own storage on this device (IndexedDB) and nothing is sent anywhere.
 
-The start page of the panel also offers a timed mock exam (Thi thử) of 20, 40 or 60 questions, mixing every kind, one question per item, with 45 seconds a question (15, 30 or 45 minutes). Each answer shows at once whether it was right and the right answer, with the running score above the question (the daily review shows the same running score); Skip leaves a question unanswered, and Hand in (tapped twice) or the end of the time finishes it. The end shows the score and every miss or unanswered question with its answer. Answers are stored like review answers, so a miss comes back in the daily review; a skipped question stores nothing.
+The review's own page also offers a timed mock exam (Thi thử) of 20, 40 or 60 questions, mixing every kind, one question per item, with 45 seconds a question (15, 30 or 45 minutes). Each answer shows at once whether it was right and the right answer, with the running score above the question (the daily review shows the same running score); Skip leaves a question unanswered, and Hand in (tapped twice) or the end of the time finishes it. The end shows the score and every miss or unanswered question with its answer. Answers are stored like review answers, so a miss comes back in the daily review; a skipped question stores nothing.
 
-No question is answered by "Remembered" or "Not yet": every question in the review, the Questions tab and the mock exam is one she answers. The true/false and choose-all questions are made on the device from the choice questions and the landmark cards (js/questions.js `derive`); they add no fact and no wording of their own.
+No question is answered by "Remembered" or "Not yet": every question in the review and the mock exam is one she answers. The true/false and choose-all questions are made on the device from the choice questions and the landmark cards (js/questions.js `derive`); they add no fact and no wording of their own.
 
 ## Skull controls
 
-- **Top bar:** the views (Front, Back, Right, Left, Top, Below, Reset), the Display menu
-  (colouring, outlines, background, credits) and the language switch.
-- **Parts drawer:** the tab on the left shows how many parts are shown (51, or for example 3/51)
-  and opens a search (names with or without accents, English names, tooth numbers) and the
-  parts tree, with an eye for each part and group; the teeth are grouped by jaw and side.
-- **Card:** a tap on a part opens its card: on the right on wide screens (it can be folded),
-  as a bottom sheet with up to three heights when the screen is held upright. Its buttons:
-  Hide, Only this, Spread apart and Show all.
+- **View buttons** (foot of the model): Front, Back, Right, Left, Top, Below, Reset.
+- **Parts list:** its head shows how many parts are shown (51, or for example 3/51); below it a
+  search (names with or without accents, English names, tooth numbers) and the parts tree, with
+  an eye for each part and group; the teeth are grouped by jaw and side.
+- **Card:** a tap on a part opens its card. Its buttons: Hide, Only this, Spread apart, Show all,
+  See inside where the part has a cut view, and Review this part.
 - **Spread apart:** the parts that touch the selected part step back from it (4 to 10 mm),
   and what they would run into goes with them; the rest stays. A part standing in the
   selected part's way out is moved aside (for an upper tooth, the lower jaw with its teeth).
@@ -62,7 +71,8 @@ No question is answered by "Remembered" or "Not yet": every question in the revi
   empty space changes nothing.
 - **Address options:** `drawer=1` (or `panel=parts`), `menu=1`, `sheet=peek|half|tall`,
   `apart=1` with `select=PART`.
-- **Stored on the device:** language, colouring, background, outlines, the memory tip left
+- **Stored on the device:** language, colouring, light, dark or auto (`theme`, `themeMode`), outlines,
+  whether the parts list is folded, the memory tip left
   open and the open groups of the parts tree (`skull.settings`, key `open` for the groups),
   plus the detail level the page settled on (`skull.detail`) and which detail levels worked
   (`skull.guard`).
@@ -95,6 +105,12 @@ surfaces were repaired and shading data was added. The left leg is drawn from on
 `models/lower_limb/lower_limb_ghost.glb` (the right leg's low level in one piece), mirrored by the page as a faint copy.
 These modified models and the picture are shared under the same licence,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+A few small muscles that Z-Anatomy lacks (lumbricals of the foot, palmar interossei of the hand, intertransversarii of the
+neck) come straight from BodyParts3D (`tools/muscles/missing_pieces.py`): "BodyParts3D, © The Database Center for Life
+Science licensed under CC Attribution 4.0 International". The thumb's palmar interosseous and the neck's lowest pair (C7 to
+T1), which no free model has, are this site's own work (same tool).
+Psoas minor, articularis genus and palmaris brevis, which no free model has either, are shaped on the site's own bones from
+published measurements (`tools/muscles/own_pieces.py`, which names the studies).
 Full credits, with links to the BodyParts3D terms and to Z-Anatomy's licence file, are in [credits.html](credits.html).
 
 **Libraries** in `vendor/`: three.js and three-mesh-bvh, both under the MIT licence (texts in `licenses/`).

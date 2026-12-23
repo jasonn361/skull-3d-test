@@ -63,6 +63,7 @@ export class ReviewModel {
   save() {
     const v = this.viewer, lm = this.app.landmarks;
     this.saved = {
+      whole: v.isWhole(), insets: { ...v.insets }, framed: v.framed,
       part: v.selected,
       // the landmark she had open on its card (put back when the panel closes), and what stepped aside for it (all of it
       // is there for the questions)
@@ -102,10 +103,17 @@ export class ReviewModel {
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
     v._pivotHold = s.hold;
+    v.framed = s.framed;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
     v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone(), placed: stand && stand.placed, back: true }, 0 );
     // (the spread put back may leave the bone somewhere else than where the camera was put)
     if ( stand && stand.placed ) { stand.placed.at = stand.at; stand.placed.follow( 0 ); }
+  }
+  // The dashboard: a model that stood whole on the screen stands whole in the part the panel leaves free too, from the
+  // side it was seen from. (Where the panel covers the whole screen, a phone, nothing moves.)
+  standWhole() {
+    const s = this.saved, v = this.viewer;
+    if ( s?.whole && v.areaMoved( s.insets ) ) v.frameWhole( v._toFrame( s.pos.clone().sub( s.target ) ) );
   }
 
   // parts shown for one question are hidden again when it ends
@@ -199,13 +207,17 @@ export class ReviewModel {
     if ( ball && this.clearOfBars( pose, ball ) ) v._pivotHold = entry.part;
     if ( way ) pose.target = pose.target.clone().add( way );
     v.focusId = null;
+    if ( v.framed === 'whole' ) v.framed = false;
     v.flyTo( pose, ms );
   }
 
   // the part of the picture that no bar and not the panel covers, in CSS px of the canvas
   freeBox() {
     const v = this.viewer, ins = v.insets, canvas = v.canvas.getBoundingClientRect();
-    const bars = [ 'layer-bar', 'cut-bar' ].map( ( id ) => document.getElementById( id )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
+    // (they lie over the model only in its top strip: the open parts list holds the layer buttons meanwhile, and a round
+    // of questions puts the strip away)
+    const strip = document.body.classList.contains( 'rv-focus' ) ? null : document.getElementById( 'topbar' );
+    const bars = [ '#layer-bar', '#cut-bar' ].map( ( s ) => strip?.querySelector( s )?.getBoundingClientRect() ).filter( ( b ) => b?.height );
     return { left: ins.left, right: v.width - ins.right, top: Math.max( ins.top, ...bars.map( ( b ) => b.bottom - canvas.top ) ), bottom: v.height - ins.bottom };
   }
   // The same for whole parts: a thigh muscle framed as a selection frames it had its upper end under the layer buttons,
@@ -217,7 +229,10 @@ export class ReviewModel {
     const px = v.height / 2 / Math.tan( THREE.MathUtils.degToRad( v.camera.fov ) / 2 ); // CSS px of a metre seen from a metre
     const midX = ( ins.left + v.width - ins.right ) / 2, midY = ( ins.top + v.height - ins.bottom ) / 2;
     const x = new THREE.Vector3(), y = new THREE.Vector3(), z = new THREE.Vector3(), p = new THREE.Vector3();
-    let changed = false;
+    // (a flight stops at the view's farthest distance: the pose is moved over for where it ends)
+    const most = v.controls.maxDistance;
+    let changed = pose.radius > most;
+    if ( changed ) pose.radius = most;
     for ( let pass = 0; pass < 4 && points.length; pass ++ ) {
       const eye = v._fromFrame( new THREE.Spherical( pose.radius, pose.phi, pose.theta ) ).add( pose.target );
       new THREE.Matrix4().lookAt( eye, pose.target, v.section.frame ).extractBasis( x, y, z ); // (a flight ends upright)
@@ -228,7 +243,7 @@ export class ReviewModel {
         left = Math.min( left, sx ); right = Math.max( right, sx ); top = Math.min( top, sy ); bottom = Math.max( bottom, sy ); far = Math.max( far, d );
       }
       const size = Math.max( ( right - left ) / ( free.right - free.left ), ( bottom - top ) / ( free.bottom - free.top ) );
-      if ( size > 1.001 ) { pose.radius *= size; changed = true; continue; } // (measured again from there)
+      if ( size > 1.001 && pose.radius < most ) { pose.radius = Math.min( most, pose.radius * size ); changed = true; continue; } // (measured again from there)
       const over = ( a, b, from, to ) => ( a < from ? from - a : b > to ? to - b : 0 );
       const dx = over( left, right, free.left, free.right ), dy = over( top, bottom, free.top, free.bottom );
       if ( Math.abs( dx ) < 0.5 && Math.abs( dy ) < 0.5 ) break;
@@ -313,6 +328,7 @@ export class ReviewModel {
     }
     this.lastFrame = { theta: pose.theta, phi: pose.phi, share: best.share };
     v.focusId = null;
+    if ( v.framed === 'whole' ) v.framed = false;
     v.flyTo( pose, ms );
     // nothing is hidden for her (person, 2026-12-17): the part controls, the spread and turning the model are
     // there when something covers the asked part
@@ -462,13 +478,14 @@ export class ReviewModel {
     return { part: part.replace( /_[rl]$/, '' ), landmark, dist, anchor, area };
   }
 
-  // the asked area landmark when the tap is on its triangles (inside its painted edge), else null
+  // the asked area landmark when the tap is on its triangles (inside its painted edge), else null. It may have an area on
+  // several parts (the right and the left one, each bone of a suture or round a hollow): that of the tapped part counts.
+  // Only the crown, root or neck of another tooth is not the one that is asked for
   areaHit( target, part, mesh, face, local ) {
-    const lm = this.app.landmarks;
-    const own = target && lm.entryFor?.( target, part );
-    const rec = target && ( lm.regions.byId.get( target ) || lm.regions.byId.get( sideIdOf( target, part ) )
-      || ( own && own.card?.part === part.replace( /_[rl]$/, '' ) ? lm.regions.byId.get( own.id ) : null ) );
-    if ( ! rec || rec.part !== part || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
+    const lm = this.app.landmarks, own = target && lm.entryFor?.( target, part ), home = own?.card?.part || '';
+    const rec = target && [ target, sideIdOf( target, part ), ! home.startsWith( 'tooth' ) || home === part ? own?.id : null ]
+      .map( ( id ) => lm.regions.byId.get( id ) ).find( ( r ) => r?.part === part );
+    if ( ! rec || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
     const cut = lm.regions._cut( rec, this.viewer.level, mesh.geometry );
     const n = cut && cut.at.get( face );
     if ( n === undefined || n === null ) return null;

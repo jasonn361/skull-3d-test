@@ -94,7 +94,7 @@
    "en": "Radiate sternocostal ligaments",
    "vi": "Dây chằng tia ức – sườn",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radiate sternocostal ligaments (built).l",
    "triangles": {
@@ -128,7 +128,7 @@
    "en": "Radiate sternocostal ligaments",
    "vi": "Dây chằng tia ức – sườn",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radiate sternocostal ligaments (built).r",
    "triangles": {
@@ -162,7 +162,7 @@
    "en": "Intra-articular sternocostal ligament",
    "vi": "Dây chằng trong khớp ức – sườn",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intra-articular sternocostal ligament (refit).l",
    "triangles": {
@@ -196,7 +196,7 @@
    "en": "Intra-articular sternocostal ligament",
    "vi": "Dây chằng trong khớp ức – sườn",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intra-articular sternocostal ligament (refit).r",
    "triangles": {
@@ -230,7 +230,7 @@
    "en": "Sternal membrane",
    "vi": "Màng ức",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Sternal membrane (built)",
    "triangles": {
@@ -264,7 +264,7 @@
    "en": "Costoxiphoid ligaments",
    "vi": "Dây chằng sườn – mũi ức",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Costoxiphoid ligaments (built).l",
    "triangles": {
@@ -298,7 +298,7 @@
    "en": "Costoxiphoid ligaments",
    "vi": "Dây chằng sườn – mũi ức",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Costoxiphoid ligaments (built).r",
    "triangles": {
@@ -332,7 +332,7 @@
    "en": "Radiate ligament of the head of the rib",
    "vi": "Dây chằng tia đầu sườn",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radiate ligament of head of rib.l",
    "triangles": {
@@ -366,7 +366,7 @@
    "en": "Radiate ligament of the head of the rib",
    "vi": "Dây chằng tia đầu sườn",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radiate ligament of head of rib.r",
    "triangles": {
@@ -400,7 +400,7 @@
    "en": "Intra-articular ligament of the head of the rib",
    "vi": "Dây chằng trong khớp đầu sườn",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intra-articular ligament of head of rib",
    "triangles": {
@@ -434,7 +434,7 @@
    "en": "Intra-articular ligament of the head of the rib",
    "vi": "Dây chằng trong khớp đầu sườn",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Intra-articular ligament of head of rib.r",
    "triangles": {
@@ -468,7 +468,7 @@
    "en": "Costotransverse ligament",
    "vi": "Dây chằng sườn – mỏm ngang",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Costotransverse ligament.l",
    "triangles": {
@@ -502,7 +502,7 @@
    "en": "Costotransverse ligament",
    "vi": "Dây chằng sườn – mỏm ngang",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Costotransverse ligament.r",
    "triangles": {
@@ -536,7 +536,7 @@
    "en": "Superior costotransverse ligament",
    "vi": "Dây chằng sườn – mỏm ngang trên",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Superior costotransverse ligaments (built).l",
    "triangles": {
@@ -570,7 +570,7 @@
    "en": "Superior costotransverse ligament",
    "vi": "Dây chằng sườn – mỏm ngang trên",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Superior costotransverse ligaments (built).r",
    "triangles": {
@@ -604,7 +604,7 @@
    "en": "Lateral costotransverse ligament",
    "vi": "Dây chằng sườn – mỏm ngang ngoài",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral costotransverse ligaments (built).l",
    "triangles": {
@@ -638,7 +638,7 @@
    "en": "Lateral costotransverse ligament",
    "vi": "Dây chằng sườn – mỏm ngang ngoài",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lateral costotransverse ligaments (built).r",
    "triangles": {
@@ -672,7 +672,7 @@
    "en": "Lumbocostal ligament",
    "vi": "Dây chằng thắt lưng – sườn",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lumbocostal ligament (built).l",
    "triangles": {
@@ -706,7 +706,7 @@
    "en": "Lumbocostal ligament",
    "vi": "Dây chằng thắt lưng – sườn",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Lumbocostal ligament (built).r",
    "triangles": {
@@ -740,7 +740,7 @@
    "en": "External intercostal membrane",
    "vi": "Màng gian sườn ngoài",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "External intercostal membrane.l",
    "triangles": {
@@ -774,7 +774,7 @@
    "en": "External intercostal membrane",
    "vi": "Màng gian sườn ngoài",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "External intercostal membrane.r",
    "triangles": {
@@ -808,7 +808,7 @@
    "en": "Internal intercostal membrane",
    "vi": "Màng gian sườn trong",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Internal intercostal membrane.l",
    "triangles": {
@@ -842,7 +842,7 @@
    "en": "Internal intercostal membrane",
    "vi": "Màng gian sườn trong",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Internal intercostal membrane.r",
    "triangles": {
