@@ -1,5 +1,5 @@
-"""A line's shares, brought within what a tube can follow (used by shares.py): which three blocks of bones each of its
-stations goes with (kept_three), and how their shares change from station to station (paced)."""
+"""A line's shares, brought within what a tube can follow (used by shares.py: within()): which three blocks of bones each
+of its stations goes with (kept_three, pressed_out), and how their shares change from station to station (paced)."""
 import itertools
 
 import numpy as np
@@ -7,6 +7,40 @@ from scipy.linalg import lapack
 
 FIRM = 1e4      # what a change beyond the allowance costs, against leaving the heaviest station its own shares: it is gone beyond only where there is no other way
 SLOWEST = 2e-3  # an allowance smaller than this counts as this
+SOME = 0.02     # a block with this share of a station is there
+BEYOND = 0.05   # where the shares change by this much more than allowed, other ways to three blocks a station are looked for (pressed_out())
+AROUND = (12, 30)           # ... and the places near a step that is too fast (this many stations) are tried elsewhere, with what lies this far round it
+PUSH = (0.01, 4, 300, 10)   # ... a fourth block is made dearer round by round: from the first of these (1: what leaving its own shares costs the heaviest station), this many times each round, up to this, for so many rounds
+
+
+def within(P, w, rate, apart, hard, before=None):
+    """The shares P (station, block) of one line within the allowance (rate, see paced()) and with three blocks a station:
+    (the shares, by how much more than allowed they change over every step, the blocks each station keeps). w: how much
+    leaving its shares costs a station; apart: see kept_three(); hard: the stations that keep theirs; before: the
+    blocks kept the last time, if any, which are tried where the first choice goes too fast."""
+    def tried(may):
+        return *paced(folded(P, may, apart, hard), w, rate, may, hard), may
+
+    best = tried(kept_three(P, w, rate, apart, hard))
+    if P.shape[1] > 3 and best[1].max(initial=0) > BEYOND:
+        if before is not None and before.shape == P.shape:
+            best = min(best, tried(before), key=lambda x: x[1].max())
+        if best[1].max() > BEYOND:
+            best = min(best, tried(pressed_out(P, w, rate, apart, hard)), key=lambda x: x[1].max())
+        if best[1].max() > BEYOND:
+            best = min(best, tried(moved_apart(P, w, rate, apart, hard, *best)), key=lambda x: x[1].max())
+    return best
+
+
+def folded(P, may, apart, hard):
+    """The shares P with those of the blocks that a station does not keep (may) given to the kept one that goes most like it."""
+    if may.all():
+        return P
+    may = may | hard[:, None]
+    to = np.where(may[:, None, :], apart, np.inf).argmin(axis=2)
+    out = np.where(may, P, 0)
+    np.add.at(out, (np.arange(len(P))[:, None], to), np.where(may, 0, P))
+    return out
 
 
 def kept_three(P, w, rate, apart, hard):
@@ -26,8 +60,12 @@ def kept_three(P, w, rate, apart, hard):
     has = np.zeros((len(sets), q), bool)
     has[np.arange(len(sets))[:, None], sets] = True
     miss = w[:, None] * np.einsum('ib,ibz->iz', P, np.sqrt(np.maximum(apart[:, :, sets].min(axis=3), 0))) ** 2
-    left, none = np.zeros(P.shape), np.zeros((1, q))                  # (what a block still has at least, on the way from a hard station)
-    rises, falls = rate.max(axis=2), rate.max(axis=1)
+    # what a block still has at least on the way from a hard station: it passes its share to the blocks that are there, and
+    # takes its share from them
+    left, none = np.zeros(P.shape), np.zeros((1, q))
+    here, others = (P[1:] >= SOME) | (P[:-1] >= SOME), ~np.eye(q, dtype=bool)
+    rises, falls = np.where(here[:, None, :] & others, rate, 0).max(axis=2), np.where(here[:, :, None] & others, rate, 0).max(axis=1)
+    rises, falls = np.where(rises > 0, rises, rate.max(axis=2)), np.where(falls > 0, falls, rate.max(axis=1))
     for i in np.flatnonzero(hard):
         left[i:] = np.maximum(left[i:], P[i] - np.vstack([none, np.cumsum(falls[i:], axis=0)]))
         left[:i + 1] = np.maximum(left[:i + 1], (P[i] - np.vstack([none, np.cumsum(rises[:i][::-1], axis=0)]))[::-1])
@@ -35,6 +73,10 @@ def kept_three(P, w, rate, apart, hard):
     if len(sets) > 6:                                                 # (only those that are among the best somewhere)
         few = np.unique(np.argpartition(miss, 5, axis=1)[:, :6])
         sets, has, miss = sets[few], has[few], miss[:, few]
+    # the shares that the stations have with each set, what is left out gone to one of the three
+    with_, goes = np.zeros((n, len(sets), q)), apart[:, :, sets].argmin(axis=3)
+    for j in range(3):
+        with_[:, np.arange(len(sets)), sets[:, j]] = np.einsum('ib,ibz->iz', P, goes == j)
     # from one set to another: what they share stays, the others run out before the change and grow after it, each at the
     # cost of the nearest that stays
     a, b = np.nonzero((has.astype(int) @ has.T.astype(int) > 0) & ~np.eye(len(sets), dtype=bool))
@@ -42,13 +84,13 @@ def kept_three(P, w, rate, apart, hard):
     change[:, np.arange(len(sets)), np.arange(len(sets))] = 0
     if len(a):
         stays, of = np.unique(has[a] & has[b], axis=0, return_inverse=True)
-        out, into = (has[a] & ~has[b]).astype(float), (has[b] & ~has[a]).astype(float)
-        cost, ramp, i, k = np.full((n - 1, len(a)), 1e-12), w[:, None] * P ** 3 / 3, np.arange(n - 1)[:, None], np.arange(q)[None, :]
+        cost, ramp, i, k = np.full((n - 1, len(a)), 1e-12), w[:, None, None] * with_ ** 3 / 3, np.arange(n - 1)[:, None], np.arange(q)[None, :]
         for c, stay in enumerate(stays):
             e = np.flatnonzero(of.ravel() == c)
             next_ = np.where(stay, apart, np.inf).argmin(axis=2)      # (station, block): the nearest that stays
             far = np.take_along_axis(apart, next_[:, :, None], axis=2)[:, :, 0]
-            cost[:, e] += (ramp * far)[:-1] / rate[i, next_[:-1], k] @ out[e].T + (ramp * far)[1:] / rate[i, k, next_[1:]] @ into[e].T
+            cost[:, e] += np.einsum('ieb,ib->ie', ramp[:-1][:, a[e]] * ~has[b[e]], far[:-1] / rate[i, next_[:-1], k])
+            cost[:, e] += np.einsum('ieb,ib->ie', ramp[1:][:, b[e]] * ~has[a[e]], far[1:] / rate[i, k, next_[1:]])
         change[:, a, b] = cost
     best, back = miss[0], np.zeros((n, len(sets)), int)
     for i in range(1, n):
@@ -62,12 +104,77 @@ def kept_three(P, w, rate, apart, hard):
     return has[out]
 
 
-def paced(P, w, rate, may, hard):
+def pressed_out(P, w, rate, apart, hard):
+    """The same choice by another way, for a line that has too little room with the first one: near its end a vein of the
+    chest wall passes from the ribs to the shoulder blade, the first thoracic vertebra and the arm within a few
+    centimetres, one after the other, and how early each change has to begin is seen only when all of them are reckoned
+    together. So the shares are first brought within the allowance with every block there is, and then what a station has
+    of a fourth block is made dearer round by round (PUSH), until it is gone: the changes move apart by themselves."""
+    every = np.ones(P.shape, bool)
+    X, push = paced(P, w, rate, every, hard)[0], PUSH[0]
+    for _ in range(PUSH[3]):
+        may = kept_three(X, w, rate, apart, hard)
+        if np.where(may | hard[:, None], 0, X).max() < SOME / 2:
+            return may
+        X = paced(P, w, rate, every, hard, np.where(may, 0, push))[0]
+        push = min(push * PUSH[1], PUSH[2])
+    return kept_three(X, w, rate, apart, hard)
+
+
+def moved_apart(P, w, rate, apart, hard, X, more, may):
+    """The same choice once more, from one that is nearly good (may, with its shares X that still change too fast over some
+    steps: more): the places near those steps where one set of blocks takes over from another are moved along the line, or
+    a set that lasts for a short way only is left out, whatever helps most, until it is slow enough or nothing helps."""
+    n, may, X, more = len(P), may.copy(), X.copy(), more.copy()
+    for _ in range(AROUND[0]):
+        e = int(more.argmax())
+        if more[e] <= BEYOND:
+            break
+        lo, hi = max(e - AROUND[1], 0), min(e + AROUND[1] + 2, n)
+        s, ends = slice(lo, hi), hard[lo:hi].copy()
+        ends[0], ends[-1] = ends[0] or lo > 0, ends[-1] or hi < n     # (what lies further off stays as it is)
+        want = np.where(ends[:, None], X[s], P[s])
+        at = np.flatnonzero((may[lo + 1:hi] != may[lo:hi - 1]).any(axis=1))      # (the last station of a set, counted from lo)
+        near = at[np.abs(at + lo - e) <= AROUND[0]]
+        ways = []
+        for c in near:
+            for by in (1, 2, 4, 8):
+                for way in (-1, 1):
+                    m = may[s].copy()
+                    if way < 0:
+                        m[max(c + 1 - by, 0):c + 1] = may[lo + c + 1]
+                    else:
+                        m[c + 1:c + 1 + by] = may[lo + c]
+                    ways.append(m)
+        for c, d in zip(near[:-1], near[1:]):
+            for other in (c, d + 1):
+                m = may[s].copy()
+                m[c + 1:d + 1] = may[lo + other]
+                ways.append(m)
+        best = (float((more[lo:hi - 1] ** 2).sum()), None, None, None)
+        for m in ways:
+            K = np.flatnonzero((want > 1e-3).any(axis=0) | m.any(axis=0))        # (the blocks that are there)
+            if (want[ends][:, np.setdiff1d(np.arange(P.shape[1]), K)] > 0).any():
+                K = np.arange(P.shape[1])
+            Y, fast = paced(folded(want, m, apart[s], ends)[:, K], w[s], rate[lo:hi - 1][:, K[:, None], K], m[:, K], ends)
+            if (fast ** 2).sum() < 0.98 * best[0]:
+                best = (float((fast ** 2).sum()), m, Y, (fast, K))
+        if best[1] is None:
+            break
+        may[s] = best[1]
+        X[s] = 0
+        X[lo:hi, best[3][1]] = best[2]
+        more[lo:hi - 1] = best[3][0]
+    return may
+
+
+def paced(P, w, rate, may, hard, dear=0):
     """The shares P (station, block) of one line, changed as little as can be (each station by its weight w) so that a
     tube can follow them, every station's shares are still shares (none under 0, their sum 1), a station has none of a
     block it does not keep (may, of kept_three()), and one that has to have its shares keeps them (hard). And for every
     step, by how much more than allowed the shares change there (1: twice as fast): between two hard stations that
-    stand too close to one another they change as fast as it takes, every step by its part.
+    stand too close to one another they change as fast as it takes, every step by its part. dear (station, block): what a
+    share costs there by itself, squared (1: as much as leaving its shares costs the heaviest station).
 
     rate (step, g, h): how much of its share block h may pass to block g over that step, if nothing else changes there.
     What passes between several blocks counts together, each by its part of what it might: where the shares of radius
@@ -85,7 +192,7 @@ def paced(P, w, rate, may, hard):
     cost = 1 / np.maximum(rate, SLOWEST) * ~np.eye(q, dtype=bool)
     # (quickly done where it is within the allowance as it is: what one block gains comes from the others by their losses)
     gain, loss = np.maximum(d, 0), np.maximum(-d, 0)
-    if ((gain[:, :, None] * loss[:, None, :] / np.maximum(loss.sum(axis=1), 1e-300)[:, None, None] * cost).sum(axis=(1, 2)) <= 1 + 1e-9).all():
+    if not np.any(dear) and ((gain[:, :, None] * loss[:, None, :] / np.maximum(loss.sum(axis=1), 1e-300)[:, None, None] * cost).sum(axis=(1, 2)) <= 1 + 1e-9).all():
         return P, np.zeros(n - 1)
     free = may & ~hard[:, None]
     fr, any_free = free.astype(float), free.any(axis=1)
@@ -117,7 +224,7 @@ def paced(P, w, rate, may, hard):
         return min(1.0, 0.99 * float((v[shrink] / -dv[shrink]).min(initial=np.inf)))
 
     for _ in range(80):
-        rd = fr * (W * (X - P) - z + y[:, None] + back(lam))
+        rd = fr * (W * (X - P) + dear * X - z + y[:, None] + back(lam))
         re = np.where(any_free, X.sum(axis=1) - 1, 0)
         rs = np.diff(X, axis=0) - net(F)
         rf = two * (-between(lam) + u[:, None, None] * cost - Z)
@@ -135,7 +242,7 @@ def paced(P, w, rate, may, hard):
         band = np.zeros((3 * (q + 1) + 1, N))                         # (LAPACK's band form, with room above for the pivots)
         wide = q + 1
         mid = 2 * wide
-        band[mid, at] = np.where(free, W + z / np.maximum(X, 1e-300), 1)
+        band[mid, at] = np.where(free, W + dear + z / np.maximum(X, 1e-300), 1)
         band[mid, total] = np.where(any_free, -1e-12, 1)
         band[mid, tie[-1]] = 1
         for b in range(q):

@@ -37,6 +37,10 @@ export const carriedCheck = async (what) => {
     // (the artery of the second toe runs 2 mm beside the first phalanx of the big toe, and stays when that is raised)
     app.joints?.load(() => {}); for (let w = 0; w < 100 && app.joints && !app.joints.data; w++) await wait(50);
     const kin = Object.values(app.joints?.data?.joints || {}).map((j) => j.bones || []), as1 = (a, b) => { const A = v.parts.get(a)?.mesh?.matrix.elements, B = v.parts.get(b)?.mesh?.matrix.elements; return A && B && A.every((x, i) => Math.abs(x - B[i]) < 1e-9); };
+    // ... and where the line goes over from one bone to the next it may be as far from the one as its share of the other
+    // says (in front of the bent elbow there is no room for the radial nerve to stay on the humerus and on the radius:
+    // tools/follow/check.py looks whether there was)
+    const over = (own, p, b, wants) => { const t = own?.tube; if (!t) return 0; const s = Math.floor(t.at[p]), w = [t.w[s * 2] / 65535, t.w[s * 2 + 1] / 65535]; w.push(Math.max(0, 1 - w[0] - w[1])); let mine = 0, far = 0; const l = w.map((x, j) => [own.bones[t.i[s * 4 + j]], x]); for (const [c, x] of l) if (c === b) mine += x; else if (x > 0) { const q = wants(c); if (q) far += x * q; } return mine >= 0.1 ? far : 0; };
     const passes = (own, p, b) => { const t = own?.tube; if (!t || !kin.length) return false; const mine = own.bones[t.i[Math.floor(t.at[p]) * 4]]; return mine !== b && !as1(mine, b) && !kin.some((l) => l.includes(mine) && l.includes(b)); };
     for (const [k, q] of soft) {
       // the resting shape: the engine keeps it on a bent geometry (a motion may begin away from rest, the hip bent
@@ -73,7 +77,8 @@ export const carriedCheck = async (what) => {
         on++; pts++;
         const want = wants[0], got = ap(W, now[i], now[i + 1], now[i + 2]);
         const miss = Math.hypot(want[0] - got[0], want[1] - got[1], want[2] - got[2]);
-        worst = Math.max(worst, miss);
+        const free = miss > 0.005 ? over(own, i / 3, bones[by[0]][0], (c) => { const M = v.parts.get(c)?.mesh?.matrix.elements, q = M ? ap(M, x, y, z) : [x, y, z]; return Math.hypot(want[0] - q[0], want[1] - q[1], want[2] - q[2]); }) : 0;
+        worst = Math.max(worst, miss - free);
       }
       if (on) layers.add(q.def.layer);
       if (worst > 0.005) left.push(k + ' ' + (worst * 1000).toFixed(0) + ' mm');

@@ -43,7 +43,7 @@ from scipy.sparse.linalg import splu
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lib  # noqa: E402
-from pace import kept_three, paced  # noqa: E402
+from pace import within  # noqa: E402
 
 MM = 0.001
 STEP = (1.5 * MM, 3.0 * MM)   # a station every 1.2 radii of the tube, between these
@@ -475,8 +475,9 @@ class Trial:
                 if v < least[key]:
                     least[key], worst[key] = v, A.ids[m]
             cross = np.maximum(cross, np.minimum(lgap, 0) - (np.linalg.norm(X[li] - X[lj], axis=1) - S.R[li] - S.R[lj]))
-            # a station on a moved bone stays with it, unless it lies between two bones that part
-            sel = np.flatnonzero(A.turning[m, self.ob])
+            # a station on a bone stays with it, unless it lies between two bones that part (on a bone that stays still too:
+            # when the elbow bends the humerus does, and the forearm carries nothing off it)
+            sel = np.flatnonzero(A.turning[m, self.ob] | (A.turning[m, I] & (W > 0)).any(axis=1)[self.os])
             if len(sel):
                 s, b = self.os[sel], self.ob[sel]
                 want = at(A.T[m, b], S.X[s])
@@ -1165,6 +1166,7 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
         return f / f.sum(axis=1)[:, None], c
 
     over = np.zeros(len(S.ei))                                        # (by how much more than allowed the shares change over every step)
+    kept = cache.setdefault('kept', {})                               # (the blocks every run's stations kept the last time)
 
     def pace(k, s, K, f, c, M, held, main, apart):
         """A line's shares f (each station by its weight c) within the allowance, with three blocks a station; between two
@@ -1174,12 +1176,7 @@ def gentle(S, A, W, conf, side, tie, along, end, block, cache, ends, chains, squ
         ease, rate, Q = np.where(same, squeeze[at], 1)[:, None, None], np.inf, P
         for turn in range(AGAIN):                                     # (what is allowed goes with the shares: so it is asked again for those that came out)
             was, rate = Q, np.minimum(rate, ease * paces(S.X[s], S.mean[s], A, K, M.argmax(axis=1), Q, cache, k))
-            may, W_ = kept_three(P, c, rate, apart, held), P
-            if not may.all():                                         # (what a block that is left out had goes to the one most like it)
-                to = np.where(may[:, None, :], apart, np.inf).argmin(axis=2)
-                rest, W_ = np.where(may | held[:, None], 0, P), np.where(may | held[:, None], P, 0)
-                np.add.at(W_, (np.arange(len(P))[:, None], to), rest)
-            Q, more = paced(W_, c, rate, may, held)
+            Q, more, kept[k] = within(P, c, rate, apart, held, kept.get(k))
             if np.abs(Q - was).max() < 0.02:
                 break
         over[at[same]] = more[same]

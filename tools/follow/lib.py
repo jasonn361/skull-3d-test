@@ -61,9 +61,7 @@ SETS = {
         # the armpit's front, back and inner wall do not carry what runs through it to the arm: the two big muscles that
         # reach from the trunk to the arm stretch when it is raised, the serratus anterior stays on the ribs, and the
         # vessels and nerves go with the humerus and the two muscles on its side of the armpit
-        # (and two parts that the app leaves where they are when a joint moves, 2026-12-23: see the README)
-        'apart': [(ARM_BUNDLE, r'muscle\.(pectoralis_major|latissimus_dorsi|serratus_anterior)_r'),
-                  (r'.*', r'muscle\.(bicipital_aponeurosis|palmaris_longus)_r')],
+        'apart': [(ARM_BUNDLE, r'muscle\.(pectoralis_major|latissimus_dorsi|serratus_anterior)_r')],
     },
     'trunk': {
         'layers': [('thorax_nerves', 'nerves')],
