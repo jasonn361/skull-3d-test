@@ -10,6 +10,7 @@ import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import { rectusOpen } from './rectus_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
+import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import fs from 'node:fs';
@@ -420,7 +421,8 @@ export const CHECKS = [
         for ( let y = 260; y < innerHeight - 200; y += 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 8, y + 8 ) && ! W.ready( id ) ) return { x: x + 4, y: y + 4, id }; }
         return null;
       } ) );
-      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
+      // (begun: its steps on the page, or a question the worker has, answered or not: on a busy machine the answer takes longer than the finger rests)
+      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || !! v._tap.q || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
       const spot = await fresh(), idle = await now();
       await touch( 'touchStart', spot.x, spot.y ); await p.waitForTimeout( 150 ); const rests = await now();
       await touch( 'touchMove', spot.x + 30, spot.y ); await p.waitForTimeout( 80 ); const turns = await now();
@@ -1313,6 +1315,19 @@ export const CHECKS = [
     },
   },
   {
+    // (joined_fn.mjs; joined_gate.mjs does the same by hand on an older build that still has both cards)
+    id: 'onecard', title: 'Two cards of one place became one: what was made on the card that went stands on the card that stays', orientations: [ 'portrait' ], query: '?section=' + PAIR.sec + '&lang=vi',
+    async run( t ) {
+      const p = t.page, url = p.url(), ok = ( c, what, more ) => { t.ok( c, what, more ); return !! c; };
+      await readyToTry( p );
+      const made = await make( ok, p, PAIR.now, [ [ 21, true ], [ 12, false ], [ 3, true ] ], 'on the card that went' );
+      await aged( p, url.replace( /\?.*$/, '' ) ); // now it is stored as the version with both cards left it
+      await p.goto( url ); await readyToTry( p );
+      made.push( ...await make( ok, p, PAIR.now, [ [ 20, true ], [ 12, true ], [ 1, false ] ], 'on the card that stays' ) );
+      await look( ok, p, made, { days: 6, tests: 2 }, ( name ) => t.shot( name ) ); // (days 21, 20, 12, 3, 1 and today)
+    },
+  },
+  {
     // (2026-12-23) A landmark can have an area on several parts: the left and the right hip bone, both bones of a suture, all
     // those round a hollow. The review looked for the right one's area alone, so a tap on the left ilium was marked wrong
     // unless it lay close to its pin. Here every area of every landmark a "tap it" question asks for gets a tap on the
@@ -1336,6 +1351,14 @@ export const CHECKS = [
                 if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) ) continue;
                 const mid = new Place(); for ( const i of [ 0, 1, 2 ] ) mid.addScaledVector( new Place().fromBufferAttribute( at, cut.corners[ n * 3 + i ] ), 1 / 3 );
                 const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, face: cut.tris[ n ] };
+              }
+              if ( cut?.line ) {   // (a thin line or a dot: its place farthest from the pins, on the triangle of the bone under it)
+                for ( const { at: mid, n } of cut.line.ways.flat() ) { const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, n }; }
+                const ix = mesh.geometry.index, c = [ 0, 1, 2 ].map( () => new Place() ), mid = new Place();
+                for ( let k = 0, near = Infinity; best && k < ( ix || at ).count / 3; k ++ ) {
+                  c.forEach( ( q, i ) => q.fromBufferAttribute( at, ix ? ix.getX( k * 3 + i ) : k * 3 + i ) ); mid.copy( c[ 0 ] ).add( c[ 1 ] ).add( c[ 2 ] ).divideScalar( 3 );
+                  const far = mid.distanceTo( best.mid ); if ( far < near && c[ 1 ].sub( c[ 0 ] ).cross( c[ 2 ].sub( c[ 0 ] ) ).normalize().dot( best.n ) > 0.3 ) { near = far; best.face = k; }
+                }
               }
               if ( ! best ) continue;
               areas ++;
@@ -2181,7 +2204,12 @@ export const CHECKS = [
             const rec = f.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, xs = [];
             if ( rec && mesh ) {
               const cut = f.regions._cut( rec, v.level, mesh.geometry ), pos = mesh.geometry.getAttribute( 'position' );
-              if ( cut?.corners?.length ) cut.corners.forEach( ( c, i ) => { if ( cut.g[ i ] < 0 ) xs.push( pos.getX( c ) ); } );
+              // (as far as it is painted: on a light model the triangles are so large that an area may hold a single corner)
+              if ( cut?.corners?.length && ! e.curve ) cut.corners.forEach( ( c, i ) => {
+                const on = i % 3 === 2 ? i - 2 : i + 1, a = cut.g[ i ], b = cut.g[ on ], x = pos.getX( c );
+                if ( a < 0 ) xs.push( x );
+                if ( a < 0 !== b < 0 ) xs.push( x + ( pos.getX( cut.corners[ on ] ) - x ) * a / ( a - b ) );
+              } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
             if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.level ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );
@@ -3700,6 +3728,73 @@ export const CHECKS = [
         t.ok( r.stays.every( ( x ) => x === 0 ) && r.slider.slid === 0 && r.slider.others > 5, what + ': what was slid by hand stays where it was put, at later picks and when the slider moves the others', J( [ r.stays, r.slider ] ) );
         t.ok( r.shut.mm === 0 && r.home.mm === 0, what + ': closing the card moves nothing, and "Put back" brings every part home', J( [ r.shut, r.home ] ) );
       }
+    }
+  },
+  {
+    // (2026-12-23) with several layers on, the plans and the solids they are made with are the work of a worker beside the page
+    // (js/spread_worker.js): with every region on they took the page 0.1 to 1 s a pick, and seven seconds after it opened, in
+    // turns between its frames. The parts must stand where the page's own plans put them, and where no worker is to be had the
+    // page must go on by itself
+    id: 'spreadbeside', title: 'With every layer on, the spread is worked out beside the page: the same places, and by the page itself where that cannot be', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const walk = async ( p ) => {
+        await L.dismissHints( p );
+        return p.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { plansState } = await import( './js/spread_plans.js' );
+          if ( app.spreadReady ) await app.spreadReady;
+          v.renderer.render = () => {}; // (only places and times are read: no pictures drawn)
+          // the longest the page is held by one turn of the spread's work
+          let held = [ 0, '' ];
+          for ( const f of [ '_apartAim', '_planBeside', '_turnBeside', '_tapBeside', '_sendShapes', '_planMade' ] ) { const was = v[ f ]; v[ f ] = function ( ...a ) { const t0 = performance.now(); try { return was.apply( this, a ); } finally { const ms = performance.now() - t0; if ( ms > held[ 0 ] ) held = [ Math.round( ms ), f ]; } }; }
+          for ( let i = 0; i < 1200 && ( v._solidsBusy || ! v.treesReady ); i ++ ) await wait( 25 );
+          const hash = ( s ) => { let h = 5381; for ( let i = 0; i < s.length; i ++ ) h = ( h * 33 ^ s.charCodeAt( i ) ) >>> 0; return h.toString( 36 ); };
+          // (the worker makes the solids ahead, too)
+          for ( let i = 0; i < 400 && plansState() === 'worker'; i ++ ) await wait( 50 );
+          const out = { state: plansState(), steps: [], loose: [] };
+          // once the model is calm: where every part stands, its rails, what is spread
+          const say = async ( name ) => {
+            let n = 0;
+            for ( let i = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; }
+            if ( n < 3 ) out.loose.push( name );
+            const a = v._ap, to = [ ...a.to ].map( ( [ k, x ] ) => k + x.toArray().map( ( q ) => q.toFixed( 7 ) ).join() ).sort();
+            out.steps.push( name + ': ' + [ v.selected, a.on, to.length, hash( to.join() ), v.rails.map( ( r ) => r.len.toFixed( 5 ) + r.dir.toArray().map( ( x ) => x.toFixed( 5 ) ) ), a.rail.i, a.rail.t ].join( ' ' ) );
+          };
+          const face = ( theta ) => v.flyTo( { theta, phi: 1.4, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 );
+          face( - 0.5 ); await say( 'opened' );
+          v.select( 'femur_r' ); await say( 'femur' );
+          face( 2.4 ); await say( 'turned to the back' );
+          v.select( 'muscle.vastus_medialis_r' ); await say( 'vastus medialis' );
+          face( - 0.5 ); await say( 'turned to the front' );
+          v.railTo( 0, 0.02 ); await say( 'slid by hand' );
+          v.select( 'femur_r' ); await say( 'the femur after it' );
+          face( 2.4 ); await say( 'turned after it' );
+          face( - 0.5 ); await say( 'and back' );
+          v.select( 'muscle.vastus_medialis_r' ); await say( 'the vastus again' );
+          v.setApart( false, 0 ); await say( 'put back' );
+          v.select( 'rib_5_r' ); await say( 'rib' );
+          v.select( 'hip_bone_r' ); await wait( 20 ); v.setHidden( 'femur_r', true ); await say( 'hip bone, the femur hidden meanwhile' );
+          v.setHidden( 'femur_r', false ); await say( 'shown again' );
+          v.select( 'scapula_r' ); await wait( 5 ); face( 1.2 ); await say( 'scapula, turned meanwhile' );
+          v.select( 'mandible' ); await wait( 5 ); v.select( 'sacrum' ); await wait( 5 ); v.select( 'humerus_r' ); await say( 'three picks at once' );
+          // (a sheet of cartilage goes with its bone; picked, it is planned for as a part of its own)
+          const sheet = [ ...( v.riders?.on.keys() || [] ) ].find( ( k ) => v.riders.on.get( k ).includes( 'femur_r' ) );
+          if ( sheet ) { v.select( sheet ); await say( 'the cartilage ' + sheet ); v.select( 'femur_r' ); await say( 'the femur under it' ); }
+          // (a bone that is off has its place in the plan while the cartilage on it is drawn, but it covers nothing: a turn asks
+          // both. Until the walk through random steps of 2026-12-23 the worker laid the parts out anew where they were in sight)
+          v.setLayerOff( 'bone', true ); v.setLayerOff( 'muscle', true );
+          for ( const id of [ 'lig.trapezoid_r', 'nerve.maxillary_l' ] ) { face( - 0.5 ); await say( 'to the front' ); v.select( id ); await say( id + ', bones and muscles off' ); face( 2.4 ); await say( id + ' from the back' ); }
+          return { ...out, end: plansState(), solids: v._world()._solid.size, parts: v._world().parts.size, held };
+        } );
+      };
+      const a = await walk( t.page ), others = await Promise.all( [ 'main', 'broken' ].map( async ( how ) => { const o = await t.open( this.query + '&plans=' + how ), r = await walk( o.page ); await o.ctx.close(); return r; } ) );
+      const [ m, x ] = others, unlike = ( r ) => a.steps.filter( ( s, i ) => s !== r.steps[ i ] ).map( ( s, i ) => s.slice( 0, 120 ) );
+      t.ok( a.end.startsWith( 'worker' ), 'the plans are asked of a worker (' + a.parts + ' parts)', a.state + ', at the end ' + a.end );
+      t.ok( a.solids === 0 && a.state === 'worker, ' + a.parts + ' solids made', 'which has made all the solids before the first pick; the page makes none', a.state + ', on the page ' + a.solids );
+      t.ok( [ a, m, x ].every( ( r ) => ! r.loose.length ), 'every step comes to its end', JSON.stringify( [ a.loose, m.loose, x.loose ] ) );
+      t.ok( a.steps.length >= 14 && m.end.startsWith( 'page' ) && ! unlike( m ).length, 'the parts stand where the page\'s own plans put them, after each of ' + a.steps.length + ' steps (picks, turns, a slide by hand, parts hidden and the view turned meanwhile, a sheet of cartilage, layers off)', m.end + ': ' + unlike( m ).slice( 0, 4 ).join( '; ' ) );
+      t.ok( x.end.startsWith( 'page' ) && x.solids > 0 && ! unlike( x ).length, 'without a worker the page works them out by itself, the same (' + x.end.slice( 0, 60 ) + ')', unlike( x ).slice( 0, 4 ).join( '; ' ) );
+      t.ok( a.held[ 0 ] <= 50, 'the page is never held by the spread (longest turn ' + a.held[ 0 ] + ' ms, at most 50)', a.held.join( ' ' ) );
     }
   },
   {

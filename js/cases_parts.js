@@ -15,8 +15,9 @@ const same = ( a, b ) => J( [ ...a ].sort() ) === J( [ ...b ].sort() );
 // what each section must show (ids of the tree file and of the model)
 const WANT = {
   skull: {
-    parts: 51, top: [ 'neurocranium', 'facial_skeleton', 'teeth', 'hyoid_bone' ],
-    counts: { neurocranium: '8', facial_skeleton: '14', teeth: '28', teeth_upper: '14', teeth_lower: '14', teeth_q1: '7', teeth_q2: '7', teeth_q3: '7', teeth_q4: '7' },
+    // (with the nose's cartilages, the ear's cartilage and the small bones in the ear since 11.3.0)
+    parts: 64, top: [ 'neurocranium', 'facial_skeleton', 'teeth', 'hyoid_bone', 'nose', 'ear' ],
+    counts: { neurocranium: '8', facial_skeleton: '14', teeth: '28', teeth_upper: '14', teeth_lower: '14', teeth_q1: '7', teeth_q2: '7', teeth_q3: '7', teeth_q4: '7', nose: '5', ear: '8', external_ear: '2', middle_ear: '6' },
     hide: { part: 'frontal_bone', group: 'neurocranium', count: '7/8' },
     notDrawn: [ 'neck' ], loose: 'hyoid_bone', taps: [ 'tooth_17', 'tooth_37', 'tooth_46' ],
     chips: { teeth_q1: '1', teeth_q2: '2', teeth_q3: '3', teeth_q4: '4' },
@@ -293,9 +294,10 @@ export async function runPartsCases( app, { check, stage, out, tapBox } ) {
           const title = $( 'card-name' ).textContent, shown = ! $( 'card' ).hidden && app.sectionCard.group === card.id;
           const text = [ ...document.querySelectorAll( '#card .section-description' ) ].map( ( e ) => e.textContent );
           const first = content.sentences( content.cards.get( card.id ), 'core' )[ 0 ];
-          opens.push( [ card.id, shown && fold( title ) === fold( card.names[ lang ] ) && ( first ? text[ 0 ] === first[ lang ] : ! text.length ) ] );
+          opens.push( [ card.id, shown && fold( title ) === fold( ( card.names || content.cards.get( card.id ).names )[ lang ] ) && ( first ? text[ 0 ] === first[ lang ] : ! text.length ) ] );
           $( 'card-close' ).click();
           await frame();
+          if ( $( 'parts-drawer' ).hidden ) { app.setPartsOpen( true ); await frame(); } // (a topic of the teeth is shown on the model: on an upright iPad its card puts the list away)
         }
         const cardsOfType = [ ...content.cards.values() ].filter( ( c ) => ( c.type === 'region' || c.type === 'group' ) && ! ( want.unlinked || [] ).includes( c.id ) ).map( ( c ) => c.id );
         f.intro = { tipBoxes, intros: intros.map( ( g ) => g.node.id ), bad, ankle: linkIds( 'ankle' ), opens, closed: $( 'card' ).hidden, cardsOfType };
@@ -374,8 +376,8 @@ export async function runPartsCases( app, { check, stage, out, tapBox } ) {
         for ( const n of findOf( ( x ) => /^phalanges_/.test( x.id || '' ) ) ) { q( 'w', n.find[ 0 ] ); phal[ n.id ] = ui.groups.get( n.id ).parts.every( ( id ) => res.w.includes( id ) ); }
         q( 'tarsals', nameOf( ui.groups.get( 'ankle' ).intro.cards[ 1 ].names ) );
         f.search = { placeholders, chem: bare( res.chem ), groups, count, hiddenBits, three: bare( res.three ), sen: bare( res.sen ), talusRows, alias, phal, tarsals: res.tarsals.length };
-        ok = ok && J( bare( res.chem ) ) === J( [ 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ] ) && J( groups ) === J( [ 'ankle', 'tarsal_front' ] ) && J( count ) === J( [ '3', '3' ] )
-          && hiddenBits.eyes === 0 && hiddenBits.intros === 0 && hiddenBits.chevs === 0 && hiddenBits.partEyes === 3
+        ok = ok && J( bare( res.chem ) ) === J( [ 'navicular', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform' ] ) && J( groups ) === J( [ 'ankle', 'tarsal_front' ] ) && J( count ) === J( [ '4', '4' ] ) // (the navicular by its surface for the cuneiforms)
+          && hiddenBits.eyes === 0 && hiddenBits.intros === 0 && hiddenBits.chevs === 0 && hiddenBits.partEyes === 4
           && same( bare( res.three ), [ 'metatarsal_3', 'proximal_phalanx_3', 'middle_phalanx_3', 'distal_phalanx_3' ] )
           && res.sen.includes( 'talus_r' ) && talusRows.length > 0 && talusRows.some( ( x ) => x.includes( 'sen' ) )
           && Object.keys( alias ).length >= 3 && Object.entries( alias ).every( ( [ w, list ] ) => list.includes( fold( w ) === 'mong' ? 'hip_bone' : 'navicular' ) )
@@ -455,6 +457,26 @@ export async function runPartsCases( app, { check, stage, out, tapBox } ) {
       f.search.back = back;
       test( 'one search box ("a name or a number" in both languages); names without tone marks, numbers on the chip and the search words, the file\'s extra words, counts of matches; group eyes, chevrons and intros hidden meanwhile; clearing restores the open rows',
         ok && placeholders[ 0 ] !== placeholders[ 1 ] && placeholders.every( ( p ) => p && ! /răng|tooth/i.test( p ) ) && none && J( back.open ) === J( [ want.top[ 0 ] ] ) && back.eyes === ( want.eyesBack ?? want.top.length - ( want.loose ? 1 : 0 ) ) && ! back.filtering && back.none, f.search );
+    }
+
+    // 7b. (2026-12-23) a text that fits most of the list: its first rows at once, the others as the student comes to
+    // their end (js/tree.js _showFound); the counts say them all from the start
+    {
+      setOpen( [] );
+      const lines = () => [ ...root.querySelectorAll( '.tr' ) ].filter( visible ).length;
+      const fits = () => [ ...ui.rows.values() ].filter( ( r ) => r.fits ), shown = () => fits().filter( ( r ) => visible( r.el ) ).length; // (not rowVisible: it shows the row first)
+      const counted = () => [ ...ui.groups.values() ].filter( ( g ) => ! g.parent ).reduce( ( n, g ) => n + Number( g.cnt.textContent ), 0 );
+      search( 'n' );
+      const first = lines(), parts = [ shown() ], said = [ counted() ], most = Math.max( 0, ...[ ...ui.branches.values() ].map( ( b ) => b.rows.length ) );
+      let turns = 0;
+      for ( ; ui.walk && turns < 600; turns ++ ) { ui.last.scrollIntoView( { block: 'end' } ); await frame(); await frame(); }
+      parts.push( shown(), fits().length );
+      said.push( counted() );
+      f.broad = { first, all: lines(), parts, said, most, turns, left: !! ui.walk };
+      test( 'a text that fits most of the list shows its first rows at once and the others as the list is scrolled to its end; the counts are the same all along',
+        first >= Math.min( 60, f.broad.all ) && first <= 60 + most + 1 && ! ui.walk && parts[ 1 ] === parts[ 2 ] && said[ 0 ] === said[ 1 ], f.broad );
+      search( '' );
+      await frame();
     }
 
     // 10. the row's selector of the older cases still works: a tap on the name selects the part

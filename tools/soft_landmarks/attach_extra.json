@@ -1,5 +1,5 @@
 {
- "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks). A joint-surface cartilage (cart.*, tools/cartilage): [] as well: no textbook names a part of a joint cartilage; the surfaces under it are the bones' own landmarks. The sheets of tools/sheets have [] too: tools/sheets/landmarks.py paints theirs. {origin_at|insertion_at: {soft part: [[the bones of one joint], ...]}}: an end that also lies on a soft part drawn as one piece for each joint, of which the textbook names some joints: whatever the rows name, each of these joints gets a patch of its own on the muscle, where it lies nearest to the pieces at these bones (adductor hallucis, transverse head: the plantar ligaments of the joints of toes 3 to 5, VTT p. 131).",
+ "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks). A joint-surface cartilage (cart.*, tools/cartilage): [] as well: no textbook names a part of a joint cartilage; the surfaces under it are the bones' own landmarks. The sheets of tools/sheets have [] too: tools/sheets/landmarks.py paints theirs. {origin_at|insertion_at: {soft part: [[the bones of one joint], ...]}}: an end that also lies on a soft part drawn as one piece for each joint, of which the textbook names some joints: whatever the rows name, each of these joints gets a patch of its own on the muscle, where it lies nearest to the pieces at these bones (adductor hallucis, transverse head: the plantar ligaments of the joints of toes 3 to 5, VTT p. 131). {origin_over|insertion_over: [soft part]}: an end on a sheath that the app does not show: it is painted where the muscle lies on what the sheath covers (the abdominal part of pectoralis major arises from the sheath of rectus abdominis, VTT p. 84).",
  "muscle.iliotibial_tract": {
   "origin": [
    "hip_bone.iliac_crest"
@@ -2217,6 +2217,11 @@
   "insertion": [
    "mandible.mental_protuberance",
    "mandible.mental_tubercle"
+  ]
+ },
+ "muscle.pectoralis_major": {
+  "origin_over": [
+   "muscle.rectus_abdominis"
   ]
  },
  "cart.acetabulum": {

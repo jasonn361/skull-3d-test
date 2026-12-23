@@ -9,7 +9,7 @@
 //         muscle's own ends, would have taken it, and from the ways between two of those places
 // opt: { limits: LIMITS, at: how far to play (1: to the end), part: [ k, n ]: every n-th button, starting with the k-th, only: [ motion ids ] }
 // returns: { level, buttons, of, parts, held (how many of them have a place that a bone holds), looked, ends, away: lists of
-//          [ movement, part, mm, the bone ], most (the largest of both for each part, in mm, with its movement) }
+//          [ movement, part, mm, the bone, the point's place at rest in mm ], most (the largest of both for each part, in mm, with its movement) }
 export const LIMITS = {
   // mm. A third of the points of an end at the least must keep to their bone, and none may be torn far off: beside the end itself the
   // rest may come off the bone (the subclavius lies along the first rib for 3 cm, and a lifted collar bone takes it off there)
@@ -24,13 +24,9 @@ export const LIMITS = {
   away: 30, way: 0.08,
 };
 // What stays behind today and is being repaired: part: what is wrong. Counted and named, but the check passes with it. Whoever repairs
-// one takes it out here. (KNOWN=0 node tests/joint_buttons.mjs counts them as faults)
-const RIBS = 'the costal cartilages 9 and 10 that bend with ribs 7 to 9 do not take it along';
-export const KNOWN = {
-  'muscle.tensor_fasciae_latae_r': 'its lower end does not go with the iliotibial tract when the thigh turns',
-  'muscle.transversus_abdominis_r': RIBS, 'muscle.transversus_abdominis_l': RIBS, 'muscle.internal_oblique_r': RIBS, 'muscle.internal_oblique_l': RIBS,
-  'muscle.buccinator_r': 'its end on the jaw comes 7 mm off as the mouth opens', 'muscle.buccinator_l': 'its end on the jaw comes 7 mm off as the mouth opens',
-};
+// one takes it out here. (KNOWN=0 node tests/joint_buttons.mjs counts them as faults). Empty since 2026-12-23: the tensor fasciae latae,
+// the transversus abdominis and the internal oblique, and the buccinator's end on the jaw go with their bones
+export const KNOWN = {};
 export const jointButtons = async ( opt = {} ) => {
   const { at = 1, part = [ 1, 1 ], only = null, limits } = opt;
   const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
@@ -62,12 +58,15 @@ export const jointButtons = async ( opt = {} ) => {
   };
   // what the view's own files say of its muscles (read here, not from the app: whether the joints know it is what this is about),
   // and where their origins and insertions are painted
-  const says = { sheets: {}, ends: {}, beside: {}, fastened: {} }, painted = {};
+  const says = { sheets: {}, ends: {}, beside: {}, fastened: {} }, painted = {}, named = {};
   const { decodeRuns } = await import( new URL( 'js/regions.js', document.baseURI ).href );
   for ( const u of [].concat( app.section?.motionsUrl || [] ) ) {
     const f = await json( u ), m = await json( u.replace( /^content\//, 'models/' ).replace( 'motions.json', 'landmark_regions.json' ) );
     for ( const k in says ) Object.assign( says[ k ], f[ k ] );
     Object.assign( painted, m.marks );
+    // (the bones that each end's own facts name: "muscle.subclavius.insertion" -> clavicle)
+    for ( const x of ( await json( u.replace( 'motions.json', 'facts.json' ) ).catch( () => null ) )?.facts || [] )
+      if ( x.relation === 'origin' || x.relation === 'insertion' ) for ( const of of [].concat( x.about ) ) for ( const q of x.bones || [] ) ( named[ `${ of }.${ x.relation }` ] ||= new Set() ).add( q.split( '.' )[ 0 ] );
   }
   // does this bone hold the muscle at this place? Not one that the muscle only lies beside (the ribs under a hanging arm), that a
   // tendon is kept clear of, or that the muscle's facts do not name (the head of the humerus under the biceps' long tendon); and
@@ -81,10 +80,16 @@ export const jointButtons = async ( opt = {} ) => {
     for ( let j = 0; j < e.at.length; j += 3 ) if ( Math.hypot( e.at[ j ] - p.x, e.at[ j + 1 ] - p.y, e.at[ j + 2 ] - p.z ) < 0.008 ) return true;
     return false;
   };
+  // is this a bone of the muscle's other end? (between the collarbone and the first rib the subclavius lies on both; its insertion goes
+  // with the collarbone alone)
+  const others = ( id, end, b ) => {
+    const base = id.replace( /_[rl]$/, '' ), bone = one( b ).replace( /_[rl]$/, '' ), mine = named[ `${ base }.${ end }` ];
+    return !! mine && ! mine.has( bone ) && !! named[ `${ base }.${ end === 'origin' ? 'insertion' : 'origin' }` ]?.has( bone );
+  };
   const parts = soft.map( ( [ id, q ] ) => {
     const a = points( q ).slice(), n = a.length / 3, spot = ( i ) => ( { i, x: a[ 3 * i ], y: a[ 3 * i + 1 ], z: a[ 3 * i + 2 ] } ), held = [], free = [], own = new Map();
     const muscle = layer( q ) === 'muscle', self = bones.findIndex( ( [ k ] ) => k === id ), sheet = says.sheets[ id ]?.ends;
-    const hold = ( p, end ) => { const on = [ ...round( p, 0.0025 ) ].filter( ( [ b ] ) => holds( id, b, p ) ); if ( on.length ) held.push( { ...p, end: end + one( on[ 0 ][ 0 ] ), on: on.map( ( [ b, [ , k ] ] ) => [ b, k ] ) } ); return on.length; };
+    const hold = ( p, end ) => { const on = [ ...round( p, 0.0025 ) ].filter( ( [ b ] ) => holds( id, b, p ) && ! others( id, end, b ) ); if ( on.length ) held.push( { ...p, end: end + one( on[ 0 ][ 0 ] ), on: on.map( ( [ b, [ , k ] ] ) => [ b, k ] ) } ); return on.length; };
     if ( ! muscle ) {
       // a cartilage goes with the bones it lies on (the nose's and the ear's with the skull, a rib's with the rib and the sternum);
       // the larynx lies on none, it hangs in front of the spine
@@ -112,8 +117,13 @@ export const jointButtons = async ( opt = {} ) => {
     for ( let i = 0, s = Math.max( 1, Math.floor( n / 150 ) ); i < n; i += s ) {
       const p = spot( i ), near = new Map( [ ...round( p, 0.03 ) ].filter( ( [ b ] ) => ! says.beside[ id ]?.includes( name( b ) ) ).map( ( [ b, [ , k ] ] ) => [ b, k ] ) );
       if ( ! near.size ) continue;
+      const chest = new Set();   // (the bones that the ribs' cartilages beside it hang between: their rib, the ribs above it down from the fifth, the sternum)
+      for ( const [ b ] of near ) {
+        const c = /^cartilage\.costal_(\d+)(_[rl])$/.exec( name( b ) );
+        if ( c ) for ( const on of [ 'rib_' + c[ 1 ] + c[ 2 ], ...[ 5, 6, 7, 8, 9 ].filter( ( r ) => r < + c[ 1 ] ).map( ( r ) => 'rib_' + r + c[ 2 ] ), 'sternum_body' ] ) { const o = bones.findIndex( ( [ k ] ) => k === on ); if ( o >= 0 ) chest.add( o ); }
+      }
       for ( const o of ends ) for ( const [ b, k ] of o.on ) if ( ! near.has( b ) && dist( p, o ) < reach ) near.set( b, k );
-      free.push( { ...p, on: [ ...near ] } );
+      free.push( { ...p, on: [ ...near ], chest: [ ...chest ].filter( ( b ) => ! near.has( b ) ).map( ( b ) => [ b, null ] ), rib: [ ...chest ][ 0 ] } );
     }
     return { id, q, held, free };
   } );
@@ -142,6 +152,9 @@ export const jointButtons = async ( opt = {} ) => {
     await wait( 0 ); n ++;
     // where bone b took the place p: with the bone's turn, and as far as its point k was bent
     const now = bones.map( ( [ , q ] ) => points( q ) ), took = ( b, k, p ) => by( bones[ b ][ 1 ].mesh.matrix, p, k === null ? zero : [ 0, 1, 2 ].map( ( c ) => now[ b ][ k + c ] - rest[ b ][ k + c ] ) );
+    // (a cartilage's nearest point says how far it went there, not how it turned: with the whole spine bent the belly wall 3 cm beside it
+    // was looked for 4 cm off. When the chest turns by more than 20 degrees, the ribs and the sternum say it too)
+    const turned = ( b ) => { const e = bones[ b ][ 1 ].mesh.matrix.elements; return e[ 0 ] + e[ 5 ] + e[ 10 ] < 1 + 2 * Math.cos( Math.PI / 9 ); };
     for ( const { id, q, held, free } of parts ) {
       const is = points( q ), at_ = ( p ) => by( q.mesh.matrix, { x: is[ 3 * p.i ], y: is[ 3 * p.i + 1 ], z: is[ 3 * p.i + 2 ] }, zero ), w = { ends: [ 0, null ], away: [ 0, null, 0 ] };
       const groups = new Map();
@@ -152,7 +165,7 @@ export const jointButtons = async ( opt = {} ) => {
         if ( x[ 0 ] > w.ends[ 0 ] ) w.ends = x;
       }
       for ( const p of free ) {
-        const g = at_( p ), T = p.on.map( ( [ b, i ] ) => took( b, i, p ) );
+        const g = at_( p ), T = ( p.chest.length && turned( p.rib ) ? p.on.concat( p.chest ) : p.on ).map( ( [ b, i ] ) => took( b, i, p ) );
         let m = Infinity; for ( let a = 0; a < T.length; a ++ ) for ( let b = a; b < T.length; b ++ ) m = Math.min( m, line( g, T[ a ], T[ b ] ) );
         const from = [ p.x, p.y, p.z ], way = Math.max( ...T.map( ( q ) => far( q, from ) ) ), limit = ( far( g, from ) < 0.25 * way ? limits.stays : limits.away ) + limits.way * way * 1000;
         const share = m * 1000 / limit;   // (over 1: beyond the limit)
@@ -161,7 +174,7 @@ export const jointButtons = async ( opt = {} ) => {
       for ( const x of [ 'ends', 'away' ] ) if ( w[ x ][ 1 ] ) {
         const mm = w[ x ][ 0 ] * 1000, e = ( most[ id ] ||= {} );
         if ( ! ( e[ x ]?.[ 0 ] >= mm ) ) e[ x ] = [ Math.round( mm * 10 ) / 10, title ];
-        if ( x === 'ends' ? mm > ( w.ends[ 1 ].taut ? limits.taut : limits.ends ) : w.away[ 2 ] > 1 ) out[ x ].push( [ title, id, Math.round( mm ), name( w[ x ][ 1 ].on[ 0 ][ 0 ] ) ] );
+        if ( x === 'ends' ? mm > ( w.ends[ 1 ].taut ? limits.taut : limits.ends ) : w.away[ 2 ] > 1 ) out[ x ].push( [ title, id, Math.round( mm ), name( w[ x ][ 1 ].on[ 0 ][ 0 ] ), [ 'x', 'y', 'z' ].map( ( c ) => Math.round( w[ x ][ 1 ][ c ] * 1000 ) ).join() ] );
       }
     }
   }

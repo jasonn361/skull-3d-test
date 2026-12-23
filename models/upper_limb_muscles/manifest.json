@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_muscles/muscles_low.glb",
-   "triangles": 16598,
-   "vertices": 8388,
-   "bytes": 671428,
+   "triangles": 16882,
+   "vertices": 8532,
+   "bytes": 681780,
    "bbox": {
     "min": [
      -0.329738,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_muscles/muscles_medium.glb",
-   "triangles": 43234,
-   "vertices": 21734,
-   "bytes": 1632384,
+   "triangles": 44086,
+   "vertices": 22162,
+   "bytes": 1663188,
    "bbox": {
     "min": [
      -0.329884,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_muscles/muscles_full.glb",
-   "triangles": 186818,
-   "vertices": 93577,
-   "bytes": 6804884,
+   "triangles": 188536,
+   "vertices": 94438,
+   "bytes": 6866860,
    "bbox": {
     "min": [
      -0.330025,
@@ -97,25 +97,25 @@
    "material": "muscle",
    "source_object": "Clavicular head of pectoralis major muscle.r, Sternocostal head of pectoralis major muscle.r, (Abdominal part of pectoralis major muscle).r",
    "triangles": {
-    "low": 922,
-    "medium": 2454,
-    "full": 5022
+    "low": 1206,
+    "medium": 3306,
+    "full": 6740
    },
    "bbox": {
     "min": [
      -0.200146,
-     1.171832,
+     1.173299,
      -0.016769
     ],
     "max": [
-     -0.003274,
+     -0.004577,
      1.409132,
      0.126302
     ]
    },
    "center": [
-    -0.10171,
-    1.290482,
+    -0.102362,
+    1.291215,
     0.054767
    ]
   },

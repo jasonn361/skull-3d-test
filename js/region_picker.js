@@ -449,6 +449,8 @@ export class OtherRegions {
     this.found = { near: [], far: [] };
     this.hits = [];
     this.first = null; // a second box, before the tree (#parts-first, made when first needed): see show()
+    this.scrolled = false; // the panel itself was scrolled: a low window, where it is the one scroller (css/app.css)
+    drawer?.addEventListener( 'scroll', () => { this.scrolled = true; }, { passive: true } );
   }
 
   // the tree's filter changed: text as typed; sure: the tree itself shows what fits the text surely (then
@@ -476,7 +478,7 @@ export class OtherRegions {
     this.found = found;
     this.hits = [ ...found.near, ...found.far ];
     this.drawer?.classList.toggle( 'has-other', !! this.hits.length );
-    if ( this.drawer ) this.drawer.scrollTop = 0; // (a low window: the panel is the one scroller then, css/app.css)
+    if ( this.scrolled ) { this.scrolled = false; this.drawer.scrollTop = 0; } // (set only then: it lays the whole new list out at once)
     // The lists stand under the tree. But what a typed short form itself stands for goes before the tree when
     // the tree's own rows only share its first letters ("mcl" on the Vietnamese page with the ligaments off:
     // the ligament, then the tree's mấu chuyển lớn, then mào củ lớn of another region). The panel is read in

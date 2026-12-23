@@ -145,8 +145,9 @@ NAMES = {
 # New attachment facts (only those content/upper_limb does not hold yet):
 # (muscle, relation, landmark or part id (None: no bone: tendon or fascia), en, vi, [source keys], depth)
 ATTACH = [
-    ('pectoralis_major', 'origin', 'sternum_body', 'The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.',
-     'Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.', ['tpec', 'wp'], 'core'),
+    # (its three parts as the VTT book has them, p. 83: tools/relations/vtt_ends.py)
+    ('pectoralis_major', 'origin', 'sternum_body', 'The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
+     'Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.', ['tpec', 'wp'], 'core'),
     ('pectoralis_minor', 'origin', 'rib_3', 'Pectoralis minor arises from the third to fifth ribs.',
      'Cơ ngực bé có nguyên ủy ở xương sườn III đến V.', ['tpec', 'wp'], 'core'),
     ('subclavius', 'origin', 'rib_1', 'Subclavius arises from the first rib at its junction with its costal cartilage.',
@@ -353,8 +354,8 @@ ACTIONS = [
 # Heads and parts that are separate Z-Anatomy pieces (they become the muscle's own landmarks; the soft-tissue
 # landmark tool reads content/upper_limb_muscles/subparts.json). (muscle, sub id, en, vi, Z-Anatomy object)
 SUBPARTS = [
-    ('pectoralis_major', 'clavicular_head', 'clavicular head', 'đầu đòn', 'Clavicular head of pectoralis major muscle.r'),
-    ('pectoralis_major', 'sternocostal_head', 'sternocostal head', 'đầu ức sườn', 'Sternocostal head of pectoralis major muscle.r'),
+    ('pectoralis_major', 'clavicular_head', 'clavicular head', 'phần đòn', 'Clavicular head of pectoralis major muscle.r'),
+    ('pectoralis_major', 'sternocostal_head', 'sternocostal head', 'phần ức sườn', 'Sternocostal head of pectoralis major muscle.r'),
     ('pectoralis_major', 'abdominal_part', 'abdominal part', 'phần bụng', '(Abdominal part of pectoralis major muscle).r'),
     ('deltoid', 'clavicular_part', 'clavicular part', 'phần đòn', 'Clavicular part of deltoid muscle.r'),
     ('deltoid', 'acromial_part', 'acromial part', 'phần cùng vai', 'Acromial part of deltoid muscle.r'),
