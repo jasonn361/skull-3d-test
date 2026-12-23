@@ -493,12 +493,13 @@ def upper_limb():
     # directions; Wikipedia "Sternoclavicular joint": in elevation the clavicle moves on the articular disc): it turns about the middle of its own sternal end (its last 15 mm). About the costal tuberosity
     # the end ran 2.3 mm into the manubrium at half the turn (tools/motions/clip_check.py); now 0.3 mm
     cv = V('clavicle_r'); se_c = cv[cv[:, 0] > cv[:, 0].max() - 0.015].mean(0)
-    # (2026-12-23) lowered from a little raised, forwards and back likewise from the other side: past 4 degrees down the shoulder
-    # blade meets rib 7, past 7 back the clavicle's middle meets the first two ribs (tools/motions/known.py says why in life too)
-    pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 30, 4, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
-         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front', pivot=se_c, rest_b=10)
+    # (2026-12-23) each starts a little on the other side, with the turns of its main muscle's own Play (tools/motions/known.py: the
+    # trapezius, the serratus anterior, the rhomboids), so one worked-out shape does for both (tools/motions/shoulder.py). Past 4
+    # degrees down the shoulder blade meets rib 7, past 7 back the clavicle's middle meets the first two ribs, as in life
+    pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 26, 4, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
+         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front', pivot=se_c, rest_a=3, rest_b=10)
     pair('sternoclavicular_r', 'protraction', 'retraction', Y, FRONT, 20, 7, 'đưa vai ra trước', 'protraction of the shoulder girdle',
-         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front', pivot=cc, rest_b=15)
+         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front', pivot=cc, rest_a=7, rest_b=15)
     # the clavicle turns about its own length as the arm is raised: its front edge goes up. (2026-12-23) It turns against the
     # shoulder blade too: taken along as one piece the blade swung 5 mm deep through the ribs. Past 20 degrees it meets the manubrium
     move('sternoclavicular_r', 'posterior_rotation', 'long', UP, 0, 20, 'xoay xương đòn ra sau quanh trục dọc', 'backward rotation of the clavicle about its length',
@@ -523,9 +524,9 @@ def upper_limb():
     # in a shrug (Wikipedia "Shoulder shrug"; the trapezius's own Play, tools/motions/known.py). Taken along with the clavicle as
     # one piece, the arm swung 30 degrees out to the side
     hanging = ('cánh tay buông thõng', 'the arm hanging down')
-    along_with('sternoclavicular_elevation', 'glenohumeral_hanging', 'glenohumeral_r', Z, 0, 30, *hanging)
-    along_with('sternoclavicular_elevation', 'glenohumeral_hanging_blade', 'glenohumeral_r', plane_n, 0, 12, *hanging)
-    along_with('sternoclavicular_elevation', 'acromioclavicular_upright', 'acromioclavicular_r', plane_n, 0, -12,
+    along_with('sternoclavicular_elevation', 'glenohumeral_hanging', 'glenohumeral_r', Z, -3, 26, *hanging)
+    along_with('sternoclavicular_elevation', 'glenohumeral_hanging_blade', 'glenohumeral_r', plane_n, 0, 10, *hanging)
+    along_with('sternoclavicular_elevation', 'acromioclavicular_upright', 'acromioclavicular_r', plane_n, 0, -10,
                'xương vai giữ gần thẳng đứng', 'the scapula kept nearly upright')
     along_with('sternoclavicular_depression', 'glenohumeral_hanging_down', 'glenohumeral_r', Z, 10, -4, *hanging)
     pair('glenohumeral_r', 'flexion', 'extension', X, FRONT, 70, 30, 'gấp cánh tay', 'flexion of the arm', 'duỗi cánh tay', 'extension of the arm',

@@ -3381,6 +3381,8 @@ export const CHECKS = [
         [ 'mix-upper_limb--bone-muscle-ligament-nerve', [ 'muscle.flexor_digitorum_profundus_r', 'muscle.extensor_digitorum_r', 'muscle.deltoid_r', 'muscle.biceps_brachii_r' ] ],
         [ 'mix-lower_limb--bone-muscle-ligament-nerve', [ 'muscle.flexor_digitorum_longus_r', 'muscle.rectus_femoris_r', 'muscle.gastrocnemius_r', 'muscle.iliopsoas_r' ] ],
         [ 'mix-skull-vertebral_column-thorax--bone-muscle-ligament-nerve', [ 'muscle.sternocleidomastoid_r', 'muscle.masseter_r' ] ],
+        // (two regions that both tell of the shoulder's joints: 2026-12-23, the rhomboids' Play moved no bone there)
+        [ 'mix-vertebral_column-thorax-upper_limb--bone-muscle-ligament-nerve', [ 'muscle.rhomboid_major_r', 'muscle.deltoid_r' ] ],
       ];
       let points = 0;
       for ( const [ sec, ids ] of VIEWS ) {
@@ -3394,6 +3396,7 @@ export const CHECKS = [
           const r = await page.evaluate( carriedCheck, id );
           if ( r.norow ) continue;
           points += r.points;
+          t.ok( r.moved_bones > 0 && ! r.lost, sec + ': the Play of ' + id + ' moves bones (' + r.moved_bones + '), and no muscle gets lost on the way', r.lost || '' );
           t.ok( r.left === 0, sec + ': ' + id + ' carries every other layer on the bones it moves (' + r.points + ' points of ' + ( r.layers.join( ', ' ) || 'no layer' ) + ')', r.e.join( '; ' ) );
           if ( ! shot && r.points ) { shot = true; await page.evaluate( () => { const g = document.getElementById( 'motion-range' ); g.value = '1'; g.dispatchEvent( new Event( 'input' ) ); } ); await page.waitForTimeout( 1500 ); await t.shot( 'layersmove-' + sec.split( '--' )[ 0 ], page ); }
         }

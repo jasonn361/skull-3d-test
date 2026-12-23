@@ -5,11 +5,12 @@
 // usage: NODE_PATH=$(npm root -g) node tests/motion_through.mjs URL_WITH_?section=ID [ids...]
 //   JOINTS=1  the joints' own movement buttons (ids: movements) instead of the muscles' Plays; all those the view's own bones have
 //   MOST=2.5  FAIL from this many square centimetres on, of one muscle through another, seen from one side
+//   OFF=trapezius,deltoid  the picture without these muscles: does what lies under them hold, too, when one has taken them off?
 //   PART=1/3  every third of them, starting with the first: three can run at once
 // Last lines: the sum over all of them, to hold against the live site's, and "MOTION THROUGH: PASS|FAIL".
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import { noDraw, share } from './motion_opts.mjs';
-const url = new URL(process.argv[2]), only = process.argv.slice(3), MOST = +(process.env.MOST || 2.5), JOINTS = !!process.env.JOINTS;
+const url = new URL(process.argv[2]), only = process.argv.slice(3), MOST = +(process.env.MOST || 2.5), JOINTS = !!process.env.JOINTS, OFF = (process.env.OFF || '').split(',').filter(Boolean);
 url.searchParams.set('level', 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
 await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify({ ok: true })));
@@ -18,11 +19,13 @@ let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); })
 let shapes = 0; const shape = (d) => (r) => { if (r.url().includes('/content/drape/')) shapes += d; }; p.on('request', shape(1)); p.on('requestfinished', shape(-1)); p.on('requestfailed', shape(-1));
 await p.goto(url.href); await p.waitForFunction(() => window.skullApp?.joints && window.skullApp.viewer?.level && [...window.skullApp.viewer.parts.keys()].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(3000);
-const all = await p.evaluate(async (JOINTS) => {
+const all = await p.evaluate(async ([JOINTS, OFF]) => {
   const THREE = await import('three'), app = window.skullApp, v = app.viewer, R = v.renderer, draw = R.render.bind(R), wait = (ms) => new Promise(r => setTimeout(r, ms));
   const parts = [...v.parts].filter(([, q]) => q.mesh), scene = new THREE.Scene(), S = 640, px = new Uint8Array(S * S * 4);
   const target = new THREE.WebGLRenderTarget(S, S, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false }), cam = new THREE.PerspectiveCamera(30, 1, 0.01, 50);
   const twins = parts.map(([, q], i) => { const m = new THREE.Mesh(q.mesh.geometry, new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB((i + 1 & 255) / 255, (i + 1 >> 8) / 255, 0, THREE.LinearSRGBColorSpace), side: THREE.DoubleSide, toneMapped: false })); m.matrixAutoUpdate = m.frustumCulled = false; scene.add(m); return m; });
+  const off = new Set(OFF.map(k => 'muscle.' + k)); parts.forEach(([k], i) => { twins[i].visible = !off.has(k.replace(/_[rl]$/, '')); });
+  const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')), C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); };
   const box = new THREE.Box3(); for (const [k, q] of parts) if (k.startsWith('muscle.')) box.union(new THREE.Box3(new THREE.Vector3(...q.def.bbox.min), new THREE.Vector3(...q.def.bbox.max)));
   const mid = box.getCenter(new THREE.Vector3()), far = box.getSize(new THREE.Vector3()).length() / 2 / Math.sin(Math.PI / 12) * 0.92, cm2 = (2 * far * Math.tan(Math.PI / 12) / S * 100) ** 2;
   // "a>b": how many pixels of part a lie in holes of muscle b's picture (what cannot be reached from outside b without crossing it)
@@ -46,9 +49,10 @@ const all = await p.evaluate(async (JOINTS) => {
   window.__go = async (id, end) => {
     if (JOINTS) { app.joints.stop(); await wait(50); atRest(); app.joints.hold([id], end); }
     else {
-      app.pickFromList(id); await wait(700); const bar = document.getElementById('motion-range'); if (!bar) return null;
+      if (!end && !window.__mm?.motions.some(m => m.from)) return null;   // (most Plays start at rest)
+      if (end) { app.pickFromList(id); await wait(700); } const bar = document.getElementById('motion-range'); if (!bar) return null;
       if (v.apartPending) v.cancelApartSoon(); if (v.apart?.on) v.setApart(false, 0); await wait(100); atRest();
-      bar.value = '1'; bar.dispatchEvent(new Event('input')); }
+      bar.value = String(end); bar.dispatchEvent(new Event('input')); }
     return true; };
   window.__through = () => {
     const list = [];
@@ -57,12 +61,12 @@ const all = await p.evaluate(async (JOINTS) => {
   if (!JOINTS) return [...v.parts.keys()].filter(k => k.startsWith('muscle.'));
   app.joints.load(); for (let i = 0; i < 300 && !app.joints.data; i++) await wait(100);
   const d = app.joints.data, ids = []; for (const j of Object.values(d.joints)) if ((j.moving || []).some(x => v.parts.get(x)?.mesh) && j.bones.some(x => v.parts.get(x)?.mesh && !v.parts.get(x).aux)) for (const m of j.motions || []) if (!['follow', 'posture'].includes(d.motions[m].kind)) ids.push(m); return ids;
-}, JOINTS);
+}, [JOINTS, OFF]);
 await noDraw(p);
 let fails = 0, n = 0, sum = 0;
 for (const id of share(only.length ? only : all)) {
-  // (a joint's movement at each of its two ends that is not the rest position: a shoulder is drawn back from in front)
-  const ends = JOINTS ? await p.evaluate((id) => { const m = window.skullApp.joints.data.motions[id]; return [0, 1].filter((t) => m[t ? 'to' : 'from']); }, id) : [1];
+  // (each of the two ends that is not the rest position: a shoulder is drawn back from in front)
+  const ends = JOINTS ? await p.evaluate((id) => { const m = window.skullApp.joints.data.motions[id]; return [0, 1].filter((t) => m[t ? 'to' : 'from']); }, id) : [1, 0];
   let bad = 0, done = 0;
   for (const end of ends) {
     if (!await p.evaluate(([id, end]) => window.__go(id, end), [id, end])) continue;

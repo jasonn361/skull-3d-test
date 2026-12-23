@@ -33,6 +33,16 @@ function playButton() {
 }
 const showPlaying = ( play, on ) => play?.classList.toggle( 'playing', on );
 
+// Two files' entries by id. What stands in both under the same id is joined too, the later file's word first: the arm's file
+// tells less about the shoulder's joints than the back's, and taken whole it left the back's movements without the bones they
+// move (2026-12-23: with the arm in the view, the rhomboids' Play moved nothing).
+const plain = ( x ) => !! x && typeof x === 'object' && ! Array.isArray( x );
+const joined = ( a = {}, b ) => {
+  const out = { ...a };
+  for ( const [ id, v ] of Object.entries( b ) ) out[ id ] = plain( v ) && plain( a[ id ] ) ? { ...a[ id ], ...v } : v;
+  return out;
+};
+
 export function mountMotion( viewer, card, url ) {
   let data = null, motion = null, raf = 0, row = null;
   const opts = { highlight: true, only: false }; // the two switches, kept while the page is open
@@ -44,7 +54,7 @@ export function mountMotion( viewer, card, url ) {
     const d = {};
     for ( const x of got ) for ( const [ k, v ] of Object.entries( x ) ) {
       if ( Array.isArray( v ) ) d[ k ] = [ ...( d[ k ] || [] ), ...v ];
-      else if ( v && typeof v === 'object' ) d[ k ] = { ...( d[ k ] || {} ), ...v };
+      else if ( v && typeof v === 'object' ) d[ k ] = joined( d[ k ], v );
       else if ( ! ( k in d ) ) d[ k ] = v;
     }
     data = d;
@@ -61,15 +71,16 @@ export function mountMotion( viewer, card, url ) {
   const roleOf = ( id ) => roles?.[ String( id ).replace( /^muscle\./, '' ).replace( /_[rl]$/, '' ) ] || null;
 
   // (2026-12-22) the worked-out muscle shapes of the Plays that have them (motions.json "drape": muscle -> file, a left
-  // muscle: the right one's, mirrored), fetched with the muscle's card
-  const drapes = new Map(); // muscle id -> { ready: Promise, it: MuscleDrape once there }
-  const drapeOf = ( ids ) => {
-    const url = ids.length === 1 && data.drape?.[ ids[ 0 ] ];
+  // muscle: the right one's, mirrored), fetched with the muscle's card. (2026-12-23) A group's Play makes the same turns as
+  // the muscle it is like (the superficial back muscles as the rhomboids): that one's
+  const drapes = new Map(); // file and side -> { ready: Promise, it: MuscleDrape once there }
+  const drapeOf = ( ids, key ) => {
+    const id = ids.length === 1 ? ids[ 0 ] : data.plays?.[ key ]?.like, url = data.drape?.[ id ], left = /_l$/.test( id ), at = url + left;
     if ( ! url ) return null;
-    let d = drapes.get( ids[ 0 ] );
+    let d = drapes.get( at );
     if ( ! d ) {
-      drapes.set( ids[ 0 ], d = { it: null, ready: null } );
-      d.ready = fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( j ) => { if ( j ) d.it = new MuscleDrape( j, /_l$/.test( ids[ 0 ] ) ); } ).catch( () => { drapes.delete( ids[ 0 ] ); } );
+      drapes.set( at, d = { it: null, ready: null } );
+      d.ready = fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( j ) => { if ( j ) d.it = new MuscleDrape( j, left ); } ).catch( () => { drapes.delete( at ); } );
     }
     return d;
   };
@@ -125,7 +136,7 @@ export function mountMotion( viewer, card, url ) {
       motion = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
       motion.id = key;
       Object.assign( motion, opts );
-      const m = motion, d = drapeOf( ids );
+      const m = motion, d = drapeOf( ids, key );
       if ( d ) { m.drape = d.it; if ( ! d.it ) d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } ); }
       tell();
     }
@@ -180,7 +191,7 @@ export function mountMotion( viewer, card, url ) {
   const row_ = ( key, ids, box ) => {
     const probe = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
     if ( ! probe.ok ) return;
-    drapeOf( ids );
+    drapeOf( ids, key );
     const acts = [ ...probe.motions, ...probe.contracts ].map( ( m ) => m.id );
     const lang = getLang();
     row = element( 'div', 'motion-row' );
