@@ -883,8 +883,9 @@ def calm(m, X, lim=0.003, far=0.004):
 
 def even(m, X, far=0.008, rounds=12):
     """the way a strap's points go, evened out over its surface between the bones that hold it: the solved shape had steps of a centimetre
-    beside the shoulder blade, from which the frames made single points that stood out"""
-    a, b, l = m.edge; n = len(X); w = np.exp(-(l / far) ** 2); own = 1 + np.bincount(a, w, n); d = X - m.V; loose = (m.hold < 0)[:, None]
+    beside the shoulder blade, from which the frames made single points that stood out. The points a bone holds count for more, so that
+    the ones beside them do not slide off it"""
+    a, b, l = m.edge; n = len(X); w = np.exp(-(l / far) ** 2) * np.where(m.hold[b] >= 0, 8.0, 1.0); own = 1 + np.bincount(a, w, n); d = X - m.V; loose = (m.hold < 0)[:, None]
     for _ in range(rounds): d = np.where(loose, (d + np.stack([np.bincount(a, w * d[b, j], n) for j in range(3)], 1)) / own[:, None], d)
     return m.V + d
 
