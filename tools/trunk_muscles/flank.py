@@ -16,13 +16,15 @@ muscles are seen from the axis of the trunk (angle, height, distance):
            (GAP); it gets narrower that way (SHARE). The rest of the rib part follows its ends like a taut skin, up to HOLD,
            and nothing of it comes out through the sheet over it
 
+  top      the upper border begins at the spinous process of T6 (VTT p. 68), in the atlas at T7: spines.py moves the part from the spine
+
 The border is laid on the external oblique of its own level; the slips of the light levels go as those of the close-up one.
 Where the rib part lies on the ribs its triangles, up to 25 mm long, are cut to FINE: the painted origins of its slips are as wide as a
 rib, and their edges ran in teeth. That changes neither the shape nor the shading.
 The shape is read from git (SOURCE), so the tool can run again at any time;
 the external oblique, the ribs and the intercostal muscles are read as they are.
 
-    /tmp/v/bin/python tools/trunk_muscles/flank.py [--check]      (numpy, scipy, trimesh, embreex)
+    /tmp/v/bin/python tools/trunk_muscles/flank.py [--check]      (numpy, scipy, trimesh, embreex; after spines.py)
 then  WORK=<any folder> python tools/soft_landmarks/build.py back_muscles --only muscle.latissimus_dorsi_r,muscle.latissimus_dorsi_l
 and   python tools/landmark_levels/levels.py back_muscles      (the areas on the light models)
 --check writes nothing and exits 1 when the external oblique comes through, or the stored models are not what the tool makes."""
@@ -38,6 +40,7 @@ from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import intersections as IX  # noqa: E402
+import spines  # noqa: E402
 from sps_ribs import shade  # noqa: E402
 
 SOURCE = 'c40207c'                      # the latissimus as the atlas has it
@@ -207,7 +210,7 @@ def finer(d, level, side):
 
 def made(close={}):
     """the points of every level and side: (level, side): the part as it was, its points now, mm of it still in the external oblique"""
-    out = {}
+    out, back = {}, {}
     for level in LEVELS:
         old = git_glb(level); muscles = stored(f'{WALL}/muscles_{level}.glb')
         for side in 'rl':
@@ -216,8 +219,12 @@ def made(close={}):
                 border = p.copy(); p = beside(p, t, kind, wall, ground(side, level), side); close[side] = border, p, t[(kind[t] == 'r').all(1)]
             else:
                 p = followed(p, t, kind, close[side], side)
-            far = np.linalg.norm(p - p0, axis=1); out[level, side] = d, p / 1000, left
+            far = np.linalg.norm(p - p0, axis=1); out[level, side] = d, p / 1000, left; back[level, side] = np.nonzero(kind == 's')[0]
             print(f'{level:6s} {side}  points moved {int((far > 0.05).sum())} of {len(p)}; border: up to {far[kind == "c"].max():.1f} mm, still in the external oblique {left:.2f} mm; slips: up to {far[kind == "r"].max():.1f} mm')
+    shapes = {}
+    for key, I in back.items():
+        d, p, _ = out[key]; new = np.full(len(p), -1); new[I] = np.arange(len(I)); t = np.asarray(d['indices']).reshape(-1, 3); shapes[key] = p[I], new[t[(new[t] >= 0).all(1)]]
+    for key, q in spines.carried('latissimus_dorsi', shapes).items(): out[key][1][back[key]] = q
     return out
 
 
