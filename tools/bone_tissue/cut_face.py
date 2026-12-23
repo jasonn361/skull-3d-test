@@ -105,7 +105,7 @@ def fitted(layers, tol, slit=None):
             of[c] = of[near[int(np.argmax([faces[c].boundary.intersection(faces[j].boundary).length for j in near]))]]
         elif faces[c].area > (0.2 * tol) ** 2:
             of[c] = -1
-    out = [shapely.coverage_union_all(faces[of == i]) for i in range(len(names))]
+    out = [shapely.coverage_union_all(faces[of == i]) if (of == i).any() else Polygon() for i in range(len(names))]             # (a layer of crumbs alone may be gone)
     assert shapely.coverage_is_valid(np.array(out, dtype=object)), 'the layers do not fit'
     out = shapely.coverage_simplify(np.array(out, dtype=object), tol, simplify_boundary=False)
     return {k: (out[names.index(k)] if k in names else Polygon()) for k in layers}

@@ -35,6 +35,7 @@ from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
+from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
 from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts, pale as limb_pale, marks as limb_marks, heads as limb_heads, areas as limb_areas
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
@@ -59,6 +60,11 @@ LEVELS['full']['spine'] = dict(tsides=6, h=0.0030, seam=0.0012, tol=0.0001, sp=0
 LEVELS['low']['patella'] = dict(tsides=4, h=0.0040, seam=0.0024, tol=0.0002, sp=0.0016, st=0.00046)
 LEVELS['medium']['patella'] = dict(tsides=5, h=0.0024, seam=0.0016, tol=0.00013, sp=0.0013, st=0.0004)
 LEVELS['full']['patella'] = dict(tsides=6, h=0.0014, seam=0.0010, tol=0.00008, sp=0.0011, st=0.00034)
+# the views of the chest's bones (thorax_cut.py), as in the spine's; astray: how far a surface may go astray where triangles are
+# left out (m)
+LEVELS['low']['thorax'] = dict(tsides=4, h=0.0075, astray=0.0002, seam=0.0040, tol=0.00025, sp=0.0026, st=0.00056)
+LEVELS['medium']['thorax'] = dict(tsides=5, h=0.0045, astray=0.0001, seam=0.0028, tol=0.00016, sp=0.0022, st=0.00048)
+LEVELS['full']['thorax'] = dict(tsides=6, h=0.0030, astray=0.00004, seam=0.0020, tol=0.0001, sp=0.0019, st=0.00043)
 # the teeth's views (tooth_cut.py), all in millimetres of the real tooth: h: the tooth's facets longer than this are split and
 # rounded; step, pulp: how fine the bone and the gum, and the pulp, are worked out; astray: how far a surface may go astray where
 # triangles are left out; tol, sp, st as above
@@ -556,6 +562,9 @@ REGIONS['cut_sacrum'] = [(_p, lambda lv, rng, p=_p: sacrum_view(lv['spine'], rng
 # the kneecap: cut lengthwise beside its ridge, with the ends of the quadriceps tendon and the patellar ligament, and cut across
 # at half its height (patella_cut.py)
 REGIONS['cut_patella'] = [(_p, lambda lv, rng, p=_p: patella_view(lv['patella'], rng, p), 31 + _i) for _i, _p in enumerate(('half', 'across'))]
+# the breastbone: cut from side to side with the ends of its costal cartilages, cut lengthwise in the middle, and enlarged the
+# joint of the second costal cartilage and a slice across the body (thorax_cut.py)
+REGIONS['cut_sternum'] = [(_p, lambda lv, rng, p=_p: sternum_view(lv['thorax'], rng, p), 31 + _i) for _i, _p in enumerate(STERNUM_PIECES)]
 # the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
 for _n in TEETH:
     REGIONS['cut_tooth_' + _n] = [(_p, lambda lv, rng, n=_n, p=_p: tooth_view(lv['tooth'], rng, n, p), 31 + _i) for _i, _p in enumerate(('whole', 'edge'))]
@@ -568,7 +577,7 @@ for _lv in LEVELS:
 for _k in LIMBS:
     REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: limb_view(lv['limb'], rng, k, p), 31 + _i) for _i, _p in enumerate(('slice', 'piece'))]
 SPINAL = ('cut_spine', 'cut_sacrum')
-BOXED = (*SPINAL, 'cut_patella', 'cut_tooth', *LIMBS)          # (their pieces come already in place; parts can be framed on one of them)
+BOXED = (*SPINAL, 'cut_patella', 'cut_sternum', 'cut_tooth', *LIMBS)          # (their pieces come already in place; parts can be framed on one of them)
 for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge', 'slice', 'piece'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
@@ -607,44 +616,52 @@ ORDER = {
     # flat bone (its periosteum and red marrow are the same parts as the long bone's)
     'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
     'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage', 'bc_quadriceps_tendon', 'lig.patellar'],
+    'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
+                    *(CARTILAGE % _n for _n in range(1, 8)), 'bc_costal_notch_cartilage', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
+                    'bc_clavicular_notch_cartilage'],
 }
 
 
-def build_region(region):
+def build_level(job):
+    """One level of detail of a region: its file, not packed yet, and its report."""
+    region, level = job
     out_dir = os.path.join(ROOT, 'models', region)
     os.makedirs(out_dir, exist_ok=True)
-    rep_all, paths = {}, {}
-    for level in LEVELS:
-        parts = build(level, region)
-        order = ORDER.get(region) or (limb_order(region, parts) if region in LIMBS else [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else LONG_ORDER) if p in parts])
-        missing = set(order) ^ set(parts)
-        assert not missing, (region, missing)
-        rows = [(pid, parts[pid]) for pid in order]
-        path = paths[level] = os.path.join(out_dir, f'{region}_{level}.glb')
-        write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
-        rep = rep_all[level] = {'bytes': 0, 'parts': {}}
-        for pid, m in rows:
-            rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
-                                 'bbox': {k: [round(float(v), 6) for v in q] for k, q in zip(('min', 'max'), m.box())},
-                                 'pieces': sorted(PIECE_OF.get((region, pid), []))}
-        box_of = {k[2]: [round(float(v), 4) for v in np.concatenate(b)] for k, b in PIECE_BOX.items() if k[:2] == (level, region)}
-        if region.startswith(BOXED):
-            rep['boxes'] = box_of
-            if region == 'cut_spine_c1_c2':
-                rep['times'] = TIMES
-            elif region.startswith('cut_spine'):
-                rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
-            elif region in LIMBS:
-                rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
-                rep['pale'], rep['marks'], rep['heads'], rep['areas'] = limb_pale(region), limb_marks(region), limb_heads(region), limb_areas(region)
-        elif box_of:
-            rep['piece_box'] = next(iter(box_of.values()))
-        rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
-    subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack.mjs'), *paths.values()], check=True, stdout=subprocess.DEVNULL)
-    for level, path in paths.items():
-        rep_all[level]['bytes'] = os.path.getsize(path)
-        print(region, level, rep_all[level]['triangles'], 'triangles', rep_all[level]['bytes'], 'bytes')
-    return rep_all
+    parts = build(level, region)
+    order = ORDER.get(region) or (limb_order(region, parts) if region in LIMBS else [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else LONG_ORDER) if p in parts])
+    missing = set(order) ^ set(parts)
+    assert not missing, (region, missing)
+    rows = [(pid, parts[pid]) for pid in order]
+    path = os.path.join(out_dir, f'{region}_{level}.glb')
+    write_glb(path, rows, 'Made from code for this site (tools/bone_tissue). CC BY-SA 4.0.')
+    rep = {'bytes': 0, 'parts': {}}
+    for pid, m in rows:
+        rep['parts'][pid] = {'triangles': int(m.triangles), 'vertices': int(len(m.pos)),
+                             'bbox': {k: [round(float(v), 6) for v in q] for k, q in zip(('min', 'max'), m.box())},
+                             'pieces': sorted(PIECE_OF.get((region, pid), []))}
+    box_of = {k[2]: [round(float(v), 4) for v in np.concatenate(b)] for k, b in PIECE_BOX.items() if k[:2] == (level, region)}
+    if region.startswith(BOXED):
+        rep['boxes'] = box_of
+        if region == 'cut_spine_c1_c2':
+            rep['times'] = TIMES
+        elif region.startswith('cut_spine'):
+            rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
+        elif region == 'cut_sternum':
+            rep['times'] = THORAX_TIMES
+        elif region in LIMBS:
+            rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
+            rep['pale'], rep['marks'], rep['heads'], rep['areas'] = limb_pale(region), limb_marks(region), limb_heads(region), limb_areas(region)
+    elif box_of:
+        rep['piece_box'] = next(iter(box_of.values()))
+    rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())
+    return rep
+
+
+def pack(region):
+    """Packs a region's files; their sizes."""
+    paths = [os.path.join(ROOT, 'models', region, f'{region}_{level}.glb') for level in LEVELS]
+    subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack.mjs'), *paths], check=True, stdout=subprocess.DEVNULL)
+    return [os.path.getsize(path) for path in paths]
 
 
 def main():
@@ -653,8 +670,13 @@ def main():
     report = json.load(open(rp)) if only else {}
     ids = only or list(REGIONS)
     try:
-        with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:      # each region is built on its own
-            for region, rep_all in zip(ids, pool.map(build_region, ids)):
+        with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:      # each level of a region is built on its own
+            built = pool.map(build_level, [(region, level) for region in ids for level in LEVELS])
+            for region in ids:
+                rep_all = {level: next(built) for level in LEVELS}
+                for level, size in zip(LEVELS, pack(region)):
+                    rep_all[level]['bytes'] = size
+                    print(region, level, rep_all[level]['triangles'], 'triangles', size, 'bytes')
                 report[region] = rep_all
     finally:                 # (the regions that were finished before one failed keep their entry)
         with open(rp, 'w') as f:
