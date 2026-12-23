@@ -153,7 +153,7 @@ export class Themes {
   apply() {
     const r = document.documentElement, set = ( k, v ) => { if ( v ) r.setAttribute( k, v ); else r.removeAttribute( k ); };
     const shown = this.shown, scene = this.scene;
-    if ( r.getAttribute( 'data-backdrop' ) !== ( shown ? 'own' : this.current ) ) r.style.setProperty( '--stage-ms', '0ms' ); // another picture stands in its place at once (it glides only when the stage changes)
+    if ( r.getAttribute( 'data-backdrop' ) !== ( shown ? 'own' : this.current ) ) r.removeAttribute( 'data-glide' ); // another picture stands in its place at once (it glides only when the stage changes)
     // a picture only once it is there: while it is on its way, and when it cannot be brought back, the page's own background
     set( 'data-backdrop', shown ? 'own' : this.current === 'cats' || scene ? this.current : '' );
     set( 'data-calm', ( shown || scene ) && this.calm !== 'medium' ? this.calm : '' );
@@ -164,6 +164,8 @@ export class Themes {
     this.sync();
   }
 
+  // the stage is about to change (js/main.js updateInsets): the picture glides there with the model, or stands there at once
+  glides( on ) { const r = document.documentElement; r.toggleAttribute( 'data-glide', on && r.hasAttribute( 'data-backdrop' ) ); }
   // the cats sit on the view buttons, or on the spread's slider while it stands over them
   _seat() { document.documentElement.toggleAttribute( 'data-slider', this.current === 'cats' && !! this.slider && ! this.slider.hidden ); }
 

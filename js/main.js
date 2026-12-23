@@ -2763,11 +2763,11 @@ function updateInsets( animate = true, framing = true ) {
   // keyboard) moves nothing: no re-framing, no new insets
   if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
   const wide = isWide(), phone = isPhone(), root = document.documentElement.style;
-  root.setProperty( '--stage-ms', animate ? '180ms' : '0ms' ); // (a background picture glides, or jumps, with the model: css/themes.css. Set before the stage's edges)
   // the layout turned: the parts list takes the new layout's own state (see setPartsOpen)
   if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( listStays() && ! state.listFolded, { remember: false, layout: false } ); }
   lastWide = wide;
   placeSettings( phone );
+  themes?.glides( animate ); // (a background picture glides, or jumps, with the model: css/themes.css. Said before the stage's edges are set)
   const rect = ( el ) => ( el && ! el.hidden && el.getClientRects().length ? layoutRect( el, app ) : null );
   const fromRight = ( box ) => Math.round( W - ( box.left - app.left ) );
   // (redesign) a round of the review fills the screen: the model stands in the review's frame, and the rail, the

@@ -476,14 +476,20 @@ if ( run( 'stage' ) ) {
   const glides = async ( page, what, want, act, prop = 'transform' ) => {
     await page.evaluate( ( prop ) => {
       window.__glides = []; window.__glideProp = prop;
-      window.__glideWatch ||= document.addEventListener( 'transitionrun', ( e ) => {
-        if ( e.target !== document.body || e.pseudoElement !== '::before' || e.propertyName !== window.__glideProp ) return;
+      if ( window.__glideWatch ) return;
+      window.__glideWatch = true;
+      const its = ( e ) => e.target === document.body && e.pseudoElement === '::before' && e.propertyName === window.__glideProp;
+      document.addEventListener( 'transitionrun', ( e ) => {
+        if ( ! its( e ) ) return;
         const a = document.getAnimations().find( ( x ) => x.transitionProperty === window.__glideProp && x.effect && x.effect.target === document.body );
         window.__glides.push( a ? a.effect.getTiming().duration : 0 );
-      } ) || true;
+      } );
+      document.addEventListener( 'transitioncancel', ( e ) => { if ( its( e ) ) window.__glides.push( 'cut short' ); } );
     }, prop );
-    const from = await place( page ); await act(); await page.waitForTimeout( 900 );
-    const to = await place( page ), got = await page.evaluate( () => window.__glides.join() );
+    const from = await place( page ); await act(); await page.waitForTimeout( 300 );
+    // (counted in frames: a software renderer may need half a second for one)
+    await page.evaluate( () => new Promise( ( ok ) => { let n = 0; const step = () => { if ( ++ n > 4 && ! document.getAnimations().some( ( a ) => a.effect && a.effect.target === document.body ) ) ok(); else requestAnimationFrame( step ); }; requestAnimationFrame( step ); } ) );
+    const to = await place( page ), got = await page.evaluate( () => window.__glides.join( ' ms, ' ) );
     if ( prop === 'transform' ? from.x === to.x && from.y === to.y : from.up === to.up ) fail( 'stage', `${ what }: the picture did not move at all` );
     else if ( got !== want ) fail( 'stage', `${ what }: the picture ${ got ? 'glides for ' + got + ' ms' : 'jumps' } (should ${ want ? 'glide for ' + want + ' ms' : 'jump' })` );
   };
@@ -608,13 +614,13 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
   const { ctx, page } = await open( '?section=skull&lang=vi&bg=light', 'portrait' );
   const state = () => page.evaluate( async () => {
     const r = document.documentElement, dbs = indexedDB.databases ? await indexedDB.databases() : [];
-    return { backdrop: r.getAttribute( 'data-backdrop' ), calm: r.getAttribute( 'data-calm' ), own: r.style.getPropertyValue( '--bg-own' ),
+    return { backdrop: r.getAttribute( 'data-backdrop' ), calm: r.getAttribute( 'data-calm' ), own: r.style.getPropertyValue( '--bg-own' ), glide: r.hasAttribute( 'data-glide' ), slider: r.hasAttribute( 'data-slider' ),
       layer: getComputedStyle( document.body, '::before' ).content,
       layers: ( ( v ) => { let depth = 0, n = 1; for ( const ch of v ) { if ( ch === '(' ) depth ++; else if ( ch === ')' ) depth --; else if ( ch === ',' && ! depth ) n ++; } return n; } )( getComputedStyle( document.body ).backgroundImage ), dbs: dbs.map( ( d ) => d.name + '@' + d.version ).sort(), settings: localStorage.getItem( 'skull.settings' ) };
   } );
   const first = await state();
   if ( run( 'plain' ) ) {
-    if ( first.backdrop || first.calm || first.own ) fail( 'plain', 'a page with no background chosen carries a mark: ' + JSON.stringify( first ) );
+    if ( first.backdrop || first.calm || first.own || first.glide || first.slider ) fail( 'plain', 'a page with no background chosen carries a mark: ' + JSON.stringify( first ) );
     if ( first.layers !== 2 || first.layer !== 'none' ) fail( 'plain', `the page's background has ${ first.layers } layers with no background chosen (the app's own has 2), and a picture's layer on it: ${ first.layer }` );
     if ( first.dbs.some( ( d ) => d.startsWith( 'appearance' ) ) ) fail( 'plain', 'the pictures\' database was made before any picture was chosen: ' + first.dbs.join( ', ' ) );
     if ( /backdrop/.test( first.settings || '' ) ) fail( 'plain', 'a background was written before one was chosen: ' + first.settings );

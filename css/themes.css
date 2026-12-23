@@ -10,8 +10,10 @@
    The picture follows the stage, not the window: the parts list, the card and a phone's bar take
    their room from the stage (--stage-l, -r, -b: js/main.js updateInsets), and the model moves to the
    middle of what is left. So the picture stands on a layer of its own, as large as the window, that
-   is moved with the model: by the same way and in the same 180 ms (js/viewer.js setInsets). Its size
-   never changes. The cats walk on the stage's lower edge instead, so an open card does not hide them.
+   is moved with the model: by the same way and in the same 180 ms (js/viewer.js setInsets; data-glide:
+   js/themes.js, a mark and not a length of the root's, which every element of the page would take on).
+   Its size never changes. The cats walk on the stage's lower edge instead, so an open card does not
+   hide them.
 
    That layer, back to front: the picture (--bg-art), a veil that calms a scene or a picture of the
    student's own (--bg-veil), the soft patch the model stands on (--bg-patch; the cats keep the app's
@@ -26,8 +28,9 @@
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--bg-patch), var(--bg-veil), var(--bg-art) var(--bg-art-at) / cover no-repeat;
   transform: translate(calc((var(--stage-l, var(--stage-l0, 64px)) - var(--stage-r, 0px)) / 2), calc(var(--stage-b, 0px) * var(--bg-lift) * -1)); /* (-l0: index.html, until main.js has placed the stage) */
-  transition: transform var(--stage-ms, 0ms) cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 0ms cubic-bezier(0.65, 0, 0.35, 1);
 }
+:root[data-backdrop][data-glide] body::before { transition-duration: 180ms; } /* (the time alone: a glide under way goes on when the mark is taken off) */
 /* a scene or a picture also stands still behind that layer: while it glides, the strip it has left shows the
    picture, not the bare page (at rest a panel covers that strip) */
 :root[data-backdrop]:not([data-backdrop="cats"]) body {
@@ -40,7 +43,7 @@
 :root[data-backdrop="cats"][data-theme="light"] { --bg-art: url(../themes/cats_day.svg); }
 /* parts spread: the slider (css/app.css #spread-amount) comes over the view buttons, and the cats go up over it
    (data-slider: js/themes.js) */
-:root[data-backdrop="cats"] body::before { transition: transform var(--stage-ms, 0ms) cubic-bezier(0.65, 0, 0.35, 1), translate 180ms cubic-bezier(0.65, 0, 0.35, 1); }
+:root[data-backdrop="cats"] body::before { transition: transform 0ms cubic-bezier(0.65, 0, 0.35, 1), translate 180ms cubic-bezier(0.65, 0, 0.35, 1); }
 :root[data-backdrop="cats"][data-slider] body:not(.stage-short)::before { translate: 0 -56px; }
 @media (prefers-reduced-motion: reduce) { :root[data-backdrop] body::before { transition: none; } }
 
