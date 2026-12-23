@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_nerves/nerves_low.glb",
-   "triangles": 13980,
-   "vertices": 7206,
-   "bytes": 546848,
+   "triangles": 14136,
+   "vertices": 7284,
+   "bytes": 553852,
    "bbox": {
     "min": [
      -0.333695,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/upper_limb_nerves/nerves_medium.glb",
-   "triangles": 39992,
-   "vertices": 20212,
-   "bytes": 1483384,
+   "triangles": 40362,
+   "vertices": 20397,
+   "bytes": 1498104,
    "bbox": {
     "min": [
      -0.333736,
@@ -64,7 +64,7 @@
    "file": "models/upper_limb_nerves/nerves_full.glb",
    "triangles": 66860,
    "vertices": 33646,
-   "bytes": 2450672,
+   "bytes": 2452072,
    "bbox": {
     "min": [
      -0.333738,
@@ -710,8 +710,8 @@
    "material": "nerve",
    "source_object": "built:ulnar, Muscular branches of ulnar nerve.r, Palmar branch of ulnar nerve.r, Dorsal branch of ulnar nerve.r, Dorsal digital branches of ulnar nerve.r, Superficial branch of ulnar nerve.r, Deep branch of ulnar nerve.r, Common palmar digital branches of ulnar nerve.r, Proper palmar digital branches of ulnar nerve.r",
    "triangles": {
-    "low": 1672,
-    "medium": 5440,
+    "low": 1824,
+    "medium": 5740,
     "full": 10940
    },
    "bbox": {
@@ -744,8 +744,8 @@
    "material": "nerve",
    "source_object": "Radial nerve.r, Muscular branches of radial nerve.r, Inferior lateral brachial cutaneous nerve.r, Posterior antebrachial cutaneous nerve.r, Superficial branch of radial nerve.r, Dorsal digital branches of radial nerve.r, Deep branch of radial nerve.r, Posterior interosseous nerve of forearm.r",
    "triangles": {
-    "low": 1692,
-    "medium": 5502,
+    "low": 1696,
+    "medium": 5532,
     "full": 16360
    },
    "bbox": {
@@ -847,7 +847,7 @@
    "source_object": "Medial antebrachial cutaneous nerve.r, Anterior branch of medial antebrachial cutaneous nerve.r, Posterior branch of medial antebrachial cutaneous nerve.r",
    "triangles": {
     "low": 750,
-    "medium": 2442,
+    "medium": 2482,
     "full": 3740
    },
    "bbox": {

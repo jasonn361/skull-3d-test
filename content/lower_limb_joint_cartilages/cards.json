@@ -1,0 +1,1020 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "cart.acetabulum",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp ổ cối",
+    "vi_alt": [],
+    "en": "articular cartilage of the acetabulum",
+    "vi_draft": true
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: diện nguyệt của ổ cối, là phần ổ cối tiếp khớp với chỏm xương đùi.",
+      "en": "Covers: the lunate surface of the acetabulum, the part of the socket that meets the head of the femur.",
+      "facts_in_text": [
+       "f.cart.acetabulum.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt ổ cối trơn nhẵn, giảm ma sát khi chỏm xương đùi xoay trong ổ cối.",
+      "en": "Function: makes the socket smooth and cuts friction as the head of the femur turns in it.",
+      "facts_in_text": [
+       "f.cart.acetabulum.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.acetabulum.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.acetabulum.thickness_order"
+      ]
+     },
+     {
+      "vi": "Hố ổ cối không tham gia mặt khớp; nó chứa một đệm mỡ.",
+      "en": "The acetabular fossa is not part of the joint surface; it holds a pad of fat.",
+      "facts_in_text": [
+       "f.hip_bone.acetabular_fossa.fat"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.acetabulum.o",
+    "f.cart.acetabulum.a",
+    "f.cart.acetabulum.nature",
+    "f.cart.acetabulum.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.femoral_head",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp chỏm xương đùi",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the femur",
+    "vi_draft": true
+   },
+   "home": "hip",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: toàn bộ chỏm xương đùi, trừ hõm chỏm đùi.",
+      "en": "Covers: the whole head of the femur except the fovea.",
+      "facts_in_text": [
+       "f.cart.femoral_head.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt chỏm xương đùi trơn nhẵn, giảm ma sát khi chỏm xoay trong ổ cối.",
+      "en": "Function: makes the head of the femur smooth and cuts friction as it turns in the socket.",
+      "facts_in_text": [
+       "f.cart.femoral_head.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.femoral_head.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.femoral_head.thickness_order"
+      ]
+     },
+     {
+      "vi": "Hõm chỏm đùi là một chỗ lõm nhỏ trên chỏm đùi, không có sụn bọc.",
+      "en": "The fovea is a small pit on the head of the femur, not covered by cartilage.",
+      "facts_in_text": [
+       "f.femur.fovea.identity"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.femoral_head.o",
+    "f.cart.femoral_head.a",
+    "f.cart.femoral_head.nature",
+    "f.cart.femoral_head.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.femoral_condyles",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp lồi cầu xương đùi",
+    "vi_alt": [],
+    "en": "articular cartilage of the condyles of the femur",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp của lồi cầu trong và lồi cầu ngoài xương đùi, cùng mặt bánh chè ở phía trước.",
+      "en": "Covers: the articular surfaces of the medial and lateral condyles of the femur, and the patellar surface in front.",
+      "facts_in_text": [
+       "f.cart.femoral_condyles.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi xương đùi chuyển động trên xương chày và khi xương bánh chè trượt trên xương đùi.",
+      "en": "Function: makes the surface smooth and cuts friction as the femur moves on the tibia and the patella glides on the femur.",
+      "facts_in_text": [
+       "f.cart.femoral_condyles.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.femoral_condyles.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.femoral_condyles.thickness_order"
+      ]
+     },
+     {
+      "vi": "Mặt bánh chè lõm thành một rãnh, và xương bánh chè trượt trên mặt này.",
+      "en": "The patellar surface is hollowed into a groove, and the patella slides over it.",
+      "facts_in_text": [
+       "f.femur.patellar_surface.groove"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.femoral_condyles.o",
+    "f.cart.femoral_condyles.a",
+    "f.cart.femoral_condyles.nature",
+    "f.cart.femoral_condyles.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.tibial_plateau",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của mặt khớp trên xương chày",
+    "vi_alt": [],
+    "en": "articular cartilage of the superior articular surfaces of the tibia",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: hai mặt khớp trên của xương chày, mỗi mặt nằm trên một lồi cầu.",
+      "en": "Covers: the two superior articular surfaces of the tibia, one on each condyle.",
+      "facts_in_text": [
+       "f.cart.tibial_plateau.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trên của xương chày trơn nhẵn, giảm ma sát khi lồi cầu xương đùi chuyển động trên đó.",
+      "en": "Function: makes the top of the tibia smooth and cuts friction as the condyles of the femur move on it.",
+      "facts_in_text": [
+       "f.cart.tibial_plateau.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.tibial_plateau.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.tibial_plateau.thickness_order"
+      ]
+     },
+     {
+      "vi": "Sụn chêm trong hình chữ C nằm trên phần mặt khớp của lồi cầu trong.",
+      "en": "The C-shaped medial meniscus lies on the part over the medial condyle.",
+      "facts_in_text": [
+       "f.tibia.superior_articular_surface.medial_meniscus"
+      ]
+     },
+     {
+      "vi": "Sụn chêm ngoài gần tròn như chữ O, nằm trên phần mặt khớp của lồi cầu ngoài.",
+      "en": "The lateral meniscus, almost round like an O, lies on the part over the lateral condyle.",
+      "facts_in_text": [
+       "f.tibia.superior_articular_surface.lateral_meniscus"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.tibial_plateau.o",
+    "f.cart.tibial_plateau.a",
+    "f.cart.tibial_plateau.nature",
+    "f.cart.tibial_plateau.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.patella",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp xương bánh chè",
+    "vi_alt": [],
+    "en": "articular cartilage of the patella",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp ở mặt sau xương bánh chè.",
+      "en": "Covers: the articular surface on the back of the patella.",
+      "facts_in_text": [
+       "f.cart.patella.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi xương bánh chè trượt trên mặt bánh chè của xương đùi.",
+      "en": "Function: makes the surface smooth and cuts friction as the patella glides on the patellar surface of the femur.",
+      "facts_in_text": [
+       "f.cart.patella.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là một trong những lớp sụn khớp dày nhất cơ thể: ở người lớn có thể dày tới 5 đến 6 mm.",
+      "en": "It is among the thickest articular cartilage in the body: up to 5 to 6 mm in adults.",
+      "facts_in_text": [
+       "f.cart.patella.thickest"
+      ]
+     },
+     {
+      "vi": "Sụn chỉ phủ phần trên của mặt sau; phần dưới, ở sau đỉnh xương bánh chè, không có sụn.",
+      "en": "It covers only the upper part of the back of the bone; the lower part, behind the apex, is bare.",
+      "facts_in_text": [
+       "f.cart.patella.bare_apex"
+      ]
+     },
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.patella.nature"
+      ]
+     },
+     {
+      "vi": "Một gờ dọc chia mặt khớp thành phần ngoài và phần trong.",
+      "en": "A vertical ridge divides the articular surface into an outer and an inner part.",
+      "facts_in_text": [
+       "f.patella.articular_surface.ridge"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.patella.o",
+    "f.cart.patella.a",
+    "f.cart.patella.thickest",
+    "f.cart.patella.bare_apex",
+    "f.cart.patella.nature"
+   ]
+  },
+  {
+   "id": "cart.fibular_facet_of_tibia",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của mặt khớp mác xương chày",
+    "vi_alt": [],
+    "en": "articular cartilage of the fibular articular facet of the tibia",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp mác của xương chày, ở phía sau dưới lồi cầu ngoài.",
+      "en": "Covers: the fibular articular facet of the tibia, below and behind the lateral condyle.",
+      "facts_in_text": [
+       "f.cart.fibular_facet_of_tibia.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.",
+      "en": "Function: makes the facet smooth and cuts friction as the head of the fibula glides a little on the tibia.",
+      "facts_in_text": [
+       "f.cart.fibular_facet_of_tibia.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.fibular_facet_of_tibia.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.fibular_facet_of_tibia.o",
+    "f.cart.fibular_facet_of_tibia.a",
+    "f.cart.fibular_facet_of_tibia.nature"
+   ]
+  },
+  {
+   "id": "cart.head_of_fibula",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp chỏm mác",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the fibula",
+    "vi_draft": true
+   },
+   "home": "knee",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp chỏm mác, ở phía trong chỏm xương mác.",
+      "en": "Covers: the articular facet of the head of the fibula, on its medial side.",
+      "facts_in_text": [
+       "f.cart.head_of_fibula.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương mác trượt nhẹ trên xương chày.",
+      "en": "Function: makes the facet smooth and cuts friction as the head of the fibula glides a little on the tibia.",
+      "facts_in_text": [
+       "f.cart.head_of_fibula.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.head_of_fibula.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.head_of_fibula.o",
+    "f.cart.head_of_fibula.a",
+    "f.cart.head_of_fibula.nature"
+   ]
+  },
+  {
+   "id": "cart.distal_tibia",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp đầu dưới xương chày",
+    "vi_alt": [],
+    "en": "articular cartilage of the distal end of the tibia",
+    "vi_draft": true
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp dưới của xương chày và mặt khớp của mắt cá trong.",
+      "en": "Covers: the inferior articular surface of the tibia and the articular facet of the medial malleolus.",
+      "facts_in_text": [
+       "f.cart.distal_tibia.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi ròng rọc xương sên chuyển động dưới xương chày.",
+      "en": "Function: makes the surface smooth and cuts friction as the trochlea of the talus moves under the tibia.",
+      "facts_in_text": [
+       "f.cart.distal_tibia.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.distal_tibia.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.distal_tibia.thickness_order"
+      ]
+     },
+     {
+      "vi": "Khớp chày mác dưới chủ yếu là khớp sợi: dây chằng, không phải sụn, giữ đầu dưới xương mác trong khuyết mác.",
+      "en": "The lower tibiofibular joint is mostly a fibrous joint (a syndesmosis): ligaments, not cartilage, hold the lower end of the fibula in the fibular notch.",
+      "facts_in_text": [
+       "f.tibia.fibular_notch.syndesmosis"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.distal_tibia.o",
+    "f.cart.distal_tibia.a",
+    "f.cart.distal_tibia.nature",
+    "f.cart.distal_tibia.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.lateral_malleolus",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp mắt cá ngoài",
+    "vi_alt": [],
+    "en": "articular cartilage of the lateral malleolus",
+    "vi_draft": true
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp mắt cá ngoài, ở mặt trong mắt cá ngoài của xương mác.",
+      "en": "Covers: the malleolar articular facet, on the medial side of the lateral malleolus of the fibula.",
+      "facts_in_text": [
+       "f.cart.lateral_malleolus.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi mặt ngoài ròng rọc xương sên trượt trên mắt cá ngoài.",
+      "en": "Function: makes the facet smooth and cuts friction as the lateral side of the trochlea of the talus glides on the malleolus.",
+      "facts_in_text": [
+       "f.cart.lateral_malleolus.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.lateral_malleolus.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.lateral_malleolus.thickness_order"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.lateral_malleolus.o",
+    "f.cart.lateral_malleolus.a",
+    "f.cart.lateral_malleolus.nature",
+    "f.cart.lateral_malleolus.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.trochlea_of_talus",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp ròng rọc xương sên",
+    "vi_alt": [],
+    "en": "articular cartilage of the trochlea of the talus",
+    "vi_draft": true
+   },
+   "home": "ankle",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: ròng rọc xương sên: mặt trên, mặt mắt cá trong và mặt mắt cá ngoài.",
+      "en": "Covers: the trochlea of the talus: its upper surface and its medial and lateral malleolar surfaces.",
+      "facts_in_text": [
+       "f.cart.trochlea_of_talus.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm ròng rọc xương sên trơn nhẵn, giảm ma sát khi xương sên chuyển động giữa xương chày và hai mắt cá.",
+      "en": "Function: makes the trochlea smooth and cuts friction as the talus moves between the tibia and the two malleoli.",
+      "facts_in_text": [
+       "f.cart.trochlea_of_talus.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.trochlea_of_talus.nature"
+      ]
+     },
+     {
+      "vi": "Trong ba khớp lớn của chi dưới, sụn khớp gối dày nhất, rồi đến sụn khớp hông; sụn khớp cổ chân mỏng nhất.",
+      "en": "Of the three large joints of the leg, the knee has the thickest articular cartilage, then the hip; the ankle has the thinnest.",
+      "facts_in_text": [
+       "f.cart.trochlea_of_talus.thickness_order"
+      ]
+     },
+     {
+      "vi": "Ròng rọc sên ở phía trước rộng hơn ở phía sau, nhờ vậy khớp cổ chân vững hơn.",
+      "en": "The trochlea is wider in front than behind, which makes the ankle more stable.",
+      "facts_in_text": [
+       "f.talus.trochlea.wider_front"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.trochlea_of_talus.o",
+    "f.cart.trochlea_of_talus.a",
+    "f.cart.trochlea_of_talus.nature",
+    "f.cart.trochlea_of_talus.thickness_order"
+   ]
+  },
+  {
+   "id": "cart.subtalar",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp dưới sên",
+    "vi_alt": [],
+    "en": "articular cartilage of the subtalar joint",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp gót sau ở mặt dưới thân xương sên và mặt khớp sên sau ở mặt trên xương gót.",
+      "en": "Covers: the posterior calcaneal facet under the body of the talus and the posterior talar facet on top of the calcaneus.",
+      "facts_in_text": [
+       "f.cart.subtalar.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hai mặt khớp trơn nhẵn, giảm ma sát giữa xương sên và xương gót khi bàn chân nghiêng vào trong và ra ngoài.",
+      "en": "Function: makes the two facets smooth and cuts friction between the talus and the calcaneus as the foot turns in and out.",
+      "facts_in_text": [
+       "f.cart.subtalar.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.subtalar.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.subtalar.o",
+    "f.cart.subtalar.a",
+    "f.cart.subtalar.nature"
+   ]
+  },
+  {
+   "id": "cart.talocalcaneonavicular",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp sên – gót – ghe",
+    "vi_alt": [],
+    "en": "articular cartilage of the talocalcaneonavicular joint",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm xương sên, mặt khớp sên của xương ghe và các mặt khớp sên trước và giữa của xương gót.",
+      "en": "Covers: the head of the talus, the talar surface of the navicular and the anterior and middle talar facets of the calcaneus.",
+      "facts_in_text": [
+       "f.cart.talocalcaneonavicular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi chỏm xương sên xoay trong ổ do xương ghe và xương gót tạo nên.",
+      "en": "Function: makes the surfaces smooth and cuts friction as the head of the talus turns in the socket of the navicular and the calcaneus.",
+      "facts_in_text": [
+       "f.cart.talocalcaneonavicular.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.talocalcaneonavicular.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.talocalcaneonavicular.o",
+    "f.cart.talocalcaneonavicular.a",
+    "f.cart.talocalcaneonavicular.nature"
+   ]
+  },
+  {
+   "id": "cart.calcaneocuboid",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp gót – hộp",
+    "vi_alt": [],
+    "en": "articular cartilage of the calcaneocuboid joint",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp hộp ở đầu trước xương gót và mặt khớp gót của xương hộp.",
+      "en": "Covers: the cuboid surface at the front of the calcaneus and the calcaneal surface of the cuboid.",
+      "facts_in_text": [
+       "f.cart.calcaneocuboid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hai mặt khớp trơn nhẵn, giảm ma sát giữa xương gót và xương hộp.",
+      "en": "Function: makes the two surfaces smooth and cuts friction between the calcaneus and the cuboid.",
+      "facts_in_text": [
+       "f.cart.calcaneocuboid.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.calcaneocuboid.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.calcaneocuboid.o",
+    "f.cart.calcaneocuboid.a",
+    "f.cart.calcaneocuboid.nature"
+   ]
+  },
+  {
+   "id": "cart.cuneonavicular",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp chêm – ghe",
+    "vi_alt": [],
+    "en": "articular cartilage of the cuneonavicular joint",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp giữa xương ghe và ba xương chêm.",
+      "en": "Covers: the facets between the navicular and the three cuneiforms.",
+      "facts_in_text": [
+       "f.cart.cuneonavicular.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as these bones glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.cuneonavicular.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.cuneonavicular.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.cuneonavicular.o",
+    "f.cart.cuneonavicular.a",
+    "f.cart.cuneonavicular.nature"
+   ]
+  },
+  {
+   "id": "cart.intercuneiform",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp gian chêm",
+    "vi_alt": [],
+    "en": "articular cartilage of the intercuneiform joints",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp giữa ba xương chêm với nhau.",
+      "en": "Covers: the facets between the three cuneiforms.",
+      "facts_in_text": [
+       "f.cart.intercuneiform.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương chêm trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as the cuneiforms glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.intercuneiform.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.intercuneiform.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.intercuneiform.o",
+    "f.cart.intercuneiform.a",
+    "f.cart.intercuneiform.nature"
+   ]
+  },
+  {
+   "id": "cart.cuneocuboid",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp chêm – hộp",
+    "vi_alt": [],
+    "en": "articular cartilage of the cuneocuboid joint",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp giữa xương chêm ngoài và xương hộp.",
+      "en": "Covers: the facets between the lateral cuneiform and the cuboid.",
+      "facts_in_text": [
+       "f.cart.cuneocuboid.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi hai xương trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as the two bones glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.cuneocuboid.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.cuneocuboid.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.cuneocuboid.o",
+    "f.cart.cuneocuboid.a",
+    "f.cart.cuneocuboid.nature"
+   ]
+  },
+  {
+   "id": "cart.tarsometatarsal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp cổ chân – đốt bàn chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the tarsometatarsal joints",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp giữa ba xương chêm và xương hộp với nền năm xương đốt bàn chân.",
+      "en": "Covers: the facets between the three cuneiforms and the cuboid and the bases of the five metatarsals.",
+      "facts_in_text": [
+       "f.cart.tarsometatarsal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các xương này trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as these bones glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.tarsometatarsal.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.tarsometatarsal.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.tarsometatarsal.o",
+    "f.cart.tarsometatarsal.a",
+    "f.cart.tarsometatarsal.nature"
+   ]
+  },
+  {
+   "id": "cart.intermetatarsal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp gian đốt bàn chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the intermetatarsal joints",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các mặt khớp ở mặt bên của nền các xương đốt bàn chân kề nhau.",
+      "en": "Covers: the facets on the sides of the bases of neighbouring metatarsals.",
+      "facts_in_text": [
+       "f.cart.intermetatarsal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi nền các xương đốt bàn chân trượt nhẹ trên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as the bases of the metatarsals glide a little on each other.",
+      "facts_in_text": [
+       "f.cart.intermetatarsal.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.intermetatarsal.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.intermetatarsal.o",
+    "f.cart.intermetatarsal.a",
+    "f.cart.intermetatarsal.nature"
+   ]
+  },
+  {
+   "id": "cart.metatarsophalangeal",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp đốt bàn chân – đốt ngón chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the metatarsophalangeal joints",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm các xương đốt bàn chân và nền các đốt gần ngón chân; ở ngón cái còn có mặt khớp của hai xương vừng.",
+      "en": "Covers: the heads of the metatarsals and the bases of the proximal phalanges; at the big toe also the facets of the two sesamoid bones.",
+      "facts_in_text": [
+       "f.cart.metatarsophalangeal.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các ngón chân cử động trên chỏm xương đốt bàn chân.",
+      "en": "Function: makes the surfaces smooth and cuts friction as the toes move on the heads of the metatarsals.",
+      "facts_in_text": [
+       "f.cart.metatarsophalangeal.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.metatarsophalangeal.nature"
+      ]
+     },
+     {
+      "vi": "Mặt dưới chỏm xương đốt bàn chân I có hai rãnh, mỗi rãnh cho một xương vừng trượt.",
+      "en": "The underside of the head of the first metatarsal has two grooves, one for each sesamoid to glide in.",
+      "facts_in_text": [
+       "f.sesamoids_foot.grooves"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.metatarsophalangeal.o",
+    "f.cart.metatarsophalangeal.a",
+    "f.cart.metatarsophalangeal.nature"
+   ]
+  },
+  {
+   "id": "cart.interphalangeal_foot",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp gian đốt ngón chân",
+    "vi_alt": [],
+    "en": "articular cartilage of the interphalangeal joints of the foot",
+    "vi_draft": true
+   },
+   "home": "foot",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm và nền các đốt ngón chân ở những chỗ chúng tiếp khớp với nhau.",
+      "en": "Covers: the heads and bases of the phalanges of the toes where they meet.",
+      "facts_in_text": [
+       "f.cart.interphalangeal_foot.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi các đốt ngón chân gấp và duỗi.",
+      "en": "Function: makes the surfaces smooth and cuts friction as the toes bend and straighten.",
+      "facts_in_text": [
+       "f.cart.interphalangeal_foot.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn khớp là sụn trong. Nó không có mạch máu và được nuôi bằng hoạt dịch.",
+      "en": "Articular cartilage is hyaline cartilage. It has no blood vessels and is fed by the synovial fluid.",
+      "facts_in_text": [
+       "f.cart.interphalangeal_foot.nature"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.interphalangeal_foot.o",
+    "f.cart.interphalangeal_foot.a",
+    "f.cart.interphalangeal_foot.nature"
+   ]
+  }
+ ]
+}

@@ -349,6 +349,11 @@
 "ta": "A02.2.01.011",
 "ta_en": "vertebral foramen"
 },
+"auditory_ossicles": {
+"la": "ossicula auditus",
+"ta": "A02.1.17.001",
+"ta_en": "auditory ossicles"
+},
 "axis.anterior_articular_facet_of_dens": {
 "la": "facies articularis anterior",
 "ta": "A02.2.02.204",
@@ -779,6 +784,71 @@
 "ta": "A02.4.10.007",
 "ta_en": "shaft of phalanx"
 },
+"ear.auricular_cartilage": {
+"la": "cartilago auriculae",
+"ta": "A15.3.01.004",
+"ta_en": "auricular cartilage"
+},
+"ear.auricular_cartilage.antihelix": {
+"la": "antihelix",
+"ta": "A15.3.01.009",
+"ta_en": "antihelix"
+},
+"ear.auricular_cartilage.antitragus": {
+"la": "antitragus",
+"ta": "A15.3.01.016",
+"ta_en": "antitragus"
+},
+"ear.auricular_cartilage.cavity_of_concha": {
+"la": "cavitas conchae",
+"ta": "A15.3.01.015",
+"ta_en": "cavity of concha"
+},
+"ear.auricular_cartilage.concha": {
+"la": "concha auriculae",
+"ta": "A15.3.01.013",
+"ta_en": "concha of auricle"
+},
+"ear.auricular_cartilage.crura_of_antihelix": {
+"la": "crura antihelicis",
+"ta": "A15.3.01.011",
+"ta_en": "crura of antihelix"
+},
+"ear.auricular_cartilage.crus_of_helix": {
+"la": "crus helicis",
+"ta": "A15.3.01.006",
+"ta_en": "crus of helix"
+},
+"ear.auricular_cartilage.cymba_conchae": {
+"la": "cymba conchae",
+"ta": "A15.3.01.014",
+"ta_en": "cymba conchae"
+},
+"ear.auricular_cartilage.helix": {
+"la": "helix",
+"ta": "A15.3.01.005",
+"ta_en": "helix"
+},
+"ear.auricular_cartilage.intertragic_incisure": {
+"la": "incisura intertragica",
+"ta": "A15.3.01.019",
+"ta_en": "intertragic incisure"
+},
+"ear.auricular_cartilage.scapha": {
+"la": "scapha",
+"ta": "A15.3.01.012",
+"ta_en": "scapha"
+},
+"ear.auricular_cartilage.tragus": {
+"la": "tragus",
+"ta": "A15.3.01.017",
+"ta_en": "tragus"
+},
+"ear.auricular_cartilage.triangular_fossa": {
+"la": "fossa triangularis",
+"ta": "A15.3.01.010",
+"ta_en": "triangular fossa"
+},
 "ethmoid_bone.cribriform_plate": {
 "la": "lamina cribrosa",
 "ta": "A02.1.07.002",
@@ -823,6 +893,11 @@
 "la": "concha nasalis superior",
 "ta": "A02.1.07.013",
 "ta_en": "superior nasal concha"
+},
+"external_ear": {
+"la": "auris externa",
+"ta": "A15.3.01.001",
+"ta_en": "external ear"
 },
 "femur": {
 "la": "femur",
@@ -1419,6 +1494,31 @@
 "ta": "A02.1.16.001",
 "ta_en": "hyoid bone"
 },
+"incus": {
+"la": "incus",
+"ta": "A15.3.02.038",
+"ta_en": "incus"
+},
+"incus.body": {
+"la": "corpus incudis",
+"ta": "A15.3.02.039",
+"ta_en": "body of incus"
+},
+"incus.lenticular_process": {
+"la": "processus lenticularis",
+"ta": "A15.3.02.041",
+"ta_en": "lenticular process"
+},
+"incus.long_limb": {
+"la": "crus longum",
+"ta": "A15.3.02.040",
+"ta_en": "long limb"
+},
+"incus.short_limb": {
+"la": "crus breve",
+"ta": "A15.3.02.042",
+"ta_en": "short limb"
+},
 "inferior_nasal_concha": {
 "la": "concha nasalis inferior",
 "ta": "A02.1.08.001",
@@ -1518,6 +1618,16 @@
 "la": "articulatio coxae",
 "ta": "A03.6.07.001",
 "ta_en": "hip joint"
+},
+"joint.incudomallear": {
+"la": "articulatio incudomallearis",
+"ta": "A15.3.02.050",
+"ta_en": "incudomallear joint"
+},
+"joint.incudostapedial": {
+"la": "articulatio incudostapedialis",
+"ta": "A15.3.02.051",
+"ta_en": "incudostapedial joint"
 },
 "joint.intercarpal": {
 "la": "articulationes carpi",
@@ -1684,6 +1794,11 @@
 "ta": "A03.1.02.033",
 "ta_en": "transverse palatine suture"
 },
+"joint.tympanostapedial": {
+"la": "syndesmosis tympanostapedialis",
+"ta": "A15.3.02.052",
+"ta_en": "tympanostapedial syndesmosis"
+},
 "joint.xiphisternal": {
 "la": "symphysis xiphosternalis",
 "ta": "A03.3.02.005",
@@ -1788,6 +1903,11 @@
 "la": "os cuneiforme laterale",
 "ta": "A02.5.15.001",
 "ta_en": "lateral cuneiform"
+},
+"lgg.atlanto_axial_lateral": {
+"la": "articulatio atlantoaxialis lateralis",
+"ta": "A03.2.05.001",
+"ta_en": "lateral atlanto-axial joint"
 },
 "lig.acetabular_labrum": {
 "la": "labrum acetabuli",
@@ -2003,11 +2123,6 @@
 "la": "lig. collaterale fibulare",
 "ta": "A03.6.08.011",
 "ta_en": "fibular collateral ligament"
-},
-"lig.flexor_retinaculum_hand": {
-"la": "retinaculum musculorum flexorum",
-"ta": "A04.6.03.013",
-"ta_en": "flexor retinaculum"
 },
 "lig.glenohumeral": {
 "la": "ligg. glenohumeralia",
@@ -2569,6 +2684,36 @@
 "ta": "A09.5.00.004",
 "ta_en": "muscles of urogenital triangle"
 },
+"malleus": {
+"la": "malleus",
+"ta": "A15.3.02.043",
+"ta_en": "malleus"
+},
+"malleus.anterior_process": {
+"la": "processus anterior",
+"ta": "A15.3.02.048",
+"ta_en": "anterior process"
+},
+"malleus.handle": {
+"la": "manubrium mallei",
+"ta": "A15.3.02.044",
+"ta_en": "handle of malleus"
+},
+"malleus.head": {
+"la": "caput mallei",
+"ta": "A15.3.02.045",
+"ta_en": "head of malleus"
+},
+"malleus.lateral_process": {
+"la": "processus lateralis",
+"ta": "A15.3.02.047",
+"ta_en": "lateral process"
+},
+"malleus.neck": {
+"la": "collum mallei",
+"ta": "A15.3.02.046",
+"ta_en": "neck of malleus"
+},
 "mandible": {
 "la": "mandibula",
 "ta": "A02.1.15.001",
@@ -2964,6 +3109,11 @@
 "ta": "A02.5.17.001",
 "ta_en": "metatarsals [I - V]"
 },
+"middle_ear": {
+"la": "auris media",
+"ta": "A15.3.02.001",
+"ta_en": "middle ear"
+},
 "middle_phalanx_2.base": {
 "la": "basis phalangis",
 "ta": "A02.4.10.006",
@@ -3134,6 +3284,11 @@
 "ta": "A04.6.02.023",
 "ta_en": "anconeus"
 },
+"muscle.articularis_genus": {
+"la": "m. articularis genus",
+"ta": "A04.7.02.024",
+"ta_en": "articularis genus"
+},
 "muscle.biceps_brachii": {
 "la": "m. biceps brachii",
 "ta": "A04.6.02.013",
@@ -3143,6 +3298,11 @@
 "la": "m. biceps femoris",
 "ta": "A04.7.02.032",
 "ta_en": "biceps femoris"
+},
+"muscle.bicipital_aponeurosis": {
+"la": "aponeurosis musculi bicipitis brachii",
+"ta": "A04.6.02.016",
+"ta_en": "bicipital aponeurosis"
 },
 "muscle.brachialis": {
 "la": "m. brachialis",
@@ -3454,6 +3614,16 @@
 "ta": "A04.7.03.003",
 "ta_en": "iliotibial tract"
 },
+"muscle.inferior_extensor_retinaculum": {
+"la": "retinaculum inferius musculorum extensorum",
+"ta": "A04.7.03.027",
+"ta_en": "inferior extensor retinaculum"
+},
+"muscle.inferior_fibular_retinaculum": {
+"la": "retinaculum musculorum fibularium inferius",
+"ta": "A04.7.03.029",
+"ta_en": "inferior fibular retinaculum"
+},
 "muscle.inferior_gemellus": {
 "la": "m. gemellus inferior",
 "ta": "A04.7.02.014",
@@ -3674,10 +3844,20 @@
 "ta": "A05.2.01.105",
 "ta_en": "palatopharyngeus"
 },
+"muscle.palmar_aponeurosis": {
+"la": "aponeurosis palmaris",
+"ta": "A04.6.03.012",
+"ta_en": "palmar aponeurosis"
+},
 "muscle.palmar_interossei": {
 "la": "mm. interossei palmares",
 "ta": "A04.6.02.067",
 "ta_en": "palmar interossei"
+},
+"muscle.palmaris_brevis": {
+"la": "m. palmaris brevis",
+"ta": "A04.6.02.053",
+"ta_en": "palmaris brevis"
 },
 "muscle.palmaris_longus": {
 "la": "m. palmaris longus",
@@ -3703,6 +3883,11 @@
 "la": "m. piriformis",
 "ta": "A04.7.02.011",
 "ta_en": "piriformis"
+},
+"muscle.plantar_aponeurosis": {
+"la": "aponeurosis plantaris",
+"ta": "A04.7.03.031",
+"ta_en": "plantar aponeurosis"
 },
 "muscle.plantar_interossei": {
 "la": "mm. interossei plantares",
@@ -3748,6 +3933,11 @@
 "la": "m. psoas major",
 "ta": "A04.7.02.004",
 "ta_en": "psoas major"
+},
+"muscle.psoas_minor": {
+"la": "m. psoas minor",
+"ta": "A04.7.02.005",
+"ta_en": "psoas minor"
 },
 "muscle.pyramidalis": {
 "la": "m. pyramidalis",
@@ -3954,6 +4144,16 @@
 "ta": "A09.5.02.003",
 "ta_en": "superficial transverse perineal muscle"
 },
+"muscle.superior_extensor_retinaculum": {
+"la": "retinaculum superius musculorum extensorum",
+"ta": "A04.7.03.025",
+"ta_en": "superior extensor retinaculum"
+},
+"muscle.superior_fibular_retinaculum": {
+"la": "retinaculum musculorum fibularium superius",
+"ta": "A04.7.03.028",
+"ta_en": "superior fibular retinaculum"
+},
 "muscle.superior_gemellus": {
 "la": "m. gemellus superior",
 "ta": "A04.7.02.013",
@@ -4078,6 +4278,11 @@
 "la": "os nasale",
 "ta": "A02.1.10.001",
 "ta_en": "nasal bone"
+},
+"nasal_cartilages": {
+"la": "cartilagines nasi",
+"ta": "A06.1.01.006",
+"ta_en": "nasal cartilages"
 },
 "nasolacrimal_canal": {
 "la": "canalis nasolacrimalis",
@@ -4443,6 +4648,31 @@
 "la": "nervus vestibulocochlearis [VIII]",
 "ta": "A14.2.01.121",
 "ta_en": "vestibulocochlear nerve [VIII]"
+},
+"nose.major_alar_cartilage": {
+"la": "cartilago alaris major",
+"ta": "A06.1.01.007",
+"ta_en": "major alar cartilage"
+},
+"nose.major_alar_cartilage.lateral_crus": {
+"la": "crus laterale",
+"ta": "A06.1.01.010",
+"ta_en": "lateral crus"
+},
+"nose.major_alar_cartilage.medial_crus": {
+"la": "crus mediale",
+"ta": "A06.1.01.008",
+"ta_en": "medial crus"
+},
+"nose.septal_cartilage": {
+"la": "cartilago septi nasi",
+"ta": "A06.1.01.013",
+"ta_en": "septal nasal cartilage"
+},
+"nose.septal_cartilage.posterior_process": {
+"la": "processus posterior",
+"ta": "A06.1.01.015",
+"ta_en": "posterior process"
 },
 "occipital_bone": {
 "la": "os occipitale",
@@ -5668,6 +5898,31 @@
 "la": "foramen sphenopalatinum",
 "ta": "A02.1.00.097",
 "ta_en": "sphenopalatine foramen"
+},
+"stapes": {
+"la": "stapes",
+"ta": "A15.3.02.033",
+"ta_en": "stapes"
+},
+"stapes.anterior_limb": {
+"la": "crus anterius",
+"ta": "A15.3.02.035",
+"ta_en": "anterior limb"
+},
+"stapes.base": {
+"la": "basis stapedis",
+"ta": "A15.3.02.037",
+"ta_en": "base of stapes"
+},
+"stapes.head": {
+"la": "caput stapedis",
+"ta": "A15.3.02.034",
+"ta_en": "head of stapes"
+},
+"stapes.posterior_limb": {
+"la": "crus posterius",
+"ta": "A15.3.02.036",
+"ta_en": "posterior limb"
 },
 "sternum": {
 "la": "sternum",

@@ -22,6 +22,15 @@
    "vi_status": "draft"
   },
   {
+   "id": "muscle.psoas_minor",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "muscle.calcaneal_tendon",
    "layer": "muscle",
    "names": {
@@ -65,6 +74,15 @@
     "en": "plantar interossei"
    },
    "vi_status": "draft"
+  },
+  {
+   "id": "muscle.articularis_genus",
+   "layer": "muscle",
+   "names": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "vi_status": "checked"
   },
   {
    "id": "set.body.t12_l4",
@@ -462,8 +480,11 @@
    "id": "muscle.abductor_hallucis",
    "layer": "muscle",
    "names": {
-    "vi": "cơ giạng ngón chân cái",
-    "en": "abductor hallucis"
+    "vi": "cơ dạng ngón chân cái",
+    "en": "abductor hallucis",
+    "vi_alt": [
+     "cơ giạng ngón chân cái"
+    ]
    },
    "vi_status": "checked"
   },
@@ -480,8 +501,11 @@
    "id": "muscle.abductor_digiti_minimi",
    "layer": "muscle",
    "names": {
-    "vi": "cơ giạng ngón chân út",
-    "en": "abductor digiti minimi"
+    "vi": "cơ dạng ngón chân út",
+    "en": "abductor digiti minimi",
+    "vi_alt": [
+     "cơ giạng ngón chân út"
+    ]
    },
    "vi_status": "checked"
   },
@@ -1124,6 +1148,295 @@
    "names": {
     "vi": "xương chêm ngoài",
     "en": "lateral cuneiform"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.quadriceps_tendon",
+   "layer": "muscle",
+   "names": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.superior_extensor_retinaculum",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân duỗi trên",
+    "en": "superior extensor retinaculum"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.inferior_extensor_retinaculum",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân duỗi dưới",
+    "en": "inferior extensor retinaculum"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.superior_fibular_retinaculum",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ các cơ mác trên",
+    "en": "superior fibular retinaculum"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.inferior_fibular_retinaculum",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ các cơ mác dưới",
+    "en": "inferior fibular retinaculum"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.flexor_retinaculum_foot",
+   "layer": "muscle",
+   "names": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the foot"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "muscle.plantar_aponeurosis",
+   "layer": "muscle",
+   "names": {
+    "vi": "cân gan chân",
+    "en": "plantar aponeurosis"
+   },
+   "vi_status": "checked",
+   "kind": "aponeurosis"
+  },
+  {
+   "id": "patella.base",
+   "layer": "bone",
+   "external": true,
+   "part": "patella",
+   "names": {
+    "vi": "nền xương bánh chè",
+    "en": "base of the patella"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "patella",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương bánh chè",
+    "en": "patella"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.patellar",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "dây chằng bánh chè",
+    "en": "patellar ligament"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia.anterior_border",
+   "layer": "bone",
+   "external": true,
+   "part": "tibia",
+   "names": {
+    "vi": "bờ trước",
+    "en": "anterior border"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.anterior_tibial",
+   "layer": "vessel",
+   "external": true,
+   "names": {
+    "vi": "động mạch chày trước",
+    "en": "anterior tibial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.anterior_tibial",
+   "layer": "vessel",
+   "external": true,
+   "names": {
+    "vi": "các tĩnh mạch chày trước",
+    "en": "anterior tibial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.deep_fibular",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh mác sâu",
+    "en": "deep fibular nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "tibia.medial_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "tibia",
+   "names": {
+    "vi": "mắt cá trong",
+    "en": "medial malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "fibula.lateral_malleolus",
+   "layer": "bone",
+   "external": true,
+   "part": "fibula",
+   "names": {
+    "vi": "mắt cá ngoài",
+    "en": "lateral malleolus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "calcaneus.fibular_trochlea",
+   "layer": "bone",
+   "external": true,
+   "part": "calcaneus",
+   "names": {
+    "vi": "ròng rọc mác",
+    "en": "fibular trochlea"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "artery.posterior_tibial",
+   "layer": "vessel",
+   "external": true,
+   "names": {
+    "vi": "động mạch chày sau",
+    "en": "posterior tibial artery"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vein.posterior_tibial",
+   "layer": "vessel",
+   "external": true,
+   "names": {
+    "vi": "các tĩnh mạch chày sau",
+    "en": "posterior tibial veins"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.tibial",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh chày",
+    "en": "tibial nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "calcaneus.medial_process",
+   "layer": "bone",
+   "external": true,
+   "part": "calcaneus",
+   "names": {
+    "vi": "mỏm trong ụ gót",
+    "en": "medial process of the calcaneal tuberosity"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.intervertebral_disc_t12_l1",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "đĩa gian đốt sống T12–L1",
+    "en": "intervertebral disc T12–L1"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.pecten_pubis",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "đường lược xương mu",
+    "en": "pecten pubis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone.iliopubic_eminence",
+   "layer": "bone",
+   "external": true,
+   "part": "hip_bone",
+   "names": {
+    "vi": "gò chậu mu",
+    "en": "iliopubic eminence"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "femur.body",
+   "layer": "bone",
+   "external": true,
+   "part": "femur",
+   "names": {
+    "vi": "thân xương đùi",
+    "en": "shaft of femur"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "lig.knee_capsule",
+   "layer": "ligament",
+   "external": true,
+   "names": {
+    "vi": "bao khớp gối",
+    "en": "articular capsule of the knee joint"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nerve.femoral",
+   "layer": "nerve",
+   "external": true,
+   "names": {
+    "vi": "thần kinh đùi",
+    "en": "femoral nerve"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "cuboid.tuberosity",
+   "layer": "bone",
+   "external": true,
+   "part": "cuboid",
+   "names": {
+    "vi": "lồi củ xương hộp",
+    "en": "tuberosity of cuboid"
    },
    "vi_status": "checked"
   }

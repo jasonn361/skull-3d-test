@@ -178,6 +178,27 @@ def straps(W, pid):
     return out
 
 
+PAST = dict(hand=3.0, ulna=3.0, notch=3.0, radius=9.0)
+
+
+def ends(W, v, past=PAST):
+    """where the capsule ends: on the hand 3 mm past the edge of the joint surface of the first row of carpal bones; on the ulna 3 mm past the lower half of its head; between the two forearm bones 3 mm past the radius's ulnar notch (its
+    pouch there); on the radius where the source ends it. The source's bag runs on over the whole carpus to the metacarpal bones and hides every ligament and bone there, and strays over the front of the ulna; the capsule of the wrist
+    joint is attached to the radius, the ulna and the first row, at the margins of their joint surfaces (TeachMeAnatomy, Kenhub: wrist joint; the card's own fact)
+    """
+    C = geo.glb(f"{ROOM}/upper_limb_cartilage_wanted_full.glb")
+    d = lambda S: np.abs(S.sd(v)[0])
+    c = lambda k: d(Solid([C["cart." + k]]))
+    u, g = C["cart.head_of_ulna_r"][:2]
+    u, g = np.asarray(u, float), np.asarray(g)
+    g = g[(u[g][:, :, 1] < 866).all(1)]
+    top = np.maximum.reduce(
+        [past["ulna"] - d(Solid([(u, g)])), past["notch"] - c("ulnar_notch_of_radius_r"), past["radius"] - c("carpal_surface_of_radius_r")]
+    )
+    a, h = d(W.solid("bone:radius_r+ulna_r")), d(W.solid("bone:" + "+".join(k + "_r" for k in CARP[2:])))
+    return np.minimum(np.maximum(past["hand"] - c("proximal_carpal_row_r"), h - a), np.maximum(top, a - h))
+
+
 def deep_first(B):
     """the palmar intercarpal ligament: the short pieces between two neighbours lie under the star that spreads from the capitate; the long one from the triquetrum to the scaphoid lies on it (as in the source)"""
     n = [len(f) for _, f in B]
@@ -219,10 +240,8 @@ def fit(W):
         relax=40,
         n=55,
         rl=0.4,
-        opening=lambda v: np.where(
-            (v[:, 2] > 28) & (np.abs(v[:, 0] + 253) < 6) & (np.abs(v[:, 1] - 840) < 7), W.solid("bone:hamate_r").sd(v)[0] - 1.0, 1.0
-        ),
-    )  # the pisiform and the hook of the hamate stand out of it
+        opening=lambda v: ends(W, v),
+    )
     W.below("wrist_capsule_r", LIG)
 
 

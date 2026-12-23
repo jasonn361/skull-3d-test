@@ -863,6 +863,359 @@
      }
     }
    ]
+  },
+  "muscle.bicipital_aponeurosis": {
+   "names": {
+    "vi": "trẽ cân cơ nhị đầu cánh tay",
+    "vi_alt": [],
+    "en": "bicipital aponeurosis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.bicipital_aponeurosis.t1",
+     "subject": "muscle.bicipital_aponeurosis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "“Really Need Beer To Be At My Nicest” (giữ nguyên tiếng Anh): các thành phần trong hố khuỷu, từ ngoài vào trong. Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa).",
+      "en": "Really Need Beer To Be At My Nicest: the contents of the cubital fossa from lateral to medial. Radial Nerve, Biceps Tendon, Brachial Artery, Median Nerve."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.bicipital_aponeurosis.function"
+     ],
+     "why": {
+      "vi": "Trẽ cân tách ra từ gân và phủ lên hai thành phần cuối: động mạch cánh tay và thần kinh giữa.",
+      "en": "The aponeurosis leaves the tendon and covers the last two: the artery and the median nerve."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.bicipital_aponeurosis.t1.vi",
+     "subject": "muscle.bicipital_aponeurosis",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "text": {
+      "vi": "“Really Need Beer To Be At My Nicest” (giữ nguyên tiếng Anh): các thành phần trong hố khuỷu, từ ngoài vào trong. Radial Nerve (thần kinh quay), Biceps Tendon (gân cơ nhị đầu cánh tay), Brachial Artery (động mạch cánh tay), Median Nerve (thần kinh giữa)."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.bicipital_aponeurosis.function"
+     ],
+     "why": {
+      "vi": "Trẽ cân tách ra từ gân và phủ lên hai thành phần cuối: động mạch cánh tay và thần kinh giữa."
+     },
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "muscle.bicipital_aponeurosis.t1",
+      "sources": [
+       {
+        "ref": "tma-cubital-fossa"
+       },
+       {
+        "ref": "osmosis-cubital-fossa"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.palmar_aponeurosis": {
+   "names": {
+    "vi": "cân gan tay",
+    "vi_alt": [],
+    "en": "palmar aponeurosis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.palmar_aponeurosis.t1",
+     "subject": "muscle.palmar_aponeurosis",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “aponeurosis” đến từ tiếng Hy Lạp, chỉ phần của cơ chuyển thành gân; tiếng Việt gọi là “cân”.",
+      "en": "Aponeurosis comes from the Greek for the part of a muscle that becomes a tendon."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.palmar_aponeurosis.function"
+     ],
+     "why": {
+      "vi": "Gân cơ gan tay dài tỏa rộng ra thành cân gan tay.",
+      "en": "The tendon of palmaris longus spreads out into the palmar aponeurosis."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-aponeurosis"
+       },
+       {
+        "ref": "dictionary-aponeurosis"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.flexor_retinaculum_hand": {
+   "names": {
+    "vi": "mạc giữ gân gấp",
+    "vi_alt": [],
+    "en": "flexor retinaculum of the hand"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.flexor_retinaculum_hand.t1",
+     "subject": "muscle.flexor_retinaculum_hand",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.flexor_retinaculum_hand.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.extensor_retinaculum_hand": {
+   "names": {
+    "vi": "mạc giữ gân các cơ duỗi",
+    "vi_alt": [],
+    "en": "extensor retinaculum of the hand"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.extensor_retinaculum_hand.t1",
+     "subject": "muscle.extensor_retinaculum_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "2-2-1-2-1-1: số cơ có gân đi qua từng ngăn trong sáu ngăn, đếm từ phía ngón cái.",
+      "en": "2-2-1-2-1-1: the number of muscles whose tendons run in each of the six compartments, counted from the thumb side."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+     ],
+     "why": {
+      "vi": "Dãy số giữ đúng thứ tự sáu ngăn, từ ngoài vào trong.",
+      "en": "The numbers keep the six compartments in order, from lateral to medial."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "epomedicine-wrist-extensor-compartments"
+       },
+       {
+        "ref": "orthofixar-wrist-extensor-compartments"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.extensor_retinaculum_hand.t1.vi",
+     "subject": "muscle.extensor_retinaculum_hand",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "text": {
+      "vi": "2-2-1-2-1-1: số cơ có gân đi qua từng ngăn trong sáu ngăn, đếm từ phía ngón cái."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+     ],
+     "why": {
+      "vi": "Dãy số giữ đúng thứ tự sáu ngăn, từ ngoài vào trong."
+     },
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "muscle.extensor_retinaculum_hand.t1",
+      "sources": [
+       {
+        "ref": "epomedicine-wrist-extensor-compartments"
+       },
+       {
+        "ref": "orthofixar-wrist-extensor-compartments"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.extensor_retinaculum_hand.t2",
+     "subject": "muscle.extensor_retinaculum_hand",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.extensor_retinaculum_hand.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.palmaris_brevis": {
+   "names": {
+    "vi": "cơ gan tay ngắn",
+    "vi_alt": [
+     "cơ gan tay bì"
+    ],
+    "en": "palmaris brevis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.palmaris_brevis.t1",
+     "subject": "muscle.palmaris_brevis",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “palmaris brevis” trong tiếng Latin nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.",
+      "en": "Palmaris brevis is Latin for “the short one of the palm”: palma, the palm; brevis, short."
+     },
+     "refers_to": [
+      "f.upper_limb_muscles.palmaris_brevis.action"
+     ],
+     "why": {
+      "vi": "Cơ chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.",
+      "en": "It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "anatomyatlases-muscle-terminology"
+       },
+       {
+        "ref": "etymonline-palmar"
+       },
+       {
+        "ref": "wp-brevis-muscle"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
   }
  },
  "checked": {

@@ -1,0 +1,651 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0); the shell on them is made by tools/cartilage/articular.py",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/upper_limb_joint_cartilages/cartilages_low.glb",
+   "triangles": 7312,
+   "vertices": 3778,
+   "bytes": 291972,
+   "bbox": {
+    "min": [
+     -0.329346,
+     0.706988,
+     -0.052742
+    ],
+    "max": [
+     -0.011076,
+     1.420747,
+     0.083517
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/upper_limb_joint_cartilages/cartilages_medium.glb",
+   "triangles": 21282,
+   "vertices": 10773,
+   "bytes": 795624,
+   "bbox": {
+    "min": [
+     -0.329346,
+     0.707026,
+     -0.052725
+    ],
+    "max": [
+     -0.011007,
+     1.420725,
+     0.083517
+    ]
+   }
+  },
+  "full": {
+   "file": "models/upper_limb_joint_cartilages/cartilages_full.glb",
+   "triangles": 33326,
+   "vertices": 16793,
+   "bytes": 1229128,
+   "bbox": {
+    "min": [
+     -0.329256,
+     0.707026,
+     -0.052725
+    ],
+    "max": [
+     -0.010813,
+     1.420723,
+     0.083517
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.sternal_end_of_clavicle_r",
+   "source_objects": [
+    "clavicle_r"
+   ],
+   "triangles": {
+    "low": 168,
+    "medium": 414,
+    "full": 762
+   },
+   "vertices": {
+    "low": 86,
+    "medium": 209,
+    "full": 383
+   },
+   "bbox": {
+    "min": [
+     -0.026882,
+     1.389139,
+     0.027082
+    ],
+    "max": [
+     -0.010813,
+     1.414702,
+     0.050675
+    ]
+   },
+   "center": [
+    -0.018847,
+    1.40192,
+    0.038878
+   ]
+  },
+  {
+   "id": "cart.acromioclavicular_r",
+   "source_objects": [
+    "clavicle_r",
+    "scapula_r"
+   ],
+   "triangles": {
+    "low": 112,
+    "medium": 314,
+    "full": 538
+   },
+   "vertices": {
+    "low": 60,
+    "medium": 161,
+    "full": 273
+   },
+   "bbox": {
+    "min": [
+     -0.154272,
+     1.411468,
+     -0.045525
+    ],
+    "max": [
+     -0.147558,
+     1.420723,
+     -0.026727
+    ]
+   },
+   "center": [
+    -0.150915,
+    1.416096,
+    -0.036126
+   ]
+  },
+  {
+   "id": "cart.head_of_humerus_r",
+   "source_objects": [
+    "humerus_r"
+   ],
+   "triangles": {
+    "low": 344,
+    "medium": 960,
+    "full": 1488
+   },
+   "vertices": {
+    "low": 174,
+    "medium": 482,
+    "full": 746
+   },
+   "bbox": {
+    "min": [
+     -0.179188,
+     1.365824,
+     -0.050149
+    ],
+    "max": [
+     -0.143315,
+     1.405999,
+     -0.008305
+    ]
+   },
+   "center": [
+    -0.161252,
+    1.385912,
+    -0.029227
+   ]
+  },
+  {
+   "id": "cart.glenoid_cavity_r",
+   "source_objects": [
+    "scapula_r"
+   ],
+   "triangles": {
+    "low": 220,
+    "medium": 592,
+    "full": 932
+   },
+   "vertices": {
+    "low": 112,
+    "medium": 298,
+    "full": 468
+   },
+   "bbox": {
+    "min": [
+     -0.155546,
+     1.362068,
+     -0.047011
+    ],
+    "max": [
+     -0.140524,
+     1.393781,
+     -0.025517
+    ]
+   },
+   "center": [
+    -0.148035,
+    1.377925,
+    -0.036264
+   ]
+  },
+  {
+   "id": "cart.distal_humerus_r",
+   "source_objects": [
+    "humerus_r"
+   ],
+   "triangles": {
+    "low": 532,
+    "medium": 1272,
+    "full": 2040
+   },
+   "vertices": {
+    "low": 268,
+    "medium": 638,
+    "full": 1022
+   },
+   "bbox": {
+    "min": [
+     -0.247375,
+     1.086215,
+     -0.050973
+    ],
+    "max": [
+     -0.202961,
+     1.117562,
+     -0.019343
+    ]
+   },
+   "center": [
+    -0.225168,
+    1.101888,
+    -0.035158
+   ]
+  },
+  {
+   "id": "cart.proximal_ulna_r",
+   "source_objects": [
+    "ulna_r"
+   ],
+   "triangles": {
+    "low": 254,
+    "medium": 752,
+    "full": 1340
+   },
+   "vertices": {
+    "low": 131,
+    "medium": 380,
+    "full": 674
+   },
+   "bbox": {
+    "min": [
+     -0.230175,
+     1.078581,
+     -0.052725
+    ],
+    "max": [
+     -0.20431,
+     1.109603,
+     -0.022541
+    ]
+   },
+   "center": [
+    -0.217243,
+    1.094092,
+    -0.037633
+   ]
+  },
+  {
+   "id": "cart.head_of_radius_r",
+   "source_objects": [
+    "radius_r"
+   ],
+   "triangles": {
+    "low": 206,
+    "medium": 718,
+    "full": 1186
+   },
+   "vertices": {
+    "low": 105,
+    "medium": 361,
+    "full": 595
+   },
+   "bbox": {
+    "min": [
+     -0.249215,
+     1.079518,
+     -0.042376
+    ],
+    "max": [
+     -0.22592,
+     1.094326,
+     -0.019583
+    ]
+   },
+   "center": [
+    -0.237568,
+    1.086922,
+    -0.03098
+   ]
+  },
+  {
+   "id": "cart.head_of_ulna_r",
+   "source_objects": [
+    "ulna_r"
+   ],
+   "triangles": {
+    "low": 146,
+    "medium": 618,
+    "full": 840
+   },
+   "vertices": {
+    "low": 75,
+    "medium": 311,
+    "full": 422
+   },
+   "bbox": {
+    "min": [
+     -0.256095,
+     0.859523,
+     0.00733
+    ],
+    "max": [
+     -0.240334,
+     0.880279,
+     0.023383
+    ]
+   },
+   "center": [
+    -0.248214,
+    0.869901,
+    0.015357
+   ]
+  },
+  {
+   "id": "cart.ulnar_notch_of_radius_r",
+   "source_objects": [
+    "radius_r"
+   ],
+   "triangles": {
+    "low": 90,
+    "medium": 228,
+    "full": 308
+   },
+   "vertices": {
+    "low": 47,
+    "medium": 116,
+    "full": 156
+   },
+   "bbox": {
+    "min": [
+     -0.258766,
+     0.861598,
+     0.006863
+    ],
+    "max": [
+     -0.254381,
+     0.874151,
+     0.023492
+    ]
+   },
+   "center": [
+    -0.256573,
+    0.867874,
+    0.015177
+   ]
+  },
+  {
+   "id": "cart.carpal_surface_of_radius_r",
+   "source_objects": [
+    "radius_r"
+   ],
+   "triangles": {
+    "low": 98,
+    "medium": 554,
+    "full": 862
+   },
+   "vertices": {
+    "low": 51,
+    "medium": 279,
+    "full": 433
+   },
+   "bbox": {
+    "min": [
+     -0.282881,
+     0.857826,
+     0.007364
+    ],
+    "max": [
+     -0.254997,
+     0.86814,
+     0.026408
+    ]
+   },
+   "center": [
+    -0.268939,
+    0.862983,
+    0.016886
+   ]
+  },
+  {
+   "id": "cart.proximal_carpal_row_r",
+   "source_objects": [
+    "lunate_r",
+    "scaphoid_r",
+    "triquetrum_r"
+   ],
+   "triangles": {
+    "low": 530,
+    "medium": 1364,
+    "full": 1906
+   },
+   "vertices": {
+    "low": 269,
+    "medium": 688,
+    "full": 959
+   },
+   "bbox": {
+    "min": [
+     -0.281074,
+     0.849745,
+     0.009363
+    ],
+    "max": [
+     -0.242241,
+     0.863042,
+     0.025121
+    ]
+   },
+   "center": [
+    -0.261658,
+    0.856394,
+    0.017242
+   ]
+  },
+  {
+   "id": "cart.intercarpal_r",
+   "source_objects": [
+    "capitate_r",
+    "hamate_r",
+    "lunate_r",
+    "pisiform_r",
+    "scaphoid_r",
+    "trapezium_r",
+    "trapezoid_r",
+    "triquetrum_r"
+   ],
+   "triangles": {
+    "low": 1628,
+    "medium": 5108,
+    "full": 7844
+   },
+   "vertices": {
+    "low": 832,
+    "medium": 2570,
+    "full": 3938
+   },
+   "bbox": {
+    "min": [
+     -0.282682,
+     0.83198,
+     0.009426
+    ],
+    "max": [
+     -0.240323,
+     0.86092,
+     0.030135
+    ]
+   },
+   "center": [
+    -0.261502,
+    0.84645,
+    0.01978
+   ]
+  },
+  {
+   "id": "cart.carpometacarpal_r",
+   "source_objects": [
+    "capitate_r",
+    "hamate_r",
+    "lunate_r",
+    "metacarpal_1_r",
+    "metacarpal_2_r",
+    "metacarpal_3_r",
+    "metacarpal_4_r",
+    "metacarpal_5_r",
+    "pisiform_r",
+    "scaphoid_r",
+    "trapezium_r",
+    "trapezoid_r",
+    "triquetrum_r"
+   ],
+   "triangles": {
+    "low": 854,
+    "medium": 2580,
+    "full": 4090
+   },
+   "vertices": {
+    "low": 445,
+    "medium": 1308,
+    "full": 2061
+   },
+   "bbox": {
+    "min": [
+     -0.291819,
+     0.829229,
+     0.01079
+    ],
+    "max": [
+     -0.244264,
+     0.849075,
+     0.035815
+    ]
+   },
+   "center": [
+    -0.268042,
+    0.839152,
+    0.023302
+   ]
+  },
+  {
+   "id": "cart.intermetacarpal_r",
+   "source_objects": [
+    "metacarpal_2_r",
+    "metacarpal_3_r",
+    "metacarpal_4_r",
+    "metacarpal_5_r"
+   ],
+   "triangles": {
+    "low": 54,
+    "medium": 960,
+    "full": 1412
+   },
+   "vertices": {
+    "low": 29,
+    "medium": 492,
+    "full": 718
+   },
+   "bbox": {
+    "min": [
+     -0.275999,
+     0.825846,
+     0.013503
+    ],
+    "max": [
+     -0.248804,
+     0.835325,
+     0.028693
+    ]
+   },
+   "center": [
+    -0.262401,
+    0.830585,
+    0.021098
+   ]
+  },
+  {
+   "id": "cart.metacarpophalangeal_r",
+   "source_objects": [
+    "metacarpal_1_r",
+    "metacarpal_2_r",
+    "metacarpal_3_r",
+    "metacarpal_4_r",
+    "metacarpal_5_r",
+    "proximal_phalanx_hand_1_r",
+    "proximal_phalanx_hand_2_r",
+    "proximal_phalanx_hand_3_r",
+    "proximal_phalanx_hand_4_r",
+    "proximal_phalanx_hand_5_r"
+   ],
+   "triangles": {
+    "low": 854,
+    "medium": 2214,
+    "full": 3618
+   },
+   "vertices": {
+    "low": 447,
+    "medium": 1127,
+    "full": 1829
+   },
+   "bbox": {
+    "min": [
+     -0.320201,
+     0.765646,
+     0.030173
+    ],
+    "max": [
+     -0.2324,
+     0.820639,
+     0.054908
+    ]
+   },
+   "center": [
+    -0.2763,
+    0.793142,
+    0.04254
+   ]
+  },
+  {
+   "id": "cart.interphalangeal_hand_r",
+   "source_objects": [
+    "distal_phalanx_hand_1_r",
+    "distal_phalanx_hand_2_r",
+    "distal_phalanx_hand_3_r",
+    "distal_phalanx_hand_4_r",
+    "distal_phalanx_hand_5_r",
+    "middle_phalanx_hand_2_r",
+    "middle_phalanx_hand_3_r",
+    "middle_phalanx_hand_4_r",
+    "middle_phalanx_hand_5_r",
+    "proximal_phalanx_hand_1_r",
+    "proximal_phalanx_hand_2_r",
+    "proximal_phalanx_hand_3_r",
+    "proximal_phalanx_hand_4_r",
+    "proximal_phalanx_hand_5_r"
+   ],
+   "triangles": {
+    "low": 1222,
+    "medium": 2634,
+    "full": 4160
+   },
+   "vertices": {
+    "low": 647,
+    "medium": 1353,
+    "full": 2116
+   },
+   "bbox": {
+    "min": [
+     -0.329256,
+     0.707026,
+     0.050912
+    ],
+    "max": [
+     -0.225788,
+     0.794584,
+     0.083517
+    ]
+   },
+   "center": [
+    -0.277522,
+    0.750805,
+    0.067215
+   ]
+  }
+ ]
+}

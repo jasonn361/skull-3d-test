@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "cart.mandibular_fossa",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp hố hàm dưới và củ khớp",
+    "vi_alt": [],
+    "en": "articular cartilage of the mandibular fossa and articular tubercle",
+    "vi_draft": true
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: hố hàm dưới và củ khớp ở phía trước hố, là mặt khớp của xương thái dương.",
+      "en": "Covers: the mandibular fossa and the articular tubercle in front of it, the joint surface of the temporal bone.",
+      "facts_in_text": [
+       "f.cart.mandibular_fossa.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát khi đĩa khớp trượt trên đó lúc hàm dưới đưa ra trước.",
+      "en": "Function: makes the surface smooth and cuts friction as the disc glides on it when the jaw moves forward.",
+      "facts_in_text": [
+       "f.cart.mandibular_fossa.a"
+      ]
+     },
+     {
+      "vi": "Khác với phần lớn các khớp hoạt dịch, các mặt khớp ở đây được phủ bằng sụn sợi, không phải sụn trong.",
+      "en": "Unlike in most synovial joints, the surfaces here are covered with fibrocartilage, not hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.mandibular_fossa.fibrocartilage"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Lớp sụn mỏng nhất ở vòm hố hàm dưới và dày hơn ở sườn củ khớp.",
+      "en": "The layer is thinnest in the roof of the fossa and thicker on the slope of the articular tubercle.",
+      "facts_in_text": [
+       "f.cart.mandibular_fossa.thin_roof"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.mandibular_fossa.o",
+    "f.cart.mandibular_fossa.a",
+    "f.cart.mandibular_fossa.fibrocartilage",
+    "f.cart.mandibular_fossa.thin_roof"
+   ]
+  },
+  {
+   "id": "cart.head_of_mandible",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp chỏm xương hàm dưới",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the mandible",
+    "vi_draft": true
+   },
+   "home": "facial_skeleton",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: chỏm xương hàm dưới, phần lồi nằm dưới đĩa khớp.",
+      "en": "Covers: the head of the mandible, the rounded end that lies under the articular disc.",
+      "facts_in_text": [
+       "f.cart.head_of_mandible.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm chỏm xương hàm dưới trơn nhẵn, giảm ma sát khi chỏm xoay dưới đĩa khớp lúc há và ngậm miệng.",
+      "en": "Function: makes the head of the mandible smooth and cuts friction as it turns under the disc when the mouth opens and closes.",
+      "facts_in_text": [
+       "f.cart.head_of_mandible.a"
+      ]
+     },
+     {
+      "vi": "Khác với phần lớn các khớp hoạt dịch, các mặt khớp ở đây được phủ bằng sụn sợi, không phải sụn trong.",
+      "en": "Unlike in most synovial joints, the surfaces here are covered with fibrocartilage, not hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.head_of_mandible.fibrocartilage"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Trên chỏm xương hàm dưới, lớp sụn ở phía trên dày hơn ở phía sau.",
+      "en": "On the head of the mandible the layer is thicker above than behind.",
+      "facts_in_text": [
+       "f.cart.head_of_mandible.thin_back"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.head_of_mandible.o",
+    "f.cart.head_of_mandible.a",
+    "f.cart.head_of_mandible.fibrocartilage",
+    "f.cart.head_of_mandible.thin_back"
+   ]
+  },
+  {
+   "id": "cart.occipital_condyle",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp lồi cầu chẩm",
+    "vi_alt": [],
+    "en": "articular cartilage of the occipital condyle",
+    "vi_draft": true
+   },
+   "home": "neurocranium",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: lồi cầu chẩm, nơi xương chẩm tiếp khớp với hố khớp trên của đốt đội.",
+      "en": "Covers: the occipital condyle, where the occipital bone meets the superior articular surface of the atlas.",
+      "facts_in_text": [
+       "f.cart.occipital_condyle.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm lồi cầu chẩm trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.",
+      "en": "Function: makes the condyle smooth and cuts friction as the head nods forward and back.",
+      "facts_in_text": [
+       "f.cart.occipital_condyle.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là sụn trong.",
+      "en": "It is hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.occipital_condyle.hyaline"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.occipital_condyle.o",
+    "f.cart.occipital_condyle.a",
+    "f.cart.occipital_condyle.hyaline"
+   ]
+  }
+ ]
+}

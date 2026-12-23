@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "nose_cartilages",
+ "section": "nose_cartilages",
+ "label": {
+  "vi": "Các sụn mũi",
+  "en": "Nasal cartilages"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/nose_cartilages/manifest.json",
+  "landmarks": "models/nose_cartilages/landmarks.json",
+  "regions": "models/nose_cartilages/landmark_regions.json"
+ },
+ "vi_draft": false
+}

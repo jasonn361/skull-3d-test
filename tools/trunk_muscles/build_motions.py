@@ -43,7 +43,7 @@ ACT = {
     'rhomboid_major': lambda s: ['sternoclavicular_retraction', 'acromioclavicular_downward_rotation'],
     'rhomboid_minor': lambda s: ['sternoclavicular_retraction', 'acromioclavicular_downward_rotation'],
     'levator_scapulae': lambda s: ['sternoclavicular_elevation', 'acromioclavicular_downward_rotation'],
-    'serratus_posterior_superior': lambda s: ribs('elevation', s, range(2, 6)),
+    'serratus_posterior_superior': lambda s: ribs('elevation', s, range(1, 5)),   # (VTT p. 69)
     'serratus_posterior_inferior': lambda s: ribs('depression', s, range(9, 13)),
     'splenius_capitis': lambda s: [f'atlanto_axial_rotation_{"right" if s == "r" else "left"}'] + spine('rotation_same', s, 'cervical'),
     'splenius_cervicis': lambda s: spine('rotation_same', s, 'cervical'),
@@ -54,7 +54,9 @@ ACT = {
     'multifidus': lambda s: spine('extension', s, 'lumbar'),
     'rotatores': lambda s: spine('rotation_opposite', s, 'thoracic'),
     'interspinales': lambda s: spine('extension', s, 'cervical'),
-    'intertransversarii': lambda s: spine('lateral_flexion_same', s, 'lumbar'),
+    # the neck's (C1 to T1) and the lumbar ones
+    'intertransversarii': lambda s: [m for m in spine('lateral_flexion_same', s, 'cervical') if not m.startswith('atlanto_occipital')]
+                                    + spine('lateral_flexion_same', s, 'lumbar'),
     'levatores_costarum': lambda s: ribs('elevation', s),
     'external_intercostals': lambda s: ribs('elevation', s),
     'internal_intercostals': lambda s: ribs('depression', s),
@@ -79,7 +81,7 @@ LABEL = {
     'rhomboid_major': ('kéo xương vai ra sau và xoay xuống dưới', 'retracts and downwardly rotates the scapula'),
     'rhomboid_minor': ('kéo xương vai ra sau và xoay xuống dưới', 'retracts and downwardly rotates the scapula'),
     'levator_scapulae': ('nâng xương vai và xoay xuống dưới', 'elevates and downwardly rotates the scapula'),
-    'serratus_posterior_superior': ('nâng các xương sườn 2–5', 'elevates ribs 2–5'),
+    'serratus_posterior_superior': ('nâng các xương sườn 1–4', 'elevates ribs 1–4'),
     'serratus_posterior_inferior': ('hạ các xương sườn 9–12', 'depresses ribs 9–12'),
     'splenius_capitis': ('xoay đầu và cổ về {vs}', 'rotates the head and neck to the {es}'),
     'splenius_cervicis': ('xoay cổ về {vs}', 'rotates the neck to the {es}'),
@@ -90,7 +92,7 @@ LABEL = {
     'multifidus': ('duỗi cột sống thắt lưng', 'extends the lumbar spine'),
     'rotatores': ('xoay cột sống ngực về {vo}', 'rotates the thoracic spine to the {eo}'),
     'interspinales': ('duỗi cột sống cổ', 'extends the cervical spine'),
-    'intertransversarii': ('nghiêng cột sống thắt lưng về {vs}', 'bends the lumbar spine to the {es}'),
+    'intertransversarii': ('nghiêng cột sống cổ và cột sống thắt lưng về {vs}', 'bends the cervical and lumbar spine to the {es}'),
     'levatores_costarum': ('nâng các xương sườn', 'elevates the ribs'),
     'external_intercostals': ('nâng các xương sườn (hít vào)', 'elevate the ribs (breathing in)'),
     'internal_intercostals': ('hạ các xương sườn (thở ra)', 'depress the ribs (breathing out)'),
@@ -114,7 +116,7 @@ LABEL = {
     'bulbospongiosus': ('ép hành dương vật', 'compresses the bulb of the penis'),
     'ischiocavernosus': ('ép trụ dương vật', 'compresses the crus of the penis'),
     'superficial_transverse_perineal': ('co cơ', 'contraction'),
-    'deep_transverse_perineal': ('giữ vững thể đáy chậu', 'supports the perineal body'),
+    'deep_transverse_perineal': ('giữ vững trung tâm gân đáy chậu', 'supports the perineal body'),
     'external_urethral_sphincter': ('thắt niệu đạo màng', 'constricts the membranous urethra'),
 }
 VSIDE = {'r': ('bên phải', 'right'), 'l': ('bên trái', 'left')}

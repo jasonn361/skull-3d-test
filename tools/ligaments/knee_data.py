@@ -45,12 +45,12 @@ INFO = {
               ['wp-patellar-tendon', KK])},
     'anterior_meniscofemoral': {
         'o': ('the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
-              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
+              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-anterior-meniscofemoral', KK])},
     'posterior_meniscofemoral': {
         'o': ('the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur',
-              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
+              'sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi',
               ['wp-posterior-meniscofemoral', 'els-posterior-meniscofemoral', KK, 'yhn-lower-limb-joints']),
         'a': (_MF_A[0], _MF_A[1], ['wp-anterior-meniscofemoral', 'els-posterior-meniscofemoral', KK])},
     'medial_patellar_retinaculum': {

@@ -196,8 +196,13 @@ const CSS = `
 #install-hint .ih-ok { min-height: 44px; min-width: 44px; padding: 0 18px; border-radius: 999px; border: 0;
   background: var(--on-bg); color: var(--on-text); font: inherit; font-weight: 600; cursor: pointer; }
 #install-hint .ih-install { background: #6EC1FF; color: #10202c; }
-body:has(#install-hint) #hint { visibility: hidden; }
+#hint:has(~ #install-hint) { visibility: hidden; }
 html.np-open #install-hint { display: none; }
+/* a phone has no room for it beside the card, the list, My notes or the review (its first line stood past the edge of the
+   screen): it waits while one of them is open and is there on the model and on the Study page */
+@media (max-width: 599px), (max-height: 480px) {
+  html:not([data-page="home"]) body:is(.list-open, .reviewing, :has(#card:not([hidden])), :has(#my-notes:not([hidden]))) #install-hint { display: none; }
+}
 #install-hint:has(~ #notice:not([hidden])), #notice:not([hidden]) ~ #install-hint { display: none; }
 @media (forced-colors: active) { #install-hint .ih-ok, #install-hint .ih-pic { border: 1px solid ButtonText; } }
 `;
@@ -247,6 +252,8 @@ export function showHint( { win = window, storage = win.localStorage, found, pro
     mo.observe( doc.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
   }
   const notice = doc.getElementById( 'notice' );
+  // (it stands where the notices do: main.js placeToasts)
+  for ( const name of [ '--toast-x', '--toast-w', '--toast-b' ] ) if ( notice?.style.getPropertyValue( name ) ) card.style.setProperty( name, notice.style.getPropertyValue( name ) );
   ( notice?.parentNode || doc.body ).insertBefore( card, notice || null );
   return card;
 }

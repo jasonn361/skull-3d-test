@@ -34,7 +34,8 @@
 // Cost: the parts are drawn once more with a trivial shader (the hulls, which this replaces,
 // cost the same), plus one full-screen pass of 8 to 16 texture reads per pixel.
 import * as THREE from 'three';
-import { shared } from './cel-material.js';
+import { shared, PLACE_GLSL } from './cel-material.js';
+import { InkMask } from './ink-mask.js';
 
 export const HULL_LAYER = 1; // the hull outlines: drawn only while the ink pass is off
 export const ID_LAYER = 2;   // the parts' surfaces, for the off-screen picture
@@ -110,6 +111,28 @@ const ID_FRAG_BATCH_STRAND = fit( 'batch', ID_FRAG_BATCH, [
   [ 'void main() {\n', 'void main() {\n  if ( abs( vId - 127.0 / 255.0 ) < 0.002 ) { gl_FragColor = strandOut( floor( vNum + 0.5 ), vZ ); return; }\n' ],
 ] );
 
+// the same for the parts drawn together (js/together.js): the part's number and its place come from the table of places,
+// the number after the matrix. (Never as a "flat varying": js/together.js, its rules for shaders.)
+const ID_VERT_TOGETHER = /* glsl */`
+attribute vec4 color;
+varying float vZ;
+${ PLACE_GLSL }
+varying float vId;
+void main() {
+  ivec2 at = partAt( color.r );
+  vec4 numbers = texelFetch( uPlaces, at + ivec2( 3, 0 ), 0 );
+  vId = numbers.x;
+  vec4 mv = placeOf( at ) * vec4( position, 1.0 );
+  vZ = - mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const ID_FRAG_TOGETHER = ID_FRAG_BATCH.replace( '// ink-batch', '// drawn-together' );
+const ID_VERT_TOGETHER_STRAND = fit( 'together', ID_VERT_TOGETHER, [
+  [ 'varying float vId;\n', 'varying float vId;\nvarying float vNum;\n' ],
+  [ '  vId = numbers.x;\n', '  vId = numbers.x;\n  vNum = numbers.y;\n' ],
+] );
+const ID_FRAG_TOGETHER_STRAND = ID_FRAG_BATCH_STRAND && ID_FRAG_BATCH_STRAND.replace( '// ink-batch', '// drawn-together' );
+
 // a shader made from another by putting new text for old: null when a piece is no longer there
 // (the shader it is made from was changed), and the strands are then drawn as any other part
 function fit( what, src, swaps ) {
@@ -129,6 +152,12 @@ const BATCH_FROM = 64;
 // parts have stayed the same this long (until then, the parts not in it are drawn one by one)
 const BATCH_WAIT_MS = 600;
 const noRaycast = () => {};
+
+// (2026-12-23, speed) The ink pass is drawn only where a line can be: on the squares of a grid that
+// lie within the line's reach of a part on screen (ink-mask.js), not on every pixel of the picture.
+const MASK_TILE = 16;        // the side of a square, device pixels
+const MASK_WHOLE = 0.92;     // from this share of the squares on: the whole screen, as before
+const MASK_REST = 6;         // and the squares are not worked out again for this many frames
 
 const INK_VERT = /* glsl */`
 void main() {
@@ -477,6 +506,13 @@ float widthAt( vec2 uv, float p, int k0 ) {
 // the strands have their own number and line only where all three of their shaders could be made
 const STRANDS = !! ( INK_FRAG_STRAND && ID_VERT_BATCH_STRAND && ID_FRAG_BATCH_STRAND );
 
+// the same sixteen numbers?
+function sameNumbers( a, b ) {
+  if ( a === b ) return true;
+  for ( let i = 0; i < 16; i ++ ) if ( a[ i ] !== b[ i ] ) return false;
+  return true;
+}
+
 export class EdgeInk {
 
   constructor( viewer ) {
@@ -525,6 +561,13 @@ export class EdgeInk {
     const g = new THREE.BufferGeometry();
     g.setAttribute( 'position', new THREE.Float32BufferAttribute( [ - 1, - 1, 0, 3, - 1, 0, - 1, 3, 0 ], 3 ) );
     this.mesh = new THREE.Mesh( g, this.material );
+    // drawn only where a line can be (inkmask=0 in the address: on the whole screen, as before)
+    this.masked = viewer.opts.inkMask !== false;
+    this.maskTile = MASK_TILE;
+    this._whole = g;
+    this._boxes = new WeakMap();
+    this._maskRest = 0;
+    this.lastMask = null;
     this.mesh.frustumCulled = false;
     this.mesh.raycast = () => {};
     this.mesh.renderOrder = 1; // where the hulls were: after the surfaces, before the inner lines
@@ -571,6 +614,21 @@ export class EdgeInk {
     } );
   }
 
+  // what the parts drawn together are drawn with into the off-screen picture (js/together.js); places: their table
+  togetherMaterial( places ) {
+    if ( ! this._togetherMat ) {
+      const strands = STRANDS && ID_VERT_TOGETHER_STRAND && [ ...this.viewer.parts.values() ].some( ( p ) => p.mesh?.userData.idMat.uniforms.uNum );
+      this._togetherMat = new THREE.ShaderMaterial( {
+        name: 'partid-together',
+        vertexShader: strands ? ID_VERT_TOGETHER_STRAND : ID_VERT_TOGETHER,
+        fragmentShader: strands ? ID_FRAG_TOGETHER_STRAND : ID_FRAG_TOGETHER,
+        side: THREE.DoubleSide,
+        uniforms: { uFar: this.far, uPlaces: places },
+      } );
+    }
+    return this._togetherMat;
+  }
+
   // the parts as one batch (a copy of their shapes), made when there are many of them
   _makeBatch( meshes ) {
     this._dropBatch();
@@ -586,7 +644,8 @@ export class EdgeInk {
     if ( list.length < BATCH_FROM ) return;
     // (with a strand among the parts, the shaders that know one)
     const strands = list.some( ( m ) => m.userData.idMat.uniforms.uNum );
-    const mat = new THREE.ShaderMaterial( {
+    // (kept from batch to batch: a new one meant a new program at every layer switched on or off)
+    const mat = ( this._batchMats ||= {} )[ strands ] ||= new THREE.ShaderMaterial( {
       name: 'partid-batch',
       vertexShader: strands ? ID_VERT_BATCH_STRAND : ID_VERT_BATCH,
       fragmentShader: strands ? ID_FRAG_BATCH_STRAND : ID_FRAG_BATCH,
@@ -640,7 +699,7 @@ export class EdgeInk {
     this._batch = null;
     // (not after a lost context: deleting its buffers there only draws warnings)
     if ( B.restored === this.viewer.contextRestored && ! ( this.viewer.contextLost > this.viewer.contextRestored ) ) {
-      B.mesh.geometry.dispose(); B.mesh.material.dispose(); B.mesh.dispose();
+      B.mesh.geometry.dispose(); B.mesh.dispose();
     }
     this._idScene = null;
   }
@@ -722,6 +781,93 @@ export class EdgeInk {
     return out;
   }
 
+  // The box round a part's points as they are now: [ min x, y, z, max x, y, z ]. A muscle's motion
+  // bends the points themselves (muscle_motion.js) and the shape's own boundingBox is not kept up
+  // with that, so the box is found here, again whenever the points changed (their version, which
+  // the batch above goes by too).
+  _boxOf( g ) {
+    const pos = g.getAttribute( 'position' );
+    if ( ! pos ) return null;
+    let B = this._boxes.get( g );
+    if ( B === undefined ) { B = { pos: null, ver: - 1, box: new Float64Array( 6 ) }; this._boxes.set( g, B ); }
+    if ( B.pos !== pos || B.ver !== pos.version ) {
+      B.pos = pos; B.ver = pos.version;
+      const b = B.box, a = pos.array;
+      let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = - Infinity, y1 = - Infinity, z1 = - Infinity;
+      if ( pos.itemSize === 3 && ! pos.isInterleavedBufferAttribute && ! pos.normalized && a instanceof Float32Array ) {
+        for ( let i = 0, n = pos.count * 3; i < n; i += 3 ) {
+          const x = a[ i ], y = a[ i + 1 ], z = a[ i + 2 ];
+          if ( x < x0 ) x0 = x; if ( x > x1 ) x1 = x;
+          if ( y < y0 ) y0 = y; if ( y > y1 ) y1 = y;
+          if ( z < z0 ) z0 = z; if ( z > z1 ) z1 = z;
+        }
+      } else {
+        for ( let i = 0; i < pos.count; i ++ ) {
+          const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
+          if ( x < x0 ) x0 = x; if ( x > x1 ) x1 = x;
+          if ( y < y0 ) y0 = y; if ( y > y1 ) y1 = y;
+          if ( z < z0 ) z0 = z; if ( z > z1 ) z1 = z;
+        }
+      }
+      b[ 0 ] = x0; b[ 1 ] = y0; b[ 2 ] = z0; b[ 3 ] = x1; b[ 4 ] = y1; b[ 5 ] = z1;
+    }
+    return B.box;
+  }
+
+  // The squares the ink pass is drawn on this frame (ink-mask.js). live: the parts drawn into the
+  // off-screen picture; w, h: its size. Returns how many numbers of the squares' triangles are
+  // used, or - 1 for the whole screen (nearly every square taken).
+  _maskSquares( live, cam, w, h ) {
+    let K = this._maskK;
+    if ( ! K ) K = this._maskK = { mask: new InkMask(), pos: null, geo: null, attr: null, ps: new THREE.Matrix4(), m: new THREE.Matrix4(), restored: - 1 };
+    const M = K.mask, u = this.material.uniforms;
+    // how far from its pixel a read can be: the outer ring's radius, rounded to whole pixels along
+    // each axis (stepOf), and one pixel more for a part's edge between the middles of two pixels
+    const reach = Math.ceil( Math.max( u.uReach.value * u.uPx.value, 1 ) + 0.5 ) + 1;
+    K.ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
+    M.begin( w, h, this.maskTile, reach );
+    // (most parts stand where the model stands: projection x view x that place is worked out again
+    // only for a part that stands elsewhere than the one before it)
+    let at = null, e = null;
+    for ( const mesh of live ) {
+      const b = this._boxOf( mesh.geometry );
+      if ( b === null ) continue;
+      const q = mesh.matrixWorld.elements;
+      if ( at === null || ! sameNumbers( q, at ) ) { at = q; e = K.m.multiplyMatrices( K.ps, mesh.matrixWorld ).elements; }
+      M.box( e, b );
+    }
+    const n = M.end();
+    this.lastMask = { on: M.on, all: M.all };
+    // (zoomed in, the model fills the screen: the squares are then worked out only now and then)
+    if ( M.on >= M.all * MASK_WHOLE ) { this._maskRest = MASK_REST; return - 1; }
+    if ( K.pos !== M.pos || K.restored !== this.viewer.contextRestored ) {
+      // (a geometry of the lost context is not disposed of: deleting its buffers only draws warnings)
+      if ( K.geo && K.restored === this.viewer.contextRestored && ! ( this.viewer.contextLost > this.viewer.contextRestored ) ) K.geo.dispose();
+      K.restored = this.viewer.contextRestored;
+      K.pos = M.pos;
+      K.attr = new THREE.BufferAttribute( K.pos, 3 );
+      K.attr.setUsage( THREE.DynamicDrawUsage );
+      K.geo = new THREE.BufferGeometry();
+      K.geo.setAttribute( 'position', K.attr );
+    }
+    // (only the numbers used are sent to the graphics card; with no square taken, none)
+    if ( n > 0 ) { K.attr.clearUpdateRanges(); K.attr.addUpdateRange( 0, n ); K.attr.needsUpdate = true; }
+    K.geo.setDrawRange( 0, n / 3 );
+    return n;
+  }
+
+  // the ink pass's own shape for this frame: the squares a line can be on, or the whole screen
+  _setMask( live, cam, w, h ) {
+    let n = - 1;
+    this.lastMask = null;
+    if ( this.masked && this._maskRest > 0 ) this._maskRest --;
+    else if ( this.masked ) {
+      try { n = this._maskSquares( live, cam, w, h ); }
+      catch ( e ) { this.masked = false; console.error( 'ink outlines: drawn on the whole screen from now on: ' + ( e && e.message ) ); }
+    }
+    this.mesh.geometry = n < 0 ? this._whole : this._maskK.geo;
+  }
+
   // drawn this frame? (with the Outlines setting; never with the fallback look)
   get active() {
     const v = this.viewer;
@@ -729,8 +875,9 @@ export class EdgeInk {
   }
 
   // Before the frame itself: the off-screen picture of the parts. meshes: every surface mesh
-  // drawn ([ mesh, idMaterial ] pairs are read from mesh.userData.idMat).
-  prepass( meshes ) {
+  // drawn ([ mesh, idMaterial ] pairs are read from mesh.userData.idMat). together: the parts that are drawn together
+  // this frame (js/together.js, sorted for this camera already), or null.
+  prepass( meshes, together = null ) {
     const v = this.viewer, r = v.renderer, cam = v.camera;
     r.getDrawingBufferSize( this._size );
     const w = Math.max( 1, this._size.x ), h = Math.max( 1, this._size.y );
@@ -761,23 +908,26 @@ export class EdgeInk {
     const swapped = this._swapped;
     swapped.length = 0;
     this._lastMeshes = meshes;
-    v.scene.updateMatrixWorld();
+    if ( ! together ) v.scene.updateMatrixWorld();
     const live = this._live( meshes ), alone = this._alone || ( this._alone = [] );
     // a nerve or a vessel on screen: the ink pass that knows one (the same pass as ever otherwise)
     const strands = this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
     if ( strands ) this.strandMaterial.uniforms.uStrand.value = this.strandLines ? 1 : 0;
     this.mesh.material = strands ? this.strandMaterial : this.material;
+    if ( strands && ! this._plainAhead ) { this._plainAhead = true; this.viewer.ahead?.add( this.material, {}, true ); } // (needed once she switches the nerves and vessels off: js/ahead.js)
     this.lastStrands = strands;
+    this._setMask( live, cam, w, h );
     alone.length = 0;
-    if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
+    if ( together ) { this._dropBatch(); for ( const m of live ) if ( ! together.inMap.has( m ) ) alone.push( m ); }
+    else if ( this.noBatch || v.stressGroups && v.stressGroups.length ) { this._dropBatch(); for ( const m of live ) alone.push( m ); }
     else this._sortBatch( live, alone, cam );
     // (oneByOne: for the tests, the same picture drawn the old way, the batch kept)
     // a part not in the batch yet (it just came, or changed its level of detail): until the batch
     // is made again, every part on its own as before, so the order the parts are drawn in, which
     // decides between two surfaces at the very same depth, never changes
     const one = this.oneByOne || alone.length > 0;
-    if ( one ) { alone.length = 0; for ( const m of live ) alone.push( m ); }
-    const batch = one ? null : this._batch;
+    if ( one && ! together ) { alone.length = 0; for ( const m of live ) alone.push( m ); }
+    const batch = one || together ? null : this._batch;
     if ( ! batch ) for ( const m of alone ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
     const mask = cam.layers.mask, alpha = r.getClearAlpha(), prev = r.getRenderTarget();
     r.getClearColor( this._clear );
@@ -796,11 +946,12 @@ export class EdgeInk {
           for ( const m of live ) { swapped.push( m, m.material ); m.material = m.userData.idMat; }
         }
       }
-      if ( ! drawn ) r.render( v.scene, cam );
+      if ( together ) together.forMap( () => r.render( v.scene, cam ) );
+      else if ( ! drawn ) r.render( v.scene, cam );
       calls += r.info.render.calls; tris += r.info.render.triangles;
       this.lastCalls = calls;
       this.lastTriangles = tris;
-      this.lastBatched = drawn ? live.length : 0;
+      this.lastBatched = together ? live.length - alone.length : drawn ? live.length : 0;
     } finally {
       r.setRenderTarget( prev );
       r.setClearColor( this._clear, alpha );

@@ -117,11 +117,18 @@ function dashes( s, vi ) {
   return bad;
 }
 
+// A vertebra's code is written with a capital in both languages: "the C3 vertebra", "đốt sống T4". 2026-12-22: a
+// builder wrote the first letter of every bone's name small, 232 English landmark names said "c3 vertebra", and
+// nothing here looked for it.
+const VERTEBRA = /(?<![\p{L}\p{N}_.])[ctls]\d{1,2}(?![\p{L}\p{N}_])/gu;
+
 function judge( rule, s, extra ) {
   const out = dashes( s, extra?.lang !== 'en' );
   // (a text of the code that is one word with no space is a key of its own, not something shown: 'origin_adapted')
   const ids = rule === 'ui' && ! /\s/.test( s.trim() ) ? [] : rawIds( s );
   if ( ids.length ) out.push( 'an id or a key where words should stand: ' + ids.join( ', ' ) + ' (give the part its real name; a builder must stop when it has none)' );
+  const codes = rule === 'ui' && ! /\s/.test( s.trim() ) ? [] : [ ...new Set( s.match( VERTEBRA ) || [] ) ];
+  if ( codes.length ) out.push( 'a vertebra\'s code has a capital letter: ' + codes.map( ( c ) => c.toUpperCase() ).join( ', ' ) );
   const up = startsUpper( s );
   const fw = firstWord( s );
   const starts = s.trimStart();

@@ -28,6 +28,8 @@ export class LandmarkCurves {
     this.shown = new Map();   // id -> { group, mat, ink, level, picks }
     this.display = { part: null, ids: [], selected: null, colours: null };
     this.ray = new THREE.Raycaster();
+    // every line is drawn with one plain program, which went with the last line shown: this material keeps it
+    if ( this.byId.size ) viewer.ahead?.add( new THREE.MeshBasicMaterial( { toneMapped: false } ), { normal: 3, uv: 2 } );
     viewer.on( 'level', () => this._rebuild() );
   }
 
@@ -36,6 +38,14 @@ export class LandmarkCurves {
   setDisplay( { part, ids, selected, colours = null } ) {
     this.display = { part, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, colours };
     this._rebuild();
+  }
+
+  // (the lines step back while their muscle plays in red: js/feat_landmarks.js)
+  setQuiet( on ) {
+    if ( !! this.quiet === !! on ) return;
+    this.quiet = !! on;
+    for ( const item of this.shown.values() ) item.group.visible = ! this.quiet;
+    this.viewer.requestRender?.();
   }
 
   _clear() {
@@ -79,6 +89,7 @@ export class LandmarkCurves {
         group.add( inkMesh, tube, pick );
       }
       group.userData.landmarkCurve = id;
+      group.visible = ! this.quiet;
       mesh.add( group );
       this.shown.set( id, { group, mat, ink, level, picks, marks } );
     }
@@ -105,7 +116,7 @@ export class LandmarkCurves {
   hit( x, y ) {
     const picks = [];
     for ( const item of this.shown.values() ) picks.push( ...item.picks );
-    if ( ! picks.length ) return null;
+    if ( ! picks.length || this.quiet ) return null;
     const viewer = this.viewer;
     const rect = viewer.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2( ( x - rect.left ) / rect.width * 2 - 1, - ( y - rect.top ) / rect.height * 2 + 1 );

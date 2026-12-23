@@ -42,21 +42,26 @@ export async function runCases( app, { check, stage, out } ) {
   check( SP + 'the region gives its own lengths', R.railMax >= 0.06 && R.gapMin >= 0.006, JSON.stringify( { railMax: R.railMax, gapMin: R.gapMin } ) );
   const short = ids.filter( ( id ) => {
     const p = plans.get( id ), L = Math.min( R.railMax, Math.max( R.railMin, R.railK * W.parts.get( id ).R ) );
-    return ! p.rails.some( ( r ) => r.len >= 0.6 * L - 1e-9 );
+    // (where a neighbour stays, the last vertebra of the neck on the ribcage, there is less room)
+    const room = W.near( id ).some( ( k ) => W.homeOf( k ) === W.homeOf( id ) && ! p.to.has( k ) ) ? 0.3 : 0.6;
+    return ! p.rails.some( ( r ) => r.len >= room * L - 1e-9 );
   } ).map( ( id ) => id + ' ' + plans.get( id ).rails.map( ( r ) => mm( r.len ) ).join( '/' ) );
   check( SP + 'every part has a rail at least 60 % of its full length', ! short.length, JSON.stringify( short ) );
   const collided = ids.filter( ( id ) => plans.get( id ).left.length );
   check( SP + 'no plan leaves a part in another', ! collided.length, JSON.stringify( collided ) );
-  // the parts that touch the selected one (a rib's vertebrae and cartilage, the sternum at a cartilage's end) all move,
-  // the selected one stays and stands clear of every other
+  // the parts of its own region that touch the selected one (a rib's cartilage, the vertebrae beside a vertebra, the
+  // sternum at a cartilage's end) all move, the selected one stays and stands clear of every other. (2026-12-22, the
+  // person: "Some regions get affected even though its not blocking the part at all in another region": the ribs stay
+  // on their vertebrae, or the column behind its ribs, where they hide nothing of the selected part; so does a neighbour
+  // that would take the whole cage with it, the sternum at a cartilage)
   const lonely = [], selMoves = [], inSel = [];
   for ( const id of ids ) {
     const p = plans.get( id );
     if ( p.to.has( id ) && Math.hypot( ...p.to.get( id ) ) > 1e-9 ) selMoves.push( id );
-    for ( const k of W.near( id ) ) if ( Math.hypot( ...off( p, k ) ) < R.gapMin - 1e-6 ) lonely.push( id + ':' + k );
+    for ( const k of W.near( id ) ) if ( W.homeOf( k ) === W.homeOf( id ) && Math.hypot( ...off( p, k ) ) < R.gapMin - 1e-6 && W.covered( id, W.eye || W.eyes[ 0 ], p.to, ( q ) => q !== k ) > 0.02 ) lonely.push( id + ':' + k );
     for ( const k of ids ) if ( k !== id && W.hits( id, [ 0, 0, 0 ], k, off( p, k ) ) ) inSel.push( id + ':' + k );
   }
-  check( SP + 'around every part the parts that touch it move (by the smallest gap or more), it stays, and nothing is left in it', ! lonely.length && ! selMoves.length && ! inSel.length,
+  check( SP + 'around every part the parts of its region that touch it move (by the smallest gap or more) or hide nothing of it, it stays, and nothing is left in it', ! lonely.length && ! selMoves.length && ! inSel.length,
     JSON.stringify( { lonely: lonely.slice( 0, 8 ), selMoves, inSel: inSel.slice( 0, 8 ) } ) );
   // parts that belong together go as one piece: neither member has such parts (no teeth in a jaw, no toe or
   // finger rays): every vertebra, rib, cartilage and part of the sternum is selectable on its own, so no groups and no units

@@ -23,7 +23,7 @@ ENDS = {
     'levator_scapulae': 'C1-C4 | scapula',
     # abdominal wall
     'pyramidalis': 'hip_bone |',
-    'rectus_abdominis': 'hip_bone | xiphoid_process',
+    'rectus_abdominis': 'xiphoid_process | hip_bone',                                        # (and the costal cartilages 5 to 7)
     'external_oblique': 'R5-R12 | hip_bone',
     'internal_oblique': 'hip_bone | R10-R12 hip_bone',
     'transversus_abdominis': 'R7-R12 hip_bone | hip_bone',
@@ -37,7 +37,6 @@ ENDS = {
     'deep_transverse_perineal': 'hip_bone |',
     'external_urethral_sphincter': 'hip_bone |',
     # neck
-    'platysma': '| mandible',
     'sternohyoid': 'manubrium clavicle | hyoid_bone',
     'omohyoid': 'scapula | hyoid_bone',
     'thyrohyoid': '| hyoid_bone',
@@ -63,7 +62,7 @@ ENDS = {
     'nasalis': 'maxilla |',
     'depressor_septi_nasi': 'maxilla |',
     'levator_labii_superioris_alaeque_nasi': 'maxilla |',
-    'levator_labii_superioris': 'maxilla |',
+    'levator_labii_superioris': 'zygomatic_bone |',
     'zygomaticus_minor': 'zygomatic_bone |',
     'zygomaticus_major': 'zygomatic_bone |',
     'levator_anguli_oris': 'maxilla |',
@@ -98,7 +97,7 @@ ENDS = {
     'anconeus': 'humerus | ulna',
     # forearm
     'pronator_teres': 'humerus ulna | radius',
-    'flexor_carpi_radialis': 'humerus | metacarpal_2-3',
+    'flexor_carpi_radialis': 'humerus | metacarpal_2',
     'palmaris_longus': 'humerus |',
     'flexor_digitorum_profundus': 'ulna | distal_phalanx_hand_2-5',
     'flexor_pollicis_longus': 'radius | distal_phalanx_hand_1',
@@ -108,7 +107,7 @@ ENDS = {
     'extensor_carpi_radialis_brevis': 'humerus | metacarpal_3',
     'supinator': 'humerus ulna | radius',
     'extensor_digitorum': 'humerus |',
-    'extensor_digiti_minimi': 'humerus |',
+    'extensor_digiti_minimi': 'humerus | proximal_phalanx_hand_5',
     'extensor_carpi_ulnaris': 'humerus ulna | metacarpal_5',
     'abductor_pollicis_longus': 'radius ulna | metacarpal_1',
     'extensor_pollicis_brevis': 'radius | proximal_phalanx_hand_1',
@@ -116,7 +115,7 @@ ENDS = {
     'extensor_indicis': 'ulna |',
     # hand
     'abductor_pollicis_brevis': 'scaphoid trapezium | proximal_phalanx_hand_1',
-    'flexor_pollicis_brevis': 'trapezium | proximal_phalanx_hand_1',
+    'flexor_pollicis_brevis': 'trapezium trapezoid capitate | proximal_phalanx_hand_1',
     'opponens_pollicis': 'trapezium | metacarpal_1',
     'adductor_pollicis': 'capitate metacarpal_2-3 | proximal_phalanx_hand_1',
     'abductor_digiti_minimi_hand': 'pisiform | proximal_phalanx_hand_5',
@@ -135,11 +134,13 @@ ENDS = {
     'quadratus_femoris': 'hip_bone | femur',
     'iliacus': 'hip_bone sacrum | femur',                                                    # (the sacrum: a relation row)
     'psoas_major': 'T12 L1-L5 | femur',
+    'psoas_minor': 'T12 L1 | hip_bone',
     'sartorius': 'hip_bone | tibia',
     'rectus_femoris': 'hip_bone | patella',
     'vastus_lateralis': 'femur | patella',
     'vastus_medialis': 'femur | patella',
     'vastus_intermedius': 'femur | patella',
+    'articularis_genus': 'femur |',                                                           # (its other end: the capsule of the knee joint)
     'pectineus': 'hip_bone | femur',
     'adductor_longus': 'hip_bone | femur',
     'adductor_brevis': 'hip_bone | femur',
@@ -168,20 +169,17 @@ ENDS = {
     'flexor_digitorum_brevis': 'calcaneus | middle_phalanx_2-5',
     'abductor_digiti_minimi': 'calcaneus | proximal_phalanx_5',
     'quadratus_plantae': 'calcaneus |',
-    'flexor_hallucis_brevis': 'cuboid lateral_cuneiform | proximal_phalanx_1',
-    'adductor_hallucis': 'metatarsal_2-4 | proximal_phalanx_1',
-    'flexor_digiti_minimi_brevis': 'metatarsal_5 | proximal_phalanx_5',
+    'flexor_hallucis_brevis': 'medial_cuneiform intermediate_cuneiform lateral_cuneiform | proximal_phalanx_1',
+    'adductor_hallucis': 'cuboid lateral_cuneiform metatarsal_2-3 | proximal_phalanx_1',
+    'flexor_digiti_minimi_brevis': 'cuboid metatarsal_5 | proximal_phalanx_5',
 }
 
 NOT_ASKED = {
-    ('platysma', 'insertion'): 'the VTT book names only the skin below the chin (p. 36)',
-    ('rectus_abdominis', 'origin'): 'the VTT book has the two ends the other way round (p. 63)',
-    ('rectus_abdominis', 'insertion'): 'the VTT book has the two ends the other way round (p. 63)',
-    ('levator_labii_superioris', 'origin'): 'the VTT book names the zygomatic bone (p. 32), the card the lower rim of the orbit',
     ('obliquus_capitis_inferior', 'origin'): 'the VTT book prints the atlas for it (p. 36), every other source the axis',
 }
 
 ALSO_NAMED = {
+    ('rectus_abdominis', 'origin'): 'R5-R7 sternum_body manubrium',  # by the costal cartilages 5 to 7 (VTT p. 63)
     ('internal_oblique', 'origin'): 'L1-L5 sacrum',                  # by the thoracolumbar fascia
     ('external_oblique', 'insertion'): 'xiphoid_process sternum_body manubrium',             # by the linea alba (VTT p. 61)
     ('transversus_abdominis', 'insertion'): 'xiphoid_process sternum_body manubrium',
@@ -195,17 +193,18 @@ ALSO_NAMED = {
     ('levator_palpebrae_superioris', 'origin'): 'frontal_bone',      # "the roof of the orbit"
     ('superior_oblique', 'origin'): 'frontal_bone',                  # the trochlea
     ('inferior_oblique', 'origin'): 'lacrimal_bone',
+    ('levator_labii_superioris', 'origin'): 'maxilla frontal_bone',  # the rim of the orbit; the other textbooks name the maxilla too
     ('zygomaticus_major', 'origin'): 'temporal_bone',                # "the zygomatic arch" (VTT p. 32)
     ('pectoralis_major', 'origin'): 'manubrium',                     # "the front of the sternum": the manubrium as well as the body
     ('biceps_brachii', 'origin'): 'humerus',                         # a third head, now and then
     ('flexor_pollicis_longus', 'origin'): 'ulna humerus',            # a slip from the coronoid process or the epicondyle
+    ('flexor_carpi_radialis', 'insertion'): 'metacarpal_3',          # a slip (Gray); the VTT book names metacarpal 2 alone (p. 88)
     ('extensor_carpi_radialis_longus', 'insertion'): 'metacarpal_3',
     ('extensor_digitorum', 'insertion'): 'middle_phalanx_hand_2-5',  # through the extensor expansion
-    ('extensor_digiti_minimi', 'insertion'): 'middle_phalanx_hand_5',
+    ('extensor_digiti_minimi', 'insertion'): 'middle_phalanx_hand_5 distal_phalanx_hand_5',  # by the extensor expansion
     ('extensor_indicis', 'insertion'): 'middle_phalanx_hand_2',
     ('extensor_carpi_radialis_brevis', 'insertion'): 'metacarpal_2',
     ('abductor_pollicis_longus', 'insertion'): 'trapezium',
-    ('flexor_pollicis_brevis', 'origin'): 'trapezoid capitate',      # its deep head (VTT p. 93)
     ('opponens_pollicis', 'origin'): 'scaphoid',
     ('abductor_digiti_minimi_hand', 'origin'): 'hamate',
     ('gluteus_maximus', 'insertion'): 'tibia',                       # by the iliotibial tract
@@ -225,9 +224,10 @@ ALSO_NAMED = {
     ('abductor_hallucis', 'origin'): 'navicular',
     ('abductor_digiti_minimi', 'origin'): 'metatarsal_5',
     ('abductor_digiti_minimi', 'insertion'): 'metatarsal_5',
+    ('flexor_hallucis_brevis', 'origin'): 'cuboid calcaneus',        # Gray; the plantar calcaneocuboid ligament (VTT p. 131)
     ('flexor_hallucis_brevis', 'insertion'): 'sesamoids_foot',
+    ('adductor_hallucis', 'origin'): 'metatarsal_4-5 proximal_phalanx_3-5',   # Gray; the joints of toes 3 to 5 (its transverse head)
     ('adductor_hallucis', 'insertion'): 'sesamoids_foot',
-    ('flexor_digiti_minimi_brevis', 'origin'): 'cuboid',             # VTT p. 132
 }
 
 WITHOUT = {
@@ -240,6 +240,10 @@ WITHOUT = {
     'an end on a cartilage of the larynx, the eyeball, skin, a fascia or another tendon': (
         'cremaster bulbospongiosus sternothyroid inferior_pharyngeal_constrictor palatopharyngeus cricothyroid posterior_crico_arytenoid '
         'lateral_crico_arytenoid thyro_arytenoid oblique_arytenoid transverse_arytenoid superior_rectus inferior_rectus medial_rectus lateral_rectus '
-        'frontalis temporoparietalis risorius lumbricals_hand lumbricals'),
-    'not a muscle': 'inguinal_ligament linea_alba rectus_sheath common_tendinous_ring epicranial_aponeurosis iliotibial_tract calcaneal_tendon',
+        'frontalis temporoparietalis risorius platysma palmaris_brevis lumbricals_hand lumbricals'),
+    'not a muscle': (
+        'inguinal_ligament linea_alba rectus_sheath common_tendinous_ring epicranial_aponeurosis iliotibial_tract calcaneal_tendon '
+        'bicipital_aponeurosis palmar_aponeurosis flexor_retinaculum_hand extensor_retinaculum_hand superior_extensor_retinaculum '
+        'inferior_extensor_retinaculum superior_fibular_retinaculum inferior_fibular_retinaculum flexor_retinaculum_foot plantar_aponeurosis '
+        'quadriceps_tendon'),
 }

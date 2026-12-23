@@ -18,12 +18,42 @@ function joinTwo( a, b ) {
     // (the region and layer picker, 2026-12-17: two members' tree headings with the same name are one heading,
     // its layers one under the other: the leg's "Đùi" bones and the thigh muscles under one "Đùi")
     const head = ( x ) => ( x && x.kind === 'region' && x.label && Array.isArray( x.children ) ? 'region:' + JSON.stringify( x.label ) : null );
+    // (joint-surface cartilage, 2026-12-22: a second member of one layer lists its parts inside the first
+    // member's groups, the cartilage of the knee's joint surfaces in the ligaments' "Khớp gối". A tree node that
+    // carries "join": true is joined into the node of the same layer, or the group with the same id, that an
+    // earlier member has under the same heading: its children come first (the textbook names a joint's surfaces
+    // before what holds it together), the earlier member's own order is kept. Where there is no such node it
+    // is added: after the marked node it follows in its own list where that one was joined, else at the end. A tree
+    // without the mark is joined as before.)
+    const spot = ( x ) => ( x && Array.isArray( x.children ) ? ( x.kind === 'layer' && typeof x.layer === 'string' ? 'layer:' + x.layer
+      : x.kind === 'group' && typeof x.id === 'string' ? 'group:' + x.id : null ) : null );
+    const marked = ( x ) => ( x && x.join === true ? spot( x ) : null );
     const seen = new Set( a.map( key ) );
     const out = a.slice();
+    let last = - 1;                 // where the marked node before this one is
     for ( const x of b ) {
+      // (a marked node that came before the one it belongs to: the ribs' joints under "Thoracic cage" from the spine's
+      // cartilage, then from the ribcage's ligaments. The second takes the first one's place, with its entries first)
+      const s = marked( x ) ? null : spot( x ), held = s ? out.findIndex( ( y ) => marked( y ) === s ) : - 1;
+      if ( held >= 0 ) { out[ held ] = { ...x, children: joinTwo( out[ held ].children, x.children ) }; continue; }
+      // (2026-12-22) the same layer of one heading in two members is one layer, its groups one after the other: the
+      // outer ear's cartilage and the middle ear's bones under one "Tai" (two layers of one kind are no valid tree)
+      const same = x && x.kind === 'layer' && x.join !== true ? out.findIndex( ( y ) => y && y.kind === 'layer' && y.layer === x.layer ) : - 1;
+      if ( same >= 0 ) { out[ same ] = { ...out[ same ], children: joinTwo( out[ same ].children, x.children ) }; continue; }
       const h = head( x ), at = h ? out.findIndex( ( y ) => head( y ) === h ) : - 1;
       if ( at >= 0 ) { out[ at ] = { ...out[ at ], children: joinTwo( out[ at ].children, x.children ) }; continue; }
-      const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); }
+      const m = marked( x ), mt = m ? out.findIndex( ( y ) => spot( y ) === m ) : - 1;
+      if ( mt >= 0 ) {
+        const mine = x.children.filter( ( c ) => ! marked( c ) ), theirs = out[ mt ].children;
+        // (its own entries first, then the earlier member's; its marked groups are joined into theirs, or follow)
+        const first = mine.filter( ( c ) => ! theirs.some( ( y ) => key( y ) === key( c ) ) );
+        out[ mt ] = { ...out[ mt ], children: joinTwo( [ ...first, ...theirs ], x.children.filter( marked ) ) };
+        last = mt;
+        continue;
+      }
+      const k = key( x ); if ( seen.has( k ) ) continue;
+      seen.add( k );
+      if ( m && last >= 0 ) out.splice( ++ last, 0, x ); else out.push( x );
     }
     return out;
   }
@@ -94,6 +124,7 @@ export const allUrls = ( url ) => ( Array.isArray( url ) ? url : url ? [ url ] :
 // the other, each level a list of its members' files (the viewer loads them all and takes every part),
 // the bounds of them all, and the region's own ghost (the neighbours of the whole, not of each member).
 export function joinManifests( section, list ) {
+  if ( section.playBones ) return withPlayParts( section, list );
   // (a copy: with one member the join is that member's own object, whose levels are read below)
   const m = { ...joinJson( list ) };
   m.section = section.id;
@@ -132,6 +163,24 @@ export function joinManifests( section, list ) {
   }
   if ( section.ghostModel ) m.ghost = { ...section.ghostModel };
   else delete m.ghost;
+  return m;
+}
+
+// (2026-12-22) a view of muscles without the bones layer (js/sections.js playBones): its list is made from its own members
+// alone, so the view is what it is without those bones; the bones' files come along with each level, and their parts stand
+// apart, for the Play's reckoning only (js/muscle_motion.js): playParts: [ { def, aux: a bone of a region around } ], the same
+// bones as with the bones layer on
+function withPlayParts( section, list ) {
+  const n = section.members.length, m = joinManifests( { ...section, playBones: null, auxMembers: null, auxMirror: null }, list.slice( 0, n ) );
+  const aux = section.auxMembers || [], own = aux.filter( ( s ) => section.playBones.includes( s.id ) );   // (they come first)
+  if ( ! own.length ) return m;   // (none of them could be had: a Play then moves what is in the view)
+  const bones = joinManifests( { id: section.id, members: own, auxMembers: aux.slice( own.length ), auxMirror: section.auxMirror }, list.slice( n ) );
+  const mine = new Set( m.parts.map( ( p ) => p.id ) );
+  m.playParts = [ ...bones.parts.map( ( def ) => ( { def, aux: false } ) ), ...( bones.auxParts || [] ).map( ( def ) => ( { def, aux: true } ) ) ].filter( ( p ) => ! mine.has( p.def.id ) );
+  for ( const [ name, level ] of Object.entries( m.levels ) ) {
+    const more = bones.levels[ name ];
+    if ( more ) m.levels[ name ] = { ...level, files: [ ...level.files, ...more.files ], bytes: level.bytes + more.bytes };
+  }
   return m;
 }
 

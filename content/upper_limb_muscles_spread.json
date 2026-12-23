@@ -2,6 +2,11 @@
  "views": [],
  "midline": {},
  "groups": [],
- "units": [],
+ "units": [
+  [
+   "muscle.biceps_brachii_r",
+   "muscle.bicipital_aponeurosis_r"
+  ]
+ ],
  "rules": {}
 }

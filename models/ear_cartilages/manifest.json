@@ -1,0 +1,169 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "ear_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.091885,
+   1.559397,
+   -0.020456
+  ],
+  "max": [
+   0.091885,
+   1.605506,
+   0.005265
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/ear_cartilages/cartilages_low.glb",
+   "triangles": 1600,
+   "vertices": 804,
+   "bytes": 61004,
+   "bbox": {
+    "min": [
+     -0.091899,
+     1.559285,
+     -0.020511
+    ],
+    "max": [
+     0.09191,
+     1.605607,
+     0.005363
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/ear_cartilages/cartilages_medium.glb",
+   "triangles": 4800,
+   "vertices": 2404,
+   "bytes": 176232,
+   "bbox": {
+    "min": [
+     -0.091894,
+     1.559391,
+     -0.020468
+    ],
+    "max": [
+     0.091894,
+     1.605602,
+     0.005357
+    ]
+   }
+  },
+  "full": {
+   "file": "models/ear_cartilages/cartilages_full.glb",
+   "triangles": 10400,
+   "vertices": 5204,
+   "bytes": 377836,
+   "bbox": {
+    "min": [
+     -0.091885,
+     1.559397,
+     -0.020456
+    ],
+    "max": [
+     0.091885,
+     1.605506,
+     0.005265
+    ]
+   }
+  }
+ },
+ "classes": {
+  "cartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
+  }
+ },
+ "parts": [
+  {
+   "id": "ear.auricular_cartilage_r",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "R",
+   "en": "Auricular cartilage",
+   "vi": "Sụn loa tai",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Auricular cartilage.r",
+   "triangles": {
+    "low": 800,
+    "medium": 2400,
+    "full": 5200
+   },
+   "bbox": {
+    "min": [
+     -0.091885,
+     1.559397,
+     -0.020456
+    ],
+    "max": [
+     -0.061673,
+     1.605506,
+     0.005265
+    ]
+   },
+   "center": [
+    -0.076779,
+    1.582452,
+    -0.007596
+   ]
+  },
+  {
+   "id": "ear.auricular_cartilage_l",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "L",
+   "en": "Auricular cartilage",
+   "vi": "Sụn loa tai",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Auricular cartilage.l",
+   "triangles": {
+    "low": 800,
+    "medium": 2400,
+    "full": 5200
+   },
+   "bbox": {
+    "min": [
+     0.061673,
+     1.559397,
+     -0.020456
+    ],
+    "max": [
+     0.091885,
+     1.605506,
+     0.005265
+    ]
+   },
+   "center": [
+    0.076779,
+    1.582452,
+    -0.007596
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "built from the auricle's skin of Z-Anatomy Startup.blend, regions of the human body (CC BY-SA 4.0), by tools/cartilage/ear.py",
+ "landmarks": {
+  "file": "models/ear_cartilages/landmarks.json",
+  "count": 24
+ }
+}

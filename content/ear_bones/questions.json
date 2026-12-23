@@ -1,0 +1,997 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "malleus",
+   "depth": "core",
+   "id": "name_it.identity:malleus",
+   "kind": "name_it",
+   "template": "identity",
+   "options": [
+    "malleus",
+    "incus",
+    "stapes",
+    "temporal_bone"
+   ],
+   "facts": []
+  },
+  {
+   "item": "malleus",
+   "depth": "core",
+   "id": "point_it.identity:malleus",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "incus",
+   "depth": "core",
+   "id": "name_it.identity:incus",
+   "kind": "name_it",
+   "template": "identity",
+   "options": [
+    "incus",
+    "malleus",
+    "stapes",
+    "temporal_bone"
+   ],
+   "facts": []
+  },
+  {
+   "item": "incus",
+   "depth": "core",
+   "id": "point_it.identity:incus",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "stapes",
+   "depth": "core",
+   "id": "name_it.identity:stapes",
+   "kind": "name_it",
+   "template": "identity",
+   "options": [
+    "stapes",
+    "malleus",
+    "incus",
+    "temporal_bone"
+   ],
+   "facts": []
+  },
+  {
+   "item": "stapes",
+   "depth": "core",
+   "id": "point_it.identity:stapes",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "malleus.head",
+   "depth": "core",
+   "id": "point_it.identity:malleus.head",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "malleus.head",
+   "depth": "core",
+   "id": "mcq.identity:malleus.head",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "malleus.head",
+    "malleus.handle",
+    "malleus.neck",
+    "malleus.anterior_process"
+   ],
+   "facts": [
+    "f.malleus.head.where"
+   ],
+   "why": {
+    "malleus.head": "f.malleus.head.where",
+    "malleus.handle": "f.malleus.handle.where",
+    "malleus.neck": "f.malleus.neck.where",
+    "malleus.anterior_process": "f.malleus.anterior_process.where"
+   }
+  },
+  {
+   "item": "malleus.neck",
+   "depth": "core",
+   "id": "point_it.identity:malleus.neck",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "malleus.neck",
+   "depth": "core",
+   "id": "mcq.identity:malleus.neck",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "malleus.neck",
+    "malleus.handle",
+    "malleus.lateral_process",
+    "malleus.anterior_process"
+   ],
+   "facts": [
+    "f.malleus.neck.where"
+   ],
+   "why": {
+    "malleus.neck": "f.malleus.neck.where",
+    "malleus.handle": "f.malleus.handle.where",
+    "malleus.lateral_process": "f.malleus.lateral_process.where",
+    "malleus.anterior_process": "f.malleus.anterior_process.where"
+   }
+  },
+  {
+   "item": "malleus.handle",
+   "depth": "core",
+   "id": "point_it.identity:malleus.handle",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "malleus.handle",
+   "depth": "core",
+   "id": "mcq.identity:malleus.handle",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "malleus.handle",
+    "malleus.anterior_process",
+    "malleus.neck",
+    "malleus.head"
+   ],
+   "facts": [
+    "f.malleus.handle.where"
+   ],
+   "why": {
+    "malleus.handle": "f.malleus.handle.where",
+    "malleus.anterior_process": "f.malleus.anterior_process.where",
+    "malleus.neck": "f.malleus.neck.where",
+    "malleus.head": "f.malleus.head.where"
+   }
+  },
+  {
+   "item": "malleus.lateral_process",
+   "depth": "core",
+   "id": "point_it.identity:malleus.lateral_process",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "malleus.lateral_process",
+   "depth": "core",
+   "id": "mcq.identity:malleus.lateral_process",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "malleus.lateral_process",
+    "malleus.neck",
+    "malleus.anterior_process",
+    "malleus.handle"
+   ],
+   "facts": [
+    "f.malleus.lateral_process.where"
+   ],
+   "why": {
+    "malleus.lateral_process": "f.malleus.lateral_process.where",
+    "malleus.neck": "f.malleus.neck.where",
+    "malleus.anterior_process": "f.malleus.anterior_process.where",
+    "malleus.handle": "f.malleus.handle.where"
+   }
+  },
+  {
+   "item": "malleus.anterior_process",
+   "depth": "all",
+   "id": "point_it.identity:malleus.anterior_process",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "malleus.anterior_process",
+   "depth": "all",
+   "id": "mcq.identity:malleus.anterior_process",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "malleus.anterior_process",
+    "malleus.lateral_process",
+    "malleus.head",
+    "malleus.neck"
+   ],
+   "facts": [
+    "f.malleus.anterior_process.where"
+   ],
+   "why": {
+    "malleus.anterior_process": "f.malleus.anterior_process.where",
+    "malleus.lateral_process": "f.malleus.lateral_process.where",
+    "malleus.head": "f.malleus.head.where",
+    "malleus.neck": "f.malleus.neck.where"
+   }
+  },
+  {
+   "item": "incus.body",
+   "depth": "core",
+   "id": "point_it.identity:incus.body",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "incus.body",
+   "depth": "core",
+   "id": "mcq.identity:incus.body",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "incus.body",
+    "incus.short_limb",
+    "incus.lenticular_process",
+    "incus.long_limb"
+   ],
+   "facts": [
+    "f.incus.body.where"
+   ],
+   "why": {
+    "incus.body": "f.incus.body.where",
+    "incus.short_limb": "f.incus.short_limb.where",
+    "incus.lenticular_process": "f.incus.lenticular_process.where",
+    "incus.long_limb": "f.incus.long_limb.where"
+   }
+  },
+  {
+   "item": "incus.short_limb",
+   "depth": "core",
+   "id": "point_it.identity:incus.short_limb",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "incus.short_limb",
+   "depth": "core",
+   "id": "mcq.identity:incus.short_limb",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "incus.short_limb",
+    "incus.body",
+    "incus.long_limb",
+    "incus.lenticular_process"
+   ],
+   "facts": [
+    "f.incus.short_limb.where"
+   ],
+   "why": {
+    "incus.short_limb": "f.incus.short_limb.where",
+    "incus.body": "f.incus.body.where",
+    "incus.long_limb": "f.incus.long_limb.where",
+    "incus.lenticular_process": "f.incus.lenticular_process.where"
+   }
+  },
+  {
+   "item": "incus.long_limb",
+   "depth": "core",
+   "id": "point_it.identity:incus.long_limb",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "incus.long_limb",
+   "depth": "core",
+   "id": "mcq.identity:incus.long_limb",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "incus.long_limb",
+    "incus.lenticular_process",
+    "incus.body",
+    "incus.short_limb"
+   ],
+   "facts": [
+    "f.incus.long_limb.where"
+   ],
+   "why": {
+    "incus.long_limb": "f.incus.long_limb.where",
+    "incus.lenticular_process": "f.incus.lenticular_process.where",
+    "incus.body": "f.incus.body.where",
+    "incus.short_limb": "f.incus.short_limb.where"
+   }
+  },
+  {
+   "item": "incus.lenticular_process",
+   "depth": "core",
+   "id": "point_it.identity:incus.lenticular_process",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "incus.lenticular_process",
+   "depth": "core",
+   "id": "mcq.identity:incus.lenticular_process",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "incus.lenticular_process",
+    "incus.long_limb",
+    "incus.short_limb",
+    "incus.body"
+   ],
+   "facts": [
+    "f.incus.lenticular_process.where"
+   ],
+   "why": {
+    "incus.lenticular_process": "f.incus.lenticular_process.where",
+    "incus.long_limb": "f.incus.long_limb.where",
+    "incus.short_limb": "f.incus.short_limb.where",
+    "incus.body": "f.incus.body.where"
+   }
+  },
+  {
+   "item": "stapes.head",
+   "depth": "core",
+   "id": "point_it.identity:stapes.head",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "stapes.head",
+   "depth": "core",
+   "id": "mcq.identity:stapes.head",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "stapes.head",
+    "stapes.posterior_limb",
+    "stapes.anterior_limb",
+    "stapes.neck"
+   ],
+   "facts": [
+    "f.stapes.head.where"
+   ],
+   "why": {
+    "stapes.head": "f.stapes.head.where",
+    "stapes.posterior_limb": "f.stapes.posterior_limb.where",
+    "stapes.anterior_limb": "f.stapes.anterior_limb.where",
+    "stapes.neck": "f.stapes.neck.where"
+   }
+  },
+  {
+   "item": "stapes.neck",
+   "depth": "all",
+   "id": "point_it.identity:stapes.neck",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "stapes.neck",
+   "depth": "all",
+   "id": "mcq.identity:stapes.neck",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "stapes.neck",
+    "stapes.posterior_limb",
+    "stapes.head",
+    "stapes.anterior_limb"
+   ],
+   "facts": [
+    "f.stapes.neck.where"
+   ],
+   "why": {
+    "stapes.neck": "f.stapes.neck.where",
+    "stapes.posterior_limb": "f.stapes.posterior_limb.where",
+    "stapes.head": "f.stapes.head.where",
+    "stapes.anterior_limb": "f.stapes.anterior_limb.where"
+   }
+  },
+  {
+   "item": "stapes.anterior_limb",
+   "depth": "core",
+   "id": "point_it.identity:stapes.anterior_limb",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "stapes.anterior_limb",
+   "depth": "core",
+   "id": "mcq.identity:stapes.anterior_limb",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "stapes.anterior_limb",
+    "stapes.neck",
+    "stapes.base",
+    "stapes.posterior_limb"
+   ],
+   "facts": [
+    "f.stapes.anterior_limb.where"
+   ],
+   "why": {
+    "stapes.anterior_limb": "f.stapes.anterior_limb.where",
+    "stapes.neck": "f.stapes.neck.where",
+    "stapes.base": "f.stapes.base.where",
+    "stapes.posterior_limb": "f.stapes.posterior_limb.where"
+   }
+  },
+  {
+   "item": "stapes.posterior_limb",
+   "depth": "core",
+   "id": "point_it.identity:stapes.posterior_limb",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "stapes.posterior_limb",
+   "depth": "core",
+   "id": "mcq.identity:stapes.posterior_limb",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "stapes.posterior_limb",
+    "stapes.base",
+    "stapes.neck",
+    "stapes.anterior_limb"
+   ],
+   "facts": [
+    "f.stapes.posterior_limb.where"
+   ],
+   "why": {
+    "stapes.posterior_limb": "f.stapes.posterior_limb.where",
+    "stapes.base": "f.stapes.base.where",
+    "stapes.neck": "f.stapes.neck.where",
+    "stapes.anterior_limb": "f.stapes.anterior_limb.where"
+   }
+  },
+  {
+   "item": "stapes.base",
+   "depth": "core",
+   "id": "point_it.identity:stapes.base",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "stapes.base",
+   "depth": "core",
+   "id": "mcq.identity:stapes.base",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "stapes.base",
+    "stapes.anterior_limb",
+    "stapes.posterior_limb",
+    "stapes.head"
+   ],
+   "facts": [
+    "f.stapes.base.where"
+   ],
+   "why": {
+    "stapes.base": "f.stapes.base.where",
+    "stapes.anterior_limb": "f.stapes.anterior_limb.where",
+    "stapes.posterior_limb": "f.stapes.posterior_limb.where",
+    "stapes.head": "f.stapes.head.where"
+   }
+  },
+  {
+   "item": "joint.incudomallear",
+   "depth": "core",
+   "id": "point_it.identity:joint.incudomallear",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "joint.incudomallear",
+   "depth": "core",
+   "id": "mcq.identity:joint.incudomallear",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "joint.incudomallear",
+    "malleus.handle",
+    "malleus.lateral_process",
+    "malleus.anterior_process"
+   ],
+   "facts": [
+    "f.joint.incudomallear.identity"
+   ],
+   "why": {
+    "joint.incudomallear": "f.joint.incudomallear.identity",
+    "malleus.handle": "f.malleus.handle.where",
+    "malleus.lateral_process": "f.malleus.lateral_process.where",
+    "malleus.anterior_process": "f.malleus.anterior_process.where"
+   }
+  },
+  {
+   "item": "joint.incudostapedial",
+   "depth": "core",
+   "id": "point_it.identity:joint.incudostapedial",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "joint.incudostapedial",
+   "depth": "core",
+   "id": "mcq.identity:joint.incudostapedial",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "joint.incudostapedial",
+    "incus.long_limb",
+    "incus.short_limb",
+    "incus.body"
+   ],
+   "facts": [
+    "f.joint.incudostapedial.identity"
+   ],
+   "why": {
+    "joint.incudostapedial": "f.joint.incudostapedial.identity",
+    "incus.long_limb": "f.incus.long_limb.where",
+    "incus.short_limb": "f.incus.short_limb.where",
+    "incus.body": "f.incus.body.where"
+   }
+  },
+  {
+   "item": "joint.tympanostapedial",
+   "depth": "core",
+   "id": "point_it.identity:joint.tympanostapedial",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": []
+  },
+  {
+   "item": "joint.tympanostapedial",
+   "depth": "core",
+   "id": "mcq.identity:joint.tympanostapedial",
+   "kind": "mcq",
+   "template": "identity",
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc giải phẫu nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "joint.tympanostapedial",
+    "stapes.head",
+    "stapes.anterior_limb",
+    "stapes.neck"
+   ],
+   "facts": [
+    "f.joint.tympanostapedial.identity"
+   ],
+   "why": {
+    "joint.tympanostapedial": "f.joint.tympanostapedial.identity",
+    "stapes.head": "f.stapes.head.where",
+    "stapes.anterior_limb": "f.stapes.anterior_limb.where",
+    "stapes.neck": "f.stapes.neck.where"
+   }
+  },
+  {
+   "item": "malleus",
+   "depth": "core",
+   "id": "mcq.attachment:malleus:f.malleus.eardrum",
+   "kind": "mcq",
+   "template": "attachment",
+   "fact": "f.malleus.eardrum",
+   "facts": [
+    "f.malleus.eardrum"
+   ],
+   "prompt": {
+    "vi": "Xương con nào dính vào màng nhĩ?",
+    "en": "Which ossicle is attached to the eardrum?"
+   },
+   "options": [
+    "malleus",
+    "incus",
+    "stapes"
+   ],
+   "option_names": {
+    "malleus": {
+     "vi": "xương búa",
+     "en": "malleus"
+    },
+    "incus": {
+     "vi": "xương đe",
+     "en": "incus"
+    },
+    "stapes": {
+     "vi": "xương bàn đạp",
+     "en": "stapes"
+    }
+   },
+   "answer": "malleus",
+   "why": {
+    "malleus": "f.malleus.eardrum"
+   }
+  },
+  {
+   "item": "incus",
+   "depth": "core",
+   "id": "mcq.attachment:incus:f.incus.identity",
+   "kind": "mcq",
+   "template": "attachment",
+   "fact": "f.incus.identity",
+   "facts": [
+    "f.incus.identity"
+   ],
+   "prompt": {
+    "vi": "Xương con nào nối hai xương con còn lại với nhau?",
+    "en": "Which ossicle links the other two?"
+   },
+   "options": [
+    "incus",
+    "malleus",
+    "stapes"
+   ],
+   "option_names": {
+    "incus": {
+     "vi": "xương đe",
+     "en": "incus"
+    },
+    "malleus": {
+     "vi": "xương búa",
+     "en": "malleus"
+    },
+    "stapes": {
+     "vi": "xương bàn đạp",
+     "en": "stapes"
+    }
+   },
+   "answer": "incus",
+   "why": {
+    "incus": "f.incus.identity"
+   }
+  },
+  {
+   "item": "stapes",
+   "depth": "core",
+   "id": "mcq.attachment:stapes:f.stapes.window",
+   "kind": "mcq",
+   "template": "attachment",
+   "fact": "f.stapes.window",
+   "facts": [
+    "f.stapes.window"
+   ],
+   "prompt": {
+    "vi": "Xương con nào có nền nằm trong cửa sổ bầu dục?",
+    "en": "Which ossicle has its base in the oval window?"
+   },
+   "options": [
+    "stapes",
+    "incus",
+    "malleus"
+   ],
+   "option_names": {
+    "stapes": {
+     "vi": "xương bàn đạp",
+     "en": "stapes"
+    },
+    "incus": {
+     "vi": "xương đe",
+     "en": "incus"
+    },
+    "malleus": {
+     "vi": "xương búa",
+     "en": "malleus"
+    }
+   },
+   "answer": "stapes",
+   "why": {
+    "stapes": "f.stapes.window"
+   }
+  },
+  {
+   "item": "stapes",
+   "depth": "extra",
+   "id": "mcq.attachment:stapes:f.stapes.stapedius",
+   "kind": "mcq",
+   "template": "attachment",
+   "fact": "f.stapes.stapedius",
+   "facts": [
+    "f.stapes.stapedius"
+   ],
+   "prompt": {
+    "vi": "Cơ bàn đạp do thần kinh nào chi phối?",
+    "en": "Which nerve supplies the stapedius?"
+   },
+   "options": [
+    "nerve.facial",
+    "nerve.mandibular",
+    "nerve.glossopharyngeal",
+    "nerve.vestibulocochlear"
+   ],
+   "option_names": {
+    "nerve.facial": {
+     "vi": "thần kinh mặt",
+     "en": "facial nerve"
+    },
+    "nerve.mandibular": {
+     "vi": "thần kinh hàm dưới",
+     "en": "mandibular nerve"
+    },
+    "nerve.glossopharyngeal": {
+     "vi": "thần kinh lưỡi – hầu",
+     "en": "glossopharyngeal nerve"
+    },
+    "nerve.vestibulocochlear": {
+     "vi": "thần kinh tiền đình – ốc tai",
+     "en": "vestibulocochlear nerve"
+    }
+   },
+   "answer": "nerve.facial",
+   "why": {
+    "nerve.facial": "f.stapes.stapedius"
+   }
+  },
+  {
+   "item": "malleus",
+   "depth": "extra",
+   "id": "mcq.attachment:malleus:f.malleus.tensor",
+   "kind": "mcq",
+   "template": "attachment",
+   "fact": "f.malleus.tensor",
+   "facts": [
+    "f.malleus.tensor"
+   ],
+   "prompt": {
+    "vi": "Cơ căng màng nhĩ do nhánh của thần kinh nào chi phối?",
+    "en": "A branch of which nerve supplies the tensor tympani?"
+   },
+   "options": [
+    "nerve.mandibular",
+    "nerve.facial",
+    "nerve.maxillary",
+    "nerve.glossopharyngeal"
+   ],
+   "option_names": {
+    "nerve.mandibular": {
+     "vi": "thần kinh hàm dưới",
+     "en": "mandibular nerve"
+    },
+    "nerve.facial": {
+     "vi": "thần kinh mặt",
+     "en": "facial nerve"
+    },
+    "nerve.maxillary": {
+     "vi": "thần kinh hàm trên",
+     "en": "maxillary nerve"
+    },
+    "nerve.glossopharyngeal": {
+     "vi": "thần kinh lưỡi – hầu",
+     "en": "glossopharyngeal nerve"
+    }
+   },
+   "answer": "nerve.mandibular",
+   "why": {
+    "nerve.mandibular": "f.malleus.tensor"
+   }
+  },
+  {
+   "item": "incus.lenticular_process",
+   "depth": "core",
+   "id": "mcq.articulation:incus.lenticular_process:f.incus.lenticular_process.where",
+   "kind": "mcq",
+   "template": "articulation",
+   "fact": "f.incus.lenticular_process.where",
+   "facts": [
+    "f.incus.lenticular_process.where"
+   ],
+   "prompt": {
+    "vi": "Mỏm đậu của xương đe khớp với phần nào?",
+    "en": "What does the lenticular process of the incus articulate with?"
+   },
+   "options": [
+    "stapes.head",
+    "malleus.head",
+    "stapes.base",
+    "malleus.handle"
+   ],
+   "option_names": {
+    "stapes.head": {
+     "vi": "chỏm xương bàn đạp",
+     "en": "head of stapes"
+    },
+    "malleus.head": {
+     "vi": "chỏm xương búa",
+     "en": "head of malleus"
+    },
+    "stapes.base": {
+     "vi": "nền xương bàn đạp",
+     "en": "base of stapes"
+    },
+    "malleus.handle": {
+     "vi": "cán xương búa",
+     "en": "handle of malleus"
+    }
+   },
+   "answer": "stapes.head",
+   "why": {
+    "stapes.head": "f.incus.lenticular_process.where"
+   }
+  },
+  {
+   "item": "malleus.head",
+   "depth": "core",
+   "id": "mcq.attachment:malleus.head:f.malleus.head.where",
+   "kind": "mcq",
+   "template": "attachment",
+   "fact": "f.malleus.head.where",
+   "facts": [
+    "f.malleus.head.where"
+   ],
+   "prompt": {
+    "vi": "Chỏm xương búa khớp với phần nào?",
+    "en": "What does the head of the malleus articulate with?"
+   },
+   "options": [
+    "incus.body",
+    "incus.lenticular_process",
+    "stapes.head",
+    "incus.short_limb"
+   ],
+   "option_names": {
+    "incus.body": {
+     "vi": "thân xương đe",
+     "en": "body of incus"
+    },
+    "incus.lenticular_process": {
+     "vi": "mỏm đậu",
+     "en": "lenticular process of incus"
+    },
+    "stapes.head": {
+     "vi": "chỏm xương bàn đạp",
+     "en": "head of stapes"
+    },
+    "incus.short_limb": {
+     "vi": "trụ ngắn xương đe",
+     "en": "short limb of incus"
+    }
+   },
+   "answer": "incus.body",
+   "why": {
+    "incus.body": "f.malleus.head.where"
+   }
+  },
+  {
+   "item": "stapes",
+   "depth": "core",
+   "id": "fill.identity:stapes",
+   "kind": "fill",
+   "template": "identity",
+   "fact": "f.stapes.identity",
+   "facts": [
+    "f.stapes.identity"
+   ],
+   "text": {
+    "vi": "Xương nhỏ nhất của cơ thể là ____.",
+    "en": "The smallest bone of the body is the ____."
+   },
+   "accept_text": [
+    "xương bàn đạp",
+    "stapes",
+    "stirrup"
+   ]
+  },
+  {
+   "item": "malleus",
+   "depth": "core",
+   "id": "fill.identity:malleus",
+   "kind": "fill",
+   "template": "identity",
+   "fact": "f.malleus.identity",
+   "facts": [
+    "f.malleus.identity"
+   ],
+   "text": {
+    "vi": "Xương lớn nhất trong ba xương con là ____.",
+    "en": "The largest of the three ossicles is the ____."
+   },
+   "accept_text": [
+    "xương búa",
+    "malleus",
+    "hammer"
+   ]
+  },
+  {
+   "item": "stapes.base",
+   "depth": "core",
+   "id": "fill.identity:stapes.base",
+   "kind": "fill",
+   "template": "identity",
+   "fact": "f.stapes.base.where",
+   "facts": [
+    "f.stapes.base.where"
+   ],
+   "text": {
+    "vi": "Phần xương bàn đạp nằm trong cửa sổ bầu dục là ____.",
+    "en": "The part of the stapes that fills the oval window is the ____."
+   },
+   "accept_text": [
+    "nền xương bàn đạp",
+    "đế xương bàn đạp",
+    "base of stapes",
+    "footplate of stapes"
+   ]
+  }
+ ]
+}

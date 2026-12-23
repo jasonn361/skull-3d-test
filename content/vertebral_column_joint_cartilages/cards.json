@@ -1,0 +1,349 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "cart.dens",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp răng đốt trục",
+    "vi_alt": [],
+    "en": "articular cartilage of the dens",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: diện khớp trước của răng đốt trục, nơi răng tiếp khớp với cung trước đốt đội, và diện khớp sau, nơi dây chằng ngang đốt đội áp vào.",
+      "en": "Covers: the front facet of the dens, where it meets the anterior arch of the atlas, and the back facet, where the transverse ligament of the atlas lies against it.",
+      "facts_in_text": [
+       "f.cart.dens.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm răng đốt trục trơn nhẵn, giảm ma sát khi đốt đội và đầu xoay quanh răng.",
+      "en": "Function: makes the dens smooth and cuts friction as the atlas and the head turn around it.",
+      "facts_in_text": [
+       "f.cart.dens.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là sụn trong.",
+      "en": "It is hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.dens.hyaline"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.dens.o",
+    "f.cart.dens.a",
+    "f.cart.dens.hyaline"
+   ]
+  },
+  {
+   "id": "cart.facet_for_dens",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp hố răng đốt đội",
+    "vi_alt": [],
+    "en": "articular cartilage of the facet for the dens",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: hố răng ở mặt sau cung trước đốt đội, nơi răng đốt trục tiếp khớp.",
+      "en": "Covers: the facet on the back of the anterior arch of the atlas, where the dens of the axis meets it.",
+      "facts_in_text": [
+       "f.cart.facet_for_dens.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hố răng trơn nhẵn, giảm ma sát khi đốt đội và đầu xoay quanh răng đốt trục.",
+      "en": "Function: makes the facet smooth and cuts friction as the atlas and the head turn around the dens.",
+      "facts_in_text": [
+       "f.cart.facet_for_dens.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là sụn trong.",
+      "en": "It is hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.facet_for_dens.hyaline"
+      ]
+     },
+     {
+      "vi": "Răng đốt trục và hố răng tạo khớp đội – trục giữa, một khớp trục cho đầu xoay sang hai bên.",
+      "en": "The dens and this facet form the median atlanto-axial joint, a pivot joint that turns the head from side to side.",
+      "facts_in_text": [
+       "f.atlas.facet_for_dens.pivot"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.facet_for_dens.o",
+    "f.cart.facet_for_dens.a",
+    "f.cart.facet_for_dens.hyaline"
+   ]
+  },
+  {
+   "id": "cart.superior_articular_surface_of_atlas",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của hố khớp trên đốt đội",
+    "vi_alt": [],
+    "en": "articular cartilage of the superior articular surface of the atlas",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: hố khớp trên của khối bên đốt đội, nơi lồi cầu chẩm tiếp khớp.",
+      "en": "Covers: the superior articular surface on the lateral mass of the atlas, where the occipital condyle meets it.",
+      "facts_in_text": [
+       "f.cart.superior_articular_surface_of_atlas.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hố khớp trên trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.",
+      "en": "Function: makes the socket smooth and cuts friction as the head nods forward and back.",
+      "facts_in_text": [
+       "f.cart.superior_articular_surface_of_atlas.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là sụn trong.",
+      "en": "It is hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.superior_articular_surface_of_atlas.hyaline"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.superior_articular_surface_of_atlas.o",
+    "f.cart.superior_articular_surface_of_atlas.a",
+    "f.cart.superior_articular_surface_of_atlas.hyaline"
+   ]
+  },
+  {
+   "id": "cart.lateral_atlanto_axial",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của khớp đội – trục bên",
+    "vi_alt": [],
+    "en": "articular cartilage of the lateral atlanto-axial joint",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp dưới của đốt đội và diện khớp trên của đốt trục.",
+      "en": "Covers: the inferior articular surface of the atlas and the superior articular facet of the axis.",
+      "facts_in_text": [
+       "f.cart.lateral_atlanto_axial.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi hai khối bên đốt đội trượt trên đốt trục lúc đầu xoay.",
+      "en": "Function: makes the surfaces smooth and cuts friction as the lateral masses of the atlas glide on the axis when the head turns.",
+      "facts_in_text": [
+       "f.cart.lateral_atlanto_axial.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là sụn trong.",
+      "en": "It is hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.lateral_atlanto_axial.hyaline"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.lateral_atlanto_axial.o",
+    "f.cart.lateral_atlanto_axial.a",
+    "f.cart.lateral_atlanto_axial.hyaline"
+   ]
+  },
+  {
+   "id": "cart.zygapophysial",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp của các khớp giữa các mỏm khớp",
+    "vi_alt": [],
+    "en": "articular cartilage of the zygapophysial joints",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: diện khớp của các mỏm khớp trên và dưới, từ đốt trục xuống đến xương cùng.",
+      "en": "Covers: the facets of the superior and inferior articular processes, from the axis down to the sacrum.",
+      "facts_in_text": [
+       "f.cart.zygapophysial.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các diện khớp trơn nhẵn, giảm ma sát khi các đốt sống trượt lên nhau.",
+      "en": "Function: makes the facets smooth and cuts friction as the vertebrae glide on each other.",
+      "facts_in_text": [
+       "f.cart.zygapophysial.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đây là sụn trong.",
+      "en": "It is hyaline cartilage.",
+      "facts_in_text": [
+       "f.cart.zygapophysial.hyaline"
+      ]
+     },
+     {
+      "vi": "Khớp mỏm khớp (khớp diện khớp) là khớp hoạt dịch giữa các cung đốt sống liền nhau.",
+      "en": "A facet joint is the synovial joint between the arches of neighbouring vertebrae.",
+      "facts_in_text": [
+       "f.vertebra_l3.inferior_articular_facet.facet_joint"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.zygapophysial.o",
+    "f.cart.zygapophysial.a",
+    "f.cart.zygapophysial.hyaline"
+   ]
+  },
+  {
+   "id": "cart.costal_facets",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp hố sườn thân đốt sống ngực",
+    "vi_alt": [],
+    "en": "articular cartilage of the costal facets of the thoracic vertebral bodies",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các hố sườn ở hai bên thân đốt sống ngực, nơi đầu các xương sườn tiếp khớp.",
+      "en": "Covers: the costal facets on the sides of the thoracic vertebral bodies, where the heads of the ribs meet them.",
+      "facts_in_text": [
+       "f.cart.costal_facets.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các hố sườn trơn nhẵn, giảm ma sát khi đầu xương sườn trượt nhẹ lúc thở.",
+      "en": "Function: makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing.",
+      "facts_in_text": [
+       "f.cart.costal_facets.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Hố sườn trên là hõm nhỏ ở bờ trên hai bên thân đốt sống ngực, khớp với đầu xương sườn cùng số.",
+      "en": "The superior costal facet is the small hollow at the upper edge of each side of the body; it meets the head of the rib of the same number.",
+      "facts_in_text": [
+       "f.vertebra_t8.superior_costal_facet.identity"
+      ]
+     },
+     {
+      "vi": "Hố sườn dưới là hõm nhỏ ở bờ dưới hai bên thân đốt sống ngực, khớp với đầu xương sườn ở dưới.",
+      "en": "The inferior costal facet is the small hollow at the lower edge of each side of the body; it meets the head of the rib below.",
+      "facts_in_text": [
+       "f.vertebra_t8.inferior_costal_facet.identity"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.costal_facets.o",
+    "f.cart.costal_facets.a"
+   ]
+  },
+  {
+   "id": "cart.transverse_costal_facets",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp hố sườn ngang",
+    "vi_alt": [],
+    "en": "articular cartilage of the transverse costal facets",
+    "vi_draft": true
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: hố sườn ngang ở mỏm ngang các đốt sống ngực, nơi củ sườn tiếp khớp.",
+      "en": "Covers: the transverse costal facets on the transverse processes of the thoracic vertebrae, where the tubercles of the ribs meet them.",
+      "facts_in_text": [
+       "f.cart.transverse_costal_facets.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm hố sườn ngang trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.",
+      "en": "Function: makes the facets smooth and cuts friction as the tubercles of the ribs glide a little in breathing.",
+      "facts_in_text": [
+       "f.cart.transverse_costal_facets.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Chỉ T1 đến T10 có hố sườn ngang; T11 và T12 không có.",
+      "en": "Only T1 to T10 have transverse costal facets; T11 and T12 have none.",
+      "facts_in_text": [
+       "f.vertebra_t8.transverse_costal_facet.t1_t10"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.transverse_costal_facets.o",
+    "f.cart.transverse_costal_facets.a"
+   ]
+  },
+  {
+   "id": "lgg.atlanto_axial_lateral",
+   "type": "group",
+   "names": {
+    "vi": "Khớp đội – trục bên",
+    "vi_alt": [],
+    "en": "Lateral atlanto-axial joint",
+    "vi_draft": false
+   },
+   "home": "vertebrae",
+   "also": [],
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": []
+  }
+ ]
+}

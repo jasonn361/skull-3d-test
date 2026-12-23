@@ -6,5 +6,6 @@ PARTS = _m.PARTS
 BONES = ['models/thorax/thorax_{level}.glb']
 BUDGET = {'full': 60000, 'medium': 30000, 'low': 12000}
 MIN = {'full': 200, 'medium': 120, 'low': 60}
-SOURCE = ('Z-Anatomy Startup.blend, collection "7: Nervous system & Sense organs" (CC BY-SA 4.0): intercostal nerve centre lines; '
-          'the subcostal nerve drawn as the next in the series under the 12th rib (tools/nerves/trunk_build.py)')
+SOURCE = ('Z-Anatomy Startup.blend, collection "7: Nervous system & Sense organs" (CC BY-SA 4.0): the intercostal nerves\' way '
+          'beside the spine and over the belly; laid under their ribs and between the muscles of this model, the subcostal nerve '
+          'drawn from sources (tools/nerves/routes_trunk.py)')

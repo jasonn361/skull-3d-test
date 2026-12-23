@@ -33,6 +33,10 @@ Rebuild (leg):
     python3 tools/relations/names.py && node tools/relations/across.mjs    # the rows on the cards of other packs and regions
     python3 tools/layer_check.py && node tools/relations/check.mjs
 
+Then, always, tools/follow (its README has the commands): how the lines go with the bones when a joint moves. A model that
+was built again has no middle lines, and its nerves and vessels swell and sag in every Play until shares.py has written
+them (tools/follow/check.py must end FOLLOW: PASS). The leg's nerves and vessels are worked out together.
+
 Files:
 - leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
 - routes_leg.py: the course of every vessel that the source has in another layer than the books: way points read off cross
@@ -41,7 +45,11 @@ Files:
   relations the check tests (BESIDE, ROWS) and what it accepts, with the reason (EXCEPT).
 - planes.py: settles the lines along those routes, outside bones, nerves, other vessels, muscles and joint capsules, takes
   the sharp bends out that this leaves, and checks the result.
-  The nerves use it too (LAYER=nerve, tools/nerves/routes_leg.py). surf.py: the surfaces of our models it reads.
+  The nerves use it too (LAYER=nerve, tools/nerves/routes_<region>.py). surf.py: the surfaces of our models it reads.
+- relay.py: lays single parts of the finished layer on a new course, when a muscle near them was corrected afterwards and
+  the rest of the layer still passes planes.py. Cross-sections, triangles and painted areas stay; its head has the commands.
+- wall.py: the grooves under the ribs (vein, artery and nerve in them), the layers of the belly's wall, and on which side of
+  each muscle a line runs. The intercostal nerves are laid with it; the intercostal vessels take theirs from it too.
 - data_leg.py: names, còn gọi, groups (TREE), LINKS (branch_of / continuation_of / tributary_of), origin and function
   facts with two sources each, muscle supply, named branches (BRANCHES, BRANCH_FACTS), places on the course (COURSE,
   COURSE_FACTS), pulse points (CLINICAL), bone and space relations (RELATIONS), memory tips (tips()), SOURCES.

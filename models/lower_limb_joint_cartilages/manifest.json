@@ -1,0 +1,1749 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "lower_limb_joint_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.145105,
+   0.009445,
+   -0.066002
+  ],
+  "max": [
+   -0.036392,
+   0.887591,
+   0.127466
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb_joint_cartilages/cartilages_low.glb",
+   "triangles": 6294,
+   "vertices": 3285,
+   "bytes": 261424,
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.009238,
+     -0.065965
+    ],
+    "max": [
+     -0.036424,
+     0.887591,
+     0.127507
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb_joint_cartilages/cartilages_medium.glb",
+   "triangles": 24044,
+   "vertices": 12168,
+   "bytes": 901116,
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.009509,
+     -0.066002
+    ],
+    "max": [
+     -0.036417,
+     0.887591,
+     0.127432
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb_joint_cartilages/cartilages_full.glb",
+   "triangles": 41038,
+   "vertices": 20667,
+   "bytes": 1513108,
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.009445,
+     -0.066002
+    ],
+    "max": [
+     -0.036392,
+     0.887591,
+     0.127466
+    ]
+   }
+  }
+ },
+ "classes": {
+  "joint_cartilage": {
+   "en": "Joint cartilage",
+   "vi": "Sụn khớp"
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.acetabulum_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the acetabulum",
+   "vi": "Sụn khớp ổ cối",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "hip_bone_r",
+   "triangles": {
+    "low": 224,
+    "medium": 1330,
+    "full": 2568
+   },
+   "bbox": {
+    "min": [
+     -0.099629,
+     0.842918,
+     -0.032161
+    ],
+    "max": [
+     -0.055919,
+     0.887591,
+     0.020334
+    ]
+   },
+   "center": [
+    -0.077774,
+    0.865255,
+    -0.005914
+   ],
+   "on": "hip_bone_r"
+  },
+  {
+   "id": "cart.femoral_head_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the head of the femur",
+   "vi": "Sụn khớp chỏm xương đùi",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "femur_r",
+   "triangles": {
+    "low": 392,
+    "medium": 1332,
+    "full": 2418
+   },
+   "bbox": {
+    "min": [
+     -0.104849,
+     0.840922,
+     -0.029471
+    ],
+    "max": [
+     -0.058644,
+     0.885335,
+     0.02015
+    ]
+   },
+   "center": [
+    -0.081746,
+    0.863128,
+    -0.004661
+   ],
+   "on": "femur_r"
+  },
+  {
+   "id": "cart.femoral_condyles_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the condyles of the femur",
+   "vi": "Sụn khớp lồi cầu xương đùi",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "femur_r",
+   "triangles": {
+    "low": 584,
+    "medium": 2218,
+    "full": 3874
+   },
+   "bbox": {
+    "min": [
+     -0.111513,
+     0.427894,
+     -0.061385
+    ],
+    "max": [
+     -0.036392,
+     0.475364,
+     0.004632
+    ]
+   },
+   "center": [
+    -0.073952,
+    0.451629,
+    -0.028377
+   ],
+   "on": "femur_r"
+  },
+  {
+   "id": "cart.tibial_plateau_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the superior articular surfaces of the tibia",
+   "vi": "Sụn khớp của mặt khớp trên xương chày",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "tibia_r",
+   "triangles": {
+    "low": 186,
+    "medium": 1186,
+    "full": 2218
+   },
+   "bbox": {
+    "min": [
+     -0.110147,
+     0.416444,
+     -0.061536
+    ],
+    "max": [
+     -0.038852,
+     0.433915,
+     -0.010069
+    ]
+   },
+   "center": [
+    -0.0745,
+    0.42518,
+    -0.035803
+   ],
+   "on": "tibia_r"
+  },
+  {
+   "id": "cart.patella_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the patella",
+   "vi": "Sụn khớp xương bánh chè",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "patella_r",
+   "triangles": {
+    "low": 108,
+    "medium": 616,
+    "full": 1032
+   },
+   "bbox": {
+    "min": [
+     -0.105746,
+     0.434922,
+     -0.005063
+    ],
+    "max": [
+     -0.063197,
+     0.464645,
+     0.01081
+    ]
+   },
+   "center": [
+    -0.084472,
+    0.449783,
+    0.002874
+   ],
+   "on": "patella_r"
+  },
+  {
+   "id": "cart.fibular_facet_of_tibia_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the fibular articular facet of the tibia",
+   "vi": "Sụn khớp của mặt khớp mác xương chày",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "tibia_r",
+   "triangles": {
+    "low": 32,
+    "medium": 498,
+    "full": 500
+   },
+   "bbox": {
+    "min": [
+     -0.115691,
+     0.397198,
+     -0.04828
+    ],
+    "max": [
+     -0.10066,
+     0.418301,
+     -0.026061
+    ]
+   },
+   "center": [
+    -0.108175,
+    0.40775,
+    -0.03717
+   ],
+   "on": "tibia_r"
+  },
+  {
+   "id": "cart.head_of_fibula_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the head of the fibula",
+   "vi": "Sụn khớp chỏm mác",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "fibula_r",
+   "triangles": {
+    "low": 46,
+    "medium": 308,
+    "full": 542
+   },
+   "bbox": {
+    "min": [
+     -0.110896,
+     0.39659,
+     -0.046566
+    ],
+    "max": [
+     -0.097867,
+     0.416011,
+     -0.027818
+    ]
+   },
+   "center": [
+    -0.104382,
+    0.406301,
+    -0.037192
+   ],
+   "on": "fibula_r"
+  },
+  {
+   "id": "cart.distal_tibia_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the distal end of the tibia",
+   "vi": "Sụn khớp đầu dưới xương chày",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "tibia_r",
+   "triangles": {
+    "low": 78,
+    "medium": 578,
+    "full": 1040
+   },
+   "bbox": {
+    "min": [
+     -0.096225,
+     0.075985,
+     -0.059103
+    ],
+    "max": [
+     -0.056281,
+     0.087643,
+     -0.02477
+    ]
+   },
+   "center": [
+    -0.076253,
+    0.081814,
+    -0.041937
+   ],
+   "on": "tibia_r"
+  },
+  {
+   "id": "cart.lateral_malleolus_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the lateral malleolus",
+   "vi": "Sụn khớp mắt cá ngoài",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "fibula_r",
+   "triangles": {
+    "low": 48,
+    "medium": 256,
+    "full": 434
+   },
+   "bbox": {
+    "min": [
+     -0.09402,
+     0.065757,
+     -0.056668
+    ],
+    "max": [
+     -0.087735,
+     0.084881,
+     -0.037499
+    ]
+   },
+   "center": [
+    -0.090878,
+    0.075319,
+    -0.047083
+   ],
+   "on": "fibula_r"
+  },
+  {
+   "id": "cart.trochlea_of_talus_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the trochlea of the talus",
+   "vi": "Sụn khớp ròng rọc xương sên",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "talus_r",
+   "triangles": {
+    "low": 274,
+    "medium": 1034,
+    "full": 1868
+   },
+   "bbox": {
+    "min": [
+     -0.095417,
+     0.059905,
+     -0.059724
+    ],
+    "max": [
+     -0.054004,
+     0.086021,
+     -0.019996
+    ]
+   },
+   "center": [
+    -0.074711,
+    0.072963,
+    -0.03986
+   ],
+   "on": "talus_r"
+  },
+  {
+   "id": "cart.subtalar_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the subtalar joint",
+   "vi": "Sụn khớp của khớp dưới sên",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "calcaneus_r, talus_r",
+   "triangles": {
+    "low": 172,
+    "medium": 1010,
+    "full": 1618
+   },
+   "bbox": {
+    "min": [
+     -0.09414,
+     0.049133,
+     -0.066002
+    ],
+    "max": [
+     -0.062106,
+     0.063002,
+     -0.040923
+    ]
+   },
+   "center": [
+    -0.078123,
+    0.056067,
+    -0.053463
+   ],
+   "on": {
+    "low": [
+     [
+      "talus_r",
+      49
+     ],
+     [
+      "calcaneus_r",
+      41
+     ]
+    ],
+    "medium": [
+     [
+      "talus_r",
+      254
+     ],
+     [
+      "calcaneus_r",
+      255
+     ]
+    ],
+    "full": [
+     [
+      "talus_r",
+      372
+     ],
+     [
+      "calcaneus_r",
+      441
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "talus_r",
+     94
+    ],
+    [
+     "calcaneus_r",
+     109
+    ]
+   ]
+  },
+  {
+   "id": "cart.talocalcaneonavicular_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the talocalcaneonavicular joint",
+   "vi": "Sụn khớp của khớp sên – gót – ghe",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "calcaneus_r, navicular_r, talus_r",
+   "triangles": {
+    "low": 394,
+    "medium": 1460,
+    "full": 2394
+   },
+   "bbox": {
+    "min": [
+     -0.087707,
+     0.051469,
+     -0.038069
+    ],
+    "max": [
+     -0.0553,
+     0.077903,
+     -0.004599
+    ]
+   },
+   "center": [
+    -0.071504,
+    0.064686,
+    -0.021334
+   ],
+   "on": {
+    "low": [
+     [
+      "talus_r",
+      117
+     ],
+     [
+      "navicular_r",
+      57
+     ],
+     [
+      "calcaneus_r",
+      29
+     ]
+    ],
+    "medium": [
+     [
+      "talus_r",
+      406
+     ],
+     [
+      "navicular_r",
+      219
+     ],
+     [
+      "calcaneus_r",
+      111
+     ]
+    ],
+    "full": [
+     [
+      "talus_r",
+      638
+     ],
+     [
+      "navicular_r",
+      372
+     ],
+     [
+      "calcaneus_r",
+      193
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "talus_r",
+     145
+    ],
+    [
+     "navicular_r",
+     84
+    ],
+    [
+     "calcaneus_r",
+     73
+    ]
+   ]
+  },
+  {
+   "id": "cart.calcaneocuboid_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the calcaneocuboid joint",
+   "vi": "Sụn khớp của khớp gót – hộp",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "calcaneus_r, cuboid_r",
+   "triangles": {
+    "low": 152,
+    "medium": 580,
+    "full": 1022
+   },
+   "bbox": {
+    "min": [
+     -0.102227,
+     0.03202,
+     -0.024819
+    ],
+    "max": [
+     -0.081197,
+     0.05799,
+     -0.015839
+    ]
+   },
+   "center": [
+    -0.091712,
+    0.045005,
+    -0.020329
+   ],
+   "on": {
+    "low": [
+     [
+      "calcaneus_r",
+      38
+     ],
+     [
+      "cuboid_r",
+      42
+     ]
+    ],
+    "medium": [
+     [
+      "calcaneus_r",
+      166
+     ],
+     [
+      "cuboid_r",
+      128
+     ]
+    ],
+    "full": [
+     [
+      "calcaneus_r",
+      274
+     ],
+     [
+      "cuboid_r",
+      241
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "calcaneus_r",
+     78
+    ],
+    [
+     "cuboid_r",
+     77
+    ]
+   ]
+  },
+  {
+   "id": "cart.cuneonavicular_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the cuneonavicular joint",
+   "vi": "Sụn khớp của khớp chêm – ghe",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "intermediate_cuneiform_r, lateral_cuneiform_r, medial_cuneiform_r, navicular_r",
+   "triangles": {
+    "low": 252,
+    "medium": 1296,
+    "full": 2276
+   },
+   "bbox": {
+    "min": [
+     -0.094625,
+     0.049517,
+     -0.007217
+    ],
+    "max": [
+     -0.058425,
+     0.071107,
+     0.010291
+    ]
+   },
+   "center": [
+    -0.076525,
+    0.060312,
+    0.001537
+   ],
+   "on": {
+    "low": [
+     [
+      "navicular_r",
+      47
+     ],
+     [
+      "medial_cuneiform_r",
+      35
+     ],
+     [
+      "intermediate_cuneiform_r",
+      27
+     ],
+     [
+      "lateral_cuneiform_r",
+      25
+     ]
+    ],
+    "medium": [
+     [
+      "navicular_r",
+      302
+     ],
+     [
+      "medial_cuneiform_r",
+      145
+     ],
+     [
+      "intermediate_cuneiform_r",
+      121
+     ],
+     [
+      "lateral_cuneiform_r",
+      88
+     ]
+    ],
+    "full": [
+     [
+      "navicular_r",
+      573
+     ],
+     [
+      "medial_cuneiform_r",
+      233
+     ],
+     [
+      "intermediate_cuneiform_r",
+      204
+     ],
+     [
+      "lateral_cuneiform_r",
+      136
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "navicular_r",
+     125
+    ],
+    [
+     "medial_cuneiform_r",
+     94
+    ],
+    [
+     "intermediate_cuneiform_r",
+     100
+    ],
+    [
+     "lateral_cuneiform_r",
+     65
+    ]
+   ]
+  },
+  {
+   "id": "cart.intercuneiform_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the intercuneiform joints",
+   "vi": "Sụn khớp của khớp gian chêm",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "intermediate_cuneiform_r, lateral_cuneiform_r, medial_cuneiform_r",
+   "triangles": {
+    "low": 256,
+    "medium": 942,
+    "full": 1768
+   },
+   "bbox": {
+    "min": [
+     -0.090066,
+     0.049294,
+     0.000102
+    ],
+    "max": [
+     -0.07194,
+     0.067949,
+     0.022363
+    ]
+   },
+   "center": [
+    -0.081003,
+    0.058622,
+    0.011232
+   ],
+   "on": {
+    "low": [
+     [
+      "medial_cuneiform_r",
+      43
+     ],
+     [
+      "intermediate_cuneiform_r",
+      91
+     ]
+    ],
+    "medium": [
+     [
+      "medial_cuneiform_r",
+      169
+     ],
+     [
+      "intermediate_cuneiform_r",
+      257
+     ],
+     [
+      "lateral_cuneiform_r",
+      53
+     ]
+    ],
+    "full": [
+     [
+      "medial_cuneiform_r",
+      276
+     ],
+     [
+      "intermediate_cuneiform_r",
+      530
+     ],
+     [
+      "lateral_cuneiform_r",
+      88
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "medial_cuneiform_r",
+     101
+    ],
+    [
+     "intermediate_cuneiform_r",
+     282
+    ],
+    [
+     "lateral_cuneiform_r",
+     53
+    ]
+   ]
+  },
+  {
+   "id": "cart.cuneocuboid_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the cuneocuboid joint",
+   "vi": "Sụn khớp của khớp chêm – hộp",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "cuboid_r, lateral_cuneiform_r",
+   "triangles": {
+    "low": 154,
+    "medium": 622,
+    "full": 1108
+   },
+   "bbox": {
+    "min": [
+     -0.105174,
+     0.039791,
+     -0.004504
+    ],
+    "max": [
+     -0.088555,
+     0.056664,
+     0.013306
+    ]
+   },
+   "center": [
+    -0.096865,
+    0.048228,
+    0.004401
+   ],
+   "on": {
+    "low": [
+     [
+      "lateral_cuneiform_r",
+      40
+     ],
+     [
+      "cuboid_r",
+      41
+     ]
+    ],
+    "medium": [
+     [
+      "lateral_cuneiform_r",
+      159
+     ],
+     [
+      "cuboid_r",
+      156
+     ]
+    ],
+    "full": [
+     [
+      "lateral_cuneiform_r",
+      276
+     ],
+     [
+      "cuboid_r",
+      282
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "lateral_cuneiform_r",
+     105
+    ],
+    [
+     "cuboid_r",
+     70
+    ]
+   ]
+  },
+  {
+   "id": "cart.tarsometatarsal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the tarsometatarsal joints",
+   "vi": "Sụn khớp của các khớp cổ chân – đốt bàn chân",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "cuboid_r, intermediate_cuneiform_r, lateral_cuneiform_r, medial_cuneiform_r, metatarsal_1_r, metatarsal_2_r, metatarsal_3_r, metatarsal_4_r, metatarsal_5_r",
+   "triangles": {
+    "low": 768,
+    "medium": 2942,
+    "full": 5070
+   },
+   "bbox": {
+    "min": [
+     -0.112478,
+     0.02791,
+     -0.00973
+    ],
+    "max": [
+     -0.062105,
+     0.063179,
+     0.032272
+    ]
+   },
+   "center": [
+    -0.087292,
+    0.045544,
+    0.011271
+   ],
+   "on": {
+    "low": [
+     [
+      "medial_cuneiform_r",
+      63
+     ],
+     [
+      "intermediate_cuneiform_r",
+      13
+     ],
+     [
+      "lateral_cuneiform_r",
+      45
+     ],
+     [
+      "cuboid_r",
+      35
+     ],
+     [
+      "metatarsal_1_r",
+      46
+     ],
+     [
+      "metatarsal_2_r",
+      73
+     ],
+     [
+      "metatarsal_3_r",
+      23
+     ],
+     [
+      "metatarsal_4_r",
+      71
+     ],
+     [
+      "metatarsal_5_r",
+      35
+     ]
+    ],
+    "medium": [
+     [
+      "medial_cuneiform_r",
+      186
+     ],
+     [
+      "intermediate_cuneiform_r",
+      75
+     ],
+     [
+      "lateral_cuneiform_r",
+      210
+     ],
+     [
+      "cuboid_r",
+      159
+     ],
+     [
+      "metatarsal_1_r",
+      178
+     ],
+     [
+      "metatarsal_2_r",
+      250
+     ],
+     [
+      "metatarsal_3_r",
+      94
+     ],
+     [
+      "metatarsal_4_r",
+      196
+     ],
+     [
+      "metatarsal_5_r",
+      143
+     ]
+    ],
+    "full": [
+     [
+      "medial_cuneiform_r",
+      368
+     ],
+     [
+      "intermediate_cuneiform_r",
+      120
+     ],
+     [
+      "lateral_cuneiform_r",
+      344
+     ],
+     [
+      "cuboid_r",
+      288
+     ],
+     [
+      "metatarsal_1_r",
+      395
+     ],
+     [
+      "metatarsal_2_r",
+      427
+     ],
+     [
+      "metatarsal_3_r",
+      130
+     ],
+     [
+      "metatarsal_4_r",
+      261
+     ],
+     [
+      "metatarsal_5_r",
+      222
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "medial_cuneiform_r",
+     114
+    ],
+    [
+     "intermediate_cuneiform_r",
+     61
+    ],
+    [
+     "lateral_cuneiform_r",
+     109
+    ],
+    [
+     "cuboid_r",
+     88
+    ],
+    [
+     "metatarsal_1_r",
+     83
+    ],
+    [
+     "metatarsal_2_r",
+     122
+    ],
+    [
+     "metatarsal_3_r",
+     61
+    ],
+    [
+     "metatarsal_4_r",
+     97
+    ],
+    [
+     "metatarsal_5_r",
+     107
+    ]
+   ]
+  },
+  {
+   "id": "cart.intermetatarsal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the intermetatarsal joints",
+   "vi": "Sụn khớp của các khớp gian đốt bàn chân",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "metatarsal_2_r, metatarsal_3_r, metatarsal_4_r, metatarsal_5_r",
+   "triangles": {
+    "low": 118,
+    "medium": 1054,
+    "full": 1430
+   },
+   "bbox": {
+    "min": [
+     -0.112758,
+     0.034649,
+     0.003664
+    ],
+    "max": [
+     -0.088282,
+     0.058589,
+     0.026094
+    ]
+   },
+   "center": [
+    -0.10052,
+    0.046619,
+    0.014879
+   ],
+   "on": {
+    "low": [
+     [
+      "metatarsal_3_r",
+      15
+     ],
+     [
+      "metatarsal_4_r",
+      25
+     ],
+     [
+      "metatarsal_5_r",
+      25
+     ]
+    ],
+    "medium": [
+     [
+      "metatarsal_2_r",
+      78
+     ],
+     [
+      "metatarsal_3_r",
+      104
+     ],
+     [
+      "metatarsal_4_r",
+      271
+     ],
+     [
+      "metatarsal_5_r",
+      86
+     ]
+    ],
+    "full": [
+     [
+      "metatarsal_2_r",
+      133
+     ],
+     [
+      "metatarsal_3_r",
+      137
+     ],
+     [
+      "metatarsal_4_r",
+      321
+     ],
+     [
+      "metatarsal_5_r",
+      136
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "metatarsal_2_r",
+     92
+    ],
+    [
+     "metatarsal_3_r",
+     72
+    ],
+    [
+     "metatarsal_4_r",
+     152
+    ],
+    [
+     "metatarsal_5_r",
+     73
+    ]
+   ]
+  },
+  {
+   "id": "cart.metatarsophalangeal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the metatarsophalangeal joints",
+   "vi": "Sụn khớp của các khớp đốt bàn chân – đốt ngón chân",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "metatarsal_1_r, metatarsal_2_r, metatarsal_3_r, metatarsal_4_r, metatarsal_5_r, proximal_phalanx_1_r, proximal_phalanx_2_r, proximal_phalanx_3_r, proximal_phalanx_4_r, proximal_phalanx_5_r, sesamoids_foot_r",
+   "triangles": {
+    "low": 1042,
+    "medium": 2592,
+    "full": 4344
+   },
+   "bbox": {
+    "min": [
+     -0.137902,
+     0.009445,
+     0.047126
+    ],
+    "max": [
+     -0.060734,
+     0.031973,
+     0.085616
+    ]
+   },
+   "center": [
+    -0.099318,
+    0.020709,
+    0.066371
+   ],
+   "on": {
+    "low": [
+     [
+      "metatarsal_1_r",
+      122
+     ],
+     [
+      "metatarsal_2_r",
+      40
+     ],
+     [
+      "metatarsal_3_r",
+      75
+     ],
+     [
+      "metatarsal_4_r",
+      59
+     ],
+     [
+      "metatarsal_5_r",
+      73
+     ],
+     [
+      "proximal_phalanx_1_r",
+      40
+     ],
+     [
+      "proximal_phalanx_2_r",
+      24
+     ],
+     [
+      "proximal_phalanx_3_r",
+      19
+     ],
+     [
+      "proximal_phalanx_4_r",
+      40
+     ],
+     [
+      "proximal_phalanx_5_r",
+      14
+     ],
+     [
+      "sesamoids_foot_r",
+      39
+     ]
+    ],
+    "medium": [
+     [
+      "metatarsal_1_r",
+      287
+     ],
+     [
+      "metatarsal_2_r",
+      151
+     ],
+     [
+      "metatarsal_3_r",
+      172
+     ],
+     [
+      "metatarsal_4_r",
+      149
+     ],
+     [
+      "metatarsal_5_r",
+      151
+     ],
+     [
+      "proximal_phalanx_1_r",
+      106
+     ],
+     [
+      "proximal_phalanx_2_r",
+      60
+     ],
+     [
+      "proximal_phalanx_3_r",
+      51
+     ],
+     [
+      "proximal_phalanx_4_r",
+      50
+     ],
+     [
+      "proximal_phalanx_5_r",
+      65
+     ],
+     [
+      "sesamoids_foot_r",
+      78
+     ]
+    ],
+    "full": [
+     [
+      "metatarsal_1_r",
+      522
+     ],
+     [
+      "metatarsal_2_r",
+      212
+     ],
+     [
+      "metatarsal_3_r",
+      233
+     ],
+     [
+      "metatarsal_4_r",
+      242
+     ],
+     [
+      "metatarsal_5_r",
+      250
+     ],
+     [
+      "proximal_phalanx_1_r",
+      171
+     ],
+     [
+      "proximal_phalanx_2_r",
+      114
+     ],
+     [
+      "proximal_phalanx_3_r",
+      95
+     ],
+     [
+      "proximal_phalanx_4_r",
+      88
+     ],
+     [
+      "proximal_phalanx_5_r",
+      101
+     ],
+     [
+      "sesamoids_foot_r",
+      168
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "metatarsal_1_r",
+     86
+    ],
+    [
+     "metatarsal_2_r",
+     64
+    ],
+    [
+     "metatarsal_3_r",
+     63
+    ],
+    [
+     "metatarsal_4_r",
+     62
+    ],
+    [
+     "metatarsal_5_r",
+     74
+    ],
+    [
+     "proximal_phalanx_1_r",
+     63
+    ],
+    [
+     "proximal_phalanx_2_r",
+     42
+    ],
+    [
+     "proximal_phalanx_3_r",
+     43
+    ],
+    [
+     "proximal_phalanx_4_r",
+     38
+    ],
+    [
+     "proximal_phalanx_5_r",
+     41
+    ],
+    [
+     "sesamoids_foot_r",
+     70
+    ]
+   ]
+  },
+  {
+   "id": "cart.interphalangeal_foot_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the interphalangeal joints of the foot",
+   "vi": "Sụn khớp của các khớp gian đốt ngón chân",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "distal_phalanx_1_r, distal_phalanx_2_r, distal_phalanx_3_r, distal_phalanx_4_r, distal_phalanx_5_r, middle_phalanx_2_r, middle_phalanx_3_r, middle_phalanx_4_r, middle_phalanx_5_r, proximal_phalanx_1_r, proximal_phalanx_2_r, proximal_phalanx_3_r, proximal_phalanx_4_r, proximal_phalanx_5_r",
+   "triangles": {
+    "low": 1014,
+    "medium": 2190,
+    "full": 3514
+   },
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.00952,
+     0.078796
+    ],
+    "max": [
+     -0.069541,
+     0.02179,
+     0.127466
+    ]
+   },
+   "center": [
+    -0.107323,
+    0.015655,
+    0.103131
+   ],
+   "on": {
+    "low": [
+     [
+      "proximal_phalanx_1_r",
+      48
+     ],
+     [
+      "proximal_phalanx_2_r",
+      38
+     ],
+     [
+      "proximal_phalanx_3_r",
+      29
+     ],
+     [
+      "proximal_phalanx_4_r",
+      34
+     ],
+     [
+      "proximal_phalanx_5_r",
+      36
+     ],
+     [
+      "middle_phalanx_2_r",
+      66
+     ],
+     [
+      "middle_phalanx_3_r",
+      48
+     ],
+     [
+      "middle_phalanx_4_r",
+      66
+     ],
+     [
+      "middle_phalanx_5_r",
+      51
+     ],
+     [
+      "distal_phalanx_1_r",
+      34
+     ],
+     [
+      "distal_phalanx_2_r",
+      23
+     ],
+     [
+      "distal_phalanx_3_r",
+      37
+     ],
+     [
+      "distal_phalanx_4_r",
+      24
+     ],
+     [
+      "distal_phalanx_5_r",
+      9
+     ]
+    ],
+    "medium": [
+     [
+      "proximal_phalanx_1_r",
+      117
+     ],
+     [
+      "proximal_phalanx_2_r",
+      82
+     ],
+     [
+      "proximal_phalanx_3_r",
+      67
+     ],
+     [
+      "proximal_phalanx_4_r",
+      76
+     ],
+     [
+      "proximal_phalanx_5_r",
+      56
+     ],
+     [
+      "middle_phalanx_2_r",
+      137
+     ],
+     [
+      "middle_phalanx_3_r",
+      101
+     ],
+     [
+      "middle_phalanx_4_r",
+      121
+     ],
+     [
+      "middle_phalanx_5_r",
+      94
+     ],
+     [
+      "distal_phalanx_1_r",
+      116
+     ],
+     [
+      "distal_phalanx_2_r",
+      48
+     ],
+     [
+      "distal_phalanx_3_r",
+      51
+     ],
+     [
+      "distal_phalanx_4_r",
+      46
+     ],
+     [
+      "distal_phalanx_5_r",
+      19
+     ]
+    ],
+    "full": [
+     [
+      "proximal_phalanx_1_r",
+      204
+     ],
+     [
+      "proximal_phalanx_2_r",
+      150
+     ],
+     [
+      "proximal_phalanx_3_r",
+      118
+     ],
+     [
+      "proximal_phalanx_4_r",
+      155
+     ],
+     [
+      "proximal_phalanx_5_r",
+      95
+     ],
+     [
+      "middle_phalanx_2_r",
+      196
+     ],
+     [
+      "middle_phalanx_3_r",
+      145
+     ],
+     [
+      "middle_phalanx_4_r",
+      196
+     ],
+     [
+      "middle_phalanx_5_r",
+      109
+     ],
+     [
+      "distal_phalanx_1_r",
+      174
+     ],
+     [
+      "distal_phalanx_2_r",
+      83
+     ],
+     [
+      "distal_phalanx_3_r",
+      76
+     ],
+     [
+      "distal_phalanx_4_r",
+      62
+     ],
+     [
+      "distal_phalanx_5_r",
+      30
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "proximal_phalanx_1_r",
+     60
+    ],
+    [
+     "proximal_phalanx_2_r",
+     48
+    ],
+    [
+     "proximal_phalanx_3_r",
+     42
+    ],
+    [
+     "proximal_phalanx_4_r",
+     37
+    ],
+    [
+     "proximal_phalanx_5_r",
+     33
+    ],
+    [
+     "middle_phalanx_2_r",
+     58
+    ],
+    [
+     "middle_phalanx_3_r",
+     57
+    ],
+    [
+     "middle_phalanx_4_r",
+     66
+    ],
+    [
+     "middle_phalanx_5_r",
+     49
+    ],
+    [
+     "distal_phalanx_1_r",
+     54
+    ],
+    [
+     "distal_phalanx_2_r",
+     31
+    ],
+    [
+     "distal_phalanx_3_r",
+     30
+    ],
+    [
+     "distal_phalanx_4_r",
+     20
+    ],
+    [
+     "distal_phalanx_5_r",
+     16
+    ]
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0); the shell on them is made by tools/cartilage/articular.py",
+ "landmarks": {
+  "file": "models/lower_limb_joint_cartilages/landmarks.json",
+  "count": 0
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "nose.septal_cartilage",
+   "depth": "core",
+   "id": "name_it.identity:nose.septal_cartilage",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "nose.septal_cartilage",
+    "nasal_bone",
+    "nose.major_alar_cartilage",
+    "nose.lateral_cartilage"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "nose.septal_cartilage",
+   "depth": "core",
+   "id": "point_it.identity:nose.septal_cartilage",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "nose.septal_cartilage.posterior_process",
+   "depth": "all",
+   "id": "point_it.identity:nose.septal_cartilage.posterior_process",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "nose.lateral_cartilage",
+   "depth": "core",
+   "id": "name_it.identity:nose.lateral_cartilage",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "nose.lateral_cartilage",
+    "nose.septal_cartilage",
+    "nasal_bone",
+    "nose.major_alar_cartilage"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "nose.lateral_cartilage",
+   "depth": "core",
+   "id": "point_it.identity:nose.lateral_cartilage",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "nose.major_alar_cartilage",
+   "depth": "core",
+   "id": "name_it.identity:nose.major_alar_cartilage",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "nose.major_alar_cartilage",
+    "nose.septal_cartilage",
+    "nasal_bone",
+    "nose.lateral_cartilage"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "nose.major_alar_cartilage",
+   "depth": "core",
+   "id": "point_it.identity:nose.major_alar_cartilage",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "nose.major_alar_cartilage.medial_crus",
+   "depth": "all",
+   "id": "point_it.identity:nose.major_alar_cartilage.medial_crus",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "nose.major_alar_cartilage.lateral_crus",
+   "depth": "all",
+   "id": "point_it.identity:nose.major_alar_cartilage.lateral_crus",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "nose_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.014849,
+   1.548133,
+   0.073501
+  ],
+  "max": [
+   0.014849,
+   1.586742,
+   0.115767
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/nose_cartilages/cartilages_low.glb",
+   "triangles": 1194,
+   "vertices": 604,
+   "bytes": 50480,
+   "bbox": {
+    "min": [
+     -0.014829,
+     1.548088,
+     0.073501
+    ],
+    "max": [
+     0.014829,
+     1.586742,
+     0.115767
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/nose_cartilages/cartilages_medium.glb",
+   "triangles": 1742,
+   "vertices": 878,
+   "bytes": 70220,
+   "bbox": {
+    "min": [
+     -0.014849,
+     1.548133,
+     0.073501
+    ],
+    "max": [
+     0.014849,
+     1.586742,
+     0.115767
+    ]
+   }
+  },
+  "full": {
+   "file": "models/nose_cartilages/cartilages_full.glb",
+   "triangles": 1742,
+   "vertices": 878,
+   "bytes": 70220,
+   "bbox": {
+    "min": [
+     -0.014849,
+     1.548133,
+     0.073501
+    ],
+    "max": [
+     0.014849,
+     1.586742,
+     0.115767
+    ]
+   }
+  }
+ },
+ "classes": {
+  "cartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
+  }
+ },
+ "parts": [
+  {
+   "id": "nose.septal_cartilage",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "M",
+   "en": "Septal nasal cartilage",
+   "vi": "Sụn vách mũi",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Nasal septal cartilage",
+   "triangles": {
+    "low": 328,
+    "medium": 360,
+    "full": 360
+   },
+   "bbox": {
+    "min": [
+     -0.002501,
+     1.551067,
+     0.073501
+    ],
+    "max": [
+     0.002423,
+     1.585455,
+     0.115767
+    ]
+   },
+   "center": [
+    -3.9e-05,
+    1.568261,
+    0.094634
+   ]
+  },
+  {
+   "id": "nose.lateral_cartilage_r",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "R",
+   "en": "Lateral nasal cartilage",
+   "vi": "Sụn mũi bên",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Lateral process of nasal septal cartilage.r",
+   "triangles": {
+    "low": 235,
+    "medium": 347,
+    "full": 347
+   },
+   "bbox": {
+    "min": [
+     -0.013153,
+     1.553763,
+     0.082084
+    ],
+    "max": [
+     1.2e-05,
+     1.586742,
+     0.115658
+    ]
+   },
+   "center": [
+    -0.00657,
+    1.570252,
+    0.098871
+   ]
+  },
+  {
+   "id": "nose.lateral_cartilage_l",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "L",
+   "en": "Lateral nasal cartilage",
+   "vi": "Sụn mũi bên",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Lateral process of nasal septal cartilage.l",
+   "triangles": {
+    "low": 235,
+    "medium": 347,
+    "full": 347
+   },
+   "bbox": {
+    "min": [
+     -1.2e-05,
+     1.553763,
+     0.082084
+    ],
+    "max": [
+     0.013153,
+     1.586742,
+     0.115658
+    ]
+   },
+   "center": [
+    0.00657,
+    1.570252,
+    0.098871
+   ]
+  },
+  {
+   "id": "nose.major_alar_cartilage_r",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "R",
+   "en": "Major alar cartilage",
+   "vi": "Sụn cánh mũi lớn",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Major alar cartilage.r",
+   "triangles": {
+    "low": 198,
+    "medium": 344,
+    "full": 344
+   },
+   "bbox": {
+    "min": [
+     -0.014849,
+     1.548133,
+     0.087037
+    ],
+    "max": [
+     -7e-05,
+     1.562316,
+     0.114413
+    ]
+   },
+   "center": [
+    -0.00746,
+    1.555224,
+    0.100725
+   ]
+  },
+  {
+   "id": "nose.major_alar_cartilage_l",
+   "class": "cartilage",
+   "layer": "cartilage",
+   "side": "L",
+   "en": "Major alar cartilage",
+   "vi": "Sụn cánh mũi lớn",
+   "color": "#E4B383",
+   "material": "bone",
+   "source_object": "Major alar cartilage.l",
+   "triangles": {
+    "low": 198,
+    "medium": 344,
+    "full": 344
+   },
+   "bbox": {
+    "min": [
+     7e-05,
+     1.548133,
+     0.087037
+    ],
+    "max": [
+     0.014849,
+     1.562316,
+     0.114413
+    ]
+   },
+   "center": [
+    0.00746,
+    1.555224,
+    0.100725
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend, nasal cartilages (CC BY-SA 4.0)",
+ "landmarks": {
+  "file": "models/nose_cartilages/landmarks.json",
+  "count": 5
+ }
+}

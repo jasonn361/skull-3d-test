@@ -6,19 +6,44 @@ import json, os
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-WHOLE = {'rectus_sheath'}
+WHOLE = {'rectus_sheath',
+         # tools/sheets: the retinacula and aponeuroses of arm and leg, the quadriceps tendon
+         'bicipital_aponeurosis', 'palmar_aponeurosis', 'flexor_retinaculum_hand', 'extensor_retinaculum_hand', 'superior_extensor_retinaculum',
+         'inferior_extensor_retinaculum', 'superior_fibular_retinaculum', 'inferior_fibular_retinaculum', 'flexor_retinaculum_foot', 'plantar_aponeurosis',
+         'quadriceps_tendon'}
+# parts that keep the border of the source model's tendon faces, but drawn as an even line: over how many mm its steps are
+# smoothed away (tools/tendons/apply.py even; tools/trunk_muscles/belly_wall.py lays the mesh along it)
+EVEN = {'muscle.diaphragm': 4.0}
 WHOLE = {'muscle.' + w for w in WHOLE}
 
 
-RECTUS_TOP = 1.19    # above the highest tendinous intersection (the model's own, at y 1.145)
+# the three tendinous intersections of the model's own rectus: the middle line of each as measured on the source's tendon faces
+# (|x|, y; mm), drawn as an even band; and the upper border of its tendon at the pubis
+RECTUS_BANDS = [np.polyfit(*np.array(line).T, 4) for line in (
+    ((8, 1154.4), (20, 1154.0), (30, 1152.3), (40, 1149.8), (50, 1145.8), (60, 1140.0), (70, 1134.2), (80, 1130.4)),
+    ((8, 1093.2), (20, 1093.0), (30, 1090.8), (40, 1085.9), (50, 1079.8), (60, 1074.2), (70, 1070.4), (76, 1069.6)),
+    ((8, 1030.0), (20, 1030.0), (30, 1029.5), (40, 1028.2), (50, 1025.8), (60, 1023.4), (70, 1021.6), (74, 1021.2)))]
+RECTUS_HALF = 4.3      # half the width of a band, mm
+
+
+def rectus_band(p, k):
+    """how far above the middle of band k a point lies (mm); the band waves a little, as the plates draw it"""
+    x = np.abs(p[:, 0]) * 1000; line = RECTUS_BANDS[k]; wave = 0.7 * np.sin(x / 3.1 + 2.0 * k) + 0.5 * np.sin(x / 1.9 + k)
+    return (p[:, 1] * 1000 - np.polyval(line, x) - wave) / np.sqrt(1 + np.polyval(np.polyder(line), x) ** 2)
 
 
 def rectus_abdominis(p, n, src, pid, region):
-    """The model's own tendon faces (its three sculpted tendinous intersections and the tendon at the pubis). Above the
-    highest intersection the source marks loose patches of tendon on the slips to the costal cartilages; textbook
-    figures (OpenStax "Major muscles of the body", Gray's fig. of the rectus) draw the muscle red up to its insertion,
-    so the patches are left out there."""
-    return src * np.clip((RECTUS_TOP + 0.01 - p[:, 1]) / 0.02, 0, 1)
+    """Its three tendinous intersections and the tendon at the pubis, where the source model has them, with even borders. Towards
+    the ribs the source marks loose patches of tendon on the slips; textbook figures (OpenStax "Major muscles of the body",
+    Gray's fig. of the rectus) draw the muscle red up to its insertion, so there it is flesh. tools/trunk_muscles/
+    belly_wall.py lays the edges of the mesh along the bands, so that their borders are clean lines on every level."""
+    inside = [RECTUS_HALF - np.abs(rectus_band(p, k)) for k in range(3)] + [rectus_low(p)]
+    return np.clip(0.5 + np.max(inside, axis=0) / 40, 0, 1)
+
+
+def rectus_low(p):
+    """how far below the upper border of the tendon at the pubis a point lies (mm)"""
+    return 889 + 9 * np.clip((np.abs(p[:, 0]) * 1000 - 20) / 22, 0, 1) ** 1.5 - p[:, 1] * 1000
 
 
 RULES = {'muscle.rectus_abdominis': rectus_abdominis}
@@ -121,13 +146,25 @@ ENDS = {
     'gluteus_maximus': _ends(([(-.116, .725, -.019), (-.120, .746, -.030), (-.124, .766, -.032), (-.129, .784, -.037),
                                (-.132, .808, -.041), (-.136, .822, -.040), (-.138, .843, -.044), (-.144, .865, -.039),
                                (-.147, .879, -.038)], .009)),
-    # posterior abdominal wall: aponeurotic fibres from the iliac crest (Gray; VTT p.66, fig. 3.19; YHN's plate)
-    'quadratus_lumborum': _ends(([(-.066, 1.003, -.048), (-.036, .946, -.073)], .022)),
 }
+
+
+def quadratus_distance(p):
+    """Posterior abdominal wall: aponeurotic fibres from the iliac crest (Gray; VTT p.66, fig. 3.19; YHN's plate): how far inside
+    them a point lies, mm"""
+    return 22 - 1000 * _dist(p, [(-.066, 1.003, -.048), (-.036, .946, -.073)])
+
+
+RULES['muscle.quadratus_lumborum'] = lambda p, n, src, pid, region: _mark(quadratus_distance(p) / 1000)
 ENDS.update({
     # hand: slips of tendon to the extensor hoods, from the heads of the metacarpals on (Gray; YHN's plate of the hand names
     # them, "các trẽ gân đến các mui của cơ duỗi các ngón")
-    'palmar_interossei': _ends(([(-.245, .778, .040)], .013)),
+    'palmar_interossei': _ends(([(-.245, .778, .040)], .013), ([(-.262, .773, .041)], .013), ([(-.290, .764, .041)], .013),
+                               ([(-.312, .805, .045)], .013)),
+    # arises by "tendinous fasciculi" from the palmar aponeurosis and the flexor retinaculum (Gray); every bundle merges there into tendon-like
+    # collagen (Bramke and May 2020, 19 cadavers). How long they are nobody gives: a short end on each bundle (its skin end stays red)
+    'palmaris_brevis': _ends(([(-.2548, .8421, .0363), (-.2579, .8378, .0423), (-.2565, .8335, .0418), (-.2563, .8293, .0418), (-.2547, .8250, .0412),
+                               (-.2539, .8208, .0417), (-.2517, .8166, .0423)], .0035)),
     # foot: tendons to the first phalanges beside the sesamoid bones (Gray; YHN's plates of the third and fourth layers)
     'flexor_hallucis_brevis': _ends(([(-.066, .013, .084)], .012), ([(-.079, .012, .086)], .012)),
     'adductor_hallucis': _ends(([(-.080, .015, .072), (-.077, .018, .064)], .010)),
@@ -143,6 +180,49 @@ ENDS.update({
     'rectus_capitis_posterior_minor': _ends(([(-.001, 1.539, -.046)], .006)),
 })
 RULES.update({'muscle.' + k: v for k, v in ENDS.items()})
+
+
+PSOAS_MINOR_BELLY = 1.075    # the height at which its belly has run out (tools/muscles/own_pieces.py: a quarter of its length)
+
+
+def psoas_minor(p, n, src, pid, region):
+    """A short belly and a long flat tendon down to the brim of the pelvis: belly 4.5 cm, tendon 13 cm (Folia Morphologica
+    2024, 30 cadavers); belly 7.1 cm, tendon 17 cm (the study Wikipedia quotes); "a long tendon" (Elsevier, Complete Anatomy)."""
+    q = _right(p); return _mark(PSOAS_MINOR_BELLY + .005 * _fringe(q, np.array([0, -1.0, 0])) - q[:, 1])
+
+
+RULES['muscle.psoas_minor'] = psoas_minor
+
+
+def _origin(line, length, free):
+    """tendon only so far from the line where the muscle arises (0: flesh from the bone on); below the height `free`, where the
+    source's marks of the upper end have run out, what the source says as well"""
+    def rule(p, n, src, pid, region):
+        q = _right(p); u = q.mean(0) - np.mean(line, axis=0); u /= np.linalg.norm(u); wave = min(.18 * length, .005) * _fringe(q, u)
+        m = _mark(length + wave - _dist(p, line)) if length else np.zeros(len(q)); return np.where(q[:, 1] > free, m, np.maximum(m, src))
+    return rule
+
+
+# upper thigh. The hamstrings' tendons at the ischial tuberosity before the first muscle fibres join them, by three dissection
+# studies (cm; van der Made 2015, Knee Surg Sports Traumatol Arthrosc 23 / Woodley and Mercer 2005, Cells Tissues Organs 179 /
+# Storey 2016, Scand J Med Sci Sports 26): semimembranosus 9.4 / 11.1 / 11.1, semitendinosus 0.2 / 1.2 / 2.2, long head of
+# biceps 5.0 / 6.3 / 7.4. The source marks 4.5 cm on all three: right for the biceps alone.
+ENDS.update({
+    'semimembranosus': _origin([(-.054, .800, -.039), (-.044, .799, -.039), (-.036, .800, -.031)], .094, .69),
+    'semitendinosus': _origin([(-.057, .801, -.042), (-.048, .807, -.050), (-.044, .808, -.049)], .010, .70),
+    # "a thin aponeurosis" at the pubis (Gray), and red from there on (YHN's two plates of the front of the thigh, VTT p.119); the source marks 9 cm
+    'gracilis': _origin([(-.021, .811, .009), (-.015, .819, .019), (-.014, .824, .029), (-.015, .832, .037)], .010, .66),
+    # its fibres come straight from the front and the outer side of the femur (Gray; VTT p.116; red to the top in YHN's plate)
+    'vastus_intermedius': _origin([(-.117, .806, .001)], 0, .70),
+})
+RULES.update({'muscle.' + k: v for k, v in ENDS.items()})
+# parts whose shape was changed after the source, with their marks carried along (tools/sheets: thigh.py, forearm.py, the four heads
+# that end at the quadriceps tendon, the thumb's muscles that make room for the straps of the wrist): apply.py leaves the marks they
+# have, unless --only names the part
+CARRIED = {'muscle.' + k for k in (
+    'vastus_medialis', 'pectineus', 'adductor_brevis', 'adductor_longus', 'adductor_magnus', 'rectus_femoris', 'vastus_lateralis', 'vastus_intermedius',
+    'extensor_carpi_ulnaris', 'flexor_carpi_ulnaris', 'anconeus',
+    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis')}
 
 
 MT_HEADS = np.array([(-.129, .054), (-.116, .066), (-.106, .075), (-.092, .080), (-.071, .079)])    # x, z

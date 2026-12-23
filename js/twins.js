@@ -7,9 +7,11 @@
 // hip_bone_l), the selected bone's landmarks are painted on its other side as well. Only while landmarks are painted at all (the "Show on
 // model" switch). Painted regions reuse the regions' own cut of each part's mesh (js/regions.js); drawn lines
 // are tubes as js/curves.js draws them. Everything here is a child of the twin part's mesh, so it follows a
-// spread and a rail slide; nothing is pickable (a tap on a twin picks its own bone, as before).
+// spread and a rail slide, and a muscle's motion bends it with the part (js/follow.js); nothing is pickable (a tap on a
+// twin picks its own bone, as before).
 import * as THREE from 'three';
 import { depthOf } from './regions.js';
+import { followPaint } from './follow.js';
 
 const RADIUS = 0.0009;    // as js/curves.js
 const INK = 0.0015;
@@ -50,7 +52,7 @@ export function installTwins( feature ) {
     const total = cut.ribbon ? cut.ribbon.count : cut.corners.length;
     if ( ! total ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
-    const G = new Float32Array( total ), M = new Float32Array( total * 2 );
+    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), SRC = new Int32Array( total ).fill( - 1 );
     const colour = new THREE.Color( given || record.colour );
     for ( let o = 0; o < total; o ++ ) {
       if ( cut.ribbon ) {
@@ -59,7 +61,7 @@ export function installTwins( feature ) {
         G[ o ] = cut.ribbon.G[ o ];
       } else {
         const v = cut.corners[ o ];
-        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v );
+        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v ); SRC[ o ] = v;
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         G[ o ] = cut.g[ o ];
       }
@@ -79,7 +81,8 @@ export function installTwins( feature ) {
     paint.renderOrder = record.zone ? 5 : 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkTwin: twin.id };
-    paint.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); };
+    const follow = followPaint( paint, mesh, SRC );
+    paint.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); follow(); };
     mesh.add( paint );
     shown.push( { mesh: paint, dispose: () => { geometry.dispose(); material.dispose(); } } );
   };
@@ -115,6 +118,9 @@ export function installTwins( feature ) {
     if ( key === current ) return;
     clear();
     current = key;
+    // every bone that is painted: the picked one, its other side, and the other bones of a joint's card (the cartilage on them goes see-through)
+    const painted = ( id ) => [ mirrorOf( id ), ...( id === sel ? twinsOf( id ) : [] ) ].map( ( twin ) => twin?.part );
+    viewer.setBare?.( on ? [ display.part, ...display.ids.flatMap( painted ) ].filter( Boolean ) : [] );
     if ( ! on ) { viewer.requestRender?.(); return; }
     // the bone's landmarks on its other side: the selected one as selected, the rest as the bone's own
     const selMirror = sel && mirrorOf( sel );
@@ -129,8 +135,11 @@ export function installTwins( feature ) {
       const mesh = viewer.parts.get( twin.part ).mesh;
       if ( twin.curve ) paintCurve( twin, mesh, given( sel ) ); else paintRegion( twin, mesh, 0, 0, given( sel ) );
     }
+    stepBack();
     viewer.requestRender?.();
   };
+  // (they step back with the picked side's colours while the muscle plays in red: js/feat_landmarks.js)
+  const stepBack = () => { for ( const item of shown ) item.mesh.visible = ! regions.quiet; };
 
   // only when some card here lies on several parts: one item across several bones (card.whole), or the same
   // landmark on both sides of a pair of real parts
@@ -138,6 +147,8 @@ export function installTwins( feature ) {
   const setDisplay = regions.setDisplay.bind( regions );
   let last = null;
   regions.setDisplay = ( display ) => { setDisplay( display ); last = display; update( display ); };
+  const setQuiet = regions.setQuiet.bind( regions );
+  regions.setQuiet = ( on ) => { setQuiet( on ); stepBack(); };
   viewer.on( 'level', () => { current = null; update( last ); } );
   return { twinsOf, shown: () => shown.map( ( item ) => item.mesh.userData.landmarkTwin ) };
 }

@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "ear_cartilages",
+ "section": "ear_cartilages",
+ "label": {
+  "vi": "Sụn loa tai",
+  "en": "Auricular cartilage"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/ear_cartilages/manifest.json",
+  "landmarks": "models/ear_cartilages/landmarks.json",
+  "regions": "models/ear_cartilages/landmark_regions.json"
+ },
+ "vi_draft": false
+}

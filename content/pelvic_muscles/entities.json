@@ -16,9 +16,9 @@
    "id": "muscle.coccygeus",
    "layer": "muscle",
    "names": {
-    "vi": "cơ cụt",
+    "vi": "cơ ngồi cụt",
     "vi_alt": [
-     "cơ ngồi cụt"
+     "cơ cụt"
     ],
     "en": "coccygeus"
    },
@@ -37,9 +37,9 @@
    "id": "muscle.bulbospongiosus",
    "layer": "muscle",
    "names": {
-    "vi": "cơ hành xốp",
+    "vi": "cơ hành hang",
     "vi_alt": [
-     "cơ hành hang"
+     "cơ hành xốp"
     ],
     "en": "bulbospongiosus"
    },
@@ -82,8 +82,11 @@
    "id": "muscle.external_urethral_sphincter",
    "layer": "muscle",
    "names": {
-    "vi": "cơ thắt niệu đạo",
-    "en": "external urethral sphincter"
+    "vi": "cơ thắt ngoài niệu đạo",
+    "en": "external urethral sphincter",
+    "vi_alt": [
+     "cơ thắt niệu đạo"
+    ]
    },
    "vi_status": "checked"
   },

@@ -296,17 +296,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "mandible.body",
-   "layer": "bone",
-   "external": true,
-   "part": "mandible",
-   "names": {
-    "vi": "thân xương hàm dưới",
-    "en": "body of mandible"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "mandible",
    "layer": "bone",
    "external": true,

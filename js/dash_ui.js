@@ -265,15 +265,10 @@ export function historyList( list, { onOpen } ) {
 
 // ---- answer review: one question again, as she saw it, with her answer and the right one ----
 // rows: [ { view, verdict|null, resp|null, ok } ]; i: the shown one; filter 'all' | 'wrong'
-export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack, onDash = null, title } ) {
+// (its name, the count and the way back stand in the panel's top line: feat_review.js drawTop)
+export function answerReview( { engine, rows, i, filter, onGo, onFilter, onDash = null } ) {
   const box = el( 'div', 'rv-areview' );
   box.id = 'answer-review';
-  const head = el( 'div', 'rv-exam-head' );
-  head.append( el( 'p', 'rv-clock', title || t( 'dash_review_answers' ) ) );
-  const back = btn( t( 'dash_back_result' ), 'rv-btn', onBack );
-  back.id = 'areview-back';
-  head.append( back );
-  box.append( head );
   const wrongN = rows.filter( ( r ) => ! r.ok ).length;
   box.append( seg( null, [ [ 'all', 'dash_f_all' ], [ 'wrong', 'dash_f_wrong' ] ], filter, onFilter, 'filter' ) );
   box.lastChild.querySelector( '[data-filter="wrong"]' ).textContent = fill( t( 'dash_f_wrong_n' ), { n: wrongN } );
@@ -283,7 +278,6 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   const at = Math.max( 0, shown.indexOf( i ) );
   const k = shown[ at ];
   const r = rows[ k ];
-  box.append( el( 'p', 'rv-count', fill( t( 'dash_q_of' ), { i: k + 1, n: rows.length } ) ) );
   const v = r.view;
   const state = r.ok ? 'ok' : r.verdict || r.resp ? 'no' : 'skip';
   const verdict = el( 'p', 'rv-verdict ' + ( state === 'ok' ? 'ok' : 'no' ), t( state === 'ok' ? 'q_right' : state === 'no' ? 'q_wrong' : 'exam_unanswered' ) );
@@ -328,8 +322,11 @@ export function answerReview( { engine, rows, i, filter, onGo, onFilter, onBack,
   next.id = 'areview-next';
   next.disabled = at >= shown.length - 1;
   nav.append( prev, next );
-  box.append( nav );
-  if ( onDash ) box.append( dashBack( onDash, 'areview-dash' ) );
+  // (the foot stays in view, as a question's does)
+  const foot = el( 'div', 'rv-foot' );
+  foot.append( nav );
+  if ( onDash ) foot.append( dashBack( onDash, 'areview-dash' ) );
+  box.append( foot );
   box.shownIndex = k;
   return box;
 }

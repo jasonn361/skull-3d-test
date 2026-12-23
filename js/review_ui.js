@@ -168,7 +168,29 @@ export function storageLine() {
   return p;
 }
 
-// One question. ctx: { engine, answer( resp ) -> verdict, onNext(), last, counter, exam }
+// A button that asks once: its first tap changes its words, a second one within 4 s is the yes (true). One
+// question at a time: another button that was asking gets its own words back.
+let asking = null;
+function calm() {
+  if ( ! asking ) return;
+  const { button, label, word, timer } = asking;
+  asking = null;
+  clearTimeout( timer );
+  delete button.dataset.sure;
+  label.textContent = t( word );
+}
+export function sureTap( button, label, word, sure ) {
+  const yes = asking?.button === button;
+  calm();
+  if ( yes ) return true;
+  button.dataset.sure = '1';
+  label.textContent = t( sure );
+  asking = { button, label, word, timer: setTimeout( calm, 4000 ) };
+  return false;
+}
+
+// One question. ctx: { engine, answer( resp ) -> verdict, onNext(), last, counter, exam, lock }
+// lock: the line at the question's foot that says what the model still does (none: no line)
 // exam (the mock exam): no hint and no answer until the end. A reveal is marked without its answer,
 // a fill has no "Show answer", a pick is only marked as chosen, a tap paints nothing; each answer
 // gets "Answer recorded" instead of right or wrong; "Skip" leaves a question unanswered.
@@ -211,6 +233,7 @@ export function questionView( view, ctx ) {
     return p;
   };
   const skip = exam ? btn( t( 'exam_skip' ), 'rv-btn rv-skip', () => ctx.onNext() ) : null;
+  let judge = null; // "choose all": its Check stands in the question's foot, always in view (six options pushed it out of it)
   // once answered (and the answer is shown), the item's Latin name follows as its own labelled line,
   // to learn with the name (person: Vietnamese 2026-12-17, English 2026-12-18)
   const latinLine = () => {
@@ -220,9 +243,39 @@ export function questionView( view, ctx ) {
     const i = el( 'i', null, name );
     i.lang = 'la';
     p.append( i );
-    after.append( p );
+    // (beside the answer: before the reasons against the other options)
+    const why = after.querySelector( '.rv-why-head' );
+    if ( why ) why.before( p ); else after.append( p );
   };
-  const finish = () => { latinLine(); nextAt = performance.now(); next.hidden = false; if ( skip ) skip.hidden = true; next.focus( { preventScroll: true } ); next.scrollIntoView( { block: 'nearest' } ); };
+  // (the foot stays in view; the answer above it may start below the last option on a short screen. It is brought up with
+  // its reasons when the options stay in view for that (the question, just read, may go), else as far as the right answer
+  // and its Latin name: the options stay, the reasons go on below)
+  const finish = () => {
+    latinLine();
+    nextAt = performance.now();
+    next.hidden = false;
+    box.classList.add( 'answered' );
+    for ( const b of [ skip, judge ] ) if ( b ) b.hidden = true;
+    next.focus( { preventScroll: true } );
+    next.scrollIntoView( { block: 'nearest' } );
+    const page = box.parentElement, options = box.querySelector( '.rv-options' );
+    const under = after.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
+    if ( options && page && under <= options.getBoundingClientRect().top - page.getBoundingClientRect().top - 4 ) page.scrollTop += Math.max( 0, under );
+    else ( after.querySelector( '.rv-latin' ) || after.children[ 1 ] || after ).scrollIntoView( { block: 'nearest' } );
+    if ( page ) clearEdge( page );
+  };
+  // (no line of the question is cut in half by the edge it went under: the rest of that line goes too. At the end of
+  // what scrolls, the room for it is added under the answer)
+  const clearEdge = ( page ) => {
+    const edge = page.getBoundingClientRect().top, words = [ ...box.children ].find( ( x ) => x.tagName === 'P' && x.getBoundingClientRect().top < edge && x.getBoundingClientRect().bottom > edge );
+    if ( ! words ) return;
+    const line = parseFloat( getComputedStyle( words ).lineHeight ), over = ( edge - words.getBoundingClientRect().top ) % line;
+    if ( over <= 3 || line - over <= 3 ) return; // (the bare room over or under the letters)
+    const to = page.scrollTop + line - over;
+    page.scrollTop = to;
+    const lacks = to - page.scrollTop;
+    if ( lacks >= 1 ) { after.style.paddingBottom = parseFloat( getComputedStyle( after ).paddingBottom ) + lacks + 'px'; page.scrollTop = to; }
+  };
   // in the exam a pick shows only which one she chose
   const marked = ( list, v, key ) => {
     for ( const x of list.children ) {
@@ -292,7 +345,10 @@ export function questionView( view, ctx ) {
             const opt = view.options.find( ( x ) => x.key === w.key );
             // a fragment ("là răng nanh ...") follows the name; a sentence comes after a colon
             const frag = whyLine( 'x', text ) !== capFirst( text );
-            li.append( el( 'b', null, nameCap( opt && opt.names ) || w.key ), ( frag ? ' ' : ': ' ) + text );
+            const nm = nameCap( opt && opt.names ) || w.key;
+            // (a fact that starts with the same name says it once: "Clavicle: Clavicle: the medial end …")
+            const twice = text.slice( 0, nm.length + 1 ).toLowerCase() === nm.toLowerCase() + ':';
+            li.append( el( 'b', null, nm ), ( frag ? ' ' : ': ' ) + ( twice ? text.slice( nm.length + 1 ).trim() : text ) );
             ul.append( li );
           }
           after.append( ul );
@@ -334,7 +390,9 @@ export function questionView( view, ctx ) {
     // the name is shown; she taps the model (the feature hands the tap to box.tapAnswer)
     // the question's own prompt names the bone too ("Tap: base (proximal phalanx I)")
     box.append( el( 'p', 'rv-prompt', textOf( view.promptText ) || fill( t( 'q_point_it' ), { name: nameOf( view.names ) } ) ) );
-    const hint = el( 'p', 'rv-note rv-tap-hint', t( 'q_tap_hint' ) );
+    const hint = el( 'p', 'rv-note rv-tap-hint' );
+    hint.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5V5.4a1.6 1.6 0 0 1 3.2 0v5.1l4.6 1a2.4 2.4 0 0 1 1.9 2.7l-.6 3.5a3.6 3.6 0 0 1-3.5 3h-2.7a3.6 3.6 0 0 1-2.9-1.5l-3-4.1a1.5 1.5 0 0 1 2.3-1.9z"/><path d="M6.6 7.6a4.2 4.2 0 0 1 8-2.6"/></g></svg>' );
+    hint.append( el( 'span', null, t( 'q_tap_hint' ) ) );
     box.append( hint );
     // she may not know where it is: the place is shown and it counts as not known (F55)
     let gaveUp = false;
@@ -395,7 +453,7 @@ export function questionView( view, ctx ) {
     box.append( el( 'p', 'rv-prompt', fill( t( view.prompt ), { name: nameOf( view.names ) } ) ) );
     box.append( el( 'p', 'rv-note', t( 'q_choose_hint' ) ) );
     const list = el( 'div', 'rv-options rv-multi' );
-    const check = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
+    const check = judge = btn( t( exam ? 'exam_answer' : 'q_check' ), 'rv-btn rv-check' );
     check.disabled = true;
     const picked = () => [ ...list.children ].filter( ( x ) => x.getAttribute( 'aria-pressed' ) === 'true' ).map( ( x ) => x.dataset.key );
     for ( const o of view.options ) {
@@ -426,8 +484,7 @@ export function questionView( view, ctx ) {
       if ( ! v.ok ) after.append( el( 'p', 'rv-answer', capFirst( v.right.map( ( k ) => nameOf( engine.answerName( view.qid, k ) ) || k ).join( ', ' ) ) ) );
       finish();
     } );
-    check.hidden = false;
-    box.append( list, check );
+    box.append( list );
   } else if ( view.kind === 'fill' ) {
     const text = textOf( view.text );
     const p = el( 'p', 'rv-prompt rv-fill' );
@@ -464,7 +521,17 @@ export function questionView( view, ctx ) {
     box.append( form );
     if ( ! exam ) box.append( show );
   }
-  if ( skip ) box.append( skip );
-  box.append( after, next );
+  // the foot of the question: what the model still does, then Skip (a test), and Next once it is answered
+  const foot = el( 'div', 'rv-foot' );
+  if ( ctx.lock ) {
+    const p = el( 'p', 'rv-lock' );
+    p.insertAdjacentHTML( 'afterbegin', '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></svg>' );
+    p.append( el( 'span', null, ctx.lock ) );
+    foot.append( p );
+  }
+  const acts = el( 'div', 'rv-acts' );
+  acts.append( ...[ skip, judge, next ].filter( Boolean ) );
+  foot.append( acts );
+  box.append( after, foot );
   return box;
 }

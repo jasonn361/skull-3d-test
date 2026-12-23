@@ -1,0 +1,274 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend: the faces of the mandible and the occipital bone that carry its \"Cartilage\" material (CC BY-SA 4.0); on the temporal bones the surface inside the joint's capsule; the shell on them is made by tools/cartilage/articular.py",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/skull_joint_cartilages/cartilages_low.glb",
+   "triangles": 410,
+   "vertices": 217,
+   "bytes": 23772,
+   "bbox": {
+    "min": [
+     -0.057057,
+     1.550984,
+     -0.025047
+    ],
+    "max": [
+     0.057039,
+     1.58179,
+     0.016022
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/skull_joint_cartilages/cartilages_medium.glb",
+   "triangles": 1746,
+   "vertices": 885,
+   "bytes": 71948,
+   "bbox": {
+    "min": [
+     -0.057128,
+     1.550829,
+     -0.02506
+    ],
+    "max": [
+     0.057128,
+     1.58177,
+     0.015347
+    ]
+   }
+  },
+  "full": {
+   "file": "models/skull_joint_cartilages/cartilages_full.glb",
+   "triangles": 3258,
+   "vertices": 1641,
+   "bytes": 126396,
+   "bbox": {
+    "min": [
+     -0.057063,
+     1.550736,
+     -0.025259
+    ],
+    "max": [
+     0.057046,
+     1.581747,
+     0.015352
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.mandibular_fossa_r",
+   "source_objects": [
+    "temporal_bone_r"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 346,
+    "full": 898
+   },
+   "vertices": {
+    "low": 52,
+    "medium": 175,
+    "full": 451
+   },
+   "bbox": {
+    "min": [
+     -0.057063,
+     1.570917,
+     0.000387
+    ],
+    "max": [
+     -0.035125,
+     1.581747,
+     0.015331
+    ]
+   },
+   "center": [
+    -0.046094,
+    1.576332,
+    0.007859
+   ]
+  },
+  {
+   "id": "cart.head_of_mandible_r",
+   "source_objects": [
+    "mandible"
+   ],
+   "triangles": {
+    "low": 70,
+    "medium": 208,
+    "full": 358
+   },
+   "vertices": {
+    "low": 37,
+    "medium": 106,
+    "full": 181
+   },
+   "bbox": {
+    "min": [
+     -0.051903,
+     1.568331,
+     0.001687
+    ],
+    "max": [
+     -0.035364,
+     1.578873,
+     0.01118
+    ]
+   },
+   "center": [
+    -0.043634,
+    1.573602,
+    0.006434
+   ]
+  },
+  {
+   "id": "cart.occipital_condyle_r",
+   "source_objects": [
+    "occipital_bone"
+   ],
+   "triangles": {
+    "low": 42,
+    "medium": 300,
+    "full": 410
+   },
+   "vertices": {
+    "low": 23,
+    "medium": 152,
+    "full": 207
+   },
+   "bbox": {
+    "min": [
+     -0.025192,
+     1.550736,
+     -0.025226
+    ],
+    "max": [
+     -0.010229,
+     1.557539,
+     -0.005707
+    ]
+   },
+   "center": [
+    -0.017711,
+    1.554138,
+    -0.015466
+   ]
+  },
+  {
+   "id": "cart.mandibular_fossa_l",
+   "source_objects": [
+    "temporal_bone_l"
+   ],
+   "triangles": {
+    "low": 98,
+    "medium": 386,
+    "full": 870
+   },
+   "vertices": {
+    "low": 51,
+    "medium": 195,
+    "full": 437
+   },
+   "bbox": {
+    "min": [
+     0.035186,
+     1.570928,
+     0.000387
+    ],
+    "max": [
+     0.057046,
+     1.581747,
+     0.015352
+    ]
+   },
+   "center": [
+    0.046116,
+    1.576337,
+    0.007869
+   ]
+  },
+  {
+   "id": "cart.head_of_mandible_l",
+   "source_objects": [
+    "mandible"
+   ],
+   "triangles": {
+    "low": 70,
+    "medium": 208,
+    "full": 354
+   },
+   "vertices": {
+    "low": 37,
+    "medium": 106,
+    "full": 179
+   },
+   "bbox": {
+    "min": [
+     0.035365,
+     1.568331,
+     0.001687
+    ],
+    "max": [
+     0.051904,
+     1.578885,
+     0.01118
+    ]
+   },
+   "center": [
+    0.043634,
+    1.573608,
+    0.006434
+   ]
+  },
+  {
+   "id": "cart.occipital_condyle_l",
+   "source_objects": [
+    "occipital_bone"
+   ],
+   "triangles": {
+    "low": 30,
+    "medium": 298,
+    "full": 368
+   },
+   "vertices": {
+    "low": 17,
+    "medium": 151,
+    "full": 186
+   },
+   "bbox": {
+    "min": [
+     0.010229,
+     1.550736,
+     -0.025259
+    ],
+    "max": [
+     0.025149,
+     1.557792,
+     -0.005697
+    ]
+   },
+   "center": [
+    0.017689,
+    1.554264,
+    -0.015478
+   ]
+  }
+ ]
+}

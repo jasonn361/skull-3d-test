@@ -564,8 +564,9 @@ class World:
         skip=None,
         fill=0,
         side=False,
+        rim=2.2,
     ):
-        """a joint capsule: one open skin. over: ligaments it stays below; hug: (radius) a loose source bag is first drawn in to a taut skin over bone and deep parts"""
+        """a joint capsule: one open skin. rim: (mm) how much its edge on the bone is evened out. over: ligaments it stays below; hug: (radius) a loose source bag is first drawn in to a taut skin over bone and deep parts"""
         v, f = src or s.src(pid)
         bones = s.solid(base)
         v, f = refine(*weld(v, f), L)
@@ -574,7 +575,7 @@ class World:
         if opening:
             v, f = isocut(v, f, opening(v))
         if sk:
-            v, f = trim(v, f, bones, lay, length=2.2, deep=deep)
+            v, f = trim(v, f, bones, lay, length=rim, deep=deep)
             v, f = skirt(v, f, bones, reach=reach, skip=skip, side=side)
             lay = 0.12  # its rims: a smooth line on the bone, from there straight into it
         x = Skin(v, f, bones, L=L, rho=rho, lay=lay, m=m, hold=hold, short=short)

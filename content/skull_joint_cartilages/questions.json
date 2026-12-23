@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "cart.mandibular_fossa",
+   "depth": "core",
+   "id": "name_it.identity:cart.mandibular_fossa",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "cart.mandibular_fossa",
+    "cart.occipital_condyle",
+    "cart.head_of_mandible",
+    "lig.tmj_disc"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "cart.mandibular_fossa",
+   "depth": "core",
+   "id": "point_it.identity:cart.mandibular_fossa",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.head_of_mandible",
+   "depth": "core",
+   "id": "name_it.identity:cart.head_of_mandible",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "cart.head_of_mandible",
+    "cart.occipital_condyle",
+    "cart.mandibular_fossa",
+    "lig.tmj_disc"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "cart.head_of_mandible",
+   "depth": "core",
+   "id": "point_it.identity:cart.head_of_mandible",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.occipital_condyle",
+   "depth": "core",
+   "id": "name_it.identity:cart.occipital_condyle",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "cart.occipital_condyle",
+    "lig.tmj_disc",
+    "cart.head_of_mandible",
+    "cart.mandibular_fossa"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "cart.occipital_condyle",
+   "depth": "core",
+   "id": "point_it.identity:cart.occipital_condyle",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  }
+ ]
+}

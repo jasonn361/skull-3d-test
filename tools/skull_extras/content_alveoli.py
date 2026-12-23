@@ -5,7 +5,7 @@ SOURCES = [
      "url": "https://en.wikipedia.org/wiki/Dental_alveolus", "licence": "CC BY-SA 4.0", "use": "cite", "lang": "en"},
 ]
 
-_FACT = ('identity', 'Huyệt răng là các hốc trong mỏm huyệt răng (phần huyệt răng ở xương hàm dưới) chứa chân răng; dây chằng nha chu nối chân răng với thành huyệt.',
+_FACT = ('identity', 'Huyệt răng là các hốc trong mỏm huyệt răng (phần huyệt răng ở xương hàm dưới) chứa chân răng; dây chằng quanh răng nối chân răng với thành huyệt.',
          'The dental alveoli are the sockets in the alveolar process (the alveolar part of the mandible) that hold the roots of the teeth; the periodontal ligament joins each root to the wall of its socket.',
          ['wp-dental-alveolus', 'kh-periodontal-ligament'])
 ITEMS = {

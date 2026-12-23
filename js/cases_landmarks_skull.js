@@ -26,7 +26,8 @@ export async function runCases( app, { check, stage, out } ) {
   };
   test( 'skull landmarks: the feature initialises', !! feature );
   if ( ! feature ) return;
-  const base = new URL( app.section.landmarksUrl, document.baseURI );
+  // the skull by itself brings other members (the ear bones, ...): of the list, the skull's own file is the one tested here
+  const url = app.section.landmarksUrl, base = new URL( Array.isArray( url ) ? url.find( ( u ) => /\bskull\/landmarks\.json/.test( u ) ) : url, document.baseURI );
   const file = await fetch( base, { cache: 'no-cache' } ).then( ( r ) => r.json() ).catch( () => null );
   const entries = file?.landmarks || [];
   test( 'skull landmarks: landmarks.json lists entries and one regions file per level', entries.length > 0

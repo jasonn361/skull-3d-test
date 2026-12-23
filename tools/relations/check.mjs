@@ -9,7 +9,8 @@
 //     "còn gọi" or Latin): the same thing under another id. Give the row the app's id, or list the end under
 //     "wholes" in content/relation_types.json
 //   - "wholes" is not true: a whole no row names, a part the app does not have, a card that is not a group of the
-//     parts list with just these parts, a card with another name than the row, or a group card that is not used
+//     parts list with just these parts (and those the entry names under "without"), a card with another name than the
+//     row, or a group card that is not used
 //   - a row names bones it is not about: a joint row that would list every bone of a joint that many share ("rib V
 //     articulates with rib I"), its own bone, or a bone the pack has no name for; a muscle, a joint or a neighbour
 //     said of a whole group, which then stands on the card of every bone of it ("inserts on" all five metatarsals)
@@ -179,12 +180,13 @@ for ( const [ id, whole ] of Object.entries( wholes ) ) {
   const list = wholeParts( id );
   if ( whole.parts && ! whole.parts.length ) bad( at + ': "parts" is empty' );
   for ( const x of list ) if ( ! parts.has( x ) ) bad( at + ': the app has no part ' + x );
+  for ( const x of whole.without || [] ) if ( ! whole.card || list.includes( x ) ) bad( at + ': "without" names ' + x + ( whole.card ? ', which is one of its parts' : ', and it opens no card' ) );
   const names_ = [ entity?.names?.vi, entity?.names?.en ];
   if ( whole.card ) {
     usedAsWhole.add( whole.card );
     const group = groups.get( whole.card ), card = cards.get( whole.card );
     if ( ! group ) bad( at + ': ' + whole.card + ' is no group of a parts list' );
-    else if ( ! sameSet( group.parts, new Set( list.map( contentPartId ) ) ) ) bad( at + ': its parts are not those of ' + whole.card + ' in the parts list (there: ' + [ ...group.parts ].join( ', ' ) + ')' );
+    else if ( ! sameSet( group.parts, new Set( [ ...list, ...whole.without || [] ].map( contentPartId ) ) ) ) bad( at + ': its parts are not those of ' + whole.card + ' in the parts list (there: ' + [ ...group.parts ].join( ', ' ) + ')' );
     if ( ! card || ( card.type !== 'group' && card.type !== 'region' ) ) bad( at + ': ' + whole.card + ' has no group card to open' );
     const said = card?.names || group?.names || {};
     for ( const [ i, lang ] of [ 'vi', 'en' ].entries() ) if ( names_[ i ] && said[ lang ] && one( names_[ i ] ) !== one( said[ lang ] ) ) bad( at + ': the row says "' + names_[ i ] + '", the card it opens "' + said[ lang ] + '"' );

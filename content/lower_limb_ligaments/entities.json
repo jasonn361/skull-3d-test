@@ -580,8 +580,11 @@
    "id": "lig.anterior_talofibular",
    "layer": "ligament",
    "names": {
-    "vi": "dây chằng sên mác trước",
-    "en": "anterior talofibular ligament"
+    "vi": "dây chằng mác sên trước",
+    "en": "anterior talofibular ligament",
+    "vi_alt": [
+     "dây chằng sên mác trước"
+    ]
    },
    "vi_status": "checked"
   },
@@ -589,8 +592,11 @@
    "id": "lig.calcaneofibular",
    "layer": "ligament",
    "names": {
-    "vi": "dây chằng gót mác",
-    "en": "calcaneofibular ligament"
+    "vi": "dây chằng mác gót",
+    "en": "calcaneofibular ligament",
+    "vi_alt": [
+     "dây chằng gót mác"
+    ]
    },
    "vi_status": "checked"
   },
@@ -598,8 +604,11 @@
    "id": "lig.posterior_talofibular",
    "layer": "ligament",
    "names": {
-    "vi": "dây chằng sên mác sau",
-    "en": "posterior talofibular ligament"
+    "vi": "dây chằng mác sên sau",
+    "en": "posterior talofibular ligament",
+    "vi_alt": [
+     "dây chằng sên mác sau"
+    ]
    },
    "vi_status": "checked"
   },
@@ -616,8 +625,11 @@
    "id": "lig.long_plantar",
    "layer": "ligament",
    "names": {
-    "vi": "dây chằng dài ở gan chân",
-    "en": "long plantar ligament"
+    "vi": "dây chằng gan chân dài",
+    "en": "long plantar ligament",
+    "vi_alt": [
+     "dây chằng dài ở gan chân"
+    ]
    },
    "vi_status": "checked"
   },

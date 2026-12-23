@@ -1738,6 +1738,183 @@
    "neighbours": []
   },
   {
+   "id": "f.m.psoas_minor.o",
+   "about": "muscle.psoas_minor",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "text": {
+    "vi": "Nguyên ủy: thân đốt sống ngực XII, thân đốt sống thắt lưng I và đĩa gian đốt sống ở giữa.",
+    "en": "Origin: the bodies of T12 and L1 and the intervertebral disc between them."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-psoas-minor-muscle"
+    },
+    {
+     "ref": "elsevier-psoas-minor"
+    },
+    {
+     "ref": "wp-psoas-minor"
+    },
+    {
+     "ref": "folia-2024-psoas-minor"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_minor.i",
+   "about": "muscle.psoas_minor",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "text": {
+    "vi": "Bám tận: đường lược xương mu và gò chậu mu của xương chậu.",
+    "en": "Insertion: the pecten pubis and the iliopubic eminence of the hip bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-psoas-minor-muscle"
+    },
+    {
+     "ref": "elsevier-psoas-minor"
+    },
+    {
+     "ref": "wp-psoas-minor"
+    },
+    {
+     "ref": "folia-2024-psoas-minor"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_minor.a",
+   "about": "muscle.psoas_minor",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "text": {
+    "vi": "Động tác: góp phần gấp thân ra trước, lực yếu.",
+    "en": "Action: helps bend the trunk forward, weakly."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-psoas-minor-muscle"
+    },
+    {
+     "ref": "wp-psoas-minor"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_minor.n",
+   "about": "muscle.psoas_minor",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "text": {
+    "vi": "Thần kinh: nhánh trước thần kinh thắt lưng I (L1).",
+    "en": "Nerve: anterior ramus of the first lumbar nerve (L1)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-psoas-minor-muscle"
+    },
+    {
+     "ref": "elsevier-psoas-minor"
+    },
+    {
+     "ref": "tma-posterior-abdominal-wall"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_minor.b",
+   "about": "muscle.psoas_minor",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "text": {
+    "vi": "Mạch máu: chủ yếu các động mạch thắt lưng.",
+    "en": "Blood supply: mainly the lumbar arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-psoas-minor-muscle"
+    },
+    {
+     "ref": "elsevier-psoas-minor"
+    },
+    {
+     "ref": "rp-psoas-minor"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.psoas_minor.v",
+   "about": "muscle.psoas_minor",
+   "kind": "variant",
+   "relation": null,
+   "object": {
+    "vi": "cơ thắt lưng bé",
+    "en": "psoas minor"
+   },
+   "text": {
+    "vi": "Cơ này thường không có: các nghiên cứu chỉ gặp ở khoảng 40–60% số người.",
+    "en": "It is often absent: studies found it in only about 40 to 60% of people."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "folia-2024-psoas-minor"
+    },
+    {
+     "ref": "pmc-5991928"
+    },
+    {
+     "ref": "tma-posterior-abdominal-wall"
+    },
+    {
+     "ref": "wp-psoas-minor"
+    }
+   ],
+   "neighbours": []
+  },
+  {
    "id": "f.m.sartorius.o",
    "about": "muscle.sartorius",
    "kind": "attachment",
@@ -2302,6 +2479,177 @@
     },
     {
      "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.articularis_genus.o",
+   "about": "muscle.articularis_genus",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa.",
+    "en": "Origin: the front of the lower part of the femoral shaft, beneath vastus intermedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "rp-articularis-genu"
+    },
+    {
+     "ref": "pmc-6133144"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.articularis_genus.i",
+   "about": "muscle.articularis_genus",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "text": {
+    "vi": "Bám tận: bao khớp gối, tại túi hoạt dịch trên xương bánh chè.",
+    "en": "Insertion: the capsule of the knee joint at the suprapatellar bursa, above the patella."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "pmc-6133144"
+    },
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "rp-articularis-genu"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.articularis_genus.a",
+   "about": "muscle.articularis_genus",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "text": {
+    "vi": "Động tác: kéo túi hoạt dịch trên xương bánh chè lên trên khi duỗi gối.",
+    "en": "Action: pulls the suprapatellar bursa upwards when the knee extends."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.articularis_genus.n",
+   "about": "muscle.articularis_genus",
+   "kind": "innervation",
+   "relation": null,
+   "object": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh đùi.",
+    "en": "Nerve: femoral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "pmc-6133144"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.articularis_genus.b",
+   "about": "muscle.articularis_genus",
+   "kind": "blood_supply",
+   "relation": null,
+   "object": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "text": {
+    "vi": "Mạch máu: các nhánh của động mạch đùi.",
+    "en": "Blood supply: branches of the femoral artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.articularis_genus.s",
+   "about": "muscle.articularis_genus",
+   "kind": "structure",
+   "relation": null,
+   "object": {
+    "vi": "cơ khớp gối",
+    "en": "articularis genus"
+   },
+   "text": {
+    "vi": "Cơ gồm vài bó nhỏ, dẹt; đôi khi các bó này dính liền với cơ rộng giữa.",
+    "en": "It is made of several small, flat bundles, sometimes joined to vastus intermedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "pmc-6133144"
+    },
+    {
+     "ref": "rp-articularis-genu"
     }
    ],
    "neighbours": []
@@ -4680,7 +5028,7 @@
     "en": "gastrocnemius"
    },
    "text": {
-    "vi": "Mạch máu: các động mạch cơ bụng chân, nhánh của động mạch khoeo.",
+    "vi": "Mạch máu: các động mạch bụng chân, nhánh của động mạch khoeo.",
     "en": "Blood supply: sural arteries, branches of the popliteal artery."
    },
    "depth": "core",
@@ -5047,7 +5395,7 @@
     "en": "plantaris"
    },
    "text": {
-    "vi": "Mạch máu: các động mạch cơ bụng chân, nhánh của động mạch khoeo.",
+    "vi": "Mạch máu: các động mạch bụng chân, nhánh của động mạch khoeo.",
     "en": "Blood supply: sural arteries, branches of the popliteal artery."
    },
    "depth": "core",
@@ -5902,7 +6250,7 @@
    "kind": "attachment",
    "relation": "origin",
    "object": {
-    "vi": "cơ giạng ngón chân cái",
+    "vi": "cơ dạng ngón chân cái",
     "en": "abductor hallucis"
    },
    "text": {
@@ -5936,7 +6284,7 @@
    "kind": "attachment",
    "relation": "insertion",
    "object": {
-    "vi": "cơ giạng ngón chân cái",
+    "vi": "cơ dạng ngón chân cái",
     "en": "abductor hallucis"
    },
    "text": {
@@ -5961,7 +6309,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "cơ giạng ngón chân cái",
+    "vi": "cơ dạng ngón chân cái",
     "en": "abductor hallucis"
    },
    "text": {
@@ -5986,7 +6334,7 @@
    "kind": "innervation",
    "relation": null,
    "object": {
-    "vi": "cơ giạng ngón chân cái",
+    "vi": "cơ dạng ngón chân cái",
     "en": "abductor hallucis"
    },
    "text": {
@@ -6011,7 +6359,7 @@
    "kind": "blood_supply",
    "relation": null,
    "object": {
-    "vi": "cơ giạng ngón chân cái",
+    "vi": "cơ dạng ngón chân cái",
     "en": "abductor hallucis"
    },
    "text": {
@@ -6170,7 +6518,7 @@
    "kind": "attachment",
    "relation": "origin",
    "object": {
-    "vi": "cơ giạng ngón chân út",
+    "vi": "cơ dạng ngón chân út",
     "en": "abductor digiti minimi"
    },
    "text": {
@@ -6204,7 +6552,7 @@
    "kind": "attachment",
    "relation": "insertion",
    "object": {
-    "vi": "cơ giạng ngón chân út",
+    "vi": "cơ dạng ngón chân út",
     "en": "abductor digiti minimi"
    },
    "text": {
@@ -6229,7 +6577,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "cơ giạng ngón chân út",
+    "vi": "cơ dạng ngón chân út",
     "en": "abductor digiti minimi"
    },
    "text": {
@@ -6254,7 +6602,7 @@
    "kind": "innervation",
    "relation": null,
    "object": {
-    "vi": "cơ giạng ngón chân út",
+    "vi": "cơ dạng ngón chân út",
     "en": "abductor digiti minimi"
    },
    "text": {
@@ -6279,7 +6627,7 @@
    "kind": "blood_supply",
    "relation": null,
    "object": {
-    "vi": "cơ giạng ngón chân út",
+    "vi": "cơ dạng ngón chân út",
     "en": "abductor digiti minimi"
    },
    "text": {
@@ -6573,26 +6921,17 @@
     "en": "flexor hallucis brevis"
    },
    "text": {
-    "vi": "Nguyên ủy: mặt gan chân xương hộp và xương chêm ngoài.",
-    "en": "Origin: the plantar surfaces of the cuboid and lateral cuneiform."
+    "vi": "Nguyên ủy: mặt gan chân của ba xương chêm (trong, giữa, ngoài) và dây chằng gót hộp gan chân.",
+    "en": "Origin: the plantar surfaces of the three cuneiforms (medial, intermediate, lateral) and the plantar calcaneocuboid ligament."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-foot-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "openstax-ap2e-lower-limb-muscles"
-    },
-    {
-     "ref": "wp-cuneiform"
-    },
-    {
-     "ref": "tma-foot-bones"
-    },
-    {
-     "ref": "wp-cuboid"
+     "ref": "wp-flexor-hallucis-brevis"
     }
    ],
    "neighbours": []
@@ -6707,20 +7046,17 @@
     "en": "adductor hallucis"
    },
    "text": {
-    "vi": "Nguyên ủy: đầu chéo: nền xương đốt bàn chân II–IV; đầu ngang: dây chằng các khớp bàn ngón.",
-    "en": "Origin: oblique head: bases of metatarsals 2–4; transverse head: the ligaments of the metatarsophalangeal joints."
+    "vi": "Nguyên ủy: đầu chéo: xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang: các khớp đốt bàn chân – đốt ngón chân III đến V.",
+    "en": "Origin: oblique head: the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; transverse head: the metatarsophalangeal joints of toes 3 to 5."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-foot-muscles"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
-     "ref": "openstax-ap2e-lower-limb-muscles"
-    },
-    {
-     "ref": "wp-list-skeletal-muscles"
+     "ref": "tyh-co-cang-chan-ban-chan"
     }
    ],
    "neighbours": []
@@ -6835,23 +7171,14 @@
     "en": "flexor digiti minimi brevis"
    },
    "text": {
-    "vi": "Nguyên ủy: nền xương đốt bàn chân V.",
-    "en": "Origin: the base of the fifth metatarsal."
+    "vi": "Nguyên ủy: lồi củ xương hộp và nền xương đốt bàn chân V.",
+    "en": "Origin: the tuberosity of the cuboid and the base of the fifth metatarsal."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "tma-foot-muscles"
-    },
-    {
-     "ref": "openstax-ap2e-lower-limb-muscles"
-    },
-    {
-     "ref": "wp-list-skeletal-muscles"
-    },
-    {
-     "ref": "wp-fifth-metatarsal"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-cang-chan-ban-chan"
@@ -7214,6 +7541,817 @@
     },
     {
      "ref": "ttuhsc-leg-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadriceps_tendon.o",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gân chung của cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.",
+    "en": "Origin: the joined tendons of rectus femoris, vastus lateralis, vastus medialis and vastus intermedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-quadriceps-tendon"
+    }
+   ],
+   "neighbours": [],
+   "bones": []
+  },
+  {
+   "id": "f.m.quadriceps_tendon.i",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Bám tận: nền xương bánh chè.",
+    "en": "Insertion: the base of the patella."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-patella"
+    },
+    {
+     "ref": "kh-patella"
+    },
+    {
+     "ref": "wp-patella"
+    },
+    {
+     "ref": "wp-quadriceps-tendon"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "patella.base"
+   ]
+  },
+  {
+   "id": "f.m.quadriceps_tendon.a",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Chức năng: truyền lực kéo của cơ tứ đầu đùi tới xương bánh chè, làm duỗi cẳng chân tại khớp gối.",
+    "en": "Function: carries the pull of the quadriceps to the patella, extending the knee."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-anterior-thigh"
+    },
+    {
+     "ref": "wp-quadriceps-tendon"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadriceps_tendon.continues",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Dưới xương bánh chè, gân tiếp tục thành dây chằng bánh chè, tới lồi củ chày.",
+    "en": "Below the patella it continues as the patellar ligament, to the tibial tuberosity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-patellar-tendon"
+    },
+    {
+     "ref": "tma-knee-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadriceps_tendon.layers",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "structure",
+   "relation": null,
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Gân có thể chia làm ba lớp: lớp nông là gân cơ thẳng đùi, lớp giữa là gân cơ rộng trong và cơ rộng ngoài, lớp sâu là gân cơ rộng giữa.",
+    "en": "It can be divided into three layers: rectus femoris in front, vastus medialis and vastus lateralis in the middle, vastus intermedius at the back."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "fsm-knee-extensor-mechanism"
+    },
+    {
+     "ref": "waligora-2009-quadriceps-tendon"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadriceps_tendon.sides",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Một số sợi của cơ rộng trong và cơ rộng ngoài đi dọc hai bờ xương bánh chè, tạo thành mạc giữ bánh chè trong và ngoài.",
+    "en": "Some fibres of vastus medialis and vastus lateralis run down beside the patella and form the medial and lateral patellar retinacula."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-patellar-tendon"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.quadriceps_tendon.rupture",
+   "about": "muscle.quadriceps_tendon",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "gân cơ tứ đầu đùi",
+    "en": "quadriceps tendon"
+   },
+   "text": {
+    "vi": "Đứt hoàn toàn gân cơ tứ đầu đùi: không duỗi được khớp gối; hay gặp hơn sau 40 tuổi.",
+    "en": "Complete rupture of the quadriceps tendon: the knee cannot be extended; more common after the age of 40."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "sp-quadriceps-tendon-rupture"
+    },
+    {
+     "ref": "fsm-knee-extensor-mechanism"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_extensor_retinaculum.attachments",
+   "about": "muscle.superior_extensor_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ gân duỗi trên",
+    "en": "superior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: bắc ngang từ bờ trước xương mác sang bờ trước xương chày, ở đầu dưới hai xương, ngay trên khớp cổ chân.",
+    "en": "Attachments: stretches from the front border of the fibula to the front border of the tibia at their lower ends, just above the ankle joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "kh-fascias-leg-foot"
+    },
+    {
+     "ref": "els-superior-extensor-retinaculum"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "tibia.anterior_border",
+    "fibula"
+   ]
+  },
+  {
+   "id": "f.m.superior_extensor_retinaculum.beneath",
+   "about": "muscle.superior_extensor_retinaculum",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân duỗi trên",
+    "en": "superior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Đi dưới mạc, từ trong ra ngoài: gân cơ chày trước, gân cơ duỗi ngón chân cái dài, bó mạch chày trước, thần kinh mác sâu, gân cơ duỗi các ngón chân dài và cơ mác ba.",
+    "en": "Beneath it, from medial to lateral: the tendons of tibialis anterior and extensor hallucis longus, the anterior tibial vessels, the deep fibular nerve, and the tendons of extensor digitorum longus and fibularis tertius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-superior-extensor-retinaculum"
+    },
+    {
+     "ref": "wp-superior-extensor-retinaculum"
+    },
+    {
+     "ref": "wp-anatomy-mnemonics"
+    },
+    {
+     "ref": "knowmedge-anterior-leg"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_extensor_retinaculum.function",
+   "about": "muscle.superior_extensor_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân duỗi trên",
+    "en": "superior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ các gân duỗi sát cổ chân, không bật ra trước khi gấp mu chân.",
+    "en": "Function: holds the extensor tendons against the ankle and keeps them from bowstringing forwards in dorsiflexion."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-fascias-leg-foot"
+    },
+    {
+     "ref": "els-superior-extensor-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_extensor_retinaculum.superficial_fibular_nerve",
+   "about": "muscle.superior_extensor_retinaculum",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân duỗi trên",
+    "en": "superior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Thần kinh mác nông đi phía trước mạc này, không đi bên dưới.",
+    "en": "The superficial fibular nerve passes in front of it, not beneath it."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-superior-extensor-retinaculum"
+    },
+    {
+     "ref": "rp-extensor-retinaculum-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_extensor_retinaculum.attachments",
+   "about": "muscle.inferior_extensor_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ gân duỗi dưới",
+    "en": "inferior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: hình chữ Y. Cuống bám ở phía ngoài vào mặt trên xương gót; nhánh trên bám vào mắt cá trong; nhánh dưới đi tới cân gan chân ở bờ trong bàn chân.",
+    "en": "Attachments: Y-shaped. The stem is fixed laterally to the upper surface of the calcaneus; the upper limb is fixed to the medial malleolus; the lower limb runs to the plantar aponeurosis at the medial border of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "wp-inferior-extensor-retinaculum"
+    },
+    {
+     "ref": "els-inferior-extensor-retinaculum"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "calcaneus",
+    "tibia.medial_malleolus"
+   ]
+  },
+  {
+   "id": "f.m.inferior_extensor_retinaculum.beneath",
+   "about": "muscle.inferior_extensor_retinaculum",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân duỗi dưới",
+    "en": "inferior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Đi dưới mạc: gân cơ chày trước, gân cơ duỗi ngón chân cái dài, gân cơ duỗi các ngón chân dài, gân cơ mác ba và thần kinh mác sâu.",
+    "en": "Beneath it: the tendons of tibialis anterior, extensor hallucis longus, extensor digitorum longus and fibularis tertius, and the deep fibular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-inferior-extensor-retinaculum"
+    },
+    {
+     "ref": "rp-extensor-retinaculum-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_extensor_retinaculum.function",
+   "about": "muscle.inferior_extensor_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân duỗi dưới",
+    "en": "inferior extensor retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: cùng mạc giữ gân duỗi trên giữ các gân duỗi sát cổ chân khi gấp mu chân.",
+    "en": "Function: with the superior extensor retinaculum, holds the extensor tendons against the ankle in dorsiflexion."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-fascias-leg-foot"
+    },
+    {
+     "ref": "els-inferior-extensor-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_fibular_retinaculum.attachments",
+   "about": "muscle.superior_fibular_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ các cơ mác trên",
+    "en": "superior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: từ mắt cá ngoài đi xuống dưới và ra sau, tới mặt ngoài xương gót.",
+    "en": "Attachments: from the lateral malleolus downwards and backwards to the lateral surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-superior-fibular-retinaculum"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "fibula.lateral_malleolus",
+    "calcaneus"
+   ]
+  },
+  {
+   "id": "f.m.superior_fibular_retinaculum.beneath",
+   "about": "muscle.superior_fibular_retinaculum",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ các cơ mác trên",
+    "en": "superior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Đi dưới mạc: gân cơ mác dài và gân cơ mác ngắn.",
+    "en": "Beneath it: the tendons of fibularis longus and fibularis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-superior-fibular-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.superior_fibular_retinaculum.function",
+   "about": "muscle.superior_fibular_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ các cơ mác trên",
+    "en": "superior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ hai gân cơ mác sát mặt ngoài cổ chân, ở phía sau mắt cá ngoài.",
+    "en": "Function: holds the two fibular tendons against the outer side of the ankle, behind the lateral malleolus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-superior-fibular-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_fibular_retinaculum.attachments",
+   "about": "muscle.inferior_fibular_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ các cơ mác dưới",
+    "en": "inferior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Chỗ bám: phía trước nối tiếp mạc giữ gân duỗi dưới; phía sau bám vào mặt ngoài xương gót.",
+    "en": "Attachments: in front it continues the inferior extensor retinaculum; behind it is fixed to the lateral surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-inferior-fibular-retinaculum"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "calcaneus"
+   ]
+  },
+  {
+   "id": "f.m.inferior_fibular_retinaculum.beneath",
+   "about": "muscle.inferior_fibular_retinaculum",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ các cơ mác dưới",
+    "en": "inferior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Đi dưới mạc: gân cơ mác dài và gân cơ mác ngắn.",
+    "en": "Beneath it: the tendons of fibularis longus and fibularis brevis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-inferior-fibular-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_fibular_retinaculum.function",
+   "about": "muscle.inferior_fibular_retinaculum",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ các cơ mác dưới",
+    "en": "inferior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Chức năng: giữ hai gân cơ mác sát mặt ngoài xương gót.",
+    "en": "Function: holds the two fibular tendons against the lateral surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-inferior-fibular-retinaculum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.inferior_fibular_retinaculum.trochlea",
+   "about": "muscle.inferior_fibular_retinaculum",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ các cơ mác dưới",
+    "en": "inferior fibular retinaculum"
+   },
+   "text": {
+    "vi": "Một số sợi bám vào ròng rọc mác, ngăn cách gân cơ mác ngắn ở trên với gân cơ mác dài ở dưới.",
+    "en": "Some of its fibres are fixed to the fibular trochlea and separate the tendon of fibularis brevis above from that of fibularis longus below."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-fibular-retinacula"
+    },
+    {
+     "ref": "els-inferior-fibular-retinaculum"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "calcaneus.fibular_trochlea"
+   ]
+  },
+  {
+   "id": "f.m.flexor_retinaculum_foot.attachments",
+   "about": "muscle.flexor_retinaculum_foot",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the foot"
+   },
+   "text": {
+    "vi": "Chỗ bám: từ mắt cá trong đi xuống dưới và ra sau, tới mặt trong xương gót.",
+    "en": "Attachments: from the medial malleolus downwards and backwards to the medial surface of the calcaneus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "tma-tarsal-tunnel"
+    },
+    {
+     "ref": "wp-flexor-retinaculum-foot"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "tibia.medial_malleolus",
+    "calcaneus"
+   ]
+  },
+  {
+   "id": "f.m.flexor_retinaculum_foot.beneath",
+   "about": "muscle.flexor_retinaculum_foot",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the foot"
+   },
+   "text": {
+    "vi": "Đi dưới mạc, trong ống cổ chân, từ trước ra sau: gân cơ chày sau, gân cơ gấp các ngón chân dài, bó mạch chày sau, thần kinh chày và gân cơ gấp ngón chân cái dài.",
+    "en": "Beneath it, in the tarsal tunnel, from front to back: the tendons of tibialis posterior and flexor digitorum longus, the posterior tibial vessels, the tibial nerve and the tendon of flexor hallucis longus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tarsal-tunnel"
+    },
+    {
+     "ref": "wp-tarsal-tunnel"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_retinaculum_foot.function",
+   "about": "muscle.flexor_retinaculum_foot",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the foot"
+   },
+   "text": {
+    "vi": "Chức năng: giữ các gân gấp ở phía sau mắt cá trong; cùng các xương tạo thành ống cổ chân.",
+    "en": "Function: holds the flexor tendons behind the medial malleolus and forms the roof of the tarsal tunnel."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    },
+    {
+     "ref": "tma-tarsal-tunnel"
+    },
+    {
+     "ref": "wp-tarsal-tunnel"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.flexor_retinaculum_foot.tarsal_tunnel_syndrome",
+   "about": "muscle.flexor_retinaculum_foot",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "mạc giữ gân gấp",
+    "en": "flexor retinaculum of the foot"
+   },
+   "text": {
+    "vi": "Hội chứng ống cổ chân: thần kinh chày bị chèn ép dưới mạc này, gây đau và tê gan chân.",
+    "en": "Tarsal tunnel syndrome: the tibial nerve is compressed beneath it, with pain and numbness in the sole."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tarsal-tunnel"
+    },
+    {
+     "ref": "wp-flexor-retinaculum-foot"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_aponeurosis.attachments",
+   "about": "muscle.plantar_aponeurosis",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "cân gan chân",
+    "en": "plantar aponeurosis"
+   },
+   "text": {
+    "vi": "Chỗ bám: phía sau vào mỏm trong ụ gót; phía trước chia thành năm dải tới năm ngón chân, tận hết ở bao xơ của các gân gấp.",
+    "en": "Attachments: behind, the medial process of the calcaneal tuberosity; in front it divides into five bands, one to each toe, which end in the fibrous sheaths of the flexor tendons."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-plantar-aponeurosis"
+    },
+    {
+     "ref": "wp-plantar-fascia"
+    },
+    {
+     "ref": "tyh-co-cang-chan-ban-chan"
+    }
+   ],
+   "neighbours": [],
+   "bones": [
+    "calcaneus.medial_process"
+   ]
+  },
+  {
+   "id": "f.m.plantar_aponeurosis.function",
+   "about": "muscle.plantar_aponeurosis",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "cân gan chân",
+    "en": "plantar aponeurosis"
+   },
+   "text": {
+    "vi": "Chức năng: nâng đỡ các vòm dọc của bàn chân.",
+    "en": "Function: supports the longitudinal arches of the foot."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-foot-arches"
+    },
+    {
+     "ref": "els-plantar-aponeurosis"
+    },
+    {
+     "ref": "wp-plantar-fascia"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_aponeurosis.compartments",
+   "about": "muscle.plantar_aponeurosis",
+   "kind": "course",
+   "relation": null,
+   "object": {
+    "vi": "cân gan chân",
+    "en": "plantar aponeurosis"
+   },
+   "text": {
+    "vi": "Cùng hai vách gian cơ trong và ngoài, cân gan chân chia gan chân thành ba ô cơ.",
+    "en": "With the medial and lateral intermuscular septa it divides the sole into three compartments."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "els-plantar-aponeurosis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.m.plantar_aponeurosis.plantar_fasciitis",
+   "about": "muscle.plantar_aponeurosis",
+   "kind": "clinical",
+   "relation": null,
+   "object": {
+    "vi": "cân gan chân",
+    "en": "plantar aponeurosis"
+   },
+   "text": {
+    "vi": "Viêm cân gan chân: gây đau ở gót chân.",
+    "en": "Plantar fasciitis: inflammation of the plantar aponeurosis, with pain at the heel."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-fascias-leg-foot"
+    },
+    {
+     "ref": "wp-plantar-fascia"
     }
    ],
    "neighbours": []

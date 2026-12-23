@@ -5,7 +5,8 @@ import { fold, NAME_PROMPTS } from './questions.js';
 import { openStore } from './store.js';
 import { filterQuestions, shortDate } from './progress.js';
 import { addDays } from './review.js';
-import { fill, t, textIn } from './i18n.js';
+import { fill, nameOf, t, textIn } from './i18n.js';
+import { answerLine } from './exam.js';
 
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
 async function until( ready, limit = 8000 ) {
@@ -480,6 +481,16 @@ async function passExam( app, f, original, { check, stage, out } ) {
     const right = Number( ( score.match( /\d+/ ) || [ - 1 ] )[ 0 ] );
     res.end = { score, rows, answered, skipped };
     check( 'exam: at the end a score and the list of misses and unanswered questions', !! result && rows === 20 - right && result.querySelectorAll( '.rv-misses li.skipped' ).length === skipped, JSON.stringify( res.end ) );
+    // the answer listed for a question left out is its right option, never the item it asked about (2026-12-22: "The acromion
+    // articulates with …" listed "acromion", and a number question its raw id)
+    const wrongLine = [];
+    for ( const q of f.engine.q.values() ) {
+      const v = [ 'mcq', 'name_it', 'fill', 'point_it' ].includes( q.kind ) && f.engine.view( q, {} );
+      if ( ! v ) continue;
+      const want = f.engine.rightOf( q ).map( ( key ) => ( v.template === 'number' && v.kind === 'fill' ? key : nameOf( f.engine.answerName( q.id, key ) ) || key ) ).join( ', ' );
+      if ( answerLine( f.engine, v, null ) !== want ) wrongLine.push( q.id );
+    }
+    check( 'exam: a question left out is listed with its own right answer', ! wrongLine.length, wrongLine.length + ' ' + wrongLine.slice( 0, 4 ).join( ', ' ) );
     const srcs = {};
     for ( const r of mem.all() ) for ( const e of r.events || [] ) srcs[ e.src ] = ( srcs[ e.src ] || 0 ) + 1;
     check( 'exam: each answer is stored with src exam, a skipped question stores nothing', srcs.exam === answered && Object.keys( srcs ).length === 1, JSON.stringify( srcs ) );
@@ -626,12 +637,12 @@ async function namedHighlight( app, f, { check, stage, out } ) {
   check( 'name it: no tooth or group of teeth is asked as a bone', ! asBone.length, asBone.slice( 0, 5 ).join( ' ' ) );
   // only a bone is asked as a bone, and each kind's wording goes only to parts of that kind
   // (2026-12-22: a cartilage, a muscle, a ligament and a nerve were asked as "which bone").
-  // What a part is comes from the model's manifest here (its layer; a tooth by its material), not
+  // What a part is comes from the model's manifest here (its layer; a tooth by its material, a joint's cartilage by its class), not
   // from the engine's own answer; a group is judged by every member.
   const WORD = { q_name_it_bone: 'bone', q_name_it_group: 'bone', q_name_it_tooth: 'tooth', q_name_it_teeth: 'tooth', q_name_it_cartilage: 'cartilage', q_name_it_cartilages: 'cartilage',
     q_name_it_muscle: 'muscle', q_name_it_ligament: 'ligament', q_name_it_nerve: 'nerve', q_name_it_vessel: 'vessel' };
   const isA = new Map();
-  for ( const p of app.manifest?.parts || [] ) { const id = p.id.replace( /_[rl]$/, '' ); if ( ! isA.has( id ) ) isA.set( id, p.material === 'tooth' ? 'tooth' : p.layer || 'bone' ); }
+  for ( const p of app.manifest?.parts || [] ) { const id = p.id.replace( /_[rl]$/, '' ); if ( ! isA.has( id ) ) isA.set( id, p.material === 'tooth' ? 'tooth' : p.class === 'joint_cartilage' ? 'cartilage' : p.layer || 'bone' ); }
   const partIs = ( part ) => ( isA.has( part ) ? isA.get( part ) : isA.get( String( part ).replace( /_[rl]$/, '' ) ) );
   // And the wording never gives the answer away: with choices, another choice is of the named kind
   // too ("which cartilages" above three groups of ribs would leave one answer); with one proposed
@@ -822,7 +833,7 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
   const c = clock();
   const mem = await openStore( { backend: 'memory', now: c.now } );
   f.useStore( mem, { now: c.now } );
-  const wide = matchMedia( '(min-width: 900px) and (min-aspect-ratio: 1/1)' ).matches;
+  const wide = matchMedia( app.WIDE ).matches;
   try {
     if ( ! f.open ) f.openPanel();
     f.renderStart();
@@ -842,8 +853,11 @@ async function passDashBack( app, f, original, { check, stage, out } ) {
     if ( ! wide ) {
       const backH = f.panel.getBoundingClientRect().height;
       res.heights = { dashH, askH, backH };
-      check( 'dash back: upright, the sheet is back to its dashboard height (taller than during questions)', backH > askH + 20 && Math.abs( backH - dashH ) < 2, JSON.stringify( res.heights ) );
+      check( 'dash back: upright, the sheet is back to its dashboard height', Math.abs( backH - dashH ) < 2, JSON.stringify( res.heights ) );
     }
+    // (redesign) a question fills the screen: the panel over all of it, the rail and the layers put away; the dashboard brings them back
+    res.focus = { askH, H: window.innerHeight, rail: getComputedStyle( document.getElementById( 'rail' ) ).visibility, on: document.body.classList.contains( 'rv-focus' ) };
+    check( 'dash back: a question fills the screen; on the dashboard the rail is back', Math.abs( askH - window.innerHeight ) < 2 && ! res.focus.on && res.focus.rail === 'visible', JSON.stringify( res.focus ) );
     let before = todayN();
     // the quick quiz, finished; answer review from its result, then back
     click( document.getElementById( 'dash-quick' ) );

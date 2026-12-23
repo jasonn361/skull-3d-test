@@ -633,7 +633,7 @@
    "about": "nerve.medial_plantar",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh gan chân trong vận động cơ giạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, cảm giác da phần trong gan chân.",
+    "vi": "Thần kinh gan chân trong vận động cơ dạng ngón chân cái, cơ gấp các ngón chân ngắn, cơ gấp ngón chân cái ngắn và cơ giun thứ nhất, cảm giác da phần trong gan chân.",
     "en": "The medial plantar nerve supplies abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical, and the skin of the medial sole."
    },
    "depth": "core",
@@ -671,7 +671,7 @@
    "about": "nerve.lateral_plantar",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ giạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, cảm giác da phần ngoài gan chân và ngón út.",
+    "vi": "Thần kinh gan chân ngoài vận động cơ vuông gan chân, cơ dạng ngón chân út, cơ gấp ngón chân út ngắn, cơ khép ngón chân cái, các cơ gian cốt và ba cơ giun ngoài, cảm giác da phần ngoài gan chân và ngón út.",
     "en": "The lateral plantar nerve supplies quadratus plantae, abductor digiti minimi, flexor digiti minimi brevis, adductor hallucis, the interossei and the lateral three lumbricals, and the skin of the lateral sole and the little toe."
    },
    "depth": "core",
@@ -1738,7 +1738,7 @@
    "about": "nerve.medial_plantar",
    "kind": "innervation",
    "text": {
-    "vi": "Thần kinh gan chân trong chi phối vận động cơ giạng ngón chân cái.",
+    "vi": "Thần kinh gan chân trong chi phối vận động cơ dạng ngón chân cái.",
     "en": "The medial plantar nerve supplies abductor hallucis."
    },
    "depth": "core",
@@ -1838,7 +1838,7 @@
    "about": "nerve.lateral_plantar",
    "kind": "innervation",
    "text": {
-    "vi": "Thần kinh gan chân ngoài chi phối vận động cơ giạng ngón chân út.",
+    "vi": "Thần kinh gan chân ngoài chi phối vận động cơ dạng ngón chân út.",
     "en": "The lateral plantar nerve supplies abductor digiti minimi."
    },
    "depth": "core",
@@ -1977,7 +1977,7 @@
    "about": "nerve.pudendal.ischial_spine",
    "kind": "course",
    "text": {
-    "vi": "Thần kinh thẹn ra khỏi chậu hông qua lỗ ngồi lớn, vòng quanh gai ngồi và dây chằng cùng gai rồi vào lại qua lỗ ngồi bé.",
+    "vi": "Thần kinh thẹn ra khỏi chậu hông qua lỗ ngồi lớn, vòng quanh gai ngồi và dây chằng cùng gai ngồi rồi vào lại qua lỗ ngồi bé.",
     "en": "The pudendal nerve leaves the pelvis through the greater sciatic foramen, passes around the ischial spine and sacrospinous ligament, and re-enters through the lesser sciatic foramen."
    },
    "depth": "core",

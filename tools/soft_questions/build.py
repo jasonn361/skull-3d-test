@@ -254,6 +254,11 @@ def build(rid, only_print=False, keep=False):
             out.append(q)
             have.add(q['id'])
 
+    def row(l):
+        """places of one row on a part (compartment_3, band_2): the name of the row and the number in it; 0: not in a row"""
+        m = re.fullmatch(r'(?!attachment_)(\w+)_(\d+)', l.rsplit('.', 1)[1])
+        return (m[1], int(m[2])) if m else ('', 0)
+
     def nearest(e, pool, k):
         return sorted([x for x in pool if x != e], key=lambda x: (float(np.linalg.norm(centre[x] - centre[e])), x))[:k]
 
@@ -269,6 +274,7 @@ def build(rid, only_print=False, keep=False):
         for l in lm.get(e, []):
             add({'item': l, 'depth': C[l].get('depth', 'core'), 'id': 'point_it.identity:' + l, 'kind': 'point_it', 'template': 'identity', 'facts': []})
             own = [x for x in lm[e] if x != l and C[x]['names']['vi'] != C[l]['names']['vi']]
+            own.sort(key=lambda x: (row(x)[0] != row(l)[0], abs(row(x)[1] - row(l)[1])) if row(l)[1] else (row(x)[1] > 0, 0))     # (the third compartment beside the second and the fourth)
             kind = l.rsplit('.', 1)[1]
             near = [f'{x}.{kind}' for x in nearest(e, [x for x in ents if f'{x}.{kind}' in C], 6)]
             if l in lpos:

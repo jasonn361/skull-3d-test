@@ -9,7 +9,7 @@ import { compareHlc } from './review.js';
 import { SECTIONS, REGISTRY, sectionFromRegion, sectionWithLayer, homeOf, holds, secAlias } from './sections.js';
 import { fold } from './tree.js';
 import { addSectionText, fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { notice } from './ui.js';
+import { notice, leave } from './ui.js';
 const HOLD_MS = 500, HOLD_PX = 10; // a hold on a page's thumbnail (2026-12-16)
 import { canTakeStill, bytesUrl } from './still.js';
 import { openNotePage, openPage, livePages, makeThumb, readBlob, labelEntries, el, button, icon } from './note_page.js';
@@ -45,8 +45,9 @@ export function wideDiagram( h ) {
 // tree and notes but no entry of their own in the region list
 export function noteRegions() {
   const out = [];
-  for ( const s of SECTIONS.filter( ( x ) => ! x.members ) ) {
-    out.push( s );
+  for ( const s of SECTIONS.filter( ( x ) => ! x.members || x.base ) ) {
+    // (the skull brings the ear bones with it: here each has its own notes list)
+    out.push( s.base ? sectionFromRegion( REGISTRY.regions.find( ( r ) => r.id === s.id ), REGISTRY.regions, true ) : s );
     for ( const r of REGISTRY.regions || [] ) {
       if ( r.status !== 'member' || ! Array.isArray( r.layer_of ) || r.layer_of[ 0 ] !== s.id || r.members ) continue;
       let m = null;
@@ -633,7 +634,7 @@ class NotesFeature {
     if ( ! h ) return;
     this.hold = null;
     h.off();
-    h.menu.remove();
+    leave( h.menu ); // (redesign) with a short fade (js/ui.js)
     // (the click that ends a hold is skipped once; a menu closed another way leaves no skip behind)
     setTimeout( () => { if ( h.btn ) delete h.btn.dataset.held; }, 400 );
     if ( focusBack && h.btn.isConnected ) h.btn.focus( { preventScroll: true } );
@@ -1042,23 +1043,24 @@ class NotesFeature {
     b.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else this.openMyNotes(); } );
     document.querySelector( '#parts-drawer .drawer-head' ).append( b );
     this.myBtn = b;
-    // brief 12 C: My notes beside the section name too (2 taps to a note, was 4)
-    const brand = document.querySelector( '#topbar .brand' );
-    if ( brand ) {
-      const q = button( 'icon my-notes-quick', t( 'my_notes' ) );
+    // brief 12 C: My notes in one tap (2 taps to a note, was 4). Redesign: "Ghi chú" in the side
+    // rail, after the model's button (it stood beside the section's name); the list's own button
+    // above is kept for the code and not shown.
+    const model = document.getElementById( 'rail-model' );
+    if ( model ) {
+      const q = button( 'rail-btn my-notes-quick', t( 'my_notes' ) );
       q.id = 'my-notes-quick';
       q.setAttribute( 'aria-expanded', 'false' );
-      q.append( icon( 'notes', 20 ) );
+      q.append( icon( 'notes', 22 ), this.quickWord = el( 'span', 'rail-word', t( 'nav_notes' ) ) );
       q.addEventListener( 'click', () => { if ( this.my ) this.closeMyNotes( true ); else { this.openMyNotes( q ); } } );
-      brand.querySelector( '#title' )?.after( q );
-      brand.classList.add( 'has-quick' );
+      model.after( q );
       this.myQuick = q;
     }
     new MutationObserver( () => this.relabel() ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
   }
   relabel() {
     this.myWord.textContent = t( 'my_notes' );
-    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); }
+    if ( this.myQuick ) { this.myQuick.setAttribute( 'aria-label', t( 'my_notes' ) ); this.myQuick.title = t( 'my_notes' ); this.quickWord.textContent = t( 'nav_notes' ); }
     this.failKey = null; if ( this.fail ) this.syncFail();
     if ( this.saveWord ) { this.syncSaveRow(); this.loadWord.textContent = t( 'load_file' ); }
     if ( this.my ) this.fillMyNotes();
@@ -1066,14 +1068,19 @@ class NotesFeature {
   // the part ids of each section's tree, top group by top group: { id, names, groups: [ { names, parts } ] }
   async trees() {
     if ( this.treeData ) return this.treeData;
+    return this.treeJob || ( this.treeJob = this.readTrees().finally( () => { this.treeJob = null; } ) );
+  }
+  async readTrees() {
+    // (a region made of other regions has no notes of its own: its members' are theirs)
+    // The files are asked for together: one after the other, My notes stood empty for that long on a slow line.
+    const regions = noteRegions();
+    const files = await Promise.all( regions.map( async ( section ) => {
+      try { const r = section.treeUrl ? await fetch( section.treeUrl, { cache: 'no-cache' } ) : null; return r && r.ok ? await r.json() : null; } catch ( e ) { return null; }
+    } ) );
     const out = [];
     this.sets = new Map();
-    // (a region made of other regions has no notes of its own: its members' are theirs)
-    for ( const section of noteRegions() ) {
-      let data = null;
-      try {
-        if ( section.treeUrl ) { const r = await fetch( section.treeUrl, { cache: 'no-cache' } ); if ( r.ok ) data = await r.json(); }
-      } catch ( e ) { data = null; }
+    for ( const [ i, section ] of regions.entries() ) {
+      const data = files[ i ];
       // (a layer's region has no name in the region list: its tree's name heads its notes)
       if ( data && data.label && typeof data.label === 'object' && t( section.labelKey ) === section.labelKey ) addSectionText( section.labelKey, data.label );
       const groups = [];
@@ -1141,6 +1148,12 @@ class NotesFeature {
     const body = el( 'div', 'my-notes-body' );
     panel.append( head, find, body );
     $( 'app' ).append( panel );
+    // (redesign) it stands in the card's place: the card is hidden meanwhile, and the stage ends at it. A model that stood
+    // whole on the screen stands whole in what is left of it too, and goes back when My notes closes (if it was not moved)
+    const v = this.viewer, was = v.isWhole() ? { pose: v.poseNow(), insets: { ...v.insets } } : null;
+    document.body.classList.add( 'my-notes-open' );
+    this.host.layout?.();
+    this.myView = was && v.areaMoved( was.insets ) && v.frameWhole() ? was : null;
     const key = ( e ) => {
       if ( e.key !== 'Escape' || openPage() ) return;
       e.preventDefault(); e.stopImmediatePropagation();
@@ -1150,6 +1163,7 @@ class NotesFeature {
     this.my = { el: panel, body, title, find, from: from || this.myBtn, open: new Set(), off: () => window.removeEventListener( 'keydown', key, true ) };
     this.myBtn.setAttribute( 'aria-expanded', 'true' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'true' );
+    if ( ! this.treeData ) body.append( el( 'p', 'my-notes-wait', t( 'my_notes_wait' ) ) );
     this.fillMyNotes();
     // upright, the parts list lies over the sheet's place: it closes, as it does for a card
     if ( this.app.WIDE && ! matchMedia( this.app.WIDE ).matches ) this.app.setDrawerOpen?.( false );
@@ -1162,6 +1176,11 @@ class NotesFeature {
     this.my = null;
     m.off();
     m.el.remove();
+    document.body.classList.remove( 'my-notes-open' );
+    const v = this.viewer, was = this.myView, goBack = was && v.framed === 'whole';
+    this.myView = null;
+    this.host.layout?.( true, ! goBack );
+    if ( goBack ) { v.framed = false; v.flyTo( { ...was.pose, back: true } ); } // (a view the student had, however far away)
     this.myBtn.setAttribute( 'aria-expanded', 'false' );
     if ( this.myQuick ) this.myQuick.setAttribute( 'aria-expanded', 'false' );
     const back = m.from && m.from.offsetParent ? m.from : this.myBtn;

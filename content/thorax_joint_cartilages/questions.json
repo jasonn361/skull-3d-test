@@ -1,0 +1,102 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "cart.heads_of_ribs",
+   "depth": "core",
+   "id": "name_it.identity:cart.heads_of_ribs",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.heads_of_ribs",
+    "cart.tubercles_of_ribs",
+    "cart.costal_notches",
+    "cart.clavicular_notch"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.heads_of_ribs",
+   "depth": "core",
+   "id": "point_it.identity:cart.heads_of_ribs",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.tubercles_of_ribs",
+   "depth": "core",
+   "id": "name_it.identity:cart.tubercles_of_ribs",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.tubercles_of_ribs",
+    "cart.costal_notches",
+    "cart.heads_of_ribs",
+    "cart.clavicular_notch"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.tubercles_of_ribs",
+   "depth": "core",
+   "id": "point_it.identity:cart.tubercles_of_ribs",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.costal_notches",
+   "depth": "core",
+   "id": "name_it.identity:cart.costal_notches",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.costal_notches",
+    "cart.heads_of_ribs",
+    "cart.clavicular_notch",
+    "cart.tubercles_of_ribs"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.costal_notches",
+   "depth": "core",
+   "id": "point_it.identity:cart.costal_notches",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.clavicular_notch",
+   "depth": "core",
+   "id": "name_it.identity:cart.clavicular_notch",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.clavicular_notch",
+    "cart.costal_notches",
+    "cart.tubercles_of_ribs",
+    "cart.heads_of_ribs"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.clavicular_notch",
+   "depth": "core",
+   "id": "point_it.identity:cart.clavicular_notch",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  }
+ ]
+}

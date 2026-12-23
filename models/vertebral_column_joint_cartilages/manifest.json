@@ -1,0 +1,2079 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "vertebral_column_joint_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.037492,
+   0.963012,
+   -0.086878
+  ],
+  "max": [
+   0.037492,
+   1.552668,
+   -0.001536
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/vertebral_column_joint_cartilages/cartilages_low.glb",
+   "triangles": 4730,
+   "vertices": 2643,
+   "bytes": 203244,
+   "bbox": {
+    "min": [
+     -0.0374,
+     0.962621,
+     -0.086381
+    ],
+    "max": [
+     0.0374,
+     1.552554,
+     -0.001552
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/vertebral_column_joint_cartilages/cartilages_medium.glb",
+   "triangles": 24108,
+   "vertices": 12380,
+   "bytes": 903856,
+   "bbox": {
+    "min": [
+     -0.037614,
+     0.963193,
+     -0.086366
+    ],
+    "max": [
+     0.037614,
+     1.552756,
+     -0.001563
+    ]
+   }
+  },
+  "full": {
+   "file": "models/vertebral_column_joint_cartilages/cartilages_full.glb",
+   "triangles": 37676,
+   "vertices": 19164,
+   "bytes": 1392348,
+   "bbox": {
+    "min": [
+     -0.037492,
+     0.963012,
+     -0.086878
+    ],
+    "max": [
+     0.037492,
+     1.552668,
+     -0.001536
+    ]
+   }
+  }
+ },
+ "classes": {
+  "joint_cartilage": {
+   "en": "Joint cartilage",
+   "vi": "Sụn khớp"
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.dens",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "M",
+   "en": "Articular cartilage of the dens",
+   "vi": "Sụn khớp răng đốt trục",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "axis",
+   "triangles": {
+    "low": 92,
+    "medium": 286,
+    "full": 464
+   },
+   "bbox": {
+    "min": [
+     -0.003621,
+     1.536363,
+     -0.016249
+    ],
+    "max": [
+     0.003758,
+     1.54755,
+     -0.001996
+    ]
+   },
+   "center": [
+    6.9e-05,
+    1.541957,
+    -0.009123
+   ],
+   "on": "axis"
+  },
+  {
+   "id": "cart.facet_for_dens",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "M",
+   "en": "Articular cartilage of the facet for the dens",
+   "vi": "Sụn khớp hố răng đốt đội",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "atlas",
+   "triangles": {
+    "low": 38,
+    "medium": 122,
+    "full": 324
+   },
+   "bbox": {
+    "min": [
+     -0.004373,
+     1.537114,
+     -0.003529
+    ],
+    "max": [
+     0.004381,
+     1.546467,
+     -0.001536
+    ]
+   },
+   "center": [
+    4e-06,
+    1.54179,
+    -0.002532
+   ],
+   "on": "atlas"
+  },
+  {
+   "id": "cart.superior_articular_surface_of_atlas_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the superior articular surface of the atlas",
+   "vi": "Sụn khớp của hố khớp trên đốt đội",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "atlas",
+   "triangles": {
+    "low": 54,
+    "medium": 186,
+    "full": 322
+   },
+   "bbox": {
+    "min": [
+     -0.023732,
+     1.54651,
+     -0.023035
+    ],
+    "max": [
+     -0.01176,
+     1.55166,
+     -0.005783
+    ]
+   },
+   "center": [
+    -0.017746,
+    1.549085,
+    -0.014409
+   ],
+   "on": "atlas"
+  },
+  {
+   "id": "cart.lateral_atlanto_axial_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the lateral atlanto-axial joint",
+   "vi": "Sụn khớp của khớp đội – trục bên",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "atlas, axis",
+   "triangles": {
+    "low": 90,
+    "medium": 450,
+    "full": 666
+   },
+   "bbox": {
+    "min": [
+     -0.024168,
+     1.531451,
+     -0.021328
+    ],
+    "max": [
+     -0.008018,
+     1.539604,
+     -0.002833
+    ]
+   },
+   "center": [
+    -0.016093,
+    1.535527,
+    -0.01208
+   ],
+   "on": {
+    "low": [
+     [
+      "atlas",
+      24
+     ],
+     [
+      "axis",
+      25
+     ]
+    ],
+    "medium": [
+     [
+      "atlas",
+      97
+     ],
+     [
+      "axis",
+      132
+     ]
+    ],
+    "full": [
+     [
+      "atlas",
+      148
+     ],
+     [
+      "axis",
+      189
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "atlas",
+     46
+    ],
+    [
+     "axis",
+     61
+    ]
+   ]
+  },
+  {
+   "id": "cart.zygapophysial_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the zygapophysial joints",
+   "vi": "Sụn khớp của các khớp giữa các mỏm khớp",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "axis, sacrum, vertebra_c3, vertebra_c4, vertebra_c5, vertebra_c6, vertebra_c7, vertebra_l1, vertebra_l2, vertebra_l3, vertebra_l4, vertebra_l5, vertebra_t1, vertebra_t10, vertebra_t11, vertebra_t12, vertebra_t2, vertebra_t3, vertebra_t4, vertebra_t5, vertebra_t6, vertebra_t7, vertebra_t8, vertebra_t9",
+   "triangles": {
+    "low": 1736,
+    "medium": 6888,
+    "full": 11430
+   },
+   "bbox": {
+    "min": [
+     -0.028267,
+     0.963012,
+     -0.0805
+    ],
+    "max": [
+     -0.005672,
+     1.522356,
+     -0.015532
+    ]
+   },
+   "center": [
+    -0.016969,
+    1.242684,
+    -0.048016
+   ],
+   "on": {
+    "low": [
+     [
+      "axis",
+      24
+     ],
+     [
+      "vertebra_c3",
+      49
+     ],
+     [
+      "vertebra_c4",
+      39
+     ],
+     [
+      "vertebra_c5",
+      57
+     ],
+     [
+      "vertebra_c6",
+      50
+     ],
+     [
+      "vertebra_c7",
+      53
+     ],
+     [
+      "vertebra_t1",
+      27
+     ],
+     [
+      "vertebra_t2",
+      38
+     ],
+     [
+      "vertebra_t3",
+      42
+     ],
+     [
+      "vertebra_t4",
+      44
+     ],
+     [
+      "vertebra_t5",
+      51
+     ],
+     [
+      "vertebra_t6",
+      33
+     ],
+     [
+      "vertebra_t7",
+      32
+     ],
+     [
+      "vertebra_t8",
+      38
+     ],
+     [
+      "vertebra_t9",
+      28
+     ],
+     [
+      "vertebra_t10",
+      39
+     ],
+     [
+      "vertebra_t11",
+      47
+     ],
+     [
+      "vertebra_t12",
+      23
+     ],
+     [
+      "vertebra_l1",
+      49
+     ],
+     [
+      "vertebra_l2",
+      46
+     ],
+     [
+      "vertebra_l3",
+      42
+     ],
+     [
+      "vertebra_l4",
+      54
+     ],
+     [
+      "vertebra_l5",
+      38
+     ],
+     [
+      "sacrum",
+      23
+     ]
+    ],
+    "medium": [
+     [
+      "axis",
+      52
+     ],
+     [
+      "vertebra_c3",
+      145
+     ],
+     [
+      "vertebra_c4",
+      134
+     ],
+     [
+      "vertebra_c5",
+      135
+     ],
+     [
+      "vertebra_c6",
+      149
+     ],
+     [
+      "vertebra_c7",
+      207
+     ],
+     [
+      "vertebra_t1",
+      137
+     ],
+     [
+      "vertebra_t2",
+      126
+     ],
+     [
+      "vertebra_t3",
+      127
+     ],
+     [
+      "vertebra_t4",
+      146
+     ],
+     [
+      "vertebra_t5",
+      171
+     ],
+     [
+      "vertebra_t6",
+      115
+     ],
+     [
+      "vertebra_t7",
+      158
+     ],
+     [
+      "vertebra_t8",
+      122
+     ],
+     [
+      "vertebra_t9",
+      98
+     ],
+     [
+      "vertebra_t10",
+      135
+     ],
+     [
+      "vertebra_t11",
+      141
+     ],
+     [
+      "vertebra_t12",
+      77
+     ],
+     [
+      "vertebra_l1",
+      196
+     ],
+     [
+      "vertebra_l2",
+      184
+     ],
+     [
+      "vertebra_l3",
+      193
+     ],
+     [
+      "vertebra_l4",
+      210
+     ],
+     [
+      "vertebra_l5",
+      247
+     ],
+     [
+      "sacrum",
+      131
+     ]
+    ],
+    "full": [
+     [
+      "axis",
+      103
+     ],
+     [
+      "vertebra_c3",
+      233
+     ],
+     [
+      "vertebra_c4",
+      249
+     ],
+     [
+      "vertebra_c5",
+      219
+     ],
+     [
+      "vertebra_c6",
+      243
+     ],
+     [
+      "vertebra_c7",
+      347
+     ],
+     [
+      "vertebra_t1",
+      274
+     ],
+     [
+      "vertebra_t2",
+      216
+     ],
+     [
+      "vertebra_t3",
+      230
+     ],
+     [
+      "vertebra_t4",
+      242
+     ],
+     [
+      "vertebra_t5",
+      224
+     ],
+     [
+      "vertebra_t6",
+      168
+     ],
+     [
+      "vertebra_t7",
+      227
+     ],
+     [
+      "vertebra_t8",
+      231
+     ],
+     [
+      "vertebra_t9",
+      230
+     ],
+     [
+      "vertebra_t10",
+      203
+     ],
+     [
+      "vertebra_t11",
+      221
+     ],
+     [
+      "vertebra_t12",
+      171
+     ],
+     [
+      "vertebra_l1",
+      278
+     ],
+     [
+      "vertebra_l2",
+      365
+     ],
+     [
+      "vertebra_l3",
+      335
+     ],
+     [
+      "vertebra_l4",
+      298
+     ],
+     [
+      "vertebra_l5",
+      289
+     ],
+     [
+      "sacrum",
+      211
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "axis",
+     37
+    ],
+    [
+     "vertebra_c3",
+     83
+    ],
+    [
+     "vertebra_c4",
+     89
+    ],
+    [
+     "vertebra_c5",
+     87
+    ],
+    [
+     "vertebra_c6",
+     89
+    ],
+    [
+     "vertebra_c7",
+     129
+    ],
+    [
+     "vertebra_t1",
+     84
+    ],
+    [
+     "vertebra_t2",
+     66
+    ],
+    [
+     "vertebra_t3",
+     64
+    ],
+    [
+     "vertebra_t4",
+     80
+    ],
+    [
+     "vertebra_t5",
+     72
+    ],
+    [
+     "vertebra_t6",
+     60
+    ],
+    [
+     "vertebra_t7",
+     85
+    ],
+    [
+     "vertebra_t8",
+     81
+    ],
+    [
+     "vertebra_t9",
+     70
+    ],
+    [
+     "vertebra_t10",
+     75
+    ],
+    [
+     "vertebra_t11",
+     71
+    ],
+    [
+     "vertebra_t12",
+     61
+    ],
+    [
+     "vertebra_l1",
+     96
+    ],
+    [
+     "vertebra_l2",
+     105
+    ],
+    [
+     "vertebra_l3",
+     93
+    ],
+    [
+     "vertebra_l4",
+     100
+    ],
+    [
+     "vertebra_l5",
+     101
+    ],
+    [
+     "sacrum",
+     63
+    ]
+   ]
+  },
+  {
+   "id": "cart.costal_facets_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the costal facets of the thoracic vertebral bodies",
+   "vi": "Sụn khớp hố sườn thân đốt sống ngực",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "vertebra_t1, vertebra_t10, vertebra_t11, vertebra_t12, vertebra_t2, vertebra_t3, vertebra_t4, vertebra_t5, vertebra_t6, vertebra_t7, vertebra_t8, vertebra_t9",
+   "triangles": {
+    "low": 218,
+    "medium": 2964,
+    "full": 4272
+   },
+   "bbox": {
+    "min": [
+     -0.022595,
+     1.141219,
+     -0.068158
+    ],
+    "max": [
+     -0.011702,
+     1.439396,
+     -0.019287
+    ]
+   },
+   "center": [
+    -0.017148,
+    1.290308,
+    -0.043723
+   ],
+   "on": {
+    "low": [
+     [
+      "vertebra_t1",
+      15
+     ],
+     [
+      "vertebra_t12",
+      29
+     ],
+     [
+      "vertebra_t7",
+      12
+     ],
+     [
+      "vertebra_t5",
+      24
+     ],
+     [
+      "vertebra_t9",
+      20
+     ],
+     [
+      "vertebra_t11",
+      21
+     ]
+    ],
+    "medium": [
+     [
+      "vertebra_t1",
+      102
+     ],
+     [
+      "vertebra_t12",
+      104
+     ],
+     [
+      "vertebra_t2",
+      83
+     ],
+     [
+      "vertebra_t3",
+      75
+     ],
+     [
+      "vertebra_t4",
+      145
+     ],
+     [
+      "vertebra_t5",
+      189
+     ],
+     [
+      "vertebra_t6",
+      139
+     ],
+     [
+      "vertebra_t7",
+      101
+     ],
+     [
+      "vertebra_t8",
+      107
+     ],
+     [
+      "vertebra_t9",
+      222
+     ],
+     [
+      "vertebra_t10",
+      82
+     ],
+     [
+      "vertebra_t11",
+      175
+     ]
+    ],
+    "full": [
+     [
+      "vertebra_t1",
+      167
+     ],
+     [
+      "vertebra_t12",
+      181
+     ],
+     [
+      "vertebra_t2",
+      137
+     ],
+     [
+      "vertebra_t3",
+      124
+     ],
+     [
+      "vertebra_t4",
+      193
+     ],
+     [
+      "vertebra_t5",
+      252
+     ],
+     [
+      "vertebra_t6",
+      197
+     ],
+     [
+      "vertebra_t7",
+      196
+     ],
+     [
+      "vertebra_t8",
+      172
+     ],
+     [
+      "vertebra_t9",
+      239
+     ],
+     [
+      "vertebra_t10",
+      110
+     ],
+     [
+      "vertebra_t11",
+      210
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "vertebra_t1",
+     60
+    ],
+    [
+     "vertebra_t12",
+     45
+    ],
+    [
+     "vertebra_t2",
+     71
+    ],
+    [
+     "vertebra_t3",
+     65
+    ],
+    [
+     "vertebra_t4",
+     93
+    ],
+    [
+     "vertebra_t5",
+     112
+    ],
+    [
+     "vertebra_t6",
+     85
+    ],
+    [
+     "vertebra_t7",
+     86
+    ],
+    [
+     "vertebra_t8",
+     98
+    ],
+    [
+     "vertebra_t9",
+     109
+    ],
+    [
+     "vertebra_t10",
+     49
+    ],
+    [
+     "vertebra_t11",
+     73
+    ]
+   ]
+  },
+  {
+   "id": "cart.transverse_costal_facets_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the transverse costal facets",
+   "vi": "Sụn khớp hố sườn ngang",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "vertebra_t1, vertebra_t10, vertebra_t2, vertebra_t3, vertebra_t4, vertebra_t5, vertebra_t6, vertebra_t7, vertebra_t8, vertebra_t9",
+   "triangles": {
+    "low": 198,
+    "medium": 1396,
+    "full": 1756
+   },
+   "bbox": {
+    "min": [
+     -0.037492,
+     1.209893,
+     -0.086878
+    ],
+    "max": [
+     -0.023512,
+     1.448062,
+     -0.033117
+    ]
+   },
+   "center": [
+    -0.030502,
+    1.328978,
+    -0.059998
+   ],
+   "on": {
+    "low": [
+     [
+      "vertebra_t1",
+      9
+     ],
+     [
+      "vertebra_t2",
+      8
+     ],
+     [
+      "vertebra_t3",
+      25
+     ],
+     [
+      "vertebra_t4",
+      11
+     ],
+     [
+      "vertebra_t5",
+      15
+     ],
+     [
+      "vertebra_t6",
+      9
+     ],
+     [
+      "vertebra_t7",
+      8
+     ],
+     [
+      "vertebra_t8",
+      22
+     ],
+     [
+      "vertebra_t10",
+      10
+     ]
+    ],
+    "medium": [
+     [
+      "vertebra_t1",
+      43
+     ],
+     [
+      "vertebra_t2",
+      67
+     ],
+     [
+      "vertebra_t3",
+      51
+     ],
+     [
+      "vertebra_t4",
+      126
+     ],
+     [
+      "vertebra_t5",
+      133
+     ],
+     [
+      "vertebra_t6",
+      86
+     ],
+     [
+      "vertebra_t7",
+      70
+     ],
+     [
+      "vertebra_t8",
+      61
+     ],
+     [
+      "vertebra_t9",
+      51
+     ],
+     [
+      "vertebra_t10",
+      30
+     ]
+    ],
+    "full": [
+     [
+      "vertebra_t1",
+      85
+     ],
+     [
+      "vertebra_t2",
+      84
+     ],
+     [
+      "vertebra_t3",
+      66
+     ],
+     [
+      "vertebra_t4",
+      105
+     ],
+     [
+      "vertebra_t5",
+      127
+     ],
+     [
+      "vertebra_t6",
+      83
+     ],
+     [
+      "vertebra_t7",
+      87
+     ],
+     [
+      "vertebra_t8",
+      92
+     ],
+     [
+      "vertebra_t9",
+      78
+     ],
+     [
+      "vertebra_t10",
+      91
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "vertebra_t1",
+     27
+    ],
+    [
+     "vertebra_t2",
+     30
+    ],
+    [
+     "vertebra_t3",
+     30
+    ],
+    [
+     "vertebra_t4",
+     39
+    ],
+    [
+     "vertebra_t5",
+     39
+    ],
+    [
+     "vertebra_t6",
+     35
+    ],
+    [
+     "vertebra_t7",
+     35
+    ],
+    [
+     "vertebra_t8",
+     34
+    ],
+    [
+     "vertebra_t9",
+     36
+    ],
+    [
+     "vertebra_t10",
+     39
+    ]
+   ]
+  },
+  {
+   "id": "cart.superior_articular_surface_of_atlas_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the superior articular surface of the atlas",
+   "vi": "Sụn khớp của hố khớp trên đốt đội",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "atlas",
+   "triangles": {
+    "low": 48,
+    "medium": 174,
+    "full": 378
+   },
+   "bbox": {
+    "min": [
+     0.011812,
+     1.546651,
+     -0.022906
+    ],
+    "max": [
+     0.023663,
+     1.552668,
+     -0.005087
+    ]
+   },
+   "center": [
+    0.017737,
+    1.549659,
+    -0.013997
+   ],
+   "on": "atlas"
+  },
+  {
+   "id": "cart.lateral_atlanto_axial_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the lateral atlanto-axial joint",
+   "vi": "Sụn khớp của khớp đội – trục bên",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "atlas, axis",
+   "triangles": {
+    "low": 90,
+    "medium": 446,
+    "full": 708
+   },
+   "bbox": {
+    "min": [
+     0.008049,
+     1.531451,
+     -0.021328
+    ],
+    "max": [
+     0.024161,
+     1.540135,
+     -0.002833
+    ]
+   },
+   "center": [
+    0.016105,
+    1.535793,
+    -0.01208
+   ],
+   "on": {
+    "low": [
+     [
+      "atlas",
+      24
+     ],
+     [
+      "axis",
+      25
+     ]
+    ],
+    "medium": [
+     [
+      "atlas",
+      95
+     ],
+     [
+      "axis",
+      132
+     ]
+    ],
+    "full": [
+     [
+      "atlas",
+      169
+     ],
+     [
+      "axis",
+      189
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "atlas",
+     59
+    ],
+    [
+     "axis",
+     61
+    ]
+   ]
+  },
+  {
+   "id": "cart.zygapophysial_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the zygapophysial joints",
+   "vi": "Sụn khớp của các khớp giữa các mỏm khớp",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "axis, sacrum, vertebra_c3, vertebra_c4, vertebra_c5, vertebra_c6, vertebra_c7, vertebra_l1, vertebra_l2, vertebra_l3, vertebra_l4, vertebra_l5, vertebra_t1, vertebra_t10, vertebra_t11, vertebra_t12, vertebra_t2, vertebra_t3, vertebra_t4, vertebra_t5, vertebra_t6, vertebra_t7, vertebra_t8, vertebra_t9",
+   "triangles": {
+    "low": 1730,
+    "medium": 6816,
+    "full": 11444
+   },
+   "bbox": {
+    "min": [
+     0.005672,
+     0.963034,
+     -0.0805
+    ],
+    "max": [
+     0.028267,
+     1.522356,
+     -0.015532
+    ]
+   },
+   "center": [
+    0.016969,
+    1.242695,
+    -0.048016
+   ],
+   "on": {
+    "low": [
+     [
+      "axis",
+      24
+     ],
+     [
+      "vertebra_c3",
+      49
+     ],
+     [
+      "vertebra_c4",
+      39
+     ],
+     [
+      "vertebra_c5",
+      57
+     ],
+     [
+      "vertebra_c6",
+      50
+     ],
+     [
+      "vertebra_c7",
+      51
+     ],
+     [
+      "vertebra_t1",
+      27
+     ],
+     [
+      "vertebra_t2",
+      38
+     ],
+     [
+      "vertebra_t3",
+      39
+     ],
+     [
+      "vertebra_t4",
+      44
+     ],
+     [
+      "vertebra_t5",
+      51
+     ],
+     [
+      "vertebra_t6",
+      33
+     ],
+     [
+      "vertebra_t7",
+      32
+     ],
+     [
+      "vertebra_t8",
+      38
+     ],
+     [
+      "vertebra_t9",
+      32
+     ],
+     [
+      "vertebra_t10",
+      39
+     ],
+     [
+      "vertebra_t11",
+      47
+     ],
+     [
+      "vertebra_t12",
+      23
+     ],
+     [
+      "vertebra_l1",
+      49
+     ],
+     [
+      "vertebra_l2",
+      46
+     ],
+     [
+      "vertebra_l3",
+      42
+     ],
+     [
+      "vertebra_l4",
+      54
+     ],
+     [
+      "vertebra_l5",
+      38
+     ],
+     [
+      "sacrum",
+      23
+     ]
+    ],
+    "medium": [
+     [
+      "axis",
+      52
+     ],
+     [
+      "vertebra_c3",
+      145
+     ],
+     [
+      "vertebra_c4",
+      135
+     ],
+     [
+      "vertebra_c5",
+      135
+     ],
+     [
+      "vertebra_c6",
+      138
+     ],
+     [
+      "vertebra_c7",
+      205
+     ],
+     [
+      "vertebra_t1",
+      137
+     ],
+     [
+      "vertebra_t2",
+      118
+     ],
+     [
+      "vertebra_t3",
+      128
+     ],
+     [
+      "vertebra_t4",
+      146
+     ],
+     [
+      "vertebra_t5",
+      157
+     ],
+     [
+      "vertebra_t6",
+      115
+     ],
+     [
+      "vertebra_t7",
+      158
+     ],
+     [
+      "vertebra_t8",
+      122
+     ],
+     [
+      "vertebra_t9",
+      98
+     ],
+     [
+      "vertebra_t10",
+      134
+     ],
+     [
+      "vertebra_t11",
+      141
+     ],
+     [
+      "vertebra_t12",
+      77
+     ],
+     [
+      "vertebra_l1",
+      196
+     ],
+     [
+      "vertebra_l2",
+      180
+     ],
+     [
+      "vertebra_l3",
+      193
+     ],
+     [
+      "vertebra_l4",
+      211
+     ],
+     [
+      "vertebra_l5",
+      247
+     ],
+     [
+      "sacrum",
+      132
+     ]
+    ],
+    "full": [
+     [
+      "axis",
+      103
+     ],
+     [
+      "vertebra_c3",
+      233
+     ],
+     [
+      "vertebra_c4",
+      249
+     ],
+     [
+      "vertebra_c5",
+      219
+     ],
+     [
+      "vertebra_c6",
+      254
+     ],
+     [
+      "vertebra_c7",
+      368
+     ],
+     [
+      "vertebra_t1",
+      274
+     ],
+     [
+      "vertebra_t2",
+      202
+     ],
+     [
+      "vertebra_t3",
+      225
+     ],
+     [
+      "vertebra_t4",
+      242
+     ],
+     [
+      "vertebra_t5",
+      208
+     ],
+     [
+      "vertebra_t6",
+      168
+     ],
+     [
+      "vertebra_t7",
+      227
+     ],
+     [
+      "vertebra_t8",
+      231
+     ],
+     [
+      "vertebra_t9",
+      230
+     ],
+     [
+      "vertebra_t10",
+      203
+     ],
+     [
+      "vertebra_t11",
+      213
+     ],
+     [
+      "vertebra_t12",
+      171
+     ],
+     [
+      "vertebra_l1",
+      278
+     ],
+     [
+      "vertebra_l2",
+      365
+     ],
+     [
+      "vertebra_l3",
+      335
+     ],
+     [
+      "vertebra_l4",
+      298
+     ],
+     [
+      "vertebra_l5",
+      301
+     ],
+     [
+      "sacrum",
+      217
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "axis",
+     37
+    ],
+    [
+     "vertebra_c3",
+     83
+    ],
+    [
+     "vertebra_c4",
+     89
+    ],
+    [
+     "vertebra_c5",
+     87
+    ],
+    [
+     "vertebra_c6",
+     92
+    ],
+    [
+     "vertebra_c7",
+     128
+    ],
+    [
+     "vertebra_t1",
+     84
+    ],
+    [
+     "vertebra_t2",
+     70
+    ],
+    [
+     "vertebra_t3",
+     63
+    ],
+    [
+     "vertebra_t4",
+     80
+    ],
+    [
+     "vertebra_t5",
+     72
+    ],
+    [
+     "vertebra_t6",
+     60
+    ],
+    [
+     "vertebra_t7",
+     85
+    ],
+    [
+     "vertebra_t8",
+     81
+    ],
+    [
+     "vertebra_t9",
+     70
+    ],
+    [
+     "vertebra_t10",
+     75
+    ],
+    [
+     "vertebra_t11",
+     71
+    ],
+    [
+     "vertebra_t12",
+     61
+    ],
+    [
+     "vertebra_l1",
+     96
+    ],
+    [
+     "vertebra_l2",
+     105
+    ],
+    [
+     "vertebra_l3",
+     93
+    ],
+    [
+     "vertebra_l4",
+     100
+    ],
+    [
+     "vertebra_l5",
+     107
+    ],
+    [
+     "sacrum",
+     69
+    ]
+   ]
+  },
+  {
+   "id": "cart.costal_facets_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the costal facets of the thoracic vertebral bodies",
+   "vi": "Sụn khớp hố sườn thân đốt sống ngực",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "vertebra_t1, vertebra_t10, vertebra_t11, vertebra_t12, vertebra_t2, vertebra_t3, vertebra_t4, vertebra_t5, vertebra_t6, vertebra_t7, vertebra_t8, vertebra_t9",
+   "triangles": {
+    "low": 238,
+    "medium": 2954,
+    "full": 4232
+   },
+   "bbox": {
+    "min": [
+     0.011265,
+     1.141219,
+     -0.068158
+    ],
+    "max": [
+     0.022595,
+     1.439396,
+     -0.019287
+    ]
+   },
+   "center": [
+    0.01693,
+    1.290308,
+    -0.043723
+   ],
+   "on": {
+    "low": [
+     [
+      "vertebra_t1",
+      15
+     ],
+     [
+      "vertebra_t12",
+      29
+     ],
+     [
+      "vertebra_t7",
+      12
+     ],
+     [
+      "vertebra_t5",
+      22
+     ],
+     [
+      "vertebra_t6",
+      15
+     ],
+     [
+      "vertebra_t9",
+      19
+     ],
+     [
+      "vertebra_t11",
+      21
+     ]
+    ],
+    "medium": [
+     [
+      "vertebra_t1",
+      102
+     ],
+     [
+      "vertebra_t12",
+      104
+     ],
+     [
+      "vertebra_t2",
+      83
+     ],
+     [
+      "vertebra_t3",
+      81
+     ],
+     [
+      "vertebra_t4",
+      145
+     ],
+     [
+      "vertebra_t5",
+      207
+     ],
+     [
+      "vertebra_t6",
+      149
+     ],
+     [
+      "vertebra_t7",
+      101
+     ],
+     [
+      "vertebra_t8",
+      109
+     ],
+     [
+      "vertebra_t9",
+      183
+     ],
+     [
+      "vertebra_t10",
+      80
+     ],
+     [
+      "vertebra_t11",
+      175
+     ]
+    ],
+    "full": [
+     [
+      "vertebra_t1",
+      167
+     ],
+     [
+      "vertebra_t12",
+      181
+     ],
+     [
+      "vertebra_t2",
+      137
+     ],
+     [
+      "vertebra_t3",
+      133
+     ],
+     [
+      "vertebra_t4",
+      193
+     ],
+     [
+      "vertebra_t5",
+      246
+     ],
+     [
+      "vertebra_t6",
+      165
+     ],
+     [
+      "vertebra_t7",
+      196
+     ],
+     [
+      "vertebra_t8",
+      169
+     ],
+     [
+      "vertebra_t9",
+      239
+     ],
+     [
+      "vertebra_t10",
+      122
+     ],
+     [
+      "vertebra_t11",
+      210
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "vertebra_t1",
+     60
+    ],
+    [
+     "vertebra_t12",
+     45
+    ],
+    [
+     "vertebra_t2",
+     71
+    ],
+    [
+     "vertebra_t3",
+     89
+    ],
+    [
+     "vertebra_t4",
+     93
+    ],
+    [
+     "vertebra_t5",
+     108
+    ],
+    [
+     "vertebra_t6",
+     85
+    ],
+    [
+     "vertebra_t7",
+     86
+    ],
+    [
+     "vertebra_t8",
+     97
+    ],
+    [
+     "vertebra_t9",
+     109
+    ],
+    [
+     "vertebra_t10",
+     51
+    ],
+    [
+     "vertebra_t11",
+     73
+    ]
+   ]
+  },
+  {
+   "id": "cart.transverse_costal_facets_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the transverse costal facets",
+   "vi": "Sụn khớp hố sườn ngang",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "vertebra_t1, vertebra_t10, vertebra_t2, vertebra_t3, vertebra_t4, vertebra_t5, vertebra_t6, vertebra_t7, vertebra_t8, vertebra_t9",
+   "triangles": {
+    "low": 198,
+    "medium": 1426,
+    "full": 1680
+   },
+   "bbox": {
+    "min": [
+     0.023512,
+     1.20979,
+     -0.086878
+    ],
+    "max": [
+     0.037492,
+     1.448062,
+     -0.033053
+    ]
+   },
+   "center": [
+    0.030502,
+    1.328926,
+    -0.059965
+   ],
+   "on": {
+    "low": [
+     [
+      "vertebra_t1",
+      9
+     ],
+     [
+      "vertebra_t2",
+      8
+     ],
+     [
+      "vertebra_t3",
+      25
+     ],
+     [
+      "vertebra_t4",
+      11
+     ],
+     [
+      "vertebra_t5",
+      15
+     ],
+     [
+      "vertebra_t6",
+      9
+     ],
+     [
+      "vertebra_t7",
+      8
+     ],
+     [
+      "vertebra_t8",
+      22
+     ],
+     [
+      "vertebra_t10",
+      10
+     ]
+    ],
+    "medium": [
+     [
+      "vertebra_t1",
+      45
+     ],
+     [
+      "vertebra_t2",
+      69
+     ],
+     [
+      "vertebra_t3",
+      51
+     ],
+     [
+      "vertebra_t4",
+      126
+     ],
+     [
+      "vertebra_t5",
+      133
+     ],
+     [
+      "vertebra_t6",
+      86
+     ],
+     [
+      "vertebra_t7",
+      70
+     ],
+     [
+      "vertebra_t8",
+      61
+     ],
+     [
+      "vertebra_t9",
+      51
+     ],
+     [
+      "vertebra_t10",
+      41
+     ]
+    ],
+    "full": [
+     [
+      "vertebra_t1",
+      79
+     ],
+     [
+      "vertebra_t2",
+      86
+     ],
+     [
+      "vertebra_t3",
+      66
+     ],
+     [
+      "vertebra_t4",
+      105
+     ],
+     [
+      "vertebra_t5",
+      127
+     ],
+     [
+      "vertebra_t6",
+      83
+     ],
+     [
+      "vertebra_t7",
+      87
+     ],
+     [
+      "vertebra_t8",
+      92
+     ],
+     [
+      "vertebra_t9",
+      78
+     ],
+     [
+      "vertebra_t10",
+      57
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "vertebra_t1",
+     27
+    ],
+    [
+     "vertebra_t2",
+     30
+    ],
+    [
+     "vertebra_t3",
+     30
+    ],
+    [
+     "vertebra_t4",
+     39
+    ],
+    [
+     "vertebra_t5",
+     39
+    ],
+    [
+     "vertebra_t6",
+     35
+    ],
+    [
+     "vertebra_t7",
+     35
+    ],
+    [
+     "vertebra_t8",
+     34
+    ],
+    [
+     "vertebra_t9",
+     36
+    ],
+    [
+     "vertebra_t10",
+     29
+    ]
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0), and where it marks none the surface that faces the neighbouring bone's; the shell on them is made by tools/cartilage/articular.py",
+ "landmarks": {
+  "file": "models/vertebral_column_joint_cartilages/landmarks.json",
+  "count": 0
+ }
+}

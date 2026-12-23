@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "about": "memory tips made from the checked facts (tools/cartilage/data_nose.py); \"checked\": the sources looked at where none was found",
+ "parts": {
+  "nose.septal_cartilage": {
+   "names": {
+    "vi": "sụn vách mũi",
+    "vi_alt": [],
+    "en": "septal nasal cartilage"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "nose.septal_cartilage.t1",
+     "subject": "nose.septal_cartilage",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.nose.septal_cartilage.identity",
+       "f.nose.septal_cartilage.bones"
+      ],
+      "sources": [
+       {
+        "ref": "wp-septal-nasal-cartilage"
+       },
+       {
+        "ref": "els-nasal-septal-cartilage"
+       },
+       {
+        "ref": "tyh-mui-hau"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên đã nói chỗ: “vách” là bức vách ngăn. Sụn vách mũi là phần sụn, ở phía trước, của vách ngăn hai ổ mũi; phần xương (mảnh thẳng đứng xương sàng, xương lá mía) ở phía sau.",
+      "en": "The name gives the place: septal means “of the partition”. It is the cartilage at the front of the wall between the two nasal cavities; the bone (perpendicular plate of the ethmoid, vomer) is behind."
+     },
+     "why": {
+      "vi": "Từ trước ra sau, vách mũi là sụn rồi mới đến xương.",
+      "en": "From front to back the septum is cartilage first, then bone."
+     },
+     "refers_to": [
+      "f.nose.septal_cartilage.identity",
+      "f.nose.septal_cartilage.bones",
+      "nose.septal_cartilage"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "nose.lateral_cartilage": {
+   "names": {
+    "vi": "sụn mũi bên",
+    "vi_alt": [],
+    "en": "lateral nasal cartilage"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "nose.lateral_cartilage.t1",
+     "subject": "nose.lateral_cartilage",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.nose.lateral_cartilage.identity"
+      ],
+      "sources": [
+       {
+        "ref": "wp-lateral-nasal-cartilage"
+       },
+       {
+        "ref": "els-lateral-nasal-cartilage"
+       },
+       {
+        "ref": "tyh-mui-hau"
+       },
+       {
+        "ref": "tma-external-nose"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Sụn mũi “bên” nằm ở thành bên của mũi, ngay dưới xương mũi: sờ hai bên mũi từ trên xuống, hết phần xương cứng là đến sụn này.",
+      "en": "The “lateral” cartilage is in the side wall, just below the nasal bone: feel down the sides of your nose, and where the hard bone ends this cartilage begins."
+     },
+     "why": {
+      "vi": "Phần trên của mũi ngoài là xương, phần dưới là sụn.",
+      "en": "The upper part of the external nose is bone, the lower part cartilage."
+     },
+     "refers_to": [
+      "f.nose.lateral_cartilage.identity",
+      "nose.lateral_cartilage"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "nose.major_alar_cartilage": {
+   "names": {
+    "vi": "sụn cánh mũi lớn",
+    "vi_alt": [],
+    "en": "major alar cartilage"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "nose.major_alar_cartilage.t1",
+     "subject": "nose.major_alar_cartilage",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "wp-major-alar-cartilage"
+       },
+       {
+        "ref": "els-major-alar-cartilage"
+       },
+       {
+        "ref": "ta98-nose"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên Latin cartilago alaris major: ala là “cánh”. Sụn cánh mũi lớn là khung của cánh mũi và đỉnh mũi, gập thành hai trụ quanh lỗ mũi trước.",
+      "en": "In the Latin name cartilago alaris major, ala means “wing”. The major alar cartilage is the frame of the wing and the tip of the nose, folded into two crura around the nostril."
+     },
+     "why": {
+      "vi": "Biết nghĩa chữ ala là biết sụn này nằm ở cánh mũi.",
+      "en": "Know what ala means and you know this cartilage is in the wing of the nose."
+     },
+     "refers_to": [
+      "f.nose.major_alar_cartilage.identity",
+      "f.nose.major_alar_cartilage.crura",
+      "nose.major_alar_cartilage"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {}
+}
