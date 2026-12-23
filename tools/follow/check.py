@@ -8,7 +8,7 @@ line folds, comes off its trunk or leaves its bone in any movement of content/jo
    lighter levels have the same stations as the finest, only fewer, so all levels move alike.
 2. Every point of a model belongs to the place of its lines that it lies nearest to.
 3. Every movement of a joint, and every Play of a muscle or a group (several joints at once), is tried on the lines as
-   the finest models hold them:
+   the finest models hold them, at its end and three times on the way there:
    - a line that starts from another, or ends in it, stays on it;
    - a line that lies on a bone stays with it (the app's own rule, tests/layers_move.mjs: 5 mm), if it goes with that
      bone or one that a joint joins to it (the artery of the second toe passes the first phalanx of the big one at 2 mm);
@@ -27,6 +27,7 @@ FORK = 1.0 * MM        # how far the end of a branch may come off its trunk
 OFF_BONE = 5.0 * MM    # how far a line may end from where the bone it lies on takes it
 FOLDED = 1 / 1000      # of all steps along the lines, how many may fold back on themselves (in the fold of the groin or behind a bent knee the muscles do)
 LONGEST = 1.1 * shares.STRETCH
+WAY = (0.25, 0.5, 0.75)   # how far on the way every movement and every Play is held too
 
 
 def kept(name):
@@ -108,7 +109,7 @@ def check(name):
     say = lambda text: bad.append(text)
     S = shares.Stations(name, {}, kept=True)
     J = lib.joints()
-    A = shares.Bones(name, [m for m, d in J['motions'].items() if d.get('kind') != 'follow'], plays=True)
+    A = shares.Bones(name, [m for m, d in J['motions'].items() if d.get('kind') != 'follow'], plays=True, way=WAY)
     I, w, S.mean = models(name, S, A.bones, say)
     if not bad:
         links = shares.side_links(S)
@@ -132,7 +133,7 @@ def check(name):
             say(f'{int(back.sum())} of {len(back)} steps along the lines fold back on themselves, the most at {where(S.ei[e])} ({A.ids[t["press_at"][e]]})')
         if t['stretch'].max() > LONGEST:
             say(f'{where(S.ei[int(t["stretch"].argmax())])}: drawn out to {t["stretch"].max():.1f} times its length')
-        print(f'{name}: {len(S.lines)} lines of {len({(l["folder"], l["part"]) for l in S.lines})} nerves and vessels in {A.single} movements and {len(A.ids) - A.single} Plays; {len(ends)} forks, the widest {off.max(initial=0) / MM:.1f} mm apart; '
+        print(f'{name}: {len(S.lines)} lines of {len({(l["folder"], l["part"]) for l in S.lines})} nerves and vessels in {A.single} movements and {A.plays} Plays, at their ends and {len(WAY)} times on the way; {len(ends)} forks, the widest {off.max(initial=0) / MM:.1f} mm apart; '
               f'on a bone at most {on.max() / MM:.1f} mm off it; {int(back.sum())} of {len(back)} steps folded back; drawn out {t["stretch"].max():.1f} times at most')
     for text in bad[:20]:
         print('  ' + text)

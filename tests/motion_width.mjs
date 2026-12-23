@@ -13,16 +13,17 @@
 // The widths are read at the finest level of detail, unless the address names another: the light models are only for far
 // away, their tubes have triangles 7 to 14 mm long and bend in straight pieces, which changes a width there by itself.
 // usage: NODE_PATH=$(npm root -g) node tests/motion_width.mjs "URL?section=ID" [movement ids]  -> "MOTION WIDTH: PASS|FAIL"
-//        (a view with the bones and the nerves or vessels; without the muscles it takes about a minute)
+//        (a view with the bones and the nerves or vessels; without the muscles it takes about a minute; AT=0.5: every
+//        movement held halfway instead of at its end)
 import { createRequire } from 'node:module'; const { chromium } = createRequire( import.meta.url )( 'playwright' );
-import { noDraw } from './motion_opts.mjs';
+import { noDraw, at } from './motion_opts.mjs';
 const [ url, ...only ] = process.argv.slice( 2 );
 const b = await chromium.launch(); const p = await b.newPage( { viewport: { width: 810, height: 1080 } } );
 const errs = []; p.on( 'pageerror', ( e ) => errs.push( e.message ) );
 await p.goto( url + ( url.includes( 'level=' ) ? '' : '&level=full' ) );
 await p.waitForFunction( () => { const v = window.skullApp?.viewer; return v?.level && window.skullApp.joints && [ ...v.parts.values() ].every( ( x ) => x.mesh || x.missing || x.aux ); }, null, { timeout: 240000 } );
 await p.waitForTimeout( 1500 ); await noDraw( p );
-const out = await p.evaluate( async ( only ) => {
+const out = await p.evaluate( async ( [ only, at ] ) => {
   const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
   app.joints.load( () => {} );
   for ( let i = 0; i < 100 && ! app.joints.data; i ++ ) await wait( 100 );
@@ -74,7 +75,7 @@ const out = await p.evaluate( async ( only ) => {
   const ids = only.length ? only : Object.keys( app.joints.data.motions ).filter( ( m ) => app.joints.data.motions[ m ].kind !== 'follow' );
   let held = 0;
   for ( const m of ids ) {
-    if ( ! app.joints.hold( m, 1 ) ) continue;
+    if ( ! app.joints.hold( m, at ) ) continue;
     held ++;
     for ( const t of tubes ) {
       const g = t.q.mesh.geometry;
@@ -94,7 +95,7 @@ const out = await p.evaluate( async ( only ) => {
     app.joints.stop();
   }
   return { held, level: v.level, tubes: tubes.map( ( t ) => ( { id: t.id, own: t.own, pairs: t.pairs.length, folded: t.folded, bad: t.bad, worst: t.worst, most: t.most, at: t.at, from: t.from, to: t.to, moved: t.moved } ) ) };
-}, only );
+}, [ only, at ] );
 await b.close();
 const fail = out.tubes.filter( ( t ) => t.pairs && ( t.bad > 0.03 * t.pairs || t.worst > 0.5 ) );
 const mm = ( x ) => ( x * 1000 ).toFixed( 1 );
@@ -104,5 +105,5 @@ const folded = out.tubes.reduce( ( s, t ) => s + t.folded, 0 ), bare = out.tubes
 if ( errs.length ) console.log( 'page errors:', errs.slice( 0, 3 ) );
 if ( bare.length ) console.log( '  no width could be measured on:', bare.join( ', ' ) );
 const bad = fail.length || errs.length || ! pairs || ! out.held || bare.length;
-console.log( `MOTION WIDTH: ${ bad ? 'FAIL' : 'PASS' } (${ fail.length } of ${ out.tubes.length } nerves and vessels change their width; ${ out.held } movements, ${ pairs } widths measured, the largest change ${ Math.round( most * 1000 ) / 10 } in 100; ${ folded } places left out where the tube bends back on itself or a branch starts; ${ none } parts without shares of their own; level ${ out.level })` );
+console.log( `MOTION WIDTH: ${ bad ? 'FAIL' : 'PASS' } (${ fail.length } of ${ out.tubes.length } nerves and vessels change their width; ${ out.held } movements${ at < 1 ? ' at ' + at + ' of the way' : '' }, ${ pairs } widths measured, the largest change ${ Math.round( most * 1000 ) / 10 } in 100; ${ folded } places left out where the tube bends back on itself or a branch starts; ${ none } parts without shares of their own; level ${ out.level })` );
 process.exit( bad ? 1 : 0 );

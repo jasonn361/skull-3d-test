@@ -24,7 +24,7 @@ A *set* is what lies in one bundle and is worked out together: `lower_limb` = th
       mix-vertebral_column-thorax-pelvis-lower_limb--bone-muscle /tmp/follow_lower_limb
                                                                 # what the muscles there do in every movement (2 minutes)
     OMP_NUM_THREADS=3 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes)
-    $PY tools/follow/check.py                                   # must end FOLLOW: PASS (10 seconds)
+    $PY tools/follow/check.py                                   # must end FOLLOW: PASS (40 seconds)
     NODE_PATH=$(npm root -g) node tests/motion_width.mjs \
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-nerve-vessel"         # MOTION WIDTH: PASS
     NODE_PATH=$(npm root -g) node tests/layers_move.mjs \
@@ -81,7 +81,8 @@ the place of each point on those lines (the station before it, plus how far on t
 
 ## What it does not see
 
-- Every movement and every Play is tried at its end (a Play that does not start from rest at its start too), not on the way.
+- shares.py tries every movement and every Play at its end only (a Play that does not start from rest at its start too).
+  check.py holds them at a quarter, half and three quarters of the way as well.
 - Where the muscles go is recorded for every joint alone. In a Play the lines are asked whether they stay whole and on
   their bones, not how far they lie from the muscles then.
 - In the fold behind the bent knee and in the groin the muscles themselves fold into one another. The lines there may not

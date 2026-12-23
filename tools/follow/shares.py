@@ -151,10 +151,11 @@ class Stations:
 
 # ------------------------------------------------------------------ what lies beside the lines
 class Bones:
-    """The bones round the set and their turns in the given movements of content/joints.json; with `plays` also in every
-    Play that bends several joints at once (lib.plays_of): those come last, `single` movements before them."""
+    """The bones round the set and their turns in the given movements of content/joints.json, held at their ends; with
+    `plays` also in every Play that bends several joints at once (lib.plays_of): those come after the `single` movements.
+    way: how far on the way all of them are held too (0.5: halfway); that comes last."""
 
-    def __init__(self, name, ids, plays=False):
+    def __init__(self, name, ids, plays=False, way=()):
         self.ids = list(ids)
         # the bones (a costal cartilage bends between its rib and the sternum: it carries nothing as one piece)
         self.J = lib.joints()
@@ -176,16 +177,27 @@ class Bones:
                 if b in at:
                     self.T[m, at[b]] = M
         self.single = nm
-        for who, turns in lib.plays_of(name).items() if plays else ():
+        press = [PRESS] * nm                                                          # (how far each may press a line together)
+
+        def held(turns, who, least):
             T = np.tile(np.eye(4), (nb, 1, 1))
             for b, M in turns.items():
                 if b in at:
                     T[at[b]] = M
             if np.abs(T - np.eye(4)).max() > 1e-9 and np.abs(self.T - T).max(axis=(1, 2, 3)).min(initial=np.inf) > 1e-4:   # (one that does not stand there yet)
                 self.ids.append(who)
+                press.append(least)
                 self.T = np.concatenate([self.T, T[None]])
+        for who, turns in lib.plays_of(name).items() if plays else ():
+            held(turns, who, PRESS_PLAY)
+        self.plays = len(self.ids) - nm
+        for t in way:
+            for mid in ids:
+                held(lib.turns_of(self.J, mid, t), f'{mid} {lib.stage(t)}', PRESS)
+            for who, turns in lib.plays_of(name, (t,)).items() if plays else ():
+                held(turns, who, PRESS_PLAY)
         self.turning = np.abs(self.T - np.eye(4)).max(axis=(2, 3)) > 1e-9
-        self.press = np.where(np.arange(len(self.ids)) < nm, PRESS, PRESS_PLAY)       # how far each may press a line together
+        self.press = np.array(press)
 
     def distances(self, S, reach=None):
         """D[station, bone]: how far the bone's nearest point is (inf beyond `reach`)."""

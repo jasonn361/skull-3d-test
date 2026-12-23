@@ -211,6 +211,10 @@ def together(J, ms, t=1.0, share=1.0):
     return out
 
 
+def stage(t):
+    return {1.0: 'at its end', 0.0: 'at its start'}.get(t, f'{t:.0%} of the way')
+
+
 def turns_of(J, motion, t=1.0):
     """{bone id: its 4x4 turn} when the movement is held at t (js/joint_motion.js JointMotion, hold), with the movements
     it is made from (`with`)."""
@@ -218,10 +222,10 @@ def turns_of(J, motion, t=1.0):
     return together(J, [J['motions'][i] for i in ids if J['motions'][i]['joint'] in J['joints']], t)
 
 
-def plays_of(name):
+def plays_of(name, stages=(1.0, 0.0)):
     """{what plays: {bone id: its 4x4 turn}}: the Play of every muscle and of every group in the set's regions
-    (js/muscle_motion.js) at its end, and at its start where it does not start from rest. A Play moves several joints at
-    once: the sartorius bends hip and knee, turns the thigh outwards and draws it aside."""
+    (js/muscle_motion.js) at these stages (1: its end, 0: its start, where it does not start from rest). A Play moves
+    several joints at once: the sartorius bends hip and knee, turns the thigh outwards and draws it aside."""
     out = {}
     for layer in SETS[name]['plays']:
         J = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
@@ -231,10 +235,10 @@ def plays_of(name):
         for who, (ids, acting) in plays.items():
             ms = [J['motions'][i] for i in ids if J['motions'][i].get('joint') in J['joints']]
             share = min([scale[a] for a in acting if scale.get(a, 0) > 0], default=1.0)
-            for t, when in ((1.0, 'at its end'), (0.0, 'at its start')):
+            for t in stages:
                 turns = together(J, ms, t, share)
                 if any(np.abs(M - np.eye(4)).max() > 1e-9 for M in turns.values()):
-                    out[f'Play of {who} {when}'] = turns
+                    out[f'Play of {who} {stage(t)}'] = turns
     return out
 
 

@@ -1,6 +1,8 @@
 // The page side of the "every layer moves with the bones" check (tests/layers_move.mjs and the iPad check
 // "layersmove"): plays one muscle to its full action and lists the parts of other layers left behind.
-export const carriedCheck = async (id) => {
+// what: the muscle, or [the muscle, how far to play it (1: to the end)]
+export const carriedCheck = async (what) => {
+    const [id, at = 1] = [what].flat();
     const app = window.skullApp, v = app.viewer, wait = (ms) => new Promise(r => setTimeout(r, ms));
     app.pickFromList(id); await wait(1500);
     // (the pick turns the view in and may bring another level of detail: waited for, so the resting points and the
@@ -11,7 +13,7 @@ export const carriedCheck = async (id) => {
     rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
     const isB = (q) => ['bone', 'cartilage'].includes(q.def.layer || 'bone') && !/^(teeth|tooth)/.test(q.def.class || '');
     const soft = [...v.parts].filter(([k, q]) => q.mesh && q.mesh.visible && !isB(q) && q.def.layer !== 'muscle' && q.def.layer !== 'tooth' && !/^(teeth|tooth)/.test(q.def.class || ''));
-    rng.value = '1'; rng.dispatchEvent(new Event('input')); await wait(500);
+    rng.value = String(at); rng.dispatchEvent(new Event('input')); await wait(500);
     for (let w = 0; w < 200 && (window.__mm?._job || window.__mm?._late); w++) await wait(50);
     // the bones that moved as a whole (their mesh's matrix is not the identity)
     const moved = [...v.parts].filter(([k, q]) => q.mesh && isB(q) && q.mesh.matrix.elements.some((x, i) => Math.abs(x - (i % 5 === 0 ? 1 : 0)) > 1e-6));
