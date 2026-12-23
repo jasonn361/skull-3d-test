@@ -364,14 +364,6 @@
    "fact": "f.l.annular_radius.o"
   },
   {
-   "id": "r.l.annular_radius.radius.head",
-   "type": "attaches_to",
-   "a": "lig.annular_radius",
-   "b": "radius.head",
-   "depth": "core",
-   "fact": "f.l.annular_radius.o"
-  },
-  {
    "id": "r.l.quadrate.ulna.radial_notch",
    "type": "attaches_to",
    "a": "lig.quadrate",

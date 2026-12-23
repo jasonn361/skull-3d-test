@@ -228,16 +228,16 @@ L = {
            'Dây chằng giữ vững phía trong khớp khuỷu, chống lại lực bẻ cẳng tay ra ngoài; dây chằng thường bị rách khi trật khớp khuỷu.',
            ['tma-elbow-joint', 'wp-ulnar-collateral-ligament-of-elbow-joint'])),
     'radial_collateral_elbow': dict(
-        known=True, bones=['humerus', 'radius', 'ulna'],
+        known=True, bones=['humerus'],  # its lower end is on the annular ligament, not on the radius
         A=('The radial collateral ligament of the elbow runs down from the lateral epicondyle of the humerus and blends with the annular ligament around the head of the radius.',
            'Dây chằng bên quay khớp khuỷu đi xuống từ mỏm trên lồi cầu ngoài xương cánh tay và hòa vào dây chằng vòng quanh chỏm xương quay.',
            ['tma-elbow-joint', 'kh-elbow-joint', 'wp-radial-collateral-ligament-of-elbow-joint'], ['humerus.lateral_epicondyle']),
         F=('It steadies the outer side of the elbow joint.', 'Dây chằng giữ vững phía ngoài khớp khuỷu.', ['tma-elbow-joint', 'wp-radial-collateral-ligament-of-elbow-joint'])),
     'annular_radius': dict(
-        known=True, bones=['ulna', 'radius'],
+        known=True, bones=['ulna'],  # both ends; the head of the radius turns inside it
         A=('The annular ligament is attached to the front and back edges of the radial notch of the ulna and forms a collar around the head of the radius.',
            'Dây chằng vòng bám vào bờ trước và bờ sau khuyết quay xương trụ, tạo thành một vòng ôm quanh chỏm xương quay.',
-           ['tma-radioulnar-joints', 'wp-annular-ligament-of-radius'], ['ulna.radial_notch', 'radius.head']),
+           ['tma-radioulnar-joints', 'wp-annular-ligament-of-radius'], ['ulna.radial_notch']),
         F=('It holds the head of the radius against the ulna while letting it turn in pronation and supination.',
            'Dây chằng giữ chỏm xương quay áp vào xương trụ nhưng vẫn cho nó xoay khi sấp và ngửa.', ['tma-radioulnar-joints', 'wp-annular-ligament-of-radius'])),
     'quadrate': dict(

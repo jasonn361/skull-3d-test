@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 15096,
-   "vertices": 7814,
-   "bytes": 733588,
+   "triangles": 15172,
+   "vertices": 7852,
+   "bytes": 736648,
    "bbox": {
     "min": [
      -0.147498,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 29316,
-   "vertices": 14922,
-   "bytes": 1302688,
+   "triangles": 29448,
+   "vertices": 14988,
+   "bytes": 1307984,
    "bbox": {
     "min": [
      -0.147275,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 53652,
-   "vertices": 27092,
-   "bytes": 2276604,
+   "triangles": 53848,
+   "vertices": 27190,
+   "bytes": 2284456,
    "bbox": {
     "min": [
      -0.147718,
@@ -1084,26 +1084,26 @@
    "material": "ligament",
    "source_object": "Tibionavicular ligament.r, Tibiocalcaneal ligament.r, Posterior tibiotalar ligament.r",
    "triangles": {
-    "low": 276,
-    "medium": 488,
-    "full": 848
+    "low": 352,
+    "medium": 620,
+    "full": 1044
    },
    "bbox": {
     "min": [
-     -0.059684,
-     0.053745,
-     -0.046283
+     -0.05932,
+     0.053801,
+     -0.046249
     ],
     "max": [
-     -0.049039,
-     0.085548,
-     -0.0183
+     -0.049067,
+     0.084265,
+     -0.008385
     ]
    },
    "center": [
-    -0.054361,
-    0.069646,
-    -0.032291
+    -0.054193,
+    0.069033,
+    -0.027317
    ]
   },
   {
@@ -1294,20 +1294,20 @@
    },
    "bbox": {
     "min": [
-     -0.058613,
-     0.051451,
+     -0.058605,
+     0.051445,
      -0.05279
     ],
     "max": [
      -0.053604,
      0.062026,
-     -0.03799
+     -0.038301
     ]
    },
    "center": [
-    -0.056109,
-    0.056739,
-    -0.04539
+    -0.056105,
+    0.056735,
+    -0.045545
    ]
   },
   {
@@ -2342,6 +2342,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/lower_limb_ligaments/landmarks.json",
-  "count": 221
+  "count": 222
  }
 }

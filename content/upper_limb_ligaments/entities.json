@@ -907,17 +907,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "radius.head",
-   "layer": "bone",
-   "external": true,
-   "part": "radius",
-   "names": {
-    "vi": "chỏm xương quay",
-    "en": "head of the radius"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "radius.interosseous_border",
    "layer": "bone",
    "external": true,
