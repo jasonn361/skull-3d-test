@@ -69,6 +69,10 @@ MEETS = {
     'costal_facets': [(f'vertebra_t{i}', f'rib_{k}') for i in range(1, 13) for k in ((i, i + 1) if i < 10 else (i,))],
     'zygapophysial': list(zip(SPINE, SPINE[1:])),
 }
+# A facet that stands so far from the one it meets that the neighbours round the corner are nearer (the trapezoid's for the
+# scaphoid, 4 mm and more): it is known by the way it faces, on the right side, and by how many degrees another place may
+# face elsewhere and still belong to it. {(sheet, bone): (the bone it meets, the way, degrees)}
+FACES = {('intercarpal', 'trapezoid'): ('scaphoid', (0.27, 0.92, -0.29), 40)}
 ACROSS = {'trochlea_of_talus': ('distal_tibia', 'lateral_malleolus'), 'costal_facets': ('heads_of_ribs',)}
 
 TMT = MEETS['tarsometatarsal']

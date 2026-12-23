@@ -56,6 +56,7 @@ EXTRA = ('under', 'typical_area', 'ellipse')        # what an area may have besi
 OUT = 0.002         # m: so far out from the bone it is asked which neighbour is nearer
 PIT = 0.0012        # m: and what the points this close to it say on the mean
 STEEP = 1.5         # the way to one thing less the way to another changes about this fast where the two are alike
+HOLE = 0.002        # m: a facet known by the way it faces (FACES of joint_areas.py) has a place if most of what is this close does
 
 
 # ---------------------------------------------------------------- the sheets
@@ -138,6 +139,15 @@ def nearer(these, those):
     return cut
 
 
+def facet(bone, way, wide):
+    """A cut along the edge of a facet that is known by the way it faces (a small pit in it is part of it)."""
+    v, f, way = bone['v'], bone['f'], np.array(way) / np.linalg.norm(way); tri, w, _ = points_on(v, f); p = np.einsum('ij,ijk->ik', w, v[f][tri])
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-30
+    c = np.where(n[tri] @ way > np.cos(np.radians(wide)), -1.0, 1.0); tree = cKDTree(p)
+    c = np.array([c[i].mean() for i in tree.query_ball_point(p, HOLE)]) * HOLE * np.pi / 4       # (so much for each m from a straight edge)
+    return lambda x, _: c[tree.query(x)[1]]
+
+
 def points_of(pieces):
     return cKDTree(np.concatenate([trimesh.sample.sample_surface(p['shell'], 2000, seed=1)[0] for p in pieces]))
 
@@ -169,12 +179,14 @@ def area(S, rule, bone, meshes):
             if not mine or not asked:
                 continue
             tree = lambda bones: points_of([p for b in bones for side in (('', '_r', '_l') if not s else ('', s)) for p in S.of(J.ACROSS.get(n, (n,)), b + side)])  # noqa: E731
-            rest = [b for b in every if b not in asked]
-            took.append(mine); cut.append((tree(asked), tree(rest)) if rest else None)
+            rest = [b for b in every if b not in asked]; took.append(mine); far_one, way, wide = J.FACES.get((n, base), (None, 0, 0))
+            if rest and [far_one] in (asked, rest):
+                edge = facet(meshes[bone], np.array(way) * [-1 if s == '_l' else 1, 1, 1], wide); cut.append(edge if asked == [far_one] else lambda x, m, edge=edge: -edge(x, m))
+            else:
+                cut.append(nearer(tree(asked), tree(rest)) if rest else None)
         if not took:
             return None
-
-        gs = [ground(m) if c is None else trimmed(ground(m), nearer(*c)) for m, c in zip(took, cut)]
+        gs = [ground(m) if c is None else trimmed(ground(m), c) for m, c in zip(took, cut)]
         return [p['shell'].bounds for m in took for p in m], lambda x, n: np.min([g(x, n) for g in gs], axis=0)
     if 'touching' in rule:
         part, gap = rule['touching']; ms = [m['mesh'] for k, m in meshes.items() if B.content_id(k) == part]
@@ -291,11 +303,12 @@ def fit(bone, far, boxes, step=STEP):
 
 
 class Painted:
-    """A painted area of the detailed model as points: which lie in it, how deep, and which make one piece together."""
+    """A painted area of the detailed model as points: which lie in it, how deep, and which make one piece together. (g: its
+    numbers at the corners of the model, or as stored() gives them)"""
 
     def __init__(self, bone, g):
-        v, f = bone['v'], bone['f']; t = np.where((g[f] < 0).any(1))[0]; t = np.where(np.isin(f, np.unique(f[t])).any(1))[0]
-        tri, w, _ = points_on(v, f[t]); p = np.einsum('ij,ijk->ik', w, v[f[t]][tri]); inside = (w * g[f[t]][tri]).sum(1) < 0
+        v, f = bone['v'], bone['f']; g = g[f] if g.ndim == 1 else g; t = np.where((g < 0).any(1))[0]; t = np.where(np.isin(f, np.unique(f[t])).any(1))[0]
+        tri, w, _ = points_on(v, f[t]); p = np.einsum('ij,ijk->ik', w, v[f[t]][tri]); inside = (w * g[t][tri]).sum(1) < 0
         n = np.einsum('ij,ijk->ik', w, bone['n'][f[t]][tri]); self.n = (n / (np.linalg.norm(n, axis=1)[:, None] + 1e-12))[inside]
         self.p = p[inside]; self.all = cKDTree(p); self.deep = np.zeros(len(p)); self.deep[inside] = cKDTree(p[~inside]).query(self.p)[0]
         pairs = cKDTree(self.p).query_pairs(2 * STEP, output_type='ndarray')
@@ -339,9 +352,14 @@ def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME):
             spots.append(s)
     mark['a'] = spots
     if not now.holds(l['p']):
-        l['p'], l['n'] = now.middle(l['p']); l.pop('raw_gap_mm', None)     # (how far the source's own name spot lies from the bone: it is not at this place)
-        l['lod_gap_mm'] = {lv: round(float(trimesh.proximity.closest_point(B.meshes(model, lv)[bone]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
+        pin(l, now, model, bone)
     return l, mark, text
+
+
+def pin(l, area, model, part):
+    """A landmark's pin put on the middle of its area (its piece nearest to where the pin is)."""
+    l['p'], l['n'] = area.middle(l['p']); l.pop('raw_gap_mm', None)     # (how far the source's own name spot lies from the bone: it is not at this place)
+    l['lod_gap_mm'] = {lv: round(float(trimesh.proximity.closest_point(B.meshes(model, lv)[part]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
 
 
 def job(arg):
