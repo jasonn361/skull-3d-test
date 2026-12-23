@@ -4805,14 +4805,19 @@ export const CHECKS = [
         // switched off since: without that the femur turned by 118 degrees)
         { sec: 'mix-lower_limb--bone-muscle-ligament', picks: { patella_r: 'front', 'lig.patellar_r': 'front', 'muscle.tibialis_anterior_r': 'front', tibia_r: 'front', 'muscle.gluteus_maximus_r': 'back', metatarsal_1_r: '' }, stays: [ 'muscle.vastus_intermedius_r', 'muscle.popliteus_r', 'lig.anterior_cruciate_r' ], again: 'femur_r' },
         { sec: 'mix-lower_limb--bone-muscle-ligament', left: true, picks: { patella_r: 'front', 'muscle.tibialis_anterior_r': 'front' } },
+        // (2026-12-23) two sides that show as much of a part: from the front. New ligaments moved the dots of the knee's capsule a
+        // little, and the femur was looked at from behind. And a side from which nothing shows is no side to keep: the right
+        // transversus thoracis was looked at from the front, through the breastbone, the left one from behind
+        { sec: 'mix-lower_limb--bone-ligament', level: 'medium', picks: { femur_r: 'front' } },
+        { sec: 'mix-thorax--bone-muscle-ligament', level: 'medium', picks: { 'muscle.transversus_thoracis_r': 'back', 'muscle.transversus_thoracis_l': 'back' } },
         { sec: 'mix-upper_limb--bone-muscle-ligament', picks: { 'muscle.biceps_brachii_r': 'front', 'muscle.palmaris_longus_r': 'front', 'muscle.triceps_brachii_r': 'back', humerus_r: '' }, stays: [ 'muscle.supinator_r', 'lig.annular_radius_r' ] },
         // (stays: what lies deep, inside the voice box and under the jaw muscles, keeps the side it lies on)
         { sec: 'mix-skull--bone-muscle-ligament-nerve', picks: { 'muscle.masseter_r': '', 'nerve.facial_r': '', 'muscle.temporalis_l': '' }, stays: [ 'lig.vocal_r', 'larynx.arytenoid_cartilage_r', 'muscle.lateral_pterygoid_r' ] },
         // (the ear bones lie inside the temporal bones: looked at from their own side, from close by)
         { sec: 'skull', picks: {}, stays: [ 'temporal_bone_r', 'mandible', 'occipital_bone', 'zygomatic_bone_l', 'parietal_bone_r', 'malleus_r', 'incus_l', 'stapes_r' ] },
       ];
-      await Promise.all( VIEWS.map( async ( { sec, left = false, picks, stays = [], again = null } ) => {
-        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=low' );
+      await Promise.all( VIEWS.map( async ( { sec, level = 'low', left = false, picks, stays = [], again = null } ) => {
+        const { ctx, page: p } = await t.open( '?section=' + sec + '&level=' + level );
         await p.waitForFunction( ( ids ) => window.skullApp?.viewer?.level && ids.every( ( id ) => window.skullApp.viewer.parts.has( id ) ), [ ...Object.keys( picks ), ...stays ], { timeout: 240000 } ); await L.dismissHints( p );
         const r = await p.evaluate( async ( [ ids, stays, left ] ) => {
           const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
