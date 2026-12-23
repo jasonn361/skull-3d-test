@@ -56,8 +56,9 @@ along with what was moved since the version REV.
 - lines/: the middle lines the models' shares were worked out with (check.py reads them).
 
 In a model file: `extras.follow` = the bones a part goes with; `extras.tube` = its middle lines (per line its number of
-stations; per station its place, three bones and their shares, and how much of the short way it takes); `_FOLLOW_AT` =
-the place of each point on those lines (the station before it, plus how far on to the next).
+stations; per station its place, three bones and their shares, and how much of the short way it takes); `extras.past` =
+the bones it only runs past, however near (`past` in lib.py; the app does not read it, tests/layers_move.mjs does);
+`_FOLLOW_AT` = the place of each point on those lines (the station before it, plus how far on to the next).
 
 ## What was learnt
 

@@ -123,7 +123,7 @@ def nodes_of(j):
 
 def parts_of(path, normals=False):
     """{part id: {'v': points, 'f': triangles, ['n': normals], ['tube': its middle lines as tube_as_read gives them, with
-    'bones' and 'at', each point's place on them]}}"""
+    'bones', 'past' (the bones it only runs past) and 'at', each point's place on them]}}"""
     j, binc = read_glb(path)
     out = {}
     for pid, pr in nodes_of(j):
@@ -133,14 +133,14 @@ def parts_of(path, normals=False):
             d['n'] = accessor(j, binc, at['NORMAL']).astype(float)
         ex = pr.get('extras') or {}
         if ex.get('follow') and ex.get('tube') and FOLLOW_AT in at:
-            d['tube'] = {**tube_as_read(ex['tube']), 'bones': ex['follow'], 'at': accessor(j, binc, at[FOLLOW_AT])}
+            d['tube'] = {**tube_as_read(ex['tube']), 'bones': ex['follow'], 'past': ex.get('past', []), 'at': accessor(j, binc, at[FOLLOW_AT])}
         out[pid] = d
     return out
 
 
 def write_follow(path, tubes):
-    """Puts the middle lines into the file: tubes = {part id: {'bones': ids, 'at': each point's place (float32: the
-    station before it, plus how far on to the next), 'tube': as tube_as_stored gives it}}. What a part had before is taken
+    """Puts the middle lines into the file: tubes = {part id: {'bones': ids, 'past': ids, 'at': each point's place (float32:
+    the station before it, plus how far on to the next), 'tube': as tube_as_stored gives it}}. What a part had before is taken
     out first; every other byte of the models is kept (each accessor is laid out again, one buffer view each, as
     tools/muscles/write_glb.mjs writes them)."""
     j, binc = read_glb(path)
@@ -149,7 +149,7 @@ def write_follow(path, tubes):
         for k in (FOLLOW_I, FOLLOW_W, FOLLOW_AT):
             pr['attributes'].pop(k, None)
         if 'extras' in pr:
-            for k in ('follow', 'tube'):
+            for k in ('follow', 'tube', 'past'):
                 pr['extras'].pop(k, None)
             if not pr['extras']:
                 del pr['extras']
@@ -164,6 +164,8 @@ def write_follow(path, tubes):
         data[len(j['accessors']) - 1] = at
         pr['attributes'][FOLLOW_AT] = len(j['accessors']) - 1
         pr.setdefault('extras', {}).update(follow=list(t['bones']), tube=t['tube'])
+        if t['past']:
+            pr['extras']['past'] = list(t['past'])
     # only the accessors still in use, in their order
     used = sorted({i for _, pr in nodes_of(j) for i in [*pr['attributes'].values(), pr['indices']]})
     if any(k in j for k in ('animations', 'skins', 'images')):

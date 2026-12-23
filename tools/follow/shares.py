@@ -223,6 +223,14 @@ class Bones:
             out |= of[S.line][:, None] & np.array([bool(re.fullmatch(bones, b)) for b in self.bones])[None, :]
         return out
 
+    def only_past(self, S, D):
+        """{(layer, part): the bones it only runs past, of those it comes near}: a test that asks every part to stay on the
+        bones it lies on (tests/layers_move.mjs) leaves them out."""
+        near, out = self.passed(S) & (D - S.R[:, None] < BETWEEN), {}
+        for l in S.lines:
+            out.setdefault((l['folder'], l['part']), set()).update(np.flatnonzero(near[l['first']:l['first'] + l['n']].any(axis=0)))
+        return {k: [self.bones[b] for b in sorted(v)] for k, v in out.items()}
+
     def distances(self, S, reach=None):
         """D[station, bone]: how far the bone's nearest point is (inf beyond `reach`)."""
         reach = FAR if reach is None else reach
@@ -1657,7 +1665,7 @@ def tube_of(S, lines, I, w, mean, bones, V, every, pid):
     return {'bones': [bones[k] for k in mine], 'at': at, 'tube': lib.tube_as_stored(S.X[keep], np.searchsorted(mine, np.where(w[keep] > 0, I[keep], I[keep][:, :1])), w[keep], mean[keep], counts)}
 
 
-def put(name, S, bones, I, w, mean, over, to=None, dry=False):
+def put(name, S, bones, I, w, mean, past, over, to=None, dry=False):
     """The middle lines with their shares into the models of every level of detail (to: into copies of them in that
     folder, for trying; the repository's stay as they are)."""
     for folder, stem in lib.layers_of(name):
@@ -1666,6 +1674,7 @@ def put(name, S, bones, I, w, mean, over, to=None, dry=False):
             out = {}
             for pid, d in lib.parts_of(path).items():
                 out[pid] = tube_of(S, S.of_part(folder, pid), I, w, mean, bones, d['v'], EVERY[level], pid)
+                out[pid]['past'] = past[folder, pid]
             if to and not dry:
                 os.makedirs(os.path.join(to, folder), exist_ok=True)
                 path = shutil.copyfile(path, os.path.join(to, folder, os.path.basename(path)))
@@ -1717,7 +1726,7 @@ def main():
         ls = np.concatenate([np.arange(l['first'], l['first'] + l['n']) for l in S.of_part(folder, pid)])
         report['parts'][pid] = {'bones': [A.bones[k] for k in np.unique(I[ls][w[ls] > 0])], 'least_length': round(float(min([t['press'][np.isin(S.ei, ls)].min()], default=1)), 2),
                                 'off_bone_mm': round(float(t['drift'][ls].max() / MM), 1), 'deeper_in_bone_mm': round(float(t['deep'][ls].max() / MM), 1)}
-    put(name, S, A.bones, I, w, extra['mean'], over, to, dry)
+    put(name, S, A.bones, I, w, extra['mean'], A.only_past(S, D), over, to, dry)
     json.dump(report, open(os.path.join(work, 'report.json'), 'w'), indent=1)
     print('->', os.path.join(work, 'report.json'))
 

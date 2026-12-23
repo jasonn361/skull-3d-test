@@ -38,9 +38,9 @@ def kept(name):
     return all(os.path.exists(os.path.join(shares.KEPT, f'{folder}.json')) for folder, _ in lib.layers_of(name))
 
 
-def models(name, S, bones, say):
+def models(name, S, bones, past, say):
     """The lines as the models hold them, against the kept ones S: the shares of every station (I, w, mean) of the finest
-    level, numbered as `bones` are."""
+    level, numbered as `bones` are. (past: the bones each part only runs past, as shares.Bones.only_past gives them.)"""
     at = {b: i for i, b in enumerate(bones)}
     I, w, mean = np.zeros((S.n, 3), int), np.zeros((S.n, 3)), np.zeros(S.n)
     for folder, stem in lib.layers_of(name):
@@ -60,6 +60,8 @@ def models(name, S, bones, say):
                 if gap.max() > 0.01 * MM or (level == 'full' and len(k) != len(here)):
                     say(f'{what}: its lines are not those of tools/follow/lines ({gap.max() / MM:.1f} mm off): run tools/follow/shares.py {name}')
                     continue
+                if set(t['past']) != set(past[folder, pid]):
+                    say(f'{what}: other bones that it only runs past ({", ".join(t["past"]) or "none"}) than tools/follow/lib.py says: run tools/follow/shares.py {name}')
                 strange = [b for b in t['bones'] if b not in at]
                 if strange:
                     say(f'{what}: goes with {", ".join(strange)}, which the set has no bone for')
@@ -121,10 +123,11 @@ def check(name):
     S = shares.Stations(name, {}, kept=True)
     J = lib.joints()
     A = shares.Bones(name, [m for m, d in J['motions'].items() if d.get('kind') != 'follow'], plays=True, way=WAY)
-    I, w, S.mean = models(name, S, A.bones, say)
+    far = A.distances(S)
+    I, w, S.mean = models(name, S, A.bones, A.only_past(S, far), say)
     if not bad:
         links = shares.side_links(S)
-        D = np.where(A.passed(S), np.inf, A.distances(S))
+        D = np.where(A.passed(S), np.inf, far)
         t = shares.Trial(S, A, D).run(I, w, links)
         where = lambda s: f'{S.lines[S.line[s]]["part"]} at {np.round(S.X[s], 3).tolist()}'
         ends, runs = starts(S, links)
