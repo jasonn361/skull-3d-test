@@ -478,13 +478,14 @@ export class ReviewModel {
     return { part: part.replace( /_[rl]$/, '' ), landmark, dist, anchor, area };
   }
 
-  // the asked area landmark when the tap is on its triangles (inside its painted edge), else null
+  // the asked area landmark when the tap is on its triangles (inside its painted edge), else null. It may have an area on
+  // several parts (the right and the left one, each bone of a suture or round a hollow): that of the tapped part counts.
+  // Only the crown, root or neck of another tooth is not the one that is asked for
   areaHit( target, part, mesh, face, local ) {
-    const lm = this.app.landmarks;
-    const own = target && lm.entryFor?.( target, part );
-    const rec = target && ( lm.regions.byId.get( target ) || lm.regions.byId.get( sideIdOf( target, part ) )
-      || ( own && own.card?.part === part.replace( /_[rl]$/, '' ) ? lm.regions.byId.get( own.id ) : null ) );
-    if ( ! rec || rec.part !== part || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
+    const lm = this.app.landmarks, own = target && lm.entryFor?.( target, part ), home = own?.card?.part || '';
+    const rec = target && [ target, sideIdOf( target, part ), ! home.startsWith( 'tooth' ) || home === part ? own?.id : null ]
+      .map( ( id ) => lm.regions.byId.get( id ) ).find( ( r ) => r?.part === part );
+    if ( ! rec || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
     const cut = lm.regions._cut( rec, this.viewer.level, mesh.geometry );
     const n = cut && cut.at.get( face );
     if ( n === undefined || n === null ) return null;

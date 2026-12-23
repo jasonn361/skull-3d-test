@@ -1247,10 +1247,18 @@ export class Ink {
     }
   }
   _touchEnd(rec, e, t, up) {
-    if (this.st && this.st.pid === rec.id) { if (!up) this.diag.cancel++; this.endStroke(up ? 'up' : 'cancel', e, t); }
-    else if (up && rec.role === 'free' && !this.st && this.caught !== rec.id && t - rec.t0 < K.TAP_MS && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX) {
-      const [x, y] = this._toSheet(e.clientX, e.clientY);
-      if (this.tool === 'text' && !this.finger && this.o.onTextTap) { if (this._inSheet(x, y)) this.o.onTextTap({ x, y, type: 'touch', hit: null }); }
+    const still = up && Math.hypot(e.clientX - rec.x0, e.clientY - rec.y0) < K.TAP_PX, tap = still && t - rec.t0 < K.TAP_MS;
+    if (this.st && this.st.pid === rec.id) {
+      if (!up) this.diag.cancel++;
+      // the finger draws: its tap close to a button the host has on the page is that button's, no dot of ink
+      const go = tap && this.st.kind === 'draw' && this.o.tapFor && this.o.tapFor(...this._toSheet(e.clientX, e.clientY), true);
+      if (go) { this._dropStroke(); go(); }
+      else this.endStroke(up ? 'up' : 'cancel', e, t);
+    } else if (still && rec.role === 'free' && !this.st && this.caught !== rec.id) {
+      const [x, y] = this._toSheet(e.clientX, e.clientY), go = this.o.tapFor && this.o.tapFor(x, y, false);
+      if (go) go();                                                // on such a button: whatever the tool, however slow
+      else if (!tap) { /* a finger that rested on the page */ }
+      else if (this.tool === 'text' && !this.finger && this.o.onTextTap) { if (this._inSheet(x, y)) this.o.onTextTap({ x, y, type: 'touch', hit: null }); }
       else if (!this._peekAt(x, y) && this.o.onFingerTap) this.o.onFingerTap(x, y);   // a finger tap opens or covers a tape (else: the host's, a picture chosen)
     }
     const g = this.gest;

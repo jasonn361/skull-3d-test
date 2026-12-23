@@ -1,0 +1,120 @@
+{
+ "version": 2,
+ "section": {
+  "id": "vertebral_column_joint_cartilages"
+ },
+ "label": {
+  "vi": "Sụn khớp cột sống",
+  "en": "Joint cartilage of the vertebral column"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_vertebrae",
+   "label": {
+    "vi": "Các đốt sống",
+    "en": "Vertebrae"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_atlanto_occipital",
+       "label": {
+        "vi": "Khớp đội – chẩm",
+        "en": "Atlanto-occipital joint"
+       },
+       "join": true,
+       "children": [
+        "cart.superior_articular_surface_of_atlas"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_atlanto_axial_median",
+       "label": {
+        "vi": "Khớp đội – trục giữa",
+        "en": "Median atlanto-axial joint"
+       },
+       "join": true,
+       "children": [
+        "cart.dens",
+        "cart.facet_for_dens"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_atlanto_axial_lateral",
+       "label": {
+        "vi": "Khớp đội – trục bên",
+        "en": "Lateral atlanto-axial joint"
+       },
+       "card": "lgg.atlanto_axial_lateral",
+       "join": true,
+       "children": [
+        "cart.lateral_atlanto_axial"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lg_vertebral_arches",
+       "label": {
+        "vi": "Các khớp giữa các cung đốt sống",
+        "en": "Joints of the vertebral arches"
+       },
+       "join": true,
+       "children": [
+        "cart.zygapophysial"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_thoracic_cage",
+   "label": {
+    "vi": "Khung xương lồng ngực",
+    "en": "Thoracic cage"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_costovertebral",
+       "label": {
+        "vi": "Khớp sườn – đốt sống",
+        "en": "Costovertebral joint"
+       },
+       "join": true,
+       "children": [
+        "cart.costal_facets"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_costotransverse",
+       "label": {
+        "vi": "Khớp sườn – mỏm ngang",
+        "en": "Costotransverse joint"
+       },
+       "join": true,
+       "children": [
+        "cart.transverse_costal_facets"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

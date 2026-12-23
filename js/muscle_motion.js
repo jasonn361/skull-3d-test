@@ -267,6 +267,7 @@ export class MuscleMotion {
       const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && boxes().some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
       for ( const [ id, part ] of this.parts ) {
         if ( this.drape?.has( id ) ) continue;   // (its shape comes ready made, below)
+        if ( part.def.on ) continue;             // (it says itself which bone it lies on, below)
         if ( carried( part ) ) {
           const own = ownShares( part );   // (a ligament that brings its own shares goes by its own bones: js/follow_shares.js)
           if ( own ) { if ( own.bones.some( ( b ) => moving.includes( b ) ) ) get( id ).bends.push( { j, M, band: 0 } ); continue; }
@@ -310,6 +311,29 @@ export class MuscleMotion {
       e.skin = { bones, M: new Map() };
       e.M = null; // (the bones' own turns carry it)
       for ( const b of e.skin.bones ) e.skin.M.set( b.id, plan.get( b.id )?.M || null );
+    }
+    // (joint-surface cartilage, 2026-12-22) a part that lies on bones and says so (the model list's "on",
+    // tools/cartilage) goes with them and with nothing else: on one bone, or on bones that all turn alike, it takes
+    // that turn whole; a part on bones that turn differently (the cartilage on both sides of a toe's joint) has the
+    // points of each bone one after the other in runs, and every run goes with its own bone (the skinning below, with
+    // that bone alone as each point's weight). No rule above plans for it: a sheet of cartilage is nearer the facing
+    // bone than its own on its outer side, so "the nearest bone" would tear it. A part without "on" is not touched.
+    for ( const [ id, part ] of this.v.parts ) {
+      const on = part.def.on;
+      if ( ! on || ! part.mesh ) continue;
+      const ids = typeof on === 'string' ? [ on ] : [ ...new Set( Object.values( on ).flat().map( ( r ) => r[ 0 ] ) ) ];
+      const Ms = ids.map( ( b ) => plan.get( b )?.M || null );
+      if ( ! Ms.some( Boolean ) ) continue;
+      const e = get( id );
+      if ( Ms.every( ( M ) => M === Ms[ 0 ] || ( M && Ms[ 0 ] && M.equals( Ms[ 0 ] ) ) ) ) { e.M = Ms[ 0 ]; continue; }
+      const bones = this._ownBones( part, on );
+      if ( ! bones ) continue;
+      e.skin = { bones, M: new Map() };
+      for ( const b of bones ) e.skin.M.set( b.id, plan.get( b.id )?.M || null );
+      // (its ink lines are the ones listed for it, and the model list says which bone each lies on, "on_lines":
+      // _lines moves each with that bone. Its ends are no points of the mesh, and where two sheets all but touch
+      // "the nearest point" handed a line's end to the facing sheet: lines strayed up to 8 mm in a toe's bend)
+      if ( part.def.on_lines ) e.skin.lines = part.def.on_lines;
     }
     // (2026-12-21, the person: everything moves as in life) a costal cartilage bends between its rib and the sternum
     // (ribs 8-10: the cartilage above), as the living cartilage does (its elasticity lets the chest move: Wikipedia
@@ -1561,6 +1585,33 @@ export class MuscleMotion {
     return lots;
   }
 
+  // a part that lies on several bones (the model list's "on": for each level, the runs [ bone, how many points ] its
+  // points come in): for each bone, the part's own resting points that lie on it, as the skinning takes a bone's
+  // points, and for each point its weight, that bone alone ("own": nothing to look for while the mesh is bent). The
+  // level on screen is the one whose runs add up to the mesh's points; none: null (the part stays).
+  _ownBones( part, on ) {
+    const g = part.mesh.geometry;
+    if ( part._ownBones && part._ownBones.g === g ) return part._ownBones.bones;
+    const pos = g.userData.bent && g.userData.restPos ? g.userData.restPos : g.getAttribute( 'position' ).array;
+    const n = pos.length / 3, runs = Object.values( on ).find( ( rr ) => rr.reduce( ( a, r ) => a + r[ 1 ], 0 ) === n );
+    let bones = null;
+    if ( runs ) {
+      const by = new Map();
+      let at = 0;
+      for ( const [ b, k ] of runs ) { ( by.get( b ) || by.set( b, [] ).get( b ) ).push( [ at * 3, ( at + k ) * 3 ] ); at += k; }
+      bones = [ ...by ].map( ( [ b, spans ] ) => {
+        const pts = new Float32Array( spans.reduce( ( a, [ from, to ] ) => a + to - from, 0 ) );   // (a copy: the mesh's own points move)
+        let o = 0;
+        for ( const [ from, to ] of spans ) { pts.set( pos.subarray( from, to ), o ); o += to - from; }
+        return { id: b, pts, lots: this._lots( pts ) };
+      } );
+      const one = new Map( bones.map( ( b, i ) => [ b.id, [ [ i, 1 ] ] ] ) );
+      bones.own = runs.flatMap( ( [ b, k ] ) => new Array( k ).fill( one.get( b ) ) );
+    }
+    part._ownBones = { g, bones };
+    return bones;
+  }
+
   // a costal cartilage's own bones (its rib, the sternum or the cartilage above): their points near it
   _cartBones( part, ids ) {
     const key = ids.join( ',' );
@@ -1711,6 +1762,7 @@ export class MuscleMotion {
     const cache = bones.known || ( bones.known = new Map() );
     // (perf: by the point's index while a mesh is bent, see _free)
     const vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ix && bones.own && vx.g === part._ownBones.g ) return bones.own[ vx.i ];   // (a part that says which bone each point lies on, _ownBones)
     if ( ix && ix.bones !== bones ) { ix.bones = bones; ix.w = new Array( vx.n ); }
     if ( ix && ix.w[ vx.i ] ) return ix.w[ vx.i ];
     const key = ix ? null : R0.x.toFixed( 5 ) + ',' + R0.y.toFixed( 5 ) + ',' + R0.z.toFixed( 5 );
@@ -1953,6 +2005,13 @@ export class MuscleMotion {
       for ( const [ id, e ] of plan ) {
         const slot = L.slot.get( id ), runs = rest.runs.get( slot ), part = this.v.parts.get( id );
         if ( ! runs || ! part ) continue;
+        // (joint-surface cartilage on several bones, see _plan: while its lines are the listed ones, in their one
+        // run, each line goes whole with the bone the list names for it)
+        let own = null;
+        if ( e.skin?.lines && runs.length === 1 && e.skin.lines.reduce( ( a, r ) => a + r[ 1 ], 0 ) === runs[ 0 ][ 1 ] ) {
+          own = [];
+          for ( const [ b, k ] of e.skin.lines ) { const M = plan.get( b )?.M || null; for ( let i = 0; i < k; i ++ ) own.push( M ); }
+        }
         for ( const [ start, n ] of runs ) {
         const key = slot + ':' + start;
         if ( ! rest.saved.has( key ) ) rest.saved.set( key, [ A.array.slice( start * 3, ( start + n ) * 3 ), B.array.slice( start * 3, ( start + n ) * 3 ) ] );
@@ -1962,12 +2021,15 @@ export class MuscleMotion {
           // (perf: the end points' weights cached by index, as a mesh's points; src is this run's own resting copy)
           const vx = this._vx = { g: src, n, i: 0, part: null, ix: null };
           vx.ix = this._ix( part, vx ); vx.part = part;
-          if ( e.skin && ! e.drape ) this._flat( part, e.skin, src );
+          if ( e.skin && ! e.drape && ! own ) this._flat( part, e.skin, src );
           for ( let i = 0; i < n; i ++ ) {
             vx.i = i;
             R0.fromArray( src, i * 3 );
+            if ( own ) { P.copy( R0 ); if ( own[ i ] ) P.applyMatrix4( own[ i ] ); }
+            else {
             this._bendPoint( part, e, R0, P );
             if ( e.M ) P.applyMatrix4( e.M );
+            }
             const o = ( start + i ) * 3;
             dst.array[ o ] = P.x; dst.array[ o + 1 ] = P.y; dst.array[ o + 2 ] = P.z;
           }

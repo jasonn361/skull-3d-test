@@ -1,0 +1,370 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "ear.auricular_cartilage",
+   "depth": "core",
+   "id": "name_it.identity:ear.auricular_cartilage",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "ear.auricular_cartilage",
+    "nose.major_alar_cartilage",
+    "nose.lateral_cartilage",
+    "nose.septal_cartilage"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "ear.auricular_cartilage",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.helix",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.helix",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.helix",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.helix",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.crura_of_antihelix",
+    "ear.auricular_cartilage.crus_of_helix",
+    "ear.auricular_cartilage.antihelix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.crus_of_helix",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.crus_of_helix",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.crus_of_helix",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.crus_of_helix",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.crus_of_helix",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.crura_of_antihelix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.antihelix",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.antihelix",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.antihelix",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.antihelix",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.crura_of_antihelix",
+    "ear.auricular_cartilage.crus_of_helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.crura_of_antihelix",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.crura_of_antihelix",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.crura_of_antihelix",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.crura_of_antihelix",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.crura_of_antihelix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.crus_of_helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.triangular_fossa",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.triangular_fossa",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.triangular_fossa",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.triangular_fossa",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.triangular_fossa",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.crus_of_helix",
+    "ear.auricular_cartilage.helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.scapha",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.scapha",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.scapha",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.scapha",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.scapha",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.crus_of_helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.concha",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.concha",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.concha",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.concha",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.concha",
+    "ear.auricular_cartilage.crus_of_helix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.antihelix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.cymba_conchae",
+   "depth": "all",
+   "id": "point_it.identity:ear.auricular_cartilage.cymba_conchae",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.cymba_conchae",
+   "depth": "all",
+   "id": "mcq.identity:ear.auricular_cartilage.cymba_conchae",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.cymba_conchae",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.crus_of_helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.cavity_of_concha",
+   "depth": "all",
+   "id": "point_it.identity:ear.auricular_cartilage.cavity_of_concha",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.cavity_of_concha",
+   "depth": "all",
+   "id": "mcq.identity:ear.auricular_cartilage.cavity_of_concha",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.cavity_of_concha",
+    "ear.auricular_cartilage.crus_of_helix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.antihelix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.tragus",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.tragus",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.tragus",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.tragus",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.tragus",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.crus_of_helix",
+    "ear.auricular_cartilage.helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.antitragus",
+   "depth": "core",
+   "id": "point_it.identity:ear.auricular_cartilage.antitragus",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.antitragus",
+   "depth": "core",
+   "id": "mcq.identity:ear.auricular_cartilage.antitragus",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.antitragus",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.crus_of_helix"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.intertragic_incisure",
+   "depth": "all",
+   "id": "point_it.identity:ear.auricular_cartilage.intertragic_incisure",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "ear.auricular_cartilage.intertragic_incisure",
+   "depth": "all",
+   "id": "mcq.identity:ear.auricular_cartilage.intertragic_incisure",
+   "kind": "mcq",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Vùng được tô sáng là mốc nào?",
+    "en": "Which landmark is in the highlighted area?"
+   },
+   "options": [
+    "ear.auricular_cartilage.intertragic_incisure",
+    "ear.auricular_cartilage.antihelix",
+    "ear.auricular_cartilage.helix",
+    "ear.auricular_cartilage.crus_of_helix"
+   ],
+   "by": "tools/soft_questions"
+  }
+ ]
+}

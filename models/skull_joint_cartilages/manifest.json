@@ -1,0 +1,313 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "skull_joint_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.057063,
+   1.550736,
+   -0.025259
+  ],
+  "max": [
+   0.057046,
+   1.581747,
+   0.015352
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/skull_joint_cartilages/cartilages_low.glb",
+   "triangles": 410,
+   "vertices": 217,
+   "bytes": 23772,
+   "bbox": {
+    "min": [
+     -0.057057,
+     1.550984,
+     -0.025047
+    ],
+    "max": [
+     0.057039,
+     1.58179,
+     0.016022
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/skull_joint_cartilages/cartilages_medium.glb",
+   "triangles": 1746,
+   "vertices": 885,
+   "bytes": 71948,
+   "bbox": {
+    "min": [
+     -0.057128,
+     1.550829,
+     -0.02506
+    ],
+    "max": [
+     0.057128,
+     1.58177,
+     0.015347
+    ]
+   }
+  },
+  "full": {
+   "file": "models/skull_joint_cartilages/cartilages_full.glb",
+   "triangles": 3258,
+   "vertices": 1641,
+   "bytes": 126396,
+   "bbox": {
+    "min": [
+     -0.057063,
+     1.550736,
+     -0.025259
+    ],
+    "max": [
+     0.057046,
+     1.581747,
+     0.015352
+    ]
+   }
+  }
+ },
+ "classes": {
+  "joint_cartilage": {
+   "en": "Joint cartilage",
+   "vi": "Sụn khớp"
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.mandibular_fossa_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the mandibular fossa and articular tubercle",
+   "vi": "Sụn khớp hố hàm dưới và củ khớp",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "temporal_bone_r",
+   "triangles": {
+    "low": 100,
+    "medium": 346,
+    "full": 898
+   },
+   "bbox": {
+    "min": [
+     -0.057063,
+     1.570917,
+     0.000387
+    ],
+    "max": [
+     -0.035125,
+     1.581747,
+     0.015331
+    ]
+   },
+   "center": [
+    -0.046094,
+    1.576332,
+    0.007859
+   ],
+   "on": "temporal_bone_r"
+  },
+  {
+   "id": "cart.head_of_mandible_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the head of the mandible",
+   "vi": "Sụn khớp chỏm xương hàm dưới",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "mandible",
+   "triangles": {
+    "low": 70,
+    "medium": 208,
+    "full": 358
+   },
+   "bbox": {
+    "min": [
+     -0.051903,
+     1.568331,
+     0.001687
+    ],
+    "max": [
+     -0.035364,
+     1.578873,
+     0.01118
+    ]
+   },
+   "center": [
+    -0.043634,
+    1.573602,
+    0.006434
+   ],
+   "on": "mandible"
+  },
+  {
+   "id": "cart.occipital_condyle_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the occipital condyle",
+   "vi": "Sụn khớp lồi cầu chẩm",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "occipital_bone",
+   "triangles": {
+    "low": 42,
+    "medium": 300,
+    "full": 410
+   },
+   "bbox": {
+    "min": [
+     -0.025192,
+     1.550736,
+     -0.025226
+    ],
+    "max": [
+     -0.010229,
+     1.557539,
+     -0.005707
+    ]
+   },
+   "center": [
+    -0.017711,
+    1.554138,
+    -0.015466
+   ],
+   "on": "occipital_bone"
+  },
+  {
+   "id": "cart.mandibular_fossa_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the mandibular fossa and articular tubercle",
+   "vi": "Sụn khớp hố hàm dưới và củ khớp",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "temporal_bone_l",
+   "triangles": {
+    "low": 98,
+    "medium": 386,
+    "full": 870
+   },
+   "bbox": {
+    "min": [
+     0.035186,
+     1.570928,
+     0.000387
+    ],
+    "max": [
+     0.057046,
+     1.581747,
+     0.015352
+    ]
+   },
+   "center": [
+    0.046116,
+    1.576337,
+    0.007869
+   ],
+   "on": "temporal_bone_l"
+  },
+  {
+   "id": "cart.head_of_mandible_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the head of the mandible",
+   "vi": "Sụn khớp chỏm xương hàm dưới",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "mandible",
+   "triangles": {
+    "low": 70,
+    "medium": 208,
+    "full": 354
+   },
+   "bbox": {
+    "min": [
+     0.035365,
+     1.568331,
+     0.001687
+    ],
+    "max": [
+     0.051904,
+     1.578885,
+     0.01118
+    ]
+   },
+   "center": [
+    0.043634,
+    1.573608,
+    0.006434
+   ],
+   "on": "mandible"
+  },
+  {
+   "id": "cart.occipital_condyle_l",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Articular cartilage of the occipital condyle",
+   "vi": "Sụn khớp lồi cầu chẩm",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "occipital_bone",
+   "triangles": {
+    "low": 30,
+    "medium": 298,
+    "full": 368
+   },
+   "bbox": {
+    "min": [
+     0.010229,
+     1.550736,
+     -0.025259
+    ],
+    "max": [
+     0.025149,
+     1.557792,
+     -0.005697
+    ]
+   },
+   "center": [
+    0.017689,
+    1.554264,
+    -0.015478
+   ],
+   "on": "occipital_bone"
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend: the faces of the mandible and the occipital bone that carry its \"Cartilage\" material (CC BY-SA 4.0); on the temporal bones the surface inside the joint's capsule; the shell on them is made by tools/cartilage/articular.py",
+ "landmarks": {
+  "file": "models/skull_joint_cartilages/landmarks.json",
+  "count": 0
+ }
+}
