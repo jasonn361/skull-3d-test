@@ -457,7 +457,7 @@ export class Viewer {
         // start when it drew none), not this moment, which can be a frame or more later; a tap
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
-        this.tween = null; this.focusId = null; this.framed = false;
+        this.tween = null; this.focusId = null; this.framed = false; this.placed = null;
         // a sideways move by her while a part is selected: the pivot lets the view be at once
         if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
         if ( this._maxAt && this._maxAt.distanceToSquared( controls.target ) > 1e-10 ) this._updateMaxDistance(); // (moved sideways: see there)
@@ -472,7 +472,7 @@ export class Viewer {
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
       this._updateMaxDistance();
-      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
+      this._held = { focusId: this.focusId, framed: this.framed, placed: this.placed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
         up: this.camera.up.clone(), flipped: this.flipped };
     } );
     controls.addEventListener( 'end', () => {
@@ -489,6 +489,10 @@ export class Viewer {
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
+    // the camera sits on a place of a part (js/feat_landmarks.js look): { part, again( ms ), follow( ms, bars ) }, until
+    // any other flight or the user moves it. again() keeps the place in the free area when that changes; follow() goes with
+    // the part when the spread moves it (keepInView does nothing else meanwhile).
+    this.placed = null;
     // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
     this.keeping = false;
     this._viewName = null; // the marked view (see viewName)
@@ -1408,7 +1412,7 @@ export class Viewer {
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
-        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
+        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) );
       // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
       const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
@@ -1597,6 +1601,15 @@ export class Viewer {
     this.applyVisibility();
     this.requestRender();
   }
+  // Parts that cover an item over several bones step back: drawn faded as a layer beside the picked one is, never hidden
+  // (person, 2026-12-17: only the toggles hide something). A Set of ids; null: as before (js/feat_landmarks.js uncover)
+  setAside( ids ) {
+    const next = ids?.size ? ids : null;
+    if ( ! next && ! this._aside ) return;
+    this._aside = next;
+    this.applyVisibility();
+    this.requestRender();
+  }
   // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
   // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
   layersOffOf( id ) {
@@ -1620,6 +1633,7 @@ export class Viewer {
     for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
+    this.isolated = { id };   // (each time another object: whose doing it was, see js/feat_landmarks.js setAlone)
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1644,7 +1658,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) p.hidden = false;
     this.keeping = false;
     this.framed = false;
-    this._fadeKind = null;
+    this._fadeKind = this._aside = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1763,7 +1777,7 @@ export class Viewer {
     if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
     const id = pick();
     if ( offMoved ) { this.offset = off; this._applyOffset(); }
-    const marker = !! ( h.framed || h.focusId );
+    const marker = !! ( h.framed || h.focusId || h.placed );
     if ( h.tween || ! marker ) {
       // back to the camera of this moment, its world matrix up to date for the next frame and pick
       cam.position.copy( pos );
@@ -1787,6 +1801,7 @@ export class Viewer {
     } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
     this.focusId = h.focusId;
     this.framed = h.framed;
+    this.placed = h.placed;
     if ( draw ) this.requestRender( true );
     return id;
   }
@@ -1905,6 +1920,21 @@ export class Viewer {
   // the target offset of a part while spread (null: none)
   _apOff( id ) { const o = this._ap.on ? this._ap.to.get( id ) || null : null; return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o; }
 
+  // How far a part has still to go from where it is drawn, to where it stands once the spread has gone on around it (it is
+  // selected: _apartNext takes the last selection's own spread back first, unless she moved something by hand) or is put
+  // back; world space. What only the plan can tell (a tooth comes out of its socket) is in it when the plan is there.
+  wayLeft( id ) {
+    const a = this._ap, aimed = a.id === id && ! this._planJob, to = ! a.on ? null : aimed || a.hand || a.baseId === id ? a.to.get( id ) : a.base?.to.get( id );
+    return this._fromDrawn( id, to );
+  }
+  // from where a part is drawn to where the offset to (model space; null: home) puts it, world space
+  _fromDrawn( id, to ) {
+    const a = this._ap, mesh = this.parts.get( id )?.mesh, way = new THREE.Vector3();
+    if ( ! mesh || ! a.on && ! a.cur.size ) return way;   // (no spread: a Play may have moved it, that is not measured here)
+    if ( to ) way.copy( to );
+    return way.sub( _v1.setFromMatrixPosition( mesh.matrix ) ).applyMatrix3( new THREE.Matrix3().setFromMatrix4( this.root.matrixWorld ) );
+  }
+
   // The spread's slider (spreadScale, 0.5 to 3; 1: the plan's own distances): every part but the
   // selected one stands that many times as far off its home, on the same line; the selected part
   // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
@@ -2002,6 +2032,7 @@ export class Viewer {
       this.requestRender();
     }
     this._zoomLimit();
+    if ( this.placed && ! later ) this.placed.follow( Math.max( ms, this.tween ? this.tween.t0 + this.tween.ms - performance.now() : 0 ) );
     if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
     this.emit( 'rails', this.railState );
     // (apartAround: the parts are in their places, or something else was asked for meanwhile)
@@ -2501,6 +2532,7 @@ export class Viewer {
     if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
     if ( i < 0 ) a.slideBase.delete( a.id );
     a.hand = true; a.handAt.set( a.id, ++ a.seq );
+    this.placed = null; // (she moves the part: keepInView follows it again)
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
     if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
@@ -2547,6 +2579,7 @@ export class Viewer {
     a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
     this._forgetHand( id, sb.to.get( id ) );
     a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
+    this.placed = null;
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
       const from = new Map();
@@ -2665,6 +2698,10 @@ export class Viewer {
     if ( ! this.keepView || this.testing || ! this.level ) return false;
     if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
     if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    if ( this.placed && this.placed.part === this._ap.id ) { // (the view is on a landmark of it: that is what stays in view)
+      const went = this.placed.follow( ms, true );
+      if ( went !== null ) return went;
+    }
     const mv = this.keepInViewMove();
     if ( ! mv ) return false;
     const d = this._direction();
@@ -3112,8 +3149,10 @@ export class Viewer {
     this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
   }
 
+  // (to.placed: see placed)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
+    this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
     // of the flight is clamped below.
@@ -3144,6 +3183,7 @@ export class Viewer {
       this._held.tween = this.tween;
       this._held.focusId = this.focusId;
       this._held.framed = this.framed;
+      this._held.placed = this.placed;
       // the pose this flight starts from, until it draws (see _stepTween and _viewMarkOff)
       this._held.markPos = this.camera.position.clone();
       this._held.markTarget = c.target.clone();

@@ -444,7 +444,7 @@ async function start() {
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
-    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
+    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) { viewer.fpsMeter.drop(); updateInsets( false ); } syncGuard(); },
     refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
     revealCard: () => {
       if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
@@ -2291,6 +2291,7 @@ function updateInsets( animate = true, framing = true ) {
     frameOwed = false;
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
+    else if ( viewer.placed && viewer.placed.part === viewer.selected ) viewer.placed.again( animate ? 350 : 0 );
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
   // the drawer floats over it); the floating "Put back" first (the arrows keep clear of it)

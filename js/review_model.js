@@ -61,11 +61,12 @@ export class ReviewModel {
 
   // ---- the view before and after the panel ----
   save() {
-    const v = this.viewer;
+    const v = this.viewer, lm = this.app.landmarks;
     this.saved = {
       part: v.selected,
-      // the landmark she had open on its card (put back when the panel closes)
-      landmark: this.app.landmarks && this.app.landmarks.active || null,
+      // the landmark she had open on its card (put back when the panel closes), and what stepped aside for it (all of it
+      // is there for the questions)
+      landmark: lm && lm.active || null, stand: lm && lm.active && lm.stand ? lm.stand() : null,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
       // a spread still being prepared counts as on (it would start under the questions)
       apart: v.apart.on || v.apartPending,
@@ -95,12 +96,16 @@ export class ReviewModel {
     v.spreadOnSelect = s.spreadOnSelect;
     const lm = this.app.landmarks;
     if ( lm && s.landmark && s.part && v.selected === s.part && lm.active !== s.landmark ) lm.select( s.landmark, { source: 'pin', ms: 0 } );
+    const stand = lm && lm.active === s.landmark && s.stand;
+    if ( stand ) lm.standAgain( stand );
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
     v._pivotHold = s.hold;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
-    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone(), back: true }, 0 );
+    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone(), placed: stand && stand.placed, back: true }, 0 );
+    // (the spread put back may leave the bone somewhere else than where the camera was put)
+    if ( stand && stand.placed ) { stand.placed.at = stand.at; stand.placed.follow( 0 ); }
   }
 
   // parts shown for one question are hidden again when it ends
@@ -172,12 +177,16 @@ export class ReviewModel {
 
   // The view of an asked landmark: the side that shows it, its bone framed; a place too small to make out from there
   // (the pit of the femur's head) is come closer to, its end of the bone still around it. whole: the bone stays framed.
-  showLandmark( entry, { ms = 350, whole = false } = {} ) {
+  // both: of a landmark on both sides of a bone (a vertebra's tubercles) both stay in view, unless it is too small then.
+  // way: how far its part has still to go (viewer.wayLeft): seen from there
+  showLandmark( entry, { ms = 350, whole = false, both = false, way = null } = {} ) {
     const pins = this.app.landmarks.pins, v = this.viewer, id = entry.id, pose = pins.focusPose( id, { asked: true, way: this.way } );
     if ( ! pose ) return;
     if ( this.way ) pose.radius = Math.max( pose.radius, this.beside( entry.part ) );
-    const shown = pins.shown( id, pose ), ball = shown?.ball, seen = ! whole && shown && ( shown.all ?? shown.own );
+    const shown = pins.shown( id, pose, null, both ), seen = ! whole && shown && ( shown.all ?? shown.own );
     const enough = v.shownCount() === 1 ? ALONE_ENOUGH : LANDMARK_ENOUGH;
+    let ball = shown?.ball;
+    if ( both && ball && seen * ( pose.radius / Math.min( pose.radius, v.ballDistance( ball.radius, 0.6 ) ) ) ** 2 < TOO_LITTLE ) ball = pins.shown( id, pose ).ball;
     if ( ball && seen && seen < enough ) {
       // straight along the line of sight: from another side its bone may hide it
       const line = v._toFrame( pins.eyeOf( pose ).sub( ball.center ) );
@@ -188,6 +197,7 @@ export class ReviewModel {
       }
     }
     if ( ball && this.clearOfBars( pose, ball ) ) v._pivotHold = entry.part;
+    if ( way ) pose.target = pose.target.clone().add( way );
     v.focusId = null;
     v.flyTo( pose, ms );
   }

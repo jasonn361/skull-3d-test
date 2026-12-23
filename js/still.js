@@ -132,7 +132,8 @@ export function showView( app, view ) {
     if ( typeof view.look.outlines === 'boolean' && view.look.outlines !== !! app.state.outlines ) app.setOutlines( view.look.outlines );
   }
   if ( Array.isArray( view.cam ) && Array.isArray( view.target ) ) {
-    v.tween = null;
+    v.tween = v.focusId = v.placed = null; // (it stays as stored: nothing frames a part or a landmark again)
+    v.framed = false;
     v.camera.position.fromArray( view.cam );
     v.controls.target.fromArray( view.target );
     v._updateMaxDistance(); // (as far away as it was stored)
