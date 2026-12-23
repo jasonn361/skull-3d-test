@@ -5,7 +5,7 @@ vertebra's own frame: x to the left, "up" along the spine there, "front" at righ
 Where they are (each said by Gray's Anatomy, 1918, "The Vertebral Column", and by OpenStax, Anatomy and Physiology 2e, 7.3):
   faces     the upper and lower surface of a body, flattened, with the disc between two of them;
   canal     the vertebral foramen is the opening between the body in front and the arch behind; those of all vertebrae
-            together make the vertebral canal;
+            together make the vertebral canal; the joint surfaces beside it are no part of its wall;
   pedicle   short and thick, one on either side, from the back of the body (its upper part) to the lamina; each makes a side
             of the arch. The axis has its own under the upper joint surfaces, which cover them, and close behind them;
   arch      the pedicles and the laminae together;
@@ -184,7 +184,7 @@ class Vertebra(Solid):
 
 
 ASKED = re.compile(r'joint\.intervertebral@(?!sacrum).*|vertebra_l\d\.intervertebral_surface|.*\.vertebral_foramen|column\.vertebral_canal@(?!sacrum).*|axis\.dens|vertebra_l\d\.vertebral_arch'
-                   r'|(axis|vertebra_\w+)\.(pedicle|body|lamina|(superior|inferior)_articular_process)|vertebra_\w+\.transverse_process|column\.(cervical|thoracic|lumbar|sacral)_curvature@.*')
+                   r'|(axis|vertebra_\w+)\.(pedicle|body|lamina|(superior|inferior)_articular_process)|(axis|vertebra_\w+)\.transverse_process|column\.(cervical|thoracic|lumbar|sacral)_curvature@.*')
 
 
 # Those that take what was painted before for their middle: the processes and the plates between them, and what is cut out by them.
@@ -206,15 +206,20 @@ class Shapes:
         at = [n if '@' in n else f'{self.part}.{n}' for n in names]
         return np.any([self.V.painted(self.marks[k]['full']) for k in at if k in self.marks], axis=0)
 
+    def ground_of(self, *names):
+        """The ground of these joints on this bone."""
+        return self.have(*(f'joint.{n}@{self.part}' for n in names))
+
     @cached_property
     def canal(self):
-        return self.V.canal()
+        """The wall of the canal: the joint surfaces that it looks at, of the arch and of the first vertebra's side parts, are no part of it."""
+        return self.V.tidy(self.V.canal() & ~self.ground_of('facet', 'atlanto_occipital', 'atlanto_axial_lateral'), piece=1e-5)
 
     @cached_property
     def pedicle(self):
         if self.part != 'axis':
-            return self.V.pedicles()
-        return self.V.tidy(self.V.pedicles() & ~self.have('superior_articular_facet', 'transverse_process', 'transverse_foramen'), piece=1e-5)
+            return self.V.pedicles() & ~self.ground_of('uncovertebral')
+        return self.V.tidy(self.V.pedicles() & ~self.have('superior_articular_facet', 'transverse_process', 'transverse_foramen') & ~self.ground_of('facet'), piece=1e-5)
 
     def surfaces(self):
         """The joint surfaces of the arch, the upper two and the lower two: on either side the higher and the lower of the two
@@ -239,8 +244,8 @@ class Shapes:
 
     @cached_property
     def across(self):
-        """The transverse processes: without the pedicles and the joint processes they were laid over."""
-        return self.V.tidy(self.have('transverse_process') & ~self.pedicle & ~self.joints[0] & ~self.joints[1], piece=1e-5)
+        """The transverse processes: without the pedicles, the joint processes and the edges of the body they were laid over."""
+        return self.V.tidy(self.have('transverse_process') & ~self.pedicle & ~self.joints[0] & ~self.joints[1] & ~self.have('uncinate_process') & ~self.ground_of('uncovertebral', 'atlanto_axial_lateral'), piece=1e-5)
 
     @cached_property
     def plate(self):

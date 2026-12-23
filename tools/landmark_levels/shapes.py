@@ -17,8 +17,10 @@ nutrient foramina). One that is right already on the detailed model is let be, s
 models are levels.py's).
 
 Run after every other tool that paints these landmarks and before levels.py:
-    /tmp/bvenv/bin/python tools/landmark_levels/shapes.py [--check] ["vertebral_column vertebra_l"]
-then tools/landmark_levels/levels.py, then tools/relations/painted.py. Needs what repaint.py needs, and shapely."""
+    /tmp/bvenv/bin/python tools/landmark_levels/shapes.py [--check] [--afresh] ["vertebral_column vertebra_l"]
+then tools/landmark_levels/levels.py, then tools/relations/painted.py. --afresh, with the name of one landmark, after its
+rule was changed a little: areas whose rule starts from themselves are else let be when they are nearly right (SLIP). Needs
+what repaint.py needs, and shapely."""
 import os, sys
 import numpy as np
 import trimesh
@@ -138,14 +140,14 @@ def twin(page, new, old, part):
 
 
 def job(arg):
-    rid, model, part, ids, rules, records, marks = arg; V, found = sys.modules[rules].shapes(part, ids, marks, rid); out = []
+    rid, model, part, ids, rules, records, marks, slip = arg; V, found = sys.modules[rules].shapes(part, ids, marks, rid); out = []
     for at, (points, soft) in found.items():            # (points: a mask and how far its border is evened out, or the places of something drawn)
         one = f'{rid} {at}', records[at], marks[at], model, part; how = drawn if 'curve' in records[at] else {None: band, 'dots': dots, 'usual': usual}.get(soft) if soft is None or isinstance(soft, str) else None
-        out.append((at, *(how(*one, points) if how else P.renew(*one, V.outline(points, soft), asked=('full',), same=SLIP if (own := getattr(sys.modules[rules], 'FROM_OWN', None)) and own.fullmatch(at) else P.SAME))))
+        out.append((at, *(how(*one, points) if how else P.renew(*one, V.outline(points, soft), asked=('full',), same=slip if (own := getattr(sys.modules[rules], 'FROM_OWN', None)) and own.fullmatch(at) else P.SAME))))
     return out
 
 
-def main(check=False, only=''):
+def main(check=False, only='', slip=SLIP):
     jobs, pages, changed = [], {}, {}
     for rid in B.REG:
         for rules in RULES:
@@ -160,7 +162,7 @@ def main(check=False, only=''):
                 pages[rid] = page; model = rid if part in B.meshes(rid, 'full') else B.bone_home(part)
                 for lv in B.LEVELS:
                     B.meshes(model, lv)                 # (read once, before the work is shared out)
-                jobs += [(rid, model, part, some, rules.__name__, {k: page.by[k] for k in some}, page.marks) for some in (ids[i:i + ATONCE] for i in range(0, len(ids), ATONCE))]
+                jobs += [(rid, model, part, some, rules.__name__, {k: page.by[k] for k in some}, page.marks, slip) for some in (ids[i:i + ATONCE] for i in range(0, len(ids), ATONCE))]
     for (rid, *_), found in P.shared_out(job, jobs):
         for k, l, mark, text in found:
             if mark or 'let be' in text:
@@ -182,4 +184,4 @@ def main(check=False, only=''):
 
 
 if __name__ == '__main__':
-    flags = sys.argv[1:]; main('--check' in flags, next((a for a in flags if not a.startswith('--')), ''))
+    flags = sys.argv[1:]; main('--check' in flags, next((a for a in flags if not a.startswith('--')), ''), P.SAME if '--afresh' in flags else SLIP)

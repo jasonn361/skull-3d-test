@@ -41,6 +41,8 @@ Humerus
 Radius
   head, neck            the disc on top, and the narrow part between it and the radial tuberosity, all round (GA, OS); the
                         shaft begins where the neck ends.
+  facet of the head     the shallow cup on top for the capitulum, up to the edge where the top turns into the side (GA, TM).
+  circumference         the side of the head, all round: it turns in the radial notch and the annular ligament (GA, WP).
   radial tuberosity     the whole rise below the neck on the inner side: its back half takes the biceps tendon, its front half
                         a bursa (GA, TM). In the model it is 23 mm long, as in life (19.7 to 22 mm: PubMed 17055747,
                         10.4103/2319-4170.151033).
@@ -57,9 +59,10 @@ Ulna
 Hand
   hook of the hamate    the whole hook, down to where it widens into the bone (GA, WP).
   carpal tunnel         its walls and floor: what the wrist bones turn to the long flexor tendons, from the pisiform and the
-                        scaphoid down to the hook of the hamate and the trapezium (GA, OS).
+                        scaphoid down to the hook of the hamate and the trapezium, without their joint surfaces (GA, OS).
   snuffbox              its floor: what the scaphoid and the trapezium turn to the gap between the tendon of the long
-                        extensor of the thumb and those of the short extensor and the long abductor (GA, RP)."""
+                        extensor of the thumb and those of the short extensor and the long abductor, without their joint
+                        surfaces (GA, RP)."""
 import os, sys
 from functools import lru_cache
 import numpy as np
@@ -73,6 +76,8 @@ PAGE = 'upper_limb'
 TOUCH = 0.0015      # m: a muscle or a ligament is fixed to the bone that lies this near to it
 LIP = 0.0024        # m: half the width of the crest along either lip of the groove for the biceps
 CARPUS = ('scaphoid_r', 'lunate_r', 'triquetrum_r', 'pisiform_r', 'trapezium_r', 'trapezoid_r', 'capitate_r', 'hamate_r')
+PALM = tuple(f'metacarpal_{i}_r' for i in range(1, 6))
+TURNS = (-0.2384, 1.0873, -0.0313), (-0.014, 0.996, 0.083)      # the middle of the head of the radius and the axis it turns about (as in tools/cartilage/joints_upper_limb.py)
 
 
 def cloud(name, step=0.0007):
@@ -258,33 +263,45 @@ def fossa(view, wide, deep, over):
 
 # ---------------------------------------------------------------- radius
 class Top:
-    """The upper end of the radius: how thick it is along its own axis, and so where head and neck and tuberosity end."""
+    """The upper end of the radius: how thick it is along its own axis, and so where neck and tuberosity end; and which points
+    are the head's: those above the place where the bone, cut across the axis the head turns about, is half way between the
+    narrowest of the neck and the widest of the head."""
 
-    def __init__(self, V, have):
-        ring = lambda h: V.p[np.abs(V.p[:, 1] - h) < 0.0008].mean(0); top = V.v[:, 1].max(); self.V = V                 # noqa: E731
-        foot = ring(top - 0.026); self.axis = unit(V.p[have('articular_facet_of_head')].mean(0) - foot); d = V.p - foot; self.s = d @ self.axis; self.off = np.linalg.norm(d - self.s[:, None] * self.axis, axis=1)
-        h = np.arange(-0.022, self.s.max() - 0.001, 0.0005); r = np.array([self.off[np.abs(self.s - k) < 0.0008].mean() for k in h]); r[h < 0] = [self.thick(k) for k in h[h < 0]]
-        disc = (h > 0.012).argmax() + r[h > 0.012].argmax(); thin = r[:disc].argmin(); rise = r[:thin].argmax(); self.thin = r[thin]                        # (the widest place of the head, the narrowest of the neck, the widest below it)
-        self.head = h[thin + (r[thin:disc] > (r[thin] + r[disc]) / 2).argmax()]; self.high = h[thin - (r[thin::-1] > r[thin] + (r[rise] - r[thin]) / 4).argmax()]; self.low = 2 * h[rise] - self.high
+    def __init__(self, V):
+        self.V = V; at, up = np.array(TURNS[0]), unit(np.array(TURNS[1])); foot = V.p[np.abs(V.p[:, 1] - V.v[:, 1].max() + 0.026) < 0.0008].mean(0)
+        self.axis = unit(at - foot); d = V.p - foot; self.s = d @ self.axis; self.off = np.linalg.norm(d - self.s[:, None] * self.axis, axis=1)
+        h = np.arange(-0.022, 0.016, 0.0005); r = np.array([self.off[np.abs(self.s - k) < 0.0008].mean() for k in h]); r[h < 0] = [self.thick(self.s, self.axis, k) for k in h[h < 0]]
+        thin = r.argmin(); rise = r[:thin].argmax(); self.thin = r[thin]                    # (the narrowest place of the neck, the widest below it)
+        self.high = h[thin - (r[thin::-1] > r[thin] + (r[rise] - r[thin]) / 4).argmax()]; self.low = 2 * h[rise] - self.high
+        s = (V.p - at) @ up; h = np.arange(-0.012, 0.0005, 0.0005); r = np.array([self.thick(s, up, k) for k in h]); thin = r.argmin(); half = thin + (r[thin:] > (r[thin] + r[thin:].max()) / 2).argmax()
+        self.head = s > np.interp((r[thin] + r[thin:].max()) / 2, r[half - 1:half + 1], h[half - 1:half + 1]); self.top = self.head & (V.n @ up > 0.5)
 
-    def thick(self, k):
-        q = self.V.p[np.abs(self.s - k) < 0.0008]; q = q - q.mean(0); return np.linalg.norm(q - (q @ self.axis)[:, None] * self.axis, axis=1).mean()
+    def thick(self, s, axis, k):
+        q = self.V.p[np.abs(s - k) < 0.0008]; q = q - q.mean(0); return np.linalg.norm(q - (q @ axis)[:, None] * axis, axis=1).mean()
 
 
 def radius_head(V, have):
-    T = Top(V, have); return T.s > T.head, 0.0008
+    return Top(V).head, 0.0008
+
+
+def radius_cup(V, have):
+    return V.even(V.tidy(Top(V).top, hole=5e-5, largest=True), 0.002), 0.0008
+
+
+def radius_rim(V, have):
+    return Top(V).head & ~radius_cup(V, have)[0], 0.0008
 
 
 def radius_neck(V, have):
-    T = Top(V, have); return (T.s < T.head) & (T.s > T.high), 0.0008
+    T = Top(V); return ~T.head & (T.s > T.high), 0.0008
 
 
 def radius_body(V, have):
-    T = Top(V, have); body = have('body'); return body | (T.s < T.high) & (V.p[:, 1] > np.median(V.p[body, 1])), 0.0008
+    T = Top(V); body = have('body'); return body | (T.s < T.high) & (V.p[:, 1] > np.median(V.p[body, 1])), 0.0008
 
 
 def radial_tuberosity(V, have):
-    T = Top(V, have); ring = lambda k: V.p[np.abs(T.s - k) < 0.0008].mean(0); a, b = ring(T.high), ring(T.low - 0.004); t = (T.s - T.low + 0.004) / (T.high - T.low + 0.004)       # noqa: E731
+    T = Top(V); ring = lambda k: V.p[np.abs(T.s - k) < 0.0008].mean(0); a, b = ring(T.high), ring(T.low - 0.004); t = (T.s - T.low + 0.004) / (T.high - T.low + 0.004)       # noqa: E731
     d = V.p - b - (a - b) * t[:, None]; out = np.linalg.norm(d - (d @ T.axis)[:, None] * T.axis, axis=1) - T.thin; tendon = V.near(cloud('muscle.biceps_brachii'), TOUCH)
     return V.even(V.tidy(((out > 0.0018) & (V.n[:, 0] > -0.2) | tendon) & (T.s > T.low) & (T.s < T.high), hole=5e-5, largest=True), 0.0025), 0.0015
 
@@ -337,14 +354,20 @@ def hamate_hook(V, have):
     size = np.array(size); wide = s[np.flatnonzero(size > 1.8 * np.median(size[:8]))[0]]; return V.beyond(tip - way * wide, way, tip), 0.0008
 
 
+def off_joints(V, have, part, m):
+    """A wall of the tunnel or the snuffbox: without what the bone turns to its neighbours."""
+    faces = have(*(f'joint.{j}@{part}' for j in ('radiocarpal', 'midcarpal', 'intercarpal', 'pisiform', 'carpometacarpal', 'carpometacarpal_thumb')))
+    return V.even(V.tidy(m & ~faces, piece=4e-6), 0.0015), 0.001
+
+
 def carpal_tunnel(V, have, part):
     tendons = np.concatenate([cloud(f'muscle.flexor_{n}') for n in ('digitorum_superficialis', 'digitorum_profundus', 'pollicis_longus')])
     high, low = (Solid.of(PAGE, b).v[:, 1] for b in ('pisiform_r', 'hamate_r')); y = np.arange(low.min(), high.max() + 0.004, 0.0005)
     line = course(tendons[tendons[:, 0] > -0.280], y); along = unit(np.gradient(line, axis=0)); a = np.radians(np.arange(0, 360, 2.0)); hits = []
     for c, u in zip(line, along):
         r = unit(np.cross(u, [0, 0, 1.0])); w = np.cross(r, u); d = np.cos(a)[:, None] * r + np.sin(a)[:, None] * w
-        hits.append(met(part, np.tile(c, (len(d), 1)), d, 0.020, CARPUS))
-    return V.even(V.tidy(V.near(np.concatenate(hits), 0.0008), piece=4e-6, hole=2e-5), 0.0015), 0.001
+        hits.append(met(part, np.tile(c, (len(d), 1)), d, 0.020, CARPUS + PALM))
+    return off_joints(V, have, part, V.tidy(V.near(np.concatenate(hits), 0.0008), piece=4e-6, hole=2e-5))
 
 
 def snuffbox(V, have, part):
@@ -352,7 +375,7 @@ def snuffbox(V, have, part):
     way = unit(np.cross(front - back, np.gradient((front + back) / 2, axis=0))); inward = Solid.of(PAGE, 'capitate_r').p.mean(0) - (front + back) / 2
     way = way * np.sign((way * inward).sum(1))[:, None]; s = np.linspace(0, 1, 40)
     o = np.concatenate([back + (front - back) * x for x in s]); d = np.tile(way, (len(s), 1))
-    return V.even(V.tidy(V.near(met(part, o, d, 0.020, CARPUS + ('radius_r', 'metacarpal_1_r', 'metacarpal_2_r')), 0.0008), piece=4e-6, hole=2e-5), 0.0015), 0.001
+    return off_joints(V, have, part, V.tidy(V.near(met(part, o, d, 0.020, CARPUS + ('radius_r',) + PALM[:2]), 0.0008), piece=4e-6, hole=2e-5))
 
 
 RULES = {'clavicle.sternal_end': clavicle_end(True), 'clavicle.acromial_end': clavicle_end(False), 'clavicle.costal_tuberosity': costal_tuberosity, 'clavicle.subclavian_groove': subclavian_groove,
@@ -362,6 +385,6 @@ RULES = {'clavicle.sternal_end': clavicle_end(True), 'clavicle.acromial_end': cl
          'humerus.crest_of_greater_tubercle': crest(0), 'humerus.crest_of_lesser_tubercle': crest(1), 'humerus.intertubercular_sulcus': lambda V, have: groove(V).floor(have('head', 'anatomical_neck')),
          'humerus.greater_tubercle': tubercle(True), 'humerus.lesser_tubercle': tubercle(False), 'humerus.deltoid_tuberosity': deltoid_tuberosity, 'humerus.radial_groove': radial_groove,
          'humerus.medial_epicondyle': medial_epicondyle, 'humerus.ulnar_nerve_groove': ulnar_groove, 'humerus.olecranon_fossa': fossa('behind', 0.024, 0.001, 'trochlea'), 'humerus.coronoid_fossa': fossa('front', 0.016, 0.0008, 'trochlea'),
-         'humerus.radial_fossa': fossa('front', 0.024, 0.0004, 'capitulum'), 'radius.head': radius_head, 'radius.neck': radius_neck, 'radius.body': radius_body, 'radius.radial_tuberosity': radial_tuberosity, 'radius.pronator_tuberosity': pronator_tuberosity,
+         'humerus.radial_fossa': fossa('front', 0.024, 0.0004, 'capitulum'), 'radius.head': radius_head, 'radius.articular_facet_of_head': radius_cup, 'joint.elbow': radius_cup, 'radius.articular_circumference': radius_rim, 'joint.proximal_radioulnar': radius_rim, 'radius.neck': radius_neck, 'radius.body': radius_body, 'radius.radial_tuberosity': radial_tuberosity, 'radius.pronator_tuberosity': pronator_tuberosity,
          'radius.styloid_process': radial_styloid, 'radius.extensor_grooves': extensor_grooves, 'ulna.olecranon': olecranon, 'ulna.coronoid_process': coronoid_process, 'ulna.supinator_crest': supinator_crest,
          'hamate.hook': hamate_hook, 'space.carpal_tunnel': carpal_tunnel, 'space.anatomical_snuffbox': snuffbox}

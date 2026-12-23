@@ -12,7 +12,7 @@ from solid import Solid  # noqa: E402
 SMALL = r'(proximal_|middle_|distal_)?(phalanx(_hand)?|metacarpal|metatarsal)_\d'
 RULES = {arm.PAGE: {**arm.RULES, **shafts.ARM}, leg.PAGE: {**leg.RULES, **shafts.LEG}}
 WIDTHS = {**leg.WIDTHS, **shafts.WIDTHS}
-ONLY = {'space.popliteal_fossa': 'femur_r', 'joint.inferior_tibiofibular': 'fibula_r'}         # (the other bones' areas of these come from the joint surfaces)
+ONLY = {'space.popliteal_fossa': 'femur_r', 'joint.inferior_tibiofibular': 'fibula_r', 'joint.elbow': 'radius_r', 'joint.proximal_radioulnar': 'radius_r'}      # (the other bones' areas of these come from the joint surfaces)
 
 
 def small_body(V, have):
