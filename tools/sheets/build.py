@@ -147,10 +147,11 @@ class Level:
             if shift(y, v[a:b]):
                 self.home(x)['new'].add(x); print(f'{"":6}   {x} moved by up to {np.linalg.norm(v[a:b] - self.home(x)["was"][x], axis=1).max() * 1e3:.2f} mm')
 
-    def finer(self, pid, moves):
-        """splits the edges that are too long to bend, where points move; the painted areas are carried over"""
+    def finer(self, pid, moves, longest=None):
+        """splits the edges that are too long to bend, where points move; the painted areas are carried over. longest: metres,
+        or a function (points, edges) -> which edges are"""
         F = self.home(pid); d = F['parts'][pid]; marks = self.marks[F['kind']]; M = {'v': d['POSITION'].astype(float), 'f': d['indices']}; keys = [k for k in marks.of(pid) if pid not in self.fresh and self.level in marks.areas[k]]
-        q, w = split_long({**d, '_was': F['was'][pid], **{k: field_of_mark(M, marks.areas[k][self.level]) for k in keys}}, moves, LONGEST[self.level])
+        q, w = split_long({**d, '_was': F['was'][pid], **{k: field_of_mark(M, marks.areas[k][self.level]) for k in keys}}, moves, longest or LONGEST[self.level])
         if not w:
             return False
         F['was'][pid] = q.pop('_was'); f = {k: q.pop(k) for k in keys}; F['parts'][pid] = q; F['new'].add(pid); print(f'{"":6}   {pid}: {len(d["indices"])} -> {len(q["indices"])} triangles')
@@ -223,11 +224,11 @@ def cut_heads(F, level, sheets, P, marks):
 
 
 def split_long(d, near, longest, rounds=5):
-    """cuts edges over `longest` that have an end at the points `near` in half until there are none left; what stands at a
+    """cuts edges over `longest` (metres, or a function: points, edges -> which) that have an end at the points `near` in half until there are none left; what stands at a
     point (every array of d) is the mean of the edge's ends. Returns the new arrays and how many points were added"""
     n0 = len(d['POSITION']); d = dict(d); p = np.unique(np.round(d['POSITION'], 6), axis=0, return_inverse=True)[1].ravel(); near = (np.bincount(p, near) > 0)[p]
     for _ in range(rounds):
-        f = d['indices']; e, at = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1), axis=0, return_inverse=True); v = d['POSITION'].astype(float); cut = (np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) > longest) & near[e].any(1)
+        f = d['indices']; e, at = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1), axis=0, return_inverse=True); v = d['POSITION'].astype(float); cut = (longest(v, e) if callable(longest) else np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) > longest) & near[e].any(1)
         if not cut.any():
             break
         mid = np.full(len(e), -1); mid[cut] = len(v) + np.arange(cut.sum()); m = mid[at.ravel()].reshape(3, -1).T; i, j = e[cut].T; T = []
