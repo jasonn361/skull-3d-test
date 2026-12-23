@@ -7,18 +7,39 @@ import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 WHOLE = {'rectus_sheath'}
+# parts that keep the border of the source model's tendon faces, but drawn as an even line: over how many mm its steps are
+# smoothed away (tools/tendons/apply.py even; tools/trunk_muscles/belly_wall.py lays the mesh along it)
+EVEN = {'muscle.diaphragm': 4.0}
 WHOLE = {'muscle.' + w for w in WHOLE}
 
 
-RECTUS_TOP = 1.19    # above the highest tendinous intersection (the model's own, at y 1.145)
+# the three tendinous intersections of the model's own rectus: the middle line of each as measured on the source's tendon faces
+# (|x|, y; mm), drawn as an even band; and the upper border of its tendon at the pubis
+RECTUS_BANDS = [np.polyfit(*np.array(line).T, 4) for line in (
+    ((8, 1154.4), (20, 1154.0), (30, 1152.3), (40, 1149.8), (50, 1145.8), (60, 1140.0), (70, 1134.2), (80, 1130.4)),
+    ((8, 1093.2), (20, 1093.0), (30, 1090.8), (40, 1085.9), (50, 1079.8), (60, 1074.2), (70, 1070.4), (76, 1069.6)),
+    ((8, 1030.0), (20, 1030.0), (30, 1029.5), (40, 1028.2), (50, 1025.8), (60, 1023.4), (70, 1021.6), (74, 1021.2)))]
+RECTUS_HALF = 4.3      # half the width of a band, mm
+
+
+def rectus_band(p, k):
+    """how far above the middle of band k a point lies (mm); the band waves a little, as the plates draw it"""
+    x = np.abs(p[:, 0]) * 1000; line = RECTUS_BANDS[k]; wave = 0.7 * np.sin(x / 3.1 + 2.0 * k) + 0.5 * np.sin(x / 1.9 + k)
+    return (p[:, 1] * 1000 - np.polyval(line, x) - wave) / np.sqrt(1 + np.polyval(np.polyder(line), x) ** 2)
 
 
 def rectus_abdominis(p, n, src, pid, region):
-    """The model's own tendon faces (its three sculpted tendinous intersections and the tendon at the pubis). Above the
-    highest intersection the source marks loose patches of tendon on the slips to the costal cartilages; textbook
-    figures (OpenStax "Major muscles of the body", Gray's fig. of the rectus) draw the muscle red up to its insertion,
-    so the patches are left out there."""
-    return src * np.clip((RECTUS_TOP + 0.01 - p[:, 1]) / 0.02, 0, 1)
+    """Its three tendinous intersections and the tendon at the pubis, where the source model has them, with even borders. Towards
+    the ribs the source marks loose patches of tendon on the slips; textbook figures (OpenStax "Major muscles of the body",
+    Gray's fig. of the rectus) draw the muscle red up to its insertion, so there it is flesh. tools/trunk_muscles/
+    belly_wall.py lays the edges of the mesh along the bands, so that their borders are clean lines on every level."""
+    inside = [RECTUS_HALF - np.abs(rectus_band(p, k)) for k in range(3)] + [rectus_low(p)]
+    return np.clip(0.5 + np.max(inside, axis=0) / 40, 0, 1)
+
+
+def rectus_low(p):
+    """how far below the upper border of the tendon at the pubis a point lies (mm)"""
+    return 889 + 9 * np.clip((np.abs(p[:, 0]) * 1000 - 20) / 22, 0, 1) ** 1.5 - p[:, 1] * 1000
 
 
 RULES = {'muscle.rectus_abdominis': rectus_abdominis}
@@ -121,9 +142,16 @@ ENDS = {
     'gluteus_maximus': _ends(([(-.116, .725, -.019), (-.120, .746, -.030), (-.124, .766, -.032), (-.129, .784, -.037),
                                (-.132, .808, -.041), (-.136, .822, -.040), (-.138, .843, -.044), (-.144, .865, -.039),
                                (-.147, .879, -.038)], .009)),
-    # posterior abdominal wall: aponeurotic fibres from the iliac crest (Gray; VTT p.66, fig. 3.19; YHN's plate)
-    'quadratus_lumborum': _ends(([(-.066, 1.003, -.048), (-.036, .946, -.073)], .022)),
 }
+
+
+def quadratus_distance(p):
+    """Posterior abdominal wall: aponeurotic fibres from the iliac crest (Gray; VTT p.66, fig. 3.19; YHN's plate): how far inside
+    them a point lies, mm"""
+    return 22 - 1000 * _dist(p, [(-.066, 1.003, -.048), (-.036, .946, -.073)])
+
+
+RULES['muscle.quadratus_lumborum'] = lambda p, n, src, pid, region: _mark(quadratus_distance(p) / 1000)
 ENDS.update({
     # hand: slips of tendon to the extensor hoods, from the heads of the metacarpals on (Gray; YHN's plate of the hand names
     # them, "các trẽ gân đến các mui của cơ duỗi các ngón")

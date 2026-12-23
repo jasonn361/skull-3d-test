@@ -4,7 +4,7 @@ The person, 2026-12-22: "Some of the tendons disappear when the animation play l
 that work, are stretched or are pulled along, and the bones that move, but neither of these:
 
 tendons: { a tendon that is a part of its own: [its muscles] }: the calcaneal tendon, the iliotibial tract, the epicranial
-  aponeurosis, the linea alba, the sheath of the rectus abdominis ... turn no joint and have no Play. "Show only affected
+  aponeurosis, the linea alba ... turn no joint and have no Play. "Show only affected
   muscles" took the calcaneal tendon away from under the gastrocnemius. A part is one when all of it is marked as tendon
   (tools/tendons/REPORT.json). Its muscles are those that arise from it, insert on it or run out into it by the origin and
   insertion rows of the relations, and those that its own fact says form it or lie in it (COURSE).
@@ -17,7 +17,6 @@ import glob, json, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 COURSE = {
-    'muscle.rectus_sheath': ['muscle.rectus_abdominis', 'muscle.external_oblique', 'muscle.internal_oblique', 'muscle.transversus_abdominis'],  # f.rectus_sheath.course
     'muscle.inguinal_ligament': ['muscle.external_oblique'],  # f.inguinal_ligament.course
 }
 ENDS = ('origin', 'insertion')
