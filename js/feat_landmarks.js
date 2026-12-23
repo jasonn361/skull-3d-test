@@ -207,6 +207,11 @@ class LandmarkFeature {
     } );
 
     this.viewer.on( 'motion', () => this.sync() );
+    // (a layer turned on while an item over several bones is open: see-through as well where it covers the item from here)
+    this.viewer.on( 'layers', () => {
+      const v = this.viewer, to = v.tween?.b || { radius: v.camera.position.distanceTo( v.controls.target ), target: v.controls.target };
+      if ( this.through && this.through === this.active ) this.uncover( this.byId.get( this.active ), { ...v._direction(), radius: to.radius, target: to.target.clone() }, v._aside );
+    } );
 
     // select= names an entry, or a card (a part found from another region: index.json holds card ids; side=l: its
     // entry on the bone of the left side, where the model has one)
@@ -461,7 +466,7 @@ class LandmarkFeature {
   release() {
     const viewer = this.viewer, alone = this.alone;
     viewer.setAside( null );
-    this.alone = null;
+    this.alone = this.through = null;
     if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return false;
     const now = viewer.shownNow().ids;
     if ( now.length !== alone.shown.length || now.some( ( id, i ) => id !== alone.shown[ i ] ) ) return false;
@@ -472,12 +477,13 @@ class LandmarkFeature {
   // The review opens with a landmark open: all that stepped aside comes back for its questions. When it closes, and the
   // landmark is open again, it steps aside again (the camera is the review's to put back, and placed with it).
   stand() {
-    const { solo } = this, { placed, _aside: aside } = this.viewer;
-    return { solo, placed, at: placed?.at?.clone(), aside, alone: this.release() };
+    const { solo, through } = this, { placed, _aside: aside } = this.viewer;
+    return { solo, through, placed, at: placed?.at?.clone(), aside, alone: this.release() };
   }
-  standAgain( { solo, aside, alone } ) {
+  standAgain( { solo, through, aside, alone } ) {
     if ( alone ) this.setAlone( this.byId.get( this.active ).part );
     this.viewer.setAside( aside );
+    this.through = through;
     this.solo = solo;
     this.host.refreshCard();
     this.sync();
@@ -504,8 +510,8 @@ class LandmarkFeature {
 
   // What covers a good part of an item over several bones goes see-through while it is open: the other layers (nothing spreads
   // for such an item, so they do not step back by themselves), and the bones of the other regions (the arm and the ribs
-  // lie over the thoracic spine). Nothing is hidden: only the toggles do that.
-  uncover( entry, pose ) {
+  // lie over the thoracic spine). Nothing is hidden: only the toggles do that. also: ids that are see-through already
+  uncover( entry, pose, also = null ) {
     const viewer = this.viewer, kind = viewer._spreadKind( entry.part ), region = this.regionOf( entry.card.id );
     const shown = [ ...viewer.parts ].filter( ( [ , p ] ) => p.mesh?.visible ).map( ( [ id ] ) => id );
     const layers = shown.filter( ( id ) => viewer._spreadKind( id ) !== kind );
@@ -514,7 +520,8 @@ class LandmarkFeature {
     const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < CLEAR; };
     const away = [ layers, beside ].filter( cover );
     if ( ! away.length && layers.length && beside.length && cover( layers.concat( beside ) ) ) away.push( layers, beside );
-    viewer.setAside( new Set( away.flat() ) );
+    this.through = entry.id;
+    viewer.setAside( new Set( [ ...also || [], ...away.flat() ] ) );
   }
 
   // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame (of its own region, where
