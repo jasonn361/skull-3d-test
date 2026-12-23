@@ -135,7 +135,7 @@ def finger(P, n):
 
 def palm(P):
     under = m('flexor_digitorum_superficialis', 'flexor_digitorum_profundus', 'lumbricals_hand', 'palmar_interossei', 'adductor_pollicis') + ['nerve.median_r', 'nerve.ulnar_r'] + ['metacarpal_%d_r' % i for i in range(2, 6)] + ['proximal_phalanx_hand_%d_r' % i for i in range(2, 6)] + ['lig.metacarpophalangeal_capsules_r', 'lig.deep_transverse_metacarpal_r']
-    under += vessels(P, 'artery.superficial_palmar_arch', 'artery.common_palmar_digital', 'artery.proper_palmar_digital', 'artery.radialis_indicis', 'vein.superficial_palmar_arch', 'vein.palmar_digital')
+    under += vessels(P, 'artery.superficial_palmar_arch', 'artery.common_palmar_digital', 'artery.proper_palmar_digital', 'vein.superficial_palmar_arch')
     U = Under(P, under, (-.3153, .7384, .0231), (-.2303, .7984, .0731)); fan = mesh(cut_palm(P)); out, c0 = [dict(solid=cut_palm)], np.array([-.2673, .7784, -.0969]); front = np.array([0, 0, 1.])
     def on_fan(x, y, up=.15 * MM):
         """just in front of the sheet's back at x, y (nearest place where there is any)"""

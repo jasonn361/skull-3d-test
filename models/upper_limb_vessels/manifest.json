@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_vessels/vessels_low.glb",
-   "triangles": 21936,
-   "vertices": 11230,
-   "bytes": 883908,
+   "triangles": 21944,
+   "vertices": 11234,
+   "bytes": 887848,
    "bbox": {
     "min": [
      -0.3393,
@@ -38,18 +38,18 @@
     "max": [
      -0.02943,
      1.419101,
-     0.095218
+     0.095173
     ]
    }
   },
   "medium": {
    "file": "models/upper_limb_vessels/vessels_medium.glb",
-   "triangles": 59980,
-   "vertices": 30252,
-   "bytes": 2253864,
+   "triangles": 59972,
+   "vertices": 30248,
+   "bytes": 2257252,
    "bbox": {
     "min": [
-     -0.339511,
+     -0.339597,
      0.70242,
      -0.079296
     ],
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/upper_limb_vessels/vessels_full.glb",
-   "triangles": 81544,
-   "vertices": 41034,
-   "bytes": 3030260,
+   "triangles": 81624,
+   "vertices": 41074,
+   "bytes": 3036816,
    "bbox": {
     "min": [
      -0.339571,
@@ -2040,26 +2040,26 @@
    "material": "vessel",
    "source_object": "Median cubital vein.r",
    "triangles": {
-    "low": 318,
-    "medium": 336,
-    "full": 336
+    "low": 346,
+    "medium": 360,
+    "full": 360
    },
    "bbox": {
     "min": [
-     -0.237474,
-     1.084737,
-     -0.02103
+     -0.237471,
+     1.084736,
+     -0.021445
     ],
     "max": [
-     -0.185786,
-     1.127587,
+     -0.183435,
+     1.139344,
      0.001953
     ]
    },
    "center": [
-    -0.21163,
-    1.106162,
-    -0.009539
+    -0.210453,
+    1.11204,
+    -0.009746
    ]
   },
   {

@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_vessels/vessels_low.glb",
-   "triangles": 21942,
-   "vertices": 11233,
-   "bytes": 884116,
+   "triangles": 21944,
+   "vertices": 11234,
+   "bytes": 884188,
    "bbox": {
     "min": [
      -0.3393,
@@ -1979,31 +1979,31 @@
     "Median cubital vein.r#0"
    ],
    "triangles": {
-    "low": 344,
+    "low": 346,
     "medium": 360,
     "full": 360
    },
    "vertices": {
-    "low": 174,
+    "low": 175,
     "medium": 182,
     "full": 182
    },
    "bbox": {
     "min": [
-     -0.237478,
-     1.08474,
-     -0.021447
+     -0.237471,
+     1.084736,
+     -0.021445
     ],
     "max": [
-     -0.183444,
-     1.139351,
+     -0.183435,
+     1.139344,
      0.001953
     ]
    },
    "center": [
-    -0.210461,
-    1.112045,
-    -0.009747
+    -0.210453,
+    1.11204,
+    -0.009746
    ]
   },
   {
