@@ -54,6 +54,8 @@ LID = {'serratus_anterior', 'rhomboid_major', 'rhomboid_minor'}
 # what lies over a sheet's end by the arm: where that one turns whole with the arm, the sheet stays under it (the shoulder drawn back,
 # the pectoralis major's tendon came through the front of the deltoid)
 CAP = {'pectoralis_major': ['deltoid']}
+# the teres major goes in front of the triceps' long head and stays there (in a shrug it came out behind it)
+FRONT = {'teres_major': 'triceps_brachii'}
 
 
 # the bones each muscle is held to (its attachments, as on its card); a painted point nearer another bone is not held there
@@ -64,7 +66,8 @@ ATTACH = {
     'serratus_anterior': ['scapula', 'rib_'], 'pectoralis_minor': ['scapula', 'rib_', 'cartilage.costal'], 'subclavius': ['clavicle', 'rib_', 'cartilage.costal'],
     'rhomboid_minor': ['scapula', 'vertebra_'], 'rhomboid_major': ['scapula', 'vertebra_'], 'levator_scapulae': ['scapula', 'vertebra_', 'axis', 'atlas'],
     'latissimus_dorsi': ['humerus', 'hip_bone', 'sacrum', 'vertebra_', 'rib_'], 'trapezius': ['scapula', 'clavicle', 'vertebra_', 'axis', 'atlas', 'occipital'],
-    'pectoralis_major': ['humerus', 'clavicle', 'manubrium', 'sternum_body', 'cartilage.costal', 'rib_'],
+    'pectoralis_major': ['humerus', 'clavicle', 'manubrium', 'sternum_body', 'cartilage.costal', 'rib_5_', 'rib_6_'],   # (VTT p. 83; held on the second
+    # rib too, the outer end of its part from the collarbone stayed behind as that one rose, and a point stood out there)
     'sternothyroid': ['larynx.thyroid', 'manubrium', 'cartilage.costal_1'], 'sternohyoid': ['hyoid', 'clavicle', 'manubrium'], 'omohyoid': ['hyoid', 'scapula'],
     'sternocleidomastoid': ['temporal', 'occipital', 'clavicle', 'manubrium'], 'platysma': ['mandible', 'clavicle', 'manubrium'],
 }
@@ -210,6 +213,11 @@ class Muscle:
                 if len(far) and len(tb):
                     dd = np.array([trees[names[k]].query(self.V[far])[0] for k in tb])
                     self.hold[far] = tb[dd.argmin(0)]; self.end[far] = 1
+                    if base(pid) == 'pectoralis_major' and len(far) < len(v):   # (its outer side goes with the bone that its own surface leads to:
+                        # just under the collarbone the first rib's cartilage is as near, and the sheet creased between the two)
+                        E = np.vstack([self.F[:, [0, 1]], self.F[:, [1, 2]], self.F[:, [2, 0]]]); on = v[dist[v] < 0.005]
+                        g = sp.coo_matrix((np.linalg.norm(self.V[E[:, 0]] - self.V[E[:, 1]], axis=1) + 1e-9, (E[:, 0], E[:, 1])), shape=(n, n)).tocsr()
+                        src = sp.csgraph.dijkstra(g, directed=False, indices=on, min_only=True, return_predecessors=True)[2][far]; self.hold[far[src >= 0]] = best[src[src >= 0]]
             v = v[dist[v] < 0.005]
             self.hold[v] = best[v]; self.end[v] = w
         # the arm's long muscles bend by the shoulder only: further down they lie along the humerus
@@ -235,6 +243,13 @@ class Muscle:
             rb = [k for k, b in enumerate(names) if b.startswith('rib_')]; sc = [k for k, b in enumerate(names) if b.startswith('scapula')][0]
             v = np.flatnonzero((D[rb].min(0) < 0.005) & (trees[names[sc]].query(self.V)[0] > 0.1))
             self.hold[v] = np.array(rb)[D[rb][:, v].argmin(0)]; self.end[v] = 1
+        # the subclavius goes straight from its inner end, on the first rib's cartilage, up to the collarbone; its origin is painted all
+        # along the rib, and held there it bent at a right angle as the collarbone rose
+        if base(pid) == 'subclavius':
+            c = [k for k, b in enumerate(names) if b.startswith('cartilage.costal_1_')]; end = np.abs(self.V[:, 0]).min() + 0.018
+            if c:
+                self.hold[np.isin(self.hold, [k for k, b in enumerate(names) if not b.startswith('clavicle')])] = -1; self.end[self.hold < 0] = 0
+                v = np.flatnonzero((D[c[0]] < 0.006) & (np.abs(self.V[:, 0]) < end)); self.hold[v] = c[0]; self.end[v] = 1
         # a muscle that fills a fossa of the shoulder blade lies fast on it, all but its part by the joint
         if base(pid) in FOSSA:
             k = names.index('scapula_r') if 'scapula_r' in names else names.index('scapula_l')
@@ -391,6 +406,21 @@ def rotations(M):
     return U @ Vt
 
 
+SLOPE = 0.5        # in the girdle's own movements a height falls off along a sheet by half a millimetre a millimetre
+
+
+def cone(m, o):
+    """the heights o of a muscle's points, falling off around each by SLOPE along its surface"""
+    if not hasattr(m, 'edge'):
+        E = np.vstack([m.F[:, [0, 1]], m.F[:, [1, 2]], m.F[:, [2, 0]]]); a, b = np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]]; m.edge = (a, b, np.linalg.norm(m.V[a] - m.V[b], axis=1) + 1e-6)
+    a, b, l = m.edge
+    for _ in range(15):
+        q = o.copy(); np.maximum.at(q, a, o[b] - SLOPE * l)
+        if np.abs(q - o).max() < 1e-5: break
+        o = q
+    return q
+
+
 def outward(X, N):
     """how much a surface faces away from the middle of the trunk"""
     r = X - np.array([0, 0, -0.01]); r[:, 1] = 0
@@ -487,7 +517,9 @@ class Scene:
                 m.bed = (cKDTree(P[o]), P[o], -N[o])
                 d, i = m.bed[0].query(m.V); m.rb = np.minimum(np.einsum('ij,ij->i', m.V - m.bed[1][i], m.bed[2][i]), np.where(m.thick > 0, 0.7 * np.minimum(m.thick, 0.008), 0))
             m.under = [b for b in UNDER.get(base(m.pid), []) if b in self.of or not b.startswith('scapula')]; m.ease = 0.0
-            self.sides(m)
+            self.sides(m); m.out = m.top
+            m.front = FRONT.get(base(m.pid)) if self.girdle else None
+            if m.front: m.under = [m.front]; m.out = np.where(m.smooth(m.N[:, 2], 4) >= 0, 1.0, -1.0)   # (its front is the side turned away from that muscle)
             m.lid = None
             if base(m.pid) in LID and m.top is not None:
                 o = m.top > 0; N = m.N
@@ -508,7 +540,8 @@ class Scene:
                     if q: P = q.V; d = outdir(P)
                     elif b in self.bones: P = trimesh.sample.sample_surface(self.bones[b], 6000, seed=2)[0]; d = outdir(P)
                     else: continue
-                    if b == 'scapula_r' and base(m.pid) == 'latissimus_dorsi': lo, hi_ = P[:, 1].min(), P[:, 1].max(); c = P[:, 1] < lo + 0.6 * (hi_ - lo)   # (its lower corner, which comes under it as the arm rises)
+                    if m.front: c = cKDTree(m.V).query(P, distance_upper_bound=0.04)[0] < 0.04   # (all that is near: another stretch of it comes over the muscle)
+                    elif b == 'scapula_r' and base(m.pid) == 'latissimus_dorsi': lo, hi_ = P[:, 1].min(), P[:, 1].max(); c = P[:, 1] < lo + 0.6 * (hi_ - lo)   # (its lower corner, which comes under it as the arm rises)
                     else: c = r.intersects_any(P + 1e-4 * d, d)
                     m.beneath.append((q, b, np.flatnonzero(c), P[c]))
                 m.ru = np.maximum(self._over(m.V, m, np.vstack([x[3] for x in m.beneath]), m.V), 0)
@@ -559,7 +592,7 @@ class Scene:
     @staticmethod
     def _over(Y, m, B, X):
         """how far each point of a sheet must move outwards so that what lies under it (the points B) stays on its deep side"""
-        N = normals(X, m.F) * m.top[:, None]; N = m.smooth(N, 40); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        N = normals(X, m.F) * m.out[:, None]; N = m.smooth(N, 40); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
         m.UN = N
         need = np.full(len(Y), -1.0)
         tree = cKDTree(B); near = np.flatnonzero(np.isfinite(tree.query(Y, distance_upper_bound=0.045)[0]))
@@ -568,21 +601,25 @@ class Scene:
             e = np.sqrt(np.maximum(np.einsum('ij,ij->i', q, q) - h * h, 0))
             w = 1 - np.clip((e - 0.004) / 0.014, 0, 1); w = w * w * (3 - 2 * w)
             g = ((h + SLIDE) * w).max()
-            need[i] = g + (0.8 * min(m.thick[i], 0.008) if m.top[i] > 0 and g > 0 else 0)   # (the outer side: its thickness further off)
+            need[i] = g + (0.8 * min(m.thick[i], 0.008) if m.out[i] > 0 and g > 0 else 0)   # (the outer side: its thickness further off)
         return need
 
     def _push(self, X, m, x, T, live):
         fr = m.free; Y = X[fr]
         def lid():
             d, i = m.lid[0].query(Y, distance_upper_bound=0.03, workers=-1); ok = np.isfinite(d); q = i[ok]
-            g = np.einsum('ij,ij->i', Y[ok] - m.lid[1][q], m.lid[2][q]); h = g > 0.001
+            g = np.einsum('ij,ij->i', Y[ok] - m.lid[1][q], m.lid[2][q]); up = 0.001
+            if self.girdle:   # (where the blade has gone off the chest wall the sheet leads up to it, it does not lie there below a step)
+                f = m.fix; e, j = m.lid[0].query(X[f], distance_upper_bound=0.05, workers=-1); k = np.isfinite(e); z = np.zeros(len(X))
+                z[f[k]] = np.maximum(np.einsum('ij,ij->i', X[f[k]] - m.lid[1][j[k]], m.lid[2][j[k]]), 0); up = 0.001 + cone(m, z)[fr][ok]
+            h = g > up
             if self.girdle: h &= np.maximum(d[ok] ** 2 - g * g, 0) < 0.006 ** 2   # (over it, not beside it: with the blade drawn forward the edge was held back)
-            Y[np.flatnonzero(ok)[h]] -= (g[h] - 0.001)[:, None] * m.lid[2][q[h]]
+            Y[np.flatnonzero(ok)[h]] -= (g - up)[h][:, None] * m.lid[2][q[h]]
         # (in the girdle's own movements the shoulder blade goes so far that the rhomboids come to lie on other deep muscles than at rest:
         # held down afterwards, they sank into the iliocostalis and the splenius; so there the muscles under them have the last word)
         if m.lid and self.girdle: lid()
         # out of the muscles
-        for tree, P, N, rest in [(self.ST, self.SP, self.SN, m.rs)] + [(live[k][0], live[k][1], live[k][2], m.rm[k]) for k in range(x)]:
+        for tree, P, N, rest in [(self.ST, self.SP, self.SN, m.rs)] + [(live[k][0], live[k][1], live[k][2], m.rm[k]) for k in range(x) if not m.front or base(self.mus[k].pid) != m.front]:
             if tree is None or np.any(tree.mins > Y.max(0) + 0.002) or np.any(tree.maxes < Y.min(0) - 0.002): continue
             d, i = tree.query(Y, distance_upper_bound=0.012, workers=-1)
             ok = np.isfinite(d); q = i[ok]
@@ -709,7 +746,16 @@ def beneath(m, V, F):
     return trimesh.ray.ray_triangle.RayMeshIntersector(trimesh.Trimesh(m.V, m.F, process=False)).intersects_any(P + 1e-4 * d, d)
 
 
-def unfold(m, X, E0=None, E=None):
+def shared(m, o):
+    """a lift o shared out over the sheet around each point that needs one, so that none stands out of it alone; beside the
+    muscle's attachments, which stay, no more than the slope up from them"""
+    o = cone(m, o)
+    if not hasattr(m, 'away'):
+        a, b, l = m.edge; n = len(m.V); m.away = sp.csgraph.dijkstra(sp.coo_matrix((l, (a, b)), shape=(n, n)).tocsr(), indices=m.fix, min_only=True) if len(m.fix) else np.full(n, 1.0)
+    return np.minimum(o, SLOPE * m.away)
+
+
+def unfold(m, X, E0=None, E=None, share=False):
     """what a sheet covers stays covered: where a sheet drawn together folds through itself (its deep side in front of its
     outer side), or a deeper muscle (its points E, at rest E0) comes through, the outer side is lifted back over it"""
     if m.top is None: return X
@@ -717,7 +763,8 @@ def unfold(m, X, E0=None, E=None):
     for _ in range(20):
         v = m.buried(X, E) - r
         if v[out].max() < 3e-4: break
-        o = np.clip(v, 0, 0.01); o[~out] = 0; o = np.where(out, np.maximum(o, m.smooth(o, 4)), 0)
+        o = np.clip(v, 0, 0.01); o[~out] = 0
+        o = np.where(out, np.maximum(shared(m, up + o) - up, 0) if share else np.maximum(o, m.smooth(o, 4)), 0)
         o = np.minimum(o, LIFT - up); up += o; X += o[:, None] * m.ON
     return X
 
@@ -739,15 +786,30 @@ def raise_over(m, X, E, n0):
     for _ in range(12):
         v = pierced(m, X, E) - n0; v[~free] = 0
         if v.max() < 3e-4: break
-        o = np.where(v > 0, v + 0.0012, 0); o = np.where(free, np.maximum(o, m.smooth(o, 6)), 0); o = np.minimum(o, LIFT - up); up += o
+        o = np.where(v > 0, v + 0.0012, 0); o = np.where(free, np.maximum(shared(m, up + o) - up, 0), 0); o = np.minimum(o, LIFT - up); up += o
         N = m.smooth(normals(X, m.F) * m.top[:, None], 40); X += o[:, None] * N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
     return X
+
+
+def calm(m, X, lim=0.003):
+    """a single point that goes elsewhere than all the points around it (pushed out of a bone on its far side, say) goes with
+    them; a point stood out of the sheet there. A place where the way changes from one side to the other stays as it is"""
+    cone(m, np.zeros(len(X))); a, b, _ = m.edge; d = X - m.V; n = len(X)
+    for _ in range(12):
+        k = np.bincount(a, minlength=n) + 1e-9; at = lambda q: np.stack([np.bincount(a, q[b, j], n) for j in range(3)], 1) / k[:, None]
+        mean = at(d); off = np.linalg.norm(d - mean, axis=1); wide = np.sqrt(np.bincount(a, ((d[b] - mean[a]) ** 2).sum(1), n) / k)
+        bad = (m.hold < 0) & (off > lim) & (off > 1.2 * wide)
+        # (of two neighbours only the one that is further off: the other may be well)
+        top = np.zeros(n); np.maximum.at(top, a, np.where(bad[b], off[b], 0)); bad &= off >= top
+        if not bad.any(): break
+        d[bad] = mean[bad]
+    return m.V + d
 
 
 def finish(mus, r, log=print, still=()):
     """the finishing touch on the solved shapes r {muscle: [shape for each step]}, deep muscles first, and every muscle's
     frames {muscle: (places, frames, how far off each point is)}"""
-    mid = lambda V, F: np.vstack([V, V[F].mean(1)]); out = {}; r = dict(r)
+    mid = lambda V, F: np.vstack([V, V[F].mean(1)]); out = {}; r = {m.pid: [calm(m, X) for X in r[m.pid]] for m in mus}
     for x, m in enumerate(mus):
         glide = [trimesh.sample.sample_surface(q, int(q.area / 4e-6), seed=3)[0] for pid, V, F in still if base(pid) in GLIDE.get(base(m.pid), []) and pid[-2:] == m.pid[-2:] for q in [trimesh.Trimesh(V, F, process=False)]]
         if glide:
@@ -760,11 +822,11 @@ def finish(mus, r, log=print, still=()):
         if m.top is None or base(m.pid) not in COVERS: out[m.pid] = fit(m, r[m.pid]); continue
         cov = [(q, c) for q in mus[:x] if base(q.pid) in COVERS.get(base(m.pid), []) for c in [beneath(m, q.V, q.F)] if c.any()]
         E0 = np.vstack([mid(q.V, q.F)[c] for q, c in cov]) if cov else None
-        new = [unfold(m, X, E0, np.vstack([mid(r[q.pid][k], q.F)[c] for q, c in cov]) if cov else None) for k, X in enumerate(r[m.pid])]
+        new = [unfold(m, X, E0, np.vstack([mid(r[q.pid][k], q.F)[c] for q, c in cov]) if cov else None, len(still) > 0) for k, X in enumerate(r[m.pid])]
         log('  %-20s covers %s; lifted at most %s mm' % (base(m.pid), ' '.join(base(q.pid) for q, _ in cov) or 'nothing', ' '.join('%.0f' % (1000 * np.linalg.norm(a - b, axis=1).max()) for a, b in zip(new, r[m.pid]))))
         r[m.pid] = new
         # (the frames smooth the shape a little: what that brings through again is lifted once more)
-        P, f, e = fit(m, new); lift = [unfold(m, X, E0, np.vstack([mid(r[q.pid][k], q.F)[c] for q, c in cov]) if cov else None) - X for k, X in enumerate(played(m.V, P, f))]
+        P, f, e = fit(m, new); lift = [unfold(m, X, E0, np.vstack([mid(r[q.pid][k], q.F)[c] for q, c in cov]) if cov else None, len(still) > 0) - X for k, X in enumerate(played(m.V, P, f))]
         P, f, _ = fit(m, [X + d for X, d in zip(new, lift)]); out[m.pid] = (P, f, np.linalg.norm(played(m.V, P, f) - np.array(new), axis=2))
     return out
 
