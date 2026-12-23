@@ -66,10 +66,10 @@ L = {
            'Dây chằng biến khuyết ngồi lớn thành lỗ ngồi lớn và, cùng dây chằng cùng ụ ngồi, biến khuyết ngồi bé thành lỗ ngồi bé.',
            ['wp-sacrospinous-ligament', 'wp-greater-sciatic-foramen', 'tma-hip-bone'])),
     'iliolumbar': dict(
-        vi='dây chằng chậu thắt lưng', en='iliolumbar ligament', la='lig. iliolumbale', draft=True, bones=['vertebra_l5', 'hip_bone'],
-        A=('The iliolumbar ligament runs from the tip of the transverse process of the fifth lumbar vertebra to the back of the inner lip of the iliac crest.',
-           'Dây chằng chậu thắt lưng đi từ đầu mỏm ngang đốt sống thắt lưng V tới phần sau mép trong mào chậu.',
-           ['wp-iliolumbar-ligament', 'els-iliolumbar'], ['vertebra_l5.transverse_process', 'hip_bone.iliac_crest_inner_lip']),
+        vi='dây chằng chậu thắt lưng', en='iliolumbar ligament', la='lig. iliolumbale', draft=True, bones=['vertebra_l5', 'vertebra_l4', 'hip_bone'],
+        A=('The iliolumbar ligament runs from the tip of the transverse process of the fifth lumbar vertebra, sometimes also of the fourth, to the back of the inner lip of the iliac crest.',
+           'Dây chằng chậu thắt lưng đi từ đầu mỏm ngang đốt sống thắt lưng V, đôi khi cả đốt sống thắt lưng IV, tới phần sau mép trong mào chậu.',
+           ['wp-iliolumbar-ligament', 'els-iliolumbar'], ['vertebra_l5.transverse_process', 'vertebra_l4.transverse_process', 'hip_bone.iliac_crest_inner_lip']),
         F=('It steadies the lumbosacral junction and limits its movement.', 'Dây chằng giữ vững vùng nối thắt lưng – cùng và hạn chế cử động ở đây.',
            ['wp-iliolumbar-ligament', 'els-iliolumbar'])),
     'obturator_membrane': dict(

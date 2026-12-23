@@ -294,6 +294,26 @@
    "vi_status": "checked"
   },
   {
+   "id": "vertebra_l4.transverse_process",
+   "layer": "bone",
+   "part": "vertebra_l4",
+   "names": {
+    "vi": "mỏm sườn đốt sống thắt lưng IV",
+    "en": "transverse process of the L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng IV",
+    "en": "L4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "hip_bone.iliac_crest_inner_lip",
    "layer": "bone",
    "external": true,

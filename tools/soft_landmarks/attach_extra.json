@@ -550,8 +550,7 @@
    "medial_cuneiform",
    "lateral_cuneiform",
    "metatarsal_2",
-   "metatarsal_3",
-   "metatarsal_4"
+   "metatarsal_3"
   ]
  },
  "lig.dorsal_metatarsal": {
@@ -1879,6 +1878,7 @@
  "lig.iliolumbar": {
   "attachments": [
    "vertebra_l5",
+   "vertebra_l4",
    "hip_bone"
   ]
  },

@@ -18,9 +18,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
-   "triangles": 15172,
-   "vertices": 7852,
-   "bytes": 736648,
+   "triangles": 15132,
+   "vertices": 7826,
+   "bytes": 734560,
    "bbox": {
     "min": [
      -0.147498,
@@ -36,9 +36,9 @@
   },
   "medium": {
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
-   "triangles": 29448,
-   "vertices": 14988,
-   "bytes": 1307984,
+   "triangles": 29488,
+   "vertices": 15002,
+   "bytes": 1309084,
    "bbox": {
     "min": [
      -0.147275,
@@ -54,9 +54,9 @@
   },
   "full": {
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
-   "triangles": 53848,
-   "vertices": 27190,
-   "bytes": 2284456,
+   "triangles": 53936,
+   "vertices": 27228,
+   "bytes": 2287504,
    "bbox": {
     "min": [
      -0.147718,
@@ -1473,29 +1473,29 @@
    "triangles": {
     "low": 304,
     "medium": 696,
-    "full": 1512
+    "full": 1516
    },
    "vertices": {
     "low": 154,
     "medium": 350,
-    "full": 758
+    "full": 760
    },
    "bbox": {
     "min": [
-     -0.112814,
-     0.018566,
+     -0.112866,
+     0.018634,
      -0.06239
     ],
     "max": [
      -0.080932,
-     0.043723,
-     0.026414
+     0.044422,
+     0.026638
     ]
    },
    "center": [
-    -0.096873,
-    0.031145,
-    -0.017988
+    -0.096899,
+    0.031528,
+    -0.017876
    ]
   },
   {
@@ -1900,6 +1900,105 @@
     "Cuneometatarsal interosseous ligaments.r"
    ],
    "triangles": {
+    "low": 84,
+    "medium": 180,
+    "full": 300
+   },
+   "vertices": {
+    "low": 48,
+    "medium": 96,
+    "full": 156
+   },
+   "bbox": {
+    "min": [
+     -0.096816,
+     0.040092,
+     0.009194
+    ],
+    "max": [
+     -0.074875,
+     0.055099,
+     0.026504
+    ]
+   },
+   "center": [
+    -0.085845,
+    0.047596,
+    0.017849
+   ]
+  },
+  {
+   "id": "lig.dorsal_metatarsal_r",
+   "source_objects": [
+    "Dorsal metatarsal ligaments.r"
+   ],
+   "triangles": {
+    "low": 108,
+    "medium": 164,
+    "full": 288
+   },
+   "vertices": {
+    "low": 60,
+    "medium": 88,
+    "full": 150
+   },
+   "bbox": {
+    "min": [
+     -0.114635,
+     0.038424,
+     0.006025
+    ],
+    "max": [
+     -0.093362,
+     0.060237,
+     0.028388
+    ]
+   },
+   "center": [
+    -0.103998,
+    0.049331,
+    0.017206
+   ]
+  },
+  {
+   "id": "lig.plantar_metatarsal_r",
+   "source_objects": [
+    "Plantar metatarsal ligaments.r"
+   ],
+   "triangles": {
+    "low": 104,
+    "medium": 144,
+    "full": 252
+   },
+   "vertices": {
+    "low": 58,
+    "medium": 78,
+    "full": 132
+   },
+   "bbox": {
+    "min": [
+     -0.104556,
+     0.027805,
+     0.005847
+    ],
+    "max": [
+     -0.086277,
+     0.043477,
+     0.025416
+    ]
+   },
+   "center": [
+    -0.095416,
+    0.035641,
+    0.015632
+   ]
+  },
+  {
+   "id": "lig.interosseous_metatarsal_r",
+   "source_objects": [
+    "Metatarsal interosseous ligaments.r"
+   ],
+   "triangles": {
     "low": 36,
     "medium": 36,
     "full": 36
@@ -1911,119 +2010,20 @@
    },
    "bbox": {
     "min": [
-     -0.095939,
-     0.045245,
-     0.015144
-    ],
-    "max": [
-     -0.07114,
-     0.055539,
-     0.027021
-    ]
-   },
-   "center": [
-    -0.083539,
-    0.050392,
-    0.021083
-   ]
-  },
-  {
-   "id": "lig.dorsal_metatarsal_r",
-   "source_objects": [
-    "Dorsal metatarsal ligaments.r"
-   ],
-   "triangles": {
-    "low": 148,
-    "medium": 216,
-    "full": 376
-   },
-   "vertices": {
-    "low": 82,
-    "medium": 116,
-    "full": 196
-   },
-   "bbox": {
-    "min": [
-     -0.114511,
-     0.038327,
-     0.006025
-    ],
-    "max": [
-     -0.077959,
-     0.060244,
-     0.03741
-    ]
-   },
-   "center": [
-    -0.096235,
-    0.049285,
-    0.021717
-   ]
-  },
-  {
-   "id": "lig.plantar_metatarsal_r",
-   "source_objects": [
-    "Plantar metatarsal ligaments.r"
-   ],
-   "triangles": {
-    "low": 140,
-    "medium": 184,
-    "full": 332
-   },
-   "vertices": {
-    "low": 78,
-    "medium": 100,
-    "full": 174
-   },
-   "bbox": {
-    "min": [
-     -0.104555,
-     0.027811,
-     0.005847
-    ],
-    "max": [
-     -0.080921,
-     0.043946,
-     0.028201
-    ]
-   },
-   "center": [
-    -0.092738,
-    0.035878,
-    0.017024
-   ]
-  },
-  {
-   "id": "lig.interosseous_metatarsal_r",
-   "source_objects": [
-    "Metatarsal interosseous ligaments.r"
-   ],
-   "triangles": {
-    "low": 48,
-    "medium": 48,
-    "full": 48
-   },
-   "vertices": {
-    "low": 32,
-    "medium": 32,
-    "full": 32
-   },
-   "bbox": {
-    "min": [
      -0.110201,
      0.034434,
      0.008975
     ],
     "max": [
-     -0.080519,
-     0.053664,
-     0.033926
+     -0.091858,
+     0.05249,
+     0.02481
     ]
    },
    "center": [
-    -0.09536,
-    0.044049,
-    0.02145
+    -0.10103,
+    0.043462,
+    0.016893
    ]
   },
   {

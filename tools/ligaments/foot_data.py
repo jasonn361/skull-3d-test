@@ -230,7 +230,7 @@ ATTACH = {
     'interosseous_cuneocuboid': ['lateral_cuneiform', 'cuboid'],
     'dorsal_tarsometatarsal': ['medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', 'cuboid', 'metatarsal_1', 'metatarsal_2', 'metatarsal_3', 'metatarsal_4', 'metatarsal_5'],
     'plantar_tarsometatarsal': ['medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', 'cuboid', 'metatarsal_1', 'metatarsal_2', 'metatarsal_3', 'metatarsal_4', 'metatarsal_5'],
-    'interosseous_cuneometatarsal': ['medial_cuneiform', 'lateral_cuneiform', 'metatarsal_2', 'metatarsal_3', 'metatarsal_4'],
+    'interosseous_cuneometatarsal': ['medial_cuneiform', 'lateral_cuneiform', 'metatarsal_2', 'metatarsal_3'],  # (its third band: metatarsal III in most sources, IV in some)
     'dorsal_metatarsal': ['metatarsal_2', 'metatarsal_3', 'metatarsal_4', 'metatarsal_5'],
     'plantar_metatarsal': ['metatarsal_2', 'metatarsal_3', 'metatarsal_4', 'metatarsal_5'],
     'interosseous_metatarsal': ['metatarsal_2', 'metatarsal_3', 'metatarsal_4', 'metatarsal_5'],

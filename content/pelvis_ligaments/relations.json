@@ -92,6 +92,14 @@
    "fact": "f.l.iliolumbar.o"
   },
   {
+   "id": "r.l.iliolumbar.vertebra_l4.transverse_process",
+   "type": "attaches_to",
+   "a": "lig.iliolumbar",
+   "b": "vertebra_l4.transverse_process",
+   "depth": "core",
+   "fact": "f.l.iliolumbar.o"
+  },
+  {
    "id": "r.l.iliolumbar.hip_bone.iliac_crest_inner_lip",
    "type": "attaches_to",
    "a": "lig.iliolumbar",

@@ -29,13 +29,14 @@ def frames(path):
 
 
 def tube(path, ra, rb, seg=14, up=None):
-    """a band swept along path: ellipse radius ra along `up` (or the frame normal), rb across"""
+    """a band swept along path: ellipse radius ra along `up` (or the frame normal), rb across; each one number, or one for every point of the path"""
+    ra, rb = (np.broadcast_to(r, len(path)) for r in (ra, rb))
     t, n, b = frames(path)
     if up is not None:
         n = np.array([up - np.dot(up, ti) * ti for ti in t]); n /= np.linalg.norm(n, axis=1)[:, None]
         b = np.cross(t, n)
     ang = np.linspace(0, 2 * np.pi, seg, endpoint=False)
-    rings = [p + np.outer(np.cos(ang), ni * ra) + np.outer(np.sin(ang), bi * rb) for p, ni, bi in zip(path, n, b)]
+    rings = [p + np.outer(np.cos(ang), ni * r) + np.outer(np.sin(ang), bi * q) for p, ni, bi, r, q in zip(path, n, b, ra, rb)]
     v = np.vstack(rings + [path[:1], path[-1:]])
     f = []
     k = len(path)
