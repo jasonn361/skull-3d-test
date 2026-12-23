@@ -12,9 +12,14 @@ export const carriedCheck = async (what) => {
     if (v.apart?.on) { v.setApart(false, 0); await wait(100); }
     rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
     const isB = (q) => ['bone', 'cartilage'].includes(q.def.layer || 'bone') && !/^(teeth|tooth)/.test(q.def.class || '');
+    // a muscle whose points are no numbers is not drawn: looked for at the Play's start and at its end
+    const lost = () => [...v.parts].filter(([, q]) => q.mesh && q.def.layer === 'muscle' && !q.mesh.geometry.getAttribute('position').array.every(Number.isFinite)).map(([k]) => k), lostAt0 = lost();
+    // (from the Play's start to its end: some end where the bones rest, the knee straight, the jaw closed)
+    const from = new Map([...v.parts].filter(([, q]) => q.mesh && isB(q)).map(([k, q]) => [k, [...q.mesh.matrix.elements]]));
     const soft = [...v.parts].filter(([k, q]) => q.mesh && q.mesh.visible && !isB(q) && q.def.layer !== 'muscle' && q.def.layer !== 'tooth' && !/^(teeth|tooth)/.test(q.def.class || ''));
     rng.value = String(at); rng.dispatchEvent(new Event('input')); await wait(500);
     for (let w = 0; w < 200 && (window.__mm?._job || window.__mm?._late); w++) await wait(50);
+    const lostAt1 = lost(), went = [...from].filter(([k, m]) => v.parts.get(k).mesh.matrix.elements.some((x, i) => Math.abs(x - m[i]) > 1e-6)).length;
     // the bones that moved as a whole (their mesh's matrix is not the identity)
     const moved = [...v.parts].filter(([k, q]) => q.mesh && isB(q) && q.mesh.matrix.elements.some((x, i) => Math.abs(x - (i % 5 === 0 ? 1 : 0)) > 1e-6));
     const bones = [...v.parts].filter(([k, q]) => q.mesh && isB(q)), isMoved = new Set(moved.map(([k]) => k));
@@ -74,7 +79,7 @@ export const carriedCheck = async (what) => {
       if (worst > 0.005) left.push(k + ' ' + (worst * 1000).toFixed(0) + ' mm');
     }
     rng.value = '0'; rng.dispatchEvent(new Event('input')); await wait(200);
-    return { id, moved_bones: moved.length, layers: [...layers], points: pts, left: left.length, e: left.slice(0, 6) };
+    return { id, moved_bones: went, lost: [...new Set([...lostAt0, ...lostAt1])].join(', '), layers: [...layers], points: pts, left: left.length, e: left.slice(0, 6) };
   };
 
 // how far every part but the bones and teeth goes in a muscle's Play (its farthest point, in mm), to hold the same view with

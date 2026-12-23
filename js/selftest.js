@@ -340,6 +340,9 @@ export async function runSelfTest( app ) {
     for ( let i = 0; i < 160 && wantNamed && inner && ! ( inner.namedFacts && inner._namedReady() ); i ++ ) { viewer.requestRender(); await wait( 50 ); }
     const innerOn = () => ( inner && inner.mesh.visible ? 1 : 0 ) + ( inner && inner.namedMesh.visible ? 1 : 0 );
     const named1 = () => ( inner && inner.namedMesh.visible ? 1 : 0 );
+    // (counted with every part drawn on its own; js/together.js draws the same parts in a few calls, counted after it)
+    const tog = viewer.together, togWas = tog.off;
+    tog.off = true;
     app.setOutlines( true );
     viewer.renderNow();
     // (the selected part's blue line and its rim: one call each)
@@ -353,7 +356,11 @@ export async function runSelfTest( app ) {
     viewer.renderNow();
     const callsOff = viewer.lastInfo.calls, hullsOff = hulls(), linesOff = innerOn(), marksOff = marks();
     const inkOff = ink && ink.mesh.visible ? 1 : 0;
+    tog.off = togWas;
     app.setOutlines( true );
+    viewer.renderNow();
+    const few = out.together = { ...tog.facts(), calls: viewer.lastInfo.calls };
+    check( 'the parts drawn together', forcedToon || togWas || ( few.on && few.parts + few.alone >= hullsOn && few.calls < callsOn / 2 ), JSON.stringify( few ) + ', one by one ' + callsOn );
     out.drawCalls = { outlinesOn: callsOn, outlinesOff: callsOff };
     out.innerLines = inner ? inner.facts : null;
     // every hull goes, the selected part's too, and the inner lines' one call; the blue line round it stays (person
@@ -5135,6 +5142,13 @@ function runDetailCases( { DetailGovernor, LEVELS, SCALES }, check, opts ) {
     const g = make();
     const r = sim( g, { f: () => 60, until: 6500 + 6 * MIN } );
     expectTrace( 'D1 always 60: trial of full after 4 s, kept, stable 6 min', r, [ T( 4000, 2, 2, 'trial' ), T( 6500, 2, 2, 'normal' ) ] );
+    // (2026-12-23) a whole model with more triangles than the device should hold (js/main.js TRY_MOST): never tried, and a part alone
+    // still in full; from an earlier visit that ended there, it stays
+    const small = make( { most: 100000 } ), r2 = sim( small, { f: () => 60, until: 6 * MIN } );
+    expectTrace( 'D1 always 60, full above the most for this device: never tried', r2, [] );
+    check( 'D1 with a most: the mandible alone still in full', small.wanted( MANDIBLE ) === 'full', small.wanted( MANDIBLE ) );
+    const kept = make( { most: 100000, start: { L: 2, s: 2 } } );
+    check( 'D1 with a most: a visit that starts at full stays there', kept.wanted( TRI ) === 'full', kept.wanted( TRI ) );
   }
 
   // ---- 2. Limited by picture size: fps = min( 60, 33 / scale^2 ): 33 at x1, 58.67 at x0.75,
