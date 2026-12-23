@@ -5,6 +5,8 @@ import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
 import { shared } from './cel-material.js';
 import { DetailGovernor } from './detail.js';
+import { readMove } from './movesize.js';
+import { StageTimer, timeLine } from './selftime.js';
 import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guard.js';
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
@@ -91,6 +93,13 @@ function readDetail( text ) {
   } catch ( e ) { return null; }
 }
 const savedDetail = ( () => { try { return readDetail( localStorage.getItem( DETAIL_KEY ) ); } catch ( e ) { return null; } } )();
+// The moving picture's steps (js/movesize.js): what this device learned in this view, kept beside the detail
+// state, { v: 1, t: { d, f, n, h }, p: { d, f, n, h } } (plain movement, a Play's frames). The self-test reads
+// and stores nothing.
+const MOVE_KEY = DETAIL_KEY.replace( /\.detail$/, '' ) + '.move';
+const savedMove = SELFTEST ? null : ( () => { try { return readMove( localStorage.getItem( MOVE_KEY ) ); } catch ( e ) { return null; } } )();
+let movedKey = null; // the text of the steps last stored, or this visit began with (see saveMove)
+let stageTimer = null; // the app times its own frame once per view, while the page is left alone (js/selftime.js)
 const studySettings = readSettings();
 const state = {
   ...prefs,
@@ -323,11 +332,17 @@ async function start() {
       section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
+      moveStart: savedMove,
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
     } );
     viewer.keepAngle = regionsOf( section.id ).length > 1; // (several regions on: a pick from the list keeps the angle)
+    saveMove(); // (notes the moving picture's steps as this visit begins with them)
+    // (selftime=0 in the address: no timing; selftime=1: also in a browser that draws in software, for the tests)
+    stageTimer = new StageTimer( viewer, { id: section.id, version: VERSION, store: storageOf( 'localStorage' ),
+      off: SELFTEST || params.get( 'selftime' ) === '0', force: params.get( 'selftime' ) === '1',
+      busy: () => notePageOpen || speedRunning, onDone: () => refreshSpeedFacts() } );
     if ( section.ghost && state.ghostSide === 'right' ) viewer.setGhostSide( state.ghostSide );
     // a layer's model file that could not be had (the viewer drew the rest): the same note
     viewer.on( 'skipped', ( ids ) => noteSkipped( ids ) );
@@ -375,6 +390,7 @@ async function start() {
     detail: { get governor() { return governor; }, get auto() { return auto; }, setAuto, apply: applyDetail, get saved() { return savedKey; },
       restart: ( text ) => { startGovernor( readDetail( text ) ); applyDetail( 'restart' ); return governor.snapshot(); },
       guard: guardHook } };
+  app.selfTime = stageTimer; // (js/selftime.js; the tests look at it)
   startPrefetch();
   viewer.setTheme( state.theme );
   viewer.setLook( state.look );
@@ -647,6 +663,8 @@ function wireDetail() {
     while ( restWaiters.length ) restWaiters.shift()();
     if ( ! preloaded && timings.firstFrame && performance.now() - timings.firstFrame >= 2000 ) preloadFull();
     applyDetail( 'rest' );
+    saveMove();
+    stageTimer?.poke();
   } );
   viewer.on( 'fps', onWindow );
   viewer.on( 'firstframe', () => {
@@ -750,6 +768,17 @@ function saveDetail() {
   savedKey = text;
   if ( SELFTEST ) return;
   try { localStorage.setItem( DETAIL_KEY, text ); } catch ( e ) { /* private mode */ }
+}
+
+// What the moving picture's steps learned, saved at rest when it changed (never during a movement; a visit
+// that learned nothing new stores nothing).
+function saveMove() {
+  const text = viewer.moveMemory();
+  if ( movedKey === null ) { movedKey = text; return; } // (the state this visit began with)
+  if ( text === movedKey ) return;
+  movedKey = text;
+  if ( SELFTEST ) return;
+  try { localStorage.setItem( MOVE_KEY, text ); } catch ( e ) { /* private mode */ }
 }
 
 // Shows what the governor decided: the moving picture size, and the level wanted for the parts
@@ -2493,6 +2522,8 @@ function speedFacts() {
     [ 'Detail', detailLine() ],
     [ 'Last frame', `${ v.lastInfo.triangles.toLocaleString( 'en-GB' ) } triangles drawn (outlines included), ${ v.lastInfo.calls } draw calls, ${ v.lastRenderMs.toFixed( 2 ) } ms in render` ],
     [ 'Frame rate, moving', v.fpsMeter.value ? v.fpsMeter.value.toFixed( 1 ) + ' fps' + ( v.fpsMeter.live ? '' : ' (last movement)' ) : '-' ],
+    [ 'Moving picture', moveLine() ],
+    [ 'Timed while idle', stageTimer?.result ? timeLine( stageTimer.result ) : stageTimer ? stageTimer.state + ( stageTimer.why ? ' (' + stageTimer.why + ')' : '' ) : '-' ],
     [ 'Parts shown', `${ v.shownCount() } of ${ manifest.parts.length }` + ( v.stressCount > 1 ? `, ${ v.stressCount } copies` : '' ) ],
     [ 'First frame', timings.firstFrame ? ms( timings.firstFrame ) + ' after navigation start' : '-' ],
     [ 'Download', ms( timings.downloadMs ) + ( v.lastLoad ? ` (${ ( v.lastLoad.bytes / 1e6 ).toFixed( 2 ) } MB)` : '' ) ],
@@ -2503,6 +2534,12 @@ function speedFacts() {
     [ 'Context lost / restored', `${ v.contextLost } / ${ v.contextRestored }` ],
     [ 'Previous visit', S.prevCrash ? 'ended unexpectedly' : 'closed normally' ],
   ];
+}
+// the moving picture's two ladders in one line (js/movesize.js)
+function moveLine() {
+  const one = ( name, m ) => `${ name } step ${ m.step } of ${ m.steps }` + ( m.mode !== 'normal' ? ', ' + m.mode : '' ) + ( m.verdict ? ', last trial ' + m.verdict : '' )
+    + ( m.blocked( performance.now() ) ? ', no smaller picture for now' : '' ) + ` ${ JSON.stringify( m.save() ) }`;
+  return one( 'plain', viewer.moveSize.turn ) + '; ' + one( 'Play', viewer.moveSize.play ) + '; now ' + viewer._dynKind;
 }
 // the governor's snapshot in one line
 function detailLine() {

@@ -483,6 +483,182 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-23, the steady 60 frames a second goal: "the app times itself".) Two things the app now does to find
+    // its own limits on the device in the student's hands. (1) The size of the moving picture (js/movesize.js): what
+    // a visit learns is stored per view at rest and the next visit begins from it (every visit began sharp and went
+    // down again); a stored "the small picture buys nothing" keeps the picture sharp; a Play's frames have a ladder
+    // of their own. The rules themselves are tested on made-up devices in tests/move_size.mjs. (2) The frame's
+    // stages timed once per view while the page is left alone (js/selftime.js): never in a browser that draws in
+    // software (this one), unless forced; it leaves the picture as it was to the pixel, stores its numbers on the
+    // device, shows nothing, is not run twice, and gives up after one frame that takes over 150 ms.
+    id: 'selftime', title: 'The app finds its own limits: the moving picture\'s size is remembered, the frame is timed while idle', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle',
+    async run( t ) {
+      const VIEW = 'mix-pelvis-lower_limb--bone-muscle', KEY = VIEW + '.move';
+      const settle = async ( page ) => {
+        await L.dismissHints( page );
+        await page.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
+        await page.waitForTimeout( 1000 );
+      };
+      // a screen of 2x from the first moment of the page (the tests' own screens are 1x, where there is one size only)
+      const sharpScreen = ( page ) => page.addInitScript( () => Object.defineProperty( window, 'devicePixelRatio', { configurable: true, get: () => 2 } ) );
+      // in the page: unbroken movement for `ms` (every frame asks for the next, as a drag does), and on until
+      // `settled()` if that is given (five times `ms` at most); what each frame was
+      const tools = ( page ) => page.evaluate( () => {
+        const v = window.skullApp.viewer;
+        window.__drive = ( ms, each, settled ) => new Promise( ( done ) => {
+          const t0 = performance.now(), seen = [];
+          const go = () => { if ( each ) each(); else { v.controls._rotateLeft( 0.02 ); v.requestRender( true ); } };
+          const on = () => {
+            seen.push( [ v.renderer.getPixelRatio(), v._dynKind, v._dyn ] );
+            const t = performance.now() - t0;
+            if ( t > ms && ( ! settled || settled() || t > ms * 5 ) ) { v.listeners.frame = v.listeners.frame.filter( ( f ) => f !== on ); done( seen ); return; }
+            go();
+          };
+          v.on( 'frame', on ); go();
+        } );
+        window.__rest = async () => { for ( let i = 0; i < 200 && ( v.moving || v.renderer.getPixelRatio() !== v.highRatio ); i ++ ) await new Promise( ( r ) => setTimeout( r, 200 ) ); await new Promise( ( r ) => setTimeout( r, 400 ) ); };
+        window.__hash = () => {
+          const gl = v.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+          v.renderNow();
+          const a = new Uint8Array( w * h * 4 ); gl.readPixels( 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, a );
+          let x = 0; for ( let i = 0; i < a.length; i ++ ) x = ( x * 31 + a[ i ] ) | 0;
+          return w + 'x' + h + ':' + x;
+        };
+      } );
+      const said = ( seen ) => { const m = {}; for ( const s of seen ) { const k = s[ 0 ] + 'x ' + s[ 1 ]; m[ k ] = ( m[ k ] || 0 ) + 1; } return Object.entries( m ).map( ( [ k, n ] ) => n + ' at ' + k ).join( ', ' ); };
+
+      // 1. this browser draws in software: nothing is timed, nothing drawn for it, nothing stored
+      const p = t.page;
+      await settle( p );
+      await p.waitForTimeout( 3500 );
+      const off = await p.evaluate( ( k ) => { const s = window.skullApp.selfTime; return { state: s.state, why: s.why, frames: s.frames, time: localStorage.getItem( 'skull.selftime' ), run: localStorage.getItem( 'skull.selftime.run' ), move: localStorage.getItem( k ) }; }, KEY );
+      t.ok( off.state === 'off' && off.frames === 0 && off.time === null && off.run === null, 'a browser that draws in software is not timed: nothing drawn, nothing stored', JSON.stringify( off ) );
+      t.ok( off.move === null, 'a visit in which the moving picture learned nothing stores nothing about it', off.move );
+
+      // 2. a frame that takes over 150 ms ends the timing after that one frame, for good
+      const slow = await p.evaluate( async () => {
+        const M = await import( './js/selftime.js' ), v = window.skullApp.viewer;
+        const m = new Map(), store = { getItem: ( k ) => ( m.has( k ) ? m.get( k ) : null ), setItem: ( k, x ) => { m.set( k, String( x ) ); }, removeItem: ( k ) => { m.delete( k ); } };
+        const gpu = v.gpuString, draw = v.renderNow;
+        v.gpuString = () => 'Apple GPU';
+        v.renderNow = function () { const t0 = performance.now(); draw.call( this ); while ( performance.now() - t0 < 300 ); }; // (a device far too slow)
+        let tm, c0 = v.frameCount;
+        try {
+          tm = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
+          tm.poke();
+          for ( let i = 0; i < 150 && ( tm.state === 'wait' || tm.state === 'run' ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 200 ) );
+          await new Promise( ( ok ) => setTimeout( ok, 2500 ) );
+        } finally { v.gpuString = gpu; v.renderNow = draw; }
+        const again = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
+        return { state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
+      } );
+      t.ok( slow.state === 'done' && slow.slow && slow.frames === 1 && slow.drawn === 1, 'on a device whose frame takes over 150 ms the timing draws one frame and stops', JSON.stringify( slow ) );
+      t.ok( slow.again === 'done' && slow.kept && slow.run === null, 'and that view is not timed again', JSON.stringify( slow ) );
+
+      // 3. the moving picture on a 2x screen: slow frames (this browser's) make it smaller, and what was learned is
+      // stored at rest under the view's own name
+      // (level=medium pins the level: the detail governor, which would also answer slow frames with a smaller
+      // picture of its own, stays out of it)
+      const a = await t.open( '?section=' + VIEW + '&level=medium', sharpScreen );
+      await settle( a.page ); await tools( a.page );
+      const first = await a.page.evaluate( async ( k ) => {
+        const v = window.skullApp.viewer, begin = { step: v.moveSize.turn.step, low: v.lowRatio, high: v.highRatio };
+        // (on until the ladder has made up its mind: where even the smallest picture is slow it measures the
+        // sharp one once more before it keeps the small one, and a stop in the middle of that leaves nothing learned)
+        const seen = await window.__drive( 9000, null, () => v.moveSize.turn.mode === 'normal' ); await window.__rest();
+        return { begin, seen, verdict: v.moveSize.turn.verdict, step: v.moveSize.turn.save().d, rest: v.renderer.getPixelRatio(), text: localStorage.getItem( k ), keys: Object.keys( localStorage ).filter( ( x ) => /\.move$/.test( x ) ) };
+      }, KEY );
+      t.ok( first.begin.step === 0 && first.begin.low === 2 && first.begin.high === 2, 'a first visit begins with the sharp moving picture', JSON.stringify( first.begin ) );
+      t.ok( first.step >= 1 && first.seen.some( ( s ) => s[ 0 ] < 2 ) && first.seen.every( ( s ) => s[ 0 ] >= 1 ) && first.rest === 2, 'slow frames make the moving picture smaller, never under 1x, and at rest it is sharp (' + said( first.seen ) + '; ' + first.verdict + ')', 'step ' + first.step + ', at rest ' + first.rest + 'x' );
+      let kept = null; try { kept = JSON.parse( first.text ); } catch ( e ) { /* reported below */ }
+      t.ok( kept && kept.v === 1 && kept.t && kept.t.d === first.step && first.keys.length === 1 && first.keys[ 0 ] === KEY, 'what the visit learned is stored at rest under the view\'s own name', String( first.text ) + ' ' + first.keys.join() );
+      // the next visit begins there: its first moving frame is drawn at the stored size
+      await a.page.reload(); await L.waitReady( a.page ); await settle( a.page ); await tools( a.page );
+      const next = await a.page.evaluate( async ( want ) => {
+        const v = window.skullApp.viewer, begin = v.moveSize.turn.step, low = v.lowRatio;
+        const seen = await window.__drive( 1200 ); await window.__rest();
+        return { begin, low, seen, want: Math.round( ( 2 - want / 3 ) * 100 ) / 100 };
+      }, first.step );
+      t.ok( next.begin === first.step && next.low === next.want && next.seen.length > 0 && next.seen[ 0 ][ 0 ] === next.want, 'the next visit begins at the stored size: step ' + next.begin + ', its first moving frame at ' + ( next.seen[ 0 ] || [] )[ 0 ] + 'x (stored ' + next.want + 'x; before, every visit began sharp)' );
+      // a stored "the small picture buys nothing" keeps the picture sharp, however slow the frames
+      await a.page.evaluate( ( k ) => localStorage.setItem( k, '{"v":1,"t":{"d":0,"f":0,"n":1,"h":0},"p":{"d":0,"f":0,"n":0,"h":0}}' ), KEY );
+      await a.page.reload(); await L.waitReady( a.page ); await settle( a.page ); await tools( a.page );
+      const sharp = await a.page.evaluate( async () => { const seen = await window.__drive( 6000 ); await window.__rest(); return seen; } );
+      t.ok( sharp.length >= 4 && sharp.every( ( s ) => s[ 0 ] === 2 ), 'with the mark "a smaller picture buys nothing here" the picture stays sharp while it turns (' + said( sharp ) + ')' );
+      // a malformed store counts as nothing learned
+      await a.page.evaluate( ( k ) => localStorage.setItem( k, '{"v":1,"t":{"d":"x"},"p":7' ), KEY );
+      await a.page.reload(); await L.waitReady( a.page ); await settle( a.page ); await tools( a.page );
+      const bad = await a.page.evaluate( () => { const v = window.skullApp.viewer; return [ v.moveSize.turn.step, v.moveSize.play.step ]; } );
+      t.ok( bad[ 0 ] === 0 && bad[ 1 ] === 0, 'a malformed store counts as nothing learned', bad.join() );
+
+      // 4. a Play's frames go to the Play's own ladder; a Play that stands still, turned by hand, is plain turning.
+      // (The viewer tells a Play's frame by the new set of parts that MuscleMotion.set makes for every pose,
+      // viewer._motionParts: if this fails after a change of the engine, see Viewer._frame.)
+      const play = await a.page.evaluate( async () => {
+        const M = await import( './js/muscle_motion.js' ), v = window.skullApp.viewer, urls = [].concat( v.section.motionsUrl || [] );
+        const data = {};
+        for ( const x of await Promise.all( urls.map( ( u ) => fetch( u ).then( ( r ) => r.json() ) ) ) ) for ( const [ k, val ] of Object.entries( x ) ) data[ k ] = Array.isArray( val ) ? [ ...( data[ k ] || [] ), ...val ] : val && typeof val === 'object' ? { ...( data[ k ] || {} ), ...val } : val;
+        const id = [ 'muscle.rectus_femoris_r', 'muscle.sartorius_r', 'muscle.vastus_lateralis_r' ].find( ( k ) => v.parts.has( k ) );
+        const m = id && new M.MuscleMotion( v, data, [ id ] );
+        if ( ! m || ! m.ok ) return null;
+        let at = 0.1;
+        const during = await window.__drive( 2500, () => { at = Math.min( 1, at + 0.03 ); m.set( at ); } );
+        await new Promise( ( r ) => setTimeout( r, 500 ) );
+        const held = await window.__drive( 2000 );
+        m.stop(); await window.__rest();
+        const after = await window.__drive( 1200 ); await window.__rest();
+        return { during, held, after };
+      } );
+      t.ok( !! play, 'the view has a Play to run' );
+      if ( play ) {
+        t.ok( play.during.length >= 2 && play.during.slice( 1 ).every( ( s ) => s[ 1 ] === 'play' ), 'while a Play moves the muscles its frames are judged on their own (' + said( play.during ) + ')' );
+        t.ok( play.held.length >= 2 && play.held.slice( - 1 )[ 0 ][ 1 ] === 'turn' && play.after.every( ( s ) => s[ 1 ] === 'turn' ), 'a Play that stands still, turned by hand, and turning after it are plain turning (' + said( play.held ) + '; ' + said( play.after ) + ')' );
+      }
+
+      // 5. the timing itself, forced in this browser, on a 2x screen: every stage gets its number, the picture and
+      // its size are as before, the numbers are on the device, nothing shows, and it is not done twice
+      const b = await t.open( '?section=' + VIEW + '&level=medium&selftime=1', sharpScreen );
+      await settle( b.page ); await tools( b.page );
+      const before = await b.page.evaluate( () => window.__hash() );
+      await b.page.waitForFunction( () => { const s = window.skullApp.selfTime.state; return s !== 'wait' && s !== 'run'; }, null, { timeout: 240000, polling: 500 } ).catch( () => {} );
+      const done = await b.page.evaluate( () => {
+        const s = window.skullApp.selfTime, v = window.skullApp.viewer;
+        const shows = [ ...document.querySelectorAll( 'body *' ) ].filter( ( e ) => e.children.length === 0 && e.offsetParent !== null && /Timed while idle|selftime/i.test( e.textContent || '' ) ).length;
+        return { state: s.state, why: s.why, r: s.result, frames: s.frames, count: v.frameCount, ratio: v.renderer.getPixelRatio(), high: v.highRatio, masked: v.ink.masked, noInk: !! v._noInkPass, hash: window.__hash(),
+          stored: localStorage.getItem( 'skull.selftime' ), run: localStorage.getItem( 'skull.selftime.run' ), shows, panel: ! document.getElementById( 'speed' ).hidden };
+      } );
+      const r = done.r || {};
+      t.ok( done.state === 'done' && ! r.slow && [ 'page', 'frame', 'map', 'model', 'ink', 'inkWhole', 'small' ].every( ( k ) => Number.isFinite( r[ k ] ) && r[ k ] >= 0 ) && Array.isArray( r.remade ),
+        'left alone, the page times its frame: every stage has its number (' + JSON.stringify( r ) + ')', done.state + ' ' + done.why );
+      t.ok( r.frame >= r.page && r.frame >= r.small && r.inkWhole >= r.ink, 'the numbers hang together: the page\'s own work lies inside the frame (' + r.page + ' of ' + r.frame + ' ms), the small picture is not slower (' + r.small + '), the outlines on the whole screen not faster than on their squares (' + r.inkWhole + ' against ' + r.ink + ')' );
+      t.ok( done.ratio === done.high && done.masked === true && ! done.noInk && done.hash === before, 'afterwards the view is as it was: sharp, the outlines on their squares, the picture the same to the pixel', JSON.stringify( { ratio: done.ratio, masked: done.masked, noInk: done.noInk, same: done.hash === before } ) );
+      let all = null; try { all = JSON.parse( done.stored ); } catch ( e ) { /* reported below */ }
+      t.ok( all && all.v === 1 && all.views && all.views[ VIEW ] && all.views[ VIEW ].frame === r.frame && done.run === null, 'the numbers are kept on the device under the view\'s name', String( done.stored ).slice( 0, 160 ) );
+      t.ok( done.shows === 0 && ! done.panel, 'nothing of it shows on the page', done.shows + ' places' );
+      await b.page.waitForTimeout( 5000 );
+      const later = await b.page.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( later === done.count + 1, 'once it is done nothing more is drawn at rest (' + ( later - done.count - 1 ) + ' frames in 5 s)' ); // (+1: the picture read for this check)
+      await b.page.reload(); await L.waitReady( b.page ); await settle( b.page );
+      await b.page.waitForTimeout( 4000 );
+      const again = await b.page.evaluate( () => { const s = window.skullApp.selfTime; return { state: s.state, frames: s.frames, at: s.result?.at }; } );
+      t.ok( again.state === 'done' && again.frames === 0 && again.at === r.at, 'the next visit of the view does not time it again', JSON.stringify( again ) );
+      // a touch in the middle of a run stops it; it comes to its end at a later rest
+      await b.page.evaluate( () => localStorage.removeItem( 'skull.selftime' ) );
+      await b.page.reload(); await L.waitReady( b.page ); await settle( b.page );
+      await b.page.waitForFunction( () => window.skullApp.selfTime.state === 'run', null, { timeout: 120000, polling: 50 } ).catch( () => {} );
+      const box = await b.page.evaluate( () => { const q = document.getElementById( 'view' ).getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; } );
+      await L.fingerPath( b.page, L.line( box.x, box.y, box.x + 50, box.y, 5 ), 30, 0 );
+      await b.page.waitForTimeout( 600 );
+      const cut = await b.page.evaluate( () => { const s = window.skullApp.selfTime, v = window.skullApp.viewer; return { state: s.state, why: s.why, tries: s.tries, masked: v.ink.masked, noInk: !! v._noInkPass }; } );
+      t.ok( cut.state === 'wait' && /used/.test( cut.why ) && cut.masked === true && ! cut.noInk, 'a touch in the middle of the timing stops it at once', JSON.stringify( cut ) );
+      await b.page.waitForFunction( () => window.skullApp.selfTime.state === 'done', null, { timeout: 240000, polling: 500 } ).catch( () => {} );
+      const end = await b.page.evaluate( () => { const s = window.skullApp.selfTime, v = window.skullApp.viewer; return { state: s.state, tries: s.tries, ratio: v.renderer.getPixelRatio(), high: v.highRatio, masked: v.ink.masked, run: localStorage.getItem( 'skull.selftime.run' ) }; } );
+      t.ok( end.state === 'done' && end.tries === 2 && end.ratio === end.high && end.masked === true && end.run === null, 'and it comes to its end at the next rest', JSON.stringify( end ) );
+      t.ok( ! a.page.problems.length && ! b.page.problems.length, 'no errors on the pages opened for this check', [ ...a.page.problems, ...b.page.problems ].slice( 0, 6 ).join( ' | ' ) );
+    },
+  },
+  {
     id: 'boot', title: 'App opens, model drawn, no errors',
     async run( t ) {
       t.ok( await t.page.locator( 'canvas' ).count() > 0, '3D canvas present' );

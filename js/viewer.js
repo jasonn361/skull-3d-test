@@ -10,6 +10,7 @@ import { openSide } from './side.js'; // the side a picked part is looked at fro
 import { fetchRetry } from './net.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
+import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 // brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
@@ -527,6 +528,15 @@ export class Viewer {
     this.fpsMeter = new FpsMeter( ( fps, live, fresh, ms, n, steady ) => this.emit( 'fps', { fps, live, fresh, ms, n, steady } ) );
     // size of the moving picture, a factor on the moving pixel ratio (the detail governor sets it)
     this.moveScale = 1;
+    // ... and its steps between sharp and 1x (see lowRatio): one ladder for the frames of a Play, one for every other
+    // movement, each begun from what this device learned in this view before (option moveStart: { t, p })
+    this.moveSize = {
+      turn: new MoveSize( { steps: DYN_STEPS, start: opts.moveStart?.t } ),
+      play: new MoveSize( { steps: DYN_STEPS, start: opts.moveStart?.p } ),
+    };
+    this._dynKind = 'turn';
+    this._dyn = this.moveSize.turn.step;
+    this._poseSeen = null; this._poseAt = - Infinity; // the Play's last pose seen by a frame, and when
     // levels kept in memory (option keepLevels): name -> { geoms: id -> geometry, ... }
     this.kept = new Map();
     this.parseCount = 0; // GLB files parsed so far (a test hook: a kept level is never parsed again)
@@ -693,6 +703,13 @@ export class Viewer {
   // (this._dyn, 0 sharp .. DYN_STEPS 1x): when moving frames come slower than the screen's refresh, one step smaller
   // (at most one step in 0.4 s); when they come fast again, one step back after 2 s. A heavy view (several regions
   // and layers, a muscle playing) moves smoothly at a softer picture; a light one stays sharp. At rest: always sharp.
+  // (2026-12-23, steady 60 frames a second) The steps are js/movesize.js now. What it adds: the step is remembered
+  // per view from one visit to the next (every visit began sharp and went down again, three dips and three re-made
+  // canvases at the first turn); and a smaller picture is kept only when it made frames faster. While a Play moves
+  // many muscles the page's own work holds the frames back, not the picture's size: the picture went soft all the
+  // same and bought nothing. Now it is tried once, measured against the sharp picture, and stays sharp. The frames
+  // of a Play have a ladder of their own for that (this._dynKind, see _frame): what holds a Play back says nothing
+  // about plain turning.
   get lowRatio() {
     const base = Math.min( window.devicePixelRatio || 1, 1 ), hi = this.highRatio, s = this.moveScale;
     if ( hi <= base ) return base * s;
@@ -702,20 +719,10 @@ export class Viewer {
   // one moving frame drawn dt ms after the one before it: the moving picture's step (see lowRatio)
   _dynFrame( dt ) {
     if ( this.forcedRatio || this.moveScale < 1 || this.highRatio <= Math.min( window.devicePixelRatio || 1, 1 ) ) return;
-    const R = this.fpsMeter.refresh || 16.7, now = performance.now();
-    this._dynEma = this._dynEma ? this._dynEma * 0.75 + dt * 0.25 : dt;
-    this._dynN = ( this._dynN || 0 ) + 1;
-    if ( this._dynN < 4 || now - ( this._dynAt || 0 ) < 400 ) return;
-    const d = this._dyn || 0;
-    if ( this._dynEma > R * 1.3 && d < DYN_STEPS ) {
-      // back down soon after a step up: that step is not tried again for a while
-      if ( this._dynUp && now - this._dynAt < 1500 ) this._dynHold = now + 20000;
-      this._dyn = d + 1; this._dynUp = false;
-    } else if ( this._dynEma < R * 1.1 && d > 0 && now - this._dynAt > 2000 && now > ( this._dynHold || 0 ) ) {
-      this._dyn = d - 1; this._dynUp = true;
-    } else return;
-    this._dynAt = now; this._dynEma = 0; this._dynN = 0;
+    this.moveSize[ this._dynKind ].frame( dt, this.fpsMeter.refresh || 16.7, performance.now() );
   }
+  // what the two ladders learned, as text for the device's store (js/main.js keeps it per view)
+  moveMemory() { return moveText( this.moveSize.turn, this.moveSize.play ); }
   // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
   get moving() { return !! ( this._moving || this._glide || this.tween || this._offT || this._restTimer || this._ap.anim ); }
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
@@ -3332,6 +3339,7 @@ export class Viewer {
     // (on a slow page a frame-counted glide went on for seconds, and nothing waiting for rest
     // could run). The first frame after a rest counts as one at 60 a second, as before.
     const t = ts || now;
+    const sinceFrame = wasMoving && this._frameAt ? t - this._frameAt : 0; // (as measured: for the moving picture's steps)
     const dt = wasMoving && this._frameAt ? Math.min( 250, Math.max( 4, t - this._frameAt ) ) : 16.7;
     this._frameAt = t;
     this.controls.dampingFactor = 1 - Math.pow( 0.86, dt / 16.7 );
@@ -3352,7 +3360,16 @@ export class Viewer {
       clearTimeout( this._restTimer );
       this._restTimer = setTimeout( () => { this._restTimer = 0; this.requestRender(); }, 150 );
     }
-    if ( moving && wasMoving && follows ) this._dynFrame( dt );
+    // Which ladder of the moving picture this frame belongs to. A Play makes a new set of its parts at every pose
+    // (MuscleMotion.set: viewer._motionParts): a frame that finds a new one, or found one a moment ago, is a
+    // Play's frame, and the page's own work for it is the engine's. (A Play that stands still, turned by hand, is
+    // plain turning; the moment's grace keeps the two from taking turns frame by frame, each with its own size.)
+    const pose = this._motionParts || null;
+    if ( pose && pose !== this._poseSeen ) this._poseAt = now;
+    this._poseSeen = pose;
+    if ( moving ) this._dynKind = pose && now - this._poseAt < 300 ? 'play' : 'turn';
+    if ( moving && wasMoving && follows ) this._dynFrame( sinceFrame );
+    this._dyn = this.moveSize[ this._dynKind ].step;
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
     this.renderNow();
@@ -3433,7 +3450,7 @@ export class Viewer {
       try { ink.prepass( this._surfaces() ); }
       catch ( e ) { ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) ); }
     }
-    ink.mesh.visible = inkOn;
+    ink.mesh.visible = inkOn && ! this._noInkPass; // (_noInkPass: js/selftime.js times a frame without the pass)
     this.camera.layers.set( 0 );
     if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
     if ( this.ghostOn && this.ghostScene && ! this._motionGhostOff && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
