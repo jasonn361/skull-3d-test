@@ -142,7 +142,7 @@
    "kind": "attachment",
    "relation": "origin",
    "object": {
-    "vi": "cơ cụt",
+    "vi": "cơ ngồi cụt",
     "en": "coccygeus"
    },
    "bones": [
@@ -170,7 +170,7 @@
    "kind": "attachment",
    "relation": "insertion",
    "object": {
-    "vi": "cơ cụt",
+    "vi": "cơ ngồi cụt",
     "en": "coccygeus"
    },
    "bones": [
@@ -199,7 +199,7 @@
    "kind": "function",
    "relation": "action",
    "object": {
-    "vi": "cơ cụt",
+    "vi": "cơ ngồi cụt",
     "en": "coccygeus"
    },
    "bones": [],
@@ -225,7 +225,7 @@
    "kind": "innervation",
    "relation": "nerve",
    "object": {
-    "vi": "cơ cụt",
+    "vi": "cơ ngồi cụt",
     "en": "coccygeus"
    },
    "bones": [],
@@ -251,7 +251,7 @@
    "kind": "blood_supply",
    "relation": "blood",
    "object": {
-    "vi": "cơ cụt",
+    "vi": "cơ ngồi cụt",
     "en": "coccygeus"
    },
    "bones": [],
@@ -441,7 +441,7 @@
    "kind": "attachment",
    "relation": "origin",
    "object": {
-    "vi": "cơ hành xốp",
+    "vi": "cơ hành hang",
     "en": "bulbospongiosus"
    },
    "bones": [],
@@ -467,7 +467,7 @@
    "kind": "attachment",
    "relation": "insertion",
    "object": {
-    "vi": "cơ hành xốp",
+    "vi": "cơ hành hang",
     "en": "bulbospongiosus"
    },
    "bones": [],
@@ -493,7 +493,7 @@
    "kind": "function",
    "relation": "action",
    "object": {
-    "vi": "cơ hành xốp",
+    "vi": "cơ hành hang",
     "en": "bulbospongiosus"
    },
    "bones": [],
@@ -519,7 +519,7 @@
    "kind": "innervation",
    "relation": "nerve",
    "object": {
-    "vi": "cơ hành xốp",
+    "vi": "cơ hành hang",
     "en": "bulbospongiosus"
    },
    "bones": [],
@@ -545,7 +545,7 @@
    "kind": "blood_supply",
    "relation": "blood",
    "object": {
-    "vi": "cơ hành xốp",
+    "vi": "cơ hành hang",
     "en": "bulbospongiosus"
    },
    "bones": [],
@@ -977,7 +977,7 @@
    "kind": "attachment",
    "relation": "origin",
    "object": {
-    "vi": "cơ thắt niệu đạo",
+    "vi": "cơ thắt ngoài niệu đạo",
     "en": "external urethral sphincter"
    },
    "bones": [
@@ -1008,7 +1008,7 @@
    "kind": "attachment",
    "relation": "insertion",
    "object": {
-    "vi": "cơ thắt niệu đạo",
+    "vi": "cơ thắt ngoài niệu đạo",
     "en": "external urethral sphincter"
    },
    "bones": [],
@@ -1034,7 +1034,7 @@
    "kind": "function",
    "relation": "action",
    "object": {
-    "vi": "cơ thắt niệu đạo",
+    "vi": "cơ thắt ngoài niệu đạo",
     "en": "external urethral sphincter"
    },
    "bones": [],
@@ -1060,7 +1060,7 @@
    "kind": "innervation",
    "relation": "nerve",
    "object": {
-    "vi": "cơ thắt niệu đạo",
+    "vi": "cơ thắt ngoài niệu đạo",
     "en": "external urethral sphincter"
    },
    "bones": [],
@@ -1086,7 +1086,7 @@
    "kind": "blood_supply",
    "relation": "blood",
    "object": {
-    "vi": "cơ thắt niệu đạo",
+    "vi": "cơ thắt ngoài niệu đạo",
     "en": "external urethral sphincter"
    },
    "bones": [],

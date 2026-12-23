@@ -55,6 +55,7 @@
        },
        "children": [
         "muscle.psoas_major",
+        "muscle.psoas_minor",
         "muscle.iliacus"
        ]
       }
@@ -97,7 +98,9 @@
         "muscle.rectus_femoris",
         "muscle.vastus_lateralis",
         "muscle.vastus_intermedius",
-        "muscle.vastus_medialis"
+        "muscle.vastus_medialis",
+        "muscle.quadriceps_tendon",
+        "muscle.articularis_genus"
        ]
       },
       {
@@ -185,7 +188,9 @@
         "muscle.tibialis_anterior",
         "muscle.extensor_hallucis_longus",
         "muscle.extensor_digitorum_longus",
-        "muscle.fibularis_tertius"
+        "muscle.fibularis_tertius",
+        "muscle.superior_extensor_retinaculum",
+        "muscle.inferior_extensor_retinaculum"
        ]
       },
       {
@@ -197,7 +202,9 @@
        },
        "children": [
         "muscle.fibularis_longus",
-        "muscle.fibularis_brevis"
+        "muscle.fibularis_brevis",
+        "muscle.superior_fibular_retinaculum",
+        "muscle.inferior_fibular_retinaculum"
        ]
       },
       {
@@ -215,7 +222,8 @@
         "muscle.popliteus",
         "muscle.tibialis_posterior",
         "muscle.flexor_digitorum_longus",
-        "muscle.flexor_hallucis_longus"
+        "muscle.flexor_hallucis_longus",
+        "muscle.flexor_retinaculum_foot"
        ]
       }
      ]
@@ -509,6 +517,7 @@
         "muscle.extensor_hallucis_brevis"
        ]
       },
+      "muscle.plantar_aponeurosis",
       {
        "kind": "group",
        "id": "m_sole",

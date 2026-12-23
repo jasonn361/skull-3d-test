@@ -178,18 +178,18 @@
    "fact": "f.serratus_posterior_superior.origin"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.origin.set.spinous_process.c7_t3",
+   "id": "r.muscle.serratus_posterior_superior.origin.set.spinous_process.c6_t2",
    "type": "origin",
    "a": "muscle.serratus_posterior_superior",
-   "b": "set.spinous_process.c7_t3",
+   "b": "set.spinous_process.c6_t2",
    "depth": "core",
    "fact": "f.serratus_posterior_superior.origin"
   },
   {
-   "id": "r.muscle.serratus_posterior_superior.insertion.set.rib.2_5",
+   "id": "r.muscle.serratus_posterior_superior.insertion.set.rib.1_4",
    "type": "insertion",
    "a": "muscle.serratus_posterior_superior",
-   "b": "set.rib.2_5",
+   "b": "set.rib.1_4",
    "depth": "core",
    "fact": "f.serratus_posterior_superior.insertion"
   },
@@ -1132,6 +1132,32 @@
    "fact": "f.interspinales.nerve"
   },
   {
+   "id": "r.muscle.intertransversarii.origin.set.transverse_process.c2_t1",
+   "type": "origin",
+   "a": "muscle.intertransversarii",
+   "b": "set.transverse_process.c2_t1",
+   "text": {
+    "vi": "Nguyên ủy: mỏm ngang đốt sống cổ II đến đốt sống ngực I.",
+    "en": "Origin: the transverse processes of C2 to T1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intertransversarii"
+    },
+    {
+     "ref": "kh-posterior-intertransversarii-colli"
+    },
+    {
+     "ref": "els-anterior-intertransversarii-colli"
+    }
+   ],
+   "more_facts": [
+    "f.intertransversarii.origin"
+   ]
+  },
+  {
    "id": "r.muscle.intertransversarii.origin.set.transverse_process.l2_l5",
    "type": "origin",
    "a": "muscle.intertransversarii",
@@ -1152,6 +1178,32 @@
    ],
    "more_facts": [
     "f.intertransversarii.origin"
+   ]
+  },
+  {
+   "id": "r.muscle.intertransversarii.insertion.set.transverse_process.c1_c7",
+   "type": "insertion",
+   "a": "muscle.intertransversarii",
+   "b": "set.transverse_process.c1_c7",
+   "text": {
+    "vi": "Bám tận: mỏm ngang đốt sống cổ I đến VII.",
+    "en": "Insertion: the transverse processes of C1 to C7."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-intertransversarii"
+    },
+    {
+     "ref": "kh-posterior-intertransversarii-colli"
+    },
+    {
+     "ref": "els-anterior-intertransversarii-colli"
+    }
+   ],
+   "more_facts": [
+    "f.intertransversarii.insertion"
    ]
   },
   {

@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shoulder import mirrored, other
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-LAYERS = ['thorax_muscles', 'back_muscles', 'pelvic_muscles', 'neck_muscles', 'upper_limb_muscles']
+LAYERS = ['thorax_muscles', 'back_muscles', 'pelvic_muscles', 'neck_muscles', 'upper_limb_muscles', 'lower_limb_muscles']   # (the leg's: psoas minor)
 HANG, LEFT = 'arm_hang__', 'left_arm__'
 NAME = {'side': {'vi': 'cánh tay buông thõng khi thân nghiêng', 'en': 'the arm hanging down as the trunk bends'},
         'front': {'vi': 'cánh tay buông thõng khi thân cúi hoặc duỗi', 'en': 'the arm hanging down as the trunk bends forwards or straightens'}}
@@ -49,6 +49,7 @@ def main():
             d['muscles'][mid].append(k)
             j = motion['joint']
             if j == L_ and j not in d['joints']: d['joints'][j] = {**mirrored(J[R]), 'card': J[R].get('card')}
+            if j not in d['joints']: d['joints'][j] = {k: v for k, v in J[R].items() if k in ('card', 'pivot', 'axis', 'along', 'band', 'order', 'moving', 'bones')}
         for mid, ms in lists.items():
             name, side, front = mid[len('muscle.'):], [0.0, 0.0], [0.0, 0.0]
             for x in ms:

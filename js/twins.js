@@ -7,9 +7,11 @@
 // hip_bone_l), the selected bone's landmarks are painted on its other side as well. Only while landmarks are painted at all (the "Show on
 // model" switch). Painted regions reuse the regions' own cut of each part's mesh (js/regions.js); drawn lines
 // are tubes as js/curves.js draws them. Everything here is a child of the twin part's mesh, so it follows a
-// spread and a rail slide; nothing is pickable (a tap on a twin picks its own bone, as before).
+// spread and a rail slide, and a muscle's motion bends it with the part (js/follow.js); nothing is pickable (a tap on a
+// twin picks its own bone, as before).
 import * as THREE from 'three';
 import { depthOf } from './regions.js';
+import { followPaint } from './follow.js';
 
 const RADIUS = 0.0009;    // as js/curves.js
 const INK = 0.0015;
@@ -50,7 +52,7 @@ export function installTwins( feature ) {
     const total = cut.ribbon ? cut.ribbon.count : cut.corners.length;
     if ( ! total ) return;
     const P = new Float32Array( total * 3 ), N = new Float32Array( total * 3 ), C = new Float32Array( total * 3 );
-    const G = new Float32Array( total ), M = new Float32Array( total * 2 );
+    const G = new Float32Array( total ), M = new Float32Array( total * 2 ), SRC = new Int32Array( total ).fill( - 1 );
     const colour = new THREE.Color( given || record.colour );
     for ( let o = 0; o < total; o ++ ) {
       if ( cut.ribbon ) {
@@ -59,7 +61,7 @@ export function installTwins( feature ) {
         G[ o ] = cut.ribbon.G[ o ];
       } else {
         const v = cut.corners[ o ];
-        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v );
+        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v ); SRC[ o ] = v;
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         G[ o ] = cut.g[ o ];
       }
@@ -79,7 +81,8 @@ export function installTwins( feature ) {
     paint.renderOrder = record.zone ? 5 : 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkTwin: twin.id };
-    paint.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); };
+    const follow = followPaint( paint, mesh, SRC );
+    paint.onBeforeRender = ( renderer ) => { material.uniforms.uPx.value = renderer.getPixelRatio(); follow(); };
     mesh.add( paint );
     shown.push( { mesh: paint, dispose: () => { geometry.dispose(); material.dispose(); } } );
   };

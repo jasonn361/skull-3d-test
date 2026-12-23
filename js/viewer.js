@@ -2432,13 +2432,15 @@ export class Viewer {
       was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
       // (when other parts have come to stand in the place it slid from, that place is no more:
       // the part counts from where it stands, like any part that is off its home)
-      const others = new Map( pos );
+      // (several layers: the others stand elsewhere in a moment, only what was moved by hand stays, see SpreadWorld._frontFrom)
+      const others = new Map( W.R.front > 0 ? [ ...pos ].filter( ( [ k ] ) => a.handAt.has( k ) ) : pos );
       others.delete( id );
       if ( ! W.free( id, p.toArray(), others ) ) { was = null; a.slid.delete( id ); }
       else if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
     }
     const again = a.applied.has( id );
     const r = W.planFrom( id, pos, again, new Set( a.handAt.keys() ) ); // her hand moves stay put
+    if ( W.R.front > 0 && r.fell ) a.applied.clear(); // (laid out anew, without what was laid out before)
     a.applied.add( id );
     a.computeMs = r.ms;
     a.plan = Object.assign( {}, r.base, { rails: r.rails, left: r.left, from: true, fell: r.fell, more: r.rounds } );

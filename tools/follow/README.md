@@ -34,6 +34,9 @@ bones round it). The commands below are the leg's; for another set its name and 
 
 The middle lines come from the layers' own builds (`/tmp/<folder>_build/lines.json`, or `--lines <folder>=<its work
 folder>`); without them the kept ones are used, so shares.py runs on a fresh copy of the repository too.
+It stops when they are not the lines of the models as they are now: a work folder may hold those of another day, and
+tools/sheets, which runs after this tool, lifts what lies on its straps. `carry.py REV <folder>` then takes the kept lines
+along with what was moved since the version REV.
 `--to <folder>` writes into copies of the models, for trying; `--dry` writes nothing.
 
 ## Files
@@ -42,6 +45,7 @@ folder>`); without them the kept ones are used, so shares.py runs on a fresh cop
   its head; every setting stands beside what it is for.
 - record.mjs: opens the app and writes down where the muscles' points beside the lines go in every movement. The app is
   asked, so nothing of how it moves muscles is written a second time here.
+- carry.py: the kept lines go along with a model that another tool has moved.
 - check.py: the models hold the lines of `lines/`, all levels move alike, no branch comes off its trunk, no line leaves
   the bone it lies on, none folds back on itself. Needs nothing but the repository; part of the checks before a release.
 - lib.py: the sets, model files in and out, the joints' turns, the hose reckoned as js/follow_tube.js does.

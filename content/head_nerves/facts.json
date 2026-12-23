@@ -110,7 +110,7 @@
    "about": "nerve.oculomotor",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh vận nhãn vận động cơ nâng mí trên, cơ thẳng trên, thẳng dưới, thẳng trong và cơ chéo dưới; các sợi tự chủ của nó tới cơ thể mi và cơ thắt đồng tử.",
+    "vi": "Thần kinh vận nhãn vận động cơ nâng mi trên, cơ thẳng trên, thẳng dưới, thẳng trong và cơ chéo dưới; các sợi tự chủ của nó tới cơ thể mi và cơ thắt đồng tử.",
     "en": "The oculomotor nerve supplies levator palpebrae superioris and the superior, inferior and medial recti and the inferior oblique; its autonomic fibres reach the ciliary muscle and the sphincter of the pupil."
    },
    "depth": "core",
@@ -476,7 +476,7 @@
    "about": "nerve.glossopharyngeal",
    "kind": "function",
    "text": {
-    "vi": "Thần kinh lưỡi – hầu vận động cơ trâm – hầu, cảm giác (cả vị giác) cho một phần ba sau lưỡi và hầu, và vận động tiết dịch cho tuyến mang tai.",
+    "vi": "Thần kinh lưỡi – hầu vận động cơ trâm hầu, cảm giác (cả vị giác) cho một phần ba sau lưỡi và hầu, và vận động tiết dịch cho tuyến mang tai.",
     "en": "The glossopharyngeal nerve supplies stylopharyngeus, carries sensation (taste too) from the back third of the tongue and the pharynx, and drives the parotid gland."
    },
    "depth": "core",
@@ -656,7 +656,7 @@
    "about": "nerve.mandibular.nerve_to_mylohyoid",
    "kind": "branch",
    "text": {
-    "vi": "Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi nó vào lỗ hàm dưới, và vận động cơ hàm móng và bụng trước cơ hai bụng.",
+    "vi": "Thần kinh cơ hàm móng tách từ thần kinh huyệt răng dưới trước khi nó vào lỗ hàm dưới, và vận động cơ hàm móng và bụng trước cơ nhị thân.",
     "en": "The nerve to mylohyoid leaves the inferior alveolar nerve before it enters the mandibular foramen and supplies mylohyoid and the anterior belly of digastric."
    },
    "depth": "core",

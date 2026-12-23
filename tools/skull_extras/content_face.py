@@ -49,7 +49,7 @@ ITEMS = {
           ['wp-canine-fossa', 'elsevier-canine-fossa'])]),
     'temporal_bone.mastoid_notch': ('core',
         {'vi': 'khuyết chũm', 'vi_alt': [], 'en': 'mastoid notch', 'la': 'incisura mastoidea', 'vi_draft': False},
-        [('identity', 'Khuyết chũm là rãnh sâu ở mặt trong mỏm chũm; bụng sau cơ hai bụng bám vào đây.',
+        [('identity', 'Khuyết chũm là rãnh sâu ở mặt trong mỏm chũm; bụng sau cơ nhị thân bám vào đây.',
           'The mastoid notch is a deep groove on the inner side of the mastoid process; the posterior belly of digastric attaches there.',
           ['kh-temporal-bone', 'wp-mastoid-part'])]),
     'hyoid_bone.lesser_horn': ('core',

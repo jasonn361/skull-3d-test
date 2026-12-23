@@ -85,6 +85,7 @@
        },
        "children": [
         "muscle.biceps_brachii",
+        "muscle.bicipital_aponeurosis",
         "muscle.coracobrachialis",
         "muscle.brachialis"
        ]
@@ -212,6 +213,8 @@
      "kind": "layer",
      "layer": "muscle",
      "children": [
+      "muscle.palmar_aponeurosis",
+      "muscle.flexor_retinaculum_hand",
       {
        "kind": "group",
        "id": "m_thenar",
@@ -234,6 +237,7 @@
         "en": "Hypothenar muscles"
        },
        "children": [
+        "muscle.palmaris_brevis",
         "muscle.abductor_digiti_minimi_hand",
         "muscle.flexor_digiti_minimi_brevis_hand",
         "muscle.opponens_digiti_minimi"
@@ -251,7 +255,8 @@
         "muscle.palmar_interossei",
         "muscle.dorsal_interossei_hand"
        ]
-      }
+      },
+      "muscle.extensor_retinaculum_hand"
      ]
     }
    ]

@@ -10,6 +10,9 @@ After every build that adds, redraws or takes away muscles:
 
 (Python with numpy and scipy.) `tools/layer_check.py` also fails while a muscle has no red of its own or a build brought an old one back.
 
+Where chance finds no way, `apply.py` looks for the least change exactly (`exact`, an integer programme): since the hand's and the
+throat's small muscles are in, up to seven muscles touch each other, and each of the seven reds is needed there.
+
 To share all of them out anew (only when `apply.py` says it finds no way; show the person pictures first):
 
     mkdir -p WORK/ids; python3 -m http.server 8123 &

@@ -1,6 +1,7 @@
 // Release check (person 2026-12-19: "all landmarks should move with the animation"): for every muscle with a Play row
 // and landmarks, its painted landmark areas, their names' spots and its pins sit on the bent muscle where they sat at
-// rest (each within 2 mm of where its nearest resting point went), not left in the air. Looked at in the full action
+// rest (each within 2 mm of where its nearest resting point went), not left in the air; and so do the same landmarks'
+// areas on the muscle's other side (js/twins.js; 2026-12-22: those stayed behind). Looked at in the full action
 // and at the Play's start (a Play that starts away from rest, the jaw open, ends where the muscle rests).
 // usage: NODE_PATH=$(npm root -g) [PART=1/3] node tests/landmarks_follow.mjs "URL?section=ID" [muscle ids]
 //        -> one line per muscle, then "LANDMARKS FOLLOW: PASS|FAIL (...)"; PART as in tests/motion_opts.mjs
@@ -67,9 +68,15 @@ const one = (id, other) => p.evaluate(async ([id, other, LIMIT, AT]) => {
   for (const pin of L.pins.byPart.get(id) || []) { const w = L.pins.worldPoint(pin.record.id); if (!w) continue; const l = w.clone().applyMatrix4(inv); pts.push({ kind: 'pin', id: pin.record.id, vi: nearest(l), l }); }
   for (const rec of L.regions.byPart.get(id) || []) { const w = L.regions.worldAnchor(rec.id); if (!w) continue; const l = w.clone().applyMatrix4(inv); pts.push({ kind: 'name', id: rec.id, vi: nearest(l), l }); }
   if (!pts.length && !paint) return { id, bare: true };
+  // (the areas on its other side, every 20th point: the nearest point of that side's mesh carries it)
+  const twins = [...v.parts.values()].flatMap((q) => (q.mesh?.children || []).filter((c) => c.userData?.landmarkTwin && c.geometry).map((c) => {
+    const at = c.geometry.getAttribute('position'), at0 = at.array.slice(), of = q.mesh.geometry.getAttribute('position'), was = of.array.slice(), spots = [];
+    for (let i = 0; i < at0.length; i += 60) { let bd = Infinity, vi = 0; for (let k = 0; k < was.length; k += 3) { const d = (was[k] - at0[i]) ** 2 + (was[k + 1] - at0[i + 1]) ** 2 + (was[k + 2] - at0[i + 2]) ** 2; if (d < bd) { bd = d; vi = k; } } spots.push([i, vi]); }
+    return { name: c.userData.landmarkTwin, at, at0, of, was, spots };
+  }));
   // the Play row's switch "colour the muscles": off, the landmark colours stay while the muscle moves
   const colour = () => document.getElementById('motion-highlight'), was = !!colour()?.checked;
-  const out = { id, points: pts.length, paint: !!paint, moved_mm: 0, worst_mm: 0, what: '', paint_mm: 0 };
+  const out = { id, points: pts.length, paint: !!paint, moved_mm: 0, worst_mm: 0, what: '', paint_mm: 0, other_sides: twins.length, other_side_mm: 0 };
   let again = false;
   for (const t of AT) {
     const rng = row(); if (!rng) { out.error = 'the Play row went away'; break; }
@@ -99,6 +106,10 @@ const one = (id, other) => p.evaluate(async ([id, other, LIMIT, AT]) => {
       else if (moved > LIMIT) worst = 1;
       worst = +(worst * 1000).toFixed(1); if (worst > out.paint_mm) { out.paint_mm = worst; out.paint_at = t; }
     }
+    for (const q of twins) for (const [i, k] of q.spots) {
+      const d = +(Math.hypot(...[0, 1, 2].map((c) => q.at.array[i + c] - q.at0[i + c] - q.of.array[k + c] + q.was[k + c])) * 1000).toFixed(1);
+      if (d > out.other_side_mm) { out.other_side_mm = d; out.other_side_at = q.name + ' at ' + t; }
+    }
   }
   if (was && colour() && !colour().checked) { colour().click(); await wait(50); }
   return again ? { id, again: true } : out;
@@ -111,7 +122,7 @@ const judge = (r) => {
   if (r.norow) return norow.push(r.id);
   if (r.bare) return bare.push(r.id);
   n++; if (r.paint) painted++;
-  if (r.error || r.again || r.worst_mm > LIMIT || r.paint_mm > LIMIT) bad++;
+  if (r.error || r.again || r.worst_mm > LIMIT || r.paint_mm > LIMIT || r.other_side_mm > LIMIT) bad++;
 };
 const go = async (id) => {
   const other = all.find((x) => x !== id);

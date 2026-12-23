@@ -743,6 +743,660 @@
      }
     }
    ]
+  },
+  "muscle.quadriceps_tendon": {
+   "names": {
+    "vi": "gân cơ tứ đầu đùi",
+    "vi_alt": [],
+    "en": "quadriceps tendon"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.quadriceps_tendon.t1",
+     "subject": "muscle.quadriceps_tendon",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên Latin “quadriceps” nghĩa là bốn đầu; tên tiếng Việt “tứ đầu” dịch đúng nghĩa đó.",
+      "en": "Quadriceps means “four-headed” in Latin."
+     },
+     "refers_to": [
+      "f.m.quadriceps_tendon.o"
+     ],
+     "why": {
+      "vi": "Bốn cơ cùng tận hết ở gân này: cơ thẳng đùi, cơ rộng ngoài, cơ rộng trong và cơ rộng giữa.",
+      "en": "Four muscles end in this tendon: rectus femoris, vastus lateralis, vastus medialis and vastus intermedius."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "wp-quadriceps"
+       },
+       {
+        "ref": "dictionary-quadriceps"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.superior_extensor_retinaculum": {
+   "names": {
+    "vi": "mạc giữ gân duỗi trên",
+    "vi_alt": [],
+    "en": "superior extensor retinaculum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.superior_extensor_retinaculum.t1",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "“The Hospitals Are Not Dirty Places” (giữ nguyên tiếng Anh): các thành phần đi dưới mạc, từ trong ra ngoài. Tibialis anterior (cơ chày trước), extensor Hallucis longus (cơ duỗi ngón chân cái dài), anterior tibial Artery (động mạch chày trước), deep fibular Nerve (thần kinh mác sâu), extensor Digitorum longus (cơ duỗi các ngón chân dài), Peroneus tertius (cơ mác ba).",
+      "en": "The Hospitals Are Not Dirty Places: what runs beneath it, from medial to lateral. Tibialis anterior, extensor Hallucis longus, anterior tibial Artery, deep fibular Nerve, extensor Digitorum longus, Peroneus tertius (fibularis tertius)."
+     },
+     "refers_to": [
+      "f.m.superior_extensor_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.superior_extensor_retinaculum.t1.vi",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "text": {
+      "vi": "“The Hospitals Are Not Dirty Places” (giữ nguyên tiếng Anh): các thành phần đi dưới mạc, từ trong ra ngoài. Tibialis anterior (cơ chày trước), extensor Hallucis longus (cơ duỗi ngón chân cái dài), anterior tibial Artery (động mạch chày trước), deep fibular Nerve (thần kinh mác sâu), extensor Digitorum longus (cơ duỗi các ngón chân dài), Peroneus tertius (cơ mác ba)."
+     },
+     "refers_to": [
+      "f.m.superior_extensor_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần."
+     },
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "muscle.superior_extensor_retinaculum.t1",
+      "sources": [
+       {
+        "ref": "wp-anatomy-mnemonics"
+       },
+       {
+        "ref": "knowmedge-anterior-leg"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.superior_extensor_retinaculum.t2",
+     "subject": "muscle.superior_extensor_retinaculum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.m.superior_extensor_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.inferior_extensor_retinaculum": {
+   "names": {
+    "vi": "mạc giữ gân duỗi dưới",
+    "vi_alt": [],
+    "en": "inferior extensor retinaculum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.inferior_extensor_retinaculum.t1",
+     "subject": "muscle.inferior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "“Tom Hates Dick” (giữ nguyên tiếng Anh): ba gân ở trước cổ chân, từ trong ra ngoài. Tibialis anterior (cơ chày trước), extensor Hallucis longus (cơ duỗi ngón chân cái dài), extensor Digitorum longus (cơ duỗi các ngón chân dài).",
+      "en": "Tom Hates Dick: the three tendons in front of the ankle, from medial to lateral. Tibialis anterior, extensor Hallucis longus, extensor Digitorum longus."
+     },
+     "refers_to": [
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-anterior-ankle-tendons-mnemonic"
+       },
+       {
+        "ref": "mskmri-ankle-tendons"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.inferior_extensor_retinaculum.t1.vi",
+     "subject": "muscle.inferior_extensor_retinaculum",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "text": {
+      "vi": "“Tom Hates Dick” (giữ nguyên tiếng Anh): ba gân ở trước cổ chân, từ trong ra ngoài. Tibialis anterior (cơ chày trước), extensor Hallucis longus (cơ duỗi ngón chân cái dài), extensor Digitorum longus (cơ duỗi các ngón chân dài)."
+     },
+     "refers_to": [
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần."
+     },
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "muscle.inferior_extensor_retinaculum.t1",
+      "sources": [
+       {
+        "ref": "rp-anterior-ankle-tendons-mnemonic"
+       },
+       {
+        "ref": "mskmri-ankle-tendons"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.inferior_extensor_retinaculum.t2",
+     "subject": "muscle.inferior_extensor_retinaculum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.m.inferior_extensor_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.superior_fibular_retinaculum": {
+   "names": {
+    "vi": "mạc giữ các cơ mác trên",
+    "vi_alt": [],
+    "en": "superior fibular retinaculum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.superior_fibular_retinaculum.t1",
+     "subject": "muscle.superior_fibular_retinaculum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.m.superior_fibular_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.inferior_fibular_retinaculum": {
+   "names": {
+    "vi": "mạc giữ các cơ mác dưới",
+    "vi_alt": [],
+    "en": "inferior fibular retinaculum"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.inferior_fibular_retinaculum.t1",
+     "subject": "muscle.inferior_fibular_retinaculum",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.m.inferior_fibular_retinaculum.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.flexor_retinaculum_foot": {
+   "names": {
+    "vi": "mạc giữ gân gấp",
+    "vi_alt": [],
+    "en": "flexor retinaculum of the foot"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.flexor_retinaculum_foot.t1",
+     "subject": "muscle.flexor_retinaculum_foot",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "text": {
+      "vi": "“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần đi dưới mạc, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài).",
+      "en": "Tom, Dick And Very Nervous Harry: what runs beneath it, from front to back. Tibialis posterior, flexor Digitorum longus, posterior tibial Artery, posterior tibial Vein, tibial Nerve, flexor Hallucis longus."
+     },
+     "refers_to": [
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần.",
+      "en": "The initials keep the structures in order."
+     },
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": true
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.flexor_retinaculum_foot.t1.vi",
+     "subject": "muscle.flexor_retinaculum_foot",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "text": {
+      "vi": "“Tom, Dick And Very Nervous Harry” (giữ nguyên tiếng Anh): các thành phần đi dưới mạc, từ trước ra sau. Tibialis posterior (cơ chày sau), flexor Digitorum longus (cơ gấp các ngón chân dài), Artery (động mạch chày sau), Vein (tĩnh mạch chày sau), Nerve (thần kinh chày), flexor Hallucis longus (cơ gấp ngón chân cái dài)."
+     },
+     "refers_to": [
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "why": {
+      "vi": "Các chữ cái đầu giữ đúng thứ tự các thành phần."
+     },
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "muscle.flexor_retinaculum_foot.t1",
+      "sources": [
+       {
+        "ref": "tma-tarsal-tunnel"
+       },
+       {
+        "ref": "wp-anatomy-mnemonics"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "muscle.flexor_retinaculum_foot.t2",
+     "subject": "muscle.flexor_retinaculum_foot",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “retinaculum” đến từ tiếng Latin retinere, nghĩa là giữ lại; tên tiếng Việt “mạc giữ” dịch đúng nghĩa đó.",
+      "en": "Retinaculum comes from the Latin retinere, to hold back."
+     },
+     "refers_to": [
+      "f.m.flexor_retinaculum_foot.beneath"
+     ],
+     "why": {
+      "vi": "Mạc giữ các gân nằm sát xương khi khớp cử động.",
+      "en": "The band holds the tendons against the bones while the joint moves."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "merriam-webster-retinaculum"
+       },
+       {
+        "ref": "wp-fibular-retinacula"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.plantar_aponeurosis": {
+   "names": {
+    "vi": "cân gan chân",
+    "vi_alt": [],
+    "en": "plantar aponeurosis"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.plantar_aponeurosis.t1",
+     "subject": "muscle.plantar_aponeurosis",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Chữ “plantaris” trong tên Latin đến từ planta, nghĩa là gan chân; tên tiếng Việt “cân gan chân” dịch đúng nghĩa đó.",
+      "en": "Plantar comes from the Latin planta, the sole of the foot."
+     },
+     "refers_to": [
+      "f.m.plantar_aponeurosis.function"
+     ],
+     "why": {
+      "vi": "Cân nằm ngay dưới da gan chân, từ gót tới các ngón.",
+      "en": "It lies under the skin of the sole, from the heel to the toes."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dictionary-plantar"
+       },
+       {
+        "ref": "merriam-webster-planta"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.psoas_minor": {
+   "names": {
+    "vi": "cơ thắt lưng bé",
+    "vi_alt": [],
+    "en": "psoas minor"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.psoas_minor.t1",
+     "subject": "muscle.psoas_minor",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “psoas” đến từ tiếng Hy Lạp psoa, nghĩa là cơ vùng thắt lưng, còn “minor” nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.",
+      "en": "Psoas comes from the Greek psoa, a muscle of the loins; minor means the smaller one."
+     },
+     "refers_to": [
+      "f.m.psoas_minor.a"
+     ],
+     "why": {
+      "vi": "Cơ nhỏ và mảnh, nằm trước cơ thắt lưng lớn.",
+      "en": "It is a small, slender muscle in front of psoas major."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dictionary-psoas"
+       },
+       {
+        "ref": "wp-psoas-minor"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.articularis_genus": {
+   "names": {
+    "vi": "cơ khớp gối",
+    "vi_alt": [],
+    "en": "articularis genus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "muscle.articularis_genus.t1",
+     "subject": "muscle.articularis_genus",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "text": {
+      "vi": "Tên “articularis genus” trong tiếng Latin nghĩa là “thuộc khớp gối”; tên tiếng Việt “cơ khớp gối” dịch đúng nghĩa đó.",
+      "en": "Articularis genus is Latin for “of the knee joint”."
+     },
+     "refers_to": [
+      "f.m.articularis_genus.a"
+     ],
+     "why": {
+      "vi": "Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.",
+      "en": "It ends on the capsule of the knee joint and pulls it up when the knee extends."
+     },
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "dictionary-articulary"
+       },
+       {
+        "ref": "dictionary-genu"
+       },
+       {
+        "ref": "wiktionary-genu"
+       }
+      ],
+      "wording_copied": false
+     },
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
   }
  },
  "checked": {

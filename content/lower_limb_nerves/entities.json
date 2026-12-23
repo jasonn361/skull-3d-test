@@ -644,8 +644,11 @@
    "layer": "muscle",
    "external": true,
    "names": {
-    "vi": "cơ giạng ngón chân cái",
-    "en": "abductor hallucis"
+    "vi": "cơ dạng ngón chân cái",
+    "en": "abductor hallucis",
+    "vi_alt": [
+     "cơ giạng ngón chân cái"
+    ]
    },
    "vi_status": "checked"
   },
@@ -684,8 +687,11 @@
    "layer": "muscle",
    "external": true,
    "names": {
-    "vi": "cơ giạng ngón chân út",
-    "en": "abductor digiti minimi"
+    "vi": "cơ dạng ngón chân út",
+    "en": "abductor digiti minimi",
+    "vi_alt": [
+     "cơ giạng ngón chân út"
+    ]
    },
    "vi_status": "checked"
   },

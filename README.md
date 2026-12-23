@@ -105,6 +105,12 @@ surfaces were repaired and shading data was added. The left leg is drawn from on
 `models/lower_limb/lower_limb_ghost.glb` (the right leg's low level in one piece), mirrored by the page as a faint copy.
 These modified models and the picture are shared under the same licence,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+A few small muscles that Z-Anatomy lacks (lumbricals of the foot, palmar interossei of the hand, intertransversarii of the
+neck) come straight from BodyParts3D (`tools/muscles/missing_pieces.py`): "BodyParts3D, © The Database Center for Life
+Science licensed under CC Attribution 4.0 International". The thumb's palmar interosseous and the neck's lowest pair (C7 to
+T1), which no free model has, are this site's own work (same tool).
+Psoas minor, articularis genus and palmaris brevis, which no free model has either, are shaped on the site's own bones from
+published measurements (`tools/muscles/own_pieces.py`, which names the studies).
 Full credits, with links to the BodyParts3D terms and to Z-Anatomy's licence file, are in [credits.html](credits.html).
 
 **Libraries** in `vendor/`: three.js and three-mesh-bvh, both under the MIT licence (texts in `licenses/`).

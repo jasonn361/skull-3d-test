@@ -26,13 +26,13 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_muscles/muscles_low.glb",
-   "triangles": 13560,
-   "vertices": 6753,
-   "bytes": 557116,
+   "triangles": 18370,
+   "vertices": 9373,
+   "bytes": 759160,
    "bbox": {
     "min": [
      -0.160778,
-     0.006606,
+     0.005955,
      -0.111844
     ],
     "max": [
@@ -44,13 +44,13 @@
   },
   "medium": {
    "file": "models/lower_limb_muscles/muscles_medium.glb",
-   "triangles": 33958,
-   "vertices": 16952,
-   "bytes": 1291792,
+   "triangles": 50722,
+   "vertices": 25665,
+   "bytes": 1931304,
    "bbox": {
     "min": [
      -0.161016,
-     0.007046,
+     0.005929,
      -0.111927
     ],
     "max": [
@@ -62,19 +62,19 @@
   },
   "full": {
    "file": "models/lower_limb_muscles/muscles_full.glb",
-   "triangles": 149347,
-   "vertices": 74691,
-   "bytes": 5452384,
+   "triangles": 207041,
+   "vertices": 104101,
+   "bytes": 7576028,
    "bbox": {
     "min": [
-     -0.161127,
-     0.006964,
+     -0.161011,
+     0.005859,
      -0.111927
     ],
     "max": [
-     -0.001276,
-     1.155705,
-     0.128484
+     -0.001356,
+     1.155484,
+     0.128357
     ]
    }
   }
@@ -229,26 +229,26 @@
    "material": "muscle",
    "source_object": "Iliotibial tract.r",
    "triangles": {
-    "low": 512,
-    "medium": 1426,
-    "full": 3956
+    "low": 508,
+    "medium": 1412,
+    "full": 3934
    },
    "bbox": {
     "min": [
-     -0.161127,
-     0.392396,
-     -0.053539
+     -0.161011,
+     0.392305,
+     -0.053509
     ],
     "max": [
-     -0.089634,
-     0.997768,
-     0.028114
+     -0.093129,
+     0.997605,
+     0.028304
     ]
    },
    "center": [
-    -0.125381,
-    0.695082,
-    -0.012713
+    -0.12707,
+    0.694955,
+    -0.012602
    ]
   },
   {
@@ -522,7 +522,7 @@
    "side": "R",
    "en": "Sartorius",
    "vi": "Cơ may",
-   "color": "#CB5F59",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Sartorius muscle.r",
    "triangles": {
@@ -559,26 +559,26 @@
    "material": "muscle",
    "source_object": "Rectus femoris muscle.r",
    "triangles": {
-    "low": 426,
-    "medium": 1188,
-    "full": 3956
+    "low": 670,
+    "medium": 1666,
+    "full": 4726
    },
    "bbox": {
     "min": [
-     -0.148339,
-     0.370463,
-     -0.009025
+     -0.148275,
+     0.52222,
+     -0.009071
     ],
     "max": [
-     -0.067016,
-     0.915683,
-     0.06018
+     -0.081733,
+     0.915807,
+     0.06027
     ]
    },
    "center": [
-    -0.107678,
-    0.643073,
-    0.025577
+    -0.115004,
+    0.719013,
+    0.0256
    ]
   },
   {
@@ -592,25 +592,25 @@
    "material": "muscle",
    "source_object": "Vastus lateralis muscle.r",
    "triangles": {
-    "low": 460,
-    "medium": 1282,
-    "full": 3956
+    "low": 532,
+    "medium": 1466,
+    "full": 5040
    },
    "bbox": {
     "min": [
      -0.158904,
-     0.383733,
-     -0.035878
+     0.461823,
+     -0.035877
     ],
     "max": [
-     -0.085104,
-     0.841038,
+     -0.095209,
+     0.841001,
      0.043471
     ]
    },
    "center": [
-    -0.122004,
-    0.612386,
+    -0.127057,
+    0.651412,
     0.003797
    ]
   },
@@ -625,26 +625,26 @@
    "material": "muscle",
    "source_object": "Vastus medialis muscle.r",
    "triangles": {
-    "low": 366,
-    "medium": 1016,
-    "full": 3956
+    "low": 756,
+    "medium": 2366,
+    "full": 8560
    },
    "bbox": {
     "min": [
-     -0.103903,
-     0.384852,
-     -0.019378
+     -0.105214,
+     0.449142,
+     -0.021362
     ],
     "max": [
-     -0.033625,
-     0.791973,
-     0.048877
+     -0.033485,
+     0.792809,
+     0.048879
     ]
    },
    "center": [
-    -0.068764,
-    0.588412,
-    0.014749
+    -0.06935,
+    0.620976,
+    0.013759
    ]
   },
   {
@@ -658,26 +658,26 @@
    "material": "muscle",
    "source_object": "Vastus intermedius muscle.r",
    "triangles": {
-    "low": 362,
-    "medium": 1008,
-    "full": 3956
+    "low": 334,
+    "medium": 962,
+    "full": 3620
    },
    "bbox": {
     "min": [
-     -0.132876,
-     0.398846,
-     -0.009632
+     -0.133154,
+     0.4765,
+     -0.009749
     ],
     "max": [
-     -0.076567,
+     -0.078908,
      0.807159,
-     0.03796
+     0.038032
     ]
    },
    "center": [
-    -0.104722,
-    0.603003,
-    0.014164
+    -0.106031,
+    0.641829,
+    0.014141
    ]
   },
   {
@@ -691,26 +691,26 @@
    "material": "muscle",
    "source_object": "Pectineus muscle.r",
    "triangles": {
-    "low": 178,
-    "medium": 496,
-    "full": 1952
+    "low": 204,
+    "medium": 750,
+    "full": 2580
    },
    "bbox": {
     "min": [
-     -0.098564,
-     0.733368,
-     -0.004423
+     -0.102623,
+     0.734037,
+     -0.018475
     ],
     "max": [
-     -0.015818,
-     0.864624,
-     0.055875
+     -0.015787,
+     0.864547,
+     0.055968
     ]
    },
    "center": [
-    -0.057191,
-    0.798996,
-    0.025726
+    -0.059205,
+    0.799292,
+    0.018747
    ]
   },
   {
@@ -720,30 +720,30 @@
    "side": "R",
    "en": "Adductor longus",
    "vi": "Cơ khép dài",
-   "color": "#D98778",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Adductor longus.r",
    "triangles": {
-    "low": 266,
-    "medium": 738,
-    "full": 3714
+    "low": 402,
+    "medium": 1598,
+    "full": 6034
    },
    "bbox": {
     "min": [
-     -0.095034,
-     0.576708,
-     -0.006837
+     -0.101862,
+     0.576817,
+     -0.019802
     ],
     "max": [
-     -0.0117,
-     0.841635,
-     0.052852
+     -0.011796,
+     0.841612,
+     0.052942
     ]
    },
    "center": [
-    -0.053367,
-    0.709171,
-    0.023008
+    -0.056829,
+    0.709214,
+    0.01657
    ]
   },
   {
@@ -753,30 +753,30 @@
    "side": "R",
    "en": "Adductor brevis",
    "vi": "Cơ khép ngắn",
-   "color": "#CB5F59",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Adductor brevis.r",
    "triangles": {
-    "low": 186,
-    "medium": 518,
-    "full": 2132
+    "low": 272,
+    "medium": 1060,
+    "full": 3356
    },
    "bbox": {
     "min": [
-     -0.098558,
-     0.665387,
-     -0.008704
+     -0.10364,
+     0.665636,
+     -0.018635
     ],
     "max": [
      -0.019473,
-     0.841826,
-     0.038727
+     0.841801,
+     0.038998
     ]
    },
    "center": [
-    -0.059015,
-    0.753607,
-    0.015011
+    -0.061556,
+    0.753718,
+    0.010182
    ]
   },
   {
@@ -790,26 +790,26 @@
    "material": "muscle",
    "source_object": "Adductor magnus.r, (Adductor minimus).r",
    "triangles": {
-    "low": 456,
-    "medium": 1272,
-    "full": 3956
+    "low": 656,
+    "medium": 2026,
+    "full": 5874
    },
    "bbox": {
     "min": [
-     -0.1105,
-     0.462706,
-     -0.035701
+     -0.108244,
+     0.462673,
+     -0.035719
     ],
     "max": [
-     -0.012758,
-     0.829548,
-     0.027454
+     -0.01274,
+     0.829506,
+     0.027413
     ]
    },
    "center": [
-    -0.061629,
-    0.646127,
-    -0.004124
+    -0.060492,
+    0.646089,
+    -0.004153
    ]
   },
   {
@@ -1511,7 +1511,7 @@
    "layer": "muscle",
    "side": "R",
    "en": "Abductor hallucis",
-   "vi": "Cơ giạng ngón chân cái",
+   "vi": "Cơ dạng ngón chân cái",
    "color": "#D98778",
    "material": "muscle",
    "source_object": "Abductor hallucis.r",
@@ -1577,7 +1577,7 @@
    "layer": "muscle",
    "side": "R",
    "en": "Abductor digiti minimi",
-   "vi": "Cơ giạng ngón chân út",
+   "vi": "Cơ dạng ngón chân út",
    "color": "#80463D",
    "material": "muscle",
    "source_object": "Abductor digiti minimi of foot.r",
@@ -1646,28 +1646,28 @@
    "vi": "Các cơ giun",
    "color": "#A23A40",
    "material": "muscle",
-   "source_object": "Lumbrical muscles of foot.r",
+   "source_object": "Lumbrical muscles of foot.r, BodyParts3D FMA37717, FMA37719, FMA37485, FMA37483",
    "triangles": {
-    "low": 150,
-    "medium": 260,
-    "full": 418
+    "low": 446,
+    "medium": 1076,
+    "full": 5360
    },
    "bbox": {
     "min": [
-     -0.088483,
-     0.012944,
-     -0.00546
+     -0.128599,
+     0.011806,
+     -0.005241
     ],
     "max": [
-     -0.072791,
-     0.03317,
-     0.088499
+     -0.072864,
+     0.033159,
+     0.088382
     ]
    },
    "center": [
-    -0.080637,
-    0.023057,
-    0.041519
+    -0.100731,
+    0.022482,
+    0.04157
    ]
   },
   {
@@ -1834,6 +1834,303 @@
     0.028676,
     0.048351
    ]
+  },
+  {
+   "id": "muscle.quadriceps_tendon_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Quadriceps tendon",
+   "vi": "Gân cơ tứ đầu đùi",
+   "color": "#CB5F59",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 378,
+    "medium": 1544,
+    "full": 6056
+   },
+   "bbox": {
+    "min": [
+     -0.1077,
+     0.44838,
+     -0.007191
+    ],
+    "max": [
+     -0.060362,
+     0.545,
+     0.033671
+    ]
+   },
+   "center": [
+    -0.084031,
+    0.49669,
+    0.01324
+   ]
+  },
+  {
+   "id": "muscle.plantar_aponeurosis_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Plantar aponeurosis",
+   "vi": "Cân gan chân",
+   "color": "#8A2B2C",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 842,
+    "medium": 2570,
+    "full": 6864
+   },
+   "bbox": {
+    "min": [
+     -0.136006,
+     0.005859,
+     -0.071712
+    ],
+    "max": [
+     -0.066628,
+     0.018526,
+     0.089514
+    ]
+   },
+   "center": [
+    -0.101317,
+    0.012192,
+    0.008901
+   ]
+  },
+  {
+   "id": "muscle.flexor_retinaculum_foot_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Flexor retinaculum of the foot",
+   "vi": "Mạc giữ gân gấp",
+   "color": "#8A2B2C",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 260,
+    "medium": 1036,
+    "full": 3596
+   },
+   "bbox": {
+    "min": [
+     -0.058126,
+     0.021034,
+     -0.078158
+    ],
+    "max": [
+     -0.045238,
+     0.094931,
+     -0.032495
+    ]
+   },
+   "center": [
+    -0.051682,
+    0.057982,
+    -0.055326
+   ]
+  },
+  {
+   "id": "muscle.superior_fibular_retinaculum_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Superior fibular retinaculum",
+   "vi": "Mạc giữ các cơ mác trên",
+   "color": "#CB5F59",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 156,
+    "medium": 556,
+    "full": 1816
+   },
+   "bbox": {
+    "min": [
+     -0.10863,
+     0.04318,
+     -0.067603
+    ],
+    "max": [
+     -0.084836,
+     0.076324,
+     -0.055674
+    ]
+   },
+   "center": [
+    -0.096733,
+    0.059752,
+    -0.061639
+   ]
+  },
+  {
+   "id": "muscle.inferior_fibular_retinaculum_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Inferior fibular retinaculum",
+   "vi": "Mạc giữ các cơ mác dưới",
+   "color": "#80463D",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 156,
+    "medium": 464,
+    "full": 1426
+   },
+   "bbox": {
+    "min": [
+     -0.106794,
+     0.029316,
+     -0.052089
+    ],
+    "max": [
+     -0.090771,
+     0.048278,
+     -0.028988
+    ]
+   },
+   "center": [
+    -0.098782,
+    0.038797,
+    -0.040539
+   ]
+  },
+  {
+   "id": "muscle.inferior_extensor_retinaculum_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Inferior extensor retinaculum",
+   "vi": "Mạc giữ gân duỗi dưới",
+   "color": "#80463D",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 588,
+    "medium": 1732,
+    "full": 5356
+   },
+   "bbox": {
+    "min": [
+     -0.109923,
+     0.044257,
+     -0.037267
+    ],
+    "max": [
+     -0.052086,
+     0.094104,
+     0.013792
+    ]
+   },
+   "center": [
+    -0.081004,
+    0.06918,
+    -0.011738
+   ]
+  },
+  {
+   "id": "muscle.superior_extensor_retinaculum_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Superior extensor retinaculum",
+   "vi": "Mạc giữ gân duỗi trên",
+   "color": "#8A2B2C",
+   "material": "muscle",
+   "source_object": "made by tools/sheets/build.py",
+   "triangles": {
+    "low": 284,
+    "medium": 1140,
+    "full": 4176
+   },
+   "bbox": {
+    "min": [
+     -0.105702,
+     0.099655,
+     -0.043389
+    ],
+    "max": [
+     -0.065776,
+     0.124846,
+     -0.010829
+    ]
+   },
+   "center": [
+    -0.085739,
+    0.112251,
+    -0.027109
+   ]
+  },
+  {
+   "id": "muscle.psoas_minor_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Psoas minor",
+   "vi": "Cơ thắt lưng bé",
+   "color": "#C43E2F",
+   "material": "muscle",
+   "source_object": "worked out on the app's bones and psoas major (tools/muscles/own_pieces.py)",
+   "triangles": {
+    "low": 252,
+    "medium": 1032,
+    "full": 3740
+   },
+   "bbox": {
+    "min": [
+     -0.0554,
+     0.874187,
+     -0.00234
+    ],
+    "max": [
+     -0.013037,
+     1.144149,
+     0.022714
+    ]
+   },
+   "center": [
+    -0.034219,
+    1.009168,
+    0.010187
+   ]
+  },
+  {
+   "id": "muscle.articularis_genus_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Articularis genus",
+   "vi": "Cơ khớp gối",
+   "color": "#D98778",
+   "material": "muscle",
+   "source_object": "worked out on the app's femur and knee capsule (tools/muscles/own_pieces.py)",
+   "triangles": {
+    "low": 476,
+    "medium": 1512,
+    "full": 7532
+   },
+   "bbox": {
+    "min": [
+     -0.103484,
+     0.485485,
+     0.001716
+    ],
+    "max": [
+     -0.070622,
+     0.566293,
+     0.013495
+    ]
+   },
+   "center": [
+    -0.087053,
+    0.525889,
+    0.007606
+   ]
   }
  ],
  "vertex_data": {
@@ -1847,6 +2144,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/lower_limb_muscles/landmarks.json",
-  "count": 112
+  "count": 140
  }
 }

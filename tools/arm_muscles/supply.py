@@ -57,7 +57,7 @@ SOURCES2 = [
 _N = {
     'pect': ('the lateral and medial pectoral nerves', 'thần kinh ngực ngoài và thần kinh ngực trong'),
     'medpect': ('the medial pectoral nerve', 'thần kinh ngực trong'),
-    'subcl': ('the nerve to subclavius', 'thần kinh dưới đòn'),
+    'subcl': ('the nerve to subclavius', 'thần kinh cơ dưới đòn'),
     'ltn': ('the long thoracic nerve', 'thần kinh ngực dài'),
     'ax': ('the axillary nerve', 'thần kinh nách'),
     'ssc': ('the suprascapular nerve', 'thần kinh trên vai'),
@@ -165,3 +165,42 @@ TIPS = [
 # sources searched for the muscles with no real tip
 SEARCHED = ['wp-list-skeletal-muscles', 'tma-pectoral-muscles', 'tma-shoulder-intrinsic', 'tma-anterior-forearm',
             'tma-posterior-forearm', 'tma-hand-muscles', 'radiopaedia-hand-intrinsic-mnemonic', 'wp-anatomy-mnemonics']
+
+# Muscles that tools/muscles/own_pieces.py adds, because no free model has them; tools/muscles/own_pieces_content.py writes their
+# cards (build_content.py builds the whole layer from the source model's parts and does not know them).
+# fact id, kind, its end, core or extra, vi, en, sources: two or more that agree (the VTT book, p. 94, says the first three)
+OWN = {'palmaris_brevis': [
+    ('origin.1', 'attachment', 'origin', 'core', 'Cơ gan tay ngắn có nguyên ủy ở bờ trong cân gan tay và mạc giữ gân gấp.',
+     'Palmaris brevis arises from the medial margin of the palmar aponeurosis and the flexor retinaculum.',
+     ['elsevier-palmaris-brevis', 'kh-palmaris-brevis-muscle', 'wp-palmaris-brevis', 'tma-hand-muscles']),
+    ('insertion.2', 'attachment', 'insertion', 'core', 'Cơ gan tay ngắn bám tận vào da bờ trong bàn tay.', 'Palmaris brevis inserts into the skin of the medial border of the hand.',
+     ['elsevier-palmaris-brevis', 'wp-palmaris-brevis', 'tma-hand-muscles', 'uams-upper-limb-muscles']),
+    ('action', 'function', None, 'core', 'Cơ gan tay ngắn kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay và làm lòng bàn tay lõm sâu thêm khi nắm.',
+     'Palmaris brevis draws the skin of the medial border of the hand towards the middle of the palm; it tenses the skin and deepens the hollow of the palm in a grip.',
+     ['uams-upper-limb-muscles', 'pmc-5696130', 'tma-hand-muscles', 'wp-palmaris-brevis']),
+    ('nerve', 'innervation', None, 'core', 'Cơ gan tay ngắn do nhánh nông thần kinh trụ chi phối.', 'Palmaris brevis is supplied by the superficial branch of the ulnar nerve.',
+     ['uams-upper-limb-muscles', 'kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'wp-palmaris-brevis']),
+    ('blood', 'blood_supply', None, 'extra', 'Cơ gan tay ngắn được cấp máu bởi cung động mạch gan tay nông.', 'Palmaris brevis is supplied with blood by the superficial palmar arch.',
+     ['kh-palmaris-brevis-muscle', 'elsevier-palmaris-brevis', 'tma-palmaris-brevis']),
+    ('structure', 'structure', None, 'extra', 'Cơ nằm ngay dưới da, trước động mạch trụ và thần kinh trụ ở gan tay.', 'It lies just under the skin, in front of the ulnar artery and the ulnar nerve in the palm.',
+     ['kh-palmaris-brevis-muscle', 'pmc-5696130']),
+    ('variant', 'variant', None, 'extra', 'Cơ này hiếm khi không có: chỉ ở khoảng 2–3% số người.', 'It is rarely absent: in only about 2 to 3% of people.',
+     ['anatomyatlases-palmaris-brevis', 'pmc-5696130'])]}
+OWN_NAMES = {'palmaris_brevis': ('cơ gan tay ngắn', ['cơ gan tay bì'], 'palmaris brevis')}   # (its other name: YHN, "Giải phẫu chức năng hệ vận động", p. 95; the plates of the arm's muscles)
+# a tip: the meaning of the name; why it fits
+OWN_TIPS = {'palmaris_brevis': [
+    ('name', 'Tên “palmaris brevis” trong tiếng Latin nghĩa là “cơ ngắn của gan tay” (palma: gan tay, brevis: ngắn); tên tiếng Việt “cơ gan tay ngắn” dịch đúng nghĩa đó.',
+     'Palmaris brevis is Latin for “the short one of the palm”: palma, the palm; brevis, short.',
+     'Cơ chỉ nằm gọn trong gan tay, còn cơ gan tay dài đi từ khuỷu tay xuống cân gan tay.', 'It lies within the palm; its long namesake, palmaris longus, runs down to the palm from the elbow.',
+     ['anatomyatlases-muscle-terminology', 'etymonline-palmar', 'wp-brevis-muscle'])]}
+_read = lambda i, title, publisher, url, licence='not stated; read and cite only': {'id': i, 'title': title, 'publisher': publisher, 'url': url, 'licence': licence, 'use': 'cite', 'lang': 'en'}
+OWN_SOURCES = [
+    _read('elsevier-palmaris-brevis', 'Palmaris brevis muscle (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-brevis-muscle/18491'),
+    _kh('palmaris-brevis-muscle', 'Palmaris brevis muscle'),
+    _read('wp-palmaris-brevis', 'Palmaris brevis muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Palmaris_brevis_muscle', 'CC BY-SA 4.0'),
+    _read('tma-palmaris-brevis', 'Palmaris brevis (TeachMeAnatomy)', 'teachmeanatomy', 'https://teachmeanatomy.info/encyclopaedia/p/palmaris-brevis/'),
+    _read('pmc-5696130', 'Structural and functional anatomy of the palmaris brevis (Moore and Rice 2017, PMC5696130)', 'pmc', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5696130/'),
+    _read('anatomyatlases-palmaris-brevis', 'Palmaris brevis: variations (Anatomy Atlases)', 'anatomyatlases', 'https://www.anatomyatlases.org/AnatomicVariants/MuscularSystem/Text/P/02Palmaris.shtml'),
+    _read('etymonline-palmar', 'palmar (Online Etymology Dictionary)', 'etymonline', 'https://www.etymonline.com/fr/word/palmar'),
+    _read('wp-brevis-muscle', 'Brevis muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Brevis_muscle', 'CC BY-SA 4.0'),
+]

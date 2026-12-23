@@ -1009,7 +1009,7 @@
     "en": "anterior meniscofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở trước dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
     "en": "Attachments: the posterior horn of the lateral meniscus, up and medially in front of the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
    },
    "depth": "core",
@@ -1068,7 +1068,7 @@
     "en": "posterior meniscofemoral ligament"
    },
    "text": {
-    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng bắt chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
+    "vi": "Chỗ bám: sừng sau sụn chêm ngoài, chạy lên trên và vào trong ở sau dây chằng chéo sau, tới mặt ngoài lồi cầu trong xương đùi.",
     "en": "Attachments: the posterior horn of the lateral meniscus, up and medially behind the posterior cruciate ligament, to the lateral side of the medial condyle of the femur."
    },
    "depth": "core",
@@ -1579,7 +1579,7 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "dây chằng sên mác trước",
+    "vi": "dây chằng mác sên trước",
     "en": "anterior talofibular ligament"
    },
    "text": {
@@ -1607,7 +1607,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "dây chằng sên mác trước",
+    "vi": "dây chằng mác sên trước",
     "en": "anterior talofibular ligament"
    },
    "text": {
@@ -1635,7 +1635,7 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "dây chằng gót mác",
+    "vi": "dây chằng mác gót",
     "en": "calcaneofibular ligament"
    },
    "text": {
@@ -1663,7 +1663,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "dây chằng gót mác",
+    "vi": "dây chằng mác gót",
     "en": "calcaneofibular ligament"
    },
    "text": {
@@ -1691,7 +1691,7 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "dây chằng sên mác sau",
+    "vi": "dây chằng mác sên sau",
     "en": "posterior talofibular ligament"
    },
    "text": {
@@ -1719,7 +1719,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "dây chằng sên mác sau",
+    "vi": "dây chằng mác sên sau",
     "en": "posterior talofibular ligament"
    },
    "text": {
@@ -2197,7 +2197,7 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "dây chằng dài ở gan chân",
+    "vi": "dây chằng gan chân dài",
     "en": "long plantar ligament"
    },
    "text": {
@@ -2225,7 +2225,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "dây chằng dài ở gan chân",
+    "vi": "dây chằng gan chân dài",
     "en": "long plantar ligament"
    },
    "text": {

@@ -230,13 +230,13 @@ L = {
     'radial_collateral_elbow': dict(
         known=True, bones=['humerus', 'radius', 'ulna'],
         A=('The radial collateral ligament of the elbow runs down from the lateral epicondyle of the humerus and blends with the annular ligament around the head of the radius.',
-           'Dây chằng bên quay khớp khuỷu đi xuống từ mỏm trên lồi cầu ngoài xương cánh tay và hòa vào dây chằng vòng quanh chỏm xương quay.',
+           'Dây chằng bên quay khớp khuỷu đi xuống từ mỏm trên lồi cầu ngoài xương cánh tay và hòa vào dây chằng vòng quay quanh chỏm xương quay.',
            ['tma-elbow-joint', 'kh-elbow-joint', 'wp-radial-collateral-ligament-of-elbow-joint'], ['humerus.lateral_epicondyle']),
         F=('It steadies the outer side of the elbow joint.', 'Dây chằng giữ vững phía ngoài khớp khuỷu.', ['tma-elbow-joint', 'wp-radial-collateral-ligament-of-elbow-joint'])),
     'annular_radius': dict(
         known=True, bones=['ulna', 'radius'],
         A=('The annular ligament is attached to the front and back edges of the radial notch of the ulna and forms a collar around the head of the radius.',
-           'Dây chằng vòng bám vào bờ trước và bờ sau khuyết quay xương trụ, tạo thành một vòng ôm quanh chỏm xương quay.',
+           'Dây chằng vòng quay bám vào bờ trước và bờ sau khuyết quay xương trụ, tạo thành một vòng ôm quanh chỏm xương quay.',
            ['tma-radioulnar-joints', 'wp-annular-ligament-of-radius'], ['ulna.radial_notch', 'radius.head']),
         F=('It holds the head of the radius against the ulna while letting it turn in pronation and supination.',
            'Dây chằng giữ chỏm xương quay áp vào xương trụ nhưng vẫn cho nó xoay khi sấp và ngửa.', ['tma-radioulnar-joints', 'wp-annular-ligament-of-radius'])),
@@ -308,7 +308,7 @@ L = {
     'ulnar_collateral_wrist': dict(
         known=True, bones=['ulna', 'triquetrum', 'pisiform'],
         A=('The ulnar collateral ligament of the wrist runs from the ulnar styloid process to the triquetrum and the pisiform.',
-           'Dây chằng bên trụ cổ tay đi từ mỏm trâm trụ tới xương tháp và xương đậu.', ['tma-wrist-joint', 'wp-ulnar-collateral-ligament-of-wrist-joint', 'wp-ulna'],
+           'Dây chằng bên cổ tay trụ đi từ mỏm trâm trụ tới xương tháp và xương đậu.', ['tma-wrist-joint', 'wp-ulnar-collateral-ligament-of-wrist-joint', 'wp-ulna'],
            ['ulna.styloid_process', 'triquetrum', 'pisiform']),
         F=('It strengthens the inner side of the wrist joint capsule.', 'Dây chằng tăng cường phía trong bao khớp quay cổ tay.', ['tma-wrist-joint', 'wp-wrist'])),
     'dorsal_radiocarpal': dict(

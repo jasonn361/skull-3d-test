@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/lower_limb_nerves/nerves_low.glb",
-   "triangles": 13976,
-   "vertices": 7188,
-   "bytes": 547140,
+   "triangles": 14192,
+   "vertices": 7296,
+   "bytes": 556364,
    "bbox": {
     "min": [
      -0.158674,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/lower_limb_nerves/nerves_medium.glb",
-   "triangles": 39976,
-   "vertices": 20188,
-   "bytes": 1483316,
+   "triangles": 40088,
+   "vertices": 20244,
+   "bytes": 1488812,
    "bbox": {
     "min": [
      -0.158737,
@@ -64,7 +64,7 @@
    "file": "models/lower_limb_nerves/nerves_full.glb",
    "triangles": 89994,
    "vertices": 45197,
-   "bytes": 3284128,
+   "bytes": 3285600,
    "bbox": {
     "min": [
      -0.158767,
@@ -269,7 +269,7 @@
    "source_object": "Saphenous nerve.r#0,1, Infrapatellar branch of saphenous nerve.r, Saphenous nerve.r#2,3",
    "triangles": {
     "low": 836,
-    "medium": 2568,
+    "medium": 2572,
     "full": 7586
    },
    "bbox": {
@@ -682,8 +682,8 @@
    },
    "bbox": {
     "min": [
-     -0.14624,
-     0.006878,
+     -0.146251,
+     0.006874,
      -0.065447
     ],
     "max": [
@@ -693,8 +693,8 @@
     ]
    },
    "center": [
-    -0.10312,
-    0.028522,
+    -0.103125,
+    0.028521,
     0.026664
    ]
   },
@@ -744,8 +744,8 @@
    "material": "nerve",
    "source_object": "Sural nerve.r",
    "triangles": {
-    "low": 606,
-    "medium": 1860,
+    "low": 732,
+    "medium": 1864,
     "full": 2260
    },
    "bbox": {
@@ -846,8 +846,8 @@
    "material": "nerve",
    "source_object": "Superficial fibular nerve.r, Medial dorsal cutaneous nerve of foot.r, Intermediate dorsal cutaneous nerve of foot.r, Dorsal digital branches of superficial fibular nerve.r",
    "triangles": {
-    "low": 724,
-    "medium": 2226,
+    "low": 814,
+    "medium": 2330,
     "full": 6580
    },
    "bbox": {
