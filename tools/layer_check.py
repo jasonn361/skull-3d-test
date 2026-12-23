@@ -157,10 +157,12 @@ def main():
     # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
     # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
     import subprocess
-    # (2026-12-23) two quick ones: "Make ligament and cartilage different colors" (the person), and no class of the app with
-    # two methods of one name (two branches that both added one join without a clash, and one of the two is lost)
+    # (2026-12-23) three quick ones: "Make ligament and cartilage different colors" (the person), no class of the app with
+    # two methods of one name (two branches that both added one join without a clash, and one of the two is lost), and the
+    # shoulder's worked-out muscle shapes beside their bones between the written steps too
     for test, row in [('tissue_colours', ('colours', 'cartilage and ligaments', ['colours that are easy to tell apart'])),
-                      ('one_name', ('js', 'the classes', ['a name of its own for every method']))]:
+                      ('one_name', ('js', 'the classes', ['a name of its own for every method'])),
+                      ('drape_curve', ('js', 'worked-out muscle shapes', ['shapes that keep up with the bones']))]:
         r = subprocess.run(['node', os.path.join(ROOT, f'tests/{test}.mjs')], capture_output=True, text=True)
         if r.returncode:
             print(r.stdout or r.stderr)

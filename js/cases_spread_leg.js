@@ -188,12 +188,9 @@ others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMove
       const moved = viewer.apart.offsets.get( S2 ).clone();
       await pick( S3 );
       const kept = viewer.apart.offsets.get( S2 );
-      // (the viewer hands her moves to planFrom as `hold` once js/viewer.js passes them: see the
-      // spread repair's report; until then this sequence is only noted)
-      const passes = /planFrom\([^;]*handAt/.test( String( viewer._apartMore ) );
       const keptOk = !! kept && kept.distanceTo( moved ) < 1e-6;
-      ev.handKept = { passes, keptOk };
-      if ( passes ) check( SP + 'a bone slid by hand keeps its place when another is selected', keptOk, JSON.stringify( { moved: moved.toArray(), kept: kept && kept.toArray() } ) );
+      ev.handKept = keptOk;
+      check( SP + 'a bone slid by hand keeps its place when another is selected', keptOk, JSON.stringify( { moved: moved.toArray(), kept: kept && kept.toArray() } ) );
       check( SP + 'no overlap after a slide and a switch', ! anyHit().length, JSON.stringify( anyHit().slice( 0, 6 ) ) );
       // back to the slid bone, its return button: as if never moved
       await pick( S2 );
@@ -220,7 +217,7 @@ others.length >= 25 && ! stays.length && touch.length >= 2 && toe && ! f.selMove
       check( SP + 'Put back sends every bone home', ! viewer.apart.on && viewer.apart.offsets.size === 0 );
     }
     // the same with a long bone slid to the end of its rail and a tarsal next (the pair moved it before)
-    if ( has( ...L.slid ) && /planFrom\([^;]*handAt/.test( String( viewer._apartMore ) ) ) {
+    if ( has( ...L.slid ) ) {
       reset();
       await pick( L.slid[ 0 ] );
       viewer.railTo( 0, viewer.rails[ 0 ].len, 0 );

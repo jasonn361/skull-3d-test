@@ -279,17 +279,23 @@ export class MuscleMotion {
   }
   * _findSteps( shapes ) {
     const drape = this.drape, bonesShown = ( this._bonesShown ??= [ ...this.parts.values() ].some( ( q ) => isBone( q ) && q.mesh ) ), acts = [];
+    const costal = [ ...this.parts ].filter( ( [ id, part ] ) => /^cartilage\.costal_(\d+)_([rl])$/.test( id ) && part.mesh ).map( ( [ id ] ) => [ id, this._cartRigid( id ) ] );
     for ( const m of this.motions ) {
       const j = this.data.joints[ m.joint ], list = [], whole = ( id ) => list.push( [ id, true, 0 ] ), bend = ( id, band ) => list.push( [ id, false, band ] );
-      const moving = this.moving( m ), movingBones = moving.map( ( b ) => [ b, this.parts.get( b ) ] ).filter( ( [ , q ] ) => q );
-      for ( const [ id ] of movingBones ) whole( id ); // (content/joints.json keeps the list on the joint)
+      const moving = this.moving( m );
+      for ( const b of moving ) if ( this.parts.has( b ) ) whole( b ); // (content/joints.json keeps the list on the joint)
+      // (2026-12-23) with a rib go the cartilages that hang on it (_plan bends them): the 9th and the 10th on the 8th. What lies on
+      // them goes along: the transversus abdominis stayed behind, up to 29 mm inside the rising 8th rib's cartilage
+      const goes = new Set( moving );
+      for ( const [ id, on ] of costal ) if ( on.some( ( b ) => goes.has( b ) ) ) goes.add( id );
+      const movingBones = [ ...goes ].map( ( b ) => [ b, this.parts.get( b ) ] ).filter( ( [ , q ] ) => q );
       // (person 2026-12-19 and 2026-12-22: "all layers should animate when they are turned on. The ligaments on fingers
       // are static when playing animation") every other layer's part that lies by a moving bone goes with the bones:
       // each of its points follows the bones nearest to it (as a muscle across two joints does, below). The rule is
       // by what a part is not (not a bone, a cartilage, a tooth, a muscle), so a new layer (vessels, organs) is carried
       // with no change here. A part whose box comes nowhere near a moving bone's box is passed by at once.
       let mvBoxes = null;   // (made only when another layer is in the view)
-      const boxes = () => ( mvBoxes ||= moving.map( ( b ) => this.parts.get( b )?.def.bbox ).filter( Boolean ) );
+      const boxes = () => ( mvBoxes ||= movingBones.map( ( [ , q ] ) => q.def.bbox ).filter( Boolean ) );
       const nearMoving = ( part ) => { const b = part.def.bbox; return !! b && boxes().some( ( c ) => [ 0, 1, 2 ].every( ( k ) => c.min[ k ] < b.max[ k ] + 0.03 && b.min[ k ] < c.max[ k ] + 0.03 ) ); };
       for ( const [ id, part ] of this.parts ) {
         if ( drape?.has( id ) ) continue;   // (its shape comes ready made, below)
@@ -299,7 +305,7 @@ export class MuscleMotion {
           const own = ownShares( part );   // (a ligament that brings its own shares goes by its own bones: js/follow_shares.js)
           if ( own ) { if ( own.bones.some( ( b ) => moving.includes( b ) ) ) bend( id, 0 ); continue; }
           if ( ! part.mesh || ! nearMoving( part ) ) continue;
-          if ( this._skinBones( part ).some( ( b ) => moving.includes( b.id ) ) ) bend( id, j.band || 0.02 );
+          if ( this._skinBones( part ).some( ( b ) => goes.has( b.id ) ) ) bend( id, j.band || 0.02 );
           continue;
         }
         if ( part.def.layer !== 'muscle' || this.data.sheets?.[ id ]?.ends ) continue;
@@ -312,7 +318,7 @@ export class MuscleMotion {
         const touch = this._touching( id, part );
         // (2026-12-22: a bone up to 5.5 mm away that stays still holds the muscle too. The adductor brevis lies 5 mm off the
         // pubis it starts on: it turned with the thigh as one stiff piece, into the hip bone)
-        const onMoving = [ ...touch ].some( ( b ) => moving.includes( b ) ), onStill = [ ...part._near || touch ].some( ( b ) => ! moving.includes( b ) );
+        const onMoving = [ ...touch ].some( ( b ) => goes.has( b ) ), onStill = [ ...part._near || touch ].some( ( b ) => ! moving.includes( b ) );
         // (person 2026-12-18: "some animations move entire muscle sections that aren't used or affected") only the
         // muscles that act, are stretched, or ride on a moving bone move; the rest stay put whichever side of the
         // joint's plane they lie (the serratus and the pectoralis minor went round with the arm)
@@ -325,7 +331,6 @@ export class MuscleMotion {
       }
       acts.push( list );
     }
-    const costal = [ ...this.parts ].filter( ( [ id, part ] ) => /^cartilage\.costal_(\d+)_([rl])$/.test( id ) && part.mesh ).map( ( [ id ] ) => [ id, this._cartRigid( id ) ] );
     return ( this._known = { shapes, drape, acts, costal } );
   }
 
