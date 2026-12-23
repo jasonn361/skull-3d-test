@@ -4,7 +4,7 @@
    "id": "muscle.trapezius.descending_part",
    "en": "descending part",
    "vi": "phần xuống",
-   "source_object": "Descending part of trapezius muscle.r"
+   "source_object": "Ascending part of trapezius muscle.r"
   },
   {
    "id": "muscle.trapezius.transverse_part",
@@ -16,7 +16,7 @@
    "id": "muscle.trapezius.ascending_part",
    "en": "ascending part",
    "vi": "phần lên",
-   "source_object": "Ascending part of trapezius muscle.r"
+   "source_object": "Descending part of trapezius muscle.r"
   }
  ],
  "muscle.iliocostalis_r": [
@@ -144,7 +144,7 @@
    "id": "muscle.trapezius.descending_part",
    "en": "descending part",
    "vi": "phần xuống",
-   "source_object": "Descending part of trapezius muscle.l"
+   "source_object": "Ascending part of trapezius muscle.l"
   },
   {
    "id": "muscle.trapezius.transverse_part",
@@ -156,7 +156,7 @@
    "id": "muscle.trapezius.ascending_part",
    "en": "ascending part",
    "vi": "phần lên",
-   "source_object": "Ascending part of trapezius muscle.l"
+   "source_object": "Descending part of trapezius muscle.l"
   }
  ],
  "muscle.iliocostalis_l": [

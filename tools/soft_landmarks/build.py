@@ -26,8 +26,11 @@ Cards (type landmark, depth core) go into content/<region>/cards.json with the c
                                           other landmark, card and painted area of the region stays as it is. A card of a
                                           named part keeps its place and names; its sentences are those of its rows now
     python3 tools/soft_landmarks/build.py lower_limb_muscles --only muscle.adductor_hallucis_r:origin     that end alone
+                                          (":heads": the heads alone)
     python3 tools/soft_landmarks/build.py lower_limb_muscles --say       paints nothing: origin and insertion cards that say
                                           nothing take the muscle's own checked line on that end, a head's card its facts
+    python3 tools/soft_landmarks/build.py lower_limb_muscles --pins      paints nothing: the names of the areas in the table LOOK
+                                          go to the side they are best seen from
     WORK=/tmp/muscles_build (the raw.npz + raw_report.json of tools/muscles, for heads) as in tools/muscles/config.py
 Idempotent: records and cards it made (source_label / source = TAG) are replaced on every run."""
 import json, os, re, sys
@@ -370,9 +373,15 @@ PLACE = 0.015
 # regions whose muscles are drawn as sheets with triangles of 6 to 20 mm: the edge of a painted area is stored to the scale of
 # the triangles (region_from_field span), or a band a few mm wide gets teeth
 SHEETS = {'thorax_muscles'}
-# muscles whose heads are closed bodies of their own in the app's model: the heads, from the uppermost body to the lowest. (Every
-# other head is read off the raw source, see head_fields)
-HEAD_BODIES = {'muscle.pectoralis_major': ('clavicular_head', 'sternocostal_head', 'abdominal_part')}
+# muscles whose heads are closed bodies of their own in the app's model: the heads, from the highest body to the lowest. (Every
+# other head is read off the raw source, see head_fields. The atlas has the names of the trapezius' upper and lower part the wrong
+# way round: the upper fibres, which run down to the clavicle, are the descending part, TA98 A04.3.01.002)
+HEAD_BODIES = {'muscle.pectoralis_major': ('clavicular_head', 'sternocostal_head', 'abdominal_part'),
+               'muscle.trapezius': tuple(f'muscle.trapezius.{h}' for h in ('descending_part', 'transverse_part', 'ascending_part')),
+               'muscle.levator_ani': tuple(f'muscle.levator_ani.{h}' for h in ('tendinous_arch', 'iliococcygeus', 'pubococcygeus', 'puboanalis'))}
+# bodies of that kind that lie on one another and come through each other by turns: a place belongs to the body that shows most
+# round it on that face of the muscle, within about this many metres (see head_shown)
+MIXED = {'muscle.trapezius': 0.012, 'muscle.levator_ani': 0.005}
 # (slips that pass over other bones of their row on the way: only the tip on each bone, the place farthest from the other end)
 TIPS = {('muscle.transversus_thoracis', 'insertion'): 0.007}
 # (the way from origin to insertion, the share of a body's length its origin can take): the foot's lumbricals lie along the
@@ -646,12 +655,46 @@ def source_split(work, part):
 def head_by_body(rid, part, head):
     """a head that is a closed body of its own (HEAD_BODIES): inside on that body (- 1 mm), outside on the others (+ 1 mm)"""
     out = {}; order = HEAD_BODIES[content_id(part)]
+    if content_id(part) in MIXED:
+        return {lv: f[:, order.index(head)] for lv, f in head_shown(rid, part).items()}
     for lv in LEVELS:
-        m = meshes(rid, lv)[part]; lab = bodies(m); down = sorted(np.unique(lab), key=lambda b: -m['v'][lab == b][:, 1].max())
+        m = meshes(rid, lv)[part]; lab = bodies(m); down = downwards(m, lab)
         if len(down) != len(order):
             return None
         out[lv] = np.where(lab == down[order.index(head)], -0.001, 0.001)
     return out
+
+
+def downwards(m, lab):
+    return sorted(np.unique(lab), key=lambda b: -m['v'][lab == b][:, 1].mean())
+
+
+SHOWN = {}
+
+
+def head_shown(rid, part):
+    """per level and vertex, for every head of a muscle in MIXED: how far (metres, - inside) the place is from the line where that head
+    ends. The points of a body that no other body covers vote for their head, with the skin they stand for, on the points round
+    them that face the same way; where two heads have the same share the line runs. So the islands in which one body comes
+    through the other go to the one that shows all round them, and both sides of a border are cut along one line"""
+    if (rid, part) in SHOWN:
+        return SHOWN[rid, part]
+    from scipy.spatial import cKDTree
+    wide = MIXED[content_id(part)]; m = meshes(rid, 'full')[part]; lab = bodies(m); down = downwards(m, lab); assert len(down) == len(HEAD_BODIES[content_id(part)])
+    n = m['n'] / (np.linalg.norm(m['n'], axis=1, keepdims=True) + 1e-12); t = m['v'][m['f']]; size = np.zeros(len(n)); np.add.at(size, m['f'].ravel(), np.repeat(np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 6, 3))
+    free = np.ones(len(n), bool)
+    for b in down:
+        rest = trimesh.Trimesh(m['v'], m['f'][lab[m['f'][:, 0]] != b], process=False); i = np.flatnonzero(lab == b)
+        q, ray, _ = rest.ray.intersects_location(m['v'][i] + n[i] * 5e-5, n[i], multiple_hits=False); free[i[ray[np.linalg.norm(q - m['v'][i[ray]], axis=1) < wide]]] = False
+    at = np.flatnonzero(free); tree = cKDTree(m['v'][at]); which = np.array([down.index(b) for b in lab[at]]); out = {}
+    for lv in LEVELS:
+        d = meshes(rid, lv)[part]; k = d['n'] / (np.linalg.norm(d['n'], axis=1, keepdims=True) + 1e-12); own = body_of(rid, part, lv); f = np.zeros((len(k), len(down)))
+        for j, near in enumerate(tree.query_ball_point(d['v'], 3 * wide)):
+            near = np.array(near, int); w = np.exp(-((m['v'][at[near]] - d['v'][j]) ** 2).sum(1) / (2 * wide ** 2)) * size[at[near]] * np.maximum(n[at[near]] @ k[j], 0) if len(near) else np.zeros(0)
+            vote = np.bincount(which[near], w, len(down)) if w.sum() > 0 else np.arange(len(down)) == down.index(own[j]); vote = vote / vote.sum()
+            f[j] = [(max(np.delete(vote, h)) - vote[h]) * 1.25 * wide for h in range(len(down))]
+        out[lv] = f
+    SHOWN[rid, part] = out; return out
 
 
 def head_fields(rid, part, obj, work):
@@ -681,7 +724,7 @@ def clear(m, at, look):
 
 def store(rid, part, f_by_lv, ci, z=Z, look=None):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
-    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE
+    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED
     for lv in LEVELS:
         m = meshes(rid, lv)[part]
         f = f_by_lv[lv]
@@ -694,7 +737,18 @@ def store(rid, part, f_by_lv, ci, z=Z, look=None):
             return None, None
         mkd[lv] = reg
     mf = meshes(rid, 'full')[part]
-    inside = np.nonzero(f_by_lv['full'] < 0)[0]
+    p, n = spot(mf, f_by_lv['full'], part, look)
+    if p is None:
+        return None, None
+    mkd['a'] = [[*r5(p), *[round(float(x), 3) for x in n]]]
+    mkd['mm2'] = round(region_area_mm2(mf, f_by_lv['full']), 1)
+    return mkd, (p, n)
+
+
+def spot(mf, f, part, look=None):
+    """where an area's name stands on the full model, and which way the skin faces there: the middle of the area, or of what of it faces
+    `look` (LOOK) with nothing of the muscle itself in front"""
+    inside = np.nonzero(f < 0)[0]
     if not len(inside):
         return None, None
     c = mf['v'][inside].mean(axis=0)
@@ -705,10 +759,22 @@ def store(rid, part, f_by_lv, ci, z=Z, look=None):
         look = np.array(look[:3], float) * (-1 if part.endswith('_l') else 1, 1, 1); look /= np.linalg.norm(look); facing = mf['n'][pick] @ look
         free = facing > facing.max() - 0.1; free[free] = clear(mf, pick[free], look); pick = pick[free] if free.any() else pick[facing > facing.max() - 0.1]; c = mf['v'][pick].mean(axis=0) if near is None else near
     vi = pick[np.argmin(np.linalg.norm(mf['v'][pick] - c, axis=1))]
-    p, n = mf['v'][vi], mf['n'][vi] / (np.linalg.norm(mf['n'][vi]) + 1e-12)
-    mkd['a'] = [[*r5(p), *[round(float(x), 3) for x in n]]]
-    mkd['mm2'] = round(region_area_mm2(mf, f_by_lv['full']), 1)
-    return mkd, (p, n)
+    return mf['v'][vi], mf['n'][vi] / (np.linalg.norm(mf['n'][vi]) + 1e-12)
+
+
+def pins(rid):
+    """the names of the areas in LOOK put on the side they are best seen from, by the areas as they are stored; nothing is painted"""
+    _, folder = model_paths(rid); L, R = (read(os.path.join(folder, x)) for x in ('landmarks.json', 'landmark_regions.json')); done = []
+    for l in L['landmarks']:
+        cid = l['id'].split('@')[0]
+        if cid not in LOOK or l.get('source_label') != TAG:
+            continue
+        mf = meshes(rid, 'full')[l['part']]; mark = R['marks'][l['id']]; p, n = spot(mf, field_of_mark(mf, mark['full']), l['part'], LOOK[cid]); at = [[*r5(p), *[round(float(x), 3) for x in n]]]
+        if mark['a'] != at:
+            mark['a'] = at; l.update(p=at[0][:3], n=at[0][3:]); done.append(l['id'])
+    if done:
+        write_landmarks(L, os.path.join(folder, 'landmarks.json')); write(R, os.path.join(folder, 'landmark_regions.json'))
+    return done
 
 
 def said(f):
@@ -724,7 +790,17 @@ lower_first = attach_names.lower_first
 LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.latissimus_dorsi.origin': (0.0, 0.0, -1.0),
         'muscle.pectoralis_major.origin': (0.35, 0.15, 0.9, -0.02, 1.32, 0.1), 'muscle.pectoralis_major.insertion': (-0.6, 0.0, 0.8),
         'muscle.pectoralis_major.clavicular_head': (-0.2, 0.0, 1.0), 'muscle.pectoralis_major.sternocostal_head': (-0.2, 0.0, 1.0),
-        'muscle.pectoralis_major.abdominal_part': (-0.4, 0.0, 0.9)}
+        'muscle.pectoralis_major.abdominal_part': (-0.4, 0.0, 0.9),
+        'muscle.trapezius.muscle.trapezius.descending_part': (-0.35, 0.1, -0.9), 'muscle.trapezius.muscle.trapezius.transverse_part': (0.0, 0.2, -1.0),
+        'muscle.trapezius.muscle.trapezius.ascending_part': (0.0, 0.0, -1.0),
+        'muscle.levatores_costarum.muscle.levatores_costarum.breves': (-0.25, 0.1, -1.0), 'muscle.levatores_costarum.muscle.levatores_costarum.longi': (-0.25, 0.1, -1.0),
+        'muscle.levator_ani.muscle.levator_ani.pubococcygeus': (0.3, 1.0, 0.0), 'muscle.levator_ani.muscle.levator_ani.puboanalis': (-0.3, -1.0, 0.0),
+        'muscle.levator_ani.muscle.levator_ani.iliococcygeus': (0.3, 1.0, 0.0), 'muscle.levator_ani.muscle.levator_ani.tendinous_arch': (-0.8, 0.6, 0.2),
+        'muscle.orbicularis_oculi.orbital_part': (-0.25, 0.0, 1.0), 'muscle.orbicularis_oculi.palpebral_part': (-0.25, 0.0, 1.0),
+        'muscle.masseter.superficial_part': (-1.0, 0.0, 0.25), 'muscle.masseter.deep_part': (-1.0, 0.1, -0.2),
+        'muscle.lateral_pterygoid.superior_head': (-1.0, 0.2, 0.1), 'muscle.lateral_pterygoid.inferior_head': (-1.0, -0.1, 0.2),
+        'muscle.gastrocnemius.medial_head': (0.0, 0.0, -1.0), 'muscle.gastrocnemius.lateral_head': (0.0, 0.0, -1.0),
+        **{f'muscle.{m}_hallucis{h}': (0.0, -1.0, 0.0) for m, h in (('flexor', '_brevis.medial_head'), ('flexor', '_brevis.lateral_head'), ('adductor', '.oblique_head'), ('adductor', '.transverse_head'))}}
 
 
 # ---------------------------------------------------------------- one region
@@ -809,7 +885,7 @@ def build(rid, work, only=()):
                                'core', f, [], 'contact'))
         for h in SUB.get(part, []) + SUB.get(entity, []):
             own = h['id'] in HEAD_BODIES.get(entity, ())
-            if ends.get(part) or (only and not own and not os.path.exists(os.path.join(work, 'raw.npz'))):
+            if ends.get(part) and 'heads' not in ends[part] or (only and not own and not os.path.exists(os.path.join(work, 'raw.npz'))):
                 break   # (a head is read off the raw source alone, no row moves it: without the source it stays as stored)
             f = head_by_body(rid, part, h['id']) if own else head_fields(rid, part, h['source_object'], work)
             if f is None:
@@ -895,6 +971,10 @@ def say(rid):
 
 def main():
     args = sys.argv[1:]
+    if '--pins' in args:
+        for rid in [a for a in args if not a.startswith('-')]:
+            done = pins(rid); print(f'{rid}: {len(done)} names of areas moved', *done)
+        return
     if '--say' in args:
         for rid in [a for a in args if not a.startswith('-')]:
             done = say(rid); print(f'{rid}: {len(done)} origin, insertion and head cards got their sentence', *done)
