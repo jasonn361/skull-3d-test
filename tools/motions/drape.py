@@ -839,23 +839,26 @@ def pierced(m, X, E):
     f = m.F[(m.top[m.F] > 0).all(1)]; need = np.zeros(len(X)); lo, hi = X.min(0) - 0.01, X.max(0) + 0.01; E = E[np.all((E > lo) & (E < hi), 1)]
     if not len(E): return need
     ray = trimesh.ray.ray_triangle.RayMeshIntersector(trimesh.Trimesh(X, f, process=False))
-    for i in range(0, len(E), 5000):   # (all at once they took too much memory)
-        Q = E[i:i + 5000]; at, e, t = ray.intersects_location(Q, -outdir(Q), multiple_hits=True)
+    for i in range(0, len(E), 1000):   # (all at once they took too much memory)
+        Q = E[i:i + 1000]; at, e, t = ray.intersects_location(Q, -outdir(Q), multiple_hits=True)
         if not len(e): continue
         h = np.linalg.norm(at - Q[e], axis=1); k = h < 0.015
         for c in range(3): np.maximum.at(need, f[t[k], c], h[k])
     return need
 
 
-def raise_over(m, X, E, n0, most=LIFT, end=0.0):
+def raise_over(m, X, E, n0, most=LIFT, end=0.0, flat=False):
     """the sheet lifted over the muscles E that come through it (n0: what does so at rest), by `most` at most, and the outer side of
-    its attachments by `end`"""
-    X = X.copy(); free = (m.top > 0) & ((m.hold < 0) | (end > 0)); up = np.zeros(len(X))
+    its attachments by `end`; its deep side comes along where it would get more than 4 mm thicker. It goes along its own outward
+    direction, or straight away from the trunk (flat: a strap that lies on the trunk; along its own direction its rounded edge got notches)"""
+    X = X.copy(); free = (m.top > 0) & ((m.hold < 0) | (end > 0)); up = np.zeros(len(X)); N = None
     for _ in range(12):
         v = pierced(m, X, E) - n0; v[~free] = 0
         if v.max() < 3e-4: break
         o = np.where(v > 0, v + 0.0012, 0); o = np.where(free, np.maximum(shared(m, up + o, end) - up, 0), 0); o = np.minimum(o, most - up); up += o
-        N = m.smooth(normals(X, m.F) * m.top[:, None], 40); X += o[:, None] * N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+        N = outdir(X) if flat else m.smooth(normals(X, m.F) * m.top[:, None], 40); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); X += o[:, None] * N
+    if N is not None:
+        d = (m.top < 0) & (m.hold < 0); X[d] += np.minimum(np.maximum(np.maximum(cone(m, up), up[m.other]) - 0.004, 0), SLOPE * m.away)[d, None] * N[d]
     return X
 
 
@@ -863,7 +866,10 @@ def calm(m, X, lim=0.003, far=0.004):
     """a single point that goes elsewhere than all the points around it (pushed out of a bone on its far side, say) goes with
     them; a point stood out of the sheet there. A place where the way changes from one side to the other stays as it is, and
     the points next to an attachment, which go with the bone, may go further off (far)"""
-    cone(m, np.zeros(len(X))); a, b, _ = m.edge; d = X - m.V; n = len(X); loose = m.hold < 0; by = np.zeros(n, bool); by[a[m.hold[b] >= 0]] = True
+    cone(m, np.zeros(len(X))); a, b, l = m.edge; d = X - m.V; n = len(X); loose = m.hold < 0; by = np.zeros(n, bool); by[a[m.hold[b] >= 0]] = True
+    # (points less than a millimetre or two apart go together: 9 mm between two such points made the frames' blend a spike)
+    w = np.exp(-(l / 0.0015) ** 2); own = 1 + np.bincount(a, w, n)
+    for _ in range(8): d = np.where(loose[:, None], (d + np.stack([np.bincount(a, w * d[b, j], n) for j in range(3)], 1)) / own[:, None], d)
     for _ in range(12):
         k = np.bincount(a, minlength=n) + 1e-9; at = lambda q: np.stack([np.bincount(a, q[b, j], n) for j in range(3)], 1) / k[:, None]
         mean = at(d); off = np.linalg.norm(d - mean, axis=1); wide = np.sqrt(np.bincount(a, ((d[b] - mean[a]) ** 2).sum(1), n) / k)
@@ -875,6 +881,14 @@ def calm(m, X, lim=0.003, far=0.004):
     return m.V + d
 
 
+def even(m, X, far=0.008, rounds=12):
+    """the way a strap's points go, evened out over its surface between the bones that hold it: the solved shape had steps of a centimetre
+    beside the shoulder blade, from which the frames made single points that stood out"""
+    a, b, l = m.edge; n = len(X); w = np.exp(-(l / far) ** 2); own = 1 + np.bincount(a, w, n); d = X - m.V; loose = (m.hold < 0)[:, None]
+    for _ in range(rounds): d = np.where(loose, (d + np.stack([np.bincount(a, w * d[b, j], n) for j in range(3)], 1)) / own[:, None], d)
+    return m.V + d
+
+
 def finish(mus, r, log=print, still=(), share=False):
     """the finishing touch on the solved shapes r {muscle: [shape for each step]}, deep muscles first, and every muscle's
     frames {muscle: (places, frames, how far off each point is)}"""
@@ -882,7 +896,7 @@ def finish(mus, r, log=print, still=(), share=False):
     for x, m in enumerate(mus):
         glide = [trimesh.sample.sample_surface(q, int(q.area / 4e-6), seed=3)[0] for pid, V, F in still if base(pid) in GLIDE.get(base(m.pid), []) and pid[-2:] == m.pid[-2:] for q in [trimesh.Trimesh(V, F, process=False)]]
         if glide:
-            E = np.vstack(glide); n0 = pierced(m, m.V, E); over = lambda X: raise_over(m, X, E, n0, 0.016, 0.003); new = [over(X) for X in r[m.pid]]
+            r[m.pid] = [even(m, X) for X in r[m.pid]]; E = np.vstack(glide); E = E + 0.001 * outdir(E); n0 = pierced(m, m.V, E); over = lambda X: raise_over(m, X, E, n0, 0.016, 0.003, True); new = [over(X) for X in r[m.pid]]
             log('  %-20s glides over the still muscles under it; lifted at most %s mm' % (base(m.pid), ' '.join('%.0f' % (1000 * np.linalg.norm(a - b, axis=1).max()) for a, b in zip(new, r[m.pid]))))
             r[m.pid] = new
             P, f, _ = fit(m, new)   # (the frames smooth the shape: what that brings through again is lifted once more)
