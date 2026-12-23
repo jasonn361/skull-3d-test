@@ -10,7 +10,11 @@ A sheet that is pressed together folds up like paper: neighbouring triangles tha
 such folds is summed for each muscle (2026-12-23: the trapezius beside the shoulder blade drawn forward, 2.5 m; the platysma's front
 edge in the shrug, 3.1 m); the worst muscles are named.
 
-    python3 tools/motions/peaks.py [file ...]        all files, about 3 seconds each; the last line is PASS or FAIL
+A strap that sinks into what it lies on is not seen on the muscle itself (2026-12-23: the levator scapulae in the shrug, two thirds of
+it inside the neck's deep muscles, seen with the trapezius off): what a muscle covers or glides over (COVERS and GLIDE in drape.py) must
+not stand out over its outer side; how much of it does is said in square centimetres, more than SUNK fails.
+
+    python3 tools/motions/peaks.py [movement or muscle or path/to/its.json ...]     all files, about 20 seconds each; the last line is PASS or FAIL
 """
 import base64, json, os, sys
 import numpy as np, scipy.sparse as sp, trimesh
@@ -19,6 +23,7 @@ import drape as D
 
 MOST = 9.0     # mm: more than this fails
 SAY = 5.0      # mm: from here on a point is named
+SUNK = 2.5     # cm2: more of a muscle than this inside what it should lie over fails
 SIDES = np.array([[a, b, c] for a in (-1, 0, 1) for b in (-0.5, 0, 0.5) for c in (-1, 0, 1) if a or c], float)
 SIDES /= np.linalg.norm(SIDES, axis=1, keepdims=True)
 
@@ -60,8 +65,47 @@ def folds(V, F, X):
     return [np.linalg.norm(Y[e[:, 0]] - Y[e[:, 1]], axis=1)[flat & (lean(Y) < 0)].sum() for Y in X]
 
 
+_still = {}
+
+
+def still(names):
+    """the deep muscles of the back, right side, that stay where they are (points spread 2 mm apart)"""
+    for L in ('back_muscles', 'thorax_muscles', 'neck_muscles'):
+        for q in _manifest(L)['parts']:
+            if D.base(q['id']) in names and q['id'].endswith('_r') and q['id'] not in _still:
+                t = trimesh.Trimesh(*D.weld(*D.muscle_mesh(L, q['id'])[:2])[:2], process=False); _still[q['id']] = trimesh.sample.sample_surface(t, int(t.area / 4e-6), seed=3)[0]
+    return {p: E for p, E in _still.items() if D.base(p) in names}
+
+
+def sunk(P):
+    """[(cm2, muscle, what stands out over it, step, mm)]: what a muscle covers or glides over, seen from outside"""
+    ray = trimesh.ray.ray_triangle.RayMeshIntersector; rows = []
+    for pid, (V, F, X) in P.items():
+        b = D.base(pid); own = [p for p in P if D.base(p) in D.COVERS.get(b, [])]; lie = still(D.GLIDE.get(b, []))
+        if not own and not lie: continue
+        t = trimesh.Trimesh(V, F, process=False); top = F[np.einsum('ij,ij->i', t.face_normals, D.outdir(t.triangles_center)) > 0.15]
+        E = {p: (lambda s, e=e: e) for p, e in lie.items()}
+        for p in own:
+            v, f, x = P[p]; q = trimesh.Trimesh(v, f, process=False); Q, k = trimesh.sample.sample_surface(q, int(q.area / 4e-6), seed=3); w = trimesh.triangles.points_to_barycentric(q.triangles[k], Q)
+            E[p] = lambda s, v=v, f=f, x=x, k=k, w=w: np.einsum('ij,ijk->ik', w, (v if s < 0 else x[s])[f[k]])
+        def out(Y, e):   # (how far each of the points e stands out over the outer side of the muscle at Y)
+            h = np.zeros(len(e)); q = np.flatnonzero(np.all((e > Y.min(0) - 0.01) & (e < Y.max(0) + 0.01), 1))
+            if not len(q): return h
+            d = D.outdir(e[q]); at, i, _ = ray(trimesh.Trimesh(Y, top, process=False)).intersects_location(e[q], -d, multiple_hits=False)
+            if not len(i): return h
+            g = np.linalg.norm(np.reshape(at, (-1, 3)) - e[q[i]], axis=1); k = (g > 3e-4) & (g < 0.015); i, g = i[k], g[k]
+            k = ~ray(trimesh.Trimesh(Y, F, process=False)).intersects_any(e[q[i]] + 1e-4 * d[i], d[i]) if len(i) else np.zeros(0, bool); h[q[i[k]]] = g[k]
+            return h
+        for p, e in E.items():
+            rest = (out(V, e(-1)) > 0).sum()
+            rows += [((n - rest) * 0.04, b, D.base(p), s, round(1000 * h.max(), 1)) for s in range(len(X)) for h in [out(X[s], e(s))] for n in [(h > 0).sum()] if n > rest]
+    best = {}
+    for r in sorted(rows, reverse=True): best.setdefault(r[1:3], r)
+    return list(best.values())
+
+
 def peaks(name):
-    d = json.load(open(os.path.join(D.ROOT, 'content/drape', name + '.json'))); P = shapes(d); rows = []
+    d = json.load(open(name if name.endswith('.json') else os.path.join(D.ROOT, 'content/drape', name + '.json'))); P = shapes(d); rows = []
     for s in range(len(next(iter(P.values()))[2])):
         at = np.cumsum([0] + [len(V) for V, _, _ in P.values()])
         ray = trimesh.ray.ray_triangle.RayMeshIntersector(trimesh.Trimesh(np.vstack([X[s] for _, _, X in P.values()]), np.vstack([F + a for (_, F, _), a in zip(P.values(), at)]), process=False))
@@ -73,18 +117,19 @@ def peaks(name):
                 o = (N[q] @ w > 0.05) & ~seen
                 if o.any(): seen[np.flatnonzero(o)] = ~ray.intersects_any(X[s][q[o]] + 3e-4 * N[q[o]] + 2e-4 * w, np.tile(w, (o.sum(), 1)))
             rows += [(g[i], D.base(pid), s, np.round(1000 * V[i]).astype(int).tolist(), np.round(1000 * X[s][i]).astype(int).tolist()) for i in q[seen]]
-    return sorted(rows, reverse=True), sorted(((max(q), D.base(pid), int(np.argmax(q))) for pid, x in P.items() for q in [folds(*x)]), reverse=True)
+    return sorted(rows, reverse=True), sorted(((max(q), D.base(pid), int(np.argmax(q))) for pid, x in P.items() for q in [folds(*x)]), reverse=True), sunk(P)
 
 
 def main():
-    names = [os.path.basename(a).replace('.json', '') for a in sys.argv[1:]] or sorted(f[:-5] for f in os.listdir(os.path.join(D.ROOT, 'content/drape')) if f.endswith('.json'))
+    names = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(os.path.join(D.ROOT, 'content/drape')) if f.endswith('.json'))
     bad = 0
     for n in names:
-        r, f = peaks(n); bad += sum(x[0] > MOST for x in r)
+        r, f, u = peaks(n); bad += sum(x[0] > MOST for x in r) + sum(x[0] > SUNK for x in u)
         print('%-40s %s' % (n, '%d points stand out by more than %.0f mm, at most %.1f' % (len(r), SAY, r[0][0]) if r else 'none by more than %.0f mm' % SAY))
         for x in r[:6]: print('    %.1f mm  %s, step %d, at rest %s, now %s' % x)
-        print('    folds: ' + ', '.join('%s %.1f m (step %d)' % (b, l, k) for l, b, k in f[:4]))
-    print('PEAKS: ' + ('PASS' if not bad else 'FAIL (%d points over %.0f mm)' % (bad, MOST))); sys.exit(1 if bad else 0)
+        print('    folds: ' + ', '.join('%s %.1f m (step %d)' % (b, l, k) for l, b, k in f[:9]))
+        print('    under what it should lie over: ' + (', '.join('%s %.1f cm2 in %s (step %d, %.0f mm)' % (b, a, c, k, h) for a, b, c, k, h in u[:6]) or 'nothing'))
+    print('PEAKS: ' + ('PASS' if not bad else 'FAIL (%d places)' % bad)); sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__': main()
