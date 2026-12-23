@@ -260,10 +260,12 @@ placed = [x for g in D.GROUPS for x in g[4] if x not in GROUPS]
 for eid in seen:
     if placed.count(eid) != 1:
         problems.append(f'{eid}: listed {placed.count(eid)} times in the tree')
-tops = [g[0] for g in D.GROUPS if not any(g[0] in h[4] for h in D.GROUPS)]
+tops = [gnode(g[0]) for g in D.GROUPS if not any(g[0] in h[4] for h in D.GROUPS)]
+if getattr(D, 'WITHIN', None):          # (inside a group of another member, which has its card: the heart's vessels in "Tim")
+    tops = [{'kind': 'group', 'id': D.WITHIN[0], 'label': D.WITHIN[1], 'children': tops}]
 tree = {'version': 2, 'section': {'id': MID}, 'label': D.TREE_LABEL,
         'nodes': [{'kind': 'region', 'id': D.REGION_NODE[0], 'label': D.REGION_NODE[1],
-                   'children': [{'kind': 'layer', 'layer': 'vessel', 'children': [gnode(g) for g in tops]}]}]}
+                   'children': [{'kind': 'layer', 'layer': 'vessel', 'children': tops}]}]}
 C = f'content/{MID}/'
 old_cards = read(C + 'cards.json')['cards'] if os.path.exists(os.path.join(ROOT, C + 'cards.json')) else []
 keep = [c for c in old_cards if c.get('source') and c['id'] not in {x['id'] for x in cards}]   # landmark cards from the landmark tool

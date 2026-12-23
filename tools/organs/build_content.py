@@ -1,8 +1,8 @@
 """The chest organs: everything the page needs besides the GLBs (built by tools/organs and
-LAYER=organ REGION=thorax|neck sh tools/muscles/run_all.sh).   python3 tools/organs/build_content.py [thorax neck]
+LAYER=organ REGION=thorax|neck sh tools/muscles/run_all.sh).   python3 tools/organs/build_content.py [member ...]
 
-Writes, for each member (thorax_organs: a layer of the thorax region; neck_organs: a layer of the head and neck
-region; never a region of its own in the picker)
+Writes, for each member (data.py MEMBERS: the organs of one body system in one region, a layer of that region with a
+switch of its own; never a region of its own in the picker)
 - models/<member>/manifest.json (+ empty landmarks/regions/patches that tools/organs/landmarks.py fills)
 - content/<member>/{pack,tree,cards,facts,tips,questions,entities,relations}.json and content/<member>_spread.json
 - its registry entry in index.html / test.html, content/packs.json, content/index.json (for tools/latin_names),
@@ -11,8 +11,9 @@ region; never a region of its own in the picker)
   content/relation_types.json the relation types of organs (ORGAN_TYPES).
 
 Names, groups, facts and relations: tools/organs/data.py (two sources for every fact); the landmarks' lines:
-landmark_facts.py. One card per organ, type "organ" (tools/layer_check.py reads the info block by card type: an
-organ's is its "function" fact). Idempotent, but it writes cards.json without the landmarks' new text: run
+landmark_facts.py. One card per organ, type "organ" whatever its system (tools/layer_check.py reads the info block by
+card type: an organ's is its "function" fact); the layer, the part's class and the card's place line are the system's
+(names: content/layers.json). Idempotent, but it writes cards.json without the landmarks' new text: run
 landmarks.py after it."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -21,8 +22,9 @@ sys.path.insert(0, HERE)
 import data as D  # noqa: E402
 import landmark_data as LD  # noqa: E402
 import landmark_facts as LF  # noqa: E402
+from pieces import PLACE  # noqa: E402
 
-KEYS = sys.argv[1:] or ['thorax', 'neck']
+MIDS = sys.argv[1:] or list(D.MEMBERS)
 
 
 def read(p):
@@ -111,15 +113,17 @@ ORGAN_TYPES = {
     'continuation_of': {'a': ['vessel', 'organ'], 'b': ['vessel', 'organ'], 'phrase_a': {'vi': 'chạy tiếp theo {b}', 'en': 'continuation of {b}'},
                         'phrase_b': {'vi': 'tiếp tục thành {a}', 'en': 'continues as {a}'}},
 }
-ALL_ENTITIES = {}          # every organ of both members, for the relations that cross the neck border
+LAYERS = {l['id']: l for l in read('content/layers.json')['layers']}
 
 
-def build(key):
-    M = D.MEMBERS[key]
-    MID = M['id']
+def build(MID):
+    M, P = D.MEMBERS[MID], D.PLACES[PLACE[MID]]
+    layer = M['layer']
+    system = {'en': LAYERS[layer]['en'], 'vi': LAYERS[layer]['vi']}
     report = read(f'models/{MID}/build_report.json')
-    bone_man = read(f'models/{M["bone_region"]}/manifest.json' if exists(f'models/{M["bone_region"]}/manifest.json') else 'models/manifest.json')
-    names = {e: v for e, v in D.NAMES.items() if v[0] == key}
+    bone_man = read(f'models/{P["bone_region"]}/manifest.json' if exists(f'models/{P["bone_region"]}/manifest.json') else 'models/manifest.json')
+    names = {e: v for e, v in D.NAMES.items() if D.MEMBER[e] == MID}
+    rows = [r for r in LD.ROWS[PLACE[MID]] if entity_of(r[1] if isinstance(r[1], str) else r[1][0]) in names]      # (the landmarks)
     facts, cards, entities, relations, problems = [], [], [], [], []
 
     def fact(fid, about, kind, vi, en, sources, depth='core', **extra):
@@ -141,11 +145,11 @@ def build(key):
         if eid not in names:
             problems.append(f'{pid}: no name in data')
             continue
-        _, vi, alt, en, alt_en, la = names[eid]
+        vi, alt, en, alt_en, la = names[eid]
         natural, coded = LOOK[eid]
         pair = pid[-1].upper() if pid != eid else None                          # (one name for both: the side behind it)
         side = pair or D.side_of(eid)
-        part = {'id': pid, 'class': 'organ', 'layer': 'organ', **({'side': side} if side else {}), **({'sac': True} if eid in D.SACS else {}),
+        part = {'id': pid, 'class': layer + '_system', 'layer': layer, **({'side': side} if side else {}), **({'sac': True} if eid in D.SACS else {}),
                 'en': cap(en) + ({'R': ' (right)', 'L': ' (left)'}.get(pair, '')), 'vi': cap(vi) + ({'R': ' (phải)', 'L': ' (trái)'}.get(pair, '')),
                 'color': coded, 'natural': natural, 'material': 'organ',
                 'source_object': '; '.join(re.sub(r'^built:', '', x) for x in p['source_objects']),
@@ -164,11 +168,10 @@ def build(key):
         for k, vi_, en_, src, depth in D.MORE.get(eid, []):
             core.append(line(fact(f'f.{MID}.{short(eid)}.{k}', eid, 'identity', vi_, en_, src, depth)))
         cards.append({'id': eid, 'type': 'organ', 'names': {'vi': vi, 'vi_alt': alt, 'en': en, 'vi_draft': False},
-                      'home': M['region_node'][0], 'also': [], 'text': {'core': core, 'extra': []}})
+                      'home': P['region_node'][0], 'also': [], 'text': {'core': core, 'extra': []}})
     for eid in names:
         if eid not in seen:
             problems.append(f'{eid}: named in data but not a part of the model')
-    ALL_ENTITIES.update({e: MID for e in seen})
 
     # organ -> organ
     for a, typ, b in D.LINKS:
@@ -181,12 +184,12 @@ def build(key):
         f = fact(f'f.{MID}.{short(a)}.next_to_{k}', a, 'relation', vi_, en_, list(src))
         relations.append({'id': f'r.{a}.borders.{b}', 'type': 'borders', 'a': a, 'b': b, 'depth': 'core', 'fact': f['id']})
         by_id[a]['text']['extra'].append(line(f))
-    for low, up in D.CONTINUES:          # said from the lower piece (the thorax member holds the row)
+    for low, up in D.CONTINUES:          # said from the lower piece (the thorax's member holds the row)
         if low in seen:
             relations.append({'id': f'r.{low}.continuation_of.{up}', 'type': 'continuation_of', 'a': low, 'b': up, 'depth': 'core',
                               'fact': f'f.{MID}.{short(low)}.function'})
             if up not in seen:            # the piece in the other member: known here by name only
-                _, vi, alt, en, alt_en, la = D.NAMES[up]
+                vi, alt, en, alt_en, la = D.NAMES[up]
                 entities.append({'id': up, 'layer': 'organ', 'names': {'vi': vi, 'en': en}, 'vi_status': 'checked'})
 
     for a, typ, b, fid in D.RELATED:     # what the facts above and the landmarks' facts already say about another part
@@ -194,15 +197,19 @@ def build(key):
             relations.append({'id': f'r.{a}.{typ}.{b}', 'type': typ, 'a': a, 'b': b, 'depth': 'core', 'fact': fid})
 
     # the textbook headings' cards
-    groups = {g[0]: g for g in D.GROUPS if g[1] == key}
-    for gid, _, gvi, gen, gla, members in groups.values():
+    every = {g[0]: g for g in D.GROUPS}
+
+    def leaves(x):
+        return [x] if x not in every else [e for c in every[x][4] for e in leaves(c)]
+    groups = {gid: g for gid, g in every.items() if set(leaves(gid)) <= set(names)}
+    for gid, gvi, gen, gla, members in groups.values():
         vi_, en_, src, depth = D.GROUP_FACTS[gid]
         f = fact(f'f.{MID}.{gid}', gid, 'identity', vi_, en_, src, depth)
         cards.append({'id': gid, 'type': 'group', 'names': {'vi': cap(gvi), 'vi_alt': [], 'en': cap(gen), 'vi_draft': False},
-                      'home': M['region_node'][0], 'also': [], 'text': {'core': [line(f)], 'extra': []}})
+                      'home': P['region_node'][0], 'also': [], 'text': {'core': [line(f)], 'extra': []}})
 
     # the landmarks' lines (their cards come from tools/organs/landmarks.py, which reads these facts)
-    for row in LD.ROWS[key]:
+    for row in rows:
         if not LF.LINES.get(row[0]):
             problems.append(f'{row[0]}: a landmark without a line')
         for i, (vi_, en_, src, depth) in enumerate(LF.LINES.get(row[0], [])):
@@ -214,7 +221,7 @@ def build(key):
         'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-22.1',
         'orientation': bone_man['orientation'], 'bbox': lv['full']['bbox'],
         'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
-        'classes': {'organ': {'en': 'Organs and glands', 'vi': 'Tạng và tuyến'}},
+        'classes': {layer + '_system': system},
         'parts': parts, 'vertex_data': report.get('vertex_data'),
         'licence': 'Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). '
                    'Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 '
@@ -239,17 +246,14 @@ def build(key):
         if x not in groups:
             return x
         g = groups[x]
-        return {'kind': 'group', 'id': x, 'label': {'vi': cap(g[2]), 'en': cap(g[3])}, 'children': [node(c) for c in g[5]]}
-
-    def leaves(x):
-        return [x] if x not in groups else [e for c in groups[x][5] for e in leaves(c)]
-    placed = [e for x in D.TOP[key] for e in leaves(x)]
+        return {'kind': 'group', 'id': x, 'label': {'vi': cap(g[1]), 'en': cap(g[2])}, 'children': [node(c) for c in g[4]]}
+    placed = [e for x in D.TOP[MID] for e in leaves(x)]
     for eid in seen:
         if placed.count(eid) != 1:
             problems.append(f'{eid}: listed {placed.count(eid)} times in the tree')
     tree = {'version': 2, 'section': {'id': MID}, 'label': M['label'],
-            'nodes': [{'kind': 'region', 'id': M['region_node'][0], 'label': M['region_node'][1],
-                       'children': [{'kind': 'layer', 'layer': 'organ', 'children': [node(x) for x in D.TOP[key]]}]}]}
+            'nodes': [{'kind': 'region', 'id': P['region_node'][0], 'label': P['region_node'][1],
+                       'children': [{'kind': 'layer', 'layer': layer, 'children': [node(x) for x in D.TOP[MID]]}]}]}
     C = f'content/{MID}/'
     old_cards = read(C + 'cards.json')['cards'] if exists(C + 'cards.json') else []
     keep = [c for c in old_cards if c.get('source') and c['id'] not in {x['id'] for x in cards}]   # landmark cards from the landmark tool
@@ -269,7 +273,7 @@ def build(key):
     write(C + 'tips.json', tips)
     if not exists(C + 'questions.json'):
         write(C + 'questions.json', {'version': 1, 'item_names': {}, 'questions': []})
-    write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': f'The {M["label"]["en"].lower()} (tools/organs/build_content.py {key}).', 'entities': entities})
+    write(C + 'entities.json', {'version': 1, 'pack': MID, 'about': f'The {M["label"]["en"].lower()} (tools/organs/build_content.py {MID}).', 'entities': entities})
     write(C + 'relations.json', {'version': 1, 'pack': MID,
                                  'about': 'organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json',
                                  'relations': relations, 'notes': []})
@@ -291,15 +295,17 @@ def build(key):
         m = re.search(r'var REG = (\{.*?\}); // registry', s)
         if not m: continue
         reg = json.loads(m.group(1))
-        member = {'id': MID, 'status': 'member', 'group': M['group'], 'layers': ['organ'], 'pack': f'content/{MID}/pack.json',
+        member = {'id': MID, 'status': 'member', 'group': P['group'], 'layers': [layer], 'pack': f'content/{MID}/pack.json',
                   'manifest': f'models/{MID}/manifest.json', 'levels': f'models/{MID}/organs_{{level}}.glb',
-                  'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': [M['bone_region']]}
+                  'read': ['tree', 'tips', 'cards', 'facts', 'questions'], 'spread': True, 'landmarks': True, 'layer_of': [P['bone_region']]}
         old = next((r for r in reg['regions'] if r['id'] == MID), None)
         if old == member:
             print(page, MID, 'registry unchanged')
             continue
         regions = [r for r in reg['regions'] if r['id'] != MID]
-        after = [i for i, r in enumerate(regions) if r['id'] in M['after']]
+        before = [m for m in PLACE if PLACE[m] == PLACE[MID]]
+        before = before[:before.index(MID)] + (['heart_vessels'] if MID != 'thorax_heart' else [])      # (in the order of the layers)
+        after = [i for i, r in enumerate(regions) if r['id'] in (*P['after'], *before)]
         at = max(after) + 1
         reg['regions'] = regions[:at] + [member] + regions[at:]
         s = s[:m.start(1)] + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]
@@ -308,7 +314,7 @@ def build(key):
 
     # the textbook gate: which region this layer belongs to and its exact parts
     TBK, put = shared('content/textbook_regions.json')
-    TBK['members'][MID] = {'region': M['bone_region'], 'layer': 'organ', 'textbook': M['textbook'], 'parts': sorted(seen)}
+    TBK['members'][MID] = {'region': P['bone_region'], 'layer': layer, 'textbook': M['textbook'], 'parts': sorted(seen)}
     put(TBK)
 
     # sources
@@ -330,7 +336,7 @@ def build(key):
     for e in entities:
         if e['id'] in seen:
             I['entities'][e['id']] = {'pack': MID, 'layer': 'organ', 'vi': e['names']['vi'], 'en': e['names']['en'], 'in3d': True}
-    for cid, on, vi, alt, en, alt_en, la, *_ in LD.ROWS[key]:                      # the landmarks have Latin names and "còn gọi" too
+    for cid, on, vi, alt, en, alt_en, la, *_ in rows:                      # the landmarks have Latin names and "còn gọi" too
         I['entities'][cid] = {'pack': MID, 'layer': 'organ', 'vi': vi, 'en': en, 'in3d': True, 'part': entity_of(on if isinstance(on, str) else on[0]), 'region': True}
     put(I)
     have = {f['id'] for f in facts}
@@ -339,16 +345,16 @@ def build(key):
         if r['fact'] not in have:
             problems.append(f'{r["id"]}: no fact {r["fact"]}')
     A, put = shared('content/alt_names.json')
-    for eid, alt, alt_en in [(e, v[2], v[4]) for e, v in names.items()] + [(r[0], r[3], r[5]) for r in LD.ROWS[key]]:
+    for eid, alt, alt_en in [(e, v[1], v[3]) for e, v in names.items()] + [(r[0], r[3], r[5]) for r in rows]:
         row = {**A['names'].get(eid, {}), **({'vi': alt} if alt else {}), **({'en': alt_en} if alt_en else {})}
         if row: A['names'][eid] = row
     put(A)
     man_la = read('tools/latin_names/manual.json')
-    for eid, (_, vi, alt, en, alt_en, la) in names.items():
+    for eid, (vi, alt, en, alt_en, la) in names.items():
         man_la[eid] = la
-    for gid, _, gvi, gen, gla, members in groups.values():
+    for gid, gvi, gen, gla, members in groups.values():
         man_la[gid] = gla
-    for row in LD.ROWS[key]:
+    for row in rows:
         man_la[row[0]] = row[6]
     write_manual('tools/latin_names/manual.json', dict(sorted(man_la.items())))
     print(MID, 'parts', len(parts), '| facts', len(facts), '| relations', len(relations), '| cards', len(cards))
@@ -361,7 +367,7 @@ for k, v in ORGAN_TYPES.items():
     RT['types'][k] = {**v, **old, 'a': sorted(set(old.get('a', [])) | set(v['a']), key=(old.get('a', []) + v['a']).index),
                       'b': sorted(set(old.get('b', [])) | set(v['b']), key=(old.get('b', []) + v['b']).index)}
 put_rt(RT)
-problems = [p for key in KEYS for p in build(key)]
+problems = [p for mid in MIDS for p in build(mid)]
 if problems:
     print('PROBLEMS')
     print('\n'.join('  ' + p for p in problems))

@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "pack": "thorax_heart",
+ "about": "organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.left_atrium.borders.organ.oesophagus_thoracic",
+   "type": "borders",
+   "a": "organ.left_atrium",
+   "b": "organ.oesophagus_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_left_atrium.next_to_oesophagus"
+  },
+  {
+   "id": "r.organ.right_atrium.borders.organ.right_lung_middle_lobe",
+   "type": "borders",
+   "a": "organ.right_atrium",
+   "b": "organ.right_lung_middle_lobe",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_right_atrium.next_to_right_lung"
+  },
+  {
+   "id": "r.organ.right_atrium.opens_into.organ.right_ventricle",
+   "type": "opens_into",
+   "a": "organ.right_atrium",
+   "b": "organ.right_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_right_atrium.function"
+  },
+  {
+   "id": "r.organ.left_atrium.opens_into.organ.left_ventricle",
+   "type": "opens_into",
+   "a": "organ.left_atrium",
+   "b": "organ.left_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_left_atrium.function"
+  },
+  {
+   "id": "r.organ.tricuspid_valve.borders.organ.right_atrium",
+   "type": "borders",
+   "a": "organ.tricuspid_valve",
+   "b": "organ.right_atrium",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_tricuspid_valve.function"
+  },
+  {
+   "id": "r.organ.tricuspid_valve.borders.organ.right_ventricle",
+   "type": "borders",
+   "a": "organ.tricuspid_valve",
+   "b": "organ.right_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_tricuspid_valve.function"
+  },
+  {
+   "id": "r.organ.mitral_valve.borders.organ.left_atrium",
+   "type": "borders",
+   "a": "organ.mitral_valve",
+   "b": "organ.left_atrium",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_mitral_valve.function"
+  },
+  {
+   "id": "r.organ.mitral_valve.borders.organ.left_ventricle",
+   "type": "borders",
+   "a": "organ.mitral_valve",
+   "b": "organ.left_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_mitral_valve.function"
+  },
+  {
+   "id": "r.organ.pulmonary_valve.borders.organ.right_ventricle",
+   "type": "borders",
+   "a": "organ.pulmonary_valve",
+   "b": "organ.right_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_pulmonary_valve.function"
+  },
+  {
+   "id": "r.organ.aortic_valve.borders.organ.left_ventricle",
+   "type": "borders",
+   "a": "organ.aortic_valve",
+   "b": "organ.left_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_aortic_valve.function"
+  },
+  {
+   "id": "r.organ.right_atrium.borders.organ.left_atrium",
+   "type": "borders",
+   "a": "organ.right_atrium",
+   "b": "organ.left_atrium",
+   "depth": "core",
+   "fact": "f.organ.heart.interatrial_sulcus.identity"
+  },
+  {
+   "id": "r.organ.right_ventricle.borders.organ.left_ventricle",
+   "type": "borders",
+   "a": "organ.right_ventricle",
+   "b": "organ.left_ventricle",
+   "depth": "core",
+   "fact": "f.organ.heart.anterior_interventricular_sulcus.identity"
+  },
+  {
+   "id": "r.organ.right_ventricle.borders.sternum_body",
+   "type": "borders",
+   "a": "organ.right_ventricle",
+   "b": "sternum_body",
+   "depth": "core",
+   "fact": "f.organ.heart.sternocostal_surface.identity"
+  },
+  {
+   "id": "r.organ.right_ventricle.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.right_ventricle",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.heart.diaphragmatic_surface.identity"
+  },
+  {
+   "id": "r.organ.left_ventricle.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.left_ventricle",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.heart.diaphragmatic_surface.identity"
+  },
+  {
+   "id": "r.organ.left_ventricle.borders.organ.left_lung_superior_lobe",
+   "type": "borders",
+   "a": "organ.left_ventricle",
+   "b": "organ.left_lung_superior_lobe",
+   "depth": "core",
+   "fact": "f.organ.heart.left_pulmonary_surface.identity"
+  },
+  {
+   "id": "r.organ.pericardium.covers.organ.right_atrium",
+   "type": "covers",
+   "a": "organ.pericardium",
+   "b": "organ.right_atrium",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_pericardium.function"
+  },
+  {
+   "id": "r.organ.pericardium.covers.organ.left_atrium",
+   "type": "covers",
+   "a": "organ.pericardium",
+   "b": "organ.left_atrium",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_pericardium.function"
+  },
+  {
+   "id": "r.organ.pericardium.covers.organ.right_ventricle",
+   "type": "covers",
+   "a": "organ.pericardium",
+   "b": "organ.right_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_pericardium.function"
+  },
+  {
+   "id": "r.organ.pericardium.covers.organ.left_ventricle",
+   "type": "covers",
+   "a": "organ.pericardium",
+   "b": "organ.left_ventricle",
+   "depth": "core",
+   "fact": "f.thorax_heart.organ_pericardium.function"
+  },
+  {
+   "id": "r.organ.pericardium.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.pericardium",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.pericardium.fibrous_pericardium.identity"
+  }
+ ],
+ "notes": []
+}

@@ -18,6 +18,7 @@ function joinTwo( a, b ) {
     // (the region and layer picker, 2026-12-17: two members' tree headings with the same name are one heading,
     // its layers one under the other: the leg's "Đùi" bones and the thigh muscles under one "Đùi")
     const head = ( x ) => ( x && x.kind === 'region' && x.label && Array.isArray( x.children ) ? 'region:' + JSON.stringify( x.label ) : null );
+    const group = ( x ) => ( x && x.kind === 'group' && typeof x.id === 'string' && Array.isArray( x.children ) ? x.id : null );
     const seen = new Set( a.map( key ) );
     const out = a.slice();
     for ( const x of b ) {
@@ -25,6 +26,10 @@ function joinTwo( a, b ) {
       // outer ear's cartilage and the middle ear's bones under one "Tai" (two layers of one kind are no valid tree)
       const same = x && x.kind === 'layer' && x.join !== true ? out.findIndex( ( y ) => y && y.kind === 'layer' && y.layer === x.layer ) : - 1;
       if ( same >= 0 ) { out[ same ] = { ...out[ same ], children: joinTwo( out[ same ].children, x.children ) }; continue; }
+      // (2026-12-23) and a group two members share is one group: the heart's chambers and valves, and its own vessels, under
+      // one "Tim"
+      const g = group( x ), twin = g ? out.findIndex( ( y ) => group( y ) === g ) : - 1;
+      if ( twin >= 0 ) { out[ twin ] = { ...out[ twin ], children: joinTwo( out[ twin ].children, x.children ) }; continue; }
       const h = head( x ), at = h ? out.findIndex( ( y ) => head( y ) === h ) : - 1;
       if ( at >= 0 ) { out[ at ] = { ...out[ at ], children: joinTwo( out[ at ].children, x.children ) }; continue; }
       const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); }

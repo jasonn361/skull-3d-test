@@ -16,10 +16,14 @@ A region file defines PARTS = [(part id, [Z-Anatomy object names]), ...] (the no
   SOURCE  the manifest's source line (default: Z-Anatomy Startup.blend, the layer's collection)
   NO_SHADE  part ids that cast no contact shade on the other parts when baking (thin sacs wrapped round organs:
           the pleura, the pericardium); default none
+  MEMBERS  {folder: [part ids]}: the parts are built together (each shades the others) and written into several member
+          regions, a model and a build_report for each folder under models/ (the chest's organs, one member for each body
+          system); default: all of them into models/<REGION>_<plural>
   FINE_NORMALS  True: the two lighter levels take the direction their surface is lit from the finest one (large smooth
           surfaces, such as the lungs and the pleura, where a folded sliver shows as a patch); default False
 
-Output: models/<REGION>_<plural>/<plural>_{level}.glb (+ manifest, build_report), material name = LAYER.
+Output: models/<REGION>_<plural>/<plural>_{level}.glb (+ manifest, build_report; MEMBERS: a folder for each), material
+name = LAYER.
 Work folder (default): /tmp/<REGION>_<plural>_build (the leg muscles and ligaments keep their old folders).
 `python3 tools/muscles/config.py` prints the settings as JSON (write_glb.mjs reads them that way)."""
 import importlib.util, json, os, sys
@@ -56,6 +60,7 @@ MIN = getattr(_m, 'MIN', {'full': 420, 'medium': 260, 'low': 150})
 if LAYER == 'ligament' and not hasattr(_m, 'BUDGET'):   # (thin, small parts: a smaller budget)
     BUDGET, MIN = {'full': 30000, 'medium': 15000, 'low': 6000}, {'full': 160, 'medium': 100, 'low': 60}
 NO_SHADE = getattr(_m, 'NO_SHADE', [])
+MEMBERS = getattr(_m, 'MEMBERS', None) or {DIR: [p for p, _ in PARTS]}
 
 
 def bone_file(entry, level):
@@ -71,4 +76,4 @@ WORK = {('lower_limb', 'muscle'): '/tmp/muscles_build', ('lower_limb', 'ligament
 
 if __name__ == '__main__':
     json.dump({'layer': LAYER, 'region': REGION, 'dir': DIR, 'stem': STEM, 'mat': MAT, 'work': WORK, 'bones': BONES,
-               'source': SOURCE, 'parts': [p for p, _ in PARTS]}, sys.stdout)
+               'source': SOURCE, 'parts': [p for p, _ in PARTS], 'members': MEMBERS}, sys.stdout)

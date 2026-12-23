@@ -83,7 +83,7 @@ const SEL_PULSE_PX = 1.5;
 // gaps between them).
 // the soft tissue layers: spread apart on their own, apart from the bones (Viewer._spreadKind)
 const DYN_STEPS = 3; // the moving picture's steps between sharp and 1x (Viewer.lowRatio)
-const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ] );
+const SOFT_LAYERS = new Set( [ 'muscle', 'ligament', 'nerve', 'vessel', 'lymphatic', 'respiratory', 'digestive' ] );
 const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
@@ -1108,7 +1108,7 @@ export class Viewer {
           p.mesh = new THREE.Mesh( g, this.fallback ? p.toonMat : p.mat );
           p.mesh.userData.partId = id;
           p.mesh.matrixAutoUpdate = false;
-          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth', p.def.layer === 'nerve' || p.def.layer === 'vessel' );
+          p.mesh.userData.idMat = this.ink.idMaterial( this._slots.get( id ), p.def.material === 'tooth', p.def.material === 'nerve' || p.def.material === 'vessel' );
           p.mesh.layers.enable( ID_LAYER );
           p.hullMesh = new THREE.Mesh( g, p.hullMat );
           p.hullMesh.layers.set( HULL_LAYER );
@@ -1680,7 +1680,8 @@ export class Viewer {
   // away, so that the organs show as textbook figures draw them; shut, they lie over them as in the body. A sac that
   // is away is hidden like any other part: its eye in the parts list, a pick from a list or a question brings it. But
   // "Show all" and "Reset" leave it away, and one that came for a pick goes again with the pick (_lent).
-  get hasSacs() { for ( const p of this.parts.values() ) if ( p.def.sac && ! p.aux ) return true; return false; }
+  // sacLayers: the layers of the view that hold one and are on (the lungs' pleura, the heart's pericardium)
+  get sacLayers() { return [ ...new Set( [ ...this.parts.values() ].filter( ( p ) => p.def.sac && ! p.aux ).map( ( p ) => partLayer( p.def ) ) ) ].filter( ( l ) => ! this.layerOff.has( l ) ); }
   get sacsShut() { for ( const p of this.parts.values() ) if ( p.def.sac && ! p.aux && p.hidden ) return false; return true; }
   _away( def ) { return !! def.sac && this.sacsOpen; }
   // away as its switch says: it is no part she has hidden, so the counts of the parts leave it out

@@ -1,0 +1,136 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "neck_digestive",
+ "body": "m",
+ "data_version": "2026-12-22.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.008416,
+   1.429399,
+   -0.009941
+  ],
+  "max": [
+   0.009965,
+   1.456875,
+   0.004408
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/neck_digestive/organs_low.glb",
+   "triangles": 428,
+   "vertices": 214,
+   "bytes": 17264,
+   "bbox": {
+    "min": [
+     -0.008416,
+     1.429382,
+     -0.009943
+    ],
+    "max": [
+     0.009965,
+     1.456875,
+     0.004408
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/neck_digestive/organs_medium.glb",
+   "triangles": 976,
+   "vertices": 488,
+   "bytes": 36996,
+   "bbox": {
+    "min": [
+     -0.008416,
+     1.429399,
+     -0.009941
+    ],
+    "max": [
+     0.009965,
+     1.456875,
+     0.004408
+    ]
+   }
+  },
+  "full": {
+   "file": "models/neck_digestive/organs_full.glb",
+   "triangles": 1838,
+   "vertices": 919,
+   "bytes": 68032,
+   "bbox": {
+    "min": [
+     -0.008416,
+     1.429399,
+     -0.009941
+    ],
+    "max": [
+     0.009965,
+     1.456875,
+     0.004408
+    ]
+   }
+  }
+ },
+ "classes": {
+  "digestive_system": {
+   "en": "Digestive system",
+   "vi": "Hệ tiêu hóa"
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.oesophagus_cervical",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "en": "Cervical part of the oesophagus",
+   "vi": "Phần cổ của thực quản",
+   "color": "#B08968",
+   "natural": "#C98B79",
+   "material": "organ",
+   "source_object": "cervical (Z-Anatomy Oesophagus, cut under the cricoid cartilage and at the superior thoracic aperture (tools/organs/build_raw.py))",
+   "triangles": {
+    "low": 428,
+    "medium": 976,
+    "full": 1838
+   },
+   "bbox": {
+    "min": [
+     -0.008416,
+     1.429399,
+     -0.009941
+    ],
+    "max": [
+     0.009965,
+     1.456875,
+     0.004408
+    ]
+   },
+   "center": [
+    0.000774,
+    1.443137,
+    -0.002766
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts built with it + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "BodyParts3D (CC BY-SA 2.1 Japan): trachea. Z-Anatomy Startup.blend (CC BY-SA 4.0): oesophagus. Cut at the superior thoracic aperture (tools/organs).",
+ "landmarks": {
+  "file": "models/neck_digestive/landmarks.json",
+  "count": 1
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "version": 1,
+ "about": "Memory tips for the heart. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "organ.left_ventricle": {
+   "names": {
+    "vi": "tâm thất trái",
+    "vi_alt": [],
+    "en": "left ventricle"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.left_ventricle.r1",
+     "subject": "organ.left_ventricle",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.thorax_heart.organ_left_ventricle.function",
+       "f.thorax_heart.organ_left_ventricle.wall"
+      ],
+      "sources": [
+       {
+        "ref": "tma-heart-chambers"
+       },
+       {
+        "ref": "wp-ventricle-heart"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Đường càng dài, thành càng dày: tâm thất trái bơm máu đi khắp cơ thể nên thành dày, tâm thất phải chỉ bơm máu lên phổi nên thành mỏng hơn.",
+      "en": "The longer the way, the thicker the wall: the left ventricle pumps blood to the whole body, the right one only to the lungs."
+     },
+     "why": {
+      "vi": "Bơm máu đi khắp cơ thể cần áp lực cao hơn nhiều so với bơm lên phổi.",
+      "en": "Pumping blood through the whole body takes far more pressure than pumping it to the lungs."
+     },
+     "refers_to": [
+      "organ.left_ventricle",
+      "organ.right_ventricle"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.tricuspid_valve": {
+   "names": {
+    "vi": "van ba lá",
+    "vi_alt": [
+     "van nhĩ thất phải"
+    ],
+    "en": "tricuspid valve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.tricuspid_valve.r1",
+     "subject": "organ.tricuspid_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LAB RAT” (giữ nguyên tiếng Anh): Left Atrium – Bicuspid (nhĩ trái: van hai lá), Right Atrium – Tricuspid (nhĩ phải: van ba lá).",
+      "en": "LAB RAT: Left Atrium, Bicuspid (mitral) valve; Right Atrium, Tricuspid valve."
+     },
+     "why": {
+      "vi": "Chữ cái đầu cho biết van nào nằm dưới tâm nhĩ nào.",
+      "en": "The initials tell which valve lies below which atrium."
+     },
+     "refers_to": [
+      "organ.right_atrium",
+      "organ.tricuspid_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.tricuspid_valve.r1.vi",
+     "subject": "organ.tricuspid_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "organ.tricuspid_valve.r1",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“LAB RAT” (giữ nguyên tiếng Anh): Left Atrium – Bicuspid (nhĩ trái: van hai lá), Right Atrium – Tricuspid (nhĩ phải: van ba lá)."
+     },
+     "why": {
+      "vi": "Chữ cái đầu cho biết van nào nằm dưới tâm nhĩ nào."
+     },
+     "refers_to": [
+      "organ.right_atrium",
+      "organ.tricuspid_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.mitral_valve": {
+   "names": {
+    "vi": "van hai lá",
+    "vi_alt": [
+     "van nhĩ thất trái"
+    ],
+    "en": "mitral valve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.mitral_valve.r1",
+     "subject": "organ.mitral_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“LAB RAT” (giữ nguyên tiếng Anh): Left Atrium – Bicuspid (nhĩ trái: van hai lá), Right Atrium – Tricuspid (nhĩ phải: van ba lá).",
+      "en": "LAB RAT: Left Atrium, Bicuspid (mitral) valve; Right Atrium, Tricuspid valve."
+     },
+     "why": {
+      "vi": "Chữ cái đầu cho biết van nào nằm dưới tâm nhĩ nào.",
+      "en": "The initials tell which valve lies below which atrium."
+     },
+     "refers_to": [
+      "organ.left_atrium",
+      "organ.mitral_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.mitral_valve.r1.vi",
+     "subject": "organ.mitral_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "organ.mitral_valve.r1",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“LAB RAT” (giữ nguyên tiếng Anh): Left Atrium – Bicuspid (nhĩ trái: van hai lá), Right Atrium – Tricuspid (nhĩ phải: van ba lá)."
+     },
+     "why": {
+      "vi": "Chữ cái đầu cho biết van nào nằm dưới tâm nhĩ nào."
+     },
+     "refers_to": [
+      "organ.left_atrium",
+      "organ.mitral_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.pulmonary_valve": {
+   "names": {
+    "vi": "van thân động mạch phổi",
+    "vi_alt": [
+     "van động mạch phổi"
+    ],
+    "en": "pulmonary valve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.pulmonary_valve.r1",
+     "subject": "organ.pulmonary_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ).",
+      "en": "Try Pulling My Aorta: the order in which blood passes the valves. Tricuspid, Pulmonary, Mitral, Aortic."
+     },
+     "why": {
+      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
+      "en": "Blood passes the right side of the heart first (tricuspid, pulmonary), goes to the lungs, then passes the left side (mitral, aortic)."
+     },
+     "refers_to": [
+      "organ.pulmonary_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.pulmonary_valve.r1.vi",
+     "subject": "organ.pulmonary_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "organ.pulmonary_valve.r1",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ)."
+     },
+     "why": {
+      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ)."
+     },
+     "refers_to": [
+      "organ.pulmonary_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "organ.aortic_valve": {
+   "names": {
+    "vi": "van động mạch chủ",
+    "vi_alt": [],
+    "en": "aortic valve"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.aortic_valve.r1",
+     "subject": "organ.aortic_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": true
+     },
+     "text": {
+      "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ).",
+      "en": "Try Pulling My Aorta: the order in which blood passes the valves. Tricuspid, Pulmonary, Mitral, Aortic."
+     },
+     "why": {
+      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ).",
+      "en": "Blood passes the right side of the heart first (tricuspid, pulmonary), goes to the lungs, then passes the left side (mitral, aortic)."
+     },
+     "refers_to": [
+      "organ.aortic_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "id": "organ.aortic_valve.r1.vi",
+     "subject": "organ.aortic_valve",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi"
+     ],
+     "origin": {
+      "type": "adapted-vi",
+      "label": "Mẹo nhớ",
+      "adapted_from": "organ.aortic_valve.r1",
+      "sources": [
+       {
+        "ref": "kh-heart-valves"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“Try Pulling My Aorta” (giữ nguyên tiếng Anh): thứ tự máu đi qua các van. Tricuspid (van ba lá), Pulmonary (van thân động mạch phổi), Mitral (van hai lá), Aortic (van động mạch chủ)."
+     },
+     "why": {
+      "vi": "Máu qua tim phải trước (van ba lá, van thân động mạch phổi), lên phổi, rồi qua tim trái (van hai lá, van động mạch chủ)."
+     },
+     "refers_to": [
+      "organ.aortic_valve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {
+  "organ.right_atrium": [
+   "tma-heart-chambers",
+   "wp-atrium-heart",
+   "yhn-tim-he-bach-huyet",
+   "tma-heart-surfaces",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.left_atrium": [
+   "tma-heart-chambers",
+   "wp-atrium-heart",
+   "vtt-bai-giang-giai-phau-2026",
+   "wp-esophagus",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.right_ventricle": [
+   "tma-heart-chambers",
+   "wp-ventricle-heart",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ],
+  "organ.pericardium": [
+   "tma-pericardium",
+   "wp-pericardium",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ]
+ }
+}

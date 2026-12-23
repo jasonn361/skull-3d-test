@@ -12,7 +12,7 @@ PARTS = [     # Z-Anatomy objects; FMA... = BodyParts3D; "built": drawn there, b
     ('vein.posterior_of_left_ventricle', ["Inferior vein of left ventricle (//Posterior '')"]),
     ('vein.oblique_of_left_atrium', ['built: oblique vein of left atrium']),
 ]
-BONES = [('models/thorax_organs/organs_{level}.glb', ['organ.right_atrium', 'organ.left_atrium', 'organ.right_ventricle', 'organ.left_ventricle'])]
+BONES = [('models/thorax_heart/organs_{level}.glb', ['organ.right_atrium', 'organ.left_atrium', 'organ.right_ventricle', 'organ.left_ventricle'])]
 BUDGET = {'full': 60000, 'medium': 16000, 'low': 6500}      # (full: more than the tubes have, so nothing is thinned out)
 MIN = {'full': 200, 'medium': 120, 'low': 60}
 SOURCE = ('Z-Anatomy Startup.blend, collection "5: Cardiovascular system" (CC BY-SA 4.0): vessel centre lines and thickness; smaller branches '

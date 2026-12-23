@@ -1,5 +1,5 @@
-"""Step 10: every piece of the organ layer, at its detailed level, in the form the shared model steps read
-(tools/muscles: WORK/raw.npz and raw_report.json for run_all.sh; one work folder per member).
+"""Step 10: every piece of the chest organs, at its detailed level, in the form the shared model steps read
+(tools/muscles: WORK/raw.npz and raw_report.json for run_all.sh; one work folder per place, pieces.py).
 
 The pieces are made by the steps before this one (WORK/*.npz: heart.py + room.py, leaflets.py, airway.py,
 pericardium.py, lungs.py, thymus.py, pleura.py). Here:
@@ -30,7 +30,7 @@ from heart_vessels import Room  # noqa: E402
 from meshops import cut, decimate, no_specks, split_long  # noqa: E402
 from outlets import sharing  # noqa: E402
 from pleura import cover  # noqa: E402
-from pieces import of_member, AS_BUILT, VALVE_SHARES  # noqa: E402
+from pieces import of_place, AS_BUILT, VALVE_SHARES  # noqa: E402
 from sources import WORK as WORK_DEFAULT, LOBES, load_src, safe  # noqa: E402
 from tidy import tidy  # noqa: E402
 
@@ -124,17 +124,17 @@ def in_its_own_process(row):
 if __name__ == '__main__':
     os.makedirs(PART, exist_ok=True)
     if ONE:
-        piece(next(p for m in OUT for p in of_member(m) if p[0] == ONE))
+        piece(next(p for m in OUT for p in of_place(m) if p[0] == ONE))
         sys.exit(0)
     report = {}
     with ThreadPoolExecutor(AT_ONCE) as pool:
-        for member, folder in OUT.items():
+        for place, folder in OUT.items():
             os.makedirs(folder, exist_ok=True)
             out, rep = {}, {}
-            for pid, v, f, info in pool.map(in_its_own_process, of_member(member)):
+            for pid, v, f, info in pool.map(in_its_own_process, of_place(place)):
                 out[pid + '__v'], out[pid + '__f'], rep[pid] = v, f, info
             np.savez_compressed(os.path.join(folder, 'raw.npz'), **out)
             json.dump(rep, open(os.path.join(folder, 'raw_report.json'), 'w'), indent=1)
-            report[member] = rep
+            report[place] = rep
     json.dump(report, open(os.path.join(WORK, 'raw_report.json'), 'w'), indent=1)
     print('written', OUT)

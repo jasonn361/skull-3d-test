@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.thorax_digestive.organ_oesophagus_thoracic.function",
+   "about": "organ.oesophagus_thoracic",
+   "kind": "function",
+   "text": {
+    "vi": "Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần ngực của thực quản đi xuống trong trung thất, sau khí quản và tim, rồi chui qua cơ hoành ngang mức đốt sống ngực X.",
+    "en": "The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its thoracic part runs down through the mediastinum behind the trachea and the heart, and passes through the diaphragm at the level of the tenth thoracic vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.oesophagus_thoracic.aortic_constriction.identity",
+   "about": "organ.oesophagus_thoracic.aortic_constriction",
+   "kind": "identity",
+   "text": {
+    "vi": "Chỗ hẹp này nằm ở nơi cung động mạch chủ và phế quản chính trái bắt chéo thực quản.",
+    "en": "This narrowing lies where the aortic arch and the left main bronchus cross the oesophagus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-mieng-thuc-quan"
+    },
+    {
+     "ref": "tma-oesophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.oesophagus_thoracic.aortic_constriction.more",
+   "about": "organ.oesophagus_thoracic.aortic_constriction",
+   "kind": "relation",
+   "text": {
+    "vi": "Vật nuốt vào dễ mắc lại ở các chỗ hẹp của thực quản.",
+    "en": "Swallowed objects tend to lodge at the narrowings of the oesophagus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.oesophagus_thoracic.diaphragmatic_constriction.identity",
+   "about": "organ.oesophagus_thoracic.diaphragmatic_constriction",
+   "kind": "identity",
+   "text": {
+    "vi": "Chỗ hẹp này nằm ở nơi thực quản chui qua cơ hoành.",
+    "en": "This narrowing lies where the oesophagus passes through the diaphragm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-mieng-thuc-quan"
+    },
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.oesophagus_thoracic.diaphragmatic_constriction.more",
+   "about": "organ.oesophagus_thoracic.diaphragmatic_constriction",
+   "kind": "relation",
+   "text": {
+    "vi": "Vật nuốt vào dễ mắc lại ở các chỗ hẹp của thực quản.",
+    "en": "Swallowed objects tend to lodge at the narrowings of the oesophagus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "version": 2,
+ "section": {
+  "id": "neck_digestive"
+ },
+ "label": {
+  "vi": "Hệ tiêu hóa của cổ",
+  "en": "Digestive system of the neck"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_neck",
+   "label": {
+    "vi": "Cổ",
+    "en": "Neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "digestive",
+     "children": [
+      "organ.oesophagus_cervical"
+     ]
+    }
+   ]
+  }
+ ]
+}

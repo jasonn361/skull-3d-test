@@ -1,0 +1,29 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_lymphatic"
+ },
+ "label": {
+  "vi": "Hệ bạch huyết của lồng ngực",
+  "en": "Lymphatic system of the thorax"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_thorax",
+   "label": {
+    "vi": "Ngực",
+    "en": "Thorax"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "lymphatic",
+     "children": [
+      "organ.thymus"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,41 +1,52 @@
-"""The pieces of the chest organ layer (tools/organs): id, the member it is built into, where its geometry comes
-from, and how many triangles its detailed level keeps (the lighter levels are shared out by tools/muscles).
+"""The pieces of the chest organs (tools/organs): id, the member they are written into, where their geometry comes
+from, and how many triangles their detailed level keeps (the lighter levels are shared out by tools/muscles).
 
-member thorax_organs  the organs of the chest, a layer of the thorax region (Lồng ngực)
-member neck_organs    the neck parts of the trachea and oesophagus, a layer of the head and neck region
-                      (person, 2026-12-22: the two tubes are split at the neck border; the pieces join when both
-                      regions are shown)"""
+A member holds the organs of one body system in one region: each system is a layer of its own (person, 2026-12-23:
+"Split them into different systems please"; data.py names the systems after the textbook's chapters). The trachea and
+the oesophagus are split at the neck border (person, 2026-12-22): their pieces join when both regions are shown.
 
+The organs of one place are built together, whatever their system (one work folder, one bake: the shade one organ
+casts on the next is worked out with all of them there), and written into the members' own models at the end."""
+
+# the members, in the order of the layers, and the place their pieces are built at
+PLACE = {
+    'thorax_heart': 'thorax',            # (its own vessels: member heart_vessels, tools/vessels)
+    'thorax_lymphatic': 'thorax',
+    'thorax_respiratory': 'thorax',
+    'thorax_digestive': 'thorax',
+    'neck_respiratory': 'neck',
+    'neck_digestive': 'neck',
+}
 # (id, member, source, triangles at the detailed level)
 PIECES = [
-    ('organ.right_atrium', 'thorax', 'heart:right_atrium', 8000),
-    ('organ.left_atrium', 'thorax', 'heart:left_atrium', 8000),
-    ('organ.right_ventricle', 'thorax', 'heart:right_ventricle', 10000),
-    ('organ.left_ventricle', 'thorax', 'heart:left_ventricle', 10000),
-    ('organ.tricuspid_valve', 'thorax', 'valve:tricuspid', 13000),
-    ('organ.mitral_valve', 'thorax', 'valve:mitral', 11500),
-    ('organ.pulmonary_valve', 'thorax', 'heart:pulmonary_valve', 2400),
-    ('organ.aortic_valve', 'thorax', 'heart:aortic_valve', 2400),
-    ('organ.pericardium', 'thorax', 'pericardium:pericardium', 12000),
-    ('organ.trachea_thoracic', 'thorax', 'airway:trachea_thoracic', 6000),
-    ('organ.right_main_bronchus', 'thorax', 'airway:right_main', 4500),
-    ('organ.left_main_bronchus', 'thorax', 'airway:left_main', 4500),
-    ('organ.right_superior_lobar_bronchus', 'thorax', 'airway:right_superior', 5500),
-    ('organ.right_middle_lobar_bronchus', 'thorax', 'airway:right_middle', 3500),
-    ('organ.right_inferior_lobar_bronchus', 'thorax', 'airway:right_inferior', 7500),
-    ('organ.left_superior_lobar_bronchus', 'thorax', 'airway:left_superior', 7000),
-    ('organ.left_inferior_lobar_bronchus', 'thorax', 'airway:left_inferior', 8600),
-    ('organ.right_lung_superior_lobe', 'thorax', 'lungs:Superior lobe of right lung', 11000),
-    ('organ.right_lung_middle_lobe', 'thorax', 'lungs:Middle lobe of right lung', 11000),
-    ('organ.right_lung_inferior_lobe', 'thorax', 'lungs:Inferior lobe of right lung', 11000),
-    ('organ.left_lung_superior_lobe', 'thorax', 'lungs:Superior lobe of left lung', 11000),
-    ('organ.left_lung_inferior_lobe', 'thorax', 'lungs:Inferior lobe of left lung', 11000),
-    ('organ.pleura_r', 'thorax', 'pleura:right', 16000),
-    ('organ.pleura_l', 'thorax', 'pleura:left', 16000),
-    ('organ.oesophagus_thoracic', 'thorax', 'oesophagus:thoracic', 4000),
-    ('organ.thymus', 'thorax', 'thymus:thymus_r+thymus_l', 5000),
-    ('organ.trachea_cervical', 'neck', 'airway:trachea_cervical', 3500),
-    ('organ.oesophagus_cervical', 'neck', 'oesophagus:cervical', 1200),
+    ('organ.right_atrium', 'thorax_heart', 'heart:right_atrium', 8000),
+    ('organ.left_atrium', 'thorax_heart', 'heart:left_atrium', 8000),
+    ('organ.right_ventricle', 'thorax_heart', 'heart:right_ventricle', 10000),
+    ('organ.left_ventricle', 'thorax_heart', 'heart:left_ventricle', 10000),
+    ('organ.tricuspid_valve', 'thorax_heart', 'valve:tricuspid', 13000),
+    ('organ.mitral_valve', 'thorax_heart', 'valve:mitral', 11500),
+    ('organ.pulmonary_valve', 'thorax_heart', 'heart:pulmonary_valve', 2400),
+    ('organ.aortic_valve', 'thorax_heart', 'heart:aortic_valve', 2400),
+    ('organ.pericardium', 'thorax_heart', 'pericardium:pericardium', 12000),
+    ('organ.trachea_thoracic', 'thorax_respiratory', 'airway:trachea_thoracic', 6000),
+    ('organ.right_main_bronchus', 'thorax_respiratory', 'airway:right_main', 4500),
+    ('organ.left_main_bronchus', 'thorax_respiratory', 'airway:left_main', 4500),
+    ('organ.right_superior_lobar_bronchus', 'thorax_respiratory', 'airway:right_superior', 5500),
+    ('organ.right_middle_lobar_bronchus', 'thorax_respiratory', 'airway:right_middle', 3500),
+    ('organ.right_inferior_lobar_bronchus', 'thorax_respiratory', 'airway:right_inferior', 7500),
+    ('organ.left_superior_lobar_bronchus', 'thorax_respiratory', 'airway:left_superior', 7000),
+    ('organ.left_inferior_lobar_bronchus', 'thorax_respiratory', 'airway:left_inferior', 8600),
+    ('organ.right_lung_superior_lobe', 'thorax_respiratory', 'lungs:Superior lobe of right lung', 11000),
+    ('organ.right_lung_middle_lobe', 'thorax_respiratory', 'lungs:Middle lobe of right lung', 11000),
+    ('organ.right_lung_inferior_lobe', 'thorax_respiratory', 'lungs:Inferior lobe of right lung', 11000),
+    ('organ.left_lung_superior_lobe', 'thorax_respiratory', 'lungs:Superior lobe of left lung', 11000),
+    ('organ.left_lung_inferior_lobe', 'thorax_respiratory', 'lungs:Inferior lobe of left lung', 11000),
+    ('organ.pleura_r', 'thorax_respiratory', 'pleura:right', 16000),
+    ('organ.pleura_l', 'thorax_respiratory', 'pleura:left', 16000),
+    ('organ.oesophagus_thoracic', 'thorax_digestive', 'oesophagus:thoracic', 4000),
+    ('organ.thymus', 'thorax_lymphatic', 'thymus:thymus_r+thymus_l', 5000),
+    ('organ.trachea_cervical', 'neck_respiratory', 'airway:trachea_cervical', 3500),
+    ('organ.oesophagus_cervical', 'neck_digestive', 'oesophagus:cervical', 1200),
 ]
 # kept exactly as built (their count above only stands in for the budgets of the lighter levels): the lobes'
 # triangles are cut along the borders of the segment areas (lungs.py), which a later collapse would blur
@@ -56,16 +67,24 @@ SOURCE_NOTE = {
 }
 
 
-def of_member(member):
+def of_place(place):
     import os
     skip = [k for k in (os.environ.get('ORGANS_SKIP') or '').split(',') if k]     # (trial runs before every piece exists)
-    return [p for p in PIECES if p[1] == member and p[2].split(':')[0] not in skip]
+    return [p for p in PIECES if PLACE[p[1]] == place and p[2].split(':')[0] not in skip]
 
 
-def region_parts(member):
-    """the PARTS list tools/muscles/config.py reads (tools/muscles/regions/<member>_organ.py)"""
+def members_at(place):
+    """{member: its parts} of a place, for tools/muscles/config.py (MEMBERS) and the steps after it"""
+    out = {}
+    for pid, member, *_ in of_place(place):
+        out.setdefault(member, []).append(pid)
+    return {m: out[m] for m in PLACE if m in out}
+
+
+def region_parts(place):
+    """the PARTS list tools/muscles/config.py reads (tools/muscles/regions/<place>_organ.py)"""
     out = []
-    for pid, _, src, _ in of_member(member):
+    for pid, _, src, _ in of_place(place):
         kind, name = src.split(':', 1)
         out.append((pid, ['built:' + name + ' (' + SOURCE_NOTE[kind] + ')']))
     return out

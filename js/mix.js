@@ -1,5 +1,5 @@
 // The region and layer picker (person, 2026-12-17): the student ticks one or more regions and, apart from
-// them, the layers to show (bones, muscles, later ligaments, nerves, vessels, organs). There is no fixed
+// them, the layers to show (bones, muscles, ligaments, nerves, then the organs by body system). There is no fixed
 // entry for every combination: a choice is
 // - a registry entry when one is exactly that choice (a region on its own, the trunk view, the leg + pelvis
 //   view, the leg with its muscles: their tuned trees, ghosts and checks are kept), else
@@ -16,8 +16,12 @@
   // cartilage (the larynx: member region larynx_cartilages) comes with the bones; it has no switch of its own
   var HARD = { bone: 1, tooth: 1, cartilage: 1 };
   // the layers in the picker's order (content/layers.json ids). Teeth are not a layer (person, 2026-12-18): they
-  // come with the bones, as the skull's own group "Răng"; an old choice or address naming "tooth" reads as "bone"
-  var LAYERS = [ 'bone', 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
+  // come with the bones, as the skull's own group "Răng"; an old choice or address naming "tooth" reads as "bone".
+  // The organs have one layer for each body system (person, 2026-12-23: "Split them into different systems please"),
+  // named after the textbook's chapters; "vessel" is the cardiovascular system: the vessels, and the heart with them.
+  // A system that has its first part gets its id here, in js/tree.js LAYER_ORDER, js/viewer.js SOFT_LAYERS and
+  // js/main.js (SKIP_NAMES, LAYER_DOT), and its names in content/layers.json and LAYER_NAMES below
+  var LAYERS = [ 'bone', 'muscle', 'ligament', 'nerve', 'vessel', 'lymphatic', 'respiratory', 'digestive' ];
 
   function regions( reg ) { return ( reg && reg.regions ) || []; }
   function byId( reg, id ) { var rs = regions( reg ); for ( var i = 0; i < rs.length; i ++ ) if ( rs[ i ].id === id ) return rs[ i ]; return null; }
@@ -167,7 +171,9 @@
   // The registry entry of a mix id (null when the id names no choice that can be shown). Everything is taken
   // from its members and from the entries already made for part of it: the trees that show a shared bone once
   // (the leg + pelvis view's), the ghost of the same bones, the muscles' actions.
-  var LAYER_NAMES = { muscle: { vi: 'Cơ', en: 'Muscles' }, ligament: { vi: 'Dây chằng', en: 'Ligaments' }, nerve: { vi: 'Thần kinh', en: 'Nerves' }, vessel: { vi: 'Mạch máu', en: 'Vessels' }, organ: { vi: 'Tạng và tuyến', en: 'Organs and glands' } };
+  var LAYER_NAMES = { muscle: { vi: 'Cơ', en: 'Muscles' }, ligament: { vi: 'Dây chằng', en: 'Ligaments' }, nerve: { vi: 'Thần kinh', en: 'Nerves' },
+    vessel: { vi: 'Hệ tim mạch', en: 'Cardiovascular system' }, lymphatic: { vi: 'Hệ bạch huyết', en: 'Lymphatic system' },
+    respiratory: { vi: 'Hệ hô hấp', en: 'Respiratory system' }, digestive: { vi: 'Hệ tiêu hóa', en: 'Digestive system' } };
   function synth( reg, id ) {
     var p = parse( id );
     if ( ! p ) return null;

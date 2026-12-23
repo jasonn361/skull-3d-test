@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.neck_digestive.organ_oesophagus_cervical.function",
+   "about": "organ.oesophagus_cervical",
+   "kind": "function",
+   "text": {
+    "vi": "Thực quản là ống cơ đưa thức ăn từ hầu xuống dạ dày nhờ các sóng nhu động; phần cổ của thực quản tiếp theo hầu ở ngang mức sụn nhẫn (đốt sống cổ VI) và nằm sau khí quản.",
+    "en": "The oesophagus is a muscular tube that carries food from the pharynx to the stomach by waves of peristalsis; its cervical part continues the pharynx at the level of the cricoid cartilage (sixth cervical vertebra) and lies behind the trachea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.oesophagus_cervical.cricoid_constriction.identity",
+   "about": "organ.oesophagus_cervical.cricoid_constriction",
+   "kind": "identity",
+   "text": {
+    "vi": "Chỗ hẹp này nằm ở đầu trên của thực quản, ngang mức sụn nhẫn.",
+    "en": "This narrowing lies at the upper end of the oesophagus, level with the cricoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-mieng-thuc-quan"
+    },
+    {
+     "ref": "tma-oesophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.oesophagus_cervical.cricoid_constriction.more",
+   "about": "organ.oesophagus_cervical.cricoid_constriction",
+   "kind": "relation",
+   "text": {
+    "vi": "Vật nuốt vào dễ mắc lại ở các chỗ hẹp của thực quản.",
+    "en": "Swallowed objects tend to lodge at the narrowings of the oesophagus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  }
+ ]
+}

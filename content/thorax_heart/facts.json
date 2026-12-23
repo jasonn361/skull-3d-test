@@ -1,0 +1,1252 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.thorax_heart.organ_right_atrium.function",
+   "about": "organ.right_atrium",
+   "kind": "function",
+   "text": {
+    "vi": "Tâm nhĩ phải nhận máu ít oxy từ tĩnh mạch chủ trên, tĩnh mạch chủ dưới và xoang tĩnh mạch vành, rồi đẩy máu qua lỗ nhĩ thất phải (có van ba lá) xuống tâm thất phải.",
+    "en": "The right atrium receives oxygen-poor blood from the superior vena cava, the inferior vena cava and the coronary sinus, and passes it through the right atrioventricular orifice (guarded by the tricuspid valve) into the right ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-atrium-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_left_atrium.function",
+   "about": "organ.left_atrium",
+   "kind": "function",
+   "text": {
+    "vi": "Tâm nhĩ trái nhận máu giàu oxy từ bốn tĩnh mạch phổi, rồi đẩy máu qua lỗ nhĩ thất trái (có van hai lá) xuống tâm thất trái.",
+    "en": "The left atrium receives oxygen-rich blood from the four pulmonary veins and passes it through the left atrioventricular orifice (guarded by the mitral valve) into the left ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-atrium-heart"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_right_ventricle.function",
+   "about": "organ.right_ventricle",
+   "kind": "function",
+   "text": {
+    "vi": "Tâm thất phải nhận máu từ tâm nhĩ phải rồi bơm máu qua lỗ động mạch phổi (có van thân động mạch phổi) vào thân động mạch phổi để lên phổi.",
+    "en": "The right ventricle receives blood from the right atrium and pumps it through the pulmonary orifice (guarded by the pulmonary valve) into the pulmonary trunk, on its way to the lungs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-ventricle-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_left_ventricle.function",
+   "about": "organ.left_ventricle",
+   "kind": "function",
+   "text": {
+    "vi": "Tâm thất trái nhận máu giàu oxy từ tâm nhĩ trái rồi bơm máu qua lỗ động mạch chủ (có van động mạch chủ) vào động mạch chủ để đi nuôi cơ thể.",
+    "en": "The left ventricle receives oxygen-rich blood from the left atrium and pumps it through the aortic orifice (guarded by the aortic valve) into the aorta, which carries it to the body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-ventricle-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_left_ventricle.wall",
+   "about": "organ.left_ventricle",
+   "kind": "identity",
+   "text": {
+    "vi": "Thành tâm thất trái dày hơn thành tâm thất phải.",
+    "en": "The wall of the left ventricle is thicker than that of the right ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-ventricle-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_tricuspid_valve.function",
+   "about": "organ.tricuspid_valve",
+   "kind": "function",
+   "text": {
+    "vi": "Van ba lá đậy lỗ nhĩ thất phải: van mở cho máu từ tâm nhĩ phải xuống tâm thất phải và đóng lại khi tâm thất co, không cho máu trào ngược lên tâm nhĩ phải.",
+    "en": "The tricuspid valve guards the right atrioventricular orifice: it opens to let blood pass from the right atrium into the right ventricle and closes when the ventricle contracts, so that blood cannot flow back into the right atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-tricuspid-valve"
+    },
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_tricuspid_valve.cusps",
+   "about": "organ.tricuspid_valve",
+   "kind": "identity",
+   "text": {
+    "vi": "Van ba lá có ba lá van: lá trước, lá sau và lá vách.",
+    "en": "The tricuspid valve has three cusps: anterior, posterior and septal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_mitral_valve.function",
+   "about": "organ.mitral_valve",
+   "kind": "function",
+   "text": {
+    "vi": "Van hai lá đậy lỗ nhĩ thất trái: van mở cho máu từ tâm nhĩ trái xuống tâm thất trái và đóng lại khi tâm thất co, không cho máu trào ngược lên tâm nhĩ trái.",
+    "en": "The mitral valve guards the left atrioventricular orifice: it opens to let blood pass from the left atrium into the left ventricle and closes when the ventricle contracts, so that blood cannot flow back into the left atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-mitral-valve"
+    },
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_mitral_valve.cusps",
+   "about": "organ.mitral_valve",
+   "kind": "identity",
+   "text": {
+    "vi": "Van hai lá có hai lá van: lá trước và lá sau.",
+    "en": "The mitral valve has two cusps: anterior and posterior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_pulmonary_valve.function",
+   "about": "organ.pulmonary_valve",
+   "kind": "function",
+   "text": {
+    "vi": "Van thân động mạch phổi nằm ở lỗ động mạch phổi, giữa tâm thất phải và thân động mạch phổi: van mở khi tâm thất phải co và đóng lại khi tâm thất giãn, không cho máu chảy ngược về tâm thất.",
+    "en": "The pulmonary valve lies at the pulmonary orifice, between the right ventricle and the pulmonary trunk: it opens when the right ventricle contracts and closes when the ventricle relaxes, so that blood cannot flow back into the ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-pulmonary-valve"
+    },
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_pulmonary_valve.cusps",
+   "about": "organ.pulmonary_valve",
+   "kind": "identity",
+   "text": {
+    "vi": "Van gồm ba van bán nguyệt: trước, phải và trái.",
+    "en": "It is made of three semilunar cusps: anterior, right and left."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_aortic_valve.function",
+   "about": "organ.aortic_valve",
+   "kind": "function",
+   "text": {
+    "vi": "Van động mạch chủ nằm ở lỗ động mạch chủ, giữa tâm thất trái và động mạch chủ lên: van mở khi tâm thất trái co và đóng lại khi tâm thất giãn, không cho máu chảy ngược về tâm thất.",
+    "en": "The aortic valve lies at the aortic orifice, between the left ventricle and the ascending aorta: it opens when the left ventricle contracts and closes when the ventricle relaxes, so that blood cannot flow back into the ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-aortic-valve"
+    },
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_aortic_valve.cusps",
+   "about": "organ.aortic_valve",
+   "kind": "identity",
+   "text": {
+    "vi": "Van gồm ba van bán nguyệt: sau, phải và trái.",
+    "en": "It is made of three semilunar cusps: posterior, right and left."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_pericardium.function",
+   "about": "organ.pericardium",
+   "kind": "function",
+   "text": {
+    "vi": "Ngoại tâm mạc là túi sợi và thanh mạc bọc quanh tim và gốc các mạch máu lớn; nó giữ tim tại chỗ trong trung thất, không cho tim giãn quá mức, và lớp dịch mỏng trong túi giúp tim co bóp trơn tru.",
+    "en": "The pericardium is a fibrous and serous sac around the heart and the roots of the great vessels; it holds the heart in place in the mediastinum, keeps it from overfilling, and the thin film of fluid inside lets the heart beat with little friction."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-pericardium"
+    },
+    {
+     "ref": "wp-pericardium"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_left_atrium.next_to_oesophagus",
+   "about": "organ.left_atrium",
+   "kind": "relation",
+   "text": {
+    "vi": "Thực quản nằm ngay sau tâm nhĩ trái.",
+    "en": "The oesophagus lies directly behind the left atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.organ_right_atrium.next_to_right_lung",
+   "about": "organ.right_atrium",
+   "kind": "relation",
+   "text": {
+    "vi": "Tâm nhĩ phải áp vào mặt trung thất của phổi phải.",
+    "en": "The right atrium lies against the mediastinal surface of the right lung."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.o_heart",
+   "about": "o_heart",
+   "kind": "identity",
+   "text": {
+    "vi": "Tim có bốn buồng: hai tâm nhĩ nhận máu về tim và hai tâm thất bơm máu vào động mạch chủ và thân động mạch phổi.",
+    "en": "The heart has four chambers: two atria that receive the blood returning to the heart and two ventricles that pump it into the aorta and the pulmonary trunk."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-atrium-heart"
+    },
+    {
+     "ref": "wp-ventricle-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.o_ventricles",
+   "about": "o_ventricles",
+   "kind": "identity",
+   "text": {
+    "vi": "Các tâm thất nhận máu từ các tâm nhĩ và bơm máu vào các động mạch lớn: tâm thất trái vào động mạch chủ, tâm thất phải vào thân động mạch phổi.",
+    "en": "The ventricles receive blood from the atria and pump it into the great arteries: the left ventricle into the aorta, the right ventricle into the pulmonary trunk."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-ventricle-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.o_atria",
+   "about": "o_atria",
+   "kind": "identity",
+   "text": {
+    "vi": "Các tâm nhĩ nhận máu trở về tim rồi đẩy máu xuống các tâm thất.",
+    "en": "The atria receive the blood returning to the heart and pass it on to the ventricles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "wp-atrium-heart"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_heart.o_valve_orifices",
+   "about": "o_valve_orifices",
+   "kind": "identity",
+   "text": {
+    "vi": "Tim có bốn van giữ cho máu chỉ chảy theo một chiều: hai van nhĩ thất (van ba lá, van hai lá) và hai van ở gốc động mạch (van thân động mạch phổi, van động mạch chủ).",
+    "en": "The heart has four valves that keep the blood flowing in one direction only: two atrioventricular valves (tricuspid and mitral) and two valves at the roots of the arteries (pulmonary and aortic)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-heart-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.sternocostal_surface.identity",
+   "about": "organ.heart.sternocostal_surface",
+   "kind": "identity",
+   "text": {
+    "vi": "Mặt ức sườn của tim hướng ra trước, nằm sau xương ức và các sụn sườn; phần lớn mặt này là tâm thất phải.",
+    "en": "The sternocostal surface of the heart faces forward, behind the sternum and the costal cartilages; most of it is the right ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.diaphragmatic_surface.identity",
+   "about": "organ.heart.diaphragmatic_surface",
+   "kind": "identity",
+   "text": {
+    "vi": "Mặt hoành của tim hướng xuống dưới, nằm trên cơ hoành.",
+    "en": "The diaphragmatic surface of the heart faces down and lies on the diaphragm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.diaphragmatic_surface.more",
+   "about": "organ.heart.diaphragmatic_surface",
+   "kind": "relation",
+   "text": {
+    "vi": "Rãnh vành chia mặt này thành phần tâm nhĩ hẹp và phần tâm thất rộng hơn.",
+    "en": "The coronary sulcus divides it into a narrow atrial part and a wider ventricular part."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.left_pulmonary_surface.identity",
+   "about": "organ.heart.left_pulmonary_surface",
+   "kind": "identity",
+   "text": {
+    "vi": "Mặt phổi của tim hướng sang trái, áp vào phổi trái; mặt này do tâm thất trái và tiểu nhĩ trái tạo nên.",
+    "en": "The left pulmonary surface of the heart faces left, against the left lung; it is formed by the left ventricle and the left auricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.base.identity",
+   "about": "organ.heart.base",
+   "kind": "identity",
+   "text": {
+    "vi": "Đáy tim hướng ra sau và sang phải, do mặt sau của hai tâm nhĩ tạo nên.",
+    "en": "The base of the heart faces backward and to the right, and is formed by the back of the two atria."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.apex.identity",
+   "about": "organ.heart.apex",
+   "kind": "identity",
+   "text": {
+    "vi": "Đỉnh tim hướng ra trước và sang trái, nằm ngay sau thành ngực ở ngang khoang gian sườn 5 bên trái.",
+    "en": "The apex of the heart points forward and to the left, and lies just behind the chest wall level with the fifth left intercostal space."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.apical_notch.identity",
+   "about": "organ.heart.apical_notch",
+   "kind": "identity",
+   "text": {
+    "vi": "Khuyết đỉnh tim nằm ở bên phải đỉnh tim, là nơi rãnh gian thất trước và rãnh gian thất sau gặp nhau.",
+    "en": "The notch of the cardiac apex lies to the right of the apex, where the anterior and the posterior interventricular sulci meet."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-anterior-interventricular-sulcus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.coronary_sulcus.identity",
+   "about": "organ.heart.coronary_sulcus",
+   "kind": "identity",
+   "text": {
+    "vi": "Rãnh vành chạy vòng quanh tim, ngăn cách các tâm nhĩ với các tâm thất.",
+    "en": "The coronary sulcus runs around the heart and separates the atria from the ventricles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-coronary-sulcus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.coronary_sulcus.more",
+   "about": "organ.heart.coronary_sulcus",
+   "kind": "relation",
+   "text": {
+    "vi": "Trong rãnh vành có động mạch vành phải, nhánh mũ của động mạch vành trái và xoang tĩnh mạch vành.",
+    "en": "It holds the right coronary artery, the circumflex branch of the left coronary artery and the coronary sinus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.anterior_interventricular_sulcus.identity",
+   "about": "organ.heart.anterior_interventricular_sulcus",
+   "kind": "identity",
+   "text": {
+    "vi": "Rãnh gian thất trước chạy trên mặt ức sườn của tim, ngăn cách tâm thất phải với tâm thất trái.",
+    "en": "The anterior interventricular sulcus runs on the sternocostal surface of the heart and separates the right ventricle from the left ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.anterior_interventricular_sulcus.more",
+   "about": "organ.heart.anterior_interventricular_sulcus",
+   "kind": "relation",
+   "text": {
+    "vi": "Trong rãnh có nhánh gian thất trước của động mạch vành trái và tĩnh mạch vành lớn.",
+    "en": "It holds the anterior interventricular branch of the left coronary artery and the great cardiac vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.posterior_interventricular_sulcus.identity",
+   "about": "organ.heart.posterior_interventricular_sulcus",
+   "kind": "identity",
+   "text": {
+    "vi": "Rãnh gian thất sau chạy trên mặt hoành của tim, ngăn cách tâm thất phải với tâm thất trái.",
+    "en": "The posterior interventricular sulcus runs on the diaphragmatic surface of the heart and separates the right ventricle from the left ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.posterior_interventricular_sulcus.more",
+   "about": "organ.heart.posterior_interventricular_sulcus",
+   "kind": "relation",
+   "text": {
+    "vi": "Trong rãnh có nhánh gian thất sau của động mạch vành phải và tĩnh mạch tim giữa.",
+    "en": "It holds the posterior interventricular branch of the right coronary artery and the middle cardiac vein."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.interatrial_sulcus.identity",
+   "about": "organ.heart.interatrial_sulcus",
+   "kind": "identity",
+   "text": {
+    "vi": "Rãnh gian nhĩ chạy dọc trên đáy tim, ngăn cách tâm nhĩ phải với tâm nhĩ trái.",
+    "en": "The interatrial groove runs down the base of the heart and separates the right atrium from the left atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_atrium.auricle.identity",
+   "about": "organ.right_atrium.auricle",
+   "kind": "identity",
+   "text": {
+    "vi": "Tiểu nhĩ phải là một túi cơ nhô ra trước từ tâm nhĩ phải.",
+    "en": "The right auricle is a muscular pouch that projects forward from the right atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_atrium.sulcus_terminalis.identity",
+   "about": "organ.right_atrium.sulcus_terminalis",
+   "kind": "identity",
+   "text": {
+    "vi": "Rãnh tận cùng nằm ở mặt ngoài của tâm nhĩ phải, ứng với mào tận cùng ở mặt trong.",
+    "en": "The sulcus terminalis lies on the outside of the right atrium and matches the crista terminalis on the inside."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-crista-terminalis"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_atrium.opening_superior_vena_cava.identity",
+   "about": "organ.right_atrium.opening_superior_vena_cava",
+   "kind": "identity",
+   "text": {
+    "vi": "Tĩnh mạch chủ trên đổ vào tâm nhĩ phải qua lỗ này, ở phía trên của tâm nhĩ.",
+    "en": "The superior vena cava opens into the right atrium here, at the top of the atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_atrium.opening_inferior_vena_cava.identity",
+   "about": "organ.right_atrium.opening_inferior_vena_cava",
+   "kind": "identity",
+   "text": {
+    "vi": "Tĩnh mạch chủ dưới đổ vào tâm nhĩ phải qua lỗ này, ở phía dưới của tâm nhĩ.",
+    "en": "The inferior vena cava opens into the right atrium here, at the bottom of the atrium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.left_atrium.auricle.identity",
+   "about": "organ.left_atrium.auricle",
+   "kind": "identity",
+   "text": {
+    "vi": "Tiểu nhĩ trái nhô ra trước từ tâm nhĩ trái và ôm lấy phần gốc của thân động mạch phổi.",
+    "en": "The left auricle projects forward from the left atrium and overlaps the root of the pulmonary trunk."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.left_atrium.openings_pulmonary_veins.identity",
+   "about": "organ.left_atrium.openings_pulmonary_veins",
+   "kind": "identity",
+   "text": {
+    "vi": "Bốn tĩnh mạch phổi đổ vào tâm nhĩ trái qua các lỗ này, mỗi bên có hai lỗ.",
+    "en": "The four pulmonary veins open into the left atrium here, two on each side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_ventricle.conus_arteriosus.identity",
+   "about": "organ.right_ventricle.conus_arteriosus",
+   "kind": "identity",
+   "text": {
+    "vi": "Nón động mạch là phần tâm thất phải thu hẹp dần về phía lỗ thân động mạch phổi.",
+    "en": "The conus arteriosus is the part of the right ventricle that narrows toward the opening of the pulmonary trunk."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_ventricle.opening_pulmonary_trunk.identity",
+   "about": "organ.right_ventricle.opening_pulmonary_trunk",
+   "kind": "identity",
+   "text": {
+    "vi": "Lỗ thân động mạch phổi dẫn từ tâm thất phải vào thân động mạch phổi, có van thân động mạch phổi đậy.",
+    "en": "The opening of the pulmonary trunk leads from the right ventricle into the pulmonary trunk and is closed by the pulmonary valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.right_ventricle.right_atrioventricular_orifice.identity",
+   "about": "organ.right_ventricle.right_atrioventricular_orifice",
+   "kind": "identity",
+   "text": {
+    "vi": "Lỗ nhĩ thất phải thông tâm nhĩ phải với tâm thất phải, có van ba lá đậy.",
+    "en": "The right atrioventricular orifice joins the right atrium to the right ventricle and is closed by the tricuspid valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.left_ventricle.aortic_orifice.identity",
+   "about": "organ.left_ventricle.aortic_orifice",
+   "kind": "identity",
+   "text": {
+    "vi": "Lỗ động mạch chủ dẫn từ tâm thất trái vào động mạch chủ lên, có van động mạch chủ đậy.",
+    "en": "The aortic orifice leads from the left ventricle into the ascending aorta and is closed by the aortic valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.left_ventricle.left_atrioventricular_orifice.identity",
+   "about": "organ.left_ventricle.left_atrioventricular_orifice",
+   "kind": "identity",
+   "text": {
+    "vi": "Lỗ nhĩ thất trái thông tâm nhĩ trái với tâm thất trái, có van hai lá đậy.",
+    "en": "The left atrioventricular orifice joins the left atrium to the left ventricle and is closed by the mitral valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-chambers"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.tricuspid_valve.anterior_leaflet.identity",
+   "about": "organ.tricuspid_valve.anterior_leaflet",
+   "kind": "identity",
+   "text": {
+    "vi": "Lá trước là một trong ba lá của van ba lá và thường là lá lớn nhất.",
+    "en": "The anterior leaflet is one of the three leaflets of the tricuspid valve, and usually the largest."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-heart-valves"
+    },
+    {
+     "ref": "umn-cardiac-valve-nomenclature"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.tricuspid_valve.posterior_leaflet.identity",
+   "about": "organ.tricuspid_valve.posterior_leaflet",
+   "kind": "identity",
+   "text": {
+    "vi": "Lá sau là một trong ba lá của van ba lá; các thừng gân nối bờ tự do của lá với các cơ nhú của tâm thất phải.",
+    "en": "The posterior leaflet is one of the three leaflets of the tricuspid valve; tendinous cords tie its free edge to the papillary muscles of the right ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-tricuspid-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.tricuspid_valve.septal_leaflet.identity",
+   "about": "organ.tricuspid_valve.septal_leaflet",
+   "kind": "identity",
+   "text": {
+    "vi": "Lá vách là lá của van ba lá nằm về phía vách gian thất.",
+    "en": "The septal leaflet is the leaflet of the tricuspid valve that lies on the side of the interventricular septum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.mitral_valve.anterior_leaflet.identity",
+   "about": "organ.mitral_valve.anterior_leaflet",
+   "kind": "identity",
+   "text": {
+    "vi": "Lá trước là lá của van hai lá nằm về phía lỗ động mạch chủ.",
+    "en": "The anterior leaflet is the leaflet of the mitral valve that lies on the side of the aortic orifice."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-mitral-valve"
+    },
+    {
+     "ref": "kh-heart-valves"
+    },
+    {
+     "ref": "umn-cardiac-valve-nomenclature"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.mitral_valve.posterior_leaflet.identity",
+   "about": "organ.mitral_valve.posterior_leaflet",
+   "kind": "identity",
+   "text": {
+    "vi": "Lá sau là lá của van hai lá nằm về phía thành ngoài của tâm thất trái.",
+    "en": "The posterior leaflet is the leaflet of the mitral valve that lies on the side of the outer wall of the left ventricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "umn-cardiac-valve-nomenclature"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.tendinous_cords.identity",
+   "about": "organ.heart.tendinous_cords",
+   "kind": "identity",
+   "text": {
+    "vi": "Các thừng gân nối các lá van ba lá và van hai lá với các cơ nhú của tâm thất.",
+    "en": "The tendinous cords tie the leaflets of the tricuspid and the mitral valve to the papillary muscles of the ventricles."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    },
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-chordae-tendineae"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.tendinous_cords.more",
+   "about": "organ.heart.tendinous_cords",
+   "kind": "relation",
+   "text": {
+    "vi": "Các thừng gân giữ cho lá van không lật lên tâm nhĩ khi tâm thất co.",
+    "en": "They keep the leaflets from turning up into the atrium when the ventricle contracts."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-chordae-tendineae"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.pulmonary_valve.anterior_cusp.identity",
+   "about": "organ.pulmonary_valve.anterior_cusp",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là van bán nguyệt nằm phía trước trong ba van bán nguyệt của van thân động mạch phổi.",
+    "en": "This is the front one of the three semilunar cusps of the pulmonary valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.pulmonary_valve.right_cusp.identity",
+   "about": "organ.pulmonary_valve.right_cusp",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là van bán nguyệt nằm bên phải trong ba van bán nguyệt của van thân động mạch phổi.",
+    "en": "This is the right one of the three semilunar cusps of the pulmonary valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.pulmonary_valve.left_cusp.identity",
+   "about": "organ.pulmonary_valve.left_cusp",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là van bán nguyệt nằm bên trái trong ba van bán nguyệt của van thân động mạch phổi.",
+    "en": "This is the left one of the three semilunar cusps of the pulmonary valve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.aortic_valve.right_cusp.identity",
+   "about": "organ.aortic_valve.right_cusp",
+   "kind": "identity",
+   "text": {
+    "vi": "Động mạch vành phải tách ra ngay phía trên van bán nguyệt này.",
+    "en": "The right coronary artery arises just above this cusp."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.aortic_valve.left_cusp.identity",
+   "about": "organ.aortic_valve.left_cusp",
+   "kind": "identity",
+   "text": {
+    "vi": "Động mạch vành trái tách ra ngay phía trên van bán nguyệt này.",
+    "en": "The left coronary artery arises just above this cusp."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.aortic_valve.posterior_cusp.identity",
+   "about": "organ.aortic_valve.posterior_cusp",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là van bán nguyệt duy nhất của van động mạch chủ không có động mạch vành tách ra ở phía trên.",
+    "en": "This is the only cusp of the aortic valve with no coronary artery arising above it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-heart-valves"
+    },
+    {
+     "ref": "wp-aortic-valve"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.heart.semilunar_nodules.identity",
+   "about": "organ.heart.semilunar_nodules",
+   "kind": "identity",
+   "text": {
+    "vi": "Cục van bán nguyệt là chỗ dày lên ở giữa bờ tự do của mỗi van bán nguyệt.",
+    "en": "The nodule of a semilunar cusp is the thickening in the middle of its free edge."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-valves"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.pericardium.fibrous_pericardium.identity",
+   "about": "organ.pericardium.fibrous_pericardium",
+   "kind": "identity",
+   "text": {
+    "vi": "Ngoại tâm mạc sợi là lớp ngoài, dày và chắc, của ngoại tâm mạc; lớp này dính vào cơ hoành và liên tiếp với lớp áo ngoài của các mạch máu lớn.",
+    "en": "The fibrous pericardium is the thick, tough outer layer of the pericardium; it is joined to the diaphragm and runs on into the outer coat of the great vessels."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-pericardium"
+    },
+    {
+     "ref": "yhn-tim-he-bach-huyet"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.pericardium.transverse_sinus.identity",
+   "about": "organ.pericardium.transverse_sinus",
+   "kind": "identity",
+   "text": {
+    "vi": "Xoang ngang ngoại tâm mạc là khe nằm sau động mạch chủ lên và thân động mạch phổi, trước tĩnh mạch chủ trên.",
+    "en": "The transverse pericardial sinus is the passage behind the ascending aorta and the pulmonary trunk and in front of the superior vena cava."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-heart-surfaces"
+    },
+    {
+     "ref": "wp-pericardial-sinus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.pericardium.oblique_sinus.identity",
+   "about": "organ.pericardium.oblique_sinus",
+   "kind": "identity",
+   "text": {
+    "vi": "Xoang chếch ngoại tâm mạc là túi cùng nằm sau tâm nhĩ trái, giữa các tĩnh mạch phổi phải và trái.",
+    "en": "The oblique pericardial sinus is the blind pocket behind the left atrium, between the right and the left pulmonary veins."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-pericardial-sinus"
+    }
+   ]
+  }
+ ]
+}

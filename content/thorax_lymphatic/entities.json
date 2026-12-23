@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "pack": "thorax_lymphatic",
+ "about": "The lymphatic system of the thorax (tools/organs/build_content.py thorax_lymphatic).",
+ "entities": [
+  {
+   "id": "organ.thymus",
+   "layer": "organ",
+   "names": {
+    "vi": "tuyến ức",
+    "en": "thymus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "manubrium",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "cán ức",
+    "en": "manubrium"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.pericardium",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "ngoại tâm mạc",
+    "en": "pericardium"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

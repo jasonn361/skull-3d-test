@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "section": "thorax_digestive",
+  "units": "m",
+  "frame": "manifest",
+  "landmarks": [
+    {"id": "organ.oesophagus_thoracic.aortic_constriction", "card": "organ.oesophagus_thoracic.aortic_constriction", "part": "organ.oesophagus_thoracic", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [-0.00011, 1.36381, -0.02858], "n": [0.0, 0.0, -1.0], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "organ.oesophagus_thoracic.diaphragmatic_constriction", "card": "organ.oesophagus_thoracic.diaphragmatic_constriction", "part": "organ.oesophagus_thoracic", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00254, 1.22025, 0.01213], "n": [0.0, 0.0, 1.0], "lod_gap_mm": {"medium": 0.0, "low": 0.0}}
+  ]
+}

@@ -39,10 +39,12 @@ import sdf  # noqa: E402
 import borders  # noqa: E402
 from meshops import tube_mesh  # noqa: E402
 from landmark_data import ROWS, RA, LA, RV, LV, TV, MV, PV, AV, RS, RM, RI, LS, LI  # noqa: E402
+from pieces import PIECES, members_at  # noqa: E402
 from sources import WORK as WORK_DEFAULT, load_src, safe, AORTIC, PULMONARY  # noqa: E402
 
 TAG = 'made by tools/organs/landmarks.py'
 MM = 0.001
+MEMBER = {p[0]: p[1] for p in PIECES}      # the member region (body system) a part is written into
 VEINS = {RA: ('Superior vena cava', 'Inferior vena cava (thoracic part)'),
          LA: ('Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Left superior pulmonary vein', 'Left inferior pulmonary vein')}
 WORK = os.environ.get('ORGANS_WORK') or WORK_DEFAULT
@@ -57,9 +59,9 @@ def log(*a):
 class Part:
     """A part at its detailed level; its fields live on the welded points (v, n), `corner` leads back to the model's"""
 
-    def __init__(self, rid, pid, shape=None):
-        m = SL.meshes(rid, 'full')[pid] if shape is None else dict(zip('vf', shape))
-        self.rid, self.id = rid, pid
+    def __init__(self, pid, shape=None):
+        self.rid, self.id = MEMBER[pid], pid
+        m = SL.meshes(self.rid, 'full')[pid] if shape is None else dict(zip('vf', shape))
         _, first, self.corner = np.unique(m['v'].round(6), axis=0, return_index=True, return_inverse=True)
         self.corner = self.corner.reshape(-1)
         self.v = m['v'][first]
@@ -193,15 +195,14 @@ def arc(a):
 
 # ------------------------------------------------------------------------------------------------ what lies round it
 class Round:
-    """the member's parts and everything the rules ask for, made when first asked for"""
+    """the parts, of whatever system, and everything the rules ask for, made when first asked for"""
 
-    def __init__(self, rid, shapes=None):
-        self.rid = rid
-        self._part, self._keep = {p: Part(rid, p, s) for p, s in (shapes or {}).items()}, {}
+    def __init__(self, shapes=None):
+        self._part, self._keep = {p: Part(p, s) for p, s in (shapes or {}).items()}, {}
 
     def part(self, pid):
         if pid not in self._part:
-            self._part[pid] = Part(self.rid, pid)
+            self._part[pid] = Part(pid)
         return self._part[pid]
 
     def kept(self, key, make):
@@ -1117,10 +1118,10 @@ def scaled(p, by_level):
     return out
 
 
-def fields(R, member, only=None, trial=False):
+def fields(R, place, only=None, trial=False):
     """every row's field on each of its parts: [(row, part, field), ...]"""
     out = []
-    for row in ROWS[member]:
+    for row in ROWS[place]:
         if only and only not in row[0]:
             continue
         cid, parts, rule = row[0], row[1], row[8]
@@ -1207,14 +1208,23 @@ def seen_from(R, p, field):
     return mid[m][np.linalg.norm(off_, axis=1).argmin()], d
 
 
-def main(member, only=None, dump=None):
-    rid = member + '_organs'
-    R = Round(rid)
-    found = fields(R, member, only, trial=bool(only or dump))
+def main(place, only=None, dump=None):
+    R = Round()
+    found = fields(R, place, only, trial=bool(only or dump))
     if dump:
         np.savez_compressed(dump, **{f'{row[0]}@{p.id}': f[p.corner].astype(np.float32) for row, p, f in found})
     if only or dump:
         return
+    found = [(*x, colour) for x, colour in zip(found, colours(found))]
+    for row, *_ in found:                                                        # (a landmark is one member's own)
+        if len({MEMBER[q] for q in ([row[1]] if isinstance(row[1], str) else row[1])}) != 1:
+            raise SystemExit(f'{row[0]}: its parts belong to several body systems')
+    for rid in members_at(place):
+        write_member(R, rid, [x for x in found if x[1].rid == rid], place)
+
+
+def write_member(R, rid, found, place):
+    """one member's landmarks, their areas and their cards"""
     reg = SL.REG[rid]; folder = os.path.dirname(reg['manifest']); man = SL.read(reg['manifest'])
     Cf = SL.read(f'content/{rid}/cards.json'); Cf['cards'] = [c for c in Cf['cards'] if c.get('source') != TAG]
     own = {c['id']: c for c in Cf['cards']}
@@ -1223,7 +1233,7 @@ def main(member, only=None, dump=None):
     L['landmarks'] = [l for l in L['landmarks'] if l.get('source_label') != TAG]
     G['marks'] = {}
     cards = {}
-    for (row, p, f), colour in zip(found, colours(found)):
+    for row, p, f, colour in found:
         cid, parts, vi, alt, en, en_alt, la, depth, rule, opt = row
         mark, pn = SL.store(rid, p.id, scaled(p, levels(p, f)), colour)
         if mark is None:
@@ -1252,7 +1262,7 @@ def main(member, only=None, dump=None):
     Cf['cards'] += list(cards.values())
     SL.write_landmarks(L, os.path.join(folder, 'landmarks.json'))
     SL.write(G, os.path.join(folder, 'landmark_regions.json'))
-    if member == 'neck':                                                         # (the skull reads one regions file per level; its layers' members too)
+    if place == 'neck':                                                          # (the skull reads one regions file per level; its layers' members too)
         for lv in SL.LEVELS:
             SL.write(dict(G, level=lv), os.path.join(folder, f'landmark_regions_{lv}.json'))
     SL.write(Cf, f'content/{rid}/cards.json')

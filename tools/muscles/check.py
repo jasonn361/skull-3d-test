@@ -6,8 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import PARTS
 args = [a for a in sys.argv[1:] if not a.startswith('-')]
 ROOT = args[0] if args else os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
-ids = [p for p, _ in PARTS]; fail = []
-from config import DIR, STEM, MAT, BONES, bone_file
+fail = []
+from config import MEMBERS, STEM, MAT, BONES, bone_file
 
 
 def sense(v, f, n):
@@ -33,8 +33,9 @@ b = [x for path, wanted in (bone_file(f, 'full') for f in BONES) for x in load(o
 bv = np.concatenate([np.asarray(g.vertices) for _, g in b])
 s = [sense(np.asarray(g.vertices, float), np.asarray(g.faces), np.asarray(g.vertex_normals)) for n, g in b if n in ('femur_r', 'tibia_r')]
 print('bones: bbox', bv.min(0).round(4).tolist(), bv.max(0).round(4).tolist(), '| femur, tibia (volume, away, normal agreement):', np.round(s, 4).tolist())
-for level in ('low', 'medium', 'full'):
-    path = os.path.join(ROOT, f'models/{DIR}/{STEM}_{level}.glb')
+for folder, level in [(m, lv) for m in MEMBERS for lv in ('low', 'medium', 'full')]:
+    ids = MEMBERS[folder]
+    path = os.path.join(ROOT, f'models/{folder}/{STEM}_{level}.glb')
     gj = json.loads(open(path, 'rb').read()[20:20 + int.from_bytes(open(path, 'rb').read()[12:16], 'little')])
     parts = load(path); names = [n for n, _ in parts]
     if sorted(names) != sorted(ids) or [nd['name'] for nd in gj['nodes']] != ids: fail.append(f'{level}: part ids/order differ')
@@ -60,10 +61,12 @@ for level in ('low', 'medium', 'full'):
         degen += int((np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) < 1e-12).sum())
         tris += len(f); verts += len(v); mv.append(v); aux_x.append(aux)
     mv = np.concatenate(mv); aux_x = np.concatenate(aux_x)
-    print(f'{level}: parts {len(parts)} triangles {tris} vertices {verts} bytes {os.path.getsize(path)} modes {modes} | bbox {mv.min(0).round(4).tolist()} {mv.max(0).round(4).tolist()}'
+    print(f'{folder} {level}: parts {len(parts)} triangles {tris} vertices {verts} bytes {os.path.getsize(path)} modes {modes} | bbox {mv.min(0).round(4).tolist()} {mv.max(0).round(4).tolist()}'
           f' | open edges {open_e} non-manifold edges {nonman} same-direction edge pairs {incons} zero-area tris {degen} inward parts {inward}'
           f' | min volume {minvol * 1e6:.2f} cm3, min away {minaway:.2f}, min normal agreement {minagree:.2f} | aux mean {aux_x.mean(0).round(3).tolist()}')
-man = json.load(open(os.path.join(ROOT, f'models/{DIR}/build_report.json')))
-if [p['id'] for p in man['parts']] != ids or any(set(p['triangles']) != {'low', 'medium', 'full'} for p in man['parts']): fail.append('manifest parts')
+for folder, ids in MEMBERS.items():
+    man = json.load(open(os.path.join(ROOT, f'models/{folder}/build_report.json')))
+    if [p['id'] for p in man['parts']] != ids or any(set(p['triangles']) != {'low', 'medium', 'full'} for p in man['parts']): fail.append(f'{folder}: manifest parts')
+if sorted(x for ids in MEMBERS.values() for x in ids) != sorted(p for p, _ in PARTS): fail.append('MEMBERS: not every part once')
 print('FAIL' if fail else 'OK', *fail, sep='\n  ' if fail else ' ')
 sys.exit(1 if fail else 0)

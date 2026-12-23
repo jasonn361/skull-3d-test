@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "pack": "thorax_respiratory",
+ "about": "organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.right_superior_lobar_bronchus.branch_of.organ.right_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.right_superior_lobar_bronchus",
+   "b": "organ.right_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_superior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_middle_lobar_bronchus.branch_of.organ.right_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.right_middle_lobar_bronchus",
+   "b": "organ.right_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_middle_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_inferior_lobar_bronchus.branch_of.organ.right_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.right_inferior_lobar_bronchus",
+   "b": "organ.right_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_inferior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_superior_lobar_bronchus.branch_of.organ.left_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.left_superior_lobar_bronchus",
+   "b": "organ.left_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_left_superior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_inferior_lobar_bronchus.branch_of.organ.left_main_bronchus",
+   "type": "branch_of",
+   "a": "organ.left_inferior_lobar_bronchus",
+   "b": "organ.left_main_bronchus",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_left_inferior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_main_bronchus.branch_of.organ.trachea_thoracic",
+   "type": "branch_of",
+   "a": "organ.right_main_bronchus",
+   "b": "organ.trachea_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_main_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_main_bronchus.branch_of.organ.trachea_thoracic",
+   "type": "branch_of",
+   "a": "organ.left_main_bronchus",
+   "b": "organ.trachea_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_left_main_bronchus.function"
+  },
+  {
+   "id": "r.organ.trachea_thoracic.borders.organ.oesophagus_thoracic",
+   "type": "borders",
+   "a": "organ.trachea_thoracic",
+   "b": "organ.oesophagus_thoracic",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_trachea_thoracic.next_to_oesophagus"
+  },
+  {
+   "id": "r.organ.trachea_thoracic.continuation_of.organ.trachea_cervical",
+   "type": "continuation_of",
+   "a": "organ.trachea_thoracic",
+   "b": "organ.trachea_cervical",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_trachea_thoracic.function"
+  },
+  {
+   "id": "r.organ.pleura.covers.organ.right_lung_superior_lobe",
+   "type": "covers",
+   "a": "organ.pleura",
+   "b": "organ.right_lung_superior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_pleura.function"
+  },
+  {
+   "id": "r.organ.pleura.covers.organ.right_lung_middle_lobe",
+   "type": "covers",
+   "a": "organ.pleura",
+   "b": "organ.right_lung_middle_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_pleura.function"
+  },
+  {
+   "id": "r.organ.pleura.covers.organ.right_lung_inferior_lobe",
+   "type": "covers",
+   "a": "organ.pleura",
+   "b": "organ.right_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_pleura.function"
+  },
+  {
+   "id": "r.organ.pleura.covers.organ.left_lung_superior_lobe",
+   "type": "covers",
+   "a": "organ.pleura",
+   "b": "organ.left_lung_superior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_pleura.function"
+  },
+  {
+   "id": "r.organ.pleura.covers.organ.left_lung_inferior_lobe",
+   "type": "covers",
+   "a": "organ.pleura",
+   "b": "organ.left_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_pleura.function"
+  },
+  {
+   "id": "r.organ.pleura.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.pleura",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.pleura.diaphragmatic.identity"
+  },
+  {
+   "id": "r.organ.right_superior_lobar_bronchus.ventilates.organ.right_lung_superior_lobe",
+   "type": "ventilates",
+   "a": "organ.right_superior_lobar_bronchus",
+   "b": "organ.right_lung_superior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_superior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_middle_lobar_bronchus.ventilates.organ.right_lung_middle_lobe",
+   "type": "ventilates",
+   "a": "organ.right_middle_lobar_bronchus",
+   "b": "organ.right_lung_middle_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_middle_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_inferior_lobar_bronchus.ventilates.organ.right_lung_inferior_lobe",
+   "type": "ventilates",
+   "a": "organ.right_inferior_lobar_bronchus",
+   "b": "organ.right_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_inferior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_superior_lobar_bronchus.ventilates.organ.left_lung_superior_lobe",
+   "type": "ventilates",
+   "a": "organ.left_superior_lobar_bronchus",
+   "b": "organ.left_lung_superior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_left_superior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.left_inferior_lobar_bronchus.ventilates.organ.left_lung_inferior_lobe",
+   "type": "ventilates",
+   "a": "organ.left_inferior_lobar_bronchus",
+   "b": "organ.left_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_left_inferior_lobar_bronchus.function"
+  },
+  {
+   "id": "r.organ.right_lung_superior_lobe.borders.organ.right_lung_middle_lobe",
+   "type": "borders",
+   "a": "organ.right_lung_superior_lobe",
+   "b": "organ.right_lung_middle_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_lung_superior_lobe.fissures"
+  },
+  {
+   "id": "r.organ.right_lung_superior_lobe.borders.organ.right_lung_inferior_lobe",
+   "type": "borders",
+   "a": "organ.right_lung_superior_lobe",
+   "b": "organ.right_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_lung_superior_lobe.fissures"
+  },
+  {
+   "id": "r.organ.right_lung_middle_lobe.borders.organ.right_lung_inferior_lobe",
+   "type": "borders",
+   "a": "organ.right_lung_middle_lobe",
+   "b": "organ.right_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_right_lung_middle_lobe.fissures"
+  },
+  {
+   "id": "r.organ.left_lung_superior_lobe.borders.organ.left_lung_inferior_lobe",
+   "type": "borders",
+   "a": "organ.left_lung_superior_lobe",
+   "b": "organ.left_lung_inferior_lobe",
+   "depth": "core",
+   "fact": "f.thorax_respiratory.organ_left_lung_superior_lobe.fissures"
+  },
+  {
+   "id": "r.organ.right_lung_inferior_lobe.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.right_lung_inferior_lobe",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.lung.diaphragmatic_surface.identity"
+  },
+  {
+   "id": "r.organ.left_lung_inferior_lobe.borders.muscle.diaphragm",
+   "type": "borders",
+   "a": "organ.left_lung_inferior_lobe",
+   "b": "muscle.diaphragm",
+   "depth": "core",
+   "fact": "f.organ.lung.diaphragmatic_surface.identity"
+  },
+  {
+   "id": "r.organ.right_lung_inferior_lobe.borders.organ.oesophagus_thoracic",
+   "type": "borders",
+   "a": "organ.right_lung_inferior_lobe",
+   "b": "organ.oesophagus_thoracic",
+   "depth": "core",
+   "fact": "f.organ.right_lung.groove_oesophagus.identity"
+  }
+ ],
+ "notes": []
+}

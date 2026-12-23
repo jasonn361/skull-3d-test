@@ -1,6 +1,6 @@
 """Release check for soft-tissue layers (person, 2026-12-18: every new part ships with the bones' full
-feature set at once). For every registry member region that holds a soft layer (muscle, ligament, nerve,
-vessel, organ: registry status "member" with "layer_of"), each of its parts must have:
+feature set at once). For every registry member region that holds a soft layer (muscle, ligament, nerve, vessel, or a
+body system of organs: registry status "member" with "layer_of"), each of its parts must have:
 - a card with a Vietnamese and an English name;
 - a Latin name (content/latin_names.json), unless listed with null in tools/latin_names/manual.json on purpose (no TA98 term);
 - at least one landmark of its own (an id "<entity>.<...>" in some models/*/landmarks.json);
@@ -13,7 +13,8 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
   action ("function"), nerve ("innervation"), blood supply ("blood_supply"); ligament = its attachments ("attachment")
   + what it does ("function"); nerve = origin ("origin") + what it supplies ("function"); vessel = origin ("origin") +
-  what it supplies ("function"); organ = "function". A card's "subtype" narrows it: "tendon"/"fascia" = attachments +
+  what it supplies ("function"); organ = "function" (by the card's type: a heart chamber stands in the vessels' layer
+  and is an organ). A card's "subtype" narrows it: "tendon"/"fascia" = attachments +
   function, "aponeurosis"/"ring" = function only;
 - muscles: the red of tools/muscle_colours/colours.json in the manifest ("Colour by bone": muscles that touch differ);
 - memory tips looked for: content/<region>/tips.json has the entity under "parts" (its tips, each on a real source
@@ -22,7 +23,7 @@ Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--qu
 """
 import json, os, re, sys, glob
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-SOFT = {'muscle', 'ligament', 'nerve', 'vessel', 'organ'}
+SOFT = {'muscle', 'ligament', 'nerve', 'vessel', 'lymphatic', 'respiratory', 'digestive'}      # (the last four: body systems, the organs' layers)
 # muscles whose role no second source states (looked for in Wikipedia, TeachMeAnatomy, OpenStax): shown without one
 ROLES_LOOKED = {'temporoparietalis'}
 

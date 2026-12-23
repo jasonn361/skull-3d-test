@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_digestive",
+ "section": "thorax_digestive",
+ "label": {
+  "vi": "Hệ tiêu hóa của lồng ngực",
+  "en": "Digestive system of the thorax"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_digestive/manifest.json",
+  "landmarks": "models/thorax_digestive/landmarks.json",
+  "regions": "models/thorax_digestive/landmark_regions.json"
+ },
+ "vi_draft": false
+}

@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "about": "Memory tips for the lymphatic system of the thorax. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {
+  "organ.thymus": {
+   "names": {
+    "vi": "tuyến ức",
+    "vi_alt": [],
+    "en": "thymus"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "organ.thymus.r1",
+     "subject": "organ.thymus",
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.thorax_lymphatic.organ_thymus.function"
+      ],
+      "sources": [
+       {
+        "ref": "wp-thymus"
+       },
+       {
+        "ref": "wp-t-cell"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Chữ T trong “lympho T” là chữ đầu của thymus, tên La-tinh của tuyến ức: tế bào T trưởng thành ở tuyến ức.",
+      "en": "The T in “T cell” is the first letter of thymus: T cells mature in the thymus."
+     },
+     "why": {
+      "vi": "Các tế bào này được đặt tên theo cơ quan sinh ra chúng.",
+      "en": "The cells were named after the organ they come from."
+     },
+     "refers_to": [
+      "organ.thymus"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {}
+}

@@ -34,12 +34,11 @@ SIDES = np.array([d for d in itertools.product((-1, 0, 1), repeat=3) if any(d)],
 
 
 def regions():
-    """the soft-tissue folders: models/<region>_<layer>/<layer>_{level}.glb"""
+    """the soft-tissue folders and the name their models have: models/<member region>/<muscles, organs, ...>_{level}.glb"""
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'models', '*', 'manifest.json'))):
-        r = os.path.basename(os.path.dirname(p)); stem = r.rsplit('_', 1)[-1]
-        if stem in KINDS and os.path.exists(os.path.join(ROOT, 'models', r, stem + '_full.glb')):
-            out.append((r, stem))
+        r = os.path.basename(os.path.dirname(p))
+        out += [(r, stem) for stem in KINDS if os.path.exists(os.path.join(ROOT, 'models', r, stem + '_full.glb'))]
     return out
 
 

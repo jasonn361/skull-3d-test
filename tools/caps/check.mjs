@@ -37,7 +37,7 @@ const RULES = [
   [ /^(joints|motions)\.json:.+\/(name|kind_name)$/, 'name' ],
   [ /^motions\.json:labels\/.+$/, 'fragment' ],
   [ /^muscle_roles\.json:roles\/.+$/, 'sentence' ], // why a muscle matters (tools/motions/roles.py)
-  [ /^layers\.json:layers$/, 'label' ],
+  [ /^layers\.json:layers(\/short)?$/, 'label' ], // (short: the name on a layer's button)
   [ /^manifest\.json:.+$/, 'label' ],
   [ /^pack\.json:label$/, 'label' ],
   [ /^questions\.json:<id>\/<id>$/, 'name' ],

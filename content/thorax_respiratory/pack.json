@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_respiratory",
+ "section": "thorax_respiratory",
+ "label": {
+  "vi": "Hệ hô hấp của lồng ngực",
+  "en": "Respiratory system of the thorax"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_respiratory/manifest.json",
+  "landmarks": "models/thorax_respiratory/landmarks.json",
+  "regions": "models/thorax_respiratory/landmark_regions.json"
+ },
+ "vi_draft": false
+}

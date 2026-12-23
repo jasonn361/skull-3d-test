@@ -361,10 +361,12 @@ class LandmarkFeature {
     const whole = entry.card.whole === true;
     // (asked: the side that shows it, also when it is small or lies on edge from its own side)
     const probing = source !== 'pin' && this.pins.focusPose( id, { asked: ! whole } );
-    // (an organ's landmark keeps the rest of its organ round it: the whole heart, without the lungs that lie over it)
-    const organ = bone.def.layer === 'organ', beside = organ && probing ? this.organOf( entry, probing ) : null;
+    // (an organ's landmark keeps the rest of its organ round it: the whole heart, without what lies over it)
+    const organ = bone.def.material === 'organ', beside = organ && probing ? this.organOf( entry, probing ) : null;
     const covered = organ ? !! beside : probing && ! whole && this.coveredAt( entry, probing );
-    if ( covered ) this.setAlone( entry.part, beside?.ids );
+    const through = probing && ! whole ? this.throughFor( entry, probing ) : [];
+    if ( covered ) this.setAlone( entry.part, ( beside?.ids || [ entry.part ] ).concat( through ) );
+    if ( through.length ) this.viewer.setAside( new Set( through ) );
     if ( probing ) this.viewer.placed = null;
 
     // where the tab's list stands, for the way back to it (opened from another landmark of it: as it was)
@@ -400,13 +402,30 @@ class LandmarkFeature {
     return true;
   }
 
+  // The parts drawn of a part's own layer, itself too. A body system's layer holds two sorts, the organs and the vessels
+  // that run over them (the heart and its coronary arteries): own, those of the part's sort, and other, the rest.
+  sortsOf( part ) {
+    const v = this.viewer, kind = v._spreadKind( part ), organ = ( p ) => p.def.material === 'organ', own = [], other = [];
+    for ( const [ id, p ] of v.parts ) if ( p.mesh && ! p.hidden && v._spreadKind( id ) === kind ) ( organ( p ) === organ( v.parts.get( part ) ) ? own : other ).push( id );
+    return { own, other };
+  }
+
+  // Of the other sort in its layer (see sortsOf), what goes see-through for a landmark, as a layer beside the picked one
+  // does: all of it, where it lies over more than a fifth of the paint (the vessels in the heart's grooves; the wall over
+  // an artery's branches in the septum).
+  throughFor( entry, pose ) {
+    const { other } = this.sortsOf( entry.part );
+    if ( ! other.length ) return other;
+    const x = this.pins.shown( entry.id, pose, other.map( ( id ) => this.viewer.parts.get( id ).mesh ) );
+    return ( x && x.all !== null ? x.all < 0.8 * x.own || ! x.own : this.pins.covered( entry.id, pose ) ) ? other : [];
+  }
+
   // What stays when other organs lie over a landmark, seen from this pose: all of them, or the largest of the part's
   // groups in the list (the heart; one lung) that leaves four fifths of its paint in sight, or else three fifths, or the
-  // part alone (the face a lobe turns to the next one). { ids, names }; null: all of them. The other layers do not
-  // count: they fade beside a pick.
+  // part alone (the face a lobe turns to the next one). { ids, names }; null: all of them. What is no organ does not
+  // count (throughFor, uncover).
   organOf( entry, pose ) {
-    const v = this.viewer, kind = v._spreadKind( entry.part );
-    const drawn = [ ...v.parts ].filter( ( [ id, p ] ) => p.mesh && ! p.hidden && v._spreadKind( id ) === kind ).map( ( [ id ] ) => id );
+    const v = this.viewer, drawn = this.sortsOf( entry.part ).own;
     const inSight = ( ids ) => { const x = this.pins.shown( entry.id, pose, ids.map( ( id ) => v.parts.get( id ).mesh ) ); return x && x.all !== null ? ( x.own ? x.all / x.own : 1 ) : null; };
     const all = { ids: drawn, seen: inSight( drawn ) };
     if ( all.seen === null ) return this.pins.covered( entry.id, pose ) ? { ids: [ entry.part ], names: v.parts.get( entry.part ).def } : null;
@@ -468,11 +487,11 @@ class LandmarkFeature {
   }
 
   // Neighbours cover a landmark: its point, or (where no spread is about to clear it) nearly all of its paint (a tooth's
-  // root in the jaw: its point stands just clear of the bone). Neighbours are the parts of its own layer: the other
-  // layers fade as soon as its part is selected.
+  // root in the jaw: its point stands just clear of the bone). Neighbours are the parts of its own layer, and of its own
+  // sort (sortsOf): the other layers fade as soon as its part is selected.
   coveredAt( entry, pose ) {
-    const viewer = this.viewer, apart = viewer.apart, kind = viewer._spreadKind( entry.part );
-    const beside = [ ...viewer.parts ].filter( ( [ id, p ] ) => id !== entry.part && p.mesh?.visible && viewer._spreadKind( id ) === kind ).map( ( [ , p ] ) => p.mesh );
+    const viewer = this.viewer, apart = viewer.apart;
+    const beside = this.sortsOf( entry.part ).own.map( ( id ) => viewer.parts.get( id ).mesh ).filter( ( m ) => m.visible && m !== viewer.parts.get( entry.part ).mesh );
     if ( this.pins.covered( entry.id, pose, beside ) ) return true;
     // (selecting the part spreads the others around it; one that is selected with no spread standing or coming stays so)
     const coming = viewer.spreadOnSelect && ! ( apart.on && apart.id === entry.part ) && ( viewer.selected !== entry.part || apart.on || viewer.apartPending );
@@ -537,13 +556,14 @@ class LandmarkFeature {
   }
 
   // What covers a good part of an item over several bones goes see-through while it is open: the other layers (nothing spreads
-  // for such an item, so they do not step back by themselves), and the bones of the other regions (the arm and the ribs
-  // lie over the thoracic spine). Nothing is hidden: only the toggles do that. also: ids that are see-through already
+  // for such an item, so they do not step back by themselves; the vessels on an organ of the same layer count with them), and
+  // the bones of the other regions (the arm and the ribs lie over the thoracic spine). Nothing is hidden: only the toggles do
+  // that. also: ids that are see-through already
   uncover( entry, pose, also = null ) {
-    const viewer = this.viewer, kind = viewer._spreadKind( entry.part ), region = this.regionOf( entry.card.id );
+    const viewer = this.viewer, kin = new Set( this.sortsOf( entry.part ).own ), region = this.regionOf( entry.card.id );
     const shown = [ ...viewer.parts ].filter( ( [ , p ] ) => p.mesh?.visible ).map( ( [ id ] ) => id );
-    const layers = shown.filter( ( id ) => viewer._spreadKind( id ) !== kind );
-    const beside = region ? shown.filter( ( id ) => viewer._spreadKind( id ) === kind && ! region.parts.has( id ) ) : [];
+    const layers = shown.filter( ( id ) => ! kin.has( id ) );
+    const beside = region ? shown.filter( ( id ) => kin.has( id ) && ! region.parts.has( id ) ) : [];
     const ids = ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id );
     const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < CLEAR; };
     const away = [ layers, beside ].filter( cover );

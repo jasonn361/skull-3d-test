@@ -1,8 +1,8 @@
 """The built organ models against each other and against the bones and muscles round them, at every level.
 
-The shared layer check (tools/layer_check.py) looks at each member on its own. An organ layer also has to hold
-together: a lung lies in its pleural sac, the heart in the pericardium, and no organ runs into another or into
-a rib. The lighter levels move every surface a little (fewer triangles), so each level has its own allowance.
+The shared layer check (tools/layer_check.py) looks at each member on its own. The organs of the chest also have to
+hold together, whichever body system each one is filed under: a lung lies in its pleural sac, the heart in the
+pericardium, and no organ runs into another or into a rib. The lighter levels move every surface a little (fewer triangles), so each level has its own allowance.
 
 For every level (full, medium, low):
   1. closed: every piece is a closed surface, no edge with a face on one side only (the thin sacs and the solid organs
@@ -21,7 +21,7 @@ For every level (full, medium, low):
      valve's cords on their leaflets, the two lobes of the thymus lie against each other), within LOOSE.
 
 Run: /tmp/bvenv/bin/python -I tools/organs/check.py [level ...]
-Out: prints one line per finding, writes models/thorax_organs/fit_report.json; exit code 1 when a check fails."""
+Out: prints one line per finding, writes tools/organs/fit_report.json; exit code 1 when a check fails."""
 import sys, os, json
 import numpy as np
 import igl
@@ -31,6 +31,9 @@ from scipy.sparse.csgraph import connected_components
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, HERE)
+import pieces
+
 LEVELS = ('full', 'medium', 'low')
 INSIDE = {'full': 0.0002, 'medium': 0.0012, 'low': 0.0030}     # a point may stand this far out of its sac
 APART = {'full': 0.0003, 'medium': 0.0015, 'low': 0.0035}      # a point may lie this deep in a neighbour
@@ -64,7 +67,7 @@ APART_PAIRS = ([(a, 'organ.pericardium') for a in LUNGS + ['organ.pleura_r', 'or
 ROUND = [('models/thorax/thorax_{level}.glb', ('rib_', 'cartilage.costal_', 'sternum_body', 'manubrium'), LEAF),
          ('models/vertebral_column/vertebral_column_{level}.glb', ('vertebra_t',), 0.0),
          ('models/thorax_muscles/muscles_{level}.glb', ('muscle.diaphragm', 'muscle.internal_intercostals', 'muscle.innermost_intercostals',
-                                                        'muscle.transversus_thoracis'), LEAF)]
+                                                        'muscle.subcostales', 'muscle.transversus_thoracis'), LEAF)]
 
 
 def load(path, starts=None):
@@ -86,7 +89,9 @@ def depth(P, v, f):
 
 
 def check(level):
-    org = load(os.path.join(ROOT, 'models', 'thorax_organs', f'organs_{level}.glb'))
+    org = {}
+    for member in pieces.members_at('thorax'):
+        org.update(load(os.path.join(ROOT, 'models', member, f'organs_{level}.glb')))
     rows, bad = [], 0
 
     def row(kind, what, ok, **more):
@@ -177,5 +182,5 @@ if __name__ == '__main__':
         worst_in = max((r.get('deepest_mm', 0) for r in rows if r['check'] == 'apart'), default=0)
         worst_out = max((r.get('furthest_out_mm', 0) for r in rows if r['check'] == 'inside'), default=0)
         print(f'{level}: {len(rows)} checks, {bad} failed; deepest overlap {worst_in} mm, furthest out of a sac {worst_out} mm', flush=True)
-    json.dump(report, open(os.path.join(ROOT, 'models', 'thorax_organs', 'fit_report.json'), 'w'), indent=1)
+    json.dump(report, open(os.path.join(HERE, 'fit_report.json'), 'w'), indent=1)
     sys.exit(1 if failed else 0)

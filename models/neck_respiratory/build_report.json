@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "BodyParts3D (CC BY-SA 2.1 Japan): trachea. Z-Anatomy Startup.blend (CC BY-SA 4.0): oesophagus. Cut at the superior thoracic aperture (tools/organs).",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts built with it + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/neck_respiratory/organs_low.glb",
+   "triangles": 604,
+   "vertices": 302,
+   "bytes": 23592,
+   "bbox": {
+    "min": [
+     -0.010994,
+     1.421517,
+     -0.002289
+    ],
+    "max": [
+     0.010961,
+     1.455287,
+     0.017947
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/neck_respiratory/organs_medium.glb",
+   "triangles": 1372,
+   "vertices": 686,
+   "bytes": 51244,
+   "bbox": {
+    "min": [
+     -0.010912,
+     1.421363,
+     -0.00229
+    ],
+    "max": [
+     0.010972,
+     1.455287,
+     0.017941
+    ]
+   }
+  },
+  "full": {
+   "file": "models/neck_respiratory/organs_full.glb",
+   "triangles": 3866,
+   "vertices": 1933,
+   "bytes": 141044,
+   "bbox": {
+    "min": [
+     -0.010855,
+     1.421292,
+     -0.002252
+    ],
+    "max": [
+     0.011014,
+     1.455286,
+     0.017985
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.trachea_cervical",
+   "source_objects": [
+    "built:trachea_cervical (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))"
+   ],
+   "triangles": {
+    "low": 604,
+    "medium": 1372,
+    "full": 3866
+   },
+   "vertices": {
+    "low": 302,
+    "medium": 686,
+    "full": 1933
+   },
+   "bbox": {
+    "min": [
+     -0.010855,
+     1.421292,
+     -0.002252
+    ],
+    "max": [
+     0.011014,
+     1.455286,
+     0.017985
+    ]
+   },
+   "center": [
+    0.00008,
+    1.438289,
+    0.007866
+   ]
+  }
+ ]
+}

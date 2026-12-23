@@ -12,7 +12,7 @@ where the field is not the straight line between the two ends. That is about one
 
 Run: /tmp/bvenv/bin/python tools/organs/finer.py thorax|neck [WORK]     after tools/muscles/run_all.sh, whose WORK/bake_full.*
      it changes (the untouched ones stay beside them as bake_plain.*); the shared steps then write and check the models again
-Default WORK: /tmp/<member>_organs_build"""
+Default WORK: /tmp/<place>_organs_build"""
 import json
 import os
 import shutil
@@ -69,10 +69,10 @@ def write_bake(work, shapes, meta):
     json.dump({**meta, 'finer': True}, open(os.path.join(work, 'bake_full.json'), 'w'))
 
 
-def painted(member, shapes):
+def painted(place, shapes):
     """{part: (its fields as columns, one row per point; the points of the borders they draw)}"""
-    out, R = {}, Round(member + '_organs', {pid: (v[:, :3], f) for pid, (v, f) in shapes.items()})
-    for _, p, field in fields(R, member):
+    out, R = {}, Round({pid: (v[:, :3], f) for pid, (v, f) in shapes.items()})
+    for _, p, field in fields(R, place):
         x, line = out.setdefault(p.id, ([], []))
         x.append(field[p.corner]); line.append(p.level(field))
     return {pid: (np.stack(x, 1), np.concatenate(line)) for pid, (x, line) in out.items()}
@@ -116,8 +116,8 @@ def needed(x, f, ends, first, aim):
     return keep
 
 
-def main(member, work):
-    os.environ['LAYER'], os.environ['REGION'] = 'organ', member
+def main(place, work):
+    os.environ['LAYER'], os.environ['REGION'] = 'organ', place
     full, plain = os.path.join(work, 'bake_full'), os.path.join(work, 'bake_plain')
     if not json.load(open(full + '.json')).get('finer'):
         for end in ('.json', '.bin'):
@@ -126,7 +126,7 @@ def main(member, work):
     fine, ends = dict(shapes), {pid: [] for pid in shapes}
     for again in (True, True, False):                                # (a border seen on finer triangles may run on a little: twice)
         log('the rules on', sum(len(f) for _, f in fine.values()), 'triangles')
-        found = painted(member, fine)
+        found = painted(place, fine)
         for pid, (_, line) in found.items() if again else ():
             v, f, new = halve(*fine[pid], beside(line, aims(pid)[0]))
             fine[pid] = (v, f); ends[pid] += new

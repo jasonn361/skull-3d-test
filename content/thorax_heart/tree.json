@@ -1,0 +1,77 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_heart"
+ },
+ "label": {
+  "vi": "Tim",
+  "en": "Heart"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_thorax",
+   "label": {
+    "vi": "Ngực",
+    "en": "Thorax"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "vessel",
+     "children": [
+      {
+       "kind": "group",
+       "id": "o_heart",
+       "label": {
+        "vi": "Tim",
+        "en": "Heart"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "o_ventricles",
+         "label": {
+          "vi": "Các tâm thất",
+          "en": "Ventricles"
+         },
+         "children": [
+          "organ.right_ventricle",
+          "organ.left_ventricle"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "o_atria",
+         "label": {
+          "vi": "Các tâm nhĩ",
+          "en": "Atria"
+         },
+         "children": [
+          "organ.right_atrium",
+          "organ.left_atrium"
+         ]
+        },
+        {
+         "kind": "group",
+         "id": "o_valve_orifices",
+         "label": {
+          "vi": "Các lỗ van tim",
+          "en": "Valve orifices of the heart"
+         },
+         "children": [
+          "organ.tricuspid_valve",
+          "organ.pulmonary_valve",
+          "organ.mitral_valve",
+          "organ.aortic_valve"
+         ]
+        },
+        "organ.pericardium"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

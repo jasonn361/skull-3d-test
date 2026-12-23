@@ -1,0 +1,614 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax_respiratory",
+ "body": "m",
+ "data_version": "2026-12-22.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.131565,
+   1.096917,
+   -0.084624
+  ],
+  "max": [
+   0.131313,
+   1.429449,
+   0.100117
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_respiratory/organs_low.glb",
+   "triangles": 27880,
+   "vertices": 13834,
+   "bytes": 1017776,
+   "bbox": {
+    "min": [
+     -0.131598,
+     1.096992,
+     -0.084579
+    ],
+    "max": [
+     0.131296,
+     1.429345,
+     0.100177
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_respiratory/organs_medium.glb",
+   "triangles": 69712,
+   "vertices": 34750,
+   "bytes": 2523828,
+   "bbox": {
+    "min": [
+     -0.131565,
+     1.096917,
+     -0.084665
+    ],
+    "max": [
+     0.131313,
+     1.429345,
+     0.100117
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_respiratory/organs_full.glb",
+   "triangles": 151344,
+   "vertices": 75566,
+   "bytes": 5462672,
+   "bbox": {
+    "min": [
+     -0.131565,
+     1.096917,
+     -0.084624
+    ],
+    "max": [
+     0.131313,
+     1.429449,
+     0.100117
+    ]
+   }
+  }
+ },
+ "classes": {
+  "respiratory_system": {
+   "en": "Respiratory system",
+   "vi": "Hệ hô hấp"
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.trachea_thoracic",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "en": "Thoracic part of the trachea",
+   "vi": "Phần ngực của khí quản",
+   "color": "#7FB7BE",
+   "natural": "#DCD3C2",
+   "material": "organ",
+   "source_object": "trachea_thoracic (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 744,
+    "medium": 1860,
+    "full": 6822
+   },
+   "bbox": {
+    "min": [
+     -0.01296,
+     1.355053,
+     -0.020576
+    ],
+    "max": [
+     0.014624,
+     1.429449,
+     0.011644
+    ]
+   },
+   "center": [
+    0.000832,
+    1.392251,
+    -0.004466
+   ]
+  },
+  {
+   "id": "organ.right_main_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Right main bronchus",
+   "vi": "Phế quản chính phải",
+   "color": "#5FA8B5",
+   "natural": "#DCD3C2",
+   "material": "organ",
+   "source_object": "right_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 548,
+    "medium": 1372,
+    "full": 4820
+   },
+   "bbox": {
+    "min": [
+     -0.036287,
+     1.308977,
+     -0.029111
+    ],
+    "max": [
+     0.000417,
+     1.365798,
+     -0.005915
+    ]
+   },
+   "center": [
+    -0.017935,
+    1.337388,
+    -0.017513
+   ]
+  },
+  {
+   "id": "organ.left_main_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "L",
+   "en": "Left main bronchus",
+   "vi": "Phế quản chính trái",
+   "color": "#5FA8B5",
+   "natural": "#DCD3C2",
+   "material": "organ",
+   "source_object": "left_main (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 566,
+    "medium": 1414,
+    "full": 5184
+   },
+   "bbox": {
+    "min": [
+     0.001124,
+     1.310706,
+     -0.026713
+    ],
+    "max": [
+     0.057006,
+     1.36307,
+     -0.00551
+    ]
+   },
+   "center": [
+    0.029065,
+    1.336888,
+    -0.016112
+   ]
+  },
+  {
+   "id": "organ.right_superior_lobar_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Right superior lobar bronchus",
+   "vi": "Phế quản thùy trên phải",
+   "color": "#3E8E9C",
+   "natural": "#D8CEBB",
+   "material": "organ",
+   "source_object": "right_superior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 1012,
+    "medium": 2530,
+    "full": 5916
+   },
+   "bbox": {
+    "min": [
+     -0.101123,
+     1.320228,
+     -0.059933
+    ],
+    "max": [
+     -0.022386,
+     1.418533,
+     0.060029
+    ]
+   },
+   "center": [
+    -0.061754,
+    1.36938,
+    4.8e-05
+   ]
+  },
+  {
+   "id": "organ.right_middle_lobar_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Right middle lobar bronchus",
+   "vi": "Phế quản thùy giữa phải",
+   "color": "#57A0AD",
+   "natural": "#D8CEBB",
+   "material": "organ",
+   "source_object": "right_middle (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 624,
+    "medium": 1564,
+    "full": 3720
+   },
+   "bbox": {
+    "min": [
+     -0.101644,
+     1.262809,
+     -0.020368
+    ],
+    "max": [
+     -0.028591,
+     1.320358,
+     0.077048
+    ]
+   },
+   "center": [
+    -0.065117,
+    1.291584,
+    0.02834
+   ]
+  },
+  {
+   "id": "organ.right_inferior_lobar_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Right inferior lobar bronchus",
+   "vi": "Phế quản thùy dưới phải",
+   "color": "#2F7C8A",
+   "natural": "#D8CEBB",
+   "material": "organ",
+   "source_object": "right_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 1132,
+    "medium": 2832,
+    "full": 8438
+   },
+   "bbox": {
+    "min": [
+     -0.119963,
+     1.203949,
+     -0.075243
+    ],
+    "max": [
+     -0.027269,
+     1.33548,
+     0.005139
+    ]
+   },
+   "center": [
+    -0.073616,
+    1.269715,
+    -0.035052
+   ]
+  },
+  {
+   "id": "organ.left_superior_lobar_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "L",
+   "en": "Left superior lobar bronchus",
+   "vi": "Phế quản thùy trên trái",
+   "color": "#3E8E9C",
+   "natural": "#D8CEBB",
+   "material": "organ",
+   "source_object": "left_superior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 1146,
+    "medium": 2864,
+    "full": 7906
+   },
+   "bbox": {
+    "min": [
+     0.040029,
+     1.256097,
+     -0.054911
+    ],
+    "max": [
+     0.109829,
+     1.407161,
+     0.067873
+    ]
+   },
+   "center": [
+    0.074929,
+    1.331629,
+    0.006481
+   ]
+  },
+  {
+   "id": "organ.left_inferior_lobar_bronchus",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "L",
+   "en": "Left inferior lobar bronchus",
+   "vi": "Phế quản thùy dưới trái",
+   "color": "#2F7C8A",
+   "natural": "#D8CEBB",
+   "material": "organ",
+   "source_object": "left_inferior (BodyParts3D trachea and bronchial tree, named after Z-Anatomy's bronchus curves, given a wall and cut into the named pieces; the left medial basal segmental bronchus, which neither has, built here (tools/organs/airway.py))",
+   "triangles": {
+    "low": 1316,
+    "medium": 3292,
+    "full": 9680
+   },
+   "bbox": {
+    "min": [
+     0.02485,
+     1.205771,
+     -0.075061
+    ],
+    "max": [
+     0.121557,
+     1.329131,
+     0.045848
+    ]
+   },
+   "center": [
+    0.073204,
+    1.267451,
+    -0.014607
+   ]
+  },
+  {
+   "id": "organ.right_lung_superior_lobe",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Superior lobe of the right lung",
+   "vi": "Thùy trên phổi phải",
+   "color": "#E5989B",
+   "natural": "#DDAAA0",
+   "material": "organ",
+   "source_object": "Superior lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
+   "triangles": {
+    "low": 2232,
+    "medium": 5580,
+    "full": 11692
+   },
+   "bbox": {
+    "min": [
+     -0.117843,
+     1.292224,
+     -0.073712
+    ],
+    "max": [
+     -0.007298,
+     1.427062,
+     0.084953
+    ]
+   },
+   "center": [
+    -0.062571,
+    1.359643,
+    0.00562
+   ]
+  },
+  {
+   "id": "organ.right_lung_middle_lobe",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Middle lobe of the right lung",
+   "vi": "Thùy giữa phổi phải",
+   "color": "#FFB4A2",
+   "natural": "#D49C94",
+   "material": "organ",
+   "source_object": "Middle lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
+   "triangles": {
+    "low": 1922,
+    "medium": 4806,
+    "full": 11278
+   },
+   "bbox": {
+    "min": [
+     -0.124593,
+     1.215656,
+     -0.045166
+    ],
+    "max": [
+     -0.003177,
+     1.318507,
+     0.099009
+    ]
+   },
+   "center": [
+    -0.063885,
+    1.267082,
+    0.026922
+   ]
+  },
+  {
+   "id": "organ.right_lung_inferior_lobe",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "en": "Inferior lobe of the right lung",
+   "vi": "Thùy dưới phổi phải",
+   "color": "#B5838D",
+   "natural": "#C98F88",
+   "material": "organ",
+   "source_object": "Inferior lobe of right lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
+   "triangles": {
+    "low": 2662,
+    "medium": 6658,
+    "full": 13036
+   },
+   "bbox": {
+    "min": [
+     -0.130706,
+     1.169479,
+     -0.08371
+    ],
+    "max": [
+     -0.008355,
+     1.350755,
+     0.093563
+    ]
+   },
+   "center": [
+    -0.069531,
+    1.260117,
+    0.004927
+   ]
+  },
+  {
+   "id": "organ.left_lung_superior_lobe",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "L",
+   "en": "Superior lobe of the left lung",
+   "vi": "Thùy trên phổi trái",
+   "color": "#E5989B",
+   "natural": "#DDAAA0",
+   "material": "organ",
+   "source_object": "Superior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
+   "triangles": {
+    "low": 2554,
+    "medium": 6388,
+    "full": 13332
+   },
+   "bbox": {
+    "min": [
+     0.008475,
+     1.219023,
+     -0.070742
+    ],
+    "max": [
+     0.124399,
+     1.423979,
+     0.09886
+    ]
+   },
+   "center": [
+    0.066437,
+    1.321501,
+    0.014059
+   ]
+  },
+  {
+   "id": "organ.left_lung_inferior_lobe",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "L",
+   "en": "Inferior lobe of the left lung",
+   "vi": "Thùy dưới phổi trái",
+   "color": "#B5838D",
+   "natural": "#C98F88",
+   "material": "organ",
+   "source_object": "Inferior lobe of left lung (Z-Anatomy lung lobe, rebuilt as a closed solid cut to the room it has among its neighbours, its segment areas carried over (tools/organs/lungs.py))",
+   "triangles": {
+    "low": 2728,
+    "medium": 6818,
+    "full": 13240
+   },
+   "bbox": {
+    "min": [
+     0.019033,
+     1.167318,
+     -0.083753
+    ],
+    "max": [
+     0.130433,
+     1.360283,
+     0.097632
+    ]
+   },
+   "center": [
+    0.074733,
+    1.263801,
+    0.00694
+   ]
+  },
+  {
+   "id": "organ.pleura_r",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "R",
+   "sac": true,
+   "en": "Pleura (right)",
+   "vi": "Màng phổi (phải)",
+   "color": "#9DB4C0",
+   "natural": "#BCCAD6",
+   "material": "organ",
+   "source_object": "right (built on this body's lungs, ribcage and diaphragm (tools/organs/pleura.py))",
+   "triangles": {
+    "low": 4392,
+    "medium": 10980,
+    "full": 17976
+   },
+   "bbox": {
+    "min": [
+     -0.131565,
+     1.096917,
+     -0.084546
+    ],
+    "max": [
+     0.00187,
+     1.427918,
+     0.099854
+    ]
+   },
+   "center": [
+    -0.064847,
+    1.262417,
+    0.007654
+   ]
+  },
+  {
+   "id": "organ.pleura_l",
+   "class": "respiratory_system",
+   "layer": "respiratory",
+   "side": "L",
+   "sac": true,
+   "en": "Pleura (left)",
+   "vi": "Màng phổi (trái)",
+   "color": "#9DB4C0",
+   "natural": "#BCCAD6",
+   "material": "organ",
+   "source_object": "left (built on this body's lungs, ribcage and diaphragm (tools/organs/pleura.py))",
+   "triangles": {
+    "low": 4302,
+    "medium": 10754,
+    "full": 18304
+   },
+   "bbox": {
+    "min": [
+     0.004275,
+     1.096968,
+     -0.084624
+    ],
+    "max": [
+     0.131313,
+     1.424798,
+     0.100117
+    ]
+   },
+   "center": [
+    0.067794,
+    1.260883,
+    0.007747
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts built with it + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend (CC BY-SA 4.0): heart wall, aortic and pulmonary valve, lungs, oesophagus, thymus. BodyParts3D (CC BY-SA 2.1 Japan), the same body: trachea, bronchial tree, tricuspid and mitral valve. Pericardium and pleura built on these (tools/organs).",
+ "landmarks": {
+  "file": "models/thorax_respiratory/landmarks.json",
+  "count": 123
+ }
+}

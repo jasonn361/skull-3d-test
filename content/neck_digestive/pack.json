@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "neck_digestive",
+ "section": "neck_digestive",
+ "label": {
+  "vi": "Hệ tiêu hóa của cổ",
+  "en": "Digestive system of the neck"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/neck_digestive/manifest.json",
+  "landmarks": "models/neck_digestive/landmarks.json",
+  "regions": "models/neck_digestive/landmark_regions.json"
+ },
+ "vi_draft": false
+}

@@ -1,0 +1,136 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "thorax_digestive",
+ "body": "m",
+ "data_version": "2026-12-22.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.010017,
+   1.194095,
+   -0.033686
+  ],
+  "max": [
+   0.017847,
+   1.434273,
+   0.020544
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_digestive/organs_low.glb",
+   "triangles": 1202,
+   "vertices": 601,
+   "bytes": 45132,
+   "bbox": {
+    "min": [
+     -0.010017,
+     1.194095,
+     -0.033821
+    ],
+    "max": [
+     0.017763,
+     1.434202,
+     0.020582
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_digestive/organs_medium.glb",
+   "triangles": 3004,
+   "vertices": 1502,
+   "bytes": 110016,
+   "bbox": {
+    "min": [
+     -0.010017,
+     1.194095,
+     -0.033686
+    ],
+    "max": [
+     0.017847,
+     1.434273,
+     0.020544
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_digestive/organs_full.glb",
+   "triangles": 7550,
+   "vertices": 3775,
+   "bytes": 273676,
+   "bbox": {
+    "min": [
+     -0.010017,
+     1.194095,
+     -0.033686
+    ],
+    "max": [
+     0.017847,
+     1.434273,
+     0.020544
+    ]
+   }
+  }
+ },
+ "classes": {
+  "digestive_system": {
+   "en": "Digestive system",
+   "vi": "Hệ tiêu hóa"
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.oesophagus_thoracic",
+   "class": "digestive_system",
+   "layer": "digestive",
+   "en": "Thoracic part of the oesophagus",
+   "vi": "Phần ngực của thực quản",
+   "color": "#B08968",
+   "natural": "#C98B79",
+   "material": "organ",
+   "source_object": "thoracic (Z-Anatomy Oesophagus, cut under the cricoid cartilage and at the superior thoracic aperture (tools/organs/build_raw.py))",
+   "triangles": {
+    "low": 1202,
+    "medium": 3004,
+    "full": 7550
+   },
+   "bbox": {
+    "min": [
+     -0.010017,
+     1.194095,
+     -0.033686
+    ],
+    "max": [
+     0.017847,
+     1.434273,
+     0.020544
+    ]
+   },
+   "center": [
+    0.003915,
+    1.314184,
+    -0.006571
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts built with it + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified; the pericardium and the pleura are built on them. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend (CC BY-SA 4.0): heart wall, aortic and pulmonary valve, lungs, oesophagus, thymus. BodyParts3D (CC BY-SA 2.1 Japan), the same body: trachea, bronchial tree, tricuspid and mitral valve. Pericardium and pleura built on these (tools/organs).",
+ "landmarks": {
+  "file": "models/thorax_digestive/landmarks.json",
+  "count": 2
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend (CC BY-SA 4.0): heart wall, aortic and pulmonary valve, lungs, oesophagus, thymus. BodyParts3D (CC BY-SA 2.1 Japan), the same body: trachea, bronchial tree, tricuspid and mitral valve. Pericardium and pleura built on these (tools/organs).",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts built with it + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_heart/organs_low.glb",
+   "triangles": 10168,
+   "vertices": 4988,
+   "bytes": 372492,
+   "bbox": {
+    "min": [
+     -0.03853,
+     1.239059,
+     -0.031293
+    ],
+    "max": [
+     0.084663,
+     1.365577,
+     0.081957
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_heart/organs_medium.glb",
+   "triangles": 25432,
+   "vertices": 12620,
+   "bytes": 922052,
+   "bbox": {
+    "min": [
+     -0.038507,
+     1.238954,
+     -0.031296
+    ],
+    "max": [
+     0.084726,
+     1.365529,
+     0.081961
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_heart/organs_full.glb",
+   "triangles": 86496,
+   "vertices": 43152,
+   "bytes": 3120448,
+   "bbox": {
+    "min": [
+     -0.038519,
+     1.238935,
+     -0.031305
+    ],
+    "max": [
+     0.084742,
+     1.365484,
+     0.081955
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.right_atrium",
+   "source_objects": [
+    "built:right_atrium (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
+   ],
+   "triangles": {
+    "low": 1458,
+    "medium": 3648,
+    "full": 9980
+   },
+   "vertices": {
+    "low": 727,
+    "medium": 1822,
+    "full": 4988
+   },
+   "bbox": {
+    "min": [
+     -0.036128,
+     1.246226,
+     -0.006596
+    ],
+    "max": [
+     0.011096,
+     1.344995,
+     0.065569
+    ]
+   },
+   "center": [
+    -0.012516,
+    1.29561,
+    0.029486
+   ]
+  },
+  {
+   "id": "organ.left_atrium",
+   "source_objects": [
+    "built:left_atrium (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
+   ],
+   "triangles": {
+    "low": 1328,
+    "medium": 3320,
+    "full": 9408
+   },
+   "vertices": {
+    "low": 646,
+    "medium": 1642,
+    "full": 4686
+   },
+   "bbox": {
+    "min": [
+     -0.023155,
+     1.265026,
+     -0.02932
+    ],
+    "max": [
+     0.065154,
+     1.33795,
+     0.053099
+    ]
+   },
+   "center": [
+    0.021,
+    1.301488,
+    0.01189
+   ]
+  },
+  {
+   "id": "organ.right_ventricle",
+   "source_objects": [
+    "built:right_ventricle (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
+   ],
+   "triangles": {
+    "low": 1626,
+    "medium": 4066,
+    "full": 11604
+   },
+   "vertices": {
+    "low": 813,
+    "medium": 2033,
+    "full": 5802
+   },
+   "bbox": {
+    "min": [
+     -0.022754,
+     1.242405,
+     0.013657
+    ],
+    "max": [
+     0.060914,
+     1.331302,
+     0.07951
+    ]
+   },
+   "center": [
+    0.01908,
+    1.286853,
+    0.046583
+   ]
+  },
+  {
+   "id": "organ.left_ventricle",
+   "source_objects": [
+    "built:left_ventricle (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
+   ],
+   "triangles": {
+    "low": 1650,
+    "medium": 4126,
+    "full": 11626
+   },
+   "vertices": {
+    "low": 825,
+    "medium": 2063,
+    "full": 5813
+   },
+   "bbox": {
+    "min": [
+     0.001057,
+     1.240424,
+     -0.013255
+    ],
+    "max": [
+     0.082322,
+     1.325255,
+     0.070746
+    ]
+   },
+   "center": [
+    0.041689,
+    1.282839,
+    0.028745
+   ]
+  },
+  {
+   "id": "organ.tricuspid_valve",
+   "source_objects": [
+    "built:tricuspid (BodyParts3D leaflets with their cords (posterior and septal of the tricuspid valve, posterior of the mitral valve); the anterior leaflet, which neither BodyParts3D nor Z-Anatomy has, and the cords to the papillary muscles without any built here on the bare part of the ring (tools/organs/heart.py, room.py, leaflets.py))"
+   ],
+   "triangles": {
+    "low": 580,
+    "medium": 1450,
+    "full": 13624
+   },
+   "vertices": {
+    "low": 240,
+    "medium": 675,
+    "full": 6762
+   },
+   "bbox": {
+    "min": [
+     -0.021984,
+     1.25403,
+     0.016505
+    ],
+    "max": [
+     0.031224,
+     1.302697,
+     0.059566
+    ]
+   },
+   "center": [
+    0.00462,
+    1.278363,
+    0.038036
+   ]
+  },
+  {
+   "id": "organ.mitral_valve",
+   "source_objects": [
+    "built:mitral (BodyParts3D leaflets with their cords (posterior and septal of the tricuspid valve, posterior of the mitral valve); the anterior leaflet, which neither BodyParts3D nor Z-Anatomy has, and the cords to the papillary muscles without any built here on the bare part of the ring (tools/organs/heart.py, room.py, leaflets.py))"
+   ],
+   "triangles": {
+    "low": 552,
+    "medium": 1380,
+    "full": 12022
+   },
+   "vertices": {
+    "low": 236,
+    "medium": 650,
+    "full": 5971
+   },
+   "bbox": {
+    "min": [
+     0.008681,
+     1.262989,
+     -0.009398
+    ],
+    "max": [
+     0.065648,
+     1.3027,
+     0.031765
+    ]
+   },
+   "center": [
+    0.037164,
+    1.282844,
+    0.011183
+   ]
+  },
+  {
+   "id": "organ.pulmonary_valve",
+   "source_objects": [
+    "built:pulmonary_valve (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
+   ],
+   "triangles": {
+    "low": 518,
+    "medium": 1296,
+    "full": 3426
+   },
+   "vertices": {
+    "low": 265,
+    "medium": 654,
+    "full": 1719
+   },
+   "bbox": {
+    "min": [
+     0.009651,
+     1.309261,
+     0.030657
+    ],
+    "max": [
+     0.042881,
+     1.330735,
+     0.060786
+    ]
+   },
+   "center": [
+    0.026266,
+    1.319998,
+    0.045722
+   ]
+  },
+  {
+   "id": "organ.aortic_valve",
+   "source_objects": [
+    "built:aortic_valve (Z-Anatomy heart wall (four open patches) closed into four solid chambers and fitted to this chest; aortic and pulmonary leaflets from Z-Anatomy; one papillary muscle of the left ventricle from BodyParts3D (tools/organs/heart.py, room.py))"
+   ],
+   "triangles": {
+    "low": 434,
+    "medium": 1088,
+    "full": 2750
+   },
+   "vertices": {
+    "low": 223,
+    "medium": 550,
+    "full": 1381
+   },
+   "bbox": {
+    "min": [
+     0.001113,
+     1.306047,
+     0.010067
+    ],
+    "max": [
+     0.028065,
+     1.324511,
+     0.038274
+    ]
+   },
+   "center": [
+    0.014589,
+    1.315279,
+    0.024171
+   ]
+  },
+  {
+   "id": "organ.pericardium",
+   "source_objects": [
+    "built:pericardium (built around this heart and the roots of its great vessels (tools/organs/pericardium.py))"
+   ],
+   "triangles": {
+    "low": 2022,
+    "medium": 5058,
+    "full": 12056
+   },
+   "vertices": {
+    "low": 1013,
+    "medium": 2531,
+    "full": 6030
+   },
+   "bbox": {
+    "min": [
+     -0.038519,
+     1.238935,
+     -0.031305
+    ],
+    "max": [
+     0.084742,
+     1.365484,
+     0.081955
+    ]
+   },
+   "center": [
+    0.023111,
+    1.302209,
+    0.025325
+   ]
+  }
+ ]
+}

@@ -631,6 +631,9 @@ const SECTION_TEXT = {
   picker_region: {"vi": "Vùng", "en": "Region"},
   picker_layers: {"vi": "Lớp", "en": "Layers"},
   organ_sacs: {"vi": "Màng phổi và ngoại tâm mạc", "en": "Pleura and pericardium"},
+  // (one of them alone, by the layer it stands in)
+  organ_sacs_respiratory: {"vi": "Màng phổi", "en": "Pleura"},
+  organ_sacs_vessel: {"vi": "Ngoại tâm mạc", "en": "Pericardium"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
   // (2026-12-22: the search also lists the parts of the layers that are not in the view)
   picker_other_layers: {"vi": "Ở lớp khác", "en": "In other layers"},

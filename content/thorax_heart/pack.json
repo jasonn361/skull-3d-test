@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_heart",
+ "section": "thorax_heart",
+ "label": {
+  "vi": "Tim",
+  "en": "Heart"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_heart/manifest.json",
+  "landmarks": "models/thorax_heart/landmarks.json",
+  "regions": "models/thorax_heart/landmark_regions.json"
+ },
+ "vi_draft": false
+}

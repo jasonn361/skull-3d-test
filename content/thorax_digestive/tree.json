@@ -1,0 +1,29 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_digestive"
+ },
+ "label": {
+  "vi": "Hệ tiêu hóa của lồng ngực",
+  "en": "Digestive system of the thorax"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_thorax",
+   "label": {
+    "vi": "Ngực",
+    "en": "Thorax"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "digestive",
+     "children": [
+      "organ.oesophagus_thoracic"
+     ]
+    }
+   ]
+  }
+ ]
+}

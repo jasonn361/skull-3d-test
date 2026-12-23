@@ -1,26 +1,46 @@
-"""The chest organ layer's names, groups, facts and relations (tools/organs/build_content.py writes the content
+"""The chest organs' systems, names, groups, facts and relations (tools/organs/build_content.py writes the content
 from this; tools/organs/landmarks.py holds the landmarks).
 
 Names and groups follow the VTT lecture (Bài giảng Giải phẫu, ĐH Võ Trường Toản, 2026): chapter VII (tim, p.151-167),
 chapter VIII (khí quản p.195, phổi p.197, màng phổi p.205) and chapter IX (thực quản p.218). VTT has no section on the
 thymus; its name and place follow the Y Hà Nội lessons. A group carries VTT's section title as it stands; a section
 that holds one part alone is that part's own row (coordinator, 2026-12-22). The trachea and the oesophagus are split
-at the neck border (person, 2026-12-22): the neck parts are member neck_organs, a layer of the head and neck region.
+at the neck border (person, 2026-12-22): the neck parts are layers of the head and neck region.
 
 Every fact names two sources or more that say it (content/sources.json ids). Nothing here is copied text."""
+from pieces import PIECES
 
+# ---------------------------------------------------------------- body systems
+# Each body system is a layer with a switch of its own (person, 2026-12-23: "Split them into different systems please"),
+# named after the textbook's chapter (the names: content/layers.json): VTT VII "Hệ tim mạch" (the heart, its sac and the
+# vessels), VIII "Hệ hô hấp" (trachea, bronchi, lungs, pleura), IX "Hệ tiêu hóa" (oesophagus). The thymus, which VTT has
+# no section for, stands in the lymphatic system: so Y Hà Nội ("Tim và hệ bạch huyết", 1.3) and TA98 (A13) have it.
+# A member region holds one system of one region (pieces.py says which piece goes where); a later organ of the belly, the
+# pelvis or the head joins its system the same way: a member of its region with that system's layer.
 MEMBERS = {
-    'thorax': {'id': 'thorax_organs', 'bone_region': 'thorax', 'group': 'trunk', 'home': 'thoracic_cage',
-               'label': {'vi': 'Tạng và tuyến của lồng ngực', 'en': 'Organs and glands of the thorax'},
-               'region_node': ('o_thorax', {'vi': 'Ngực', 'en': 'Thorax'}),
-               'after': ('thorax_muscles', 'thorax_ligaments', 'thorax_nerves', 'thorax'),
-               'textbook': 'VTT chapters VII (tim), VIII (khí quản, phổi, màng phổi) and IX (thực quản); thymus after Y Hà Nội'},
-    'neck': {'id': 'neck_organs', 'bone_region': 'skull', 'group': 'head', 'home': 'neck_viscera',
-             'label': {'vi': 'Tạng và tuyến của cổ', 'en': 'Organs and glands of the neck'},
-             'region_node': ('o_neck', {'vi': 'Cổ', 'en': 'Neck'}),
-             'after': ('larynx_ligaments', 'larynx_cartilages', 'neck_muscles'),
-             'textbook': 'VTT 8.2.4 (khí quản: phần cổ) and 9.2 (thực quản); the split at the neck border after Y Hà Nội'},
+    'thorax_heart': {'layer': 'vessel', 'label': {'vi': 'Tim', 'en': 'Heart'}, 'textbook': 'VTT 7.2.1 (tim)'},
+    'thorax_lymphatic': {'layer': 'lymphatic', 'label': {'vi': 'Hệ bạch huyết của lồng ngực', 'en': 'Lymphatic system of the thorax'},
+                         'textbook': 'Y Hà Nội, Tim và hệ bạch huyết (tuyến ức); TA98 A13'},
+    'thorax_respiratory': {'layer': 'respiratory', 'label': {'vi': 'Hệ hô hấp của lồng ngực', 'en': 'Respiratory system of the thorax'},
+                           'textbook': 'VTT 8.2.4 (khí quản), 8.2.5 (phổi) and 8.2.6 (màng phổi)'},
+    'thorax_digestive': {'layer': 'digestive', 'label': {'vi': 'Hệ tiêu hóa của lồng ngực', 'en': 'Digestive system of the thorax'},
+                         'textbook': 'VTT 9.2.5 (thực quản)'},
+    'neck_respiratory': {'layer': 'respiratory', 'label': {'vi': 'Hệ hô hấp của cổ', 'en': 'Respiratory system of the neck'},
+                         'textbook': 'VTT 8.2.4 (khí quản: phần cổ); the split at the neck border after Y Hà Nội'},
+    'neck_digestive': {'layer': 'digestive', 'label': {'vi': 'Hệ tiêu hóa của cổ', 'en': 'Digestive system of the neck'},
+                       'textbook': 'VTT 9.2.5 (thực quản); the split at the neck border after Y Hà Nội'},
 }
+# the place a member's pieces are built at (pieces.py PLACE): its region, and where the members go in the registry
+PLACES = {
+    'thorax': {'bone_region': 'thorax', 'group': 'trunk', 'region_node': ('o_thorax', {'vi': 'Ngực', 'en': 'Thorax'}),
+               'after': ('thorax_muscles', 'thorax_ligaments', 'thorax_nerves', 'thorax')},
+    'neck': {'bone_region': 'skull', 'group': 'head', 'region_node': ('o_neck', {'vi': 'Cổ', 'en': 'Neck'}),
+             'after': ('larynx_ligaments', 'larynx_cartilages', 'neck_muscles')},
+}
+# the member an entity belongs to (a pair's two pieces are one entity: organ.pleura)
+MEMBER = {}
+for _pid, _m, *_ in PIECES:
+    MEMBER[_pid[:-2] if _pid[-2:] in ('_r', '_l') else _pid] = _m
 
 # ---------------------------------------------------------------- sources
 T = 'teachmeanatomy'
@@ -65,35 +85,35 @@ YT, YP, YK, YO, YM, YN = ('yhn-tim-he-bach-huyet', 'yhn-phe-quan-phoi', 'yhn-tha
                           'yhn-trung-that', 'yhn-he-noi-tiet')
 
 # ---------------------------------------------------------------- names
-# entity: (member, vi, [còn gọi], en, [English alternates], Latin)
+# entity: (vi, [còn gọi], en, [English alternates], Latin)
 NAMES = {
-    'organ.right_ventricle': ('thorax', 'tâm thất phải', [], 'right ventricle', [], 'ventriculus dexter'),
-    'organ.left_ventricle': ('thorax', 'tâm thất trái', [], 'left ventricle', [], 'ventriculus sinister'),
-    'organ.right_atrium': ('thorax', 'tâm nhĩ phải', [], 'right atrium', [], 'atrium dextrum'),
-    'organ.left_atrium': ('thorax', 'tâm nhĩ trái', [], 'left atrium', [], 'atrium sinistrum'),
-    'organ.tricuspid_valve': ('thorax', 'van ba lá', ['van nhĩ thất phải'], 'tricuspid valve', ['right atrioventricular valve'], 'valva atrioventricularis dextra'),
-    'organ.pulmonary_valve': ('thorax', 'van thân động mạch phổi', ['van động mạch phổi'], 'pulmonary valve', [], 'valva trunci pulmonalis'),
-    'organ.mitral_valve': ('thorax', 'van hai lá', ['van nhĩ thất trái'], 'mitral valve', ['left atrioventricular valve', 'bicuspid valve'], 'valva atrioventricularis sinistra'),
-    'organ.aortic_valve': ('thorax', 'van động mạch chủ', [], 'aortic valve', [], 'valva aortae'),
-    'organ.pericardium': ('thorax', 'ngoại tâm mạc', ['màng ngoài tim'], 'pericardium', [], 'pericardium'),
-    'organ.trachea_thoracic': ('thorax', 'phần ngực của khí quản', [], 'thoracic part of the trachea', [], 'pars thoracica'),
-    'organ.right_lung_superior_lobe': ('thorax', 'thùy trên phổi phải', [], 'superior lobe of the right lung', ['upper lobe of the right lung'], 'lobus superior pulmonis dextri'),
-    'organ.right_lung_middle_lobe': ('thorax', 'thùy giữa phổi phải', [], 'middle lobe of the right lung', [], 'lobus medius pulmonis dextri'),
-    'organ.right_lung_inferior_lobe': ('thorax', 'thùy dưới phổi phải', [], 'inferior lobe of the right lung', ['lower lobe of the right lung'], 'lobus inferior pulmonis dextri'),
-    'organ.left_lung_superior_lobe': ('thorax', 'thùy trên phổi trái', [], 'superior lobe of the left lung', ['upper lobe of the left lung'], 'lobus superior pulmonis sinistri'),
-    'organ.left_lung_inferior_lobe': ('thorax', 'thùy dưới phổi trái', [], 'inferior lobe of the left lung', ['lower lobe of the left lung'], 'lobus inferior pulmonis sinistri'),
-    'organ.right_main_bronchus': ('thorax', 'phế quản chính phải', [], 'right main bronchus', ['right primary bronchus'], 'bronchus principalis dexter'),
-    'organ.right_superior_lobar_bronchus': ('thorax', 'phế quản thùy trên phải', [], 'right superior lobar bronchus', [], 'bronchus lobaris superior dexter'),
-    'organ.right_middle_lobar_bronchus': ('thorax', 'phế quản thùy giữa phải', [], 'right middle lobar bronchus', [], 'bronchus lobaris medius'),
-    'organ.right_inferior_lobar_bronchus': ('thorax', 'phế quản thùy dưới phải', [], 'right inferior lobar bronchus', [], 'bronchus lobaris inferior dexter'),
-    'organ.left_main_bronchus': ('thorax', 'phế quản chính trái', [], 'left main bronchus', ['left primary bronchus'], 'bronchus principalis sinister'),
-    'organ.left_superior_lobar_bronchus': ('thorax', 'phế quản thùy trên trái', [], 'left superior lobar bronchus', [], 'bronchus lobaris superior sinister'),
-    'organ.left_inferior_lobar_bronchus': ('thorax', 'phế quản thùy dưới trái', [], 'left inferior lobar bronchus', [], 'bronchus lobaris inferior sinister'),
-    'organ.pleura': ('thorax', 'màng phổi', [], 'pleura', [], 'pleura'),
-    'organ.oesophagus_thoracic': ('thorax', 'phần ngực của thực quản', [], 'thoracic part of the oesophagus', [], 'pars thoracica'),
-    'organ.thymus': ('thorax', 'tuyến ức', [], 'thymus', [], 'thymus'),
-    'organ.trachea_cervical': ('neck', 'phần cổ của khí quản', [], 'cervical part of the trachea', [], 'pars cervicalis'),
-    'organ.oesophagus_cervical': ('neck', 'phần cổ của thực quản', [], 'cervical part of the oesophagus', [], 'pars cervicalis'),
+    'organ.right_ventricle': ('tâm thất phải', [], 'right ventricle', [], 'ventriculus dexter'),
+    'organ.left_ventricle': ('tâm thất trái', [], 'left ventricle', [], 'ventriculus sinister'),
+    'organ.right_atrium': ('tâm nhĩ phải', [], 'right atrium', [], 'atrium dextrum'),
+    'organ.left_atrium': ('tâm nhĩ trái', [], 'left atrium', [], 'atrium sinistrum'),
+    'organ.tricuspid_valve': ('van ba lá', ['van nhĩ thất phải'], 'tricuspid valve', ['right atrioventricular valve'], 'valva atrioventricularis dextra'),
+    'organ.pulmonary_valve': ('van thân động mạch phổi', ['van động mạch phổi'], 'pulmonary valve', [], 'valva trunci pulmonalis'),
+    'organ.mitral_valve': ('van hai lá', ['van nhĩ thất trái'], 'mitral valve', ['left atrioventricular valve', 'bicuspid valve'], 'valva atrioventricularis sinistra'),
+    'organ.aortic_valve': ('van động mạch chủ', [], 'aortic valve', [], 'valva aortae'),
+    'organ.pericardium': ('ngoại tâm mạc', ['màng ngoài tim'], 'pericardium', [], 'pericardium'),
+    'organ.trachea_thoracic': ('phần ngực của khí quản', [], 'thoracic part of the trachea', [], 'pars thoracica'),
+    'organ.right_lung_superior_lobe': ('thùy trên phổi phải', [], 'superior lobe of the right lung', ['upper lobe of the right lung'], 'lobus superior pulmonis dextri'),
+    'organ.right_lung_middle_lobe': ('thùy giữa phổi phải', [], 'middle lobe of the right lung', [], 'lobus medius pulmonis dextri'),
+    'organ.right_lung_inferior_lobe': ('thùy dưới phổi phải', [], 'inferior lobe of the right lung', ['lower lobe of the right lung'], 'lobus inferior pulmonis dextri'),
+    'organ.left_lung_superior_lobe': ('thùy trên phổi trái', [], 'superior lobe of the left lung', ['upper lobe of the left lung'], 'lobus superior pulmonis sinistri'),
+    'organ.left_lung_inferior_lobe': ('thùy dưới phổi trái', [], 'inferior lobe of the left lung', ['lower lobe of the left lung'], 'lobus inferior pulmonis sinistri'),
+    'organ.right_main_bronchus': ('phế quản chính phải', [], 'right main bronchus', ['right primary bronchus'], 'bronchus principalis dexter'),
+    'organ.right_superior_lobar_bronchus': ('phế quản thùy trên phải', [], 'right superior lobar bronchus', [], 'bronchus lobaris superior dexter'),
+    'organ.right_middle_lobar_bronchus': ('phế quản thùy giữa phải', [], 'right middle lobar bronchus', [], 'bronchus lobaris medius'),
+    'organ.right_inferior_lobar_bronchus': ('phế quản thùy dưới phải', [], 'right inferior lobar bronchus', [], 'bronchus lobaris inferior dexter'),
+    'organ.left_main_bronchus': ('phế quản chính trái', [], 'left main bronchus', ['left primary bronchus'], 'bronchus principalis sinister'),
+    'organ.left_superior_lobar_bronchus': ('phế quản thùy trên trái', [], 'left superior lobar bronchus', [], 'bronchus lobaris superior sinister'),
+    'organ.left_inferior_lobar_bronchus': ('phế quản thùy dưới trái', [], 'left inferior lobar bronchus', [], 'bronchus lobaris inferior sinister'),
+    'organ.pleura': ('màng phổi', [], 'pleura', [], 'pleura'),
+    'organ.oesophagus_thoracic': ('phần ngực của thực quản', [], 'thoracic part of the oesophagus', [], 'pars thoracica'),
+    'organ.thymus': ('tuyến ức', [], 'thymus', [], 'thymus'),
+    'organ.trachea_cervical': ('phần cổ của khí quản', [], 'cervical part of the trachea', [], 'pars cervicalis'),
+    'organ.oesophagus_cervical': ('phần cổ của thực quản', [], 'cervical part of the oesophagus', [], 'pars cervicalis'),
 }
 
 # ---------------------------------------------------------------- sides
@@ -117,27 +137,32 @@ def side_of(entity):
 
 
 # ---------------------------------------------------------------- groups (VTT's section titles)
-# (group id, member, vi, en, Latin or None, children: group ids or entities)
+# (group id, vi, en, Latin or None, children: group ids or entities). The group "tim" holds the heart's own vessels too: they
+# are the member heart_vessels (tools/vessels/data_heart.py), whose tree has a group of the same id (js/joined.js)
 GROUPS = [
-    ('o_heart', 'thorax', 'tim', 'heart', 'cor', ['o_ventricles', 'o_atria', 'o_valve_orifices', 'organ.pericardium']),
-    ('o_ventricles', 'thorax', 'các tâm thất', 'ventricles', 'ventriculi cordis', ['organ.right_ventricle', 'organ.left_ventricle']),
-    ('o_atria', 'thorax', 'các tâm nhĩ', 'atria', 'atria cordis', ['organ.right_atrium', 'organ.left_atrium']),
-    ('o_valve_orifices', 'thorax', 'các lỗ van tim', 'valve orifices of the heart', None,
+    ('o_heart', 'tim', 'heart', 'cor', ['o_ventricles', 'o_atria', 'o_valve_orifices', 'organ.pericardium']),
+    ('o_ventricles', 'các tâm thất', 'ventricles', 'ventriculi cordis', ['organ.right_ventricle', 'organ.left_ventricle']),
+    ('o_atria', 'các tâm nhĩ', 'atria', 'atria cordis', ['organ.right_atrium', 'organ.left_atrium']),
+    ('o_valve_orifices', 'các lỗ van tim', 'valve orifices of the heart', None,
      ['organ.tricuspid_valve', 'organ.pulmonary_valve', 'organ.mitral_valve', 'organ.aortic_valve']),
-    ('o_lungs', 'thorax', 'phổi', 'lungs', 'pulmones', ['o_right_lung', 'o_left_lung', 'o_bronchial_tree']),
-    ('o_right_lung', 'thorax', 'phổi phải', 'right lung', 'pulmo dexter',
+    ('o_lungs', 'phổi', 'lungs', 'pulmones', ['o_right_lung', 'o_left_lung', 'o_bronchial_tree']),
+    ('o_right_lung', 'phổi phải', 'right lung', 'pulmo dexter',
      ['organ.right_lung_superior_lobe', 'organ.right_lung_middle_lobe', 'organ.right_lung_inferior_lobe']),
-    ('o_left_lung', 'thorax', 'phổi trái', 'left lung', 'pulmo sinister', ['organ.left_lung_superior_lobe', 'organ.left_lung_inferior_lobe']),
-    ('o_bronchial_tree', 'thorax', 'cây phế quản', 'bronchial tree', 'arbor bronchialis', ['o_right_bronchi', 'o_left_bronchi']),
-    ('o_right_bronchi', 'thorax', 'phế quản chính phải', 'right main bronchus', None,
+    ('o_left_lung', 'phổi trái', 'left lung', 'pulmo sinister', ['organ.left_lung_superior_lobe', 'organ.left_lung_inferior_lobe']),
+    ('o_bronchial_tree', 'cây phế quản', 'bronchial tree', 'arbor bronchialis', ['o_right_bronchi', 'o_left_bronchi']),
+    ('o_right_bronchi', 'phế quản chính phải', 'right main bronchus', None,
      ['organ.right_main_bronchus', 'organ.right_superior_lobar_bronchus', 'organ.right_middle_lobar_bronchus', 'organ.right_inferior_lobar_bronchus']),
-    ('o_left_bronchi', 'thorax', 'phế quản chính trái', 'left main bronchus', None,
+    ('o_left_bronchi', 'phế quản chính trái', 'left main bronchus', None,
      ['organ.left_main_bronchus', 'organ.left_superior_lobar_bronchus', 'organ.left_inferior_lobar_bronchus']),
 ]
 # the rows of each member's layer, in the textbook's order (a group id or an entity)
 TOP = {
-    'thorax': ['o_heart', 'organ.trachea_thoracic', 'o_lungs', 'organ.pleura', 'organ.oesophagus_thoracic', 'organ.thymus'],
-    'neck': ['organ.trachea_cervical', 'organ.oesophagus_cervical'],
+    'thorax_heart': ['o_heart'],
+    'thorax_lymphatic': ['organ.thymus'],
+    'thorax_respiratory': ['organ.trachea_thoracic', 'o_lungs', 'organ.pleura'],
+    'thorax_digestive': ['organ.oesophagus_thoracic'],
+    'neck_respiratory': ['organ.trachea_cervical'],
+    'neck_digestive': ['organ.oesophagus_cervical'],
 }
 
 
@@ -231,9 +256,9 @@ def cap(s):
 
 
 for _b, _l, _m, _svi, _sen, (_nvi, _nen) in LOBES:
-    _bvi, _ben = NAMES[_b][1], NAMES[_b][3]
-    _lvi, _len = NAMES[_l][1], NAMES[_l][3]
-    _mvi, _men = NAMES[_m][1], NAMES[_m][3]
+    _bvi, _ben = NAMES[_b][0], NAMES[_b][2]
+    _lvi, _len = NAMES[_l][0], NAMES[_l][2]
+    _mvi, _men = NAMES[_m][0], NAMES[_m][2]
     FUNCTION[_b] = F(f'{cap(_bvi)} là nhánh của {_mvi}, dẫn khí cho {_lvi}.',
                      f'The {_ben} is a branch of the {_men} and carries air to the {_len}.', 'wp-bronchus', TB)
     FUNCTION[_l] = F(f'{cap(_lvi)} là một trong {_nvi} thùy của phổi {_svi}; sự trao đổi khí diễn ra trong các phế nang của nó: oxy vào máu, carbon dioxide ra khỏi máu.',
@@ -326,7 +351,7 @@ BORDERS = [
 
 def _of(entity, what='function'):
     """the id of a part's own fact, for RELATED"""
-    return f'f.{MEMBERS[NAMES[entity][0]]["id"]}.{entity.replace(".", "_")}.{what}'
+    return f'f.{MEMBER[entity]}.{entity.replace(".", "_")}.{what}'
 
 
 def _on(landmark, what='identity'):

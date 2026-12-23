@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "pack": "neck_respiratory",
+ "about": "organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.trachea_cervical.borders.organ.oesophagus_cervical",
+   "type": "borders",
+   "a": "organ.trachea_cervical",
+   "b": "organ.oesophagus_cervical",
+   "depth": "core",
+   "fact": "f.neck_respiratory.organ_trachea_cervical.next_to_oesophagus"
+  }
+ ],
+ "notes": []
+}

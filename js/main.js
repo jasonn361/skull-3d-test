@@ -277,7 +277,8 @@ async function readMemberLists( early ) {
 const skippedLayers = new Set();
 let skippedShown = false;
 const SKIP_NAMES = { cartilage: { vi: 'sụn', en: 'cartilage' }, muscle: { vi: 'cơ', en: 'muscle' }, ligament: { vi: 'dây chằng', en: 'ligament' },
-  nerve: { vi: 'thần kinh', en: 'nerve' }, vessel: { vi: 'mạch máu', en: 'vessel' }, organ: { vi: 'tạng', en: 'organ' }, bone: { vi: 'xương', en: 'bone' } };
+  nerve: { vi: 'thần kinh', en: 'nerve' }, vessel: { vi: 'hệ tim mạch', en: 'cardiovascular' }, lymphatic: { vi: 'hệ bạch huyết', en: 'lymphatic' },
+  respiratory: { vi: 'hệ hô hấp', en: 'respiratory' }, digestive: { vi: 'hệ tiêu hóa', en: 'digestive' }, bone: { vi: 'xương', en: 'bone' } };
 function noteSkipped( ids ) {
   for ( const id of ids ) skippedLayers.add( id );
   if ( viewer?.firstFrameAt ) showSkipped(); else if ( viewer && ! skippedShown ) viewer.on( 'firstframe', () => showSkipped() );
@@ -1229,8 +1230,9 @@ function wireLayerChips() {
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName, short: layerShort, colour: layerColour, onSync: syncLayerButton,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
-    // the sacs round the lungs and the heart have a switch of their own: on = over them as in the body, off = away
-    covers: [ { id: 'sacs', shown: () => !! viewer?.hasSacs && loaded( 'organ' ) && ! viewer.layerOff.has( 'organ' ), name: () => t( 'organ_sacs' ),
+    // the sacs round the lungs and the heart have a switch of their own: on = over them as in the body, off = away. It is
+    // named after the sacs of the layers that are on: the pleura is the lungs', the pericardium the heart's
+    covers: [ { id: 'sacs', shown: () => !! viewer?.sacLayers.length, name: () => { const on = viewer.sacLayers; return t( on.length > 1 ? 'organ_sacs' : 'organ_sacs_' + on[ 0 ] ); },
       isOn: () => !! viewer?.sacsShut,
       toggle: () => { state.sacsOpen = viewer.sacsShut; blurSearch(); viewer.setSacsOpen( state.sacsOpen ); save( 'sacsOpen' ); } } ],
     add: ( id ) => addLayer( id ) } );
@@ -1239,7 +1241,8 @@ function wireLayerChips() {
 
 // The dot on a layer's button: the colour most of the layer's parts have on the model in the
 // natural look; a layer this view has not loaded: a usual colour of its kind. A "colour" in content/layers.json goes first.
-const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#b9c6d2', muscle: '#b9544a', nerve: '#e2c044', vessel: '#c0392f', organ: '#c98f7c' };
+const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#b9c6d2', muscle: '#b9544a', nerve: '#e2c044', vessel: '#d23b32', lymphatic: '#6fa06a',
+  respiratory: '#e79aa8', digestive: '#a9743f' };
 const layerDots = new Map();
 function layerColour( id ) {
   const own = layerRow( id )?.colour;

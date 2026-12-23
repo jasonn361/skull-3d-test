@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "pack": "neck_digestive",
+ "about": "The digestive system of the neck (tools/organs/build_content.py neck_digestive).",
+ "entities": [
+  {
+   "id": "organ.oesophagus_cervical",
+   "layer": "organ",
+   "names": {
+    "vi": "phần cổ của thực quản",
+    "en": "cervical part of the oesophagus"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

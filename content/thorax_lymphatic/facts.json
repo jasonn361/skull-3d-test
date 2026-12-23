@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.thorax_lymphatic.organ_thymus.function",
+   "about": "organ.thymus",
+   "kind": "function",
+   "text": {
+    "vi": "Tuyến ức là cơ quan bạch huyết, nơi các tế bào lympho T trưởng thành; tuyến lớn dần cho đến tuổi dậy thì, sau đó teo dần và được thay bằng mô mỡ.",
+    "en": "The thymus is a lymphoid organ in which T lymphocytes mature; it grows until puberty, then shrinks and is replaced by fat."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-thymus"
+    },
+    {
+     "ref": "tma-thymus"
+    },
+    {
+     "ref": "yhn-he-noi-tiet"
+    },
+    {
+     "ref": "yhn-trung-that"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_lymphatic.organ_thymus.next_to_sternum",
+   "about": "organ.thymus",
+   "kind": "relation",
+   "text": {
+    "vi": "Tuyến ức nằm sau xương ức.",
+    "en": "The thymus lies behind the sternum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thymus"
+    },
+    {
+     "ref": "wp-thymus"
+    }
+   ]
+  },
+  {
+   "id": "f.thorax_lymphatic.organ_thymus.next_to_pericardium",
+   "about": "organ.thymus",
+   "kind": "relation",
+   "text": {
+    "vi": "Phần dưới của tuyến ức nằm trước ngoại tâm mạc.",
+    "en": "The lower part of the thymus lies in front of the pericardium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-thymus"
+    },
+    {
+     "ref": "wp-thymus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.thymus.right_lobe.identity",
+   "about": "organ.thymus.right_lobe",
+   "kind": "identity",
+   "text": {
+    "vi": "Tuyến ức có hai thùy nối với nhau ở đường giữa; đây là thùy phải.",
+    "en": "The thymus has two lobes joined in the midline; this is the right one."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-thymus"
+    },
+    {
+     "ref": "kh-thymus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.thymus.left_lobe.identity",
+   "about": "organ.thymus.left_lobe",
+   "kind": "identity",
+   "text": {
+    "vi": "Tuyến ức có hai thùy nối với nhau ở đường giữa; đây là thùy trái.",
+    "en": "The thymus has two lobes joined in the midline; this is the left one."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-thymus"
+    },
+    {
+     "ref": "kh-thymus"
+    }
+   ]
+  }
+ ]
+}

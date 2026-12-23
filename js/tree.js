@@ -14,7 +14,7 @@ import { fold, record, plan, fitOf, score, wordsOf, leadPlan, FIT } from './sear
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
 // the layers in their fixed order (their headings come from content/layers.json)
-export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'organ' ];
+export const LAYER_ORDER = [ 'bone', 'tooth', 'joint', 'ligament', 'muscle', 'nerve', 'vessel', 'lymphatic', 'respiratory', 'digestive' ];
 export const GROUPS_DEEP = 3; // a group may stand in a group that stands in a group (tools/regions/check.mjs keeps every file to it)
 
 // Tone marks and case left out, for the search (the search's matching is js/search_match.js: no page there,

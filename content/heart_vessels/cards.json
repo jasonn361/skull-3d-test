@@ -10,7 +10,7 @@
     "en": "right coronary artery",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -49,7 +49,7 @@
     "en": "left coronary artery",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -90,7 +90,7 @@
     "en": "great cardiac vein",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -123,7 +123,7 @@
     "en": "coronary sinus",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -154,7 +154,7 @@
     "en": "anterior cardiac veins",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -187,7 +187,7 @@
     "en": "middle cardiac vein",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -218,7 +218,7 @@
     "en": "small cardiac vein",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -249,7 +249,7 @@
     "en": "posterior vein of the left ventricle",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -280,7 +280,7 @@
     "en": "oblique vein of the left atrium",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -311,7 +311,7 @@
     "en": "Arteries of the heart",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -335,7 +335,7 @@
     "en": "Veins of the heart",
     "vi_draft": false
    },
-   "home": "v_heart",
+   "home": "o_thorax",
    "also": [],
    "text": {
     "core": [
@@ -357,7 +357,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nguyên ủy động mạch vành phải",
@@ -389,7 +389,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nhánh gian thất sau",
@@ -423,7 +423,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nhánh nút xoang nhĩ",
@@ -457,7 +457,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nhánh bờ phải",
@@ -491,7 +491,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "các nhánh tâm thất trái",
@@ -523,7 +523,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "các nhánh tâm thất phải",
@@ -555,7 +555,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "các nhánh vách của nhánh gian thất sau",
@@ -587,7 +587,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "đoạn động mạch vành phải trong rãnh vành",
@@ -619,7 +619,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nguyên ủy động mạch vành trái",
@@ -651,7 +651,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nhánh gian thất trước",
@@ -685,7 +685,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nhánh mũ",
@@ -719,7 +719,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nhánh bờ trái",
@@ -753,7 +753,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "các nhánh chéo",
@@ -785,7 +785,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "các nhánh vách của nhánh gian thất trước",
@@ -817,7 +817,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nguyên ủy tĩnh mạch vành lớn",
@@ -849,7 +849,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng tĩnh mạch vành lớn",
@@ -881,7 +881,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tĩnh mạch gian thất trước",
@@ -913,7 +913,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tĩnh mạch bờ trái",
@@ -945,7 +945,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "đoạn tĩnh mạch vành lớn trong rãnh vành",
@@ -977,7 +977,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nguyên ủy xoang tĩnh mạch vành",
@@ -1009,7 +1009,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng xoang tĩnh mạch vành",
@@ -1041,7 +1041,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng các tĩnh mạch tim trước",
@@ -1073,7 +1073,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "nguyên ủy tĩnh mạch tim giữa",
@@ -1105,7 +1105,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng tĩnh mạch tim giữa",
@@ -1137,7 +1137,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng tĩnh mạch tim nhỏ",
@@ -1169,7 +1169,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tĩnh mạch bờ phải",
@@ -1201,7 +1201,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "đoạn tĩnh mạch tim nhỏ trong rãnh vành",
@@ -1233,7 +1233,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng tĩnh mạch sau của tâm thất trái",
@@ -1265,7 +1265,7 @@
    "kind": "area",
    "depth": "core",
    "regions": [
-    "v_heart"
+    "o_thorax"
    ],
    "names": {
     "vi": "tận cùng tĩnh mạch chếch của tâm nhĩ trái",

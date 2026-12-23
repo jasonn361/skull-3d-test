@@ -1,0 +1,29 @@
+{
+ "version": 2,
+ "section": {
+  "id": "neck_respiratory"
+ },
+ "label": {
+  "vi": "Hệ hô hấp của cổ",
+  "en": "Respiratory system of the neck"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "o_neck",
+   "label": {
+    "vi": "Cổ",
+    "en": "Neck"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "respiratory",
+     "children": [
+      "organ.trachea_cervical"
+     ]
+    }
+   ]
+  }
+ ]
+}

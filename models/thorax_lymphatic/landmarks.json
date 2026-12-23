@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "section": "thorax_lymphatic",
+  "units": "m",
+  "frame": "manifest",
+  "landmarks": [
+    {"id": "organ.thymus.right_lobe", "card": "organ.thymus.right_lobe", "part": "organ.thymus", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.00064, 1.33822, 0.06089], "n": [-0.707, 0.0, 0.707], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "organ.thymus.left_lobe", "card": "organ.thymus.left_lobe", "part": "organ.thymus", "kind": "area", "pos": "G", "source_label": "made by tools/organs/landmarks.py", "p": [0.01336, 1.35074, 0.05016], "n": [0.0, 0.0, -1.0], "lod_gap_mm": {"medium": 0.0, "low": 0.0}}
+  ]
+}

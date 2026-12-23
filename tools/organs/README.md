@@ -1,14 +1,29 @@
-# Organ layer of the chest (tools/organs)
+# Organs of the chest (tools/organs)
 
 The organs of the chest as soft-tissue member regions on the shared tools (tools/muscles with LAYER=organ,
-tools/soft_questions, tools/layer_check.py):
+tools/soft_questions, tools/layer_check.py). Each body system is a layer of the page (content/layers.json) with a member
+region of its own in every region it has organs in:
 
-- `thorax_organs`, a layer of the thorax region: heart (four chambers, four valves, pericardium), chest part of
-  the trachea, bronchial tree, lungs (five lobes), pleura, chest part of the oesophagus, thymus;
-- `neck_organs`, a layer of the head and neck region: neck parts of the trachea and oesophagus (the two tubes
-  are split at the superior thoracic aperture and join when both regions are shown).
+| member | region | layer (body system) | organs |
+|---|---|---|---|
+| `thorax_heart` | thorax | `vessel`, cardiovascular (with the vessels' own members) | four chambers, four valves, pericardium |
+| `thorax_lymphatic` | thorax | `lymphatic` | thymus |
+| `thorax_respiratory` | thorax | `respiratory` | chest part of the trachea, bronchi, five lobes, pleura |
+| `thorax_digestive` | thorax | `digestive` | chest part of the oesophagus |
+| `neck_respiratory` | head and neck | `respiratory` | neck part of the trachea |
+| `neck_digestive` | head and neck | `digestive` | neck part of the oesophagus |
 
-pieces.py lists every piece: its id, its member, where its geometry comes from, its triangle count.
+The systems follow the Võ Trường Toản lecture's chapters (7 heart and vessels, 8 respiratory, 9 digestive); it has no section
+for the thymus, which the Y Hà Nội book teaches with the lymphatic system (Terminologia Anatomica: lymphoid organs). The two
+tubes are split at the superior thoracic aperture and join when both regions are shown.
+
+The organs of one place (thorax, neck) are fitted, collapsed, baked and painted together, because they press on each other;
+only the last step writes them apart. pieces.py lists every piece: its id, its member, where its geometry comes from, its
+triangle count. data.py says which system a member belongs to.
+
+A later organ (stomach, liver, kidney ...): its member region (`abdomen_digestive` ...) with its layer in data.py; a new body
+system also needs its id in js/mix.js (LAYERS, LAYER_NAMES), js/tree.js (LAYER_ORDER), js/viewer.js (SOFT_LAYERS), js/main.js
+(LAYER_DOT, SKIP_NAMES) and tools/layer_check.py (SOFT), and its names in content/layers.json, together with its first part.
 
 ## Sources
 
@@ -50,14 +65,14 @@ why; most write a report (`*_report.json`) with what they measured.
     $P -I tools/organs/airway.py --ends       #    the lobar bronchi again: twigs that would reach out of their lobe end inside it
     $P -I tools/organs/thymus.py              # 8  the thymus fitted between pericardium, lungs and breastbone
     $P -I tools/organs/pleura.py              # 9  one closed pleural sac per side, with its recesses
-    $P -I tools/organs/build_raw.py           # 10 every piece at its triangle count -> the two members' raw.npz
+    $P -I tools/organs/build_raw.py           # 10 every piece at its triangle count -> one raw.npz for the chest, one for the neck
     LAYER=organ REGION=thorax NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/thorax_organs_build
     LAYER=organ REGION=neck NO_PREVIEW=1 sh tools/muscles/run_all.sh "" /tmp/neck_organs_build
     $P tools/organs/finer.py thorax           # 11 more points beside the painted borders, detailed level (then: neck)
     $P -I tools/organs/check.py               # the built models against each other, at every level
-    python3 tools/organs/build_content.py thorax neck      # manifest, cards, facts, tips, relations, registry
+    python3 tools/organs/build_content.py     # manifest, cards, facts, tips, relations, registry of all six members
     $P tools/organs/landmarks.py thorax       # the landmarks on the models and their cards (then: neck)
-    python3 tools/soft_questions/build.py thorax_organs neck_organs
+    python3 tools/soft_questions/build.py thorax_heart thorax_lymphatic thorax_respiratory thorax_digestive neck_respiratory neck_digestive
     then the Latin names (tools/latin_names/README.md), python3 tools/relations/names.py, node tools/relations/across.mjs
     and the checks: python3 tools/layer_check.py, node tools/relations/check.mjs, tools/outward/turn.py thorax --check
 
@@ -69,7 +84,7 @@ The heart's vessels are the vessel layer's member `heart_vessels` (tools/vessels
 - build_content.py writes cards.json without the landmarks' texts, so landmarks.py runs after it every time.
 - A changed landmark rule (landmarks.py, landmark_data.py) means finer.py again before landmarks.py: it puts the fine points
   where that rule's border runs. It starts from the untouched model (WORK/bake_plain.*), so it can run any number of times.
-- After every build of these two members tools/outward/turn.py (`--check` must find 0): it turns surfaces that are wound
+- After every build of these members tools/outward/turn.py (`--check` must find 0): it turns surfaces that are wound
   the wrong way round.
 - The app draws organs without fine lines inside a part (js/inner-lines.js, SMOOTH): there is nothing to bake for them with
   tools/baked_lines. Their normals keep the source's smooth surface (tools/muscles/config.py, FINE_NORMALS).
@@ -105,7 +120,9 @@ landmarks.py holds the rules. What needs explaining:
   ring, which the source has notched, is painted as one band (LOW_RING).
 - several parts of the same organ stand in each other's way once a part is picked. The app keeps together what a landmark lies
   on (js/feat_landmarks.js, organOf: the whole organ if the place stays in sight, else its group in the parts list, else
-  the part alone). tests/ipad check `organplace` opens every landmark of the layer and measures what is in sight.
+  the part alone). The heart shares its layer with its own vessels: the ones a groove runs under turn see-through while the
+  groove is picked, and so does the heart over the vessels inside its wall (throughFor). tests/ipad check `organplace` opens
+  every landmark of these layers and measures what is in sight.
 
 ## What the later work needs from here
 

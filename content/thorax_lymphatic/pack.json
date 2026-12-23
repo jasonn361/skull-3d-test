@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_lymphatic",
+ "section": "thorax_lymphatic",
+ "label": {
+  "vi": "Hệ bạch huyết của lồng ngực",
+  "en": "Lymphatic system of the thorax"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_lymphatic/manifest.json",
+  "landmarks": "models/thorax_lymphatic/landmarks.json",
+  "regions": "models/thorax_lymphatic/landmark_regions.json"
+ },
+ "vi_draft": false
+}

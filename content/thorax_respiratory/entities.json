@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "pack": "thorax_respiratory",
+ "about": "The respiratory system of the thorax (tools/organs/build_content.py thorax_respiratory).",
+ "entities": [
+  {
+   "id": "organ.trachea_thoracic",
+   "layer": "organ",
+   "names": {
+    "vi": "phần ngực của khí quản",
+    "en": "thoracic part of the trachea"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_main_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản chính phải",
+    "en": "right main bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_main_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản chính trái",
+    "en": "left main bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_superior_lobar_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản thùy trên phải",
+    "en": "right superior lobar bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_middle_lobar_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản thùy giữa phải",
+    "en": "right middle lobar bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_inferior_lobar_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản thùy dưới phải",
+    "en": "right inferior lobar bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_superior_lobar_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản thùy trên trái",
+    "en": "left superior lobar bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_inferior_lobar_bronchus",
+   "layer": "organ",
+   "names": {
+    "vi": "phế quản thùy dưới trái",
+    "en": "left inferior lobar bronchus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_lung_superior_lobe",
+   "layer": "organ",
+   "names": {
+    "vi": "thùy trên phổi phải",
+    "en": "superior lobe of the right lung"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_lung_middle_lobe",
+   "layer": "organ",
+   "names": {
+    "vi": "thùy giữa phổi phải",
+    "en": "middle lobe of the right lung"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.right_lung_inferior_lobe",
+   "layer": "organ",
+   "names": {
+    "vi": "thùy dưới phổi phải",
+    "en": "inferior lobe of the right lung"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_lung_superior_lobe",
+   "layer": "organ",
+   "names": {
+    "vi": "thùy trên phổi trái",
+    "en": "superior lobe of the left lung"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.left_lung_inferior_lobe",
+   "layer": "organ",
+   "names": {
+    "vi": "thùy dưới phổi trái",
+    "en": "inferior lobe of the left lung"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.pleura",
+   "layer": "organ",
+   "names": {
+    "vi": "màng phổi",
+    "en": "pleura"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.trachea_cervical",
+   "layer": "organ",
+   "names": {
+    "vi": "phần cổ của khí quản",
+    "en": "cervical part of the trachea"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "organ.oesophagus_thoracic",
+   "layer": "organ",
+   "external": true,
+   "names": {
+    "vi": "phần ngực của thực quản",
+    "en": "thoracic part of the oesophagus"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.diaphragm",
+   "layer": "muscle",
+   "external": true,
+   "names": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

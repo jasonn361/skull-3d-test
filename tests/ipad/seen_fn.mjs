@@ -132,30 +132,32 @@ export const seenNamed = async ( { after = false } = {} ) => {
 };
 
 // Every landmark of these layers' parts opened from its card's list, as a tap on its row does it: how much of its paint
-// stands in sight (px2 of the screen, by rays to its points) with everything of its own layer before it (the other
-// layers are glass beside a pick), and how much without.
+// stands in sight (px2 of the screen, by rays to its points) with everything of its own layer before it (the layers over
+// that one go apart, which takes a while), and how much without. What is see-through beside the pick hides nothing.
 //   lot, of: only every of-th landmark, from the lot-th on
-// Gives [ { id, seen, alone, parts } ]; parts, how many parts of that layer are left on the screen.
-export const seenOpened = async ( { layers, lot = 0, of = 1 } ) => {
+//   rest: every rest-th of those once more when everything has come to rest, with all layers before it
+// Gives [ { id, seen, alone, parts, rest } ]; parts, how many parts are left on the screen; rest: seen and measured so.
+export const seenOpened = async ( { layers, lot = 0, of = 1, rest = 8 } ) => {
   const app = window.skullApp, v = app.viewer, lm = app.landmarks, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
   for ( let i = 0; i < 600 && ! ( v.treesReady && lm.byId.size ); i ++ ) await wait( 100 );
   app.state.depth = 'all'; lm.sync();
   const ids = [ ...lm.byId ].filter( ( [ , entry ] ) => layers.includes( v.parts.get( entry.part )?.def.layer ) ).map( ( [ id ] ) => id ).filter( ( id, i ) => i % of === lot );
-  const measure = ( id ) => {
+  const measure = ( id, all = false ) => {
     const part = lm.byId.get( id ).part, own = v.parts.get( part ).mesh, eye = v.camera.position.clone(), kind = v._spreadKind( part );
-    const drawn = [ ...v.parts ].filter( ( [ other, q ] ) => q.mesh && ! q.hidden && v._spreadKind( other ) === kind ).map( ( [ , q ] ) => q.mesh );
+    const drawn = [ ...v.parts ].filter( ( [ other, q ] ) => q.mesh?.visible && ! q.away && ( all || v._spreadKind( other ) === kind ) ).map( ( [ , q ] ) => q.mesh );
     const px = ( meshes ) => Math.round( lm.pins._shows( id, eye, meshes, own ) || 0 );
-    return { id, seen: px( drawn.filter( ( m ) => m !== own ) ), alone: px( [] ), parts: drawn.length };
+    return { id, seen: px( drawn.filter( ( m ) => m !== own ) ), alone: px( [] ), parts: drawn.length, rest: all };
   };
+  // (at rest: nothing moves or is being worked out for almost a second)
+  const calm = async () => { for ( let k = 0, still = 0; k < 240 && still < 18; k ++ ) { await wait( 50 ); still = v.moving || v._planJob ? 0 : still + 1; } };
   const open = ( id ) => { v.showAll(); lm.select( id, { source: 'list', ms: 0 } ); }, rows = [];
   v.suspended = true;
   try { for ( const id of ids ) { open( id ); await wait( 0 ); rows.push( measure( id ) ); } } finally { v.suspended = false; }
-  // (one that is covered as it opens is looked at again at rest: the parts over it may have moved away)
+  // (one that is covered as it opens is looked at again at rest too: the parts over it may have moved away)
   for ( const [ i, row ] of rows.entries() ) {
-    if ( row.seen >= row.alone / 2 ) continue;
-    open( row.id ); await wait( 200 );
-    for ( let k = 0; k < 100 && ( v.moving || v._planJob ); k ++ ) await wait( 50 );
-    rows[ i ] = measure( row.id );
+    if ( i % rest && row.seen >= row.alone / 2 ) continue;
+    open( row.id ); await calm();
+    rows[ i ] = measure( row.id, true );
   }
   v.showAll();
   return rows;

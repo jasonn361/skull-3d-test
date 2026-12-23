@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.neck_respiratory.organ_trachea_cervical.function",
+   "about": "organ.trachea_cervical",
+   "kind": "function",
+   "text": {
+    "vi": "Khí quản là ống dẫn khí nối thanh quản với hai phế quản chính; phần cổ của khí quản bắt đầu ở bờ dưới sụn nhẫn, ngang mức đốt sống cổ VI.",
+    "en": "The trachea is the airway that joins the larynx to the two main bronchi; its cervical part begins at the lower border of the cricoid cartilage, at the level of the sixth cervical vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-trachea"
+    },
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ]
+  },
+  {
+   "id": "f.neck_respiratory.organ_trachea_cervical.next_to_oesophagus",
+   "about": "organ.trachea_cervical",
+   "kind": "relation",
+   "text": {
+    "vi": "Thực quản nằm sau khí quản.",
+    "en": "The oesophagus lies behind the trachea."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-oesophagus"
+    },
+    {
+     "ref": "wp-esophagus"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.trachea_cervical.cartilages.identity",
+   "about": "organ.trachea_cervical.cartilages",
+   "kind": "identity",
+   "text": {
+    "vi": "Khí quản có 16 đến 20 vòng sụn hình chữ C, hở ở phía sau.",
+    "en": "The trachea has 16 to 20 C-shaped cartilages, open at the back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-thanh-quan-khi-quan"
+    },
+    {
+     "ref": "wp-trachea"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.trachea_cervical.cartilages.more",
+   "about": "organ.trachea_cervical.cartilages",
+   "kind": "relation",
+   "text": {
+    "vi": "Các vòng sụn giữ cho khí quản luôn mở.",
+    "en": "The cartilages keep the trachea open."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-tracheobronchial-tree"
+    },
+    {
+     "ref": "wp-trachea"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.trachea_cervical.annular_ligaments.identity",
+   "about": "organ.trachea_cervical.annular_ligaments",
+   "kind": "identity",
+   "text": {
+    "vi": "Các dây chằng vòng nối các sụn khí quản kề nhau.",
+    "en": "The annular ligaments join neighbouring tracheal cartilages."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-thanh-quan-khi-quan"
+    },
+    {
+     "ref": "wp-trachea"
+    }
+   ]
+  },
+  {
+   "id": "f.organ.trachea_cervical.membranous_wall.identity",
+   "about": "organ.trachea_cervical.membranous_wall",
+   "kind": "identity",
+   "text": {
+    "vi": "Thành màng đóng kín khoảng hở phía sau của các sụn khí quản; trong thành có cơ khí quản.",
+    "en": "The membranous wall closes the gap at the back of the tracheal cartilages; the trachealis muscle lies in it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "yhn-thanh-quan-khi-quan"
+    },
+    {
+     "ref": "wp-trachea"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "about": "Memory tips for the respiratory system of the neck. A tip needs a real source; where none was found the sources searched are listed under \"checked\".",
+ "parts": {},
+ "checked": {
+  "organ.trachea_cervical": [
+   "wp-trachea",
+   "tma-tracheobronchial-tree",
+   "vtt-bai-giang-giai-phau-2026",
+   "tma-oesophagus",
+   "wp-esophagus",
+   "wp-anatomy-mnemonics",
+   "kh-mnemonics"
+  ]
+ }
+}

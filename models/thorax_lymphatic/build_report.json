@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend (CC BY-SA 4.0): heart wall, aortic and pulmonary valve, lungs, oesophagus, thymus. BodyParts3D (CC BY-SA 2.1 Japan), the same body: trachea, bronchial tree, tricuspid and mitral valve. Pericardium and pleura built on these (tools/organs).",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts built with it + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_lymphatic/organs_low.glb",
+   "triangles": 398,
+   "vertices": 203,
+   "bytes": 16384,
+   "bbox": {
+    "min": [
+     -0.005948,
+     1.314926,
+     0.041121
+    ],
+    "max": [
+     0.023352,
+     1.36815,
+     0.070388
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_lymphatic/organs_medium.glb",
+   "triangles": 998,
+   "vertices": 503,
+   "bytes": 37988,
+   "bbox": {
+    "min": [
+     -0.005916,
+     1.314817,
+     0.041198
+    ],
+    "max": [
+     0.023438,
+     1.36835,
+     0.070422
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_lymphatic/organs_full.glb",
+   "triangles": 4994,
+   "vertices": 2501,
+   "bytes": 181856,
+   "bbox": {
+    "min": [
+     -0.005918,
+     1.314842,
+     0.041175
+    ],
+    "max": [
+     0.023408,
+     1.368353,
+     0.070387
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "organ.thymus",
+   "source_objects": [
+    "built:thymus_r+thymus_l (Z-Anatomy thymus lobes, moved onto the pericardium and cut to the room between it, the lungs and the breastbone (tools/organs/thymus.py))"
+   ],
+   "triangles": {
+    "low": 398,
+    "medium": 998,
+    "full": 4994
+   },
+   "vertices": {
+    "low": 203,
+    "medium": 503,
+    "full": 2501
+   },
+   "bbox": {
+    "min": [
+     -0.005918,
+     1.314842,
+     0.041175
+    ],
+    "max": [
+     0.023408,
+     1.368353,
+     0.070387
+    ]
+   },
+   "center": [
+    0.008745,
+    1.341597,
+    0.055781
+   ]
+  }
+ ]
+}

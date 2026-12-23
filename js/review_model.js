@@ -175,11 +175,12 @@ export class ReviewModel {
     };
     const now = pins.shown( id, pose, drawn( others ) ), known = now && now.all !== null;
     if ( known ? clear( now ) : ! pins.covered( id, pose ) ) { if ( known ) elsewhere( now, others ); return false; }
-    const layer = ( d ) => partLayer( d ).replace( 'tooth', 'bone' );   // (the teeth stay with the skull's bones)
+    // (the teeth stay with the skull's bones; the vessels on an organ are a layer beside it, the heart's own ones too)
+    const layer = ( d ) => partLayer( d ).replace( 'tooth', 'bone' ) + ( d.material === 'organ' ? ' organ' : '' );
     const beside = others.filter( ( [ , p ] ) => layer( p.def ) === layer( def ) ), left = known && beside.length < others.length && pins.shown( id, pose, drawn( beside ) );
     let keep = left && clear( left ) ? beside : [];
     if ( keep.length ) elsewhere( left, beside );
-    else if ( def.layer === 'organ' ) {   // (the rest of its organ stays round it: the heart without the lungs)
+    else if ( def.material === 'organ' ) {   // (the rest of its organ stays round it: one lung without the other)
       const organ = this.app.landmarks.organOf( entry, pose )?.ids || [];
       keep = beside.filter( ( [ part ] ) => organ.includes( part ) );
     }

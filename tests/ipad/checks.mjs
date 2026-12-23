@@ -84,7 +84,7 @@ const SEEN_PART = 0.25, SEEN_PART_PX = 250, SEEN_PLACE_PX = 200;
 const SEEN_LESS = { vomer: 200 };
 async function seenIn( t, places ) {
   const views = await t.page.evaluate( () => {
-    const all = window.__skull?.registry?.regions || [], ORDER = [ 'muscle', 'ligament', 'nerve', 'vessel', 'organ' ];
+    const all = window.__skull?.registry?.regions || [], ORDER = window.SkullMix.LAYERS.filter( ( l ) => l !== 'bone' );
     const soft = ( id ) => ORDER.filter( ( l ) => all.some( ( r ) => r.status === 'member' && ( r.layer_of || [] ).includes( id ) && ( r.layers || [] ).includes( l ) ) );
     const own = all.filter( ( r ) => r.status === 'ready' && ! r.members?.length && ! r.mix );
     return { regions: own.filter( ( r ) => ! r.cut_of ).map( ( r ) => 'mix-' + r.id + '--' + [ 'bone', ...soft( r.id ) ].join( '-' ) ), cuts: own.filter( ( r ) => r.cut_of ).map( ( r ) => r.id ) };
@@ -2756,7 +2756,7 @@ export const CHECKS = [
             scale( 1 );
             // (2026-12-18, person: the muscles' spread as plain as the bones': a soft layer spreads part by part,
             // so the few-pieces rule is for bones only; its parts go 3x the plan's distance, times the slider)
-            const soft = [ 'muscle', 'ligament', 'nerve', 'vessel' ].includes( v.parts.get( sel )?.def.layer ) && v._spreadKinds?.size > 1;
+            const soft = ! [ undefined, 'bone', 'tooth', 'cartilage' ].includes( v.parts.get( sel )?.def.layer ) && v._spreadKinds?.size > 1;
             out.push( { sel, soft, layered: !! v._layered, moved: to.size, selOff: mm( selOff ), covered: Math.round( covered * 100 ), row: own.size ? [ Math.round( rowCover * 100 ), Math.round( rowMax * 100 ) ] : null, left: ( plan?.left || [] ).map( ( p ) => p.join( '+' ) ), pieces, torn, socket, slider } );
           }
           v.setApart( false, 0 );
@@ -4528,10 +4528,11 @@ export const CHECKS = [
   },
   {
     // The organs of the chest open as textbook figures draw them: the lungs and the heart bare. The sacs over them
-    // (manifest "sac": pleura, pericardium) have one switch in the layer row, after the layers.
+    // (manifest "sac": pleura, pericardium) have one switch in the layer row, after the layers, named after those of the
+    // body systems that are on.
     id: 'sacs', title: 'Pleura and pericardium: away at first, one tap shows them, a picked one shows, the setting is kept', orientations: [ 'portrait' ],
     async run( t ) {
-      const { ctx, page: p } = await t.open( '?section=mix-thorax--organ' );
+      const { ctx, page: p } = await t.open( '?section=mix-thorax--vessel-lymphatic-respiratory-digestive' );
       const ready = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level && ! window.skullApp.viewer.tween, null, { timeout: 240000 } ); await p.waitForTimeout( 3000 ); };
       const CHIP = '#layer-bar .layer-bar-cover[data-cover="sacs"]';
       const state = () => p.evaluate( ( CHIP ) => { const v = window.skullApp.viewer, c = document.querySelector( CHIP ), at = c?.getBoundingClientRect();
@@ -4559,8 +4560,16 @@ export const CHECKS = [
       t.ok( s.sel === 'organ.left_ventricle' && ! s.shown.length, 'it goes again when another organ is picked', JSON.stringify( s ) );
       await click( 'btn-isolate' ); await click( 'btn-showall' ); s = await state();
       t.ok( ! s.shown.length && ! s.othersHidden, 'Show all brings every organ back and leaves the sacs as the switch says', JSON.stringify( s ) );
+      const layer = async ( id ) => { await p.tap( '#layer-bar .layer-bar-chip[data-layer="' + id + '"]' ); await p.waitForTimeout( 600 ); return state(); };
+      s = await layer( 'respiratory' );
+      t.ok( s.chip && s.name === 'Ngoại tâm mạc', 'with the respiratory system off it is the pericardium\'s switch', JSON.stringify( s ) );
+      s = await layer( 'vessel' );
+      t.ok( ! s.chip, 'with the heart off too there is none', JSON.stringify( s ) );
+      await layer( 'respiratory' );
       await L.setLanguage( p, 'en' ); s = await state();
-      t.ok( s.name === 'Pleura and pericardium', 'the switch is named in English in the English view', String( s.name ) );
+      t.ok( s.name === 'Pleura', 'with the lungs alone it is the pleura\'s, in English in the English view', String( s.name ) );
+      s = await layer( 'vessel' );
+      t.ok( s.name === 'Pleura and pericardium', 'with both it names both', String( s.name ) );
       await ctx.close();
     },
   },
@@ -4572,9 +4581,9 @@ export const CHECKS = [
     id: 'organplace', title: 'A landmark of an organ or of the heart\'s vessels opens in sight, whatever lies over it', orientations: [ 'portrait' ],
     async run( t ) {
       const rows = ( await Promise.all( [ 0, 1 ].map( async ( lot ) => {
-        const { ctx, page } = await t.open( '?section=mix-thorax--organ-vessel' );
+        const { ctx, page } = await t.open( '?section=mix-thorax--vessel-lymphatic-respiratory-digestive' );
         await L.dismissHints( page );
-        const out = await page.evaluate( seenOpened, { layers: [ 'organ', 'vessel' ], lot, of: 2 } );
+        const out = await page.evaluate( seenOpened, { layers: [ 'vessel', 'lymphatic', 'respiratory', 'digestive' ], lot, of: 2 } );
         await ctx.close();
         return out;
       } ) ) ).flat();
@@ -4582,6 +4591,7 @@ export const CHECKS = [
       t.ok( rows.length >= 200, 'the landmarks of the chest\'s organs and of the heart\'s vessels are opened (' + rows.length + ')' );
       t.ok( ! bad.length, 'every one of them is in sight (least ' + Math.min( ...rows.map( ( r ) => r.seen ) ) + ' px2)', bad.length + ': ' + bad.slice( 0, 8 ).map( ( r ) => r.id + ' ' + r.seen + ' of ' + r.alone + ' px2' ).join( ' | ' ) );
       const few = rows.filter( ( r ) => r.parts > 1 ).length;
+      t.ok( rows.filter( ( r ) => r.rest ).length > rows.length / 10, 'some of them at rest, with every layer before them (' + rows.filter( ( r ) => r.rest ).length + ')' );
       t.ok( few > rows.length / 2, 'most of them keep the organ round them on the screen (' + few + ')' );
     },
   },

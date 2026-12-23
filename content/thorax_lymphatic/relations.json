@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "pack": "thorax_lymphatic",
+ "about": "organ -> organ, bone or muscle (branch_of, ventilates: the bronchial tree; continuation_of: the two pieces of a tube split at the neck border; opens_into, covers, passes_through, borders); facts in facts.json",
+ "relations": [
+  {
+   "id": "r.organ.thymus.borders.manubrium",
+   "type": "borders",
+   "a": "organ.thymus",
+   "b": "manubrium",
+   "depth": "core",
+   "fact": "f.thorax_lymphatic.organ_thymus.next_to_sternum"
+  },
+  {
+   "id": "r.organ.thymus.borders.organ.pericardium",
+   "type": "borders",
+   "a": "organ.thymus",
+   "b": "organ.pericardium",
+   "depth": "core",
+   "fact": "f.thorax_lymphatic.organ_thymus.next_to_pericardium"
+  }
+ ],
+ "notes": []
+}

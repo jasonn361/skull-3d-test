@@ -32,10 +32,13 @@ MID = 'heart_vessels'
 BONE_REGION = 'thorax'
 MUSCLE_CARDS = []
 TREE_LABEL = {'vi': 'Mạch máu của tim', 'en': 'Vessels of the heart'}
-REGION_NODE = ('v_heart', {'vi': 'Tim', 'en': 'Heart'})
-AFTER = ('thorax_muscles', 'thorax_ligaments', 'thorax_nerves', 'thorax_organs')
+# (the heading and the group are those of the heart's own tree, tools/organs/data.py: the page makes one "Tim" of the two,
+# the chambers, valves and pericardium first, then these)
+REGION_NODE = ('o_thorax', {'vi': 'Ngực', 'en': 'Thorax'})
+WITHIN = ('o_heart', {'vi': 'Tim', 'en': 'Heart'})
+AFTER = ('thorax_muscles', 'thorax_ligaments', 'thorax_nerves', 'thorax_heart')
 REG_GROUP = 'trunk'
-GROUP_HOME = 'v_heart'
+GROUP_HOME = 'o_thorax'
 TEXTBOOK = ('VTT 7.2.1.5 Mạch máu và thần kinh của tim (book pages 163 to 166); Y Hà Nội, Tim và hệ bạch huyết; TA98 coronary '
             'arteries and veins of the heart')
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'epomedicine-coronary-arteries']
@@ -46,8 +49,7 @@ V, Y, T, K = 'vtt-bai-giang-giai-phau-2026', 'yhn-tim-he-bach-huyet', 'tma-heart
 TS = 'tma-heart-surfaces'
 UA, UV, UP, UM = 'umn-coronary-arteries', 'umn-coronary-veins', 'umn-posterior-vein-left-ventricle', 'umn-posterior-interventricular-vein'
 SP, TT = 'sp-veins-of-heart', 'ttt-dong-mach-vanh'
-O = 'o_thorax'
-H = 'v_heart'
+H = 'o_thorax'
 
 # textbook headings: (id, vi, en, Latin or None, members)
 GROUPS = [
@@ -280,7 +282,7 @@ TYPE_ENDS = {'contains': (['organ'], []), 'tributary_of': ([], ['organ'])}
 
 # tools/vessels/landmarks.py: the parts of another layer the vessels lie on (they take the bones' place: what hides a
 # landmark, and what its opening side faces away from)
-WALL = ('thorax_organs', r'organ\.(right|left)_(atrium|ventricle)$')
+WALL = ('thorax_heart', r'organ\.(right|left)_(atrium|ventricle)$')
 FACT_REGIONS = []
 LANDMARK_FILES = []
 

@@ -115,14 +115,6 @@
    "url": "content/lower_limb_vessels/pack.json"
   },
   {
-   "id": "thorax_organs",
-   "url": "content/thorax_organs/pack.json"
-  },
-  {
-   "id": "neck_organs",
-   "url": "content/neck_organs/pack.json"
-  },
-  {
    "id": "cut_tibia",
    "url": "content/cut_tibia/pack.json"
   },
@@ -149,6 +141,30 @@
   {
    "id": "heart_vessels",
    "url": "content/heart_vessels/pack.json"
+  },
+  {
+   "id": "thorax_heart",
+   "url": "content/thorax_heart/pack.json"
+  },
+  {
+   "id": "thorax_lymphatic",
+   "url": "content/thorax_lymphatic/pack.json"
+  },
+  {
+   "id": "thorax_respiratory",
+   "url": "content/thorax_respiratory/pack.json"
+  },
+  {
+   "id": "thorax_digestive",
+   "url": "content/thorax_digestive/pack.json"
+  },
+  {
+   "id": "neck_respiratory",
+   "url": "content/neck_respiratory/pack.json"
+  },
+  {
+   "id": "neck_digestive",
+   "url": "content/neck_digestive/pack.json"
   }
  ]
 }
