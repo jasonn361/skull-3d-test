@@ -469,7 +469,8 @@ export function textProblems( page, proper ) {
     const missing = window.__skull?.missingText || new Set();
     for ( const e of document.querySelectorAll( 'body *' ) ) {
       if ( skip( e ) ) continue;
-      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 ).map( ( n ) => n.textContent ).join( ' ' ).trim();
+      // (the mark between two names has an element of its own: "Vai › Khớp ức – đòn" on the card is two names, no sentence)
+      const own = [ ...e.childNodes ].filter( ( n ) => n.nodeType === 3 || n.nodeType === 1 && n.classList.contains( 'sep' ) ).map( ( n ) => n.textContent ).join( ' ' ).trim();
       const vis = shown( e );
       if ( vis && own && RAW.test( own ) ) out.raw.add( own.slice( 0, 80 ) );
       if ( vis ) for ( const a of [ 'aria-label', 'title', 'placeholder' ] ) { const v = e.getAttribute( a ); if ( v && RAW.test( v ) ) out.raw.add( a + ': ' + v.slice( 0, 80 ) ); }
