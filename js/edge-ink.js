@@ -35,6 +35,7 @@
 // cost the same), plus one full-screen pass of 8 to 16 texture reads per pixel.
 import * as THREE from 'three';
 import { shared } from './cel-material.js';
+import { InkMask } from './ink-mask.js';
 
 export const HULL_LAYER = 1; // the hull outlines: drawn only while the ink pass is off
 export const ID_LAYER = 2;   // the parts' surfaces, for the off-screen picture
@@ -130,18 +131,11 @@ const BATCH_FROM = 64;
 const BATCH_WAIT_MS = 600;
 const noRaycast = () => {};
 
-// (2026-12-23, speed) The ink pass only where a line can be. It ran on every pixel of the
-// picture: the pixel and a ring of eight reads round it, also where nothing but background is
-// near; with the body seen whole that is three quarters of the screen and more than half of all
-// the pass's reads. A pixel takes ink only when one of its reads meets a part, and a read is at
-// most the heavy line's reach away. So the pass is drawn on the squares of a grid that lie
-// within that reach of a part on screen (of the box round its points as they are now), and on no
-// other: every pixel left out is one the pass threw away. The picture is the same to the pixel.
+// (2026-12-23, speed) The ink pass is drawn only where a line can be: on the squares of a grid that
+// lie within the line's reach of a part on screen (ink-mask.js), not on every pixel of the picture.
 const MASK_TILE = 16;        // the side of a square, device pixels
 const MASK_WHOLE = 0.92;     // from this share of the squares on: the whole screen, as before
 const MASK_REST = 6;         // and the squares are not worked out again for this many frames
-// the twelve edges of a box, as pairs of its corners (corner i: bit 0 = x, 1 = y, 2 = z at the far end)
-const BOX_EDGES = [ 0, 1, 2, 3, 4, 5, 6, 7, 0, 2, 1, 3, 4, 6, 5, 7, 0, 4, 1, 5, 2, 6, 3, 7 ];
 
 const INK_VERT = /* glsl */`
 void main() {
@@ -490,6 +484,13 @@ float widthAt( vec2 uv, float p, int k0 ) {
 // the strands have their own number and line only where all three of their shaders could be made
 const STRANDS = !! ( INK_FRAG_STRAND && ID_VERT_BATCH_STRAND && ID_FRAG_BATCH_STRAND );
 
+// the same sixteen numbers?
+function sameNumbers( a, b ) {
+  if ( a === b ) return true;
+  for ( let i = 0; i < 16; i ++ ) if ( a[ i ] !== b[ i ] ) return false;
+  return true;
+}
+
 export class EdgeInk {
 
   constructor( viewer ) {
@@ -775,103 +776,42 @@ export class EdgeInk {
     return B.box;
   }
 
-  // The squares the ink pass is drawn on this frame (see MASK_TILE). live: the parts drawn into
-  // the off-screen picture; w, h: its size. Returns how many numbers of K.pos are used, or - 1
-  // for the whole screen (a part beside or behind the eye, or nearly every square taken).
+  // The squares the ink pass is drawn on this frame (ink-mask.js). live: the parts drawn into the
+  // off-screen picture; w, h: its size. Returns how many numbers of the squares' triangles are
+  // used, or - 1 for the whole screen (nearly every square taken).
   _maskSquares( live, cam, w, h ) {
-    const T = this.maskTile, cols = Math.ceil( w / T ), rows = Math.ceil( h / T );
     let K = this._maskK;
-    if ( ! K ) K = this._maskK = { cols: 0, rows: 0, grid: null, pos: null, geo: null, attr: null, sx: new Float64Array( 8 ), sy: new Float64Array( 8 ), ed: new Float64Array( 60 ), ps: new THREE.Matrix4(), m: new THREE.Matrix4(), fr: new THREE.Frustum(), restored: - 1 };
-    if ( K.cols !== cols || K.rows !== rows ) { K.cols = cols; K.rows = rows; K.grid = new Uint8Array( cols * rows ); }
-    const grid = K.grid, sx = K.sx, sy = K.sy, ed = K.ed, u = this.material.uniforms;
-    grid.fill( 0 );
+    if ( ! K ) K = this._maskK = { mask: new InkMask(), pos: null, geo: null, attr: null, ps: new THREE.Matrix4(), m: new THREE.Matrix4(), restored: - 1 };
+    const M = K.mask, u = this.material.uniforms;
     // how far from its pixel a read can be: the outer ring's radius, rounded to whole pixels along
     // each axis (stepOf), and one pixel more for a part's edge between the middles of two pixels
     const reach = Math.ceil( Math.max( u.uReach.value * u.uPx.value, 1 ) + 0.5 ) + 1;
     K.ps.multiplyMatrices( cam.projectionMatrix, cam.matrixWorldInverse );
-    K.fr.setFromProjectionMatrix( K.ps, cam.coordinateSystem, cam.reversedDepth );
+    M.begin( w, h, this.maskTile, reach );
+    // (most parts stand where the model stands: projection x view x that place is worked out again
+    // only for a part that stands elsewhere than the one before it)
+    let at = null, e = null;
     for ( const mesh of live ) {
-      // (not drawn at all: as three decides for a part on its own, and _sortBatch for the batch's)
-      if ( mesh.frustumCulled && ! mesh.intersectsFrustum( K.fr ) ) continue;
       const b = this._boxOf( mesh.geometry );
       if ( b === null ) continue;
-      const e = K.m.multiplyMatrices( K.ps, mesh.matrixWorld ).elements;
-      let x0 = Infinity, x1 = - Infinity, y0 = Infinity, y1 = - Infinity;
-      for ( let i = 0; i < 8; i ++ ) {
-        const x = b[ i & 1 ? 3 : 0 ], y = b[ i & 2 ? 4 : 1 ], z = b[ i & 4 ? 5 : 2 ];
-        const cw = e[ 3 ] * x + e[ 7 ] * y + e[ 11 ] * z + e[ 15 ];
-        if ( ! ( cw > 1e-6 ) ) { this._maskRest = MASK_REST; return - 1; }   // a corner beside or behind the eye
-        const X = ( ( e[ 0 ] * x + e[ 4 ] * y + e[ 8 ] * z + e[ 12 ] ) / cw * 0.5 + 0.5 ) * w;
-        const Y = ( ( e[ 1 ] * x + e[ 5 ] * y + e[ 9 ] * z + e[ 13 ] ) / cw * 0.5 + 0.5 ) * h;
-        sx[ i ] = X; sy[ i ] = Y;
-        if ( X < x0 ) x0 = X; if ( X > x1 ) x1 = X;
-        if ( Y < y0 ) y0 = Y; if ( Y > y1 ) y1 = Y;
-      }
-      if ( ! ( x1 + reach >= 0 && y1 + reach >= 0 && x0 - reach < w && y0 - reach < h ) ) continue;
-      const r0 = Math.max( 0, Math.floor( ( y0 - reach ) / T ) ), r1 = Math.min( rows - 1, Math.floor( ( y1 + reach ) / T ) );
-      const c0 = Math.max( 0, Math.floor( ( x0 - reach ) / T ) ), c1 = Math.min( cols - 1, Math.floor( ( x1 + reach ) / T ) );
-      if ( r1 - r0 < 2 || c1 - c0 < 2 ) {
-        // a small part: every square its box touches
-        for ( let r = r0; r <= r1; r ++ ) grid.fill( 1, r * cols + c0, r * cols + c1 + 1 );
-        continue;
-      }
-      // a larger one, row by row: from the left end to the right end of the box's outline on
-      // screen within the row (the outline is made of some of the box's twelve edges, and the
-      // others lie inside it), so a long part seen at a slant does not take its whole rectangle
-      for ( let k = 0, o = 0; k < 24; k += 2, o += 5 ) {
-        let i = BOX_EDGES[ k ], j = BOX_EDGES[ k + 1 ];
-        if ( sy[ i ] > sy[ j ] ) { const t = i; i = j; j = t; }
-        const dy = sy[ j ] - sy[ i ];
-        ed[ o ] = sx[ i ]; ed[ o + 1 ] = sy[ i ]; ed[ o + 2 ] = sx[ j ]; ed[ o + 3 ] = sy[ j ]; ed[ o + 4 ] = dy > 1e-9 ? ( sx[ j ] - sx[ i ] ) / dy : 0;
-      }
-      for ( let r = r0; r <= r1; r ++ ) {
-        const ya = r * T - reach, yb = ( r + 1 ) * T + reach;
-        let xa = Infinity, xb = - Infinity;
-        for ( let o = 0; o < 60; o += 5 ) {
-          const ay = ed[ o + 1 ], by = ed[ o + 3 ];
-          if ( by < ya || ay > yb ) continue;
-          const s = ed[ o + 4 ];
-          const ax = ay < ya ? ed[ o ] + s * ( ya - ay ) : ed[ o ], bx = by > yb ? ed[ o + 2 ] - s * ( by - yb ) : ed[ o + 2 ];
-          if ( ax < xa ) xa = ax; if ( ax > xb ) xb = ax;
-          if ( bx < xa ) xa = bx; if ( bx > xb ) xb = bx;
-        }
-        if ( xb < xa ) continue;
-        const a = Math.max( 0, Math.floor( ( xa - reach ) / T ) ), c = Math.min( cols - 1, Math.floor( ( xb + reach ) / T ) );
-        if ( c >= a ) grid.fill( 1, r * cols + a, r * cols + c + 1 );
-      }
+      const q = mesh.matrixWorld.elements;
+      if ( at === null || ! sameNumbers( q, at ) ) { at = q; e = K.m.multiplyMatrices( K.ps, mesh.matrixWorld ).elements; }
+      M.box( e, b );
     }
-    // the squares taken, as runs along each row: two triangles a run
-    const cap = rows * ( ( cols + 1 ) >> 1 ) * 18;
-    if ( ! K.pos || K.pos.length < cap || K.restored !== this.viewer.contextRestored ) {
+    const n = M.end();
+    this.lastMask = { on: M.on, all: M.all };
+    // (zoomed in, the model fills the screen: the squares are then worked out only now and then)
+    if ( M.on >= M.all * MASK_WHOLE ) { this._maskRest = MASK_REST; return - 1; }
+    if ( K.pos !== M.pos || K.restored !== this.viewer.contextRestored ) {
       // (a geometry of the lost context is not disposed of: deleting its buffers only draws warnings)
       if ( K.geo && K.restored === this.viewer.contextRestored && ! ( this.viewer.contextLost > this.viewer.contextRestored ) ) K.geo.dispose();
       K.restored = this.viewer.contextRestored;
-      K.pos = new Float32Array( cap );
+      K.pos = M.pos;
       K.attr = new THREE.BufferAttribute( K.pos, 3 );
       K.attr.setUsage( THREE.DynamicDrawUsage );
       K.geo = new THREE.BufferGeometry();
       K.geo.setAttribute( 'position', K.attr );
     }
-    const P = K.pos;
-    let n = 0, on = 0;
-    for ( let r = 0; r < rows; r ++ ) {
-      const ya = r * T / h * 2 - 1, yb = Math.min( 1, ( r + 1 ) * T / h * 2 - 1 );
-      for ( let c = 0, o = r * cols; c < cols; c ++ ) {
-        if ( grid[ o + c ] === 0 ) continue;
-        let c2 = c;
-        while ( c2 + 1 < cols && grid[ o + c2 + 1 ] !== 0 ) c2 ++;
-        on += c2 - c + 1;
-        const xa = c * T / w * 2 - 1, xb = Math.min( 1, ( c2 + 1 ) * T / w * 2 - 1 );
-        P[ n ] = xa; P[ n + 1 ] = ya; P[ n + 3 ] = xb; P[ n + 4 ] = ya; P[ n + 6 ] = xb; P[ n + 7 ] = yb;
-        P[ n + 9 ] = xa; P[ n + 10 ] = ya; P[ n + 12 ] = xb; P[ n + 13 ] = yb; P[ n + 15 ] = xa; P[ n + 16 ] = yb;
-        n += 18;
-        c = c2;
-      }
-    }
-    this.lastMask = { on, all: cols * rows };
-    // (zoomed in, the model fills the screen: the squares are then worked out only now and then;
-    // the same above for a part that reaches beside the eye)
-    if ( on >= cols * rows * MASK_WHOLE ) { this._maskRest = MASK_REST; return - 1; }
     // (only the numbers used are sent to the graphics card; with no square taken, none)
     if ( n > 0 ) { K.attr.clearUpdateRanges(); K.attr.addUpdateRange( 0, n ); K.attr.needsUpdate = true; }
     K.geo.setDrawRange( 0, n / 3 );

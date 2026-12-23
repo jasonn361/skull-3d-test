@@ -6,6 +6,7 @@ import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
+import { maskSame, maskSaid } from './mask_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -232,7 +233,7 @@ export const CHECKS = [
       t.ok( sel.id === pt.id && sel.ms !== null && sel.ms < 900, 'a tap on ' + pt.id + ' draws its outline in ' + sel.ms + ' ms (budget 900; 1600 before the fix)' );
       await t.shot( 'muscle-selected' );
       // 4. a muscle's motion: the work of one frame (bending the muscles, moving their lines)
-      const anim = await p.evaluate( async () => {
+      const anim = await p.evaluate( async ( maskFn ) => {
         const M = await import( './js/muscle_motion.js' ), v = window.skullApp.viewer, urls = [].concat( v.section.motionsUrl || [] );
         if ( ! urls.length ) return null;
         const data = {};
@@ -243,11 +244,17 @@ export const CHECKS = [
         const t0 = performance.now();
         for ( let i = 0; i < 30; i ++ ) m.set( 0.3 + 0.02 * i );
         const ms = ( performance.now() - t0 ) / 30;
+        // (2026-12-23) the outlines' pass goes by the box of each part's points as the motion has bent them:
+        // the same picture as with the pass on the whole screen, at two poses and with the parts put back
+        const same = new Function( 'return ( ' + maskFn + ' )' )(), masks = [];
+        for ( const at of [ 0.5, 1 ] ) { m.set( at ); masks.push( same( 1 ) ); }
         m.stop();
-        return { ms: +ms.toFixed( 1 ), parts: m.plan.size };
-      } );
+        masks.push( same( 1 ) );
+        return { ms: +ms.toFixed( 1 ), parts: m.plan.size, masks };
+      }, maskSame.toString() );
       t.ok( !! anim, 'the muscle has a motion to play' );
       if ( anim ) t.ok( anim.ms < 10, 'one animation frame of the muscle\'s motion takes ' + anim.ms + ' ms of work (budget 10)' );
+      if ( anim ) t.ok( anim.masks.every( ( r ) => r.active && r.inked > 2000 && r.differ === 0 ), 'while the motion has bent the muscles (two poses) and after it put them back, the outlines drawn only where a line can be give the same picture to the pixel (' + anim.masks.map( maskSaid ).join( '; ' ) + ')' );
       // 5. the spread slider: no picture-size change and little work per move
       const slide = await p.evaluate( async () => {
         const v = window.skullApp.viewer, r = document.getElementById( 'spread-range' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
@@ -378,6 +385,11 @@ export const CHECKS = [
       t.ok( ink0.active && ink0.batched === ink0.shown && ink0.calls <= 4, 'with outlines on, the outlines\' picture of ' + ink0.shown + ' parts takes ' + ink0.calls + ' draws (' + ink0.batched + ' parts in one batch; 534 draws before)' );
       t.ok( ink0.drawn > 50000 && ink0.diff === 0 && ink0.rim <= 2, 'the outlines\' picture is the same to the pixel as with every part drawn on its own (' + ink0.diff + ' pixels differ, ' + ink0.rim + ' more on the outermost 8 rows and columns, where 2 are allowed' + ink0.where + '; ' + ink0.drawn + ' compared on the model, 3 angles)' );
       t.ok( ink0.tried, 'that comparison sees a single pixel changed by one step, right up to the rim' );
+      // (2026-12-23) The outlines' pass itself is drawn only on the squares a line can reach, no longer on every pixel
+      // (three quarters of the screen are background with the whole body in view): the same picture to the pixel
+      const mask0 = await p.evaluate( maskSame, 3 );
+      t.ok( mask0.active && mask0.inked > 5000 && mask0.differ === 0, 'the outlines drawn only where a line can be: the finished picture is the same to the pixel as with the pass on the whole screen (3 angles: ' + maskSaid( mask0 ) + ')' );
+      t.ok( mask0.masked === 3 && mask0.squares < 0.6, 'with the whole body in view the outlines\' pass takes ' + Math.round( mask0.squares * 100 ) + ' % of the screen at most (all of it before)' );
       const inkMs = await p.evaluate( () => {
         const v = window.skullApp.viewer, R = v.renderer, w = v.width, h = v.height, was = v.outlines;
         R.setSize( 1, 1, false );
@@ -451,6 +463,8 @@ export const CHECKS = [
       // the outlines' picture again with the last part picked and spread (other layers see-through, parts moved)
       const ink1 = await inkCheck();
       t.ok( ink1.batched === ink1.shown && ink1.calls <= 4 && ink1.drawn > 20000 && ink1.diff === 0 && ink1.rim <= 2 && ink1.tried, 'with a part picked and spread, the outlines\' picture (' + ink1.shown + ' parts, ' + ink1.calls + ' draws) is the same to the pixel as with every part drawn on its own (' + ink1.diff + ' pixels differ of ' + ink1.drawn + ', ' + ink1.rim + ' more on the rim' + ink1.where + ')' );
+      const mask1 = await p.evaluate( maskSame, 3 );
+      t.ok( mask1.active && mask1.inked > 2000 && mask1.differ === 0 && mask1.masked === 3, 'with a part picked and spread, the outlines drawn only where a line can be give the same picture to the pixel (3 angles: ' + maskSaid( mask1 ) + ')' );
       // (2026-12-22) What this browser lets pass and a tablet does not: a shader may take 1024 uniform vectors there (WebGL 2
       // promises 256). The fine lines' shader took two for every part, 1744 with every layer on, so on an iPad the whole body
       // lost its outlines, tendons and smooth shading (the plain look a failed shader falls back to). Asked last, so that the
