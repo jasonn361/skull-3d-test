@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { fill, nameOf, t } from './i18n.js';
 import { notice } from './ui.js';
 import { LANDMARK_ENOUGH } from './pins.js';
+import { paintValue } from './regions.js';
 import { partLayer } from './viewer.js';
 
 export const BLUE = '#6EC1FF';      // the viewer's selection blue
@@ -487,15 +488,7 @@ export class ReviewModel {
       .map( ( id ) => lm.regions.byId.get( id ) ).find( ( r ) => r?.part === part );
     if ( ! rec || ! Number.isInteger( face ) || ! this.viewer.level ) return null;
     const cut = lm.regions._cut( rec, this.viewer.level, mesh.geometry );
-    const n = cut && cut.at.get( face );
-    if ( n === undefined || n === null ) return null;
-    const position = mesh.geometry.getAttribute( 'position' );
-    const a = new THREE.Vector3().fromBufferAttribute( position, cut.corners[ n * 3 ] );
-    const b = new THREE.Vector3().fromBufferAttribute( position, cut.corners[ n * 3 + 1 ] );
-    const c = new THREE.Vector3().fromBufferAttribute( position, cut.corners[ n * 3 + 2 ] );
-    const bary = THREE.Triangle.getBarycoord( local, a, b, c, new THREE.Vector3() );
-    if ( ! bary ) return null;
-    const g = bary.x * cut.g[ n * 3 ] + bary.y * cut.g[ n * 3 + 1 ] + bary.z * cut.g[ n * 3 + 2 ];
-    return g < 0 ? target : null;
+    const g = cut ? paintValue( cut, mesh.geometry, face, local ) : null;
+    return g !== null && g < 0 ? target : null;
   }
 }

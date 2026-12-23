@@ -30,7 +30,7 @@ import trimesh
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import spsolve
-from scipy.spatial import ConvexHull, cKDTree
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'soft_landmarks'))
@@ -48,17 +48,14 @@ NEAR = 0.0015       # m: a point this far from the border counts for little when
 HOLD = 1e-3         # how much each corner's own distance counts beside the points
 WRONG = 0.0001      # m: from this depth on a point on the wrong side counts in full
 WORSE = 0.001       # m: one that lies so far on the wrong side of the sheet's border counts twice (one 3 mm off ten times)
-WHOLE = 4           # a ridge is a thin strip: a hole in it is so much worse than a little paint beside it
 ABOUT = 0.02        # a distance to the border may be this share too long (far less work far from it)
 FACE = 0.003        # m: points that face opposite ways count as this far apart to either side
 SPOT = 0.0005       # m: a spot this far inside the border may stay
 SAME = 0.01         # an area that differs from the one there by less than this share of it is let be
+EXTRA = ('under', 'typical_area', 'ellipse')        # what an area may have besides (tools/landmark_levels: order.py, shapes.py)
 OUT = 0.002         # m: so far out from the bone it is asked which neighbour is nearer
 PIT = 0.0012        # m: and what the points this close to it say on the mean
 STEEP = 1.5         # the way to one thing less the way to another changes about this fast where the two are alike
-WIDE = 0.015        # m: a stretch of bone between two sheets is no wider than this to either side
-OPEN = np.radians(120.0)        # a ridge has the two pieces beside it on opposite sides: the ways to them open so much
-DEEP = 0.003        # m: a ridge rises or sinks no more than this beyond the borders of the two pieces beside it
 
 
 # ---------------------------------------------------------------- the sheets
@@ -188,44 +185,18 @@ def area(S, rule, bone, meshes):
         return boxes, trimmed(on, lambda x, _: (x - (a + b) / 2) @ n)
     if 'grown' in rule:
         return [(lo - rule['grown'], hi + rule['grown']) for lo, hi in boxes], lambda x, n: on(x, n) - rule['grown']
-    if 'stretch' in rule:
-        a, b = (np.concatenate([p['line'] for p in S.of((n,), bone)]).mean(0) for n in names); L = np.linalg.norm(b - a); u = (b - a) / L
-
-        def far(x, _):
-            t = (x - a) @ u; r = np.linalg.norm(x - a - t[:, None] * u, axis=1)
-            return np.maximum.reduce([rule['stretch'][0] - t, t - (L - rule['stretch'][1]), r - WIDE])
-        return [(np.minimum(a, b) - WIDE, np.maximum(a, b) + WIDE)], far
-    # the strip between the two pieces of a sheet: each on another side, and (seen on the plane the two lie in together)
-    # inside a cord laid round both
-    s, line = pieces[0]['shell'], pieces[0]['line']; m = line.mean(0)
-    c = connected_components(coo_matrix((np.ones(3 * len(s.faces)), s.faces[:, [0, 1, 1, 2, 2, 0]].reshape(-1, 2).T), shape=(len(s.vertices),) * 2), directed=False)[1]
-    two = [s.vertices[c == k] for k in np.argsort(-np.bincount(c))[:2]]
-    side = np.argmin([cKDTree(t).query(line)[0] for t in two], axis=0); lines = [cKDTree(line[side == k]) for k in (0, 1)]
-    u = two[1].mean(0) - two[0].mean(0); u /= np.linalg.norm(u); w = np.linalg.svd((line - m) - np.outer((line - m) @ u, u))[2][0]
-    axes = np.array([u, w, np.cross(u, w)]).T; q = (line - m) @ axes; cord = ConvexHull(q[::5, :2]).equations; lo, hi = q[:, 2].min() - DEEP, q[:, 2].max() + DEEP
-
-    def far(x, n):
-        (d0, i0), (d1, i1) = (t.query(x) for t in lines); a, b = (t.data[i] - x for t, i in zip(lines, (i0, i1))); y = (x - m) @ axes
-        turn = np.arccos(np.clip((a * b).sum(1) / np.maximum(d0 * d1, 1e-12), -1, 1))
-        return np.maximum.reduce([(OPEN - turn) * (d0 + d1) / 2, (y[:, :2] @ cord[:, :2].T + cord[:, 2]).max(1), lo - y[:, 2], y[:, 2] - hi, -on(x, n)])
-    return boxes, far
 
 
 # ---------------------------------------------------------------- painting
-def points_on(v, f):
-    """Points STEP apart all over these triangles: their triangle, their weights at its corners, the area each stands for."""
-    tri, w, a = [], [], []
-    A = v[f[:, 1]] - v[f[:, 0]]; C = v[f[:, 2]] - v[f[:, 0]]
-    area = np.linalg.norm(np.cross(A, C), axis=1) / 2
-    side = np.maximum.reduce([np.linalg.norm(A, axis=1), np.linalg.norm(C, axis=1), np.linalg.norm(A - C, axis=1)])
-    for t in range(len(f)):
-        n = max(1, int(np.ceil(side[t] / STEP)))
-        i, j = np.meshgrid(np.arange(n), np.arange(n), indexing='ij'); i, j = i.ravel(), j.ravel()
-        m = i + j < n; up = np.stack([(i[m] + 1 / 3) / n, (j[m] + 1 / 3) / n], 1)
-        m = i + j < n - 1; lo = np.stack([(i[m] + 2 / 3) / n, (j[m] + 2 / 3) / n], 1)
-        q = np.concatenate([up, lo])
-        tri.append(np.full(len(q), t)); w.append(np.column_stack([1 - q.sum(1), q])); a.append(np.full(len(q), area[t] / len(q)))
-    return np.concatenate(tri), np.concatenate(w), np.concatenate(a)
+def points_on(v, f, step=STEP):
+    """Points about a step apart all over these triangles: their triangle, their weights at its corners, the area each
+    stands for. (As many as the triangle's area asks for, spread by a rule that leaves no gaps: a long thin one gets few.)"""
+    area = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) / 2
+    many = np.maximum(1, np.ceil(area / step ** 2)).astype(int); tri = np.repeat(np.arange(len(f)), many)
+    k = np.arange(len(tri)) - np.repeat(np.cumsum(many) - many, many)
+    a, b = (0.5 + tri * 0.31830989 + k * 0.7548776662466927) % 1, (0.5 + tri * 0.36787944 + k * 0.5698402909980532) % 1
+    over = a + b > 1; a[over], b[over] = 1 - a[over], 1 - b[over]; one = many[tri] == 1; a[one] = b[one] = 1 / 3
+    return tri, np.column_stack([1 - a - b, a, b]), (area / many)[tri]
 
 
 def stored(mark, f):
@@ -236,12 +207,12 @@ def stored(mark, f):
     return out
 
 
-def points_near(bone, boxes):
+def points_near(bone, boxes, step=STEP):
     """Points all over the bone's triangles in and close round these boxes: the triangles, for each point its triangle among
     them, its weights at the corners, the area it stands for, its place, the way the bone faces there."""
     v, f = bone['v'], bone['f']; lo, hi = v[f].min(1), v[f].max(1)
     take = np.where(np.any([((lo < b + ROUND) & (hi > a - ROUND)).all(1) for a, b in boxes], axis=0))[0]
-    tri, w, a = points_on(v, f[take]); p = np.einsum('ij,ijk->ik', w, v[f[take]][tri])
+    tri, w, a = points_on(v, f[take], step); p = np.einsum('ij,ijk->ik', w, v[f[take]][tri])
     n = np.cross(v[f[take, 1]] - v[f[take, 0]], v[f[take, 2]] - v[f[take, 0]]); n /= np.linalg.norm(n, axis=1)[:, None] + 1e-30
     return take, tri, w, a, p, n[tri]
 
@@ -297,10 +268,10 @@ def apart(bone, one, two):
     return float(size[((w * a[t][tri]).sum(1) < 0) != ((w * b[t][tri]).sum(1) < 0)].sum())
 
 
-def fit(bone, far, boxes, whole=1):
+def fit(bone, far, boxes, step=STEP):
     """The painted area of one level: a number at each point of the bone (m, below nought inside), its size, what it misses,
-    the size it ought to have. whole: how much worse a hole in it is than paint beside it."""
-    v, f = bone['v'], bone['f']; take, tri, w, a, p, n = points_near(bone, boxes)
+    the size it ought to have."""
+    v, f = bone['v'], bone['f']; take, tri, w, a, p, n = points_near(bone, boxes, step)
     d = far(p, n)
     # (the corners of the bone's triangles: a corner that the model holds several times, once for each fold, is one)
     used, c = np.unique(f[take], return_inverse=True); c = c.reshape(-1, 3)
@@ -313,7 +284,7 @@ def fit(bone, far, boxes, whole=1):
     share = np.where(far_off, np.where(np.arange(len(d)) % 4, 0, 4), 1); k = np.where(asked & (share > 0))[0]; free = np.unique(one[c[tri[k]]])
     g = own.copy()
     if len(k):
-        weight = np.where(d < 0, whole, 1) * np.minimum(1 + (d / WORSE) ** 2, 10) * a * share / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free])
+        weight = np.minimum(1 + (d / WORSE) ** 2, 10) * a * share / a.max(); g[free] = lay(M[k][:, free], d[k], weight[k], own[free])
     inside = M @ g < 0
     out = np.full(len(v), np.abs(own).max()); out[used] = g[one]
     return out, float(a[inside].sum()), float(a[inside != (d < 0)].sum()), float(a[d < 0].sum())
@@ -342,44 +313,67 @@ class Painted:
         return B.r5(self.p[k]), [round(float(x), 3) for x in self.n[k]]
 
 
+def renew(where, l, old, model, bone, got, asked=B.LEVELS, same=SAME):
+    """One landmark with its area painted again on every level, and its spots and its pin moved where they no longer lie well
+    inside: (its record, its area, what to say). No record and no area: it is right already. l, old: its record and area as
+    they are; model: the page whose model has the bone; got: the boxes the new area lies in, a function: how far points of
+    the detailed model are from its border; asked: the levels that say whether it is right already, same: how much of it may
+    differ there."""
+    boxes, far = got; full = B.meshes(model, 'full')[bone]; light = carried(full, far, boxes); l, mark, g, text, differs = dict(l), dict(old), {}, [], False
+    for lv in B.LEVELS:
+        m = B.meshes(model, lv)[bone]
+        g[lv], size, missed, want = fit(m, light if lv != 'full' else far, boxes); new = packed(m, g[lv])
+        if new is None:
+            text.append(f'{lv} lost, let be'); continue
+        text.append(f'{lv} {size * 1e6:.0f}' + (f' (missed {missed * 1e6:.1f})' if missed > 0.03 * want else ''))
+        differs |= 't' not in mark.get(lv, {}) or lv in asked and apart(m, new, mark[lv]) > same * want; mark[lv] = new
+        if lv == 'full':
+            mark['mm2'] = round(size * 1e6)
+    text = f'{where}: was {old["mm2"]:.0f} mm2, now ' + ', '.join(text)
+    if not differs:
+        return None, None, text
+    now = Painted(full, g['full']); spots = []
+    for s in old['a']:
+        s = s if now.holds(s[:3]) else sum(now.middle(s[:3]), [])
+        if s not in spots:
+            spots.append(s)
+    mark['a'] = spots
+    if not now.holds(l['p']):
+        l['p'], l['n'] = now.middle(l['p']); l.pop('raw_gap_mm', None)     # (how far the source's own name spot lies from the bone: it is not at this place)
+        l['lod_gap_mm'] = {lv: round(float(trimesh.proximity.closest_point(B.meshes(model, lv)[bone]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
+    return l, mark, text
+
+
 def job(arg):
     """All landmarks of one bone on one page (model: the page whose model has the bone. The ribs' page colours their joints
     on the vertebrae too)."""
-    rid, model, bone, ids, L, marks = arg; S = SHEETS; out = []; full = B.meshes(model, 'full')[bone]
+    rid, model, bone, ids, L, marks = arg; out = []
     for at in ids:
-        base = at.split('@')[0]; rule = J.CARDS.get(base) or J.LANDMARKS[base]; l, mark = dict(L[at]), {k: v for k, v in marks[at].items()}
-        got = area(S, rule, bone, B.meshes(model, 'full'))
-        if not got:
-            out.append((at, None, None, f'{rid} {at}: no such cartilage on it, let be')); continue
-        boxes, far = got; g, text, differs = {}, [], False; light = carried(full, far, boxes); whole = WHOLE if 'ridge' in rule else 1
-        for lv in B.LEVELS:
-            m = B.meshes(model, lv)[bone]
-            g[lv], size, missed, want = fit(m, light if lv != 'full' else far, boxes, whole); new = packed(m, g[lv])
-            if new is None:
-                text.append(f'{lv} lost, let be'); continue
-            text.append(f'{lv} {size * 1e6:.0f}' + (f' (missed {missed * 1e6:.1f})' if missed > 0.03 * want else ''))
-            differs |= lv not in mark or apart(m, new, mark[lv]) > SAME * want; mark[lv] = new
-            if lv == 'full':
-                mark['mm2'] = round(size * 1e6)
-        if not differs:
-            continue
-        now = Painted(full, g['full']); spots = []
-        for s in marks[at]['a']:
-            s = s if now.holds(s[:3]) else sum(now.middle(s[:3]), [])
-            if s not in spots:
-                spots.append(s)
-        mark['a'] = spots
-        if not now.holds(l['p']):
-            l['p'], l['n'] = now.middle(l['p']); l.pop('raw_gap_mm', None)     # (how far the source's own name spot lies from the bone: it is not at this place)
-            l['lod_gap_mm'] = {lv: round(float(trimesh.proximity.closest_point(B.meshes(model, lv)[bone]['mesh'], [l['p']])[1][0]) * 1000, 2) for lv in ('medium', 'low')}
-        out.append((at, l, mark, f'{rid} {at}: was {marks[at]["mm2"]:.0f} mm2, now ' + ', '.join(text)))
+        base = at.split('@')[0]; rule = J.CARDS.get(base) or J.LANDMARKS[base]; got = area(SHEETS, rule, bone, B.meshes(model, 'full'))
+        out.append((at, *renew(f'{rid} {at}', L[at], marks[at], model, bone, got)) if got else (at, None, None, f'{rid} {at}: no such cartilage on it, let be'))
     return out
 
 
-def home_of(rid):
-    """The folder of a page's landmarks and the files of its painted areas (the skull has one for each level)."""
-    home = 'models/skull' if rid == 'skull' else B.model_paths(rid)[1]
-    return home, {lv: f'{home}/landmark_regions{"_" + lv if rid == "skull" else ""}.json' for lv in B.LEVELS}
+class Page:
+    """The landmarks of one page, read, changed and written in the layout they have: by, marks: each one's record and painted
+    area (all levels) by its id."""
+
+    def __init__(self, rid):
+        self.rid, self.home = rid, 'models/skull' if rid == 'skull' else B.model_paths(rid)[1]
+        files = [f'{self.home}/landmark_regions{"_" + lv if rid == "skull" else ""}.json' for lv in B.LEVELS]      # (the skull has one for each level)
+        self.there = all(os.path.exists(os.path.join(B.ROOT, p)) for p in files)
+        if self.there:
+            self.L = B.read(f'{self.home}/landmarks.json'); self.R = {p: B.read(p) for p in dict.fromkeys(files)}; self.by = {l['id']: l for l in self.L['landmarks']}
+            self.marks = {k: {x: y for r in self.R.values() for x, y in r['marks'].get(k, {}).items()} for k in self.by}; self.marks = {k: m for k, m in self.marks.items() if m}
+
+    def write(self, new):
+        """new: {id: (its record, its area)}."""
+        self.L['landmarks'] = [new[l['id']][0] if l['id'] in new else l for l in self.L['landmarks']]
+        write_as_it_was(self.L, f'{self.home}/landmarks.json')
+        for p, r in self.R.items():
+            for k, (_, mark) in new.items():
+                r['marks'][k] = {x: mark[x] for x in [*r['marks'][k], *(e for e in EXTRA if e not in r['marks'][k])] if x in mark}
+            B.write(r, p)
 
 
 def write_as_it_was(d, p):
@@ -388,64 +382,42 @@ def write_as_it_was(d, p):
     (B.write if one_line else B.write_landmarks)(d, p)
 
 
-def follow(cards):
-    """The pelvis page's own items that hang on a repainted landmark, made again by the tool that makes them."""
-    sys.path.insert(0, os.path.join(HERE, '..', 'pelvis'))
-    import build_pelvis as P
-    records, marks, _ = P.build_landmarks(P.load_meshes())
-    new = {l['id']: l for l in records if l.get('card') in cards}
-    L, R = B.read('models/pelvis/landmarks.json'), B.read('models/pelvis/landmark_regions.json')
-    if set(new) - {l['id'] for l in L['landmarks']} or {l['card'] for l in new.values()} != set(cards):
-        sys.exit(f'the pelvis page and its tool do not have the same items: {sorted(new)}')
-    L['landmarks'] = [new.get(l['id'], l) for l in L['landmarks']]
-    R['marks'].update({k: marks[k] for k in new})
-    write_as_it_was(L, 'models/pelvis/landmarks.json')
-    B.write(R, 'models/pelvis/landmark_regions.json')
-    print('pelvis, made again:', ', '.join(sorted(new)))
+def shared_out(job, jobs):
+    """Every job with what it gives, worked on side by side, the longest first (job[3]: its landmarks)."""
+    jobs.sort(key=lambda j: -len(j[3]))
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count()), mp_context=get_context('fork')) as pool:
+        yield from zip(jobs, pool.map(job, jobs))
 
 
 def main(check=False, only=''):
     global SHEETS
-    SHEETS = Sheets(); pages, jobs, done = {}, [], set()
+    SHEETS = Sheets(); pages, jobs, done, changed = {}, [], set(), {}
     for rid in B.BONE_REGIONS:
-        home, files = home_of(rid)
-        if not all(os.path.exists(os.path.join(B.ROOT, p)) for p in files.values()):
+        page = Page(rid); bones = {}
+        if not page.there:
             continue
-        L = B.read(f'{home}/landmarks.json'); R = {p: B.read(p) for p in dict.fromkeys(files.values())}
-        by = {l['id']: l for l in L['landmarks']}
-        marks = {k: {x: y for p in R.values() for x, y in p['marks'].get(k, {}).items()} for k in by if k in next(iter(R.values()))['marks']}
-        bones = {}
-        for k in marks:
+        for k in page.marks:
             base = k.split('@')[0]
             if (base in J.CARDS or base in J.LANDMARKS) and only in rid + ' ' + k:
-                bones.setdefault(by[k]['part'], []).append(k); done.add(base)
-        pages[rid] = (home, L, R)
+                bones.setdefault(page.by[k]['part'], []).append(k); done.add(base)
+        pages[rid] = page
         for b, ids in bones.items():
             model = rid if b in B.meshes(rid, 'full') else B.bone_home(b)
             for lv in B.LEVELS:
                 B.meshes(model, lv)                    # (read once, before the work is shared out)
-            jobs.append((rid, model, b, ids, by, {k: m for k, m in marks.items() if by[k]['part'] == b}))
+            jobs.append((rid, model, b, ids, {k: page.by[k] for k in ids}, {k: page.marks[k] for k in ids}))
     lost = (set(J.CARDS) | set(J.LANDMARKS)) - done
     if lost and not only:
         sys.exit(f'on no page: {sorted(lost)}')
-    jobs.sort(key=lambda j: -len(j[3])); changed = {}
-    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count()), mp_context=get_context('fork')) as pool:
-        for (rid, *_), found in zip(jobs, pool.map(job, jobs)):
-            for k, l, mark, text in found:
+    for (rid, *_), found in shared_out(job, jobs):
+        for k, l, mark, text in found:
+            if mark or 'let be' in text:
                 print(text)
-                if mark:
-                    changed.setdefault(rid, {})[k] = (l, mark)
+            if mark:
+                changed.setdefault(rid, {})[k] = (l, mark)
     if not check:
         for rid, new in changed.items():
-            home, L, R = pages[rid]
-            L['landmarks'] = [new[l['id']][0] if l['id'] in new else l for l in L['landmarks']]
-            write_as_it_was(L, f'{home}/landmarks.json')
-            for p, r in R.items():
-                for k, (_, mark) in new.items():
-                    r['marks'][k] = {x: mark[x] for x in r['marks'][k]}
-                B.write(r, p)
-        if 'hip_bone.symphysial_surface@hip_bone_r' in changed.get('pelvis', {}) or 'hip_bone.symphysial_surface' in changed.get('pelvis', {}):
-            follow(J.FOLLOW)
+            pages[rid].write(new)
     n = sum(map(len, changed.values()))
     print(f'{n} of {sum(len(j[3]) for j in jobs)} areas ' + ('would be painted again' if check else 'painted again'))
     return n

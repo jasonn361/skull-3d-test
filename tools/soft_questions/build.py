@@ -48,6 +48,14 @@ def content_id(part):
     return part[:-2] if part.endswith(('_r', '_l')) else part
 
 
+def triangles(runs):
+    """the triangles of a painted area (js/regions.js decodeRuns)"""
+    out, at = set(), 0
+    for gap, more in zip(runs[::2], runs[1::2]):
+        out.update(range(at + gap, at + gap + more + 1)); at += gap + more + 1
+    return out
+
+
 def seeded(key, seq):
     """A fixed order for a question's choices (the same on every run)."""
     return sorted(seq, key=lambda x: hashlib.md5((key + '|' + x).encode()).hexdigest())
@@ -244,8 +252,13 @@ def build(rid, only_print=False, keep=False):
             lm.setdefault(c['part'], []).append(c['id'])
     L = read(os.path.join(os.path.dirname(reg['manifest']), 'landmarks.json'))['landmarks']
     lpos = {}
+    areas = {}      # what each landmark covers on the close-up model: two that lie on each other are no answers to weigh against each other
+    marks = read(os.path.join(os.path.dirname(reg['manifest']), 'landmark_regions.json'))['marks'] if os.path.exists(os.path.join(ROOT, os.path.dirname(reg['manifest']), 'landmark_regions.json')) else {}
     for l in L:
         lpos.setdefault(l['card'], np.array(l['p']))
+        if l['id'] in marks and l['card'] not in areas:
+            areas[l['card']] = triangles(marks[l['id']]['full']['t'])
+    apart = lambda x, l: len(areas.get(x, set()) & areas.get(l, set())) <= 0.3 * min(len(areas.get(x, ' ')), len(areas.get(l, ' ')))      # noqa: E731
     out = []
 
     def add(q):
@@ -273,8 +286,10 @@ def build(rid, only_print=False, keep=False):
         add({'item': e, 'depth': 'core', 'id': 'point_it.identity:' + e, 'kind': 'point_it', 'template': 'identity', 'facts': []})
         for l in lm.get(e, []):
             add({'item': l, 'depth': C[l].get('depth', 'core'), 'id': 'point_it.identity:' + l, 'kind': 'point_it', 'template': 'identity', 'facts': []})
-            own = [x for x in lm[e] if x != l and C[x]['names']['vi'] != C[l]['names']['vi']]
-            own.sort(key=lambda x: (row(x)[0] != row(l)[0], abs(row(x)[1] - row(l)[1])) if row(l)[1] else (row(x)[1] > 0, 0))     # (the third compartment beside the second and the fourth)
+            own = [x for x in lm[e] if x != l and C[x]['names']['vi'] != C[l]['names']['vi']]; clear = [x for x in own if apart(x, l)]; own = clear if len(clear) > 2 else own
+            # (the third compartment beside the second and the fourth; a crus beside the other crus, then the places nearest to it)
+            own.sort(key=lambda x: (row(x)[0] != row(l)[0], abs(row(x)[1] - row(l)[1])) if row(l)[1] else
+                     (row(x)[1] > 0, x.rsplit('_', 1)[-1] != l.rsplit('_', 1)[-1], float(np.linalg.norm(lpos[x] - lpos[l])) if x in lpos and l in lpos else 9))
             kind = l.rsplit('.', 1)[1]
             near = [f'{x}.{kind}' for x in nearest(e, [x for x in ents if f'{x}.{kind}' in C], 6)]
             if l in lpos:

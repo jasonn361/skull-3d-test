@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/neck_muscles/muscles_low.glb",
-   "triangles": 8958,
-   "vertices": 4556,
-   "bytes": 400520,
+   "triangles": 8718,
+   "vertices": 4432,
+   "bytes": 394988,
    "bbox": {
     "min": [
      -0.141242,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/neck_muscles/muscles_medium.glb",
-   "triangles": 21956,
-   "vertices": 11056,
-   "bytes": 868928,
+   "triangles": 21344,
+   "vertices": 10746,
+   "bytes": 850068,
    "bbox": {
     "min": [
      -0.141378,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/neck_muscles/muscles_full.glb",
-   "triangles": 149926,
-   "vertices": 73083,
-   "bytes": 5362472,
+   "triangles": 145370,
+   "vertices": 72765,
+   "bytes": 5316040,
    "bbox": {
     "min": [
      -0.141273,
@@ -691,26 +691,26 @@
    "material": "muscle",
    "source_object": "Longus colli muscle.r",
    "triangles": {
-    "low": 322,
-    "medium": 844,
-    "full": 6294
+    "low": 202,
+    "medium": 538,
+    "full": 4016
    },
    "bbox": {
     "min": [
-     -0.026035,
-     1.387424,
-     -0.02925
+     -0.02607,
+     1.387519,
+     -0.02937
     ],
     "max": [
-     -0.001238,
-     1.544939,
-     0.004752
+     -0.001284,
+     1.544937,
+     0.004749
     ]
    },
    "center": [
-    -0.013637,
-    1.466181,
-    -0.012249
+    -0.013677,
+    1.466228,
+    -0.012311
    ]
   },
   {
@@ -724,26 +724,26 @@
    "material": "muscle",
    "source_object": "Longus colli muscle.l",
    "triangles": {
-    "low": 322,
-    "medium": 844,
-    "full": 6294
+    "low": 202,
+    "medium": 538,
+    "full": 4016
    },
    "bbox": {
     "min": [
-     0.001238,
-     1.387424,
-     -0.029249
+     0.001284,
+     1.387519,
+     -0.02937
     ],
     "max": [
-     0.026035,
-     1.544939,
-     0.004752
+     0.02607,
+     1.544937,
+     0.004749
     ]
    },
    "center": [
-    0.013637,
-    1.466182,
-    -0.012249
+    0.013677,
+    1.466228,
+    -0.012311
    ]
   },
   {

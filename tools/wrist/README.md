@@ -74,6 +74,9 @@ python3 tools/joints/build.py             # the pivots and axes of the wrist and
 python3 -I tools/wrist/muscles.py         # refuses a second run (also shapely, manifold3d, mapbox_earcut)
 python3 tools/wrist/plays.py              # as often as wanted; --check only looks
 python3 -I tools/sheets/build.py arm      # and the rest of the order in tools/sheets/README.md
+python3 tools/muscles/beside.py           # the subscapularis beside the serratus anterior
+python3 tools/muscles/ends.py             # torn ends of tendons, the rim of the thumb muscles
+python3 tools/tendons/even.py             # last: the borders between flesh and tendon
 ```
 
 `places.py` belongs to the release of this correction: `WAS` names the model versions from before it. After it, run only `--check`
