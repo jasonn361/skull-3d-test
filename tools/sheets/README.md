@@ -1,7 +1,8 @@
-# Retinacula and aponeuroses of the arm and the leg
+# Retinacula and aponeuroses of the arm and the leg, and the quadriceps tendon
 
-Ten tendon sheets that Z-Anatomy lacks, laid over the app's own bones, tendons, ligaments, nerves and vessels. They are
-parts of the muscle layer (with `_r` in the models; the left side is mirrored by the app):
+Ten tendon sheets that Z-Anatomy lacks, laid over the app's own bones, tendons, ligaments, nerves and vessels, and the
+common tendon of the four quadriceps muscles, which it lacks too. They are parts of the muscle layer (with `_r` in the
+models; the left side is mirrored by the app):
 
 | part | layer, region, place | VTT page |
 |---|---|---|
@@ -13,6 +14,7 @@ parts of the muscle layer (with `_r` in the models; the left side is mirrored by
 | `muscle.superior_fibular_retinaculum`, `muscle.inferior_fibular_retinaculum` | leg, with the outer muscles | 126 |
 | `muscle.flexor_retinaculum_foot` | leg, with the back muscles | 128 |
 | `muscle.plantar_aponeurosis` | foot, between the back of the foot and the sole | 129 |
+| `muscle.quadriceps_tendon` | thigh, after the four parts of the quadriceps | 115 (figure), 116 |
 
 ## Files
 
@@ -25,6 +27,8 @@ parts of the muscle layer (with `_r` in the models; the left side is mirrored by
 | `content.py` | writes the packs, the shared files, the Latin names and what holds each sheet in the Plays (`HELD`) |
 | `landmarks.py` | paints the landmarks and writes their cards |
 | `palm_piece.npz` | the lower end of the palmaris longus, cut off by `build.py`: the middle of the palmar aponeurosis |
+| `quadriceps.py` | the quadriceps tendon and the new lower ends of the four muscles; its measures and their sources stand at the top |
+| `quadriceps.npz` | the front of the rectus femoris and the outer face of the vastus intermedius as the whole muscles had them (the tendon lies there): kept by the first run of `build.py leg` for a second run on muscles that are cut |
 
 ## Order
 
@@ -74,3 +78,25 @@ Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and ve
   at the ankle, the bands to the fingers and toes. `tools/soft_landmarks/build.py` leaves them alone (`attach_extra.json`).
 - A row "passes beneath" (`passes_under`) stands on the card of what runs there and on the strap's, there in the order of
   the book. When the vessels of the arm come, add the brachial artery to the bicipital aponeurosis.
+
+## The quadriceps tendon
+
+- In the source the lower ends of all four muscles run on behind the kneecap, between it and the femur, down to the
+  tibia. `build.py leg` cuts each one off where the common tendon begins (`quadriceps.CUT`: the vasti between y 0.449
+  and 0.484 m, the vastus intermedius at 0.4765, the rectus femoris along a tongue up to 0.534) and lays its end against
+  the tendon. The tendon ends on the base and the borders of the kneecap; from the kneecap to the tibia runs the patellar
+  ligament, a part of the ligament layer. With the Ligaments layer off nothing is drawn between kneecap and tibia.
+- It has three layers (rectus femoris; vastus medialis and lateralis; vastus intermedius): they are landmarks of the
+  tendon, not parts.
+- The same run mends the front lower corner of the iliotibial tract (y 0.39 to 0.414 m), torn in the source.
+- NEVER run `tools/baked_lines/bake.py` over the leg muscles for this one part: it draws the ink of every muscle anew.
+  `build.py` gives the tendon and the cut ends their crease lines itself (`lines`, by that tool's rule).
+- In a Play the tendon follows the kneecap. `sheets: { "muscle.quadriceps_tendon_r": { clear: "femur_r" } }` in
+  motions.json keeps it off the femur when the knee bends (`_above`, `_under`, `_lifts` in `js/muscle_motion.js`).
+- The insertion of a muscle that is cut off at a sheet (the four heads here, the palmaris longus at the palm) is painted
+  where it touches the sheet, so most of that place looks at the sheet. `landmarks.py` sets its pin on a point with
+  nothing at all in front of it, so that the name shows from the side the muscle is seen from. The vastus intermedius
+  has no such point (it lies under the tendon) and keeps the middle of the place: its name shows when the tendon is out
+  of the way.
+- What the measures were held against: `tests/motion_clip.mjs` on the leg muscles (the sum must not grow: 1374 cm2 with
+  the tendon, 1420 without, 2026-12-23), the Plays at the knee with the Bones layer off, the three levels of detail.

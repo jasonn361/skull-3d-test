@@ -11,7 +11,8 @@ Names, sentences and depth are in sheet_parts.py (MARKS); where each place lies 
   origin, insertion, <...>_layer    the quadriceps tendon: along the flesh that ends on it, on the kneecap, and the rest by the layer
                        it belongs to
 The pin of each stands on the outer face. The insertions of the muscles that build.py cuts off where a sheet begins are painted
-anew too (CUT_ON; tools/soft_landmarks/attach_extra.json leads that tool to the same place).
+anew too (CUT_ON; tools/soft_landmarks/attach_extra.json leads that tool to the same place), with the pin where the place is seen
+from outside (the end lies against the sheet: the middle of what is painted looks at the sheet, and its name showed from no side).
 Idempotent: the cards and marks it made (source TAG) are replaced; tools/soft_landmarks/build.py leaves them alone."""
 import importlib.util
 import json
@@ -92,6 +93,12 @@ class Limb:
         mine = {f'muscle.{p}_r' for p in PARTS}
         d, i = (t := cKDTree(np.concatenate([v for n, (v, _) in self.P.items() if n not in mine]))).query(m['v']); out = m['v'] - t.data[i]
         return np.einsum('ij,ij->i', out, m['n']) > .5 * d
+
+    def free(self, part, which):
+        """of these points of a part, the ones seen from outside: nothing at all stands in front of them (within 30 mm a deep
+        muscle has such points too, where a gap between its neighbours lets the line through)"""
+        m = self.soft[part]; out = np.zeros(len(m['v']), bool); i = np.nonzero(which)[0]
+        out[i] = np.isinf(quadriceps.seen(self.P, self.P, m['v'][i] + m['n'][i] * .3 * MM, m['n'][i])); return out
 
 
 def attachments(limb, pid, marks):
@@ -251,8 +258,10 @@ def build(rid):
             pins['landmarks'].append({'id': one['id'], 'card': one['id'], 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG, 'p': p, 'n': n, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
             print(f'{pid:32} {key:42} {mark["mm2"]:7.1f} mm2   {one["names"]["vi"]} | {one["names"]["en"]}')
     for part, sheet in CUT_ON[rid].items():
-        k = part[:-2] + '.insertion'; f, gap = SL.paint(rid, part, [(sheet, None)], [rid]); mark, (p, n) = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
-        rec = next(l for l in pins['landmarks'] if l['id'] == k); rec['p'], rec['n'] = SL.r5(p), [round(float(x), 3) for x in n]; print(f'{k} {mark["mm2"]} mm2, {gap * 1000:.2f} mm from {sheet}')
+        k = part[:-2] + '.insertion'; f, gap = SL.paint(rid, part, [(sheet, None)], [rid]); mark, _ = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
+        # (its pin too on the face that is seen: the end lies against the sheet, so the middle of what is painted looks at the sheet, and the name would show from no side)
+        p, n = pin(limb.soft[part], f['full'], limb.free(part, f['full'] < 0)); mark['a'] = [[*p, *n]]
+        rec = next(l for l in pins['landmarks'] if l['id'] == k); rec['p'], rec['n'] = p, n; print(f'{k} {mark["mm2"]} mm2, {gap * 1000:.2f} mm from {sheet}, pin {[round(x * 1000) for x in p]} looks {n}')
     put_cards(); put_areas(); SL.write_landmarks(pins, f'{folder}/landmarks.json'); man['landmarks']['count'] = len(pins['landmarks']); SL.write_pretty(man, f'{folder}/manifest.json')
 
 
