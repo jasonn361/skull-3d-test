@@ -832,11 +832,7 @@ class RelationsFeature {
     const region = this.regionOf( id );
     if ( ! lm || ! region ) return false;
     this.sync();
-    const pose = lm.pins.focusPose( region );
-    if ( pose && ( always || ! matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ) {
-      this.viewer.focusId = null;
-      this.viewer.flyTo( pose, matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 350 );
-    }
+    if ( always || ! matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) lm.look( region, 350, false );
     return true;
   }
 

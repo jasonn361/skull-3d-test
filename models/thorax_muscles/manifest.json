@@ -93,7 +93,7 @@
    "side": "R",
    "en": "Levatores costarum (right)",
    "vi": "Các cơ nâng sườn (phải)",
-   "color": "#9E4436",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -127,7 +127,7 @@
    "side": "R",
    "en": "External intercostal muscles (right)",
    "vi": "Các cơ gian sườn ngoài (phải)",
-   "color": "#B0503F",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -161,7 +161,7 @@
    "side": "R",
    "en": "Internal intercostal muscles (right)",
    "vi": "Các cơ gian sườn trong (phải)",
-   "color": "#B0503F",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -195,7 +195,7 @@
    "side": "R",
    "en": "Innermost intercostal muscles (right)",
    "vi": "Các cơ gian sườn trong cùng (phải)",
-   "color": "#9E4436",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -229,7 +229,7 @@
    "side": "R",
    "en": "Subcostales (right)",
    "vi": "Các cơ dưới sườn (phải)",
-   "color": "#C46552",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -263,7 +263,7 @@
    "side": "R",
    "en": "Transversus thoracis (right)",
    "vi": "Cơ ngang ngực (phải)",
-   "color": "#C46552",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -297,7 +297,7 @@
    "side": "R",
    "en": "Rectus abdominis (right)",
    "vi": "Cơ thẳng bụng (phải)",
-   "color": "#D06253",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Rectus abdominis muscle.r",
    "triangles": {
@@ -331,7 +331,7 @@
    "side": "R",
    "en": "Pyramidalis (right)",
    "vi": "Cơ tháp (phải)",
-   "color": "#C24A42",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -365,7 +365,7 @@
    "side": "R",
    "en": "External oblique (right)",
    "vi": "Cơ chéo bụng ngoài (phải)",
-   "color": "#B8574A",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -399,7 +399,7 @@
    "side": "R",
    "en": "Inguinal ligament (right)",
    "vi": "Dây chằng bẹn (phải)",
-   "color": "#D06253",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -433,7 +433,7 @@
    "side": "R",
    "en": "Internal oblique (right)",
    "vi": "Cơ chéo bụng trong (phải)",
-   "color": "#AE3F37",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -467,7 +467,7 @@
    "side": "R",
    "en": "Cremaster (right)",
    "vi": "Cơ bìu (phải)",
-   "color": "#D06253",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Cremaster muscle.r",
    "triangles": {
@@ -500,7 +500,7 @@
    "side": "R",
    "en": "Transversus abdominis (right)",
    "vi": "Cơ ngang bụng (phải)",
-   "color": "#B8574A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -534,7 +534,7 @@
    "side": "R",
    "en": "Quadratus lumborum (right)",
    "vi": "Cơ vuông thắt lưng (phải)",
-   "color": "#AE3F37",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Quadratus lumborum muscle.r",
    "triangles": {
@@ -568,7 +568,7 @@
    "side": "L",
    "en": "Levatores costarum (left)",
    "vi": "Các cơ nâng sườn (trái)",
-   "color": "#9E4436",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -602,7 +602,7 @@
    "side": "L",
    "en": "External intercostal muscles (left)",
    "vi": "Các cơ gian sườn ngoài (trái)",
-   "color": "#B0503F",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -636,7 +636,7 @@
    "side": "L",
    "en": "Internal intercostal muscles (left)",
    "vi": "Các cơ gian sườn trong (trái)",
-   "color": "#B0503F",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -670,7 +670,7 @@
    "side": "L",
    "en": "Innermost intercostal muscles (left)",
    "vi": "Các cơ gian sườn trong cùng (trái)",
-   "color": "#9E4436",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -704,7 +704,7 @@
    "side": "L",
    "en": "Subcostales (left)",
    "vi": "Các cơ dưới sườn (trái)",
-   "color": "#C46552",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -738,7 +738,7 @@
    "side": "L",
    "en": "Transversus thoracis (left)",
    "vi": "Cơ ngang ngực (trái)",
-   "color": "#C46552",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
@@ -772,7 +772,7 @@
    "side": "L",
    "en": "Rectus abdominis (left)",
    "vi": "Cơ thẳng bụng (trái)",
-   "color": "#D06253",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Rectus abdominis muscle.l",
    "triangles": {
@@ -806,7 +806,7 @@
    "side": "L",
    "en": "Pyramidalis (left)",
    "vi": "Cơ tháp (trái)",
-   "color": "#C24A42",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -840,7 +840,7 @@
    "side": "L",
    "en": "External oblique (left)",
    "vi": "Cơ chéo bụng ngoài (trái)",
-   "color": "#B8574A",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -874,7 +874,7 @@
    "side": "L",
    "en": "Inguinal ligament (left)",
    "vi": "Dây chằng bẹn (trái)",
-   "color": "#D06253",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -908,7 +908,7 @@
    "side": "L",
    "en": "Internal oblique (left)",
    "vi": "Cơ chéo bụng trong (trái)",
-   "color": "#AE3F37",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -942,7 +942,7 @@
    "side": "L",
    "en": "Cremaster (left)",
    "vi": "Cơ bìu (trái)",
-   "color": "#D06253",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Cremaster muscle.l",
    "triangles": {
@@ -975,7 +975,7 @@
    "side": "L",
    "en": "Transversus abdominis (left)",
    "vi": "Cơ ngang bụng (trái)",
-   "color": "#B8574A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
@@ -1009,7 +1009,7 @@
    "side": "L",
    "en": "Quadratus lumborum (left)",
    "vi": "Cơ vuông thắt lưng (trái)",
-   "color": "#AE3F37",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Quadratus lumborum muscle.l",
    "triangles": {
@@ -1042,7 +1042,7 @@
    "layer": "muscle",
    "en": "Diaphragm",
    "vi": "Cơ hoành",
-   "color": "#C46552",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Diaphragm",
    "triangles": {
@@ -1075,7 +1075,7 @@
    "layer": "muscle",
    "en": "Linea alba",
    "vi": "Đường trắng",
-   "color": "#AE3F37",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Linea alba",
    "triangles": {

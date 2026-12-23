@@ -1,7 +1,7 @@
 // Is the parts list of every view a proper one? The app joins the parts trees of a view's regions and layers (js/joined.js)
 // and reads the result strictly (js/tree.js checkTree): one heading with two layers of a kind, or one part missing, and the
 // whole list falls back to plain groups by class, without a word. Skull + muscles did so for days (the neck's muscles came
-// in two layers under one "Neck", 2026-12-22). Every single region, every pair and all of them together are read here with
+// in two layers under one "Neck", 2026-12-22). Every single region and every choice of regions are read here with
 // every choice of layers, by the app's own code, no browser:
 //   node tests/parts_trees.mjs [site folder]
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -16,15 +16,18 @@ const region = ( id ) => REG.regions.find( ( r ) => r.id === id );
 const bases = REG.regions.filter( ( r ) => r.status === 'ready' && ! r.members ).map( ( r ) => r.id );
 const layers = [ ...new Set( REG.regions.flatMap( ( r ) => r.layers || [] ) ) ].filter( ( l ) => l !== 'tooth' && l !== 'cartilage' );
 const wrong = new Map(); let n = 0;
-const look = ( name, ids, joined = true ) => {
+const look = ( name, ids, joined = true, own = null ) => { // own: the view's own list files, where it has them
   n ++;
-  const trees = ids.map( ( id ) => structuredClone( json( `content/${ id }/tree.json` ) ) ), parts = new Map( ids.flatMap( ( id ) => json( region( id ).manifest || `models/${ id }/manifest.json` ).parts ).map( ( p ) => [ p.id, p ] ) );
+  const trees = [ own || ids.map( ( id ) => region( id ).tree || `content/${ id }/tree.json` ) ].flat().map( ( f ) => structuredClone( json( f ) ) ), parts = new Map( ids.flatMap( ( id ) => json( region( id ).manifest || `models/${ id }/manifest.json` ).parts ).map( ( p ) => [ p.id, p ] ) );
   if ( ! checkTree( joinJson( trees ), { parts: [ ...parts.values() ] }, joined ) ) wrong.set( name, ids );
 };
 for ( const id of bases ) look( id + ' alone', [ id, ...( region( id ).with || [] ) ], !! region( id ).with );
-for ( const set of [ ...bases.map( ( r ) => [ r ] ), ...bases.flatMap( ( r, i ) => bases.slice( i + 1 ).map( ( q ) => [ r, q ] ) ), bases ] ) for ( let m = 1; m < 1 << layers.length; m ++ ) {
-  const on = layers.filter( ( _, i ) => m >> i & 1 ), ids = Mix.membersOf( REG, set, on );
-  if ( ids.length ) look( set.join( ' + ' ) + ': ' + on.join( ', ' ), ids );
+const picks = bases.filter( ( id ) => ! Mix.alone( REG, id ) ); // (the regions that can be shown together)
+for ( const set of Array.from( { length: ( 1 << picks.length ) - 1 }, ( _, m ) => picks.filter( ( _, i ) => ( m + 1 ) >> i & 1 ) ) ) for ( let m = 1; m < 1 << layers.length; m ++ ) {
+  // (2026-12-22: the view as the page makes it, its files in its order: read in another order, the arm's and the head's muscles
+  // with their ligaments passed here while the app fell back)
+  const on = layers.filter( ( _, i ) => m >> i & 1 ), id = Mix.resolve( REG, set, on ), view = id && ( region( id ) || Mix.synth( REG, id ) );
+  if ( view?.members?.length ) look( set.join( ' + ' ) + ': ' + on.join( ', ' ), view.members, true, view.tree );
 }
 for ( const [ name, ids ] of [ ...wrong ].slice( 0, 12 ) ) console.log( 'NO TREE', name, '(' + ids.join( ' ' ) + ')' );
 console.log( `${ n } views, ${ wrong.size } whose parts list falls back to plain groups` );

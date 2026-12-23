@@ -117,6 +117,7 @@ function naturalTones( material ) {
 const CODED_CAVITY = '#4A4250';
 
 const FOV = 28;
+const FAR = 20; // metres; what lies further from the camera is not drawn (more when the camera may go further, see _updateMaxDistance)
 const GHOST_COLOR = '#96929A';
 const GHOST_OPACITY = 0.25;
 // "Spread apart": each way (ms); a slide of the selected part along a rail, stepped or sent home
@@ -319,7 +320,7 @@ export class Viewer {
     };
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera( FOV, 1, 0.01, 20 );
+    this.camera = new THREE.PerspectiveCamera( FOV, 1, 0.01, FAR );
     // before OrbitControls is made: it reads the camera's up once
     this.camera.up.copy( section.frame );
     this.frameQ = new THREE.Quaternion().setFromUnitVectors( section.frame, new THREE.Vector3( 0, 1, 0 ) ); // world -> section frame
@@ -343,6 +344,14 @@ export class Viewer {
     this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
     this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
     this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
+    // (person, 2026-12-22: "if all regions are on i cant zoom out far enough") The skull's profile brings the skull's own
+    // size, and a view of the skull with other regions has that profile (js/sections.js joinedSection): the whole body was
+    // framed as a skull. A model that does not fit into a skull's picture is framed by its own size.
+    if ( ! this.fitFromBounds && ( ( bmax.y - bmin.y ) / 2 * section.fitFill > this.fitRadius || ( bmax.x - bmin.x ) / 2 * section.fitFill > this.fitRadiusH ) ) {
+      this.fitRadius = Math.max( this.fitRadius, ( bmax.y - bmin.y ) * 0.525 );
+      this.fitRadiusH = Math.max( this.fitRadiusH, ( bmax.x - bmin.x ) * 0.525 );
+      this.fitFromBounds = true;
+    }
     // shading style (a testing option): its defaults first, URL tuning may override them later
     this.style = STYLES[ opts.style ] ? opts.style : DEFAULT_STYLE;
     for ( const [ k, v ] of Object.entries( STYLE_DEFAULTS[ this.style ] ) ) shared[ k ].value = v;
@@ -449,9 +458,10 @@ export class Viewer {
         // start when it drew none), not this moment, which can be a frame or more later; a tap
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
-        this.tween = null; this.focusId = null; this.framed = false;
+        this.tween = null; this.focusId = null; this.framed = false; this.placed = null;
         // a sideways move by her while a part is selected: the pivot lets the view be at once
         if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+        if ( this._maxAt && this._maxAt.distanceToSquared( controls.target ) > 1e-10 ) this._updateMaxDistance(); // (moved sideways: see there)
       }
       this.requestRender( true );
     } );
@@ -462,7 +472,8 @@ export class Viewer {
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
-      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
+      this._updateMaxDistance();
+      this._held = { focusId: this.focusId, framed: this.framed, placed: this.placed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
         up: this.camera.up.clone(), flipped: this.flipped };
     } );
     controls.addEventListener( 'end', () => {
@@ -479,6 +490,10 @@ export class Viewer {
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
+    // the camera sits on a place of a part (js/feat_landmarks.js look): { part, again( ms ), follow( ms, bars ) }, until
+    // any other flight or the user moves it. again() keeps the place in the free area when that changes; follow() goes with
+    // the part when the spread moves it (keepInView does nothing else meanwhile).
+    this.placed = null;
     // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
     this.keeping = false;
     this._viewName = null; // the marked view (see viewName)
@@ -1398,7 +1413,7 @@ export class Viewer {
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
       const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
-        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
+        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) );
       // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
       const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
       p.mesh.visible = show; p.away = away;
@@ -1465,6 +1480,7 @@ export class Viewer {
     if ( Math.abs( this.camera.near - near ) > 1e-6 ) { this.camera.near = near; this.camera.updateProjectionMatrix(); }
     const an = this._ap.anim;
     if ( an ) { if ( an.minFrom === undefined ) an.minFrom = this.controls.minDistance; an.minTo = min; } else this.controls.minDistance = min;
+    this._updateMaxDistance(); // (parts spread apart reach further out)
   }
 
   // how close the camera may come while such a card is open (metres), or 0 for the usual limit
@@ -1567,7 +1583,8 @@ export class Viewer {
   setLayerOff( layer, off ) {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
-    if ( off && this.selected && ! this._asked?.has( this.selected ) && partLayer( this.parts.get( this.selected )?.def ) === layer ) this.select( null );
+    // (a tooth goes with the bones too)
+    if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1582,6 +1599,15 @@ export class Viewer {
     this._litKind = kind;
     // ("only this" had faded the layer of these parts: it is shown again, as for a picked part, see select)
     if ( kind && this._fadeKind && this._fadeKind !== kind ) this._fadeKind = null;
+    this.applyVisibility();
+    this.requestRender();
+  }
+  // Parts that cover an item over several bones step back: drawn faded as a layer beside the picked one is, never hidden
+  // (person, 2026-12-17: only the toggles hide something). A Set of ids; null: as before (js/feat_landmarks.js uncover)
+  setAside( ids ) {
+    const next = ids?.size ? ids : null;
+    if ( ! next && ! this._aside ) return;
+    this._aside = next;
     this.applyVisibility();
     this.requestRender();
   }
@@ -1608,6 +1634,7 @@ export class Viewer {
     for ( const [ k, p ] of this.parts ) if ( this._spreadKind( k ) === kind ) p.hidden = k !== id;
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
+    this.isolated = { id };   // (each time another object: whose doing it was, see js/feat_landmarks.js setAlone)
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1632,7 +1659,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) p.hidden = false;
     this.keeping = false;
     this.framed = false;
-    this._fadeKind = null;
+    this._fadeKind = this._aside = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1751,7 +1778,7 @@ export class Viewer {
     if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
     const id = pick();
     if ( offMoved ) { this.offset = off; this._applyOffset(); }
-    const marker = !! ( h.framed || h.focusId );
+    const marker = !! ( h.framed || h.focusId || h.placed );
     if ( h.tween || ! marker ) {
       // back to the camera of this moment, its world matrix up to date for the next frame and pick
       cam.position.copy( pos );
@@ -1775,6 +1802,7 @@ export class Viewer {
     } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
     this.focusId = h.focusId;
     this.framed = h.framed;
+    this.placed = h.placed;
     if ( draw ) this.requestRender( true );
     return id;
   }
@@ -1893,6 +1921,21 @@ export class Viewer {
   // the target offset of a part while spread (null: none)
   _apOff( id ) { const o = this._ap.on ? this._ap.to.get( id ) || null : null; return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o; }
 
+  // How far a part has still to go from where it is drawn, to where it stands once the spread has gone on around it (it is
+  // selected: _apartNext takes the last selection's own spread back first, unless she moved something by hand) or is put
+  // back; world space. What only the plan can tell (a tooth comes out of its socket) is in it when the plan is there.
+  wayLeft( id ) {
+    const a = this._ap, aimed = a.id === id && ! this._planJob, to = ! a.on ? null : aimed || a.hand || a.baseId === id ? a.to.get( id ) : a.base?.to.get( id );
+    return this._fromDrawn( id, to );
+  }
+  // from where a part is drawn to where the offset to (model space; null: home) puts it, world space
+  _fromDrawn( id, to ) {
+    const a = this._ap, mesh = this.parts.get( id )?.mesh, way = new THREE.Vector3();
+    if ( ! mesh || ! a.on && ! a.cur.size ) return way;   // (no spread: a Play may have moved it, that is not measured here)
+    if ( to ) way.copy( to );
+    return way.sub( _v1.setFromMatrixPosition( mesh.matrix ) ).applyMatrix3( new THREE.Matrix3().setFromMatrix4( this.root.matrixWorld ) );
+  }
+
   // The spread's slider (spreadScale, 0.5 to 3; 1: the plan's own distances): every part but the
   // selected one stands that many times as far off its home, on the same line; the selected part
   // stays where it is. Only the drawing (and what is measured from it) changes: the plan, its
@@ -1990,6 +2033,7 @@ export class Viewer {
       this.requestRender();
     }
     this._zoomLimit();
+    if ( this.placed && ! later ) this.placed.follow( Math.max( ms, this.tween ? this.tween.t0 + this.tween.ms - performance.now() : 0 ) );
     if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
     this.emit( 'rails', this.railState );
     // (apartAround: the parts are in their places, or something else was asked for meanwhile)
@@ -2489,6 +2533,7 @@ export class Viewer {
     if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
     if ( i < 0 ) a.slideBase.delete( a.id );
     a.hand = true; a.handAt.set( a.id, ++ a.seq );
+    this.placed = null; // (she moves the part: keepInView follows it again)
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
     if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
@@ -2535,6 +2580,7 @@ export class Viewer {
     a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
     this._forgetHand( id, sb.to.get( id ) );
     a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
+    this.placed = null;
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
       const from = new Map();
@@ -2653,6 +2699,10 @@ export class Viewer {
     if ( ! this.keepView || this.testing || ! this.level ) return false;
     if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
     if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    if ( this.placed && this.placed.part === this._ap.id ) { // (the view is on a landmark of it: that is what stays in view)
+      const went = this.placed.follow( ms, true );
+      if ( went !== null ) return went;
+    }
     const mv = this.keepInViewMove();
     if ( ! mv ) return false;
     const d = this._direction();
@@ -2680,11 +2730,45 @@ export class Viewer {
     return Math.max( dv, dh );
   }
 
-  _updateMaxDistance() {
-    if ( ! this.fitFromBounds ) return;
-    const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
+  // How far away the camera may go: at least so far that the whole model is in the free area, whichever way it is turned,
+  // with the point looked at in its middle (a jaw picked in the whole body: the feet too), the parts where they stand or
+  // will stand while spread. So the limit goes with that point (target; the end of a flight in progress), the free area and
+  // the spread. A limit that gets smaller (the card closed, the parts back together) does not pull the camera in: where it
+  // stands (stands: that distance, or the one a view that is put back was looked at from) is always allowed.
+  _updateMaxDistance( target = this.tween ? this.tween.b.target : this.controls.target, stands = this.camera.position.distanceTo( this.controls.target ) ) {
+    if ( this.width < 8 || this.height < 8 ) return; // (a note page covers the view: a canvas without a size says nothing)
+    const c = this.controls, one = this.stressCount === 1, factor = one ? 1.3 : this.stressScale * 2;
+    const r = this._reachFrom( target );
     // (reach: how far back a Play had to go to hold the arm overhead, js/play_view.js)
-    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0 );
+    const max = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0, one ? this.ballDistance( r, this.section.homeFill ) : 0 );
+    c.maxDistance = Math.max( max, stands );
+    ( this._maxAt ||= new THREE.Vector3() ).copy( target );
+    // nothing is cut off at the back from there
+    const far = Math.max( FAR, Math.ceil( c.maxDistance + r + 1 ) );
+    if ( far !== this.camera.far ) {
+      this.camera.far = far;
+      this.camera.updateProjectionMatrix();
+      if ( this.ink ) this.ink.far.value = far;
+    }
+  }
+
+  // The farthest any part reaches from a point (metres; the corners of the parts' boxes, hidden parts too, and a limb's
+  // faint mirror image): the radius of the ball round the point that holds the whole model.
+  _reachFrom( point ) {
+    const at = _v1.copy( point ).applyMatrix4( _m4.copy( this.root.matrixWorld ).invert() ), a = this._ap;
+    const twin = this.ghostModel && ! this.ghostFixed ? 2 * this.ghostModel.mirror_x - at.x : at.x;
+    let most = 0;
+    for ( const [ id, p ] of this.parts ) {
+      const b = ! p.aux && p.def.bbox;
+      if ( ! b ) continue;
+      const o = a?.on && a.to.get( id ), k = o ? this._spreadK( id ) : 0;
+      const x = o ? o.x * k : 0, y = o ? o.y * k : 0, z = o ? o.z * k : 0;
+      const dx = Math.max( Math.abs( b.min[ 0 ] + x - at.x ), Math.abs( b.max[ 0 ] + x - at.x ), Math.abs( b.min[ 0 ] + x - twin ), Math.abs( b.max[ 0 ] + x - twin ) );
+      const dy = Math.max( Math.abs( b.min[ 1 ] + y - at.y ), Math.abs( b.max[ 1 ] + y - at.y ) );
+      const dz = Math.max( Math.abs( b.min[ 2 ] + z - at.z ), Math.abs( b.max[ 2 ] + z - at.z ) );
+      most = Math.max( most, dx * dx + dy * dy + dz * dz );
+    }
+    return Math.sqrt( most );
   }
 
   view( name, ms = 350 ) {
@@ -2700,6 +2784,10 @@ export class Viewer {
       if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
     }
     const grid = this.stressCount > 1 ? this.stressScale : 1;
+    // (a part picked in a view of the skull with other regions: seen from this side as a pick sees it, see poseOf; from
+    // where the whole body fits it would be a dot, and the turn round it would push the feet out of the picture)
+    const part = this.stressCount === 1 && this.selected && this.section.focusFrame === 'model' && this.fitDistance() > this.section.maxDistance && this.parts.get( this.selected );
+    if ( part && part.mesh && ! part.hidden && v !== this.section.views.home ) { this.flyTo( { theta, phi, radius: this.section.maxDistance, target: this._pivotPoint( this.selected ) }, ms ); return; }
     this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
   }
 
@@ -2905,7 +2993,7 @@ export class Viewer {
       // skull). Points given: never closer than the zoom limit (the flight would stop there), so
       // the centring below is done for the distance the camera will really use.
       let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01;
-      let hi = this.fitFromBounds ? Math.max( 4, this.controls.maxDistance ) : 4;
+      let hi = Math.max( 4, this.controls.maxDistance );
       for ( let it = 0; it < 40; it ++ ) {
         const mid = ( lo + hi ) / 2;
         if ( extent( mid ).size > fill ) lo = mid; else hi = mid;
@@ -3033,6 +3121,9 @@ export class Viewer {
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = all || ( this.section.focusFrame === 'part' ? this._partPoints( id ) : null );
     const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, all ? this.section.homeFill : small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
+    // (the skull's rule, the whole model in view with the part, in a view of the whole body: a part would be a dot. No further
+    // away than a skull is looked at, the part in the middle)
+    if ( fit && ! points && fit.radius > this.section.maxDistance ) return { theta, phi, radius: this.section.maxDistance, target: pc };
     if ( fit ) return { theta, phi, radius: fit.radius, target: fit.target };
     return { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) };
   }
@@ -3059,11 +3150,14 @@ export class Viewer {
     this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
   }
 
+  // (to.placed: see placed)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
+    this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
     // of the flight is clamped below.
+    this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
     const lim = [ c.minDistance, c.maxDistance ];
     c.minDistance = 0; c.maxDistance = Infinity;
     this._ownUpdate = true; // not the user's gesture (see the controls' 'change')
@@ -3090,6 +3184,7 @@ export class Viewer {
       this._held.tween = this.tween;
       this._held.focusId = this.focusId;
       this._held.framed = this.framed;
+      this._held.placed = this.placed;
       // the pose this flight starts from, until it draws (see _stepTween and _viewMarkOff)
       this._held.markPos = this.camera.position.clone();
       this._held.markTarget = c.target.clone();
