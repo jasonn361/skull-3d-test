@@ -3,10 +3,12 @@
 // anyone's artwork. Same numbers, same files: run it again after changing a colour or a shape.
 //   node tools/themes/make_art.mjs [DIR]      (DIR: write them somewhere else, to look at them first)
 //
-// A picture is drawn on a 1600 x 1600 board and shown "cover", anchored bottom centre (css/themes.css).
-// An upright iPad shows x 200..1400, a sideways one y 400..1600, a phone x 430..1170, a laptop
-// y 600..1600: the cats sit along the bottom edge, and whatever flanks the model keeps to x 230..480 and
-// 1120..1370 so both ways of holding the iPad show it. The middle stays calm: the model stands there.
+// A picture is drawn on a 1600 x 1600 board and shown "cover" (css/themes.css): 0.675 of a screen pixel a
+// unit on an iPad, either way up. Its middle stands in the middle of the stage, its lower edge a little
+// above the stage's, so the row of view buttons does not cover the cats. An iPad's stage shows about
+// x 240..1360 beside the open parts list and upright, 310..1290 beside an open card, 500..1100 between the
+// two, 50..1550 with neither; a phone 430..1170. So the group keeps to x 310..1290, the cat in its box comes
+// with a wide stage, and the middle stays calm above the cats: the model stands there.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +21,7 @@ const g3 = ( n ) => String( Math.round( n * 1000 ) / 1000 );
 // The cats are this app's own: plain house cats (a ginger tabby, a black-and-white one, a grey-blue kitten
 // with a ball of wool, a three-coloured one asleep, a cream one with dark points) built here from curves.
 // The picture has no fill of its own, so the page's two colours show through and the app's colours stay
-// as they are. The far left of the bottom edge is left free: on a wide screen the credits link stands there.
+// as they are: a soft shadow under each cat is all the floor there is.
 
 // ---- the pieces a picture is put together from ---------------------------------------------------------
 let defs = '', made = 0; // the picture's gradients and clips, gathered while it is drawn
@@ -144,6 +146,18 @@ function peeking( P, o = {} ) {
   for ( const k of [ - 1, 1 ] ) b += part( oval( k * 86, - 9, 25, 14 ), P.sock || P.coat, P.line, '', 4 ) + `<path d="M${ k * 86 - 8 } -4v-9M${ k * 86 + 8 } -4v-9" stroke="${ P.line }" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>`;
   return b;
 }
+// ---- a cardboard box with a cat looking out of it: 208 wide at its foot, about 224 high with the cat's ears
+function boxed( P, [ card, shade, line, deep ], o = {} ) {
+  const H = 96; // the front's height
+  let b = part( `M-100 ${ - H }L-86 ${ - H - 24 }H86L100 ${ - H }Z`, deep, line, '', 4 ); // the box's inside, seen over the front's edge
+  for ( const k of [ - 1, 1 ] ) b += part( `M${ k * 100 } ${ - H }L${ k * 86 } ${ - H - 24 }L${ k * 122 } ${ - H - 8 }L${ k * 138 } ${ - H + 20 }Z`, down( [ [ 0, card ], [ 1, shade ] ] ), line, '', 4 ); // its open flaps
+  b += part( `M-100 ${ - H }H100L96 0H-96Z`, down( [ [ 0, card ], [ 1, shade ] ] ), line, `<ellipse cx="0" cy="${ - H }" rx="104" ry="16" fill="${ line }" opacity="0.18"/>` + pawPrint( 0, - 34, 0.8, 0, line, 0.35 ), 4 );
+  return b + `<g transform="translate(0 ${ - H })">${ peeking( P, o ) }</g>`;
+}
+// ---- a food bowl, its foot on y = 0: about 120 wide, 52 high
+const bowl = ( [ c, shade, line ], food, inner ) => part( oval( 0, - 44, 58, 13 ), inner, line, '', 4 )
+  + `<path d="M-42 -46a13 9 0 0 1 24 -6a14 9 0 0 1 25 -2a13 9 0 0 1 24 4a9 7 0 0 1 10 5Q0 -34 -42 -46Z" fill="${ food }"/>`
+  + part( 'M-58 -44C-40 -30 40 -30 58 -44L49 -7C47 1 42 3 36 3H-36C-42 3 -47 1 -49 -7Z', down( [ [ 0, c ], [ 1, shade ] ] ), line, '<path d="M-16 -13C-8 -23 8 -23 14 -13C8 -4 -8 -4 -16 -13ZM12 -13L23 -21V-5Z" fill="#fff" opacity="0.55"/>', 4 );
 // ---- a ball of wool (its middle on (0, -44)) with its loose end running off along the floor
 function wool( [ c, shade, line ], strand ) {
   let b = strand ? `<path d="${ strand }" fill="none" stroke="${ line }" stroke-width="9" stroke-linecap="round"/><path d="${ strand }" fill="none" stroke="${ c }" stroke-width="5" stroke-linecap="round"/>` : '';
@@ -176,6 +190,7 @@ function cats( night ) {
       patches: '<path d="M30 -140C78 -138 140 -120 170 -70L176 10L120 10C110 -50 70 -80 30 -140Z" fill="#9C683C"/><path d="M-30 -140L36 -140C40 -108 14 -86 -14 -94C-28 -104 -34 -122 -30 -140Z" fill="#2A2E36"/>' } ),
     cream: coat( '#B4A791', '#5C5244', { ear: '#56493E', sock: '#56493E', earIn: '#3F342D', nose: '#4A3E35', face: '#3F342D', whisker: '#E8DFCE', eye: '#6FA9E0', eye2: '#C6E3FF', pupil: '#101820', blush: '#A8766C', blushOpacity: 0.25 } ),
     creamMask: [ '#5E5044', 0.85 ], wool: [ '#8677B6', '#5F5390', '#3C3360' ], print: '#AEBBD2', printOpacity: 0.085,
+    box: [ '#8C6A47', '#6C4F33', '#3F2D1D', '#33261A' ], food: '#7A5434', bowlIn: '#3C3360', shadow: '#05070B', shadowOpacity: 0.5,
   } : {
     ginger: coat( '#F4B46C', '#A8642E', { stripe: '#DB8A42', tip: '#DB8A42', bib: '#FFF2DE', sock: '#FFF2DE', muzzle: '#FFF2DE', earIn: '#F8C0B0', nose: '#E8837F', face: '#6A4426', whisker: '#8A6A4A', eye: '#5E9440', eye2: '#B5DA78', pupil: '#26301C', blush: '#F28E84', blushOpacity: 0.5 } ),
     tux: coat( '#4C525E', '#23272F', { light: '#6A717F', shade: '#363B45', bib: '#FBFBF8', sock: '#FBFBF8', tip: '#FBFBF8', earIn: '#A4959F', nose: '#E8837F', face: '#3A3F49', whisker: '#7C828E', eye: '#C9B338', eye2: '#F2E78C', pupil: '#22251E', eyeLine: '#1B1E24', blush: '#F28E84', blushOpacity: 0.4,
@@ -186,20 +201,27 @@ function cats( night ) {
       patches: '<path d="M30 -140C78 -138 140 -120 170 -70L176 10L120 10C110 -50 70 -80 30 -140Z" fill="#F0A65E"/><path d="M-30 -140L36 -140C40 -108 14 -86 -14 -94C-28 -104 -34 -122 -30 -140Z" fill="#5A5551"/>' } ),
     cream: coat( '#F4EAD7', '#9A8870', { ear: '#8C7563', sock: '#8C7563', earIn: '#6E5A4B', nose: '#6E5A4B', face: '#6E5A4B', whisker: '#A39480', eye: '#4E8FD6', eye2: '#A9D0F5', pupil: '#1F2A36', blush: '#F0A090', blushOpacity: 0.4 } ),
     creamMask: [ '#9A826E', 0.8 ], wool: [ '#BBAAE8', '#9683CE', '#7462A8' ], print: '#6F7F99', printOpacity: 0.1,
+    box: [ '#E6C59B', '#CDA474', '#8E6A43', '#8F6B45' ], food: '#B07C4F', bowlIn: '#7462A8', shadow: '#5A6A84', shadowOpacity: 0.3,
   };
   // the cream cat's dark face: strongest round its nose, fading into its coat
   C.cream.marks = `<ellipse cx="0" cy="18" rx="62" ry="52" fill="${ round( [ [ 0, C.creamMask[ 0 ], C.creamMask[ 1 ] ], [ 0.55, C.creamMask[ 0 ], C.creamMask[ 1 ] * 0.6 ], [ 1, C.creamMask[ 0 ], 0 ] ] ) }"/>`;
   let b = '';
   // paw prints up both sides of the model, faint
-  b += pawTrail( 262, 1236, 418, 700, 8, C.print, C.printOpacity ) + pawTrail( 1352, 1180, 1196, 620, 8, C.print, C.printOpacity );
-  // along the bottom, left to right: the ginger tabby looking up at the model, the kitten with its paw on
-  // the wool, the three-coloured cat asleep, the black-and-white cat, and (on a wide screen only) the
-  // cream one looking over the edge
-  b += place( 338, 1602, 1.02, sitting( C.ginger, { tail: 'up', tilt: 5, gaze: [ 3.5, - 3.5 ] } ) );
-  b += place( 628, 1602, 0.72, sitting( C.kitten, { tail: 'up', tilt: 9, gaze: [ 3, 4 ], toy: wool( C.wool, 'M30 -6C62 10 92 -12 122 -2C134 2 142 0 150 -3' ) } ) );
-  b += place( 972, 1601, 0.9, loaf( C.calico ) );
-  b += place( 1284, 1602, 1.06, sitting( C.tux, { tail: 'round', tilt: 5, gaze: [ 3.5, - 3.5 ] } ), true );
-  b += place( 1512, 1602, 0.98, peeking( C.cream, { gaze: [ - 3, - 2 ] } ) );
+  b += pawTrail( 262, 1226, 418, 690, 8, C.print, C.printOpacity ) + pawTrail( 1352, 1170, 1196, 610, 8, C.print, C.printOpacity );
+  // on the floor, left to right: a bowl (a wide stage only), the ginger tabby looking up at the model, the kitten
+  // with its paw on the wool, the three-coloured cat asleep, the black-and-white cat, and (a wide stage only) the
+  // cream one looking out of a cardboard box. Each on its own soft shadow
+  const F = 1580;
+  const on = ( x, s, shadow, body, flip = false ) => {
+    b += shadow.map( ( [ at, half ] ) => `<ellipse cx="${ f( x + at * s ) }" cy="${ F }" rx="${ f( half * s ) }" ry="${ f( Math.min( 17, half * 0.15 ) * s + 3 ) }" fill="${ shade }"/>` ).join( '' ) + place( x, F, s, body, flip );
+  };
+  const shade = round( [ [ 0, C.shadow, C.shadowOpacity ], [ 0.6, C.shadow, C.shadowOpacity * 0.7 ], [ 1, C.shadow, 0 ] ] );
+  on( 150, 0.8, [ [ 0, 78 ] ], bowl( C.wool, C.food, C.bowlIn ) );
+  on( 410, 0.84, [ [ 20, 150 ] ], sitting( C.ginger, { tail: 'up', tilt: 5, gaze: [ 3.5, - 3.5 ] } ) );
+  on( 640, 0.6, [ [ 26, 176 ] ], sitting( C.kitten, { tail: 'up', tilt: 9, gaze: [ 3, 4 ], toy: wool( C.wool, 'M30 -6C62 10 92 -12 122 -2C134 2 142 0 150 -3' ) } ) );
+  on( 922, 0.74, [ [ - 4, 196 ] ], loaf( C.calico ) );
+  on( 1192, 0.87, [ [ - 18, 152 ] ], sitting( C.tux, { tail: 'round', tilt: 5, gaze: [ 3.5, - 3.5 ] } ), true );
+  on( 1470, 0.62, [ [ 0, 142 ] ], boxed( C.cream, C.box, { gaze: [ - 3, - 2 ] } ) );
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ S } ${ S }" width="${ S }" height="${ S }" preserveAspectRatio="xMidYMax slice"><defs>${ defs }</defs>${ b }</svg>\n`;
 }
 

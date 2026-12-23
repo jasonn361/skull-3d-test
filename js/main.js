@@ -326,7 +326,7 @@ async function start() {
   initText( manifest.ui_text, section.modelStrings );
   setLang( state.lang );
   applyTheme();
-  // the theme and background picture (Display menu); nothing is stored in the self-test
+  // the background picture (Display menu); nothing is stored in the self-test
   themes = new Themes( { params, persist: ! SELFTEST, notice: ( key ) => ui.notice( t( key ), 5000 ) } );
   themes.mount( $( 'display-menu' ) );
   applyText();
@@ -2732,6 +2732,7 @@ function updateInsets( animate = true, framing = true ) {
   // keyboard) moves nothing: no re-framing, no new insets
   if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
   const wide = isWide(), phone = isPhone(), root = document.documentElement.style;
+  root.setProperty( '--stage-ms', animate ? '180ms' : '0ms' ); // (a background picture glides, or jumps, with the model: css/themes.css. Set before the stage's edges)
   // the layout turned: the parts list takes the new layout's own state (see setPartsOpen)
   if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( listStays() && ! state.listFolded, { remember: false, layout: false } ); }
   lastWide = wide;

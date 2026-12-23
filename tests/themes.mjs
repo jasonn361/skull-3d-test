@@ -13,6 +13,12 @@
 //            card and the Display menu open); with a scene or a picture of the student's own nothing
 //            outside the menu moves; the new rows are in the page's language, no name is cut short, and no
 //            Vietnamese line is taller than its English one
+//   stage    the picture follows the stage: with the parts list open or folded away, a card open, both, on an
+//            iPad either way up and on a phone, it stands behind the middle of the free stage, as the model
+//            does, and covers all of it; the cats can be seen in every one of these (a panel that opened over
+//            the window's lower edge once hid them); it glides with the model when a panel comes or goes, and
+//            jumps when the iPad is turned, when the background is changed and with "reduce motion"; it stands
+//            still from the first paint on, whether the list opens with the page or was folded away
 //   model    with the cats, the bone against the background and the ink line against the background are
 //            at least as clear along the model's outline as the weaker of today's two looks (outlines on
 //            and off, upright and sideways, bones alone and a view with muscles, ligaments and nerves);
@@ -33,14 +39,14 @@
 //            a change of region brings up the page's cover, opens the other region with the background
 //            on from the start, and the cover goes; the address's backdrop=... shows a background
 //            without saving it
-// usage: node tests/themes.mjs [--site DIR | --url URL] [--only tokens,layout,...] [--numbers]   -> "THEMES: PASS|FAIL"
+// usage: node tests/themes.mjs [--site DIR | --url URL] [--only tokens,layout,stage,...] [--numbers]   -> "THEMES: PASS|FAIL"
 //        --fast   every part, side by side in browsers of their own (about a third of the time)
 //        --views skull,arm,...   of the parts model and notes only these views (see VIEWS)
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadPlaywright, serve, openApp, launchArgs, dismissHints, bonePoint } from './ipad/lib.mjs';
+import { loadPlaywright, serve, openApp, launchArgs, dismissHints, bonePoint, setList, openRegions } from './ipad/lib.mjs';
 
 const args = process.argv.slice( 2 ), arg = ( k ) => { const i = args.indexOf( k ); return i >= 0 ? args[ i + 1 ] : null; };
 const only = arg( '--only' ) ? arg( '--only' ).split( ',' ) : null;
@@ -65,7 +71,7 @@ const views = arg( '--views' ) ? arg( '--views' ).split( ',' ) : Object.keys( VI
 // software here), so as many run at once as there are cores, less one
 if ( args.includes( '--fast' ) ) {
   const pick = [ '--only', '--views' ], rest = args.filter( ( a, i ) => a !== '--fast' && ! pick.includes( a ) && ! pick.includes( args[ i - 1 ] ) ); // it runs every part
-  const jobs = [ ...Object.keys( VIEWS ).filter( ( v ) => VIEWS[ v ][ 3 ] ).map( ( v ) => [ '--only', 'model,notes', '--views', v ] ), [ '--only', 'files,tokens,layout' ], [ '--only', 'own,plain,boot' ],
+  const jobs = [ ...Object.keys( VIEWS ).filter( ( v ) => VIEWS[ v ][ 3 ] ).map( ( v ) => [ '--only', 'model,notes', '--views', v ] ), [ '--only', 'files,tokens,layout' ], [ '--only', 'stage' ], [ '--only', 'own,plain,boot' ],
     ...Object.keys( VIEWS ).filter( ( v ) => ! VIEWS[ v ][ 3 ] ).map( ( v ) => [ '--only', 'model,notes', '--views', v ] ) ]; // the long ones first
   let bad = 0;
   const one = ( job ) => new Promise( ( ok ) => {
@@ -109,8 +115,8 @@ const setLook = ( page, backdrop, bright, calm = null ) => page.evaluate( async 
   for ( let i = 0; i < 300 && th.picId && ! th.shown; i ++ ) await new Promise( ( r ) => setTimeout( r, 50 ) );
   if ( th.shown ) await loaded( th.own.url );
   await new Promise( ( r ) => requestAnimationFrame( () => requestAnimationFrame( r ) ) );
-  // a change of look fades in (the credits link's fill, the buttons): wait until nothing is on its way any
-  // more, so that a busy machine reads the same colours as a quiet one
+  // a change of look fades in (the buttons, the panels): wait until nothing is on its way any more, so that
+  // a busy machine reads the same colours as a quiet one
   const moving = () => document.getAnimations().some( ( a ) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().iterations !== Infinity );
   for ( let i = 0; i < 80 && moving(); i ++ ) await new Promise( ( r ) => setTimeout( r, 50 ) );
   return { backdrop: document.documentElement.getAttribute( 'data-backdrop' ), shown: th.shown };
@@ -420,6 +426,95 @@ if ( run( 'layout' ) ) {
   done( 'layout' );
 }
 
+// ---- stage ------------------------------------------------------------------------------------------
+if ( run( 'stage' ) ) {
+  // where the picture stands (its layer's shift), the room the panels take from the stage, and the model's own shift
+  const place = ( page ) => page.evaluate( () => {
+    const css = getComputedStyle( document.documentElement ), px = ( k ) => parseFloat( css.getPropertyValue( k ) ) || 0, layer = getComputedStyle( document.body, '::before' );
+    const m = new DOMMatrix( layer.transform ), app = document.getElementById( 'app' ).getBoundingClientRect(), v = window.skullApp.viewer;
+    return { x: m.m41, y: m.m42, l: px( '--stage-l' ), r: px( '--stage-r' ), b: px( '--stage-b' ), W: app.width, H: app.height, model: v.offsetGoal.x };
+  } );
+  // how much of the cats is in sight: the points of the free stage that change when they come (a paw print is too faint to count)
+  const catsSeen = async ( page, at ) => {
+    const shots = [];
+    for ( const back of [ 'default', 'cats' ] ) { await setLook( page, back, 'light' ); shots.push( 'data:image/png;base64,' + ( await page.screenshot() ).toString( 'base64' ) ); }
+    return page.evaluate( async ( [ shots, at ] ) => {
+      const [ a, b ] = await Promise.all( shots.map( ( u ) => new Promise( ( ok ) => { const i = new Image(); i.onload = () => { const c = document.createElement( 'canvas' ); c.width = at.W; c.height = at.H; const x = c.getContext( '2d' ); x.drawImage( i, 0, 0, at.W, at.H ); ok( x.getImageData( 0, 0, at.W, at.H ).data ); }; i.src = u; } ) ) );
+      let n = 0;
+      for ( let y = 0; y < at.H - at.b; y ++ ) for ( let x = at.l; x < at.W - at.r; x ++ ) { const i = ( y * at.W + x ) * 4; if ( Math.abs( a[ i ] - b[ i ] ) + Math.abs( a[ i + 1 ] - b[ i + 1 ] ) + Math.abs( a[ i + 2 ] - b[ i + 2 ] ) > 60 ) n ++; }
+      return 100 * n / ( ( at.W - at.l - at.r ) * ( at.H - at.b ) );
+    }, [ shots, at ] );
+  };
+  const tapBone = async ( page ) => {
+    const p = await bonePoint( page );
+    if ( p ) { await page.touchscreen.tap( p.x, p.y ); await page.waitForTimeout( 2500 ); }
+    if ( await page.evaluate( () => document.getElementById( 'card' ).hidden ) ) fail( 'stage', 'no part was picked, so no card opened' );
+  };
+  const look = async ( page, where ) => {
+    const seen = await catsSeen( page, await place( page ) );
+    notes.push( `stage ${ where }: the cats in sight take ${ seen.toFixed( 1 ) } % of the free stage` );
+    if ( seen < 1.5 ) fail( 'stage', `${ where }: the cats are hardly to be seen (${ seen.toFixed( 1 ) } % of the free stage; at least 1.5)` );
+    for ( const back of [ 'cats', ...SCENES.slice( 0, 1 ), 'own0' ] ) {
+      await setLook( page, back, 'light' );
+      const s = await place( page ), name = `${ back }, ${ where }`, lift = back === 'cats' ? s.b : s.b / 2, all = JSON.stringify( s );
+      if ( Math.abs( s.x - ( s.l - s.r ) / 2 ) > 0.6 || Math.abs( s.x - s.model ) > 1 ) fail( 'stage', `${ name }: the picture is not behind the middle of the stage, or not where the model is: ${ all }` );
+      if ( Math.abs( s.y + lift ) > 0.6 ) fail( 'stage', `${ name }: the picture stands ${ Math.round( - s.y ) } px higher, should be ${ Math.round( lift ) }: ${ all }` );
+      if ( s.x > s.l + 0.6 || s.x < - s.r - 0.6 || s.y > 0.6 || s.y < - s.b - 0.6 ) fail( 'stage', `${ name }: a strip of the stage is without the picture: ${ all }` );
+    }
+  };
+  // does the picture glide (for as long as the model does) or jump when this is done?
+  const glides = async ( page, what, want, act ) => {
+    await page.evaluate( () => {
+      const got = window.__glides = [];
+      window.__glideWatch ||= document.addEventListener( 'transitionrun', ( e ) => {
+        if ( e.target !== document.body || e.pseudoElement !== '::before' || e.propertyName !== 'transform' ) return;
+        const a = document.getAnimations().find( ( x ) => x.transitionProperty === 'transform' && x.effect && x.effect.target === document.body );
+        window.__glides.push( a ? a.effect.getTiming().duration : 0 );
+      } ) || true;
+      return got.length;
+    } );
+    const from = await place( page ); await act(); await page.waitForTimeout( 900 );
+    const to = await place( page ), got = await page.evaluate( () => window.__glides.join() );
+    if ( from.x === to.x && from.y === to.y ) fail( 'stage', `${ what }: the picture did not move at all` );
+    else if ( got !== want ) fail( 'stage', `${ what }: the picture ${ got ? 'glides for ' + got + ' ms' : 'jumps' } (should ${ want ? 'glide for ' + want + ' ms' : 'jump' })` );
+  };
+  for ( const orient of [ 'landscape', 'portrait', 'phone' ] ) {
+    const { ctx, page } = await open( '?section=skull&lang=vi', orient );
+    await addPictures( page, [ await picture( page, { top: '#7b4a8e', bottom: '#f08a5d' } ) ] );
+    if ( orient === 'landscape' ) {
+      await look( page, 'landscape, the list open' );
+      await glides( page, 'the list folded away', '180', () => setList( page, false ) ); await look( page, 'landscape, the list away' );
+      await tapBone( page ); await look( page, 'landscape, a card open' );
+      await setList( page, true ); await page.waitForTimeout( 600 ); await look( page, 'landscape, the list and a card open' );
+    } else {
+      await look( page, orient );
+      await tapBone( page ); await look( page, orient + ', a card open' );
+      if ( orient === 'portrait' ) {
+        await setLook( page, 'cats', 'light' ); if ( SCENES.length ) await glides( page, 'another background', '', () => page.evaluate( ( scene ) => window.skullApp.themes.setBackdrop( scene ), SCENES[ 0 ] ) );
+        await glides( page, 'the iPad turned', '', () => page.setViewportSize( { width: 1080, height: 810 } ) ); await look( page, 'turned to landscape' );
+        await page.emulateMedia( { reducedMotion: 'reduce' } ); await glides( page, 'the list folded away with "reduce motion"', '', () => setList( page, false ) );
+      }
+    }
+    if ( page.problems.length ) fail( 'stage', page.problems.join( '; ' ) );
+    await ctx.close();
+  }
+  // nothing of it moves by itself from the first paint on: beside the list that opens with the page, with the
+  // list folded away on an earlier visit, upright and on a phone
+  for ( const [ orient, folded ] of [ [ 'landscape', false ], [ 'landscape', true ], [ 'portrait', false ], [ 'phone', false ] ] ) {
+    const o = await openApp( browser, base, '?section=skull&lang=vi&backdrop=' + ( SCENES[ 0 ] || 'cats' ), orient, async ( page ) => page.addInitScript( ( folded ) => {
+      if ( folded ) localStorage.setItem( 'skull.settings', JSON.stringify( { listFolded: true } ) );
+      const seen = window.__places = [];
+      const read = () => { if ( document.body ) { const at = getComputedStyle( document.body, '::before' ).transform; if ( at !== seen[ seen.length - 1 ] ) seen.push( at ); } requestAnimationFrame( read ); };
+      requestAnimationFrame( read );
+    }, folded ) );
+    await dismissHints( o.page ); await o.page.waitForTimeout( 1200 );
+    const seen = await o.page.evaluate( () => window.__places.map( ( m ) => m.replace( /matrix\(1, 0, 0, 1, |\)/g, '' ) ) );
+    if ( seen.length !== 1 ) fail( 'stage', `${ orient }${ folded ? ', the list folded away' : '' }: the picture moved after the first paint: ${ seen.join( ' -> ' ) }` );
+    await o.ctx.close();
+  }
+  done( 'stage' );
+}
+
 // ---- model and notes pictures -----------------------------------------------------------------------
 if ( run( 'model' ) || run( 'notes' ) ) {
   for ( const v of views ) if ( ! VIEWS[ v ] ) fail( 'model', `there is no view "${ v }" (${ Object.keys( VIEWS ).join( ', ' ) })` );
@@ -502,12 +597,13 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
   const state = () => page.evaluate( async () => {
     const r = document.documentElement, dbs = indexedDB.databases ? await indexedDB.databases() : [];
     return { backdrop: r.getAttribute( 'data-backdrop' ), calm: r.getAttribute( 'data-calm' ), own: r.style.getPropertyValue( '--bg-own' ),
+      layer: getComputedStyle( document.body, '::before' ).content,
       layers: ( ( v ) => { let depth = 0, n = 1; for ( const ch of v ) { if ( ch === '(' ) depth ++; else if ( ch === ')' ) depth --; else if ( ch === ',' && ! depth ) n ++; } return n; } )( getComputedStyle( document.body ).backgroundImage ), dbs: dbs.map( ( d ) => d.name + '@' + d.version ).sort(), settings: localStorage.getItem( 'skull.settings' ) };
   } );
   const first = await state();
   if ( run( 'plain' ) ) {
     if ( first.backdrop || first.calm || first.own ) fail( 'plain', 'a page with no background chosen carries a mark: ' + JSON.stringify( first ) );
-    if ( first.layers !== 2 ) fail( 'plain', `the page's background has ${ first.layers } layers with no background chosen (the app's own has 2)` );
+    if ( first.layers !== 2 || first.layer !== 'none' ) fail( 'plain', `the page's background has ${ first.layers } layers with no background chosen (the app's own has 2), and a picture's layer on it: ${ first.layer }` );
     if ( first.dbs.some( ( d ) => d.startsWith( 'appearance' ) ) ) fail( 'plain', 'the pictures\' database was made before any picture was chosen: ' + first.dbs.join( ', ' ) );
     if ( /backdrop/.test( first.settings || '' ) ) fail( 'plain', 'a background was written before one was chosen: ' + first.settings );
   }
@@ -623,7 +719,7 @@ if ( run( 'own' ) || run( 'plain' ) || run( 'boot' ) ) {
     // saved, the cover comes up, the other region opens, the cover goes, and the background was there from the start
     const from = await page.evaluate( () => window.skullApp.section.id );
     const want = await page.evaluate( () => [ document.documentElement.getAttribute( 'data-backdrop' ), document.documentElement.getAttribute( 'data-calm' ), null ].join() );
-    await page.locator( '#section-btn' ).tap(); await page.waitForTimeout( 800 );
+    await openRegions( page );
     const rows = await page.evaluate( () => [ ...document.querySelectorAll( '.picker-list .picker-row[data-region]' ) ].filter( ( b ) => b.offsetParent && ! b.classList.contains( 'soon' ) ).map( ( b ) => [ b.dataset.region, b.getAttribute( 'aria-checked' ) === 'true' ] ) );
     const to = ( rows.find( ( [ r, on ] ) => ! on && r === 'pelvis' ) || rows.find( ( [ , on ] ) => ! on ) || [] )[ 0 ];
     if ( ! to ) fail( 'boot', 'the region picker offers no other region: ' + JSON.stringify( rows ) );

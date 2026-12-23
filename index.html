@@ -176,6 +176,9 @@
     document.documentElement.setAttribute('data-backdrop', backdrop);
     var calm = s.backdropCalm && s.backdropCalm[backdrop];
     if (calm === 'vivid' || calm === 'soft') document.documentElement.setAttribute('data-calm', calm);
+    // the parts list opens with a wide window unless it was folded away: the picture stands beside it from the
+    // first paint on (js/main.js listStays and drawerWidth, in the same numbers)
+    if (W.matchMedia && W.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1) and (min-height: 481px)').matches && s.listFolded !== true && q.get('drawer') !== '0') document.documentElement.style.setProperty('--stage-l0', (W.innerWidth > 1180 ? 364 : 324) + 'px');
   }
   // the page shown first (data-page: home or model): home=1 or home=0 in the address; else, at the address
   // this tab was left at, the page that was in view (main.js keeps both, so a reload stays on it); else the
