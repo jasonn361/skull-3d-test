@@ -11,7 +11,7 @@ import { createRequire } from 'node:module'; const { chromium } = createRequire(
 import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
-p.on('pageerror', e => console.log('ERR', e.message));
+let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });   // (a Play that broke off in the middle has moved nothing away: 2026-12-23 that passed)
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(1500); await noDraw(p);
 await p.evaluate(async () => { const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')), C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); }; });
@@ -138,5 +138,5 @@ for (const id of ids) {
 await b.close();
 const bad = rows.filter((r) => !r.norow && !r.missing && (r.drift_mm > 5 || r.deep_mm > 12));
 for (const r of bad) console.log('FAIL', r.id, 'drift', r.drift_mm, 'mm, inside', r.deep_mm, 'mm');
-console.log(bad.length ? `MOTION ATTACH: FAIL (${bad.length} of ${rows.length})` : `MOTION ATTACH: PASS (${rows.length} muscles)`);
-process.exit(bad.length ? 1 : 0);
+console.log(bad.length || errs ? `MOTION ATTACH: FAIL (${bad.length} of ${rows.length}, ${errs} page errors)` : `MOTION ATTACH: PASS (${rows.length} muscles)`);
+process.exit(bad.length || errs ? 1 : 0);

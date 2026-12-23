@@ -1,0 +1,5394 @@
+{
+ "member": "upper_limb_joint_cartilages",
+ "levels": {
+  "full": {
+   "pieces": {
+    "cart.sternal_end_of_clavicle_r": [
+     [
+      "clavicle_r",
+      383
+     ]
+    ],
+    "cart.acromioclavicular_r": [
+     [
+      "clavicle_r",
+      181
+     ],
+     [
+      "scapula_r",
+      92
+     ]
+    ],
+    "cart.head_of_humerus_r": [
+     [
+      "humerus_r",
+      746
+     ]
+    ],
+    "cart.glenoid_cavity_r": [
+     [
+      "scapula_r",
+      468
+     ]
+    ],
+    "cart.distal_humerus_r": [
+     [
+      "humerus_r",
+      1022
+     ]
+    ],
+    "cart.proximal_ulna_r": [
+     [
+      "ulna_r",
+      674
+     ]
+    ],
+    "cart.head_of_radius_r": [
+     [
+      "radius_r",
+      595
+     ]
+    ],
+    "cart.head_of_ulna_r": [
+     [
+      "ulna_r",
+      422
+     ]
+    ],
+    "cart.ulnar_notch_of_radius_r": [
+     [
+      "radius_r",
+      156
+     ]
+    ],
+    "cart.carpal_surface_of_radius_r": [
+     [
+      "radius_r",
+      433
+     ]
+    ],
+    "cart.proximal_carpal_row_r": [
+     [
+      "scaphoid_r",
+      244
+     ],
+     [
+      "lunate_r",
+      659
+     ],
+     [
+      "triquetrum_r",
+      56
+     ]
+    ],
+    "cart.intercarpal_r": [
+     [
+      "scaphoid_r",
+      521
+     ],
+     [
+      "lunate_r",
+      1146
+     ],
+     [
+      "triquetrum_r",
+      334
+     ],
+     [
+      "pisiform_r",
+      111
+     ],
+     [
+      "trapezium_r",
+      257
+     ],
+     [
+      "trapezoid_r",
+      456
+     ],
+     [
+      "capitate_r",
+      672
+     ],
+     [
+      "hamate_r",
+      441
+     ]
+    ],
+    "cart.carpometacarpal_r": [
+     [
+      "trapezium_r",
+      305
+     ],
+     [
+      "trapezoid_r",
+      233
+     ],
+     [
+      "capitate_r",
+      251
+     ],
+     [
+      "hamate_r",
+      256
+     ],
+     [
+      "metacarpal_1_r",
+      204
+     ],
+     [
+      "metacarpal_2_r",
+      217
+     ],
+     [
+      "metacarpal_3_r",
+      214
+     ],
+     [
+      "metacarpal_4_r",
+      189
+     ],
+     [
+      "metacarpal_5_r",
+      192
+     ]
+    ],
+    "cart.intermetacarpal_r": [
+     [
+      "metacarpal_2_r",
+      105
+     ],
+     [
+      "metacarpal_3_r",
+      301
+     ],
+     [
+      "metacarpal_4_r",
+      210
+     ],
+     [
+      "metacarpal_5_r",
+      102
+     ]
+    ],
+    "cart.metacarpophalangeal_r": [
+     [
+      "metacarpal_1_r",
+      372
+     ],
+     [
+      "metacarpal_2_r",
+      282
+     ],
+     [
+      "metacarpal_3_r",
+      269
+     ],
+     [
+      "metacarpal_4_r",
+      191
+     ],
+     [
+      "metacarpal_5_r",
+      185
+     ],
+     [
+      "proximal_phalanx_hand_1_r",
+      114
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      147
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      103
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      80
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      86
+     ]
+    ],
+    "cart.interphalangeal_hand_r": [
+     [
+      "proximal_phalanx_hand_1_r",
+      169
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      177
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      190
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      172
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      166
+     ],
+     [
+      "middle_phalanx_hand_2_r",
+      205
+     ],
+     [
+      "middle_phalanx_hand_3_r",
+      223
+     ],
+     [
+      "middle_phalanx_hand_4_r",
+      298
+     ],
+     [
+      "middle_phalanx_hand_5_r",
+      193
+     ],
+     [
+      "distal_phalanx_hand_1_r",
+      84
+     ],
+     [
+      "distal_phalanx_hand_2_r",
+      89
+     ],
+     [
+      "distal_phalanx_hand_3_r",
+      58
+     ],
+     [
+      "distal_phalanx_hand_4_r",
+      55
+     ],
+     [
+      "distal_phalanx_hand_5_r",
+      37
+     ]
+    ]
+   },
+   "stats": {
+    "cart.sternal_end_of_clavicle_r": [
+     {
+      "bone": "clavicle_r",
+      "cm2": 6.23,
+      "triangles": 762,
+      "faces": 381,
+      "border_edges": 87,
+      "asked_mm": 0.5,
+      "mean_mm": 0.27,
+      "p10_mm": 0.06,
+      "median_mm": 0.3,
+      "p90_mm": 0.49,
+      "max_mm": 0.5,
+      "held_by_bone": 0.133,
+      "held_by_cover": 0.19,
+      "cover_on_bone": 0.038,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.3
+     }
+    ],
+    "cart.acromioclavicular_r": [
+     {
+      "bone": "clavicle_r",
+      "cm2": 1.23,
+      "triangles": 358,
+      "faces": 179,
+      "border_edges": 59,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.01,
+      "median_mm": 0.17,
+      "p90_mm": 0.54,
+      "max_mm": 0.62,
+      "held_by_bone": 0.585,
+      "held_by_cover": 0.297,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "scapula_r",
+      "cm2": 0.77,
+      "triangles": 180,
+      "faces": 90,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.26,
+      "max_mm": 0.36,
+      "held_by_bone": 0.907,
+      "held_by_cover": 0.115,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.head_of_humerus_r": [
+     {
+      "bone": "humerus_r",
+      "cm2": 24.92,
+      "triangles": 1488,
+      "faces": 744,
+      "border_edges": 142,
+      "asked_mm": 1.4,
+      "mean_mm": 1.11,
+      "p10_mm": 0.54,
+      "median_mm": 1.33,
+      "p90_mm": 1.4,
+      "max_mm": 1.4,
+      "held_by_bone": 0.212,
+      "held_by_cover": 0.085,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.2
+     }
+    ],
+    "cart.glenoid_cavity_r": [
+     {
+      "bone": "scapula_r",
+      "cm2": 6.46,
+      "triangles": 932,
+      "faces": 466,
+      "border_edges": 96,
+      "asked_mm": 1.9,
+      "mean_mm": 0.85,
+      "p10_mm": 0.08,
+      "median_mm": 0.91,
+      "p90_mm": 1.47,
+      "max_mm": 1.8,
+      "held_by_bone": 0.871,
+      "held_by_cover": 0.191,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.distal_humerus_r": [
+     {
+      "bone": "humerus_r",
+      "cm2": 19.39,
+      "triangles": 2040,
+      "faces": 1020,
+      "border_edges": 202,
+      "asked_mm": 1.0,
+      "mean_mm": 0.82,
+      "p10_mm": 0.28,
+      "median_mm": 0.98,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.098,
+      "held_by_cover": 0.005,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.6
+     }
+    ],
+    "cart.proximal_ulna_r": [
+     {
+      "bone": "ulna_r",
+      "cm2": 9.35,
+      "triangles": 1340,
+      "faces": 670,
+      "border_edges": 182,
+      "asked_mm": 1.0,
+      "mean_mm": 0.57,
+      "p10_mm": 0.05,
+      "median_mm": 0.61,
+      "p90_mm": 0.97,
+      "max_mm": 1.0,
+      "held_by_bone": 0.262,
+      "held_by_cover": 0.019,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.001,
+      "folds_mm": 23.5
+     }
+    ],
+    "cart.head_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 8.32,
+      "triangles": 1186,
+      "faces": 593,
+      "border_edges": 107,
+      "asked_mm": 1.0,
+      "mean_mm": 0.74,
+      "p10_mm": 0.12,
+      "median_mm": 0.89,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.051,
+      "held_by_cover": 0.039,
+      "cover_on_bone": 0.011,
+      "shows_through_cover": 0.002,
+      "folds_mm": 36.8
+     }
+    ],
+    "cart.head_of_ulna_r": [
+     {
+      "bone": "ulna_r",
+      "cm2": 5.56,
+      "triangles": 840,
+      "faces": 420,
+      "border_edges": 70,
+      "asked_mm": 1.0,
+      "mean_mm": 0.51,
+      "p10_mm": 0.02,
+      "median_mm": 0.56,
+      "p90_mm": 0.83,
+      "max_mm": 0.93,
+      "held_by_bone": 0.063,
+      "held_by_cover": 0.199,
+      "cover_on_bone": 0.042,
+      "shows_through_cover": 0.001,
+      "folds_mm": 22.5
+     }
+    ],
+    "cart.ulnar_notch_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 1.23,
+      "triangles": 308,
+      "faces": 136,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.0,
+      "median_mm": 0.46,
+      "p90_mm": 0.75,
+      "max_mm": 0.94,
+      "held_by_bone": 0.277,
+      "held_by_cover": 0.097,
+      "cover_on_bone": 0.035,
+      "shows_through_cover": 0.01,
+      "folds_mm": 1.9
+     }
+    ],
+    "cart.carpal_surface_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 4.29,
+      "triangles": 862,
+      "faces": 413,
+      "border_edges": 89,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.01,
+      "median_mm": 0.43,
+      "p90_mm": 0.82,
+      "max_mm": 0.97,
+      "held_by_bone": 0.369,
+      "held_by_cover": 0.125,
+      "cover_on_bone": 0.023,
+      "shows_through_cover": 0.007,
+      "folds_mm": 29.6
+     }
+    ],
+    "cart.proximal_carpal_row_r": [
+     {
+      "bone": "scaphoid_r",
+      "cm2": 3.13,
+      "triangles": 484,
+      "faces": 211,
+      "border_edges": 81,
+      "asked_mm": 1.0,
+      "mean_mm": 0.52,
+      "p10_mm": 0.18,
+      "median_mm": 0.55,
+      "p90_mm": 0.85,
+      "max_mm": 0.97,
+      "held_by_bone": 0.507,
+      "held_by_cover": 0.145,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.1
+     },
+     {
+      "bone": "lunate_r",
+      "cm2": 2.09,
+      "triangles": 1314,
+      "faces": 591,
+      "border_edges": 131,
+      "asked_mm": 1.0,
+      "mean_mm": 0.76,
+      "p10_mm": 0.11,
+      "median_mm": 0.94,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.031,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.3
+     },
+     {
+      "bone": "triquetrum_r",
+      "cm2": 0.1,
+      "triangles": 108,
+      "faces": 41,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.01,
+      "p90_mm": 0.23,
+      "max_mm": 0.45,
+      "held_by_bone": 0.054,
+      "held_by_cover": 0.651,
+      "cover_on_bone": 0.059,
+      "shows_through_cover": 0.058,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.intercarpal_r": [
+     {
+      "bone": "scaphoid_r",
+      "cm2": 3.97,
+      "triangles": 1042,
+      "faces": 490,
+      "border_edges": 120,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.02,
+      "median_mm": 0.24,
+      "p90_mm": 0.8,
+      "max_mm": 0.99,
+      "held_by_bone": 0.548,
+      "held_by_cover": 0.08,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.8
+     },
+     {
+      "bone": "lunate_r",
+      "cm2": 2.86,
+      "triangles": 2288,
+      "faces": 1078,
+      "border_edges": 192,
+      "asked_mm": 1.0,
+      "mean_mm": 0.39,
+      "p10_mm": 0.05,
+      "median_mm": 0.39,
+      "p90_mm": 0.69,
+      "max_mm": 0.91,
+      "held_by_bone": 0.787,
+      "held_by_cover": 0.067,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.9
+     },
+     {
+      "bone": "triquetrum_r",
+      "cm2": 2.26,
+      "triangles": 660,
+      "faces": 317,
+      "border_edges": 99,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.24,
+      "p90_mm": 0.46,
+      "max_mm": 0.58,
+      "held_by_bone": 0.707,
+      "held_by_cover": 0.022,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.001,
+      "folds_mm": 4.3
+     },
+     {
+      "bone": "pisiform_r",
+      "cm2": 0.45,
+      "triangles": 218,
+      "faces": 109,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.56,
+      "max_mm": 0.56,
+      "held_by_bone": 0.314,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.9
+     },
+     {
+      "bone": "trapezium_r",
+      "cm2": 1.68,
+      "triangles": 510,
+      "faces": 255,
+      "border_edges": 69,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.02,
+      "median_mm": 0.11,
+      "p90_mm": 0.41,
+      "max_mm": 0.61,
+      "held_by_bone": 0.661,
+      "held_by_cover": 0.011,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.8
+     },
+     {
+      "bone": "trapezoid_r",
+      "cm2": 2.48,
+      "triangles": 908,
+      "faces": 423,
+      "border_edges": 97,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.01,
+      "median_mm": 0.14,
+      "p90_mm": 0.58,
+      "max_mm": 0.76,
+      "held_by_bone": 0.688,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.021,
+      "shows_through_cover": 0.001,
+      "folds_mm": 17.5
+     },
+     {
+      "bone": "capitate_r",
+      "cm2": 5.37,
+      "triangles": 1340,
+      "faces": 635,
+      "border_edges": 137,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.03,
+      "median_mm": 0.16,
+      "p90_mm": 0.49,
+      "max_mm": 0.78,
+      "held_by_bone": 0.701,
+      "held_by_cover": 0.059,
+      "cover_on_bone": 0.011,
+      "shows_through_cover": 0.002,
+      "folds_mm": 28.9
+     },
+     {
+      "bone": "hamate_r",
+      "cm2": 3.66,
+      "triangles": 878,
+      "faces": 439,
+      "border_edges": 85,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.01,
+      "median_mm": 0.2,
+      "p90_mm": 0.58,
+      "max_mm": 0.82,
+      "held_by_bone": 0.759,
+      "held_by_cover": 0.09,
+      "cover_on_bone": 0.018,
+      "shows_through_cover": 0.002,
+      "folds_mm": 27.4
+     }
+    ],
+    "cart.carpometacarpal_r": [
+     {
+      "bone": "trapezium_r",
+      "cm2": 1.92,
+      "triangles": 606,
+      "faces": 303,
+      "border_edges": 83,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.01,
+      "median_mm": 0.14,
+      "p90_mm": 0.44,
+      "max_mm": 0.81,
+      "held_by_bone": 0.596,
+      "held_by_cover": 0.023,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.4
+     },
+     {
+      "bone": "trapezoid_r",
+      "cm2": 1.3,
+      "triangles": 462,
+      "faces": 200,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.06,
+      "median_mm": 0.44,
+      "p90_mm": 0.56,
+      "max_mm": 0.75,
+      "held_by_bone": 0.724,
+      "held_by_cover": 0.017,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.0
+     },
+     {
+      "bone": "capitate_r",
+      "cm2": 1.55,
+      "triangles": 498,
+      "faces": 214,
+      "border_edges": 74,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.05,
+      "median_mm": 0.37,
+      "p90_mm": 0.62,
+      "max_mm": 0.82,
+      "held_by_bone": 0.839,
+      "held_by_cover": 0.053,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.8
+     },
+     {
+      "bone": "hamate_r",
+      "cm2": 1.69,
+      "triangles": 508,
+      "faces": 254,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.03,
+      "median_mm": 0.25,
+      "p90_mm": 0.64,
+      "max_mm": 0.76,
+      "held_by_bone": 0.931,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.5
+     },
+     {
+      "bone": "metacarpal_1_r",
+      "cm2": 1.9,
+      "triangles": 404,
+      "faces": 202,
+      "border_edges": 48,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.05,
+      "median_mm": 0.19,
+      "p90_mm": 0.7,
+      "max_mm": 0.92,
+      "held_by_bone": 0.462,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.7
+     },
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 1.77,
+      "triangles": 430,
+      "faces": 200,
+      "border_edges": 62,
+      "asked_mm": 1.0,
+      "mean_mm": 0.46,
+      "p10_mm": 0.02,
+      "median_mm": 0.54,
+      "p90_mm": 0.76,
+      "max_mm": 0.78,
+      "held_by_bone": 0.768,
+      "held_by_cover": 0.043,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 1.28,
+      "triangles": 428,
+      "faces": 179,
+      "border_edges": 75,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.01,
+      "median_mm": 0.18,
+      "p90_mm": 0.62,
+      "max_mm": 0.76,
+      "held_by_bone": 0.867,
+      "held_by_cover": 0.024,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.5
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 1.05,
+      "triangles": 374,
+      "faces": 152,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.4,
+      "p10_mm": 0.08,
+      "median_mm": 0.42,
+      "p90_mm": 0.75,
+      "max_mm": 0.79,
+      "held_by_bone": 0.825,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.3
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 0.92,
+      "triangles": 380,
+      "faces": 171,
+      "border_edges": 51,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.05,
+      "median_mm": 0.24,
+      "p90_mm": 0.45,
+      "max_mm": 0.49,
+      "held_by_bone": 0.715,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.7
+     }
+    ],
+    "cart.intermetacarpal_r": [
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 0.69,
+      "triangles": 206,
+      "faces": 88,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.02,
+      "median_mm": 0.18,
+      "p90_mm": 0.49,
+      "max_mm": 0.68,
+      "held_by_bone": 0.967,
+      "held_by_cover": 0.053,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 1.46,
+      "triangles": 594,
+      "faces": 261,
+      "border_edges": 115,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.01,
+      "median_mm": 0.14,
+      "p90_mm": 0.34,
+      "max_mm": 0.76,
+      "held_by_bone": 0.942,
+      "held_by_cover": 0.046,
+      "cover_on_bone": 0.03,
+      "shows_through_cover": 0.0,
+      "folds_mm": 19.9
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 0.98,
+      "triangles": 412,
+      "faces": 171,
+      "border_edges": 87,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.19,
+      "max_mm": 0.44,
+      "held_by_bone": 0.893,
+      "held_by_cover": 0.031,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 0.52,
+      "triangles": 200,
+      "faces": 81,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.2,
+      "max_mm": 0.4,
+      "held_by_bone": 0.947,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.1
+     }
+    ],
+    "cart.metacarpophalangeal_r": [
+     {
+      "bone": "metacarpal_1_r",
+      "cm2": 2.88,
+      "triangles": 740,
+      "faces": 370,
+      "border_edges": 72,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.05,
+      "median_mm": 0.23,
+      "p90_mm": 0.81,
+      "max_mm": 1.0,
+      "held_by_bone": 0.252,
+      "held_by_cover": 0.199,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.0,
+      "folds_mm": 24.6
+     },
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 2.87,
+      "triangles": 560,
+      "faces": 280,
+      "border_edges": 72,
+      "asked_mm": 1.0,
+      "mean_mm": 0.39,
+      "p10_mm": 0.03,
+      "median_mm": 0.27,
+      "p90_mm": 0.91,
+      "max_mm": 1.0,
+      "held_by_bone": 0.261,
+      "held_by_cover": 0.264,
+      "cover_on_bone": 0.021,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 3.02,
+      "triangles": 534,
+      "faces": 267,
+      "border_edges": 73,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.05,
+      "median_mm": 0.4,
+      "p90_mm": 0.92,
+      "max_mm": 0.98,
+      "held_by_bone": 0.276,
+      "held_by_cover": 0.158,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.7
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 2.19,
+      "triangles": 378,
+      "faces": 189,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.05,
+      "median_mm": 0.25,
+      "p90_mm": 0.77,
+      "max_mm": 0.88,
+      "held_by_bone": 0.297,
+      "held_by_cover": 0.232,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 28.7
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 1.83,
+      "triangles": 366,
+      "faces": 183,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.05,
+      "median_mm": 0.2,
+      "p90_mm": 0.82,
+      "max_mm": 0.88,
+      "held_by_bone": 0.29,
+      "held_by_cover": 0.224,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.3
+     },
+     {
+      "bone": "proximal_phalanx_hand_1_r",
+      "cm2": 1.07,
+      "triangles": 224,
+      "faces": 112,
+      "border_edges": 40,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.04,
+      "median_mm": 0.1,
+      "p90_mm": 0.15,
+      "max_mm": 0.35,
+      "held_by_bone": 0.69,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.7
+     },
+     {
+      "bone": "proximal_phalanx_hand_2_r",
+      "cm2": 1.12,
+      "triangles": 290,
+      "faces": 145,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.01,
+      "median_mm": 0.12,
+      "p90_mm": 0.4,
+      "max_mm": 0.64,
+      "held_by_bone": 0.631,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.5
+     },
+     {
+      "bone": "proximal_phalanx_hand_3_r",
+      "cm2": 1.42,
+      "triangles": 202,
+      "faces": 101,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.01,
+      "median_mm": 0.11,
+      "p90_mm": 0.42,
+      "max_mm": 0.57,
+      "held_by_bone": 0.72,
+      "held_by_cover": 0.085,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.8
+     },
+     {
+      "bone": "proximal_phalanx_hand_4_r",
+      "cm2": 0.96,
+      "triangles": 156,
+      "faces": 78,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.23,
+      "max_mm": 0.26,
+      "held_by_bone": 0.793,
+      "held_by_cover": 0.025,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.5
+     },
+     {
+      "bone": "proximal_phalanx_hand_5_r",
+      "cm2": 0.79,
+      "triangles": 168,
+      "faces": 84,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.02,
+      "median_mm": 0.08,
+      "p90_mm": 0.13,
+      "max_mm": 0.17,
+      "held_by_bone": 0.719,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.interphalangeal_hand_r": [
+     {
+      "bone": "proximal_phalanx_hand_1_r",
+      "cm2": 1.3,
+      "triangles": 334,
+      "faces": 167,
+      "border_edges": 47,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.02,
+      "median_mm": 0.12,
+      "p90_mm": 0.44,
+      "max_mm": 0.59,
+      "held_by_bone": 0.366,
+      "held_by_cover": 0.336,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.5
+     },
+     {
+      "bone": "proximal_phalanx_hand_2_r",
+      "cm2": 1.18,
+      "triangles": 350,
+      "faces": 175,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.05,
+      "median_mm": 0.12,
+      "p90_mm": 0.35,
+      "max_mm": 0.44,
+      "held_by_bone": 0.37,
+      "held_by_cover": 0.286,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.2
+     },
+     {
+      "bone": "proximal_phalanx_hand_3_r",
+      "cm2": 1.35,
+      "triangles": 376,
+      "faces": 188,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.05,
+      "median_mm": 0.14,
+      "p90_mm": 0.8,
+      "max_mm": 0.92,
+      "held_by_bone": 0.339,
+      "held_by_cover": 0.271,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.7
+     },
+     {
+      "bone": "proximal_phalanx_hand_4_r",
+      "cm2": 1.29,
+      "triangles": 340,
+      "faces": 170,
+      "border_edges": 46,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.01,
+      "median_mm": 0.14,
+      "p90_mm": 0.73,
+      "max_mm": 0.84,
+      "held_by_bone": 0.385,
+      "held_by_cover": 0.315,
+      "cover_on_bone": 0.029,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "proximal_phalanx_hand_5_r",
+      "cm2": 0.97,
+      "triangles": 328,
+      "faces": 164,
+      "border_edges": 46,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.63,
+      "max_mm": 0.63,
+      "held_by_bone": 0.307,
+      "held_by_cover": 0.306,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.9
+     },
+     {
+      "bone": "middle_phalanx_hand_2_r",
+      "cm2": 1.62,
+      "triangles": 402,
+      "faces": 201,
+      "border_edges": 71,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.29,
+      "max_mm": 0.57,
+      "held_by_bone": 0.526,
+      "held_by_cover": 0.283,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 57.4
+     },
+     {
+      "bone": "middle_phalanx_hand_3_r",
+      "cm2": 1.9,
+      "triangles": 438,
+      "faces": 219,
+      "border_edges": 77,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.01,
+      "median_mm": 0.12,
+      "p90_mm": 0.51,
+      "max_mm": 0.75,
+      "held_by_bone": 0.427,
+      "held_by_cover": 0.351,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.8
+     },
+     {
+      "bone": "middle_phalanx_hand_4_r",
+      "cm2": 1.84,
+      "triangles": 588,
+      "faces": 294,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.02,
+      "median_mm": 0.13,
+      "p90_mm": 0.58,
+      "max_mm": 0.93,
+      "held_by_bone": 0.427,
+      "held_by_cover": 0.345,
+      "cover_on_bone": 0.012,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.4
+     },
+     {
+      "bone": "middle_phalanx_hand_5_r",
+      "cm2": 1.41,
+      "triangles": 378,
+      "faces": 189,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.48,
+      "max_mm": 0.65,
+      "held_by_bone": 0.361,
+      "held_by_cover": 0.419,
+      "cover_on_bone": 0.02,
+      "shows_through_cover": 0.0,
+      "folds_mm": 25.8
+     },
+     {
+      "bone": "distal_phalanx_hand_1_r",
+      "cm2": 0.7,
+      "triangles": 164,
+      "faces": 82,
+      "border_edges": 36,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.01,
+      "median_mm": 0.07,
+      "p90_mm": 0.15,
+      "max_mm": 0.15,
+      "held_by_bone": 0.493,
+      "held_by_cover": 0.232,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.5
+     },
+     {
+      "bone": "distal_phalanx_hand_2_r",
+      "cm2": 0.44,
+      "triangles": 174,
+      "faces": 87,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.23,
+      "max_mm": 0.25,
+      "held_by_bone": 0.741,
+      "held_by_cover": 0.228,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.2
+     },
+     {
+      "bone": "distal_phalanx_hand_3_r",
+      "cm2": 0.49,
+      "triangles": 112,
+      "faces": 56,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.11,
+      "max_mm": 0.17,
+      "held_by_bone": 0.359,
+      "held_by_cover": 0.543,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.2
+     },
+     {
+      "bone": "distal_phalanx_hand_4_r",
+      "cm2": 0.43,
+      "triangles": 106,
+      "faces": 53,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.15,
+      "max_mm": 0.16,
+      "held_by_bone": 0.487,
+      "held_by_cover": 0.441,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.5
+     },
+     {
+      "bone": "distal_phalanx_hand_5_r",
+      "cm2": 0.24,
+      "triangles": 70,
+      "faces": 35,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.12,
+      "max_mm": 0.26,
+      "held_by_bone": 0.735,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.6
+     }
+    ]
+   },
+   "bones": {
+    "distal_phalanx_hand_5_r": {
+     "points": 27,
+     "triangles": 35,
+     "passes": 0,
+     "lowered": 52,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_4_r": {
+     "points": 40,
+     "triangles": 53,
+     "passes": 1,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_3_r": {
+     "points": 43,
+     "triangles": 56,
+     "passes": 0,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_2_r": {
+     "points": 63,
+     "triangles": 87,
+     "passes": 0,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_1_r": {
+     "points": 60,
+     "triangles": 82,
+     "passes": 1,
+     "lowered": 27,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_5_r": {
+     "points": 128,
+     "triangles": 189,
+     "passes": 1,
+     "lowered": 29,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_4_r": {
+     "points": 189,
+     "triangles": 294,
+     "passes": 1,
+     "lowered": 79,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_3_r": {
+     "points": 150,
+     "triangles": 219,
+     "passes": 2,
+     "lowered": 36,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_2_r": {
+     "points": 138,
+     "triangles": 201,
+     "passes": 1,
+     "lowered": 22,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_5_r": {
+     "points": 168,
+     "triangles": 248,
+     "passes": 2,
+     "lowered": 68,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_4_r": {
+     "points": 165,
+     "triangles": 248,
+     "passes": 1,
+     "lowered": 49,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_3_r": {
+     "points": 193,
+     "triangles": 289,
+     "passes": 1,
+     "lowered": 50,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_2_r": {
+     "points": 208,
+     "triangles": 320,
+     "passes": 2,
+     "lowered": 64,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_1_r": {
+     "points": 185,
+     "triangles": 279,
+     "passes": 2,
+     "lowered": 39,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_5_r": {
+     "points": 272,
+     "triangles": 435,
+     "passes": 1,
+     "lowered": 34,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_4_r": {
+     "points": 324,
+     "triangles": 512,
+     "passes": 2,
+     "lowered": 21,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_3_r": {
+     "points": 449,
+     "triangles": 707,
+     "passes": 2,
+     "lowered": 44,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_2_r": {
+     "points": 358,
+     "triangles": 568,
+     "passes": 2,
+     "lowered": 37,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_1_r": {
+     "points": 348,
+     "triangles": 572,
+     "passes": 2,
+     "lowered": 88,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hamate_r": {
+     "points": 419,
+     "triangles": 693,
+     "passes": 1,
+     "lowered": 16,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "capitate_r": {
+     "points": 493,
+     "triangles": 849,
+     "passes": 2,
+     "lowered": 117,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "trapezoid_r": {
+     "points": 355,
+     "triangles": 623,
+     "passes": 1,
+     "lowered": 92,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "trapezium_r": {
+     "points": 356,
+     "triangles": 558,
+     "passes": 3,
+     "lowered": 38,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "pisiform_r": {
+     "points": 70,
+     "triangles": 109,
+     "passes": 2,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "triquetrum_r": {
+     "points": 230,
+     "triangles": 358,
+     "passes": 1,
+     "lowered": 84,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "lunate_r": {
+     "points": 928,
+     "triangles": 1669,
+     "passes": 1,
+     "lowered": 259,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "scaphoid_r": {
+     "points": 420,
+     "triangles": 701,
+     "passes": 2,
+     "lowered": 61,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "ulna_r": {
+     "points": 674,
+     "triangles": 1090,
+     "passes": 1,
+     "lowered": 448,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "radius_r": {
+     "points": 680,
+     "triangles": 1142,
+     "passes": 3,
+     "lowered": 442,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "humerus_r": {
+     "points": 1056,
+     "triangles": 1764,
+     "passes": 1,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "scapula_r": {
+     "points": 345,
+     "triangles": 556,
+     "passes": 0,
+     "lowered": 82,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "clavicle_r": {
+     "points": 355,
+     "triangles": 560,
+     "passes": 2,
+     "lowered": 92,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 33326
+  },
+  "medium": {
+   "pieces": {
+    "cart.sternal_end_of_clavicle_r": [
+     [
+      "clavicle_r",
+      209
+     ]
+    ],
+    "cart.acromioclavicular_r": [
+     [
+      "clavicle_r",
+      97
+     ],
+     [
+      "scapula_r",
+      64
+     ]
+    ],
+    "cart.head_of_humerus_r": [
+     [
+      "humerus_r",
+      482
+     ]
+    ],
+    "cart.glenoid_cavity_r": [
+     [
+      "scapula_r",
+      298
+     ]
+    ],
+    "cart.distal_humerus_r": [
+     [
+      "humerus_r",
+      638
+     ]
+    ],
+    "cart.proximal_ulna_r": [
+     [
+      "ulna_r",
+      380
+     ]
+    ],
+    "cart.head_of_radius_r": [
+     [
+      "radius_r",
+      361
+     ]
+    ],
+    "cart.head_of_ulna_r": [
+     [
+      "ulna_r",
+      311
+     ]
+    ],
+    "cart.ulnar_notch_of_radius_r": [
+     [
+      "radius_r",
+      116
+     ]
+    ],
+    "cart.carpal_surface_of_radius_r": [
+     [
+      "radius_r",
+      279
+     ]
+    ],
+    "cart.proximal_carpal_row_r": [
+     [
+      "scaphoid_r",
+      165
+     ],
+     [
+      "lunate_r",
+      489
+     ],
+     [
+      "triquetrum_r",
+      34
+     ]
+    ],
+    "cart.intercarpal_r": [
+     [
+      "scaphoid_r",
+      318
+     ],
+     [
+      "lunate_r",
+      751
+     ],
+     [
+      "triquetrum_r",
+      243
+     ],
+     [
+      "pisiform_r",
+      93
+     ],
+     [
+      "trapezium_r",
+      127
+     ],
+     [
+      "trapezoid_r",
+      270
+     ],
+     [
+      "capitate_r",
+      511
+     ],
+     [
+      "hamate_r",
+      257
+     ]
+    ],
+    "cart.carpometacarpal_r": [
+     [
+      "trapezium_r",
+      204
+     ],
+     [
+      "trapezoid_r",
+      154
+     ],
+     [
+      "capitate_r",
+      136
+     ],
+     [
+      "hamate_r",
+      147
+     ],
+     [
+      "metacarpal_1_r",
+      134
+     ],
+     [
+      "metacarpal_2_r",
+      146
+     ],
+     [
+      "metacarpal_3_r",
+      155
+     ],
+     [
+      "metacarpal_4_r",
+      132
+     ],
+     [
+      "metacarpal_5_r",
+      100
+     ]
+    ],
+    "cart.intermetacarpal_r": [
+     [
+      "metacarpal_2_r",
+      92
+     ],
+     [
+      "metacarpal_3_r",
+      208
+     ],
+     [
+      "metacarpal_4_r",
+      131
+     ],
+     [
+      "metacarpal_5_r",
+      61
+     ]
+    ],
+    "cart.metacarpophalangeal_r": [
+     [
+      "metacarpal_1_r",
+      241
+     ],
+     [
+      "metacarpal_2_r",
+      166
+     ],
+     [
+      "metacarpal_3_r",
+      201
+     ],
+     [
+      "metacarpal_4_r",
+      140
+     ],
+     [
+      "metacarpal_5_r",
+      116
+     ],
+     [
+      "proximal_phalanx_hand_1_r",
+      52
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      53
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      65
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      39
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      54
+     ]
+    ],
+    "cart.interphalangeal_hand_r": [
+     [
+      "proximal_phalanx_hand_1_r",
+      116
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      116
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      109
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      101
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      151
+     ],
+     [
+      "middle_phalanx_hand_2_r",
+      129
+     ],
+     [
+      "middle_phalanx_hand_3_r",
+      148
+     ],
+     [
+      "middle_phalanx_hand_4_r",
+      185
+     ],
+     [
+      "middle_phalanx_hand_5_r",
+      115
+     ],
+     [
+      "distal_phalanx_hand_1_r",
+      40
+     ],
+     [
+      "distal_phalanx_hand_2_r",
+      39
+     ],
+     [
+      "distal_phalanx_hand_3_r",
+      36
+     ],
+     [
+      "distal_phalanx_hand_4_r",
+      33
+     ],
+     [
+      "distal_phalanx_hand_5_r",
+      35
+     ]
+    ]
+   },
+   "stats": {
+    "cart.sternal_end_of_clavicle_r": [
+     {
+      "bone": "clavicle_r",
+      "cm2": 6.23,
+      "triangles": 414,
+      "faces": 207,
+      "border_edges": 65,
+      "asked_mm": 0.5,
+      "mean_mm": 0.24,
+      "p10_mm": 0.05,
+      "median_mm": 0.17,
+      "p90_mm": 0.44,
+      "max_mm": 0.49,
+      "held_by_bone": 0.118,
+      "held_by_cover": 0.196,
+      "cover_on_bone": 0.061,
+      "shows_through_cover": 0.009,
+      "folds_mm": 5.4
+     }
+    ],
+    "cart.acromioclavicular_r": [
+     {
+      "bone": "clavicle_r",
+      "cm2": 1.23,
+      "triangles": 190,
+      "faces": 95,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.49,
+      "max_mm": 0.53,
+      "held_by_bone": 0.534,
+      "held_by_cover": 0.34,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "scapula_r",
+      "cm2": 0.77,
+      "triangles": 124,
+      "faces": 62,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.25,
+      "max_mm": 0.25,
+      "held_by_bone": 0.892,
+      "held_by_cover": 0.097,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.head_of_humerus_r": [
+     {
+      "bone": "humerus_r",
+      "cm2": 24.91,
+      "triangles": 960,
+      "faces": 480,
+      "border_edges": 102,
+      "asked_mm": 1.4,
+      "mean_mm": 1.07,
+      "p10_mm": 0.47,
+      "median_mm": 1.23,
+      "p90_mm": 1.4,
+      "max_mm": 1.4,
+      "held_by_bone": 0.218,
+      "held_by_cover": 0.083,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.3
+     }
+    ],
+    "cart.glenoid_cavity_r": [
+     {
+      "bone": "scapula_r",
+      "cm2": 6.45,
+      "triangles": 592,
+      "faces": 296,
+      "border_edges": 66,
+      "asked_mm": 1.9,
+      "mean_mm": 0.82,
+      "p10_mm": 0.06,
+      "median_mm": 0.87,
+      "p90_mm": 1.49,
+      "max_mm": 1.75,
+      "held_by_bone": 0.875,
+      "held_by_cover": 0.209,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.distal_humerus_r": [
+     {
+      "bone": "humerus_r",
+      "cm2": 19.38,
+      "triangles": 1272,
+      "faces": 636,
+      "border_edges": 132,
+      "asked_mm": 1.0,
+      "mean_mm": 0.8,
+      "p10_mm": 0.23,
+      "median_mm": 0.98,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.093,
+      "held_by_cover": 0.005,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.0
+     }
+    ],
+    "cart.proximal_ulna_r": [
+     {
+      "bone": "ulna_r",
+      "cm2": 9.35,
+      "triangles": 752,
+      "faces": 376,
+      "border_edges": 122,
+      "asked_mm": 1.0,
+      "mean_mm": 0.52,
+      "p10_mm": 0.01,
+      "median_mm": 0.55,
+      "p90_mm": 0.94,
+      "max_mm": 0.99,
+      "held_by_bone": 0.254,
+      "held_by_cover": 0.016,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.003,
+      "folds_mm": 29.4
+     }
+    ],
+    "cart.head_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 8.31,
+      "triangles": 718,
+      "faces": 359,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.78,
+      "p10_mm": 0.28,
+      "median_mm": 0.93,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.046,
+      "held_by_cover": 0.047,
+      "cover_on_bone": 0.014,
+      "shows_through_cover": 0.004,
+      "folds_mm": 18.8
+     }
+    ],
+    "cart.head_of_ulna_r": [
+     {
+      "bone": "ulna_r",
+      "cm2": 5.55,
+      "triangles": 618,
+      "faces": 309,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.01,
+      "median_mm": 0.5,
+      "p90_mm": 0.73,
+      "max_mm": 0.8,
+      "held_by_bone": 0.056,
+      "held_by_cover": 0.196,
+      "cover_on_bone": 0.044,
+      "shows_through_cover": 0.003,
+      "folds_mm": 0.9
+     }
+    ],
+    "cart.ulnar_notch_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 1.27,
+      "triangles": 228,
+      "faces": 96,
+      "border_edges": 44,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.01,
+      "median_mm": 0.51,
+      "p90_mm": 0.74,
+      "max_mm": 0.95,
+      "held_by_bone": 0.214,
+      "held_by_cover": 0.099,
+      "cover_on_bone": 0.02,
+      "shows_through_cover": 0.011,
+      "folds_mm": 2.6
+     }
+    ],
+    "cart.carpal_surface_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 4.24,
+      "triangles": 554,
+      "faces": 259,
+      "border_edges": 69,
+      "asked_mm": 1.0,
+      "mean_mm": 0.43,
+      "p10_mm": 0.09,
+      "median_mm": 0.4,
+      "p90_mm": 0.74,
+      "max_mm": 0.95,
+      "held_by_bone": 0.359,
+      "held_by_cover": 0.114,
+      "cover_on_bone": 0.014,
+      "shows_through_cover": 0.002,
+      "folds_mm": 15.2
+     }
+    ],
+    "cart.proximal_carpal_row_r": [
+     {
+      "bone": "scaphoid_r",
+      "cm2": 3.26,
+      "triangles": 326,
+      "faces": 142,
+      "border_edges": 54,
+      "asked_mm": 1.0,
+      "mean_mm": 0.51,
+      "p10_mm": 0.18,
+      "median_mm": 0.58,
+      "p90_mm": 0.83,
+      "max_mm": 0.94,
+      "held_by_bone": 0.485,
+      "held_by_cover": 0.129,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.6
+     },
+     {
+      "bone": "lunate_r",
+      "cm2": 2.13,
+      "triangles": 974,
+      "faces": 439,
+      "border_edges": 99,
+      "asked_mm": 1.0,
+      "mean_mm": 0.77,
+      "p10_mm": 0.11,
+      "median_mm": 0.95,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.031,
+      "held_by_cover": 0.033,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.1
+     },
+     {
+      "bone": "triquetrum_r",
+      "cm2": 0.07,
+      "triangles": 64,
+      "faces": 23,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.52,
+      "max_mm": 0.53,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.537,
+      "cover_on_bone": 0.107,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.3
+     }
+    ],
+    "cart.intercarpal_r": [
+     {
+      "bone": "scaphoid_r",
+      "cm2": 3.86,
+      "triangles": 636,
+      "faces": 296,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.01,
+      "median_mm": 0.25,
+      "p90_mm": 0.75,
+      "max_mm": 1.0,
+      "held_by_bone": 0.59,
+      "held_by_cover": 0.045,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.9
+     },
+     {
+      "bone": "lunate_r",
+      "cm2": 2.83,
+      "triangles": 1498,
+      "faces": 701,
+      "border_edges": 133,
+      "asked_mm": 1.0,
+      "mean_mm": 0.39,
+      "p10_mm": 0.05,
+      "median_mm": 0.42,
+      "p90_mm": 0.7,
+      "max_mm": 0.95,
+      "held_by_bone": 0.8,
+      "held_by_cover": 0.076,
+      "cover_on_bone": 0.017,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.7
+     },
+     {
+      "bone": "triquetrum_r",
+      "cm2": 2.29,
+      "triangles": 478,
+      "faces": 230,
+      "border_edges": 72,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.44,
+      "max_mm": 0.58,
+      "held_by_bone": 0.64,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.2
+     },
+     {
+      "bone": "pisiform_r",
+      "cm2": 0.45,
+      "triangles": 182,
+      "faces": 91,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.49,
+      "max_mm": 0.51,
+      "held_by_bone": 0.316,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "trapezium_r",
+      "cm2": 1.68,
+      "triangles": 250,
+      "faces": 125,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.48,
+      "max_mm": 0.68,
+      "held_by_bone": 0.667,
+      "held_by_cover": 0.011,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.7
+     },
+     {
+      "bone": "trapezoid_r",
+      "cm2": 2.54,
+      "triangles": 536,
+      "faces": 244,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.03,
+      "median_mm": 0.12,
+      "p90_mm": 0.51,
+      "max_mm": 0.84,
+      "held_by_bone": 0.703,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.0,
+      "folds_mm": 37.6
+     },
+     {
+      "bone": "capitate_r",
+      "cm2": 5.28,
+      "triangles": 1018,
+      "faces": 487,
+      "border_edges": 107,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.04,
+      "median_mm": 0.13,
+      "p90_mm": 0.47,
+      "max_mm": 0.72,
+      "held_by_bone": 0.695,
+      "held_by_cover": 0.07,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.006,
+      "folds_mm": 18.6
+     },
+     {
+      "bone": "hamate_r",
+      "cm2": 3.67,
+      "triangles": 510,
+      "faces": 254,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.04,
+      "median_mm": 0.17,
+      "p90_mm": 0.57,
+      "max_mm": 0.9,
+      "held_by_bone": 0.753,
+      "held_by_cover": 0.062,
+      "cover_on_bone": 0.013,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.0
+     }
+    ],
+    "cart.carpometacarpal_r": [
+     {
+      "bone": "trapezium_r",
+      "cm2": 1.93,
+      "triangles": 404,
+      "faces": 202,
+      "border_edges": 62,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.38,
+      "max_mm": 0.68,
+      "held_by_bone": 0.62,
+      "held_by_cover": 0.019,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.9
+     },
+     {
+      "bone": "trapezoid_r",
+      "cm2": 1.23,
+      "triangles": 304,
+      "faces": 128,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.06,
+      "median_mm": 0.45,
+      "p90_mm": 0.63,
+      "max_mm": 0.84,
+      "held_by_bone": 0.764,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.9
+     },
+     {
+      "bone": "capitate_r",
+      "cm2": 1.64,
+      "triangles": 268,
+      "faces": 112,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.04,
+      "median_mm": 0.31,
+      "p90_mm": 0.69,
+      "max_mm": 0.8,
+      "held_by_bone": 0.894,
+      "held_by_cover": 0.021,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.7
+     },
+     {
+      "bone": "hamate_r",
+      "cm2": 1.7,
+      "triangles": 290,
+      "faces": 145,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.65,
+      "max_mm": 0.76,
+      "held_by_bone": 0.914,
+      "held_by_cover": 0.01,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.0
+     },
+     {
+      "bone": "metacarpal_1_r",
+      "cm2": 1.9,
+      "triangles": 264,
+      "faces": 132,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.05,
+      "median_mm": 0.14,
+      "p90_mm": 0.64,
+      "max_mm": 0.78,
+      "held_by_bone": 0.51,
+      "held_by_cover": 0.025,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.1
+     },
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 1.69,
+      "triangles": 288,
+      "faces": 130,
+      "border_edges": 46,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.01,
+      "median_mm": 0.48,
+      "p90_mm": 0.74,
+      "max_mm": 0.86,
+      "held_by_bone": 0.776,
+      "held_by_cover": 0.026,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.9
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 1.3,
+      "triangles": 306,
+      "faces": 126,
+      "border_edges": 60,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.01,
+      "median_mm": 0.19,
+      "p90_mm": 0.51,
+      "max_mm": 0.78,
+      "held_by_bone": 0.821,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.9
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 1.08,
+      "triangles": 260,
+      "faces": 105,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.39,
+      "p10_mm": 0.1,
+      "median_mm": 0.34,
+      "p90_mm": 0.71,
+      "max_mm": 0.82,
+      "held_by_bone": 0.752,
+      "held_by_cover": 0.011,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.3
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 0.92,
+      "triangles": 196,
+      "faces": 85,
+      "border_edges": 31,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.05,
+      "median_mm": 0.25,
+      "p90_mm": 0.45,
+      "max_mm": 0.58,
+      "held_by_bone": 0.636,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     }
+    ],
+    "cart.intermetacarpal_r": [
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 0.78,
+      "triangles": 180,
+      "faces": 76,
+      "border_edges": 36,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.54,
+      "max_mm": 0.79,
+      "held_by_bone": 0.906,
+      "held_by_cover": 0.047,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.7
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 1.41,
+      "triangles": 408,
+      "faces": 172,
+      "border_edges": 82,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.05,
+      "median_mm": 0.17,
+      "p90_mm": 0.38,
+      "max_mm": 0.78,
+      "held_by_bone": 0.949,
+      "held_by_cover": 0.013,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.4
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 0.94,
+      "triangles": 254,
+      "faces": 102,
+      "border_edges": 62,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.21,
+      "max_mm": 0.41,
+      "held_by_bone": 0.93,
+      "held_by_cover": 0.011,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.4
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 0.52,
+      "triangles": 118,
+      "faces": 46,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.21,
+      "max_mm": 0.37,
+      "held_by_bone": 0.944,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.6
+     }
+    ],
+    "cart.metacarpophalangeal_r": [
+     {
+      "bone": "metacarpal_1_r",
+      "cm2": 2.88,
+      "triangles": 478,
+      "faces": 239,
+      "border_edges": 51,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.05,
+      "median_mm": 0.21,
+      "p90_mm": 0.83,
+      "max_mm": 0.99,
+      "held_by_bone": 0.25,
+      "held_by_cover": 0.2,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.0
+     },
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 2.85,
+      "triangles": 328,
+      "faces": 164,
+      "border_edges": 46,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.05,
+      "median_mm": 0.15,
+      "p90_mm": 0.83,
+      "max_mm": 0.99,
+      "held_by_bone": 0.265,
+      "held_by_cover": 0.283,
+      "cover_on_bone": 0.021,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.9
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 3.02,
+      "triangles": 398,
+      "faces": 199,
+      "border_edges": 55,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.05,
+      "median_mm": 0.38,
+      "p90_mm": 0.79,
+      "max_mm": 0.88,
+      "held_by_bone": 0.278,
+      "held_by_cover": 0.22,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.7
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 2.19,
+      "triangles": 276,
+      "faces": 138,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.03,
+      "median_mm": 0.2,
+      "p90_mm": 0.77,
+      "max_mm": 0.89,
+      "held_by_bone": 0.317,
+      "held_by_cover": 0.306,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.6
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 1.82,
+      "triangles": 228,
+      "faces": 114,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.04,
+      "median_mm": 0.16,
+      "p90_mm": 0.64,
+      "max_mm": 0.78,
+      "held_by_bone": 0.3,
+      "held_by_cover": 0.42,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.0
+     },
+     {
+      "bone": "proximal_phalanx_hand_1_r",
+      "cm2": 1.05,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.19,
+      "max_mm": 0.33,
+      "held_by_bone": 0.877,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.9
+     },
+     {
+      "bone": "proximal_phalanx_hand_2_r",
+      "cm2": 1.11,
+      "triangles": 102,
+      "faces": 51,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.35,
+      "max_mm": 0.39,
+      "held_by_bone": 0.58,
+      "held_by_cover": 0.018,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.3
+     },
+     {
+      "bone": "proximal_phalanx_hand_3_r",
+      "cm2": 1.41,
+      "triangles": 126,
+      "faces": 63,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.49,
+      "max_mm": 0.54,
+      "held_by_bone": 0.657,
+      "held_by_cover": 0.074,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.2
+     },
+     {
+      "bone": "proximal_phalanx_hand_4_r",
+      "cm2": 0.94,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.38,
+      "max_mm": 0.51,
+      "held_by_bone": 0.865,
+      "held_by_cover": 0.043,
+      "cover_on_bone": 0.036,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.2
+     },
+     {
+      "bone": "proximal_phalanx_hand_5_r",
+      "cm2": 0.79,
+      "triangles": 104,
+      "faces": 52,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.01,
+      "median_mm": 0.07,
+      "p90_mm": 0.16,
+      "max_mm": 0.16,
+      "held_by_bone": 0.873,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.interphalangeal_hand_r": [
+     {
+      "bone": "proximal_phalanx_hand_1_r",
+      "cm2": 1.29,
+      "triangles": 228,
+      "faces": 114,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.39,
+      "max_mm": 0.53,
+      "held_by_bone": 0.317,
+      "held_by_cover": 0.303,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 35.9
+     },
+     {
+      "bone": "proximal_phalanx_hand_2_r",
+      "cm2": 1.17,
+      "triangles": 228,
+      "faces": 114,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.4,
+      "max_mm": 0.51,
+      "held_by_bone": 0.38,
+      "held_by_cover": 0.248,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.3
+     },
+     {
+      "bone": "proximal_phalanx_hand_3_r",
+      "cm2": 1.35,
+      "triangles": 214,
+      "faces": 107,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.76,
+      "max_mm": 0.86,
+      "held_by_bone": 0.364,
+      "held_by_cover": 0.227,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.2
+     },
+     {
+      "bone": "proximal_phalanx_hand_4_r",
+      "cm2": 1.27,
+      "triangles": 198,
+      "faces": 99,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.64,
+      "max_mm": 0.76,
+      "held_by_bone": 0.389,
+      "held_by_cover": 0.208,
+      "cover_on_bone": 0.033,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.2
+     },
+     {
+      "bone": "proximal_phalanx_hand_5_r",
+      "cm2": 0.97,
+      "triangles": 298,
+      "faces": 149,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.7,
+      "max_mm": 0.76,
+      "held_by_bone": 0.292,
+      "held_by_cover": 0.321,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.6
+     },
+     {
+      "bone": "middle_phalanx_hand_2_r",
+      "cm2": 1.61,
+      "triangles": 250,
+      "faces": 125,
+      "border_edges": 47,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.26,
+      "max_mm": 0.52,
+      "held_by_bone": 0.476,
+      "held_by_cover": 0.344,
+      "cover_on_bone": 0.016,
+      "shows_through_cover": 0.0,
+      "folds_mm": 41.1
+     },
+     {
+      "bone": "middle_phalanx_hand_3_r",
+      "cm2": 1.89,
+      "triangles": 288,
+      "faces": 144,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.49,
+      "max_mm": 0.58,
+      "held_by_bone": 0.342,
+      "held_by_cover": 0.334,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.9
+     },
+     {
+      "bone": "middle_phalanx_hand_4_r",
+      "cm2": 1.83,
+      "triangles": 362,
+      "faces": 181,
+      "border_edges": 55,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.58,
+      "max_mm": 0.83,
+      "held_by_bone": 0.41,
+      "held_by_cover": 0.338,
+      "cover_on_bone": 0.022,
+      "shows_through_cover": 0.006,
+      "folds_mm": 13.1
+     },
+     {
+      "bone": "middle_phalanx_hand_5_r",
+      "cm2": 1.4,
+      "triangles": 222,
+      "faces": 111,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.45,
+      "max_mm": 0.59,
+      "held_by_bone": 0.351,
+      "held_by_cover": 0.496,
+      "cover_on_bone": 0.018,
+      "shows_through_cover": 0.001,
+      "folds_mm": 13.3
+     },
+     {
+      "bone": "distal_phalanx_hand_1_r",
+      "cm2": 0.69,
+      "triangles": 76,
+      "faces": 38,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.13,
+      "max_mm": 0.16,
+      "held_by_bone": 0.718,
+      "held_by_cover": 0.265,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.8
+     },
+     {
+      "bone": "distal_phalanx_hand_2_r",
+      "cm2": 0.44,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.12,
+      "max_mm": 0.19,
+      "held_by_bone": 0.614,
+      "held_by_cover": 0.356,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.9
+     },
+     {
+      "bone": "distal_phalanx_hand_3_r",
+      "cm2": 0.49,
+      "triangles": 68,
+      "faces": 34,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.09,
+      "max_mm": 0.25,
+      "held_by_bone": 0.373,
+      "held_by_cover": 0.548,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.4
+     },
+     {
+      "bone": "distal_phalanx_hand_4_r",
+      "cm2": 0.42,
+      "triangles": 62,
+      "faces": 31,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.13,
+      "max_mm": 0.13,
+      "held_by_bone": 0.511,
+      "held_by_cover": 0.319,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.0
+     },
+     {
+      "bone": "distal_phalanx_hand_5_r",
+      "cm2": 0.24,
+      "triangles": 66,
+      "faces": 33,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.14,
+      "max_mm": 0.33,
+      "held_by_bone": 0.712,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     }
+    ]
+   },
+   "bones": {
+    "distal_phalanx_hand_5_r": {
+     "points": 25,
+     "triangles": 33,
+     "passes": 1,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_4_r": {
+     "points": 25,
+     "triangles": 31,
+     "passes": 1,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_3_r": {
+     "points": 27,
+     "triangles": 34,
+     "passes": 0,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_2_r": {
+     "points": 30,
+     "triangles": 37,
+     "passes": 0,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_1_r": {
+     "points": 31,
+     "triangles": 38,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_5_r": {
+     "points": 82,
+     "triangles": 111,
+     "passes": 0,
+     "lowered": 28,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_4_r": {
+     "points": 120,
+     "triangles": 181,
+     "passes": 2,
+     "lowered": 85,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_3_r": {
+     "points": 102,
+     "triangles": 144,
+     "passes": 1,
+     "lowered": 61,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_2_r": {
+     "points": 88,
+     "triangles": 125,
+     "passes": 1,
+     "lowered": 50,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_5_r": {
+     "points": 136,
+     "triangles": 201,
+     "passes": 1,
+     "lowered": 80,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_4_r": {
+     "points": 94,
+     "triangles": 136,
+     "passes": 2,
+     "lowered": 40,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_3_r": {
+     "points": 118,
+     "triangles": 170,
+     "passes": 1,
+     "lowered": 23,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_2_r": {
+     "points": 110,
+     "triangles": 165,
+     "passes": 1,
+     "lowered": 50,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_1_r": {
+     "points": 112,
+     "triangles": 164,
+     "passes": 2,
+     "lowered": 81,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_5_r": {
+     "points": 157,
+     "triangles": 245,
+     "passes": 1,
+     "lowered": 22,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_4_r": {
+     "points": 220,
+     "triangles": 345,
+     "passes": 2,
+     "lowered": 21,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_3_r": {
+     "points": 320,
+     "triangles": 497,
+     "passes": 2,
+     "lowered": 50,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_2_r": {
+     "points": 236,
+     "triangles": 370,
+     "passes": 1,
+     "lowered": 39,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_1_r": {
+     "points": 229,
+     "triangles": 371,
+     "passes": 2,
+     "lowered": 82,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hamate_r": {
+     "points": 248,
+     "triangles": 399,
+     "passes": 1,
+     "lowered": 49,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "capitate_r": {
+     "points": 350,
+     "triangles": 599,
+     "passes": 2,
+     "lowered": 165,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "trapezoid_r": {
+     "points": 214,
+     "triangles": 372,
+     "passes": 2,
+     "lowered": 97,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "trapezium_r": {
+     "points": 213,
+     "triangles": 327,
+     "passes": 2,
+     "lowered": 52,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "pisiform_r": {
+     "points": 61,
+     "triangles": 91,
+     "passes": 1,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "triquetrum_r": {
+     "points": 164,
+     "triangles": 253,
+     "passes": 1,
+     "lowered": 56,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "lunate_r": {
+     "points": 636,
+     "triangles": 1140,
+     "passes": 1,
+     "lowered": 143,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "scaphoid_r": {
+     "points": 265,
+     "triangles": 438,
+     "passes": 2,
+     "lowered": 43,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "ulna_r": {
+     "points": 433,
+     "triangles": 685,
+     "passes": 2,
+     "lowered": 326,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "radius_r": {
+     "points": 423,
+     "triangles": 714,
+     "passes": 2,
+     "lowered": 263,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "humerus_r": {
+     "points": 677,
+     "triangles": 1116,
+     "passes": 2,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "scapula_r": {
+     "points": 228,
+     "triangles": 358,
+     "passes": 1,
+     "lowered": 41,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "clavicle_r": {
+     "points": 206,
+     "triangles": 302,
+     "passes": 1,
+     "lowered": 136,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 21282
+  },
+  "low": {
+   "pieces": {
+    "cart.sternal_end_of_clavicle_r": [
+     [
+      "clavicle_r",
+      86
+     ]
+    ],
+    "cart.acromioclavicular_r": [
+     [
+      "clavicle_r",
+      29
+     ],
+     [
+      "scapula_r",
+      31
+     ]
+    ],
+    "cart.head_of_humerus_r": [
+     [
+      "humerus_r",
+      174
+     ]
+    ],
+    "cart.glenoid_cavity_r": [
+     [
+      "scapula_r",
+      112
+     ]
+    ],
+    "cart.distal_humerus_r": [
+     [
+      "humerus_r",
+      268
+     ]
+    ],
+    "cart.proximal_ulna_r": [
+     [
+      "ulna_r",
+      131
+     ]
+    ],
+    "cart.head_of_radius_r": [
+     [
+      "radius_r",
+      105
+     ]
+    ],
+    "cart.head_of_ulna_r": [
+     [
+      "ulna_r",
+      75
+     ]
+    ],
+    "cart.ulnar_notch_of_radius_r": [
+     [
+      "radius_r",
+      47
+     ]
+    ],
+    "cart.carpal_surface_of_radius_r": [
+     [
+      "radius_r",
+      51
+     ]
+    ],
+    "cart.proximal_carpal_row_r": [
+     [
+      "scaphoid_r",
+      64
+     ],
+     [
+      "lunate_r",
+      205
+     ]
+    ],
+    "cart.intercarpal_r": [
+     [
+      "scaphoid_r",
+      80
+     ],
+     [
+      "lunate_r",
+      300
+     ],
+     [
+      "triquetrum_r",
+      74
+     ],
+     [
+      "pisiform_r",
+      55
+     ],
+     [
+      "trapezium_r",
+      32
+     ],
+     [
+      "trapezoid_r",
+      83
+     ],
+     [
+      "capitate_r",
+      116
+     ],
+     [
+      "hamate_r",
+      92
+     ]
+    ],
+    "cart.carpometacarpal_r": [
+     [
+      "trapezium_r",
+      72
+     ],
+     [
+      "trapezoid_r",
+      43
+     ],
+     [
+      "capitate_r",
+      29
+     ],
+     [
+      "hamate_r",
+      50
+     ],
+     [
+      "metacarpal_1_r",
+      45
+     ],
+     [
+      "metacarpal_2_r",
+      49
+     ],
+     [
+      "metacarpal_3_r",
+      61
+     ],
+     [
+      "metacarpal_4_r",
+      55
+     ],
+     [
+      "metacarpal_5_r",
+      41
+     ]
+    ],
+    "cart.intermetacarpal_r": [
+     [
+      "metacarpal_3_r",
+      29
+     ]
+    ],
+    "cart.metacarpophalangeal_r": [
+     [
+      "metacarpal_1_r",
+      123
+     ],
+     [
+      "metacarpal_2_r",
+      80
+     ],
+     [
+      "metacarpal_3_r",
+      64
+     ],
+     [
+      "metacarpal_4_r",
+      42
+     ],
+     [
+      "metacarpal_5_r",
+      43
+     ],
+     [
+      "proximal_phalanx_hand_1_r",
+      21
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      13
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      27
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      17
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      17
+     ]
+    ],
+    "cart.interphalangeal_hand_r": [
+     [
+      "proximal_phalanx_hand_1_r",
+      54
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      41
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      43
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      39
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      63
+     ],
+     [
+      "middle_phalanx_hand_2_r",
+      64
+     ],
+     [
+      "middle_phalanx_hand_3_r",
+      67
+     ],
+     [
+      "middle_phalanx_hand_4_r",
+      99
+     ],
+     [
+      "middle_phalanx_hand_5_r",
+      54
+     ],
+     [
+      "distal_phalanx_hand_1_r",
+      22
+     ],
+     [
+      "distal_phalanx_hand_2_r",
+      32
+     ],
+     [
+      "distal_phalanx_hand_3_r",
+      26
+     ],
+     [
+      "distal_phalanx_hand_4_r",
+      24
+     ],
+     [
+      "distal_phalanx_hand_5_r",
+      19
+     ]
+    ]
+   },
+   "stats": {
+    "cart.sternal_end_of_clavicle_r": [
+     {
+      "bone": "clavicle_r",
+      "cm2": 6.17,
+      "triangles": 168,
+      "faces": 83,
+      "border_edges": 31,
+      "asked_mm": 0.5,
+      "mean_mm": 0.19,
+      "p10_mm": 0.03,
+      "median_mm": 0.15,
+      "p90_mm": 0.37,
+      "max_mm": 0.46,
+      "held_by_bone": 0.083,
+      "held_by_cover": 0.214,
+      "cover_on_bone": 0.084,
+      "shows_through_cover": 0.0,
+      "folds_mm": 29.5
+     }
+    ],
+    "cart.acromioclavicular_r": [
+     {
+      "bone": "clavicle_r",
+      "cm2": 1.18,
+      "triangles": 54,
+      "faces": 26,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.35,
+      "max_mm": 0.35,
+      "held_by_bone": 0.531,
+      "held_by_cover": 0.327,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "scapula_r",
+      "cm2": 0.72,
+      "triangles": 58,
+      "faces": 29,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.18,
+      "max_mm": 0.18,
+      "held_by_bone": 0.856,
+      "held_by_cover": 0.212,
+      "cover_on_bone": 0.104,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.head_of_humerus_r": [
+     {
+      "bone": "humerus_r",
+      "cm2": 24.82,
+      "triangles": 344,
+      "faces": 171,
+      "border_edges": 45,
+      "asked_mm": 1.4,
+      "mean_mm": 0.95,
+      "p10_mm": 0.0,
+      "median_mm": 1.14,
+      "p90_mm": 1.39,
+      "max_mm": 1.4,
+      "held_by_bone": 0.189,
+      "held_by_cover": 0.151,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.5
+     }
+    ],
+    "cart.glenoid_cavity_r": [
+     {
+      "bone": "scapula_r",
+      "cm2": 6.47,
+      "triangles": 220,
+      "faces": 110,
+      "border_edges": 30,
+      "asked_mm": 1.9,
+      "mean_mm": 0.73,
+      "p10_mm": 0.0,
+      "median_mm": 0.74,
+      "p90_mm": 1.41,
+      "max_mm": 1.59,
+      "held_by_bone": 0.846,
+      "held_by_cover": 0.223,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.distal_humerus_r": [
+     {
+      "bone": "humerus_r",
+      "cm2": 19.27,
+      "triangles": 532,
+      "faces": 265,
+      "border_edges": 65,
+      "asked_mm": 1.0,
+      "mean_mm": 0.74,
+      "p10_mm": 0.0,
+      "median_mm": 0.94,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.087,
+      "held_by_cover": 0.019,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 41.5
+     }
+    ],
+    "cart.proximal_ulna_r": [
+     {
+      "bone": "ulna_r",
+      "cm2": 9.16,
+      "triangles": 254,
+      "faces": 123,
+      "border_edges": 55,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.85,
+      "max_mm": 0.96,
+      "held_by_bone": 0.159,
+      "held_by_cover": 0.068,
+      "cover_on_bone": 0.045,
+      "shows_through_cover": 0.008,
+      "folds_mm": 38.9
+     }
+    ],
+    "cart.head_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 8.28,
+      "triangles": 206,
+      "faces": 103,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.64,
+      "p10_mm": 0.0,
+      "median_mm": 0.72,
+      "p90_mm": 0.98,
+      "max_mm": 1.0,
+      "held_by_bone": 0.06,
+      "held_by_cover": 0.052,
+      "cover_on_bone": 0.013,
+      "shows_through_cover": 0.013,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.head_of_ulna_r": [
+     {
+      "bone": "ulna_r",
+      "cm2": 5.56,
+      "triangles": 146,
+      "faces": 72,
+      "border_edges": 20,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.0,
+      "median_mm": 0.47,
+      "p90_mm": 0.67,
+      "max_mm": 0.76,
+      "held_by_bone": 0.087,
+      "held_by_cover": 0.188,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.ulnar_notch_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 1.68,
+      "triangles": 90,
+      "faces": 39,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.43,
+      "max_mm": 0.53,
+      "held_by_bone": 0.104,
+      "held_by_cover": 0.168,
+      "cover_on_bone": 0.047,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.0
+     }
+    ],
+    "cart.carpal_surface_of_radius_r": [
+     {
+      "bone": "radius_r",
+      "cm2": 3.72,
+      "triangles": 98,
+      "faces": 43,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.49,
+      "max_mm": 0.6,
+      "held_by_bone": 0.196,
+      "held_by_cover": 0.147,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.6
+     }
+    ],
+    "cart.proximal_carpal_row_r": [
+     {
+      "bone": "scaphoid_r",
+      "cm2": 3.02,
+      "triangles": 124,
+      "faces": 54,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.4,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.81,
+      "max_mm": 0.83,
+      "held_by_bone": 0.539,
+      "held_by_cover": 0.093,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.2
+     },
+     {
+      "bone": "lunate_r",
+      "cm2": 2.16,
+      "triangles": 406,
+      "faces": 191,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.72,
+      "p10_mm": 0.01,
+      "median_mm": 0.86,
+      "p90_mm": 1.0,
+      "max_mm": 1.0,
+      "held_by_bone": 0.056,
+      "held_by_cover": 0.039,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.intercarpal_r": [
+     {
+      "bone": "scaphoid_r",
+      "cm2": 4.17,
+      "triangles": 156,
+      "faces": 69,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.36,
+      "max_mm": 0.81,
+      "held_by_bone": 0.542,
+      "held_by_cover": 0.211,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.7
+     },
+     {
+      "bone": "lunate_r",
+      "cm2": 2.78,
+      "triangles": 596,
+      "faces": 286,
+      "border_edges": 72,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.01,
+      "median_mm": 0.38,
+      "p90_mm": 0.65,
+      "max_mm": 0.84,
+      "held_by_bone": 0.773,
+      "held_by_cover": 0.077,
+      "cover_on_bone": 0.026,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "triquetrum_r",
+      "cm2": 2.28,
+      "triangles": 140,
+      "faces": 70,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.2,
+      "max_mm": 0.41,
+      "held_by_bone": 0.636,
+      "held_by_cover": 0.084,
+      "cover_on_bone": 0.013,
+      "shows_through_cover": 0.013,
+      "folds_mm": 5.3
+     },
+     {
+      "bone": "pisiform_r",
+      "cm2": 0.45,
+      "triangles": 106,
+      "faces": 53,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.38,
+      "max_mm": 0.42,
+      "held_by_bone": 0.286,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "trapezium_r",
+      "cm2": 1.71,
+      "triangles": 60,
+      "faces": 27,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.17,
+      "max_mm": 0.17,
+      "held_by_bone": 0.762,
+      "held_by_cover": 0.076,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.8
+     },
+     {
+      "bone": "trapezoid_r",
+      "cm2": 2.37,
+      "triangles": 162,
+      "faces": 75,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.38,
+      "max_mm": 0.72,
+      "held_by_bone": 0.693,
+      "held_by_cover": 0.022,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 29.0
+     },
+     {
+      "bone": "capitate_r",
+      "cm2": 5.9,
+      "triangles": 228,
+      "faces": 109,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.22,
+      "max_mm": 0.54,
+      "held_by_bone": 0.597,
+      "held_by_cover": 0.034,
+      "cover_on_bone": 0.005,
+      "shows_through_cover": 0.0,
+      "folds_mm": 50.9
+     },
+     {
+      "bone": "hamate_r",
+      "cm2": 3.78,
+      "triangles": 180,
+      "faces": 88,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.28,
+      "max_mm": 0.35,
+      "held_by_bone": 0.7,
+      "held_by_cover": 0.071,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.4
+     }
+    ],
+    "cart.carpometacarpal_r": [
+     {
+      "bone": "trapezium_r",
+      "cm2": 1.94,
+      "triangles": 140,
+      "faces": 68,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.16,
+      "max_mm": 0.52,
+      "held_by_bone": 0.461,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.2
+     },
+     {
+      "bone": "trapezoid_r",
+      "cm2": 1.49,
+      "triangles": 82,
+      "faces": 35,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.52,
+      "max_mm": 0.65,
+      "held_by_bone": 0.638,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.1
+     },
+     {
+      "bone": "capitate_r",
+      "cm2": 1.16,
+      "triangles": 54,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.65,
+      "max_mm": 0.71,
+      "held_by_bone": 0.765,
+      "held_by_cover": 0.108,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.2
+     },
+     {
+      "bone": "hamate_r",
+      "cm2": 1.7,
+      "triangles": 96,
+      "faces": 46,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.2,
+      "max_mm": 0.73,
+      "held_by_bone": 0.911,
+      "held_by_cover": 0.026,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.5
+     },
+     {
+      "bone": "metacarpal_1_r",
+      "cm2": 1.83,
+      "triangles": 86,
+      "faces": 42,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.44,
+      "max_mm": 0.75,
+      "held_by_bone": 0.391,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.3
+     },
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 2.43,
+      "triangles": 94,
+      "faces": 46,
+      "border_edges": 22,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.51,
+      "max_mm": 0.51,
+      "held_by_bone": 0.635,
+      "held_by_cover": 0.093,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.9
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 1.88,
+      "triangles": 118,
+      "faces": 54,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.28,
+      "max_mm": 0.36,
+      "held_by_bone": 0.833,
+      "held_by_cover": 0.026,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.6
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 1.94,
+      "triangles": 106,
+      "faces": 53,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.38,
+      "max_mm": 0.46,
+      "held_by_bone": 0.733,
+      "held_by_cover": 0.034,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 26.0
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 1.44,
+      "triangles": 78,
+      "faces": 38,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.2,
+      "max_mm": 0.21,
+      "held_by_bone": 0.754,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.intermetacarpal_r": [
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 0.71,
+      "triangles": 54,
+      "faces": 20,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.24,
+      "p90_mm": 0.45,
+      "max_mm": 0.75,
+      "held_by_bone": 0.826,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.6
+     }
+    ],
+    "cart.metacarpophalangeal_r": [
+     {
+      "bone": "metacarpal_1_r",
+      "cm2": 2.88,
+      "triangles": 242,
+      "faces": 121,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.65,
+      "max_mm": 0.72,
+      "held_by_bone": 0.215,
+      "held_by_cover": 0.358,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 29.6
+     },
+     {
+      "bone": "metacarpal_2_r",
+      "cm2": 2.84,
+      "triangles": 156,
+      "faces": 77,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.69,
+      "max_mm": 0.84,
+      "held_by_bone": 0.246,
+      "held_by_cover": 0.357,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.1
+     },
+     {
+      "bone": "metacarpal_3_r",
+      "cm2": 2.86,
+      "triangles": 124,
+      "faces": 59,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.42,
+      "max_mm": 0.47,
+      "held_by_bone": 0.193,
+      "held_by_cover": 0.322,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.1
+     },
+     {
+      "bone": "metacarpal_4_r",
+      "cm2": 2.2,
+      "triangles": 80,
+      "faces": 39,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.27,
+      "max_mm": 0.4,
+      "held_by_bone": 0.248,
+      "held_by_cover": 0.328,
+      "cover_on_bone": 0.047,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.0
+     },
+     {
+      "bone": "metacarpal_5_r",
+      "cm2": 1.75,
+      "triangles": 82,
+      "faces": 40,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.24,
+      "p90_mm": 0.41,
+      "max_mm": 0.5,
+      "held_by_bone": 0.309,
+      "held_by_cover": 0.459,
+      "cover_on_bone": 0.011,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.9
+     },
+     {
+      "bone": "proximal_phalanx_hand_1_r",
+      "cm2": 0.98,
+      "triangles": 38,
+      "faces": 19,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.08,
+      "max_mm": 0.12,
+      "held_by_bone": 1.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.8
+     },
+     {
+      "bone": "proximal_phalanx_hand_2_r",
+      "cm2": 1.06,
+      "triangles": 22,
+      "faces": 11,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.39,
+      "max_mm": 0.39,
+      "held_by_bone": 0.59,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.4
+     },
+     {
+      "bone": "proximal_phalanx_hand_3_r",
+      "cm2": 1.38,
+      "triangles": 50,
+      "faces": 25,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.24,
+      "max_mm": 0.37,
+      "held_by_bone": 0.6,
+      "held_by_cover": 0.028,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.1
+     },
+     {
+      "bone": "proximal_phalanx_hand_4_r",
+      "cm2": 0.87,
+      "triangles": 30,
+      "faces": 15,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.22,
+      "max_mm": 0.22,
+      "held_by_bone": 0.753,
+      "held_by_cover": 0.06,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.7
+     },
+     {
+      "bone": "proximal_phalanx_hand_5_r",
+      "cm2": 0.75,
+      "triangles": 30,
+      "faces": 15,
+      "border_edges": 11,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.2,
+      "max_mm": 0.2,
+      "held_by_bone": 0.898,
+      "held_by_cover": 0.069,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.interphalangeal_hand_r": [
+     {
+      "bone": "proximal_phalanx_hand_1_r",
+      "cm2": 1.29,
+      "triangles": 104,
+      "faces": 52,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.31,
+      "max_mm": 0.51,
+      "held_by_bone": 0.299,
+      "held_by_cover": 0.281,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 30.7
+     },
+     {
+      "bone": "proximal_phalanx_hand_2_r",
+      "cm2": 1.11,
+      "triangles": 78,
+      "faces": 37,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.18,
+      "max_mm": 0.22,
+      "held_by_bone": 0.21,
+      "held_by_cover": 0.305,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.6
+     },
+     {
+      "bone": "proximal_phalanx_hand_3_r",
+      "cm2": 1.27,
+      "triangles": 82,
+      "faces": 40,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.6,
+      "max_mm": 0.82,
+      "held_by_bone": 0.53,
+      "held_by_cover": 0.198,
+      "cover_on_bone": 0.017,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.2
+     },
+     {
+      "bone": "proximal_phalanx_hand_4_r",
+      "cm2": 1.3,
+      "triangles": 74,
+      "faces": 36,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.34,
+      "max_mm": 0.42,
+      "held_by_bone": 0.256,
+      "held_by_cover": 0.406,
+      "cover_on_bone": 0.01,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "proximal_phalanx_hand_5_r",
+      "cm2": 0.99,
+      "triangles": 122,
+      "faces": 61,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.4,
+      "max_mm": 0.44,
+      "held_by_bone": 0.166,
+      "held_by_cover": 0.358,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.3
+     },
+     {
+      "bone": "middle_phalanx_hand_2_r",
+      "cm2": 1.58,
+      "triangles": 120,
+      "faces": 60,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.21,
+      "max_mm": 0.37,
+      "held_by_bone": 0.468,
+      "held_by_cover": 0.318,
+      "cover_on_bone": 0.018,
+      "shows_through_cover": 0.0,
+      "folds_mm": 34.0
+     },
+     {
+      "bone": "middle_phalanx_hand_3_r",
+      "cm2": 1.8,
+      "triangles": 126,
+      "faces": 62,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.29,
+      "max_mm": 0.54,
+      "held_by_bone": 0.331,
+      "held_by_cover": 0.459,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 35.9
+     },
+     {
+      "bone": "middle_phalanx_hand_4_r",
+      "cm2": 1.79,
+      "triangles": 190,
+      "faces": 95,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.57,
+      "max_mm": 0.69,
+      "held_by_bone": 0.395,
+      "held_by_cover": 0.29,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 34.8
+     },
+     {
+      "bone": "middle_phalanx_hand_5_r",
+      "cm2": 1.37,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.29,
+      "max_mm": 0.45,
+      "held_by_bone": 0.32,
+      "held_by_cover": 0.475,
+      "cover_on_bone": 0.105,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.1
+     },
+     {
+      "bone": "distal_phalanx_hand_1_r",
+      "cm2": 0.66,
+      "triangles": 40,
+      "faces": 20,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.12,
+      "max_mm": 0.12,
+      "held_by_bone": 0.689,
+      "held_by_cover": 0.172,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.7
+     },
+     {
+      "bone": "distal_phalanx_hand_2_r",
+      "cm2": 0.43,
+      "triangles": 60,
+      "faces": 30,
+      "border_edges": 18,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.12,
+      "max_mm": 0.2,
+      "held_by_bone": 0.627,
+      "held_by_cover": 0.338,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.6
+     },
+     {
+      "bone": "distal_phalanx_hand_3_r",
+      "cm2": 0.49,
+      "triangles": 48,
+      "faces": 24,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.13,
+      "max_mm": 0.25,
+      "held_by_bone": 0.355,
+      "held_by_cover": 0.596,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.4
+     },
+     {
+      "bone": "distal_phalanx_hand_4_r",
+      "cm2": 0.42,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.11,
+      "max_mm": 0.11,
+      "held_by_bone": 0.402,
+      "held_by_cover": 0.322,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.3
+     },
+     {
+      "bone": "distal_phalanx_hand_5_r",
+      "cm2": 0.24,
+      "triangles": 34,
+      "faces": 16,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.02,
+      "p90_mm": 0.08,
+      "max_mm": 0.1,
+      "held_by_bone": 0.636,
+      "held_by_cover": 0.065,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     }
+    ]
+   },
+   "bones": {
+    "distal_phalanx_hand_5_r": {
+     "points": 15,
+     "triangles": 16,
+     "passes": 0,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_4_r": {
+     "points": 19,
+     "triangles": 22,
+     "passes": 0,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_3_r": {
+     "points": 20,
+     "triangles": 24,
+     "passes": 0,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_2_r": {
+     "points": 25,
+     "triangles": 30,
+     "passes": 0,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "distal_phalanx_hand_1_r": {
+     "points": 18,
+     "triangles": 20,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_5_r": {
+     "points": 40,
+     "triangles": 50,
+     "passes": 0,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_4_r": {
+     "points": 67,
+     "triangles": 95,
+     "passes": 1,
+     "lowered": 154,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_3_r": {
+     "points": 47,
+     "triangles": 62,
+     "passes": 1,
+     "lowered": 93,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "middle_phalanx_hand_2_r": {
+     "points": 49,
+     "triangles": 60,
+     "passes": 0,
+     "lowered": 81,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_5_r": {
+     "points": 56,
+     "triangles": 76,
+     "passes": 1,
+     "lowered": 111,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_4_r": {
+     "points": 39,
+     "triangles": 51,
+     "passes": 0,
+     "lowered": 76,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_3_r": {
+     "points": 50,
+     "triangles": 65,
+     "passes": 0,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_2_r": {
+     "points": 38,
+     "triangles": 48,
+     "passes": 1,
+     "lowered": 160,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "proximal_phalanx_hand_1_r": {
+     "points": 53,
+     "triangles": 71,
+     "passes": 1,
+     "lowered": 93,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_5_r": {
+     "points": 58,
+     "triangles": 78,
+     "passes": 0,
+     "lowered": 36,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_4_r": {
+     "points": 69,
+     "triangles": 92,
+     "passes": 0,
+     "lowered": 59,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_3_r": {
+     "points": 96,
+     "triangles": 133,
+     "passes": 1,
+     "lowered": 96,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_2_r": {
+     "points": 89,
+     "triangles": 123,
+     "passes": 0,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "metacarpal_1_r": {
+     "points": 109,
+     "triangles": 163,
+     "passes": 1,
+     "lowered": 67,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "hamate_r": {
+     "points": 91,
+     "triangles": 134,
+     "passes": 1,
+     "lowered": 41,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "capitate_r": {
+     "points": 83,
+     "triangles": 131,
+     "passes": 0,
+     "lowered": 80,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "trapezoid_r": {
+     "points": 66,
+     "triangles": 110,
+     "passes": 0,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "trapezium_r": {
+     "points": 70,
+     "triangles": 95,
+     "passes": 1,
+     "lowered": 49,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "pisiform_r": {
+     "points": 40,
+     "triangles": 53,
+     "passes": 0,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "triquetrum_r": {
+     "points": 52,
+     "triangles": 70,
+     "passes": 1,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "lunate_r": {
+     "points": 283,
+     "triangles": 477,
+     "passes": 0,
+     "lowered": 62,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "scaphoid_r": {
+     "points": 82,
+     "triangles": 123,
+     "passes": 0,
+     "lowered": 47,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "ulna_r": {
+     "points": 138,
+     "triangles": 195,
+     "passes": 0,
+     "lowered": 51,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "radius_r": {
+     "points": 125,
+     "triangles": 185,
+     "passes": 1,
+     "lowered": 34,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "humerus_r": {
+     "points": 275,
+     "triangles": 436,
+     "passes": 0,
+     "lowered": 3,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "scapula_r": {
+     "points": 95,
+     "triangles": 139,
+     "passes": 0,
+     "lowered": 18,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "clavicle_r": {
+     "points": 80,
+     "triangles": 109,
+     "passes": 0,
+     "lowered": 96,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 7312
+  }
+ },
+ "borders": {
+  "distal_phalanx_hand_5_r": {
+   "pieces": 1,
+   "marked_cm2": 0.246,
+   "inside_cm2": 0.246,
+   "border_mm": 19.0,
+   "levels": [
+    0.443
+   ]
+  },
+  "distal_phalanx_hand_4_r": {
+   "pieces": 1,
+   "marked_cm2": 0.435,
+   "inside_cm2": 0.435,
+   "border_mm": 23.1,
+   "levels": [
+    0.465
+   ]
+  },
+  "distal_phalanx_hand_3_r": {
+   "pieces": 1,
+   "marked_cm2": 0.502,
+   "inside_cm2": 0.502,
+   "border_mm": 25.7,
+   "levels": [
+    0.464
+   ]
+  },
+  "distal_phalanx_hand_2_r": {
+   "pieces": 1,
+   "marked_cm2": 0.451,
+   "inside_cm2": 0.451,
+   "border_mm": 24.4,
+   "levels": [
+    0.462
+   ]
+  },
+  "distal_phalanx_hand_1_r": {
+   "pieces": 1,
+   "marked_cm2": 0.709,
+   "inside_cm2": 0.709,
+   "border_mm": 31.7,
+   "levels": [
+    0.438
+   ]
+  },
+  "middle_phalanx_hand_5_r": {
+   "pieces": 2,
+   "marked_cm2": 1.42,
+   "inside_cm2": 1.42,
+   "border_mm": 52.9,
+   "levels": [
+    0.47,
+    0.484
+   ]
+  },
+  "middle_phalanx_hand_4_r": {
+   "pieces": 2,
+   "marked_cm2": 1.839,
+   "inside_cm2": 1.839,
+   "border_mm": 62.3,
+   "levels": [
+    0.463,
+    0.457
+   ]
+  },
+  "middle_phalanx_hand_3_r": {
+   "pieces": 2,
+   "marked_cm2": 1.905,
+   "inside_cm2": 1.905,
+   "border_mm": 62.9,
+   "levels": [
+    0.459,
+    0.457
+   ]
+  },
+  "middle_phalanx_hand_2_r": {
+   "pieces": 2,
+   "marked_cm2": 1.629,
+   "inside_cm2": 1.629,
+   "border_mm": 60.3,
+   "levels": [
+    0.459,
+    0.482
+   ]
+  },
+  "proximal_phalanx_hand_5_r": {
+   "pieces": 2,
+   "marked_cm2": 1.771,
+   "inside_cm2": 1.771,
+   "border_mm": 64.0,
+   "levels": [
+    0.453,
+    0.452
+   ]
+  },
+  "proximal_phalanx_hand_4_r": {
+   "pieces": 2,
+   "marked_cm2": 2.252,
+   "inside_cm2": 2.252,
+   "border_mm": 73.1,
+   "levels": [
+    0.444,
+    0.454
+   ]
+  },
+  "proximal_phalanx_hand_3_r": {
+   "pieces": 2,
+   "marked_cm2": 2.771,
+   "inside_cm2": 2.771,
+   "border_mm": 81.3,
+   "levels": [
+    0.466,
+    0.454
+   ]
+  },
+  "proximal_phalanx_hand_2_r": {
+   "pieces": 2,
+   "marked_cm2": 2.312,
+   "inside_cm2": 2.312,
+   "border_mm": 75.6,
+   "levels": [
+    0.44,
+    0.47
+   ]
+  },
+  "proximal_phalanx_hand_1_r": {
+   "pieces": 2,
+   "marked_cm2": 2.37,
+   "inside_cm2": 2.37,
+   "border_mm": 75.6,
+   "levels": [
+    0.467,
+    0.46
+   ]
+  },
+  "metacarpal_5_r": {
+   "pieces": 2,
+   "marked_cm2": 3.267,
+   "inside_cm2": 3.267,
+   "border_mm": 82.4,
+   "levels": [
+    0.459,
+    0.465
+   ]
+  },
+  "metacarpal_4_r": {
+   "pieces": 2,
+   "marked_cm2": 4.216,
+   "inside_cm2": 4.216,
+   "border_mm": 103.4,
+   "levels": [
+    0.475,
+    0.483
+   ]
+  },
+  "metacarpal_3_r": {
+   "pieces": 3,
+   "marked_cm2": 5.778,
+   "inside_cm2": 5.781,
+   "border_mm": 138.7,
+   "levels": [
+    0.467,
+    0.392,
+    0.472
+   ]
+  },
+  "metacarpal_2_r": {
+   "pieces": 2,
+   "marked_cm2": 5.351,
+   "inside_cm2": 5.351,
+   "border_mm": 109.8,
+   "levels": [
+    0.465,
+    0.492
+   ]
+  },
+  "metacarpal_1_r": {
+   "pieces": 2,
+   "marked_cm2": 4.789,
+   "inside_cm2": 4.789,
+   "border_mm": 100.0,
+   "levels": [
+    0.473,
+    0.464
+   ]
+  },
+  "hamate_r": {
+   "pieces": 2,
+   "marked_cm2": 5.357,
+   "inside_cm2": 5.358,
+   "border_mm": 119.4,
+   "levels": [
+    0.506,
+    0.475
+   ]
+  },
+  "capitate_r": {
+   "pieces": 1,
+   "marked_cm2": 6.917,
+   "inside_cm2": 6.917,
+   "border_mm": 105.3,
+   "levels": [
+    0.538
+   ]
+  },
+  "trapezoid_r": {
+   "pieces": 1,
+   "marked_cm2": 3.761,
+   "inside_cm2": 3.761,
+   "border_mm": 60.4,
+   "levels": [
+    0.561
+   ]
+  },
+  "trapezium_r": {
+   "pieces": 3,
+   "marked_cm2": 3.602,
+   "inside_cm2": 3.603,
+   "border_mm": 121.3,
+   "levels": [
+    0.473,
+    0.395,
+    0.483
+   ]
+  },
+  "pisiform_r": {
+   "pieces": 1,
+   "marked_cm2": 0.46,
+   "inside_cm2": 0.46,
+   "border_mm": 24.2,
+   "levels": [
+    0.495
+   ]
+  },
+  "triquetrum_r": {
+   "pieces": 2,
+   "marked_cm2": 2.373,
+   "inside_cm2": 2.373,
+   "border_mm": 78.2,
+   "levels": [
+    0.505,
+    0.372
+   ]
+  },
+  "lunate_r": {
+   "pieces": 1,
+   "marked_cm2": 6.384,
+   "inside_cm2": 4.948,
+   "border_mm": 76.8,
+   "levels": [
+    0.602
+   ]
+  },
+  "scaphoid_r": {
+   "pieces": 1,
+   "marked_cm2": 7.782,
+   "inside_cm2": 7.089,
+   "border_mm": 105.7,
+   "levels": [
+    0.658
+   ]
+  },
+  "ulna_r": {
+   "pieces": 2,
+   "marked_cm2": 16.201,
+   "inside_cm2": 14.918,
+   "border_mm": 230.1,
+   "levels": [
+    0.472,
+    0.452
+   ]
+  },
+  "radius_r": {
+   "pieces": 2,
+   "marked_cm2": 15.896,
+   "inside_cm2": 13.837,
+   "border_mm": 162.1,
+   "levels": [
+    0.438,
+    0.466
+   ]
+  },
+  "humerus_r": {
+   "pieces": 3,
+   "marked_cm2": 42.546,
+   "inside_cm2": 44.32,
+   "border_mm": 331.0,
+   "levels": [
+    0.473,
+    0.491,
+    0.501
+   ]
+  },
+  "scapula_r": {
+   "pieces": 2,
+   "marked_cm2": 7.945,
+   "inside_cm2": 7.24,
+   "border_mm": 127.9,
+   "levels": [
+    0.492,
+    0.506
+   ]
+  },
+  "clavicle_r": {
+   "pieces": 2,
+   "marked_cm2": 7.477,
+   "inside_cm2": 7.477,
+   "border_mm": 133.1,
+   "levels": [
+    0.426,
+    0.484
+   ]
+  },
+  "manubrium": {
+   "pieces": 3,
+   "marked_cm2": 5.339,
+   "inside_cm2": 5.339,
+   "border_mm": 141.9,
+   "levels": [
+    0.458,
+    0.434,
+    0.461
+   ]
+  }
+ },
+ "lines": {
+  "cart.sternal_end_of_clavicle_r": [
+   [
+    "clavicle_r",
+    87
+   ]
+  ],
+  "cart.acromioclavicular_r": [
+   [
+    "clavicle_r",
+    59
+   ],
+   [
+    "scapula_r",
+    34
+   ]
+  ],
+  "cart.head_of_humerus_r": [
+   [
+    "humerus_r",
+    142
+   ]
+  ],
+  "cart.glenoid_cavity_r": [
+   [
+    "scapula_r",
+    96
+   ]
+  ],
+  "cart.distal_humerus_r": [
+   [
+    "humerus_r",
+    202
+   ]
+  ],
+  "cart.proximal_ulna_r": [
+   [
+    "ulna_r",
+    182
+   ]
+  ],
+  "cart.head_of_radius_r": [
+   [
+    "radius_r",
+    107
+   ]
+  ],
+  "cart.head_of_ulna_r": [
+   [
+    "ulna_r",
+    70
+   ]
+  ],
+  "cart.ulnar_notch_of_radius_r": [
+   [
+    "radius_r",
+    75
+   ]
+  ],
+  "cart.carpal_surface_of_radius_r": [
+   [
+    "radius_r",
+    108
+   ]
+  ],
+  "cart.proximal_carpal_row_r": [
+   [
+    "scaphoid_r",
+    113
+   ],
+   [
+    "lunate_r",
+    199
+   ],
+   [
+    "triquetrum_r",
+    41
+   ]
+  ],
+  "cart.intercarpal_r": [
+   [
+    "scaphoid_r",
+    152
+   ],
+   [
+    "lunate_r",
+    260
+   ],
+   [
+    "triquetrum_r",
+    113
+   ],
+   [
+    "pisiform_r",
+    29
+   ],
+   [
+    "trapezium_r",
+    69
+   ],
+   [
+    "trapezoid_r",
+    130
+   ],
+   [
+    "capitate_r",
+    174
+   ],
+   [
+    "hamate_r",
+    85
+   ]
+  ],
+  "cart.carpometacarpal_r": [
+   [
+    "trapezium_r",
+    83
+   ],
+   [
+    "trapezoid_r",
+    89
+   ],
+   [
+    "capitate_r",
+    111
+   ],
+   [
+    "hamate_r",
+    58
+   ],
+   [
+    "metacarpal_1_r",
+    48
+   ],
+   [
+    "metacarpal_2_r",
+    78
+   ],
+   [
+    "metacarpal_3_r",
+    112
+   ],
+   [
+    "metacarpal_4_r",
+    95
+   ],
+   [
+    "metacarpal_5_r",
+    71
+   ]
+  ],
+  "cart.intermetacarpal_r": [
+   [
+    "metacarpal_2_r",
+    58
+   ],
+   [
+    "metacarpal_3_r",
+    154
+   ],
+   [
+    "metacarpal_4_r",
+    124
+   ],
+   [
+    "metacarpal_5_r",
+    65
+   ]
+  ],
+  "cart.metacarpophalangeal_r": [
+   [
+    "metacarpal_1_r",
+    72
+   ],
+   [
+    "metacarpal_2_r",
+    72
+   ],
+   [
+    "metacarpal_3_r",
+    73
+   ],
+   [
+    "metacarpal_4_r",
+    61
+   ],
+   [
+    "metacarpal_5_r",
+    49
+   ],
+   [
+    "proximal_phalanx_hand_1_r",
+    40
+   ],
+   [
+    "proximal_phalanx_hand_2_r",
+    43
+   ],
+   [
+    "proximal_phalanx_hand_3_r",
+    35
+   ],
+   [
+    "proximal_phalanx_hand_4_r",
+    32
+   ],
+   [
+    "proximal_phalanx_hand_5_r",
+    38
+   ]
+  ],
+  "cart.interphalangeal_hand_r": [
+   [
+    "proximal_phalanx_hand_1_r",
+    47
+   ],
+   [
+    "proximal_phalanx_hand_2_r",
+    49
+   ],
+   [
+    "proximal_phalanx_hand_3_r",
+    58
+   ],
+   [
+    "proximal_phalanx_hand_4_r",
+    46
+   ],
+   [
+    "proximal_phalanx_hand_5_r",
+    46
+   ],
+   [
+    "middle_phalanx_hand_2_r",
+    71
+   ],
+   [
+    "middle_phalanx_hand_3_r",
+    77
+   ],
+   [
+    "middle_phalanx_hand_4_r",
+    80
+   ],
+   [
+    "middle_phalanx_hand_5_r",
+    63
+   ],
+   [
+    "distal_phalanx_hand_1_r",
+    36
+   ],
+   [
+    "distal_phalanx_hand_2_r",
+    37
+   ],
+   [
+    "distal_phalanx_hand_3_r",
+    28
+   ],
+   [
+    "distal_phalanx_hand_4_r",
+    25
+   ],
+   [
+    "distal_phalanx_hand_5_r",
+    17
+   ]
+  ]
+ }
+}
