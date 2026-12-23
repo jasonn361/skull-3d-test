@@ -849,7 +849,8 @@ const cutOf = ( partId ) => ( partId && ! section.cutOf && ( REGISTRY.regions ||
 function wireCutViews() {
   $( 'btn-inside' ).addEventListener( 'click', () => {
     const part = viewer?.selected, region = cutOf( part ), entry = region && sectionById( region.id );
-    if ( entry ) switchSection( entry, null, { from: section.id, fsel: part } );
+    // (a view that shows the part itself among its neighbours, a limb cut across, opens with that part picked: "cut_pick")
+    if ( entry ) switchSection( entry, region.cut_pick ? part.replace( /_[rl]$/, '' ) : null, { from: section.id, fsel: part } );
   } );
   const bar = $( 'cut-bar' );
   bar.hidden = ! section.cutOf;

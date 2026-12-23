@@ -337,6 +337,10 @@
   {
    "id": "cut_tooth_45",
    "url": "content/cut_tooth_45/pack.json"
+  },
+  {
+   "id": "cut_leg_mid",
+   "url": "content/cut_leg_mid/pack.json"
   }
  ]
 }

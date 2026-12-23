@@ -36,6 +36,7 @@ from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from tooth_cut import CUTS as TEETH, tooth_view
+from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -561,9 +562,14 @@ for _n in TEETH:
 TOOTH_ORDER = ['bc_enamel', 'bc_dentine', 'bc_dental_pulp', 'bc_pulp_chamber', 'bc_root_canal', 'bc_apical_foramen', 'bc_cementum', 'lig.periodontal', 'bc_gingiva', 'bc_gingival_sulcus',
                'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'space.mandibular_canal', 'space.maxillary_sinus',
                *(f'{_k}.{_q}' for _k in ('nerve', 'artery', 'vein') for _q in ('inferior_alveolar', 'incisive', 'posterior_superior_alveolar', 'middle_superior_alveolar', 'anterior_superior_alveolar')), 'bc_superior_alveolar_veins']
+# the limbs cut across (limb_cut.py): the slice with every layer of the limb at that level, and a piece of muscle enlarged
+for _lv in LEVELS:
+    LEVELS[_lv]['limb'] = LIMB_DETAIL[_lv]
+for _k in LIMBS:
+    REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: limb_view(lv['limb'], rng, k, p), 31 + _i) for _i, _p in enumerate(('slice', 'piece'))]
 SPINAL = ('cut_spine', 'cut_sacrum')
-BOXED = (*SPINAL, 'cut_patella', 'cut_tooth')          # (their pieces come already in place; parts can be framed on one of them)
-for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge'):
+BOXED = (*SPINAL, 'cut_patella', 'cut_tooth', *LIMBS)          # (their pieces come already in place; parts can be framed on one of them)
+for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge', 'slice', 'piece'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
 PIECE_BOX = {}
@@ -610,7 +616,7 @@ def build_region(region):
     rep_all, paths = {}, {}
     for level in LEVELS:
         parts = build(level, region)
-        order = ORDER.get(region) or [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else LONG_ORDER) if p in parts]
+        order = ORDER.get(region) or (limb_order(region, parts) if region in LIMBS else [p for p in (SPINE_ORDER if region.startswith(SPINAL) else TOOTH_ORDER if region.startswith('cut_tooth') else LONG_ORDER) if p in parts])
         missing = set(order) ^ set(parts)
         assert not missing, (region, missing)
         rows = [(pid, parts[pid]) for pid in order]
@@ -628,6 +634,8 @@ def build_region(region):
                 rep['times'] = TIMES
             elif region.startswith('cut_spine'):
                 rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
+            elif region in LIMBS:
+                rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
         elif box_of:
             rep['piece_box'] = next(iter(box_of.values()))
         rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())

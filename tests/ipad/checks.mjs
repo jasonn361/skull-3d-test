@@ -2863,8 +2863,10 @@ export const CHECKS = [
         const first = own[ 0 ];
         const { ctx, page } = await t.open( '?section=' + sec + '&select=' + first.part );
         await L.dismissHints( page );
+        // (the leg with its muscles keeps the id of the older combined view, so the way back names that one)
+        const here = await page.evaluate( () => window.skullApp.section?.id ) || sec;
         const got = await leads( page, own.map( ( o ) => [ o.part, 'btn-inside' ] ) );
-        got.forEach( ( g, i ) => t.ok( g.there && g.shown && g.section === own[ i ].cut.id && g.from === sec && g.fsel === g.part, own[ i ].cut.id + ': See inside on the card of ' + g.part + ' in ' + sec + ' leads there', JSON.stringify( g ) ) );
+        got.forEach( ( g, i ) => t.ok( g.there && g.shown && g.section === own[ i ].cut.id && g.from === here && g.fsel === g.part, own[ i ].cut.id + ': See inside on the card of ' + g.part + ' in ' + sec + ' leads there', JSON.stringify( g ) ) );
         if ( whole ) {
           await page.evaluate( ( part ) => window.skullApp.pickFromList( part ), first.part );
           const shown = await L.visible( page, '#btn-inside' );
@@ -2895,10 +2897,12 @@ export const CHECKS = [
         await ctx.close();
       };
       // the parts by home and layer (a left limb bone that only the mirror shows has no card, so no button either);
-      // a part of another region's layer is looked for there (the disc under the sacrum: a ligament of the pelvis)
+      // a part of another region's layer is looked for there (the disc under the sacrum: a ligament of the pelvis).
+      // A muscle, vessel or nerve of a limb is filed without its side (muscle.soleus for muscle.soleus_r)
       const lives = await t.page.evaluate( async ( ids ) => {
         const index = await fetch( 'content/index.json' ).then( ( r ) => r.json() ), regions = window.__skull.registry.regions;
-        return Object.fromEntries( ids.map( ( id ) => [ id, { layer: index.entities[ id ]?.layer || 'bone', of: regions.find( ( r ) => r.id === index.entities[ id ]?.pack )?.layer_of || [] } ] ) );
+        const filed = ( id ) => index.entities[ id ] || index.entities[ id.replace( /_[rl]$/, '' ) ];
+        return Object.fromEntries( ids.map( ( id ) => [ id, { layer: filed( id )?.layer || 'bone', of: regions.find( ( r ) => r.id === filed( id )?.pack )?.layer_of || [] } ] ) );
       }, cuts.flatMap( ( c ) => c.parts ) );
       const homes = new Map(), jobs = [];
       for ( const c of cuts ) c.parts.forEach( ( part, i ) => {

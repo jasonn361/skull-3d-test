@@ -46,6 +46,9 @@ def vi(s):
     return s.replace('tuỷ', 'tủy').replace('Tuỷ', 'Tủy').replace('huỷ', 'hủy')
 
 
+# the one red of every muscle in the natural look (js/viewer.js naturalTones('muscle')): a muscle cut across keeps it
+MUSCLE_RED = '#C9675C'
+
 # id: (vi, en, vi other names, en other names, natural colour, coded colour, group, one VI source only)
 # VI names (owner, 2026-12-17: the Võ Trường Toản book decides, else agreement of other sources; nothing is flagged for
 # the friend): the Võ Trường Toản lecture's general bone chapter could not be read here; names agreed by HMU (stage-1c
@@ -108,6 +111,19 @@ PARTS = {
     'bc_gingiva': ('lợi', 'gingiva', ['nướu'], ['gum'], '#DB8D88', '#EDA7B9', 'tooth', False),
     'bc_gingival_sulcus': ('rãnh lợi', 'gingival sulcus', ['khe nướu'], ['gingival crevice'], '#3F5E8C', '#3F5E8C', 'tooth', False),
     'bc_superior_alveolar_veins': ('tĩnh mạch huyệt răng trên', 'superior alveolar veins', ['tĩnh mạch ổ răng trên'], [], '#4A78B8', '#4370AE', 'tooth', False),
+    # the limbs cut across (names: facts_research_8.json, notes)
+    'bc_crural_fascia': ('mạc nông cẳng chân', 'deep fascia of the leg', ['mạc cẳng chân'], ['crural fascia'], '#E8E4D6', '#8FB8E0', 'limb', False),
+    'bc_anterior_intermuscular_septum_leg': ('vách gian cơ trước cẳng chân', 'anterior intermuscular septum of the leg', ['vách gian cơ cẳng chân trước'], ['anterior crural intermuscular septum'], '#E4DFCF', '#6FB7A8', 'limb', False),
+    'bc_posterior_intermuscular_septum_leg': ('vách gian cơ sau cẳng chân', 'posterior intermuscular septum of the leg', ['vách gian cơ cẳng chân sau'], ['posterior crural intermuscular septum'], '#E4DFCF', '#B98FD6', 'limb', False),
+    'bc_transverse_intermuscular_septum_leg': ('mạc cẳng chân sâu', 'deep transverse fascia of the leg', ['vách gian cơ ngang cẳng chân', 'mạc ngang sâu cẳng chân'], ['transverse intermuscular septum of the leg'], '#E4DFCF', '#E0A86A', 'limb', False),
+    'bc_loose_connective_tissue': ('mô liên kết thưa', 'loose connective tissue', [], ['areolar tissue'], '#EAD9A6', '#C9D6A0', 'limb', False),
+    'bc_subcutaneous_tissue': ('mô dưới da', 'subcutaneous tissue', ['lớp mỡ dưới da'], ['hypodermis'], '#EFD27A', '#F2D98E', 'limb', False),
+    'bc_skin': ('da', 'skin', [], [], '#DDB094', '#EBAE8D', 'limb', False),
+    'bc_epimysium': ('màng ngoài cơ', 'epimysium', [], [], '#EADFCB', '#8F9FE0', 'limb', False),
+    'bc_perimysium': ('màng bao cơ', 'perimysium', [], [], '#EEDDC8', '#6FB7A8', 'limb', False),
+    'bc_muscle_fascicle': ('bó cơ', 'muscle fascicle', [], ['muscle bundle'], MUSCLE_RED, '#D0644E', 'limb', False),
+    'bc_muscle_fibre': ('sợi cơ', 'muscle fibre', ['tế bào cơ'], ['muscle fiber', 'muscle cell'], MUSCLE_RED, '#E58FB8', 'limb', False),
+    'bc_endomysium': ('màng nội cơ', 'endomysium', [], [], '#F0D9CC', '#EFD36E', 'limb', False),
 }
 # what the app already names without showing it: these views show it, under the names that the index has
 NAMED = {'lig.periodontal': ('#D8A294', '#C79BE8'), **{'nerve.' + n: ('#E2C044', '#E0B526') for n in ('inferior_alveolar', 'incisive', 'anterior_superior_alveolar', 'middle_superior_alveolar', 'posterior_superior_alveolar')},
@@ -208,6 +224,42 @@ for _n in TOOTH:
         _vi, (_en, _where) = _index['tooth_' + _n]['vi'].replace(' bên phải', ''), _index['tooth_' + _n]['en'].split(', ')
         REGIONS.append({'sec': 'cut_tooth_' + _n, 'label': {'vi': 'Bên trong ' + _vi, 'en': f"Inside the {_where.split()[0]} {_en}"}, 'groups': [], 'shared': True, 'tooth': _n,
                         'card': None, 'cut_of': ['tooth_' + _n, 'tooth_' + {'1': '2', '4': '3'}[_n[0]] + _n[1]], 'home': 'skull', 'group': 'head', 'find': []})
+# the limbs cut across (tools/bone_tissue/limb_cut.py): a slice with every layer of the limb at one level and a piece of its
+# muscle enlarged, opened from the muscles, vessels and nerves that the slice cuts (the bones open their own views). What the
+# layers own keeps its card there; the groups are the textbook's compartments (Võ Trường Toản, pages 122 to 126)
+LIMB_LAYERS = {'lower_limb': ('lower_limb', 'lower_limb_ligaments', 'lower_limb_muscles', 'lower_limb_nerves', 'lower_limb_vessels')}
+LIMB_HOME = 'cut_leg_mid'               # the home of the cards that only these views have
+LIMB_TISSUE = ('bc_muscle_tissue', ('Mô cơ', 'Muscle tissue'), ['bc_epimysium', 'bc_perimysium', 'bc_muscle_fascicle', 'bc_muscle_fibre', 'bc_endomysium'])
+LIMBS = {
+    'cut_leg_mid': {
+        'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 giữa cẳng chân', 'en': 'Cross-section of the middle third of the leg'},
+        'groups': [
+            ('bc_leg_bones', ('Xương và màng gian cốt', 'Bones and interosseous membrane'), ['tibia', 'fibula', 'bc_yellow_marrow', 'lig.interosseous_membrane_leg']),
+            ('bc_leg_anterior_compartment', ('Khu cẳng chân trước', 'Anterior compartment of the leg'),
+             ['muscle.tibialis_anterior', 'muscle.extensor_digitorum_longus', 'muscle.extensor_hallucis_longus', 'muscle.fibularis_tertius', 'artery.anterior_tibial', 'vein.anterior_tibial', 'nerve.deep_fibular']),
+            ('bc_leg_lateral_compartment', ('Khu cẳng chân ngoài', 'Lateral compartment of the leg'), ['muscle.fibularis_longus', 'muscle.fibularis_brevis', 'nerve.superficial_fibular']),
+            ('bc_leg_posterior_superficial', ('Vùng cẳng chân sau: lớp nông', 'Posterior compartment of the leg: superficial layer'), ['muscle.gastrocnemius', 'muscle.soleus', 'muscle.plantaris']),
+            ('bc_leg_posterior_deep', ('Vùng cẳng chân sau: lớp sâu', 'Posterior compartment of the leg: deep layer'),
+             ['muscle.popliteus', 'muscle.tibialis_posterior', 'muscle.flexor_digitorum_longus', 'muscle.flexor_hallucis_longus', 'artery.posterior_tibial', 'vein.posterior_tibial', 'nerve.tibial', 'artery.fibular', 'vein.fibular']),
+            ('bc_leg_fascia', ('Mạc, vách gian cơ và mô liên kết', 'Fascia, septa and connective tissue'),
+             ['bc_crural_fascia', 'bc_anterior_intermuscular_septum_leg', 'bc_posterior_intermuscular_septum_leg', 'bc_transverse_intermuscular_septum_leg', 'bc_loose_connective_tissue']),
+            ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'), ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.sural']),
+            LIMB_TISSUE],
+        # where the cut lies and what it is seen from, and which muscle the enlarged piece is taken from
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 giữa cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
+                  'en': 'Left: a slice across the middle third of the right leg, seen from below; the front is at the top and the tibia on the right. Right: a piece from the front edge of tibialis anterior in this same cut, drawn about %s times larger than real.'},
+        'tendon': ['muscle.plantaris'],     # (muscles of which the slice meets only the tendon: limb_cut.py draws them pale)
+        # muscles of these groups that the slice does not meet: their group's card says so
+        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below this slice and is not in the picture.'},
+                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above this slice and is not in the picture.'}},
+    },
+}
+_report = json.load(open(os.path.join(HERE, 'models_report.json')))
+for _k, _v in LIMBS.items():
+    if os.path.exists(J('models', _k)):
+        REGIONS.append({'sec': _k, 'label': _v['label'], 'groups': [], 'shared': True, 'limb': _v, 'card': None, 'pick': True,
+                        'cut_of': [p + '_r' for p in _report[_k]['full']['parts'] if p.split('.')[0] in ('muscle', 'nerve', 'artery', 'vein')],
+                        'home': _v['home'], 'group': 'limbs', 'find': []})
 # the ligaments of these views are the ligament layer's own parts: their cards and facts are copied from there at every
 # build, so that both places say the same; their rows in the index and their other names stay the layer's
 LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments', 'cut_patella': 'lower_limb_ligaments'}
@@ -384,6 +436,52 @@ def tooth_note(cid, n, ids):
     return {q: (own[cid][q] + ' ' if cid in own else '') + where[q] for q in ('vi', 'en')}
 
 
+# the limbs cut across: what is drawn round the models or only approximately (facts_research_8.json, "measures"), and on every
+# card what stands where, with the scale of the enlarged piece
+def limb_note(cid, cfg, times, cuts):
+    v = cfg['limb']
+    thick = lambda nvi, nen: {'vi': f'Trong hình, độ dày của {nvi} chỉ là gần đúng.', 'en': f'In this view, the thickness of {nen} is approximate.'}
+    septum = {'vi': 'Trong hình, vị trí và độ dày của vách chỉ là gần đúng.', 'en': 'In this view, the position and the thickness of the septum are approximate.'}
+    vessel = {'vi': 'Trong hình, mặt cắt của mạch máu được vẽ thành hình bầu dục; viền sẫm quanh nó là thành mạch, độ dày chỉ là gần đúng.',
+              'en': "In this view the vessel's cut face is drawn as an oval; the darker rim round it is its wall, whose thickness is approximate."}
+    nerve = {'vi': 'Trong hình, mặt cắt của thần kinh được vẽ thành hình bầu dục; viền sẫm quanh nó là lớp vỏ bọc thần kinh, độ dày chỉ là gần đúng.',
+             'en': "In this view the nerve's cut face is drawn as an oval; the darker rim round it is its sheath, whose thickness is approximate."}
+    muscle = {'vi': 'Trong hình, các ô trên mặt cắt là các bó cơ, viền nhạt quanh cơ là màng ngoài cơ; kích thước và hình dạng của các bó cơ chỉ là gần đúng.',
+              'en': 'In this view the cells on the cut face are the bundles of the muscle and the pale rim round it is its epimysium; the size and shape of the bundles are approximate.'}
+    tendon = {'vi': 'Ở mức này lát cắt chỉ gặp gân của cơ, nên mặt cắt có màu nhạt.', 'en': 'At this level the slice meets only the tendon of the muscle, so its cut face is pale.'}
+    bone = {'vi': 'Trong hình, vòng xương là lớp xương đặc của thân xương, cắt ngang.', 'en': 'In this view the ring of bone is the compact bone of the shaft, cut across.'}
+    own = {
+        'bc_crural_fascia': thick('mạc', 'the fascia'),
+        'bc_anterior_intermuscular_septum_leg': septum, 'bc_posterior_intermuscular_septum_leg': septum,
+        'bc_transverse_intermuscular_septum_leg': {'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, nó được vẽ nối vào vách gian cơ sau cẳng chân.',
+                                                   'en': 'In this view, the position and the thickness of this fascia are approximate; on the side of the fibula it is drawn joining the posterior intermuscular septum.'},
+        'bc_loose_connective_tissue': {'vi': 'Trong hình, mô này lấp chỗ trống giữa các cơ và quanh các mạch máu, thần kinh nằm sâu; hình dạng của nó chỉ là gần đúng.',
+                                       'en': 'In this view it fills the room between the muscles and round the deep vessels and nerves; its shape is approximate.'},
+        'bc_subcutaneous_tissue': {'vi': 'Trong hình, độ dày của lớp này chỉ là gần đúng; các ô trên mặt cắt là các tiểu thùy mỡ, kích thước và hình dạng của chúng cũng chỉ là gần đúng.',
+                                   'en': 'In this view, the thickness of this layer is approximate; the cells on the cut face are lobules of fat, whose size and shape are approximate too.'},
+        'bc_skin': thick('da', 'the skin'),
+        'bc_epimysium': thick('màng', 'the sheath'),
+        'bc_perimysium': {'vi': 'Trong hình, độ dày của màng chỉ là gần đúng. Quanh bó cơ được vẽ kéo ra khỏi mặt cắt, màng này làm thành một ống bọc.',
+                          'en': 'In this view, the thickness of the sheath is approximate. Round the bundle that is drawn pulled out of the cut it forms a sleeve.'},
+        'bc_muscle_fascicle': {'vi': 'Trong hình, kích thước và hình dạng của các bó cơ chỉ là gần đúng. Một bó cơ được vẽ kéo ra khỏi mặt cắt để thấy các sợi cơ của nó.',
+                               'en': 'In this view, the size and shape of the bundles are approximate. One bundle is drawn pulled out of the cut so that its fibres can be seen.'},
+        'bc_muscle_fibre': {'vi': 'Hình cho thấy các sợi cơ của bó cơ được kéo ra; một sợi được vẽ kéo ra thêm. Hình dạng của các sợi cơ chỉ là gần đúng.',
+                            'en': 'The view shows the fibres of the bundle that is pulled out; one fibre is drawn pulled out further. The shape of the fibres is approximate.'},
+        'bc_endomysium': {'vi': 'Trong hình, màng này được tô ở bó cơ được kéo ra và quanh sợi cơ được kéo ra thêm; độ dày của màng chỉ là gần đúng.',
+                          'en': 'In this view it is shown in the bundle that is pulled out and round the fibre that is pulled out further; its thickness is approximate.'},
+        'lig.interosseous_membrane_leg': thick('màng', 'the membrane'), 'tibia': bone, 'fibula': bone,
+        **v.get('missed', {}),
+    }
+    kind = cid.split('.')[0]
+    note = own.get(cid) or (tendon if cid in v.get('tendon', ()) else {'muscle': muscle, 'artery': vessel, 'vein': vessel, 'nerve': nerve}.get(kind))
+    if cid in cuts:               # (a nerve of the skin has given off its branches: the slice meets each of them)
+        n = {2: ('hai', 'two'), 3: ('ba', 'three'), 4: ('bốn', 'four')}[cuts[cid]]
+        what = {'nerve': ('thần kinh', 'nerve'), 'artery': ('động mạch', 'artery'), 'vein': ('tĩnh mạch', 'vein')}[kind]
+        note = {'vi': f'Ở mức này lát cắt gặp {what[0]} ở {n[0]} chỗ, mỗi chỗ là một nhánh của nó. ' + note['vi'], 'en': f'At this level the slice meets the {what[1]} in {n[1]} places, each of them one of its branches. ' + note['en']}
+    where = {q: v['where'][q] % f'{times:g}'.replace('.', ',' if q == 'vi' else '.') for q in ('vi', 'en')}
+    return {q: (note[q] + ' ' if note else '') + where[q] for q in ('vi', 'en')}
+
+
 # parts best seen on the block's top face (the cross-section of the osteons)
 PROXIMAL_FRAME = []  # every picked part is framed whole (both ends of the femur where the part sits in both)
 TOP_VIEW = {'bc_osteon', 'bc_concentric_lamellae', 'bc_central_canal', 'bc_osteocyte', 'bc_interstitial_lamellae',
@@ -418,9 +516,9 @@ def main():
     R['facts'] += R4['facts']
     only_in = {f['id']: f['where'] for f in R4['facts']}
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
-    # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's and
-    # the teeth's, in the same way
-    for n in (5, 6, 7):
+    # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
+    # the teeth's and the limbs' cut across, in the same way
+    for n in (5, 6, 7, 8):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -466,9 +564,13 @@ HOME = {'bc_periosteum': 'bone_tissue', 'bc_red_marrow': 'bone_tissue'}
 def region(cfg, rep, facts, by_about):
     global SEC, LABEL, REGION_CARD
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
-    spine, tooth = cfg.get('spine'), cfg.get('tooth')
+    spine, tooth, limb = cfg.get('spine'), cfg.get('tooth'), cfg.get('limb')
     layer = 'skull' if tooth else LIGAMENTS.get(SEC) or (LIGAMENTS['cut_spine'] if spine else None)
-    if layer:                                    # (the parts of the ligament layer keep their own home)
+    if limb:                                     # (what the limb's layers own keeps its home there; the bone's marrow, the femur's view)
+        times = rep['full']['times']
+        home = lambda cid: 'bone_tissue' if cid in PARTS and PARTS[cid][6] != 'limb' else LIMB_HOME
+        note_of = lambda cid: limb_note(cid, cfg, times, rep['full'].get('cuts', {}))
+    elif layer:                                  # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
         home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' else SEC if cid == REGION_CARD else HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else layer
         if tooth:
@@ -476,11 +578,32 @@ def region(cfg, rep, facts, by_about):
         note_of = (lambda cid: spine_note(cid, cfg, times)) if spine else (lambda cid: tooth_note(cid, tooth, ids)) if tooth else patella_note
     else:
         home = lambda cid: 'bone_tissue' if cfg.get('shared') else HOME.get(cid, SEC)
-    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else TOOTH_GROUPS if tooth else []
+    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else TOOTH_GROUPS if tooth else limb['groups'] if limb else []
     ids = list(rep['full']['parts'])
     row_of = dict(PARTS)
-    lent = {}
-    if layer:
+    lent, lent_facts = {}, []
+    if limb:                                     # the parts of the limb's layers: their own cards and facts, their own colours
+        for pack in LIMB_LAYERS[limb['limb']]:
+            theirs = {c['id']: c for c in read('content', pack, 'cards.json')['cards']}
+            for q in read('models', pack, 'manifest.json')['parts']:
+                pid = re.sub(r'_[rl]$', '', q['id'])
+                if pid not in ids or pid in lent:
+                    continue
+                c = theirs[pid]
+                n = c['names']
+                if c['type'] == 'bone':          # (a bone's card lists the landmarks painted on it: here the bone is a part of the cut, with the same text)
+                    c = {'id': pid, 'type': 'part', 'names': {k: n[k] for k in ('vi', 'vi_alt', 'en', 'vi_draft')}, 'home': c['home'], 'also': [], 'text': c['text'],
+                         'facts': [f for rows in c['text'].values() for t in rows for f in t['facts_in_text']]}
+                lent[pid] = c
+                # (as in the limb's own view: in the natural look a bone in the tone of its compact bone and every muscle in the
+                # one muscle red; in the look that colours each part, each muscle in its own red)
+                nat = PARTS['bc_compact_bone'][4] if q['class'] == 'bone' else MUSCLE_RED if q.get('material') == 'muscle' else q.get('natural') or q['color']
+                row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], nat, q['color'], 'limb', n['vi_draft'])
+            lent_facts += read('content', pack, 'facts.json')['facts']
+        assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
+        for cid, _label, gids in groups_here:
+            assert cid != LIMB_TISSUE[0] or all(rep['full']['parts'][p]['pieces'] == ['piece'] for p in gids), 'the parts of the muscle tissue are those of the enlarged piece alone'
+    elif layer:
         lent = {c['id']: c for c in read('content', layer, 'cards.json')['cards'] if not tooth or c['id'] in SPACES}
         for pid, (nat, cod) in SPACES.items() if tooth else ():
             n = lent[pid]['names']               # (a landmark there, a part of the cut here)
@@ -511,7 +634,7 @@ def region(cfg, rep, facts, by_about):
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
-        if layer:
+        if layer or limb:
             note = note_of(cid)
         elif cfg.get('shared'):
             note = (SPONGY_RAY if cfg.get('ray') else SPONGY_HERE) if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
@@ -612,6 +735,9 @@ def region(cfg, rep, facts, by_about):
     if SEC == 'cut_patella':
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/patella_cut.py): the kneecap with the ends of the quadriceps tendon and of the patellar ligament, '
                          'cut lengthwise beside its ridge, and the kneecap cut across at about half its height.')
+    if limb:
+        m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/limb_cut.py): a slice across the limb, cut from the models of all its layers at one level and seen from below, '
+                         f'and a piece of the edge of one muscle with its bundles and fibres, drawn {rep["full"]["times"]:g} times larger than real.')
     if tooth:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/tooth_cut.py): a tooth in its socket with the jaw around it, cut lengthwise and drawn 4 times larger than real, '
                          'and the edge of the gum on the side of the cheek or the lip, drawn 16 times larger than real.')
@@ -626,7 +752,7 @@ def region(cfg, rep, facts, by_about):
     write({'version': 1, 'cards': cards}, 'content', SEC, 'cards.json')
     have_cards = {c['id'] for c in cards}
     told = {q for c in cards if c['id'] in lent for v in c['text'].values() for t in v for q in t['facts_in_text']}
-    write({'version': 1, 'facts': [f for f in facts if f['about'] in have_cards] + ([f for f in lent_facts if f['id'] in told] if layer else []), 'muscles': []}, 'content', SEC, 'facts.json')
+    write({'version': 1, 'facts': [f for f in facts if f['about'] in have_cards] + [f for f in lent_facts if f['id'] in told], 'muscles': []}, 'content', SEC, 'facts.json')
     write({'version': 1, 'about': 'No memory tips yet: only real, sourced tips are shown (owner, 2026-12-08).', 'parts': {}}, 'content', SEC, 'tips.json')
     write({'version': 1, 'item_names': {}, 'questions': questions}, 'content', SEC, 'questions.json')
     write({'version': 1, 'pack': SEC, 'entities': []}, 'content', SEC, 'entities.json')
@@ -680,7 +806,7 @@ def region(cfg, rep, facts, by_about):
     s = open(p, encoding='utf-8').read()
     mt = re.search(r'var REG = (\{.*?\}); // registry', s)
     reg = json.loads(mt.group(1))
-    entry = {'id': SEC, 'status': 'ready', 'cut_of': cfg['cut_of'], 'cut_home': cfg['home'], **({'moved_parts': cfg['moved']} if cfg.get('moved') else {}), 'label': LABEL, 'vi_draft': True, 'group': cfg['group'], 'layers': ['bone'],
+    entry = {'id': SEC, 'status': 'ready', 'cut_of': cfg['cut_of'], 'cut_home': cfg['home'], **({'cut_pick': True} if cfg.get('pick') else {}), **({'moved_parts': cfg['moved']} if cfg.get('moved') else {}), 'label': LABEL, 'vi_draft': True, 'group': cfg['group'], 'layers': ['bone'],
              'pack': f'content/{SEC}/pack.json', 'read': ['tree', 'tips', 'cards', 'facts', 'questions'],
              'features': ['review'], 'cases': ['review'], 'spread_off': True, 'select_focus': True,
              'view': {'focusFit': 'sphere', 'focusSphereFill': 0.6, 'focusMinRadius': 0.01, 'focusMinDistance': 0.05, 'minDistance': 0.03, 'focusMaxDistance': 2.4,
@@ -726,6 +852,18 @@ def region(cfg, rep, facts, by_about):
         room = 0.15 * (bx['whole'][4] - bx['whole'][1])
         near = [*np.maximum(np.subtract(tips['min'], room), bx['whole'][:3]).tolist(), *np.minimum(np.add(tips['max'], room), bx['whole'][3:]).tolist()]
         entry['view']['partBox']['bc_apical_foramen'] = np.round([*near[:2], max(near[2], -0.008), *near[3:]], 4).tolist()
+        entry['view']['focusSphereFill'] = 0.85
+    if limb:                      # (the same: the slice's parts on the slice, the enlarged piece's on the piece, what both show on both)
+        bx = rep['full']['boxes']
+        both = [*np.minimum(bx['slice'], bx['piece'])[:3].tolist(), *np.maximum(bx['slice'], bx['piece'])[3:].tolist()]
+        entry['view']['partBox'] = {p: both if len(rep['full']['parts'][p]['pieces']) > 1 else bx[rep['full']['parts'][p]['pieces'][0]] for p in ids}
+        # (a vessel, a nerve or a tendon is a few mm across: framed with what lies round it, three times closer than the whole
+        # slice; a nerve of the skin that is cut in several places, on its trunk)
+        for q in ids:
+            b = rep['full']['parts'][q]['bbox']
+            b = rep['full']['spots'].get(q) or ([*b['min'][:2], *b['max'][:2]] if rep['full']['parts'][q]['pieces'] == ['slice'] and max(b['max'][i] - b['min'][i] for i in (0, 1)) < 0.012 else None)
+            if b:
+                entry['view']['partBox'][q] = np.round([*np.maximum(np.subtract(b[:2], 0.016), bx['slice'][:2]), bx['slice'][2], *np.minimum(np.add(b[2:], 0.016), bx['slice'][3:5]), bx['slice'][5]], 4).tolist()
         entry['view']['focusSphereFill'] = 0.85
     regs = [r for r in reg['regions'] if r['id'] != SEC] + [entry]
     reg['regions'] = regs
