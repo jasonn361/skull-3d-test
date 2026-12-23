@@ -411,7 +411,7 @@ def sunk(m, faces, room, clear):
 
 
 NAMES = {'disc': 'bc_manubriosternal_fibrocartilage', 'upper': 'bc_articular_cartilage', 'lower': 'bc_articular_cartilage', 'plates': 'bc_articular_cartilage',
-         'xiphisternal': 'bc_xiphisternal_cartilage', 'lining': 'bc_costal_notch_cartilage', 'cavity': 'bc_sternocostal_cavity', 'ligament': 'lig.intra_articular_sternocostal',
+         'xiphisternal': 'bc_xiphisternal_cartilage', 'lining': 'cart.costal_notches', 'cavity': 'bc_sternocostal_cavity', 'ligament': 'lig.intra_articular_sternocostal',
          **{k: 'bc_compact_bone' for k in STERNUM}, **{i: CARTILAGE % i for i in range(1, 8)}}
 
 
@@ -500,7 +500,7 @@ def skins_of(lv, kind):
         notch = Laid(*X['manubrium'], painted('manubrium.clavicular_notch', 'manubrium'), lambda d: sheet(d, CLAVICULAR, 0.03 * MM + 0.3 * lv['astray']), h)
         _SKINS[h] = notch, capsule
     notch, capsule = _SKINS[h]
-    return {'bc_clavicular_notch_cartilage': [notch], **({'bc_sternocostal_capsule': capsule} if kind == 'front' else {})}
+    return {'cart.clavicular_notch': [notch], **({'bc_sternocostal_capsule': capsule} if kind == 'front' else {})}
 
 
 def edges(room, window, thick, deep, sp, st, tol, rng):

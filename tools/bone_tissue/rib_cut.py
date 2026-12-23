@@ -360,7 +360,7 @@ class Rib:
         return float(cost[i]), out
 
 
-CARTILAGES = {'head': 'bc_rib_head_cartilage', 'tubercle': 'bc_rib_tubercle_cartilage'}
+CARTILAGES = {'head': 'cart.heads_of_ribs', 'tubercle': 'cart.tubercles_of_ribs'}
 
 
 def spongy(room, sp, st, rng):

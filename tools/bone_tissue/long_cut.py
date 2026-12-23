@@ -547,7 +547,7 @@ def _radius_setup(c):
     c['y_p'], c['y_d'] = c['L'] - 0.0067, 0.0130
 
 
-RADIUS = {'limb': 'upper', 'gap': 0.06, 'window': ('bottom', 0.06, 3.0), 'piece_x': 0.15, 'setup': _radius_setup, 'thick': lambda y, up: 0.0010,
+RADIUS = {'limb': 'upper', 'gap': 0.06, 'window': ('bottom', 0.06, 3.0), 'piece_x': 0.15, 'setup': _radius_setup, 'thick': lambda y, up: 0.0010 if y > 0.5 else 0.0007,      # (thinner at the wrist)
           # upper: 5.5 mm under the head's surface; lower: 11 mm above the styloid process' tip, 3.5 mm above the ulnar side
           'elines': lambda c: [_scar(c, 'top', [(0.02, 0.0076), (0.5, 0.0068), (0.98, 0.0058)], MEDIAL),
                                _scar(c, 'bottom', [(0.02, 0.0118), (0.27, 0.0122), (0.5, 0.0129), (0.76, 0.0138), (0.98, 0.0144)], MEDIAL)],

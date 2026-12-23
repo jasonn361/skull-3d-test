@@ -4616,21 +4616,21 @@
  },
  "cut_radius": {
   "low": {
-   "bytes": 154408,
+   "bytes": 154328,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 1115,
-     "vertices": 2023,
+     "triangles": 1106,
+     "vertices": 2014,
      "bbox": {
       "min": [
-       -0.015557,
-       -0.000304,
+       -0.012967,
+       0.000772,
        -0.019014
       ],
       "max": [
-       0.200422,
+       0.200006,
        0.246854,
-       0.013844
+       0.0
       ]
      },
      "pieces": [
@@ -4640,18 +4640,18 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 1508,
-     "vertices": 2180,
+     "triangles": 1511,
+     "vertices": 2183,
      "bbox": {
       "min": [
-       -0.015557,
+       -0.015505,
        -0.000304,
        -0.036635
       ],
       "max": [
        0.198931,
-       0.246214,
-       0.013844
+       0.234912,
+       1.2e-05
       ]
      },
      "pieces": [
@@ -4665,14 +4665,14 @@
      "vertices": 4061,
      "bbox": {
       "min": [
-       -0.015207,
+       -0.015155,
        0.0,
        -0.035686
       ],
       "max": [
        0.198274,
        0.245882,
-       0.013511
+       0.0
       ]
      },
      "pieces": [
@@ -4884,28 +4884,28 @@
     0.1035,
     0.0333,
     -0.0366,
-    0.2004,
+    0.2,
     0.2144,
     0.0
    ],
-   "triangles": 19161
+   "triangles": 19155
   },
   "medium": {
-   "bytes": 180072,
+   "bytes": 180096,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 1217,
-     "vertices": 2194,
+     "triangles": 1215,
+     "vertices": 2192,
      "bbox": {
       "min": [
-       -0.015557,
-       -0.000304,
+       -0.012967,
+       0.000772,
        -0.019014
       ],
       "max": [
-       0.200422,
+       0.200006,
        0.246854,
-       0.013844
+       0.0
       ]
      },
      "pieces": [
@@ -4919,14 +4919,14 @@
      "vertices": 2358,
      "bbox": {
       "min": [
-       -0.015557,
+       -0.015505,
        -0.000304,
        -0.036635
       ],
       "max": [
        0.198931,
-       0.246214,
-       0.013844
+       0.234912,
+       1.2e-05
       ]
      },
      "pieces": [
@@ -4940,14 +4940,14 @@
      "vertices": 4486,
      "bbox": {
       "min": [
-       -0.015207,
+       -0.015155,
        0.0,
        -0.035686
       ],
       "max": [
        0.198274,
        0.245882,
-       0.013511
+       0.0
       ]
      },
      "pieces": [
@@ -5159,28 +5159,28 @@
     0.1035,
     0.0333,
     -0.0366,
-    0.2004,
+    0.2,
     0.2144,
     0.0
    ],
-   "triangles": 23557
+   "triangles": 23555
   },
   "full": {
-   "bytes": 225508,
+   "bytes": 225472,
    "parts": {
     "bc_articular_cartilage": {
-     "triangles": 1324,
-     "vertices": 2358,
+     "triangles": 1323,
+     "vertices": 2357,
      "bbox": {
       "min": [
-       -0.015557,
-       -0.000304,
+       -0.012967,
+       0.000772,
        -0.019014
       ],
       "max": [
-       0.200422,
+       0.200006,
        0.246854,
-       0.013844
+       0.0
       ]
      },
      "pieces": [
@@ -5190,18 +5190,18 @@
      ]
     },
     "bc_periosteum": {
-     "triangles": 1734,
-     "vertices": 2525,
+     "triangles": 1732,
+     "vertices": 2523,
      "bbox": {
       "min": [
-       -0.015557,
+       -0.015505,
        -0.000304,
        -0.036635
       ],
       "max": [
        0.198931,
-       0.246214,
-       0.013844
+       0.234912,
+       1.2e-05
       ]
      },
      "pieces": [
@@ -5215,14 +5215,14 @@
      "vertices": 5072,
      "bbox": {
       "min": [
-       -0.015207,
+       -0.015155,
        0.0,
        -0.035686
       ],
       "max": [
        0.198274,
        0.245882,
-       0.013511
+       0.0
       ]
      },
      "pieces": [
@@ -5434,11 +5434,11 @@
     0.1035,
     0.0333,
     -0.0366,
-    0.2004,
+    0.2,
     0.2144,
     0.0
    ],
-   "triangles": 30326
+   "triangles": 30323
   }
  },
  "cut_ulna": {
@@ -37710,20 +37710,20 @@
  },
  "cut_patella": {
   "low": {
-   "bytes": 121124,
+   "bytes": 130644,
    "parts": {
     "bc_compact_bone": {
      "triangles": 4506,
      "vertices": 4623,
      "bbox": {
       "min": [
-       -0.036585,
-       -0.021444,
+       -0.038311,
+       -0.020417,
        -0.02612
       ],
       "max": [
-       0.037761,
-       0.019889,
+       0.038901,
+       0.020916,
        0.0
       ]
      },
@@ -37737,13 +37737,13 @@
      "vertices": 7314,
      "bbox": {
       "min": [
-       -0.031926,
-       -0.017482,
+       -0.033651,
+       -0.016455,
        -0.0008
       ],
       "max": [
-       0.034732,
-       0.016973,
+       0.035872,
+       0.018,
        0.0
       ]
      },
@@ -37757,13 +37757,13 @@
      "vertices": 1548,
      "bbox": {
       "min": [
-       -0.032254,
-       -0.018071,
+       -0.033979,
+       -0.017045,
        -0.0006
       ],
       "max": [
-       0.036486,
-       0.017223,
+       0.037625,
+       0.01825,
        -0.0006
       ]
      },
@@ -37772,18 +37772,18 @@
       "half"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.patella": {
      "triangles": 1225,
      "vertices": 3006,
      "bbox": {
       "min": [
-       -0.028075,
+       -0.029801,
        -0.012736,
        -0.025833
       ],
       "max": [
-       0.037474,
-       0.020184,
+       0.038614,
+       0.021211,
        0.0
       ]
      },
@@ -37792,18 +37792,18 @@
       "half"
      ]
     },
-    "bc_quadriceps_tendon": {
-     "triangles": 3136,
-     "vertices": 4920,
+    "muscle.quadriceps_tendon": {
+     "triangles": 4765,
+     "vertices": 8727,
      "bbox": {
       "min": [
-       -0.038008,
-       -0.021876,
-       -0.025177
+       -0.039295,
+       -0.020849,
+       -0.0277
       ],
       "max": [
-       0.036818,
-       0.032955,
+       0.037957,
+       0.033982,
        0.0
       ]
      },
@@ -37817,13 +37817,13 @@
      "vertices": 2123,
      "bbox": {
       "min": [
-       -0.036336,
-       -0.036045,
+       -0.038062,
+       -0.035018,
        -0.022464
       ],
       "max": [
-       -0.017358,
-       0.001929,
+       -0.019083,
+       0.002956,
        0.0
       ]
      },
@@ -37834,39 +37834,39 @@
    },
    "boxes": {
     "half": [
-     -0.038,
-     -0.036,
-     -0.0261,
-     -0.0116,
-     0.033,
+     -0.0393,
+     -0.035,
+     -0.0277,
+     -0.0119,
+     0.034,
      0.0
     ],
     "across": [
-     -0.006,
+     -0.0049,
      -0.0127,
      -0.0238,
-     0.0378,
+     0.0389,
      0.0124,
      0.0
     ]
    },
-   "triangles": 17454
+   "triangles": 19083
   },
   "medium": {
-   "bytes": 191004,
+   "bytes": 206764,
    "parts": {
     "bc_compact_bone": {
      "triangles": 9136,
      "vertices": 8597,
      "bbox": {
       "min": [
-       -0.036626,
-       -0.021529,
+       -0.038352,
+       -0.020503,
        -0.026151
       ],
       "max": [
-       0.037792,
-       0.019918,
+       0.038932,
+       0.020945,
        0.0
       ]
      },
@@ -37880,13 +37880,13 @@
      "vertices": 10278,
      "bbox": {
       "min": [
-       -0.031957,
-       -0.017862,
+       -0.033682,
+       -0.016836,
        -0.0008
       ],
       "max": [
-       0.035519,
-       0.017035,
+       0.036659,
+       0.018062,
        0.0
       ]
      },
@@ -37900,13 +37900,13 @@
      "vertices": 2873,
      "bbox": {
       "min": [
-       -0.032193,
-       -0.018018,
+       -0.033918,
+       -0.016992,
        -0.0006
       ],
       "max": [
-       0.036599,
-       0.017228,
+       0.037739,
+       0.018254,
        -0.0006
       ]
      },
@@ -37915,18 +37915,18 @@
       "half"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.patella": {
      "triangles": 2597,
      "vertices": 6688,
      "bbox": {
       "min": [
-       -0.028024,
+       -0.029749,
        -0.012752,
        -0.02597
       ],
       "max": [
-       0.037611,
-       0.020191,
+       0.038751,
+       0.021218,
        0.0
       ]
      },
@@ -37935,18 +37935,18 @@
       "half"
      ]
     },
-    "bc_quadriceps_tendon": {
-     "triangles": 5368,
-     "vertices": 8752,
+    "muscle.quadriceps_tendon": {
+     "triangles": 8236,
+     "vertices": 15902,
      "bbox": {
       "min": [
-       -0.03778,
-       -0.021806,
-       -0.025087
+       -0.039349,
+       -0.020779,
+       -0.0277
       ],
       "max": [
-       0.036728,
-       0.032955,
+       0.037867,
+       0.033982,
        0.0
       ]
      },
@@ -37960,13 +37960,13 @@
      "vertices": 3849,
      "bbox": {
       "min": [
-       -0.025812,
-       -0.036045,
+       -0.027538,
+       -0.035018,
        -0.022464
       ],
       "max": [
-       -0.017358,
-       -0.009297,
+       -0.019083,
+       -0.008271,
        0.0
       ]
      },
@@ -37977,39 +37977,39 @@
    },
    "boxes": {
     "half": [
-     -0.0378,
-     -0.036,
-     -0.0262,
-     -0.0116,
-     0.033,
+     -0.0393,
+     -0.035,
+     -0.0277,
+     -0.0119,
+     0.034,
      0.0
     ],
     "across": [
-     -0.0061,
+     -0.0049,
      -0.0128,
      -0.0238,
-     0.0378,
+     0.0389,
      0.0124,
      0.0
     ]
    },
-   "triangles": 29957
+   "triangles": 32825
   },
   "full": {
-   "bytes": 338192,
+   "bytes": 385612,
    "parts": {
     "bc_compact_bone": {
      "triangles": 20833,
      "vertices": 18892,
      "bbox": {
       "min": [
-       -0.036622,
-       -0.021557,
+       -0.038348,
+       -0.02053,
        -0.026159
       ],
       "max": [
-       0.037799,
-       0.019979,
+       0.038939,
+       0.021006,
        0.0
       ]
      },
@@ -38023,13 +38023,13 @@
      "vertices": 15936,
      "bbox": {
       "min": [
-       -0.032061,
-       -0.017551,
+       -0.033786,
+       -0.016524,
        -0.0008
       ],
       "max": [
-       0.036497,
-       0.017103,
+       0.037636,
+       0.01813,
        0.0
       ]
      },
@@ -38043,13 +38043,13 @@
      "vertices": 3898,
      "bbox": {
       "min": [
-       -0.032159,
-       -0.018001,
+       -0.033885,
+       -0.016975,
        -0.0006
       ],
       "max": [
-       0.036593,
-       0.017201,
+       0.037732,
+       0.018227,
        -0.0006
       ]
      },
@@ -38058,18 +38058,18 @@
       "half"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.patella": {
      "triangles": 6638,
      "vertices": 16370,
      "bbox": {
       "min": [
-       -0.028023,
+       -0.029748,
        -0.012809,
        -0.025934
       ],
       "max": [
-       0.037575,
-       0.020216,
+       0.038715,
+       0.021243,
        0.0
       ]
      },
@@ -38078,18 +38078,18 @@
       "half"
      ]
     },
-    "bc_quadriceps_tendon": {
-     "triangles": 9351,
-     "vertices": 18587,
+    "muscle.quadriceps_tendon": {
+     "triangles": 18439,
+     "vertices": 39666,
      "bbox": {
       "min": [
-       -0.037799,
-       -0.021938,
-       -0.024543
+       -0.039346,
+       -0.020911,
+       -0.027778
       ],
       "max": [
-       0.036145,
-       0.032955,
+       0.037284,
+       0.033982,
        0.0
       ]
      },
@@ -38103,13 +38103,13 @@
      "vertices": 9109,
      "bbox": {
       "min": [
-       -0.025817,
-       -0.036045,
+       -0.027543,
+       -0.035018,
        -0.022464
       ],
       "max": [
-       -0.017352,
-       -0.009297,
+       -0.019078,
+       -0.008271,
        0.0
       ]
      },
@@ -38120,23 +38120,23 @@
    },
    "boxes": {
     "half": [
-     -0.0378,
-     -0.036,
-     -0.0262,
-     -0.0115,
-     0.033,
+     -0.0393,
+     -0.035,
+     -0.0278,
+     -0.0119,
+     0.034,
      0.0
     ],
     "across": [
-     -0.006,
+     -0.0049,
      -0.0128,
      -0.0239,
-     0.0378,
+     0.0389,
      0.0124,
      0.0
     ]
    },
-   "triangles": 57617
+   "triangles": 66705
   }
  },
  "cut_tooth_46": {
@@ -66187,7 +66187,7 @@
  },
  "cut_sternum": {
   "low": {
-   "bytes": 903424,
+   "bytes": 903384,
    "parts": {
     "manubrium": {
      "triangles": 96,
@@ -66508,7 +66508,7 @@
       "frontal"
      ]
     },
-    "bc_costal_notch_cartilage": {
+    "cart.costal_notches": {
      "triangles": 2178,
      "vertices": 3325,
      "bbox": {
@@ -66588,7 +66588,7 @@
       "joint"
      ]
     },
-    "bc_clavicular_notch_cartilage": {
+    "cart.clavicular_notch": {
      "triangles": 547,
      "vertices": 2239,
      "bbox": {
@@ -66647,7 +66647,7 @@
    "triangles": 113105
   },
   "medium": {
-   "bytes": 1281756,
+   "bytes": 1281716,
    "parts": {
     "manubrium": {
      "triangles": 120,
@@ -66968,7 +66968,7 @@
       "frontal"
      ]
     },
-    "bc_costal_notch_cartilage": {
+    "cart.costal_notches": {
      "triangles": 2516,
      "vertices": 3726,
      "bbox": {
@@ -67048,7 +67048,7 @@
       "joint"
      ]
     },
-    "bc_clavicular_notch_cartilage": {
+    "cart.clavicular_notch": {
      "triangles": 910,
      "vertices": 3968,
      "bbox": {
@@ -67107,7 +67107,7 @@
    "triangles": 163781
   },
   "full": {
-   "bytes": 1666212,
+   "bytes": 1666172,
    "parts": {
     "manubrium": {
      "triangles": 144,
@@ -67428,7 +67428,7 @@
       "frontal"
      ]
     },
-    "bc_costal_notch_cartilage": {
+    "cart.costal_notches": {
      "triangles": 3576,
      "vertices": 4792,
      "bbox": {
@@ -67508,7 +67508,7 @@
       "joint"
      ]
     },
-    "bc_clavicular_notch_cartilage": {
+    "cart.clavicular_notch": {
      "triangles": 1611,
      "vertices": 6857,
      "bbox": {
@@ -67569,7 +67569,7 @@
  },
  "cut_rib_6": {
   "low": {
-   "bytes": 319044,
+   "bytes": 319028,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7849,
@@ -67769,7 +67769,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 233,
      "vertices": 1178,
      "bbox": {
@@ -67788,7 +67788,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 96,
      "vertices": 990,
      "bbox": {
@@ -67836,12 +67836,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.567,
      0.188,
      -0.802
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.551,
      -0.443,
      -0.707
@@ -67850,7 +67850,7 @@
    "triangles": 44559
   },
   "medium": {
-   "bytes": 402436,
+   "bytes": 402420,
    "parts": {
     "bc_compact_bone": {
      "triangles": 9386,
@@ -68050,7 +68050,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 350,
      "vertices": 2112,
      "bbox": {
@@ -68069,7 +68069,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 175,
      "vertices": 1836,
      "bbox": {
@@ -68117,12 +68117,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.567,
      0.188,
      -0.802
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.551,
      -0.443,
      -0.707
@@ -68131,7 +68131,7 @@
    "triangles": 55687
   },
   "full": {
-   "bytes": 516512,
+   "bytes": 516496,
    "parts": {
     "bc_compact_bone": {
      "triangles": 12918,
@@ -68331,7 +68331,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 540,
      "vertices": 4584,
      "bbox": {
@@ -68350,7 +68350,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 266,
      "vertices": 4026,
      "bbox": {
@@ -68398,12 +68398,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.567,
      0.188,
      -0.802
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.551,
      -0.443,
      -0.707
@@ -68414,7 +68414,7 @@
  },
  "cut_rib_1": {
   "low": {
-   "bytes": 215240,
+   "bytes": 215220,
    "parts": {
     "bc_compact_bone": {
      "triangles": 4224,
@@ -68538,7 +68538,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 111,
      "vertices": 544,
      "bbox": {
@@ -68557,7 +68557,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 84,
      "vertices": 553,
      "bbox": {
@@ -68605,12 +68605,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.671,
      -0.224,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      0.039,
      -0.498,
      -0.866
@@ -68619,7 +68619,7 @@
    "triangles": 28997
   },
   "medium": {
-   "bytes": 272080,
+   "bytes": 272064,
    "parts": {
     "bc_compact_bone": {
      "triangles": 4778,
@@ -68743,7 +68743,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 206,
      "vertices": 1118,
      "bbox": {
@@ -68762,7 +68762,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 115,
      "vertices": 987,
      "bbox": {
@@ -68810,12 +68810,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.671,
      -0.224,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      0.039,
      -0.498,
      -0.866
@@ -68824,7 +68824,7 @@
    "triangles": 35921
   },
   "full": {
-   "bytes": 343684,
+   "bytes": 343664,
    "parts": {
     "bc_compact_bone": {
      "triangles": 6403,
@@ -68948,7 +68948,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 284,
      "vertices": 2125,
      "bbox": {
@@ -68967,7 +68967,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 166,
      "vertices": 1940,
      "bbox": {
@@ -69015,12 +69015,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.671,
      -0.224,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      0.039,
      -0.498,
      -0.866
@@ -69031,7 +69031,7 @@
  },
  "cut_rib_2": {
   "low": {
-   "bytes": 267568,
+   "bytes": 267552,
    "parts": {
     "bc_compact_bone": {
      "triangles": 5771,
@@ -69155,7 +69155,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 82,
      "vertices": 715,
      "bbox": {
@@ -69174,7 +69174,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 94,
      "vertices": 726,
      "bbox": {
@@ -69222,12 +69222,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.705,
      0.053,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.394,
      -0.587,
      -0.707
@@ -69236,7 +69236,7 @@
    "triangles": 35346
   },
   "medium": {
-   "bytes": 350112,
+   "bytes": 350092,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7111,
@@ -69360,7 +69360,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 106,
      "vertices": 1340,
      "bbox": {
@@ -69379,7 +69379,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 145,
      "vertices": 1347,
      "bbox": {
@@ -69427,12 +69427,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.705,
      0.053,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.394,
      -0.587,
      -0.707
@@ -69441,7 +69441,7 @@
    "triangles": 45841
   },
   "full": {
-   "bytes": 446648,
+   "bytes": 446632,
    "parts": {
     "bc_compact_bone": {
      "triangles": 9602,
@@ -69565,7 +69565,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 215,
      "vertices": 2759,
      "bbox": {
@@ -69584,7 +69584,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 190,
      "vertices": 2657,
      "bbox": {
@@ -69632,12 +69632,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.705,
      0.053,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.394,
      -0.587,
      -0.707
@@ -69648,7 +69648,7 @@
  },
  "cut_rib_3": {
   "low": {
-   "bytes": 231468,
+   "bytes": 231452,
    "parts": {
     "bc_compact_bone": {
      "triangles": 6866,
@@ -69848,7 +69848,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 44,
      "vertices": 778,
      "bbox": {
@@ -69867,7 +69867,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 181,
      "vertices": 950,
      "bbox": {
@@ -69915,12 +69915,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.671,
      0.223,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.506,
      -0.493,
      -0.707
@@ -69929,7 +69929,7 @@
    "triangles": 30353
   },
   "medium": {
-   "bytes": 288652,
+   "bytes": 288632,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7916,
@@ -70129,7 +70129,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 70,
      "vertices": 1536,
      "bbox": {
@@ -70148,7 +70148,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 219,
      "vertices": 1643,
      "bbox": {
@@ -70196,12 +70196,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.671,
      0.223,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.506,
      -0.493,
      -0.707
@@ -70210,7 +70210,7 @@
    "triangles": 37643
   },
   "full": {
-   "bytes": 363300,
+   "bytes": 363284,
    "parts": {
     "bc_compact_bone": {
      "triangles": 10612,
@@ -70410,7 +70410,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 114,
      "vertices": 3163,
      "bbox": {
@@ -70429,7 +70429,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 261,
      "vertices": 3216,
      "bbox": {
@@ -70477,12 +70477,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.671,
      0.223,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.506,
      -0.493,
      -0.707
@@ -70493,7 +70493,7 @@
  },
  "cut_rib_4": {
   "low": {
-   "bytes": 269436,
+   "bytes": 269416,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7190,
@@ -70693,7 +70693,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 198,
      "vertices": 1049,
      "bbox": {
@@ -70712,7 +70712,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 64,
      "vertices": 827,
      "bbox": {
@@ -70760,12 +70760,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.638,
      0.305,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.609,
      -0.36,
      -0.707
@@ -70774,7 +70774,7 @@
    "triangles": 35523
   },
   "medium": {
-   "bytes": 342240,
+   "bytes": 342220,
    "parts": {
     "bc_compact_bone": {
      "triangles": 8533,
@@ -70974,7 +70974,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 214,
      "vertices": 1802,
      "bbox": {
@@ -70993,7 +70993,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 127,
      "vertices": 1577,
      "bbox": {
@@ -71041,12 +71041,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.638,
      0.305,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.609,
      -0.36,
      -0.707
@@ -71055,7 +71055,7 @@
    "triangles": 44623
   },
   "full": {
-   "bytes": 435312,
+   "bytes": 435296,
    "parts": {
     "bc_compact_bone": {
      "triangles": 11683,
@@ -71255,7 +71255,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 321,
      "vertices": 3803,
      "bbox": {
@@ -71274,7 +71274,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 191,
      "vertices": 3513,
      "bbox": {
@@ -71322,12 +71322,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.638,
      0.305,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.609,
      -0.36,
      -0.707
@@ -71338,7 +71338,7 @@
  },
  "cut_rib_5": {
   "low": {
-   "bytes": 277496,
+   "bytes": 277476,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7591,
@@ -71538,7 +71538,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 117,
      "vertices": 975,
      "bbox": {
@@ -71557,7 +71557,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 150,
      "vertices": 1015,
      "bbox": {
@@ -71605,12 +71605,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.617,
      0.346,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.465,
      -0.532,
      -0.707
@@ -71619,7 +71619,7 @@
    "triangles": 37920
   },
   "medium": {
-   "bytes": 347108,
+   "bytes": 347092,
    "parts": {
     "bc_compact_bone": {
      "triangles": 8588,
@@ -71819,7 +71819,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 170,
      "vertices": 1811,
      "bbox": {
@@ -71838,7 +71838,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 216,
      "vertices": 1784,
      "bbox": {
@@ -71886,12 +71886,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.617,
      0.346,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.465,
      -0.532,
      -0.707
@@ -71900,7 +71900,7 @@
    "triangles": 46529
   },
   "full": {
-   "bytes": 442428,
+   "bytes": 442408,
    "parts": {
     "bc_compact_bone": {
      "triangles": 12057,
@@ -72100,7 +72100,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 240,
      "vertices": 3965,
      "bbox": {
@@ -72119,7 +72119,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 309,
      "vertices": 3958,
      "bbox": {
@@ -72167,12 +72167,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.617,
      0.346,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.465,
      -0.532,
      -0.707
@@ -72183,7 +72183,7 @@
  },
  "cut_rib_7": {
   "low": {
-   "bytes": 384728,
+   "bytes": 384708,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7290,
@@ -72383,7 +72383,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 152,
      "vertices": 1019,
      "bbox": {
@@ -72402,7 +72402,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 60,
      "vertices": 971,
      "bbox": {
@@ -72450,12 +72450,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.639,
      0.303,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.39,
      0.098,
      -0.916
@@ -72464,7 +72464,7 @@
    "triangles": 60314
   },
   "medium": {
-   "bytes": 494336,
+   "bytes": 494320,
    "parts": {
     "bc_compact_bone": {
      "triangles": 8491,
@@ -72664,7 +72664,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 198,
      "vertices": 1832,
      "bbox": {
@@ -72683,7 +72683,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 99,
      "vertices": 1748,
      "bbox": {
@@ -72731,12 +72731,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.639,
      0.303,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.39,
      0.098,
      -0.916
@@ -72745,7 +72745,7 @@
    "triangles": 79696
   },
   "full": {
-   "bytes": 652276,
+   "bytes": 652256,
    "parts": {
     "bc_compact_bone": {
      "triangles": 12082,
@@ -72945,7 +72945,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 333,
      "vertices": 4230,
      "bbox": {
@@ -72964,7 +72964,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 147,
      "vertices": 3931,
      "bbox": {
@@ -73012,12 +73012,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.639,
      0.303,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.39,
      0.098,
      -0.916
@@ -73028,7 +73028,7 @@
  },
  "cut_rib_8": {
   "low": {
-   "bytes": 285996,
+   "bytes": 285976,
    "parts": {
     "bc_compact_bone": {
      "triangles": 6825,
@@ -73228,7 +73228,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 157,
      "vertices": 936,
      "bbox": {
@@ -73247,7 +73247,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 66,
      "vertices": 864,
      "bbox": {
@@ -73295,12 +73295,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.521,
      0.478,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.251,
      0.342,
      -0.905
@@ -73309,7 +73309,7 @@
    "triangles": 40469
   },
   "medium": {
-   "bytes": 355096,
+   "bytes": 355076,
    "parts": {
     "bc_compact_bone": {
      "triangles": 8109,
@@ -73509,7 +73509,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 225,
      "vertices": 1780,
      "bbox": {
@@ -73528,7 +73528,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 126,
      "vertices": 1594,
      "bbox": {
@@ -73576,12 +73576,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.521,
      0.478,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.251,
      0.342,
      -0.905
@@ -73590,7 +73590,7 @@
    "triangles": 49976
   },
   "full": {
-   "bytes": 455800,
+   "bytes": 455784,
    "parts": {
     "bc_compact_bone": {
      "triangles": 11421,
@@ -73790,7 +73790,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 324,
      "vertices": 3833,
      "bbox": {
@@ -73809,7 +73809,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 179,
      "vertices": 3565,
      "bbox": {
@@ -73857,12 +73857,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.521,
      0.478,
      -0.707
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.251,
      0.342,
      -0.905
@@ -73873,7 +73873,7 @@
  },
  "cut_rib_9": {
   "low": {
-   "bytes": 285584,
+   "bytes": 285564,
    "parts": {
     "bc_compact_bone": {
      "triangles": 6323,
@@ -74073,7 +74073,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 278,
      "vertices": 1134,
      "bbox": {
@@ -74092,7 +74092,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 79,
      "vertices": 861,
      "bbox": {
@@ -74140,12 +74140,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.554,
      0.159,
      -0.817
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.284,
      0.108,
      -0.953
@@ -74154,7 +74154,7 @@
    "triangles": 41247
   },
   "medium": {
-   "bytes": 367564,
+   "bytes": 367544,
    "parts": {
     "bc_compact_bone": {
      "triangles": 7582,
@@ -74354,7 +74354,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 368,
      "vertices": 1971,
      "bbox": {
@@ -74373,7 +74373,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 144,
      "vertices": 1593,
      "bbox": {
@@ -74421,12 +74421,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.554,
      0.159,
      -0.817
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.284,
      0.108,
      -0.953
@@ -74435,7 +74435,7 @@
    "triangles": 54295
   },
   "full": {
-   "bytes": 474500,
+   "bytes": 474480,
    "parts": {
     "bc_compact_bone": {
      "triangles": 10788,
@@ -74635,7 +74635,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 545,
      "vertices": 3960,
      "bbox": {
@@ -74654,7 +74654,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 218,
      "vertices": 3376,
      "bbox": {
@@ -74702,12 +74702,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.554,
      0.159,
      -0.817
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.284,
      0.108,
      -0.953
@@ -74718,7 +74718,7 @@
  },
  "cut_rib_10": {
   "low": {
-   "bytes": 236596,
+   "bytes": 236580,
    "parts": {
     "bc_compact_bone": {
      "triangles": 5736,
@@ -74842,7 +74842,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 271,
      "vertices": 1024,
      "bbox": {
@@ -74861,7 +74861,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 33,
      "vertices": 684,
      "bbox": {
@@ -74909,12 +74909,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.582,
      0.252,
      -0.773
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.268,
      -0.388,
      -0.882
@@ -74923,7 +74923,7 @@
    "triangles": 35670
   },
   "medium": {
-   "bytes": 299200,
+   "bytes": 299184,
    "parts": {
     "bc_compact_bone": {
      "triangles": 6939,
@@ -75047,7 +75047,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 394,
      "vertices": 1802,
      "bbox": {
@@ -75066,7 +75066,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 70,
      "vertices": 1322,
      "bbox": {
@@ -75114,12 +75114,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.582,
      0.252,
      -0.773
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.268,
      -0.388,
      -0.882
@@ -75128,7 +75128,7 @@
    "triangles": 44698
   },
   "full": {
-   "bytes": 390240,
+   "bytes": 390220,
    "parts": {
     "bc_compact_bone": {
      "triangles": 9667,
@@ -75252,7 +75252,7 @@
       "joint"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 585,
      "vertices": 3484,
      "bbox": {
@@ -75271,7 +75271,7 @@
       "half"
      ]
     },
-    "bc_rib_tubercle_cartilage": {
+    "cart.tubercles_of_ribs": {
      "triangles": 111,
      "vertices": 2843,
      "bbox": {
@@ -75319,12 +75319,12 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.582,
      0.252,
      -0.773
     ],
-    "bc_rib_tubercle_cartilage": [
+    "cart.tubercles_of_ribs": [
      -0.268,
      -0.388,
      -0.882
@@ -75335,7 +75335,7 @@
  },
  "cut_rib_11": {
   "low": {
-   "bytes": 117240,
+   "bytes": 117232,
    "parts": {
     "bc_compact_bone": {
      "triangles": 3604,
@@ -75416,7 +75416,7 @@
       "across"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 227,
      "vertices": 816,
      "bbox": {
@@ -75456,7 +75456,7 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.373,
      0.601,
      -0.707
@@ -75465,7 +75465,7 @@
    "triangles": 14849
   },
   "medium": {
-   "bytes": 147596,
+   "bytes": 147588,
    "parts": {
     "bc_compact_bone": {
      "triangles": 4540,
@@ -75546,7 +75546,7 @@
       "across"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 297,
      "vertices": 1409,
      "bbox": {
@@ -75586,7 +75586,7 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.373,
      0.601,
      -0.707
@@ -75595,7 +75595,7 @@
    "triangles": 18584
   },
   "full": {
-   "bytes": 191344,
+   "bytes": 191336,
    "parts": {
     "bc_compact_bone": {
      "triangles": 6779,
@@ -75676,7 +75676,7 @@
       "across"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 445,
      "vertices": 2798,
      "bbox": {
@@ -75716,7 +75716,7 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.373,
      0.601,
      -0.707
@@ -75727,7 +75727,7 @@
  },
  "cut_rib_12": {
   "low": {
-   "bytes": 89976,
+   "bytes": 89968,
    "parts": {
     "bc_compact_bone": {
      "triangles": 2555,
@@ -75808,7 +75808,7 @@
       "across"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 274,
      "vertices": 801,
      "bbox": {
@@ -75848,7 +75848,7 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.53,
      0.327,
      -0.782
@@ -75857,7 +75857,7 @@
    "triangles": 11300
   },
   "medium": {
-   "bytes": 112048,
+   "bytes": 112036,
    "parts": {
     "bc_compact_bone": {
      "triangles": 3101,
@@ -75938,7 +75938,7 @@
       "across"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 447,
      "vertices": 1319,
      "bbox": {
@@ -75978,7 +75978,7 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.53,
      0.327,
      -0.782
@@ -75987,7 +75987,7 @@
    "triangles": 14076
   },
   "full": {
-   "bytes": 144352,
+   "bytes": 144344,
    "parts": {
     "bc_compact_bone": {
      "triangles": 4792,
@@ -76068,7 +76068,7 @@
       "across"
      ]
     },
-    "bc_rib_head_cartilage": {
+    "cart.heads_of_ribs": {
      "triangles": 663,
      "vertices": 2388,
      "bbox": {
@@ -76108,7 +76108,7 @@
    },
    "times": 4,
    "looks": {
-    "bc_rib_head_cartilage": [
+    "cart.heads_of_ribs": [
      -0.53,
      0.327,
      -0.782
@@ -76119,7 +76119,7 @@
  },
  "cut_scapula": {
   "low": {
-   "bytes": 220120,
+   "bytes": 220112,
    "parts": {
     "bc_compact_bone": {
      "triangles": 9266,
@@ -76203,7 +76203,7 @@
       "joint"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.glenoid_cavity": {
      "triangles": 2424,
      "vertices": 6834,
      "bbox": {
@@ -76276,7 +76276,7 @@
    "triangles": 32880
   },
   "medium": {
-   "bytes": 286368,
+   "bytes": 286360,
    "parts": {
     "bc_compact_bone": {
      "triangles": 13364,
@@ -76360,7 +76360,7 @@
       "joint"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.glenoid_cavity": {
      "triangles": 2907,
      "vertices": 11202,
      "bbox": {
@@ -76433,7 +76433,7 @@
    "triangles": 43155
   },
   "full": {
-   "bytes": 402760,
+   "bytes": 402748,
    "parts": {
     "bc_compact_bone": {
      "triangles": 23502,
@@ -76517,7 +76517,7 @@
       "joint"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.glenoid_cavity": {
      "triangles": 3715,
      "vertices": 20932,
      "bbox": {
@@ -76592,7 +76592,7 @@
  },
  "cut_hip_bone": {
   "low": {
-   "bytes": 425168,
+   "bytes": 425148,
    "parts": {
     "bc_compact_bone": {
      "triangles": 10771,
@@ -76676,7 +76676,7 @@
       "joint"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.acetabulum": {
      "triangles": 5937,
      "vertices": 14128,
      "bbox": {
@@ -76769,7 +76769,7 @@
    "triangles": 60729
   },
   "medium": {
-   "bytes": 578444,
+   "bytes": 578420,
    "parts": {
     "bc_compact_bone": {
      "triangles": 16155,
@@ -76853,7 +76853,7 @@
       "joint"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.acetabulum": {
      "triangles": 7438,
      "vertices": 21587,
      "bbox": {
@@ -76946,7 +76946,7 @@
    "triangles": 83115
   },
   "full": {
-   "bytes": 811792,
+   "bytes": 811768,
    "parts": {
     "bc_compact_bone": {
      "triangles": 31575,
@@ -77030,7 +77030,7 @@
       "joint"
      ]
     },
-    "bc_articular_cartilage": {
+    "cart.acetabulum": {
      "triangles": 10359,
      "vertices": 40627,
      "bbox": {
@@ -79029,11 +79029,11 @@
  },
  "cut_ankle": {
   "low": {
-   "bytes": 935136,
+   "bytes": 936524,
    "parts": {
     "tibia": {
-     "triangles": 20326,
-     "vertices": 27718,
+     "triangles": 20319,
+     "vertices": 27711,
      "bbox": {
       "min": [
        -0.06217,
@@ -79052,8 +79052,8 @@
      ]
     },
     "fibula": {
-     "triangles": 6704,
-     "vertices": 8527,
+     "triangles": 6702,
+     "vertices": 8525,
      "bbox": {
       "min": [
        -0.049182,
@@ -79072,8 +79072,8 @@
      ]
     },
     "talus": {
-     "triangles": 16060,
-     "vertices": 19926,
+     "triangles": 16058,
+     "vertices": 19924,
      "bbox": {
       "min": [
        -0.071889,
@@ -79092,8 +79092,8 @@
      ]
     },
     "calcaneus": {
-     "triangles": 21565,
-     "vertices": 26318,
+     "triangles": 21516,
+     "vertices": 26253,
      "bbox": {
       "min": [
        -0.06465,
@@ -79112,8 +79112,8 @@
      ]
     },
     "navicular": {
-     "triangles": 2666,
-     "vertices": 3355,
+     "triangles": 2630,
+     "vertices": 3317,
      "bbox": {
       "min": [
        -0.088482,
@@ -79131,8 +79131,8 @@
      ]
     },
     "cuboid": {
-     "triangles": 5061,
-     "vertices": 6178,
+     "triangles": 5054,
+     "vertices": 6164,
      "bbox": {
       "min": [
        -0.092581,
@@ -79150,8 +79150,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 660,
-     "vertices": 1008,
+     "triangles": 684,
+     "vertices": 1044,
      "bbox": {
       "min": [
        0.034215,
@@ -79207,8 +79207,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 14298,
-     "vertices": 27147,
+     "triangles": 14158,
+     "vertices": 26967,
      "bbox": {
       "min": [
        -0.093113,
@@ -79228,8 +79228,8 @@
      ]
     },
     "bc_talocrural_cavity": {
-     "triangles": 550,
-     "vertices": 564,
+     "triangles": 566,
+     "vertices": 580,
      "bbox": {
       "min": [
        -0.055895,
@@ -79269,11 +79269,11 @@
      ]
     },
     "bc_talocalcaneonavicular_cavity": {
-     "triangles": 214,
-     "vertices": 218,
+     "triangles": 220,
+     "vertices": 224,
      "bbox": {
       "min": [
-       -0.074032,
+       -0.074026,
        -0.01083,
        -0.00058
       ],
@@ -79308,12 +79308,12 @@
      ]
     },
     "bc_joint_capsules": {
-     "triangles": 1370,
-     "vertices": 2100,
+     "triangles": 1718,
+     "vertices": 2634,
      "bbox": {
       "min": [
-       -0.067732,
-       -0.033172,
+       -0.068122,
+       -0.033184,
        -0.011871
       ],
       "max": [
@@ -79366,12 +79366,12 @@
      ]
     },
     "lig.deltoid": {
-     "triangles": 1462,
-     "vertices": 2358,
+     "triangles": 1089,
+     "vertices": 1787,
      "bbox": {
       "min": [
        0.075815,
-       0.028791,
+       0.028792,
        -0.013438
       ],
       "max": [
@@ -79385,8 +79385,8 @@
      ]
     },
     "lig.interosseous_talocalcaneal": {
-     "triangles": 2221,
-     "vertices": 3249,
+     "triangles": 2405,
+     "vertices": 3519,
      "bbox": {
       "min": [
        -0.048877,
@@ -79424,8 +79424,8 @@
      ]
     },
     "lig.talonavicular": {
-     "triangles": 616,
-     "vertices": 980,
+     "triangles": 612,
+     "vertices": 974,
      "bbox": {
       "min": [
        -0.077415,
@@ -79443,18 +79443,18 @@
      ]
     },
     "lig.plantar_calcaneocuboid": {
-     "triangles": 659,
-     "vertices": 1062,
+     "triangles": 400,
+     "vertices": 662,
      "bbox": {
       "min": [
-       -0.063819,
-       -0.036308,
+       -0.063816,
+       -0.036305,
        -0.014383
       ],
       "max": [
-       -0.052017,
+       -0.051975,
        -0.0324,
-       -0.00609
+       -0.0061
       ]
      },
      "pieces": [
@@ -79462,8 +79462,8 @@
      ]
     },
     "lig.long_plantar": {
-     "triangles": 1838,
-     "vertices": 2529,
+     "triangles": 2037,
+     "vertices": 2826,
      "bbox": {
       "min": [
        -0.088732,
@@ -79472,7 +79472,7 @@
       ],
       "max": [
        -0.018813,
-       -0.035033,
+       -0.034989,
        -0.001291
       ]
      },
@@ -79508,14 +79508,14 @@
     ]
    },
    "times": 4,
-   "triangles": 118916
+   "triangles": 118814
   },
   "medium": {
-   "bytes": 1246120,
+   "bytes": 1247636,
    "parts": {
     "tibia": {
-     "triangles": 28529,
-     "vertices": 40232,
+     "triangles": 28504,
+     "vertices": 40213,
      "bbox": {
       "min": [
        -0.06217,
@@ -79534,8 +79534,8 @@
      ]
     },
     "fibula": {
-     "triangles": 9385,
-     "vertices": 12028,
+     "triangles": 9383,
+     "vertices": 12026,
      "bbox": {
       "min": [
        -0.049182,
@@ -79554,8 +79554,8 @@
      ]
     },
     "talus": {
-     "triangles": 23175,
-     "vertices": 27746,
+     "triangles": 23171,
+     "vertices": 27742,
      "bbox": {
       "min": [
        -0.071889,
@@ -79574,8 +79574,8 @@
      ]
     },
     "calcaneus": {
-     "triangles": 31804,
-     "vertices": 36958,
+     "triangles": 31769,
+     "vertices": 36911,
      "bbox": {
       "min": [
        -0.064692,
@@ -79594,8 +79594,8 @@
      ]
     },
     "navicular": {
-     "triangles": 3626,
-     "vertices": 4506,
+     "triangles": 3582,
+     "vertices": 4462,
      "bbox": {
       "min": [
        -0.088492,
@@ -79613,8 +79613,8 @@
      ]
     },
     "cuboid": {
-     "triangles": 7139,
-     "vertices": 8379,
+     "triangles": 7121,
+     "vertices": 8359,
      "bbox": {
       "min": [
        -0.092581,
@@ -79632,8 +79632,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 712,
-     "vertices": 1086,
+     "triangles": 732,
+     "vertices": 1116,
      "bbox": {
       "min": [
        0.034215,
@@ -79689,8 +79689,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 20066,
-     "vertices": 40167,
+     "triangles": 19935,
+     "vertices": 39986,
      "bbox": {
       "min": [
        -0.093113,
@@ -79710,8 +79710,8 @@
      ]
     },
     "bc_talocrural_cavity": {
-     "triangles": 728,
-     "vertices": 680,
+     "triangles": 738,
+     "vertices": 690,
      "bbox": {
       "min": [
        -0.055895,
@@ -79731,8 +79731,8 @@
      ]
     },
     "bc_talocalcaneal_cavity": {
-     "triangles": 200,
-     "vertices": 192,
+     "triangles": 198,
+     "vertices": 190,
      "bbox": {
       "min": [
        -0.039917,
@@ -79751,11 +79751,11 @@
      ]
     },
     "bc_talocalcaneonavicular_cavity": {
-     "triangles": 246,
-     "vertices": 246,
+     "triangles": 258,
+     "vertices": 258,
      "bbox": {
       "min": [
-       -0.07405,
+       -0.074046,
        -0.01083,
        -0.00058
       ],
@@ -79790,12 +79790,12 @@
      ]
     },
     "bc_joint_capsules": {
-     "triangles": 1426,
-     "vertices": 2180,
+     "triangles": 1786,
+     "vertices": 2742,
      "bbox": {
       "min": [
-       -0.067732,
-       -0.033172,
+       -0.068122,
+       -0.033184,
        -0.011871
       ],
       "max": [
@@ -79848,12 +79848,12 @@
      ]
     },
     "lig.deltoid": {
-     "triangles": 1482,
-     "vertices": 2388,
+     "triangles": 1101,
+     "vertices": 1805,
      "bbox": {
       "min": [
        0.075815,
-       0.028791,
+       0.028792,
        -0.013438
       ],
       "max": [
@@ -79867,8 +79867,8 @@
      ]
     },
     "lig.interosseous_talocalcaneal": {
-     "triangles": 2277,
-     "vertices": 3295,
+     "triangles": 2473,
+     "vertices": 3583,
      "bbox": {
       "min": [
        -0.048877,
@@ -79906,8 +79906,8 @@
      ]
     },
     "lig.talonavicular": {
-     "triangles": 628,
-     "vertices": 998,
+     "triangles": 624,
+     "vertices": 992,
      "bbox": {
       "min": [
        -0.077415,
@@ -79925,18 +79925,18 @@
      ]
     },
     "lig.plantar_calcaneocuboid": {
-     "triangles": 667,
-     "vertices": 1074,
+     "triangles": 412,
+     "vertices": 680,
      "bbox": {
       "min": [
-       -0.063819,
-       -0.036308,
+       -0.063816,
+       -0.036305,
        -0.014383
       ],
       "max": [
-       -0.051974,
+       -0.051975,
        -0.0324,
-       -0.00609
+       -0.0061
       ]
      },
      "pieces": [
@@ -79944,8 +79944,8 @@
      ]
     },
     "lig.long_plantar": {
-     "triangles": 1886,
-     "vertices": 2561,
+     "triangles": 2085,
+     "vertices": 2858,
      "bbox": {
       "min": [
        -0.088732,
@@ -79954,7 +79954,7 @@
       ],
       "max": [
        -0.018813,
-       -0.035033,
+       -0.034989,
        -0.001291
       ]
      },
@@ -79990,14 +79990,14 @@
     ]
    },
    "times": 4,
-   "triangles": 164078
+   "triangles": 163974
   },
   "full": {
-   "bytes": 1742520,
+   "bytes": 1744924,
    "parts": {
     "tibia": {
-     "triangles": 42065,
-     "vertices": 66786,
+     "triangles": 42044,
+     "vertices": 66772,
      "bbox": {
       "min": [
        -0.06217,
@@ -80036,8 +80036,8 @@
      ]
     },
     "talus": {
-     "triangles": 33808,
-     "vertices": 43059,
+     "triangles": 33806,
+     "vertices": 43057,
      "bbox": {
       "min": [
        -0.071893,
@@ -80056,8 +80056,8 @@
      ]
     },
     "calcaneus": {
-     "triangles": 45359,
-     "vertices": 55341,
+     "triangles": 45251,
+     "vertices": 55231,
      "bbox": {
       "min": [
        -0.064692,
@@ -80076,8 +80076,8 @@
      ]
     },
     "navicular": {
-     "triangles": 5507,
-     "vertices": 7003,
+     "triangles": 5422,
+     "vertices": 6938,
      "bbox": {
       "min": [
        -0.088441,
@@ -80095,8 +80095,8 @@
      ]
     },
     "cuboid": {
-     "triangles": 10374,
-     "vertices": 12613,
+     "triangles": 10381,
+     "vertices": 12606,
      "bbox": {
       "min": [
        -0.092581,
@@ -80114,8 +80114,8 @@
      ]
     },
     "bc_compact_bone": {
-     "triangles": 880,
-     "vertices": 1338,
+     "triangles": 904,
+     "vertices": 1374,
      "bbox": {
       "min": [
        0.034215,
@@ -80171,8 +80171,8 @@
      ]
     },
     "bc_articular_cartilage": {
-     "triangles": 30848,
-     "vertices": 68930,
+     "triangles": 30818,
+     "vertices": 68880,
      "bbox": {
       "min": [
        -0.093113,
@@ -80192,8 +80192,8 @@
      ]
     },
     "bc_talocrural_cavity": {
-     "triangles": 928,
-     "vertices": 852,
+     "triangles": 956,
+     "vertices": 880,
      "bbox": {
       "min": [
        -0.055895,
@@ -80213,8 +80213,8 @@
      ]
     },
     "bc_talocalcaneal_cavity": {
-     "triangles": 334,
-     "vertices": 282,
+     "triangles": 354,
+     "vertices": 297,
      "bbox": {
       "min": [
        -0.039917,
@@ -80233,12 +80233,12 @@
      ]
     },
     "bc_talocalcaneonavicular_cavity": {
-     "triangles": 324,
-     "vertices": 315,
+     "triangles": 340,
+     "vertices": 331,
      "bbox": {
       "min": [
-       -0.07405,
-       -0.010847,
+       -0.074046,
+       -0.010848,
        -0.00058
       ],
       "max": [
@@ -80272,12 +80272,12 @@
      ]
     },
     "bc_joint_capsules": {
-     "triangles": 1472,
-     "vertices": 2227,
+     "triangles": 1922,
+     "vertices": 2898,
      "bbox": {
       "min": [
-       -0.067732,
-       -0.033172,
+       -0.068122,
+       -0.033184,
        -0.011871
       ],
       "max": [
@@ -80330,12 +80330,12 @@
      ]
     },
     "lig.deltoid": {
-     "triangles": 1526,
-     "vertices": 2454,
+     "triangles": 1149,
+     "vertices": 1877,
      "bbox": {
       "min": [
        0.075815,
-       0.028791,
+       0.028792,
        -0.013438
       ],
       "max": [
@@ -80349,8 +80349,8 @@
      ]
     },
     "lig.interosseous_talocalcaneal": {
-     "triangles": 2449,
-     "vertices": 3465,
+     "triangles": 2645,
+     "vertices": 3753,
      "bbox": {
       "min": [
        -0.048877,
@@ -80388,8 +80388,8 @@
      ]
     },
     "lig.talonavicular": {
-     "triangles": 640,
-     "vertices": 1016,
+     "triangles": 636,
+     "vertices": 1010,
      "bbox": {
       "min": [
        -0.077415,
@@ -80407,18 +80407,18 @@
      ]
     },
     "lig.plantar_calcaneocuboid": {
-     "triangles": 671,
-     "vertices": 1080,
+     "triangles": 420,
+     "vertices": 692,
      "bbox": {
       "min": [
-       -0.063819,
-       -0.036308,
+       -0.063816,
+       -0.036305,
        -0.014383
       ],
       "max": [
-       -0.051974,
+       -0.051975,
        -0.0324,
-       -0.00609
+       -0.0061
       ]
      },
      "pieces": [
@@ -80426,8 +80426,8 @@
      ]
     },
     "lig.long_plantar": {
-     "triangles": 2030,
-     "vertices": 2649,
+     "triangles": 2225,
+     "vertices": 2940,
      "bbox": {
       "min": [
        -0.088732,
@@ -80436,7 +80436,7 @@
       ],
       "max": [
        -0.018813,
-       -0.035033,
+       -0.034989,
        -0.001291
       ]
      },
@@ -80472,7 +80472,7 @@
     ]
    },
    "times": 4,
-   "triangles": 233068
+   "triangles": 233126
   }
  },
  "cut_midfoot": {

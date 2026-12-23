@@ -277,34 +277,8 @@
    ]
   },
   {
-   "id": "f.bc_rib_head_cartilage.two",
-   "about": "bc_rib_head_cartilage",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_rib_2",
-    "cut_rib_3",
-    "cut_rib_4",
-    "cut_rib_5",
-    "cut_rib_6",
-    "cut_rib_7",
-    "cut_rib_8",
-    "cut_rib_9"
-   ],
-   "text": {
-    "vi": "Lớp sụn này phủ các mặt khớp của đầu sườn, nơi đầu sườn khớp với thân của hai đốt sống kề nhau.",
-    "en": "This cartilage covers the facets of the head of the rib, where it meets the bodies of two neighbouring vertebrae."
-   },
-   "sources": [
-    "=gray-costovertebral",
-    "=kh-costovertebral-joints",
-    "rp-costovertebral",
-    "=tyh-dai-cuong-khop"
-   ]
-  },
-  {
-   "id": "f.bc_rib_head_cartilage.one",
-   "about": "bc_rib_head_cartilage",
+   "id": "f.cart.heads_of_ribs.one",
+   "about": "cart.heads_of_ribs",
    "kind": "structure",
    "depth": "core",
    "where": [
@@ -319,34 +293,6 @@
    },
    "sources": [
     "=gray-costovertebral",
-    "rp-costovertebral",
-    "=tyh-dai-cuong-khop"
-   ]
-  },
-  {
-   "id": "f.bc_rib_tubercle_cartilage.identity",
-   "about": "bc_rib_tubercle_cartilage",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_rib_1",
-    "cut_rib_2",
-    "cut_rib_3",
-    "cut_rib_4",
-    "cut_rib_5",
-    "cut_rib_6",
-    "cut_rib_7",
-    "cut_rib_8",
-    "cut_rib_9",
-    "cut_rib_10"
-   ],
-   "text": {
-    "vi": "Lớp sụn này phủ mặt khớp của củ sườn, nơi củ sườn khớp với mỏm ngang của đốt sống cùng số.",
-    "en": "This cartilage covers the facet of the tubercle, where it meets the transverse process of the vertebra of the same number."
-   },
-   "sources": [
-    "=gray-costovertebral",
-    "=kh-costovertebral-joints",
     "rp-costovertebral",
     "=tyh-dai-cuong-khop"
    ]

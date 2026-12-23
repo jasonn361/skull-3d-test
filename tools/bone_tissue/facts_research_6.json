@@ -92,45 +92,8 @@
    ]
   },
   {
-   "id": "f.bc_articular_cartilage.patella",
-   "about": "bc_articular_cartilage",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_patella"
-   ],
-   "text": {
-    "vi": "Sụn khớp của xương bánh chè thuộc loại dày nhất cơ thể.",
-    "en": "The joint cartilage of the patella is among the thickest in the body."
-   },
-   "sources": [
-    "rp-patella",
-    "learnmuscles-patella",
-    "anatomyapp-patella",
-    "=wp-patella"
-   ]
-  },
-  {
-   "id": "f.bc_articular_cartilage.patella_where",
-   "about": "bc_articular_cartilage",
-   "kind": "location",
-   "depth": "core",
-   "where": [
-    "cut_patella"
-   ],
-   "text": {
-    "vi": "Ở xương bánh chè, sụn khớp phủ phần lớn mặt sau; phần dưới cùng của mặt sau không có sụn.",
-    "en": "On the patella it covers most of the back of the bone; the lowest part of the back has none."
-   },
-   "sources": [
-    "rp-patella",
-    "jarraya-patella",
-    "=wp-patella"
-   ]
-  },
-  {
-   "id": "f.bc_articular_cartilage.patella_middle",
-   "about": "bc_articular_cartilage",
+   "id": "f.cart.patella.middle",
+   "about": "cart.patella",
    "kind": "structure",
    "depth": "extra",
    "where": [
@@ -146,45 +109,8 @@
    ]
   },
   {
-   "id": "f.bc_quadriceps_tendon.identity",
-   "about": "bc_quadriceps_tendon",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_patella"
-   ],
-   "text": {
-    "vi": "Gân cơ tứ đầu đùi là gân chung của cả bốn phần của cơ tứ đầu đùi.",
-    "en": "The quadriceps tendon is the common tendon of all four parts of quadriceps femoris."
-   },
-   "sources": [
-    "imaios-quadriceps-tendon",
-    "rp-quadriceps-tendon",
-    "els-quadriceps-tendon"
-   ]
-  },
-  {
-   "id": "f.bc_quadriceps_tendon.base",
-   "about": "bc_quadriceps_tendon",
-   "kind": "attachment",
-   "depth": "core",
-   "where": [
-    "cut_patella"
-   ],
-   "text": {
-    "vi": "Gân bám vào nền xương bánh chè.",
-    "en": "It attaches to the base of the patella."
-   },
-   "sources": [
-    "imaios-quadriceps-tendon",
-    "=wp-patella",
-    "=tma-patella",
-    "=kh-patella"
-   ]
-  },
-  {
-   "id": "f.bc_quadriceps_tendon.front",
-   "about": "bc_quadriceps_tendon",
+   "id": "f.muscle.quadriceps_tendon.front",
+   "about": "muscle.quadriceps_tendon",
    "kind": "structure",
    "depth": "core",
    "where": [
@@ -355,7 +281,7 @@
   "cartilage": "highest values 3.0-5.5, in a strip that runs from the lateral to the medial side halfway between the upper and the lower border (Eckstein 1992, https://epub.ub.uni-muenchen.de/7845/1/Putz_Reinhard_7845.pdf); in one slice across 5.1 on the medial facet, 5.0 on the lateral one, 4.7 at the ridge (240 persons of 7 to 18 years, https://pmc.ncbi.nlm.nih.gov/articles/PMC8128992); up to 5 (Radiopaedia), 6 at most (Wikipedia); 2-5.5 (https://www.wheelessonline.com/bones/spine/anatomy-of-patella/). Drawn: in the cut across 5.0 at most, 4.1 on average; in the cut lengthwise 4.6 and 3.4; over the whole joint surface 4.9 and 2.8",
   "joint_surface": "12 cm2 (Wikipedia). Drawn: 12.8 cm2",
   "trabeculae": "first group square to the joint surface running to the front, second group along the front (about 4 mm apart at their spread), a net in frontal sections (Takechi 1977, Fukuzawa 1983, Gray). Drawn thicker and further apart than real: the card says so",
-  "quadriceps_tendon": "8.5 thick (18 knees, https://pmc.ncbi.nlm.nih.gov/articles/PMC8445542). Drawn: 8.5 at its upper end",
+  "quadriceps_tendon": "8.5 thick (18 knees, https://pmc.ncbi.nlm.nih.gov/articles/PMC8445542). Drawn: the model's own, 7.6-8.2",
   "front_fibres": "no thickness found. Drawn: 1.0 (approximate: the card says so)",
   "patellar_ligament": "5.1-5.5 near the patella, 3.6-4.0 in the middle, 4.9-5.0 at the tibia (https://pmc.ncbi.nlm.nih.gov/articles/PMC8471213). Drawn: the model's own, 4.0-4.5"
  }

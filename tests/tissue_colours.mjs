@@ -4,15 +4,19 @@
 //     nothing else is; so the app gives it the one light blue, and its card does not call it a bone or a ligament
 //   - no bone, ligament or capsule comes near that blue, neither in its natural colour nor in "Colour by bone"
 //   - a ligament stands out on a joint capsule, and both on bone
+//   - in a cut view ("See inside") the two kinds of cartilage, that blue and its paler one of fibrocartilage, stand apart, and
+//     where a view shows cartilage nothing else in it comes near that blue
 // node tests/tissue_colours.mjs [site folder]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve( process.argv[ 2 ] || path.join( path.dirname( fileURLToPath( import.meta.url ) ), '..' ) );
-const { CARTILAGE_COLOUR, isCartilage } = await import( pathToFileURL( path.join( root, 'js/tissue.js' ) ) );
+const { CARTILAGE_COLOUR, FIBROCARTILAGE_COLOUR, isCartilage } = await import( pathToFileURL( path.join( root, 'js/tissue.js' ) ) );
 const BONE = '#F0E4CB';           // the natural bone colour (js/viewer.js naturalTones)
 const APART = 15, ON = 7;         // colour differences (CIEDE2000): cartilage from everything beside it; ligament, capsule and bone from each other
+// (in a cut also "Anulus fibrosus", "Cartilage end plate", "Fibrocartilage of the manubriosternal joint")
+const INSIDE = /cartilage|anulus fibrosus|remains of the intervertebral discs/i;
 // what its name says it is: "Articular disc of the acromioclavicular joint", "Costal cartilage 1 (right)", "Intervertebral disc C2–C3"
 const NAMED = /\b(cartilages?|menisc(us|i)|labr(um|a)|discs?|epiglottis)( [\dC-T–]+)?$/i, named = ( en ) => NAMED.test( en.split( /[,(]| of / )[ 0 ].trim() );
 
@@ -40,11 +44,13 @@ for ( const r of registry.regions ) {
   const file = path.join( root, r.manifest || `models/${ r.id }/manifest.json` ); if ( ! fs.existsSync( file ) ) continue;
   const m = JSON.parse( fs.readFileSync( file, 'utf8' ) );
   for ( const p of m.parts || [] ) {
-    const cart = isCartilage( p ), says = named( p.en || '' ), at = r.id + ' ' + p.id;
+    const cart = isCartilage( p ), says = named( p.en || '' ) || !! r.cut_of && INSIDE.test( p.en ), at = r.id + ' ' + p.id;
     if ( cart !== says ) bad.push( `${ at } ("${ p.en }") ${ cart ? 'is filed as cartilage' : 'is not filed as cartilage' }` );
     const called = m.classes?.[ p.class ]?.en;
-    if ( cart && p.id !== 'bc_articular_cartilage' && ! /cartilage/i.test( called || '' ) ) bad.push( `${ at }: its card says "${ called }"` );
+    if ( cart && ! r.cut_of && ! /cartilage/i.test( called || '' ) ) bad.push( `${ at }: its card says "${ called }"` );      // (a cut view's classes name joints and compartments)
     if ( cart ) { kinds.cartilage ++; continue; }
+    if ( r.cut_of && m.parts.some( isCartilage ) ) for ( const [ look, c ] of [ [ 'natural', p.natural ], [ 'Colour by bone', p.color ] ] )
+      if ( apart( c, CARTILAGE_COLOUR ) < APART ) bad.push( `${ at }: ${ look } ${ c } is only ${ apart( c, CARTILAGE_COLOUR ).toFixed( 1 ) } from the cartilage's ${ CARTILAGE_COLOUR }` );
     if ( p.layer !== 'ligament' ) continue;
     kinds.ligament ++;
     for ( const [ look, c ] of [ [ 'natural', p.natural ], [ 'Colour by bone', p.color ] ] ) {
@@ -54,6 +60,7 @@ for ( const r of registry.regions ) {
     if ( apart( p.natural, BONE ) < ON ) bad.push( `${ at }: ${ p.natural } is only ${ apart( p.natural, BONE ).toFixed( 1 ) } from bone` );
   }
 }
+if ( apart( FIBROCARTILAGE_COLOUR, CARTILAGE_COLOUR ) < ON ) bad.push( 'the two kinds of cartilage in a cut are too alike' );
 const own = [ ...seen.keys() ].filter( ( k ) => k.startsWith( 'natural' ) ).map( ( k ) => k.slice( 8 ) );
 for ( const a of own ) for ( const b of own ) if ( a < b && apart( a, b ) < ON ) bad.push( `two colours of the ligament layer are only ${ apart( a, b ).toFixed( 1 ) } apart: ${ a } and ${ b }` );
 console.log( `${ kinds.cartilage } cartilages, ${ kinds.ligament } ligaments and capsules; cartilage ${ CARTILAGE_COLOUR } against ${ [ ...seen ].map( ( [ k, d ] ) => k.replace( 'natural ', '' ) + ' ' + d.toFixed( 0 ) ).join( ', ' ) }` );

@@ -581,7 +581,7 @@ for _n in RIBS:
 for _k in BONES:
     REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: bone_view(k).piece(lv['skull' if k in skull_cut.VIEWS else 'thorax'], rng, p), 31 + _i) for _i, _p in enumerate(View.PIECES)]
 RIB_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_costal_groove', 'vein.intercostal', 'artery.intercostal', *(f'nerve.intercostal_{_n}' for _n in RIBS),
-             *(CARTILAGE % _n for _n in RIBS), 'bc_perichondrium', 'bc_rib_head_cartilage', 'bc_rib_tubercle_cartilage']
+             *(CARTILAGE % _n for _n in RIBS), 'bc_perichondrium', 'cart.heads_of_ribs', 'cart.tubercles_of_ribs']
 # the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
 for _n in TEETH:
     REGIONS['cut_tooth_' + _n] = [(_p, lambda lv, rng, n=_n, p=_p: tooth_view(lv['tooth'], rng, n, p), 31 + _i) for _i, _p in enumerate(('whole', 'edge'))]
@@ -632,9 +632,9 @@ ORDER = {
     ],
     # flat bone (its periosteum and red marrow are the same parts as the long bone's)
     'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
-    'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage', 'bc_quadriceps_tendon', 'lig.patellar'],
-    'cut_scapula': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_articular_cartilage', 'lig.glenoid_labrum'],
-    'cut_hip_bone': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_articular_cartilage', 'lig.acetabular_labrum', 'lig.transverse_acetabular'],
+    'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'cart.patella', 'muscle.quadriceps_tendon', 'lig.patellar'],
+    'cut_scapula': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'cart.glenoid_cavity', 'lig.glenoid_labrum'],
+    'cut_hip_bone': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'cart.acetabulum', 'lig.acetabular_labrum', 'lig.transverse_acetabular'],
     'cut_wrist': ['radius', 'ulna', 'scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate', *('metacarpal_%d' % i for i in range(1, 6)), 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow',
                   'bc_articular_cartilage', 'bc_radiocarpal_cavity', 'bc_midcarpal_cavity', 'bc_carpometacarpal_cavity', 'bc_thumb_carpometacarpal_cavity', 'bc_distal_radioulnar_cavity', 'bc_pisiform_cavity', 'bc_joint_capsules',
                   'lig.distal_radioulnar_disc', 'lig.interosseous_intercarpal', 'lig.interosseous_metacarpal', 'lig.radial_collateral_wrist', 'lig.ulnar_collateral_wrist'],
@@ -647,8 +647,8 @@ ORDER = {
                     'lig.interosseous_cuneometatarsal', 'lig.interosseous_metatarsal'],
     'cut_skull': [*skull_cut.ORDER, 'teeth_upper', 'frontal_bone.frontal_sinus', 'sphenoid_bone.sphenoidal_sinus', 'ethmoid_bone.ethmoidal_cells', 'bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_compact_bone', 'bc_red_marrow'],
     'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
-                    *(CARTILAGE % _n for _n in range(1, 8)), 'bc_costal_notch_cartilage', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
-                    'bc_clavicular_notch_cartilage'],
+                    *(CARTILAGE % _n for _n in range(1, 8)), 'cart.costal_notches', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
+                    'cart.clavicular_notch'],
 }
 
 

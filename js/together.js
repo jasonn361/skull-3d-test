@@ -112,7 +112,8 @@ export class Together {
     this._named = false;
     this.table = null;
     if ( this.off ) return;
-    try { this.table = this._made( set ); } catch ( e ) { this.fail( e ); }
+    // (no table where no part's points are of the kind that the row takes: the few parts of a cut view are drawn on their own)
+    try { const T = this._made( set ); this.table = T.list.length ? T : null; } catch ( e ) { this.fail( e ); }
   }
 
   // a level that has been loaded and is not on screen yet: its row a little at a time, while nothing moves

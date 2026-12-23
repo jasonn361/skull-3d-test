@@ -297,7 +297,9 @@ void main() {
   float gl2 = pow( max( dot( gs, normalize( uLightDir + v ) ), 0.0 ), 24.0 ) * 0.10 * uSmooth * ( 1.0 - cutFace );
   // (bones, teeth, ligaments, nerves: from the part's own warm shade tone to its base tone, so that the side away
   // from the light keeps the colour of the part and does not go grey)
-  float lw = min( pow( max( dl, 0.0 ) / mix( 1.0, uLightDir.z, cutFace ), 0.8 ), 1.0 ), full = mix( 1.05, 1.0, cutFace );
+  // (in a cut view what lies behind the cut never gets as light as the cut's faces: where the two meet in one part, the edge
+  // of the cut shows, and with it how thick a layer is)
+  float lw = min( pow( max( dl, 0.0 ) / mix( 1.0, uLightDir.z, cutFace ), 0.8 ), 1.0 - 0.3 * uCutView * ( 1.0 - cutFace ) ), full = mix( 1.05, 1.0, cutFace );
   vec3 sm = mix( uBase * sh, mix( uShade * 0.86, uBase * full, lw ), uSmoothWarm ) + gl2;
   // hollows (eye sockets, nose): a clear step darker, still under the light
   // (a soft edge on bones: the flat look's hard edge of the hollow tone reads as a flat patch under smooth light)

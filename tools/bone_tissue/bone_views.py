@@ -28,12 +28,12 @@ VIEWS = {
     'cut_scapula': {
         'label': {'vi': 'Bên trong xương vai', 'en': 'Inside the scapula'},
         'cut_of': ['scapula_r', 'scapula_l'], 'home': 'upper_limb', 'group': 'limbs',
-        'layers': ('upper_limb', 'upper_limb_ligaments'),
+        'layers': ('upper_limb', 'upper_limb_ligaments', 'upper_limb_joint_cartilages'),
         'groups': [
             ('bc_scapula_model', ('Xương vai', 'Scapula'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum']),
-            ('lgg.glenohumeral', None, ['bc_articular_cartilage', 'lig.glenoid_labrum']),
+            ('lgg.glenohumeral', None, ['cart.glenoid_cavity', 'lig.glenoid_labrum']),
         ],
-        'own': {'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_periosteum': MEMBRANE, 'bc_articular_cartilage': said(CARTILAGE, HUMERUS), 'lig.glenoid_labrum': HUMERUS, 'lgg.glenohumeral': HUMERUS},
+        'own': {'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_periosteum': MEMBRANE, 'cart.glenoid_cavity': said(CARTILAGE, HUMERUS), 'lig.glenoid_labrum': HUMERUS, 'lgg.glenohumeral': HUMERUS},
         'pictures': {
             'vi': 'Bên trái: xương vai bên phải được cắt dọc qua gai vai, nửa ngoài nhìn từ phía cột sống, mặt trước ở bên trái. '
                   'Phía trên bên phải: cắt ngang ngay dưới gai vai, nửa dưới nhìn từ trên xuống, mặt trước ở phía trên. '
@@ -41,18 +41,18 @@ VIEWS = {
             'en': 'Left: the right scapula cut lengthwise through its spine, the outer half seen from the side of the vertebral column, its front on the left. '
                   'Top right: cut across just below the spine of the scapula, the lower half seen from above, its front at the top. '
                   'Bottom right: the glenoid cavity and the neck from this same cut, drawn about {times} times larger than real.'},
-        'near': {'bc_periosteum': ['joint'], 'bc_articular_cartilage': ['joint'], 'lig.glenoid_labrum': ['joint']},
+        'near': {'bc_periosteum': ['joint'], 'cart.glenoid_cavity': ['joint'], 'lig.glenoid_labrum': ['joint']},
         'about': 'the right shoulder blade, cut lengthwise through its spine and across below it, and from this second cut the glenoid cavity with its cartilage and labrum, drawn {times} times larger than real.',
     },
     'cut_hip_bone': {
         'label': {'vi': 'Bên trong xương chậu', 'en': 'Inside the hip bone'},
         'cut_of': ['hip_bone_r', 'hip_bone_l'], 'home': 'pelvis', 'group': 'trunk',
-        'layers': ('pelvis', 'lower_limb_ligaments'),
+        'layers': ('pelvis', 'lower_limb_ligaments', 'lower_limb_joint_cartilages'),
         'groups': [
             ('bc_hip_bone_model', ('Xương chậu', 'Hip bone'), ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum']),
-            ('l_hip_joint', None, ['bc_articular_cartilage', 'lig.acetabular_labrum', 'lig.transverse_acetabular']),
+            ('l_hip_joint', None, ['cart.acetabulum', 'lig.acetabular_labrum', 'lig.transverse_acetabular']),
         ],
-        'own': {'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_periosteum': MEMBRANE, 'bc_articular_cartilage': said(SOCKET, FEMUR), 'lig.acetabular_labrum': FEMUR, 'lig.transverse_acetabular': FEMUR, 'l_hip_joint': FEMUR},
+        'own': {'bc_compact_bone': APPROX, 'bc_spongy_bone': STRUTS, 'bc_periosteum': MEMBRANE, 'cart.acetabulum': said(SOCKET, FEMUR), 'lig.acetabular_labrum': FEMUR, 'lig.transverse_acetabular': FEMUR, 'l_hip_joint': FEMUR},
         'pictures': {
             'vi': 'Bên trái: xương chậu bên phải được cắt dọc theo mặt phẳng đứng ngang qua ổ cối, nửa sau nhìn từ phía trước, phía ngoài ở bên trái. '
                   'Phía trên bên phải: cắt ngang qua ổ cối, nửa dưới nhìn từ trên xuống, mặt trước ở phía trên, phía ngoài ở bên phải. '
@@ -60,7 +60,7 @@ VIEWS = {
             'en': 'Left: the right hip bone cut in the frontal plane through the acetabulum, the back half seen from the front, its outer side on the left. '
                   'Top right: cut across through the acetabulum, the lower half seen from above, its front at the top and its outer side on the right. '
                   'Bottom right: the outer edge of the roof of the acetabulum from the first cut, drawn about {times} times larger than real.'},
-        'near': {'bc_periosteum': ['joint'], 'bc_articular_cartilage': ['joint'], 'lig.acetabular_labrum': ['joint'], 'lig.transverse_acetabular': ['half', 'across']},
+        'near': {'bc_periosteum': ['joint'], 'cart.acetabulum': ['joint'], 'lig.acetabular_labrum': ['joint'], 'lig.transverse_acetabular': ['half', 'across']},
         'without': {'lig.acetabular_labrum': 'f.hip_bone.acetabular_margin.labrum', 'lig.transverse_acetabular': 'f.hip_bone.acetabular_notch.transverse'},
         'about': 'the right hip bone, cut in the frontal plane and across, both through the acetabulum, and from the first cut the outer edge of the roof of the acetabulum with its cartilage and labrum, drawn {times} times larger than real.',
     },

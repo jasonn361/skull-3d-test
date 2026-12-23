@@ -136,8 +136,8 @@
    ]
   },
   {
-   "id": "f.bc_articular_cartilage.glenoid",
-   "about": "bc_articular_cartilage",
+   "id": "f.cart.glenoid_cavity.middle",
+   "about": "cart.glenoid_cavity",
    "kind": "structure",
    "depth": "core",
    "where": [

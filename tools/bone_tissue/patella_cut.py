@@ -1,15 +1,13 @@
 # Cut view of the kneecap, from the app's own models (the bone: models/lower_limb; the patellar ligament:
-# models/lower_limb_ligaments; the place of the quadriceps tendon: models/lower_limb_muscles). Two cuts in one view:
+# models/lower_limb_ligaments; the quadriceps tendon: models/lower_limb_muscles). Two cuts in one view:
 #   lengthwise beside the vertical ridge: the lateral part, seen from the midline, its front to the left, with the ends of the
 #   quadriceps tendon and of the patellar ligament;
 #   across at half its height, where its joint cartilage is thickest: the part below the cut, seen from above, its front up.
 # What the models do not hold (the layers inside, the cartilage) is drawn from published measurements: facts_research_6.json,
 # block "measures". Everything in metres.
 #
-# The model's quadriceps muscles do not end at the kneecap: their ends run on through it and behind it. So the tendon's end is
-# worked out here: its upper end lies where the model has the rectus femoris and the vastus intermedius, as thick and as wide as
-# measured, and from there it runs to the base of the bone; the fibres that pass over the front of the bone go on from its front.
-import math
+# The tendon ends on the base of the bone; the fibres that pass over the front of the bone from there to the ligament are not in
+# the models: they are drawn as a thin layer.
 import os
 
 import numpy as np
@@ -21,20 +19,19 @@ from cut_face import _area, fitted, marrow
 from femur_cut import clip_back, read_part, section, smooth_outline, vertex_normals
 from geom import Mesh, polys_of, prism, translate, triangulate
 from joint_marks import marks
-from joint_surface import JointSurface, along_cut, areas, cut_sides, nearest, normals, sheet, sides
-from spine_cut import GAP, MEDIAN, ROOT, Frame, Parts, cut_solid, ended, faces_at, largest, lined_in, plane, struts_along, surface, until
+from joint_surface import JointSurface, along_cut, areas, cut_sides, nearest, sheet, sides
+from spine_cut import GAP, MEDIAN, ROOT, Frame, Parts, cut_solid, ended, faces_at, largest, lined_in, plane, struts_along, surface
 from strut_groups import _field, _follow, _starts
 
 BONE = os.path.join(ROOT, 'models', 'lower_limb', 'lower_limb_full.glb'), 'patella_r'
 LIGAMENT = os.path.join(ROOT, 'models', 'lower_limb_ligaments', 'ligaments_full.glb'), 'lig.patellar_r'
-MUSCLES = os.path.join(ROOT, 'models', 'lower_limb_muscles', 'muscles_full.glb'), ('muscle.rectus_femoris_r', 'muscle.vastus_intermedius_r')
+TENDON = os.path.join(ROOT, 'models', 'lower_limb_muscles', 'muscles_full.glb'), 'muscle.quadriceps_tendon_r'
 LONG, ACROSS = -0.0800, 0.4470                                        # where the two cuts go: x and y in the body
 FRAMES = {'half': Frame(MEDIAN, (LONG, 0, 0)), 'across': Frame([[-1.0, 0, 0], [0, 0, 1.0], [0, 1.0, 0]], (LONG, ACROSS, 0))}
 ENDS = 0.4090, 0.4780                                                 # between these heights the ligament and the tendon are drawn
 BARE = 0.4350                                                         # below this height the back of the bone is no joint surface (the lower quarter)
 CARTILAGE = 0.0045                                                    # joint cartilage in the middle of the joint surface; it thins toward the rim (mean 2.8 mm)
-TENDON = 0.0330, 0.0085                                               # width and thickness of the quadriceps tendon above the bone
-OVER, THIN = 0.0010, 0.00006                                          # of its fibres on the front of the bone (approximate), and where they end
+OVER, THIN = 0.0010, 0.00006                                          # thickness of the tendon's fibres on the front of the bone (approximate), and where they end
 FIBRES = 0.0009                                                       # between two of the lines drawn as fibres on the cut faces of tendon and ligament
 DEEP = 0.0008                                                         # how far the layers of a cut face reach into the bone
 FACE = -0.00003                                                       # where the cut faces of tendon and ligament lie: a hair behind the bone's, which cover their ends
@@ -204,58 +201,6 @@ def spongy(room, xy, on, ahead, rng, sp, st):
 
 
 # ------------------------------------------------------------------ the tendon and the ligament
-_RINGS = {}
-
-
-def rings(h, n=48, steps=11):
-    """The end of the quadriceps tendon as rings of n points, from above down to the bone, in the body's coordinates: from the
-    front to the medial side, the back, the lateral side. Behind and at the sides it ends on the base of the bone; in front it
-    runs over the edge and lies down on the bone's front."""
-    if h not in _RINGS:
-        P, I = bone(h)
-        level = Frame([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]], (0, ENDS[1], 0))                              # (x to the left, y backward: the section seen from above)
-        a, b = (section(level(surface(MUSCLES[0], k)[0]), surface(MUSCLES[0], k)[1], 2, 0.0) for k in MUSCLES[1])
-        # the base: what looks up, in front of the border of the cartilage; a little short of the bone's two borders
-        up = normals(P, I)[:, 1] > 0.5
-        far = joint().at(P[I].mean(1))[0]
-        foot = largest(unary_union([Polygon(t) for t in P[I[up & (far <= 0)]][:, :, [0, 2]] * [1, -1]]).buffer(0.0003).buffer(-0.0003))
-        foot = smooth_outline(largest(foot.buffer(-0.0010)), 0.0015)
-        ang = np.linspace(0, 2 * math.pi, n, endpoint=False)
-        way = np.column_stack([np.sin(ang), -np.cos(ang)])
-        m = np.array([(a.centroid.x + foot.centroid.x) / 2, a.union(b).centroid.y])                          # (halfway between the muscle's line and the middle of the bone)
-        top = m + np.sign(way) * np.abs(way) ** 0.72 * np.array(TENDON) / 2                                    # (a flat band, thinner toward its two borders)
-        q = np.array(foot.centroid.coords[0]) + way * np.ptp(shapely.get_coordinates(foot), axis=0) / 2
-        q = shapely.get_coordinates(shapely.line_interpolate_point(foot.exterior, shapely.line_locate_point(foot.exterior, shapely.points(q))))
-        lay = lambda x, y: until(np.column_stack([x, y, np.full(n, 0.05)]), np.tile([0, 0, -1.0], (n, 1)), P[I], 0.1)   # (how far behind z = 0.05 the bone's front lies)
-        front = ramp(-way[:, 1], 0.2, 0.9)
-        y = 0.47 - until(np.column_stack([q[:, 0], np.full(n, 0.47), -q[:, 1]]), np.tile([0, -1.0, 0], (n, 1)), P[I], 0.03)
-        y = y - 0.0004 - 0.0050 * front
-        z = 0.05 - lay(q[:, 0], y)
-        low = np.column_stack([q[:, 0], y, -q[:, 1] * (1 - front) + (z + OVER) * front])
-        high = np.column_stack([top[:, 0], np.full(n, ENDS[1]), -top[:, 1]])
-        far = np.linalg.norm(low - high, axis=1)[:, None]
-        along = np.column_stack([np.zeros(n), np.full(n, -0.002), 0.05 - lay(q[:, 0], y - 0.002) - z])         # (how the bone's front runs down from there)
-        end = (low - high) / far * (1 - front[:, None]) + along / np.linalg.norm(along, axis=1)[:, None] * front[:, None]
-        k = np.linspace(0, 1, steps)[:, None, None]
-        out = ((1 + 2 * k) * (1 - k) ** 2 * high + k * (1 - k) ** 2 * far * [0, -1.0, 0] + k * k * (3 - 2 * k) * low + k * k * (k - 1) * far * end)
-        # a little longer at both ends: its upper end is a cut face too, its lower one sinks into the layer of fibres and the bone
-        _RINGS[h] = np.concatenate([out[:1] + [0, 0.002, 0], out, low[None] + (end * 0.0025 - [0, 0, 0.8 * OVER]) * front[:, None] - [0, 0.0003, 0] * (1 - front[:, None])])
-    return _RINGS[h]
-
-
-def closed(R):
-    """Rings of points one under the other as a closed surface."""
-    m, n, _ = R.shape
-    P = np.vstack([R.reshape(-1, 3), R[0].mean(0), R[-1].mean(0)])
-    i, j = (q.ravel() for q in np.meshgrid(np.arange(m - 1), np.arange(n), indexing='ij'))
-    a, b = i * n + j, i * n + (j + 1) % n
-    T = np.vstack([np.column_stack([a, b, b + n]), np.column_stack([a, b + n, a + n])])
-    j = np.arange(n)
-    T = np.vstack([T, np.column_stack([np.full(n, m * n), (j + 1) % n, j]), np.column_stack([np.full(n, m * n + 1), (m - 1) * n + j, (m - 1) * n + (j + 1) % n])])
-    v = P[T]
-    return P, T if (np.cross(v[:, 0], v[:, 1]) * v[:, 2]).sum() > 0 else T[:, ::-1]
-
-
 def cut_strap(P, I, frame, end):
     """A tendon's or a ligament's closed surface behind the plane of the cut (its face there is drawn by strap_face) and up to
     the plane where it ends, with its face at that one."""
@@ -264,22 +209,13 @@ def cut_strap(P, I, frame, end):
     return [ended(solid, frame, [end]), *caps], largest(cut)
 
 
-def crossing(R, frame):
-    """Where rings of points meet a frame's plane: the front and the back border of the cut, from the first ring to the last."""
-    out = []
-    for r in R:
-        q = frame(r)
-        i = np.flatnonzero((q[:, 2] < 0) != (np.roll(q, -1, axis=0)[:, 2] < 0))
-        j = (i + 1) % len(q)
-        p = q[i] + (q[j] - q[i]) * (q[i, 2] / (q[i, 2] - q[j, 2]))[:, None]
-        out.append(p[np.argsort(p[:, 0])][[0, -1], :2])
-    return np.array(out).transpose(1, 0, 2)
-
-
-def borders(g, heights):
-    """A strap's section in the lengthwise cut: its front and its back border at these heights, without the corners of the
-    model's facets."""
+def borders(g, heights, bone=Polygon()):
+    """A strap's section in the lengthwise cut: its front and its back border at these heights (from its free end to the bone),
+    without the corners of the model's facets. Where the back one has come to the bone, it goes straight on into it."""
     x = np.array([g.intersection(LineString([(-1, v), (1, v)])).bounds for v in heights])[:, [0, 2]]
+    free = bone.is_empty or shapely.distance(bone, shapely.points(x[:, 1], heights)) > 0.0008
+    x[:, 1] = np.where(np.logical_and.accumulate(np.broadcast_to(free, len(x))), x[:, 1], np.nan)
+    x[np.isnan(x[:, 1]), 1] = x[~np.isnan(x[:, 1]), 1][-1]
     for _ in range(3):
         x[1:-1] = (x[:-2] + 2 * x[1:-1] + x[2:]) / 4
     return np.column_stack([x[:, 0], heights]), np.column_stack([x[:, 1], heights])
@@ -343,14 +279,14 @@ def piece(k, lv, rng):
     room, drawn = face(B, lv, rng, *{'half': (wall_half, np.array([-1.0, 0])), 'across': (wall_across, np.array([0, 1.0]))}[k], tol)
     out.put('bc_compact_bone', B.solid)
     out.bone(drawn, room, [B.cut], DEEP, lv['tol'] * 1.2, marrow='bc_yellow_marrow')
-    for layer, name in (('cartilage', 'bc_articular_cartilage'), ('fibres', 'bc_quadriceps_tendon')):
+    for layer, name in (('cartilage', 'cart.patella'), ('fibres', 'muscle.quadriceps_tendon')):
         out.put(name, B.layer[layer], prism(drawn[layer], 0.0, 0.0, bottom=False, walls=False))
     if k == 'half':
         own = unary_union([drawn[q] for q in ('wall', 'struts', 'spaces', 'cartilage')])
-        R = rings(lv['h'])
         top, bottom = plane((0, ENDS[1], 0), (0, 1, 0)), plane((0, ENDS[0], 0), (0, -1, 0))
-        behind = {'bc_quadriceps_tendon': cut_strap(*closed(R), frame, top)[0]}
-        above = crossing(R[1:-1], frame)
+        behind = {}
+        behind['muscle.quadriceps_tendon'], g = cut_strap(*surface(*TENDON, lv['h']), frame, top)
+        above = borders(g, np.linspace(ENDS[1], g.bounds[1] + 0.0006, 24), B.cut)
         behind['lig.patellar'], g = cut_strap(*surface(*LIGAMENT, lv['h']), frame, bottom)
         below = borders(g, np.linspace(g.bounds[3] - 0.0006, ENDS[0], 16))
         # the two cut faces with the fibres in front of the bone between them: one smooth outline, no notch where they meet
@@ -358,7 +294,7 @@ def piece(k, lv, rng):
         whole = unary_union([tendon, ligament, drawn['fibres'], own])
         fill = unary_union([q for q in polys_of(whole.buffer(0.004).buffer(-0.004).difference(whole)) if q.distance(drawn['fibres']) < 1e-4 and q.area > 1e-9])
         up = Polygon([(-1, ACROSS), (1, ACROSS), (1, 1), (-1, 1)])
-        out.put('bc_quadriceps_tendon', *behind['bc_quadriceps_tendon'], *strap_face(unary_union([tendon, fill.intersection(up)]), strap(*above), own.union(drawn['fibres'])))
+        out.put('muscle.quadriceps_tendon', *behind['muscle.quadriceps_tendon'], *strap_face(unary_union([tendon, fill.intersection(up)]), strap(*above), own.union(drawn['fibres'])))
         out.put('lig.patellar', *behind['lig.patellar'], *strap_face(unary_union([ligament, fill.difference(up)]), strap(*below), own.union(drawn['fibres'])))
     return out
 
@@ -372,9 +308,9 @@ def layout():
         P = bone(FINE)[0]
         lo, hi = {}, {}
         for k, f in FRAMES.items():
-            q = f(np.vstack([P, rings(FINE).reshape(-1, 3), surface(*LIGAMENT)[0]]) if k == 'half' else P)
+            q = f(np.vstack([P, surface(*TENDON)[0], surface(*LIGAMENT)[0]]) if k == 'half' else P)
             q = q[q[:, 2] <= 0]
-            q = q[q[:, 1] >= ENDS[0]] if k == 'half' else q
+            q = q[(q[:, 1] >= ENDS[0]) & (q[:, 1] <= ENDS[1])] if k == 'half' else q
             lo[k], hi[k] = q.min(0)[:2], q.max(0)[:2]
         wide = (hi['half'] - lo['half'])[0] + GAP + (hi['across'] - lo['across'])[0]
         _LAYOUT.update(half=translate(-wide / 2 - lo['half'][0], -(lo['half'] + hi['half'])[1] / 2, 0.0),

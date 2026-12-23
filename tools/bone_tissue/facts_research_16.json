@@ -109,8 +109,8 @@
    ]
   },
   {
-   "id": "f.bc_articular_cartilage.acetabulum",
-   "about": "bc_articular_cartilage",
+   "id": "f.cart.acetabulum.edge",
+   "about": "cart.acetabulum",
    "kind": "structure",
    "depth": "core",
    "where": [

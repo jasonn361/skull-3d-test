@@ -18,7 +18,7 @@ import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRe
 import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
-import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
+import { cartilageColour, isCartilage } from './tissue.js';
 import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
 
@@ -59,7 +59,7 @@ function readSettings() {
   catch ( e ) { return {}; }
 }
 function applyPalette( manifest ) {
-  for ( const p of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) if ( isCartilage( p ) ) p.color = p.natural = CARTILAGE_COLOUR;
+  for ( const p of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) if ( isCartilage( p ) ) p.color = p.natural = cartilageColour( p );
   if ( ! section.toothPalette ) return;
   for ( const p of manifest.parts ) {
     if ( p.fdi ) {
@@ -975,8 +975,10 @@ const cutOf = ( partId ) => ( partId && ! section.cutOf && ( REGISTRY.regions ||
 function wireCutViews() {
   $( 'btn-inside' ).addEventListener( 'click', () => {
     const part = viewer?.selected, region = cutOf( part ), entry = region && sectionById( region.id );
-    // (a view that shows the part itself among its neighbours, a limb cut across, opens with that part picked: "cut_pick")
-    if ( entry ) switchSection( entry, region.cut_pick ? part.replace( /_[rl]$/, '' ) : null, { from: section.id, fsel: part } );
+    // (opened from a part that the view shows among its neighbours, a muscle of a limb cut across, it opens with that part
+    // picked: "cut_pick", those parts)
+    const there = part?.replace( /_[rl]$/, '' );
+    if ( entry ) switchSection( entry, region.cut_pick?.includes( there ) ? there : null, { from: section.id, fsel: part } );
   } );
   const bar = $( 'cut-bar' );
   bar.hidden = ! section.cutOf;

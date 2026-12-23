@@ -232,9 +232,9 @@ def scapula():
 
     def wall(broad, q, G):
         t = THIN + (THICK - THIN) * ramp(broad, 4 * MM, 9 * MM)
-        return np.where(shapely.distance(shapely.points(q), G['bc_articular_cartilage']) < 0.15 * MM, SOCKET, t)
+        return np.where(shapely.distance(shapely.points(q), G['cart.glenoid_cavity']) < 0.15 * MM, SOCKET, t)
     a, b = CARTILAGE
-    sheet = {'bc_articular_cartilage': Sheet(bone, own, lambda d, X: (b + (a - b) * ramp(d, 4 * MM, 11 * MM)) * np.sqrt(1 - (1 - np.clip(d / EDGE, 0, 1)) ** 2))}
+    sheet = {'cart.glenoid_cavity': Sheet(bone, own, lambda d, X: (b + (a - b) * ramp(d, 4 * MM, 11 * MM)) * np.sqrt(1 - (1 - np.clip(d / EDGE, 0, 1)) ** 2))}
     across = Cut(Frame([out, front, up], cavity - BELOW * up), bone, on, sheet, wall)
     half = Cut(Frame([-front, up, -out], root + PLACE * np.linalg.norm(cavity - root) * out), bone, on, sheet, wall)
     g = across.shapes()
@@ -297,12 +297,12 @@ def hip_bone():
     def lunate(d, X):
         turn = np.degrees(np.arccos(np.clip(unit(X - middle) @ axis, -1, 1)))
         return (LUNATE[0] + (LUNATE[1] - LUNATE[0]) * ramp(turn, 40, 82)) * np.sqrt(1 - (1 - np.clip(d / (1.5 * MM), 0, 1)) ** 2)
-    sheet = {'bc_articular_cartilage': Sheet(bone, own, lunate, on['lig.acetabular_labrum'])}
+    sheet = {'cart.acetabulum': Sheet(bone, own, lunate, on['lig.acetabular_labrum'])}
 
     def made(frame):
         def wall(broad, q, G):
             t = shell(frame.back(np.column_stack([q, 0 * q[:, 0]])), frame.R[2])
-            return np.where(shapely.distance(shapely.points(q), G['bc_articular_cartilage']) < 0.15 * MM, SOCKET_ROOF, t)
+            return np.where(shapely.distance(shapely.points(q), G['cart.acetabulum']) < 0.15 * MM, SOCKET_ROOF, t)
         return Cut(frame, bone, on, sheet, wall, 1.0, lambda X: DENSE[0] + (DENSE[1] - DENSE[0]) * ramp(roof.query(X)[0], 8 * MM, 45 * MM), ROOM, ['lig.acetabular_labrum'])
     up = unit(np.array([[0, WING, BEHIND[0] - BEHIND[1]]]))[0]
     half = made(Frame([[1, 0, 0], up, np.cross([1, 0, 0], up)], middle - [0, 0, BEHIND[0]]))

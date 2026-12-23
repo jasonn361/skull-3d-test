@@ -355,23 +355,6 @@
    ]
   },
   {
-   "id": "f.bc_costal_notch_cartilage.identity",
-   "about": "bc_costal_notch_cartilage",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_sternum"
-   ],
-   "text": {
-    "vi": "Lớp sụn này lót các khuyết sườn của xương ức, nơi xương ức khớp với các sụn sườn II–VII.",
-    "en": "This cartilage lines the costal notches of the sternum, where the bone meets the second to seventh costal cartilages."
-   },
-   "sources": [
-    "=tma-sternum",
-    "=kh-sternocostal-joints"
-   ]
-  },
-  {
    "id": "f.bc_sternocostal_cavity.where",
    "about": "bc_sternocostal_cavity",
    "kind": "structure",
@@ -489,24 +472,6 @@
    "sources": [
     "rp-sternoclavicular",
     "kh-sternoclavicular",
-    "=tma-sternoclavicular-joint"
-   ]
-  },
-  {
-   "id": "f.bc_clavicular_notch_cartilage.identity",
-   "about": "bc_clavicular_notch_cartilage",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_sternum"
-   ],
-   "text": {
-    "vi": "Lớp sụn này phủ khuyết đòn ở mỗi góc trên của cán ức, nơi cán ức khớp với đầu trong xương đòn (khớp ức – đòn).",
-    "en": "This cartilage covers the clavicular notch at each upper corner of the manubrium, where it meets the inner end of the clavicle (sternoclavicular joint)."
-   },
-   "sources": [
-    "=tma-sternum",
-    "rp-sternoclavicular",
     "=tma-sternoclavicular-joint"
    ]
   }
