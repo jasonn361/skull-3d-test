@@ -426,6 +426,9 @@
    "layer": "muscle",
    "textbook": "Đầu mặt cổ (Mai Văn Thìn); Y Hà Nội Các cơ của đầu and 1.1.2 Các cơ trên móng; TA98 A04.1 muscles of head, suprahyoid muscles",
    "parts": [
+    "muscle.auricularis_anterior",
+    "muscle.auricularis_posterior",
+    "muscle.auricularis_superior",
     "muscle.buccinator",
     "muscle.common_tendinous_ring",
     "muscle.corrugator_supercilii",
@@ -457,11 +460,13 @@
     "muscle.orbicularis_oris",
     "muscle.procerus",
     "muscle.risorius",
+    "muscle.stapedius",
     "muscle.stylohyoid",
     "muscle.superior_oblique",
     "muscle.superior_rectus",
     "muscle.temporalis",
     "muscle.temporoparietalis",
+    "muscle.tensor_tympani",
     "muscle.zygomaticus_major",
     "muscle.zygomaticus_minor"
    ]

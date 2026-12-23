@@ -26,17 +26,17 @@
  "levels": {
   "low": {
    "file": "models/head_muscles/muscles_low.glb",
-   "triangles": 10980,
-   "vertices": 5526,
-   "bytes": 502336,
+   "triangles": 12044,
+   "vertices": 6082,
+   "bytes": 555916,
    "bbox": {
     "min": [
-     -0.080263,
+     -0.081232,
      1.498083,
      -0.105224
     ],
     "max": [
-     0.080263,
+     0.081235,
      1.707645,
      0.100206
     ]
@@ -44,17 +44,17 @@
   },
   "medium": {
    "file": "models/head_muscles/muscles_medium.glb",
-   "triangles": 27952,
-   "vertices": 14012,
-   "bytes": 1113948,
+   "triangles": 32596,
+   "vertices": 16358,
+   "bytes": 1296564,
    "bbox": {
     "min": [
-     -0.080402,
+     -0.081455,
      1.497996,
      -0.10546
     ],
     "max": [
-     0.080402,
+     0.081449,
      1.707513,
      0.100098
     ]
@@ -62,17 +62,17 @@
   },
   "full": {
    "file": "models/head_muscles/muscles_full.glb",
-   "triangles": 149864,
-   "vertices": 74970,
-   "bytes": 5503768,
+   "triangles": 185264,
+   "vertices": 92694,
+   "bytes": 6793712,
    "bbox": {
     "min": [
-     -0.080487,
+     -0.081525,
      1.497996,
      -0.105229
     ],
     "max": [
-     0.08049,
+     0.081506,
      1.707571,
      0.10009
     ]
@@ -2593,6 +2593,340 @@
     1.505736,
     0.049811
    ]
+  },
+  {
+   "id": "muscle.auricularis_anterior_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Auricularis anterior",
+   "vi": "Cơ tai trước",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "worked out on the app's skull, scalp muscles and ear cartilage (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 76,
+    "medium": 428,
+    "full": 3032
+   },
+   "bbox": {
+    "min": [
+     -0.074691,
+     1.590654,
+     0.001476
+    ],
+    "max": [
+     -0.059835,
+     1.611005,
+     0.023361
+    ]
+   },
+   "center": [
+    -0.067263,
+    1.600829,
+    0.012418
+   ]
+  },
+  {
+   "id": "muscle.auricularis_superior_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Auricularis superior",
+   "vi": "Cơ tai trên",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "worked out on the app's skull, scalp muscles and ear cartilage (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 192,
+    "medium": 828,
+    "full": 6656
+   },
+   "bbox": {
+    "min": [
+     -0.081525,
+     1.597295,
+     -0.025779
+    ],
+    "max": [
+     -0.074109,
+     1.646575,
+     0.018417
+    ]
+   },
+   "center": [
+    -0.077817,
+    1.621935,
+    -0.003681
+   ]
+  },
+  {
+   "id": "muscle.auricularis_posterior_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Auricularis posterior",
+   "vi": "Cơ tai sau",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "worked out on the app's skull, scalp muscles and ear cartilage (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 120,
+    "medium": 496,
+    "full": 3792
+   },
+   "bbox": {
+    "min": [
+     -0.069903,
+     1.572963,
+     -0.042621
+    ],
+    "max": [
+     -0.05955,
+     1.58293,
+     -0.013807
+    ]
+   },
+   "center": [
+    -0.064727,
+    1.577947,
+    -0.028214
+   ]
+  },
+  {
+   "id": "muscle.tensor_tympani_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Tensor tympani",
+   "vi": "Cơ căng màng nhĩ",
+   "color": "#C95C55",
+   "material": "muscle",
+   "close": 0.12,
+   "source_object": "drawn after the colour slices of the OpenEar library, specimen ZETA (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 84,
+    "medium": 330,
+    "full": 2420
+   },
+   "bbox": {
+    "min": [
+     -0.043383,
+     1.576663,
+     -0.005716
+    ],
+    "max": [
+     -0.026779,
+     1.583097,
+     0.005672
+    ]
+   },
+   "center": [
+    -0.035081,
+    1.57988,
+    -2.2e-05
+   ]
+  },
+  {
+   "id": "muscle.stapedius_r",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "R",
+   "en": "Stapedius",
+   "vi": "Cơ bàn đạp",
+   "color": "#C95C55",
+   "material": "muscle",
+   "close": 0.09,
+   "source_object": "drawn after the colour slices of the OpenEar library, specimen ZETA (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 60,
+    "medium": 240,
+    "full": 1800
+   },
+   "bbox": {
+    "min": [
+     -0.043815,
+     1.574148,
+     -0.016697
+    ],
+    "max": [
+     -0.041565,
+     1.582077,
+     -0.009191
+    ]
+   },
+   "center": [
+    -0.04269,
+    1.578112,
+    -0.012944
+   ]
+  },
+  {
+   "id": "muscle.auricularis_anterior_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Auricularis anterior",
+   "vi": "Cơ tai trước",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "worked out on the app's skull, scalp muscles and ear cartilage (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 76,
+    "medium": 428,
+    "full": 3032
+   },
+   "bbox": {
+    "min": [
+     0.059835,
+     1.590654,
+     0.001476
+    ],
+    "max": [
+     0.074692,
+     1.611005,
+     0.023361
+    ]
+   },
+   "center": [
+    0.067263,
+    1.600829,
+    0.012418
+   ]
+  },
+  {
+   "id": "muscle.auricularis_superior_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Auricularis superior",
+   "vi": "Cơ tai trên",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "worked out on the app's skull, scalp muscles and ear cartilage (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 192,
+    "medium": 828,
+    "full": 6656
+   },
+   "bbox": {
+    "min": [
+     0.074109,
+     1.597295,
+     -0.025778
+    ],
+    "max": [
+     0.081506,
+     1.646575,
+     0.018417
+    ]
+   },
+   "center": [
+    0.077807,
+    1.621935,
+    -0.003681
+   ]
+  },
+  {
+   "id": "muscle.auricularis_posterior_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Auricularis posterior",
+   "vi": "Cơ tai sau",
+   "color": "#C95C55",
+   "material": "muscle",
+   "source_object": "worked out on the app's skull, scalp muscles and ear cartilage (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 120,
+    "medium": 496,
+    "full": 3792
+   },
+   "bbox": {
+    "min": [
+     0.05955,
+     1.572963,
+     -0.042621
+    ],
+    "max": [
+     0.069902,
+     1.58293,
+     -0.01381
+    ]
+   },
+   "center": [
+    0.064726,
+    1.577947,
+    -0.028215
+   ]
+  },
+  {
+   "id": "muscle.tensor_tympani_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Tensor tympani",
+   "vi": "Cơ căng màng nhĩ",
+   "color": "#C95C55",
+   "material": "muscle",
+   "close": 0.12,
+   "source_object": "drawn after the colour slices of the OpenEar library, specimen ZETA (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 84,
+    "medium": 330,
+    "full": 2420
+   },
+   "bbox": {
+    "min": [
+     0.026779,
+     1.576663,
+     -0.005716
+    ],
+    "max": [
+     0.043383,
+     1.583097,
+     0.005672
+    ]
+   },
+   "center": [
+    0.035081,
+    1.57988,
+    -2.2e-05
+   ]
+  },
+  {
+   "id": "muscle.stapedius_l",
+   "class": "muscle",
+   "layer": "muscle",
+   "side": "L",
+   "en": "Stapedius",
+   "vi": "Cơ bàn đạp",
+   "color": "#C95C55",
+   "material": "muscle",
+   "close": 0.09,
+   "source_object": "drawn after the colour slices of the OpenEar library, specimen ZETA (tools/ear_muscles/shape.py)",
+   "triangles": {
+    "low": 60,
+    "medium": 240,
+    "full": 1800
+   },
+   "bbox": {
+    "min": [
+     0.041565,
+     1.574148,
+     -0.016697
+    ],
+    "max": [
+     0.043815,
+     1.582077,
+     -0.009191
+    ]
+   },
+   "center": [
+    0.04269,
+    1.578112,
+    -0.012944
+   ]
   }
  ],
  "vertex_data": {
@@ -2602,7 +2936,7 @@
   "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
   "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
  },
- "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html Tensor tympani and stapedius drawn after the OpenEar library, specimen ZETA (Sieber D. et al. 2019, doi:10.5281/zenodo.1473724), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/head_muscles/landmarks.json",

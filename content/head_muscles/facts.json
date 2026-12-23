@@ -5883,6 +5883,934 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.hn_auricular.members",
+   "about": "hn_auricular",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ tai gồm: cơ tai trước, cơ tai sau, cơ tai trên.",
+    "en": "Auricular muscles: auricularis anterior, auricularis posterior, auricularis superior."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.hn_ossicular.members",
+   "about": "hn_ossicular",
+   "kind": "identity",
+   "text": {
+    "vi": "Các cơ của chuỗi xương con gồm: cơ căng màng nhĩ, cơ bàn đạp.",
+    "en": "Muscles of the auditory ossicles: tensor tympani, stapedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_anterior.origin",
+   "about": "muscle.auricularis_anterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tai trước",
+    "en": "auricularis anterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: bờ ngoài cân trên sọ và mạc thái dương, ở phía trước tai.",
+    "en": "Origin: the lateral edge of the epicranial aponeurosis and the temporal fascia, in front of the ear."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-anterior"
+    },
+    {
+     "ref": "wp-anterior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.auricularis_anterior.insertion",
+   "about": "muscle.auricularis_anterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tai trước",
+    "en": "auricularis anterior"
+   },
+   "text": {
+    "vi": "Bám tận: phía trước gờ nhĩ luân của loa tai.",
+    "en": "Insertion: the front of the helix of the auricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-anterior"
+    },
+    {
+     "ref": "wp-anterior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ],
+   "bones": [
+    "ear.auricular_cartilage.helix"
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_anterior.action",
+   "about": "muscle.auricularis_anterior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ tai trước",
+    "en": "auricularis anterior"
+   },
+   "text": {
+    "vi": "Động tác: kéo loa tai ra trước và lên trên; ở người, cơ thường kém phát triển và không có chức năng.",
+    "en": "Action: draws the auricle forward and up; in humans it is usually poorly developed and has no function."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-anterior"
+    },
+    {
+     "ref": "tf-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_anterior.nerve",
+   "about": "muscle.auricularis_anterior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ tai trước",
+    "en": "auricularis anterior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương.",
+    "en": "Nerve supply: facial nerve (CN VII), temporal branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-anterior"
+    },
+    {
+     "ref": "wp-anterior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_anterior.blood",
+   "about": "muscle.auricularis_anterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ tai trước",
+    "en": "auricularis anterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thái dương nông và động mạch tai sau.",
+    "en": "Blood supply: the superficial temporal and posterior auricular arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-auricularis-anterior"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_anterior.identity",
+   "about": "muscle.auricularis_anterior",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là cơ nhỏ nhất trong ba cơ tai.",
+    "en": "It is the smallest of the three auricular muscles."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-anterior"
+    },
+    {
+     "ref": "wp-anterior-auricular-muscle"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_posterior.origin",
+   "about": "muscle.auricularis_posterior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tai sau",
+    "en": "auricularis posterior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: mỏm chũm xương thái dương.",
+    "en": "Origin: the mastoid process of the temporal bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-posterior"
+    },
+    {
+     "ref": "wp-posterior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ],
+   "bones": [
+    "temporal_bone.mastoid_process"
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_posterior.insertion",
+   "about": "muscle.auricularis_posterior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tai sau",
+    "en": "auricularis posterior"
+   },
+   "text": {
+    "vi": "Bám tận: chỗ lồi của xoắn tai, ở mặt sau loa tai.",
+    "en": "Insertion: the eminence of the concha, on the back of the auricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-posterior"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ],
+   "bones": [
+    "ear.auricular_cartilage.concha"
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_posterior.action",
+   "about": "muscle.auricularis_posterior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ tai sau",
+    "en": "auricularis posterior"
+   },
+   "text": {
+    "vi": "Động tác: kéo loa tai ra sau; ở người, cơ thường kém phát triển và không có chức năng.",
+    "en": "Action: draws the auricle back; in humans it is usually poorly developed and has no function."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-posterior"
+    },
+    {
+     "ref": "tf-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_posterior.nerve",
+   "about": "muscle.auricularis_posterior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ tai sau",
+    "en": "auricularis posterior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh tai sau.",
+    "en": "Nerve supply: facial nerve (CN VII), posterior auricular nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-posterior"
+    },
+    {
+     "ref": "wp-posterior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    },
+    {
+     "ref": "rp-auricularis-posterior"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_posterior.blood",
+   "about": "muscle.auricularis_posterior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ tai sau",
+    "en": "auricularis posterior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch tai sau.",
+    "en": "Blood supply: the posterior auricular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-auricularis-posterior"
+    },
+    {
+     "ref": "wp-posterior-auricular-muscle"
+    },
+    {
+     "ref": "rp-auricularis-posterior"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_posterior.structure",
+   "about": "muscle.auricularis_posterior",
+   "kind": "structure",
+   "text": {
+    "vi": "Cơ gồm hai hoặc ba bó.",
+    "en": "It is made of two or three bundles."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "wp-posterior-auricular-muscle"
+    },
+    {
+     "ref": "rp-auricularis-posterior"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_superior.origin",
+   "about": "muscle.auricularis_superior",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ tai trên",
+    "en": "auricularis superior"
+   },
+   "text": {
+    "vi": "Nguyên ủy: cân trên sọ và mạc thái dương, ở phía trên tai.",
+    "en": "Origin: the epicranial aponeurosis and the temporal fascia, above the ear."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-superior"
+    },
+    {
+     "ref": "wp-superior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.auricularis_superior.insertion",
+   "about": "muscle.auricularis_superior",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ tai trên",
+    "en": "auricularis superior"
+   },
+   "text": {
+    "vi": "Bám tận: phần trên mặt sau loa tai.",
+    "en": "Insertion: the upper part of the back of the auricle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-superior"
+    },
+    {
+     "ref": "wp-superior-auricular-muscle"
+    }
+   ],
+   "bones": [
+    "ear.auricular_cartilage"
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_superior.action",
+   "about": "muscle.auricularis_superior",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ tai trên",
+    "en": "auricularis superior"
+   },
+   "text": {
+    "vi": "Động tác: kéo loa tai lên trên; ở người, cơ thường kém phát triển và không có chức năng.",
+    "en": "Action: draws the auricle up; in humans it is usually poorly developed and has no function."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-dau"
+    },
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-superior"
+    },
+    {
+     "ref": "tf-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_superior.nerve",
+   "about": "muscle.auricularis_superior",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ tai trên",
+    "en": "auricularis superior"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh thái dương.",
+    "en": "Nerve supply: facial nerve (CN VII), temporal branch."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-superior"
+    },
+    {
+     "ref": "wp-superior-auricular-muscle"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_superior.blood",
+   "about": "muscle.auricularis_superior",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ tai trên",
+    "en": "auricularis superior"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch thái dương nông và động mạch tai sau.",
+    "en": "Blood supply: the superficial temporal and posterior auricular arteries."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "els-auricularis-superior"
+    },
+    {
+     "ref": "imaios-extrinsic-auricular-muscles"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.auricularis_superior.identity",
+   "about": "muscle.auricularis_superior",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là cơ lớn nhất trong ba cơ tai.",
+    "en": "It is the largest of the three auricular muscles."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "gray1918-external-ear"
+    },
+    {
+     "ref": "els-auricularis-superior"
+    },
+    {
+     "ref": "wp-superior-auricular-muscle"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.tensor_tympani.origin",
+   "about": "muscle.tensor_tympani",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ căng màng nhĩ",
+    "en": "tensor tympani"
+   },
+   "text": {
+    "vi": "Nguyên ủy: phần sụn của vòi tai và phần cánh lớn xương bướm ở kề bên; thân cơ nằm trong một ống xương riêng.",
+    "en": "Origin: the cartilaginous part of the auditory tube and the adjoining greater wing of the sphenoid; the belly lies in a bony canal of its own."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-tensor-tympani"
+    },
+    {
+     "ref": "els-tensor-tympani"
+    }
+   ],
+   "bones": [
+    "sphenoid_bone.greater_wing"
+   ]
+  },
+  {
+   "id": "f.muscle.tensor_tympani.insertion",
+   "about": "muscle.tensor_tympani",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ căng màng nhĩ",
+    "en": "tensor tympani"
+   },
+   "text": {
+    "vi": "Bám tận: phần trên cán xương búa.",
+    "en": "Insertion: the upper part of the handle of the malleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-tensor-tympani"
+    }
+   ],
+   "bones": [
+    "malleus.handle"
+   ]
+  },
+  {
+   "id": "f.muscle.tensor_tympani.action",
+   "about": "muscle.tensor_tympani",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ căng màng nhĩ",
+    "en": "tensor tympani"
+   },
+   "text": {
+    "vi": "Động tác: kéo cán xương búa vào trong, làm căng màng nhĩ và ấn xương bàn đạp vào cửa sổ bầu dục.",
+    "en": "Action: draws the handle of the malleus inwards, which tenses the eardrum and presses the stapes into the oval window."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "huettenbrink-1989"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.tensor_tympani.nerve",
+   "about": "muscle.tensor_tympani",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ căng màng nhĩ",
+    "en": "tensor tympani"
+   },
+   "text": {
+    "vi": "Thần kinh: một nhánh của thần kinh hàm dưới (V3).",
+    "en": "Nerve supply: a branch of the mandibular nerve (V3)."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-tensor-tympani"
+    },
+    {
+     "ref": "rp-tensor-tympani"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.tensor_tympani.blood",
+   "about": "muscle.tensor_tympani",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ căng màng nhĩ",
+    "en": "tensor tympani"
+   },
+   "text": {
+    "vi": "Mạch máu: động mạch nhĩ trên, nhánh của động mạch màng não giữa.",
+    "en": "Blood supply: the superior tympanic artery, a branch of the middle meningeal artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-tensor-tympani"
+    },
+    {
+     "ref": "els-tensor-tympani"
+    },
+    {
+     "ref": "wp-tensor-tympani"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stapedius.origin",
+   "about": "muscle.stapedius",
+   "kind": "attachment",
+   "relation": "origin",
+   "object": {
+    "vi": "cơ bàn đạp",
+    "en": "stapedius"
+   },
+   "text": {
+    "vi": "Nguyên ủy: gò tháp ở thành sau hòm nhĩ.",
+    "en": "Origin: the pyramidal eminence on the posterior wall of the tympanic cavity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-stapedius"
+    }
+   ],
+   "bones": []
+  },
+  {
+   "id": "f.muscle.stapedius.insertion",
+   "about": "muscle.stapedius",
+   "kind": "attachment",
+   "relation": "insertion",
+   "object": {
+    "vi": "cơ bàn đạp",
+    "en": "stapedius"
+   },
+   "text": {
+    "vi": "Bám tận: cổ xương bàn đạp.",
+    "en": "Insertion: the neck of the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-stapedius"
+    },
+    {
+     "ref": "wp-stapedius"
+    }
+   ],
+   "bones": [
+    "stapes.neck"
+   ]
+  },
+  {
+   "id": "f.muscle.stapedius.action",
+   "about": "muscle.stapedius",
+   "kind": "function",
+   "relation": "action",
+   "object": {
+    "vi": "cơ bàn đạp",
+    "en": "stapedius"
+   },
+   "text": {
+    "vi": "Động tác: kéo chỏm xương bàn đạp ra sau, đưa phần trước của nền xương ra khỏi cửa sổ bầu dục và làm giảm rung động truyền vào tai trong.",
+    "en": "Action: pulls the head of the stapes backwards, which draws the front of its base out of the oval window and lessens the vibrations that reach the inner ear."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "huettenbrink-1989"
+    },
+    {
+     "ref": "davies-2016-neuro-otology"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stapedius.nerve",
+   "about": "muscle.stapedius",
+   "kind": "innervation",
+   "relation": "nerve",
+   "object": {
+    "vi": "cơ bàn đạp",
+    "en": "stapedius"
+   },
+   "text": {
+    "vi": "Thần kinh: thần kinh mặt (dây VII), nhánh cơ bàn đạp.",
+    "en": "Nerve supply: facial nerve (CN VII), nerve to stapedius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "kh-stapedius"
+    },
+    {
+     "ref": "wp-stapedius"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stapedius.blood",
+   "about": "muscle.stapedius",
+   "kind": "blood_supply",
+   "relation": "blood_supply",
+   "object": {
+    "vi": "cơ bàn đạp",
+    "en": "stapedius"
+   },
+   "text": {
+    "vi": "Mạch máu: nhánh bàn đạp của động mạch tai sau.",
+    "en": "Blood supply: the stapedial branch of the posterior auricular artery."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-stapedius"
+    },
+    {
+     "ref": "wp-stapedius"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stapedius.identity",
+   "about": "muscle.stapedius",
+   "kind": "identity",
+   "text": {
+    "vi": "Đây là cơ vân nhỏ nhất của cơ thể, bám vào xương nhỏ nhất.",
+    "en": "It is the smallest skeletal muscle of the body, and it pulls on the smallest bone."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-stapedius"
+    },
+    {
+     "ref": "rp-middle-ear-nerves-mnemonic"
+    },
+    {
+     "ref": "wp-stapes"
+    }
+   ]
+  },
+  {
+   "id": "f.muscle.stapedius.clinical",
+   "about": "muscle.stapedius",
+   "kind": "clinical",
+   "text": {
+    "vi": "Khi cơ bị liệt, ví dụ trong liệt mặt, tiếng bình thường nghe quá to (tăng thính).",
+    "en": "When it is paralysed, for example in a facial palsy, ordinary sounds seem too loud (hyperacusis)."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "wp-stapedius"
+    }
+   ]
   }
  ],
  "muscles": []

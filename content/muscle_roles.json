@@ -3347,6 +3347,42 @@
      "deepen"
     ]
    ]
+  },
+  "tensor_tympani": {
+   "en": "Stiffens the chain of ear bones, so that loud sounds are damped before they reach the inner ear.",
+   "vi": "Làm chuỗi xương con cứng lại, nhờ đó tiếng to yếu bớt trước khi vào tai trong.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Tensor_tympani",
+    "https://radiopaedia.org/articles/44102"
+   ],
+   "keywords": [
+    [
+     "damp",
+     "reduc",
+     "loud"
+    ],
+    [
+     "sound",
+     "noise"
+    ]
+   ]
+  },
+  "stapedius": {
+   "en": "Protects the inner ear from loud sounds by holding the stapes back.",
+   "vi": "Bảo vệ tai trong khỏi tiếng quá to bằng cách giữ xương bàn đạp lại.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Stapedius_muscle",
+    "https://www.kenhub.com/en/library/anatomy/stapedius-muscle"
+   ],
+   "keywords": [
+    [
+     "damp",
+     "loud"
+    ],
+    [
+     "stapes"
+    ]
+   ]
   }
  }
 }

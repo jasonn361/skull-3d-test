@@ -1149,6 +1149,345 @@
      }
     }
    ]
+  },
+  "muscle.auricularis_anterior": {
+   "names": {
+    "vi": "cơ tai trước",
+    "vi_alt": [],
+    "en": "auricularis anterior"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.auricularis_anterior.action"
+      ],
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tyh-co-dau"
+       },
+       {
+        "ref": "gray1918-external-ear"
+       },
+       {
+        "ref": "els-auricularis-anterior"
+       },
+       {
+        "ref": "tf-auricular-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nói chỗ nằm và hướng kéo: cơ tai trước nằm trước tai và kéo loa tai ra trước.",
+      "en": "The name gives its place and its pull: auricularis anterior lies in front of the ear and draws the auricle forward."
+     },
+     "why": {
+      "vi": "Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.",
+      "en": "All three auricular muscles are named this way: anterior, posterior and superior."
+     },
+     "id": "muscle.auricularis_anterior.t1",
+     "subject": "muscle.auricularis_anterior",
+     "refers_to": [
+      "muscle.auricularis_anterior"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.auricularis_posterior": {
+   "names": {
+    "vi": "cơ tai sau",
+    "vi_alt": [],
+    "en": "auricularis posterior"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.auricularis_posterior.action"
+      ],
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tyh-co-dau"
+       },
+       {
+        "ref": "gray1918-external-ear"
+       },
+       {
+        "ref": "els-auricularis-posterior"
+       },
+       {
+        "ref": "tf-auricular-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nói chỗ nằm và hướng kéo: cơ tai sau nằm sau tai và kéo loa tai ra sau.",
+      "en": "The name gives its place and its pull: auricularis posterior lies behind the ear and draws the auricle back."
+     },
+     "why": {
+      "vi": "Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.",
+      "en": "All three auricular muscles are named this way: anterior, posterior and superior."
+     },
+     "id": "muscle.auricularis_posterior.t1",
+     "subject": "muscle.auricularis_posterior",
+     "refers_to": [
+      "muscle.auricularis_posterior"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.auricularis_superior": {
+   "names": {
+    "vi": "cơ tai trên",
+    "vi_alt": [],
+    "en": "auricularis superior"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.auricularis_superior.action"
+      ],
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tyh-co-dau"
+       },
+       {
+        "ref": "gray1918-external-ear"
+       },
+       {
+        "ref": "els-auricularis-superior"
+       },
+       {
+        "ref": "tf-auricular-muscles"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Tên cơ nói chỗ nằm và hướng kéo: cơ tai trên nằm trên tai và kéo loa tai lên trên.",
+      "en": "The name gives its place and its pull: auricularis superior lies above the ear and draws the auricle up."
+     },
+     "why": {
+      "vi": "Ba cơ tai đều được đặt tên như vậy: trước, sau và trên.",
+      "en": "All three auricular muscles are named this way: anterior, posterior and superior."
+     },
+     "id": "muscle.auricularis_superior.t1",
+     "subject": "muscle.auricularis_superior",
+     "refers_to": [
+      "muscle.auricularis_superior"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.tensor_tympani": {
+   "names": {
+    "vi": "cơ căng màng nhĩ",
+    "vi_alt": [],
+    "en": "tensor tympani"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-middle-ear-nerves-mnemonic"
+       },
+       {
+        "ref": "kh-tensor-tympani"
+       },
+       {
+        "ref": "kh-stapedius"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“S – S, T – T” (giữ nguyên tiếng Anh): Stapedius – Seventh, cơ bàn đạp do dây VII; Tensor Tympani – Trigeminal, cơ căng màng nhĩ do dây V (nhánh V3).",
+      "en": "S with S, T with T: Stapedius, Seventh nerve (CN VII); Tensor Tympani, Trigeminal nerve (CN V, its branch V3)."
+     },
+     "why": {
+      "vi": "Cơ căng màng nhĩ bám vào xương búa, cơ bàn đạp bám vào xương bàn đạp.",
+      "en": "Tensor tympani inserts on the malleus, stapedius on the stapes."
+     },
+     "id": "muscle.tensor_tympani.t1",
+     "subject": "muscle.tensor_tympani",
+     "refers_to": [
+      "muscle.tensor_tympani",
+      "f.muscle.tensor_tympani.nerve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  },
+  "muscle.stapedius": {
+   "names": {
+    "vi": "cơ bàn đạp",
+    "vi_alt": [],
+    "en": "stapedius"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "from-facts",
+      "label": "Mẹo nhớ",
+      "facts": [
+       "f.muscle.stapedius.insertion",
+       "f.muscle.stapedius.identity"
+      ],
+      "sources": [
+       {
+        "ref": "vtt-bai-giang-giai-phau-2026"
+       },
+       {
+        "ref": "tyh-tai"
+       },
+       {
+        "ref": "gray1918-auditory-ossicles"
+       },
+       {
+        "ref": "kh-stapedius"
+       },
+       {
+        "ref": "wp-stapedius"
+       },
+       {
+        "ref": "rp-middle-ear-nerves-mnemonic"
+       },
+       {
+        "ref": "wp-stapes"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Cơ nhỏ nhất bám vào xương nhỏ nhất: cơ bàn đạp và xương bàn đạp mang cùng một tên.",
+      "en": "The smallest muscle pulls on the smallest bone, and the two share a name: stapedius and stapes."
+     },
+     "why": {
+      "vi": "Xương bàn đạp là xương nhỏ nhất của cơ thể.",
+      "en": "The stapes is the smallest bone of the body."
+     },
+     "id": "muscle.stapedius.t1",
+     "subject": "muscle.stapedius",
+     "refers_to": [
+      "muscle.stapedius"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    },
+    {
+     "kind": "rule",
+     "rating": "clean",
+     "langs": [
+      "en"
+     ],
+     "origin": {
+      "type": "circulating-en",
+      "label": "Mẹo nhớ quốc tế",
+      "sources": [
+       {
+        "ref": "rp-middle-ear-nerves-mnemonic"
+       },
+       {
+        "ref": "kh-tensor-tympani"
+       },
+       {
+        "ref": "kh-stapedius"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "“S – S, T – T” (giữ nguyên tiếng Anh): Stapedius – Seventh, cơ bàn đạp do dây VII; Tensor Tympani – Trigeminal, cơ căng màng nhĩ do dây V (nhánh V3).",
+      "en": "S with S, T with T: Stapedius, Seventh nerve (CN VII); Tensor Tympani, Trigeminal nerve (CN V, its branch V3)."
+     },
+     "why": {
+      "vi": "Cơ căng màng nhĩ bám vào xương búa, cơ bàn đạp bám vào xương bàn đạp.",
+      "en": "Tensor tympani inserts on the malleus, stapedius on the stapes."
+     },
+     "id": "muscle.stapedius.t2",
+     "subject": "muscle.stapedius",
+     "refers_to": [
+      "muscle.stapedius",
+      "f.muscle.stapedius.nerve"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
   }
  },
  "checked": {

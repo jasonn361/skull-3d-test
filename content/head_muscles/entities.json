@@ -131,6 +131,61 @@
    "vi_status": "checked"
   },
   {
+   "id": "muscle.auricularis_anterior",
+   "layer": "muscle",
+   "group": "hn_auricular",
+   "names": {
+    "vi": "cơ tai trước",
+    "vi_alt": [],
+    "en": "auricularis anterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.auricularis_posterior",
+   "layer": "muscle",
+   "group": "hn_auricular",
+   "names": {
+    "vi": "cơ tai sau",
+    "vi_alt": [],
+    "en": "auricularis posterior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.auricularis_superior",
+   "layer": "muscle",
+   "group": "hn_auricular",
+   "names": {
+    "vi": "cơ tai trên",
+    "vi_alt": [],
+    "en": "auricularis superior"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.tensor_tympani",
+   "layer": "muscle",
+   "group": "hn_ossicular",
+   "names": {
+    "vi": "cơ căng màng nhĩ",
+    "vi_alt": [],
+    "en": "tensor tympani"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "muscle.stapedius",
+   "layer": "muscle",
+   "group": "hn_ossicular",
+   "names": {
+    "vi": "cơ bàn đạp",
+    "vi_alt": [],
+    "en": "stapedius"
+   },
+   "vi_status": "checked"
+  },
+  {
    "id": "muscle.epicranial_aponeurosis",
    "layer": "muscle",
    "group": "hn_epicranius",

@@ -54,6 +54,19 @@
       },
       {
        "kind": "group",
+       "id": "hn_auricular",
+       "label": {
+        "vi": "Các cơ tai",
+        "en": "Auricular muscles"
+       },
+       "children": [
+        "muscle.auricularis_anterior",
+        "muscle.auricularis_posterior",
+        "muscle.auricularis_superior"
+       ]
+      },
+      {
+       "kind": "group",
        "id": "hn_eyelid",
        "label": {
         "vi": "Các cơ quanh ổ mắt",
@@ -152,6 +165,44 @@
         "muscle.stylohyoid",
         "muscle.mylohyoid",
         "muscle.geniohyoid"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "ear",
+   "label": {
+    "vi": "Tai",
+    "en": "Ear"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "muscle",
+     "children": [
+      {
+       "kind": "group",
+       "id": "hn_middle_ear",
+       "label": {
+        "vi": "Tai giữa",
+        "en": "Middle ear"
+       },
+       "children": [
+        {
+         "kind": "group",
+         "id": "hn_ossicular",
+         "label": {
+          "vi": "Các cơ của chuỗi xương con",
+          "en": "Muscles of the auditory ossicles"
+         },
+         "children": [
+          "muscle.tensor_tympani",
+          "muscle.stapedius"
+         ]
+        }
        ]
       }
      ]

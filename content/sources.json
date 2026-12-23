@@ -14965,11 +14965,209 @@
    "lang": "en"
   },
   {
+   "id": "imaios-extrinsic-auricular-muscles",
+   "title": "Extrinsic auricular muscles (IMAIOS e-Anatomy)",
+   "publisher": "imaios",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/extrinsic-auricular-muscles-1541081860",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-auricular-muscle",
+   "title": "Superior auricular muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_auricular_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-anterior-auricular-muscle",
+   "title": "Anterior auricular muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_auricular_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-posterior-auricular-muscle",
+   "title": "Posterior auricular muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_auricular_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-outer-ear",
+   "title": "Outer ear",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Outer_ear",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-auricularis-superior",
+   "title": "Auricularis superior muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/auricularis-superior-muscle/19126",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-auricularis-anterior",
+   "title": "Auricularis anterior muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/auricularis-anterior-muscle/23524",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-auricularis-posterior",
+   "title": "Auricularis posterior muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://elsevier.com/resources/anatomy/muscular-system/muscles-of-head/auricularis-posterior-muscle/22262",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-tensor-tympani",
+   "title": "Tensor tympani (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-head/tensor-tympani/18258",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "gray1918-external-ear",
    "title": "The External Ear (Gray's Anatomy, 1918; theodora.com)",
    "publisher": "theodora",
    "url": "https://www.theodora.com/anatomy/the_external_ear.html",
-   "licence": "public domain text; read and cite",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-auricularis-posterior",
+   "title": "Posterior auricular muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/posterior-auricular-muscle?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tf-auricular-muscles",
+   "title": "Auricular muscles (Taylor & Francis Knowledge Centers)",
+   "publisher": "taylorandfrancis",
+   "url": "https://taylorandfrancis.com/knowledge/Medicine_and_healthcare/Anatomy/Auricular_muscles",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-tensor-tympani",
+   "title": "Tensor tympani muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/tensor-tympani-muscle",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-stapedius",
+   "title": "Stapedius muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/stapedius-muscle",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tensor-tympani",
+   "title": "Tensor tympani muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tensor_tympani",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-stapedius",
+   "title": "Stapedius muscle",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stapedius_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-tensor-tympani",
+   "title": "Tensor tympani muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/44102",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-stapedius",
+   "title": "Stapedius muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/stapedius?lang=gb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-middle-ear-nerves-mnemonic",
+   "title": "Innervation of the muscles of the middle ear (mnemonic) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://images.radiopaedia.org/articles/innervation-of-the-muscles-of-the-middle-ear-mnemonic?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "huettenbrink-1989",
+   "title": "Movement of the ear ossicles by middle ear muscle contraction (Laryngorhinootologie 1989;68:614, PMID 2604816)",
+   "publisher": "pubmed",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/040/040464.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "cho-ravicz-puria-2023",
+   "title": "Cho, Ravicz and Puria 2023: Human middle-ear muscle pulls change tympanic-membrane shape and low-frequency middle-ear transmission (Hearing Research 430)",
+   "publisher": "sciencedirect",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0378595523000333",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pang-peake-1985",
+   "title": "Pang and Peake 1985: the stapedius muscle and the motion of the stapes (Mechanics of Hearing)",
+   "publisher": "mechanicsofhearing",
+   "url": "https://www.mechanicsofhearing.org/mohdl/pdfs/MoH/MoH1985/Pang-Peake-MoHProceedings-1985.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "davies-2016-neuro-otology",
+   "title": "Stapedius muscle: an overview (Davies, Neuro-Otology, Handbook of Clinical Neurology 2016, on ScienceDirect Topics)",
+   "publisher": "sciencedirect",
+   "url": "https://www.sciencedirect.com/topics/veterinary-science-and-veterinary-medicine/stapedius-muscle",
+   "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
   },
