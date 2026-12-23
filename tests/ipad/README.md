@@ -17,6 +17,7 @@ landscape 1080x810), with touch only, and go through:
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
 | `answers` | after a test every question is listed with its own right answer, in words: the data of every view in both languages (`tools/right_answers/check.mjs`, 5 s, also runs by itself), then on the screen the list of misses and the same test opened again from the dashboard (portrait) |
+| `everyside` | a "tap it" answer is right anywhere in the asked landmark's painted area on every bone it lies on, left and right (pelvis, skull, ribs with muscles and ligaments) |
 | `reach` | every part of every layer comes up in the daily review, at the day's pace, and can be practised: the data of every view, a month lived through in every region (`tools/review_reach/check.mjs`, 40 s, also runs by itself), then on the screen in both languages the practice list under its layer headings, one muscle studied to the end, its answers kept, and the "Why not" lines of a wrong bone (portrait) |
 | `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
 | `cardtext` | the upright part card (portrait): its text shows under the tabs and its buttons scroll into reach; a tab, a landmark low in the list and another part, opened from low in the card, each start at their first line, and "‹ Mốc" goes back to the same place of the list |
@@ -64,6 +65,8 @@ landscape 1080x810), with touch only, and go through:
 | `keepangle` | "Show all" after "Only this" keeps the angle the model was turned to (portrait) |
 | `outlinesoff` | with Outlines off nothing has a black line, the selected part included, and the blue edge of the highlight is as it was (measured on the picture): the skull, a part of every layer with two regions on, a Play half way; switched on again the black lines are back (portrait) |
 | `outlinesreview` | the same for the part a review question marks (bone, muscle, ligament, nerve) and in a cut view, whose borrowed note picture gives it its blue line back (portrait) |
+| `cartfade` | while a bone's landmarks are coloured the joint cartilage on it is see-through (on both sides where both are painted) and a tap goes through it to the landmark; with nothing painted it is solid again (portrait) |
+| `cartspread` | spread around a bone, a ligament and a sheet of cartilage in the arm and the chest: every piece of joint cartilage and its ink stand exactly where their own bone went, also at each step of the glide, with the slider at twice as far and on a level of detail that comes meanwhile; such a piece can be tapped where it stands; a picked sheet stays home; put back, every point is as before (portrait) |
 
 Every check runs in a fresh tab with empty storage, so nothing of anyone's notes is touched.
 

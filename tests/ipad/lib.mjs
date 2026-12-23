@@ -104,6 +104,12 @@ export async function dismissHints( page ) {
     const l = page.locator( sel );
     for ( let i = 0; i < await l.count(); i ++ ) if ( await l.nth( i ).isVisible() ) { await l.nth( i ).tap().catch( () => {} ); await page.waitForTimeout( 300 ); }
   }
+  // (on a busy machine the card comes later than that, and then lay in the middle of the model: two fingers put on it zoomed
+  // nothing, 2026-12-23. It is closed as it comes)
+  await page.evaluate( () => {
+    if ( ( localStorage.getItem( 'install_hint' ) || '' ).includes( 'ok' ) ) return;
+    new MutationObserver( ( _, seen ) => { const ok = document.querySelector( '#install-hint .ih-ok' ); if ( ok ) { seen.disconnect(); ok.click(); } } ).observe( document.body, { childList: true, subtree: true } );
+  } );
 }
 
 export async function visible( page, sel ) {
