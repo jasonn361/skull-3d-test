@@ -13,7 +13,6 @@ import { takeStill, canTakeStill } from './still.js';
 
 const KEY = 'skull.home', PIC_KEY = 'skull.home.pic';
 const THUMB = 96; // the picture of the part last studied: CSS px a side, drawn at twice that
-const MIX = () => ( typeof window !== 'undefined' && window.SkullMix ) || null;
 
 const el = ( tag, cls, text ) => {
   const e = document.createElement( tag );
@@ -130,15 +129,7 @@ class HomePicker extends RegionPicker {
     pic.append( img, tick );
     const words = el( 'span', 'home-region-words' );
     words.append( el( 'span', 'home-region-name', nameOf( r.label ) ) );
-    const lay = el( 'span', 'home-region-layers' );
-    if ( ready ) {
-      const ids = ( MIX()?.layersOf( this.registry, r.id ) || r.layers || [ 'bone' ] ).filter( ( id ) => id === 'bone' || this.layerName( id ) );
-      const dots = el( 'span', 'home-dots' );
-      dots.setAttribute( 'aria-hidden', 'true' );
-      for ( const id of ids ) { const d = el( 'span', 'home-dot' ); d.style.setProperty( '--layer-c', x.colour?.( id ) || 'currentColor' ); dots.append( d ); }
-      lay.append( dots, el( 'span', null, fill( t( ids.length === 1 ? 'home_layers_1' : 'home_layers_n' ), { n: ids.length } ) ) );
-      lay.title = ids.map( ( id ) => this.layerName( id ) ).filter( Boolean ).join( ', ' );
-    } else lay.append( el( 'span', null, t( 'picker_soon' ) ) );
+    const lay = ready ? this.layerDots( r, 'home-region-layers' ) : el( 'span', 'home-region-layers', t( 'picker_soon' ) );
     const prog = ready ? x.progress?.( r.id ) : null;
     const started = !! prog && prog.items > 0 && prog.known + prog.learning > 0;
     const bar = el( 'span', 'home-bar' );
@@ -157,7 +148,7 @@ class HomePicker extends RegionPicker {
 
 // ---- the page ----
 // o: { box, registry, current (the section's id), hasReview, sectionName(), layerName( id ), layerColour( id ),
-//      layersOff(), onPick( id, layers ), onReview(), onPart( last ) }
+//      layerShort( id ), layersOff(), onPick( id, layers ), onReview(), onPart( last ) }
 export class Home {
   constructor( o ) {
     this.o = o;
@@ -175,7 +166,7 @@ export class Home {
     this.shown = false;
     this.picker = new HomePicker( { panel: document.getElementById( 'home-pick' ), registry: o.registry, current: o.current, layerName: o.layerName,
       layersOff: o.layersOff, onPick: o.onPick,
-      extra: { sum: this.el.sum, go: this.el.go, colour: o.layerColour, progress: ( id ) => this.progressOf( id ) } } );
+      extra: { sum: this.el.sum, go: this.el.go, colour: o.layerColour, short: o.layerShort, progress: ( id ) => this.progressOf( id ) } } );
     this.el.go.addEventListener( 'click', () => this.picker.show() );
     this.el.start.addEventListener( 'click', () => o.onReview?.() );
     this.el.last.addEventListener( 'click', () => { if ( this.kept.last ) o.onPart?.( this.kept.last ); } );

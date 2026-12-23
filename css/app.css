@@ -963,7 +963,7 @@ html.look-flip :not(.mode-knob, .mode-knob *), html.look-flip ::before, html.loo
 #section-list {
   position: absolute; z-index: 30; left: calc(var(--safe-l) + 12px); top: 70px;
   width: min(600px, calc(100% - var(--safe-l) - var(--safe-r) - 24px));
-  padding: 8px 12px 14px; background: var(--panel-solid);
+  padding: 8px 12px 0; background: var(--panel-solid);
   overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; animation: pop-in var(--t-pop) var(--ease-out);
 }
 html.no3d #section-list { display: none; }
@@ -999,6 +999,8 @@ html.no3d #section-list { display: none; }
 .picker-tag { display: inline-block; vertical-align: middle; margin: 2px; padding: 2px 8px; border-radius: 99px; font-size: 12.5px; line-height: 18px; font-weight: 500; color: var(--muted); background: var(--hover); }
 .picker-row.cur .picker-tag { color: inherit; background: color-mix(in srgb, var(--hl) 14%, transparent); }
 .picker-tag.soon { background: transparent; border: 1px dashed var(--line); }
+.picker-dots { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.picker-row.cur .picker-dots { color: inherit; }
 .picker-check { flex: none; width: 18px; text-align: right; }
 /* the region and layer picker (2026-12-17): tick boxes, the layers, the Show button */
 .picker-box { flex: none; width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--muted); display: inline-flex; align-items: center; justify-content: center; }
@@ -1010,7 +1012,11 @@ html.no3d #section-list { display: none; }
 .picker-layer-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .picker-layer-soon::before { content: '· '; }
 .picker-layer-note { margin: 8px 2px 0; font-size: 13px; color: var(--muted); }
-.picker-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 4px 2px; }
+/* (always in reach: with many layers, and on a phone, the picker is longer than the screen; its lines fade out under this one) */
+.picker-foot {
+  position: sticky; z-index: 1; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 -12px; padding: 14px 16px 16px; background: linear-gradient(transparent, var(--panel-solid) 14px);
+}
 .picker-sum { font-size: 14px; color: var(--muted); }
 .picker-go { min-height: 44px; padding: 0 28px; border-radius: 22px; border: none; font: inherit; font-size: 16px; font-weight: 600; background: var(--hl); color: #fff; cursor: pointer; }
 @media (hover: hover) { .picker-go:not(:disabled):hover { background: color-mix(in srgb, var(--hl) 88%, #000); } }
@@ -1028,6 +1034,7 @@ html.no3d #section-list { display: none; }
   .picker-row { flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; }
   .picker-name { flex: 1 1 calc(100% - 40px); }
   .picker-tags { flex: 1 1 100%; text-align: left; text-wrap: wrap; padding-left: 30px; }
+  .picker-dots { flex: 1 1 100%; padding-left: 30px; }
 }
 /* search results in the other regions, under the tree (which then takes only its own height); #parts-first: those
    of them that go before the tree (what a typed short form stands for, when the tree's rows only share its letters) */
@@ -1251,8 +1258,11 @@ button.home-region.soon { cursor: default; opacity: 0.6; }
 .home-region-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 .home-region.cur .home-region-name { color: var(--hl-ink); }
 .home-region-layers { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 13px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
-.home-dots { display: inline-flex; gap: 3px; }
-.home-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--layer-c, currentColor); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+/* (these dots stand in the region picker's rows too, when a region has more layers than its row can name; more than fit
+   beside the number take a second line) */
+.layer-dots { display: flex; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; gap: 3px; }
+.layer-dots + span { flex: none; }
+.layer-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--layer-c, currentColor); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
 .home-region .home-bar { margin-top: 9px; }
 .home-region-prog { display: block; margin-top: 5px; font-size: 13px; line-height: 1.3; color: var(--muted); }
 /* a low window (an iPad 768 px high, or its browser's bars): lower cards, so that the layers under them are in view */

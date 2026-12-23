@@ -944,13 +944,13 @@ function wireSectionControls() {
     if ( id === section.id ) { const off = offFor( id, layers ).split( ',' ); for ( const l of [ 'bone', ...( window.SkullMix?.LAYERS || [] ) ] ) viewer?.setLayerOff( l, off.includes( l ) ); sectionMenu.close(); setPage( 'model' ); return; }
     const entry = sectionById( id ); if ( entry ) switchSection( entry, null, { off: offFor( id, layers ), carry: true } );
   };
-  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, extra: { colour: layerColour }, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
+  picker = new RegionPicker( { panel: list, registry: REGISTRY, current: section.id, layerName, extra: { colour: layerColour, short: layerShort }, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: pickRegion, onClose: () => sectionMenu.close() } );
   // a view with no questions: its cards have no "Review this part" to wait for
   if ( ! section.questionsUrl ) $( 'card-review-part' ).hidden = true;
   // the Study page: the same choice as cards, with today's review, the part last studied and the numbers
   home = new Home( { box: $( 'home' ), registry: REGISTRY, current: section.id, hasReview: !! section.questionsUrl,
-    sectionName: () => t( section.labelKey ), layerName, layerColour, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
+    sectionName: () => t( section.labelKey ), layerName, layerShort, layerColour, layersOff: () => [ ...( viewer?.layerOff || [] ) ],
     onPick: pickRegion,
     onReview: () => { const review = window.skullApp?.review; if ( ! review?.runner ) return; setPage( 'model', false ); review.startDaily(); },
     onPart: openLast } );
@@ -1142,7 +1142,10 @@ function loadLayers() {
   }
   return layersLoad;
 }
-const layerName = ( id ) => nameOf( ( Array.isArray( treeLayers ) ? treeLayers : [] ).find( ( l ) => l.id === id ) );
+const layerRow = ( id ) => ( Array.isArray( treeLayers ) ? treeLayers : [] ).find( ( l ) => l.id === id );
+const layerName = ( id ) => nameOf( layerRow( id ) );
+// on a button: the layer's short name where the file gives one ("short": { vi, en }), so that many layers fit
+const layerShort = ( id ) => nameOf( layerRow( id )?.short ) || layerName( id );
 
 // The layer buttons of the Parts panel and the layer bar in the view (two layers or more): a layer on or off
 // (person, 2026-12-17: only these toggles hide a layer, "Show all" does not bring it back)
@@ -1172,7 +1175,7 @@ function wireLayerChips() {
     switchSection( entry, select, { off: offFor( target, on ), carry: true, ...extra } );
     return true;
   };
-  layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName, colour: layerColour, onSync: syncLayerButton,
+  layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName, short: layerShort, colour: layerColour, onSync: syncLayerButton,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
     add: ( id ) => addLayer( id ) } );
@@ -1180,10 +1183,12 @@ function wireLayerChips() {
 }
 
 // The dot on a layer's button: the colour most of the layer's parts have on the model in the
-// natural look; a layer this view has not loaded: a usual colour of its kind.
+// natural look; a layer this view has not loaded: a usual colour of its kind. A "colour" in content/layers.json goes first.
 const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#b9c6d2', muscle: '#b9544a', nerve: '#e2c044', vessel: '#c0392f', organ: '#c98f7c' };
 const layerDots = new Map();
 function layerColour( id ) {
+  const own = layerRow( id )?.colour;
+  if ( own ) return own;
   if ( layerDots.has( id ) ) return layerDots.get( id );
   if ( ! viewer ) return LAYER_DOT[ id ] || '';
   const count = new Map();
