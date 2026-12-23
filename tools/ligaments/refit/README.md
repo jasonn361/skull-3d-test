@@ -65,7 +65,8 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    on that level's own bones and deeper parts, evened out (`rough.py`, `polish.py`, `unfold.py`), the best of several tries is kept, then it gets its thickness back.
 6. **Muscles on** (`tuck.py`). Where a small patch of a ligament would show through a tendon that lies on it, the ligament and everything under it is pressed a little nearer to the bone,
    in proportion. Never more than 1.5 mm (2.2 on the light level), never into the bone or a deeper part. The spine and ribs need none: there the ligaments show in the midline,
-   between the muscles of both sides.
+   between the muscles of both sides. Parts that lie on each other must take their moves from one and the same run: when a new part is added to a joint, its capsule gives way under it as well,
+   and with the capsule's old moves the capsule stood out of the new part in spots (the palmar plates of the fingers).
 7. **Tiny spots** (`specks.py`). Where a hair of a bone or of a deeper ligament still shows inside the surface of another one, the upper face is raised there, at most 0.5 mm.
    The external intercostal membranes are raised over the internal intercostal muscles behind them in the same way (`COVER`, at most 1.6 mm).
 8. **Undersides** (`under.py`, called by `tuck_apply.py`). A ligament that lies on a capsule has its underside inside the capsule's 0.3 mm, never beyond its inner face, where it would
@@ -75,6 +76,7 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 
 10. **Crumbs** (`crumbs.py`). A ligament ends inside the bone it holds. Where the bone's face is uneven, a crumb of it, up to 2 mm2, came out again beyond its border, ringed in ink.
    The points round it go a little further in, at most 1.2 mm. `EVEN` there gives a band that was cut narrower its straight sides back on every level (the upper end of the anterior longitudinal ligament).
+   Its moves belong to the shapes they were worked out for: after any change of the shapes work them out again before `apply`, which puts them in once.
 
 ## Ligaments the source atlas lacks
 
@@ -115,7 +117,7 @@ and where a bone or a deeper ligament would come through it in one of the app's 
   `how=<level>` takes for each ligament the way that served best on that level (from its log); `way=<ligament>:<slide>:<on>,...` sets the way of single ligaments by hand, for a trial.
   `jobs=<n>` works out that many ligaments side by side, with the same result. What lies on a changed ligament, and every ligament whose shape is another than in the file, is worked out again too.
   It reads the shapes from the models in `models/`: **build the models first** (step `run_all.sh`), then the shares, then the models again.
-- `fit/follow_collect.py <region>` brings it into the form the app reads, three bones a point: `shapes/follow_<region>.npz`.
+- `fit/follow_collect.py <region>` brings it into the form the app reads, three bones a point: `shapes/follow_<region>.npz`. Points that a last clean-up moved by a hair since then go along.
 - `put_shares.py <region>` writes it into the models (attributes `_FOLLOW_I`, `_FOLLOW_W`, and the list of bones in the primitive's extras); `after_build.sh` calls it.
 - `fit/check_hold.py <region> <level>` lists attachments that lose hold of their bone in a movement (more than 1.5 mm from their place on it). `check_shares.py` looks at the written models:
   every part has its shares on all three levels, every bone in them is one the app has, and every end that has its attachment place on the model (`models/<region>_ligaments/landmarks.json`)
@@ -149,7 +151,7 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 
 | script | finds |
 | --- | --- |
-| `check_pairs.py <joint> [level]` | ligaments that run into each other or into a bone |
+| `check_pairs.py <joint> [level]` | ligaments that run into each other or into a bone (`MOST=<n>` lists more of them; run it over all joints of a region at once, too: a new part may cross one of another joint) |
 | `check_through.py <region> <level> <joints>` | bone showing through a ligament, on the old models, before and after `tuck.py` |
 | `check_muscles.py <region> <level> <joints>` | ligaments showing through a muscle, with the place |
 | `check_nerves.py <region> <level> <joints>` | nerves hidden by a ligament more than before |
@@ -157,6 +159,7 @@ the anterior longitudinal and the nuchal ligament on the atlas (neck turned), th
 | `check_order.py [region ...]` | pieces of one ligament that lie the other way round than in the source |
 | `check_inside.py <region> <level>` | undersides that come through the inner face of a capsule, seen with the bones hidden |
 | `check_outline.py <region> [level] [checkout]` | thin spikes and notches in a ligament's visible outline, seen from 26 sides |
+| `check_levels.py [region ...]` | a light version that does not lie where the full one lies, or lacks a piece of it (a band of the wrist once stood 90 cm away on the light level, closed and with its shares, so no other check saw it) |
 
 ## Good to know
 
