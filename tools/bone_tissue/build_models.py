@@ -36,7 +36,7 @@ from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from tooth_cut import CUTS as TEETH, tooth_view
-from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts
+from limb_cut import DETAIL as LIMB_DETAIL, TIMES as LIMB_TIMES, VIEWS as LIMBS, limb_view, order as limb_order, spots as limb_spots, cuts as limb_cuts, pale as limb_pale, areas as limb_areas
 from geom import (Mesh, cut_face, ellipsoid, merge, prism, revolve, rot_x, rot_y, rot_z, scale, translate, tube, write_glb)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -636,6 +636,7 @@ def build_region(region):
                 rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
             elif region in LIMBS:
                 rep['times'], rep['spots'], rep['cuts'] = LIMB_TIMES, limb_spots(region), limb_cuts(region)
+                rep['pale'], rep['areas'] = limb_pale(region), limb_areas(region)
         elif box_of:
             rep['piece_box'] = next(iter(box_of.values()))
         rep['triangles'] = sum(p['triangles'] for p in rep['parts'].values())

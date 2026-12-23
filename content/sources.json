@@ -15179,6 +15179,78 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "vi"
+  },
+  {
+   "id": "bt-wp-fascia-lata",
+   "title": "Fascia lata",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascia_lata",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-fascial-compartments-of-thigh",
+   "title": "Fascial compartments of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fascial_compartments_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-lateral-intermuscular-septum-of-thigh",
+   "title": "Lateral intermuscular septum of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_intermuscular_septum_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-medial-intermuscular-septum-of-thigh",
+   "title": "Medial intermuscular septum of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_intermuscular_septum_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-adductor-canal",
+   "title": "Adductor canal",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adductor_canal",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-anterior-compartment-of-thigh",
+   "title": "Anterior compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_compartment_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-medial-compartment-of-thigh",
+   "title": "Medial compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Medial_compartment_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-posterior-compartment-of-thigh",
+   "title": "Posterior compartment of thigh",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_compartment_of_thigh",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }
