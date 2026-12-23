@@ -330,7 +330,7 @@ F = {
     ],
     'diaphragm': [
         ('origin', ['xiphoid_process', 'cartilage.costal_7_r', 'rib_12_r', 'vertebra_l1', 'vertebra_l2', 'vertebra_l3'],
-         'Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (trụ phải tới L3, trụ trái tới L2).',
+         'Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (cột trụ phải tới L3, cột trụ trái tới L2).',
          'Origin: xiphoid process, inner surface of the lower six ribs and their cartilages, and the lumbar vertebral bodies (right crus to L3, left crus to L2).', [S_TMAD, 'wp-diaphragm']),
         ('insertion', [], 'Bám tận: trung tâm gân.', 'Insertion: central tendon.', [S_TMAD, 'wp-diaphragm']),
         ('action', [], 'Cơ hô hấp chính: co lại và hạ xuống khi hít vào.', 'The main muscle of breathing: it contracts and flattens in breathing in.', [S_TMAD, 'wp-diaphragm']),

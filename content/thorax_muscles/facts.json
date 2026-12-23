@@ -782,7 +782,7 @@
     "vertebra_l3"
    ],
    "text": {
-    "vi": "Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (trụ phải tới L3, trụ trái tới L2).",
+    "vi": "Nguyên ủy: mỏm mũi kiếm, mặt trong 6 xương sườn dưới và sụn sườn, thân đốt sống thắt lưng (cột trụ phải tới L3, cột trụ trái tới L2).",
     "en": "Origin: xiphoid process, inner surface of the lower six ribs and their cartilages, and the lumbar vertebral bodies (right crus to L3, left crus to L2)."
    },
    "depth": "core",
@@ -2152,6 +2152,567 @@
     },
     {
      "ref": "kh-anterior-abdominal-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.caval_opening.identity",
+   "about": "muscle.diaphragm.caval_opening",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Lỗ tĩnh mạch chủ nằm trong trung tâm gân, giữa lá phải và lá trước, ngang mức đốt sống ngực VIII.",
+    "en": "The caval opening lies in the central tendon, between its right and its front leaf, at the level of the eighth thoracic vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.caval_opening.passes",
+   "about": "muscle.diaphragm.caval_opening",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Đi qua lỗ này có tĩnh mạch chủ dưới và các nhánh của thần kinh hoành phải.",
+    "en": "The inferior vena cava and branches of the right phrenic nerve pass through it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-vena-caval-foramen"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.oesophageal_hiatus.identity",
+   "about": "muscle.diaphragm.oesophageal_hiatus",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Lỗ thực quản nằm trong phần cơ, hơi lệch về bên trái đường giữa, ngang mức đốt sống ngực X; các sợi của cột trụ phải ôm quanh lỗ.",
+    "en": "The oesophageal hiatus lies in the fleshy part, a little to the left of the midline, at the level of the tenth thoracic vertebra; fibres of the right crus run round it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.oesophageal_hiatus.passes",
+   "about": "muscle.diaphragm.oesophageal_hiatus",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Đi qua lỗ này có thực quản, thân trước và thân sau của thần kinh lang thang, và các nhánh thực quản của mạch vị trái.",
+    "en": "The oesophagus, the anterior and posterior vagal trunks and the oesophageal branches of the left gastric vessels pass through it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-esophageal-hiatus"
+    },
+    {
+     "ref": "rp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.aortic_hiatus.identity",
+   "about": "muscle.diaphragm.aortic_hiatus",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Lỗ động mạch chủ nằm trước cột sống, giữa hai cột trụ và sau dây chằng cung giữa, ngang mức đốt sống ngực XII.",
+    "en": "The aortic hiatus lies in front of the spine, between the two crura and behind the median arcuate ligament, at the level of the twelfth thoracic vertebra."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-aortic-hiatus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.aortic_hiatus.passes",
+   "about": "muscle.diaphragm.aortic_hiatus",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Đi qua lỗ này có động mạch chủ và ống ngực.",
+    "en": "The aorta and the thoracic duct pass through it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "tma-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.central_tendon.identity",
+   "about": "muscle.diaphragm.central_tendon",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Trung tâm gân là tấm gân hình ba lá nằm gần giữa cơ hoành, hơi lệch ra trước; các sợi cơ từ mọi phía bám tận vào đây.",
+    "en": "The central tendon is a sheet of tendon with three leaves, near the middle of the diaphragm and a little towards the front; the muscle fibres from all sides end on it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-diaphragm"
+    },
+    {
+     "ref": "rp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.central_tendon.pericardium",
+   "about": "muscle.diaphragm.central_tendon",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Mặt trên của trung tâm gân dính vào ngoại tâm mạc sợi.",
+    "en": "Its upper surface is fused to the fibrous pericardium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.right_crus.identity",
+   "about": "muscle.diaphragm.right_crus",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Cột trụ phải bám vào mặt trước của thân ba đốt sống thắt lưng trên (I đến III) và các đĩa gian đốt sống ở giữa; nó to và dài hơn cột trụ trái.",
+    "en": "The right crus arises from the front of the bodies of the upper three lumbar vertebrae (L1 to L3) and the discs between them; it is larger and longer than the left crus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-crus-of-diaphragm"
+    },
+    {
+     "ref": "rp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.right_crus.fibres",
+   "about": "muscle.diaphragm.right_crus",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Một số sợi của cột trụ phải vắt sang bên trái và ôm quanh lỗ thực quản.",
+    "en": "Some of its fibres cross to the left and run round the oesophageal hiatus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "wp-crus-of-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.left_crus.identity",
+   "about": "muscle.diaphragm.left_crus",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Cột trụ trái bám vào mặt trước của thân hai đốt sống thắt lưng trên (I và II) và đĩa gian đốt sống ở giữa; nó ngắn hơn cột trụ phải.",
+    "en": "The left crus arises from the front of the bodies of the upper two lumbar vertebrae (L1 and L2) and the disc between them; it is shorter than the right crus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-crus-of-diaphragm"
+    },
+    {
+     "ref": "tma-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.median_arcuate_ligament.identity",
+   "about": "muscle.diaphragm.median_arcuate_ligament",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Dây chằng cung giữa là cung gân do bờ trong của hai cột trụ gặp nhau ở đường giữa tạo nên; cung này vắt ngang trước động mạch chủ.",
+    "en": "The median arcuate ligament is the tendinous arch formed where the inner edges of the two crura meet in the midline; it crosses in front of the aorta."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-crus-of-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.medial_arcuate_ligament.identity",
+   "about": "muscle.diaphragm.medial_arcuate_ligament",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Dây chằng cung trong là chỗ dày lên của mạc phủ phần trên cơ thắt lưng lớn, đi từ thân các đốt sống thắt lưng I và II đến mỏm ngang đốt sống thắt lưng I.",
+    "en": "The medial arcuate ligament is a thickening of the fascia over the upper part of psoas major; it runs from the bodies of the first and second lumbar vertebrae to the transverse process of the first."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "rp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.medial_arcuate_ligament.behind",
+   "about": "muscle.diaphragm.medial_arcuate_ligament",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Thân giao cảm đi sau dây chằng này.",
+    "en": "The sympathetic trunk passes behind it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.lateral_arcuate_ligament.identity",
+   "about": "muscle.diaphragm.lateral_arcuate_ligament",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Dây chằng cung ngoài là chỗ dày lên của mạc phủ phần trên cơ vuông thắt lưng, đi từ mỏm ngang đốt sống thắt lưng I đến xương sườn XII.",
+    "en": "The lateral arcuate ligament is a thickening of the fascia over the upper part of quadratus lumborum; it runs from the transverse process of the first lumbar vertebra to the twelfth rib."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.lateral_arcuate_ligament.behind",
+   "about": "muscle.diaphragm.lateral_arcuate_ligament",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Thần kinh dưới sườn đi sau dây chằng này.",
+    "en": "The subcostal nerve passes behind it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "wp-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.sternal_part.identity",
+   "about": "muscle.diaphragm.sternal_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Phần ức gồm các sợi ngắn bám vào mặt sau mỏm mũi kiếm.",
+    "en": "The sternal part is made of short fibres that arise from the back of the xiphoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-crus-of-diaphragm"
+    },
+    {
+     "ref": "lecturio-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.costal_part.identity",
+   "about": "muscle.diaphragm.costal_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Phần sườn bám vào mặt trong của sáu xương sườn dưới và sụn sườn của chúng.",
+    "en": "The costal part arises from the inner surfaces of the lower six ribs and their cartilages."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "lecturio-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.lumbar_part.identity",
+   "about": "muscle.diaphragm.lumbar_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Phần thắt lưng bám vào các đốt sống thắt lưng bằng hai cột trụ, và vào dây chằng cung trong và dây chằng cung ngoài ở mỗi bên.",
+    "en": "The lumbar part arises from the lumbar vertebrae by the two crura, and from the medial and the lateral arcuate ligament on each side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "tma-diaphragm"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.right_dome.identity",
+   "about": "muscle.diaphragm.right_dome",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Vòm hoành phải úp lên gan và cao hơn vòm hoành trái.",
+    "en": "The right dome of the diaphragm lies over the liver and is higher than the left dome."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-diaphragm"
+    },
+    {
+     "ref": "rp-diaphragm"
+    },
+    {
+     "ref": "lecturio-diaphragm"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.diaphragm.left_dome.identity",
+   "about": "muscle.diaphragm.left_dome",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ hoành",
+    "en": "diaphragm"
+   },
+   "text": {
+    "vi": "Vòm hoành trái úp lên đáy vị của dạ dày và lách.",
+    "en": "The left dome of the diaphragm lies over the fundus of the stomach and the spleen."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "lecturio-diaphragm"
+    },
+    {
+     "ref": "wp-spleen"
     }
    ],
    "neighbours": []

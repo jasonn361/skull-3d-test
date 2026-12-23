@@ -217,12 +217,12 @@ ENDS.update({
 })
 RULES.update({'muscle.' + k: v for k, v in ENDS.items()})
 # parts whose shape was changed after the source, with their marks carried along (tools/sheets: thigh.py, forearm.py, the four heads
-# that end at the quadriceps tendon, the thumb's muscles that make room for the straps of the wrist): apply.py leaves the marks they
-# have, unless --only names the part
+# that end at the quadriceps tendon, the thumb's muscles that make room for the straps of the wrist; the diaphragm, whose tendon ends
+# where tools/trunk_muscles/lumbar_part.py cuts it): apply.py leaves the marks they have, unless --only names the part
 CARRIED = {'muscle.' + k for k in (
     'vastus_medialis', 'pectineus', 'adductor_brevis', 'adductor_longus', 'adductor_magnus', 'rectus_femoris', 'vastus_lateralis', 'vastus_intermedius',
     'extensor_carpi_ulnaris', 'flexor_carpi_ulnaris', 'anconeus',
-    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis')}
+    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'diaphragm')}
 
 
 MT_HEADS = np.array([(-.129, .054), (-.116, .066), (-.106, .075), (-.092, .080), (-.071, .079)])    # x, z

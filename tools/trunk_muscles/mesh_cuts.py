@@ -8,19 +8,32 @@ def unit(v):
     return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
 
 
-def split(d, g, near):
+def split(d, g, near, zone=None, onto=False):
     """a part with its triangles split along g = 0 (g: mm, one value per point; a point within `near` of the line counts as on it):
-    the part, and g at each of its points"""
-    g = np.where(np.abs(g) < near, 0.0, g); s = np.sign(g).astype(int); n = len(g); made, share, out = {}, [], []
+    the part, and g at each of its points. zone (a test of points, mm): only there. onto: a point that counts as on the line is put on
+    it, along the surface, so that the line runs straight"""
+    P = d['POSITION']; F = np.asarray(d['indices']).reshape(-1, 3); here = np.ones(len(g), bool) if zone is None else zone(P); on = (np.abs(g) < near) & here
+    if onto:
+        up = np.zeros_like(P); n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); size = np.linalg.norm(n, axis=1)                # the way g grows: of each triangle, then of the points
+        way = sum(np.cross(n, P[F[:, (k + 2) % 3]] - P[F[:, (k + 1) % 3]]) * g[F[:, k], None] for k in range(3)) / np.maximum(size, 1e-9)[:, None]
+        for k in range(3):
+            np.add.at(up, F[:, k], way)
+        all_ = np.zeros(len(P)); np.add.at(all_, F.ravel(), np.repeat(size, 3)); up /= np.maximum(all_, 1e-9)[:, None]; go = up * (-g / np.maximum((up ** 2).sum(1), 0.25))[:, None]
+        d = {**d, 'POSITION': np.where(on[:, None], P + go * np.minimum(1, 1.5 * near / np.maximum(np.linalg.norm(go, axis=1), 1e-9))[:, None], P)}
+    g = np.where(on, 0.0, g); s = np.sign(g).astype(int); n = len(g); made, share, out = {}, [], []; e = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1), axis=0); e = e[s[e[:, 0]] * s[e[:, 1]] < 0]
+    cut = set(map(tuple, e[np.ones(len(e), bool) if zone is None else zone((P[e[:, 0]] + P[e[:, 1]]) / 2)].tolist()))
 
     def between(a, b):
         key = (min(a, b), max(a, b))
         if key not in made:
             made[key] = n + len(made); share.append(g[key[0]] / (g[key[0]] - g[key[1]]))
         return made[key]
-    for t in np.asarray(d['indices']).reshape(-1, 3).tolist():
-        if min(s[k] for k in t) * max(s[k] for k in t) >= 0:
+    for t in F.tolist():
+        across = [(a, b, c) for a, b, c in zip(t, t[1:] + t[:1], t[2:] + t[:2]) if s[a] * s[b] < 0]; those = [q for q in across if (min(q[:2]), max(q[:2])) in cut]
+        if not those:
             out.append(t); continue
+        if len(those) < len(across):                         # (at the rim of the zone: the line ends in this triangle)
+            (a, b, c), = those; m = between(a, b); out += [[a, m, c], [m, b, c]]; continue
         over, under = [], []
         for a, b in zip(t, t[1:] + t[:1]):
             over += [a] if s[a] >= 0 else []; under += [a] if s[a] <= 0 else []

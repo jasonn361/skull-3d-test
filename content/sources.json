@@ -14594,6 +14594,78 @@
    "licence": "CC BY-SA 4.0",
    "use": "adapt",
    "lang": "en"
+  },
+  {
+   "id": "rp-diaphragm",
+   "title": "Diaphragm (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/diaphragm?lang=gb",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "lecturio-diaphragm",
+   "title": "Diaphragm: Anatomy (Lecturio)",
+   "publisher": "lecturio",
+   "url": "https://www.lecturio.com/concepts/diaphragm",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-crus-of-diaphragm",
+   "title": "Crus of diaphragm (Wikipedia; text of Gray's Anatomy)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Crus_of_diaphragm",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-aortic-hiatus",
+   "title": "Aortic hiatus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aortic_hiatus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-esophageal-hiatus",
+   "title": "Esophageal hiatus (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Esophageal_hiatus",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-vena-caval-foramen",
+   "title": "Vena caval foramen (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Vena_caval_foramen",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-spleen",
+   "title": "Spleen (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spleen",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "vinmec-co-hoanh",
+   "title": "Cơ hoành và thoát vị khe hoành - Vinmec",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/bai-viet/co-hoanh-va-thoat-vi-khe-hoanh-vi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
   }
  ]
 }

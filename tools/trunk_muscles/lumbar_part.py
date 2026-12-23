@@ -1,4 +1,4 @@
-"""The lumbar part of the diaphragm, laid in front of what it springs from; and the back border of its central tendon.
+"""The lumbar part of the diaphragm, laid in front of what it springs from; the back border of its central tendon; its dome without dents.
 In the Z-Anatomy model the lumbar part runs through its neighbours: up to 5 mm deep in psoas major, 3.7 mm in the second lumbar
 vertebra, 3 mm in the twelfth rib. Textbooks draw it in front of them (VTT p. 66, figure 3.19; Hà Nội "Các cơ và mạc của cổ và
 thân" 2.4; Gray):
@@ -15,17 +15,25 @@ Method: S is the solid of everything the lumbar part passes in front of, with th
 depth on a grid. The part is a net of springs that wants to keep every length it has; each point (on the light models also the
 middle of each edge and face) that lies in S is pushed out along the way S gets shallower, a little per round, while the springs
 settle. Two pulls lead it: the crura are laid flat on the bone (crura), and the two arches meet on the tip of the first lumbar
-transverse process (anchors). Nothing above TOP moves: the dome, the openings of the vena cava and the oesophagus and the organs
-that lie against them stay as they are. The close-up model is solved this way; the light ones take over its movement and settle
-in the same manner.
+transverse process (anchors). Above TOP nothing moves by this.
+
+The atlas' close-up model has small dents all over the dome (the light ones do not): even_sheet.py takes them out, half of the
+points by less than 0.2 mm, the deepest by 3 mm; the openings of the vena cava and the oesophagus stay as they are.
+
+The light models are the finished close-up one with fewer triangles (light), settled once more in front of S. (Those of the atlas
+span the side of the rib cage with triangles up to 10 cm long, so that their two faces cut through each other: dark slits.)
+
+Last the triangles are cut along the borders between the parts that textbooks name (bordered), so that the areas that
+diaphragm_places.py paints end in clean lines. That changes no shape.
 
 The shape and its tendon mark are read from git (SOURCE), so the tool can run again at any time; the neighbours are read from the
 models as they are.
 
-    /tmp/v/bin/python tools/trunk_muscles/lumbar_part.py [--check]          (numpy, scipy, trimesh, embreex; 2 minutes)
-then  WORK=<any folder> python tools/soft_landmarks/build.py thorax_muscles --only muscle.diaphragm
+    /tmp/v/bin/python tools/trunk_muscles/lumbar_part.py [--check]          (numpy, scipy, trimesh, embreex, fast-simplification; 1 minute)
+then  WORK=<any folder> python tools/soft_landmarks/build.py thorax_muscles --only muscle.diaphragm  and  diaphragm_places.py
 --check (seconds) writes nothing; it exits 1 when the stored diaphragm runs into a neighbour again, for instance after that has changed."""
 import json, os, subprocess, sys, tempfile
+import fast_simplification
 import numpy as np
 import trimesh
 from scipy import ndimage as ndi
@@ -37,6 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, HERE)
 import intersections as IX  # noqa: E402
 import chest_wall as CW     # noqa: E402
+from even_sheet import by_area, calm, patches, turned, unfolded  # noqa: E402
 from mesh_cuts import finer, split  # noqa: E402
 from sps_ribs import shade  # noqa: E402
 
@@ -48,9 +57,13 @@ AXIS = np.array([0., -20.])                                  # x, z of the middl
 FILLED = 1096.0                                              # mm: above this height the hollow between psoas and the spine is filled as well
 TOP = (1158.0, 1175.0)                                       # mm: the movement fades out between these heights
 CLEAR = {'full': 0.4, 'medium': 0.6, 'low': 1.0}             # mm the part keeps from S
-EDGE = {'full': 5.0, 'medium': 10.0, 'low': 18.0}            # mm: the longest edge where it lies against S
+EDGE = 5.0                                                   # mm: the longest edge of the close-up model where it lies against S
+COUNT = {'medium': 3000, 'low': 1200}                        # triangles of the light models before they are cut along the borders
 ROUNDS = {'full': 1500, 'medium': 500, 'low': 500}
-NEAR = {'full': 0.5, 'medium': 0.8, 'low': 1.2}              # mm: a point this close to the border of the tendon counts as on it
+NEAR = {'full': 1.0, 'medium': 2.0, 'low': 3.0}              # mm: a point this close to a border (of the tendon, of a named part) is put on it
+INTO = {'full': 9.0, 'medium': 20.0, 'low': 40.0}            # mm: so far into the central tendon the cuts along the other borders run (about an edge of its triangles)
+TENDON = 1185.0                                              # mm: a pale mark below this height is a crus or an arch, not the central tendon
+RIM = -0.15                                                  # mm: the mark of the points on the border of the tendon
 RAMP = 20.0                                                  # mm: the mark of the tendon runs from 0 to 1 over this distance on both sides of its border (tools/tendons/apply.py)
 BODIES = ('t10', 't11', 't12', 'l1', 'l2', 'l3', 'l4')
 
@@ -212,12 +225,13 @@ def evened(x0, k, reach=10.0):
     return coo_matrix((np.concatenate(w), (np.concatenate(r), np.concatenate(c))), shape=(len(k), len(x0))).tocsr()
 
 
-def settled(x0, F, start, S, clear, rounds, to=None, pull=None, zone=30.0, near=9.0):
-    """the net of springs x0 (triangles F), from `start` on, out of S: each spring keeps its length, no point, edge or face stays in S"""
+def settled(x0, F, start, S, clear, rounds, to=None, pull=None, moves=None, zone=30.0, near=9.0):
+    """the net of springs x0 (triangles F), from `start` on, out of S: each spring keeps its length, no point, edge or face stays in S.
+    Only what lies within zone mm of a point that has moved, or of one of `moves`, gives way"""
     x = start.copy(); W = Way(S, 1.0); e = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1), axis=0)
     d, i = cKDTree(x0).query(x0, k=14, distance_upper_bound=near); a = np.repeat(np.arange(len(x0)), 14).reshape(-1, 14); ok = np.isfinite(d) & (i != a); q = np.unique(np.sort(np.concatenate([e, np.stack([a[ok], i[ok]], 1)]), 1), axis=0)
     L = np.linalg.norm(x0[q[:, 0]] - x0[q[:, 1]], axis=1); w = 1 / np.maximum(L, 1.0); sums = np.bincount(q.ravel(), np.repeat(w, 2), minlength=len(x))
-    moves = np.linalg.norm(start - x0, axis=1) > 0.3
+    moves = np.linalg.norm(start - x0, axis=1) > 0.3 if moves is None else moves
     if pull is not None:
         moves |= pull > 0
     free = np.clip((zone - cKDTree(x0[moves]).query(x0)[0]) / 10, 0, 1) * ((x0 > LO + 3) & (x0 < HI - 3)).all(1) * np.clip((TOP[1] - x0[:, 1]) / (TOP[1] - TOP[0]), 0, 1)
@@ -255,40 +269,71 @@ def source(level):
         f.write(raw); f.flush(); return IX.parts_of(*IX.read_glb(f.name))[PART]
 
 
-def sheet(level, S, full=None):
-    """the part before it moves: its mesh cut along the border of the tendon (MARK: how deep in the tendon a point lies, mm) and finer where
-    it will lie against S. The light models take the border from the close-up one, their long triangles are halved there first. (A point on
-    the border counts as flesh by a hair: an edge between two of them would show as a pale line where it crosses flesh)"""
-    d = source(level); d = {'POSITION': np.asarray(d['POSITION'], float) * 1000, 'NORMAL': np.asarray(d['_SNORMAL'], float), 'MARK': (0.5 - np.asarray(d['COLOR_0'], float)[:, 3:] / 65535) * 2 * RAMP, 'indices': np.asarray(d['indices']).reshape(-1, 3)}
-    if full is None:
-        g = tendon_ends(d['POSITION'], d['MARK'][:, 0])
-    else:
-        depth = on_part(full, full['MARK']); d = finer(d, lambda q: np.abs(depth(q)[:, 0]) < 12, 2 * EDGE[level], longest=True); g = depth(d['POSITION'])[:, 0]
-    d, g = split(d, g, NEAR[level]); d['MARK'] = np.where(g == 0, -0.15, g)[:, None]; used = np.unique(d['indices']); to = np.full(len(g), -1); to[used] = np.arange(len(used)); d = {k: to[v] if k == 'indices' else v[used] for k, v in d.items()}
-    return finer(d, lambda q: (q[:, 1] < TOP[0] + 7) & (np.abs(q[:, 0]) < 62) & (q[:, 2] < 25) & (at(S, q) > -6), EDGE[level], longest=True)
+def marked(d, g, level):
+    """the part with its triangles cut along the border of the tendon, g = 0 (MARK: how deep in the tendon a point lies, mm). A point on the
+    border counts as flesh by a hair: an edge between two of them would show as a pale line where it crosses flesh"""
+    d, g = split(d, g, NEAR[level], onto=True); d['MARK'] = np.where(g == 0, RIM, g)[:, None]; used = np.unique(d['indices']); to = np.full(len(g), -1); to[used] = np.arange(len(used))
+    return {k: to[v] if k == 'indices' else v[used] for k, v in d.items()}
 
 
-def on_part(d, values):
-    """a function of places (mm; and the way each looks, where it is known): the values of the part's points at the nearest places of its surface"""
+def sheet(S):
+    """the close-up model before it moves: without dents, cut along the border of the tendon, and finer where it will lie against S"""
+    d = source('full'); x = np.asarray(d['POSITION'], float) * 1000; F = np.asarray(d['indices']).reshape(-1, 3); g = (0.5 - np.asarray(d['COLOR_0'], float)[:, 3] / 65535) * 2 * RAMP
+    go, n, inner = patches(x, F); x = x + go; F = turned(x, F, inner); g = tendon_ends(x, g); g = np.where((np.abs(g) < 15) & (x[:, 1] > TENDON), calm(x, F, g), g)
+    return finer(marked({'POSITION': x, 'NORMAL': n, 'indices': F}, g, 'full'), lambda q: (q[:, 1] < TOP[0] + 7) & (np.abs(q[:, 0]) < 62) & (q[:, 2] < 25) & (at(S, q) > -6), EDGE, longest=True)
+
+
+def light(full, level):
+    """a light model: the finished close-up one with fewer triangles, its shading and the border of its tendon"""
+    x, F = fast_simplification.simplify(full['POSITION'].astype(np.float32), full['indices'].astype(np.int32), target_count=COUNT[level], agg=7); x = x.astype(float)
+    v = on_part(full, np.c_[full['NORMAL'], full['MARK']])(x, by_area(x, F)); return marked({'POSITION': x, 'NORMAL': unit(v[:, :3]), 'indices': F}, v[:, 3], level)
+
+
+def on_part(d, values, alike=4):
+    """a function of places (mm; and the way each looks, where it is known): the values of the part's points at the nearest places of its
+    surface. alike: so many mm of distance weigh as much as looking square to the way"""
     m = trimesh.Trimesh(d['POSITION'], d['indices'], process=False); q, f = trimesh.sample.sample_surface(m, int(m.area / 1.5), seed=1); b = trimesh.triangles.points_to_barycentric(m.triangles[f], q)
-    v = (values[m.faces[f]] * b[..., None]).sum(1); trees = {0: cKDTree(q), 4: cKDTree(np.c_[q, 4 * m.face_normals[f]])}
+    v = (values[m.faces[f]] * b[..., None]).sum(1); near, like = cKDTree(q), cKDTree(np.c_[q, alike * m.face_normals[f]])
 
     def find(p, n=None):
-        r, i = trees[0].query(p, k=4) if n is None else trees[4].query(np.c_[p, 4 * n], k=4); w = 1 / (r + 0.1); return (v[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
+        r, i = near.query(p, k=4) if n is None else like.query(np.c_[p, alike * n], k=4); w = 1 / (r + 0.1); return (v[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
     return find
 
 
+# ---------------------------------------------------------------- the borders of the named parts
+def reaches():
+    """how far to the side the lumbar part goes: 3 mm beyond the outer border of quadratus lumborum, where the lateral arcuate ligament
+    ends at the twelfth rib; and half the width of the sternal part, which is as wide as the lower end of the xiphoid process"""
+    q = in_mm(pack('thorax_muscles')['muscle.quadratus_lumborum_r']).vertices; q = q[(q[:, 1] > 1090) & (q[:, 1] < 1125)]; x = in_mm(pack('thorax')['xiphoid_process']).vertices
+    return float(-q[:, 0].min()) + 3, float(np.abs(x[x[:, 1] < x[:, 1].min() + 12, 0]).max()) + 2.5
+
+
+def borders(p, rib, xiphoid):
+    """for the points p (mm) the distance to each border between named parts, < 0 on the side of the named one, and where the border runs"""
+    x, y, z = p.T; back = z < 30
+    return {'lumbar': (np.abs(x) - rib, back), 'sternal': (np.abs(x + 0.5) - xiphoid, z > 45),
+            'crura': (np.abs(x) - np.where(y < 1088, 99, np.interp(y, [1088, 1096, 1240], [30, 24, 34])), back & (y > 1088)),
+            'right crus': (x - np.interp(y, [1150, 1170, 1205, 1225], [4, 9, 18, 21]), back & (y > 1120) & (np.abs(x) < 34))}
+
+
+def bordered(d, level, reach):
+    """the settled part with its triangles cut along these borders, as far as the central tendon"""
+    for name in ('lumbar', 'sternal', 'crura', 'right crus'):
+        tree, mark = cKDTree(d['POSITION']), d['MARK'][:, 0]; near = np.where(mark == RIM, 0.1, NEAR[level])         # (the border of the tendon keeps its place)
+        flesh = lambda p: (mark[tree.query(p)[1]] < INTO[level]) | (p[:, 1] < TENDON)   # noqa: E731,B023
+        d, _ = split(d, borders(d['POSITION'], *reach)[name][0], near, lambda p: borders(p, *reach)[name][1] & flesh(p), onto=True)      # noqa: B023
+    used = np.unique(d['indices']); to = np.full(len(d['POSITION']), -1); to[used] = np.arange(len(used)); return {k: to[v] if k == 'indices' else v[used] for k, v in d.items()}
+
+
 def made():
-    """the new part on every level: points and marks (mm), triangles"""
-    ms = neighbours(); S = solid(ms); out, full = {}, None
-    for level in LEVELS:
-        d = sheet(level, S, full); x0 = d['POSITION']; clear = CLEAR[level]; print(level, flush=True)
-        if level == 'full':
-            start = x0 + pushed(trimesh.Trimesh(x0, d['indices'], process=False), S, clear); to, pull = anchors(x0, ms['vertebra_l1'], *crura(x0, S, clear)); full = d
-        else:
-            # as the nearest place of the close-up model that looks the same way moves
-            start = to = x0 + on_part(full, out['full'][0] - full['POSITION'])(x0, trimesh.Trimesh(x0, d['indices'], process=False).vertex_normals); pull = np.full(len(x0), 0.02) * (np.linalg.norm(start - x0, axis=1) > 0.3)
-        out[level] = settled(x0, d['indices'], start, S, clear, ROUNDS[level], to, pull), d['MARK'][:, 0], d['indices']
+    """the new part on every level: points and marks (mm), normals, triangles"""
+    ms = neighbours(); S = solid(ms); reach = reaches(); d = sheet(S); x0 = d['POSITION']; clear = CLEAR['full']; print('full', flush=True)
+    start = x0 + pushed(trimesh.Trimesh(x0, d['indices'], process=False), S, clear); x = settled(x0, d['indices'], start, S, clear, ROUNDS['full'], *anchors(x0, ms['vertebra_l1'], *crura(x0, S, clear)))
+    x = unfolded(x, d['indices'], lambda p: (p[:, 1] < TOP[0]) & (np.abs(p[:, 0]) < 62) & (p[:, 2] < 25))      # (the net leaves small folds where the arches meet the crura)
+    _, way, has = patches(x, d['indices']); full = {**d, 'POSITION': x, 'NORMAL': np.where(has[:, None], way, by_area(x, d['indices']))}; out = {'full': bordered(full, 'full', reach)}
+    for level in LEVELS[1:]:
+        d = light(full, level); x0 = d['POSITION']; print(level, flush=True)
+        x = settled(x0, d['indices'], x0, S, CLEAR[level], ROUNDS[level], moves=(at(S, x0) + CLEAR[level] > 0) & ((x0 > LO + 3) & (x0 < HI - 3)).all(1)); out[level] = bordered({**d, 'POSITION': x}, level, reach)
     return out
 
 
@@ -322,11 +367,12 @@ def main():
     if '--check' in sys.argv:
         check()
     B = IX.bake_module(); new = made(); count, sizes = {PART: {}}, {}
-    for level, (x, g, F) in new.items():
+    for level, d in new.items():
+        x, n, g, F = d['POSITION'], d['NORMAL'], d['MARK'][:, 0], d['indices']; looks = {**B, 'vertex_normals': lambda v, f: (n, B['vertex_normals'](v, f)[1])}        # noqa: B023
         path = os.path.join(ROOT, DIR, f'muscles_{level}.glb'); j, b = IX.read_glb(path); P = IX.parts_of(j, b); alpha = np.round(np.clip(0.5 - g / (2 * RAMP), 0, 1) * 65535)
-        P[PART] = d = {**P[PART], 'POSITION': x / 1000, 'indices': F, 'COLOR_0': np.tile(alpha[:, None], (1, 4))}; put = {PART: d}; shade(B, P, put, level, IX.OCCLUDERS); IX.write_glb(path, j, b, put); count[PART][level] = len(F)
+        P[PART] = d = {**P[PART], 'POSITION': x / 1000, 'indices': F, 'COLOR_0': np.tile(alpha[:, None], (1, 4))}; put = {PART: d}; shade(looks, P, put, level, IX.OCCLUDERS); IX.write_glb(path, j, b, put); count[PART][level] = len(F)
         sizes[level] = {'triangles': int(sum(len(d['indices']) for d in P.values())), 'vertices': int(sum(len(d['POSITION']) for d in P.values())), 'bytes': os.path.getsize(path)}
-    x = new['full'][0] / 1000; CW.noted(count, {PART: (x.min(0), x.max(0))}, sizes, lambda name: None); print(count, sizes)
+    x = new['full']['POSITION'] / 1000; CW.noted(count, {PART: (x.min(0), x.max(0))}, sizes, lambda name: None); print(count, sizes)
 
 
 if __name__ == '__main__':
