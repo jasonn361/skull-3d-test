@@ -161,8 +161,11 @@ def build():
         J[f'mouth_corner_{s}'] = {'at': [f(x) for x in CORNER_LINE],
             'parts': {**{p(k): fx(k) for k in ('zygomaticus_major', 'levator_anguli_oris', 'risorius', 'depressor_anguli_oris', 'buccinator')}, **lips({'reach': 0.045}), p('platysma'): {'reach': 0}},
             'move': mv(corner)}
+        # (2026-12-23) the nose's septal cartilage is named here so that it is no obstacle to the lip: a thin upright plate right above
+        # its middle, it pushed the one half to the right and the other to the left as they rose, up to 5.7 mm apart (from 11.3.0,
+        # when the cartilage came, to 11.4.1). In life the foot of the nose goes up with the lip
         J[f'upper_lip_{s}'] = {'at': [f(x) for x in UPPER],
-            'parts': {**{p(k): {**fx(k), 'core': LIP['core']} for k in upper}, **lips(LIP)}, 'move': mv(upper)}
+            'parts': {**{p(k): {**fx(k), 'core': LIP['core']} for k in upper}, **lips(LIP), 'nose.septal_cartilage': {'reach': 0}}, 'move': mv(upper)}
         J[f'lower_lip_{s}'] = {'at': [f(x) for x in LOWER],
             'parts': {p('depressor_labii_inferioris'): {**fx('depressor_labii_inferioris'), 'core': LIP['core']}, **lips(LIP), p('platysma'): {'reach': 0}, p('mentalis'): {'reach': 0}}, 'move': mv(lower)}
         J[f'cheek_{s}'] = {'at': [f(x) for x in CHEEK], 'parts': {p('buccinator'): {'core': 0.004, 'reach': 0.014, 'glide': False}}, 'move': mv({'buccinator': cheek})}

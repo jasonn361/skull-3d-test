@@ -594,12 +594,12 @@ export class SpreadWorld {
   _keyOf( eye ) { return eye.map( ( x ) => x.toFixed( this.many || this.R.front > 0 ? 4 : 2 ) ).join(); }
 
   // What the parts ids show to the eye e: their surface cubes on a grid square to e, for every
-  // square the depth of the cube nearest to the eye. axes: the grid's two directions.
-  _seen( ids, e, axes ) {
-    const key = ids.join() + '|' + e.map( ( x ) => x.toFixed( 4 ) ).join();
+  // square the depth of the cube nearest to the eye. axes: the grid's two directions; c: its squares.
+  _seen( ids, e, axes, c = this.R.seeCell ) {
+    const key = ids.join() + '|' + e.map( ( x ) => x.toFixed( 4 ) ).join() + '|' + c;
     let r = this._views.get( key );
     if ( r ) return r;
-    const c = this.R.seeCell, m = new Map(), [ u, w ] = axes;
+    const m = new Map(), [ u, w ] = axes;
     for ( const k of ids ) {
       const A = this.solid( k );
       if ( ! A ) continue;
@@ -642,19 +642,22 @@ export class SpreadWorld {
 
   // covered as steps, one for each part looked at; its value is the share
   *coveredSteps( sel, dir, pos, skip = () => false ) {
-    const e = unit( dir ), axes = this._axes( e ), c = this.R.seeCell, zero = [ 0, 0, 0 ], own = this._seen( [ sel ], e, axes ), over = new Set(), at = pos.get( sel ) || zero;
+    // (several layers: squares that fit the part, as the plan measures with (_front). A small ligament is a few squares
+    // of 3 mm, and what only stands beside it was counted as covering half of it: all moved again at a turn, for nothing.)
+    const e = unit( dir ), axes = this._axes( e ), c = this.R.front > 0 ? Math.min( this.R.seeCell, Math.max( 0.0015, this.parts.get( sel ).R / 14 ) ) : this.R.seeCell;
+    const zero = [ 0, 0, 0 ], own = this._seen( [ sel ], e, axes, c ), over = new Set(), at = pos.get( sel ) || zero;
     // (a view of several layers: a part whose box, where it stands, is beside the selected part's picture or behind
     // it is not asked for its solid)
     let lax = null;
     if ( this.R.front > 0 ) {
       const span = ( p, o, ax ) => { let lo = Infinity, hi = - Infinity; for ( let n = 0; n < 8; n ++ ) { const d = ( ( n & 1 ? p.max[ 0 ] : p.min[ 0 ] ) + o[ 0 ] ) * ax[ 0 ] + ( ( n & 2 ? p.max[ 1 ] : p.min[ 1 ] ) + o[ 1 ] ) * ax[ 1 ] + ( ( n & 4 ? p.max[ 2 ] : p.min[ 2 ] ) + o[ 2 ] ) * ax[ 2 ]; if ( d < lo ) lo = d; if ( d > hi ) hi = d; } return [ lo, hi ]; };
-      const S = this.parts.get( sel ), su = span( S, zero, axes[ 0 ] ), sw = span( S, zero, axes[ 1 ] ), sd = span( S, zero, e ), pad = 2 * c;
+      const S = this.parts.get( sel ), su = span( S, zero, axes[ 0 ] ), sw = span( S, zero, axes[ 1 ] ), sd = span( S, zero, e ), pad = 2 * this.R.seeCell;
       lax = ( k, v ) => { const p = this.parts.get( k ), a = span( p, v, axes[ 0 ] ), b = span( p, v, axes[ 1 ] ); return a[ 1 ] < su[ 0 ] - pad || a[ 0 ] > su[ 1 ] + pad || b[ 1 ] < sw[ 0 ] - pad || b[ 0 ] > sw[ 1 ] + pad || span( p, v, e )[ 1 ] < sd[ 0 ] - pad; };
     }
     for ( const k of this.parts.keys() ) {
       if ( k === sel || skip( k ) ) continue;
       if ( lax && lax( k, sub( pos.get( k ) || zero, at ) ) ) continue;
-      const v = sub( pos.get( k ) || zero, at ), P = this._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / c ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / c ), dd = dot( v, e );
+      const v = sub( pos.get( k ) || zero, at ), P = this._seen( [ k ], e, axes, c ), by = Math.round( dot( v, axes[ 0 ] ) / c ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / c ), dd = dot( v, e );
       for ( let i = 0; i < P.n; i ++ ) { const d = own.m.get( P.q[ i ] + by ); if ( d !== undefined && P.d[ i ] + dd > d + 2 * VOX ) over.add( P.q[ i ] + by ); }
       yield;
     }
