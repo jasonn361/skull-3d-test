@@ -46,7 +46,7 @@ LIFTS = {
     },
     'head_muscles': {
         # the hyoid bone comes up and forward: the omohyoid at the hyoid bone
-        'hyoid_up_front': [dict(part='muscle.platysma_r', at=(-.018, 1.484, .036), reach=.026, by=(-.0010, -.0004, .0018), turn=(.3, 1), both=True)],
+        'hyoid_up_front': [dict(part='muscle.platysma_r', at=(-.018, 1.484, .036), reach=.026, by=(-.0009, -.0003, .0016), turn=(.3, 1), both=True)],
     },
 }
 OTHER = {'_right': '_left', '_left': '_right', '_r': '_l', '_l': '_r'}
