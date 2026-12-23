@@ -324,6 +324,7 @@ async function start() {
     viewer = new Viewer( $( 'view' ), manifest, {
       section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen,
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
+      inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
       keepLevels: true, // levels stay in memory: changing level costs nothing visible
