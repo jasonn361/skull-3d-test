@@ -1684,7 +1684,7 @@ export class Viewer {
     for ( const p of this.parts.values() ) p.hidden = false;
     this.keeping = false;
     this.framed = false;
-    this._fadeKind = null;
+    this._fadeKind = this._aside = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
