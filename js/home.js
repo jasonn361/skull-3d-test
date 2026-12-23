@@ -292,7 +292,8 @@ export class Home {
     }
     // the student's own view of the part when it was kept; else the region's picture
     const pic = readPic();
-    const src = pic && pic.section === last.section && pic.part === last.part ? pic.url : last.region ? 'img/home/' + last.region + '.webp' : '';
+    // (a cut view has no picture of its own there: that of the region it belongs to)
+    const src = pic && pic.section === last.section && pic.part === last.part ? pic.url : last.region ? 'img/home/' + ( region?.cut_home || last.region ) + '.webp' : '';
     e.lastImg.hidden = ! src;
     if ( src && e.lastImg.getAttribute( 'src' ) !== src ) e.lastImg.src = src;
     e.last.setAttribute( 'aria-label', fill( t( 'home_continue_say' ), { name } ) + ( way.length ? ' (' + way.join( ', ' ) + ')' : '' ) );

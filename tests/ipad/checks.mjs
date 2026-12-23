@@ -4027,7 +4027,8 @@ export const CHECKS = [
       const lives = await t.page.evaluate( async ( ids ) => {
         const index = await fetch( 'content/index.json' ).then( ( r ) => r.json() ), regions = window.__skull.registry.regions;
         const filed = ( id ) => index.entities[ id ] || index.entities[ id.replace( /_[rl]$/, '' ) ];
-        return Object.fromEntries( ids.map( ( id ) => [ id, { layer: filed( id )?.layer || 'bone', of: regions.find( ( r ) => r.id === filed( id )?.pack )?.layer_of || [] } ] ) );
+        const pages = ( r ) => r?.layer_of || ( r && r.status === 'ready' && ! r.cut_of ? [ r.id ] : [] );   // (filed with a layer, or with the page itself)
+        return Object.fromEntries( ids.map( ( id ) => [ id, { layer: filed( id )?.layer || 'bone', of: pages( regions.find( ( r ) => r.id === filed( id )?.pack ) ) } ] ) );
       }, cuts.flatMap( ( c ) => c.parts ) );
       const homes = new Map(), jobs = [];
       for ( const c of cuts ) c.parts.forEach( ( part, i ) => {
