@@ -703,7 +703,9 @@ class LandmarkFeature {
     }
     // say why a list is short or empty, instead of "nothing found"
     const line0 = ! own.length ? 'landmark_none' : ! rows.length ? 'landmark_none_core' : null;
-    const line = line0 && isTooth( this.viewer.selected ) ? line0 + '_tooth' : line0;
+    // (2026-12-22: a muscle, ligament, nerve or cartilage is not "this bone": only a part of the bone layer is told so)
+    const layer = this.viewer.parts.get( this.viewer.selected )?.def?.layer || 'bone';
+    const line = line0 && ( isTooth( this.viewer.selected ) ? line0 + '_tooth' : layer !== 'bone' ? line0 + '_part' : line0 );
     if ( line ) {
       const note = element( 'p', 'muted landmark-note', t( line ) );
       note.dataset.note = line;

@@ -18,6 +18,7 @@ import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRe
 import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
+import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
 import { Home, partPicture } from './home.js';
 
 const S = window.__skull || ( window.__skull = { errors: [] } );
@@ -57,6 +58,7 @@ function readSettings() {
   catch ( e ) { return {}; }
 }
 function applyPalette( manifest ) {
+  for ( const p of [ ...manifest.parts, ...( manifest.auxParts || [] ) ] ) if ( isCartilage( p ) ) p.color = p.natural = CARTILAGE_COLOUR;
   if ( ! section.toothPalette ) return;
   for ( const p of manifest.parts ) {
     if ( p.fdi ) {
@@ -1244,7 +1246,8 @@ function wireLayerChips() {
 
 // The dot on a layer's button: the colour most of the layer's parts have on the model in the
 // natural look; a layer this view has not loaded: a usual colour of its kind. A "colour" in content/layers.json goes first.
-const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#b9c6d2', muscle: '#b9544a', nerve: '#e2c044', vessel: '#c0392f', organ: '#c98f7c' };
+// The ligaments' button has their white in every region: not the blue of the discs and joint cartilage shown with them.
+const LAYER_DOT = { bone: '#e8dcc0', tooth: '#f2efe6', joint: '#9fb4c8', ligament: '#edebe7', muscle: '#b9544a', nerve: '#e2c044', vessel: '#c0392f', organ: '#c98f7c' };
 const layerDots = new Map();
 function layerColour( id ) {
   const own = layerRow( id )?.colour;
@@ -1253,7 +1256,7 @@ function layerColour( id ) {
   if ( ! viewer ) return LAYER_DOT[ id ] || '';
   const count = new Map();
   for ( const p of manifest.parts ) {
-    if ( layerOf( p ) !== id ) continue;
+    if ( layerOf( p ) !== id || ( id === 'ligament' && isCartilage( p ) ) ) continue;
     const base = viewer.parts.get( p.id )?.natural?.base;
     if ( base?.getHexString ) { const hex = '#' + base.getHexString(); count.set( hex, ( count.get( hex ) || 0 ) + 1 ); }
   }

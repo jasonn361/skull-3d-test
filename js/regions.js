@@ -7,7 +7,8 @@
 // file per level (models/skull/landmark_regions_<level>.json): data.load( level ) reads another
 // level's values when the page changes level, and the overlay is built once they are in.
 import * as THREE from 'three';
-import { followLocal, followPaint } from './follow.js';
+import { followLocal, followPaint, restOf } from './follow.js';
+import { clearOfBlue, isCartilage } from './tissue.js';
 
 export const REGION_OFFSET = - 1;
 export const LABEL_GAP = 7;       // CSS px between a region's centre mark and its name
@@ -266,7 +267,10 @@ export class LandmarkRegions {
       if ( ! this.byPart.has( entry.part ) ) this.byPart.set( entry.part, [] );
       this.byPart.get( entry.part ).push( record );
     }
-    for ( const list of this.byPart.values() ) list.sort( ( a, b ) => a.z - b.z );
+    for ( const [ part, list ] of this.byPart ) {
+      list.sort( ( a, b ) => a.z - b.z );
+      if ( isCartilage( viewer.parts.get( part ).def ) ) clearOfBlue( list, this.palette );
+    }
 
     this.material = new THREE.ShaderMaterial( {
       name: 'landmark regions',
@@ -329,6 +333,8 @@ export class LandmarkRegions {
     const key = ( d ) => d.part + '|' + d.ids.join() + '|' + ( d.colours ? d.ids.map( ( id ) => d.colours.get( id ) || '' ).join() : '' ) + '|' + ( d.names === false ? 0 : 1 );
     const next = { part: part && ids.length ? part : null, ids: part ? ids.filter( ( id ) => this.byId.get( id )?.part === part ) : [], selected, lang, colours, names };
     if ( ! next.ids.length ) next.part = null;
+    // (the cartilage on a bone goes see-through, or it would cover the joint surfaces' paint)
+    if ( next.part !== old?.part ) this.viewer.setBare?.( next.part ? [ next.part ] : [] );
     this.display = next;
     if ( key( old ) !== key( next ) ) {
       this._drop();
@@ -390,12 +396,12 @@ export class LandmarkRegions {
     if ( cut.paint ) return cut.paint;
     // its triangles: corners, normals and the value that is below 0 where the paint is
     const soft = record.soft && this.patches[ id ] ? this._softGeometry( record, level ) : null, r = cut.ribbon;
-    const P = ( soft || geometry ).getAttribute( 'position' ), N = soft ? null : geometry.getAttribute( 'normal' );
+    const P = soft ? soft.getAttribute( 'position' ).array : restOf( geometry ), N = soft ? null : geometry.getAttribute( 'normal' );
     const count = soft ? soft.index.count : r ? r.count : cut.corners.length;
     const corner = ( i, at, n ) => {
       const v = soft ? soft.index.getX( i ) : cut.corners[ i ];
       if ( r ) { at.fromArray( r.P, i * 3 ); n.fromArray( r.N, i * 3 ); return r.G[ i ]; }
-      at.fromBufferAttribute( P, v );
+      at.fromArray( P, v * 3 );
       if ( soft ) n.copy( soft.userData.n ); else if ( N ) n.fromBufferAttribute( N, v ); else n.set( 0, 0, 0 );
       return soft ? - 1 : cut.g[ i ];
     };
@@ -463,7 +469,7 @@ export class LandmarkRegions {
     const geometry = mesh?.geometry;
     const position = geometry?.getAttribute( 'position' );
     if ( ! position?.count ) return;
-    const normal = geometry.getAttribute( 'normal' );
+    const normal = geometry.getAttribute( 'normal' ), atRest = restOf( geometry );
     const want = new Set( ids );
     const shown = this.byPart.get( part ).filter( ( record ) => want.has( record.id ) );
     const cuts = new Map();
@@ -500,7 +506,7 @@ export class LandmarkRegions {
       }
       for ( let i = 0; i < cut.corners.length; i++, o++ ) {
         const v = cut.corners[ i ];
-        P[ o * 3 ] = position.getX( v ); P[ o * 3 + 1 ] = position.getY( v ); P[ o * 3 + 2 ] = position.getZ( v ); SRC[ o ] = v;
+        P.set( atRest.subarray( v * 3, v * 3 + 3 ), o * 3 ); SRC[ o ] = v;
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
         G[ o ] = cut.g[ i ];
@@ -519,9 +525,11 @@ export class LandmarkRegions {
     paint.renderOrder = 6;
     paint.raycast = noRaycast;
     paint.userData = { landmarkRegions: part, level: viewer.level };
-    // the overlay follows the part's own points when they move (a muscle's motion bends its mesh in place)
+    // the overlay follows the part's own points when they move (a muscle's motion bends its mesh in place, and the spread
+    // moves a sheet of cartilage with its bones: one picked there glides home)
     const follow = followPaint( paint, mesh, SRC );
     paint.onBeforeRender = ( renderer ) => { this.material.uniforms.uPx.value = renderer.getPixelRatio(); follow(); };
+    if ( geometry.userData.bent ) follow();   // (laid on the resting shape: a sheet picked where it stood apart with its bones)
     mesh.add( paint );
     // the typical areas of this bone, each its own small mesh over the regions
     const soft = [];
