@@ -46,6 +46,17 @@ function leadOf( text ) {
   const rest = text.slice( at + 2 );
   return [ label, rest.charAt( 0 ).toLocaleUpperCase( getLang() ) + rest.slice( 1 ) ];
 }
+// a section that waits for its feature: quiet bars where its lines will stand
+function drawWait( panel ) {
+  let box = panel.querySelector( '.sec-wait' );
+  if ( ! box ) {
+    box = element( 'div', 'sec-wait' );
+    box.setAttribute( 'role', 'status' );
+    for ( let i = 0; i < 4; i ++ ) box.append( element( 'i' ) );
+    panel.append( box );
+  }
+  box.setAttribute( 'aria-label', t( 'sec_wait' ) );
+}
 // a muscle's overview: the kind of a sentence's fact (an attachment: its relation), and its label
 const MUSCLE_ROWS = [ [ 'origin', 'fact_origin' ], [ 'insertion', 'fact_insertion' ], [ 'function', 'fact_action' ], [ 'innervation', 'fact_nerve' ], [ 'blood_supply', 'fact_blood' ] ];
 
@@ -89,9 +100,31 @@ export class SectionCard {
     } );
   }
 
+  // The sections that features add some seconds after the page: their chips and headings stand there from the first
+  // moment, so that nothing comes in under a finger later. One that is opened before its feature is there waits
+  // (drawWait) and is filled in when it comes (addTab); one that does not come after all goes again (settle).
+  expect( ids ) { for ( const id of ids ) this.addTab( id, 'tab_' + id, drawWait, { waits: true } ); }
+  settle( id ) {
+    const entry = this.tabs.get( id );
+    if ( ! entry?.waits ) return;
+    entry.tab.remove();
+    entry.box.remove();
+    this.tabs.delete( id );
+    if ( this.active === id ) this.active = 'overview';
+    this.refresh();
+    this.onLayout?.();
+  }
+
   // options.count( context ): a small number after the section's name (null: none)
   addTab( id, labelKey, render, options = {} ) {
-    if ( this.tabs.has( id ) ) return;
+    const had = this.tabs.get( id );
+    if ( had ) {
+      if ( ! had.waits || options.waits ) return;
+      had.panel.textContent = '';
+      Object.assign( had, { labelKey, render, count: options.count || null, waits: false } );
+      if ( this.context ) this.refresh();
+      return;
+    }
     const overview = id === 'overview';
     const tab = button();
     const box = element( 'section', 'card-sec' );
@@ -119,7 +152,7 @@ export class SectionCard {
     panel.setAttribute( 'aria-labelledby', head.id );
     panel.hidden = true;
     box.append( head, panel );
-    this.tabs.set( id, { tab, panel, box, head, title, mark, labelKey, render, count: options.count || null } );
+    this.tabs.set( id, { tab, panel, box, head, title, mark, labelKey, render, count: options.count || null, waits: !! options.waits } );
     // keep the sections in their fixed order (the arrow keys walk the Map, the eye the DOM)
     const rank = ( key ) => { const i = TAB_ORDER.indexOf( key ); return i < 0 ? TAB_ORDER.length : i; };
     const sorted = [ ...this.tabs ].sort( ( a, b ) => rank( a[ 0 ] ) - rank( b[ 0 ] ) );

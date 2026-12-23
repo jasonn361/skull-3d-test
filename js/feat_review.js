@@ -4,7 +4,7 @@
 // in the background, never awaited inside mount (notesReady waits for the features: a deadlock).
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { REGISTRY, SECTIONS } from './sections.js';
-import { $ } from './ui.js';
+import { $, granted } from './ui.js';
 import { openStore } from './store.js';
 import { loadRenames } from './content.js';
 import { ASK_KINDS, makeReview } from './progress.js';
@@ -236,8 +236,7 @@ class ReviewFeature {
     // "Ôn phần này" on the part's card: the review opens on that part (coordinator's suggestion,
     // in the dashboard ask of 2026-12-15)
     // (redesign: one of the card's buttons, after "See inside"; it stood under the name)
-    // (it stands in the page's own markup, unseen, its place kept: the questions come a moment after the card, which would
-    // move under the finger else)
+    // (it stands in the page's own markup, there from the first moment: the questions come some seconds after the card)
     const rp = this.partButton = document.getElementById( 'card-review-part' );
     rp?.addEventListener( 'click', () => this.reviewPart() );
     // with the card in front of the open panel: one tap back to the review (or the running test, its clock in the pill)
@@ -265,14 +264,16 @@ class ReviewFeature {
     const b = this.partButton;
     if ( ! b ) return;
     this.syncBackPill();
-    if ( this.waiting ) return; // (the questions are on their way: its place is kept)
+    if ( this.waiting ) return; // (the questions are on their way: a tap is kept, js/main.js wireSoon)
     delete b.dataset.wait;
-    const want = !! this.cardFocus() && ! this.open;
+    const want = !! this.cardFocus() && ! this.open, tapped = granted( b );
     if ( want && b.lastChild.textContent !== t( 'dash_card_review' ) ) b.lastChild.textContent = t( 'dash_card_review' );
-    if ( b.hidden === ! want ) return;
-    b.hidden = ! want;
-    // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
-    this.host.layout?.( false, false );
+    if ( b.hidden !== ! want ) {
+      b.hidden = ! want;
+      // (the card's buttons take one row or two on the sheet: measured again with one more or one fewer)
+      this.host.layout?.( false, false );
+    }
+    if ( tapped && want ) this.reviewPart();
   }
 
   // (redesign) How far each part of the model has got in the review, for the marks of the parts

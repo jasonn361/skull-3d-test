@@ -346,6 +346,8 @@ async function start() {
   wireSectionControls();
   wireCutViews();
   if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: sheetTwoCol } );
+  // (a view of a whole region has landmarks and relations; a cut view, one part from the inside, has its notes alone)
+  sectionCard?.expect( section.features?.includes( 'landmarks' ) ? [ 'landmarks', 'relations', 'notes' ] : [ 'notes' ] );
   syncControls();
 
   try {
@@ -558,9 +560,10 @@ async function start() {
 
   // the Study page's numbers: once the review has read the answers, or when it will not come
   // (the marks of the parts list come a step later, with progressChanged: readProgress)
-  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); } };
-  Promise.resolve( app.featuresReady ).then( () => app.review?.ready ).then( reviewIn, reviewIn );
-  app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); } } );
+  const reviewIn = () => { readHomeData( true ); if ( ! app.review?.runner ) { marksIn = true; refreshTree(); notComing( 'btn-review' ); $( 'card-review-part' ).hidden = true; } };
+  Promise.resolve( app.featuresReady ).then( () => { sectionCard?.settle( 'landmarks' ); return app.review?.ready; } ).then( reviewIn, reviewIn );
+  app.relationsReady.then( ( feature ) => { if ( ! feature ) sectionCard?.settle( 'relations' ); } );
+  app.notesReady.then( ( feature ) => { if ( ! feature ) { notesGone = true; refreshTree(); notComing( 'my-notes-quick' ); sectionCard?.settle( 'notes' ); } } );
 
   // the new-version banner: a check on focus and every ten minutes (the self-test only gets the hooks)
   import( './update_check.js' ).then( ( m ) => {
@@ -1493,6 +1496,7 @@ function wireControls() {
   $( 'step-prev' ).addEventListener( 'click', () => step( - 1 ) );
   $( 'step-next' ).addEventListener( 'click', () => step( 1 ) );
   wireRail();
+  wireSoon();
   // the line under the buttons: opens the parts drawer and scrolls the tree to the selected part
   // (a search that hides that row stays, and nothing scrolls)
   $( 'keep-hint' ).addEventListener( 'click', () => {
@@ -1591,6 +1595,28 @@ function wireRail() {
   };
   new MutationObserver( syncRail ).observe( rail, { subtree: true, attributes: true, attributeFilter: [ 'aria-expanded' ], childList: true } );
   syncRail();
+}
+
+// ---- What comes some seconds after the page: the notes and the review are fetched once the model shows. Their buttons
+// (two on the rail, "Review this part" on the card) stand there from the first moment all the same; a tap before they
+// are ready is kept (js/ui.js wish) and carried out then. The rail's are stand-ins (index.html), each of which gives
+// its place to the real button when that comes, or goes with it when it does not (notComing). ----
+const standIn = ( id ) => $( 'rail' ).querySelector( '.rail-soon[data-for="' + id + '"]' );
+function notComing( id ) { standIn( id )?.remove(); }
+function wireSoon() {
+  const rail = $( 'rail' ), part = $( 'card-review-part' );
+  rail.addEventListener( 'click', ( e ) => { const b = e.target.closest?.( '.rail-soon' ); if ( b ) ui.wish( b ); } );
+  part.addEventListener( 'click', () => { if ( 'wait' in part.dataset ) ui.wish( part ); } );
+  const come = ( id ) => {
+    const b = standIn( id ), real = $( id );
+    if ( ! b || ! real || real.hidden ) return;
+    const focused = document.activeElement === b, tapped = ui.granted( b );
+    b.remove();
+    if ( focused ) real.focus( { preventScroll: true } );
+    if ( tapped ) real.click();
+  };
+  new MutationObserver( () => { come( 'my-notes-quick' ); come( 'btn-review' ); } )
+    .observe( rail, { subtree: true, childList: true, attributes: true, attributeFilter: [ 'hidden' ] } );
 }
 
 // ---- the Study page (js/home.js) and the model: which of the two shows (html[data-page], set before the

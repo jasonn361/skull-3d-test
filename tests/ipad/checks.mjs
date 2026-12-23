@@ -987,6 +987,55 @@ export const CHECKS = [
       const st = await L.notesStore( p );
       const label = st.pages.filter( ( x ) => ! x.deleted );
       if ( m ) t.ok( label.length >= + m[ 2 ], 'all ' + m[ 2 ] + ' figure pages made at once (' + label.length + ' saved)' );
+      // (2026-12-23: with a second sheet the bar went on saying 1/1)
+      const bar = ( await p.locator( '#np-place' ).textContent().catch( () => '' ) || '' ).trim(), own = label.filter( ( x ) => x.part === label[ 0 ].part ).length;
+      t.ok( bar.replace( /\s/g, '' ) === '1/' + own, 'the page\'s bar counts them all (' + bar + ')', own + ' pages of this part' );
+      // a number on a figure is a button (2026-12-23). A finger needs room: its tap up to 22 px from the middle is the
+      // number's; the Pencil and a finger that draws write right beside it, a finger that scrolls may begin on it
+      const page = () => p.evaluate( async () => {
+        const g = ( await import( './js/note_page.js' ) ).openPage(), v = innerHeight;
+        const hits = [ ...document.querySelectorAll( '.np-tag-hit' ) ].map( ( b ) => { const r = b.getBoundingClientRect(); return { n: b.dataset.n, x: r.left + r.width / 2, y: r.top + r.height / 2 }; } );
+        // the place 19 px to the side of a number, where no other is as near
+        const beside = hits.flatMap( ( h ) => [ -19, 19 ].map( ( d ) => ( { n: h.n, on: [ h.x, h.y ], x: h.x + d, y: h.y, d } ) ) )
+          .filter( ( q ) => q.y > 150 && q.y < v - 120 && hits.every( ( o ) => o.n === q.n || Math.hypot( o.x - q.x, o.y - q.y ) > 26 ) );
+        return { hits, beside, lines: g.ink.recs.filter( ( r ) => ! r.erased ).length, finger: !! g.ink.finger, oy: g.ink.getView().oy };
+      } );
+      const says = async () => {
+        await p.waitForTimeout( 450 );
+        const head = await p.locator( '#np-tag-menu .np-menu-head' ).textContent( { timeout: 1500 } ).catch( () => '' ) || '';
+        if ( head ) { await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 400 ); }
+        return head.match( /\d+/ )?.[ 0 ] || '';
+      };
+      const tapBeside = async ( who ) => {
+        const a = await page(), q = a.beside[ 0 ];
+        await p.touchscreen.tap( q.x, q.y );
+        const n = await says(), b = await page();
+        t.ok( n === q.n && b.lines === a.lines, who + ': a tap 19 px beside the number ' + q.n + ' is the number\'s, no dot', JSON.stringify( { says: n, lines: [ a.lines, b.lines ] } ) );
+        return q;
+      };
+      const a0 = await page();
+      t.ok( a0.hits.length > 1 && a0.beside.length > 0 && a0.finger, 'numbers on the figures, and a finger that draws', JSON.stringify( a0 ) );
+      if ( a0.beside.length ) {
+        const q = await tapBeside( 'finger drawing on' ), way = Math.sign( q.d );
+        const near = a0.hits.flatMap( ( a, k ) => a0.hits.slice( k + 1 ).map( ( b ) => [ Math.hypot( a.x - b.x, a.y - b.y ), a, b ] ) ).filter( ( r ) => Math.min( r[ 1 ].y, r[ 2 ].y ) > 150 && Math.max( r[ 1 ].y, r[ 2 ].y ) < p.viewportSize().height - 120 ).sort( ( a, b ) => a[ 0 ] - b[ 0 ] )[ 0 ];
+        for ( const h of near ? near.slice( 1 ) : [] ) { await p.touchscreen.tap( h.x, h.y ); const n = await says(); t.ok( n === h.n, 'of the two numbers closest to each other a tap on ' + h.n + ' is its own', n || 'no menu' ); }
+        await L.fingerPath( p, L.line( q.x, q.y, q.x + way * 40, q.y + 24 ) ); await p.waitForTimeout( 500 );
+        const a1 = await page();
+        t.ok( a1.lines === a0.lines + 1, 'a line the finger begins there is drawn', JSON.stringify( [ a0.lines, a1.lines ] ) );
+        await L.penPath( p, L.line( q.x, q.y + 3, q.x + way * 40, q.y + 30 ) ); await p.waitForTimeout( 500 );
+        const a2 = await page();
+        t.ok( a2.lines === a1.lines + 1 && ! a2.finger, 'and one the Pencil begins there (fingers scroll from then on)', JSON.stringify( { lines: [ a1.lines, a2.lines ], finger: a2.finger } ) );
+        for ( let k = 0; k < 2; k ++ ) { await p.tap( '.np-tool[data-tool="undo"]' ); await p.waitForTimeout( 300 ); }
+        await tapBeside( 'finger drawing off' );
+        const h = ( await page() ).beside[ 0 ].on;
+        await L.slowDrag( p, h, [ h[ 0 ], h[ 1 ] - 90 ] ); await p.waitForTimeout( 700 );
+        const a3 = await page(), n3 = await says();
+        t.ok( a2.oy - a3.oy > 40 && ! n3 && a3.lines === a0.lines, 'a scroll may begin on a number', JSON.stringify( { moved: a2.oy - a3.oy, menu: n3, lines: a3.lines } ) );
+        const h4 = a3.beside[ 0 ];
+        await p.touchscreen.tap( ...h4.on );
+        t.ok( await says() === h4.n, 'and a tap on it is still its own' );
+        await L.slowDrag( p, [ h[ 0 ], 400 ], [ h[ 0 ], 560 ] ); await p.waitForTimeout( 700 );
+      }
       t.ok( ! await L.visible( p, 'button:text-matches("Hình tiếp|Next figures", "i")' ), 'no "Next figures" button (pages scroll)' );
       await t.shot( 'label-page' );
       const ans = await L.visible( p, '#np-answers' );

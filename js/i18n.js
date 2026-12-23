@@ -214,6 +214,8 @@ const SECTION_TEXT = {
   region_neck: {"vi": "Cổ", "en": "Neck"},
   tab_overview: {"vi": "Tổng quan", "en": "Overview"},
   tab_landmarks: {"vi": "Mốc", "en": "Landmarks"},
+  // (said to a screen reader: a section of the card, opened before its content has come)
+  sec_wait: {"vi": "Đang tải…", "en": "Loading…"},
   tab_questions: {"vi": "Câu hỏi", "en": "Questions"},
   card_tabs: {"vi": "Các mục của thẻ", "en": "Card sections"},
   landmarks_open: {"vi": "Mở danh sách mốc của {name}", "en": "Open the landmark list of {name}"},
