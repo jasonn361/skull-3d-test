@@ -108,11 +108,11 @@ export class StageTimer {
         || v.renderer.getPixelRatio() !== v.highRatio || this._down > 0 || now() - this._touch < QUIET_MS;
     } catch ( e ) { return true; }
   }
-  // the page is busy with work of its own that will end (a model being parsed, the pick trees,
-  // the learning of the screen's refresh, whatever the page itself names)
+  // the page is busy with work of its own that will end (a model being parsed, the pick trees, what a
+  // spread needs made ahead, the learning of the screen's refresh, whatever the page itself names)
   waiting() {
     const v = this.v;
-    try { return ! v.treesReady || !! v._learn?.sampling || !! v._learnBusy?.() || !! this.busy(); } catch ( e ) { return true; }
+    try { return ! v.treesReady || !! v._solidsBusy || !! v._learn?.sampling || !! v._learnBusy?.() || !! this.busy(); } catch ( e ) { return true; }
   }
 
   _off( why ) { this.state = 'off'; this.why = why; }

@@ -662,11 +662,22 @@ export const CHECKS = [
       await b.page.waitForTimeout( 4000 );
       const again = await b.page.evaluate( () => { const s = window.skullApp.selfTime; return { state: s.state, frames: s.frames, at: s.result?.at }; } );
       t.ok( again.state === 'done' && again.frames === 0 && again.at === r.at, 'the next visit of the view does not time it again', JSON.stringify( again ) );
-      // a touch in the middle of a run stops it; it comes to its end at a later rest
+      // a touch in the middle of a run stops it; it comes to its end at a later rest. (The timing is held back,
+      // as by any work of the page's own, until the finger is ready: it takes seconds in this browser and was
+      // over before the finger came down when the page took its time to open.)
       await b.page.evaluate( () => localStorage.removeItem( 'skull.selftime' ) );
-      await b.page.reload(); await L.waitReady( b.page ); await settle( b.page );
-      await b.page.waitForFunction( () => window.skullApp.selfTime.state === 'run', null, { timeout: 120000, polling: 50 } ).catch( () => {} );
+      await b.page.reload();
+      await b.page.waitForFunction( () => {
+        const s = window.skullApp?.selfTime; if ( ! s ) return false;
+        const busy = s.busy; s.busy = () => true;
+        window.__go = () => { s.busy = busy; s.poke(); };
+        return true;
+      }, null, { timeout: 90000, polling: 20 } );
+      await L.waitReady( b.page ); await settle( b.page );
       const box = await b.page.evaluate( () => { const q = document.getElementById( 'view' ).getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; } );
+      const held = await b.page.evaluate( () => { const s = window.skullApp.selfTime, was = { state: s.state, tries: s.tries, frames: s.frames }; window.__go(); return was; } );
+      t.ok( held.state === 'wait' && held.tries === 0 && held.frames === 0, 'while the page has work of its own the timing waits', JSON.stringify( held ) );
+      await b.page.waitForFunction( () => window.skullApp.selfTime.state === 'run', null, { timeout: 120000, polling: 50 } ).catch( () => {} );
       await L.fingerPath( b.page, L.line( box.x, box.y, box.x + 50, box.y, 5 ), 30, 0 );
       await b.page.waitForTimeout( 600 );
       const cut = await b.page.evaluate( () => { const s = window.skullApp.selfTime, v = window.skullApp.viewer; return { state: s.state, why: s.why, tries: s.tries, masked: v.ink.masked, noInk: !! v._noInkPass }; } );
