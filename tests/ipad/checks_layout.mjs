@@ -367,10 +367,15 @@ export const LAYOUT_CHECKS = [
         await row.first().tap(); await p.waitForTimeout( 1500 ); s = await state(); t.ok( ! s.list && s.card && /clavicle/.test( s.sel || '' ), w + 'a part picked there closes the list and shows its card', j( s ) );
         const c = await box( '#card' ); t.ok( up ? c[ 0 ] === 0 && c[ 2 ] === vp.width && c[ 3 ] === r[ 1 ] : c[ 2 ] === vp.width && c[ 1 ] === 0 && c[ 0 ] > r[ 2 ] + 200, w + 'the card is ' + ( up ? 'a sheet above the bar' : 'at the side, the model between it and the rail' ), j( { c, r } ) );
         await t.shot( size + '-card', p );
-        await tap( p, '#btn-layers', 500 ); await p.locator( '#layer-pop .layer-bar-chip:not(.on)' ).first().tap(); await p.waitForTimeout( 3000 ); s = await state();
+        await tap( p, '#btn-layers', 500 ); await p.locator( '#layer-pop .layer-bar-chip:not(.on)' ).first().tap(); await p.waitForTimeout( 1500 ); await L.waitReady( p ); await p.waitForTimeout( 1500 ); s = await state();
         t.ok( s.on === 2 && s.badge === '2' && /clavicle/.test( s.sel || '' ), w + 'a layer turned on in the layers menu: counted on its button, the part stays chosen', j( s ) );
-        await p.touchscreen.tap( Math.round( vp.width * 0.35 ), Math.round( vp.height * 0.3 ) ); await p.waitForTimeout( 500 );
-        t.ok( ! await L.visible( p, '#layer-pop' ), w + 'a tap beside the layers menu closes it' );
+        // (the layer was not in the page: it came with the page's next view, and there the menu is closed. A tap on the model
+        // beside the open menu closes it and picks nothing, whatever lies under the finger)
+        if ( ! await L.visible( p, '#layer-pop' ) ) await tap( p, '#btn-layers', 500 );
+        const m = await box( '#layer-pop' ), at = m[ 0 ] - ( up ? 0 : r[ 2 ] ) > 60 ? [ m[ 0 ] - 30, m[ 1 ] + 90 ] : [ m[ 0 ] + 50, m[ 3 ] + 30 ];
+        const under = await p.evaluate( ( [ x, y ] ) => document.elementFromPoint( x, y )?.tagName, at );
+        await p.touchscreen.tap( ...at ); await p.waitForTimeout( 500 ); s = await state();
+        t.ok( m[ 3 ] > 0 && under === 'CANVAS' && ! await L.visible( p, '#layer-pop' ) && /clavicle/.test( s.sel || '' ) && s.on === 2, w + 'a tap on the model beside the layers menu closes it, and does nothing else', j( { m, at, under, s } ) );
         const theme = s.theme; if ( up ) await tap( p, '#btn-display', 500 ); await tap( p, '#mode-toggle', 700 ); s = await state(); t.ok( s.theme !== theme, w + 'the light and dark switch works', j( s ) );
         if ( up ) await tap( p, '#btn-display', 500 );
         await L.setLanguage( p, lang === 'vi' ? 'en' : 'vi' ); s = await state(); t.ok( s.lang !== lang && /clavicle/.test( s.sel || '' ), w + 'the language changes, the part stays chosen', j( s ) );
