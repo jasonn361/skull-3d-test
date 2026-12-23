@@ -41,7 +41,7 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
 | --- | --- |
 | lower_limb | knee hip ankle foot toes |
 | upper_limb | wrist fingers elbow shoulder sc hand plates forearm |
-| thorax | sternum ribs second_rib |
+| thorax | sternum ribs second_rib rib_spaces lumbocostal |
 | vertebral_column | spine larynx neck larynx_joints (one build; the larynx becomes its own layer afterwards) |
 | pelvis | pelvis symphysis |
 | skull | jaw |
@@ -85,7 +85,7 @@ The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sou
 - A module that lays its parts into the finished world of another joint names that joint in `BASE` and has a function `given(k, record)`: the finished levels of the others, only there for the new ones to lie on.
   `NEW` = the parts it makes, `OUT` = what it writes (new ones and those it changes), `CUT` = parts of the other joint that lose a wrong piece, `JOIN` = a body laid on its own that belongs to
   another part, `SPLIT` = a body of a finished part that becomes a part of its own. Run the joint named in `BASE` first.
-- `fit_forearm.py` and `fit_second_rib.py` write their three levels themselves (no `lv.py`).
+- `fit_forearm.py`, `fit_second_rib.py`, `fit_lumbocostal.py` and `fit_rib_spaces.py` write their three levels themselves (no `lv.py`), the last one from the finished levels of sternum and ribs.
 
 | module | laid into | makes |
 | --- | --- | --- |
@@ -94,6 +94,8 @@ The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sou
 | `fit_plates.py` | fingers | palmar ligaments of the metacarpophalangeal joints, the deep transverse metacarpal ligament again on their edges |
 | `fit_forearm.py` | (none) | the oblique cord again, on both bones |
 | `fit_second_rib.py` | (none) | the ligament inside the second sternocostal joint |
+| `fit_rib_spaces.py` | sternum, ribs | both intercostal membranes of the first space. Again: the internal ones of the spaces 2 to 11 and the external one of the third, up to the edge of the intercostal muscles (drawn anew in 11.0.0) that take over from them; towards the spine the internal ones join the outer border of the superior costotransverse ligament, behind the intercostal nerve |
+| `fit_lumbocostal.py` | (none) | the lumbocostal ligament again, from the lower border of rib 12 to the end of the transverse process of L1, behind the diaphragm (it stood in it) |
 | `fit_larynx_joints.py` | larynx | the ceratocricoid ligaments; the capsules of the cricothyroid and cricoarytenoid joints again, round the joints |
 
 A new part of the larynx goes into `models/larynx_ligaments/manifest.json` (its id is enough) before the spine is built: `split_larynx.py` gives every other new part to the spine. Parts that are already there keep their colour (`build_region.py`).
