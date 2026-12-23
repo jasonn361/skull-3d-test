@@ -331,6 +331,7 @@ export class LandmarkRegions {
       const record = {
         id: entry.id, part: entry.part, extra: entry.depth !== 'core', zone: mark.k <= 0, mark, z: mark.z, size: mark.mm2 || 0,
         under: !! mark.under,   // nothing of it shows until it is picked: its smaller parts lie over it
+        line: entry.line === true,   // drawn as a line (js/curves.js): its region holds its name and takes taps, nothing of it is painted
         colour: this.palette[ mark.c % this.palette.length ],
         // a typical area with a patch for every level: drawn soft (its stored region only takes taps)
         soft: entry.typical === true && [ 'full', 'medium', 'low' ].every( ( level ) => this.patches[ entry.id ]?.[ level ]?.v?.length >= 3 ),
@@ -594,7 +595,7 @@ export class LandmarkRegions {
         P.set( atRest.subarray( v * 3, v * 3 + 3 ), o * 3 ); SRC[ o ] = v;
         if ( normal ) { N[ o * 3 ] = normal.getX( v ); N[ o * 3 + 1 ] = normal.getY( v ); N[ o * 3 + 2 ] = normal.getZ( v ); }
         C[ o * 3 ] = colour.r; C[ o * 3 + 1 ] = colour.g; C[ o * 3 + 2 ] = colour.b;
-        G[ o ] = cut.g[ i ];
+        G[ o ] = record.line ? 1 : cut.g[ i ];
         M[ o * 2 ] = n; M[ o * 2 + 1 ] = ( record.extra ? 1 : 0 ) + ( record.zone ? 2 : 0 ) + ( record.soft ? 4 : 0 ) + ( scraps.has( record.id ) ? 8 : 0 );
       }
       D.fill( depthOf( cut ), o, o + ( scraps.get( record.id )?.length || 0 ) );

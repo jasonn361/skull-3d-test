@@ -291,6 +291,9 @@ def work(name, write=True):
             if write:
                 rewrite(files[folder], j, binc)
                 print(f'{folder} ({level}): {n} parts')
+    if write:
+        for folder, _ in lib.layers_of(name):
+            lib.note_sizes(folder)
     return bad
 
 

@@ -6,7 +6,7 @@ import json, os
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-WHOLE = {'rectus_sheath',
+WHOLE = {'rectus_sheath', 'linea_alba',
          # tools/sheets: the retinacula and aponeuroses of arm and leg, the quadriceps tendon
          'bicipital_aponeurosis', 'palmar_aponeurosis', 'flexor_retinaculum_hand', 'extensor_retinaculum_hand', 'superior_extensor_retinaculum',
          'inferior_extensor_retinaculum', 'superior_fibular_retinaculum', 'inferior_fibular_retinaculum', 'flexor_retinaculum_foot', 'plantar_aponeurosis',

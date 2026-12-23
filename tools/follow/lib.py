@@ -138,6 +138,15 @@ def parts_of(path, normals=False):
     return out
 
 
+def note_sizes(folder):
+    """The model files' sizes into the layer's manifest, where the app's device test and its loading times take them from."""
+    path = os.path.join(ROOT, 'models', folder, 'manifest.json')
+    text = open(path, encoding='utf-8').read()
+    for level in json.loads(text)['levels'].values():
+        text = text.replace(f'"bytes": {level["bytes"]},', f'"bytes": {os.path.getsize(os.path.join(ROOT, level["file"]))},', 1)
+    open(path, 'w', encoding='utf-8').write(text)
+
+
 def write_follow(path, tubes):
     """Puts the middle lines into the file: tubes = {part id: {'bones': ids, 'past': ids, 'at': each point's place (float32:
     the station before it, plus how far on to the next), 'tube': as tube_as_stored gives it}}. What a part had before is taken

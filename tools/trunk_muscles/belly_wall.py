@@ -18,12 +18,31 @@ Method: everything is unrolled round the middle axis of the body, so that a shee
 from the front, y: the height) and the radius of its two faces there. It starts from the sheets of the source build (git
 SOURCE), so it can run again at any time. The left side is the right one mirrored.
 
-    /tmp/v/bin/python -I tools/trunk_muscles/belly_wall.py"""
+The muscle in front of them and the strip in the middle (2026-12-23; the source's rectus is full of small pits, its slips end in
+teeth, and its light models had a step at the outer edge):
+
+  rectus abdominis       front and back are the smooth planes that fit the source's heights, so its bellies and furrows stay; its
+                         rim is one even line with a rounded slip on each of the cartilages 5, 6 and 7 (VTT p. 61); the rows of its
+                         mesh follow the rim and the borders of the pale tendinous intersections (class Rectus)
+  linea alba             the same on both sides, as wide as the gap between the two recti; it ends above in the outline of the
+                         xiphoid process and below on the pubic symphysis (linea_alba)
+
+    /tmp/v/bin/python -I tools/trunk_muscles/belly_wall.py [part ...]      (rectus_abdominis, linea_alba, ...; without a name: all)
+After the rectus or the linea alba, in this order (to a file, not into `head`, which would stop the first of them halfway):
+    python -I tools/tendons/apply.py thorax_muscles --only rectus_abdominis,linea_alba
+    WORK=/tmp/none python tools/soft_landmarks/build.py thorax_muscles --only <both sides: muscle.rectus_abdominis_r,..._l, pyramidalis, linea_alba>
+    python -I tools/trunk_muscles/intersections_content.py --paint
+    python tools/trunk_muscles/hems.py and what its own description names (the pectoralis major lies on the rectus)
+    python -I tools/outward/turn.py thorax_muscles --check;  python -I tools/tendons/even.py --check;  ONLY=thorax_muscles python tools/baked_lines/bake.py"""
 import io, json, os, subprocess, sys, tempfile
 import numpy as np
+import shapely
+import shapely.geometry as SG
 import trimesh
 from PIL import Image, ImageDraw
-from scipy.ndimage import distance_transform_edt, gaussian_filter, gaussian_filter1d, maximum_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter, gaussian_filter1d, maximum_filter, minimum_filter1d
+from scipy.spatial import Delaunay, cKDTree
+from skimage.measure import find_contours
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
@@ -33,7 +52,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'tendons'))
 import manual               # noqa: E402
 import apply                # noqa: E402
 from chest_wall import at, on_grid, unit  # noqa: E402
-from mesh_cuts import finer, split, used_only  # noqa: E402
+from mesh_cuts import split, used_only  # noqa: E402
 
 SOURCE = '8f24391'
 R0, ZC = 115.0, -5.0                     # unrolled round x = 0, z = ZC (mm); u = the angle from the front (radians) x R0
@@ -231,41 +250,93 @@ def part_of(level, pid):
 
 
 class Rectus:
-    """the rectus of the source build with its three slips to cartilages 5 to 7 rounded off and laid flat onto them, and the edges of
-    its mesh along its tendinous intersections (tools/tendons/manual.py)"""
-    TOP = 1200.0
-    NEAR = {'full': 0.6, 'medium': 1.0, 'low': 1.6}
+    """the rectus drawn anew on the source's, whose faces are full of small pits and whose rim has teeth. Seen from in front it is an
+    outline (|x|, y) with the height of its front and of its back at every place:
+      outline  the source's two long sides, evened out (SIDE), and three rounded slips onto cartilages 5 to 7 (SLIPS)
+      faces    at every place the plane that fits the source's heights round it (EVEN; more on the slips): the bellies and the furrows
+               between them stay, the pits go. The slips lie flat on the cartilages and thin out towards their ends, and nowhere does
+               the back go into a cartilage
+      edge     the two faces come together in a round edge (ROUND)
+      mesh     rows of points beside the rim, even triangles inside, edges along the pale bands (tools/tendons/manual.py), so that their
+               borders are clean lines on every level. The light levels are the same shape with fewer points"""
+    ORIGIN, SIZE = np.array([-4.0, 840.0]), (100, 425)          # the grid of the heights, 1 mm
+    TOP = 1200.0                                                # above it the slips begin
+    SIDE, EVEN, EVENER, ROUND = (14.0, 8.0), 3.0, 8.0, 3.5      # mm (SIDE: the inner side, the outer one)
+    SLIPS = ((80.4, 1233), (79.8, 1239), (77.6, 1243.8), (73, 1247), (66, 1248.6), (60, 1250), (55, 1252), (51, 1253.2), (48, 1251.6), (46.3, 1247), (45.4, 1240), (44.7, 1231), (43.8, 1225.6), (41.5, 1222.6),
+             (39.2, 1225.4), (37.4, 1230.6), (35.5, 1235), (31.5, 1238.8), (27.5, 1241.8), (24.5, 1242.6), (22, 1240.6), (20.4, 1236.4), (19.2, 1232.3), (17.9, 1230.8), (16.2, 1232.4), (13.6, 1234.2), (10.9, 1234.2), (8.9, 1232.3))
+    APART = {'full': 3.4, 'medium': 7.0, 'low': 13.0}                            # mm between two points of a face
+    ROWS = {'full': (0.35, 1.2, 3.0), 'medium': (0.8, 3.0), 'low': (2.0,)}       # mm from the rim
+    MISS = {'full': 0.04, 'medium': 0.12, 'low': 0.4}                            # mm that the rim may leave its curve between two points
 
     def __init__(self, B, W):
-        # the outline of the three slips (x to the right of the body), 2 to 3 mm inside the blunt ends of the source's
-        slips = [(81.5, 1236), (79, 1244), (73, 1248.5), (62, 1250.5), (52, 1254), (47, 1251.5), (44.8, 1242), (43, 1228), (41.2, 1221), (39.4, 1227), (37, 1233), (32, 1237.5), (25, 1242.5),
-                 (21, 1241), (19.2, 1235.5), (17.7, 1230.5), (15.8, 1233), (12, 1235), (8.5, 1233.5), (6.8, 1228)]
-        self.rim = gaussian_filter(drawn(np.array([(81.5, 1100)] + slips + [(6.5, 1100)])), 1.5 / FINE)
-        x, y = np.arange(0, 94, 2.0), np.arange(1190, 1280, 2.0); self.lo = np.array([0.0, 1190.0]); P = np.stack([*np.meshgrid(-x, y, indexing='ij'), np.zeros((len(x), len(y)))], -1)
-        things = [W.bones.mesh(k) for k in ('sternum_body', 'xiphoid_process')] + [W.bones.rib(n)[3] for n in range(4, 9)]
-        self.floor = CW.membrane(CW.seen_from(things, P, np.array([0, 0, 1.0]), 160.0), 0.0)
+        self.muscles = B.muscles; d = part_of('full', 'muscle.rectus_abdominis_r'); m = trimesh.Trimesh(d['POSITION'], d['indices'], process=False); X, Y = np.meshgrid(*(a + np.arange(n) for a, n in zip(self.ORIGIN, self.SIZE)), indexing='ij'); self.P = np.stack([X, Y], -1)
+        ys = np.arange(851.0, 1231.0); side = np.array([[f(x) for f in (np.min, np.max)] for x in (np.abs(trimesh.intersections.mesh_plane(m, [0, 1, 0], [0, y, 0])[..., 0]) for y in ys)])
+        med, lat = (np.stack([gaussian_filter1d(side[:, k], self.SIDE[k], mode='nearest'), ys], 1) for k in (0, 1)); ring = np.vstack([lat[ys < 1229], self.SLIPS, med[ys < 1226][::-1]])
+        self.phi = gaussian_filter(drawn(self.evened(ring, 1.5)), 0.8 / FINE); self.rim = self.evened(max(find_contours(self.phi, 0.0), key=len) * FINE + LO, 0.8); deep = np.clip(-self.off(self.P), 0, None)
+        hi, lo = self.seen(m); inside = distance_transform_edt(np.isfinite(hi)) > 2.5; front, back = self.planes(hi, inside, self.EVEN), self.planes(lo, inside, self.EVEN); w = np.clip((Y - 1180) / 20, 0, 1); front += (self.planes(hi, inside, self.EVENER) - front) * w * w * (3 - 2 * w)
+        bone = np.fmax.reduce([self.seen(k)[0] for k in [W.bones.mesh(k) for k in ('sternum_body', 'xiphoid_process')] + [W.bones.rib(n)[3] for n in range(4, 9)]]); bone = np.where(np.isfinite(bone), bone, -np.inf)
+        top = Y[0] >= self.TOP - 10; skin = np.zeros(self.SIZE); skin[:, top] = CW.membrane(bone[:, top], 0.0); thin = 0.3 + 4.2 * np.sqrt(np.clip(deep / 16, 0, 1))
+        w = np.clip(np.maximum((deep - 2) / 16, (self.TOP + 12 - Y) / 12), 0, 1); self.slip = 1 - w * w * (3 - 2 * w)      # (1 at the end of a slip, 0 where the muscle keeps its own height)
+        self.back = gaussian_filter(np.maximum(back * (1 - self.slip) + skin * self.slip, bone + 0.1), 1.5); self.front = gaussian_filter(np.maximum(front * (1 - self.slip) + (skin + thin) * self.slip, self.back + np.minimum(thin, 3.0)), 1.5)
+
+    @staticmethod
+    def evened(ring, mm, step=0.25):
+        """a closed line as points `step` apart, each the running mean of the line round it"""
+        q = np.vstack([ring, ring[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; k = np.r_[True, np.diff(s) > 1e-9]; u = np.arange(0, s[-1], step)
+        return gaussian_filter1d(np.stack([np.interp(u, s[k], q[k, i]) for i in (0, 1)], 1), mm / step, axis=0, mode='wrap')
+
+    def off(self, q):
+        """signed distance (mm, inside < 0) to the rim"""
+        return on_grid(self.phi, LO, FINE, q.reshape(-1, 2)).reshape(q.shape[:-1])
+
+    def seen(self, m):
+        """how high the front and the back of a body stand at every place of the grid (nan: nothing there)"""
+        o = np.c_[self.P.reshape(-1, 2) * [-1, 1], np.full(self.P[..., 0].size, 400.0)]; p, ray, _ = m.ray.intersects_location(o, np.tile([0, 0, -1.0], (len(o), 1)), multiple_hits=True); k = p[:, 2] > 20      # (the front of the trunk alone)
+        hi, lo = np.full(len(o), -np.inf), np.full(len(o), np.inf); np.maximum.at(hi, ray[k], p[k, 2]); np.minimum.at(lo, ray[k], p[k, 2]); return [np.where(np.isfinite(z), z, np.nan).reshape(self.SIZE) for z in (hi, lo)]
+
+    def planes(self, z, ok, mm):
+        """at every place the height there of the plane that fits the heights round it (their say fades to 60 % over mm)"""
+        S = lambda a: gaussian_filter(np.where(ok, a, 0.0), mm, mode='constant', truncate=6); x, y = self.P[..., 0], self.P[..., 1] - 1050; z = np.where(ok, z, 0.0)   # noqa: E731
+        w, wx, wy, wxx, wxy, wyy, wz, wxz, wyz = (S(a) for a in (np.ones(self.SIZE), x, y, x * x, x * y, y * y, z, x * z, y * z)); w = w + 1e-12; hold = 0.02 * mm * mm * w; a, b, c = wx - x * w, wy - y * w, wxy - x * wy - y * wx + x * y * w
+        A = np.stack([w, a, b, a, wxx - 2 * x * wx + x * x * w + hold, c, b, c, wyy - 2 * y * wy + y * y * w + hold], -1); return np.linalg.solve(A.reshape(self.SIZE + (3, 3)), np.stack([wz, wxz - x * wz, wyz - y * wz], -1)[..., None])[..., 0, 0]
+
+    # the borders and the middle of each pale band, the upper border of the tendon at the pubis: 0 on the line (|x|, y in mm)
+    LINES = [lambda q, k=k, e=e: manual.rectus_band(np.c_[q, q[:, :1]] / 1000, k) - e * manual.RECTUS_HALF for k in range(3) for e in (-1, 0, 1)] + [lambda q: manual.rectus_low(np.c_[q, q[:, :1]] / 1000)]
+
+    def bands(self, h, rim):
+        """points h apart along those lines, as far as they run inside, `rim` mm from the rim"""
+        x = np.arange(0, 95, 0.5); out = []
+        for f in self.LINES:
+            a, b = f(np.c_[x, 0 * x]), f(np.c_[x, 0 * x + 1000]); q = np.stack([x, 1000 * a / (a - b)], 1); q = q[self.off(q) < -rim]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+            u = np.linspace(0, s[-1], max(2, int(round(s[-1] / h)) + 1)); out.append(np.stack([np.interp(u, s, q[:, i]) for i in (0, 1)], 1))
+        return np.vstack(out)
+
+    def flat(self, level):
+        """a level seen from in front: its points (those of the rim first, in their order), how many the rim has, and the triangles"""
+        h, rows, q, s = self.APART[level], self.ROWS[level], self.rim, 0.25; t = unit(np.roll(q, -1, 0) - np.roll(q, 1, 0)); n = np.stack([-t[:, 1], t[:, 0]], 1); n = n if self.off(q + n).mean() < 0 else -n; wrap = {'mode': 'wrap'}
+        bend = gaussian_filter1d(((np.roll(t, -2, 0) - np.roll(t, 2, 0)) * n).sum(1) / (4 * s), 0.6 / s, **wrap)               # (1 / the radius of the bend; above 0 where its middle lies inside)
+        gap = np.clip(np.sqrt(8 * self.MISS[level] / np.maximum(np.abs(bend), 1e-6)), 0.25 * h, h); gap = np.minimum(gap, 0.25 * h / np.maximum(-bend * rows[-1], 0.1))      # (round the bottom of a notch the rows are longer than the rim)
+        gap = gaussian_filter1d(minimum_filter1d(gap, int(0.5 * h / s), **wrap), 0.4 * h / s, **wrap); c = np.cumsum(s / gap)
+        on = np.unique(np.concatenate([np.flatnonzero(np.sign(f(q)) != np.sign(f(np.roll(q, -1, 0)))) for f in self.LINES])); ends = np.r_[on, on[0] + len(q)]; c = np.r_[c, c + c[-1]]      # (a point where each line meets the rim, as many as it takes between two of them)
+        k = np.unique(np.concatenate([np.searchsorted(c, np.linspace(c[a], c[b], max(1, int(round(c[b] - c[a]))) + 1)[:-1]) for a, b in zip(ends, ends[1:])]) % len(q))
+        room = gaussian_filter1d(minimum_filter1d(np.minimum(1, 0.6 / np.maximum(bend, 1e-6) / rows[-1]), int(3 / s), **wrap), 1.5 / s, **wrap)      # (in a tight bend the rows come closer to the rim)
+        P = [q[k]] + [p[self.off(p) < -0.45 * r] for r, p in ((r, q[k] + n[k] * (room[k] * r)[:, None]) for r in rows)] + [self.bands(0.6 * h, rows[-1] + 0.45 * h)]
+        i, j = np.meshgrid(np.arange(-2, int(95 / h) + 3), np.arange(int(420 / (0.866 * h)) + 2), indexing='ij'); even = np.stack([(i + 0.5 * (j % 2)) * h, 845 + 0.866 * h * j], -1).reshape(-1, 2); even = even[self.off(even) < -(rows[-1] + 0.45 * h)]; P = np.vstack(P + [even[cKDTree(P[-1]).query(even)[0] > 0.55 * h]])
+        m = len(k); late = {max(p) for p in cKDTree(P).query_pairs(0.25 * rows[0])}; P = P[[i < m or i not in late for i in range(len(P))]]; F = Delaunay(P).simplices; rim = SG.Polygon(P[:m]); F = F[shapely.contains_xy(rim, P[F].mean(1))]
+        e = set(map(tuple, np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1).tolist())); assert all((min(i, j), max(i, j)) in e for i, j in ((i, (i + 1) % m) for i in range(m))), 'the rim is not all there'
+        a, b, c = P[F].transpose(1, 0, 2); u, v = b - a, c - a; turned = u[:, 0] * v[:, 1] < u[:, 1] * v[:, 0]; F[turned] = F[turned][:, ::-1]; return P, m, F
 
     def part(self, level):
-        """points (mm), triangles and shape normals of the right one on one level; it is not closed at its three upper ends, which lie on
-        the cartilages"""
-        d = finer(part_of(level, 'muscle.rectus_abdominis_r'), lambda p: p[:, 1] > self.TOP - 5, {'full': 5.0, 'medium': 7.0, 'low': 13.0}[level])
-        flat = lambda: d['POSITION'][:, :2] * [-1, 1]; rim = lambda: on_grid(self.rim, LO, FINE, flat())   # noqa: E731
-        d, g = split(d, np.minimum(rim(), d['POSITION'][:, 1] - self.TOP), 0.2); d['indices'] = d['indices'][g[d['indices']].mean(1) < 0]
-        P = d['POSITION']; depth = -rim(); w = np.clip(np.maximum((depth - 2) / 16, (self.TOP + 12 - P[:, 1]) / 12), 0, 1); w = w * w * (3 - 2 * w)      # (0 at the rim of a slip, 1 where nothing changes)
-        floor = on_grid(self.floor, self.lo, 2.0, flat()); front = floor + 0.3 + 1.3 * LIFT[level] + 4.2 * np.sqrt(np.clip(depth / 16, 0, 1))
-        fore = d['NORMAL'][:, 2] > 0; z = np.where(fore, front * (1 - w) + np.maximum(P[:, 2], front) * w, np.minimum(P[:, 2], floor - 0.3)); P[:, 2] = np.where(w < 1, z, P[:, 2])
-        F = d['indices']; F = F[fore[F].all(1)]; e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); n = np.maximum(np.bincount(e[:, 0], minlength=len(P)), 1); even = np.clip((P[:, 1] - 1176) / 20, 0, 1) * np.clip(depth / 6, 0, 1) * 0.6
-        for _ in range({'full': 14, 'medium': 5, 'low': 2}[level]):       # (the dents that the ribs leave in its front go)
-            P[:, 2] += even * (np.bincount(e[:, 0], P[e[:, 1], 2], len(P)) / n - P[:, 2]) * (n > 1)
-        n = trimesh.Trimesh(P, d['indices'], process=False).vertex_normals; own = np.maximum(1 - w, np.clip((P[:, 1] - 1176) / 20, 0, 1))[:, None]; d['NORMAL'] = unit(d['NORMAL'] * (1 - own) + n * own)
-        band = lambda k: manual.rectus_band(d['POSITION'] / 1000, k)   # noqa: E731
-        for k in range(3):
-            for edge in (0.0, 1.0, -1.0):
-                d, _ = split(d, band(k) - edge * manual.RECTUS_HALF, self.NEAR[level])
-        d, _ = split(d, manual.rectus_low(d['POSITION'] / 1000), self.NEAR[level])
-        for k in (0, 1):                       # (a line between two bands: no triangle reaches from one to the other)
-            d, _ = split(d, band(k) + band(k + 1), 3.0)
-        return used_only(d)
+        """points (mm), triangles and shape normals of the right one on one level: a closed body"""
+        P, m, F = self.flat(level); front = self.front + 1.3 * LIFT[level] * self.slip; e = 0.3; n = len(P) - m
+
+        def heights(q):
+            """z of the middle between the two faces and of half the way from one to the other"""
+            f, b = (on_grid(z, self.ORIGIN, 1.0, q) for z in (front, self.back)); d = np.clip(-self.off(q) / self.ROUND, 0, 1); return np.stack([(f + b) / 2, (f - b) / 2 * np.sqrt(1 - (1 - d) ** 2)])
+        mid, half = heights(P); a, b, c, d = (heights(P + x) for x in ([e, 0], [-e, 0], [0, e], [0, -e])); out = np.stack([self.off(P[:m] + x) - self.off(P[:m] - x) for x in ([e, 0], [0, e])], 1); V, N = [np.c_[P, mid][:m]], [np.c_[unit(out), np.zeros(m)]]
+        for s in (1, -1):
+            V.append(np.c_[P, mid + s * half][m:]); N.append(s * unit(np.stack([-(a - b)[0] - s * (a - b)[1], -(c - d)[0] - s * (c - d)[1], np.full(len(P), 2 * e)], 1))[m:])
+        M = np.array([-1.0, 1, 1]); return np.vstack(V) * M, np.vstack([F[:, ::-1], np.where(F < m, F, F + n)]), np.vstack(N) * M
 
 
 # ---------------------------------------------------------------- small parts of the same wall
@@ -279,6 +350,32 @@ def pyramidalis(abs_, level):
     lo = np.array([-40, 836.0]); z = lambda q: on_grid(abs_.groin, lo, 1.5, q) + LIFT[level]; phi = lambda q: on_grid(abs_.leaf, LO, FINE, np.stack([-q[:, 0], q[:, 1]], 1)); e = 1.0   # noqa: E731
     q, T, rim = CW.cut_out(phi, np.array([-36.0, 845.0]), np.array([0.0, 930.0]), {'full': 3.0, 'medium': 5.0, 'low': 8.0}[level]); T = T[~rim[T].all(1)]; half = 2.4 * np.sqrt(np.clip(-phi(q) / 9, 0, 1)); half[rim] = 0
     way = unit(np.stack([(z(q - [e, 0]) - z(q + [e, 0])) / (2 * e), (z(q - [0, e]) - z(q + [0, e])) / (2 * e), np.ones(len(q))], 1)); return CW.pillow(np.concatenate([q, z(q)[:, None]], 1) + way * half[:, None], way, T, rim, half)
+
+
+def linea_alba(abs_, level):
+    """the strip between the two recti, the same on both sides (the source's stood 1 mm off the middle and frayed round the tip of the
+    xiphoid process): as wide as the gap between them and as high as their inner edges. Above, it comes down to the xiphoid process and
+    ends in its outline; below, it ends on the pubic symphysis where the source's does"""
+    if not hasattr(abs_, 'strip'):
+        m = trimesh.Trimesh(*solid(abs_.muscles['muscle.linea_alba']), process=False); xi = trimesh.Trimesh(*solid(read('models/thorax/thorax_full.glb')['xiphoid_process']), process=False); cut = lambda m, y: trimesh.intersections.mesh_plane(m, [0, 1, 0], [0, y, 0]).reshape(-1, 3)   # noqa: E731
+        ys = np.arange(843.0, 1236.0); src = np.array([(np.ptp(c[:, 0]) / 2, c[:, 2].max(), c[:, 2].min()) for c in (cut(m, y) for y in ys)]); k = np.arange(866, 1232.0); inner = np.array([abs_.rim[np.abs(abs_.rim[:, 1] - y) < 0.4, 0].min() for y in k]); high = on_grid(abs_.front, abs_.ORIGIN, 1.0, np.stack([inner + 3, k], 1)) + 0.8
+        t = np.arange(xi.vertices[:, 1].min() + 0.5, 1240.0, 0.5); tip = np.array([np.abs(cut(xi, y)[:, 0]).max() for y in t]); own = np.clip((ys - 850) / 20, 0, 1); bone = np.interp(ys, [t[0], 1233], [104.8, 107.0]); on = np.clip((ys - 1196) / (t[0] - 1196), 0, 1); on = on * on * (3 - 2 * on)
+        w = src[:, 0] * (1 - own) + (np.interp(ys, k, inner) + 0.7) * own; z = src[:, 1] * (1 - own) + np.interp(ys, k, high) * own; abs_.strip = ys, *(gaussian_filter1d(a, 6, mode='nearest') for a in (w, z * (1 - on) + bone * on, src[:, 2])); abs_.tip = np.maximum.accumulate(tip), t + 0.7
+    ys, w, front, back = abs_.strip; top = lambda x: np.interp(np.abs(x), *abs_.tip); at_ = lambda a, y: np.interp(y, ys, a)   # noqa: E731
+    c, step, across = {'full': (1.5, 8.0, ((-1, 1), (-1, 0.3), (-1, 0), (-0.8, 0), (-0.6, 0), (-0.4, 0), (-0.2, 0), (0, 0))), 'medium': (1.2, 16.0, ((-1, 1), (-1, 0), (-0.67, 0), (-0.33, 0), (0, 0))), 'low': (0.0, 32.0, ((-1, 0), (-0.5, 0), (0, 0)))}[level]; across = list(across) + [(-a, b) for a, b in across[-2::-1]]      # (one face from edge to edge: the part of the half width, the part of the round corner)
+    rows = np.r_[np.arange(843.0, 1190.0, step), np.linspace(1190, top(0), {'full': 6, 'medium': 4, 'low': 2}[level])]; n = len(across); V = []
+    for r in rows:
+        bend = np.clip((r - 1180) / (top(0) - 1180), 0, 1); bend = bend * bend * (3 - 2 * bend); ring = []
+        for face in (1, -1):
+            for a, b in across:
+                y = r
+                for _ in range(8):                                   # (the rows bend into the outline of the xiphoid process)
+                    x = np.sign(a) * (abs(a) * at_(w, y) - (c * (1 - np.sqrt(1 - (1 - b) ** 2)) if abs(a) == 1 else 0)); y = r + bend * (top(x) - top(0))
+                ring.append((x, y, at_(front, y) - c * (1 - np.sqrt(1 - b * b)) if face > 0 else at_(back, y) + c * (1 - np.sqrt(1 - b * b))))
+        V += ring
+    V = np.array(V); i, j = np.meshgrid(np.arange(len(rows) - 1), np.arange(n - 1), indexing='ij'); q = (i * 2 * n + j).ravel(); quads = [np.stack([q, q + 1, q + 2 * n + 1, q + 2 * n], 1), np.stack([q + n, q + 3 * n, q + 3 * n + 1, q + n + 1], 1)]; e = np.arange(len(rows) - 1) * 2 * n
+    quads += [np.stack([e, e + 2 * n, e + 3 * n, e + n], 1), np.stack([e + n - 1, e + 2 * n - 1, e + 4 * n - 1, e + 3 * n - 1], 1)]; j = np.arange(n - 1); last = (len(rows) - 1) * 2 * n; quads += [np.stack([j, j + n, j + n + 1, j + 1], 1), last + np.stack([j, j + 1, j + n + 1, j + n], 1)]
+    q = np.concatenate(quads); F = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); m = trimesh.Trimesh(V, F, process=False); return V, F, m.vertex_normals.copy()
 
 
 def inguinal_ligament(B, level):
@@ -326,9 +423,9 @@ def main():
 
     def diaphragm(level):
         V, F, N = along_the_tendon('muscle.diaphragm', lambda p: border(p) * 1000, level); return wall.lined(V, F, LIFT[level]), F, N
-    make = {**{n: (lambda level, n=n: S[level].mesh(n, CELL[level])) for n in FLAT}, 'rectus_abdominis': abs_.part, 'pyramidalis': lambda level: pyramidalis(abs_, level), 'inguinal_ligament': lambda level: inguinal_ligament(B, level),
+    make = {**{n: (lambda level, n=n: S[level].mesh(n, CELL[level])) for n in FLAT}, 'rectus_abdominis': abs_.part, 'pyramidalis': lambda level: pyramidalis(abs_, level), 'linea_alba': lambda level: linea_alba(abs_, level), 'inguinal_ligament': lambda level: inguinal_ligament(B, level),
             'quadratus_lumborum': lambda level: along_the_tendon('muscle.quadratus_lumborum_r', manual.quadratus_distance, level), 'diaphragm': diaphragm}
-    by = {**{n: 'Z-Anatomy sheet with a clean rim, laid over the app\'s bones' for n in FLAT}, **{n: 'drawn anew on the outline of the Z-Anatomy part' for n in ('pyramidalis', 'inguinal_ligament')}}
+    by = {**{n: 'Z-Anatomy sheet with a clean rim, laid over the app\'s bones' for n in FLAT}, **{n: 'drawn anew on the outline of the Z-Anatomy part' for n in ('pyramidalis', 'linea_alba', 'inguinal_ligament')}}
     CW.write(lambda name, level: [make[name](level)], [n for n in make if len(sys.argv) < 2 or n in sys.argv[1:]], lambda name: by.get(name) and by[name] + ' (tools/trunk_muscles/belly_wall.py)')
 
 
