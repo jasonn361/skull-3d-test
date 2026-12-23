@@ -153,11 +153,14 @@ export function fitOf( p, i, rec, sure = false ) {
 
 // How well all the words of a plan fit a record: 0 when any word does not fit, else a number to sort by (the
 // weakest word counts most, then the average, then a text typed exactly as a name). sure: guesses do not count.
-export function score( p, rec, sure = false ) {
+// own( word ): how well a word fits by a rule of the caller's own (a FIT value; null: by the record). A thing with
+// rules of its own brings its score along as rec.score( plan, sure ) (js/tree.js offRows).
+export function score( p, rec, sure = false, own = null ) {
+  if ( typeof rec?.score === 'function' ) return rec.score( p, sure );
   if ( ! p.words.length ) return 0;
   let low = 99, sum = 0;
   for ( let i = 0; i < p.words.length; i ++ ) {
-    const f = fitOf( p, i, rec, sure );
+    const f = own?.( p.words[ i ] ) ?? fitOf( p, i, rec, sure );
     if ( ! f ) return 0;
     if ( f < low ) low = f;
     sum += f;

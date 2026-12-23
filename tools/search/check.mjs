@@ -121,6 +121,26 @@ for ( const [ text, want ] of GOLD ) {
   if ( skull.far[ 0 ]?.id !== acl || skull.near.length ) bad( 'skull, "acl": the ligament should be the first hit under "in other regions" and nothing under "in other layers"' );
   const held = index.find( 'acl', { packs: new Set( [ 'lower_limb', byId.get( acl )?.pack ] ), regions: [ 'lower_limb' ] } );
   if ( [ ...held.near, ...held.far ].some( ( h ) => h.id === acl ) ) bad( 'leg with ligaments, "acl": offered again although the view holds it' );
+  // what the page has loaded but turned off (view.rows, js/tree.js offRows): offered near, in the region of the view
+  // that shows it, never a second time in the region its file belongs to, and not cut short; a row with rules of its
+  // own is found by them
+  const row = ( id, card, rec ) => ( { id, part: id, card, landmark: false, vi: id, en: id, rec, pick: () => {}, pack: 'pelvis', layer: 'bone' } );
+  const hip = [ 'hip_bone_r', 'hip_bone_l' ].map( ( id ) => row( id, 'hip_bone', byId.get( 'hip_bone' ).rec ) );
+  const turned = index.find( 'xuong chau', { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: hip } );
+  if ( turned.near.map( ( h ) => h.id ).join() !== 'hip_bone_r,hip_bone_l' || turned.near.some( ( h ) => h.region !== 'pelvis' || ! h.here ) || turned.far.some( ( h ) => h.id === 'hip_bone' ) )
+    bad( 'pelvis, bones off, "xuong chau": both hip bones near, in the pelvis, and not again in another region (got ' + JSON.stringify( [ turned.near.map( ( h ) => h.id + ' ' + h.region ), turned.far.map( ( h ) => h.id ) ] ) + ')' );
+  const own = Array.from( { length: 20 }, ( _, i ) => row( 'x' + i, 'x' + i, { score: ( p ) => ( p.words[ 0 ] === '36' ? 9000 : 0 ) } ) );
+  const rowsOnly = { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: own };
+  if ( index.find( '36', rowsOnly ).near.length !== 20 || index.find( 'xuong chau', rowsOnly ).near.some( ( h ) => h.here ) ) bad( 'parts that are turned off: all of them that fit by their own rule should be offered, and no others' );
+  // places that share a name say what they are on; one on several parts takes the name of what these are; a thing
+  // named as typed comes first, and nothing that is not loaded takes the place of what is
+  const place = ( id, card, on, of ) => ( { ...row( id, card, byId.get( id )?.rec ), landmark: true, on, of } );
+  const leg = { packs: new Set( [ 'lower_limb' ] ), regions: [ 'lower_limb' ], rows: [ { ...row( 'femur_r', 'femur', byId.get( 'femur' ).rec ), pack: 'lower_limb' },
+    { ...place( 'femur.neck', 'femur.neck', 'Xương đùi', 'femur' ), pack: 'lower_limb' }, { ...place( 'femur.head', 'femur.head', '', 'femur' ), pack: 'lower_limb' }, { ...place( 'joint.knee', 'joint.knee', '', 'joint' ), pack: 'lower_limb' } ] };
+  const thigh = index.find( 'dui', leg ).near, knee = index.find( 'khop goi', leg ).near;
+  if ( thigh.slice( 0, 3 ).map( ( h ) => h.id + ' ' + h.on.toLowerCase() ).join() !== 'femur_r ,femur.neck xương đùi,femur.head xương đùi' || thigh.length !== 11 ) bad( 'leg, bones off, "dui": the femur and its places first, each with its bone, then eight things that are not loaded (got ' + JSON.stringify( thigh.map( ( h ) => h.id + ' ' + ( h.on || '' ) ) ) + ')' );
+  if ( knee[ 0 ]?.id !== 'joint.knee' ) bad( 'leg, bones off, "khop goi": the knee joint should come first' );
+  if ( index.find( 'd', leg, { hereOnly: true } ).far.length || ! index.find( 'd', leg, { hereOnly: true } ).near.every( ( h ) => h.here ) ) bad( 'one character: only what is in the page' );
   const many = index.find( 'a', nowhere );
   if ( many.far.length > 8 ) bad( 'a list is longer than 8 hits (' + many.far.length + ')' );
   // a short form on the English page: not the first letters of a Vietnamese name as well (its row would show

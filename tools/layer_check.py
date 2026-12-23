@@ -8,6 +8,8 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
 - muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's; the Play
   row's own action words ("labels") and why it matters (content/muscle_roles.json); tests/motion_visible.mjs then
   checks in the app that every joint-moving muscle moves its bones;
+- nerves and vessels: tools/follow/check.py and tests/motion_width.mjs then check that each goes with the bones as a tube
+  that keeps its width;
 - the info block (person, 2026-12-18), as facts in content/<region>/facts.json ("about": the entity) that the card's
   text shows (facts_in_text), each with two agreeing sources (status "cross_checked") or marked "sources_differ"
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
@@ -15,6 +17,7 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
   + what it does ("function"); nerve = origin ("origin") + what it supplies ("function"); vessel = origin ("origin") +
   what it supplies ("function"); organ = "function". A card's "subtype" narrows it: "tendon"/"fascia" = attachments +
   function, "aponeurosis"/"ring" = function only;
+- muscles: the red of tools/muscle_colours/colours.json in the manifest ("Colour by bone": muscles that touch differ);
 - memory tips looked for: content/<region>/tips.json has the entity under "parts" (its tips, each on a real source
   or on the card's facts, like the bones' tips) or under "checked" (the sources searched, where no real tip exists).
 Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--quiet]
@@ -81,6 +84,7 @@ def main():
         for k in range(2, len(parts)):
             owners['.'.join(parts[:k])] = True
     extra = json.load(open(os.path.join(ROOT, 'tools', 'soft_landmarks', 'attach_extra.json'), encoding='utf-8'))
+    reds = read('tools/muscle_colours/colours.json')
     # (parts with no bony attachment of their own, listed with "attachments": []; parts with no action of their own,
     # listed in the motions file's "static": tendons, aponeuroses)
     no_marks = {k for k, v in extra.items() if isinstance(v, dict) and v.get('attachments') == []}
@@ -129,6 +133,9 @@ def main():
                 miss.append('memory tips looked for')
             if p.get('layer') == 'muscle' and pid not in motions and pid not in static and eid not in static:
                 miss.append('animation')
+            # (2026-12-22, the person: "The new one is good") in "Colour by bone" muscles that touch have different reds
+            if p.get('material') == 'muscle' and p.get('color') != reds.get(eid):
+                miss.append('its red (tools/muscle_colours/apply.py)')
             # (2026-12-18, the person: the Play row says what the muscle moves and why it matters) a muscle that moves a
             # joint shows its own action words (motions.json "labels", not every joint's movement), and every muscle
             # has its role (content/muscle_roles.json, tools/motions/check_roles.py) or is listed as looked for

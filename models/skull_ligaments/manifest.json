@@ -28,7 +28,7 @@
    "file": "models/skull_ligaments/ligaments_low.glb",
    "triangles": 1864,
    "vertices": 956,
-   "bytes": 87080,
+   "bytes": 99256,
    "bbox": {
     "min": [
      -0.060017,
@@ -46,7 +46,7 @@
    "file": "models/skull_ligaments/ligaments_medium.glb",
    "triangles": 3544,
    "vertices": 1796,
-   "bytes": 147652,
+   "bytes": 166620,
    "bbox": {
     "min": [
      -0.060004,
@@ -64,7 +64,7 @@
    "file": "models/skull_ligaments/ligaments_full.glb",
    "triangles": 5860,
    "vertices": 2954,
-   "bytes": 231072,
+   "bytes": 259308,
    "bbox": {
     "min": [
      -0.05994,

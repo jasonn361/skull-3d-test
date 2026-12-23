@@ -93,7 +93,7 @@
    "side": "R",
    "en": "Levator palpebrae superioris",
    "vi": "Cơ nâng mi trên",
-   "color": "#C0453B",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Levator palpebrae superioris.r",
    "triangles": {
@@ -126,7 +126,7 @@
    "side": "L",
    "en": "Levator palpebrae superioris",
    "vi": "Cơ nâng mi trên",
-   "color": "#C0453B",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Levator palpebrae superioris.l",
    "triangles": {
@@ -159,7 +159,7 @@
    "side": "R",
    "en": "Superior rectus",
    "vi": "Cơ thẳng trên",
-   "color": "#A8433A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Superior rectus muscle.r",
    "triangles": {
@@ -192,7 +192,7 @@
    "side": "L",
    "en": "Superior rectus",
    "vi": "Cơ thẳng trên",
-   "color": "#A8433A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Superior rectus muscle.l",
    "triangles": {
@@ -225,7 +225,7 @@
    "side": "R",
    "en": "Inferior rectus",
    "vi": "Cơ thẳng dưới",
-   "color": "#D0644E",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Inferior rectus muscle.r",
    "triangles": {
@@ -258,7 +258,7 @@
    "side": "L",
    "en": "Inferior rectus",
    "vi": "Cơ thẳng dưới",
-   "color": "#D0644E",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Inferior rectus muscle.l",
    "triangles": {
@@ -291,7 +291,7 @@
    "side": "R",
    "en": "Medial rectus",
    "vi": "Cơ thẳng trong",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Medial rectus muscle.r",
    "triangles": {
@@ -324,7 +324,7 @@
    "side": "L",
    "en": "Medial rectus",
    "vi": "Cơ thẳng trong",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Medial rectus muscle.l",
    "triangles": {
@@ -357,7 +357,7 @@
    "side": "R",
    "en": "Lateral rectus",
    "vi": "Cơ thẳng ngoài",
-   "color": "#9E3B33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Lateral rectus muscle.r",
    "triangles": {
@@ -390,7 +390,7 @@
    "side": "L",
    "en": "Lateral rectus",
    "vi": "Cơ thẳng ngoài",
-   "color": "#9E3B33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Lateral rectus muscle.l",
    "triangles": {
@@ -423,7 +423,7 @@
    "side": "R",
    "en": "Superior oblique",
    "vi": "Cơ chéo trên",
-   "color": "#C95C55",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Superior oblique muscle.r",
    "triangles": {
@@ -456,7 +456,7 @@
    "side": "L",
    "en": "Superior oblique",
    "vi": "Cơ chéo trên",
-   "color": "#C95C55",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Superior oblique muscle.l",
    "triangles": {
@@ -489,7 +489,7 @@
    "side": "R",
    "en": "Inferior oblique",
    "vi": "Cơ chéo dưới",
-   "color": "#B34A3F",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Inferior oblique muscle.r",
    "triangles": {
@@ -522,7 +522,7 @@
    "side": "L",
    "en": "Inferior oblique",
    "vi": "Cơ chéo dưới",
-   "color": "#B34A3F",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Inferior oblique muscle.l",
    "triangles": {
@@ -555,7 +555,7 @@
    "side": "R",
    "en": "Common tendinous ring",
    "vi": "Vòng gân chung",
-   "color": "#D17060",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Common tendinous ring.r",
    "triangles": {
@@ -588,7 +588,7 @@
    "side": "L",
    "en": "Common tendinous ring",
    "vi": "Vòng gân chung",
-   "color": "#D17060",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Common tendinous ring.l",
    "triangles": {
@@ -621,7 +621,7 @@
    "side": "R",
    "en": "Frontal belly of occipitofrontalis",
    "vi": "Bụng trán cơ chẩm trán",
-   "color": "#B8524A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Frontalis muscle.r",
    "triangles": {
@@ -654,7 +654,7 @@
    "side": "L",
    "en": "Frontal belly of occipitofrontalis",
    "vi": "Bụng trán cơ chẩm trán",
-   "color": "#B8524A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Frontalis muscle.l",
    "triangles": {
@@ -687,7 +687,7 @@
    "side": "R",
    "en": "Occipital belly of occipitofrontalis",
    "vi": "Bụng chẩm cơ chẩm trán",
-   "color": "#9E3B33",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Occipitalis muscle.r",
    "triangles": {
@@ -720,7 +720,7 @@
    "side": "L",
    "en": "Occipital belly of occipitofrontalis",
    "vi": "Bụng chẩm cơ chẩm trán",
-   "color": "#9E3B33",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Occipitalis muscle.l",
    "triangles": {
@@ -753,7 +753,7 @@
    "side": "R",
    "en": "Temporoparietalis",
    "vi": "Cơ thái dương đỉnh",
-   "color": "#C95C55",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Temporoparietalis muscle.r",
    "triangles": {
@@ -786,7 +786,7 @@
    "side": "L",
    "en": "Temporoparietalis",
    "vi": "Cơ thái dương đỉnh",
-   "color": "#C95C55",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Temporoparietalis muscle.l",
    "triangles": {
@@ -819,7 +819,7 @@
    "side": "R",
    "en": "Epicranial aponeurosis",
    "vi": "Cân trên sọ",
-   "color": "#B34A3F",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Epicranial aponeurosis.r",
    "triangles": {
@@ -852,7 +852,7 @@
    "side": "L",
    "en": "Epicranial aponeurosis",
    "vi": "Cân trên sọ",
-   "color": "#B34A3F",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Epicranial aponeurosis.l",
    "triangles": {
@@ -885,7 +885,7 @@
    "side": "R",
    "en": "Procerus",
    "vi": "Cơ mảnh khảnh",
-   "color": "#C95C55",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Procerus muscle.r",
    "triangles": {
@@ -918,7 +918,7 @@
    "side": "L",
    "en": "Procerus",
    "vi": "Cơ mảnh khảnh",
-   "color": "#C95C55",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Procerus muscle.l",
    "triangles": {
@@ -951,7 +951,7 @@
    "side": "R",
    "en": "Nasalis",
    "vi": "Cơ mũi",
-   "color": "#B34A3F",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Nasalis muscle.r",
    "triangles": {
@@ -984,7 +984,7 @@
    "side": "L",
    "en": "Nasalis",
    "vi": "Cơ mũi",
-   "color": "#B34A3F",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Nasalis muscle.l",
    "triangles": {
@@ -1017,7 +1017,7 @@
    "side": "R",
    "en": "Depressor septi nasi",
    "vi": "Cơ hạ vách mũi",
-   "color": "#D17060",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Depressor septi nasi.r",
    "triangles": {
@@ -1050,7 +1050,7 @@
    "side": "L",
    "en": "Depressor septi nasi",
    "vi": "Cơ hạ vách mũi",
-   "color": "#D17060",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Depressor septi nasi.l",
    "triangles": {
@@ -1083,7 +1083,7 @@
    "side": "R",
    "en": "Orbicularis oculi",
    "vi": "Cơ vòng mắt",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Orbital part of orbicularis oculi.r, Palpebral part of orbicularis oculi.r",
    "triangles": {
@@ -1116,7 +1116,7 @@
    "side": "L",
    "en": "Orbicularis oculi",
    "vi": "Cơ vòng mắt",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Orbital part of orbicularis oculi.l, Palpebral part of orbicularis oculi.l",
    "triangles": {
@@ -1149,7 +1149,7 @@
    "side": "R",
    "en": "Corrugator supercilii",
    "vi": "Cơ cau mày",
-   "color": "#B34A3F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Corrugator supercilii.r",
    "triangles": {
@@ -1182,7 +1182,7 @@
    "side": "L",
    "en": "Corrugator supercilii",
    "vi": "Cơ cau mày",
-   "color": "#B34A3F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Corrugator supercilii.l",
    "triangles": {
@@ -1215,7 +1215,7 @@
    "side": "R",
    "en": "Levator labii superioris alaeque nasi",
    "vi": "Cơ nâng môi trên cánh mũi",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Levator nasolabialis.r",
    "triangles": {
@@ -1248,7 +1248,7 @@
    "side": "L",
    "en": "Levator labii superioris alaeque nasi",
    "vi": "Cơ nâng môi trên cánh mũi",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Levator nasolabialis.l",
    "triangles": {
@@ -1281,7 +1281,7 @@
    "side": "R",
    "en": "Levator labii superioris",
    "vi": "Cơ nâng môi trên",
-   "color": "#B34A3F",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Levator labii superioris.r",
    "triangles": {
@@ -1314,7 +1314,7 @@
    "side": "L",
    "en": "Levator labii superioris",
    "vi": "Cơ nâng môi trên",
-   "color": "#B34A3F",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Levator labii superioris.l",
    "triangles": {
@@ -1347,7 +1347,7 @@
    "side": "R",
    "en": "Zygomaticus minor",
    "vi": "Cơ gò má bé",
-   "color": "#D17060",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Zygomaticus minor muscle.r",
    "triangles": {
@@ -1380,7 +1380,7 @@
    "side": "L",
    "en": "Zygomaticus minor",
    "vi": "Cơ gò má bé",
-   "color": "#D17060",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Zygomaticus minor muscle.l",
    "triangles": {
@@ -1413,7 +1413,7 @@
    "side": "R",
    "en": "Zygomaticus major",
    "vi": "Cơ gò má lớn",
-   "color": "#C0453B",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Zygomaticus major muscle.r",
    "triangles": {
@@ -1446,7 +1446,7 @@
    "side": "L",
    "en": "Zygomaticus major",
    "vi": "Cơ gò má lớn",
-   "color": "#C0453B",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Zygomaticus major muscle.l",
    "triangles": {
@@ -1479,7 +1479,7 @@
    "side": "R",
    "en": "Levator anguli oris",
    "vi": "Cơ nâng góc miệng",
-   "color": "#A8433A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Levator anguli oris.r",
    "triangles": {
@@ -1512,7 +1512,7 @@
    "side": "L",
    "en": "Levator anguli oris",
    "vi": "Cơ nâng góc miệng",
-   "color": "#A8433A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Levator anguli oris.l",
    "triangles": {
@@ -1545,7 +1545,7 @@
    "side": "R",
    "en": "Risorius",
    "vi": "Cơ cười",
-   "color": "#D0644E",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Risorius muscle.r",
    "triangles": {
@@ -1578,7 +1578,7 @@
    "side": "L",
    "en": "Risorius",
    "vi": "Cơ cười",
-   "color": "#D0644E",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Risorius muscle.l",
    "triangles": {
@@ -1611,7 +1611,7 @@
    "side": "R",
    "en": "Depressor anguli oris",
    "vi": "Cơ hạ góc miệng",
-   "color": "#B8524A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Depressor anguli oris.r",
    "triangles": {
@@ -1644,7 +1644,7 @@
    "side": "L",
    "en": "Depressor anguli oris",
    "vi": "Cơ hạ góc miệng",
-   "color": "#B8524A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Depressor anguli oris.l",
    "triangles": {
@@ -1677,7 +1677,7 @@
    "side": "R",
    "en": "Depressor labii inferioris",
    "vi": "Cơ hạ môi dưới",
-   "color": "#9E3B33",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Depressor labii inferioris.r",
    "triangles": {
@@ -1710,7 +1710,7 @@
    "side": "L",
    "en": "Depressor labii inferioris",
    "vi": "Cơ hạ môi dưới",
-   "color": "#9E3B33",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Depressor labii inferioris.l",
    "triangles": {
@@ -1743,7 +1743,7 @@
    "side": "R",
    "en": "Mentalis",
    "vi": "Cơ cằm",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Mentalis muscle.r",
    "triangles": {
@@ -1776,7 +1776,7 @@
    "side": "L",
    "en": "Mentalis",
    "vi": "Cơ cằm",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Mentalis muscle.l",
    "triangles": {
@@ -1809,7 +1809,7 @@
    "side": "R",
    "en": "Orbicularis oris",
    "vi": "Cơ vòng miệng",
-   "color": "#B34A3F",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Orbicularis oris muscle.r",
    "triangles": {
@@ -1842,7 +1842,7 @@
    "side": "L",
    "en": "Orbicularis oris",
    "vi": "Cơ vòng miệng",
-   "color": "#B34A3F",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Orbicularis oris muscle.l",
    "triangles": {
@@ -1875,7 +1875,7 @@
    "side": "R",
    "en": "Buccinator",
    "vi": "Cơ mút",
-   "color": "#D17060",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Bucinator.r",
    "triangles": {
@@ -1908,7 +1908,7 @@
    "side": "L",
    "en": "Buccinator",
    "vi": "Cơ mút",
-   "color": "#D17060",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Bucinator.l",
    "triangles": {
@@ -1941,7 +1941,7 @@
    "side": "R",
    "en": "Temporalis",
    "vi": "Cơ thái dương",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Temporalis muscle.r",
    "triangles": {
@@ -1974,7 +1974,7 @@
    "side": "L",
    "en": "Temporalis",
    "vi": "Cơ thái dương",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Temporalis muscle.l",
    "triangles": {
@@ -2007,7 +2007,7 @@
    "side": "R",
    "en": "Masseter",
    "vi": "Cơ cắn",
-   "color": "#9E3B33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Superficial part of masseter.r, Deep part of masseter.r",
    "triangles": {
@@ -2040,7 +2040,7 @@
    "side": "L",
    "en": "Masseter",
    "vi": "Cơ cắn",
-   "color": "#9E3B33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Superficial part of masseter.l, Deep part of masseter.l",
    "triangles": {
@@ -2073,7 +2073,7 @@
    "side": "R",
    "en": "Lateral pterygoid",
    "vi": "Cơ chân bướm ngoài",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Superior head of lateral pterygoid muscle.r, Inferior head of lateral pterygoid muscle.r",
    "triangles": {
@@ -2106,7 +2106,7 @@
    "side": "L",
    "en": "Lateral pterygoid",
    "vi": "Cơ chân bướm ngoài",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Superior head of lateral pterygoid muscle.l, Inferior head of lateral pterygoid muscle.l",
    "triangles": {
@@ -2139,7 +2139,7 @@
    "side": "R",
    "en": "Medial pterygoid",
    "vi": "Cơ chân bướm trong",
-   "color": "#B34A3F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Medial pterygoid muscle.r",
    "triangles": {
@@ -2172,7 +2172,7 @@
    "side": "L",
    "en": "Medial pterygoid",
    "vi": "Cơ chân bướm trong",
-   "color": "#B34A3F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Medial pterygoid muscle.l",
    "triangles": {
@@ -2205,7 +2205,7 @@
    "side": "R",
    "en": "Genioglossus",
    "vi": "Cơ cằm lưỡi",
-   "color": "#D0644E",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Genioglossus muscle.r",
    "triangles": {
@@ -2238,7 +2238,7 @@
    "side": "L",
    "en": "Genioglossus",
    "vi": "Cơ cằm lưỡi",
-   "color": "#D0644E",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Genioglossus muscle.l",
    "triangles": {
@@ -2271,7 +2271,7 @@
    "side": "R",
    "en": "Hyoglossus",
    "vi": "Cơ móng lưỡi",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Hyoglossus muscle.r",
    "triangles": {
@@ -2304,7 +2304,7 @@
    "side": "L",
    "en": "Hyoglossus",
    "vi": "Cơ móng lưỡi",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Hyoglossus muscle.l",
    "triangles": {
@@ -2337,7 +2337,7 @@
    "side": "R",
    "en": "Digastric",
    "vi": "Cơ nhị thân",
-   "color": "#D0644E",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Anterior belly of digastric muscle.r, Intermediate tendon of digastric muscle.r, Posterior belly of digastric muscle.r",
    "triangles": {
@@ -2370,7 +2370,7 @@
    "side": "L",
    "en": "Digastric",
    "vi": "Cơ nhị thân",
-   "color": "#D0644E",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Anterior belly of digastric muscle.l, Intermediate tendon of digastric muscle.l, Posterior belly of digastric muscle.l",
    "triangles": {
@@ -2403,7 +2403,7 @@
    "side": "R",
    "en": "Stylohyoid",
    "vi": "Cơ trâm móng",
-   "color": "#B8524A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Stylohyoid muscle.r",
    "triangles": {
@@ -2436,7 +2436,7 @@
    "side": "L",
    "en": "Stylohyoid",
    "vi": "Cơ trâm móng",
-   "color": "#B8524A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Stylohyoid muscle.l",
    "triangles": {
@@ -2469,7 +2469,7 @@
    "side": "R",
    "en": "Mylohyoid",
    "vi": "Cơ hàm móng",
-   "color": "#9E3B33",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Mylohyoid muscle.r",
    "triangles": {
@@ -2502,7 +2502,7 @@
    "side": "L",
    "en": "Mylohyoid",
    "vi": "Cơ hàm móng",
-   "color": "#9E3B33",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Mylohyoid muscle.l",
    "triangles": {
@@ -2535,7 +2535,7 @@
    "side": "R",
    "en": "Geniohyoid",
    "vi": "Cơ cằm móng",
-   "color": "#C95C55",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Geniohyoid muscle.r",
    "triangles": {
@@ -2568,7 +2568,7 @@
    "side": "L",
    "en": "Geniohyoid",
    "vi": "Cơ cằm móng",
-   "color": "#C95C55",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Geniohyoid muscle.l",
    "triangles": {

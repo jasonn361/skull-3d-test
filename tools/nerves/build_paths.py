@@ -10,8 +10,8 @@ checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRA
    d = 2 sqrt(CSA / pi) (PROFILE, sources beside each entry); between levels it is interpolated along the height,
    and above a nerve's first level (its roots) Z-Anatomy's own radius is kept. Everything else keeps Z-Anatomy's.
 3. Nerves Z-Anatomy lacks are drawn from their textbook course ("built:<id>"), placed on this model's own bones and
-   muscles, at Z-Anatomy's usual small-nerve thickness (1 mm): the leg's and the arm's in routes_leg.py and routes_arm.py
-   (DRAWN), the others in head_build.py and trunk_build.py.
+   muscles, at Z-Anatomy's usual small-nerve thickness (1 mm): the leg's, the arm's and the trunk's in routes_leg.py,
+   routes_arm.py and routes_trunk.py (DRAWN; trunk_build.py mirrors the trunk's), the others in head_build.py.
 
 Run: /tmp/bvenv/bin/python -I tools/nerves/build_paths.py [ZA_LINES_JSON] [WORKDIR]
 Out: WORKDIR/raw.npz (<part>__v, <part>__f), WORKDIR/raw_report.json (per part: its pieces, in vertex order),

@@ -93,7 +93,7 @@
    "side": "R",
    "en": "Gluteus maximus",
    "vi": "Cơ mông lớn",
-   "color": "#C0453B",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Gluteus maximus muscle.r",
    "triangles": {
@@ -126,7 +126,7 @@
    "side": "R",
    "en": "Gluteus medius",
    "vi": "Cơ mông nhỡ",
-   "color": "#A8433A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Gluteus medius muscle.r",
    "triangles": {
@@ -159,7 +159,7 @@
    "side": "R",
    "en": "Gluteus minimus",
    "vi": "Cơ mông bé",
-   "color": "#D0644E",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Gluteus minimus muscle.r",
    "triangles": {
@@ -192,7 +192,7 @@
    "side": "R",
    "en": "Tensor fasciae latae",
    "vi": "Cơ căng mạc đùi",
-   "color": "#B8524A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Tensor fasciae latae.r",
    "triangles": {
@@ -225,7 +225,7 @@
    "side": "R",
    "en": "Iliotibial tract",
    "vi": "Dải chậu chày",
-   "color": "#D17060",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Iliotibial tract.r",
    "triangles": {
@@ -258,7 +258,7 @@
    "side": "R",
    "en": "Piriformis",
    "vi": "Cơ hình lê",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Piriformis muscle.r",
    "triangles": {
@@ -291,7 +291,7 @@
    "side": "R",
    "en": "Superior gemellus",
    "vi": "Cơ sinh đôi trên",
-   "color": "#B34A3F",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Superior gemellus muscle.r",
    "triangles": {
@@ -324,7 +324,7 @@
    "side": "R",
    "en": "Inferior gemellus",
    "vi": "Cơ sinh đôi dưới",
-   "color": "#D17060",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Inferior gemellus muscle.r",
    "triangles": {
@@ -357,7 +357,7 @@
    "side": "R",
    "en": "Obturator internus",
    "vi": "Cơ bịt trong",
-   "color": "#C0453B",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Obturator internus.r",
    "triangles": {
@@ -390,7 +390,7 @@
    "side": "R",
    "en": "Obturator externus",
    "vi": "Cơ bịt ngoài",
-   "color": "#9E3B33",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Obturator externus.r",
    "triangles": {
@@ -423,7 +423,7 @@
    "side": "R",
    "en": "Quadratus femoris",
    "vi": "Cơ vuông đùi",
-   "color": "#D0644E",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Quadratus femoris muscle.r",
    "triangles": {
@@ -456,7 +456,7 @@
    "side": "R",
    "en": "Iliacus",
    "vi": "Cơ chậu",
-   "color": "#B8524A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Iliacus muscle.r",
    "triangles": {
@@ -489,7 +489,7 @@
    "side": "R",
    "en": "Psoas major",
    "vi": "Cơ thắt lưng lớn",
-   "color": "#9E3B33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Psoas major.r",
    "triangles": {
@@ -522,7 +522,7 @@
    "side": "R",
    "en": "Sartorius",
    "vi": "Cơ may",
-   "color": "#C0453B",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Sartorius muscle.r",
    "triangles": {
@@ -555,7 +555,7 @@
    "side": "R",
    "en": "Rectus femoris",
    "vi": "Cơ thẳng đùi",
-   "color": "#A8433A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Rectus femoris muscle.r",
    "triangles": {
@@ -588,7 +588,7 @@
    "side": "R",
    "en": "Vastus lateralis",
    "vi": "Cơ rộng ngoài",
-   "color": "#D0644E",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Vastus lateralis muscle.r",
    "triangles": {
@@ -621,7 +621,7 @@
    "side": "R",
    "en": "Vastus medialis",
    "vi": "Cơ rộng trong",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Vastus medialis muscle.r",
    "triangles": {
@@ -654,7 +654,7 @@
    "side": "R",
    "en": "Vastus intermedius",
    "vi": "Cơ rộng giữa",
-   "color": "#9E3B33",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Vastus intermedius muscle.r",
    "triangles": {
@@ -687,7 +687,7 @@
    "side": "R",
    "en": "Pectineus",
    "vi": "Cơ lược",
-   "color": "#C95C55",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Pectineus muscle.r",
    "triangles": {
@@ -720,7 +720,7 @@
    "side": "R",
    "en": "Adductor longus",
    "vi": "Cơ khép dài",
-   "color": "#B34A3F",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Adductor longus.r",
    "triangles": {
@@ -753,7 +753,7 @@
    "side": "R",
    "en": "Adductor brevis",
    "vi": "Cơ khép ngắn",
-   "color": "#D17060",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Adductor brevis.r",
    "triangles": {
@@ -786,7 +786,7 @@
    "side": "R",
    "en": "Adductor magnus",
    "vi": "Cơ khép lớn",
-   "color": "#C0453B",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Adductor magnus.r, (Adductor minimus).r",
    "triangles": {
@@ -819,7 +819,7 @@
    "side": "R",
    "en": "Gracilis",
    "vi": "Cơ thon",
-   "color": "#A8433A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Gracilis muscle.r",
    "triangles": {
@@ -852,7 +852,7 @@
    "side": "R",
    "en": "Long head of biceps femoris",
    "vi": "Đầu dài cơ nhị đầu đùi",
-   "color": "#D0644E",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Long head of biceps femoris.r",
    "triangles": {
@@ -885,7 +885,7 @@
    "side": "R",
    "en": "Short head of biceps femoris",
    "vi": "Đầu ngắn cơ nhị đầu đùi",
-   "color": "#B8524A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Short head of biceps femoris.r",
    "triangles": {
@@ -918,7 +918,7 @@
    "side": "R",
    "en": "Semitendinosus",
    "vi": "Cơ bán gân",
-   "color": "#9E3B33",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Semitendinosus muscle.r",
    "triangles": {
@@ -951,7 +951,7 @@
    "side": "R",
    "en": "Semimembranosus",
    "vi": "Cơ bán màng",
-   "color": "#C95C55",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Semimembranosus muscle.r",
    "triangles": {
@@ -984,7 +984,7 @@
    "side": "R",
    "en": "Tibialis anterior",
    "vi": "Cơ chày trước",
-   "color": "#A8433A",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Tibialis anterior muscle.r",
    "triangles": {
@@ -1017,7 +1017,7 @@
    "side": "R",
    "en": "Extensor digitorum longus",
    "vi": "Cơ duỗi các ngón chân dài",
-   "color": "#D0644E",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Extensor digitorum longus.r, Tendon of extensor digitorum longus.r",
    "triangles": {
@@ -1050,7 +1050,7 @@
    "side": "R",
    "en": "Extensor hallucis longus",
    "vi": "Cơ duỗi ngón chân cái dài",
-   "color": "#B8524A",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Extensor hallucis longus.r",
    "triangles": {
@@ -1083,7 +1083,7 @@
    "side": "R",
    "en": "Fibularis tertius",
    "vi": "Cơ mác ba",
-   "color": "#9E3B33",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Fibularis tertius muscle.r",
    "triangles": {
@@ -1116,7 +1116,7 @@
    "side": "R",
    "en": "Fibularis longus",
    "vi": "Cơ mác dài",
-   "color": "#C95C55",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Fibularis longus muscle.r",
    "triangles": {
@@ -1149,7 +1149,7 @@
    "side": "R",
    "en": "Fibularis brevis",
    "vi": "Cơ mác ngắn",
-   "color": "#B34A3F",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Fibularis brevis muscle.r",
    "triangles": {
@@ -1182,7 +1182,7 @@
    "side": "R",
    "en": "Gastrocnemius",
    "vi": "Cơ bụng chân",
-   "color": "#D17060",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Medial head of gastrocnemius.r, Lateral head of gastrocnemius.r",
    "triangles": {
@@ -1215,7 +1215,7 @@
    "side": "R",
    "en": "Soleus",
    "vi": "Cơ dép",
-   "color": "#C0453B",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Soleus muscle.r",
    "triangles": {
@@ -1248,7 +1248,7 @@
    "side": "R",
    "en": "Calcaneal tendon",
    "vi": "Gân gót",
-   "color": "#A8433A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Calcaneal tendon.r",
    "triangles": {
@@ -1281,7 +1281,7 @@
    "side": "R",
    "en": "Plantaris",
    "vi": "Cơ gan chân",
-   "color": "#D0644E",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Plantaris muscle.r",
    "triangles": {
@@ -1314,7 +1314,7 @@
    "side": "R",
    "en": "Popliteus",
    "vi": "Cơ khoeo",
-   "color": "#B8524A",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Popliteus muscle.r",
    "triangles": {
@@ -1347,7 +1347,7 @@
    "side": "R",
    "en": "Tibialis posterior",
    "vi": "Cơ chày sau",
-   "color": "#9E3B33",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Tibialis posterior muscle.r",
    "triangles": {
@@ -1380,7 +1380,7 @@
    "side": "R",
    "en": "Flexor digitorum longus",
    "vi": "Cơ gấp các ngón chân dài",
-   "color": "#C95C55",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Flexor digitorum longus.r",
    "triangles": {
@@ -1413,7 +1413,7 @@
    "side": "R",
    "en": "Flexor hallucis longus",
    "vi": "Cơ gấp ngón chân cái dài",
-   "color": "#B34A3F",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Flexor hallucis longus.r",
    "triangles": {
@@ -1446,7 +1446,7 @@
    "side": "R",
    "en": "Extensor digitorum brevis",
    "vi": "Cơ duỗi các ngón chân ngắn",
-   "color": "#D0644E",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Extensor digitorum brevis.r",
    "triangles": {
@@ -1479,7 +1479,7 @@
    "side": "R",
    "en": "Extensor hallucis brevis",
    "vi": "Cơ duỗi ngón chân cái ngắn",
-   "color": "#B8524A",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Extensor hallucis brevis.r",
    "triangles": {
@@ -1512,7 +1512,7 @@
    "side": "R",
    "en": "Abductor hallucis",
    "vi": "Cơ giạng ngón chân cái",
-   "color": "#9E3B33",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Abductor hallucis.r",
    "triangles": {
@@ -1545,7 +1545,7 @@
    "side": "R",
    "en": "Flexor digitorum brevis",
    "vi": "Cơ gấp các ngón chân ngắn",
-   "color": "#C95C55",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Flexor digitorum brevis.r",
    "triangles": {
@@ -1578,7 +1578,7 @@
    "side": "R",
    "en": "Abductor digiti minimi",
    "vi": "Cơ giạng ngón chân út",
-   "color": "#B34A3F",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Abductor digiti minimi of foot.r",
    "triangles": {
@@ -1611,7 +1611,7 @@
    "side": "R",
    "en": "Quadratus plantae",
    "vi": "Cơ vuông gan chân",
-   "color": "#D17060",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Quadratus plantae muscle.r",
    "triangles": {
@@ -1644,7 +1644,7 @@
    "side": "R",
    "en": "Lumbricals",
    "vi": "Các cơ giun",
-   "color": "#C0453B",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Lumbrical muscles of foot.r",
    "triangles": {
@@ -1677,7 +1677,7 @@
    "side": "R",
    "en": "Flexor hallucis brevis",
    "vi": "Cơ gấp ngón chân cái ngắn",
-   "color": "#A8433A",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Medial head of flexor hallucis brevis.r, Lateral head of flexor hallucis brevis.r",
    "triangles": {
@@ -1710,7 +1710,7 @@
    "side": "R",
    "en": "Adductor hallucis",
    "vi": "Cơ khép ngón chân cái",
-   "color": "#D0644E",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Oblique head of adductor hallucis.r, Transverse head of adductor hallucis.r",
    "triangles": {
@@ -1743,7 +1743,7 @@
    "side": "R",
    "en": "Flexor digiti minimi brevis",
    "vi": "Cơ gấp ngón chân út ngắn",
-   "color": "#B8524A",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Flexor digiti minimi of foot.r",
    "triangles": {
@@ -1776,7 +1776,7 @@
    "side": "R",
    "en": "Dorsal interossei",
    "vi": "Các cơ gian cốt mu chân",
-   "color": "#9E3B33",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Dorsal interossei muscles of foot.r",
    "triangles": {
@@ -1809,7 +1809,7 @@
    "side": "R",
    "en": "Plantar interossei",
    "vi": "Các cơ gian cốt gan chân",
-   "color": "#C95C55",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Plantar interossei muscles.r",
    "triangles": {

@@ -1,0 +1,65 @@
+/* The app's two plain pages, credits.html and cai-dat.html: the typeface, colours and shapes of the app (css/app.css).
+   Light or dark by html[data-theme], the choice made in the app; without one, as the device is set. */
+:root {
+  --chrome: #161A21; --panel: #1E242E; --line: rgba(255, 255, 255, 0.1); --text: #E9EDF3; --muted: #A3AEBC;
+  --link: #8db8ff; --hl: #2f6fdf; --tint: rgba(47, 111, 223, 0.16); --shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --on-bg: #E9EDF3; --on-text: #151A22;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --chrome: #F6F2EA; --panel: #FFFFFF; --line: rgba(72, 56, 24, 0.14); --text: #1E2228; --muted: #5C6470;
+    --link: #1f56c4; --tint: rgba(47, 111, 223, 0.08); --shadow: 0 1px 2px rgba(60, 48, 24, 0.12);
+    --on-bg: #1E2228; --on-text: #FFFFFF;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --chrome: #F6F2EA; --panel: #FFFFFF; --line: rgba(72, 56, 24, 0.14); --text: #1E2228; --muted: #5C6470;
+  --link: #1f56c4; --tint: rgba(47, 111, 223, 0.08); --shadow: 0 1px 2px rgba(60, 48, 24, 0.12);
+  --on-bg: #1E2228; --on-text: #FFFFFF;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--chrome); }
+body {
+  margin: 0; min-height: 100vh; color: var(--text); background: var(--chrome);
+  font: 16px/1.6 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+}
+main {
+  max-width: 46rem; margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+}
+/* the way back, the other page, the languages: one row of buttons over the text */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.bar .gap { flex: 1 1 0; }
+.bar.foot { margin: 16px 0 0; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 22px;
+  border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); color: var(--text); font-weight: 600; text-decoration: none;
+}
+@media (hover: hover) { .back:hover { border-color: var(--link); color: var(--link); } }
+section { padding: 22px 24px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); }
+@media (max-width: 599px) { section { padding: 18px 16px 20px; } .bar { gap: 6px; } .back { padding: 0 12px; font-size: 15px; } }
+h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+h2 { margin: 28px 0 6px; font-size: 18px; line-height: 1.35; font-weight: 600; }
+p { margin: 8px 0; text-wrap: pretty; }
+ul { margin: 8px 0; padding-left: 1.3em; }
+li { margin: 4px 0; }
+a { color: var(--link); text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+.back:focus-visible { border-radius: 22px; }
+.muted { color: var(--muted); }
+/* words quoted from a licence, and the lines of the install page to read first */
+blockquote, .warn { margin: 14px 0; padding: 12px 16px; border-left: 3px solid var(--hl); border-radius: 4px 12px 12px 4px; background: var(--tint); }
+blockquote p { margin: 4px 0; }
+.warn { font-weight: 500; }
+/* the languages of the install page: the chosen one filled, as every choice of the app */
+.lang { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); box-shadow: var(--shadow); }
+.lang button { min-width: 48px; min-height: 38px; padding: 0 12px; border: 0; border-radius: 19px; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; position: relative; }
+.lang button::after { content: ""; position: absolute; inset: -4px 0; }
+.lang button[aria-pressed="true"] { background: var(--on-bg); color: var(--on-text); }
+@media (forced-colors: active) { .lang button[aria-pressed="true"] { outline: 2px solid CanvasText; } }
+/* the app fades into these pages and back (as css/app.css): without the same rule here the browser
+   aborts the fade and reports "Transition was aborted because of invalid state" */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }

@@ -321,6 +321,10 @@ void main() {
   // and there on the lighter models, and a flat inside tone reads as a dark patch on the muscle or ligament)
   back = mix( back, col, uBackLit * uSmooth );
   col = gl_FrontFacing ? col : back;
+#ifdef TENDON_ONLY
+  // (tendonOnly below; here at the end, so that every derivative above is taken for whole pixel quads)
+  if ( vTendon < 0.5 ) discard;
+#endif
 #ifdef DEBUG_CH
   // look development (debug=x|y|z|w): the channel in coloured steps of 0.1, white at 1
   // (z in mm: steps of 0.1 mm, white from 1 mm)
@@ -492,6 +496,16 @@ export function makeCelMaterial( isTooth, style, debug ) {
       ...shared,
     },
   } );
+}
+
+// A muscle's look with its red left out: only its tendons and aponeuroses are drawn, as solid as ever. For a muscle that
+// goes see-through while the Play of one it hides runs (js/viewer.js setSeeThrough). A shader of its own, so that no other
+// part's surface pays for the test; the uniforms are the muscle's own, so its colours and the light reach both.
+export function tendonOnly( mat ) {
+  const m = mat.clone();
+  m.defines = { ...mat.defines, TENDON_ONLY: 1 };
+  m.uniforms = mat.uniforms;
+  return m;
 }
 
 // Before each frame (see inner-lines.js, which calls it): look values that follow what is shown.

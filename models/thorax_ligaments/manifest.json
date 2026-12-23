@@ -28,7 +28,7 @@
    "file": "models/thorax_ligaments/ligaments_low.glb",
    "triangles": 10448,
    "vertices": 5646,
-   "bytes": 429640,
+   "bytes": 484532,
    "bbox": {
     "min": [
      -0.13131,
@@ -46,7 +46,7 @@
    "file": "models/thorax_ligaments/ligaments_medium.glb",
    "triangles": 19688,
    "vertices": 10264,
-   "bytes": 762216,
+   "bytes": 854176,
    "bbox": {
     "min": [
      -0.131224,
@@ -64,7 +64,7 @@
    "file": "models/thorax_ligaments/ligaments_full.glb",
    "triangles": 31236,
    "vertices": 16036,
-   "bytes": 1177912,
+   "bytes": 1316024,
    "bbox": {
     "min": [
      -0.1315,

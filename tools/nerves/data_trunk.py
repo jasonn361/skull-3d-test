@@ -20,8 +20,9 @@ AFTER = ('thorax',)
 GROUP_HOME = 'thoracic_cage'
 SIDES = ('r', 'l')
 TIPS_CHECKED = ['wp-anatomy-mnemonics', 'kh-intercostal-nerves', 'yhn-thanh-nguc-bung']
-LICENCE_NOTE = ('The intercostal nerves follow Z-Anatomy\'s curves under each rib; the subcostal nerve (not in Z-Anatomy) '
-                'is drawn from sources along the twelfth rib (tools/nerves/trunk_build.py).')
+LICENCE_NOTE = ('The intercostal nerves keep Z-Anatomy\'s way beside the spine and over the belly; along the ribs and between the '
+                'muscles they are laid in their textbook layer on this model, and the subcostal nerve (not in Z-Anatomy) is drawn '
+                'from sources along the twelfth rib (tools/nerves/routes_trunk.py).')
 
 WI, WS, KI, KS, RS, YH = 'wp-intercostal-nerves', 'wp-subcostal-nerve', 'kh-intercostal-nerves', 'kh-subcostal-nerve', 'rp-subcostal-nerve', 'yhn-thanh-nguc-bung'
 TC, TR = 'tma-thoracic-cage-muscles', 'tma-ribs'

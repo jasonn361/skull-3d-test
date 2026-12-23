@@ -1,0 +1,772 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.malleus.identity",
+   "about": "malleus",
+   "kind": "identity",
+   "text": {
+    "vi": "Xương búa là xương lớn nhất và nằm ngoài cùng trong ba xương con của tai giữa.",
+    "en": "The malleus is the largest and the outermost of the three bones of the middle ear."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.eardrum",
+   "about": "malleus",
+   "kind": "attachment",
+   "text": {
+    "vi": "Cán của nó dính vào màng nhĩ, nên xương rung theo màng nhĩ.",
+    "en": "Its handle is attached to the eardrum, so the bone vibrates with it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.incus",
+   "about": "malleus",
+   "kind": "articulation",
+   "text": {
+    "vi": "Chỏm xương búa khớp với thân xương đe.",
+    "en": "Its head articulates with the body of the incus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.tensor",
+   "about": "malleus",
+   "kind": "attachment",
+   "text": {
+    "vi": "Cơ căng màng nhĩ bám vào phần trên của cán búa; nó kéo cán vào trong và làm căng màng nhĩ. Cơ này do một nhánh của thần kinh hàm dưới chi phối.",
+    "en": "The tensor tympani inserts on the upper part of the handle; it pulls the handle inward and tenses the eardrum. A branch of the mandibular nerve supplies it."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.identity",
+   "about": "incus",
+   "kind": "identity",
+   "text": {
+    "vi": "Xương đe là xương ở giữa, nối xương búa với xương bàn đạp.",
+    "en": "The incus is the middle bone and links the malleus to the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.parts",
+   "about": "incus",
+   "kind": "parts",
+   "text": {
+    "vi": "Xương đe gồm một thân và hai trụ: trụ ngắn và trụ dài.",
+    "en": "It has a body and two limbs, a short one and a long one."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.premolar",
+   "about": "incus",
+   "kind": "shape",
+   "text": {
+    "vi": "Hình dạng của nó giống một răng cối nhỏ có hai chân răng tách xa nhau.",
+    "en": "Its shape is like a premolar tooth with two widely spread roots."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.identity",
+   "about": "stapes",
+   "kind": "identity",
+   "text": {
+    "vi": "Xương bàn đạp là xương nhỏ nhất của cơ thể.",
+    "en": "The stapes is the smallest bone of the body."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "wp-stapes"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.shape",
+   "about": "stapes",
+   "kind": "shape",
+   "text": {
+    "vi": "Xương có hình bàn đạp yên ngựa, gồm chỏm, hai trụ và nền.",
+    "en": "It is shaped like a stirrup, with a head, two limbs and a base."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "wp-stapes"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.window",
+   "about": "stapes",
+   "kind": "attachment",
+   "text": {
+    "vi": "Nền của nó nằm trong cửa sổ bầu dục và truyền rung động vào tai trong.",
+    "en": "Its base sits in the oval window and passes the vibrations on to the inner ear."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.stapedius",
+   "about": "stapes",
+   "kind": "attachment",
+   "text": {
+    "vi": "Cơ bàn đạp bám vào cổ xương bàn đạp và do thần kinh mặt chi phối.",
+    "en": "The stapedius inserts on the neck of the stapes and is supplied by the facial nerve."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    },
+    {
+     "ref": "wp-stapes"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.head.where",
+   "about": "malleus.head",
+   "kind": "identity",
+   "text": {
+    "vi": "Chỏm là đầu trên, tròn, của xương búa; nó nằm trong ngách thượng nhĩ và ở phía sau khớp với xương đe.",
+    "en": "The head is the rounded upper end of the malleus; it lies in the epitympanic recess and articulates with the incus behind."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.neck.where",
+   "about": "malleus.neck",
+   "kind": "identity",
+   "text": {
+    "vi": "Cổ là chỗ thắt hẹp ngay dưới chỏm xương búa.",
+    "en": "The neck is the narrow part just below the head of the malleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.handle.where",
+   "about": "malleus.handle",
+   "kind": "attachment",
+   "text": {
+    "vi": "Cán xương búa đi xuống dưới và dính vào mặt trong màng nhĩ.",
+    "en": "The handle runs downward and is attached to the inner surface of the eardrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.lateral_process.where",
+   "about": "malleus.lateral_process",
+   "kind": "attachment",
+   "text": {
+    "vi": "Mỏm ngoài là một mấu hình nón ở gốc cán xương búa, dính vào phần trên của màng nhĩ.",
+    "en": "The lateral process is a cone-shaped bump at the root of the handle, attached to the upper part of the eardrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.malleus.anterior_process.where",
+   "about": "malleus.anterior_process",
+   "kind": "attachment",
+   "text": {
+    "vi": "Mỏm trước ở ngay dưới cổ, hướng ra trước; một dây chằng nối nó với khe đá – nhĩ.",
+    "en": "The anterior process lies just below the neck and points forward; a ligament ties it to the petrotympanic fissure."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.body.where",
+   "about": "incus.body",
+   "kind": "articulation",
+   "text": {
+    "vi": "Mặt trước của thân xương đe có mặt khớp tiếp nhận chỏm xương búa.",
+    "en": "The front of the body has the joint surface that receives the head of the malleus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.short_limb.where",
+   "about": "incus.short_limb",
+   "kind": "attachment",
+   "text": {
+    "vi": "Trụ ngắn hướng ra sau; một dây chằng giữ đầu của nó vào thành sau hòm nhĩ.",
+    "en": "The short limb points backward; a ligament holds its tip to the back wall of the tympanic cavity."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.long_limb.where",
+   "about": "incus.long_limb",
+   "kind": "identity",
+   "text": {
+    "vi": "Trụ dài đi xuống gần như song song với cán xương búa, đầu dưới tận cùng bằng mỏm đậu.",
+    "en": "The long limb runs down almost parallel to the handle of the malleus and ends in the lenticular process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.incus.lenticular_process.where",
+   "about": "incus.lenticular_process",
+   "kind": "articulation",
+   "text": {
+    "vi": "Mỏm đậu là mấu tròn nhỏ ở đầu trụ dài xương đe; nó khớp với chỏm xương bàn đạp.",
+    "en": "The lenticular process is the small round knob at the end of the long limb; it articulates with the head of the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.head.where",
+   "about": "stapes.head",
+   "kind": "articulation",
+   "text": {
+    "vi": "Chỏm xương bàn đạp hướng ra ngoài và khớp với mỏm đậu của xương đe.",
+    "en": "The head of the stapes faces outward and articulates with the lenticular process of the incus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.neck.where",
+   "about": "stapes.neck",
+   "kind": "attachment",
+   "text": {
+    "vi": "Cổ là chỗ thắt giữa chỏm và hai trụ; gân cơ bàn đạp bám vào đây.",
+    "en": "The neck is the narrow part between the head and the two limbs; the tendon of the stapedius inserts here."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.anterior_limb.where",
+   "about": "stapes.anterior_limb",
+   "kind": "identity",
+   "text": {
+    "vi": "Trụ trước nối cổ với nền xương bàn đạp ở phía trước.",
+    "en": "The anterior limb joins the neck to the base of the stapes in front."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.posterior_limb.where",
+   "about": "stapes.posterior_limb",
+   "kind": "identity",
+   "text": {
+    "vi": "Trụ sau nối cổ với nền xương bàn đạp ở phía sau.",
+    "en": "The posterior limb joins the neck to the base of the stapes behind."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.stapes.base.where",
+   "about": "stapes.base",
+   "kind": "attachment",
+   "text": {
+    "vi": "Nền là tấm xương hình bầu dục nằm trong cửa sổ bầu dục; dây chằng vòng giữ bờ của nó.",
+    "en": "The base is the oval plate that fills the oval window; the annular ligament holds its edge."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.joint.incudomallear.identity",
+   "about": "joint.incudomallear",
+   "kind": "articulation",
+   "text": {
+    "vi": "Khớp đe – búa là khớp hoạt dịch giữa chỏm xương búa và thân xương đe.",
+    "en": "The incudomallear joint is the synovial joint between the head of the malleus and the body of the incus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.joint.incudostapedial.identity",
+   "about": "joint.incudostapedial",
+   "kind": "articulation",
+   "text": {
+    "vi": "Khớp đe – bàn đạp là khớp hoạt dịch giữa mỏm đậu của xương đe và chỏm xương bàn đạp.",
+    "en": "The incudostapedial joint is the synovial joint between the lenticular process of the incus and the head of the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.joint.tympanostapedial.identity",
+   "about": "joint.tympanostapedial",
+   "kind": "articulation",
+   "text": {
+    "vi": "Ở khớp nhĩ – bàn đạp, dây chằng vòng nối bờ của nền xương bàn đạp với bờ cửa sổ bầu dục.",
+    "en": "At the tympanostapedial syndesmosis the annular ligament ties the edge of the base of the stapes to the edge of the oval window."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.middle_ear.list",
+   "about": "middle_ear",
+   "kind": "parts",
+   "text": {
+    "vi": "Tai giữa là khoang chứa khí nằm trong phần đá xương thái dương, giữa màng nhĩ và tai trong; trong khoang có chuỗi xương con. Mô hình này chỉ có ba xương con.",
+    "en": "The middle ear is an air-filled space in the petrous part of the temporal bone, between the eardrum and the inner ear; it holds the auditory ossicles. This model has the three ossicles only."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.auditory_ossicles.list",
+   "about": "auditory_ossicles",
+   "kind": "parts",
+   "text": {
+    "vi": "Chuỗi xương con có ba xương, từ ngoài vào trong: xương búa, xương đe và xương bàn đạp.",
+    "en": "The three auditory ossicles are, from outside to inside, the malleus, the incus and the stapes."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "wp-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.auditory_ossicles.sound",
+   "about": "auditory_ossicles",
+   "kind": "relation",
+   "text": {
+    "vi": "Chúng nối màng nhĩ với cửa sổ bầu dục và truyền rung động âm thanh vào tai trong.",
+    "en": "They link the eardrum to the oval window and carry sound vibrations to the inner ear."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    },
+    {
+     "ref": "wp-ossicles"
+    },
+    {
+     "ref": "gray1918-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.auditory_ossicles.muscles",
+   "about": "auditory_ossicles",
+   "kind": "relation",
+   "text": {
+    "vi": "Hai cơ nhỏ, cơ căng màng nhĩ và cơ bàn đạp, co lại khi có tiếng động lớn và làm giảm rung động.",
+    "en": "Two small muscles, the tensor tympani and the stapedius, contract at loud sounds and dampen the vibrations."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-middle-ear"
+    },
+    {
+     "ref": "kh-auditory-ossicles"
+    }
+   ],
+   "neighbours": []
+  }
+ ],
+ "muscles": []
+}

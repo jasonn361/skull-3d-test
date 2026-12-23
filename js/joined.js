@@ -21,6 +21,10 @@ function joinTwo( a, b ) {
     const seen = new Set( a.map( key ) );
     const out = a.slice();
     for ( const x of b ) {
+      // (2026-12-22) the same layer of one heading in two members is one layer, its groups one after the other: the
+      // outer ear's cartilage and the middle ear's bones under one "Tai" (two layers of one kind are no valid tree)
+      const same = x && x.kind === 'layer' && x.join !== true ? out.findIndex( ( y ) => y && y.kind === 'layer' && y.layer === x.layer ) : - 1;
+      if ( same >= 0 ) { out[ same ] = { ...out[ same ], children: joinTwo( out[ same ].children, x.children ) }; continue; }
       const h = head( x ), at = h ? out.findIndex( ( y ) => head( y ) === h ) : - 1;
       if ( at >= 0 ) { out[ at ] = { ...out[ at ], children: joinTwo( out[ at ].children, x.children ) }; continue; }
       const k = key( x ); if ( ! seen.has( k ) ) { seen.add( k ); out.push( x ); }

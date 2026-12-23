@@ -12,6 +12,7 @@ muscles": three bands, at the umbilicus, the tip of the xiphoid process and midw
 front; they make the "six-pack".
 
     /tmp/v/bin/python -I tools/trunk_muscles/intersections_content.py      (idempotent: replaces what it made)
+    … --paint   only the painted bands and their records (after the rectus' shape changed)
 then: python3 tools/soft_questions/build.py thorax_muscles; python3 -I tools/latin_names/build.py TA98_SQLITE"""
 import json, os, sys
 import numpy as np
@@ -84,9 +85,9 @@ def marks():
             t = 1.0 - d['COLOR_0'][:, 3].astype(np.float64) / 65535.0
             zone = (v[:, 1] > ZONE_Y[0]) & (v[:, 1] < ZONE_Y[1]) & (n[:, 2] > 0.15)
             f = np.where(zone, (0.5 - t) * 0.04, 0.01)
-            reg, grow = region_from_field(m, f, soft_mm=1.0), 0
+            reg, grow = region_from_field(m, f, soft_mm=1.0, span=True), 0      # (span: the rectus has triangles wider than a band)
             while not reg and grow < 6:
-                grow += 1; reg = region_from_field(m, f - grow * 0.001, soft_mm=1.0)
+                grow += 1; reg = region_from_field(m, f - grow * 0.001, soft_mm=1.0, span=True)
             if not reg:
                 raise SystemExit(f'{pid} {lv}: no painted band')
             mk[lv] = reg
@@ -103,14 +104,8 @@ def marks():
     return out
 
 
-def main():
-    # sources
-    S = rd('content/sources.json'); have = {x['id'] for x in S['sources']}
-    for x in SOURCES:
-        if x['id'] not in have:
-            S['sources'].append(x)
-    wr(S, 'content/sources.json', pretty=True)
-    # the painted bands + records
+def paint():
+    """the painted bands and their records"""
     R = rd(f'{X.DIR}/landmark_regions.json'); Lm = rd(f'{X.DIR}/landmarks.json')
     Lm['landmarks'] = [l for l in Lm['landmarks'] if l.get('source_label') != TAG]
     for pid, (mk, (p_, n_)) in marks().items():
@@ -128,6 +123,18 @@ def main():
         spec.loader.exec_module(slb); slb.write_landmarks(Lm, os.path.join(ROOT, X.DIR, 'landmarks.json'))
     except Exception as e:   # (the same layout as that tool writes, else plain)
         print('plain landmarks.json write:', e); wr(Lm, f'{X.DIR}/landmarks.json', pretty=True)
+
+
+def main():
+    paint()
+    if '--paint' in sys.argv:
+        return
+    # sources
+    S = rd('content/sources.json'); have = {x['id'] for x in S['sources']}
+    for x in SOURCES:
+        if x['id'] not in have:
+            S['sources'].append(x)
+    wr(S, 'content/sources.json', pretty=True)
     # the fact
     F = rd('content/thorax_muscles/facts.json')
     F['facts'] = [x for x in F['facts'] if x['id'] != FACT]

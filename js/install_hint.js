@@ -198,6 +198,11 @@ const CSS = `
 #install-hint .ih-install { background: #6EC1FF; color: #10202c; }
 body:has(#install-hint) #hint { visibility: hidden; }
 html.np-open #install-hint { display: none; }
+/* a phone has no room for it beside the card, the list, My notes or the review (its first line stood past the edge of the
+   screen): it waits while one of them is open and is there on the model and on the Study page */
+@media (max-width: 599px), (max-height: 480px) {
+  html:not([data-page="home"]) body:is(.list-open, .reviewing, :has(#card:not([hidden])), :has(#my-notes:not([hidden]))) #install-hint { display: none; }
+}
 #install-hint:has(~ #notice:not([hidden])), #notice:not([hidden]) ~ #install-hint { display: none; }
 @media (forced-colors: active) { #install-hint .ih-ok, #install-hint .ih-pic { border: 1px solid ButtonText; } }
 `;

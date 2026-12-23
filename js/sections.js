@@ -91,6 +91,7 @@ const PALETTE = {
   sphenoid_bone: '#EDA7B9', ethmoid_bone: '#B6C688', zygomatic_bone: '#8DCFAB', maxilla: '#BEB4F1',
   nasal_bone: '#E6A8CA', lacrimal_bone: '#EEAC94', palatine_bone: '#E7B186', inferior_nasal_concha: '#E8A8C5',
   vomer: '#96CEA1', mandible: '#E1A9D4', hyoid_bone: '#E7B186',
+  malleus: '#BEB4F1', incus: '#E6CD8A', stapes: '#E6A8CA', // (inside the temporal bone, beside no other)
 };
 const TOOTH_PALETTE = { incisor: '#F0EAD4', canine: '#FFCEAC', premolar: '#BDE8C4', molar: '#DDDFAA' };
 const VAULT_IDS = [ 'frontal_bone', 'parietal_bone_l', 'parietal_bone_r', 'occipital_bone' ];
@@ -192,8 +193,19 @@ export const packedName = ( url ) => ( plainModels() ? url : url.replace( /\.glb
 
 // One region of content/registry.json as a section: the rule paths unless the region names its own.
 // regions: the registry's regions (a region with members finds them there).
-export function sectionFromRegion( region, regions = REGISTRY.regions ) {
+// alone: the region's own files only (a member of a view, its notes), without what its registry entry says comes "with" it.
+export function sectionFromRegion( region, regions = REGISTRY.regions, alone = false ) {
   if ( Array.isArray( region.members ) && region.members.length ) return joinedSection( region, regions );
+  // (2026-12-22, the ear bones) registry "with": member regions that belong to a region's own bones but have files of
+  // their own. The region opened by itself brings them, joined as in any view; its id, name and stored settings stay
+  const own = alone ? [] : ( region.with || [] ).filter( ( id ) => regions.some( ( r ) => r.id === id && r.status === 'member' ) );
+  if ( own.length ) {
+    const section = joinedSection( { ...region, members: [ region.id, ...own ] }, regions );
+    section.base = true; // (a region of the picker, not a view made of regions)
+    section.default = !! region.default;
+    delete section.titleKey;
+    return section;
+  }
   const id = region.id, content = `content/${ id }/`;
   const options = { ...( PROFILES[ region.profile ] || {} ) };
   const read = region.read || [];
@@ -267,7 +279,7 @@ function joinedSection( region, regions ) {
     if ( b && b.status === 'ready' && ! b.members && ! ids.includes( w ) && ! auxIds.includes( w ) ) auxIds.push( w );
   }
   const asSection = ( list ) => list.map( ( id ) => regions.find( ( r ) => r.id === id && ( r.status === 'ready' || r.status === 'member' ) && ! r.members ) )
-    .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions ) );
+    .filter( Boolean ).map( ( r ) => sectionFromRegion( r, regions, true ) );
   const members = asSection( ids ), aux = asSection( auxIds );
   const all = ( key ) => ( members.every( ( s ) => s[ key ] ) ? members.map( ( s ) => s[ key ] ) : null );
   // (2026-12-19: the skull with its larynx cartilages, neck muscles... is a view of members; it keeps the skull's own
@@ -320,8 +332,10 @@ function joinedSection( region, regions ) {
   section.status = region.status;
   section.label = region.label;
   section.titleKey = section.labelKey + '_short'; // the title button's short name (js/i18n.js)
-  // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers
-  if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.label ); }
+  // a choice of the region and layer picker (js/mix.js): its name is made from its regions and layers. The button
+  // over the parts list names its regions only: the layers stand right under it, each with its own tick (with them
+  // in the name too, three regions and three layers took five lines of the 260 px list)
+  if ( region.mix ) { section.mix = true; addSectionText( section.labelKey, region.label ); addSectionText( section.titleKey, region.title || region.label ); }
   return section;
 }
 

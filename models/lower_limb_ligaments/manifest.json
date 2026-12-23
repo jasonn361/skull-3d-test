@@ -28,7 +28,7 @@
    "file": "models/lower_limb_ligaments/ligaments_low.glb",
    "triangles": 15096,
    "vertices": 7814,
-   "bytes": 647000,
+   "bytes": 733588,
    "bbox": {
     "min": [
      -0.147498,
@@ -46,7 +46,7 @@
    "file": "models/lower_limb_ligaments/ligaments_medium.glb",
    "triangles": 29316,
    "vertices": 14922,
-   "bytes": 1159076,
+   "bytes": 1302688,
    "bbox": {
     "min": [
      -0.147275,
@@ -64,7 +64,7 @@
    "file": "models/lower_limb_ligaments/ligaments_full.glb",
    "triangles": 53652,
    "vertices": 27092,
-   "bytes": 2035660,
+   "bytes": 2276604,
    "bbox": {
     "min": [
      -0.147718,

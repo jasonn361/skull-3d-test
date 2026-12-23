@@ -140,9 +140,6 @@ export function findCreases( g, cosT, cosC, minRun ) {
       for ( let k = j + 1; k < start[ v + 1 ]; k ++ ) if ( ! used[ k ] && hi[ k ] === hi[ j ] ) { pair = k; break; }
       const f1 = face[ j ];
       let f2 = f1;
-      // (a sheet drawn without its window, the rectus sheath open: no lines; what is left of it runs under the
-      // muscle in places, and a line there would show through it. Its outline is drawn as ever.)
-      if ( g.userData.windowOpen ) continue;
       if ( pair >= 0 ) {
         used[ pair ] = 1;
         f2 = face[ pair ];
@@ -341,12 +338,12 @@ export class InnerLines {
         const [ ridge, valley ] = ( deg[ v.parts.get( this.ids[ job.i ] ).def.material ] || deg.bone )[ job.level ] || deg.bone.medium;
         // (a tooth on the detailed level keeps its own creases: there the on-screen pass of edge-ink.js
         // draws its grooves too, as before; the baked ones are for the light levels)
-        const material = v.parts.get( this.ids[ job.i ] ).def.material;
+        const { material, no_lines: plain } = v.parts.get( this.ids[ job.i ] ).def;   // (no_lines: a sheet or a slip without a fold of its own, manifest)
         // (muscles: no baked lines, they were baked at the old flat look's angles; only their sharp folds are drawn)
         const baked = this.baked && ! ( material === 'tooth' && job.level === 'full' ) && material !== 'muscle' && this.baked.get( this.ids[ job.i ] );
         if ( baked && rest ) { this._job = null; this._schedule( 400 ); return; } // (laid on the surface: after the motion)
         if ( baked && ! g.boundsTree ) job.raw = true; // laid again once the part's search tree is there
-        job.found.push( [ job.i, SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
+        job.found.push( [ job.i, plain || SMOOTH.has( material ) ? NO_LINES : baked ? layBaked( baked, g ) : findCreases( g, cos( ridge ), cos( valley ), material === 'muscle' ? MIN_RUN_MUSCLE : this.minRun[ job.level ] ?? MIN_RUN.medium ) ] );
       }
       job.i ++;
     }
