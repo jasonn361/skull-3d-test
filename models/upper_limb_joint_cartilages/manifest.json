@@ -1,0 +1,1510 @@
+{
+ "version": 2,
+ "units": "m",
+ "up": "Y",
+ "section": "upper_limb_joint_cartilages",
+ "body": "m",
+ "data_version": "2026-12-21.1",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X",
+  "r_suffix_is_anatomical_right": true
+ },
+ "bbox": {
+  "min": [
+   -0.329256,
+   0.707026,
+   -0.052725
+  ],
+  "max": [
+   -0.010813,
+   1.420723,
+   0.083517
+  ]
+ },
+ "levels": {
+  "low": {
+   "file": "models/upper_limb_joint_cartilages/cartilages_low.glb",
+   "triangles": 7312,
+   "vertices": 3778,
+   "bytes": 291972,
+   "bbox": {
+    "min": [
+     -0.329346,
+     0.706988,
+     -0.052742
+    ],
+    "max": [
+     -0.011076,
+     1.420747,
+     0.083517
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/upper_limb_joint_cartilages/cartilages_medium.glb",
+   "triangles": 21282,
+   "vertices": 10773,
+   "bytes": 795624,
+   "bbox": {
+    "min": [
+     -0.329346,
+     0.707026,
+     -0.052725
+    ],
+    "max": [
+     -0.011007,
+     1.420725,
+     0.083517
+    ]
+   }
+  },
+  "full": {
+   "file": "models/upper_limb_joint_cartilages/cartilages_full.glb",
+   "triangles": 33326,
+   "vertices": 16793,
+   "bytes": 1229128,
+   "bbox": {
+    "min": [
+     -0.329256,
+     0.707026,
+     -0.052725
+    ],
+    "max": [
+     -0.010813,
+     1.420723,
+     0.083517
+    ]
+   }
+  }
+ },
+ "classes": {
+  "joint_cartilage": {
+   "en": "Joint cartilage",
+   "vi": "Sụn khớp"
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.sternal_end_of_clavicle_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the sternal end of the clavicle",
+   "vi": "Sụn khớp đầu ức xương đòn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "clavicle_r",
+   "triangles": {
+    "low": 168,
+    "medium": 414,
+    "full": 762
+   },
+   "bbox": {
+    "min": [
+     -0.026882,
+     1.389139,
+     0.027082
+    ],
+    "max": [
+     -0.010813,
+     1.414702,
+     0.050675
+    ]
+   },
+   "center": [
+    -0.018847,
+    1.40192,
+    0.038878
+   ],
+   "on": "clavicle_r"
+  },
+  {
+   "id": "cart.acromioclavicular_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the acromioclavicular joint",
+   "vi": "Sụn khớp của khớp cùng vai – đòn",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "clavicle_r, scapula_r",
+   "triangles": {
+    "low": 112,
+    "medium": 314,
+    "full": 538
+   },
+   "bbox": {
+    "min": [
+     -0.154272,
+     1.411468,
+     -0.045525
+    ],
+    "max": [
+     -0.147558,
+     1.420723,
+     -0.026727
+    ]
+   },
+   "center": [
+    -0.150915,
+    1.416096,
+    -0.036126
+   ],
+   "on": {
+    "low": [
+     [
+      "clavicle_r",
+      29
+     ],
+     [
+      "scapula_r",
+      31
+     ]
+    ],
+    "medium": [
+     [
+      "clavicle_r",
+      97
+     ],
+     [
+      "scapula_r",
+      64
+     ]
+    ],
+    "full": [
+     [
+      "clavicle_r",
+      181
+     ],
+     [
+      "scapula_r",
+      92
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "clavicle_r",
+     59
+    ],
+    [
+     "scapula_r",
+     34
+    ]
+   ]
+  },
+  {
+   "id": "cart.head_of_humerus_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the head of the humerus",
+   "vi": "Sụn khớp chỏm xương cánh tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "humerus_r",
+   "triangles": {
+    "low": 344,
+    "medium": 960,
+    "full": 1488
+   },
+   "bbox": {
+    "min": [
+     -0.179188,
+     1.365824,
+     -0.050149
+    ],
+    "max": [
+     -0.143315,
+     1.405999,
+     -0.008305
+    ]
+   },
+   "center": [
+    -0.161252,
+    1.385912,
+    -0.029227
+   ],
+   "on": "humerus_r"
+  },
+  {
+   "id": "cart.glenoid_cavity_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the glenoid cavity",
+   "vi": "Sụn khớp ổ chảo",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "scapula_r",
+   "triangles": {
+    "low": 220,
+    "medium": 592,
+    "full": 932
+   },
+   "bbox": {
+    "min": [
+     -0.155546,
+     1.362068,
+     -0.047011
+    ],
+    "max": [
+     -0.140524,
+     1.393781,
+     -0.025517
+    ]
+   },
+   "center": [
+    -0.148035,
+    1.377925,
+    -0.036264
+   ],
+   "on": "scapula_r"
+  },
+  {
+   "id": "cart.distal_humerus_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the distal end of the humerus",
+   "vi": "Sụn khớp đầu dưới xương cánh tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "humerus_r",
+   "triangles": {
+    "low": 532,
+    "medium": 1272,
+    "full": 2040
+   },
+   "bbox": {
+    "min": [
+     -0.247375,
+     1.086215,
+     -0.050973
+    ],
+    "max": [
+     -0.202961,
+     1.117562,
+     -0.019343
+    ]
+   },
+   "center": [
+    -0.225168,
+    1.101888,
+    -0.035158
+   ],
+   "on": "humerus_r"
+  },
+  {
+   "id": "cart.proximal_ulna_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the proximal end of the ulna",
+   "vi": "Sụn khớp đầu trên xương trụ",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "ulna_r",
+   "triangles": {
+    "low": 254,
+    "medium": 752,
+    "full": 1340
+   },
+   "bbox": {
+    "min": [
+     -0.230175,
+     1.078581,
+     -0.052725
+    ],
+    "max": [
+     -0.20431,
+     1.109603,
+     -0.022541
+    ]
+   },
+   "center": [
+    -0.217243,
+    1.094092,
+    -0.037633
+   ],
+   "on": "ulna_r"
+  },
+  {
+   "id": "cart.head_of_radius_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the head of the radius",
+   "vi": "Sụn khớp chỏm xương quay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "radius_r",
+   "triangles": {
+    "low": 206,
+    "medium": 718,
+    "full": 1186
+   },
+   "bbox": {
+    "min": [
+     -0.249215,
+     1.079518,
+     -0.042376
+    ],
+    "max": [
+     -0.22592,
+     1.094326,
+     -0.019583
+    ]
+   },
+   "center": [
+    -0.237568,
+    1.086922,
+    -0.03098
+   ],
+   "on": "radius_r"
+  },
+  {
+   "id": "cart.head_of_ulna_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the head of the ulna",
+   "vi": "Sụn khớp chỏm xương trụ",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "ulna_r",
+   "triangles": {
+    "low": 146,
+    "medium": 618,
+    "full": 840
+   },
+   "bbox": {
+    "min": [
+     -0.256095,
+     0.859523,
+     0.00733
+    ],
+    "max": [
+     -0.240334,
+     0.880279,
+     0.023383
+    ]
+   },
+   "center": [
+    -0.248214,
+    0.869901,
+    0.015357
+   ],
+   "on": "ulna_r"
+  },
+  {
+   "id": "cart.ulnar_notch_of_radius_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the ulnar notch of the radius",
+   "vi": "Sụn khớp khuyết trụ xương quay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "radius_r",
+   "triangles": {
+    "low": 90,
+    "medium": 228,
+    "full": 308
+   },
+   "bbox": {
+    "min": [
+     -0.258766,
+     0.861598,
+     0.006863
+    ],
+    "max": [
+     -0.254381,
+     0.874151,
+     0.023492
+    ]
+   },
+   "center": [
+    -0.256573,
+    0.867874,
+    0.015177
+   ],
+   "on": "radius_r"
+  },
+  {
+   "id": "cart.carpal_surface_of_radius_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the carpal articular surface of the radius",
+   "vi": "Sụn khớp của mặt khớp cổ tay xương quay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "radius_r",
+   "triangles": {
+    "low": 98,
+    "medium": 554,
+    "full": 862
+   },
+   "bbox": {
+    "min": [
+     -0.282881,
+     0.857826,
+     0.007364
+    ],
+    "max": [
+     -0.254997,
+     0.86814,
+     0.026408
+    ]
+   },
+   "center": [
+    -0.268939,
+    0.862983,
+    0.016886
+   ],
+   "on": "radius_r"
+  },
+  {
+   "id": "cart.proximal_carpal_row_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the proximal row of carpal bones",
+   "vi": "Sụn khớp hàng trên xương cổ tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "lunate_r, scaphoid_r, triquetrum_r",
+   "triangles": {
+    "low": 530,
+    "medium": 1364,
+    "full": 1906
+   },
+   "bbox": {
+    "min": [
+     -0.281074,
+     0.849745,
+     0.009363
+    ],
+    "max": [
+     -0.242241,
+     0.863042,
+     0.025121
+    ]
+   },
+   "center": [
+    -0.261658,
+    0.856394,
+    0.017242
+   ],
+   "on": {
+    "low": [
+     [
+      "scaphoid_r",
+      64
+     ],
+     [
+      "lunate_r",
+      205
+     ]
+    ],
+    "medium": [
+     [
+      "scaphoid_r",
+      165
+     ],
+     [
+      "lunate_r",
+      489
+     ],
+     [
+      "triquetrum_r",
+      34
+     ]
+    ],
+    "full": [
+     [
+      "scaphoid_r",
+      244
+     ],
+     [
+      "lunate_r",
+      659
+     ],
+     [
+      "triquetrum_r",
+      56
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "scaphoid_r",
+     113
+    ],
+    [
+     "lunate_r",
+     199
+    ],
+    [
+     "triquetrum_r",
+     41
+    ]
+   ]
+  },
+  {
+   "id": "cart.intercarpal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the intercarpal joints",
+   "vi": "Sụn khớp của các khớp gian cổ tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "capitate_r, hamate_r, lunate_r, pisiform_r, scaphoid_r, trapezium_r, trapezoid_r, triquetrum_r",
+   "triangles": {
+    "low": 1628,
+    "medium": 5108,
+    "full": 7844
+   },
+   "bbox": {
+    "min": [
+     -0.282682,
+     0.83198,
+     0.009426
+    ],
+    "max": [
+     -0.240323,
+     0.86092,
+     0.030135
+    ]
+   },
+   "center": [
+    -0.261502,
+    0.84645,
+    0.01978
+   ],
+   "on": {
+    "low": [
+     [
+      "scaphoid_r",
+      80
+     ],
+     [
+      "lunate_r",
+      300
+     ],
+     [
+      "triquetrum_r",
+      74
+     ],
+     [
+      "pisiform_r",
+      55
+     ],
+     [
+      "trapezium_r",
+      32
+     ],
+     [
+      "trapezoid_r",
+      83
+     ],
+     [
+      "capitate_r",
+      116
+     ],
+     [
+      "hamate_r",
+      92
+     ]
+    ],
+    "medium": [
+     [
+      "scaphoid_r",
+      318
+     ],
+     [
+      "lunate_r",
+      751
+     ],
+     [
+      "triquetrum_r",
+      243
+     ],
+     [
+      "pisiform_r",
+      93
+     ],
+     [
+      "trapezium_r",
+      127
+     ],
+     [
+      "trapezoid_r",
+      270
+     ],
+     [
+      "capitate_r",
+      511
+     ],
+     [
+      "hamate_r",
+      257
+     ]
+    ],
+    "full": [
+     [
+      "scaphoid_r",
+      521
+     ],
+     [
+      "lunate_r",
+      1146
+     ],
+     [
+      "triquetrum_r",
+      334
+     ],
+     [
+      "pisiform_r",
+      111
+     ],
+     [
+      "trapezium_r",
+      257
+     ],
+     [
+      "trapezoid_r",
+      456
+     ],
+     [
+      "capitate_r",
+      672
+     ],
+     [
+      "hamate_r",
+      441
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "scaphoid_r",
+     152
+    ],
+    [
+     "lunate_r",
+     260
+    ],
+    [
+     "triquetrum_r",
+     113
+    ],
+    [
+     "pisiform_r",
+     29
+    ],
+    [
+     "trapezium_r",
+     69
+    ],
+    [
+     "trapezoid_r",
+     130
+    ],
+    [
+     "capitate_r",
+     174
+    ],
+    [
+     "hamate_r",
+     85
+    ]
+   ]
+  },
+  {
+   "id": "cart.carpometacarpal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the carpometacarpal joints",
+   "vi": "Sụn khớp của khớp cổ tay – bàn tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "capitate_r, hamate_r, lunate_r, metacarpal_1_r, metacarpal_2_r, metacarpal_3_r, metacarpal_4_r, metacarpal_5_r, pisiform_r, scaphoid_r, trapezium_r, trapezoid_r, triquetrum_r",
+   "triangles": {
+    "low": 854,
+    "medium": 2580,
+    "full": 4090
+   },
+   "bbox": {
+    "min": [
+     -0.291819,
+     0.829229,
+     0.01079
+    ],
+    "max": [
+     -0.244264,
+     0.849075,
+     0.035815
+    ]
+   },
+   "center": [
+    -0.268042,
+    0.839152,
+    0.023302
+   ],
+   "on": {
+    "low": [
+     [
+      "trapezium_r",
+      72
+     ],
+     [
+      "trapezoid_r",
+      43
+     ],
+     [
+      "capitate_r",
+      29
+     ],
+     [
+      "hamate_r",
+      50
+     ],
+     [
+      "metacarpal_1_r",
+      45
+     ],
+     [
+      "metacarpal_2_r",
+      49
+     ],
+     [
+      "metacarpal_3_r",
+      61
+     ],
+     [
+      "metacarpal_4_r",
+      55
+     ],
+     [
+      "metacarpal_5_r",
+      41
+     ]
+    ],
+    "medium": [
+     [
+      "trapezium_r",
+      204
+     ],
+     [
+      "trapezoid_r",
+      154
+     ],
+     [
+      "capitate_r",
+      136
+     ],
+     [
+      "hamate_r",
+      147
+     ],
+     [
+      "metacarpal_1_r",
+      134
+     ],
+     [
+      "metacarpal_2_r",
+      146
+     ],
+     [
+      "metacarpal_3_r",
+      155
+     ],
+     [
+      "metacarpal_4_r",
+      132
+     ],
+     [
+      "metacarpal_5_r",
+      100
+     ]
+    ],
+    "full": [
+     [
+      "trapezium_r",
+      305
+     ],
+     [
+      "trapezoid_r",
+      233
+     ],
+     [
+      "capitate_r",
+      251
+     ],
+     [
+      "hamate_r",
+      256
+     ],
+     [
+      "metacarpal_1_r",
+      204
+     ],
+     [
+      "metacarpal_2_r",
+      217
+     ],
+     [
+      "metacarpal_3_r",
+      214
+     ],
+     [
+      "metacarpal_4_r",
+      189
+     ],
+     [
+      "metacarpal_5_r",
+      192
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "trapezium_r",
+     83
+    ],
+    [
+     "trapezoid_r",
+     89
+    ],
+    [
+     "capitate_r",
+     111
+    ],
+    [
+     "hamate_r",
+     58
+    ],
+    [
+     "metacarpal_1_r",
+     48
+    ],
+    [
+     "metacarpal_2_r",
+     78
+    ],
+    [
+     "metacarpal_3_r",
+     112
+    ],
+    [
+     "metacarpal_4_r",
+     95
+    ],
+    [
+     "metacarpal_5_r",
+     71
+    ]
+   ]
+  },
+  {
+   "id": "cart.intermetacarpal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the intermetacarpal joints",
+   "vi": "Sụn khớp của các khớp gian đốt bàn tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "metacarpal_2_r, metacarpal_3_r, metacarpal_4_r, metacarpal_5_r",
+   "triangles": {
+    "low": 54,
+    "medium": 960,
+    "full": 1412
+   },
+   "bbox": {
+    "min": [
+     -0.275999,
+     0.825846,
+     0.013503
+    ],
+    "max": [
+     -0.248804,
+     0.835325,
+     0.028693
+    ]
+   },
+   "center": [
+    -0.262401,
+    0.830585,
+    0.021098
+   ],
+   "on": {
+    "low": [
+     [
+      "metacarpal_3_r",
+      29
+     ]
+    ],
+    "medium": [
+     [
+      "metacarpal_2_r",
+      92
+     ],
+     [
+      "metacarpal_3_r",
+      208
+     ],
+     [
+      "metacarpal_4_r",
+      131
+     ],
+     [
+      "metacarpal_5_r",
+      61
+     ]
+    ],
+    "full": [
+     [
+      "metacarpal_2_r",
+      105
+     ],
+     [
+      "metacarpal_3_r",
+      301
+     ],
+     [
+      "metacarpal_4_r",
+      210
+     ],
+     [
+      "metacarpal_5_r",
+      102
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "metacarpal_2_r",
+     58
+    ],
+    [
+     "metacarpal_3_r",
+     154
+    ],
+    [
+     "metacarpal_4_r",
+     124
+    ],
+    [
+     "metacarpal_5_r",
+     65
+    ]
+   ]
+  },
+  {
+   "id": "cart.metacarpophalangeal_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the metacarpophalangeal joints",
+   "vi": "Sụn khớp của khớp đốt bàn – đốt ngón tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "metacarpal_1_r, metacarpal_2_r, metacarpal_3_r, metacarpal_4_r, metacarpal_5_r, proximal_phalanx_hand_1_r, proximal_phalanx_hand_2_r, proximal_phalanx_hand_3_r, proximal_phalanx_hand_4_r, proximal_phalanx_hand_5_r",
+   "triangles": {
+    "low": 854,
+    "medium": 2214,
+    "full": 3618
+   },
+   "bbox": {
+    "min": [
+     -0.320201,
+     0.765646,
+     0.030173
+    ],
+    "max": [
+     -0.2324,
+     0.820639,
+     0.054908
+    ]
+   },
+   "center": [
+    -0.2763,
+    0.793142,
+    0.04254
+   ],
+   "on": {
+    "low": [
+     [
+      "metacarpal_1_r",
+      123
+     ],
+     [
+      "metacarpal_2_r",
+      80
+     ],
+     [
+      "metacarpal_3_r",
+      64
+     ],
+     [
+      "metacarpal_4_r",
+      42
+     ],
+     [
+      "metacarpal_5_r",
+      43
+     ],
+     [
+      "proximal_phalanx_hand_1_r",
+      21
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      13
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      27
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      17
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      17
+     ]
+    ],
+    "medium": [
+     [
+      "metacarpal_1_r",
+      241
+     ],
+     [
+      "metacarpal_2_r",
+      166
+     ],
+     [
+      "metacarpal_3_r",
+      201
+     ],
+     [
+      "metacarpal_4_r",
+      140
+     ],
+     [
+      "metacarpal_5_r",
+      116
+     ],
+     [
+      "proximal_phalanx_hand_1_r",
+      52
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      53
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      65
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      39
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      54
+     ]
+    ],
+    "full": [
+     [
+      "metacarpal_1_r",
+      372
+     ],
+     [
+      "metacarpal_2_r",
+      282
+     ],
+     [
+      "metacarpal_3_r",
+      269
+     ],
+     [
+      "metacarpal_4_r",
+      191
+     ],
+     [
+      "metacarpal_5_r",
+      185
+     ],
+     [
+      "proximal_phalanx_hand_1_r",
+      114
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      147
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      103
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      80
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      86
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "metacarpal_1_r",
+     72
+    ],
+    [
+     "metacarpal_2_r",
+     72
+    ],
+    [
+     "metacarpal_3_r",
+     73
+    ],
+    [
+     "metacarpal_4_r",
+     61
+    ],
+    [
+     "metacarpal_5_r",
+     49
+    ],
+    [
+     "proximal_phalanx_hand_1_r",
+     40
+    ],
+    [
+     "proximal_phalanx_hand_2_r",
+     43
+    ],
+    [
+     "proximal_phalanx_hand_3_r",
+     35
+    ],
+    [
+     "proximal_phalanx_hand_4_r",
+     32
+    ],
+    [
+     "proximal_phalanx_hand_5_r",
+     38
+    ]
+   ]
+  },
+  {
+   "id": "cart.interphalangeal_hand_r",
+   "class": "joint_cartilage",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Articular cartilage of the interphalangeal joints of the hand",
+   "vi": "Sụn khớp của khớp gian đốt ngón tay",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
+   "material": "ligament",
+   "source_object": "distal_phalanx_hand_1_r, distal_phalanx_hand_2_r, distal_phalanx_hand_3_r, distal_phalanx_hand_4_r, distal_phalanx_hand_5_r, middle_phalanx_hand_2_r, middle_phalanx_hand_3_r, middle_phalanx_hand_4_r, middle_phalanx_hand_5_r, proximal_phalanx_hand_1_r, proximal_phalanx_hand_2_r, proximal_phalanx_hand_3_r, proximal_phalanx_hand_4_r, proximal_phalanx_hand_5_r",
+   "triangles": {
+    "low": 1222,
+    "medium": 2634,
+    "full": 4160
+   },
+   "bbox": {
+    "min": [
+     -0.329256,
+     0.707026,
+     0.050912
+    ],
+    "max": [
+     -0.225788,
+     0.794584,
+     0.083517
+    ]
+   },
+   "center": [
+    -0.277522,
+    0.750805,
+    0.067215
+   ],
+   "on": {
+    "low": [
+     [
+      "proximal_phalanx_hand_1_r",
+      54
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      41
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      43
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      39
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      63
+     ],
+     [
+      "middle_phalanx_hand_2_r",
+      64
+     ],
+     [
+      "middle_phalanx_hand_3_r",
+      67
+     ],
+     [
+      "middle_phalanx_hand_4_r",
+      99
+     ],
+     [
+      "middle_phalanx_hand_5_r",
+      54
+     ],
+     [
+      "distal_phalanx_hand_1_r",
+      22
+     ],
+     [
+      "distal_phalanx_hand_2_r",
+      32
+     ],
+     [
+      "distal_phalanx_hand_3_r",
+      26
+     ],
+     [
+      "distal_phalanx_hand_4_r",
+      24
+     ],
+     [
+      "distal_phalanx_hand_5_r",
+      19
+     ]
+    ],
+    "medium": [
+     [
+      "proximal_phalanx_hand_1_r",
+      116
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      116
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      109
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      101
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      151
+     ],
+     [
+      "middle_phalanx_hand_2_r",
+      129
+     ],
+     [
+      "middle_phalanx_hand_3_r",
+      148
+     ],
+     [
+      "middle_phalanx_hand_4_r",
+      185
+     ],
+     [
+      "middle_phalanx_hand_5_r",
+      115
+     ],
+     [
+      "distal_phalanx_hand_1_r",
+      40
+     ],
+     [
+      "distal_phalanx_hand_2_r",
+      39
+     ],
+     [
+      "distal_phalanx_hand_3_r",
+      36
+     ],
+     [
+      "distal_phalanx_hand_4_r",
+      33
+     ],
+     [
+      "distal_phalanx_hand_5_r",
+      35
+     ]
+    ],
+    "full": [
+     [
+      "proximal_phalanx_hand_1_r",
+      169
+     ],
+     [
+      "proximal_phalanx_hand_2_r",
+      177
+     ],
+     [
+      "proximal_phalanx_hand_3_r",
+      190
+     ],
+     [
+      "proximal_phalanx_hand_4_r",
+      172
+     ],
+     [
+      "proximal_phalanx_hand_5_r",
+      166
+     ],
+     [
+      "middle_phalanx_hand_2_r",
+      205
+     ],
+     [
+      "middle_phalanx_hand_3_r",
+      223
+     ],
+     [
+      "middle_phalanx_hand_4_r",
+      298
+     ],
+     [
+      "middle_phalanx_hand_5_r",
+      193
+     ],
+     [
+      "distal_phalanx_hand_1_r",
+      84
+     ],
+     [
+      "distal_phalanx_hand_2_r",
+      89
+     ],
+     [
+      "distal_phalanx_hand_3_r",
+      58
+     ],
+     [
+      "distal_phalanx_hand_4_r",
+      55
+     ],
+     [
+      "distal_phalanx_hand_5_r",
+      37
+     ]
+    ]
+   },
+   "on_lines": [
+    [
+     "proximal_phalanx_hand_1_r",
+     47
+    ],
+    [
+     "proximal_phalanx_hand_2_r",
+     49
+    ],
+    [
+     "proximal_phalanx_hand_3_r",
+     58
+    ],
+    [
+     "proximal_phalanx_hand_4_r",
+     46
+    ],
+    [
+     "proximal_phalanx_hand_5_r",
+     46
+    ],
+    [
+     "middle_phalanx_hand_2_r",
+     71
+    ],
+    [
+     "middle_phalanx_hand_3_r",
+     77
+    ],
+    [
+     "middle_phalanx_hand_4_r",
+     80
+    ],
+    [
+     "middle_phalanx_hand_5_r",
+     63
+    ],
+    [
+     "distal_phalanx_hand_1_r",
+     36
+    ],
+    [
+     "distal_phalanx_hand_2_r",
+     37
+    ],
+    [
+     "distal_phalanx_hand_3_r",
+     28
+    ],
+    [
+     "distal_phalanx_hand_4_r",
+     25
+    ],
+    [
+     "distal_phalanx_hand_5_r",
+     17
+    ]
+   ]
+  }
+ ],
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "licence": "Models derived from Z-Anatomy (CC BY-SA 4.0), which is built on BodyParts3D, (c) The Database Center for Life Science (CC BY-SA 2.1 Japan). Modified. Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Full credits: credits.html",
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0); the shell on them is made by tools/cartilage/articular.py",
+ "landmarks": {
+  "file": "models/upper_limb_joint_cartilages/landmarks.json",
+  "count": 0
+ }
+}

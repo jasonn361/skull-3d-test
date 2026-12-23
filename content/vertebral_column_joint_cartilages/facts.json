@@ -1,0 +1,510 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.cart.dens.o",
+   "about": "cart.dens",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: diện khớp trước của răng đốt trục, nơi răng tiếp khớp với cung trước đốt đội, và diện khớp sau, nơi dây chằng ngang đốt đội áp vào.",
+    "en": "Covers: the front facet of the dens, where it meets the anterior arch of the atlas, and the back facet, where the transverse ligament of the atlas lies against it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "wp-atlanto-axial-joint"
+    },
+    {
+     "ref": "els-median-atlantoaxial"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp răng đốt trục",
+    "en": "articular cartilage of the dens"
+   }
+  },
+  {
+   "id": "f.cart.dens.a",
+   "about": "cart.dens",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm răng đốt trục trơn nhẵn, giảm ma sát khi đốt đội và đầu xoay quanh răng.",
+    "en": "Function: makes the dens smooth and cuts friction as the atlas and the head turn around it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "wp-atlanto-axial-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp răng đốt trục",
+    "en": "articular cartilage of the dens"
+   }
+  },
+  {
+   "id": "f.cart.dens.hyaline",
+   "about": "cart.dens",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là sụn trong.",
+    "en": "It is hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "anatomyapp-atlanto-axial"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.facet_for_dens.o",
+   "about": "cart.facet_for_dens",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: hố răng ở mặt sau cung trước đốt đội, nơi răng đốt trục tiếp khớp.",
+    "en": "Covers: the facet on the back of the anterior arch of the atlas, where the dens of the axis meets it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "wp-atlanto-axial-joint"
+    },
+    {
+     "ref": "els-median-atlantoaxial"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp hố răng đốt đội",
+    "en": "articular cartilage of the facet for the dens"
+   }
+  },
+  {
+   "id": "f.cart.facet_for_dens.a",
+   "about": "cart.facet_for_dens",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm hố răng trơn nhẵn, giảm ma sát khi đốt đội và đầu xoay quanh răng đốt trục.",
+    "en": "Function: makes the facet smooth and cuts friction as the atlas and the head turn around the dens."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "wp-atlanto-axial-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp hố răng đốt đội",
+    "en": "articular cartilage of the facet for the dens"
+   }
+  },
+  {
+   "id": "f.cart.facet_for_dens.hyaline",
+   "about": "cart.facet_for_dens",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là sụn trong.",
+    "en": "It is hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "anatomyapp-atlanto-axial"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.superior_articular_surface_of_atlas.o",
+   "about": "cart.superior_articular_surface_of_atlas",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: hố khớp trên của khối bên đốt đội, nơi lồi cầu chẩm tiếp khớp.",
+    "en": "Covers: the superior articular surface on the lateral mass of the atlas, where the occipital condyle meets it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlanto-occipital-joint"
+    },
+    {
+     "ref": "els-atlantooccipital"
+    },
+    {
+     "ref": "wp-atlas"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp của hố khớp trên đốt đội",
+    "en": "articular cartilage of the superior articular surface of the atlas"
+   }
+  },
+  {
+   "id": "f.cart.superior_articular_surface_of_atlas.a",
+   "about": "cart.superior_articular_surface_of_atlas",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm hố khớp trên trơn nhẵn, giảm ma sát khi đầu gật ra trước và ngửa ra sau.",
+    "en": "Function: makes the socket smooth and cuts friction as the head nods forward and back."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "kh-atlanto-occipital-joint"
+    },
+    {
+     "ref": "wp-atlanto-occipital-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp của hố khớp trên đốt đội",
+    "en": "articular cartilage of the superior articular surface of the atlas"
+   }
+  },
+  {
+   "id": "f.cart.superior_articular_surface_of_atlas.hyaline",
+   "about": "cart.superior_articular_surface_of_atlas",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là sụn trong.",
+    "en": "It is hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlanto-occipital-joint"
+    },
+    {
+     "ref": "anatomyapp-atlanto-occipital"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.lateral_atlanto_axial.o",
+   "about": "cart.lateral_atlanto_axial",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: mặt khớp dưới của đốt đội và diện khớp trên của đốt trục.",
+    "en": "Covers: the inferior articular surface of the atlas and the superior articular facet of the axis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "els-lateral-atlantoaxial"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp của khớp đội – trục bên",
+    "en": "articular cartilage of the lateral atlanto-axial joint"
+   }
+  },
+  {
+   "id": "f.cart.lateral_atlanto_axial.a",
+   "about": "cart.lateral_atlanto_axial",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm các mặt khớp trơn nhẵn, giảm ma sát khi hai khối bên đốt đội trượt trên đốt trục lúc đầu xoay.",
+    "en": "Function: makes the surfaces smooth and cuts friction as the lateral masses of the atlas glide on the axis when the head turns."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "els-lateral-atlantoaxial"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp của khớp đội – trục bên",
+    "en": "articular cartilage of the lateral atlanto-axial joint"
+   }
+  },
+  {
+   "id": "f.cart.lateral_atlanto_axial.hyaline",
+   "about": "cart.lateral_atlanto_axial",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là sụn trong.",
+    "en": "It is hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-atlantoaxial-joint"
+    },
+    {
+     "ref": "anatomyapp-atlanto-axial"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.zygapophysial.o",
+   "about": "cart.zygapophysial",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: diện khớp của các mỏm khớp trên và dưới, từ đốt trục xuống đến xương cùng.",
+    "en": "Covers: the facets of the superior and inferior articular processes, from the axis down to the sacrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-zygapophyseal-joints"
+    },
+    {
+     "ref": "anatomyapp-facet-joints"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp của các khớp giữa các mỏm khớp",
+    "en": "articular cartilage of the zygapophysial joints"
+   }
+  },
+  {
+   "id": "f.cart.zygapophysial.a",
+   "about": "cart.zygapophysial",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm các diện khớp trơn nhẵn, giảm ma sát khi các đốt sống trượt lên nhau.",
+    "en": "Function: makes the facets smooth and cuts friction as the vertebrae glide on each other."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "tma-vertebral-column"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp của các khớp giữa các mỏm khớp",
+    "en": "articular cartilage of the zygapophysial joints"
+   }
+  },
+  {
+   "id": "f.cart.zygapophysial.hyaline",
+   "about": "cart.zygapophysial",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là sụn trong.",
+    "en": "It is hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-zygapophyseal-joints"
+    },
+    {
+     "ref": "anatomyapp-facet-joints"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.costal_facets.o",
+   "about": "cart.costal_facets",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: các hố sườn ở hai bên thân đốt sống ngực, nơi đầu các xương sườn tiếp khớp.",
+    "en": "Covers: the costal facets on the sides of the thoracic vertebral bodies, where the heads of the ribs meet them."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "gray-costovertebral"
+    },
+    {
+     "ref": "tma-thoracic-spine"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp hố sườn thân đốt sống ngực",
+    "en": "articular cartilage of the costal facets of the thoracic vertebral bodies"
+   }
+  },
+  {
+   "id": "f.cart.costal_facets.a",
+   "about": "cart.costal_facets",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm các hố sườn trơn nhẵn, giảm ma sát khi đầu xương sườn trượt nhẹ lúc thở.",
+    "en": "Function: makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "gray-costovertebral"
+    },
+    {
+     "ref": "physiopedia-costovertebral-joints"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp hố sườn thân đốt sống ngực",
+    "en": "articular cartilage of the costal facets of the thoracic vertebral bodies"
+   }
+  },
+  {
+   "id": "f.cart.transverse_costal_facets.o",
+   "about": "cart.transverse_costal_facets",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: hố sườn ngang ở mỏm ngang các đốt sống ngực, nơi củ sườn tiếp khớp.",
+    "en": "Covers: the transverse costal facets on the transverse processes of the thoracic vertebrae, where the tubercles of the ribs meet them."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-costovertebral-joints"
+    },
+    {
+     "ref": "gray-costovertebral"
+    },
+    {
+     "ref": "tma-thoracic-spine"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp hố sườn ngang",
+    "en": "articular cartilage of the transverse costal facets"
+   }
+  },
+  {
+   "id": "f.cart.transverse_costal_facets.a",
+   "about": "cart.transverse_costal_facets",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm hố sườn ngang trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.",
+    "en": "Function: makes the facets smooth and cuts friction as the tubercles of the ribs glide a little in breathing."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "gray-costovertebral"
+    },
+    {
+     "ref": "physiopedia-costovertebral-joints"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp hố sườn ngang",
+    "en": "articular cartilage of the transverse costal facets"
+   }
+  }
+ ],
+ "muscles": []
+}

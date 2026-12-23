@@ -1,0 +1,42 @@
+{
+ "version": 2,
+ "section": {
+  "id": "nose_cartilages"
+ },
+ "label": {
+  "vi": "Các sụn mũi",
+  "en": "Nasal cartilages"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "nose",
+   "label": {
+    "vi": "Mũi",
+    "en": "Nose"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "bone",
+     "children": [
+      {
+       "kind": "group",
+       "id": "nasal_cartilages",
+       "label": {
+        "vi": "Các sụn mũi",
+        "en": "Nasal cartilages"
+       },
+       "card": "nasal_cartilages",
+       "children": [
+        "nose.septal_cartilage",
+        "nose.lateral_cartilage",
+        "nose.major_alar_cartilage"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

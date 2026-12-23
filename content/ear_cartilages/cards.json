@@ -1,0 +1,551 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "ear.auricular_cartilage",
+   "type": "bone",
+   "names": {
+    "vi": "sụn loa tai",
+    "vi_alt": [
+     "sụn vành tai"
+    ],
+    "en": "auricular cartilage",
+    "la": "cartilago auriculae",
+    "vi_draft": false
+   },
+   "home": "ear",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Sụn loa tai là một mảnh sụn chun mỏng nằm dưới da; nó tạo nên khung và hình dạng của loa tai.",
+      "en": "The auricular cartilage is a single thin plate of elastic cartilage under the skin; it gives the auricle its frame and its shape.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.identity"
+      ]
+     },
+     {
+      "vi": "Dái tai không có sụn, chỉ có mô xơ và mô mỡ, nên mềm.",
+      "en": "The lobule has no cartilage, only fibrous tissue and fat, so it is soft.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.lobule"
+      ]
+     },
+     {
+      "vi": "Sụn có các gờ: gờ nhĩ luân ở vành ngoài, gờ đối nhĩ luân chạy song song ở phía trước gờ này, bình tai ở trước lỗ ống tai ngoài và gờ đối bình ở phía đối diện.",
+      "en": "Its ridges are the helix, the outer rim; the antihelix, which runs parallel in front of it; the tragus, in front of the opening of the ear canal; and the antitragus opposite it.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.ridges"
+      ]
+     },
+     {
+      "vi": "Các chỗ lõm là hố thuyền giữa gờ nhĩ luân và gờ đối nhĩ luân, hố tam giác giữa hai trụ đối nhĩ luân, và xoắn tai, chỗ lõm sâu dẫn vào ống tai ngoài.",
+      "en": "Its hollows are the scapha, between helix and antihelix; the triangular fossa, between the two crura of the antihelix; and the concha, the deep hollow that leads into the ear canal.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.hollows"
+      ]
+     },
+     {
+      "vi": "Sụn loa tai liên tiếp với sụn của ống tai ngoài; phần sụn này chiếm một phần ba ngoài của ống.",
+      "en": "It is continuous with the cartilage of the external acoustic meatus, which makes up the outer third of the canal.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.canal"
+      ]
+     },
+     {
+      "vi": "Loa tai hứng sóng âm và dẫn vào ống tai ngoài.",
+      "en": "The auricle collects sound waves and leads them into the external acoustic meatus.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.sound"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Giữa bình tai và gờ nhĩ luân, sụn có một chỗ hở, được lấp bằng mô xơ.",
+      "en": "Between the tragus and the helix the cartilage has a gap, closed by fibrous tissue.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.gap"
+      ]
+     },
+     {
+      "vi": "Mặt trong của loa tai nhô lên ở những chỗ mặt ngoài lõm xuống.",
+      "en": "The inner surface of the auricle bulges where its outer surface is hollow.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.back"
+      ]
+     },
+     {
+      "vi": "Dây chằng trước nối sụn, ở chỗ bắt đầu của gờ nhĩ luân, với rễ mỏm gò má của xương thái dương; dây chằng sau nối mặt sau xoắn tai với mỏm chũm.",
+      "en": "The anterior ligament ties the cartilage, where the helix begins, to the root of the zygomatic process of the temporal bone; the posterior ligament ties the back of the concha to the mastoid process.",
+      "facts_in_text": [
+       "f.ear.auricular_cartilage.ligaments"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.ear.auricular_cartilage.identity",
+    "f.ear.auricular_cartilage.lobule",
+    "f.ear.auricular_cartilage.ridges",
+    "f.ear.auricular_cartilage.hollows",
+    "f.ear.auricular_cartilage.canal",
+    "f.ear.auricular_cartilage.gap",
+    "f.ear.auricular_cartilage.back",
+    "f.ear.auricular_cartilage.ligaments",
+    "f.ear.auricular_cartilage.sound"
+   ]
+  },
+  {
+   "id": "external_ear",
+   "type": "group",
+   "names": {
+    "vi": "Tai ngoài",
+    "vi_alt": [],
+    "en": "External ear",
+    "vi_draft": false
+   },
+   "home": "ear",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Tai ngoài gồm loa tai và ống tai ngoài. Mô hình này chỉ có sụn của loa tai, dựng theo hình dạng của chính loa tai.",
+      "en": "The external ear is the auricle and the external acoustic meatus. This model has the cartilage of the auricle only, built from the shape of the auricle itself.",
+      "facts_in_text": [
+       "f.external_ear.list"
+      ]
+     },
+     {
+      "vi": "Loa tai gồm da, sụn, dây chằng và cơ.",
+      "en": "The auricle is made of skin, cartilage, ligaments and muscles.",
+      "facts_in_text": [
+       "f.external_ear.made"
+      ]
+     },
+     {
+      "vi": "Ống tai ngoài có một phần ba ngoài bằng sụn và hai phần ba trong bằng xương thái dương.",
+      "en": "The outer third of the external acoustic meatus is cartilage, the inner two thirds are the temporal bone.",
+      "facts_in_text": [
+       "f.external_ear.meatus"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.external_ear.list",
+    "f.external_ear.made",
+    "f.external_ear.meatus"
+   ]
+  },
+  {
+   "id": "ear.auricular_cartilage.helix",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "gờ nhĩ luân",
+    "vi_alt": [
+     "gờ luân"
+    ],
+    "en": "helix",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.crus_of_helix",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "trụ nhĩ luân",
+    "vi_alt": [
+     "trụ gờ luân"
+    ],
+    "en": "crus of helix",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.antihelix",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "gờ đối nhĩ luân",
+    "vi_alt": [
+     "gờ đối luân"
+    ],
+    "en": "antihelix",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.crura_of_antihelix",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "trụ đối nhĩ luân",
+    "vi_alt": [
+     "trụ gờ đối luân"
+    ],
+    "en": "crura of antihelix",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.triangular_fossa",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "hố tam giác",
+    "vi_alt": [],
+    "en": "triangular fossa",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.scapha",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "hố thuyền",
+    "vi_alt": [],
+    "en": "scapha",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.concha",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "xoắn tai",
+    "vi_alt": [
+     "xoăn loa tai"
+    ],
+    "en": "concha of auricle",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.cymba_conchae",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "hõm xoăn",
+    "vi_alt": [],
+    "en": "cymba conchae",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.cavity_of_concha",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "ổ xoăn",
+    "vi_alt": [],
+    "en": "cavity of concha",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.tragus",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "bình tai",
+    "vi_alt": [],
+    "en": "tragus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.antitragus",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "core",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "gờ đối bình",
+    "vi_alt": [
+     "đối bình tai"
+    ],
+    "en": "antitragus",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  },
+  {
+   "id": "ear.auricular_cartilage.intertragic_incisure",
+   "type": "landmark",
+   "part": "ear.auricular_cartilage",
+   "kind": "area",
+   "depth": "all",
+   "regions": [
+    "ear"
+   ],
+   "names": {
+    "vi": "khuyết gian bình tai",
+    "vi_alt": [],
+    "en": "intertragic incisure",
+    "vi_draft": false
+   },
+   "text": {
+    "core": [],
+    "extra": []
+   },
+   "facts": [],
+   "sources": [
+    {
+     "ref": "tyh-tai"
+    },
+    {
+     "ref": "ta98-ear"
+    }
+   ],
+   "source": "made by tools/cartilage/landmarks.py",
+   "found_by": "cartilage shape"
+  }
+ ]
+}

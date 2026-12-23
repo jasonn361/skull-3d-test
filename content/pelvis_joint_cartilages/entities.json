@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "pack": "pelvis_joint_cartilages",
+ "about": "Joint cartilage of the pelvis: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "cart.auricular_surface_of_sacrum",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp diện nhĩ xương cùng",
+    "vi_alt": [],
+    "en": "articular cartilage of the auricular surface of the sacrum"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.auricular_surface_of_hip_bone",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp diện nhĩ xương chậu",
+    "vi_alt": [],
+    "en": "articular cartilage of the auricular surface of the hip bone"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.symphysial_surface",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn mặt khớp mu",
+    "vi_alt": [],
+    "en": "cartilage of the symphysial surface"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "sacrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cùng",
+    "en": "sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "hip_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chậu",
+    "en": "hip bone"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}
