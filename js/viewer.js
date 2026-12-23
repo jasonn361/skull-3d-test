@@ -6,6 +6,7 @@ import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-
 import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
 import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
 import { SKULL, POLE, packedName } from './sections.js';
+import { openSide } from './side.js'; // the side a picked part is looked at from
 import { fetchRetry } from './net.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
@@ -353,6 +354,7 @@ export class Viewer {
     const bb = manifest.bbox;
     const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
     this.center = bmin.clone().add( bmax ).multiplyScalar( 0.5 );
+    this.halfWidth = ( bmax.x - bmin.x ) / 2;
     this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
     this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
     this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
@@ -488,6 +490,7 @@ export class Viewer {
       if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
     } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
+    this.focusSide = null; // and the side found for it then (js/side.js): { id, theta, phi, study }
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
@@ -3072,15 +3075,21 @@ export class Viewer {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
+    const stay = ! side && this.keepAngle && this.spreadOnSelect;
+    // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
+    // found for it then. What is drawn may have changed since (a layer switched off), and the view would turn for it.
+    const s = this.focusSide, again = ! side && ! stay && id === this.focusId && s && s.id === id && s.study === this.studySide ? s : null;
     this.focusId = id;
     this.framed = false;
-    const stay = ! side && this.keepAngle && this.spreadOnSelect;
-    this.flyTo( { ...this.poseOf( [ id ], stay ? this._direction() : side ), keepRoll: stay }, ms );
+    const pose = this.poseOf( [ id ], stay ? this._direction() : side || again );
+    this.focusSide = side || stay ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
+    this.flyTo( { ...pose, keepRoll: stay }, ms );
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
-  // side ({ theta, phi }; without it the side that faces out of the model): { theta, phi, radius, target }
-  poseOf( ids, side = null ) {
+  // side ({ theta, phi }; without it the side they can be seen from, js/side.js, or with open: false the side they lie on,
+  // whatever covers them there): { theta, phi, radius, target }
+  poseOf( ids, side = null, { open = true } = {} ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const all = one ? null : this._pointsOf( ids );
@@ -3099,6 +3108,12 @@ export class Viewer {
         // from level or a little above: a view from below the jaw is hard to read
         phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
       }
+      // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
+      // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind. There
+      // it stays only for a part that cannot be seen from any side.
+      const limb = Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
+      const seen = open && ! fixed && openSide( this, ids, { theta: flip * theta, phi }, ! limb );
+      if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
