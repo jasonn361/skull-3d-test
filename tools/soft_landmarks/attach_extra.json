@@ -2220,10 +2220,7 @@
    "triquetrum",
    "trapezium",
    "trapezoid",
-   "hamate",
-   "metacarpal_2",
-   "metacarpal_3",
-   "metacarpal_4"
+   "hamate"
   ]
  },
  "lig.interosseous_carpometacarpal": {

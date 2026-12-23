@@ -67,6 +67,8 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    in proportion. Never more than 1.5 mm (2.2 on the light level), never into the bone or a deeper part. The spine and ribs need none: there the ligaments show in the midline,
    between the muscles of both sides. Parts that lie on each other must take their moves from one and the same run: when a new part is added to a joint, its capsule gives way under it as well,
    and with the capsule's old moves the capsule stood out of the new part in spots (the palmar plates of the fingers).
+   The joint cartilage counts as a deeper part too: a face that lies over a sheet of `REFIT_CARTILAGES` is not pressed into it. At the thumb's base joint 19 mm² of cartilage had come through the
+   capsule that way. So `REFIT_CARTILAGES` must be the checkout whose sheets are live, for this step, for the movement and for the checks.
 7. **Tiny spots** (`specks.py`). Where a hair of a bone or of a deeper ligament still shows inside the surface of another one, the upper face is raised there, at most 0.5 mm.
    The external intercostal membranes are raised over the internal intercostal muscles behind them in the same way (`COVER`, at most 1.6 mm).
 8. **Undersides** (`under.py`, called by `tuck_apply.py`). A ligament that lies on a capsule has its underside inside the capsule's 0.3 mm, never beyond its inner face, where it would

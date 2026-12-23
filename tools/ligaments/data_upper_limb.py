@@ -349,7 +349,7 @@ L = {
     # ---------------- intercarpal joints
     'radiate_carpal': dict(
         vi='dây chằng tia cổ tay', en='radiate carpal ligament', la='lig. carpi radiatum', draft=True,
-        bones=['capitate', 'scaphoid', 'lunate', 'triquetrum', 'trapezium', 'trapezoid', 'hamate', 'metacarpal_2', 'metacarpal_3', 'metacarpal_4'],
+        bones=['capitate', 'scaphoid', 'lunate', 'triquetrum', 'trapezium', 'trapezoid', 'hamate'],  # (its lowest rays reach the bases of the metacarpals; only one source names them)
         A=('The bands of the radiate carpal ligament spread like rays on the palm side from the head of the capitate to the bones around it, most of them to the scaphoid, lunate and triquetrum.',
            'Các dải của dây chằng tia cổ tay tỏa ra như tia ở mặt gan tay, từ chỏm xương cả tới các xương xung quanh, phần lớn tới xương thuyền, xương nguyệt và xương tháp.',
            ['wp-radiate-carpal-ligament', 'kh-midcarpal-joint', 'gray-intercarpal'], ['capitate', 'scaphoid', 'lunate', 'triquetrum']),
