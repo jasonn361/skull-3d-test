@@ -572,7 +572,10 @@ export const CHECKS = [
       const inkCheck = () => p.evaluate( async () => {
         const v = window.skullApp.viewer, R = v.renderer, ink = v.ink;
         const grab = () => { const g = ink.target, px = new Uint8Array( g.width * g.height * 4 ); R.readRenderTargetPixels( g, 0, 0, g.width, g.height, px ); return px; };
-        for ( let i = 0; i < 40 && ! v.together.facts().on; i ++ ) { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); }
+        // (at rest: a sheet of cartilage that bends with its bones in the spread is drawn on its own until it has stood
+        // still for a moment; where it lies exactly on a bone the two ways may then name the other of the two)
+        let looks = 0;
+        do { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); } while ( ++ looks < 40 && ( ! v.together.facts().on || ink.lastCalls > 4 ) );
         const RIM = 8, W = () => ink.target.width, H = () => ink.target.height;
         const compare = ( A, B ) => {
           const w = W(), h = H(), out = { inside: 0, rim: 0, at: [] };
