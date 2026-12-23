@@ -2188,7 +2188,7 @@ export class Viewer {
   // model nothing is worked out and nothing sets off. Whatever aims the spread itself (another pick, "Put back", a Play)
   // ends this (_apartAim). Called at the end of every turn, and at rest for what else changed the view.
   // _turn: { id, eye: the view it is made for, seen: the parts drawn (_shownSeq), g: its steps, busy: a turn of them is on
-  // its way, go: they are done and the parts are to set off, timer }
+  // its way, still: they wait until the view stands still to the eye, go: they are done and the parts are to set off, timer }
   _turnSoon() {
     const a = this._ap;
     if ( this.testing || this.suspended || ! this.level || ! this._apartFollows() ) { this._turnOff(); return; }
@@ -2196,7 +2196,7 @@ export class Viewer {
     if ( W.eyeOf( dir, a.eye ) === a.eye || ( l && l.seen === seen && W.eyeOf( dir, l.eye ) === l.eye ) ) { this._turnOff(); return; }
     if ( t && t.id === a.id && t.seen === seen && W.eyeOf( dir, t.eye ) === t.eye ) { if ( t.go ) this._turnDue( t ); else this._turnNext( t ); return; }
     this._turnOff();
-    this._turn = { id: a.id, eye: W.eyeOf( dir, null ), seen, g: null, busy: false, go: false, timer: 0 };
+    this._turn = { id: a.id, eye: W.eyeOf( dir, null ), seen, g: null, busy: false, still: false, go: false, timer: 0 };
     this._turn.g = this._turnSteps( this._turn, W, dir );
     this._turnNext( this._turn );
   }
@@ -2211,7 +2211,8 @@ export class Viewer {
   // its work as steps; true: the parts have to go aside for that view, and the plan is there
   *_turnSteps( t, W, dir ) {
     if ( ( yield* W.coveredSteps( ...this._coverArgs( dir ) ) ) <= this._coverMost() ) return false;
-    if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) { W.solid( k ); yield; } // (as _apartTargets has it)
+    // (one layer: a step of its planner can take as long as three frames, so it waits for the end of the glide)
+    if ( ! ( W.R.front > 0 ) ) { t.still = true; yield; for ( const k of W.missing() ) { W.solid( k ); yield; } }
     W.look( dir ); t.eye = W.eye;
     yield* W.plannedSteps( t.id );
     return true;
@@ -2221,7 +2222,8 @@ export class Viewer {
     if ( t.busy ) return;
     t.busy = true;
     const work = () => { t.busy = false; this._turnWork( t ); };
-    if ( this._raf ) ( this._drawnQ ||= [] ).push( work ); else setTimeout( work, 0 );
+    if ( t.still && this._gliding ) setTimeout( work, 30 );
+    else if ( this._raf ) ( this._drawnQ ||= [] ).push( work ); else setTimeout( work, 0 );
   }
   get _fingerOn() { return !! this._held && ! this._held.end; }
   _turnWork( t ) {
@@ -2229,6 +2231,7 @@ export class Viewer {
     const t0 = performance.now(), ms = this._raf ? this._spareMs() : PLAN_SLICE_MS;
     try {
       do {
+        if ( t.still && this._gliding ) break;
         const r = t.g.next();
         if ( ! r.done ) continue;
         if ( r.value ) { t.go = true; this._turnDue( t ); }
