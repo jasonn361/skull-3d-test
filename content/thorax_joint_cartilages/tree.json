@@ -1,0 +1,94 @@
+{
+ "version": 2,
+ "section": {
+  "id": "thorax_joint_cartilages"
+ },
+ "label": {
+  "vi": "Sụn khớp lồng ngực",
+  "en": "Joint cartilage of the ribcage"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_thoracic_cage",
+   "label": {
+    "vi": "Khung xương lồng ngực",
+    "en": "Thoracic cage"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_sternocostal",
+       "label": {
+        "vi": "Khớp ức – sườn",
+        "en": "Sternocostal joints"
+       },
+       "join": true,
+       "children": [
+        "cart.costal_notches"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_costovertebral",
+       "label": {
+        "vi": "Khớp sườn – đốt sống",
+        "en": "Costovertebral joint"
+       },
+       "join": true,
+       "children": [
+        "cart.heads_of_ribs"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_costotransverse",
+       "label": {
+        "vi": "Khớp sườn – mỏm ngang",
+        "en": "Costotransverse joint"
+       },
+       "join": true,
+       "children": [
+        "cart.tubercles_of_ribs"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_shoulder",
+   "label": {
+    "vi": "Vai",
+    "en": "Shoulder"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_sternoclavicular",
+       "label": {
+        "vi": "Khớp ức – đòn",
+        "en": "Sternoclavicular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.clavicular_notch"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

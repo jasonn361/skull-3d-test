@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "pack": "thorax_joint_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.cart.heads_of_ribs.rib_1",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_2",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_2",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_3",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_3",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_4",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_4",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_5",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_6",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_7",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_7",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_8",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_8",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_9",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_9",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_10",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_11",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_11",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.heads_of_ribs.rib_12",
+   "type": "covers",
+   "a": "cart.heads_of_ribs",
+   "b": "rib_12",
+   "depth": "core",
+   "fact": "f.cart.heads_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_1",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_1",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_2",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_2",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_3",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_3",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_4",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_4",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_5",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_5",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_6",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_6",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_7",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_7",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_8",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_8",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_9",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_9",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.tubercles_of_ribs.rib_10",
+   "type": "covers",
+   "a": "cart.tubercles_of_ribs",
+   "b": "rib_10",
+   "depth": "core",
+   "fact": "f.cart.tubercles_of_ribs.o"
+  },
+  {
+   "id": "r.cart.costal_notches.manubrium.costal_notches",
+   "type": "covers",
+   "a": "cart.costal_notches",
+   "b": "manubrium.costal_notches",
+   "depth": "core",
+   "fact": "f.cart.costal_notches.o"
+  },
+  {
+   "id": "r.cart.costal_notches.sternum_body.costal_notches",
+   "type": "covers",
+   "a": "cart.costal_notches",
+   "b": "sternum_body.costal_notches",
+   "depth": "core",
+   "fact": "f.cart.costal_notches.o"
+  },
+  {
+   "id": "r.cart.clavicular_notch.manubrium.clavicular_notch",
+   "type": "covers",
+   "a": "cart.clavicular_notch",
+   "b": "manubrium.clavicular_notch",
+   "depth": "core",
+   "fact": "f.cart.clavicular_notch.o"
+  }
+ ],
+ "notes": []
+}

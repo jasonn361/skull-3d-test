@@ -85,7 +85,7 @@ import knee_data as _knee
 TREE['knee'][0][3].extend(_knee.KNEE)
 NEW.update(_knee.NEW)
 HOME = {m: region for region, groups in TREE.items() for g in groups for m in g[3]}
-from tones import tone
+from tones import classes, dress
 CODED = ['#5FA88A', '#4E9A7C', '#73B79A', '#3F8C70', '#86C2A8', '#2F7F62']
 
 report = read(f'models/{MID}/build_report.json')
@@ -132,9 +132,9 @@ for i, p in enumerate(report['parts']):
         entities.append({'id': eid, 'layer': 'ligament', 'names': {'vi': vi, 'en': en, **({'vi_alt': alt} if alt else {})},
                          'vi_status': 'checked' if checked else 'draft'})
     group = next(gi for gi, (r, gs) in enumerate(TREE.items()) for g in gs if name in g[3])
-    parts.append({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': 'R', 'en': en[0].upper() + en[1:], 'vi': vi[0].upper() + vi[1:],
-                  'color': CODED[(group * 2 + i) % len(CODED)], 'natural': tone(pid), 'material': 'ligament',
-                  'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']})
+    parts.append(dress({'id': pid, 'class': 'ligament', 'layer': 'ligament', 'side': 'R', 'en': en[0].upper() + en[1:], 'vi': vi[0].upper() + vi[1:],
+                  'color': CODED[(group * 2 + i) % len(CODED)], 'natural': None, 'material': 'ligament',
+                  'source_object': ', '.join(p['source_objects']), 'triangles': p['triangles'], 'bbox': p['bbox'], 'center': p['center']}))
     # the card: the lower limb's cross-checked facts behind this ligament's relation rows
     seen, core, extra = set(), [], []
     for r in leg_rel:
@@ -181,7 +181,7 @@ manifest = {
     'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
     'orientation': leg_man['orientation'], 'bbox': lv['full']['bbox'],
     'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
-    'classes': {'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
+    'classes': classes(parts),
     'parts': parts, 'vertex_data': report.get('vertex_data'), 'licence': leg_man['licence'], 'source': report.get('source'),
     'landmarks': {'file': f'models/{MID}/landmarks.json', 'count': 0},
 }

@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "vertebral_column_joint_cartilages",
+ "section": "vertebral_column_joint_cartilages",
+ "label": {
+  "vi": "Sụn khớp cột sống",
+  "en": "Joint cartilage of the vertebral column"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/vertebral_column_joint_cartilages/manifest.json",
+  "landmarks": "models/vertebral_column_joint_cartilages/landmarks.json",
+  "regions": "models/vertebral_column_joint_cartilages/landmark_regions.json"
+ },
+ "vi_draft": true
+}

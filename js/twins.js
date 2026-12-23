@@ -118,6 +118,9 @@ export function installTwins( feature ) {
     if ( key === current ) return;
     clear();
     current = key;
+    // every bone that is painted: the picked one, its other side, and the other bones of a joint's card (the cartilage on them goes see-through)
+    const painted = ( id ) => [ mirrorOf( id ), ...( id === sel ? twinsOf( id ) : [] ) ].map( ( twin ) => twin?.part );
+    viewer.setBare?.( on ? [ display.part, ...display.ids.flatMap( painted ) ].filter( Boolean ) : [] );
     if ( ! on ) { viewer.requestRender?.(); return; }
     // the bone's landmarks on its other side: the selected one as selected, the rest as the bone's own
     const selMirror = sel && mirrorOf( sel );

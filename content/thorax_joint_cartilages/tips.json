@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "about": "memory tips made from the checked facts (tools/cartilage/data_joints_thorax.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "cart.heads_of_ribs": [
+   "tma-synovial-joint",
+   "kh-costovertebral-joints",
+   "gray-costovertebral",
+   "physiopedia-costovertebral-joints",
+   "kh-sternocostal-joints",
+   "gray-sternocostal",
+   "wp-sternocostal-joints",
+   "tma-sternoclavicular-joint",
+   "wp-sternoclavicular-joint",
+   "tyh-dai-cuong-khop"
+  ],
+  "cart.tubercles_of_ribs": [
+   "tma-synovial-joint",
+   "kh-costovertebral-joints",
+   "gray-costovertebral",
+   "physiopedia-costovertebral-joints",
+   "kh-sternocostal-joints",
+   "gray-sternocostal",
+   "wp-sternocostal-joints",
+   "tma-sternoclavicular-joint",
+   "wp-sternoclavicular-joint",
+   "tyh-dai-cuong-khop"
+  ],
+  "cart.costal_notches": [
+   "tma-synovial-joint",
+   "kh-costovertebral-joints",
+   "gray-costovertebral",
+   "physiopedia-costovertebral-joints",
+   "kh-sternocostal-joints",
+   "gray-sternocostal",
+   "wp-sternocostal-joints",
+   "tma-sternoclavicular-joint",
+   "wp-sternoclavicular-joint",
+   "tyh-dai-cuong-khop"
+  ],
+  "cart.clavicular_notch": [
+   "tma-synovial-joint",
+   "kh-costovertebral-joints",
+   "gray-costovertebral",
+   "physiopedia-costovertebral-joints",
+   "kh-sternocostal-joints",
+   "gray-sternocostal",
+   "wp-sternocostal-joints",
+   "tma-sternoclavicular-joint",
+   "wp-sternoclavicular-joint",
+   "tyh-dai-cuong-khop"
+  ]
+ }
+}

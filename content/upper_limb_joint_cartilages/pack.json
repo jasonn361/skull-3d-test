@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "upper_limb_joint_cartilages",
+ "section": "upper_limb_joint_cartilages",
+ "label": {
+  "vi": "Sụn khớp chi trên",
+  "en": "Joint cartilage of the upper limb"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/upper_limb_joint_cartilages/manifest.json",
+  "landmarks": "models/upper_limb_joint_cartilages/landmarks.json",
+  "regions": "models/upper_limb_joint_cartilages/landmark_regions.json"
+ },
+ "vi_draft": true
+}

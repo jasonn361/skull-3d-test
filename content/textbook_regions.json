@@ -628,6 +628,119 @@
     "muscle.superficial_transverse_perineal"
    ]
   },
+  "nose_cartilages": {
+   "region": "skull",
+   "layer": "cartilage",
+   "textbook": "VTT chương 8 Hệ hô hấp, 8.2.1.1.1 Các sụn mũi (trang 182) và Hình 8.3 Các sụn mũi (trang 183); Y Hà Nội bài 16 Mũi, 1.1 Mũi ngoài (khung sụn); TA98 A06.1.01.006 cartilagines nasi",
+   "parts": [
+    "nose.septal_cartilage",
+    "nose.lateral_cartilage",
+    "nose.major_alar_cartilage"
+   ]
+  },
+  "lower_limb_joint_cartilages": {
+   "region": "lower_limb",
+   "layer": "ligament",
+   "textbook": "VTT chương 5 Chi dưới, 5.2.1.8 Khớp hông, 5.2.1.9 Khớp gối, 5.2.1.10 Khớp chày mác, 5.2.1.11 Các khớp bàn chân (trang 108 đến 111): mỗi khớp tả \"Mặt khớp\" trước, rồi \"Phương tiện nối khớp\"",
+   "parts": [
+    "cart.acetabulum",
+    "cart.femoral_head",
+    "cart.femoral_condyles",
+    "cart.tibial_plateau",
+    "cart.patella",
+    "cart.fibular_facet_of_tibia",
+    "cart.head_of_fibula",
+    "cart.distal_tibia",
+    "cart.lateral_malleolus",
+    "cart.trochlea_of_talus",
+    "cart.subtalar",
+    "cart.talocalcaneonavicular",
+    "cart.calcaneocuboid",
+    "cart.cuneonavicular",
+    "cart.intercuneiform",
+    "cart.cuneocuboid",
+    "cart.tarsometatarsal",
+    "cart.intermetatarsal",
+    "cart.metatarsophalangeal",
+    "cart.interphalangeal_foot"
+   ]
+  },
+  "upper_limb_joint_cartilages": {
+   "region": "upper_limb",
+   "layer": "ligament",
+   "textbook": "VTT chương 4 Chi trên, 4.2.1.7 Khớp vai, 4.2.1.8 Khớp khuỷu, 4.2.1.9 Khớp quay - trụ dưới, 4.2.1.10 Khớp quay - cổ tay (trang 80 đến 83): mỗi khớp tả \"Mặt khớp\" trước, rồi \"Phương tiện nối khớp\"",
+   "parts": [
+    "cart.sternal_end_of_clavicle",
+    "cart.acromioclavicular",
+    "cart.head_of_humerus",
+    "cart.glenoid_cavity",
+    "cart.distal_humerus",
+    "cart.proximal_ulna",
+    "cart.head_of_radius",
+    "cart.head_of_ulna",
+    "cart.ulnar_notch_of_radius",
+    "cart.carpal_surface_of_radius",
+    "cart.proximal_carpal_row",
+    "cart.intercarpal",
+    "cart.carpometacarpal",
+    "cart.intermetacarpal",
+    "cart.metacarpophalangeal",
+    "cart.interphalangeal_hand"
+   ]
+  },
+  "ear_cartilages": {
+   "region": "skull",
+   "layer": "cartilage",
+   "textbook": "VTT chương 6, 6.2.2.1 Tai ngoài > 6.2.2.1.1 Loa tai (trang 143); Y Hà Nội bài 15 Tai, 1.1 Loa tai; TA98 A15.3.01.004 cartilago auriculae",
+   "parts": [
+    "ear.auricular_cartilage"
+   ]
+  },
+  "skull_joint_cartilages": {
+   "region": "skull",
+   "layer": "ligament",
+   "textbook": "VTT chương 2 Đầu mặt cổ, 2.2.2 Khớp thái dương hàm (trang 26 và 27): \"Mặt khớp\" trước, rồi \"Phương tiện nối khớp\"; khớp đội – chẩm theo Terminologia Anatomica",
+   "parts": [
+    "cart.mandibular_fossa",
+    "cart.head_of_mandible",
+    "cart.occipital_condyle"
+   ]
+  },
+  "pelvis_joint_cartilages": {
+   "region": "pelvis",
+   "layer": "ligament",
+   "textbook": "VTT chương 3, 3.2.2 Khớp của thân (trang 56) gọi tên khớp mu và khớp cùng chậu; trong mỗi khớp, mặt khớp đứng trước phương tiện nối khớp như ở các khớp khác",
+   "parts": [
+    "cart.auricular_surface_of_sacrum",
+    "cart.auricular_surface_of_hip_bone",
+    "cart.symphysial_surface"
+   ]
+  },
+  "vertebral_column_joint_cartilages": {
+   "region": "vertebral_column",
+   "layer": "ligament",
+   "textbook": "VTT chương 3, 3.2.2 Khớp của thân (trang 56): khớp giữa các mỏm khớp là khớp động; khớp giữa xương sườn với đốt sống được gọi tên ở cùng mục; khớp đội – chẩm và các khớp đội – trục theo Terminologia Anatomica",
+   "parts": [
+    "cart.dens",
+    "cart.facet_for_dens",
+    "cart.superior_articular_surface_of_atlas",
+    "cart.lateral_atlanto_axial",
+    "cart.zygapophysial",
+    "cart.costal_facets",
+    "cart.transverse_costal_facets"
+   ]
+  },
+  "thorax_joint_cartilages": {
+   "region": "thorax",
+   "layer": "ligament",
+   "textbook": "VTT chương 3: xương sườn (trang 53, 54), xương ức với khuyết đòn và bảy khuyết sườn (trang 55), 3.2.2 Khớp của thân (trang 56) gọi tên khớp giữa xương sườn với xương ức và đốt sống",
+   "parts": [
+    "cart.heads_of_ribs",
+    "cart.tubercles_of_ribs",
+    "cart.costal_notches",
+    "cart.clavicular_notch"
+   ]
+  },
   "lower_limb_vessels": {
    "region": "lower_limb",
    "layer": "vessel",

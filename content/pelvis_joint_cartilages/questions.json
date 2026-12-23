@@ -1,0 +1,90 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "cart.auricular_surface_of_sacrum",
+   "depth": "core",
+   "id": "name_it.identity:cart.auricular_surface_of_sacrum",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "cart.auricular_surface_of_sacrum",
+    "lig.interpubic_disc",
+    "cart.symphysial_surface",
+    "cart.auricular_surface_of_hip_bone"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "cart.auricular_surface_of_sacrum",
+   "depth": "core",
+   "id": "point_it.identity:cart.auricular_surface_of_sacrum",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.auricular_surface_of_hip_bone",
+   "depth": "core",
+   "id": "name_it.identity:cart.auricular_surface_of_hip_bone",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "cart.auricular_surface_of_hip_bone",
+    "cart.symphysial_surface",
+    "cart.auricular_surface_of_sacrum",
+    "lig.interpubic_disc"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "cart.auricular_surface_of_hip_bone",
+   "depth": "core",
+   "id": "point_it.identity:cart.auricular_surface_of_hip_bone",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.symphysial_surface",
+   "depth": "core",
+   "id": "name_it.identity:cart.symphysial_surface",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "prompt": {
+    "vi": "Phần được tô sáng là phần nào?",
+    "en": "Which part is highlighted?"
+   },
+   "options": [
+    "cart.symphysial_surface",
+    "cart.auricular_surface_of_hip_bone",
+    "lig.interpubic_disc",
+    "cart.auricular_surface_of_sacrum"
+   ],
+   "by": "tools/cartilage"
+  },
+  {
+   "item": "cart.symphysial_surface",
+   "depth": "core",
+   "id": "point_it.identity:cart.symphysial_surface",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  }
+ ]
+}

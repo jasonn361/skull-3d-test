@@ -607,7 +607,8 @@ export class EdgeInk {
     if ( list.length < BATCH_FROM ) return;
     // (with a strand among the parts, the shaders that know one)
     const strands = list.some( ( m ) => m.userData.idMat.uniforms.uNum );
-    const mat = new THREE.ShaderMaterial( {
+    // (kept from batch to batch: a new one meant a new program at every layer switched on or off)
+    const mat = ( this._batchMats ||= {} )[ strands ] ||= new THREE.ShaderMaterial( {
       name: 'partid-batch',
       vertexShader: strands ? ID_VERT_BATCH_STRAND : ID_VERT_BATCH,
       fragmentShader: strands ? ID_FRAG_BATCH_STRAND : ID_FRAG_BATCH,
@@ -661,7 +662,7 @@ export class EdgeInk {
     this._batch = null;
     // (not after a lost context: deleting its buffers there only draws warnings)
     if ( B.restored === this.viewer.contextRestored && ! ( this.viewer.contextLost > this.viewer.contextRestored ) ) {
-      B.mesh.geometry.dispose(); B.mesh.material.dispose(); B.mesh.dispose();
+      B.mesh.geometry.dispose(); B.mesh.dispose();
     }
     this._idScene = null;
   }
@@ -875,6 +876,7 @@ export class EdgeInk {
     const strands = this.strandMaterial !== null && live.some( ( m ) => m.userData.idMat.uniforms.uNum );
     if ( strands ) this.strandMaterial.uniforms.uStrand.value = this.strandLines ? 1 : 0;
     this.mesh.material = strands ? this.strandMaterial : this.material;
+    if ( strands && ! this._plainAhead ) { this._plainAhead = true; this.viewer.ahead?.add( this.material, {}, true ); } // (needed once she switches the nerves and vessels off: js/ahead.js)
     this.lastStrands = strands;
     this._setMask( live, cam, w, h );
     alone.length = 0;

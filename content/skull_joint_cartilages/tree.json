@@ -1,0 +1,71 @@
+{
+ "version": 2,
+ "section": {
+  "id": "skull_joint_cartilages"
+ },
+ "label": {
+  "vi": "Sụn khớp vùng đầu",
+  "en": "Joint cartilage of the skull"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_neurocranium",
+   "label": {
+    "vi": "Sọ não",
+    "en": "Neurocranium"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_atlanto_occipital",
+       "label": {
+        "vi": "Khớp đội – chẩm",
+        "en": "Atlanto-occipital joint"
+       },
+       "join": true,
+       "children": [
+        "cart.occipital_condyle"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "region",
+   "id": "lg_facial_skeleton",
+   "label": {
+    "vi": "Sọ mặt",
+    "en": "Facial skeleton"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_temporomandibular",
+       "label": {
+        "vi": "Khớp thái dương – hàm dưới",
+        "en": "Temporomandibular joint"
+       },
+       "join": true,
+       "children": [
+        "cart.mandibular_fossa",
+        "cart.head_of_mandible"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

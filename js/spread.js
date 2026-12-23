@@ -329,6 +329,9 @@ for ( let x = - 1; x <= 1; x ++ ) for ( let y = - 1; y <= 1; y ++ ) for ( let z 
 //     rules: { gapMax: 0.03, ... },                          the region's own values of RULES
 //     soft: [ id, ... ],                                     the soft parts (muscles, ligaments, nerves, vessels) of
 //                                                            a view of several layers (rule front)
+//     riders: [ { id, c, min, max, on: id } ],               parts that lie on others and go where those go (the
+//                                                            sheets of joint cartilage, js/riders.js): no parts of
+//                                                            the world, but for the one a spread is around (around)
 //     homes: [ { parts: [ id, ... ], rules, side, midline } ] }  a view of several regions: the parts of
 //                                                            each, with that region's own rules, side and
 //                                                            midline (js/joined.js joinSpread)
@@ -431,6 +434,26 @@ export class SpreadWorld {
     this._gap = new Map();
     this._hanging = null;
     this._scene = null;
+    this.riders = new Map( ( Array.isArray( data.riders ) ? data.riders : [] ).map( ( r ) => [ r.id, r ] ) );
+    this._around = new Map();
+  }
+
+  // The world for a spread around the part id: this one, or when id is one of the riders, the same with that one in it
+  // as a soft part of its bone's region. It has its own plans and lists (kept, for the next time), the solids are shared.
+  around( id ) {
+    const r = this.riders.get( id );
+    if ( ! r ) return this;
+    let W = this._around.get( id );
+    if ( W ) return W;
+    W = Object.create( this );
+    W.parts = new Map( this.parts ).set( id, { id, c: r.c.slice(), min: r.min.slice(), max: r.max.slice(), R: 0.5 * len( sub( r.max, r.min ) ) } );
+    W.soft = new Set( this.soft ).add( id );
+    W._homeOf = new Map( this._homeOf ).set( id, this._homeOf.get( r.on ) );
+    for ( const k of [ '_plans', '_shelf', '_views', '_hidden', '_walls', '_home', '_near', '_con', '_hits', '_gap' ] ) W[ k ] = new Map();
+    W._all = W._hanging = W._scene = null;
+    W.riders = new Map(); // (it is the world around this one)
+    this._around.set( id, W );
+    return W;
   }
 
   // the region the part comes from (see homes), and the rules that hold around it

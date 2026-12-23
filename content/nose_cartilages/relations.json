@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "pack": "nose_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.nose.septal_cartilage.ethmoid_bone.perpendicular_plate",
+   "type": "attaches_to",
+   "a": "nose.septal_cartilage",
+   "b": "ethmoid_bone.perpendicular_plate",
+   "depth": "core",
+   "fact": "f.nose.septal_cartilage.bones"
+  },
+  {
+   "id": "r.nose.septal_cartilage.vomer",
+   "type": "attaches_to",
+   "a": "nose.septal_cartilage",
+   "b": "vomer",
+   "depth": "core",
+   "fact": "f.nose.septal_cartilage.bones"
+  },
+  {
+   "id": "r.nose.septal_cartilage.maxilla.palatine_process",
+   "type": "attaches_to",
+   "a": "nose.septal_cartilage",
+   "b": "maxilla.palatine_process",
+   "depth": "core",
+   "fact": "f.nose.septal_cartilage.bones"
+  },
+  {
+   "id": "r.nose.septal_cartilage.nasal_bone",
+   "type": "attaches_to",
+   "a": "nose.septal_cartilage",
+   "b": "nasal_bone",
+   "depth": "core",
+   "fact": "f.nose.septal_cartilage.dorsum"
+  },
+  {
+   "id": "r.nose.septal_cartilage.nose.major_alar_cartilage.medial_crus",
+   "type": "attaches_to",
+   "a": "nose.septal_cartilage",
+   "b": "nose.major_alar_cartilage.medial_crus",
+   "depth": "core",
+   "fact": "f.nose.septal_cartilage.cartilages"
+  },
+  {
+   "id": "r.nose.lateral_cartilage.nasal_bone",
+   "type": "attaches_to",
+   "a": "nose.lateral_cartilage",
+   "b": "nasal_bone",
+   "depth": "core",
+   "fact": "f.nose.lateral_cartilage.borders"
+  },
+  {
+   "id": "r.nose.lateral_cartilage.maxilla.frontal_process",
+   "type": "attaches_to",
+   "a": "nose.lateral_cartilage",
+   "b": "maxilla.frontal_process",
+   "depth": "core",
+   "fact": "f.nose.lateral_cartilage.borders"
+  },
+  {
+   "id": "r.nose.lateral_cartilage.nose.septal_cartilage",
+   "type": "attaches_to",
+   "a": "nose.lateral_cartilage",
+   "b": "nose.septal_cartilage",
+   "depth": "core",
+   "fact": "f.nose.lateral_cartilage.borders"
+  },
+  {
+   "id": "r.nose.major_alar_cartilage.nose.lateral_cartilage",
+   "type": "attaches_to",
+   "a": "nose.major_alar_cartilage",
+   "b": "nose.lateral_cartilage",
+   "depth": "core",
+   "fact": "f.nose.major_alar_cartilage.ties"
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,382 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0), and on the manubrium the app's own landmark of the clavicular notches; the shell on them is made by tools/cartilage/articular.py",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/thorax_joint_cartilages/cartilages_low.glb",
+   "triangles": 5758,
+   "vertices": 3039,
+   "bytes": 227856,
+   "bbox": {
+    "min": [
+     -0.039193,
+     1.139947,
+     -0.086124
+    ],
+    "max": [
+     0.039193,
+     1.446433,
+     0.110673
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/thorax_joint_cartilages/cartilages_medium.glb",
+   "triangles": 12982,
+   "vertices": 6647,
+   "bytes": 487728,
+   "bbox": {
+    "min": [
+     -0.039218,
+     1.13995,
+     -0.086479
+    ],
+    "max": [
+     0.039218,
+     1.446433,
+     0.110656
+    ]
+   }
+  },
+  "full": {
+   "file": "models/thorax_joint_cartilages/cartilages_full.glb",
+   "triangles": 20870,
+   "vertices": 10591,
+   "bytes": 771736,
+   "bbox": {
+    "min": [
+     -0.039355,
+     1.13995,
+     -0.086192
+    ],
+    "max": [
+     0.039355,
+     1.446433,
+     0.110688
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.heads_of_ribs_r",
+   "source_objects": [
+    "rib_10_r",
+    "rib_11_r",
+    "rib_12_r",
+    "rib_1_r",
+    "rib_2_r",
+    "rib_3_r",
+    "rib_4_r",
+    "rib_5_r",
+    "rib_6_r",
+    "rib_7_r",
+    "rib_8_r",
+    "rib_9_r"
+   ],
+   "triangles": {
+    "low": 1440,
+    "medium": 3200,
+    "full": 5098
+   },
+   "vertices": {
+    "low": 764,
+    "medium": 1642,
+    "full": 2591
+   },
+   "bbox": {
+    "min": [
+     -0.024664,
+     1.13995,
+     -0.070082
+    ],
+    "max": [
+     -0.014883,
+     1.442299,
+     -0.019927
+    ]
+   },
+   "center": [
+    -0.019773,
+    1.291125,
+    -0.045005
+   ]
+  },
+  {
+   "id": "cart.tubercles_of_ribs_r",
+   "source_objects": [
+    "rib_10_r",
+    "rib_1_r",
+    "rib_2_r",
+    "rib_3_r",
+    "rib_4_r",
+    "rib_5_r",
+    "rib_6_r",
+    "rib_7_r",
+    "rib_8_r",
+    "rib_9_r"
+   ],
+   "triangles": {
+    "low": 620,
+    "medium": 1382,
+    "full": 2102
+   },
+   "vertices": {
+    "low": 330,
+    "medium": 711,
+    "full": 1071
+   },
+   "bbox": {
+    "min": [
+     -0.039355,
+     1.204325,
+     -0.086192
+    ],
+    "max": [
+     -0.028646,
+     1.446433,
+     -0.031022
+    ]
+   },
+   "center": [
+    -0.034,
+    1.325379,
+    -0.058607
+   ]
+  },
+  {
+   "id": "cart.costal_notches_r",
+   "source_objects": [
+    "manubrium",
+    "sternum_body"
+   ],
+   "triangles": {
+    "low": 722,
+    "medium": 1770,
+    "full": 2842
+   },
+   "vertices": {
+    "low": 375,
+    "medium": 899,
+    "full": 1435
+   },
+   "bbox": {
+    "min": [
+     -0.024461,
+     1.240015,
+     0.071294
+    ],
+    "max": [
+     -0.008092,
+     1.358587,
+     0.110688
+    ]
+   },
+   "center": [
+    -0.016276,
+    1.299301,
+    0.090991
+   ]
+  },
+  {
+   "id": "cart.clavicular_notch_r",
+   "source_objects": [
+    "manubrium"
+   ],
+   "triangles": {
+    "low": 98,
+    "medium": 248,
+    "full": 446
+   },
+   "vertices": {
+    "low": 51,
+    "medium": 126,
+    "full": 225
+   },
+   "bbox": {
+    "min": [
+     -0.024302,
+     1.388158,
+     0.03392
+    ],
+    "max": [
+     -0.012674,
+     1.399534,
+     0.044904
+    ]
+   },
+   "center": [
+    -0.018488,
+    1.393846,
+    0.039412
+   ]
+  },
+  {
+   "id": "cart.heads_of_ribs_l",
+   "source_objects": [
+    "rib_10_l",
+    "rib_11_l",
+    "rib_12_l",
+    "rib_1_l",
+    "rib_2_l",
+    "rib_3_l",
+    "rib_4_l",
+    "rib_5_l",
+    "rib_6_l",
+    "rib_7_l",
+    "rib_8_l",
+    "rib_9_l"
+   ],
+   "triangles": {
+    "low": 1430,
+    "medium": 3026,
+    "full": 5004
+   },
+   "vertices": {
+    "low": 759,
+    "medium": 1555,
+    "full": 2544
+   },
+   "bbox": {
+    "min": [
+     0.015023,
+     1.13995,
+     -0.070082
+    ],
+    "max": [
+     0.024664,
+     1.442299,
+     -0.019927
+    ]
+   },
+   "center": [
+    0.019843,
+    1.291125,
+    -0.045005
+   ]
+  },
+  {
+   "id": "cart.tubercles_of_ribs_l",
+   "source_objects": [
+    "rib_10_l",
+    "rib_1_l",
+    "rib_2_l",
+    "rib_3_l",
+    "rib_4_l",
+    "rib_5_l",
+    "rib_6_l",
+    "rib_7_l",
+    "rib_8_l",
+    "rib_9_l"
+   ],
+   "triangles": {
+    "low": 610,
+    "medium": 1300,
+    "full": 2042
+   },
+   "vertices": {
+    "low": 325,
+    "medium": 670,
+    "full": 1041
+   },
+   "bbox": {
+    "min": [
+     0.028646,
+     1.204325,
+     -0.086192
+    ],
+    "max": [
+     0.039355,
+     1.446433,
+     -0.031022
+    ]
+   },
+   "center": [
+    0.034,
+    1.325379,
+    -0.058607
+   ]
+  },
+  {
+   "id": "cart.costal_notches_l",
+   "source_objects": [
+    "manubrium",
+    "sternum_body"
+   ],
+   "triangles": {
+    "low": 738,
+    "medium": 1784,
+    "full": 2916
+   },
+   "vertices": {
+    "low": 383,
+    "medium": 906,
+    "full": 1472
+   },
+   "bbox": {
+    "min": [
+     0.008092,
+     1.240015,
+     0.071116
+    ],
+    "max": [
+     0.024461,
+     1.358671,
+     0.110688
+    ]
+   },
+   "center": [
+    0.016276,
+    1.299343,
+    0.090902
+   ]
+  },
+  {
+   "id": "cart.clavicular_notch_l",
+   "source_objects": [
+    "manubrium"
+   ],
+   "triangles": {
+    "low": 100,
+    "medium": 272,
+    "full": 420
+   },
+   "vertices": {
+    "low": 52,
+    "medium": 138,
+    "full": 212
+   },
+   "bbox": {
+    "min": [
+     0.012395,
+     1.388782,
+     0.033912
+    ],
+    "max": [
+     0.023925,
+     1.3995,
+     0.044691
+    ]
+   },
+   "center": [
+    0.01816,
+    1.394141,
+    0.039301
+   ]
+  }
+ ]
+}

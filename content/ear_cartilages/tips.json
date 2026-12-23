@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "about": "memory tips made from the checked facts (tools/cartilage/data_ear.py); \"checked\": the sources looked at where none was found",
+ "parts": {
+  "ear.auricular_cartilage": {
+   "names": {
+    "vi": "sụn loa tai",
+    "vi_alt": [
+     "sụn vành tai"
+    ],
+    "en": "auricular cartilage"
+   },
+   "no_rule_line": false,
+   "tips": [
+    {
+     "id": "ear.auricular_cartilage.t1",
+     "subject": "ear.auricular_cartilage",
+     "kind": "name",
+     "rating": "clean",
+     "langs": [
+      "vi",
+      "en"
+     ],
+     "origin": {
+      "type": "name-meaning",
+      "label": "Nghĩa của tên",
+      "sources": [
+       {
+        "ref": "tyh-tai"
+       },
+       {
+        "ref": "gray1918-external-ear"
+       },
+       {
+        "ref": "kenhub-outer-ear"
+       }
+      ],
+      "wording_copied": false
+     },
+     "text": {
+      "vi": "Bóp thử tai mình: chỗ nào cứng và bật lại là có sụn chun, chỗ mềm là dái tai, không có sụn. “Đối” nghĩa là đối diện: gờ đối nhĩ luân đối diện gờ nhĩ luân, gờ đối bình đối diện bình tai.",
+      "en": "Bend your own ear: what is firm and springs back has elastic cartilage; the soft lobule has none. “Anti-” means opposite: the antihelix lies opposite the helix, the antitragus opposite the tragus."
+     },
+     "why": {
+      "vi": "Sụn chun uốn cong được rồi trở về hình cũ; hai cặp tên đối nhau chỉ hai cặp gờ đối nhau.",
+      "en": "Elastic cartilage bends and returns to its shape; the two pairs of names are the two pairs of facing ridges."
+     },
+     "refers_to": [
+      "f.ear.auricular_cartilage.identity",
+      "f.ear.auricular_cartilage.lobule",
+      "f.ear.auricular_cartilage.ridges",
+      "ear.auricular_cartilage"
+     ],
+     "checked": {
+      "vi_reader": null,
+      "status": "checked"
+     }
+    }
+   ]
+  }
+ },
+ "checked": {}
+}

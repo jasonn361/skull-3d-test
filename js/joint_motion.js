@@ -6,10 +6,11 @@
 // the muscles that do the movement shorten and the opposite ones are stretched, where the view has muscles).
 // Selecting another part, another landmark or another level puts everything back at rest.
 import { MuscleMotion } from './muscle_motion.js';
+import { MuscleDrape } from './muscle_drape.js';
 import { getLang, t, textIn } from './i18n.js';
 import * as THREE from 'three';
 
-const PERIOD_MS = 2600;
+const PERIOD_MS = 2600, LEAD_MS = 900; // (as in js/motion_ui.js)
 const URL_ = new URL( '../content/joints.json', import.meta.url ).href;
 
 function element( tag, className, text ) {
@@ -29,8 +30,11 @@ export class JointMotion extends MuscleMotion {
       .sort( ( a, b ) => ( data.joints[ a.joint ].order || 0 ) - ( data.joints[ b.joint ].order || 0 ) );
     const on = new Set( this.motions.map( ( m ) => m.id ) );
     const off = new Set( this.motions.map( ( m ) => m.opposite ).filter( Boolean ) );
-    for ( const [ id, list ] of Object.entries( data.muscles || {} ) ) {
+    // the muscles whose own movement it is and those that help with it, as in a muscle's own Play (one with both a movement and
+    // its opposite, the interossei on either side of a finger, does it)
+    for ( const id of new Set( [ data.muscles, data.helps ].flatMap( ( l ) => Object.keys( l || {} ) ) ) ) {
       if ( ! viewer.parts.has( id ) ) continue;
+      const list = [ ...( data.muscles?.[ id ] || [] ), ...( data.helps?.[ id ] || [] ) ];
       if ( list.some( ( m ) => on.has( m ) ) ) this.shortening.add( id );
       else if ( list.some( ( m ) => off.has( m ) ) ) this.stretched.add( id );
     }
@@ -52,16 +56,23 @@ export function mountJointMotion( viewer, app ) {
     asked = true;
     fetch( URL_, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( d ) => {
       if ( ! d ) return;
-      data = d;
-      // the muscles of the view, where it has them (their motion ids are this file's). A view of several soft layers or
-      // regions has a file for each of them (js/mix.js; the skull's own muscles come in two, the head's and the neck's):
-      // all of them, as js/motion_ui.js takes them, a later file's entry for a muscle over an earlier one's.
+      // what the view's files say of its muscles, where it has them (their motion ids are this file's). A view of several
+      // soft layers or regions has a file for each of them (js/mix.js; the skull's own muscles come in two, the head's and
+      // the neck's): all of them, as js/motion_ui.js takes them, a later file's entry over an earlier one's.
       // (2026-12-22: the list was asked for as one address, which there is not, so in those views a joint moved its
       // bones and no muscle shortened or was stretched)
+      // (2026-12-23: all they say but their copies of the joints and movements, not the muscles' own movements alone. Who helps
+      // was left out, so no muscle turned red when the shoulder's button raised the arm; and which bones carry a muscle and
+      // which muscles pull on one another, so its biceps went 13 cm astray, though the deltoid's own Play moved it well)
       const urls = [].concat( app.section?.motionsUrl || [] );
       Promise.all( urls.map( ( u ) => fetch( u, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).catch( () => null ) ) ).then( ( list ) => {
-        const muscles = Object.assign( {}, ...list.map( ( m ) => m?.muscles ) );
-        if ( Object.keys( muscles ).length ) data.muscles = muscles;
+        const own = new Set( Object.keys( d ) );
+        for ( const m of list ) for ( const [ k, v ] of Object.entries( m || {} ) ) {
+          if ( ! own.has( k ) && v && typeof v === 'object' && ! Array.isArray( v ) ) d[ k ] = { ...d[ k ], ...v };
+        }
+        // (only now: a movement played before its muscles' files are there would leave them on the wrong bones, also for their
+        // own Plays: the bones that carry a muscle are looked up once)
+        data = d;
         then?.();
       } );
     } ).catch( () => {} );
@@ -87,10 +98,25 @@ export function mountJointMotion( viewer, app ) {
     return ( here.length ? here : all ).filter( ( [ , j ] ) => j.bones.some( ( b ) => viewer.parts.has( b ) ) );
   };
 
+  // (2026-12-23) the shoulder girdle's movements have shapes worked out for the broad muscles over it, as some muscles' Plays do
+  // (motions.json "drape", here by the movement's id; js/muscle_drape.js): lifted, its blade came through the latissimus dorsi
+  const shapes = new Map();
+  const drape = ( m ) => {
+    const own = m.motions.filter( ( x ) => x.kind !== 'follow' ), url = own.length === 1 && data.drape?.[ own[ 0 ].id ];
+    if ( ! url ) return;
+    let d = shapes.get( url );
+    if ( ! d ) {
+      shapes.set( url, d = { it: null, ready: null } );
+      d.ready = fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( j ) => { if ( j ) d.it = new MuscleDrape( j ); } ).catch( () => { shapes.delete( url ); } );
+    }
+    if ( d.it ) m.drape = d.it;
+    else d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } );
+  };
+
   const start = ( key, ids ) => {
     if ( ! motion || playing !== key ) {
       stop();
-      motion = new JointMotion( viewer, data, ids );
+      drape( motion = new JointMotion( viewer, data, ids ) );
       playing = key;
       if ( viewer.apart?.on ) viewer.setApart( false, 0 );
       const own = motion.motions.filter( ( m ) => m.kind !== 'follow' ), f = own[ 0 ]?.frame; // (the kneecap goes along with the knee)
@@ -148,10 +174,23 @@ export function mountJointMotion( viewer, app ) {
       const key = cardId + '|' + entry.part + '|' + kind;
       if ( current === kind && raf ) { pause(); return; }
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; }
-      const m = start( key, groups.get( kind ) );
+      const fresh = ! motion || playing !== key, m = start( key, groups.get( kind ) );
       current = kind;
-      const t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+      // (2026-12-23) one that starts away from rest (the bent knee is straightened) goes there first, not in one jump, as the
+      // muscles' Plays do (js/motion_ui.js)
+      if ( fresh && m.motions.some( ( x ) => x.from ) ) m.lead = 0;
+      let led = null;
+      let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
       const step = ( now ) => {
+        if ( m.lead < 1 ) {
+          led ??= now - ( 0.5 - Math.sin( Math.asin( 1 - 2 * m.lead ) / 3 ) ) * LEAD_MS; // (paused half way there: on from there)
+          const q = Math.min( 1, ( now - led ) / LEAD_MS );
+          m.lead = q * q * ( 3 - 2 * q );
+          m.set( 0 );
+          range.value = '0'; t0 = now;
+          raf = requestAnimationFrame( step );
+          return;
+        }
         const k = ( ( now - t0 ) % PERIOD_MS ) / PERIOD_MS;
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k );
         m.set( u );
@@ -178,7 +217,9 @@ export function mountJointMotion( viewer, app ) {
     range.addEventListener( 'input', () => {
       if ( ! current ) current = groups.keys().next().value;
       pause();
-      start( cardId + '|' + entry.part + '|' + current, groups.get( current ) ).set( + range.value );
+      const m = start( cardId + '|' + entry.part + '|' + current, groups.get( current ) );
+      m.lead = 1;
+      m.set( + range.value );
       mark();
     } );
     box.append( list, range );
@@ -190,7 +231,7 @@ export function mountJointMotion( viewer, app ) {
       if ( ! data ) return false;
       const list = ( Array.isArray( ids ) ? ids : [ ids ] ).flatMap( ( id ) => data.sets?.[ id ]?.motions || [ id ] );
       stop();
-      motion = new JointMotion( viewer, data, list );
+      drape( motion = new JointMotion( viewer, data, list ) );
       playing = 'hold';
       motion.set( at );
       return motion.motions.length;

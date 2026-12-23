@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "item_names": {},
+ "questions": [
+  {
+   "item": "cart.dens",
+   "depth": "core",
+   "id": "name_it.identity:cart.dens",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.dens",
+    "cart.lateral_atlanto_axial",
+    "cart.facet_for_dens",
+    "cart.superior_articular_surface_of_atlas"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.dens",
+   "depth": "core",
+   "id": "point_it.identity:cart.dens",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.facet_for_dens",
+   "depth": "core",
+   "id": "name_it.identity:cart.facet_for_dens",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.facet_for_dens",
+    "cart.dens",
+    "cart.lateral_atlanto_axial",
+    "cart.superior_articular_surface_of_atlas"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.facet_for_dens",
+   "depth": "core",
+   "id": "point_it.identity:cart.facet_for_dens",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.superior_articular_surface_of_atlas",
+   "depth": "core",
+   "id": "name_it.identity:cart.superior_articular_surface_of_atlas",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.superior_articular_surface_of_atlas",
+    "cart.dens",
+    "cart.lateral_atlanto_axial",
+    "cart.facet_for_dens"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.superior_articular_surface_of_atlas",
+   "depth": "core",
+   "id": "point_it.identity:cart.superior_articular_surface_of_atlas",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.lateral_atlanto_axial",
+   "depth": "core",
+   "id": "name_it.identity:cart.lateral_atlanto_axial",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.lateral_atlanto_axial",
+    "cart.dens",
+    "cart.superior_articular_surface_of_atlas",
+    "cart.facet_for_dens"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.lateral_atlanto_axial",
+   "depth": "core",
+   "id": "point_it.identity:cart.lateral_atlanto_axial",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.zygapophysial",
+   "depth": "core",
+   "id": "name_it.identity:cart.zygapophysial",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.zygapophysial",
+    "cart.lateral_atlanto_axial",
+    "cart.transverse_costal_facets",
+    "cart.costal_facets"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.zygapophysial",
+   "depth": "core",
+   "id": "point_it.identity:cart.zygapophysial",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.costal_facets",
+   "depth": "core",
+   "id": "name_it.identity:cart.costal_facets",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.costal_facets",
+    "cart.transverse_costal_facets",
+    "cart.lateral_atlanto_axial",
+    "cart.zygapophysial"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.costal_facets",
+   "depth": "core",
+   "id": "point_it.identity:cart.costal_facets",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.transverse_costal_facets",
+   "depth": "core",
+   "id": "name_it.identity:cart.transverse_costal_facets",
+   "kind": "name_it",
+   "template": "identity",
+   "facts": [],
+   "options": [
+    "cart.transverse_costal_facets",
+    "cart.costal_facets",
+    "cart.lateral_atlanto_axial",
+    "cart.zygapophysial"
+   ],
+   "by": "tools/soft_questions"
+  },
+  {
+   "item": "cart.transverse_costal_facets",
+   "depth": "core",
+   "id": "point_it.identity:cart.transverse_costal_facets",
+   "kind": "point_it",
+   "template": "identity",
+   "facts": [],
+   "by": "tools/soft_questions"
+  }
+ ]
+}

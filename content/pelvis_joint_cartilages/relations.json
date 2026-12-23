@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "pack": "pelvis_joint_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.cart.auricular_surface_of_sacrum.sacrum",
+   "type": "covers",
+   "a": "cart.auricular_surface_of_sacrum",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.cart.auricular_surface_of_sacrum.o"
+  },
+  {
+   "id": "r.cart.auricular_surface_of_hip_bone.hip_bone",
+   "type": "covers",
+   "a": "cart.auricular_surface_of_hip_bone",
+   "b": "hip_bone",
+   "depth": "core",
+   "fact": "f.cart.auricular_surface_of_hip_bone.o"
+  },
+  {
+   "id": "r.cart.symphysial_surface.hip_bone",
+   "type": "covers",
+   "a": "cart.symphysial_surface",
+   "b": "hip_bone",
+   "depth": "core",
+   "fact": "f.cart.symphysial_surface.o"
+  }
+ ],
+ "notes": []
+}

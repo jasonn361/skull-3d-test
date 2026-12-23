@@ -83,6 +83,10 @@
   "ligament": {
    "en": "Ligaments",
    "vi": "Dây chằng"
+  },
+  "fibrocartilage": {
+   "en": "Cartilages",
+   "vi": "Sụn"
   }
  },
  "parts": [
@@ -94,7 +98,7 @@
    "en": "Articular capsule of the sternoclavicular joint",
    "vi": "Bao khớp ức đòn",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of sternoclavicular joint.r",
    "triangles": {
@@ -122,13 +126,13 @@
   },
   {
    "id": "lig.sternoclavicular_disc_r",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "R",
    "en": "Articular disc of the sternoclavicular joint",
    "vi": "Đĩa khớp ức đòn",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Articular disc of sternoclavicular joint.r",
    "triangles": {
@@ -162,7 +166,7 @@
    "en": "Anterior sternoclavicular ligament",
    "vi": "Dây chằng ức đòn trước",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Anterior sternoclavicular ligament.r",
    "triangles": {
@@ -196,7 +200,7 @@
    "en": "Posterior sternoclavicular ligament",
    "vi": "Dây chằng ức đòn sau",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Posterior sternoclavicular ligament.r",
    "triangles": {
@@ -230,7 +234,7 @@
    "en": "Interclavicular ligament",
    "vi": "Dây chằng gian đòn",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Interclavicular ligament.r",
    "triangles": {
@@ -264,7 +268,7 @@
    "en": "Costoclavicular ligament",
    "vi": "Dây chằng sườn đòn",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Costoclavicular ligament.r",
    "triangles": {
@@ -298,7 +302,7 @@
    "en": "Articular capsule of the acromioclavicular joint",
    "vi": "Bao khớp cùng vai đòn",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of acromioclavicular joint.r",
    "triangles": {
@@ -326,13 +330,13 @@
   },
   {
    "id": "lig.acromioclavicular_disc_r",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "R",
    "en": "Articular disc of the acromioclavicular joint",
    "vi": "Đĩa khớp cùng vai đòn",
-   "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Articular disc of acromioclavicular joint.r",
    "triangles": {
@@ -366,7 +370,7 @@
    "en": "Acromioclavicular ligament",
    "vi": "Dây chằng cùng đòn",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Acromioclavicular ligament.r",
    "triangles": {
@@ -400,7 +404,7 @@
    "en": "Conoid ligament",
    "vi": "Dây chằng nón",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Conoid ligament.r",
    "triangles": {
@@ -434,7 +438,7 @@
    "en": "Trapezoid ligament",
    "vi": "Dây chằng thang",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Trapezoid ligament.r",
    "triangles": {
@@ -468,7 +472,7 @@
    "en": "Articular capsule of the shoulder joint",
    "vi": "Bao khớp vai",
    "color": "#2F7F62",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of glenohumeral joint.r",
    "triangles": {
@@ -496,13 +500,13 @@
   },
   {
    "id": "lig.glenoid_labrum_r",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "R",
    "en": "Glenoid labrum",
    "vi": "Sụn viền ổ chảo",
-   "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Glenoid labrum.r",
    "triangles": {
@@ -536,7 +540,7 @@
    "en": "Coracohumeral ligament",
    "vi": "Dây chằng quạ cánh tay",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Coracohumeral ligament.r",
    "triangles": {
@@ -570,7 +574,7 @@
    "en": "Glenohumeral ligaments",
    "vi": "Dây chằng ổ chảo cánh tay",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Superior glenohumeral ligament.r, Middle glenohumeral ligament.r, Inferior glenohumeral ligament.r",
    "triangles": {
@@ -604,7 +608,7 @@
    "en": "Transverse humeral ligament",
    "vi": "Dây chằng ngang cánh tay",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Transverse humeral ligament.r",
    "triangles": {
@@ -638,7 +642,7 @@
    "en": "Coraco-acromial ligament",
    "vi": "Dây chằng cùng quạ",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Coraco-acromial ligament.r",
    "triangles": {
@@ -672,7 +676,7 @@
    "en": "Superior transverse scapular ligament",
    "vi": "Dây chằng ngang vai trên",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Superior transverse scapular ligament.r",
    "triangles": {
@@ -706,7 +710,7 @@
    "en": "Inferior transverse scapular ligament",
    "vi": "Dây chằng ngang vai dưới",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Inferior transverse scapular ligament.r",
    "triangles": {
@@ -740,7 +744,7 @@
    "en": "Articular capsule of the elbow joint",
    "vi": "Bao khớp khuỷu",
    "color": "#3F8C70",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of elbow joint.r",
    "triangles": {
@@ -774,7 +778,7 @@
    "en": "Ulnar collateral ligament of the elbow",
    "vi": "Dây chằng bên trụ khớp khuỷu",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Ulnar collateral ligament.r",
    "triangles": {
@@ -808,7 +812,7 @@
    "en": "Radial collateral ligament of the elbow",
    "vi": "Dây chằng bên quay khớp khuỷu",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radial collateral ligament.r",
    "triangles": {
@@ -842,7 +846,7 @@
    "en": "Annular ligament",
    "vi": "Dây chằng vòng quay",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Annular ligament of radius.r",
    "triangles": {
@@ -876,7 +880,7 @@
    "en": "Quadrate ligament",
    "vi": "Dây chằng vuông",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Quadrate ligament.r",
    "triangles": {
@@ -910,7 +914,7 @@
    "en": "Interosseous membrane of the forearm",
    "vi": "Màng gian cốt cẳng tay",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Interosseous membrane of forearm.r",
    "triangles": {
@@ -944,7 +948,7 @@
    "en": "Oblique cord",
    "vi": "Thừng chéo",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Oblique cord.r",
    "triangles": {
@@ -972,13 +976,13 @@
   },
   {
    "id": "lig.distal_radioulnar_disc_r",
-   "class": "ligament",
+   "class": "fibrocartilage",
    "layer": "ligament",
    "side": "R",
    "en": "Articular disc of the distal radio-ulnar joint",
    "vi": "Dây chằng tam giác",
-   "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "color": "#87C7E0",
+   "natural": "#87C7E0",
    "material": "ligament",
    "source_object": "Articular disc of distal radio-ulnar joint.r",
    "triangles": {
@@ -1012,7 +1016,7 @@
    "en": "Dorsal radio-ulnar ligament",
    "vi": "Dây chằng quay trụ sau",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Dorsal radio-ulnar ligament.r",
    "triangles": {
@@ -1046,7 +1050,7 @@
    "en": "Palmar radio-ulnar ligament",
    "vi": "Dây chằng quay trụ trước",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Palmar radio-ulnar ligament.r",
    "triangles": {
@@ -1080,7 +1084,7 @@
    "en": "Articular capsule of the wrist joint",
    "vi": "Bao khớp quay cổ tay",
    "color": "#3F8C70",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsule of radiocarpal joint.r",
    "triangles": {
@@ -1114,7 +1118,7 @@
    "en": "Radial collateral ligament of the wrist joint",
    "vi": "Dây chằng bên cổ tay quay",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radial collateral ligament of wrist joint.r",
    "triangles": {
@@ -1148,7 +1152,7 @@
    "en": "Ulnar collateral ligament of the wrist",
    "vi": "Dây chằng bên cổ tay trụ",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Ulnar collateral ligament of wrist joint.r",
    "triangles": {
@@ -1182,7 +1186,7 @@
    "en": "Dorsal radiocarpal ligament",
    "vi": "Dây chằng quay cổ tay mu tay",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Dorsal radiocarpal ligament.r",
    "triangles": {
@@ -1216,7 +1220,7 @@
    "en": "Palmar radiocarpal ligament",
    "vi": "Dây chằng quay cổ tay gan tay",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radioscaphocapitate ligament.r, Radiocapitate ligament.r",
    "triangles": {
@@ -1250,7 +1254,7 @@
    "en": "Palmar ulnocarpal ligament",
    "vi": "Dây chằng trụ cổ tay gan tay",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Ulnolunate ligament.r, Ulnotriquetral ligament.r, Ulnocapitate ligament.r",
    "triangles": {
@@ -1284,7 +1288,7 @@
    "en": "Dorsal intercarpal ligaments",
    "vi": "Dây chằng gian cổ tay mu tay",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Dorsal intercarpal ligaments.r, Dorsal scaphotriquetral ligament.r",
    "triangles": {
@@ -1318,7 +1322,7 @@
    "en": "Palmar intercarpal ligaments",
    "vi": "Dây chằng gian cổ tay gan tay",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Radiate carpal ligament.r, Scaphocapitate ligament.r, Triquetrocapitate ligament.r, Palmar scaphotriquetral ligament.r, Palmar lunotriquetral ligament.r, Palmar capitohamate ligament.r, Palmar trapezoideocapitate ligament.r, Triquetrohamate ligament.r, Scaphotrapeziotrapezoidal ligament.r",
    "triangles": {
@@ -1352,7 +1356,7 @@
    "en": "Interosseous intercarpal ligaments",
    "vi": "Dây chằng gian cổ tay gian cốt",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Scapholunate interosseous ligament.r, Lunotriquetral interosseous ligament.r, Capitohamate interosseous ligament.r, Trapeziotrapezoidal interosseous ligament.r, Trapezoideocapitate interosseous ligament.r",
    "triangles": {
@@ -1386,7 +1390,7 @@
    "en": "Pisohamate ligament",
    "vi": "Dây chằng đậu móc",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Pisohamate ligament.r",
    "triangles": {
@@ -1420,7 +1424,7 @@
    "en": "Pisometacarpal ligament",
    "vi": "Dây chằng đậu đốt bàn",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Pisometacarpal ligament.r",
    "triangles": {
@@ -1454,7 +1458,7 @@
    "en": "Dorsal carpometacarpal ligaments",
    "vi": "Dây chằng cổ tay đốt bàn tay mu tay",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Dorsal carpometacarpal ligaments.r",
    "triangles": {
@@ -1488,7 +1492,7 @@
    "en": "Palmar carpometacarpal ligaments",
    "vi": "Dây chằng cổ tay đốt bàn tay gan tay",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Palmar carpometacarpal ligaments.r",
    "triangles": {
@@ -1522,7 +1526,7 @@
    "en": "Dorsal metacarpal ligaments",
    "vi": "Dây chằng đốt bàn tay mu tay",
    "color": "#5FA88A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Dorsal metacarpal ligaments.r",
    "triangles": {
@@ -1556,7 +1560,7 @@
    "en": "Palmar metacarpal ligaments",
    "vi": "Dây chằng đốt bàn tay gan tay",
    "color": "#4E9A7C",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Palmar metacarpal ligaments.r",
    "triangles": {
@@ -1590,7 +1594,7 @@
    "en": "Interosseous metacarpal ligaments",
    "vi": "Dây chằng đốt bàn tay gian cốt",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Interosseous metacarpal ligaments.r",
    "triangles": {
@@ -1624,7 +1628,7 @@
    "en": "Articular capsules of the metacarpophalangeal joints",
    "vi": "Bao khớp đốt bàn – đốt ngón tay",
    "color": "#3F8C70",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsules of metacarpophalangeal joints.r",
    "triangles": {
@@ -1658,7 +1662,7 @@
    "en": "Collateral ligaments of the metacarpophalangeal joints",
    "vi": "Dây chằng bên khớp đốt bàn – đốt ngón tay",
    "color": "#86C2A8",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Collateral metacarpophalangeal ligaments.r",
    "triangles": {
@@ -1692,7 +1696,7 @@
    "en": "Deep transverse metacarpal ligament",
    "vi": "Dây chằng ngang sâu đốt bàn tay",
    "color": "#2F7F62",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Deep transverse metacarpal ligament.r",
    "triangles": {
@@ -1726,7 +1730,7 @@
    "en": "Articular capsules of the proximal interphalangeal joints of the hand",
    "vi": "Bao khớp gian đốt ngón tay gần",
    "color": "#5FA88A",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsules of proximal interphalangeal joints.r",
    "triangles": {
@@ -1760,7 +1764,7 @@
    "en": "Articular capsules of the distal interphalangeal joints of the hand",
    "vi": "Bao khớp gian đốt ngón tay xa",
    "color": "#4E9A7C",
-   "natural": "#93A9B8",
+   "natural": "#A8A49E",
    "material": "ligament",
    "source_object": "Articular capsules of distal interphalangeal joints.r",
    "triangles": {
@@ -1794,7 +1798,7 @@
    "en": "Collateral ligaments of the interphalangeal joints of the hand",
    "vi": "Dây chằng bên khớp gian đốt ngón tay",
    "color": "#73B79A",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Collateral interphalangeal ligaments of hand.r",
    "triangles": {
@@ -1828,7 +1832,7 @@
    "en": "Palmar ligaments of the interphalangeal joints of the hand",
    "vi": "Dây chằng gan tay khớp gian đốt ngón tay",
    "color": "#3F8C70",
-   "natural": "#C9D0D2",
+   "natural": "#EDEBE7",
    "material": "ligament",
    "source_object": "Palmar interphalangeal ligaments.r",
    "triangles": {

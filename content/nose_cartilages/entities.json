@@ -1,0 +1,120 @@
+{
+ "version": 1,
+ "pack": "nose_cartilages",
+ "about": "Nasal cartilages: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "nose.septal_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn vách mũi",
+    "vi_alt": [],
+    "en": "septal nasal cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nose.lateral_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn mũi bên",
+    "vi_alt": [],
+    "en": "lateral nasal cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nose.major_alar_cartilage",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn cánh mũi lớn",
+    "vi_alt": [],
+    "en": "major alar cartilage"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nasal_cartilages",
+   "layer": "bone",
+   "names": {
+    "vi": "các sụn mũi",
+    "vi_alt": [],
+    "en": "nasal cartilages"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ethmoid_bone.perpendicular_plate",
+   "layer": "bone",
+   "external": true,
+   "part": "ethmoid_bone",
+   "names": {
+    "vi": "mảnh thẳng đứng (xương sàng)",
+    "en": "perpendicular plate of ethmoid"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "ethmoid_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương sàng",
+    "en": "ethmoid bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vomer",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương lá mía",
+    "en": "vomer"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.palatine_process",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "mỏm khẩu cái",
+    "en": "palatine process of maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm trên",
+    "en": "maxilla"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "nasal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương mũi",
+    "en": "nasal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "maxilla.frontal_process",
+   "layer": "bone",
+   "external": true,
+   "part": "maxilla",
+   "names": {
+    "vi": "mỏm trán (xương hàm trên)",
+    "en": "frontal process of maxilla"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

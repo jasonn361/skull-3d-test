@@ -524,6 +524,7 @@ const LABEL_INKS = [ '#cb3238', '#2266c4', '#1a7c43', '#a35a0b', '#7d4cc2', '#8a
   '#8d6500', '#ad1457', '#455a64', '#0272b0', '#52762c', '#b6493d' ];
 const labelInk = ( i ) => LABEL_INKS[ i % LABEL_INKS.length ];
 export const TAG_R = 11; // a tag's radius (sheet units)
+const TAG_HIT = TAG_R + 3; // its button's
 const TAG_GAP = 2 * TAG_R + 5, TAG_GUTTER = 32;
 // label: { pic, pins } -> per pin, in pin order: { x, y, side: 'left' | 'right' } (sheet units).
 // A pin goes to the column on its own side of the picture; a column with more tags than fit gives its
@@ -1407,11 +1408,12 @@ class NotePage {
       decor: ( c ) => { this.paintWords( c ); paintBoxes( c, [ ...this.boxes.values() ], this.ruled, this.picImgs ); },
       ruleHoles: () => picHoles( this.boxes.values() ),
       // the text boxes: the editor's own events, the box under a point, the boxes in a lasso, a drag, a change, undo
-      ownsEvent: ( e ) => !! ( this.viewEdit || this.lmView || ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.tagLayer && this.tagLayer.contains( e.target ) ) || ( this.picSel && this.picSel.layer.contains( e.target ) )
+      ownsEvent: ( e ) => !! ( this.viewEdit || this.lmView || ( this.edit && this.edit.ta.contains( e.target ) ) || ( this.picSel && this.picSel.layer.contains( e.target ) )
+        || this.tagOwns( e )
         // the bands are buttons for the mouse and the Pencil; fingers on them still move the sheet
         || ( e.pointerType !== 'touch' && e.target && e.target.closest && e.target.closest( '.np-go-band, .nb-leaf' ) ) ),
       onPull: ( p, end, cancel ) => this.onPull( p, end, cancel ), onView: ( v ) => this.placeGo( v ), canPull: () => this.canPull(),
-      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ),
+      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ), tapFor: ( x, y, near ) => this.tagTap( x, y, near ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ),
       canDrag: ( h ) => { const b = h && this.boxes.get( h.id ); return ! b || ! b.pic || ( this.picSel && this.picSel.box === b ); }, boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy, out ) => this.onBoxDrag( list, dx, dy, out ),
@@ -1475,7 +1477,11 @@ class NotePage {
         bg: { kind: 'view', view: m.view, model: this.page.bg.model, label: m.label }, sheet: { ...this.page.sheet } };
       if ( typeof this.page.order === 'number' ) page.order = this.page.order;
       notes.writeMarks( page, [] ).then( () => notes.writeStill( id, { w: m.still.w, h: m.still.h, model: page.bg.model, jpeg: dataUrlBytes( m.still.url ) } ) )
-        .then( () => { if ( ! this.closed ) this.refreshGo(); this.o.onChange?.(); } ).catch( () => {} );
+        .then( () => {
+          // (one page more: the bar's "1/2" as well, unless it names the page beside this one just now: showHead)
+          if ( ! this.closed ) { if ( ! this.root.classList.contains( 'np-other' ) ) this.syncHead(); this.refreshGo(); }
+          this.o.onChange?.();
+        } ).catch( () => {} );
     }
     this.moreSheets = null;
   }
@@ -1933,19 +1939,17 @@ class NotePage {
   }
 
   // ---- brief 12 F (proposal item 12): a tap on a numbered tag of a label page offers its landmark
-  // on the 3D model. The tags are drawn into the page; a button lies over each one (the ink never
-  // takes a touch that starts on it: ownsEvent). The offer names the number only, never the
+  // on the 3D model. The tags are drawn into the page; a button lies over each one, no larger than the
+  // tag, so that a stroke may begin right beside it (the ink never takes one that starts on it:
+  // ownsEvent). A finger needs more room: tagTap. The offer names the number only, never the
   // landmark: the page asks for the names.
   makeTagHits() {
     const lm = this.app.landmarks, label = this.label;
     if ( ! lm || ! lm.byId || ! Array.isArray( label.pins ) || ! label.pins.length ) return;
     let tags;
     try { tags = labelTags( label ); } catch ( e ) { return; }
-    // at least 44 screen px at the page's fitted size, never so large that two tags' buttons overlap
-    let near = Infinity;
-    for ( let i = 0; i < tags.length; i ++ ) for ( let j = i + 1; j < tags.length; j ++ ) near = Math.min( near, Math.hypot( tags[ i ].x - tags[ j ].x, tags[ i ].y - tags[ j ].y ) );
-    const v = this.ink.getView(), size = Math.max( 2 * TAG_R + 6, Math.min( 44 / ( v.fit || v.scale || 1 ), near - 2 ) );
     const layer = this.tagLayer = el( 'div', 'np-tag-hits' );
+    this.tagHits = [];
     label.pins.forEach( ( q, i ) => {
       const g = tags[ i ];
       if ( ! g || ! ( lm.byId.get( q.id ) || isGroupPin( q.id ) ) ) return;
@@ -1953,21 +1957,41 @@ class NotePage {
       b.dataset.pin = q.id;
       b.dataset.n = String( i + 1 );
       b.setAttribute( 'aria-label', fill( t( 'label_tag_go' ), { n: i + 1 } ) );
-      Object.assign( b.style, { left: ( g.x - size / 2 ) + 'px', top: ( g.y - size / 2 ) + 'px', width: size + 'px', height: size + 'px' } );
-      // a touch: the ink prevents its click, so the tap is read from the pointer itself
+      Object.assign( b.style, { left: ( g.x - TAG_HIT ) + 'px', top: ( g.y - TAG_HIT ) + 'px', width: 2 * TAG_HIT + 'px', height: 2 * TAG_HIT + 'px' } );
+      // a touch: the ink prevents its click, so the tap is read from the pointer itself (a touch that is the
+      // ink's: the ink tells a tap from a line or a scroll, tapFor)
       let down = null;
-      b.addEventListener( 'pointerdown', ( e ) => { down = { id: e.pointerId, x: e.clientX, y: e.clientY }; } );
+      b.addEventListener( 'pointerdown', ( e ) => { down = { id: e.pointerId, x: e.clientX, y: e.clientY, inks: ! this.tagOwns( e ) }; } );
       b.addEventListener( 'pointerup', ( e ) => {
         const d = down; down = null;
         if ( ! d || d.id !== e.pointerId || Math.hypot( e.clientX - d.x, e.clientY - d.y ) > 12 ) return;
-        e.preventDefault();
         this.tagTapT = performance.now();
+        if ( d.inks ) return;
+        e.preventDefault();
         this.offerTag( i, b );
       } );
       b.addEventListener( 'click', () => { if ( performance.now() - ( this.tagTapT || 0 ) > 500 ) this.offerTag( i, b ); } );
       layer.append( b );
+      this.tagHits.push( { i, b, x: g.x, y: g.y } );
     } );
     this.ink.overlay( layer );
+  }
+  // a touch on a tag's button is the button's: the mouse's, the Pencil's, and that of a finger that draws. A finger
+  // that scrolls may begin there, and a finger that draws right beside it (Chrome hands a button the touches close
+  // to it as well, so the place decides).
+  tagOwns( e ) {
+    if ( ! this.tagLayer || ! this.tagLayer.contains( e.target ) ) return false;
+    if ( e.pointerType !== 'touch' ) return true;
+    const r = e.target.getBoundingClientRect();
+    return this.ink.finger && Math.hypot( e.clientX - ( r.left + r.right ) / 2, e.clientY - ( r.top + r.bottom ) / 2 ) <= r.width / 2;
+  }
+  // what a finger's tap does when it is a tag's: on it, or (near) up to 22 screen px from its middle, the nearest one
+  tagTap( x, y, near ) {
+    if ( ! this.tagHits || this.closed || this.viewEdit || this.lmView || this.full ) return null;
+    let hit = null, most = near ? Math.max( TAG_HIT, 22 / this.ink.getView().scale ) : TAG_HIT;
+    for ( const h of this.tagHits ) { const d = Math.hypot( x - h.x, y - h.y ); if ( d <= most ) { most = d; hit = h; } }
+    // (a tap beside a tag that has just closed a menu or a strip has done its work)
+    return hit && ( () => { if ( ! ( near && this.shut ) ) this.offerTag( hit.i, hit.b ); } );
   }
   offerTag( i, anchor ) {
     if ( this.closed ) return;
@@ -3118,7 +3142,8 @@ class NotePage {
     if ( this.leafTap( x, y ) || this.ink.tool === 'text' ) return;
     const h = this.boxAt( x, y ), b = h && this.boxes.get( h.id );
     if ( b && b.pic ) this.choosePic( this.picSel && this.picSel.box === b ? null : b );
-    else if ( this.picSel ) this.unchoosePic();
+    else if ( ! this.picSel ) this.tagTap( x, y, true )?.();
+    else this.unchoosePic();
   }
   // (his report: after scrolling away and back a 3D picture could not be chosen: the page in view was
   // still the book's picture of it) a tap on the page before or after: that page opens where it lies,
@@ -4510,7 +4535,8 @@ class NotePage {
     // a tap outside an open strip, menu or panel closes it
     on( document, 'pointerdown', ( e ) => {
       const p = this.popup;
-      if ( p && ! p.el.contains( e.target ) && ! ( p.anchor && p.anchor.contains( e.target ) ) ) this.closePopup();
+      this.shut = !! p && ! p.el.contains( e.target ) && ! ( p.anchor && p.anchor.contains( e.target ) );
+      if ( this.shut ) this.closePopup();
     }, true );
     on( window, 'keydown', ( e ) => this.trapTab( e ), true );
     on( window, 'resize', () => this.closePopup() );

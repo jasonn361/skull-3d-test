@@ -1,0 +1,780 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0); the shell on them is made by tools/cartilage/articular.py",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/lower_limb_joint_cartilages/cartilages_low.glb",
+   "triangles": 6294,
+   "vertices": 3285,
+   "bytes": 261424,
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.009238,
+     -0.065965
+    ],
+    "max": [
+     -0.036424,
+     0.887591,
+     0.127507
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/lower_limb_joint_cartilages/cartilages_medium.glb",
+   "triangles": 24044,
+   "vertices": 12168,
+   "bytes": 901116,
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.009509,
+     -0.066002
+    ],
+    "max": [
+     -0.036417,
+     0.887591,
+     0.127432
+    ]
+   }
+  },
+  "full": {
+   "file": "models/lower_limb_joint_cartilages/cartilages_full.glb",
+   "triangles": 41038,
+   "vertices": 20667,
+   "bytes": 1513108,
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.009445,
+     -0.066002
+    ],
+    "max": [
+     -0.036392,
+     0.887591,
+     0.127466
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.acetabulum_r",
+   "source_objects": [
+    "hip_bone_r"
+   ],
+   "triangles": {
+    "low": 224,
+    "medium": 1330,
+    "full": 2568
+   },
+   "vertices": {
+    "low": 114,
+    "medium": 667,
+    "full": 1286
+   },
+   "bbox": {
+    "min": [
+     -0.099629,
+     0.842918,
+     -0.032161
+    ],
+    "max": [
+     -0.055919,
+     0.887591,
+     0.020334
+    ]
+   },
+   "center": [
+    -0.077774,
+    0.865255,
+    -0.005914
+   ]
+  },
+  {
+   "id": "cart.femoral_head_r",
+   "source_objects": [
+    "femur_r"
+   ],
+   "triangles": {
+    "low": 392,
+    "medium": 1332,
+    "full": 2418
+   },
+   "vertices": {
+    "low": 196,
+    "medium": 666,
+    "full": 1209
+   },
+   "bbox": {
+    "min": [
+     -0.104849,
+     0.840922,
+     -0.029471
+    ],
+    "max": [
+     -0.058644,
+     0.885335,
+     0.02015
+    ]
+   },
+   "center": [
+    -0.081746,
+    0.863128,
+    -0.004661
+   ]
+  },
+  {
+   "id": "cart.femoral_condyles_r",
+   "source_objects": [
+    "femur_r"
+   ],
+   "triangles": {
+    "low": 584,
+    "medium": 2218,
+    "full": 3874
+   },
+   "vertices": {
+    "low": 294,
+    "medium": 1111,
+    "full": 1939
+   },
+   "bbox": {
+    "min": [
+     -0.111513,
+     0.427894,
+     -0.061385
+    ],
+    "max": [
+     -0.036392,
+     0.475364,
+     0.004632
+    ]
+   },
+   "center": [
+    -0.073952,
+    0.451629,
+    -0.028377
+   ]
+  },
+  {
+   "id": "cart.tibial_plateau_r",
+   "source_objects": [
+    "tibia_r"
+   ],
+   "triangles": {
+    "low": 186,
+    "medium": 1186,
+    "full": 2218
+   },
+   "vertices": {
+    "low": 97,
+    "medium": 597,
+    "full": 1113
+   },
+   "bbox": {
+    "min": [
+     -0.110147,
+     0.416444,
+     -0.061536
+    ],
+    "max": [
+     -0.038852,
+     0.433915,
+     -0.010069
+    ]
+   },
+   "center": [
+    -0.0745,
+    0.42518,
+    -0.035803
+   ]
+  },
+  {
+   "id": "cart.patella_r",
+   "source_objects": [
+    "patella_r"
+   ],
+   "triangles": {
+    "low": 108,
+    "medium": 616,
+    "full": 1032
+   },
+   "vertices": {
+    "low": 56,
+    "medium": 310,
+    "full": 518
+   },
+   "bbox": {
+    "min": [
+     -0.105746,
+     0.434922,
+     -0.005063
+    ],
+    "max": [
+     -0.063197,
+     0.464645,
+     0.01081
+    ]
+   },
+   "center": [
+    -0.084472,
+    0.449783,
+    0.002874
+   ]
+  },
+  {
+   "id": "cart.fibular_facet_of_tibia_r",
+   "source_objects": [
+    "tibia_r"
+   ],
+   "triangles": {
+    "low": 32,
+    "medium": 498,
+    "full": 500
+   },
+   "vertices": {
+    "low": 18,
+    "medium": 251,
+    "full": 252
+   },
+   "bbox": {
+    "min": [
+     -0.115691,
+     0.397198,
+     -0.04828
+    ],
+    "max": [
+     -0.10066,
+     0.418301,
+     -0.026061
+    ]
+   },
+   "center": [
+    -0.108175,
+    0.40775,
+    -0.03717
+   ]
+  },
+  {
+   "id": "cart.head_of_fibula_r",
+   "source_objects": [
+    "fibula_r"
+   ],
+   "triangles": {
+    "low": 46,
+    "medium": 308,
+    "full": 542
+   },
+   "vertices": {
+    "low": 25,
+    "medium": 156,
+    "full": 273
+   },
+   "bbox": {
+    "min": [
+     -0.110896,
+     0.39659,
+     -0.046566
+    ],
+    "max": [
+     -0.097867,
+     0.416011,
+     -0.027818
+    ]
+   },
+   "center": [
+    -0.104382,
+    0.406301,
+    -0.037192
+   ]
+  },
+  {
+   "id": "cart.distal_tibia_r",
+   "source_objects": [
+    "tibia_r"
+   ],
+   "triangles": {
+    "low": 78,
+    "medium": 578,
+    "full": 1040
+   },
+   "vertices": {
+    "low": 41,
+    "medium": 291,
+    "full": 522
+   },
+   "bbox": {
+    "min": [
+     -0.096225,
+     0.075985,
+     -0.059103
+    ],
+    "max": [
+     -0.056281,
+     0.087643,
+     -0.02477
+    ]
+   },
+   "center": [
+    -0.076253,
+    0.081814,
+    -0.041937
+   ]
+  },
+  {
+   "id": "cart.lateral_malleolus_r",
+   "source_objects": [
+    "fibula_r"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 256,
+    "full": 434
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 130,
+    "full": 219
+   },
+   "bbox": {
+    "min": [
+     -0.09402,
+     0.065757,
+     -0.056668
+    ],
+    "max": [
+     -0.087735,
+     0.084881,
+     -0.037499
+    ]
+   },
+   "center": [
+    -0.090878,
+    0.075319,
+    -0.047083
+   ]
+  },
+  {
+   "id": "cart.trochlea_of_talus_r",
+   "source_objects": [
+    "talus_r"
+   ],
+   "triangles": {
+    "low": 274,
+    "medium": 1034,
+    "full": 1868
+   },
+   "vertices": {
+    "low": 139,
+    "medium": 519,
+    "full": 936
+   },
+   "bbox": {
+    "min": [
+     -0.095417,
+     0.059905,
+     -0.059724
+    ],
+    "max": [
+     -0.054004,
+     0.086021,
+     -0.019996
+    ]
+   },
+   "center": [
+    -0.074711,
+    0.072963,
+    -0.03986
+   ]
+  },
+  {
+   "id": "cart.subtalar_r",
+   "source_objects": [
+    "calcaneus_r",
+    "talus_r"
+   ],
+   "triangles": {
+    "low": 172,
+    "medium": 1010,
+    "full": 1618
+   },
+   "vertices": {
+    "low": 90,
+    "medium": 509,
+    "full": 813
+   },
+   "bbox": {
+    "min": [
+     -0.09414,
+     0.049133,
+     -0.066002
+    ],
+    "max": [
+     -0.062106,
+     0.063002,
+     -0.040923
+    ]
+   },
+   "center": [
+    -0.078123,
+    0.056067,
+    -0.053463
+   ]
+  },
+  {
+   "id": "cart.talocalcaneonavicular_r",
+   "source_objects": [
+    "calcaneus_r",
+    "navicular_r",
+    "talus_r"
+   ],
+   "triangles": {
+    "low": 394,
+    "medium": 1460,
+    "full": 2394
+   },
+   "vertices": {
+    "low": 203,
+    "medium": 736,
+    "full": 1203
+   },
+   "bbox": {
+    "min": [
+     -0.087707,
+     0.051469,
+     -0.038069
+    ],
+    "max": [
+     -0.0553,
+     0.077903,
+     -0.004599
+    ]
+   },
+   "center": [
+    -0.071504,
+    0.064686,
+    -0.021334
+   ]
+  },
+  {
+   "id": "cart.calcaneocuboid_r",
+   "source_objects": [
+    "calcaneus_r",
+    "cuboid_r"
+   ],
+   "triangles": {
+    "low": 152,
+    "medium": 580,
+    "full": 1022
+   },
+   "vertices": {
+    "low": 80,
+    "medium": 294,
+    "full": 515
+   },
+   "bbox": {
+    "min": [
+     -0.102227,
+     0.03202,
+     -0.024819
+    ],
+    "max": [
+     -0.081197,
+     0.05799,
+     -0.015839
+    ]
+   },
+   "center": [
+    -0.091712,
+    0.045005,
+    -0.020329
+   ]
+  },
+  {
+   "id": "cart.cuneonavicular_r",
+   "source_objects": [
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "medial_cuneiform_r",
+    "navicular_r"
+   ],
+   "triangles": {
+    "low": 252,
+    "medium": 1296,
+    "full": 2276
+   },
+   "vertices": {
+    "low": 134,
+    "medium": 656,
+    "full": 1146
+   },
+   "bbox": {
+    "min": [
+     -0.094625,
+     0.049517,
+     -0.007217
+    ],
+    "max": [
+     -0.058425,
+     0.071107,
+     0.010291
+    ]
+   },
+   "center": [
+    -0.076525,
+    0.060312,
+    0.001537
+   ]
+  },
+  {
+   "id": "cart.intercuneiform_r",
+   "source_objects": [
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "medial_cuneiform_r"
+   ],
+   "triangles": {
+    "low": 256,
+    "medium": 942,
+    "full": 1768
+   },
+   "vertices": {
+    "low": 134,
+    "medium": 479,
+    "full": 894
+   },
+   "bbox": {
+    "min": [
+     -0.090066,
+     0.049294,
+     0.000102
+    ],
+    "max": [
+     -0.07194,
+     0.067949,
+     0.022363
+    ]
+   },
+   "center": [
+    -0.081003,
+    0.058622,
+    0.011232
+   ]
+  },
+  {
+   "id": "cart.cuneocuboid_r",
+   "source_objects": [
+    "cuboid_r",
+    "lateral_cuneiform_r"
+   ],
+   "triangles": {
+    "low": 154,
+    "medium": 622,
+    "full": 1108
+   },
+   "vertices": {
+    "low": 81,
+    "medium": 315,
+    "full": 558
+   },
+   "bbox": {
+    "min": [
+     -0.105174,
+     0.039791,
+     -0.004504
+    ],
+    "max": [
+     -0.088555,
+     0.056664,
+     0.013306
+    ]
+   },
+   "center": [
+    -0.096865,
+    0.048228,
+    0.004401
+   ]
+  },
+  {
+   "id": "cart.tarsometatarsal_r",
+   "source_objects": [
+    "cuboid_r",
+    "intermediate_cuneiform_r",
+    "lateral_cuneiform_r",
+    "medial_cuneiform_r",
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r"
+   ],
+   "triangles": {
+    "low": 768,
+    "medium": 2942,
+    "full": 5070
+   },
+   "vertices": {
+    "low": 404,
+    "medium": 1491,
+    "full": 2555
+   },
+   "bbox": {
+    "min": [
+     -0.112478,
+     0.02791,
+     -0.00973
+    ],
+    "max": [
+     -0.062105,
+     0.063179,
+     0.032272
+    ]
+   },
+   "center": [
+    -0.087292,
+    0.045544,
+    0.011271
+   ]
+  },
+  {
+   "id": "cart.intermetatarsal_r",
+   "source_objects": [
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r"
+   ],
+   "triangles": {
+    "low": 118,
+    "medium": 1054,
+    "full": 1430
+   },
+   "vertices": {
+    "low": 65,
+    "medium": 539,
+    "full": 727
+   },
+   "bbox": {
+    "min": [
+     -0.112758,
+     0.034649,
+     0.003664
+    ],
+    "max": [
+     -0.088282,
+     0.058589,
+     0.026094
+    ]
+   },
+   "center": [
+    -0.10052,
+    0.046619,
+    0.014879
+   ]
+  },
+  {
+   "id": "cart.metatarsophalangeal_r",
+   "source_objects": [
+    "metatarsal_1_r",
+    "metatarsal_2_r",
+    "metatarsal_3_r",
+    "metatarsal_4_r",
+    "metatarsal_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r",
+    "sesamoids_foot_r"
+   ],
+   "triangles": {
+    "low": 1042,
+    "medium": 2592,
+    "full": 4344
+   },
+   "vertices": {
+    "low": 545,
+    "medium": 1320,
+    "full": 2196
+   },
+   "bbox": {
+    "min": [
+     -0.137902,
+     0.009445,
+     0.047126
+    ],
+    "max": [
+     -0.060734,
+     0.031973,
+     0.085616
+    ]
+   },
+   "center": [
+    -0.099318,
+    0.020709,
+    0.066371
+   ]
+  },
+  {
+   "id": "cart.interphalangeal_foot_r",
+   "source_objects": [
+    "distal_phalanx_1_r",
+    "distal_phalanx_2_r",
+    "distal_phalanx_3_r",
+    "distal_phalanx_4_r",
+    "distal_phalanx_5_r",
+    "middle_phalanx_2_r",
+    "middle_phalanx_3_r",
+    "middle_phalanx_4_r",
+    "middle_phalanx_5_r",
+    "proximal_phalanx_1_r",
+    "proximal_phalanx_2_r",
+    "proximal_phalanx_3_r",
+    "proximal_phalanx_4_r",
+    "proximal_phalanx_5_r"
+   ],
+   "triangles": {
+    "low": 1014,
+    "medium": 2190,
+    "full": 3514
+   },
+   "vertices": {
+    "low": 543,
+    "medium": 1131,
+    "full": 1793
+   },
+   "bbox": {
+    "min": [
+     -0.145105,
+     0.00952,
+     0.078796
+    ],
+    "max": [
+     -0.069541,
+     0.02179,
+     0.127466
+    ]
+   },
+   "center": [
+    -0.107323,
+    0.015655,
+    0.103131
+   ]
+  }
+ ]
+}

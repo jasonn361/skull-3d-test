@@ -11,7 +11,7 @@ import { createRequire } from 'node:module'; const { chromium } = createRequire(
 import { noDraw, share } from './motion_opts.mjs';
 const url = process.argv[2], only = process.argv.slice(3);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
-p.on('pageerror', e => console.log('ERR', e.message));
+let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });   // (a Play that broke off in the middle has moved nothing away: 2026-12-23 that passed)
 await p.goto(url); await p.waitForFunction(() => [...(window.skullApp?.viewer?.parts?.keys() || [])].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(1500); await noDraw(p);
 await p.evaluate(async () => { const src = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('muscle_motion.js')), C = (await import(src)).MuscleMotion, o = C.prototype.set; C.prototype.set = function () { window.__mm = this; return o.apply(this, arguments); }; });
@@ -60,11 +60,12 @@ for (const id of ids) {
       return S;
     })();
     // (2026-12-22) motions.json "beside" and "ends" (tools/motions/carry.py): a muscle slides over a bone it only lies beside, and
-    // one that lies on the ribs all the way (the serratus anterior) is fastened only at the places given ("at")
+    // one that lies on the ribs all the way (the serratus anterior) is fastened only at the places given ("at"): its painted insertion
+    // on the shoulder blade too lies nearer a rib in places
     const of = (k) => files.map(([, d]) => d[k]?.[id]).find(Boolean), beside = of('beside'), ends = of('ends');
     const held = (i, bone) => { if (beside?.includes(bone)) return false; if (!ends) return true; const e = ends.find((e) => e.on.includes(bone)); if (!e) return false; if (!e.at) return true;
       for (let j = 0; j < e.at.length; j += 3) if (Math.hypot(e.at[j] - rest[3 * i], e.at[j + 1] - rest[3 * i + 1], e.at[j + 2] - rest[3 * i + 2]) < 0.008) return true; return false; };
-    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q && (own || held(i, bones[q[0]][0]))) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
+    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q && held(i, bones[q[0]][0])) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
     const slide = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); };
     const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     // (a ring that closes, the lips: its rim goes too)
@@ -137,5 +138,5 @@ for (const id of ids) {
 await b.close();
 const bad = rows.filter((r) => !r.norow && !r.missing && (r.drift_mm > 5 || r.deep_mm > 12));
 for (const r of bad) console.log('FAIL', r.id, 'drift', r.drift_mm, 'mm, inside', r.deep_mm, 'mm');
-console.log(bad.length ? `MOTION ATTACH: FAIL (${bad.length} of ${rows.length})` : `MOTION ATTACH: PASS (${rows.length} muscles)`);
-process.exit(bad.length ? 1 : 0);
+console.log(bad.length || errs ? `MOTION ATTACH: FAIL (${bad.length} of ${rows.length}, ${errs} page errors)` : `MOTION ATTACH: PASS (${rows.length} muscles)`);
+process.exit(bad.length || errs ? 1 : 0);

@@ -1,5 +1,5 @@
 {
- "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks). The sheets of tools/sheets have [] too: tools/sheets/landmarks.py paints theirs. {origin_at|insertion_at: {soft part: [[the bones of one joint], ...]}}: an end that also lies on a soft part drawn as one piece for each joint, of which the textbook names some joints: whatever the rows name, each of these joints gets a patch of its own on the muscle, where it lies nearest to the pieces at these bones (adductor hallucis, transverse head: the plantar ligaments of the joints of toes 3 to 5, VTT p. 131).",
+ "_about": "Attachments the checked relation rows and Z-Anatomy's insertion patches leave out, or that a muscle reaches only through a tendon drawn as its own part (textbook attachments: Moore, Clinically Oriented Anatomy; Gray's Anatomy). {entity: {origin|insertion: [bone, bone landmark or soft part ids]}}. Used only where the first two name nothing for that end, or name bones the muscle does not touch. Ligaments: {\"attachments\": [bones it holds]} limits the contact pieces to the bones textbooks name ([] = no bony attachment of its own: it joins other soft parts; layer_check accepts it without landmarks). A joint-surface cartilage (cart.*, tools/cartilage): [] as well: no textbook names a part of a joint cartilage; the surfaces under it are the bones' own landmarks. The sheets of tools/sheets have [] too: tools/sheets/landmarks.py paints theirs. {origin_at|insertion_at: {soft part: [[the bones of one joint], ...]}}: an end that also lies on a soft part drawn as one piece for each joint, of which the textbook names some joints: whatever the rows name, each of these joints gets a patch of its own on the muscle, where it lies nearest to the pieces at these bones (adductor hallucis, transverse head: the plantar ligaments of the joints of toes 3 to 5, VTT p. 131).",
  "muscle.iliotibial_tract": {
   "origin": [
    "hip_bone.iliac_crest"
@@ -2218,5 +2218,164 @@
    "mandible.mental_protuberance",
    "mandible.mental_tubercle"
   ]
+ },
+ "cart.acetabulum": {
+  "attachments": []
+ },
+ "cart.femoral_head": {
+  "attachments": []
+ },
+ "cart.femoral_condyles": {
+  "attachments": []
+ },
+ "cart.tibial_plateau": {
+  "attachments": []
+ },
+ "cart.patella": {
+  "attachments": []
+ },
+ "cart.fibular_facet_of_tibia": {
+  "attachments": []
+ },
+ "cart.head_of_fibula": {
+  "attachments": []
+ },
+ "cart.distal_tibia": {
+  "attachments": []
+ },
+ "cart.lateral_malleolus": {
+  "attachments": []
+ },
+ "cart.trochlea_of_talus": {
+  "attachments": []
+ },
+ "cart.subtalar": {
+  "attachments": []
+ },
+ "cart.talocalcaneonavicular": {
+  "attachments": []
+ },
+ "cart.calcaneocuboid": {
+  "attachments": []
+ },
+ "cart.cuneonavicular": {
+  "attachments": []
+ },
+ "cart.intercuneiform": {
+  "attachments": []
+ },
+ "cart.cuneocuboid": {
+  "attachments": []
+ },
+ "cart.tarsometatarsal": {
+  "attachments": []
+ },
+ "cart.intermetatarsal": {
+  "attachments": []
+ },
+ "cart.metatarsophalangeal": {
+  "attachments": []
+ },
+ "cart.interphalangeal_foot": {
+  "attachments": []
+ },
+ "cart.sternal_end_of_clavicle": {
+  "attachments": []
+ },
+ "cart.acromioclavicular": {
+  "attachments": []
+ },
+ "cart.head_of_humerus": {
+  "attachments": []
+ },
+ "cart.glenoid_cavity": {
+  "attachments": []
+ },
+ "cart.distal_humerus": {
+  "attachments": []
+ },
+ "cart.proximal_ulna": {
+  "attachments": []
+ },
+ "cart.head_of_radius": {
+  "attachments": []
+ },
+ "cart.head_of_ulna": {
+  "attachments": []
+ },
+ "cart.ulnar_notch_of_radius": {
+  "attachments": []
+ },
+ "cart.carpal_surface_of_radius": {
+  "attachments": []
+ },
+ "cart.proximal_carpal_row": {
+  "attachments": []
+ },
+ "cart.intercarpal": {
+  "attachments": []
+ },
+ "cart.carpometacarpal": {
+  "attachments": []
+ },
+ "cart.intermetacarpal": {
+  "attachments": []
+ },
+ "cart.metacarpophalangeal": {
+  "attachments": []
+ },
+ "cart.interphalangeal_hand": {
+  "attachments": []
+ },
+ "cart.mandibular_fossa": {
+  "attachments": []
+ },
+ "cart.head_of_mandible": {
+  "attachments": []
+ },
+ "cart.auricular_surface_of_sacrum": {
+  "attachments": []
+ },
+ "cart.auricular_surface_of_hip_bone": {
+  "attachments": []
+ },
+ "cart.symphysial_surface": {
+  "attachments": []
+ },
+ "cart.dens": {
+  "attachments": []
+ },
+ "cart.facet_for_dens": {
+  "attachments": []
+ },
+ "cart.superior_articular_surface_of_atlas": {
+  "attachments": []
+ },
+ "cart.lateral_atlanto_axial": {
+  "attachments": []
+ },
+ "cart.zygapophysial": {
+  "attachments": []
+ },
+ "cart.costal_facets": {
+  "attachments": []
+ },
+ "cart.transverse_costal_facets": {
+  "attachments": []
+ },
+ "cart.heads_of_ribs": {
+  "attachments": []
+ },
+ "cart.tubercles_of_ribs": {
+  "attachments": []
+ },
+ "cart.costal_notches": {
+  "attachments": []
+ },
+ "cart.clavicular_notch": {
+  "attachments": []
+ },
+ "cart.occipital_condyle": {
+  "attachments": []
  }
 }

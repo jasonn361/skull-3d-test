@@ -1,0 +1,260 @@
+{
+ "version": 1,
+ "facts": [
+  {
+   "id": "f.cart.auricular_surface_of_sacrum.o",
+   "about": "cart.auricular_surface_of_sacrum",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: diện nhĩ xương cùng, nơi xương cùng tiếp khớp với xương chậu.",
+    "en": "Covers: the auricular surface of the sacrum, where it meets the hip bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sacroiliac-joint"
+    },
+    {
+     "ref": "tma-sacroiliac-joint"
+    },
+    {
+     "ref": "wp-sacroiliac-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp diện nhĩ xương cùng",
+    "en": "articular cartilage of the auricular surface of the sacrum"
+   }
+  },
+  {
+   "id": "f.cart.auricular_surface_of_sacrum.a",
+   "about": "cart.auricular_surface_of_sacrum",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.",
+    "en": "Function: makes the surface smooth and cuts friction in the very small gliding and turning movements of the sacroiliac joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "tma-sacroiliac-joint"
+    },
+    {
+     "ref": "kh-sacroiliac-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp diện nhĩ xương cùng",
+    "en": "articular cartilage of the auricular surface of the sacrum"
+   }
+  },
+  {
+   "id": "f.cart.auricular_surface_of_sacrum.hyaline",
+   "about": "cart.auricular_surface_of_sacrum",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là sụn trong.",
+    "en": "It is hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sacroiliac-joint"
+    },
+    {
+     "ref": "tma-sacroiliac-joint"
+    },
+    {
+     "ref": "wp-sacroiliac-joint"
+    },
+    {
+     "ref": "kampen-1998-sacroiliac"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.auricular_surface_of_sacrum.thicker_sacrum",
+   "about": "cart.auricular_surface_of_sacrum",
+   "kind": "shape",
+   "text": {
+    "vi": "Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.",
+    "en": "At the sacroiliac joint the layer on the sacrum is thicker than the layer on the hip bone."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "mclauchlan-2002-sacroiliac"
+    },
+    {
+     "ref": "kampen-1998-sacroiliac"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.auricular_surface_of_hip_bone.o",
+   "about": "cart.auricular_surface_of_hip_bone",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: diện nhĩ xương chậu, nơi xương chậu tiếp khớp với xương cùng.",
+    "en": "Covers: the auricular surface of the hip bone, where it meets the sacrum."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-sacroiliac-joint"
+    },
+    {
+     "ref": "tma-sacroiliac-joint"
+    },
+    {
+     "ref": "wp-sacroiliac-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn khớp diện nhĩ xương chậu",
+    "en": "articular cartilage of the auricular surface of the hip bone"
+   }
+  },
+  {
+   "id": "f.cart.auricular_surface_of_hip_bone.a",
+   "about": "cart.auricular_surface_of_hip_bone",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: làm mặt khớp trơn nhẵn, giảm ma sát trong những cử động trượt và xoay rất nhỏ của khớp cùng chậu.",
+    "en": "Function: makes the surface smooth and cuts friction in the very small gliding and turning movements of the sacroiliac joint."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tyh-dai-cuong-khop"
+    },
+    {
+     "ref": "tma-synovial-joint"
+    },
+    {
+     "ref": "tma-sacroiliac-joint"
+    },
+    {
+     "ref": "kh-sacroiliac-joint"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn khớp diện nhĩ xương chậu",
+    "en": "articular cartilage of the auricular surface of the hip bone"
+   }
+  },
+  {
+   "id": "f.cart.auricular_surface_of_hip_bone.thicker_sacrum",
+   "about": "cart.auricular_surface_of_hip_bone",
+   "kind": "shape",
+   "text": {
+    "vi": "Ở khớp cùng chậu, lớp sụn trên xương cùng dày hơn lớp sụn trên xương chậu.",
+    "en": "At the sacroiliac joint the layer on the sacrum is thicker than the layer on the hip bone."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "mclauchlan-2002-sacroiliac"
+    },
+    {
+     "ref": "kampen-1998-sacroiliac"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cart.symphysial_surface.o",
+   "about": "cart.symphysial_surface",
+   "kind": "attachment",
+   "text": {
+    "vi": "Che phủ: mặt khớp mu của xương mu; đĩa gian mu nằm giữa hai lớp sụn của hai bên.",
+    "en": "Covers: the symphysial surface of the pubic bone; the interpubic disc lies between the layers of the two sides."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-pubic-symphysis"
+    },
+    {
+     "ref": "becker-2010-pubic-symphysis"
+    }
+   ],
+   "neighbours": [],
+   "relation": "attachment",
+   "object": {
+    "vi": "sụn mặt khớp mu",
+    "en": "cartilage of the symphysial surface"
+   }
+  },
+  {
+   "id": "f.cart.symphysial_surface.a",
+   "about": "cart.symphysial_surface",
+   "kind": "function",
+   "text": {
+    "vi": "Chức năng: gắn đĩa gian mu vào xương mu.",
+    "en": "Function: joins the interpubic disc to the pubic bone."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-pubic-symphysis"
+    },
+    {
+     "ref": "becker-2010-pubic-symphysis"
+    }
+   ],
+   "neighbours": [],
+   "relation": null,
+   "object": {
+    "vi": "sụn mặt khớp mu",
+    "en": "cartilage of the symphysial surface"
+   }
+  },
+  {
+   "id": "f.cart.symphysial_surface.hyaline",
+   "about": "cart.symphysial_surface",
+   "kind": "composition",
+   "text": {
+    "vi": "Đây là một lớp sụn trong mỏng.",
+    "en": "It is a thin layer of hyaline cartilage."
+   },
+   "depth": "extra",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-pubic-symphysis"
+    },
+    {
+     "ref": "becker-2010-pubic-symphysis"
+    }
+   ],
+   "neighbours": []
+  }
+ ],
+ "muscles": []
+}

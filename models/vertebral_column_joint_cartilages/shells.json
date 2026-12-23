@@ -1,0 +1,8175 @@
+{
+ "member": "vertebral_column_joint_cartilages",
+ "levels": {
+  "full": {
+   "pieces": {
+    "cart.dens": [
+     [
+      "axis",
+      236
+     ]
+    ],
+    "cart.facet_for_dens": [
+     [
+      "atlas",
+      164
+     ]
+    ],
+    "cart.superior_articular_surface_of_atlas_r": [
+     [
+      "atlas",
+      163
+     ]
+    ],
+    "cart.lateral_atlanto_axial_r": [
+     [
+      "atlas",
+      148
+     ],
+     [
+      "axis",
+      189
+     ]
+    ],
+    "cart.zygapophysial_r": [
+     [
+      "axis",
+      103
+     ],
+     [
+      "vertebra_c3",
+      233
+     ],
+     [
+      "vertebra_c4",
+      249
+     ],
+     [
+      "vertebra_c5",
+      219
+     ],
+     [
+      "vertebra_c6",
+      243
+     ],
+     [
+      "vertebra_c7",
+      347
+     ],
+     [
+      "vertebra_t1",
+      274
+     ],
+     [
+      "vertebra_t2",
+      216
+     ],
+     [
+      "vertebra_t3",
+      230
+     ],
+     [
+      "vertebra_t4",
+      242
+     ],
+     [
+      "vertebra_t5",
+      224
+     ],
+     [
+      "vertebra_t6",
+      168
+     ],
+     [
+      "vertebra_t7",
+      227
+     ],
+     [
+      "vertebra_t8",
+      231
+     ],
+     [
+      "vertebra_t9",
+      230
+     ],
+     [
+      "vertebra_t10",
+      203
+     ],
+     [
+      "vertebra_t11",
+      221
+     ],
+     [
+      "vertebra_t12",
+      171
+     ],
+     [
+      "vertebra_l1",
+      278
+     ],
+     [
+      "vertebra_l2",
+      365
+     ],
+     [
+      "vertebra_l3",
+      335
+     ],
+     [
+      "vertebra_l4",
+      298
+     ],
+     [
+      "vertebra_l5",
+      289
+     ],
+     [
+      "sacrum",
+      211
+     ]
+    ],
+    "cart.costal_facets_r": [
+     [
+      "vertebra_t1",
+      167
+     ],
+     [
+      "vertebra_t12",
+      181
+     ],
+     [
+      "vertebra_t2",
+      137
+     ],
+     [
+      "vertebra_t3",
+      124
+     ],
+     [
+      "vertebra_t4",
+      193
+     ],
+     [
+      "vertebra_t5",
+      252
+     ],
+     [
+      "vertebra_t6",
+      197
+     ],
+     [
+      "vertebra_t7",
+      196
+     ],
+     [
+      "vertebra_t8",
+      172
+     ],
+     [
+      "vertebra_t9",
+      239
+     ],
+     [
+      "vertebra_t10",
+      110
+     ],
+     [
+      "vertebra_t11",
+      210
+     ]
+    ],
+    "cart.transverse_costal_facets_r": [
+     [
+      "vertebra_t1",
+      85
+     ],
+     [
+      "vertebra_t2",
+      84
+     ],
+     [
+      "vertebra_t3",
+      66
+     ],
+     [
+      "vertebra_t4",
+      105
+     ],
+     [
+      "vertebra_t5",
+      127
+     ],
+     [
+      "vertebra_t6",
+      83
+     ],
+     [
+      "vertebra_t7",
+      87
+     ],
+     [
+      "vertebra_t8",
+      92
+     ],
+     [
+      "vertebra_t9",
+      78
+     ],
+     [
+      "vertebra_t10",
+      91
+     ]
+    ],
+    "cart.superior_articular_surface_of_atlas_l": [
+     [
+      "atlas",
+      191
+     ]
+    ],
+    "cart.lateral_atlanto_axial_l": [
+     [
+      "atlas",
+      169
+     ],
+     [
+      "axis",
+      189
+     ]
+    ],
+    "cart.zygapophysial_l": [
+     [
+      "axis",
+      103
+     ],
+     [
+      "vertebra_c3",
+      233
+     ],
+     [
+      "vertebra_c4",
+      249
+     ],
+     [
+      "vertebra_c5",
+      219
+     ],
+     [
+      "vertebra_c6",
+      254
+     ],
+     [
+      "vertebra_c7",
+      368
+     ],
+     [
+      "vertebra_t1",
+      274
+     ],
+     [
+      "vertebra_t2",
+      202
+     ],
+     [
+      "vertebra_t3",
+      225
+     ],
+     [
+      "vertebra_t4",
+      242
+     ],
+     [
+      "vertebra_t5",
+      208
+     ],
+     [
+      "vertebra_t6",
+      168
+     ],
+     [
+      "vertebra_t7",
+      227
+     ],
+     [
+      "vertebra_t8",
+      231
+     ],
+     [
+      "vertebra_t9",
+      230
+     ],
+     [
+      "vertebra_t10",
+      203
+     ],
+     [
+      "vertebra_t11",
+      213
+     ],
+     [
+      "vertebra_t12",
+      171
+     ],
+     [
+      "vertebra_l1",
+      278
+     ],
+     [
+      "vertebra_l2",
+      365
+     ],
+     [
+      "vertebra_l3",
+      335
+     ],
+     [
+      "vertebra_l4",
+      298
+     ],
+     [
+      "vertebra_l5",
+      301
+     ],
+     [
+      "sacrum",
+      217
+     ]
+    ],
+    "cart.costal_facets_l": [
+     [
+      "vertebra_t1",
+      167
+     ],
+     [
+      "vertebra_t12",
+      181
+     ],
+     [
+      "vertebra_t2",
+      137
+     ],
+     [
+      "vertebra_t3",
+      133
+     ],
+     [
+      "vertebra_t4",
+      193
+     ],
+     [
+      "vertebra_t5",
+      246
+     ],
+     [
+      "vertebra_t6",
+      165
+     ],
+     [
+      "vertebra_t7",
+      196
+     ],
+     [
+      "vertebra_t8",
+      169
+     ],
+     [
+      "vertebra_t9",
+      239
+     ],
+     [
+      "vertebra_t10",
+      122
+     ],
+     [
+      "vertebra_t11",
+      210
+     ]
+    ],
+    "cart.transverse_costal_facets_l": [
+     [
+      "vertebra_t1",
+      79
+     ],
+     [
+      "vertebra_t2",
+      86
+     ],
+     [
+      "vertebra_t3",
+      66
+     ],
+     [
+      "vertebra_t4",
+      105
+     ],
+     [
+      "vertebra_t5",
+      127
+     ],
+     [
+      "vertebra_t6",
+      83
+     ],
+     [
+      "vertebra_t7",
+      87
+     ],
+     [
+      "vertebra_t8",
+      92
+     ],
+     [
+      "vertebra_t9",
+      78
+     ],
+     [
+      "vertebra_t10",
+      57
+     ]
+    ]
+   },
+   "stats": {
+    "cart.dens": [
+     {
+      "bone": "axis",
+      "cm2": 1.15,
+      "triangles": 464,
+      "faces": 232,
+      "border_edges": 88,
+      "asked_mm": 0.9,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.55,
+      "max_mm": 0.86,
+      "held_by_bone": 0.447,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     }
+    ],
+    "cart.facet_for_dens": [
+     {
+      "bone": "atlas",
+      "cm2": 0.61,
+      "triangles": 324,
+      "faces": 162,
+      "border_edges": 66,
+      "asked_mm": 0.9,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.19,
+      "max_mm": 0.33,
+      "held_by_bone": 0.821,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.7
+     }
+    ],
+    "cart.superior_articular_surface_of_atlas_r": [
+     {
+      "bone": "atlas",
+      "cm2": 1.55,
+      "triangles": 322,
+      "faces": 161,
+      "border_edges": 61,
+      "asked_mm": 0.9,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.33,
+      "p90_mm": 0.62,
+      "max_mm": 0.76,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.1
+     }
+    ],
+    "cart.lateral_atlanto_axial_r": [
+     {
+      "bone": "atlas",
+      "cm2": 1.92,
+      "triangles": 292,
+      "faces": 146,
+      "border_edges": 46,
+      "asked_mm": 0.9,
+      "mean_mm": 0.45,
+      "p10_mm": 0.06,
+      "median_mm": 0.49,
+      "p90_mm": 0.81,
+      "max_mm": 0.83,
+      "held_by_bone": 0.602,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.5
+     },
+     {
+      "bone": "axis",
+      "cm2": 2.21,
+      "triangles": 374,
+      "faces": 187,
+      "border_edges": 61,
+      "asked_mm": 0.9,
+      "mean_mm": 0.38,
+      "p10_mm": 0.05,
+      "median_mm": 0.36,
+      "p90_mm": 0.63,
+      "max_mm": 0.69,
+      "held_by_bone": 0.604,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.6
+     }
+    ],
+    "cart.zygapophysial_r": [
+     {
+      "bone": "axis",
+      "cm2": 1.1,
+      "triangles": 202,
+      "faces": 101,
+      "border_edges": 37,
+      "asked_mm": 0.5,
+      "mean_mm": 0.32,
+      "p10_mm": 0.03,
+      "median_mm": 0.38,
+      "p90_mm": 0.47,
+      "max_mm": 0.48,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.7
+     },
+     {
+      "bone": "vertebra_c3",
+      "cm2": 2.23,
+      "triangles": 458,
+      "faces": 229,
+      "border_edges": 83,
+      "asked_mm": 0.5,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.43,
+      "max_mm": 0.46,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.6
+     },
+     {
+      "bone": "vertebra_c4",
+      "cm2": 2.21,
+      "triangles": 490,
+      "faces": 245,
+      "border_edges": 89,
+      "asked_mm": 0.5,
+      "mean_mm": 0.29,
+      "p10_mm": 0.02,
+      "median_mm": 0.34,
+      "p90_mm": 0.44,
+      "max_mm": 0.49,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.9
+     },
+     {
+      "bone": "vertebra_c5",
+      "cm2": 2.34,
+      "triangles": 430,
+      "faces": 215,
+      "border_edges": 87,
+      "asked_mm": 0.5,
+      "mean_mm": 0.26,
+      "p10_mm": 0.02,
+      "median_mm": 0.29,
+      "p90_mm": 0.43,
+      "max_mm": 0.47,
+      "held_by_bone": 0.009,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.3
+     },
+     {
+      "bone": "vertebra_c6",
+      "cm2": 2.22,
+      "triangles": 478,
+      "faces": 239,
+      "border_edges": 89,
+      "asked_mm": 0.5,
+      "mean_mm": 0.23,
+      "p10_mm": 0.04,
+      "median_mm": 0.21,
+      "p90_mm": 0.42,
+      "max_mm": 0.48,
+      "held_by_bone": 0.306,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 19.0
+     },
+     {
+      "bone": "vertebra_c7",
+      "cm2": 2.22,
+      "triangles": 686,
+      "faces": 343,
+      "border_edges": 129,
+      "asked_mm": 0.5,
+      "mean_mm": 0.2,
+      "p10_mm": 0.02,
+      "median_mm": 0.21,
+      "p90_mm": 0.41,
+      "max_mm": 0.43,
+      "held_by_bone": 0.42,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 31.6
+     },
+     {
+      "bone": "vertebra_t1",
+      "cm2": 1.83,
+      "triangles": 540,
+      "faces": 270,
+      "border_edges": 84,
+      "asked_mm": 0.6,
+      "mean_mm": 0.3,
+      "p10_mm": 0.01,
+      "median_mm": 0.36,
+      "p90_mm": 0.5,
+      "max_mm": 0.6,
+      "held_by_bone": 0.151,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.3
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 1.68,
+      "triangles": 424,
+      "faces": 212,
+      "border_edges": 66,
+      "asked_mm": 0.6,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.33,
+      "max_mm": 0.4,
+      "held_by_bone": 0.462,
+      "held_by_cover": 0.021,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.2
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 1.67,
+      "triangles": 452,
+      "faces": 226,
+      "border_edges": 64,
+      "asked_mm": 0.6,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.43,
+      "max_mm": 0.54,
+      "held_by_bone": 0.798,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.9
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 2.27,
+      "triangles": 476,
+      "faces": 238,
+      "border_edges": 80,
+      "asked_mm": 0.6,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.39,
+      "p90_mm": 0.57,
+      "max_mm": 0.58,
+      "held_by_bone": 0.241,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.2
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 2.04,
+      "triangles": 440,
+      "faces": 220,
+      "border_edges": 72,
+      "asked_mm": 0.6,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.46,
+      "max_mm": 0.58,
+      "held_by_bone": 0.053,
+      "held_by_cover": 0.013,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.3
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.32,
+      "triangles": 328,
+      "faces": 164,
+      "border_edges": 60,
+      "asked_mm": 0.6,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.47,
+      "max_mm": 0.49,
+      "held_by_bone": 0.389,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.5
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 1.68,
+      "triangles": 446,
+      "faces": 223,
+      "border_edges": 85,
+      "asked_mm": 0.6,
+      "mean_mm": 0.26,
+      "p10_mm": 0.05,
+      "median_mm": 0.22,
+      "p90_mm": 0.46,
+      "max_mm": 0.55,
+      "held_by_bone": 0.451,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 26.7
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 1.85,
+      "triangles": 454,
+      "faces": 227,
+      "border_edges": 81,
+      "asked_mm": 0.6,
+      "mean_mm": 0.25,
+      "p10_mm": 0.02,
+      "median_mm": 0.22,
+      "p90_mm": 0.47,
+      "max_mm": 0.53,
+      "held_by_bone": 0.175,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 29.5
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.79,
+      "triangles": 452,
+      "faces": 226,
+      "border_edges": 70,
+      "asked_mm": 0.6,
+      "mean_mm": 0.26,
+      "p10_mm": 0.02,
+      "median_mm": 0.31,
+      "p90_mm": 0.5,
+      "max_mm": 0.53,
+      "held_by_bone": 0.115,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.4
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 1.78,
+      "triangles": 398,
+      "faces": 199,
+      "border_edges": 75,
+      "asked_mm": 0.6,
+      "mean_mm": 0.28,
+      "p10_mm": 0.03,
+      "median_mm": 0.33,
+      "p90_mm": 0.48,
+      "max_mm": 0.53,
+      "held_by_bone": 0.436,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.3
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.83,
+      "triangles": 434,
+      "faces": 217,
+      "border_edges": 71,
+      "asked_mm": 0.6,
+      "mean_mm": 0.18,
+      "p10_mm": 0.01,
+      "median_mm": 0.16,
+      "p90_mm": 0.36,
+      "max_mm": 0.39,
+      "held_by_bone": 0.659,
+      "held_by_cover": 0.049,
+      "cover_on_bone": 0.019,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.8
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.3,
+      "triangles": 334,
+      "faces": 167,
+      "border_edges": 61,
+      "asked_mm": 0.8,
+      "mean_mm": 0.25,
+      "p10_mm": 0.01,
+      "median_mm": 0.27,
+      "p90_mm": 0.45,
+      "max_mm": 0.54,
+      "held_by_bone": 0.683,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 19.1
+     },
+     {
+      "bone": "vertebra_l1",
+      "cm2": 2.68,
+      "triangles": 548,
+      "faces": 274,
+      "border_edges": 96,
+      "asked_mm": 0.8,
+      "mean_mm": 0.24,
+      "p10_mm": 0.01,
+      "median_mm": 0.23,
+      "p90_mm": 0.49,
+      "max_mm": 0.65,
+      "held_by_bone": 0.552,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.4
+     },
+     {
+      "bone": "vertebra_l2",
+      "cm2": 3.12,
+      "triangles": 722,
+      "faces": 361,
+      "border_edges": 105,
+      "asked_mm": 0.9,
+      "mean_mm": 0.34,
+      "p10_mm": 0.05,
+      "median_mm": 0.31,
+      "p90_mm": 0.68,
+      "max_mm": 0.8,
+      "held_by_bone": 0.629,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.9
+     },
+     {
+      "bone": "vertebra_l3",
+      "cm2": 3.22,
+      "triangles": 662,
+      "faces": 331,
+      "border_edges": 93,
+      "asked_mm": 0.95,
+      "mean_mm": 0.4,
+      "p10_mm": 0.01,
+      "median_mm": 0.43,
+      "p90_mm": 0.72,
+      "max_mm": 0.85,
+      "held_by_bone": 0.555,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.4
+     },
+     {
+      "bone": "vertebra_l4",
+      "cm2": 3.0,
+      "triangles": 588,
+      "faces": 294,
+      "border_edges": 100,
+      "asked_mm": 1.0,
+      "mean_mm": 0.49,
+      "p10_mm": 0.02,
+      "median_mm": 0.61,
+      "p90_mm": 0.82,
+      "max_mm": 0.92,
+      "held_by_bone": 0.46,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.7
+     },
+     {
+      "bone": "vertebra_l5",
+      "cm2": 3.56,
+      "triangles": 570,
+      "faces": 285,
+      "border_edges": 101,
+      "asked_mm": 1.0,
+      "mean_mm": 0.48,
+      "p10_mm": 0.01,
+      "median_mm": 0.57,
+      "p90_mm": 0.82,
+      "max_mm": 0.91,
+      "held_by_bone": 0.414,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.2
+     },
+     {
+      "bone": "sacrum",
+      "cm2": 1.92,
+      "triangles": 418,
+      "faces": 209,
+      "border_edges": 63,
+      "asked_mm": 0.8,
+      "mean_mm": 0.54,
+      "p10_mm": 0.06,
+      "median_mm": 0.65,
+      "p90_mm": 0.79,
+      "max_mm": 0.79,
+      "held_by_bone": 0.248,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     }
+    ],
+    "cart.costal_facets_r": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.61,
+      "triangles": 326,
+      "faces": 157,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.4,
+      "max_mm": 0.57,
+      "held_by_bone": 0.555,
+      "held_by_cover": 0.09,
+      "cover_on_bone": 0.03,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.8
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.34,
+      "triangles": 358,
+      "faces": 179,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.03,
+      "median_mm": 0.26,
+      "p90_mm": 0.72,
+      "max_mm": 0.88,
+      "held_by_bone": 0.326,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.2
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.41,
+      "triangles": 266,
+      "faces": 114,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.35,
+      "max_mm": 0.79,
+      "held_by_bone": 0.43,
+      "held_by_cover": 0.293,
+      "cover_on_bone": 0.037,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.6
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.48,
+      "triangles": 240,
+      "faces": 108,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.56,
+      "max_mm": 0.79,
+      "held_by_bone": 0.174,
+      "held_by_cover": 0.474,
+      "cover_on_bone": 0.09,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.0
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.65,
+      "triangles": 378,
+      "faces": 164,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.55,
+      "max_mm": 0.84,
+      "held_by_bone": 0.195,
+      "held_by_cover": 0.214,
+      "cover_on_bone": 0.035,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 1.14,
+      "triangles": 496,
+      "faces": 225,
+      "border_edges": 87,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.02,
+      "median_mm": 0.23,
+      "p90_mm": 0.66,
+      "max_mm": 0.91,
+      "held_by_bone": 0.368,
+      "held_by_cover": 0.226,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.8
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.04,
+      "triangles": 386,
+      "faces": 176,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.4,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.77,
+      "max_mm": 0.94,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.186,
+      "cover_on_bone": 0.009,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.72,
+      "triangles": 384,
+      "faces": 172,
+      "border_edges": 64,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.72,
+      "max_mm": 1.0,
+      "held_by_bone": 0.046,
+      "held_by_cover": 0.259,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.8
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.58,
+      "triangles": 336,
+      "faces": 141,
+      "border_edges": 69,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.73,
+      "max_mm": 1.0,
+      "held_by_bone": 0.281,
+      "held_by_cover": 0.066,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.97,
+      "triangles": 470,
+      "faces": 211,
+      "border_edges": 83,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.59,
+      "max_mm": 0.89,
+      "held_by_bone": 0.237,
+      "held_by_cover": 0.228,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.6
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.38,
+      "triangles": 216,
+      "faces": 95,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.35,
+      "p90_mm": 0.62,
+      "max_mm": 0.68,
+      "held_by_bone": 0.127,
+      "held_by_cover": 0.216,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.3
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.29,
+      "triangles": 416,
+      "faces": 199,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.01,
+      "median_mm": 0.17,
+      "p90_mm": 0.73,
+      "max_mm": 0.95,
+      "held_by_bone": 0.319,
+      "held_by_cover": 0.039,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.002,
+      "folds_mm": 1.8
+     }
+    ],
+    "cart.transverse_costal_facets_r": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.38,
+      "triangles": 166,
+      "faces": 83,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.22,
+      "max_mm": 0.23,
+      "held_by_bone": 0.325,
+      "held_by_cover": 0.043,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.4
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.51,
+      "triangles": 164,
+      "faces": 82,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.39,
+      "max_mm": 0.52,
+      "held_by_bone": 0.219,
+      "held_by_cover": 0.084,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.46,
+      "triangles": 128,
+      "faces": 64,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.51,
+      "max_mm": 0.68,
+      "held_by_bone": 0.231,
+      "held_by_cover": 0.023,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.82,
+      "triangles": 206,
+      "faces": 103,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.01,
+      "median_mm": 0.27,
+      "p90_mm": 0.65,
+      "max_mm": 0.71,
+      "held_by_bone": 0.16,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.024,
+      "shows_through_cover": 0.006,
+      "folds_mm": 6.1
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.95,
+      "triangles": 250,
+      "faces": 125,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.03,
+      "median_mm": 0.15,
+      "p90_mm": 0.49,
+      "max_mm": 0.51,
+      "held_by_bone": 0.321,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.003,
+      "folds_mm": 5.3
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.63,
+      "triangles": 162,
+      "faces": 81,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.19,
+      "max_mm": 0.19,
+      "held_by_bone": 0.582,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.66,
+      "triangles": 170,
+      "faces": 85,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.43,
+      "max_mm": 0.43,
+      "held_by_bone": 0.2,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.3
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.71,
+      "triangles": 180,
+      "faces": 90,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.01,
+      "median_mm": 0.22,
+      "p90_mm": 0.7,
+      "max_mm": 0.78,
+      "held_by_bone": 0.102,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.3
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.47,
+      "triangles": 152,
+      "faces": 76,
+      "border_edges": 36,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.03,
+      "median_mm": 0.18,
+      "p90_mm": 0.55,
+      "max_mm": 0.57,
+      "held_by_bone": 0.312,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.21,
+      "triangles": 178,
+      "faces": 89,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.54,
+      "max_mm": 0.54,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.3
+     }
+    ],
+    "cart.superior_articular_surface_of_atlas_l": [
+     {
+      "bone": "atlas",
+      "cm2": 1.63,
+      "triangles": 378,
+      "faces": 189,
+      "border_edges": 59,
+      "asked_mm": 0.9,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.43,
+      "p90_mm": 0.69,
+      "max_mm": 0.79,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.9
+     }
+    ],
+    "cart.lateral_atlanto_axial_l": [
+     {
+      "bone": "atlas",
+      "cm2": 2.05,
+      "triangles": 334,
+      "faces": 167,
+      "border_edges": 59,
+      "asked_mm": 0.9,
+      "mean_mm": 0.41,
+      "p10_mm": 0.01,
+      "median_mm": 0.48,
+      "p90_mm": 0.76,
+      "max_mm": 0.8,
+      "held_by_bone": 0.612,
+      "held_by_cover": 0.006,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.8
+     },
+     {
+      "bone": "axis",
+      "cm2": 2.21,
+      "triangles": 374,
+      "faces": 187,
+      "border_edges": 61,
+      "asked_mm": 0.9,
+      "mean_mm": 0.38,
+      "p10_mm": 0.05,
+      "median_mm": 0.36,
+      "p90_mm": 0.63,
+      "max_mm": 0.69,
+      "held_by_bone": 0.604,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.6
+     }
+    ],
+    "cart.zygapophysial_l": [
+     {
+      "bone": "axis",
+      "cm2": 1.1,
+      "triangles": 202,
+      "faces": 101,
+      "border_edges": 37,
+      "asked_mm": 0.5,
+      "mean_mm": 0.32,
+      "p10_mm": 0.03,
+      "median_mm": 0.38,
+      "p90_mm": 0.47,
+      "max_mm": 0.48,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.7
+     },
+     {
+      "bone": "vertebra_c3",
+      "cm2": 2.23,
+      "triangles": 458,
+      "faces": 229,
+      "border_edges": 83,
+      "asked_mm": 0.5,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.43,
+      "max_mm": 0.46,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.6
+     },
+     {
+      "bone": "vertebra_c4",
+      "cm2": 2.21,
+      "triangles": 490,
+      "faces": 245,
+      "border_edges": 89,
+      "asked_mm": 0.5,
+      "mean_mm": 0.29,
+      "p10_mm": 0.02,
+      "median_mm": 0.34,
+      "p90_mm": 0.44,
+      "max_mm": 0.49,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.9
+     },
+     {
+      "bone": "vertebra_c5",
+      "cm2": 2.34,
+      "triangles": 430,
+      "faces": 215,
+      "border_edges": 87,
+      "asked_mm": 0.5,
+      "mean_mm": 0.26,
+      "p10_mm": 0.02,
+      "median_mm": 0.29,
+      "p90_mm": 0.43,
+      "max_mm": 0.47,
+      "held_by_bone": 0.009,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.3
+     },
+     {
+      "bone": "vertebra_c6",
+      "cm2": 2.26,
+      "triangles": 500,
+      "faces": 250,
+      "border_edges": 92,
+      "asked_mm": 0.5,
+      "mean_mm": 0.22,
+      "p10_mm": 0.04,
+      "median_mm": 0.21,
+      "p90_mm": 0.42,
+      "max_mm": 0.48,
+      "held_by_bone": 0.317,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.2
+     },
+     {
+      "bone": "vertebra_c7",
+      "cm2": 2.24,
+      "triangles": 728,
+      "faces": 364,
+      "border_edges": 128,
+      "asked_mm": 0.5,
+      "mean_mm": 0.21,
+      "p10_mm": 0.02,
+      "median_mm": 0.22,
+      "p90_mm": 0.41,
+      "max_mm": 0.49,
+      "held_by_bone": 0.427,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 33.6
+     },
+     {
+      "bone": "vertebra_t1",
+      "cm2": 1.83,
+      "triangles": 540,
+      "faces": 270,
+      "border_edges": 84,
+      "asked_mm": 0.6,
+      "mean_mm": 0.3,
+      "p10_mm": 0.01,
+      "median_mm": 0.36,
+      "p90_mm": 0.5,
+      "max_mm": 0.6,
+      "held_by_bone": 0.151,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.3
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 1.68,
+      "triangles": 396,
+      "faces": 198,
+      "border_edges": 70,
+      "asked_mm": 0.6,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.32,
+      "max_mm": 0.36,
+      "held_by_bone": 0.437,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.011,
+      "shows_through_cover": 0.011,
+      "folds_mm": 9.6
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 1.66,
+      "triangles": 442,
+      "faces": 221,
+      "border_edges": 63,
+      "asked_mm": 0.6,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.43,
+      "max_mm": 0.54,
+      "held_by_bone": 0.796,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.9
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 2.27,
+      "triangles": 476,
+      "faces": 238,
+      "border_edges": 80,
+      "asked_mm": 0.6,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.39,
+      "p90_mm": 0.57,
+      "max_mm": 0.58,
+      "held_by_bone": 0.241,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.2
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 2.04,
+      "triangles": 408,
+      "faces": 204,
+      "border_edges": 72,
+      "asked_mm": 0.6,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.34,
+      "p90_mm": 0.49,
+      "max_mm": 0.59,
+      "held_by_bone": 0.053,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.8
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.32,
+      "triangles": 328,
+      "faces": 164,
+      "border_edges": 60,
+      "asked_mm": 0.6,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.47,
+      "max_mm": 0.49,
+      "held_by_bone": 0.389,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.5
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 1.68,
+      "triangles": 446,
+      "faces": 223,
+      "border_edges": 85,
+      "asked_mm": 0.6,
+      "mean_mm": 0.26,
+      "p10_mm": 0.05,
+      "median_mm": 0.22,
+      "p90_mm": 0.46,
+      "max_mm": 0.55,
+      "held_by_bone": 0.451,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 26.7
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 1.85,
+      "triangles": 454,
+      "faces": 227,
+      "border_edges": 81,
+      "asked_mm": 0.6,
+      "mean_mm": 0.25,
+      "p10_mm": 0.02,
+      "median_mm": 0.22,
+      "p90_mm": 0.47,
+      "max_mm": 0.53,
+      "held_by_bone": 0.175,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 29.5
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.79,
+      "triangles": 452,
+      "faces": 226,
+      "border_edges": 70,
+      "asked_mm": 0.6,
+      "mean_mm": 0.26,
+      "p10_mm": 0.02,
+      "median_mm": 0.31,
+      "p90_mm": 0.5,
+      "max_mm": 0.53,
+      "held_by_bone": 0.115,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.4
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 1.78,
+      "triangles": 398,
+      "faces": 199,
+      "border_edges": 75,
+      "asked_mm": 0.6,
+      "mean_mm": 0.29,
+      "p10_mm": 0.03,
+      "median_mm": 0.33,
+      "p90_mm": 0.49,
+      "max_mm": 0.53,
+      "held_by_bone": 0.423,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.3
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.83,
+      "triangles": 418,
+      "faces": 209,
+      "border_edges": 71,
+      "asked_mm": 0.6,
+      "mean_mm": 0.18,
+      "p10_mm": 0.01,
+      "median_mm": 0.16,
+      "p90_mm": 0.38,
+      "max_mm": 0.4,
+      "held_by_bone": 0.693,
+      "held_by_cover": 0.049,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.5
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.3,
+      "triangles": 334,
+      "faces": 167,
+      "border_edges": 61,
+      "asked_mm": 0.8,
+      "mean_mm": 0.25,
+      "p10_mm": 0.01,
+      "median_mm": 0.27,
+      "p90_mm": 0.45,
+      "max_mm": 0.54,
+      "held_by_bone": 0.683,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 19.1
+     },
+     {
+      "bone": "vertebra_l1",
+      "cm2": 2.68,
+      "triangles": 548,
+      "faces": 274,
+      "border_edges": 96,
+      "asked_mm": 0.8,
+      "mean_mm": 0.24,
+      "p10_mm": 0.01,
+      "median_mm": 0.23,
+      "p90_mm": 0.49,
+      "max_mm": 0.65,
+      "held_by_bone": 0.552,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.4
+     },
+     {
+      "bone": "vertebra_l2",
+      "cm2": 3.12,
+      "triangles": 722,
+      "faces": 361,
+      "border_edges": 105,
+      "asked_mm": 0.9,
+      "mean_mm": 0.34,
+      "p10_mm": 0.05,
+      "median_mm": 0.31,
+      "p90_mm": 0.68,
+      "max_mm": 0.81,
+      "held_by_bone": 0.626,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.9
+     },
+     {
+      "bone": "vertebra_l3",
+      "cm2": 3.22,
+      "triangles": 662,
+      "faces": 331,
+      "border_edges": 93,
+      "asked_mm": 0.95,
+      "mean_mm": 0.41,
+      "p10_mm": 0.01,
+      "median_mm": 0.44,
+      "p90_mm": 0.72,
+      "max_mm": 0.85,
+      "held_by_bone": 0.553,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.4
+     },
+     {
+      "bone": "vertebra_l4",
+      "cm2": 3.0,
+      "triangles": 588,
+      "faces": 294,
+      "border_edges": 100,
+      "asked_mm": 1.0,
+      "mean_mm": 0.49,
+      "p10_mm": 0.02,
+      "median_mm": 0.6,
+      "p90_mm": 0.83,
+      "max_mm": 0.92,
+      "held_by_bone": 0.461,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.7
+     },
+     {
+      "bone": "vertebra_l5",
+      "cm2": 3.57,
+      "triangles": 594,
+      "faces": 297,
+      "border_edges": 107,
+      "asked_mm": 1.0,
+      "mean_mm": 0.47,
+      "p10_mm": 0.0,
+      "median_mm": 0.55,
+      "p90_mm": 0.81,
+      "max_mm": 0.91,
+      "held_by_bone": 0.418,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.6
+     },
+     {
+      "bone": "sacrum",
+      "cm2": 1.91,
+      "triangles": 430,
+      "faces": 215,
+      "border_edges": 69,
+      "asked_mm": 0.8,
+      "mean_mm": 0.53,
+      "p10_mm": 0.06,
+      "median_mm": 0.64,
+      "p90_mm": 0.78,
+      "max_mm": 0.79,
+      "held_by_bone": 0.244,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     }
+    ],
+    "cart.costal_facets_l": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.61,
+      "triangles": 326,
+      "faces": 157,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.4,
+      "max_mm": 0.57,
+      "held_by_bone": 0.555,
+      "held_by_cover": 0.09,
+      "cover_on_bone": 0.03,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.8
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.34,
+      "triangles": 358,
+      "faces": 179,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.03,
+      "median_mm": 0.26,
+      "p90_mm": 0.72,
+      "max_mm": 0.88,
+      "held_by_bone": 0.326,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.2
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.41,
+      "triangles": 266,
+      "faces": 114,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.35,
+      "max_mm": 0.79,
+      "held_by_bone": 0.43,
+      "held_by_cover": 0.293,
+      "cover_on_bone": 0.037,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.6
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.5,
+      "triangles": 258,
+      "faces": 105,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.61,
+      "max_mm": 0.88,
+      "held_by_bone": 0.142,
+      "held_by_cover": 0.496,
+      "cover_on_bone": 0.009,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.0
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.65,
+      "triangles": 378,
+      "faces": 164,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.55,
+      "max_mm": 0.84,
+      "held_by_bone": 0.195,
+      "held_by_cover": 0.205,
+      "cover_on_bone": 0.035,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 1.07,
+      "triangles": 484,
+      "faces": 218,
+      "border_edges": 82,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.01,
+      "median_mm": 0.21,
+      "p90_mm": 0.64,
+      "max_mm": 0.9,
+      "held_by_bone": 0.389,
+      "held_by_cover": 0.255,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.04,
+      "triangles": 322,
+      "faces": 144,
+      "border_edges": 66,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.77,
+      "max_mm": 0.92,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.167,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.5
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.72,
+      "triangles": 384,
+      "faces": 172,
+      "border_edges": 64,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.72,
+      "max_mm": 1.0,
+      "held_by_bone": 0.046,
+      "held_by_cover": 0.259,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.8
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.57,
+      "triangles": 330,
+      "faces": 138,
+      "border_edges": 68,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.91,
+      "max_mm": 1.0,
+      "held_by_bone": 0.284,
+      "held_by_cover": 0.069,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.3
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.97,
+      "triangles": 470,
+      "faces": 211,
+      "border_edges": 83,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.59,
+      "max_mm": 0.89,
+      "held_by_bone": 0.237,
+      "held_by_cover": 0.228,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.6
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.48,
+      "triangles": 240,
+      "faces": 107,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.67,
+      "max_mm": 0.73,
+      "held_by_bone": 0.115,
+      "held_by_cover": 0.203,
+      "cover_on_bone": 0.034,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.0
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.29,
+      "triangles": 416,
+      "faces": 199,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.01,
+      "median_mm": 0.17,
+      "p90_mm": 0.73,
+      "max_mm": 0.95,
+      "held_by_bone": 0.319,
+      "held_by_cover": 0.039,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.002,
+      "folds_mm": 1.8
+     }
+    ],
+    "cart.transverse_costal_facets_l": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.38,
+      "triangles": 154,
+      "faces": 77,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.31,
+      "max_mm": 0.32,
+      "held_by_bone": 0.325,
+      "held_by_cover": 0.033,
+      "cover_on_bone": 0.019,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.6
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.51,
+      "triangles": 168,
+      "faces": 84,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.35,
+      "max_mm": 0.52,
+      "held_by_bone": 0.219,
+      "held_by_cover": 0.084,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.46,
+      "triangles": 128,
+      "faces": 64,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.51,
+      "max_mm": 0.68,
+      "held_by_bone": 0.231,
+      "held_by_cover": 0.023,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.82,
+      "triangles": 206,
+      "faces": 103,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.01,
+      "median_mm": 0.27,
+      "p90_mm": 0.65,
+      "max_mm": 0.71,
+      "held_by_bone": 0.16,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.024,
+      "shows_through_cover": 0.006,
+      "folds_mm": 6.1
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.95,
+      "triangles": 250,
+      "faces": 125,
+      "border_edges": 39,
+      "asked_mm": 1.0,
+      "mean_mm": 0.2,
+      "p10_mm": 0.03,
+      "median_mm": 0.15,
+      "p90_mm": 0.49,
+      "max_mm": 0.51,
+      "held_by_bone": 0.321,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.003,
+      "folds_mm": 5.3
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.63,
+      "triangles": 162,
+      "faces": 81,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.19,
+      "max_mm": 0.19,
+      "held_by_bone": 0.582,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.66,
+      "triangles": 170,
+      "faces": 85,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.43,
+      "max_mm": 0.43,
+      "held_by_bone": 0.2,
+      "held_by_cover": 0.038,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.3
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.71,
+      "triangles": 180,
+      "faces": 90,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.01,
+      "median_mm": 0.22,
+      "p90_mm": 0.7,
+      "max_mm": 0.78,
+      "held_by_bone": 0.102,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.3
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.47,
+      "triangles": 152,
+      "faces": 76,
+      "border_edges": 36,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.03,
+      "median_mm": 0.18,
+      "p90_mm": 0.55,
+      "max_mm": 0.57,
+      "held_by_bone": 0.312,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.24,
+      "triangles": 110,
+      "faces": 55,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.53,
+      "max_mm": 0.54,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.007,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.4
+     }
+    ]
+   },
+   "bones": {
+    "sacrum": {
+     "points": 280,
+     "triangles": 424,
+     "passes": 3,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l5": {
+     "points": 399,
+     "triangles": 582,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l4": {
+     "points": 398,
+     "triangles": 588,
+     "passes": 2,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l3": {
+     "points": 428,
+     "triangles": 662,
+     "passes": 2,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l2": {
+     "points": 470,
+     "triangles": 722,
+     "passes": 2,
+     "lowered": 28,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l1": {
+     "points": 374,
+     "triangles": 548,
+     "passes": 3,
+     "lowered": 28,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t12": {
+     "points": 458,
+     "triangles": 692,
+     "passes": 2,
+     "lowered": 16,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t11": {
+     "points": 552,
+     "triangles": 824,
+     "passes": 1,
+     "lowered": 169,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t10": {
+     "points": 525,
+     "triangles": 744,
+     "passes": 2,
+     "lowered": 55,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t9": {
+     "points": 712,
+     "triangles": 1026,
+     "passes": 3,
+     "lowered": 146,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t8": {
+     "points": 650,
+     "triangles": 913,
+     "passes": 2,
+     "lowered": 40,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t7": {
+     "points": 674,
+     "triangles": 960,
+     "passes": 2,
+     "lowered": 258,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t6": {
+     "points": 576,
+     "triangles": 810,
+     "passes": 3,
+     "lowered": 122,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t5": {
+     "points": 764,
+     "triangles": 1117,
+     "passes": 2,
+     "lowered": 229,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t4": {
+     "points": 700,
+     "triangles": 1010,
+     "passes": 2,
+     "lowered": 158,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t3": {
+     "points": 554,
+     "triangles": 788,
+     "passes": 3,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t2": {
+     "points": 560,
+     "triangles": 804,
+     "passes": 1,
+     "lowered": 313,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t1": {
+     "points": 681,
+     "triangles": 1014,
+     "passes": 3,
+     "lowered": 171,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c7": {
+     "points": 486,
+     "triangles": 707,
+     "passes": 3,
+     "lowered": 34,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c6": {
+     "points": 339,
+     "triangles": 489,
+     "passes": 1,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c5": {
+     "points": 306,
+     "triangles": 430,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c4": {
+     "points": 338,
+     "triangles": 490,
+     "passes": 2,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c3": {
+     "points": 316,
+     "triangles": 458,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "axis": {
+     "points": 552,
+     "triangles": 808,
+     "passes": 1,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "atlas": {
+     "points": 563,
+     "triangles": 825,
+     "passes": 1,
+     "lowered": 58,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 37676
+  },
+  "medium": {
+   "pieces": {
+    "cart.dens": [
+     [
+      "axis",
+      147
+     ]
+    ],
+    "cart.facet_for_dens": [
+     [
+      "atlas",
+      63
+     ]
+    ],
+    "cart.superior_articular_surface_of_atlas_r": [
+     [
+      "atlas",
+      95
+     ]
+    ],
+    "cart.lateral_atlanto_axial_r": [
+     [
+      "atlas",
+      97
+     ],
+     [
+      "axis",
+      132
+     ]
+    ],
+    "cart.zygapophysial_r": [
+     [
+      "axis",
+      52
+     ],
+     [
+      "vertebra_c3",
+      145
+     ],
+     [
+      "vertebra_c4",
+      134
+     ],
+     [
+      "vertebra_c5",
+      135
+     ],
+     [
+      "vertebra_c6",
+      149
+     ],
+     [
+      "vertebra_c7",
+      207
+     ],
+     [
+      "vertebra_t1",
+      137
+     ],
+     [
+      "vertebra_t2",
+      126
+     ],
+     [
+      "vertebra_t3",
+      127
+     ],
+     [
+      "vertebra_t4",
+      146
+     ],
+     [
+      "vertebra_t5",
+      171
+     ],
+     [
+      "vertebra_t6",
+      115
+     ],
+     [
+      "vertebra_t7",
+      158
+     ],
+     [
+      "vertebra_t8",
+      122
+     ],
+     [
+      "vertebra_t9",
+      98
+     ],
+     [
+      "vertebra_t10",
+      135
+     ],
+     [
+      "vertebra_t11",
+      141
+     ],
+     [
+      "vertebra_t12",
+      77
+     ],
+     [
+      "vertebra_l1",
+      196
+     ],
+     [
+      "vertebra_l2",
+      184
+     ],
+     [
+      "vertebra_l3",
+      193
+     ],
+     [
+      "vertebra_l4",
+      210
+     ],
+     [
+      "vertebra_l5",
+      247
+     ],
+     [
+      "sacrum",
+      131
+     ]
+    ],
+    "cart.costal_facets_r": [
+     [
+      "vertebra_t1",
+      102
+     ],
+     [
+      "vertebra_t12",
+      104
+     ],
+     [
+      "vertebra_t2",
+      83
+     ],
+     [
+      "vertebra_t3",
+      75
+     ],
+     [
+      "vertebra_t4",
+      145
+     ],
+     [
+      "vertebra_t5",
+      189
+     ],
+     [
+      "vertebra_t6",
+      139
+     ],
+     [
+      "vertebra_t7",
+      101
+     ],
+     [
+      "vertebra_t8",
+      107
+     ],
+     [
+      "vertebra_t9",
+      222
+     ],
+     [
+      "vertebra_t10",
+      82
+     ],
+     [
+      "vertebra_t11",
+      175
+     ]
+    ],
+    "cart.transverse_costal_facets_r": [
+     [
+      "vertebra_t1",
+      43
+     ],
+     [
+      "vertebra_t2",
+      67
+     ],
+     [
+      "vertebra_t3",
+      51
+     ],
+     [
+      "vertebra_t4",
+      126
+     ],
+     [
+      "vertebra_t5",
+      133
+     ],
+     [
+      "vertebra_t6",
+      86
+     ],
+     [
+      "vertebra_t7",
+      70
+     ],
+     [
+      "vertebra_t8",
+      61
+     ],
+     [
+      "vertebra_t9",
+      51
+     ],
+     [
+      "vertebra_t10",
+      30
+     ]
+    ],
+    "cart.superior_articular_surface_of_atlas_l": [
+     [
+      "atlas",
+      89
+     ]
+    ],
+    "cart.lateral_atlanto_axial_l": [
+     [
+      "atlas",
+      95
+     ],
+     [
+      "axis",
+      132
+     ]
+    ],
+    "cart.zygapophysial_l": [
+     [
+      "axis",
+      52
+     ],
+     [
+      "vertebra_c3",
+      145
+     ],
+     [
+      "vertebra_c4",
+      135
+     ],
+     [
+      "vertebra_c5",
+      135
+     ],
+     [
+      "vertebra_c6",
+      138
+     ],
+     [
+      "vertebra_c7",
+      205
+     ],
+     [
+      "vertebra_t1",
+      137
+     ],
+     [
+      "vertebra_t2",
+      118
+     ],
+     [
+      "vertebra_t3",
+      128
+     ],
+     [
+      "vertebra_t4",
+      146
+     ],
+     [
+      "vertebra_t5",
+      157
+     ],
+     [
+      "vertebra_t6",
+      115
+     ],
+     [
+      "vertebra_t7",
+      158
+     ],
+     [
+      "vertebra_t8",
+      122
+     ],
+     [
+      "vertebra_t9",
+      98
+     ],
+     [
+      "vertebra_t10",
+      134
+     ],
+     [
+      "vertebra_t11",
+      141
+     ],
+     [
+      "vertebra_t12",
+      77
+     ],
+     [
+      "vertebra_l1",
+      196
+     ],
+     [
+      "vertebra_l2",
+      180
+     ],
+     [
+      "vertebra_l3",
+      193
+     ],
+     [
+      "vertebra_l4",
+      211
+     ],
+     [
+      "vertebra_l5",
+      247
+     ],
+     [
+      "sacrum",
+      132
+     ]
+    ],
+    "cart.costal_facets_l": [
+     [
+      "vertebra_t1",
+      102
+     ],
+     [
+      "vertebra_t12",
+      104
+     ],
+     [
+      "vertebra_t2",
+      83
+     ],
+     [
+      "vertebra_t3",
+      81
+     ],
+     [
+      "vertebra_t4",
+      145
+     ],
+     [
+      "vertebra_t5",
+      207
+     ],
+     [
+      "vertebra_t6",
+      149
+     ],
+     [
+      "vertebra_t7",
+      101
+     ],
+     [
+      "vertebra_t8",
+      109
+     ],
+     [
+      "vertebra_t9",
+      183
+     ],
+     [
+      "vertebra_t10",
+      80
+     ],
+     [
+      "vertebra_t11",
+      175
+     ]
+    ],
+    "cart.transverse_costal_facets_l": [
+     [
+      "vertebra_t1",
+      45
+     ],
+     [
+      "vertebra_t2",
+      69
+     ],
+     [
+      "vertebra_t3",
+      51
+     ],
+     [
+      "vertebra_t4",
+      126
+     ],
+     [
+      "vertebra_t5",
+      133
+     ],
+     [
+      "vertebra_t6",
+      86
+     ],
+     [
+      "vertebra_t7",
+      70
+     ],
+     [
+      "vertebra_t8",
+      61
+     ],
+     [
+      "vertebra_t9",
+      51
+     ],
+     [
+      "vertebra_t10",
+      41
+     ]
+    ]
+   },
+   "stats": {
+    "cart.dens": [
+     {
+      "bone": "axis",
+      "cm2": 1.13,
+      "triangles": 286,
+      "faces": 143,
+      "border_edges": 59,
+      "asked_mm": 0.9,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.71,
+      "max_mm": 0.86,
+      "held_by_bone": 0.489,
+      "held_by_cover": 0.037,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.8
+     }
+    ],
+    "cart.facet_for_dens": [
+     {
+      "bone": "atlas",
+      "cm2": 0.61,
+      "triangles": 122,
+      "faces": 61,
+      "border_edges": 29,
+      "asked_mm": 0.9,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.17,
+      "max_mm": 0.18,
+      "held_by_bone": 0.852,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.1
+     }
+    ],
+    "cart.superior_articular_surface_of_atlas_r": [
+     {
+      "bone": "atlas",
+      "cm2": 1.53,
+      "triangles": 186,
+      "faces": 93,
+      "border_edges": 41,
+      "asked_mm": 0.9,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.53,
+      "max_mm": 0.73,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.0
+     }
+    ],
+    "cart.lateral_atlanto_axial_r": [
+     {
+      "bone": "atlas",
+      "cm2": 1.91,
+      "triangles": 190,
+      "faces": 95,
+      "border_edges": 37,
+      "asked_mm": 0.9,
+      "mean_mm": 0.37,
+      "p10_mm": 0.06,
+      "median_mm": 0.42,
+      "p90_mm": 0.69,
+      "max_mm": 0.79,
+      "held_by_bone": 0.533,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.8
+     },
+     {
+      "bone": "axis",
+      "cm2": 2.19,
+      "triangles": 260,
+      "faces": 130,
+      "border_edges": 50,
+      "asked_mm": 0.9,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.49,
+      "p90_mm": 0.62,
+      "max_mm": 0.72,
+      "held_by_bone": 0.598,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.zygapophysial_r": [
+     {
+      "bone": "axis",
+      "cm2": 1.09,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 22,
+      "asked_mm": 0.5,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.33,
+      "p90_mm": 0.46,
+      "max_mm": 0.46,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.9
+     },
+     {
+      "bone": "vertebra_c3",
+      "cm2": 2.21,
+      "triangles": 282,
+      "faces": 141,
+      "border_edges": 53,
+      "asked_mm": 0.5,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.4,
+      "max_mm": 0.44,
+      "held_by_bone": 0.03,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.7
+     },
+     {
+      "bone": "vertebra_c4",
+      "cm2": 2.19,
+      "triangles": 260,
+      "faces": 130,
+      "border_edges": 56,
+      "asked_mm": 0.5,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.47,
+      "max_mm": 0.48,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.6
+     },
+     {
+      "bone": "vertebra_c5",
+      "cm2": 2.33,
+      "triangles": 262,
+      "faces": 131,
+      "border_edges": 63,
+      "asked_mm": 0.5,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.37,
+      "max_mm": 0.38,
+      "held_by_bone": 0.009,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.5
+     },
+     {
+      "bone": "vertebra_c6",
+      "cm2": 2.19,
+      "triangles": 290,
+      "faces": 145,
+      "border_edges": 67,
+      "asked_mm": 0.5,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.37,
+      "max_mm": 0.39,
+      "held_by_bone": 0.241,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.1
+     },
+     {
+      "bone": "vertebra_c7",
+      "cm2": 2.2,
+      "triangles": 406,
+      "faces": 203,
+      "border_edges": 99,
+      "asked_mm": 0.5,
+      "mean_mm": 0.2,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.41,
+      "max_mm": 0.49,
+      "held_by_bone": 0.372,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.9
+     },
+     {
+      "bone": "vertebra_t1",
+      "cm2": 1.79,
+      "triangles": 266,
+      "faces": 133,
+      "border_edges": 55,
+      "asked_mm": 0.6,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.41,
+      "max_mm": 0.56,
+      "held_by_bone": 0.167,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 1.67,
+      "triangles": 244,
+      "faces": 122,
+      "border_edges": 44,
+      "asked_mm": 0.6,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.42,
+      "max_mm": 0.47,
+      "held_by_bone": 0.438,
+      "held_by_cover": 0.015,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.5
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 1.63,
+      "triangles": 246,
+      "faces": 123,
+      "border_edges": 43,
+      "asked_mm": 0.6,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.48,
+      "max_mm": 0.51,
+      "held_by_bone": 0.783,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.1
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 2.25,
+      "triangles": 284,
+      "faces": 142,
+      "border_edges": 62,
+      "asked_mm": 0.6,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.35,
+      "p90_mm": 0.47,
+      "max_mm": 0.55,
+      "held_by_bone": 0.231,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.7
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 2.02,
+      "triangles": 334,
+      "faces": 167,
+      "border_edges": 55,
+      "asked_mm": 0.6,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.56,
+      "max_mm": 0.6,
+      "held_by_bone": 0.034,
+      "held_by_cover": 0.012,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.0
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.3,
+      "triangles": 222,
+      "faces": 111,
+      "border_edges": 49,
+      "asked_mm": 0.6,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.48,
+      "max_mm": 0.54,
+      "held_by_bone": 0.42,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.6
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 1.67,
+      "triangles": 308,
+      "faces": 154,
+      "border_edges": 62,
+      "asked_mm": 0.6,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.52,
+      "max_mm": 0.56,
+      "held_by_bone": 0.42,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.2
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 1.83,
+      "triangles": 236,
+      "faces": 118,
+      "border_edges": 48,
+      "asked_mm": 0.6,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.39,
+      "max_mm": 0.45,
+      "held_by_bone": 0.374,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.6
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.77,
+      "triangles": 188,
+      "faces": 94,
+      "border_edges": 52,
+      "asked_mm": 0.6,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.38,
+      "max_mm": 0.41,
+      "held_by_bone": 0.017,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 1.76,
+      "triangles": 262,
+      "faces": 131,
+      "border_edges": 55,
+      "asked_mm": 0.6,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.41,
+      "max_mm": 0.48,
+      "held_by_bone": 0.408,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.9
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.81,
+      "triangles": 274,
+      "faces": 137,
+      "border_edges": 55,
+      "asked_mm": 0.6,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.33,
+      "max_mm": 0.39,
+      "held_by_bone": 0.635,
+      "held_by_cover": 0.04,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 26.7
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.26,
+      "triangles": 146,
+      "faces": 73,
+      "border_edges": 33,
+      "asked_mm": 0.8,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.42,
+      "max_mm": 0.56,
+      "held_by_bone": 0.72,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.1
+     },
+     {
+      "bone": "vertebra_l1",
+      "cm2": 2.66,
+      "triangles": 384,
+      "faces": 192,
+      "border_edges": 76,
+      "asked_mm": 0.8,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.5,
+      "max_mm": 0.58,
+      "held_by_bone": 0.593,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.0
+     },
+     {
+      "bone": "vertebra_l2",
+      "cm2": 3.1,
+      "triangles": 360,
+      "faces": 180,
+      "border_edges": 70,
+      "asked_mm": 0.9,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.47,
+      "max_mm": 0.57,
+      "held_by_bone": 0.538,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 24.1
+     },
+     {
+      "bone": "vertebra_l3",
+      "cm2": 3.18,
+      "triangles": 378,
+      "faces": 189,
+      "border_edges": 63,
+      "asked_mm": 0.95,
+      "mean_mm": 0.39,
+      "p10_mm": 0.0,
+      "median_mm": 0.44,
+      "p90_mm": 0.72,
+      "max_mm": 0.74,
+      "held_by_bone": 0.584,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.7
+     },
+     {
+      "bone": "vertebra_l4",
+      "cm2": 2.98,
+      "triangles": 412,
+      "faces": 206,
+      "border_edges": 68,
+      "asked_mm": 1.0,
+      "mean_mm": 0.5,
+      "p10_mm": 0.0,
+      "median_mm": 0.62,
+      "p90_mm": 0.82,
+      "max_mm": 0.9,
+      "held_by_bone": 0.462,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.2
+     },
+     {
+      "bone": "vertebra_l5",
+      "cm2": 3.51,
+      "triangles": 486,
+      "faces": 243,
+      "border_edges": 85,
+      "asked_mm": 1.0,
+      "mean_mm": 0.49,
+      "p10_mm": 0.0,
+      "median_mm": 0.57,
+      "p90_mm": 0.81,
+      "max_mm": 0.85,
+      "held_by_bone": 0.387,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.0
+     },
+     {
+      "bone": "sacrum",
+      "cm2": 1.9,
+      "triangles": 258,
+      "faces": 129,
+      "border_edges": 43,
+      "asked_mm": 0.8,
+      "mean_mm": 0.51,
+      "p10_mm": 0.0,
+      "median_mm": 0.59,
+      "p90_mm": 0.77,
+      "max_mm": 0.79,
+      "held_by_bone": 0.19,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_facets_r": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.57,
+      "triangles": 196,
+      "faces": 93,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.19,
+      "max_mm": 0.29,
+      "held_by_bone": 0.439,
+      "held_by_cover": 0.046,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.34,
+      "triangles": 204,
+      "faces": 102,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.7,
+      "max_mm": 0.71,
+      "held_by_bone": 0.257,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.0
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.34,
+      "triangles": 158,
+      "faces": 67,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.23,
+      "max_mm": 0.42,
+      "held_by_bone": 0.478,
+      "held_by_cover": 0.206,
+      "cover_on_bone": 0.025,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.3
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.54,
+      "triangles": 142,
+      "faces": 59,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.68,
+      "max_mm": 0.82,
+      "held_by_bone": 0.14,
+      "held_by_cover": 0.368,
+      "cover_on_bone": 0.083,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.2
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.8,
+      "triangles": 282,
+      "faces": 121,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.72,
+      "max_mm": 0.97,
+      "held_by_bone": 0.149,
+      "held_by_cover": 0.238,
+      "cover_on_bone": 0.084,
+      "shows_through_cover": 0.046,
+      "folds_mm": 9.3
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 1.16,
+      "triangles": 370,
+      "faces": 162,
+      "border_edges": 70,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.71,
+      "max_mm": 0.93,
+      "held_by_bone": 0.328,
+      "held_by_cover": 0.203,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.4
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.97,
+      "triangles": 270,
+      "faces": 121,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.78,
+      "max_mm": 0.95,
+      "held_by_bone": 0.024,
+      "held_by_cover": 0.244,
+      "cover_on_bone": 0.024,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.1
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.64,
+      "triangles": 194,
+      "faces": 81,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.67,
+      "max_mm": 0.84,
+      "held_by_bone": 0.033,
+      "held_by_cover": 0.228,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.68,
+      "triangles": 206,
+      "faces": 82,
+      "border_edges": 48,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.78,
+      "max_mm": 1.0,
+      "held_by_bone": 0.283,
+      "held_by_cover": 0.127,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.1
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.07,
+      "triangles": 436,
+      "faces": 194,
+      "border_edges": 62,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.61,
+      "max_mm": 0.85,
+      "held_by_bone": 0.198,
+      "held_by_cover": 0.276,
+      "cover_on_bone": 0.006,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.0
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.44,
+      "triangles": 160,
+      "faces": 74,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.5,
+      "max_mm": 0.51,
+      "held_by_bone": 0.087,
+      "held_by_cover": 0.149,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.0
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.21,
+      "triangles": 346,
+      "faces": 165,
+      "border_edges": 59,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.01,
+      "median_mm": 0.17,
+      "p90_mm": 0.58,
+      "max_mm": 0.97,
+      "held_by_bone": 0.37,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.015,
+      "shows_through_cover": 0.015,
+      "folds_mm": 77.7
+     }
+    ],
+    "cart.transverse_costal_facets_r": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.38,
+      "triangles": 82,
+      "faces": 41,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.34,
+      "max_mm": 0.51,
+      "held_by_bone": 0.438,
+      "held_by_cover": 0.046,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.51,
+      "triangles": 130,
+      "faces": 65,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.47,
+      "max_mm": 0.49,
+      "held_by_bone": 0.16,
+      "held_by_cover": 0.12,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.46,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.5,
+      "max_mm": 0.55,
+      "held_by_bone": 0.213,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.8,
+      "triangles": 248,
+      "faces": 124,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.45,
+      "max_mm": 0.56,
+      "held_by_bone": 0.093,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 58.0
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.93,
+      "triangles": 262,
+      "faces": 131,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.72,
+      "max_mm": 0.91,
+      "held_by_bone": 0.327,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.7
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.61,
+      "triangles": 168,
+      "faces": 84,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.18,
+      "max_mm": 0.26,
+      "held_by_bone": 0.646,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.0
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.65,
+      "triangles": 136,
+      "faces": 68,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.51,
+      "max_mm": 0.66,
+      "held_by_bone": 0.273,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.01,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.69,
+      "triangles": 118,
+      "faces": 59,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.72,
+      "max_mm": 0.85,
+      "held_by_bone": 0.21,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.7
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.46,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.44,
+      "max_mm": 0.53,
+      "held_by_bone": 0.014,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.21,
+      "triangles": 56,
+      "faces": 28,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.67,
+      "max_mm": 0.67,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.3
+     }
+    ],
+    "cart.superior_articular_surface_of_atlas_l": [
+     {
+      "bone": "atlas",
+      "cm2": 1.62,
+      "triangles": 174,
+      "faces": 87,
+      "border_edges": 37,
+      "asked_mm": 0.9,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.59,
+      "max_mm": 0.73,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.2
+     }
+    ],
+    "cart.lateral_atlanto_axial_l": [
+     {
+      "bone": "atlas",
+      "cm2": 2.05,
+      "triangles": 186,
+      "faces": 93,
+      "border_edges": 39,
+      "asked_mm": 0.9,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.5,
+      "max_mm": 0.5,
+      "held_by_bone": 0.521,
+      "held_by_cover": 0.005,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.8
+     },
+     {
+      "bone": "axis",
+      "cm2": 2.19,
+      "triangles": 260,
+      "faces": 130,
+      "border_edges": 50,
+      "asked_mm": 0.9,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.49,
+      "p90_mm": 0.62,
+      "max_mm": 0.72,
+      "held_by_bone": 0.598,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.zygapophysial_l": [
+     {
+      "bone": "axis",
+      "cm2": 1.09,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 22,
+      "asked_mm": 0.5,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.33,
+      "p90_mm": 0.46,
+      "max_mm": 0.46,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.9
+     },
+     {
+      "bone": "vertebra_c3",
+      "cm2": 2.21,
+      "triangles": 282,
+      "faces": 141,
+      "border_edges": 53,
+      "asked_mm": 0.5,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.4,
+      "max_mm": 0.44,
+      "held_by_bone": 0.03,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 14.7
+     },
+     {
+      "bone": "vertebra_c4",
+      "cm2": 2.19,
+      "triangles": 262,
+      "faces": 131,
+      "border_edges": 57,
+      "asked_mm": 0.5,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.47,
+      "max_mm": 0.47,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.6
+     },
+     {
+      "bone": "vertebra_c5",
+      "cm2": 2.33,
+      "triangles": 262,
+      "faces": 131,
+      "border_edges": 63,
+      "asked_mm": 0.5,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.37,
+      "max_mm": 0.38,
+      "held_by_bone": 0.009,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.5
+     },
+     {
+      "bone": "vertebra_c6",
+      "cm2": 2.21,
+      "triangles": 268,
+      "faces": 134,
+      "border_edges": 60,
+      "asked_mm": 0.5,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.37,
+      "max_mm": 0.39,
+      "held_by_bone": 0.249,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.9
+     },
+     {
+      "bone": "vertebra_c7",
+      "cm2": 2.23,
+      "triangles": 402,
+      "faces": 201,
+      "border_edges": 97,
+      "asked_mm": 0.5,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.41,
+      "max_mm": 0.49,
+      "held_by_bone": 0.382,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.8
+     },
+     {
+      "bone": "vertebra_t1",
+      "cm2": 1.79,
+      "triangles": 266,
+      "faces": 133,
+      "border_edges": 55,
+      "asked_mm": 0.6,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.41,
+      "max_mm": 0.56,
+      "held_by_bone": 0.167,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 1.68,
+      "triangles": 228,
+      "faces": 114,
+      "border_edges": 44,
+      "asked_mm": 0.6,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.41,
+      "max_mm": 0.47,
+      "held_by_bone": 0.426,
+      "held_by_cover": 0.024,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.5
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 1.64,
+      "triangles": 248,
+      "faces": 124,
+      "border_edges": 44,
+      "asked_mm": 0.6,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.48,
+      "max_mm": 0.51,
+      "held_by_bone": 0.783,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.7
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 2.25,
+      "triangles": 284,
+      "faces": 142,
+      "border_edges": 62,
+      "asked_mm": 0.6,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.35,
+      "p90_mm": 0.47,
+      "max_mm": 0.55,
+      "held_by_bone": 0.231,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.7
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 2.02,
+      "triangles": 306,
+      "faces": 153,
+      "border_edges": 53,
+      "asked_mm": 0.6,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.4,
+      "p90_mm": 0.57,
+      "max_mm": 0.6,
+      "held_by_bone": 0.027,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.0
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.3,
+      "triangles": 222,
+      "faces": 111,
+      "border_edges": 49,
+      "asked_mm": 0.6,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.48,
+      "max_mm": 0.54,
+      "held_by_bone": 0.459,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.6
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 1.67,
+      "triangles": 308,
+      "faces": 154,
+      "border_edges": 62,
+      "asked_mm": 0.6,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.52,
+      "max_mm": 0.56,
+      "held_by_bone": 0.42,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.2
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 1.83,
+      "triangles": 236,
+      "faces": 118,
+      "border_edges": 48,
+      "asked_mm": 0.6,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.39,
+      "max_mm": 0.45,
+      "held_by_bone": 0.374,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.6
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.77,
+      "triangles": 188,
+      "faces": 94,
+      "border_edges": 52,
+      "asked_mm": 0.6,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.38,
+      "max_mm": 0.41,
+      "held_by_bone": 0.017,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.1
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 1.77,
+      "triangles": 260,
+      "faces": 130,
+      "border_edges": 54,
+      "asked_mm": 0.6,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.42,
+      "max_mm": 0.48,
+      "held_by_bone": 0.403,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.9
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.81,
+      "triangles": 274,
+      "faces": 137,
+      "border_edges": 55,
+      "asked_mm": 0.6,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.35,
+      "max_mm": 0.4,
+      "held_by_bone": 0.626,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.018,
+      "shows_through_cover": 0.0,
+      "folds_mm": 26.7
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.26,
+      "triangles": 146,
+      "faces": 73,
+      "border_edges": 33,
+      "asked_mm": 0.8,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.42,
+      "max_mm": 0.56,
+      "held_by_bone": 0.72,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 22.1
+     },
+     {
+      "bone": "vertebra_l1",
+      "cm2": 2.66,
+      "triangles": 384,
+      "faces": 192,
+      "border_edges": 76,
+      "asked_mm": 0.8,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.5,
+      "max_mm": 0.59,
+      "held_by_bone": 0.593,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.0
+     },
+     {
+      "bone": "vertebra_l2",
+      "cm2": 3.09,
+      "triangles": 352,
+      "faces": 176,
+      "border_edges": 70,
+      "asked_mm": 0.9,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.47,
+      "max_mm": 0.57,
+      "held_by_bone": 0.555,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 24.1
+     },
+     {
+      "bone": "vertebra_l3",
+      "cm2": 3.17,
+      "triangles": 378,
+      "faces": 189,
+      "border_edges": 63,
+      "asked_mm": 0.95,
+      "mean_mm": 0.39,
+      "p10_mm": 0.0,
+      "median_mm": 0.44,
+      "p90_mm": 0.72,
+      "max_mm": 0.74,
+      "held_by_bone": 0.591,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.7
+     },
+     {
+      "bone": "vertebra_l4",
+      "cm2": 2.97,
+      "triangles": 414,
+      "faces": 207,
+      "border_edges": 67,
+      "asked_mm": 1.0,
+      "mean_mm": 0.5,
+      "p10_mm": 0.0,
+      "median_mm": 0.63,
+      "p90_mm": 0.82,
+      "max_mm": 0.9,
+      "held_by_bone": 0.47,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.1
+     },
+     {
+      "bone": "vertebra_l5",
+      "cm2": 3.51,
+      "triangles": 486,
+      "faces": 243,
+      "border_edges": 85,
+      "asked_mm": 1.0,
+      "mean_mm": 0.49,
+      "p10_mm": 0.0,
+      "median_mm": 0.57,
+      "p90_mm": 0.81,
+      "max_mm": 0.85,
+      "held_by_bone": 0.424,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.9
+     },
+     {
+      "bone": "sacrum",
+      "cm2": 1.89,
+      "triangles": 260,
+      "faces": 130,
+      "border_edges": 44,
+      "asked_mm": 0.8,
+      "mean_mm": 0.5,
+      "p10_mm": 0.0,
+      "median_mm": 0.59,
+      "p90_mm": 0.77,
+      "max_mm": 0.79,
+      "held_by_bone": 0.224,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_facets_l": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.57,
+      "triangles": 196,
+      "faces": 93,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.19,
+      "max_mm": 0.29,
+      "held_by_bone": 0.439,
+      "held_by_cover": 0.046,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.34,
+      "triangles": 204,
+      "faces": 102,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.7,
+      "max_mm": 0.71,
+      "held_by_bone": 0.257,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.0
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.34,
+      "triangles": 158,
+      "faces": 67,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.23,
+      "max_mm": 0.43,
+      "held_by_bone": 0.478,
+      "held_by_cover": 0.206,
+      "cover_on_bone": 0.025,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.3
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.52,
+      "triangles": 154,
+      "faces": 63,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.73,
+      "max_mm": 0.84,
+      "held_by_bone": 0.148,
+      "held_by_cover": 0.462,
+      "cover_on_bone": 0.086,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.4
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.8,
+      "triangles": 282,
+      "faces": 121,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.72,
+      "max_mm": 0.97,
+      "held_by_bone": 0.149,
+      "held_by_cover": 0.238,
+      "cover_on_bone": 0.084,
+      "shows_through_cover": 0.046,
+      "folds_mm": 9.3
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 1.19,
+      "triangles": 406,
+      "faces": 181,
+      "border_edges": 63,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.65,
+      "max_mm": 0.92,
+      "held_by_bone": 0.328,
+      "held_by_cover": 0.216,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.2
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.97,
+      "triangles": 290,
+      "faces": 131,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.3,
+      "p90_mm": 0.78,
+      "max_mm": 0.95,
+      "held_by_bone": 0.024,
+      "held_by_cover": 0.248,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 19.4
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.64,
+      "triangles": 194,
+      "faces": 81,
+      "border_edges": 49,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.67,
+      "max_mm": 0.84,
+      "held_by_bone": 0.033,
+      "held_by_cover": 0.228,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.68,
+      "triangles": 210,
+      "faces": 84,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.76,
+      "max_mm": 1.0,
+      "held_by_bone": 0.285,
+      "held_by_cover": 0.128,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.1
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.97,
+      "triangles": 358,
+      "faces": 157,
+      "border_edges": 55,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.58,
+      "max_mm": 0.85,
+      "held_by_bone": 0.221,
+      "held_by_cover": 0.25,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.46,
+      "triangles": 156,
+      "faces": 71,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.69,
+      "max_mm": 0.84,
+      "held_by_bone": 0.103,
+      "held_by_cover": 0.169,
+      "cover_on_bone": 0.042,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.0
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.21,
+      "triangles": 346,
+      "faces": 165,
+      "border_edges": 59,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.01,
+      "median_mm": 0.17,
+      "p90_mm": 0.58,
+      "max_mm": 0.97,
+      "held_by_bone": 0.37,
+      "held_by_cover": 0.042,
+      "cover_on_bone": 0.015,
+      "shows_through_cover": 0.015,
+      "folds_mm": 77.7
+     }
+    ],
+    "cart.transverse_costal_facets_l": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.38,
+      "triangles": 86,
+      "faces": 43,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.36,
+      "max_mm": 0.53,
+      "held_by_bone": 0.427,
+      "held_by_cover": 0.035,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.51,
+      "triangles": 134,
+      "faces": 67,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.46,
+      "max_mm": 0.51,
+      "held_by_bone": 0.16,
+      "held_by_cover": 0.109,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.46,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.47,
+      "max_mm": 0.47,
+      "held_by_bone": 0.213,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.8,
+      "triangles": 248,
+      "faces": 124,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.45,
+      "max_mm": 0.56,
+      "held_by_bone": 0.093,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 58.0
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.93,
+      "triangles": 262,
+      "faces": 131,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.72,
+      "max_mm": 0.91,
+      "held_by_bone": 0.327,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.7
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.61,
+      "triangles": 168,
+      "faces": 84,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.18,
+      "max_mm": 0.26,
+      "held_by_bone": 0.646,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.0
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.65,
+      "triangles": 136,
+      "faces": 68,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.51,
+      "max_mm": 0.66,
+      "held_by_bone": 0.273,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.01,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.69,
+      "triangles": 118,
+      "faces": 59,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.72,
+      "max_mm": 0.85,
+      "held_by_bone": 0.21,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.7
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.46,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.44,
+      "max_mm": 0.53,
+      "held_by_bone": 0.014,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.23,
+      "triangles": 78,
+      "faces": 39,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.73,
+      "max_mm": 0.81,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.3
+     }
+    ]
+   },
+   "bones": {
+    "sacrum": {
+     "points": 175,
+     "triangles": 259,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l5": {
+     "points": 332,
+     "triangles": 486,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l4": {
+     "points": 278,
+     "triangles": 413,
+     "passes": 2,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l3": {
+     "points": 256,
+     "triangles": 378,
+     "passes": 2,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l2": {
+     "points": 252,
+     "triangles": 356,
+     "passes": 1,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l1": {
+     "points": 272,
+     "triangles": 384,
+     "passes": 0,
+     "lowered": 16,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t12": {
+     "points": 248,
+     "triangles": 350,
+     "passes": 2,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t11": {
+     "points": 420,
+     "triangles": 604,
+     "passes": 1,
+     "lowered": 144,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t10": {
+     "points": 339,
+     "triangles": 473,
+     "passes": 2,
+     "lowered": 79,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t9": {
+     "points": 466,
+     "triangles": 637,
+     "passes": 2,
+     "lowered": 272,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t8": {
+     "points": 392,
+     "triangles": 520,
+     "passes": 2,
+     "lowered": 31,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t7": {
+     "points": 448,
+     "triangles": 606,
+     "passes": 2,
+     "lowered": 48,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t6": {
+     "points": 463,
+     "triangles": 642,
+     "passes": 4,
+     "lowered": 190,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t5": {
+     "points": 626,
+     "triangles": 925,
+     "passes": 3,
+     "lowered": 460,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t4": {
+     "points": 578,
+     "triangles": 774,
+     "passes": 1,
+     "lowered": 68,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t3": {
+     "points": 351,
+     "triangles": 467,
+     "passes": 2,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t2": {
+     "points": 365,
+     "triangles": 502,
+     "passes": 1,
+     "lowered": 117,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t1": {
+     "points": 393,
+     "triangles": 536,
+     "passes": 1,
+     "lowered": 78,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c7": {
+     "points": 304,
+     "triangles": 404,
+     "passes": 1,
+     "lowered": 63,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c6": {
+     "points": 207,
+     "triangles": 279,
+     "passes": 0,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c5": {
+     "points": 198,
+     "triangles": 262,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c4": {
+     "points": 191,
+     "triangles": 261,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c3": {
+     "points": 198,
+     "triangles": 282,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "axis": {
+     "points": 359,
+     "triangles": 503,
+     "passes": 2,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "atlas": {
+     "points": 311,
+     "triangles": 429,
+     "passes": 1,
+     "lowered": 33,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 24108
+  },
+  "low": {
+   "pieces": {
+    "cart.dens": [
+     [
+      "axis",
+      50
+     ]
+    ],
+    "cart.facet_for_dens": [
+     [
+      "atlas",
+      21
+     ]
+    ],
+    "cart.superior_articular_surface_of_atlas_r": [
+     [
+      "atlas",
+      29
+     ]
+    ],
+    "cart.lateral_atlanto_axial_r": [
+     [
+      "atlas",
+      24
+     ],
+     [
+      "axis",
+      25
+     ]
+    ],
+    "cart.zygapophysial_r": [
+     [
+      "axis",
+      24
+     ],
+     [
+      "vertebra_c3",
+      49
+     ],
+     [
+      "vertebra_c4",
+      39
+     ],
+     [
+      "vertebra_c5",
+      57
+     ],
+     [
+      "vertebra_c6",
+      50
+     ],
+     [
+      "vertebra_c7",
+      53
+     ],
+     [
+      "vertebra_t1",
+      27
+     ],
+     [
+      "vertebra_t2",
+      38
+     ],
+     [
+      "vertebra_t3",
+      42
+     ],
+     [
+      "vertebra_t4",
+      44
+     ],
+     [
+      "vertebra_t5",
+      51
+     ],
+     [
+      "vertebra_t6",
+      33
+     ],
+     [
+      "vertebra_t7",
+      32
+     ],
+     [
+      "vertebra_t8",
+      38
+     ],
+     [
+      "vertebra_t9",
+      28
+     ],
+     [
+      "vertebra_t10",
+      39
+     ],
+     [
+      "vertebra_t11",
+      47
+     ],
+     [
+      "vertebra_t12",
+      23
+     ],
+     [
+      "vertebra_l1",
+      49
+     ],
+     [
+      "vertebra_l2",
+      46
+     ],
+     [
+      "vertebra_l3",
+      42
+     ],
+     [
+      "vertebra_l4",
+      54
+     ],
+     [
+      "vertebra_l5",
+      38
+     ],
+     [
+      "sacrum",
+      23
+     ]
+    ],
+    "cart.costal_facets_r": [
+     [
+      "vertebra_t1",
+      15
+     ],
+     [
+      "vertebra_t12",
+      29
+     ],
+     [
+      "vertebra_t7",
+      12
+     ],
+     [
+      "vertebra_t5",
+      24
+     ],
+     [
+      "vertebra_t9",
+      20
+     ],
+     [
+      "vertebra_t11",
+      21
+     ]
+    ],
+    "cart.transverse_costal_facets_r": [
+     [
+      "vertebra_t1",
+      9
+     ],
+     [
+      "vertebra_t2",
+      8
+     ],
+     [
+      "vertebra_t3",
+      25
+     ],
+     [
+      "vertebra_t4",
+      11
+     ],
+     [
+      "vertebra_t5",
+      15
+     ],
+     [
+      "vertebra_t6",
+      9
+     ],
+     [
+      "vertebra_t7",
+      8
+     ],
+     [
+      "vertebra_t8",
+      22
+     ],
+     [
+      "vertebra_t10",
+      10
+     ]
+    ],
+    "cart.superior_articular_surface_of_atlas_l": [
+     [
+      "atlas",
+      26
+     ]
+    ],
+    "cart.lateral_atlanto_axial_l": [
+     [
+      "atlas",
+      24
+     ],
+     [
+      "axis",
+      25
+     ]
+    ],
+    "cart.zygapophysial_l": [
+     [
+      "axis",
+      24
+     ],
+     [
+      "vertebra_c3",
+      49
+     ],
+     [
+      "vertebra_c4",
+      39
+     ],
+     [
+      "vertebra_c5",
+      57
+     ],
+     [
+      "vertebra_c6",
+      50
+     ],
+     [
+      "vertebra_c7",
+      51
+     ],
+     [
+      "vertebra_t1",
+      27
+     ],
+     [
+      "vertebra_t2",
+      38
+     ],
+     [
+      "vertebra_t3",
+      39
+     ],
+     [
+      "vertebra_t4",
+      44
+     ],
+     [
+      "vertebra_t5",
+      51
+     ],
+     [
+      "vertebra_t6",
+      33
+     ],
+     [
+      "vertebra_t7",
+      32
+     ],
+     [
+      "vertebra_t8",
+      38
+     ],
+     [
+      "vertebra_t9",
+      32
+     ],
+     [
+      "vertebra_t10",
+      39
+     ],
+     [
+      "vertebra_t11",
+      47
+     ],
+     [
+      "vertebra_t12",
+      23
+     ],
+     [
+      "vertebra_l1",
+      49
+     ],
+     [
+      "vertebra_l2",
+      46
+     ],
+     [
+      "vertebra_l3",
+      42
+     ],
+     [
+      "vertebra_l4",
+      54
+     ],
+     [
+      "vertebra_l5",
+      38
+     ],
+     [
+      "sacrum",
+      23
+     ]
+    ],
+    "cart.costal_facets_l": [
+     [
+      "vertebra_t1",
+      15
+     ],
+     [
+      "vertebra_t12",
+      29
+     ],
+     [
+      "vertebra_t7",
+      12
+     ],
+     [
+      "vertebra_t5",
+      22
+     ],
+     [
+      "vertebra_t6",
+      15
+     ],
+     [
+      "vertebra_t9",
+      19
+     ],
+     [
+      "vertebra_t11",
+      21
+     ]
+    ],
+    "cart.transverse_costal_facets_l": [
+     [
+      "vertebra_t1",
+      9
+     ],
+     [
+      "vertebra_t2",
+      8
+     ],
+     [
+      "vertebra_t3",
+      25
+     ],
+     [
+      "vertebra_t4",
+      11
+     ],
+     [
+      "vertebra_t5",
+      15
+     ],
+     [
+      "vertebra_t6",
+      9
+     ],
+     [
+      "vertebra_t7",
+      8
+     ],
+     [
+      "vertebra_t8",
+      22
+     ],
+     [
+      "vertebra_t10",
+      10
+     ]
+    ]
+   },
+   "stats": {
+    "cart.dens": [
+     {
+      "bone": "axis",
+      "cm2": 1.06,
+      "triangles": 92,
+      "faces": 46,
+      "border_edges": 28,
+      "asked_mm": 0.9,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.42,
+      "max_mm": 0.61,
+      "held_by_bone": 0.313,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.6
+     }
+    ],
+    "cart.facet_for_dens": [
+     {
+      "bone": "atlas",
+      "cm2": 0.61,
+      "triangles": 38,
+      "faces": 19,
+      "border_edges": 13,
+      "asked_mm": 0.9,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.01,
+      "p90_mm": 0.07,
+      "max_mm": 0.16,
+      "held_by_bone": 0.803,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.7
+     }
+    ],
+    "cart.superior_articular_surface_of_atlas_r": [
+     {
+      "bone": "atlas",
+      "cm2": 1.52,
+      "triangles": 54,
+      "faces": 26,
+      "border_edges": 14,
+      "asked_mm": 0.9,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.4,
+      "max_mm": 0.46,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     }
+    ],
+    "cart.lateral_atlanto_axial_r": [
+     {
+      "bone": "atlas",
+      "cm2": 1.86,
+      "triangles": 44,
+      "faces": 20,
+      "border_edges": 12,
+      "asked_mm": 0.9,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.32,
+      "max_mm": 0.32,
+      "held_by_bone": 0.546,
+      "held_by_cover": 0.128,
+      "cover_on_bone": 0.128,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.9
+     },
+     {
+      "bone": "axis",
+      "cm2": 2.17,
+      "triangles": 46,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 0.9,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.54,
+      "max_mm": 0.54,
+      "held_by_bone": 0.548,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.1
+     }
+    ],
+    "cart.zygapophysial_r": [
+     {
+      "bone": "axis",
+      "cm2": 1.07,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 16,
+      "asked_mm": 0.5,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.3
+     },
+     {
+      "bone": "vertebra_c3",
+      "cm2": 2.23,
+      "triangles": 90,
+      "faces": 41,
+      "border_edges": 23,
+      "asked_mm": 0.5,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.29,
+      "max_mm": 0.33,
+      "held_by_bone": 0.016,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.0
+     },
+     {
+      "bone": "vertebra_c4",
+      "cm2": 2.11,
+      "triangles": 70,
+      "faces": 33,
+      "border_edges": 25,
+      "asked_mm": 0.5,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.27,
+      "max_mm": 0.27,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.9
+     },
+     {
+      "bone": "vertebra_c5",
+      "cm2": 2.26,
+      "triangles": 106,
+      "faces": 53,
+      "border_edges": 31,
+      "asked_mm": 0.5,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.35,
+      "max_mm": 0.35,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.0
+     },
+     {
+      "bone": "vertebra_c6",
+      "cm2": 2.14,
+      "triangles": 92,
+      "faces": 45,
+      "border_edges": 29,
+      "asked_mm": 0.5,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.3,
+      "max_mm": 0.3,
+      "held_by_bone": 0.122,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.4
+     },
+     {
+      "bone": "vertebra_c7",
+      "cm2": 2.12,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 33,
+      "asked_mm": 0.5,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.35,
+      "max_mm": 0.39,
+      "held_by_bone": 0.42,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.0
+     },
+     {
+      "bone": "vertebra_t1",
+      "cm2": 1.54,
+      "triangles": 46,
+      "faces": 22,
+      "border_edges": 18,
+      "asked_mm": 0.6,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.2,
+      "max_mm": 0.2,
+      "held_by_bone": 0.175,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.4
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 1.44,
+      "triangles": 64,
+      "faces": 30,
+      "border_edges": 20,
+      "asked_mm": 0.6,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.29,
+      "max_mm": 0.31,
+      "held_by_bone": 0.34,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.6
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 1.59,
+      "triangles": 76,
+      "faces": 36,
+      "border_edges": 22,
+      "asked_mm": 0.6,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.28,
+      "max_mm": 0.29,
+      "held_by_bone": 0.631,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.4
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 2.22,
+      "triangles": 80,
+      "faces": 38,
+      "border_edges": 24,
+      "asked_mm": 0.6,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.39,
+      "max_mm": 0.39,
+      "held_by_bone": 0.16,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.6
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 2.03,
+      "triangles": 94,
+      "faces": 46,
+      "border_edges": 30,
+      "asked_mm": 0.6,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.22,
+      "max_mm": 0.27,
+      "held_by_bone": 0.047,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.4
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.19,
+      "triangles": 58,
+      "faces": 27,
+      "border_edges": 17,
+      "asked_mm": 0.6,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.33,
+      "max_mm": 0.38,
+      "held_by_bone": 0.264,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 1.56,
+      "triangles": 56,
+      "faces": 27,
+      "border_edges": 21,
+      "asked_mm": 0.6,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.26,
+      "max_mm": 0.29,
+      "held_by_bone": 0.352,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.5
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 1.79,
+      "triangles": 68,
+      "faces": 33,
+      "border_edges": 23,
+      "asked_mm": 0.6,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.09,
+      "max_mm": 0.18,
+      "held_by_bone": 0.485,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.4
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.58,
+      "triangles": 48,
+      "faces": 23,
+      "border_edges": 15,
+      "asked_mm": 0.6,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.062,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 1.69,
+      "triangles": 70,
+      "faces": 34,
+      "border_edges": 22,
+      "asked_mm": 0.6,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.33,
+      "max_mm": 0.33,
+      "held_by_bone": 0.321,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.59,
+      "triangles": 82,
+      "faces": 41,
+      "border_edges": 27,
+      "asked_mm": 0.6,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.19,
+      "max_mm": 0.26,
+      "held_by_bone": 0.575,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.6
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.09,
+      "triangles": 38,
+      "faces": 19,
+      "border_edges": 15,
+      "asked_mm": 0.8,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.23,
+      "max_mm": 0.26,
+      "held_by_bone": 0.688,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.5
+     },
+     {
+      "bone": "vertebra_l1",
+      "cm2": 2.57,
+      "triangles": 90,
+      "faces": 42,
+      "border_edges": 28,
+      "asked_mm": 0.8,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.3,
+      "max_mm": 0.37,
+      "held_by_bone": 0.357,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.8
+     },
+     {
+      "bone": "vertebra_l2",
+      "cm2": 2.82,
+      "triangles": 80,
+      "faces": 38,
+      "border_edges": 28,
+      "asked_mm": 0.9,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.2,
+      "max_mm": 0.23,
+      "held_by_bone": 0.486,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "vertebra_l3",
+      "cm2": 2.95,
+      "triangles": 76,
+      "faces": 35,
+      "border_edges": 23,
+      "asked_mm": 0.95,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.54,
+      "max_mm": 0.54,
+      "held_by_bone": 0.461,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.5
+     },
+     {
+      "bone": "vertebra_l4",
+      "cm2": 2.97,
+      "triangles": 100,
+      "faces": 48,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.45,
+      "max_mm": 0.48,
+      "held_by_bone": 0.375,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.9
+     },
+     {
+      "bone": "vertebra_l5",
+      "cm2": 3.37,
+      "triangles": 68,
+      "faces": 31,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.55,
+      "max_mm": 0.62,
+      "held_by_bone": 0.386,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.4
+     },
+     {
+      "bone": "sacrum",
+      "cm2": 1.84,
+      "triangles": 42,
+      "faces": 19,
+      "border_edges": 13,
+      "asked_mm": 0.8,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.43,
+      "max_mm": 0.43,
+      "held_by_bone": 0.162,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_facets_r": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.43,
+      "triangles": 26,
+      "faces": 12,
+      "border_edges": 8,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.19,
+      "max_mm": 0.23,
+      "held_by_bone": 0.57,
+      "held_by_cover": 0.054,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.16,
+      "triangles": 54,
+      "faces": 25,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.49,
+      "max_mm": 0.56,
+      "held_by_bone": 0.3,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.8
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.88,
+      "triangles": 20,
+      "faces": 10,
+      "border_edges": 8,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.3,
+      "max_mm": 0.3,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.128,
+      "cover_on_bone": 0.128,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.66,
+      "triangles": 44,
+      "faces": 19,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.5,
+      "max_mm": 0.76,
+      "held_by_bone": 0.301,
+      "held_by_cover": 0.121,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.93,
+      "triangles": 36,
+      "faces": 17,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.27,
+      "max_mm": 0.27,
+      "held_by_bone": 0.226,
+      "held_by_cover": 0.39,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.48,
+      "triangles": 38,
+      "faces": 17,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.42,
+      "max_mm": 0.42,
+      "held_by_bone": 0.341,
+      "held_by_cover": 0.037,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.transverse_costal_facets_r": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.34,
+      "triangles": 14,
+      "faces": 7,
+      "border_edges": 7,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.17,
+      "max_mm": 0.17,
+      "held_by_bone": 0.439,
+      "held_by_cover": 0.044,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.37,
+      "triangles": 12,
+      "faces": 6,
+      "border_edges": 6,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.32,
+      "max_mm": 0.32,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.103,
+      "cover_on_bone": 0.054,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.43,
+      "triangles": 46,
+      "faces": 23,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.33,
+      "max_mm": 0.49,
+      "held_by_bone": 0.295,
+      "held_by_cover": 0.025,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.6
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.58,
+      "triangles": 18,
+      "faces": 9,
+      "border_edges": 7,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.4,
+      "p90_mm": 0.42,
+      "max_mm": 0.42,
+      "held_by_bone": 0.08,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.78,
+      "triangles": 26,
+      "faces": 13,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.13,
+      "max_mm": 0.13,
+      "held_by_bone": 0.336,
+      "held_by_cover": 0.184,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.46,
+      "triangles": 14,
+      "faces": 6,
+      "border_edges": 6,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.15,
+      "max_mm": 0.15,
+      "held_by_bone": 0.293,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.5,
+      "triangles": 12,
+      "faces": 5,
+      "border_edges": 5,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.2,
+      "max_mm": 0.2,
+      "held_by_bone": 0.1,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.64,
+      "triangles": 40,
+      "faces": 20,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.57,
+      "max_mm": 0.6,
+      "held_by_bone": 0.092,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.4
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.16,
+      "triangles": 16,
+      "faces": 8,
+      "border_edges": 6,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.36,
+      "max_mm": 0.36,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.5
+     }
+    ],
+    "cart.superior_articular_surface_of_atlas_l": [
+     {
+      "bone": "atlas",
+      "cm2": 1.59,
+      "triangles": 48,
+      "faces": 23,
+      "border_edges": 15,
+      "asked_mm": 0.9,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.4,
+      "max_mm": 0.4,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.6
+     }
+    ],
+    "cart.lateral_atlanto_axial_l": [
+     {
+      "bone": "atlas",
+      "cm2": 2.0,
+      "triangles": 44,
+      "faces": 21,
+      "border_edges": 15,
+      "asked_mm": 0.9,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.14,
+      "max_mm": 0.14,
+      "held_by_bone": 0.644,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.001,
+      "shows_through_cover": 0.001,
+      "folds_mm": 5.9
+     },
+     {
+      "bone": "axis",
+      "cm2": 2.17,
+      "triangles": 46,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 0.9,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.54,
+      "max_mm": 0.54,
+      "held_by_bone": 0.563,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.1
+     }
+    ],
+    "cart.zygapophysial_l": [
+     {
+      "bone": "axis",
+      "cm2": 1.07,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 16,
+      "asked_mm": 0.5,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.3
+     },
+     {
+      "bone": "vertebra_c3",
+      "cm2": 2.23,
+      "triangles": 90,
+      "faces": 41,
+      "border_edges": 23,
+      "asked_mm": 0.5,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.29,
+      "max_mm": 0.33,
+      "held_by_bone": 0.016,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.0
+     },
+     {
+      "bone": "vertebra_c4",
+      "cm2": 2.11,
+      "triangles": 70,
+      "faces": 33,
+      "border_edges": 25,
+      "asked_mm": 0.5,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.27,
+      "max_mm": 0.27,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.9
+     },
+     {
+      "bone": "vertebra_c5",
+      "cm2": 2.26,
+      "triangles": 106,
+      "faces": 53,
+      "border_edges": 31,
+      "asked_mm": 0.5,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.35,
+      "max_mm": 0.35,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 18.0
+     },
+     {
+      "bone": "vertebra_c6",
+      "cm2": 2.15,
+      "triangles": 92,
+      "faces": 45,
+      "border_edges": 29,
+      "asked_mm": 0.5,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.3,
+      "max_mm": 0.3,
+      "held_by_bone": 0.129,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 17.4
+     },
+     {
+      "bone": "vertebra_c7",
+      "cm2": 2.06,
+      "triangles": 90,
+      "faces": 45,
+      "border_edges": 33,
+      "asked_mm": 0.5,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.33,
+      "max_mm": 0.39,
+      "held_by_bone": 0.395,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.9
+     },
+     {
+      "bone": "vertebra_t1",
+      "cm2": 1.54,
+      "triangles": 46,
+      "faces": 22,
+      "border_edges": 18,
+      "asked_mm": 0.6,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.2,
+      "max_mm": 0.2,
+      "held_by_bone": 0.175,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.4
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 1.45,
+      "triangles": 64,
+      "faces": 30,
+      "border_edges": 20,
+      "asked_mm": 0.6,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.3,
+      "max_mm": 0.31,
+      "held_by_bone": 0.339,
+      "held_by_cover": 0.065,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.7
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 1.59,
+      "triangles": 70,
+      "faces": 33,
+      "border_edges": 21,
+      "asked_mm": 0.6,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.28,
+      "max_mm": 0.29,
+      "held_by_bone": 0.63,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.1
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 2.22,
+      "triangles": 80,
+      "faces": 38,
+      "border_edges": 24,
+      "asked_mm": 0.6,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.39,
+      "max_mm": 0.39,
+      "held_by_bone": 0.16,
+      "held_by_cover": 0.024,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.6
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 2.03,
+      "triangles": 94,
+      "faces": 46,
+      "border_edges": 30,
+      "asked_mm": 0.6,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.22,
+      "max_mm": 0.27,
+      "held_by_bone": 0.047,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.4
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 1.19,
+      "triangles": 58,
+      "faces": 27,
+      "border_edges": 17,
+      "asked_mm": 0.6,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.33,
+      "max_mm": 0.38,
+      "held_by_bone": 0.264,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 1.56,
+      "triangles": 56,
+      "faces": 27,
+      "border_edges": 21,
+      "asked_mm": 0.6,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.26,
+      "max_mm": 0.29,
+      "held_by_bone": 0.352,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.5
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 1.79,
+      "triangles": 68,
+      "faces": 33,
+      "border_edges": 23,
+      "asked_mm": 0.6,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.09,
+      "max_mm": 0.18,
+      "held_by_bone": 0.485,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.4
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 1.64,
+      "triangles": 56,
+      "faces": 27,
+      "border_edges": 17,
+      "asked_mm": 0.6,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.06,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.5
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 1.69,
+      "triangles": 70,
+      "faces": 34,
+      "border_edges": 22,
+      "asked_mm": 0.6,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.33,
+      "max_mm": 0.33,
+      "held_by_bone": 0.321,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.59,
+      "triangles": 82,
+      "faces": 41,
+      "border_edges": 27,
+      "asked_mm": 0.6,
+      "mean_mm": 0.07,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.2,
+      "max_mm": 0.26,
+      "held_by_bone": 0.573,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 21.6
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.09,
+      "triangles": 38,
+      "faces": 19,
+      "border_edges": 15,
+      "asked_mm": 0.8,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.23,
+      "max_mm": 0.26,
+      "held_by_bone": 0.688,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.5
+     },
+     {
+      "bone": "vertebra_l1",
+      "cm2": 2.58,
+      "triangles": 90,
+      "faces": 42,
+      "border_edges": 28,
+      "asked_mm": 0.8,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.19,
+      "max_mm": 0.24,
+      "held_by_bone": 0.357,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.8
+     },
+     {
+      "bone": "vertebra_l2",
+      "cm2": 2.82,
+      "triangles": 80,
+      "faces": 38,
+      "border_edges": 28,
+      "asked_mm": 0.9,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.03,
+      "p90_mm": 0.2,
+      "max_mm": 0.23,
+      "held_by_bone": 0.486,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "vertebra_l3",
+      "cm2": 2.95,
+      "triangles": 76,
+      "faces": 35,
+      "border_edges": 23,
+      "asked_mm": 0.95,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.55,
+      "max_mm": 0.55,
+      "held_by_bone": 0.461,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.5
+     },
+     {
+      "bone": "vertebra_l4",
+      "cm2": 2.97,
+      "triangles": 100,
+      "faces": 48,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.45,
+      "max_mm": 0.48,
+      "held_by_bone": 0.375,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.9
+     },
+     {
+      "bone": "vertebra_l5",
+      "cm2": 3.37,
+      "triangles": 68,
+      "faces": 31,
+      "border_edges": 23,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.49,
+      "max_mm": 0.62,
+      "held_by_bone": 0.418,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.4
+     },
+     {
+      "bone": "sacrum",
+      "cm2": 1.83,
+      "triangles": 42,
+      "faces": 19,
+      "border_edges": 13,
+      "asked_mm": 0.8,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.48,
+      "max_mm": 0.48,
+      "held_by_bone": 0.232,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_facets_l": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.43,
+      "triangles": 26,
+      "faces": 12,
+      "border_edges": 8,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.19,
+      "max_mm": 0.23,
+      "held_by_bone": 0.57,
+      "held_by_cover": 0.054,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     },
+     {
+      "bone": "vertebra_t12",
+      "cm2": 1.16,
+      "triangles": 54,
+      "faces": 25,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.49,
+      "max_mm": 0.56,
+      "held_by_bone": 0.3,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.8
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.88,
+      "triangles": 20,
+      "faces": 10,
+      "border_edges": 8,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.3,
+      "max_mm": 0.3,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.128,
+      "cover_on_bone": 0.128,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.61,
+      "triangles": 40,
+      "faces": 16,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.26,
+      "max_mm": 0.39,
+      "held_by_bone": 0.157,
+      "held_by_cover": 0.135,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.63,
+      "triangles": 26,
+      "faces": 11,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.38,
+      "p90_mm": 0.59,
+      "max_mm": 0.59,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.442,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.7
+     },
+     {
+      "bone": "vertebra_t9",
+      "cm2": 0.65,
+      "triangles": 34,
+      "faces": 16,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.08,
+      "max_mm": 0.16,
+      "held_by_bone": 0.325,
+      "held_by_cover": 0.268,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t11",
+      "cm2": 1.48,
+      "triangles": 38,
+      "faces": 17,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.42,
+      "max_mm": 0.42,
+      "held_by_bone": 0.341,
+      "held_by_cover": 0.037,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.transverse_costal_facets_l": [
+     {
+      "bone": "vertebra_t1",
+      "cm2": 0.34,
+      "triangles": 14,
+      "faces": 7,
+      "border_edges": 7,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.17,
+      "max_mm": 0.17,
+      "held_by_bone": 0.439,
+      "held_by_cover": 0.044,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t2",
+      "cm2": 0.37,
+      "triangles": 12,
+      "faces": 6,
+      "border_edges": 6,
+      "asked_mm": 1.0,
+      "mean_mm": 0.02,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.06,
+      "max_mm": 0.06,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.05,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     },
+     {
+      "bone": "vertebra_t3",
+      "cm2": 0.43,
+      "triangles": 46,
+      "faces": 23,
+      "border_edges": 13,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.33,
+      "max_mm": 0.49,
+      "held_by_bone": 0.295,
+      "held_by_cover": 0.021,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.6
+     },
+     {
+      "bone": "vertebra_t4",
+      "cm2": 0.58,
+      "triangles": 18,
+      "faces": 9,
+      "border_edges": 7,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.4,
+      "p90_mm": 0.42,
+      "max_mm": 0.42,
+      "held_by_bone": 0.08,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t5",
+      "cm2": 0.78,
+      "triangles": 26,
+      "faces": 13,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.13,
+      "max_mm": 0.13,
+      "held_by_bone": 0.336,
+      "held_by_cover": 0.184,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t6",
+      "cm2": 0.46,
+      "triangles": 14,
+      "faces": 6,
+      "border_edges": 6,
+      "asked_mm": 1.0,
+      "mean_mm": 0.04,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.15,
+      "max_mm": 0.15,
+      "held_by_bone": 0.293,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t7",
+      "cm2": 0.5,
+      "triangles": 12,
+      "faces": 5,
+      "border_edges": 5,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.2,
+      "max_mm": 0.2,
+      "held_by_bone": 0.1,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "vertebra_t8",
+      "cm2": 0.64,
+      "triangles": 40,
+      "faces": 20,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.57,
+      "max_mm": 0.6,
+      "held_by_bone": 0.092,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.4
+     },
+     {
+      "bone": "vertebra_t10",
+      "cm2": 0.19,
+      "triangles": 16,
+      "faces": 8,
+      "border_edges": 6,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.47,
+      "max_mm": 0.47,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.7
+     }
+    ]
+   },
+   "bones": {
+    "sacrum": {
+     "points": 34,
+     "triangles": 38,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l5": {
+     "points": 58,
+     "triangles": 62,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l4": {
+     "points": 82,
+     "triangles": 96,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l3": {
+     "points": 62,
+     "triangles": 70,
+     "passes": 0,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l2": {
+     "points": 70,
+     "triangles": 76,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_l1": {
+     "points": 74,
+     "triangles": 84,
+     "passes": 0,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t12": {
+     "points": 74,
+     "triangles": 88,
+     "passes": 1,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t11": {
+     "points": 106,
+     "triangles": 116,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t10": {
+     "points": 76,
+     "triangles": 84,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t9": {
+     "points": 76,
+     "triangles": 83,
+     "passes": 0,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t8": {
+     "points": 94,
+     "triangles": 106,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t7": {
+     "points": 84,
+     "triangles": 84,
+     "passes": 0,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t6": {
+     "points": 73,
+     "triangles": 77,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t5": {
+     "points": 138,
+     "triangles": 153,
+     "passes": 1,
+     "lowered": 44,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t4": {
+     "points": 84,
+     "triangles": 94,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t3": {
+     "points": 98,
+     "triangles": 115,
+     "passes": 1,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t2": {
+     "points": 68,
+     "triangles": 72,
+     "passes": 1,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_t1": {
+     "points": 82,
+     "triangles": 82,
+     "passes": 0,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c7": {
+     "points": 84,
+     "triangles": 94,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c6": {
+     "points": 78,
+     "triangles": 90,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c5": {
+     "points": 88,
+     "triangles": 106,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c4": {
+     "points": 62,
+     "triangles": 66,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "vertebra_c3": {
+     "points": 68,
+     "triangles": 82,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "axis": {
+     "points": 117,
+     "triangles": 134,
+     "passes": 0,
+     "lowered": 15,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "atlas": {
+     "points": 94,
+     "triangles": 109,
+     "passes": 1,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 4730
+  }
+ },
+ "borders": {
+  "sacrum": {
+   "pieces": 6,
+   "marked_cm2": 47.708,
+   "inside_cm2": 45.036,
+   "border_mm": 657.1,
+   "levels": [
+    0.503,
+    0.479,
+    0.492,
+    0.502,
+    0.507,
+    0.479
+   ]
+  },
+  "vertebra_l5": {
+   "pieces": 6,
+   "marked_cm2": 36.693,
+   "inside_cm2": 35.936,
+   "border_mm": 464.4,
+   "levels": [
+    0.486,
+    0.478,
+    0.505,
+    0.495,
+    0.486,
+    0.478
+   ]
+  },
+  "vertebra_l4": {
+   "pieces": 6,
+   "marked_cm2": 32.211,
+   "inside_cm2": 32.211,
+   "border_mm": 444.3,
+   "levels": [
+    0.508,
+    0.485,
+    0.497,
+    0.472,
+    0.485,
+    0.472
+   ]
+  },
+  "vertebra_l3": {
+   "pieces": 6,
+   "marked_cm2": 31.84,
+   "inside_cm2": 31.84,
+   "border_mm": 442.7,
+   "levels": [
+    0.507,
+    0.49,
+    0.468,
+    0.472,
+    0.468,
+    0.472
+   ]
+  },
+  "vertebra_l2": {
+   "pieces": 6,
+   "marked_cm2": 31.476,
+   "inside_cm2": 31.476,
+   "border_mm": 443.4,
+   "levels": [
+    0.506,
+    0.488,
+    0.461,
+    0.489,
+    0.461,
+    0.489
+   ]
+  },
+  "vertebra_l1": {
+   "pieces": 6,
+   "marked_cm2": 29.236,
+   "inside_cm2": 29.236,
+   "border_mm": 429.0,
+   "levels": [
+    0.523,
+    0.476,
+    0.452,
+    0.5,
+    0.452,
+    0.476
+   ]
+  },
+  "vertebra_t12": {
+   "pieces": 8,
+   "marked_cm2": 31.156,
+   "inside_cm2": 31.156,
+   "border_mm": 464.9,
+   "levels": [
+    0.43,
+    0.497,
+    0.506,
+    0.412,
+    0.407,
+    0.407,
+    0.412,
+    0.43
+   ]
+  },
+  "vertebra_t11": {
+   "pieces": 8,
+   "marked_cm2": 30.478,
+   "inside_cm2": 30.478,
+   "border_mm": 459.5,
+   "levels": [
+    0.5,
+    0.497,
+    0.435,
+    0.369,
+    0.233,
+    0.435,
+    0.369,
+    0.233
+   ]
+  },
+  "vertebra_t10": {
+   "pieces": 7,
+   "marked_cm2": 26.806,
+   "inside_cm2": 26.806,
+   "border_mm": 422.9,
+   "levels": [
+    0.502,
+    0.506,
+    0.434,
+    0.448,
+    0.448,
+    0.434,
+    0.419
+   ]
+  },
+  "vertebra_t9": {
+   "pieces": 8,
+   "marked_cm2": 27.037,
+   "inside_cm2": 27.037,
+   "border_mm": 441.0,
+   "levels": [
+    0.37,
+    0.518,
+    0.511,
+    0.444,
+    0.444,
+    0.37,
+    0.444,
+    0.444
+   ]
+  },
+  "vertebra_t8": {
+   "pieces": 8,
+   "marked_cm2": 24.981,
+   "inside_cm2": 24.981,
+   "border_mm": 450.4,
+   "levels": [
+    0.357,
+    0.396,
+    0.458,
+    0.455,
+    0.379,
+    0.396,
+    0.357,
+    0.379
+   ]
+  },
+  "vertebra_t7": {
+   "pieces": 8,
+   "marked_cm2": 23.84,
+   "inside_cm2": 23.84,
+   "border_mm": 439.9,
+   "levels": [
+    0.419,
+    0.441,
+    0.419,
+    0.488,
+    0.51,
+    0.419,
+    0.441,
+    0.419
+   ]
+  },
+  "vertebra_t6": {
+   "pieces": 8,
+   "marked_cm2": 20.08,
+   "inside_cm2": 20.08,
+   "border_mm": 418.7,
+   "levels": [
+    0.48,
+    0.413,
+    0.513,
+    0.408,
+    0.364,
+    0.364,
+    0.408,
+    0.413
+   ]
+  },
+  "vertebra_t5": {
+   "pieces": 8,
+   "marked_cm2": 20.918,
+   "inside_cm2": 20.918,
+   "border_mm": 449.1,
+   "levels": [
+    0.43,
+    0.439,
+    0.526,
+    0.441,
+    0.486,
+    0.43,
+    0.441,
+    0.439
+   ]
+  },
+  "vertebra_t4": {
+   "pieces": 8,
+   "marked_cm2": 18.158,
+   "inside_cm2": 18.158,
+   "border_mm": 423.9,
+   "levels": [
+    0.464,
+    0.409,
+    0.491,
+    0.494,
+    0.436,
+    0.409,
+    0.464,
+    0.436
+   ]
+  },
+  "vertebra_t3": {
+   "pieces": 9,
+   "marked_cm2": 15.689,
+   "inside_cm2": 15.689,
+   "border_mm": 416.4,
+   "levels": [
+    0.383,
+    0.425,
+    0.458,
+    0.451,
+    0.483,
+    0.383,
+    0.424,
+    0.458,
+    0.372
+   ]
+  },
+  "vertebra_t2": {
+   "pieces": 8,
+   "marked_cm2": 16.172,
+   "inside_cm2": 16.172,
+   "border_mm": 382.5,
+   "levels": [
+    0.402,
+    0.46,
+    0.459,
+    0.458,
+    0.459,
+    0.402,
+    0.46,
+    0.456
+   ]
+  },
+  "vertebra_t1": {
+   "pieces": 10,
+   "marked_cm2": 14.904,
+   "inside_cm2": 14.904,
+   "border_mm": 408.1,
+   "levels": [
+    0.479,
+    0.383,
+    0.494,
+    0.423,
+    0.369,
+    0.416,
+    0.369,
+    0.423,
+    0.416,
+    0.383
+   ]
+  },
+  "vertebra_c7": {
+   "pieces": 2,
+   "marked_cm2": 12.719,
+   "inside_cm2": 12.719,
+   "border_mm": 324.3,
+   "levels": [
+    0.484,
+    0.474
+   ]
+  },
+  "vertebra_c6": {
+   "pieces": 6,
+   "marked_cm2": 11.903,
+   "inside_cm2": 11.903,
+   "border_mm": 309.7,
+   "levels": [
+    0.434,
+    0.439,
+    0.484,
+    0.494,
+    0.434,
+    0.441
+   ]
+  },
+  "vertebra_c5": {
+   "pieces": 6,
+   "marked_cm2": 11.405,
+   "inside_cm2": 11.405,
+   "border_mm": 300.8,
+   "levels": [
+    0.452,
+    0.464,
+    0.488,
+    0.469,
+    0.452,
+    0.464
+   ]
+  },
+  "vertebra_c4": {
+   "pieces": 6,
+   "marked_cm2": 10.197,
+   "inside_cm2": 10.197,
+   "border_mm": 281.5,
+   "levels": [
+    0.447,
+    0.462,
+    0.463,
+    0.483,
+    0.447,
+    0.462
+   ]
+  },
+  "vertebra_c3": {
+   "pieces": 6,
+   "marked_cm2": 9.585,
+   "inside_cm2": 9.585,
+   "border_mm": 276.6,
+   "levels": [
+    0.476,
+    0.463,
+    0.498,
+    0.474,
+    0.476,
+    0.463
+   ]
+  },
+  "axis": {
+   "pieces": 8,
+   "marked_cm2": 9.321,
+   "inside_cm2": 9.321,
+   "border_mm": 285.8,
+   "levels": [
+    0.477,
+    0.471,
+    0.528,
+    0.438,
+    0.471,
+    0.477,
+    0.479,
+    0.456
+   ]
+  },
+  "atlas": {
+   "pieces": 5,
+   "marked_cm2": 7.809,
+   "inside_cm2": 7.809,
+   "border_mm": 233.1,
+   "levels": [
+    0.461,
+    0.47,
+    0.473,
+    0.473,
+    0.459
+   ]
+  },
+  "occipital_bone": {
+   "pieces": 2,
+   "marked_cm2": 6.8,
+   "inside_cm2": 6.8,
+   "border_mm": 141.5,
+   "levels": [
+    0.474,
+    0.474
+   ]
+  },
+  "rib_12_l": {
+   "pieces": 1,
+   "marked_cm2": 1.328,
+   "inside_cm2": 1.328,
+   "border_mm": 41.0,
+   "levels": [
+    0.496
+   ]
+  },
+  "rib_12_r": {
+   "pieces": 1,
+   "marked_cm2": 1.328,
+   "inside_cm2": 1.328,
+   "border_mm": 41.0,
+   "levels": [
+    0.496
+   ]
+  },
+  "rib_11_l": {
+   "pieces": 1,
+   "marked_cm2": 1.005,
+   "inside_cm2": 1.005,
+   "border_mm": 36.9,
+   "levels": [
+    0.479
+   ]
+  },
+  "rib_11_r": {
+   "pieces": 1,
+   "marked_cm2": 1.005,
+   "inside_cm2": 1.005,
+   "border_mm": 36.9,
+   "levels": [
+    0.479
+   ]
+  },
+  "rib_10_l": {
+   "pieces": 4,
+   "marked_cm2": 2.431,
+   "inside_cm2": 2.431,
+   "border_mm": 115.8,
+   "levels": [
+    0.499,
+    0.472,
+    0.452,
+    0.398
+   ]
+  },
+  "rib_10_r": {
+   "pieces": 4,
+   "marked_cm2": 2.431,
+   "inside_cm2": 2.431,
+   "border_mm": 115.8,
+   "levels": [
+    0.499,
+    0.472,
+    0.452,
+    0.398
+   ]
+  },
+  "rib_9_l": {
+   "pieces": 4,
+   "marked_cm2": 3.015,
+   "inside_cm2": 3.015,
+   "border_mm": 128.2,
+   "levels": [
+    0.426,
+    0.428,
+    0.442,
+    0.499
+   ]
+  },
+  "rib_9_r": {
+   "pieces": 4,
+   "marked_cm2": 3.015,
+   "inside_cm2": 3.015,
+   "border_mm": 128.2,
+   "levels": [
+    0.426,
+    0.428,
+    0.442,
+    0.499
+   ]
+  },
+  "rib_8_l": {
+   "pieces": 4,
+   "marked_cm2": 2.784,
+   "inside_cm2": 2.784,
+   "border_mm": 129.6,
+   "levels": [
+    0.462,
+    0.455,
+    0.461,
+    0.5
+   ]
+  },
+  "rib_8_r": {
+   "pieces": 4,
+   "marked_cm2": 2.784,
+   "inside_cm2": 2.784,
+   "border_mm": 129.6,
+   "levels": [
+    0.462,
+    0.455,
+    0.461,
+    0.5
+   ]
+  },
+  "rib_7_l": {
+   "pieces": 4,
+   "marked_cm2": 3.49,
+   "inside_cm2": 3.49,
+   "border_mm": 133.2,
+   "levels": [
+    0.469,
+    0.491,
+    0.441,
+    0.501
+   ]
+  },
+  "rib_7_r": {
+   "pieces": 4,
+   "marked_cm2": 3.49,
+   "inside_cm2": 3.49,
+   "border_mm": 133.2,
+   "levels": [
+    0.469,
+    0.491,
+    0.441,
+    0.501
+   ]
+  },
+  "rib_6_l": {
+   "pieces": 4,
+   "marked_cm2": 4.473,
+   "inside_cm2": 4.473,
+   "border_mm": 151.9,
+   "levels": [
+    0.586,
+    0.479,
+    0.479,
+    0.456
+   ]
+  },
+  "rib_6_r": {
+   "pieces": 4,
+   "marked_cm2": 4.473,
+   "inside_cm2": 4.473,
+   "border_mm": 151.9,
+   "levels": [
+    0.586,
+    0.479,
+    0.479,
+    0.456
+   ]
+  },
+  "rib_5_l": {
+   "pieces": 4,
+   "marked_cm2": 2.961,
+   "inside_cm2": 2.961,
+   "border_mm": 123.2,
+   "levels": [
+    0.428,
+    0.483,
+    0.473,
+    0.516
+   ]
+  },
+  "rib_5_r": {
+   "pieces": 4,
+   "marked_cm2": 2.961,
+   "inside_cm2": 2.961,
+   "border_mm": 123.2,
+   "levels": [
+    0.428,
+    0.483,
+    0.473,
+    0.516
+   ]
+  },
+  "rib_4_l": {
+   "pieces": 4,
+   "marked_cm2": 2.754,
+   "inside_cm2": 2.754,
+   "border_mm": 123.1,
+   "levels": [
+    0.493,
+    0.469,
+    0.455,
+    0.435
+   ]
+  },
+  "rib_4_r": {
+   "pieces": 4,
+   "marked_cm2": 2.754,
+   "inside_cm2": 2.754,
+   "border_mm": 123.1,
+   "levels": [
+    0.493,
+    0.469,
+    0.455,
+    0.435
+   ]
+  },
+  "rib_3_l": {
+   "pieces": 4,
+   "marked_cm2": 2.285,
+   "inside_cm2": 2.285,
+   "border_mm": 113.6,
+   "levels": [
+    0.509,
+    0.476,
+    0.478,
+    0.465
+   ]
+  },
+  "rib_3_r": {
+   "pieces": 4,
+   "marked_cm2": 2.285,
+   "inside_cm2": 2.285,
+   "border_mm": 113.6,
+   "levels": [
+    0.509,
+    0.476,
+    0.478,
+    0.465
+   ]
+  },
+  "rib_2_l": {
+   "pieces": 4,
+   "marked_cm2": 1.744,
+   "inside_cm2": 1.744,
+   "border_mm": 101.2,
+   "levels": [
+    0.464,
+    0.461,
+    0.431,
+    0.452
+   ]
+  },
+  "rib_2_r": {
+   "pieces": 4,
+   "marked_cm2": 1.744,
+   "inside_cm2": 1.744,
+   "border_mm": 101.2,
+   "levels": [
+    0.464,
+    0.461,
+    0.431,
+    0.452
+   ]
+  },
+  "rib_1_l": {
+   "pieces": 3,
+   "marked_cm2": 1.677,
+   "inside_cm2": 1.677,
+   "border_mm": 81.8,
+   "levels": [
+    0.456,
+    0.479,
+    0.452
+   ]
+  },
+  "rib_1_r": {
+   "pieces": 3,
+   "marked_cm2": 1.677,
+   "inside_cm2": 1.677,
+   "border_mm": 81.8,
+   "levels": [
+    0.456,
+    0.479,
+    0.452
+   ]
+  }
+ },
+ "lines": {
+  "cart.dens": [
+   [
+    "axis",
+    88
+   ]
+  ],
+  "cart.facet_for_dens": [
+   [
+    "atlas",
+    66
+   ]
+  ],
+  "cart.superior_articular_surface_of_atlas_r": [
+   [
+    "atlas",
+    61
+   ]
+  ],
+  "cart.lateral_atlanto_axial_r": [
+   [
+    "atlas",
+    46
+   ],
+   [
+    "axis",
+    61
+   ]
+  ],
+  "cart.zygapophysial_r": [
+   [
+    "axis",
+    37
+   ],
+   [
+    "vertebra_c3",
+    83
+   ],
+   [
+    "vertebra_c4",
+    89
+   ],
+   [
+    "vertebra_c5",
+    87
+   ],
+   [
+    "vertebra_c6",
+    89
+   ],
+   [
+    "vertebra_c7",
+    129
+   ],
+   [
+    "vertebra_t1",
+    84
+   ],
+   [
+    "vertebra_t2",
+    66
+   ],
+   [
+    "vertebra_t3",
+    64
+   ],
+   [
+    "vertebra_t4",
+    80
+   ],
+   [
+    "vertebra_t5",
+    72
+   ],
+   [
+    "vertebra_t6",
+    60
+   ],
+   [
+    "vertebra_t7",
+    85
+   ],
+   [
+    "vertebra_t8",
+    81
+   ],
+   [
+    "vertebra_t9",
+    70
+   ],
+   [
+    "vertebra_t10",
+    75
+   ],
+   [
+    "vertebra_t11",
+    71
+   ],
+   [
+    "vertebra_t12",
+    61
+   ],
+   [
+    "vertebra_l1",
+    96
+   ],
+   [
+    "vertebra_l2",
+    105
+   ],
+   [
+    "vertebra_l3",
+    93
+   ],
+   [
+    "vertebra_l4",
+    100
+   ],
+   [
+    "vertebra_l5",
+    101
+   ],
+   [
+    "sacrum",
+    63
+   ]
+  ],
+  "cart.costal_facets_r": [
+   [
+    "vertebra_t1",
+    60
+   ],
+   [
+    "vertebra_t12",
+    45
+   ],
+   [
+    "vertebra_t2",
+    71
+   ],
+   [
+    "vertebra_t3",
+    65
+   ],
+   [
+    "vertebra_t4",
+    93
+   ],
+   [
+    "vertebra_t5",
+    112
+   ],
+   [
+    "vertebra_t6",
+    85
+   ],
+   [
+    "vertebra_t7",
+    86
+   ],
+   [
+    "vertebra_t8",
+    98
+   ],
+   [
+    "vertebra_t9",
+    109
+   ],
+   [
+    "vertebra_t10",
+    49
+   ],
+   [
+    "vertebra_t11",
+    73
+   ]
+  ],
+  "cart.transverse_costal_facets_r": [
+   [
+    "vertebra_t1",
+    27
+   ],
+   [
+    "vertebra_t2",
+    30
+   ],
+   [
+    "vertebra_t3",
+    30
+   ],
+   [
+    "vertebra_t4",
+    39
+   ],
+   [
+    "vertebra_t5",
+    39
+   ],
+   [
+    "vertebra_t6",
+    35
+   ],
+   [
+    "vertebra_t7",
+    35
+   ],
+   [
+    "vertebra_t8",
+    34
+   ],
+   [
+    "vertebra_t9",
+    36
+   ],
+   [
+    "vertebra_t10",
+    39
+   ]
+  ],
+  "cart.superior_articular_surface_of_atlas_l": [
+   [
+    "atlas",
+    59
+   ]
+  ],
+  "cart.lateral_atlanto_axial_l": [
+   [
+    "atlas",
+    59
+   ],
+   [
+    "axis",
+    61
+   ]
+  ],
+  "cart.zygapophysial_l": [
+   [
+    "axis",
+    37
+   ],
+   [
+    "vertebra_c3",
+    83
+   ],
+   [
+    "vertebra_c4",
+    89
+   ],
+   [
+    "vertebra_c5",
+    87
+   ],
+   [
+    "vertebra_c6",
+    92
+   ],
+   [
+    "vertebra_c7",
+    128
+   ],
+   [
+    "vertebra_t1",
+    84
+   ],
+   [
+    "vertebra_t2",
+    70
+   ],
+   [
+    "vertebra_t3",
+    63
+   ],
+   [
+    "vertebra_t4",
+    80
+   ],
+   [
+    "vertebra_t5",
+    72
+   ],
+   [
+    "vertebra_t6",
+    60
+   ],
+   [
+    "vertebra_t7",
+    85
+   ],
+   [
+    "vertebra_t8",
+    81
+   ],
+   [
+    "vertebra_t9",
+    70
+   ],
+   [
+    "vertebra_t10",
+    75
+   ],
+   [
+    "vertebra_t11",
+    71
+   ],
+   [
+    "vertebra_t12",
+    61
+   ],
+   [
+    "vertebra_l1",
+    96
+   ],
+   [
+    "vertebra_l2",
+    105
+   ],
+   [
+    "vertebra_l3",
+    93
+   ],
+   [
+    "vertebra_l4",
+    100
+   ],
+   [
+    "vertebra_l5",
+    107
+   ],
+   [
+    "sacrum",
+    69
+   ]
+  ],
+  "cart.costal_facets_l": [
+   [
+    "vertebra_t1",
+    60
+   ],
+   [
+    "vertebra_t12",
+    45
+   ],
+   [
+    "vertebra_t2",
+    71
+   ],
+   [
+    "vertebra_t3",
+    89
+   ],
+   [
+    "vertebra_t4",
+    93
+   ],
+   [
+    "vertebra_t5",
+    108
+   ],
+   [
+    "vertebra_t6",
+    85
+   ],
+   [
+    "vertebra_t7",
+    86
+   ],
+   [
+    "vertebra_t8",
+    97
+   ],
+   [
+    "vertebra_t9",
+    109
+   ],
+   [
+    "vertebra_t10",
+    51
+   ],
+   [
+    "vertebra_t11",
+    73
+   ]
+  ],
+  "cart.transverse_costal_facets_l": [
+   [
+    "vertebra_t1",
+    27
+   ],
+   [
+    "vertebra_t2",
+    30
+   ],
+   [
+    "vertebra_t3",
+    30
+   ],
+   [
+    "vertebra_t4",
+    39
+   ],
+   [
+    "vertebra_t5",
+    39
+   ],
+   [
+    "vertebra_t6",
+    35
+   ],
+   [
+    "vertebra_t7",
+    35
+   ],
+   [
+    "vertebra_t8",
+    34
+   ],
+   [
+    "vertebra_t9",
+    36
+   ],
+   [
+    "vertebra_t10",
+    29
+   ]
+  ]
+ }
+}

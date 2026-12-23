@@ -112,7 +112,7 @@ export class StageTimer {
   // spread needs made ahead, the learning of the screen's refresh, whatever the page itself names)
   waiting() {
     const v = this.v;
-    try { return ! v.treesReady || !! v._solidsBusy || !! v._learn?.sampling || !! v._learnBusy?.() || !! this.busy(); } catch ( e ) { return true; }
+    try { return ! v.treesReady || !! v._solidsBusy || !! v.ahead?.left.length || !! v._learn?.sampling || !! v._learnBusy?.() || !! this.busy(); } catch ( e ) { return true; }
   }
 
   _off( why ) { this.state = 'off'; this.why = why; }

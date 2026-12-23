@@ -1,0 +1,4788 @@
+{
+ "member": "thorax_joint_cartilages",
+ "levels": {
+  "full": {
+   "pieces": {
+    "cart.heads_of_ribs_r": [
+     [
+      "rib_1_r",
+      125
+     ],
+     [
+      "rib_2_r",
+      124
+     ],
+     [
+      "rib_3_r",
+      155
+     ],
+     [
+      "rib_4_r",
+      263
+     ],
+     [
+      "rib_5_r",
+      159
+     ],
+     [
+      "rib_6_r",
+      381
+     ],
+     [
+      "rib_7_r",
+      190
+     ],
+     [
+      "rib_8_r",
+      175
+     ],
+     [
+      "rib_9_r",
+      285
+     ],
+     [
+      "rib_10_r",
+      211
+     ],
+     [
+      "rib_11_r",
+      195
+     ],
+     [
+      "rib_12_r",
+      328
+     ]
+    ],
+    "cart.tubercles_of_ribs_r": [
+     [
+      "rib_1_r",
+      62
+     ],
+     [
+      "rib_2_r",
+      70
+     ],
+     [
+      "rib_3_r",
+      99
+     ],
+     [
+      "rib_4_r",
+      104
+     ],
+     [
+      "rib_5_r",
+      152
+     ],
+     [
+      "rib_6_r",
+      192
+     ],
+     [
+      "rib_7_r",
+      97
+     ],
+     [
+      "rib_8_r",
+      103
+     ],
+     [
+      "rib_9_r",
+      122
+     ],
+     [
+      "rib_10_r",
+      70
+     ]
+    ],
+    "cart.costal_notches_r": [
+     [
+      "manubrium",
+      170
+     ],
+     [
+      "sternum_body",
+      1265
+     ]
+    ],
+    "cart.clavicular_notch_r": [
+     [
+      "manubrium",
+      225
+     ]
+    ],
+    "cart.heads_of_ribs_l": [
+     [
+      "rib_1_l",
+      125
+     ],
+     [
+      "rib_2_l",
+      122
+     ],
+     [
+      "rib_3_l",
+      155
+     ],
+     [
+      "rib_4_l",
+      260
+     ],
+     [
+      "rib_5_l",
+      145
+     ],
+     [
+      "rib_6_l",
+      369
+     ],
+     [
+      "rib_7_l",
+      183
+     ],
+     [
+      "rib_8_l",
+      174
+     ],
+     [
+      "rib_9_l",
+      281
+     ],
+     [
+      "rib_10_l",
+      209
+     ],
+     [
+      "rib_11_l",
+      195
+     ],
+     [
+      "rib_12_l",
+      326
+     ]
+    ],
+    "cart.tubercles_of_ribs_l": [
+     [
+      "rib_1_l",
+      62
+     ],
+     [
+      "rib_2_l",
+      62
+     ],
+     [
+      "rib_3_l",
+      99
+     ],
+     [
+      "rib_4_l",
+      102
+     ],
+     [
+      "rib_5_l",
+      150
+     ],
+     [
+      "rib_6_l",
+      190
+     ],
+     [
+      "rib_7_l",
+      89
+     ],
+     [
+      "rib_8_l",
+      103
+     ],
+     [
+      "rib_9_l",
+      122
+     ],
+     [
+      "rib_10_l",
+      62
+     ]
+    ],
+    "cart.costal_notches_l": [
+     [
+      "manubrium",
+      200
+     ],
+     [
+      "sternum_body",
+      1272
+     ]
+    ],
+    "cart.clavicular_notch_l": [
+     [
+      "manubrium",
+      212
+     ]
+    ]
+   },
+   "stats": {
+    "cart.heads_of_ribs_r": [
+     {
+      "bone": "rib_1_r",
+      "cm2": 0.47,
+      "triangles": 246,
+      "faces": 123,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.01,
+      "median_mm": 0.16,
+      "p90_mm": 0.36,
+      "max_mm": 0.45,
+      "held_by_bone": 0.688,
+      "held_by_cover": 0.008,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.1
+     },
+     {
+      "bone": "rib_2_r",
+      "cm2": 0.39,
+      "triangles": 240,
+      "faces": 120,
+      "border_edges": 54,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.24,
+      "p90_mm": 0.46,
+      "max_mm": 0.59,
+      "held_by_bone": 0.472,
+      "held_by_cover": 0.063,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.6
+     },
+     {
+      "bone": "rib_3_r",
+      "cm2": 0.76,
+      "triangles": 302,
+      "faces": 151,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.57,
+      "max_mm": 0.63,
+      "held_by_bone": 0.221,
+      "held_by_cover": 0.026,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_4_r",
+      "cm2": 1.11,
+      "triangles": 518,
+      "faces": 259,
+      "border_edges": 101,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.33,
+      "p90_mm": 0.76,
+      "max_mm": 0.91,
+      "held_by_bone": 0.317,
+      "held_by_cover": 0.1,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     },
+     {
+      "bone": "rib_5_r",
+      "cm2": 0.75,
+      "triangles": 310,
+      "faces": 155,
+      "border_edges": 67,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.55,
+      "max_mm": 0.85,
+      "held_by_bone": 0.324,
+      "held_by_cover": 0.16,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.6
+     },
+     {
+      "bone": "rib_6_r",
+      "cm2": 1.9,
+      "triangles": 754,
+      "faces": 377,
+      "border_edges": 113,
+      "asked_mm": 1.0,
+      "mean_mm": 0.54,
+      "p10_mm": 0.0,
+      "median_mm": 0.59,
+      "p90_mm": 0.95,
+      "max_mm": 0.98,
+      "held_by_bone": 0.141,
+      "held_by_cover": 0.062,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.1
+     },
+     {
+      "bone": "rib_7_r",
+      "cm2": 1.11,
+      "triangles": 372,
+      "faces": 186,
+      "border_edges": 78,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.7,
+      "max_mm": 0.9,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.8
+     },
+     {
+      "bone": "rib_8_r",
+      "cm2": 0.94,
+      "triangles": 342,
+      "faces": 171,
+      "border_edges": 79,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.81,
+      "max_mm": 0.85,
+      "held_by_bone": 0.142,
+      "held_by_cover": 0.074,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.3
+     },
+     {
+      "bone": "rib_9_r",
+      "cm2": 1.23,
+      "triangles": 562,
+      "faces": 281,
+      "border_edges": 107,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.66,
+      "max_mm": 0.78,
+      "held_by_bone": 0.284,
+      "held_by_cover": 0.104,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.5
+     },
+     {
+      "bone": "rib_10_r",
+      "cm2": 1.16,
+      "triangles": 414,
+      "faces": 207,
+      "border_edges": 81,
+      "asked_mm": 1.0,
+      "mean_mm": 0.4,
+      "p10_mm": 0.0,
+      "median_mm": 0.44,
+      "p90_mm": 0.8,
+      "max_mm": 0.92,
+      "held_by_bone": 0.042,
+      "held_by_cover": 0.061,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.2
+     },
+     {
+      "bone": "rib_11_r",
+      "cm2": 1.0,
+      "triangles": 386,
+      "faces": 193,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.52,
+      "p10_mm": 0.05,
+      "median_mm": 0.5,
+      "p90_mm": 0.93,
+      "max_mm": 0.97,
+      "held_by_bone": 0.204,
+      "held_by_cover": 0.076,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_12_r",
+      "cm2": 1.32,
+      "triangles": 652,
+      "faces": 326,
+      "border_edges": 60,
+      "asked_mm": 1.0,
+      "mean_mm": 0.45,
+      "p10_mm": 0.02,
+      "median_mm": 0.42,
+      "p90_mm": 0.95,
+      "max_mm": 1.0,
+      "held_by_bone": 0.237,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 13.2
+     }
+    ],
+    "cart.tubercles_of_ribs_r": [
+     {
+      "bone": "rib_1_r",
+      "cm2": 0.17,
+      "triangles": 120,
+      "faces": 60,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.35,
+      "max_mm": 0.41,
+      "held_by_bone": 0.6,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_r",
+      "cm2": 0.3,
+      "triangles": 136,
+      "faces": 68,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.35,
+      "p90_mm": 0.48,
+      "max_mm": 0.51,
+      "held_by_bone": 0.323,
+      "held_by_cover": 0.037,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_3_r",
+      "cm2": 0.45,
+      "triangles": 194,
+      "faces": 97,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.65,
+      "max_mm": 0.69,
+      "held_by_bone": 0.186,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 15.4
+     },
+     {
+      "bone": "rib_4_r",
+      "cm2": 0.52,
+      "triangles": 204,
+      "faces": 102,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.0,
+      "median_mm": 0.52,
+      "p90_mm": 0.72,
+      "max_mm": 0.84,
+      "held_by_bone": 0.211,
+      "held_by_cover": 0.015,
+      "cover_on_bone": 0.015,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.5
+     },
+     {
+      "bone": "rib_5_r",
+      "cm2": 0.77,
+      "triangles": 300,
+      "faces": 150,
+      "border_edges": 52,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.63,
+      "max_mm": 0.71,
+      "held_by_bone": 0.44,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "rib_6_r",
+      "cm2": 0.83,
+      "triangles": 380,
+      "faces": 190,
+      "border_edges": 52,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.49,
+      "max_mm": 0.72,
+      "held_by_bone": 0.51,
+      "held_by_cover": 0.029,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.1
+     },
+     {
+      "bone": "rib_7_r",
+      "cm2": 0.47,
+      "triangles": 190,
+      "faces": 95,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.57,
+      "max_mm": 0.78,
+      "held_by_bone": 0.45,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.6
+     },
+     {
+      "bone": "rib_8_r",
+      "cm2": 0.61,
+      "triangles": 202,
+      "faces": 101,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.0,
+      "median_mm": 0.38,
+      "p90_mm": 0.82,
+      "max_mm": 0.84,
+      "held_by_bone": 0.359,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_r",
+      "cm2": 0.75,
+      "triangles": 240,
+      "faces": 120,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.45,
+      "p10_mm": 0.0,
+      "median_mm": 0.58,
+      "p90_mm": 0.75,
+      "max_mm": 0.87,
+      "held_by_bone": 0.248,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.4
+     },
+     {
+      "bone": "rib_10_r",
+      "cm2": 0.23,
+      "triangles": 136,
+      "faces": 68,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.13,
+      "max_mm": 0.18,
+      "held_by_bone": 0.726,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_notches_r": [
+     {
+      "bone": "manubrium",
+      "cm2": 0.83,
+      "triangles": 336,
+      "faces": 168,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.43,
+      "max_mm": 0.51,
+      "held_by_bone": 0.598,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "sternum_body",
+      "cm2": 10.35,
+      "triangles": 2506,
+      "faces": 1219,
+      "border_edges": 305,
+      "asked_mm": 1.0,
+      "mean_mm": 0.52,
+      "p10_mm": 0.02,
+      "median_mm": 0.59,
+      "p90_mm": 0.97,
+      "max_mm": 1.0,
+      "held_by_bone": 0.227,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 63.4
+     }
+    ],
+    "cart.clavicular_notch_r": [
+     {
+      "bone": "manubrium",
+      "cm2": 1.63,
+      "triangles": 446,
+      "faces": 223,
+      "border_edges": 77,
+      "asked_mm": 0.5,
+      "mean_mm": 0.07,
+      "p10_mm": 0.01,
+      "median_mm": 0.05,
+      "p90_mm": 0.16,
+      "max_mm": 0.47,
+      "held_by_bone": 0.463,
+      "held_by_cover": 0.437,
+      "cover_on_bone": 0.095,
+      "shows_through_cover": 0.021,
+      "folds_mm": 17.4
+     }
+    ],
+    "cart.heads_of_ribs_l": [
+     {
+      "bone": "rib_1_l",
+      "cm2": 0.47,
+      "triangles": 246,
+      "faces": 123,
+      "border_edges": 43,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.04,
+      "median_mm": 0.16,
+      "p90_mm": 0.31,
+      "max_mm": 0.39,
+      "held_by_bone": 0.688,
+      "held_by_cover": 0.008,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.1
+     },
+     {
+      "bone": "rib_2_l",
+      "cm2": 0.39,
+      "triangles": 236,
+      "faces": 118,
+      "border_edges": 54,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.44,
+      "max_mm": 0.55,
+      "held_by_bone": 0.472,
+      "held_by_cover": 0.063,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.9
+     },
+     {
+      "bone": "rib_3_l",
+      "cm2": 0.76,
+      "triangles": 302,
+      "faces": 151,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.49,
+      "max_mm": 0.59,
+      "held_by_bone": 0.221,
+      "held_by_cover": 0.026,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_4_l",
+      "cm2": 1.11,
+      "triangles": 512,
+      "faces": 256,
+      "border_edges": 102,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.64,
+      "max_mm": 0.74,
+      "held_by_bone": 0.321,
+      "held_by_cover": 0.094,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_5_l",
+      "cm2": 0.75,
+      "triangles": 282,
+      "faces": 141,
+      "border_edges": 67,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.45,
+      "max_mm": 0.5,
+      "held_by_bone": 0.312,
+      "held_by_cover": 0.159,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "rib_6_l",
+      "cm2": 1.9,
+      "triangles": 730,
+      "faces": 365,
+      "border_edges": 113,
+      "asked_mm": 1.0,
+      "mean_mm": 0.47,
+      "p10_mm": 0.0,
+      "median_mm": 0.5,
+      "p90_mm": 0.9,
+      "max_mm": 0.98,
+      "held_by_bone": 0.139,
+      "held_by_cover": 0.062,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.9
+     },
+     {
+      "bone": "rib_7_l",
+      "cm2": 1.11,
+      "triangles": 358,
+      "faces": 179,
+      "border_edges": 79,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.63,
+      "max_mm": 0.76,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 12.0
+     },
+     {
+      "bone": "rib_8_l",
+      "cm2": 0.94,
+      "triangles": 340,
+      "faces": 170,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.27,
+      "p10_mm": 0.0,
+      "median_mm": 0.27,
+      "p90_mm": 0.64,
+      "max_mm": 0.75,
+      "held_by_bone": 0.142,
+      "held_by_cover": 0.074,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_l",
+      "cm2": 1.23,
+      "triangles": 554,
+      "faces": 277,
+      "border_edges": 107,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.57,
+      "max_mm": 0.75,
+      "held_by_bone": 0.288,
+      "held_by_cover": 0.104,
+      "cover_on_bone": 0.004,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.1
+     },
+     {
+      "bone": "rib_10_l",
+      "cm2": 1.16,
+      "triangles": 410,
+      "faces": 205,
+      "border_edges": 81,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.34,
+      "p90_mm": 0.7,
+      "max_mm": 0.82,
+      "held_by_bone": 0.042,
+      "held_by_cover": 0.064,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.2
+     },
+     {
+      "bone": "rib_11_l",
+      "cm2": 1.0,
+      "triangles": 386,
+      "faces": 193,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.48,
+      "p10_mm": 0.04,
+      "median_mm": 0.47,
+      "p90_mm": 0.91,
+      "max_mm": 0.96,
+      "held_by_bone": 0.204,
+      "held_by_cover": 0.076,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.9
+     },
+     {
+      "bone": "rib_12_l",
+      "cm2": 1.32,
+      "triangles": 648,
+      "faces": 324,
+      "border_edges": 60,
+      "asked_mm": 1.0,
+      "mean_mm": 0.44,
+      "p10_mm": 0.03,
+      "median_mm": 0.4,
+      "p90_mm": 0.92,
+      "max_mm": 1.0,
+      "held_by_bone": 0.237,
+      "held_by_cover": 0.02,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 20.3
+     }
+    ],
+    "cart.tubercles_of_ribs_l": [
+     {
+      "bone": "rib_1_l",
+      "cm2": 0.17,
+      "triangles": 120,
+      "faces": 60,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.34,
+      "max_mm": 0.4,
+      "held_by_bone": 0.6,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_l",
+      "cm2": 0.3,
+      "triangles": 120,
+      "faces": 60,
+      "border_edges": 26,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.38,
+      "max_mm": 0.41,
+      "held_by_bone": 0.323,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_3_l",
+      "cm2": 0.45,
+      "triangles": 194,
+      "faces": 97,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.0,
+      "median_mm": 0.35,
+      "p90_mm": 0.49,
+      "max_mm": 0.59,
+      "held_by_bone": 0.186,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "rib_4_l",
+      "cm2": 0.52,
+      "triangles": 200,
+      "faces": 100,
+      "border_edges": 30,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.49,
+      "p90_mm": 0.67,
+      "max_mm": 0.77,
+      "held_by_bone": 0.223,
+      "held_by_cover": 0.015,
+      "cover_on_bone": 0.015,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.1
+     },
+     {
+      "bone": "rib_5_l",
+      "cm2": 0.77,
+      "triangles": 296,
+      "faces": 148,
+      "border_edges": 52,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.2,
+      "p90_mm": 0.55,
+      "max_mm": 0.59,
+      "held_by_bone": 0.44,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_6_l",
+      "cm2": 0.83,
+      "triangles": 376,
+      "faces": 188,
+      "border_edges": 52,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.36,
+      "max_mm": 0.72,
+      "held_by_bone": 0.51,
+      "held_by_cover": 0.029,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_7_l",
+      "cm2": 0.47,
+      "triangles": 174,
+      "faces": 87,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.38,
+      "max_mm": 0.54,
+      "held_by_bone": 0.468,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_8_l",
+      "cm2": 0.61,
+      "triangles": 202,
+      "faces": 101,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.77,
+      "max_mm": 0.79,
+      "held_by_bone": 0.359,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_l",
+      "cm2": 0.75,
+      "triangles": 240,
+      "faces": 120,
+      "border_edges": 42,
+      "asked_mm": 1.0,
+      "mean_mm": 0.41,
+      "p10_mm": 0.0,
+      "median_mm": 0.52,
+      "p90_mm": 0.73,
+      "max_mm": 0.84,
+      "held_by_bone": 0.248,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.4
+     },
+     {
+      "bone": "rib_10_l",
+      "cm2": 0.23,
+      "triangles": 120,
+      "faces": 60,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.564,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_notches_l": [
+     {
+      "bone": "manubrium",
+      "cm2": 0.85,
+      "triangles": 396,
+      "faces": 198,
+      "border_edges": 54,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.02,
+      "median_mm": 0.07,
+      "p90_mm": 0.15,
+      "max_mm": 0.29,
+      "held_by_bone": 0.895,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.0
+     },
+     {
+      "bone": "sternum_body",
+      "cm2": 10.35,
+      "triangles": 2520,
+      "faces": 1223,
+      "border_edges": 307,
+      "asked_mm": 1.0,
+      "mean_mm": 0.52,
+      "p10_mm": 0.02,
+      "median_mm": 0.6,
+      "p90_mm": 0.97,
+      "max_mm": 1.0,
+      "held_by_bone": 0.227,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 64.3
+     }
+    ],
+    "cart.clavicular_notch_l": [
+     {
+      "bone": "manubrium",
+      "cm2": 1.59,
+      "triangles": 420,
+      "faces": 210,
+      "border_edges": 70,
+      "asked_mm": 0.5,
+      "mean_mm": 0.36,
+      "p10_mm": 0.06,
+      "median_mm": 0.42,
+      "p90_mm": 0.5,
+      "max_mm": 0.5,
+      "held_by_bone": 0.002,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.1
+     }
+    ]
+   },
+   "bones": {
+    "rib_12_l": {
+     "points": 193,
+     "triangles": 324,
+     "passes": 2,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_12_r": {
+     "points": 194,
+     "triangles": 326,
+     "passes": 2,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_11_l": {
+     "points": 124,
+     "triangles": 193,
+     "passes": 2,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_11_r": {
+     "points": 124,
+     "triangles": 193,
+     "passes": 2,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_10_l": {
+     "points": 192,
+     "triangles": 265,
+     "passes": 1,
+     "lowered": 13,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_10_r": {
+     "points": 197,
+     "triangles": 275,
+     "passes": 1,
+     "lowered": 17,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_9_l": {
+     "points": 276,
+     "triangles": 397,
+     "passes": 1,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_9_r": {
+     "points": 278,
+     "triangles": 401,
+     "passes": 1,
+     "lowered": 14,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_8_l": {
+     "points": 199,
+     "triangles": 271,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_8_r": {
+     "points": 199,
+     "triangles": 272,
+     "passes": 2,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_7_l": {
+     "points": 190,
+     "triangles": 266,
+     "passes": 1,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_7_r": {
+     "points": 197,
+     "triangles": 281,
+     "passes": 2,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_6_l": {
+     "points": 362,
+     "triangles": 553,
+     "passes": 2,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_6_r": {
+     "points": 369,
+     "triangles": 567,
+     "passes": 2,
+     "lowered": 12,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_5_l": {
+     "points": 207,
+     "triangles": 289,
+     "passes": 1,
+     "lowered": 24,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_5_r": {
+     "points": 215,
+     "triangles": 305,
+     "passes": 1,
+     "lowered": 18,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_4_l": {
+     "points": 247,
+     "triangles": 356,
+     "passes": 0,
+     "lowered": 57,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_4_r": {
+     "points": 249,
+     "triangles": 361,
+     "passes": 1,
+     "lowered": 57,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_3_l": {
+     "points": 175,
+     "triangles": 248,
+     "passes": 1,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_3_r": {
+     "points": 175,
+     "triangles": 248,
+     "passes": 1,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_2_l": {
+     "points": 132,
+     "triangles": 178,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_2_r": {
+     "points": 137,
+     "triangles": 188,
+     "passes": 1,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_1_l": {
+     "points": 129,
+     "triangles": 183,
+     "passes": 1,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_1_r": {
+     "points": 129,
+     "triangles": 183,
+     "passes": 1,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "sternum_body": {
+     "points": 1539,
+     "triangles": 2442,
+     "passes": 2,
+     "lowered": 168,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "manubrium": {
+     "points": 525,
+     "triangles": 799,
+     "passes": 2,
+     "lowered": 63,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 20870
+  },
+  "medium": {
+   "pieces": {
+    "cart.heads_of_ribs_r": [
+     [
+      "rib_1_r",
+      81
+     ],
+     [
+      "rib_2_r",
+      70
+     ],
+     [
+      "rib_3_r",
+      128
+     ],
+     [
+      "rib_4_r",
+      140
+     ],
+     [
+      "rib_5_r",
+      93
+     ],
+     [
+      "rib_6_r",
+      228
+     ],
+     [
+      "rib_7_r",
+      142
+     ],
+     [
+      "rib_8_r",
+      118
+     ],
+     [
+      "rib_9_r",
+      175
+     ],
+     [
+      "rib_10_r",
+      133
+     ],
+     [
+      "rib_11_r",
+      125
+     ],
+     [
+      "rib_12_r",
+      209
+     ]
+    ],
+    "cart.tubercles_of_ribs_r": [
+     [
+      "rib_1_r",
+      39
+     ],
+     [
+      "rib_2_r",
+      49
+     ],
+     [
+      "rib_3_r",
+      72
+     ],
+     [
+      "rib_4_r",
+      63
+     ],
+     [
+      "rib_5_r",
+      91
+     ],
+     [
+      "rib_6_r",
+      142
+     ],
+     [
+      "rib_7_r",
+      72
+     ],
+     [
+      "rib_8_r",
+      57
+     ],
+     [
+      "rib_9_r",
+      87
+     ],
+     [
+      "rib_10_r",
+      39
+     ]
+    ],
+    "cart.costal_notches_r": [
+     [
+      "manubrium",
+      92
+     ],
+     [
+      "sternum_body",
+      807
+     ]
+    ],
+    "cart.clavicular_notch_r": [
+     [
+      "manubrium",
+      126
+     ]
+    ],
+    "cart.heads_of_ribs_l": [
+     [
+      "rib_1_l",
+      81
+     ],
+     [
+      "rib_2_l",
+      70
+     ],
+     [
+      "rib_3_l",
+      102
+     ],
+     [
+      "rib_4_l",
+      129
+     ],
+     [
+      "rib_5_l",
+      83
+     ],
+     [
+      "rib_6_l",
+      220
+     ],
+     [
+      "rib_7_l",
+      132
+     ],
+     [
+      "rib_8_l",
+      116
+     ],
+     [
+      "rib_9_l",
+      167
+     ],
+     [
+      "rib_10_l",
+      133
+     ],
+     [
+      "rib_11_l",
+      113
+     ],
+     [
+      "rib_12_l",
+      209
+     ]
+    ],
+    "cart.tubercles_of_ribs_l": [
+     [
+      "rib_1_l",
+      39
+     ],
+     [
+      "rib_2_l",
+      49
+     ],
+     [
+      "rib_3_l",
+      72
+     ],
+     [
+      "rib_4_l",
+      63
+     ],
+     [
+      "rib_5_l",
+      85
+     ],
+     [
+      "rib_6_l",
+      135
+     ],
+     [
+      "rib_7_l",
+      58
+     ],
+     [
+      "rib_8_l",
+      57
+     ],
+     [
+      "rib_9_l",
+      75
+     ],
+     [
+      "rib_10_l",
+      37
+     ]
+    ],
+    "cart.costal_notches_l": [
+     [
+      "manubrium",
+      100
+     ],
+     [
+      "sternum_body",
+      806
+     ]
+    ],
+    "cart.clavicular_notch_l": [
+     [
+      "manubrium",
+      138
+     ]
+    ]
+   },
+   "stats": {
+    "cart.heads_of_ribs_r": [
+     {
+      "bone": "rib_1_r",
+      "cm2": 0.47,
+      "triangles": 158,
+      "faces": 79,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.15,
+      "p90_mm": 0.36,
+      "max_mm": 0.43,
+      "held_by_bone": 0.673,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.1
+     },
+     {
+      "bone": "rib_2_r",
+      "cm2": 0.38,
+      "triangles": 132,
+      "faces": 66,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.4,
+      "max_mm": 0.43,
+      "held_by_bone": 0.468,
+      "held_by_cover": 0.061,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_3_r",
+      "cm2": 0.74,
+      "triangles": 248,
+      "faces": 124,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.19,
+      "p90_mm": 0.65,
+      "max_mm": 0.82,
+      "held_by_bone": 0.207,
+      "held_by_cover": 0.019,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 16.8
+     },
+     {
+      "bone": "rib_4_r",
+      "cm2": 1.1,
+      "triangles": 272,
+      "faces": 136,
+      "border_edges": 64,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.28,
+      "p90_mm": 0.69,
+      "max_mm": 0.78,
+      "held_by_bone": 0.282,
+      "held_by_cover": 0.067,
+      "cover_on_bone": 0.009,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.7
+     },
+     {
+      "bone": "rib_5_r",
+      "cm2": 0.75,
+      "triangles": 178,
+      "faces": 89,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.45,
+      "max_mm": 0.63,
+      "held_by_bone": 0.321,
+      "held_by_cover": 0.1,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.5
+     },
+     {
+      "bone": "rib_6_r",
+      "cm2": 1.9,
+      "triangles": 448,
+      "faces": 224,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.47,
+      "p10_mm": 0.0,
+      "median_mm": 0.48,
+      "p90_mm": 0.8,
+      "max_mm": 0.93,
+      "held_by_bone": 0.137,
+      "held_by_cover": 0.03,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "rib_7_r",
+      "cm2": 1.09,
+      "triangles": 276,
+      "faces": 138,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.0,
+      "median_mm": 0.49,
+      "p90_mm": 0.79,
+      "max_mm": 0.89,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.1
+     },
+     {
+      "bone": "rib_8_r",
+      "cm2": 0.93,
+      "triangles": 228,
+      "faces": 114,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.0,
+      "median_mm": 0.39,
+      "p90_mm": 0.81,
+      "max_mm": 0.87,
+      "held_by_bone": 0.111,
+      "held_by_cover": 0.09,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_r",
+      "cm2": 1.22,
+      "triangles": 342,
+      "faces": 171,
+      "border_edges": 73,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.53,
+      "max_mm": 0.78,
+      "held_by_bone": 0.287,
+      "held_by_cover": 0.106,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "rib_10_r",
+      "cm2": 1.16,
+      "triangles": 258,
+      "faces": 129,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.37,
+      "p10_mm": 0.0,
+      "median_mm": 0.41,
+      "p90_mm": 0.73,
+      "max_mm": 0.82,
+      "held_by_bone": 0.066,
+      "held_by_cover": 0.065,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.3
+     },
+     {
+      "bone": "rib_11_r",
+      "cm2": 1.0,
+      "triangles": 246,
+      "faces": 123,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.48,
+      "p10_mm": 0.0,
+      "median_mm": 0.53,
+      "p90_mm": 0.86,
+      "max_mm": 0.94,
+      "held_by_bone": 0.2,
+      "held_by_cover": 0.122,
+      "cover_on_bone": 0.008,
+      "shows_through_cover": 0.006,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_12_r",
+      "cm2": 1.32,
+      "triangles": 414,
+      "faces": 207,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.43,
+      "p10_mm": 0.01,
+      "median_mm": 0.35,
+      "p90_mm": 0.88,
+      "max_mm": 0.98,
+      "held_by_bone": 0.286,
+      "held_by_cover": 0.022,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     }
+    ],
+    "cart.tubercles_of_ribs_r": [
+     {
+      "bone": "rib_1_r",
+      "cm2": 0.17,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.28,
+      "max_mm": 0.32,
+      "held_by_bone": 0.519,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_r",
+      "cm2": 0.3,
+      "triangles": 94,
+      "faces": 47,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.27,
+      "max_mm": 0.42,
+      "held_by_bone": 0.332,
+      "held_by_cover": 0.109,
+      "cover_on_bone": 0.025,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.5
+     },
+     {
+      "bone": "rib_3_r",
+      "cm2": 0.45,
+      "triangles": 140,
+      "faces": 70,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.44,
+      "p90_mm": 0.65,
+      "max_mm": 0.73,
+      "held_by_bone": 0.216,
+      "held_by_cover": 0.031,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.1
+     },
+     {
+      "bone": "rib_4_r",
+      "cm2": 0.51,
+      "triangles": 122,
+      "faces": 61,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.41,
+      "p10_mm": 0.0,
+      "median_mm": 0.53,
+      "p90_mm": 0.73,
+      "max_mm": 0.73,
+      "held_by_bone": 0.255,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.032,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_5_r",
+      "cm2": 0.76,
+      "triangles": 178,
+      "faces": 89,
+      "border_edges": 31,
+      "asked_mm": 1.0,
+      "mean_mm": 0.36,
+      "p10_mm": 0.0,
+      "median_mm": 0.41,
+      "p90_mm": 0.65,
+      "max_mm": 0.72,
+      "held_by_bone": 0.435,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 19.2
+     },
+     {
+      "bone": "rib_6_r",
+      "cm2": 0.83,
+      "triangles": 280,
+      "faces": 140,
+      "border_edges": 40,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.52,
+      "max_mm": 0.64,
+      "held_by_bone": 0.5,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.5
+     },
+     {
+      "bone": "rib_7_r",
+      "cm2": 0.46,
+      "triangles": 140,
+      "faces": 70,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.77,
+      "max_mm": 0.88,
+      "held_by_bone": 0.431,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_8_r",
+      "cm2": 0.6,
+      "triangles": 110,
+      "faces": 55,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.34,
+      "p90_mm": 0.61,
+      "max_mm": 0.65,
+      "held_by_bone": 0.323,
+      "held_by_cover": 0.012,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_r",
+      "cm2": 0.73,
+      "triangles": 170,
+      "faces": 85,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.45,
+      "p10_mm": 0.0,
+      "median_mm": 0.53,
+      "p90_mm": 0.78,
+      "max_mm": 0.94,
+      "held_by_bone": 0.247,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.3
+     },
+     {
+      "bone": "rib_10_r",
+      "cm2": 0.23,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.25,
+      "max_mm": 0.34,
+      "held_by_bone": 0.662,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.8
+     }
+    ],
+    "cart.costal_notches_r": [
+     {
+      "bone": "manubrium",
+      "cm2": 0.82,
+      "triangles": 180,
+      "faces": 90,
+      "border_edges": 28,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.24,
+      "max_mm": 0.43,
+      "held_by_bone": 0.734,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 11.0
+     },
+     {
+      "bone": "sternum_body",
+      "cm2": 10.42,
+      "triangles": 1590,
+      "faces": 772,
+      "border_edges": 228,
+      "asked_mm": 1.0,
+      "mean_mm": 0.48,
+      "p10_mm": 0.01,
+      "median_mm": 0.54,
+      "p90_mm": 0.92,
+      "max_mm": 0.99,
+      "held_by_bone": 0.239,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 67.6
+     }
+    ],
+    "cart.clavicular_notch_r": [
+     {
+      "bone": "manubrium",
+      "cm2": 1.62,
+      "triangles": 248,
+      "faces": 124,
+      "border_edges": 52,
+      "asked_mm": 0.5,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.12,
+      "max_mm": 0.22,
+      "held_by_bone": 0.488,
+      "held_by_cover": 0.42,
+      "cover_on_bone": 0.096,
+      "shows_through_cover": 0.001,
+      "folds_mm": 15.0
+     }
+    ],
+    "cart.heads_of_ribs_l": [
+     {
+      "bone": "rib_1_l",
+      "cm2": 0.47,
+      "triangles": 158,
+      "faces": 79,
+      "border_edges": 35,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.22,
+      "max_mm": 0.26,
+      "held_by_bone": 0.673,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.2
+     },
+     {
+      "bone": "rib_2_l",
+      "cm2": 0.38,
+      "triangles": 132,
+      "faces": 66,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.08,
+      "p90_mm": 0.36,
+      "max_mm": 0.39,
+      "held_by_bone": 0.468,
+      "held_by_cover": 0.061,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_3_l",
+      "cm2": 0.74,
+      "triangles": 196,
+      "faces": 98,
+      "border_edges": 50,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.36,
+      "max_mm": 0.44,
+      "held_by_bone": 0.208,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_4_l",
+      "cm2": 1.1,
+      "triangles": 250,
+      "faces": 125,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.5,
+      "max_mm": 0.68,
+      "held_by_bone": 0.286,
+      "held_by_cover": 0.071,
+      "cover_on_bone": 0.009,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_5_l",
+      "cm2": 0.75,
+      "triangles": 158,
+      "faces": 79,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.4,
+      "max_mm": 0.46,
+      "held_by_bone": 0.305,
+      "held_by_cover": 0.106,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.5
+     },
+     {
+      "bone": "rib_6_l",
+      "cm2": 1.9,
+      "triangles": 432,
+      "faces": 216,
+      "border_edges": 80,
+      "asked_mm": 1.0,
+      "mean_mm": 0.39,
+      "p10_mm": 0.0,
+      "median_mm": 0.43,
+      "p90_mm": 0.69,
+      "max_mm": 0.92,
+      "held_by_bone": 0.141,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.1
+     },
+     {
+      "bone": "rib_7_l",
+      "cm2": 1.1,
+      "triangles": 256,
+      "faces": 128,
+      "border_edges": 56,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.4,
+      "p90_mm": 0.68,
+      "max_mm": 0.77,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.9
+     },
+     {
+      "bone": "rib_8_l",
+      "cm2": 0.93,
+      "triangles": 224,
+      "faces": 112,
+      "border_edges": 58,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.23,
+      "p90_mm": 0.57,
+      "max_mm": 0.61,
+      "held_by_bone": 0.111,
+      "held_by_cover": 0.087,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_l",
+      "cm2": 1.22,
+      "triangles": 326,
+      "faces": 163,
+      "border_edges": 73,
+      "asked_mm": 1.0,
+      "mean_mm": 0.18,
+      "p10_mm": 0.0,
+      "median_mm": 0.17,
+      "p90_mm": 0.4,
+      "max_mm": 0.59,
+      "held_by_bone": 0.274,
+      "held_by_cover": 0.106,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 7.4
+     },
+     {
+      "bone": "rib_10_l",
+      "cm2": 1.16,
+      "triangles": 258,
+      "faces": 129,
+      "border_edges": 61,
+      "asked_mm": 1.0,
+      "mean_mm": 0.31,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.66,
+      "max_mm": 0.77,
+      "held_by_bone": 0.066,
+      "held_by_cover": 0.054,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_11_l",
+      "cm2": 1.0,
+      "triangles": 222,
+      "faces": 111,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.43,
+      "p10_mm": 0.0,
+      "median_mm": 0.51,
+      "p90_mm": 0.82,
+      "max_mm": 0.93,
+      "held_by_bone": 0.201,
+      "held_by_cover": 0.102,
+      "cover_on_bone": 0.007,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_12_l",
+      "cm2": 1.32,
+      "triangles": 414,
+      "faces": 207,
+      "border_edges": 53,
+      "asked_mm": 1.0,
+      "mean_mm": 0.41,
+      "p10_mm": 0.01,
+      "median_mm": 0.35,
+      "p90_mm": 0.86,
+      "max_mm": 0.98,
+      "held_by_bone": 0.286,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     }
+    ],
+    "cart.tubercles_of_ribs_l": [
+     {
+      "bone": "rib_1_l",
+      "cm2": 0.17,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.25,
+      "max_mm": 0.3,
+      "held_by_bone": 0.519,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_l",
+      "cm2": 0.3,
+      "triangles": 94,
+      "faces": 47,
+      "border_edges": 19,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.26,
+      "max_mm": 0.28,
+      "held_by_bone": 0.332,
+      "held_by_cover": 0.109,
+      "cover_on_bone": 0.025,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.1
+     },
+     {
+      "bone": "rib_3_l",
+      "cm2": 0.45,
+      "triangles": 140,
+      "faces": 70,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.3,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.53,
+      "max_mm": 0.65,
+      "held_by_bone": 0.216,
+      "held_by_cover": 0.031,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.0
+     },
+     {
+      "bone": "rib_4_l",
+      "cm2": 0.51,
+      "triangles": 122,
+      "faces": 61,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.41,
+      "p90_mm": 0.61,
+      "max_mm": 0.72,
+      "held_by_bone": 0.255,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.032,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_5_l",
+      "cm2": 0.76,
+      "triangles": 166,
+      "faces": 83,
+      "border_edges": 31,
+      "asked_mm": 1.0,
+      "mean_mm": 0.29,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.56,
+      "max_mm": 0.71,
+      "held_by_bone": 0.422,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.2
+     },
+     {
+      "bone": "rib_6_l",
+      "cm2": 0.83,
+      "triangles": 266,
+      "faces": 133,
+      "border_edges": 41,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.32,
+      "max_mm": 0.64,
+      "held_by_bone": 0.522,
+      "held_by_cover": 0.014,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_7_l",
+      "cm2": 0.46,
+      "triangles": 112,
+      "faces": 56,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.24,
+      "max_mm": 0.35,
+      "held_by_bone": 0.434,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_8_l",
+      "cm2": 0.6,
+      "triangles": 110,
+      "faces": 55,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.51,
+      "max_mm": 0.59,
+      "held_by_bone": 0.323,
+      "held_by_cover": 0.012,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_l",
+      "cm2": 0.73,
+      "triangles": 146,
+      "faces": 73,
+      "border_edges": 29,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.43,
+      "p90_mm": 0.63,
+      "max_mm": 0.71,
+      "held_by_bone": 0.246,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.3
+     },
+     {
+      "bone": "rib_10_l",
+      "cm2": 0.23,
+      "triangles": 70,
+      "faces": 35,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.06,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.12,
+      "max_mm": 0.19,
+      "held_by_bone": 0.628,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.costal_notches_l": [
+     {
+      "bone": "manubrium",
+      "cm2": 0.84,
+      "triangles": 196,
+      "faces": 98,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.01,
+      "median_mm": 0.06,
+      "p90_mm": 0.15,
+      "max_mm": 0.26,
+      "held_by_bone": 0.919,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.9
+     },
+     {
+      "bone": "sternum_body",
+      "cm2": 10.31,
+      "triangles": 1588,
+      "faces": 766,
+      "border_edges": 232,
+      "asked_mm": 1.0,
+      "mean_mm": 0.48,
+      "p10_mm": 0.01,
+      "median_mm": 0.54,
+      "p90_mm": 0.92,
+      "max_mm": 0.99,
+      "held_by_bone": 0.236,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.002,
+      "shows_through_cover": 0.0,
+      "folds_mm": 64.5
+     }
+    ],
+    "cart.clavicular_notch_l": [
+     {
+      "bone": "manubrium",
+      "cm2": 1.57,
+      "triangles": 272,
+      "faces": 136,
+      "border_edges": 50,
+      "asked_mm": 0.5,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.41,
+      "p90_mm": 0.48,
+      "max_mm": 0.48,
+      "held_by_bone": 0.002,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.8
+     }
+    ]
+   },
+   "bones": {
+    "rib_12_l": {
+     "points": 131,
+     "triangles": 207,
+     "passes": 2,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_12_r": {
+     "points": 131,
+     "triangles": 207,
+     "passes": 2,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_11_l": {
+     "points": 77,
+     "triangles": 111,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_11_r": {
+     "points": 83,
+     "triangles": 123,
+     "passes": 2,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_10_l": {
+     "points": 126,
+     "triangles": 164,
+     "passes": 0,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_10_r": {
+     "points": 127,
+     "triangles": 166,
+     "passes": 1,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_9_l": {
+     "points": 172,
+     "triangles": 236,
+     "passes": 2,
+     "lowered": 30,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_9_r": {
+     "points": 182,
+     "triangles": 256,
+     "passes": 3,
+     "lowered": 32,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_8_l": {
+     "points": 129,
+     "triangles": 167,
+     "passes": 0,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_8_r": {
+     "points": 130,
+     "triangles": 169,
+     "passes": 1,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_7_l": {
+     "points": 135,
+     "triangles": 184,
+     "passes": 1,
+     "lowered": 3,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_7_r": {
+     "points": 147,
+     "triangles": 208,
+     "passes": 2,
+     "lowered": 6,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_6_l": {
+     "points": 238,
+     "triangles": 349,
+     "passes": 1,
+     "lowered": 17,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_6_r": {
+     "points": 245,
+     "triangles": 364,
+     "passes": 3,
+     "lowered": 18,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_5_l": {
+     "points": 122,
+     "triangles": 162,
+     "passes": 2,
+     "lowered": 35,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_5_r": {
+     "points": 130,
+     "triangles": 178,
+     "passes": 2,
+     "lowered": 36,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_4_l": {
+     "points": 137,
+     "triangles": 186,
+     "passes": 0,
+     "lowered": 7,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_4_r": {
+     "points": 144,
+     "triangles": 197,
+     "passes": 2,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_3_l": {
+     "points": 129,
+     "triangles": 168,
+     "passes": 0,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_3_r": {
+     "points": 142,
+     "triangles": 194,
+     "passes": 1,
+     "lowered": 8,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_2_l": {
+     "points": 88,
+     "triangles": 113,
+     "passes": 1,
+     "lowered": 8,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_2_r": {
+     "points": 88,
+     "triangles": 113,
+     "passes": 1,
+     "lowered": 10,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_1_l": {
+     "points": 88,
+     "triangles": 116,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_1_r": {
+     "points": 88,
+     "triangles": 116,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "sternum_body": {
+     "points": 1011,
+     "triangles": 1538,
+     "passes": 2,
+     "lowered": 289,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "manubrium": {
+     "points": 309,
+     "triangles": 448,
+     "passes": 3,
+     "lowered": 58,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 12982
+  },
+  "low": {
+   "pieces": {
+    "cart.heads_of_ribs_r": [
+     [
+      "rib_1_r",
+      63
+     ],
+     [
+      "rib_2_r",
+      42
+     ],
+     [
+      "rib_3_r",
+      54
+     ],
+     [
+      "rib_4_r",
+      81
+     ],
+     [
+      "rib_5_r",
+      40
+     ],
+     [
+      "rib_6_r",
+      68
+     ],
+     [
+      "rib_7_r",
+      58
+     ],
+     [
+      "rib_8_r",
+      55
+     ],
+     [
+      "rib_9_r",
+      75
+     ],
+     [
+      "rib_10_r",
+      59
+     ],
+     [
+      "rib_11_r",
+      59
+     ],
+     [
+      "rib_12_r",
+      110
+     ]
+    ],
+    "cart.tubercles_of_ribs_r": [
+     [
+      "rib_1_r",
+      39
+     ],
+     [
+      "rib_2_r",
+      15
+     ],
+     [
+      "rib_3_r",
+      49
+     ],
+     [
+      "rib_4_r",
+      24
+     ],
+     [
+      "rib_5_r",
+      48
+     ],
+     [
+      "rib_6_r",
+      41
+     ],
+     [
+      "rib_7_r",
+      26
+     ],
+     [
+      "rib_8_r",
+      27
+     ],
+     [
+      "rib_9_r",
+      35
+     ],
+     [
+      "rib_10_r",
+      26
+     ]
+    ],
+    "cart.costal_notches_r": [
+     [
+      "manubrium",
+      39
+     ],
+     [
+      "sternum_body",
+      336
+     ]
+    ],
+    "cart.clavicular_notch_r": [
+     [
+      "manubrium",
+      51
+     ]
+    ],
+    "cart.heads_of_ribs_l": [
+     [
+      "rib_1_l",
+      63
+     ],
+     [
+      "rib_2_l",
+      42
+     ],
+     [
+      "rib_3_l",
+      54
+     ],
+     [
+      "rib_4_l",
+      81
+     ],
+     [
+      "rib_5_l",
+      40
+     ],
+     [
+      "rib_6_l",
+      67
+     ],
+     [
+      "rib_7_l",
+      53
+     ],
+     [
+      "rib_8_l",
+      56
+     ],
+     [
+      "rib_9_l",
+      75
+     ],
+     [
+      "rib_10_l",
+      59
+     ],
+     [
+      "rib_11_l",
+      59
+     ],
+     [
+      "rib_12_l",
+      110
+     ]
+    ],
+    "cart.tubercles_of_ribs_l": [
+     [
+      "rib_1_l",
+      39
+     ],
+     [
+      "rib_2_l",
+      15
+     ],
+     [
+      "rib_3_l",
+      49
+     ],
+     [
+      "rib_4_l",
+      24
+     ],
+     [
+      "rib_5_l",
+      48
+     ],
+     [
+      "rib_6_l",
+      41
+     ],
+     [
+      "rib_7_l",
+      24
+     ],
+     [
+      "rib_8_l",
+      27
+     ],
+     [
+      "rib_9_l",
+      32
+     ],
+     [
+      "rib_10_l",
+      26
+     ]
+    ],
+    "cart.costal_notches_l": [
+     [
+      "manubrium",
+      47
+     ],
+     [
+      "sternum_body",
+      336
+     ]
+    ],
+    "cart.clavicular_notch_l": [
+     [
+      "manubrium",
+      52
+     ]
+    ]
+   },
+   "stats": {
+    "cart.heads_of_ribs_r": [
+     {
+      "bone": "rib_1_r",
+      "cm2": 0.47,
+      "triangles": 122,
+      "faces": 61,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.26,
+      "max_mm": 0.41,
+      "held_by_bone": 0.678,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_r",
+      "cm2": 0.36,
+      "triangles": 76,
+      "faces": 37,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.09,
+      "max_mm": 0.16,
+      "held_by_bone": 0.345,
+      "held_by_cover": 0.017,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_3_r",
+      "cm2": 0.72,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.48,
+      "max_mm": 0.54,
+      "held_by_bone": 0.203,
+      "held_by_cover": 0.032,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.3
+     },
+     {
+      "bone": "rib_4_r",
+      "cm2": 1.06,
+      "triangles": 150,
+      "faces": 75,
+      "border_edges": 47,
+      "asked_mm": 1.0,
+      "mean_mm": 0.23,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.5,
+      "max_mm": 0.52,
+      "held_by_bone": 0.262,
+      "held_by_cover": 0.102,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.4
+     },
+     {
+      "bone": "rib_5_r",
+      "cm2": 0.75,
+      "triangles": 72,
+      "faces": 35,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.31,
+      "max_mm": 0.52,
+      "held_by_bone": 0.346,
+      "held_by_cover": 0.003,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.2
+     },
+     {
+      "bone": "rib_6_r",
+      "cm2": 1.88,
+      "triangles": 128,
+      "faces": 63,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.74,
+      "max_mm": 0.85,
+      "held_by_bone": 0.099,
+      "held_by_cover": 0.045,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.0
+     },
+     {
+      "bone": "rib_7_r",
+      "cm2": 1.08,
+      "triangles": 108,
+      "faces": 54,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.53,
+      "max_mm": 0.62,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.6
+     },
+     {
+      "bone": "rib_8_r",
+      "cm2": 0.92,
+      "triangles": 102,
+      "faces": 51,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.28,
+      "p10_mm": 0.0,
+      "median_mm": 0.35,
+      "p90_mm": 0.52,
+      "max_mm": 0.67,
+      "held_by_bone": 0.128,
+      "held_by_cover": 0.016,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 4.1
+     },
+     {
+      "bone": "rib_9_r",
+      "cm2": 1.18,
+      "triangles": 142,
+      "faces": 70,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.29,
+      "max_mm": 0.35,
+      "held_by_bone": 0.299,
+      "held_by_cover": 0.072,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 8.9
+     },
+     {
+      "bone": "rib_10_r",
+      "cm2": 1.08,
+      "triangles": 110,
+      "faces": 55,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.22,
+      "p90_mm": 0.51,
+      "max_mm": 0.65,
+      "held_by_bone": 0.119,
+      "held_by_cover": 0.053,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     },
+     {
+      "bone": "rib_11_r",
+      "cm2": 0.98,
+      "triangles": 114,
+      "faces": 57,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.42,
+      "p10_mm": 0.0,
+      "median_mm": 0.51,
+      "p90_mm": 0.8,
+      "max_mm": 0.82,
+      "held_by_bone": 0.185,
+      "held_by_cover": 0.14,
+      "cover_on_bone": 0.025,
+      "shows_through_cover": 0.013,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_12_r",
+      "cm2": 1.32,
+      "triangles": 216,
+      "faces": 108,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.72,
+      "max_mm": 0.88,
+      "held_by_bone": 0.241,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.tubercles_of_ribs_r": [
+     {
+      "bone": "rib_1_r",
+      "cm2": 0.17,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.13,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.28,
+      "max_mm": 0.32,
+      "held_by_bone": 0.522,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_r",
+      "cm2": 0.29,
+      "triangles": 26,
+      "faces": 13,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.25,
+      "p90_mm": 0.4,
+      "max_mm": 0.4,
+      "held_by_bone": 0.362,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.5
+     },
+     {
+      "bone": "rib_3_r",
+      "cm2": 0.45,
+      "triangles": 94,
+      "faces": 47,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.32,
+      "p10_mm": 0.0,
+      "median_mm": 0.4,
+      "p90_mm": 0.62,
+      "max_mm": 0.62,
+      "held_by_bone": 0.161,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     },
+     {
+      "bone": "rib_4_r",
+      "cm2": 0.49,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.34,
+      "p10_mm": 0.0,
+      "median_mm": 0.51,
+      "p90_mm": 0.64,
+      "max_mm": 0.85,
+      "held_by_bone": 0.338,
+      "held_by_cover": 0.081,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 9.5
+     },
+     {
+      "bone": "rib_5_r",
+      "cm2": 0.76,
+      "triangles": 92,
+      "faces": 46,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.16,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.36,
+      "max_mm": 0.36,
+      "held_by_bone": 0.413,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.7
+     },
+     {
+      "bone": "rib_6_r",
+      "cm2": 0.81,
+      "triangles": 78,
+      "faces": 39,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.12,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.32,
+      "max_mm": 0.36,
+      "held_by_bone": 0.457,
+      "held_by_cover": 0.043,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_7_r",
+      "cm2": 0.44,
+      "triangles": 48,
+      "faces": 24,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.05,
+      "p90_mm": 0.49,
+      "max_mm": 0.49,
+      "held_by_bone": 0.374,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_8_r",
+      "cm2": 0.59,
+      "triangles": 50,
+      "faces": 25,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.42,
+      "max_mm": 0.42,
+      "held_by_bone": 0.356,
+      "held_by_cover": 0.022,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_r",
+      "cm2": 0.71,
+      "triangles": 66,
+      "faces": 32,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.35,
+      "p10_mm": 0.0,
+      "median_mm": 0.52,
+      "p90_mm": 0.62,
+      "max_mm": 0.77,
+      "held_by_bone": 0.252,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 6.1
+     },
+     {
+      "bone": "rib_10_r",
+      "cm2": 0.22,
+      "triangles": 48,
+      "faces": 24,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.14,
+      "p90_mm": 0.23,
+      "max_mm": 0.23,
+      "held_by_bone": 0.697,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.3
+     }
+    ],
+    "cart.costal_notches_r": [
+     {
+      "bone": "manubrium",
+      "cm2": 0.81,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.04,
+      "p90_mm": 0.05,
+      "max_mm": 0.06,
+      "held_by_bone": 0.919,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.4
+     },
+     {
+      "bone": "sternum_body",
+      "cm2": 10.41,
+      "triangles": 648,
+      "faces": 311,
+      "border_edges": 119,
+      "asked_mm": 1.0,
+      "mean_mm": 0.41,
+      "p10_mm": 0.0,
+      "median_mm": 0.52,
+      "p90_mm": 0.83,
+      "max_mm": 0.94,
+      "held_by_bone": 0.306,
+      "held_by_cover": 0.001,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 33.1
+     }
+    ],
+    "cart.clavicular_notch_r": [
+     {
+      "bone": "manubrium",
+      "cm2": 1.59,
+      "triangles": 98,
+      "faces": 48,
+      "border_edges": 24,
+      "asked_mm": 0.5,
+      "mean_mm": 0.02,
+      "p10_mm": 0.0,
+      "median_mm": 0.01,
+      "p90_mm": 0.06,
+      "max_mm": 0.11,
+      "held_by_bone": 0.788,
+      "held_by_cover": 0.246,
+      "cover_on_bone": 0.195,
+      "shows_through_cover": 0.114,
+      "folds_mm": 17.3
+     }
+    ],
+    "cart.heads_of_ribs_l": [
+     {
+      "bone": "rib_1_l",
+      "cm2": 0.47,
+      "triangles": 122,
+      "faces": 61,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.29,
+      "max_mm": 0.29,
+      "held_by_bone": 0.678,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_l",
+      "cm2": 0.36,
+      "triangles": 76,
+      "faces": 37,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.03,
+      "p10_mm": 0.0,
+      "median_mm": 0.0,
+      "p90_mm": 0.08,
+      "max_mm": 0.13,
+      "held_by_bone": 0.345,
+      "held_by_cover": 0.017,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_3_l",
+      "cm2": 0.72,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 32,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.31,
+      "max_mm": 0.31,
+      "held_by_bone": 0.203,
+      "held_by_cover": 0.033,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_4_l",
+      "cm2": 1.07,
+      "triangles": 150,
+      "faces": 75,
+      "border_edges": 45,
+      "asked_mm": 1.0,
+      "mean_mm": 0.15,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.32,
+      "max_mm": 0.39,
+      "held_by_bone": 0.2,
+      "held_by_cover": 0.154,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_5_l",
+      "cm2": 0.75,
+      "triangles": 72,
+      "faces": 35,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.09,
+      "p10_mm": 0.0,
+      "median_mm": 0.09,
+      "p90_mm": 0.29,
+      "max_mm": 0.29,
+      "held_by_bone": 0.346,
+      "held_by_cover": 0.002,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_6_l",
+      "cm2": 1.88,
+      "triangles": 126,
+      "faces": 63,
+      "border_edges": 37,
+      "asked_mm": 1.0,
+      "mean_mm": 0.24,
+      "p10_mm": 0.0,
+      "median_mm": 0.26,
+      "p90_mm": 0.53,
+      "max_mm": 0.67,
+      "held_by_bone": 0.099,
+      "held_by_cover": 0.051,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 2.0
+     },
+     {
+      "bone": "rib_7_l",
+      "cm2": 1.03,
+      "triangles": 98,
+      "faces": 49,
+      "border_edges": 31,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.07,
+      "p90_mm": 0.4,
+      "max_mm": 0.45,
+      "held_by_bone": 0.0,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.5
+     },
+     {
+      "bone": "rib_8_l",
+      "cm2": 0.92,
+      "triangles": 104,
+      "faces": 51,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.17,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.37,
+      "max_mm": 0.5,
+      "held_by_bone": 0.128,
+      "held_by_cover": 0.016,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_l",
+      "cm2": 1.18,
+      "triangles": 142,
+      "faces": 70,
+      "border_edges": 38,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.33,
+      "max_mm": 0.35,
+      "held_by_bone": 0.302,
+      "held_by_cover": 0.072,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.9
+     },
+     {
+      "bone": "rib_10_l",
+      "cm2": 1.08,
+      "triangles": 110,
+      "faces": 55,
+      "border_edges": 33,
+      "asked_mm": 1.0,
+      "mean_mm": 0.19,
+      "p10_mm": 0.0,
+      "median_mm": 0.21,
+      "p90_mm": 0.39,
+      "max_mm": 0.47,
+      "held_by_bone": 0.119,
+      "held_by_cover": 0.053,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.9
+     },
+     {
+      "bone": "rib_11_l",
+      "cm2": 0.98,
+      "triangles": 114,
+      "faces": 57,
+      "border_edges": 25,
+      "asked_mm": 1.0,
+      "mean_mm": 0.38,
+      "p10_mm": 0.0,
+      "median_mm": 0.37,
+      "p90_mm": 0.78,
+      "max_mm": 0.79,
+      "held_by_bone": 0.185,
+      "held_by_cover": 0.175,
+      "cover_on_bone": 0.013,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_12_l",
+      "cm2": 1.32,
+      "triangles": 216,
+      "faces": 108,
+      "border_edges": 34,
+      "asked_mm": 1.0,
+      "mean_mm": 0.33,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.71,
+      "max_mm": 0.88,
+      "held_by_bone": 0.241,
+      "held_by_cover": 0.004,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     }
+    ],
+    "cart.tubercles_of_ribs_l": [
+     {
+      "bone": "rib_1_l",
+      "cm2": 0.17,
+      "triangles": 74,
+      "faces": 37,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.1,
+      "p90_mm": 0.25,
+      "max_mm": 0.31,
+      "held_by_bone": 0.522,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_2_l",
+      "cm2": 0.29,
+      "triangles": 26,
+      "faces": 13,
+      "border_edges": 9,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.18,
+      "p90_mm": 0.22,
+      "max_mm": 0.22,
+      "held_by_bone": 0.362,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.4
+     },
+     {
+      "bone": "rib_3_l",
+      "cm2": 0.45,
+      "triangles": 94,
+      "faces": 47,
+      "border_edges": 27,
+      "asked_mm": 1.0,
+      "mean_mm": 0.25,
+      "p10_mm": 0.0,
+      "median_mm": 0.31,
+      "p90_mm": 0.46,
+      "max_mm": 0.48,
+      "held_by_bone": 0.161,
+      "held_by_cover": 0.036,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.8
+     },
+     {
+      "bone": "rib_4_l",
+      "cm2": 0.49,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 12,
+      "asked_mm": 1.0,
+      "mean_mm": 0.21,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.41,
+      "max_mm": 0.55,
+      "held_by_bone": 0.338,
+      "held_by_cover": 0.081,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 5.7
+     },
+     {
+      "bone": "rib_5_l",
+      "cm2": 0.76,
+      "triangles": 92,
+      "faces": 46,
+      "border_edges": 24,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.12,
+      "p90_mm": 0.27,
+      "max_mm": 0.27,
+      "held_by_bone": 0.412,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.6
+     },
+     {
+      "bone": "rib_6_l",
+      "cm2": 0.81,
+      "triangles": 78,
+      "faces": 39,
+      "border_edges": 21,
+      "asked_mm": 1.0,
+      "mean_mm": 0.11,
+      "p10_mm": 0.0,
+      "median_mm": 0.16,
+      "p90_mm": 0.23,
+      "max_mm": 0.32,
+      "held_by_bone": 0.457,
+      "held_by_cover": 0.043,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_7_l",
+      "cm2": 0.44,
+      "triangles": 44,
+      "faces": 22,
+      "border_edges": 14,
+      "asked_mm": 1.0,
+      "mean_mm": 0.05,
+      "p10_mm": 0.0,
+      "median_mm": 0.06,
+      "p90_mm": 0.11,
+      "max_mm": 0.16,
+      "held_by_bone": 0.338,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_8_l",
+      "cm2": 0.59,
+      "triangles": 50,
+      "faces": 25,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.14,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.34,
+      "max_mm": 0.34,
+      "held_by_bone": 0.358,
+      "held_by_cover": 0.021,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 0.0
+     },
+     {
+      "bone": "rib_9_l",
+      "cm2": 0.7,
+      "triangles": 60,
+      "faces": 29,
+      "border_edges": 15,
+      "asked_mm": 1.0,
+      "mean_mm": 0.26,
+      "p10_mm": 0.0,
+      "median_mm": 0.29,
+      "p90_mm": 0.5,
+      "max_mm": 0.5,
+      "held_by_bone": 0.256,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 3.9
+     },
+     {
+      "bone": "rib_10_l",
+      "cm2": 0.22,
+      "triangles": 48,
+      "faces": 24,
+      "border_edges": 16,
+      "asked_mm": 1.0,
+      "mean_mm": 0.1,
+      "p10_mm": 0.0,
+      "median_mm": 0.13,
+      "p90_mm": 0.16,
+      "max_mm": 0.16,
+      "held_by_bone": 0.542,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 1.3
+     }
+    ],
+    "cart.costal_notches_l": [
+     {
+      "bone": "manubrium",
+      "cm2": 0.81,
+      "triangles": 90,
+      "faces": 45,
+      "border_edges": 17,
+      "asked_mm": 1.0,
+      "mean_mm": 0.08,
+      "p10_mm": 0.0,
+      "median_mm": 0.11,
+      "p90_mm": 0.16,
+      "max_mm": 0.19,
+      "held_by_bone": 0.852,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 23.7
+     },
+     {
+      "bone": "sternum_body",
+      "cm2": 10.4,
+      "triangles": 648,
+      "faces": 309,
+      "border_edges": 121,
+      "asked_mm": 1.0,
+      "mean_mm": 0.39,
+      "p10_mm": 0.0,
+      "median_mm": 0.47,
+      "p90_mm": 0.81,
+      "max_mm": 0.92,
+      "held_by_bone": 0.313,
+      "held_by_cover": 0.009,
+      "cover_on_bone": 0.003,
+      "shows_through_cover": 0.0,
+      "folds_mm": 28.6
+     }
+    ],
+    "cart.clavicular_notch_l": [
+     {
+      "bone": "manubrium",
+      "cm2": 1.57,
+      "triangles": 100,
+      "faces": 50,
+      "border_edges": 26,
+      "asked_mm": 0.5,
+      "mean_mm": 0.22,
+      "p10_mm": 0.0,
+      "median_mm": 0.32,
+      "p90_mm": 0.37,
+      "max_mm": 0.38,
+      "held_by_bone": 0.002,
+      "held_by_cover": 0.0,
+      "cover_on_bone": 0.0,
+      "shows_through_cover": 0.0,
+      "folds_mm": 10.0
+     }
+    ]
+   },
+   "bones": {
+    "rib_12_l": {
+     "points": 72,
+     "triangles": 108,
+     "passes": 0,
+     "lowered": 8,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_12_r": {
+     "points": 72,
+     "triangles": 108,
+     "passes": 0,
+     "lowered": 8,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_11_l": {
+     "points": 42,
+     "triangles": 57,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_11_r": {
+     "points": 42,
+     "triangles": 57,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_10_l": {
+     "points": 67,
+     "triangles": 79,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_10_r": {
+     "points": 67,
+     "triangles": 79,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_9_l": {
+     "points": 79,
+     "triangles": 99,
+     "passes": 0,
+     "lowered": 13,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_9_r": {
+     "points": 81,
+     "triangles": 102,
+     "passes": 0,
+     "lowered": 35,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_8_l": {
+     "points": 65,
+     "triangles": 76,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_8_r": {
+     "points": 65,
+     "triangles": 76,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_7_l": {
+     "points": 60,
+     "triangles": 71,
+     "passes": 1,
+     "lowered": 4,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_7_r": {
+     "points": 65,
+     "triangles": 78,
+     "passes": 1,
+     "lowered": 9,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_6_l": {
+     "points": 83,
+     "triangles": 102,
+     "passes": 0,
+     "lowered": 11,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_6_r": {
+     "points": 83,
+     "triangles": 102,
+     "passes": 0,
+     "lowered": 17,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_5_l": {
+     "points": 68,
+     "triangles": 81,
+     "passes": 0,
+     "lowered": 5,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_5_r": {
+     "points": 68,
+     "triangles": 81,
+     "passes": 0,
+     "lowered": 5,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_4_l": {
+     "points": 80,
+     "triangles": 97,
+     "passes": 0,
+     "lowered": 3,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_4_r": {
+     "points": 81,
+     "triangles": 97,
+     "passes": 0,
+     "lowered": 5,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_3_l": {
+     "points": 81,
+     "triangles": 97,
+     "passes": 0,
+     "lowered": 17,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_3_r": {
+     "points": 81,
+     "triangles": 97,
+     "passes": 0,
+     "lowered": 28,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_2_l": {
+     "points": 45,
+     "triangles": 50,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_2_r": {
+     "points": 45,
+     "triangles": 50,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_1_l": {
+     "points": 78,
+     "triangles": 98,
+     "passes": 0,
+     "lowered": 0,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "rib_1_r": {
+     "points": 78,
+     "triangles": 98,
+     "passes": 0,
+     "lowered": 2,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "sternum_body": {
+     "points": 442,
+     "triangles": 620,
+     "passes": 1,
+     "lowered": 115,
+     "still_through": 0,
+     "still_into": 0
+    },
+    "manubrium": {
+     "points": 136,
+     "triangles": 180,
+     "passes": 1,
+     "lowered": 19,
+     "still_through": 0,
+     "still_into": 0
+    }
+   },
+   "triangles": 5758
+  }
+ },
+ "borders": {
+  "rib_12_l": {
+   "pieces": 1,
+   "marked_cm2": 1.328,
+   "inside_cm2": 1.328,
+   "border_mm": 41.0,
+   "levels": [
+    0.496
+   ]
+  },
+  "rib_12_r": {
+   "pieces": 1,
+   "marked_cm2": 1.328,
+   "inside_cm2": 1.328,
+   "border_mm": 41.0,
+   "levels": [
+    0.496
+   ]
+  },
+  "rib_11_l": {
+   "pieces": 1,
+   "marked_cm2": 1.005,
+   "inside_cm2": 1.005,
+   "border_mm": 36.9,
+   "levels": [
+    0.479
+   ]
+  },
+  "rib_11_r": {
+   "pieces": 1,
+   "marked_cm2": 1.005,
+   "inside_cm2": 1.005,
+   "border_mm": 36.9,
+   "levels": [
+    0.479
+   ]
+  },
+  "rib_10_l": {
+   "pieces": 4,
+   "marked_cm2": 2.431,
+   "inside_cm2": 2.431,
+   "border_mm": 115.8,
+   "levels": [
+    0.499,
+    0.472,
+    0.452,
+    0.398
+   ]
+  },
+  "rib_10_r": {
+   "pieces": 4,
+   "marked_cm2": 2.431,
+   "inside_cm2": 2.431,
+   "border_mm": 115.8,
+   "levels": [
+    0.499,
+    0.472,
+    0.452,
+    0.398
+   ]
+  },
+  "rib_9_l": {
+   "pieces": 4,
+   "marked_cm2": 3.015,
+   "inside_cm2": 3.015,
+   "border_mm": 128.2,
+   "levels": [
+    0.426,
+    0.428,
+    0.442,
+    0.499
+   ]
+  },
+  "rib_9_r": {
+   "pieces": 4,
+   "marked_cm2": 3.015,
+   "inside_cm2": 3.015,
+   "border_mm": 128.2,
+   "levels": [
+    0.426,
+    0.428,
+    0.442,
+    0.499
+   ]
+  },
+  "rib_8_l": {
+   "pieces": 4,
+   "marked_cm2": 2.784,
+   "inside_cm2": 2.784,
+   "border_mm": 129.6,
+   "levels": [
+    0.462,
+    0.455,
+    0.461,
+    0.5
+   ]
+  },
+  "rib_8_r": {
+   "pieces": 4,
+   "marked_cm2": 2.784,
+   "inside_cm2": 2.784,
+   "border_mm": 129.6,
+   "levels": [
+    0.462,
+    0.455,
+    0.461,
+    0.5
+   ]
+  },
+  "rib_7_l": {
+   "pieces": 4,
+   "marked_cm2": 3.49,
+   "inside_cm2": 3.49,
+   "border_mm": 133.2,
+   "levels": [
+    0.469,
+    0.491,
+    0.441,
+    0.501
+   ]
+  },
+  "rib_7_r": {
+   "pieces": 4,
+   "marked_cm2": 3.49,
+   "inside_cm2": 3.49,
+   "border_mm": 133.2,
+   "levels": [
+    0.469,
+    0.491,
+    0.441,
+    0.501
+   ]
+  },
+  "rib_6_l": {
+   "pieces": 4,
+   "marked_cm2": 4.473,
+   "inside_cm2": 4.473,
+   "border_mm": 151.9,
+   "levels": [
+    0.586,
+    0.479,
+    0.479,
+    0.456
+   ]
+  },
+  "rib_6_r": {
+   "pieces": 4,
+   "marked_cm2": 4.473,
+   "inside_cm2": 4.473,
+   "border_mm": 151.9,
+   "levels": [
+    0.586,
+    0.479,
+    0.479,
+    0.456
+   ]
+  },
+  "rib_5_l": {
+   "pieces": 4,
+   "marked_cm2": 2.961,
+   "inside_cm2": 2.961,
+   "border_mm": 123.2,
+   "levels": [
+    0.428,
+    0.483,
+    0.473,
+    0.516
+   ]
+  },
+  "rib_5_r": {
+   "pieces": 4,
+   "marked_cm2": 2.961,
+   "inside_cm2": 2.961,
+   "border_mm": 123.2,
+   "levels": [
+    0.428,
+    0.483,
+    0.473,
+    0.516
+   ]
+  },
+  "rib_4_l": {
+   "pieces": 4,
+   "marked_cm2": 2.754,
+   "inside_cm2": 2.754,
+   "border_mm": 123.1,
+   "levels": [
+    0.493,
+    0.469,
+    0.455,
+    0.435
+   ]
+  },
+  "rib_4_r": {
+   "pieces": 4,
+   "marked_cm2": 2.754,
+   "inside_cm2": 2.754,
+   "border_mm": 123.1,
+   "levels": [
+    0.493,
+    0.469,
+    0.455,
+    0.435
+   ]
+  },
+  "rib_3_l": {
+   "pieces": 4,
+   "marked_cm2": 2.285,
+   "inside_cm2": 2.285,
+   "border_mm": 113.6,
+   "levels": [
+    0.509,
+    0.476,
+    0.478,
+    0.465
+   ]
+  },
+  "rib_3_r": {
+   "pieces": 4,
+   "marked_cm2": 2.285,
+   "inside_cm2": 2.285,
+   "border_mm": 113.6,
+   "levels": [
+    0.509,
+    0.476,
+    0.478,
+    0.465
+   ]
+  },
+  "rib_2_l": {
+   "pieces": 4,
+   "marked_cm2": 1.744,
+   "inside_cm2": 1.744,
+   "border_mm": 101.2,
+   "levels": [
+    0.464,
+    0.461,
+    0.431,
+    0.452
+   ]
+  },
+  "rib_2_r": {
+   "pieces": 4,
+   "marked_cm2": 1.744,
+   "inside_cm2": 1.744,
+   "border_mm": 101.2,
+   "levels": [
+    0.464,
+    0.461,
+    0.431,
+    0.452
+   ]
+  },
+  "rib_1_l": {
+   "pieces": 3,
+   "marked_cm2": 1.677,
+   "inside_cm2": 1.677,
+   "border_mm": 81.8,
+   "levels": [
+    0.456,
+    0.479,
+    0.452
+   ]
+  },
+  "rib_1_r": {
+   "pieces": 3,
+   "marked_cm2": 1.677,
+   "inside_cm2": 1.677,
+   "border_mm": 81.8,
+   "levels": [
+    0.456,
+    0.479,
+    0.452
+   ]
+  },
+  "xiphoid_process": {
+   "pieces": 1,
+   "marked_cm2": 2.492,
+   "inside_cm2": 2.492,
+   "border_mm": 63.2,
+   "levels": [
+    0.479
+   ]
+  },
+  "sternum_body": {
+   "pieces": 10,
+   "marked_cm2": 27.34,
+   "inside_cm2": 27.34,
+   "border_mm": 556.1,
+   "levels": [
+    0.48,
+    0.464,
+    0.471,
+    0.462,
+    0.481,
+    0.484,
+    0.464,
+    0.48,
+    0.471,
+    0.462
+   ]
+  },
+  "manubrium": {
+   "pieces": 5,
+   "marked_cm2": 8.002,
+   "inside_cm2": 8.002,
+   "border_mm": 219.0,
+   "levels": [
+    0.458,
+    0.434,
+    0.461,
+    0.467,
+    0.447
+   ]
+  },
+  "vertebra_t12": {
+   "pieces": 8,
+   "marked_cm2": 30.96,
+   "inside_cm2": 30.96,
+   "border_mm": 459.7,
+   "levels": [
+    0.43,
+    0.496,
+    0.505,
+    0.399,
+    0.406,
+    0.406,
+    0.399,
+    0.43
+   ]
+  },
+  "vertebra_t11": {
+   "pieces": 8,
+   "marked_cm2": 30.478,
+   "inside_cm2": 30.478,
+   "border_mm": 459.5,
+   "levels": [
+    0.5,
+    0.497,
+    0.435,
+    0.369,
+    0.233,
+    0.435,
+    0.369,
+    0.233
+   ]
+  },
+  "vertebra_t10": {
+   "pieces": 6,
+   "marked_cm2": 26.346,
+   "inside_cm2": 26.346,
+   "border_mm": 386.4,
+   "levels": [
+    0.502,
+    0.506,
+    0.434,
+    0.448,
+    0.448,
+    0.434
+   ]
+  },
+  "vertebra_t9": {
+   "pieces": 8,
+   "marked_cm2": 27.037,
+   "inside_cm2": 27.037,
+   "border_mm": 441.0,
+   "levels": [
+    0.37,
+    0.518,
+    0.511,
+    0.444,
+    0.444,
+    0.37,
+    0.444,
+    0.444
+   ]
+  },
+  "vertebra_t8": {
+   "pieces": 8,
+   "marked_cm2": 24.981,
+   "inside_cm2": 24.981,
+   "border_mm": 450.4,
+   "levels": [
+    0.357,
+    0.396,
+    0.458,
+    0.455,
+    0.379,
+    0.396,
+    0.357,
+    0.379
+   ]
+  },
+  "vertebra_t7": {
+   "pieces": 8,
+   "marked_cm2": 23.524,
+   "inside_cm2": 23.524,
+   "border_mm": 431.4,
+   "levels": [
+    0.419,
+    0.424,
+    0.419,
+    0.487,
+    0.509,
+    0.419,
+    0.424,
+    0.419
+   ]
+  },
+  "vertebra_t6": {
+   "pieces": 8,
+   "marked_cm2": 19.995,
+   "inside_cm2": 19.995,
+   "border_mm": 416.8,
+   "levels": [
+    0.48,
+    0.412,
+    0.512,
+    0.4,
+    0.363,
+    0.363,
+    0.4,
+    0.412
+   ]
+  },
+  "vertebra_t5": {
+   "pieces": 8,
+   "marked_cm2": 20.785,
+   "inside_cm2": 20.785,
+   "border_mm": 445.7,
+   "levels": [
+    0.433,
+    0.44,
+    0.526,
+    0.442,
+    0.486,
+    0.432,
+    0.442,
+    0.44
+   ]
+  },
+  "vertebra_t4": {
+   "pieces": 8,
+   "marked_cm2": 18.158,
+   "inside_cm2": 18.158,
+   "border_mm": 423.9,
+   "levels": [
+    0.464,
+    0.409,
+    0.491,
+    0.494,
+    0.436,
+    0.409,
+    0.464,
+    0.436
+   ]
+  },
+  "vertebra_t3": {
+   "pieces": 8,
+   "marked_cm2": 14.474,
+   "inside_cm2": 14.474,
+   "border_mm": 350.6,
+   "levels": [
+    0.385,
+    0.412,
+    0.459,
+    0.45,
+    0.483,
+    0.385,
+    0.406,
+    0.459
+   ]
+  },
+  "vertebra_t2": {
+   "pieces": 8,
+   "marked_cm2": 16.172,
+   "inside_cm2": 16.172,
+   "border_mm": 382.5,
+   "levels": [
+    0.402,
+    0.46,
+    0.459,
+    0.458,
+    0.459,
+    0.402,
+    0.46,
+    0.456
+   ]
+  },
+  "vertebra_t1": {
+   "pieces": 10,
+   "marked_cm2": 14.904,
+   "inside_cm2": 14.904,
+   "border_mm": 408.1,
+   "levels": [
+    0.479,
+    0.383,
+    0.494,
+    0.423,
+    0.369,
+    0.416,
+    0.369,
+    0.423,
+    0.416,
+    0.383
+   ]
+  },
+  "clavicle_r": {
+   "pieces": 2,
+   "marked_cm2": 7.477,
+   "inside_cm2": 7.477,
+   "border_mm": 133.1,
+   "levels": [
+    0.426,
+    0.484
+   ]
+  }
+ },
+ "lines": {
+  "cart.heads_of_ribs_r": [
+   [
+    "rib_1_r",
+    43
+   ],
+   [
+    "rib_2_r",
+    54
+   ],
+   [
+    "rib_3_r",
+    61
+   ],
+   [
+    "rib_4_r",
+    101
+   ],
+   [
+    "rib_5_r",
+    67
+   ],
+   [
+    "rib_6_r",
+    113
+   ],
+   [
+    "rib_7_r",
+    78
+   ],
+   [
+    "rib_8_r",
+    79
+   ],
+   [
+    "rib_9_r",
+    107
+   ],
+   [
+    "rib_10_r",
+    81
+   ],
+   [
+    "rib_11_r",
+    53
+   ],
+   [
+    "rib_12_r",
+    60
+   ]
+  ],
+  "cart.tubercles_of_ribs_r": [
+   [
+    "rib_1_r",
+    28
+   ],
+   [
+    "rib_2_r",
+    26
+   ],
+   [
+    "rib_3_r",
+    35
+   ],
+   [
+    "rib_4_r",
+    30
+   ],
+   [
+    "rib_5_r",
+    52
+   ],
+   [
+    "rib_6_r",
+    52
+   ],
+   [
+    "rib_7_r",
+    29
+   ],
+   [
+    "rib_8_r",
+    41
+   ],
+   [
+    "rib_9_r",
+    42
+   ],
+   [
+    "rib_10_r",
+    32
+   ]
+  ],
+  "cart.costal_notches_r": [
+   [
+    "manubrium",
+    42
+   ],
+   [
+    "sternum_body",
+    341
+   ]
+  ],
+  "cart.clavicular_notch_r": [
+   [
+    "manubrium",
+    77
+   ]
+  ],
+  "cart.heads_of_ribs_l": [
+   [
+    "rib_1_l",
+    43
+   ],
+   [
+    "rib_2_l",
+    54
+   ],
+   [
+    "rib_3_l",
+    61
+   ],
+   [
+    "rib_4_l",
+    102
+   ],
+   [
+    "rib_5_l",
+    67
+   ],
+   [
+    "rib_6_l",
+    113
+   ],
+   [
+    "rib_7_l",
+    79
+   ],
+   [
+    "rib_8_l",
+    80
+   ],
+   [
+    "rib_9_l",
+    107
+   ],
+   [
+    "rib_10_l",
+    81
+   ],
+   [
+    "rib_11_l",
+    53
+   ],
+   [
+    "rib_12_l",
+    60
+   ]
+  ],
+  "cart.tubercles_of_ribs_l": [
+   [
+    "rib_1_l",
+    28
+   ],
+   [
+    "rib_2_l",
+    26
+   ],
+   [
+    "rib_3_l",
+    35
+   ],
+   [
+    "rib_4_l",
+    30
+   ],
+   [
+    "rib_5_l",
+    52
+   ],
+   [
+    "rib_6_l",
+    52
+   ],
+   [
+    "rib_7_l",
+    29
+   ],
+   [
+    "rib_8_l",
+    41
+   ],
+   [
+    "rib_9_l",
+    42
+   ],
+   [
+    "rib_10_l",
+    32
+   ]
+  ],
+  "cart.costal_notches_l": [
+   [
+    "manubrium",
+    54
+   ],
+   [
+    "sternum_body",
+    346
+   ]
+  ],
+  "cart.clavicular_notch_l": [
+   [
+    "manubrium",
+    70
+   ]
+  ]
+ }
+}

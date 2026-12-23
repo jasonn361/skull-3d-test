@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "thorax_joint_cartilages",
+ "section": "thorax_joint_cartilages",
+ "label": {
+  "vi": "Sụn khớp lồng ngực",
+  "en": "Joint cartilage of the ribcage"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/thorax_joint_cartilages/manifest.json",
+  "landmarks": "models/thorax_joint_cartilages/landmarks.json",
+  "regions": "models/thorax_joint_cartilages/landmark_regions.json"
+ },
+ "vi_draft": true
+}

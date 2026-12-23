@@ -66,7 +66,12 @@ FRAMES = {'pulldown_gh': {'target': [-0.2, 1.4, -0.03], 'radius': 1.7, 'view': '
 # the forearm bent by the biceps and its helpers: from in front and the outer side, where the biceps lies open
 VIEWS = {'elbow_flexion': {'target': [-0.2, 1.13, 0.06], 'radius': 1.5, 'view': 'right', 'from': [-0.75, 0.1, 0.65]}}
 LEFT = ['latissimus_dorsi', 'trapezius', 'rhomboid_major', 'rhomboid_minor', 'levator_scapulae']   # the back's muscles that move the arm or its girdle
-DRAPE = {'latissimus_dorsi': (BACK, True), 'pectoralis_major': (ARM, False)}   # tools/motions/drape.py has worked out their shapes (True: for both sides)
+# tools/motions/drape.py has worked out the shapes of these Plays (True: for both sides); some make the same turns as a joint's own button
+# (tools/joints/build.py) and share its shapes
+DRAPE = {'latissimus_dorsi': (BACK, True), 'pectoralis_major': (ARM, False), 'deltoid': (ARM, False), 'serratus_anterior': (ARM, False, 'sternoclavicular_protraction'),
+         **{b: (BACK, True, 'sternoclavicular_elevation') for b in ('trapezius', 'levator_scapulae')}, **{b: (BACK, True, 'sternoclavicular_retraction') for b in ('rhomboid_major', 'rhomboid_minor')}}
+# ... and those of the joints' own buttons (js/joint_motion.js) that move the shoulder girdle (its short turn downwards does without)
+MOVES = [f'sternoclavicular_{m}' for m in ('elevation', 'depression', 'protraction', 'retraction', 'posterior_rotation')] + ['acromioclavicular_upward_rotation']
 
 other = lambda b: re.sub(r'_r$', '_l', b)
 
@@ -120,13 +125,15 @@ def main():
         r, l = f'muscle.{b}_r', f'muscle.{b}_l'
         for src in ('muscles', 'helps'):
             if r not in d[src]: continue
-            d[src][l] = [m + '_l' for m in d[src][r]]
-            for m in d[src][r]:
+            mine = [m for m in d[src][r] if m in d['motions']]   # (not a Play of the arm's own file, which has no left twin: known.py)
+            d[src][l] = [m + '_l' for m in mine]
+            for m in mine:
                 q = {**d['motions'][m]}; q.setdefault('moving', d['joints'][q['joint']]['moving'])
                 d['motions'][m + '_l'] = mirrored(q)
         d['labels'][l] = d['labels'][r]
-    for b, (L, both) in DRAPE.items():
-        for s in ('_r', '_l') if both else ('_r',): D[L].setdefault('drape', {})[f'muscle.{b}{s}'] = f'content/drape/{b}.json'
+    for b, (L, both, *same) in DRAPE.items():
+        for s in ('_r', '_l') if both else ('_r',): D[L].setdefault('drape', {})[f'muscle.{b}{s}'] = f'content/drape/{(same or [b])[0]}.json'
+    D[ARM]['drape'].update({m: f'content/drape/{m}.json' for m in MOVES})
     for L, d in D.items():
         json.dump(d, open(path(L), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(L, {k: d['muscles'][k] for k in d['muscles'] if any(q in k for q in PLAYS)}, '\n  helps', {k[7:]: v for k, v in d['helps'].items() if any(x in LIKE or x in WITH or x.endswith('_l') for x in v)})

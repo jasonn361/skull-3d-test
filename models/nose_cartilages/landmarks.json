@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "section": "nose_cartilages",
+  "units": "m",
+  "frame": "manifest",
+  "landmarks": [
+    {"id": "nose.septal_cartilage.posterior_process", "card": "nose.septal_cartilage.posterior_process", "part": "nose.septal_cartilage", "kind": "area", "pos": "G", "source_label": "made by tools/cartilage/landmarks.py", "p": [-0.0008, 1.55933, 0.07943], "n": [-0.55, -0.647, -0.529], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "nose.major_alar_cartilage.medial_crus", "card": "nose.major_alar_cartilage.medial_crus", "part": "nose.major_alar_cartilage_r", "kind": "area", "pos": "G", "source_label": "made by tools/cartilage/landmarks.py", "p": [-0.0013, 1.55352, 0.10552], "n": [-0.333, 0.731, -0.595], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "nose.major_alar_cartilage.lateral_crus", "card": "nose.major_alar_cartilage.lateral_crus", "part": "nose.major_alar_cartilage_r", "kind": "area", "pos": "G", "source_label": "made by tools/cartilage/landmarks.py", "p": [-0.00929, 1.55734, 0.09976], "n": [0.897, -0.235, -0.375], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "nose.major_alar_cartilage.medial_crus@nose.major_alar_cartilage_l", "card": "nose.major_alar_cartilage.medial_crus", "part": "nose.major_alar_cartilage_l", "kind": "area", "pos": "G", "source_label": "made by tools/cartilage/landmarks.py", "p": [0.0013, 1.55352, 0.10552], "n": [0.333, 0.731, -0.595], "lod_gap_mm": {"medium": 0.0, "low": 0.0}},
+    {"id": "nose.major_alar_cartilage.lateral_crus@nose.major_alar_cartilage_l", "card": "nose.major_alar_cartilage.lateral_crus", "part": "nose.major_alar_cartilage_l", "kind": "area", "pos": "G", "source_label": "made by tools/cartilage/landmarks.py", "p": [0.00929, 1.55734, 0.09976], "n": [-0.897, -0.235, -0.375], "lod_gap_mm": {"medium": 0.0, "low": 0.0}}
+  ]
+}

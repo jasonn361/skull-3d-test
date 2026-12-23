@@ -1,0 +1,512 @@
+{
+ "version": 1,
+ "pack": "upper_limb_joint_cartilages",
+ "about": "what each cartilage is attached to (its checked facts)",
+ "relations": [
+  {
+   "id": "r.cart.sternal_end_of_clavicle.clavicle",
+   "type": "covers",
+   "a": "cart.sternal_end_of_clavicle",
+   "b": "clavicle",
+   "depth": "core",
+   "fact": "f.cart.sternal_end_of_clavicle.o"
+  },
+  {
+   "id": "r.cart.acromioclavicular.clavicle",
+   "type": "covers",
+   "a": "cart.acromioclavicular",
+   "b": "clavicle",
+   "depth": "core",
+   "fact": "f.cart.acromioclavicular.o"
+  },
+  {
+   "id": "r.cart.acromioclavicular.scapula",
+   "type": "covers",
+   "a": "cart.acromioclavicular",
+   "b": "scapula",
+   "depth": "core",
+   "fact": "f.cart.acromioclavicular.o"
+  },
+  {
+   "id": "r.cart.head_of_humerus.humerus",
+   "type": "covers",
+   "a": "cart.head_of_humerus",
+   "b": "humerus",
+   "depth": "core",
+   "fact": "f.cart.head_of_humerus.o"
+  },
+  {
+   "id": "r.cart.glenoid_cavity.scapula",
+   "type": "covers",
+   "a": "cart.glenoid_cavity",
+   "b": "scapula",
+   "depth": "core",
+   "fact": "f.cart.glenoid_cavity.o"
+  },
+  {
+   "id": "r.cart.distal_humerus.humerus",
+   "type": "covers",
+   "a": "cart.distal_humerus",
+   "b": "humerus",
+   "depth": "core",
+   "fact": "f.cart.distal_humerus.o"
+  },
+  {
+   "id": "r.cart.proximal_ulna.ulna",
+   "type": "covers",
+   "a": "cart.proximal_ulna",
+   "b": "ulna",
+   "depth": "core",
+   "fact": "f.cart.proximal_ulna.o"
+  },
+  {
+   "id": "r.cart.head_of_radius.radius",
+   "type": "covers",
+   "a": "cart.head_of_radius",
+   "b": "radius",
+   "depth": "core",
+   "fact": "f.cart.head_of_radius.o"
+  },
+  {
+   "id": "r.cart.head_of_ulna.ulna",
+   "type": "covers",
+   "a": "cart.head_of_ulna",
+   "b": "ulna",
+   "depth": "core",
+   "fact": "f.cart.head_of_ulna.o"
+  },
+  {
+   "id": "r.cart.ulnar_notch_of_radius.radius",
+   "type": "covers",
+   "a": "cart.ulnar_notch_of_radius",
+   "b": "radius",
+   "depth": "core",
+   "fact": "f.cart.ulnar_notch_of_radius.o"
+  },
+  {
+   "id": "r.cart.carpal_surface_of_radius.radius",
+   "type": "covers",
+   "a": "cart.carpal_surface_of_radius",
+   "b": "radius",
+   "depth": "core",
+   "fact": "f.cart.carpal_surface_of_radius.o"
+  },
+  {
+   "id": "r.cart.proximal_carpal_row.scaphoid",
+   "type": "covers",
+   "a": "cart.proximal_carpal_row",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.cart.proximal_carpal_row.o"
+  },
+  {
+   "id": "r.cart.proximal_carpal_row.lunate",
+   "type": "covers",
+   "a": "cart.proximal_carpal_row",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.cart.proximal_carpal_row.o"
+  },
+  {
+   "id": "r.cart.proximal_carpal_row.triquetrum",
+   "type": "covers",
+   "a": "cart.proximal_carpal_row",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.cart.proximal_carpal_row.o"
+  },
+  {
+   "id": "r.cart.intercarpal.scaphoid",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.lunate",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.triquetrum",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.pisiform",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.trapezium",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "trapezium",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.trapezoid",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "trapezoid",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.capitate",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.intercarpal.hamate",
+   "type": "covers",
+   "a": "cart.intercarpal",
+   "b": "hamate",
+   "depth": "core",
+   "fact": "f.cart.intercarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.scaphoid",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "scaphoid",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.lunate",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "lunate",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.triquetrum",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "triquetrum",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.pisiform",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "pisiform",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.trapezium",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "trapezium",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.trapezoid",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "trapezoid",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.capitate",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "capitate",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.hamate",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "hamate",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.metacarpal_1",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "metacarpal_1",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.metacarpal_2",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "metacarpal_2",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.metacarpal_3",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "metacarpal_3",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.metacarpal_4",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "metacarpal_4",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.carpometacarpal.metacarpal_5",
+   "type": "covers",
+   "a": "cart.carpometacarpal",
+   "b": "metacarpal_5",
+   "depth": "core",
+   "fact": "f.cart.carpometacarpal.o"
+  },
+  {
+   "id": "r.cart.intermetacarpal.metacarpal_2",
+   "type": "covers",
+   "a": "cart.intermetacarpal",
+   "b": "metacarpal_2",
+   "depth": "core",
+   "fact": "f.cart.intermetacarpal.o"
+  },
+  {
+   "id": "r.cart.intermetacarpal.metacarpal_3",
+   "type": "covers",
+   "a": "cart.intermetacarpal",
+   "b": "metacarpal_3",
+   "depth": "core",
+   "fact": "f.cart.intermetacarpal.o"
+  },
+  {
+   "id": "r.cart.intermetacarpal.metacarpal_4",
+   "type": "covers",
+   "a": "cart.intermetacarpal",
+   "b": "metacarpal_4",
+   "depth": "core",
+   "fact": "f.cart.intermetacarpal.o"
+  },
+  {
+   "id": "r.cart.intermetacarpal.metacarpal_5",
+   "type": "covers",
+   "a": "cart.intermetacarpal",
+   "b": "metacarpal_5",
+   "depth": "core",
+   "fact": "f.cart.intermetacarpal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.metacarpal_1",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "metacarpal_1",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.metacarpal_2",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "metacarpal_2",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.metacarpal_3",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "metacarpal_3",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.metacarpal_4",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "metacarpal_4",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.metacarpal_5",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "metacarpal_5",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.proximal_phalanx_hand_1",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "proximal_phalanx_hand_1",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.proximal_phalanx_hand_2",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "proximal_phalanx_hand_2",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.proximal_phalanx_hand_3",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "proximal_phalanx_hand_3",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.proximal_phalanx_hand_4",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "proximal_phalanx_hand_4",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.metacarpophalangeal.proximal_phalanx_hand_5",
+   "type": "covers",
+   "a": "cart.metacarpophalangeal",
+   "b": "proximal_phalanx_hand_5",
+   "depth": "core",
+   "fact": "f.cart.metacarpophalangeal.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.proximal_phalanx_hand_1",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "proximal_phalanx_hand_1",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.proximal_phalanx_hand_2",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "proximal_phalanx_hand_2",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.proximal_phalanx_hand_3",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "proximal_phalanx_hand_3",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.proximal_phalanx_hand_4",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "proximal_phalanx_hand_4",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.proximal_phalanx_hand_5",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "proximal_phalanx_hand_5",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.middle_phalanx_hand_2",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "middle_phalanx_hand_2",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.middle_phalanx_hand_3",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "middle_phalanx_hand_3",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.middle_phalanx_hand_4",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "middle_phalanx_hand_4",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.middle_phalanx_hand_5",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "middle_phalanx_hand_5",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.distal_phalanx_hand_1",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "distal_phalanx_hand_1",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.distal_phalanx_hand_2",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "distal_phalanx_hand_2",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.distal_phalanx_hand_3",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "distal_phalanx_hand_3",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.distal_phalanx_hand_4",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "distal_phalanx_hand_4",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  },
+  {
+   "id": "r.cart.interphalangeal_hand.distal_phalanx_hand_5",
+   "type": "covers",
+   "a": "cart.interphalangeal_hand",
+   "b": "distal_phalanx_hand_5",
+   "depth": "core",
+   "fact": "f.cart.interphalangeal_hand.o"
+  }
+ ],
+ "notes": []
+}
