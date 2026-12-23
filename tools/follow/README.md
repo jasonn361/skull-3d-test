@@ -1,0 +1,97 @@
+# How nerves and vessels go with the bones (tools/follow)
+
+A nerve or a vessel is a hose: it bends, but it does not get thicker or thinner. Until 10.4.2 the app moved each of its
+points by itself, with the bones nearest to that point. The near and the far side of a tube then went different ways:
+where a joint bends far the femoral vein swelled to a balloon, thin branches shrank to a thread, lines were folded back
+on themselves, and a bone that only lay near (the ischium beside the vessels of the thigh) pulled on them.
+
+Now every part brings its middle lines. The lines move, and every cross-section stays square on its line and keeps its
+size (js/follow_tube.js, called from js/follow_shares.js). This folder works out how the lines go, writes it into the
+models, and checks it.
+
+## When to run it
+
+After every new build of a nerve or vessel layer (a model that was built again has no middle lines, and check.py says
+so), and when the muscles, content/joints.json, or how the app moves muscles (js/muscle_motion.js) have changed.
+
+A *set* is what lies in one bundle and is worked out together: `lower_limb` = the leg's vessels and nerves, `upper_limb`
+= the arm's, `trunk` = the nerves between the ribs (SETS in lib.py: its layers, the view the muscles are recorded in, the
+bones round it). The commands below are the leg's; for another set its name and its view take their places, for the trunk
+`mix-vertebral_column-thorax-pelvis--bone-muscle` (under a minute each).
+
+    PY=/tmp/bvenv/bin/python                                    # python with numpy and scipy
+    $PY tools/follow/shares.py lower_limb stations              # the places along the lines
+    python3 -m http.server 8765 &                               # the app, for the next step
+    NODE_PATH=$(npm root -g) node tools/follow/record.mjs http://127.0.0.1:8765/ \
+      mix-vertebral_column-thorax-pelvis-lower_limb--bone-muscle /tmp/follow_lower_limb
+                                                                # what the muscles there do in every movement (2 minutes)
+    OMP_NUM_THREADS=3 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes)
+    $PY tools/follow/check.py                                   # every set that is built; must end FOLLOW: PASS (1 minute)
+    NODE_PATH=$(npm root -g) node tests/motion_width.mjs \
+      "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-nerve-vessel"         # MOTION WIDTH: PASS
+    NODE_PATH=$(npm root -g) node tests/layers_move.mjs \
+      "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel"   # LAYERS MOVE: PASS
+
+The middle lines come from the layers' own builds (`/tmp/<folder>_build/lines.json`, or `--lines <folder>=<its work
+folder>`); without them the kept ones are used, so shares.py runs on a fresh copy of the repository too.
+It stops when they are not the lines of the models as they are now: a work folder may hold those of another day, and
+tools/sheets, which runs after this tool, lifts what lies on its straps. `carry.py REV <folder>` then takes the kept lines
+along with what was moved since the version REV.
+`--to <folder>` writes into copies of the models, for trying; `--dry` writes nothing.
+
+## Files
+
+- shares.py: the places along the lines, the bones that carry each of them, and their shares. How they are found is in
+  its head; every setting stands beside what it is for.
+- record.mjs: opens the app and writes down where the muscles' points beside the lines go in every movement. The app is
+  asked, so nothing of how it moves muscles is written a second time here.
+- carry.py: the kept lines go along with a model that another tool has moved.
+- check.py: the models hold the lines of `lines/`, all levels move alike, no branch comes off its trunk, no line leaves
+  the bone it lies on, none folds back on itself. Needs nothing but the repository; part of the checks before a release.
+- lib.py: the sets, model files in and out, the joints' turns, the hose reckoned as js/follow_tube.js does.
+- lines/: the middle lines the models' shares were worked out with (check.py reads them).
+
+In a model file: `extras.follow` = the bones a part goes with; `extras.tube` = its middle lines (per line its number of
+stations; per station its place, three bones and their shares, and how much of the short way it takes); `_FOLLOW_AT` =
+the place of each point on those lines (the station before it, plus how far on to the next).
+
+## What was learnt
+
+- Shares for every point, however even, do not keep a tube round: the two sides of a thick tube are carried by different
+  turns. The rings have to stand on a moved line.
+- A line that is evened out over a long way (24 mm and more) sinks into the muscles at the groin and lies behind the
+  thigh; one that follows its neighbours point by point folds where the muscles fold. About 8 mm (four radii of a thick
+  tube) is where both are small.
+- Near a bone a place turns round the joint with the bone; among muscles it goes the short way, as the muscles do.
+  Turning everywhere lifted the vessels off the thigh, the short way everywhere drew them through the knee.
+- A place held wholly to the bone it lies on, between two that are not, folds the line. It is held only as far as the
+  test for it asks.
+- Two toes lie against one another: a vessel between them that went with both hung in the air when they parted. A line
+  goes with the toe it lies nearest to, all the way.
+- The vein under the skin of the thigh lies against the spermatic cord, which does not carry it (`apart` in lib.py).
+- Where little lies beside a line, that little still says more than the nearest bones: by its distance the thigh bone
+  carried the vessels under the skin of the belly along, though the belly's wall stays.
+- A Play bends several joints at once, and what one of them alone hardly shows adds up: with every joint tried alone the
+  lines were whole, yet in the Play of the sartorius (hip and knee) the femoral vessels folded, and when the whole trunk
+  bent the vessels under the skin of the belly curled. So every Play is tried too.
+- In front of the belly a whole row of bones lies about equally far off, and a place keeps three of them only. When every
+  place chose its own three, each change of them was a small step in the line. The lines that run together in the open now
+  agree on three (the hip bone, the fourth lumbar vertebra, the eighth rib); it costs them about 1 mm.
+- What a line takes over from the lines beside it has to be spread along it, or it has a notch where the other line comes
+  to lie beside it.
+- Far from the joint a hundredth of a share moves a line by millimetres, and by about that much the muscles beside it differ
+  from place to place: the skin nerve at the back of the thigh ran in waves. The shares are ironed there (a steady change
+  stays, a wave goes), not near the joint, where they have to change fast.
+- A bone was left out from 15 cm on. Its share was a few hundredths there still, and the line had a step where it ended. It
+  counts up to 30 cm now, and its share runs out by itself.
+
+## What it does not see
+
+- shares.py tries every movement and every Play at its end only (a Play that does not start from rest at its start too).
+  check.py holds them at a quarter, half and three quarters of the way as well.
+- Where the muscles go is recorded for every joint alone. In a Play the lines are asked whether they stay whole and on
+  their bones, not how far they lie from the muscles then.
+- In the fold behind the bent knee and in the groin the muscles themselves fold into one another. The lines there may not
+  fold back, so they lie up to 1.5 cm deeper than the muscles beside them.
+- Where a line runs is not judged here (tools/vessels/planes.py does that): a line that lies beside the wrong toe goes
+  with the wrong toe.

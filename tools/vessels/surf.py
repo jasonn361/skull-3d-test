@@ -18,6 +18,14 @@ FILES = {
                    'near_bones': [('models/vertebral_column/vertebral_column_full.glb', 'vertebra_l', 'sacrum', 'coccyx')],
                    'near_muscles': ['models/thorax_muscles/muscles_full.glb', 'models/pelvic_muscles/muscles_full.glb'],
                    'landmarks': 'models/lower_limb/landmarks.json'},
+    # (the wall of the chest and of the belly; its muscles' own ends at the spine, the shoulder and the pelvis lie over it)
+    'thorax': {'bones': ['models/thorax/thorax_full.glb'],
+               'soft': ['models/thorax_muscles/muscles_full.glb', 'models/thorax_ligaments/ligaments_full.glb'],
+               'nerves': ['models/thorax_nerves/nerves_full.glb'],
+               'near_bones': [('models/vertebral_column/vertebral_column_full.glb', 'vertebra_'), ('models/pelvis/pelvis_full.glb', 'hip_bone')],
+               'near_muscles': ['models/upper_limb_muscles/muscles_full.glb', 'models/back_muscles/muscles_full.glb',
+                                ('models/lower_limb_muscles/muscles_full.glb', 'muscle.psoas', 'muscle.iliacus')],
+               'landmarks': 'models/thorax/landmarks.json'},
 }
 
 
