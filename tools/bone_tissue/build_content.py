@@ -300,6 +300,39 @@ LIMBS = {
         # parts of which the slice meets only a branch: See inside on their card does not open this view
         'only_branch': ['nerve.common_fibular'],
     },
+    'cut_leg_lower': {
+        'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 dưới cẳng chân', 'en': 'Cross-section of the lower third of the leg'},
+        'groups': [
+            ('bc_leg_bones', ('Xương và màng gian cốt', 'Bones and interosseous membrane'), ['tibia', 'fibula', 'bc_yellow_marrow', 'lig.interosseous_membrane_leg']),
+            ('bc_leg_anterior_compartment', ('Khu cẳng chân trước', 'Anterior compartment of the leg'),
+             ['muscle.tibialis_anterior', 'muscle.extensor_digitorum_longus', 'muscle.extensor_hallucis_longus', 'artery.anterior_tibial', 'vein.anterior_tibial', 'nerve.deep_fibular']),
+            ('bc_leg_lateral_compartment', ('Khu cẳng chân ngoài', 'Lateral compartment of the leg'), ['muscle.fibularis_longus', 'muscle.fibularis_brevis']),
+            ('bc_leg_posterior_superficial', ('Vùng cẳng chân sau: lớp nông', 'Posterior compartment of the leg: superficial layer'),
+             ['muscle.soleus', 'muscle.calcaneal_tendon', 'muscle.plantaris']),
+            ('bc_leg_posterior_deep', ('Vùng cẳng chân sau: lớp sâu', 'Posterior compartment of the leg: deep layer'),
+             ['muscle.tibialis_posterior', 'muscle.flexor_digitorum_longus', 'muscle.flexor_hallucis_longus', 'artery.posterior_tibial', 'vein.posterior_tibial', 'nerve.tibial', 'artery.fibular', 'vein.fibular']),
+            ('bc_leg_fascia', ('Mạc, vách gian cơ và mô liên kết', 'Fascia, septa and connective tissue'),
+             ['bc_crural_fascia', 'bc_anterior_intermuscular_septum_leg', 'bc_posterior_intermuscular_septum_leg', 'bc_transverse_intermuscular_septum_leg', 'bc_loose_connective_tissue']),
+            # (the nerve of the lateral group has come out through the fascia here: it lies under the skin)
+            ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'),
+             ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.sural', 'nerve.superficial_fibular']),
+            LIMB_TISSUE],
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 dưới cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
+                  'en': 'Left: a slice across the lower third of the right leg, seen from below; the front is at the top and the tibia on the right. Right: a piece from the front edge of tibialis anterior in this same cut, drawn about %s times larger than real.'},
+        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below this slice and is not in the picture.'},
+                   'bc_leg_posterior_superficial': {'vi': 'Cơ bụng chân nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Gastrocnemius lies above this slice and is not in the picture.'},
+                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above this slice and is not in the picture.'}},
+        # (the tendon is a part of its own: its face is pale all through, and it has no bundles)
+        'notes': {'muscle.calcaneal_tendon': {'vi': 'Trong hình, mặt cắt của gân có màu nhạt; ở mức này gân nằm ngay sau cơ dép.',
+                                              'en': "In this view the tendon's cut face is pale; at this level the tendon lies directly behind soleus."},
+                  # (the deep muscles reach past the medial border of the tibia here: the sheet over them ends on the deep fascia)
+                  'bc_transverse_intermuscular_septum_leg': {
+                      'vi': 'Trong hình, vị trí và độ dày của mạc này chỉ là gần đúng; ở phía xương mác, nó được vẽ nối vào vách gian cơ sau cẳng chân, còn ở phía trong nó được vẽ nối vào mạc nông cẳng chân.',
+                      'en': 'In this view, the position and the thickness of this fascia are approximate; on the side of the fibula it is drawn joining the posterior intermuscular septum, and on the inner side joining the deep fascia of the leg.'}},
+        'more': {
+            'nerve.superficial_fibular': {'vi': 'Trong hình, thần kinh nằm trong mô dưới da; vị trí của nó so với mạc chỉ là gần đúng.',
+                                          'en': 'In this view the nerve lies in the subcutaneous tissue; its place relative to the fascia is approximate.'}},
+    },
     'cut_thigh_mid': {
         'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 giữa đùi', 'en': 'Cross-section of the middle third of the thigh'},
         'groups': [
@@ -653,7 +686,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's and the limbs' cut across, in the same way
-    for n in (5, 6, 7, 8, 9, 10, 11):
+    for n in (5, 6, 7, 8, 9, 10, 11, 12):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']

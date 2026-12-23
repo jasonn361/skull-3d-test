@@ -353,6 +353,10 @@
   {
    "id": "cut_leg_upper",
    "url": "content/cut_leg_upper/pack.json"
+  },
+  {
+   "id": "cut_leg_lower",
+   "url": "content/cut_leg_lower/pack.json"
   }
  ]
 }

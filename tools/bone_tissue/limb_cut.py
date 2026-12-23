@@ -112,6 +112,22 @@ VIEWS = {
                   'bc_transverse_intermuscular_septum_leg': [('posterior_superficial', 'posterior_deep')]},
         'bones': {'tibia': 'tibia', 'fibula': 'fibula'}, 'fascia': 'bc_crural_fascia',
         'piece': ('muscle.tibialis_anterior', (0.0, 1.0))},              # the muscle whose edge is shown enlarged, and toward where that edge lies
+    'cut_leg_lower': {
+        'limb': 'lower_limb', 'y': 0.18,
+        'groups': {
+            'anterior': ('muscle.tibialis_anterior', 'muscle.extensor_digitorum_longus', 'muscle.extensor_hallucis_longus',
+                         'artery.anterior_tibial', 'vein.anterior_tibial', 'nerve.deep_fibular'),
+            'lateral': ('muscle.fibularis_longus', 'muscle.fibularis_brevis'),
+            'posterior_superficial': ('muscle.soleus', 'muscle.calcaneal_tendon', 'muscle.plantaris'),
+            'posterior_deep': ('muscle.tibialis_posterior', 'muscle.flexor_digitorum_longus', 'muscle.flexor_hallucis_longus',
+                               'artery.posterior_tibial', 'vein.posterior_tibial', 'nerve.tibial', 'artery.fibular', 'vein.fibular')},
+        # (the superficial fibular nerve has come out through the fascia where the lower third of the leg begins: under the skin)
+        'under': ('vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.sural', 'nerve.superficial_fibular'),
+        'walls': {'bc_anterior_intermuscular_septum_leg': [('anterior', 'lateral')],
+                  'bc_posterior_intermuscular_septum_leg': [('lateral', 'posterior_superficial'), ('lateral', 'posterior_deep')],
+                  'bc_transverse_intermuscular_septum_leg': [('posterior_superficial', 'posterior_deep')]},
+        'bones': {'tibia': 'tibia', 'fibula': 'fibula'}, 'fascia': 'bc_crural_fascia',
+        'piece': ('muscle.tibialis_anterior', (0.0, 1.0))},
 }
 GROW = 4.0 * MM            # how far a muscle may reach into room that the models leave free (so a gap of twice that closes)
 SHEATH = 0.8 * MM          # the loose tissue left round a vessel or nerve that runs between muscles
@@ -124,6 +140,8 @@ THIN = 2.0 * MM            # and where the bone lies right under the fascia (the
 OVER = 1.2 * MM            # the least of it over a vein or nerve that runs in it
 SWELL = 18.0 * MM          # how gently the skin swells over one (the radius of the swelling)
 PUSH = 3.0 * MM            # how far a vein or nerve of the skin may be moved outward when the model has it in or under the fascia
+BESIDE = 0.4 * MM          # the least of the tissue between two veins or nerves of the skin that run side by side
+SLIT = 0.20 * MM           # room between two parts that is narrower than this is not drawn as loose tissue: it goes to one of the two
 RIM = 0.20 * MM            # the sheath of a muscle (epimysium) as it is drawn round its cut face
 STEP = 0.3 * MM            # how close the points lie from which the middle between two parts is worked out
 # the shaft of each bone and how thick its compact bone is there, as in the bone's own view. The femur's (femur_cut.py) draws
@@ -297,6 +315,33 @@ def pushed(g, wall, room, most, into=None):
     return g, moved
 
 
+def apart(parts, wall, room, most, gap=BESIDE):
+    """Veins and nerves of the skin ({name: [(shape, how far it was moved)]}) that the model has against each other, a nerve on
+    the vein it runs with: they lie side by side with a little of the tissue between them. The smaller of two is moved along
+    the fascia (wall), away from the larger, and stays as far outside the fascia (room) as it was."""
+    order = sorted(((k, i) for k, qs in parts.items() for i in range(len(qs))), key=lambda t: -parts[t[0]][t[1]][0].area)
+    for n, (ka, ia) in enumerate(order):
+        for kb, ib in order[n + 1:]:
+            a, (b, m) = parts[ka][ia][0], parts[kb][ib]
+            if ka == kb or a.distance(b) >= gap - 1e-9:
+                continue
+            for _ in range(12):
+                c = np.array(b.centroid.coords[0])
+                out = unit(c - np.array(shapely.ops.nearest_points(wall.boundary, b.centroid)[0].coords[0]))
+                along = np.array([-out[1], out[0]])
+                along = along if along @ (c - np.array(a.centroid.coords[0])) >= 0 else -along
+                step = gap - a.distance(b) + (math.sqrt(a.intersection(b).area) if a.intersects(b) else 0.0) + 0.02 * MM
+                b, more = pushed(shapely.affinity.translate(b, *(along * step)), wall, room, most)
+                m += step + more
+                if a.distance(b) >= gap - 1e-9:
+                    break
+            assert a.distance(b) >= gap - 1e-9 and m <= most, ('two vessels or nerves of the skin lie in each other', ka, kb, m / MM)
+            parts[kb][ib] = (b, m)
+    flat = [(k, q) for k, qs in parts.items() for q, _ in qs]
+    assert all(q.distance(p) >= gap - 1e-9 for i, (k, q) in enumerate(flat) for j, p in flat[i + 1:] if j != k), 'two vessels or nerves of the skin lie against each other'
+    return parts
+
+
 def sheet(g, bones, thick=WALL, reach=4 * MM):
     """A membrane cut across, as it is drawn: a band of even thickness along its middle line, carried on to the bones that it
     ends near (the model's membrane stops a little short of a bone here and there)."""
@@ -415,8 +460,9 @@ class Level:
         # ---- a vessel or nerve that the model has in a bone or a membrane lies beside it
         deep = {k: put(k, [pushed(q, hard, 0.15 * MM, PUSH) for q in qs]) for k, qs in deep.items()}
         # ---- the deep fascia: drawn round everything that lies under it, as taut as the veins and nerves of the skin allow
-        # (one that the model has in or under the fascia is moved outward, but no farther than PUSH; a vessel that lies outermost
-        # among the muscles keeps its loose tissue under the fascia)
+        # (one that the model has in or under the fascia is moved outward, but no farther than PUSH; two that the model has
+        # against each other are moved apart along the fascia; a vessel that lies outermost among the muscles keeps its loose
+        # tissue under the fascia)
         solid = unary_union([hard, *muscles.values(), *sheets.values(), *[g.buffer(SHEATH) for g in deep.values()]])
         for r in (10, 8, 6, 5, 4, 3):
             inside = largest(_filled(solid.buffer(r * MM, join_style=1).buffer(-r * MM, join_style=1)))
@@ -427,7 +473,7 @@ class Level:
                 if r == 3:
                     raise
         self.closing = r
-        over = {k: put(k, parts) for k, parts in out.items()}
+        over = {k: put(k, parts) for k, parts in apart(out, inside, FASCIA + 0.3 * MM, PUSH).items()}
         outer = [over[k] for k in v['under'] if k in over]
         tubes = {k: _area(unary_union([deep[k], over[k]])) if k in deep and k in over else deep.get(k, over.get(k)) for k in tubes}
         # (a band of the fascia is one sheet with it: it takes the fascia's place where it lies, and nothing lies in it)
@@ -573,8 +619,20 @@ class Level:
             share = (y - q.min()) / (q.max() - q.min())
             assert spec['shaft'][0] < share < spec['shaft'][1], (k, 'the level lies outside the shaft', share)
             marrow[k] = cavity(g, spec, share)
+        # ---- the loose tissue: what the parts leave free under the fascia. A slit between two of them, too narrow to be seen,
+        # is none: it goes to the muscle or the wall that it lies along
+        left = _area(inside.difference(unary_union([hard, *tubes.values(), *walls.values(), fascia, *canal.values(), *grown.values()])))
+        loose = _area(left.buffer(-SLIT / 2, join_style=1).buffer(SLIT / 2, join_style=1).intersection(left))
+        more = {}
+        for q in polys_of(left.difference(loose)):
+            beside = {k: q.buffer(0.01 * MM).intersection(g.boundary).length for k, g in {**grown, **walls}.items() if g.distance(q) < 0.01 * MM}
+            if beside:
+                more.setdefault(max(beside, key=beside.get), []).append(q)
+        close = lambda g, qs: _area(unary_union([g, *(q.buffer(0.01 * MM) for q in qs)]).difference(unary_union([hard, loose, *tubes.values()])))
+        grown = {k: close(g, more[k]) if k in more else g for k, g in grown.items()}
+        walls = {k: close(g, more[k]) if k in more else g for k, g in walls.items()}
         self.layers = {**tubes, **{'marrow:' + k: g for k, g in marrow.items()}, **bones, **ligs, **sheets, **walls, v['fascia']: fascia, **canal,
-                       **grown, 'bc_loose_connective_tissue': _area(inside.difference(hard)), 'bc_subcutaneous_tissue': _area(fat.difference(inside)), 'bc_skin': skin}
+                       **grown, 'bc_loose_connective_tissue': loose, 'bc_subcutaneous_tissue': _area(fat.difference(inside)), 'bc_skin': skin}
         self.kind = {**of, **{k: 'wall' for k in walls}, **{'marrow:' + k: 'marrow' for k in marrow}, **{k: 'band' for k in sheets}}
         self.muscles, self.tubes, self.bones = list(grown), list(tubes), list(bones)
         self.middle = np.array(fat.centroid.coords[0])
