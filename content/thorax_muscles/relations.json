@@ -270,18 +270,18 @@
    "fact": "f.diaphragm.nerve"
   },
   {
-   "id": "r.muscle.rectus_abdominis.origin.joint.pubic_symphysis",
+   "id": "r.muscle.rectus_abdominis.origin.set.costal_cartilage.5_7",
    "type": "origin",
    "a": "muscle.rectus_abdominis",
-   "b": "joint.pubic_symphysis",
+   "b": "set.costal_cartilage.5_7",
    "depth": "core",
    "fact": "f.rectus_abdominis.origin"
   },
   {
-   "id": "r.muscle.rectus_abdominis.insertion.set.costal_cartilage.5_7",
+   "id": "r.muscle.rectus_abdominis.insertion.joint.pubic_symphysis",
    "type": "insertion",
    "a": "muscle.rectus_abdominis",
-   "b": "set.costal_cartilage.5_7",
+   "b": "joint.pubic_symphysis",
    "depth": "core",
    "fact": "f.rectus_abdominis.insertion"
   },

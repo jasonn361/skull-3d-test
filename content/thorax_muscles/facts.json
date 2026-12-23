@@ -914,16 +914,21 @@
     "en": "rectus abdominis"
    },
    "bones": [
-    "hip_bone.pubic_crest",
-    "joint.pubic_symphysis"
+    "xiphoid_process",
+    "cartilage.costal_5_r",
+    "cartilage.costal_6_r",
+    "cartilage.costal_7_r"
    ],
    "text": {
-    "vi": "Nguyên ủy: mào mu và khớp mu.",
-    "en": "Origin: pubic crest and pubic symphysis."
+    "vi": "Nguyên ủy: mặt trước mỏm mũi kiếm và sụn sườn V đến VII.",
+    "en": "Origin: front of the xiphoid process and costal cartilages 5 to 7."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "duke-abdominal-wall"
     },
@@ -943,18 +948,19 @@
     "en": "rectus abdominis"
    },
    "bones": [
-    "xiphoid_process",
-    "cartilage.costal_5_r",
-    "cartilage.costal_6_r",
-    "cartilage.costal_7_r"
+    "hip_bone.pubic_crest",
+    "joint.pubic_symphysis"
    ],
    "text": {
-    "vi": "Bám tận: mỏm mũi kiếm và sụn sườn V đến VII.",
-    "en": "Insertion: xiphoid process and costal cartilages 5 to 7."
+    "vi": "Bám tận: xương mu, ở mào mu và khớp mu.",
+    "en": "Insertion: pubis, at the pubic crest and pubic symphysis."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
     {
      "ref": "duke-abdominal-wall"
     },

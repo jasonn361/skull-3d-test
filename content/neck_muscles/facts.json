@@ -42,25 +42,20 @@
     "en": "platysma"
    },
    "text": {
-    "vi": "Bám tận: bờ dưới xương hàm dưới, da phần dưới mặt và góc miệng.",
-    "en": "Insertion: the lower border of the mandible, the skin of the lower face and the angle of the mouth."
+    "vi": "Bám tận: da phía dưới cằm.",
+    "en": "Insertion: the skin below the chin."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-posterior-triangle"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-mac-co-than"
     }
    ],
-   "bones": [
-    "mandible.body"
-   ]
+   "bones": []
   },
   {
    "id": "f.muscle.platysma.action",
@@ -2606,7 +2601,7 @@
     "en": "middle pharyngeal constrictor"
    },
    "text": {
-    "vi": "Nguyên ủy: sừng lớn, sừng bé xương móng và dây chằng trâm móng.",
+    "vi": "Nguyên ủy: sừng lớn, sừng bé xương móng và dây chằng trâm – móng.",
     "en": "Origin: the greater and lesser horns of the hyoid and the stylohyoid ligament."
    },
    "depth": "core",

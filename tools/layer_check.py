@@ -1,7 +1,8 @@
 """Release check for soft-tissue layers (person, 2026-12-18: every new part ships with the bones' full
 feature set at once). For every registry member region that holds a soft layer (muscle, ligament, nerve,
 vessel, organ: registry status "member" with "layer_of"), each of its parts must have:
-- a card with a Vietnamese and an English name;
+- a card with a Vietnamese and an English name, the VTT book's where it has one; its other Vietnamese names
+  (names.vi_alt) shown as "còn gọi" (a row in content/alt_names.json: python3 tools/names/vtt_names.py writes both);
 - a Latin name (content/latin_names.json), unless listed with null in tools/latin_names/manual.json on purpose (no TA98 term);
 - at least one landmark of its own (an id "<entity>.<...>" in some models/*/landmarks.json);
 - practice questions (an item of the region's questions.json): "name it" and "tap it" at least;
@@ -22,6 +23,8 @@ Exit 1 and a list when anything is missing.   python3 tools/layer_check.py [--qu
 """
 import json, os, re, sys, glob
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'names'))
+from vtt_names import unshown      # (the other names of a card that its "còn gọi" line does not show)
 SOFT = {'muscle', 'ligament', 'nerve', 'vessel', 'organ'}
 # muscles whose role no second source states (looked for in Wikipedia, TeachMeAnatomy, OpenStax): shown without one
 ROLES_LOOKED = {'temporoparietalis'}
@@ -71,6 +74,7 @@ def facts_by(rid):
 def main():
     reg = registry()
     latin = read('content/latin_names.json')['names']
+    other_names = read('content/alt_names.json')['names']
     no_latin = {k for k, v in read('tools/latin_names/manual.json').items() if v is None}   # (no TA98 term, on purpose)
     landmark_ids = set()
     for f in glob.glob(os.path.join(ROOT, 'models', '*', 'landmarks.json')):
@@ -112,6 +116,8 @@ def main():
             c = cards.get(eid)
             if not c or not c['names'].get('vi') or not c['names'].get('en'):
                 miss.append('names')
+            elif unshown(c['names'], eid, other_names):
+                miss.append('its other names as "còn gọi" (tools/names/vtt_names.py)')
             if eid not in latin and eid not in no_latin:
                 miss.append('Latin')
             if eid not in owners and eid not in no_marks:
