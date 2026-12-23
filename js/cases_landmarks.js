@@ -1,5 +1,5 @@
 // Pass 2 checks shared by both lower-limb self-test viewports.
-import { Vector3 } from 'three';
+import { Raycaster, Vector3 } from 'three';
 import { readJson as joinedJson } from './joined.js'; // brief 64: a file address may be a list (a region made of other regions)
 import { fill, getLang, nameOf, t } from './i18n.js';
 import { decodeBytes, decodeRuns } from './regions.js';
@@ -36,14 +36,14 @@ const REGION_IDS = {
     covered: 'ulna.radial_notch', coveredWords: 'the covered radial notch opens its ulna alone', whole: 'arm',
     area: 'humerus.trochlea', areaWords: 'the trochlea', areaBone: 'humerus',
   },
-  // the spine (lead integration 2026-12-15): the example lumbar vertebra; a paired feature has one pin, on the right
+  // the spine (lead integration 2026-12-15): the example lumbar vertebra; a paired feature has its area on both sides
   vertebral_column: {
     part: 'vertebra_l3', search: 'vertebra_l3.mammillary_process', tap: 'vertebra_l3.spinous_process', onModel: 'vertebra_l3.body',
-    away: { lateral: [], medial: [ 'vertebra_l3.mammillary_process', 'vertebra_l3.accessory_process' ] },
-    awayWords: 'the right mammillary and accessory processes from the left',
+    away: { lateral: [ 'vertebra_l3.vertebral_foramen' ], medial: [ 'vertebra_l3.vertebral_foramen' ] },
+    awayWords: 'the vertebral foramen from either side',
     lists: /^(atlas|axis|vertebra_[ctl]\d+|sacrum|coccyx)$/, listsMin: 26, listsWords: 'every vertebra, the sacrum and the coccyx',
     covered: 'atlas.facet_for_dens', coveredWords: 'the covered facet for the dens opens its atlas alone', whole: 'column', solo: true,
-    // a short vertebra with its paired features pinned on the right only: fewer names fit per view than on a long limb bone
+    // a short vertebra: fewer names fit per view than on a long limb bone
     namesMin: 1, namesTotal: 8, tapsMin: 4,
     area: 'vertebra_l3.body', areaWords: 'the body of L3', areaBone: 'vertebra_l3',
   },
@@ -109,7 +109,10 @@ export async function runCases( app, { check, stage, out } ) {
   if ( ! feature ) return;
   try {
     const file = await joinedJson( app.section.landmarksUrl );
-    LANDMARK_COUNT = Array.isArray( file?.landmarks ) ? file.landmarks.length : 0;
+    // (a page's list can name the far side of a joint of the page beside it: its bone or its card comes with that page)
+    const here = new Set( [ ...feature.byId.values() ].map( ( x ) => x.card?.id ) );
+    LANDMARK_COUNT = Array.isArray( file?.landmarks )
+      ? file.landmarks.filter( ( x ) => viewer.parts.has( x.part ) && ( ! x.card || x.card === x.id || here.has( x.card ) ) ).length : 0;
   } catch { LANDMARK_COUNT = 0; }
   test( 'landmarks: models/' + app.section.id + '/landmarks.json lists landmarks', LANDMARK_COUNT > 0, { count: LANDMARK_COUNT } );
   const original = { depth: app.state.depth, global: app.state.landmarks, spreadOnSelect: viewer.spreadOnSelect };
@@ -195,12 +198,12 @@ const boxesApart = ( a, b ) => a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= 
 // brief 56: a landmark whose place varies (landmarks.json typical_area true) has a note in both
 // languages and a patch at full, medium and low; it is drawn soft (its own pale, dashed patch over
 // the bone; its stored region only takes taps), the note shows on its card and under its selected
-// name in the page language only, and no question asks for its place as if it were exact
+// name in the page language only, and a question that asks for its place takes a tap anywhere in the usual area
 const byIdName = ( feature, id ) => { const n = feature.byId.get( id ).card.names; return n[ getLang() ] || n.en; };
 
-async function checkTypicalAreas( app, feature, test, evidence ) {
+export async function checkTypicalAreas( app, feature, test, evidence ) {
   const { viewer } = app, { regions } = feature;
-  let file = null, questions = null;
+  let file = null;
   try { file = await joinedJson( app.section.landmarksUrl ); } catch { file = null; }
   const typical = ( file?.landmarks || [] ).filter( ( m ) => m.typical_area === true );
   const ev = evidence.typical = { ids: typical.map( ( m ) => m.id ) };
@@ -247,7 +250,7 @@ async function checkTypicalAreas( app, feature, test, evidence ) {
     const lift = geo ? new Vector3().fromBufferAttribute( geo.getAttribute( 'position' ), 0 ).distanceTo( new Vector3().fromArray( m.p ) ) : - 1;
     soft.push( { id: m.id, patch: !! patch, onBone: patch?.mesh.parent === bone, level: patch?.mesh.userData.level === viewer.level,
       soft: !! mat && mat.transparent && ! mat.depthWrite && mat.depthTest && mat.polygonOffset && patch.mesh.renderOrder > o.mesh.renderOrder,
-      selected: mat?.uniforms.uState.value === 1, lift: Math.round( lift * 1e5 ) / 1e5, storedHidden: hidden } );
+      selected: mat?.uniforms.uState.value === 1, lift: Math.round( lift * 1e5 ) / 1e5, off: ( m.lod_gap_mm?.[ viewer.level ] || 0 ) / 1000, storedHidden: hidden } );
     // the note: on the card and under the selected name, in the page language only
     const lang = getLang(), other = lang === 'vi' ? 'en' : 'vi';
     const line = currentCard()?.querySelector( '.landmark-typical' );
@@ -259,18 +262,30 @@ async function checkTypicalAreas( app, feature, test, evidence ) {
   }
   Object.assign( ev, { soft, cards, names } );
   test( 'typical areas: each is drawn soft on its bone (own patch: transparent, no depth write, offset, lifted 0.3 mm, over the regions; the stored region only takes taps)',
-    soft.every( ( x ) => x.patch && x.onBone && x.level && x.soft && x.selected && x.storedHidden && Math.abs( x.lift - 0.0003 ) < 0.00002 ), soft );
+    soft.every( ( x ) => x.patch && x.onBone && x.level && x.soft && x.selected && x.storedHidden && Math.abs( x.lift - 0.0003 ) < 0.00002 + x.off ), soft );   // (off: how far a lighter model's bone lies from the detailed one there)
   test( 'typical areas: the note shows on the landmark card in the page language only', cards.every( ( x ) => x.card ), cards );
   test( 'typical areas: the note shows under the selected name on the model', names.every( ( x ) => x.name ), names );
 
-  // the questions: none asks for its place as if it were exact
-  try { questions = app.section.questionsUrl ? await joinedJson( app.section.questionsUrl ) : null; } catch { questions = null; }
-  const ids = new Set( typical.map( ( m ) => m.id ) );
-  const placeAsked = ( q ) => q.kind === 'name_it' || q.kind === 'point_it' || ( q.kind === 'mcq' && q.template === 'identity' );
-  const asked = ( questions?.questions || [] ).filter( ( q ) => ids.has( q.item ) && placeAsked( q ) ).map( ( q ) => q.id );
-  const offered = ( questions?.questions || [] ).filter( ( q ) => placeAsked( q ) && ( q.options || [] ).some( ( k ) => ids.has( k ) ) ).map( ( q ) => q.id );
-  Object.assign( ev, { asked, offered } );
-  test( 'typical areas: no question asks to name or tap one on the model, nor offers one as a name there', !! questions && ! asked.length && ! offered.length, { asked, offered } );
+  // the questions: books teach the usual place, so it is asked like any other. A tap straight on its middle is right, and one
+  // on the landmark of the same bone that lies furthest from it is wrong
+  const { model, engine } = app.review || {}, ray = new Raycaster(), asked = [], misjudged = [];
+  const tapOn = ( place, target ) => {
+    const mesh = viewer.parts.get( place.part ).mesh, n = new Vector3( ...place.n ); mesh.updateWorldMatrix( true, false );
+    ray.set( mesh.localToWorld( new Vector3( ...place.p ).addScaledVector( n, 0.005 ) ), n.clone().negate().transformDirection( mesh.matrixWorld ) );
+    const hit = ray.intersectObject( mesh, false )[ 0 ];
+    const area = hit ? model.areaHit( target, place.part, mesh, hit.faceIndex, mesh.worldToLocal( hit.point.clone() ) ) : null;
+    return { tap: { part: place.part.replace( /_[rl]$/, '' ), landmark: null, dist: null, anchor: null, area } };
+  };
+  for ( const m of typical ) {
+    const q = engine?.q?.get( 'point_it.identity:' + ( m.card || m.id ) );
+    if ( ! q ) continue;
+    asked.push( m.id );
+    const away = ( x ) => Math.hypot( ...x.p.map( ( c, i ) => c - m.p[ i ] ) );
+    const far = file.landmarks.filter( ( x ) => x.part === m.part && x.n ).sort( ( a, b ) => away( b ) - away( a ) )[ 0 ];
+    if ( ! engine.judge( q, tapOn( m, q.item ) ).ok || engine.judge( q, tapOn( far, q.item ) ).ok ) misjudged.push( m.id );
+  }
+  Object.assign( ev, { asked, misjudged } );
+  test( 'typical areas: where the usual place is asked for, a tap on it is right and one far from it is wrong', ! misjudged.length, { asked, misjudged } );
 }
 
 async function checkRegions( app, feature, test, evidence ) {
@@ -284,6 +299,10 @@ async function checkRegions( app, feature, test, evidence ) {
   for ( const [ id, record ] of regions.byId ) {
     for ( const level of [ 'full', 'medium', 'low' ] ) {
       const packed = record.mark[ level ];
+      if ( packed?.l || packed?.d ) {   // drawn as a fine band or a dot: places of six numbers each, a band two of them at least
+        if ( ! ( packed.l || packed.d ).every( ( x ) => x.length % 6 === 0 && x.length >= 12 && x.every( Number.isFinite ) ) || ! ( packed.w > 0 ) ) empty.push( id + '@' + level );
+        continue;
+      }
       const tris = packed ? decodeRuns( packed.t ) : [];
       const inside = packed ? decodeBytes( packed.g ).some( ( value ) => value < 0 ) : false;
       const limit = app.manifest.levels[ level ].triangles;
@@ -316,6 +335,23 @@ async function checkRegions( app, feature, test, evidence ) {
   // neighbours on the bone differ in colour (regions that share a vertex)
   const marks = first ? first.mesh.geometry.getAttribute( 'mark' ) : null;
   test( 'regions: core regions are plain, none striped as extra', !! marks && ! Array.from( { length: marks.count }, ( _, i ) => marks.getY( i ) % 2 ).some( Boolean ) );
+  // where the wash of one zone lies on that of another (a surface on the shaft), the lower one is not drawn until it is picked:
+  // the two would mix to a colour that is neither's
+  depthControl( 'all' ).click();
+  const several = [ ...regions.byPart ].filter( ( [ name, records ] ) => viewer.parts.has( name ) && records.filter( ( r ) => r.zone ).length > 1 ).slice( 0, 8 );
+  for ( const [ name ] of several ) {
+    viewer.select( name );
+    feature.sync();
+    const o = regions.overlay, below = o && [ ...o.scraps.keys() ][ 0 ];
+    if ( ! below ) continue;
+    const kinds = o.mesh.geometry.getAttribute( 'mark' ), n = o.index.get( below ), seen = new Set();
+    for ( let i = 0; i < kinds.count; i++ ) if ( kinds.getX( i ) === n ) seen.add( kinds.getY( i ) >> 3 );
+    test( 'regions: a zone does not tint those that lie on it, only what they leave of it is drawn until it is picked', seen.has( 1 ) && [ ...seen ].every( ( k ) => k === 1 || k === 2 ), { id: below, kinds: [ ...seen ] } );
+    break;
+  }
+  depthControl( 'core' ).click();
+  viewer.select( part );
+  feature.sync();
 
   depthControl( 'all' ).click();
 
@@ -383,7 +419,10 @@ async function checkRegions( app, feature, test, evidence ) {
       const at = { x: rect.left + label.at.x, y: rect.top + label.at.y };
       const hit = viewer.pick( at.x, at.y );
       const got = hit === part ? regions.regionAt( at.x, at.y ) : null;
-      if ( got === id ) taps.region.push( id ); else taps.missed.push( id + '>' + got );
+      // (one that lies under its smaller parts shows nowhere until it is picked: its point lies in one of those. A landmark
+      // that only comes with all of them is striped: between the stripes the one below still shows, as a shaft under its surfaces)
+      const through = ! label.record.extra && regions.byId.get( got )?.extra;
+      if ( got === id ) taps.region.push( id ); else if ( ! label.record.under && ! through ) taps.missed.push( id + '>' + got );
       const mid = { x: rect.left + ( label.box.l + label.box.r ) / 2, y: rect.top + ( label.box.t + label.box.b ) / 2 };
       if ( feature.pickAt( mid.x, mid.y, viewer.pick( mid.x, mid.y ) ) === id ) taps.name.push( id );
     }
@@ -639,7 +678,7 @@ async function checkAttachmentAndLevels( app, feature, test, evidence ) {
     // (an area landmark carries its own triangles; a point landmark such as the spine's L3 body has only its region)
     const given = item.tris ? item.tris[ level ] : null;
     const has = new Set( cut ? Array.from( cut.tris ) : [] );
-    const total = now ? now.shown.reduce( ( sum, record ) => sum + now.cuts.get( record.id ).tris.length, 0 ) : - 1;
+    const total = now ? now.shown.reduce( ( sum, record ) => { const c = now.cuts.get( record.id ); return sum + ( c.ribbon ? c.ribbon.count / 3 : c.tris.length + ( now.scraps.get( record.id )?.length || 0 ) / 3 ); }, 0 ) : - 1;   // (a fine band: its own triangles; a zone that others lie on: also what they leave of it)
     levels[ level ] = { region: cut?.tris.length, area: given ? given.length : 'point', attached: now?.mesh.parent === m, rebuilt: now !== previous,
       triangles: now ? now.mesh.geometry.getAttribute( 'position' ).count / 3 : 0, total, freed: viewer.level === startLevel && ! previous ? null : freed };
     test( 'regions: the overlay is rebuilt for ' + level + ' on that level\'s own mesh, the area keeps every triangle it was given', !! now && now.level === level

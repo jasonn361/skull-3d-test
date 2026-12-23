@@ -10,6 +10,7 @@ import { noteHand, over } from './notes_hand.mjs';
 import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import { rectusOpen } from './rectus_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
+import { PAIR, aged, look, make, ready as readyToTry } from './joined_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
 import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import fs from 'node:fs';
@@ -1313,6 +1314,19 @@ export const CHECKS = [
     },
   },
   {
+    // (joined_fn.mjs; joined_gate.mjs does the same by hand on an older build that still has both cards)
+    id: 'onecard', title: 'Two cards of one place became one: what was made on the card that went stands on the card that stays', orientations: [ 'portrait' ], query: '?section=' + PAIR.sec + '&lang=vi',
+    async run( t ) {
+      const p = t.page, url = p.url(), ok = ( c, what, more ) => { t.ok( c, what, more ); return !! c; };
+      await readyToTry( p );
+      const made = await make( ok, p, PAIR.now, [ [ 21, true ], [ 12, false ], [ 3, true ] ], 'on the card that went' );
+      await aged( p, url.replace( /\?.*$/, '' ) ); // now it is stored as the version with both cards left it
+      await p.goto( url ); await readyToTry( p );
+      made.push( ...await make( ok, p, PAIR.now, [ [ 20, true ], [ 12, true ], [ 1, false ] ], 'on the card that stays' ) );
+      await look( ok, p, made, { days: 6, tests: 2 }, ( name ) => t.shot( name ) ); // (days 21, 20, 12, 3, 1 and today)
+    },
+  },
+  {
     // (2026-12-23) A landmark can have an area on several parts: the left and the right hip bone, both bones of a suture, all
     // those round a hollow. The review looked for the right one's area alone, so a tap on the left ilium was marked wrong
     // unless it lay close to its pin. Here every area of every landmark a "tap it" question asks for gets a tap on the
@@ -1336,6 +1350,14 @@ export const CHECKS = [
                 if ( [ 0, 1, 2 ].some( ( i ) => cut.g[ n * 3 + i ] >= 0 ) ) continue;
                 const mid = new Place(); for ( const i of [ 0, 1, 2 ] ) mid.addScaledVector( new Place().fromBufferAttribute( at, cut.corners[ n * 3 + i ] ), 1 / 3 );
                 const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, face: cut.tris[ n ] };
+              }
+              if ( cut?.line ) {   // (a thin line or a dot: its place farthest from the pins, on the triangle of the bone under it)
+                for ( const { at: mid, n } of cut.line.ways.flat() ) { const far = Math.min( ...pins.map( ( x ) => x.distanceTo( mid ) ) ); if ( ! best || far > best.far ) best = { far, mid, n }; }
+                const ix = mesh.geometry.index, c = [ 0, 1, 2 ].map( () => new Place() ), mid = new Place();
+                for ( let k = 0, near = Infinity; best && k < ( ix || at ).count / 3; k ++ ) {
+                  c.forEach( ( q, i ) => q.fromBufferAttribute( at, ix ? ix.getX( k * 3 + i ) : k * 3 + i ) ); mid.copy( c[ 0 ] ).add( c[ 1 ] ).add( c[ 2 ] ).divideScalar( 3 );
+                  const far = mid.distanceTo( best.mid ); if ( far < near && c[ 1 ].sub( c[ 0 ] ).cross( c[ 2 ].sub( c[ 0 ] ) ).normalize().dot( best.n ) > 0.3 ) { near = far; best.face = k; }
+                }
               }
               if ( ! best ) continue;
               areas ++;
@@ -2181,7 +2203,12 @@ export const CHECKS = [
             const rec = f.regions.byId.get( e.id ), mesh = v.parts.get( e.part )?.mesh, xs = [];
             if ( rec && mesh ) {
               const cut = f.regions._cut( rec, v.level, mesh.geometry ), pos = mesh.geometry.getAttribute( 'position' );
-              if ( cut?.corners?.length ) cut.corners.forEach( ( c, i ) => { if ( cut.g[ i ] < 0 ) xs.push( pos.getX( c ) ); } );
+              // (as far as it is painted: on a light model the triangles are so large that an area may hold a single corner)
+              if ( cut?.corners?.length && ! e.curve ) cut.corners.forEach( ( c, i ) => {
+                const on = i % 3 === 2 ? i - 2 : i + 1, a = cut.g[ i ], b = cut.g[ on ], x = pos.getX( c );
+                if ( a < 0 ) xs.push( x );
+                if ( a < 0 !== b < 0 ) xs.push( x + ( pos.getX( cut.corners[ on ] ) - x ) * a / ( a - b ) );
+              } );
               else if ( cut?.ribbon ) for ( let i = 0; i < cut.ribbon.count; i ++ ) if ( cut.ribbon.G[ i ] < 0 ) xs.push( cut.ribbon.P[ i * 3 ] );
             }
             if ( ! xs.length && e.curve ) for ( const line of e.curve[ v.level ] || e.curve.full || [] ) for ( const q of line ) xs.push( q[ 0 ] );

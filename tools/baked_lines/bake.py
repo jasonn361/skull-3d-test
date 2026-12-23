@@ -31,6 +31,26 @@ def scanned_faces_ok(V, F, cfg):
     path, names = cfg['regions']; R = np.load(path)
     for n in names: ok[R[n]] = False
     return ok
+def scraps(V, F):
+    """Faces that are no surface: leftovers of a cut inside a bone, in the plane where its two mirrored halves were
+    joined (2026-12-23: 27 slivers in the xiphoid process, 83 in T8, one in L4). The corner between such a leftover
+    and the surface was drawn as a black line down the middle of a smooth bone. A leftover lies in the midplane and
+    ends in an open edge, or hangs on the surface by an edge of three or more faces; the true median face of a
+    paired bone (maxilla, nasal bone) does neither."""
+    flat = np.nonzero((np.abs(V[F][:, :, 0]) < 2e-5).all(1))[0]; out = np.zeros(len(F), bool)
+    if not len(flat): return out
+    E = {}; edges = lambda f: [(min(f[q], f[(q + 1) % 3]), max(f[q], f[(q + 1) % 3])) for q in range(3)]
+    for f in F:
+        for e in edges(f): E[e] = E.get(e, 0) + 1
+    mine = {}
+    for t in flat:
+        for e in edges(F[t]): mine.setdefault(e, []).append(t)
+    todo = [t for t in flat if any(E[e] != 2 for e in edges(F[t]))]; out[todo] = True
+    while todo:   # the rest of the same flat leftover
+        for e in edges(F[todo.pop()]):
+            for u in mine[e]:
+                if not out[u]: out[u] = True; todo.append(u)
+    return out
 def regions():
     """every ready or member region in the registry (index.html) with its own detailed model: (id, model, manifest)"""
     html = open('index.html').read(); i = html.index('"regions"'); a = html.rfind('{', 0, i); depth = 0
@@ -116,7 +136,7 @@ if __name__ == '__main__':
                 edges = creases(V, F, cfg['ridge'], cfg['valley'], cfg['min_run'], face_ok=scanned_faces_ok(V, F, cfg))
             else:
                 r, v = DEG.get(mat.get(pid, 'bone'), DEG['bone'])
-                edges = creases(V, F, r, v, MIN_RUN)
+                edges = creases(V, F[~scraps(V, F)], r, v, MIN_RUN)
             parts.append({'id': pid, 'edges': edges})
         # lines a region's own tool draws that are no crease of the mesh (2026-12-21: the tendinous intersections of
         # rectus abdominis, tools/trunk_muscles/intersections.py): models/<region>/extra_lines.json, same edge format

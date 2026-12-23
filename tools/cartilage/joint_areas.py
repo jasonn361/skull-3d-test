@@ -6,8 +6,6 @@ CARDS      A joint's card ("joint.ankle") colours on each of its bones the groun
            carry no sheet (the ribs' own cartilages) keep what they have.
 LANDMARKS  A landmark that names a joint surface of its bone, or the part of the bone that ends in one (the head of a rib),
            and the sheet on it.
-FOLLOW     Items of the pelvis page that tools/pelvis/build_pelvis.py makes from such a landmark; they are made again by
-           that tool's own rule. (Only they: what that tool writes besides has been worked on since.)
 
 Where a landmark is not simply the whole ground of its sheets:
   facing(sheet, bone, ...)      only the part that looks at these bones: of all the bones that the sheet's own bone meets
@@ -17,9 +15,6 @@ Where a landmark is not simply the whole ground of its sheets:
   touching(sheet, part, mm)     the sheet's ground, and the bone within so many mm of that part of the model (the first notch
                                 of the manubrium holds its rib's cartilage without a joint surface)
   grown(sheet, mm)              the ground and so much of the bone round it
-  ridge(sheet)                  the strip of bone between the two pieces of the sheet
-  stretch(sheet, sheet, a, b)   the bone all round from the one ground to the other, seen along the line between their
-                                middles: from a mm behind the first middle to b mm before the second
 """
 SIDES = ('r', 'l')
 CUN = ('medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform')
@@ -47,14 +42,6 @@ def touching(sheet, part, mm):
 
 def grown(sheet, mm):
     return {'sheets': (sheet,), 'grown': mm / 1000}
-
-
-def ridge(sheet):
-    return {'sheets': (sheet,), 'ridge': True}
-
-
-def stretch(first, second, a, b):
-    return {'sheets': (first, second), 'stretch': (a / 1000, b / 1000)}
 
 
 def ray(kind, i, hand=False):
@@ -136,8 +123,9 @@ CARDS = {
 ROOF, CREST = (-0.0480, 1.5812, 0.0055), (-0.0455, 1.5768, 0.0148)
 # the front and the back of the dens, where its two facets are
 FRONT, BACK = (0.0, 1.5449, -0.0033), (0.0, 1.5428, -0.0141)
-# the source's own spots for the heel bone's middle and anterior facet, which it marks as one surface with a waist
-MIDDLE, ANTERIOR = (-0.0662, 0.0558, -0.0324), (-0.0681, 0.0520, -0.0252)
+# the heel bone's middle and anterior facet, which the source marks as one surface with a waist: a place on either side of
+# the waist, straight across it. The middle one lies on the sustentaculum tali (Gray 1918; Wikipedia), which ends there.
+MIDDLE, ANTERIOR = (-0.0639, 0.0568, -0.0335), (-0.0688, 0.0554, -0.0304)
 
 LANDMARKS = {
     # --- leg and pelvis
@@ -167,7 +155,6 @@ LANDMARKS = {
     # --- skull
     'temporal_bone.mandibular_fossa': toward('mandibular_fossa', ROOF, CREST),
     'temporal_bone.articular_tubercle': toward('mandibular_fossa', CREST, ROOF),
-    'mandible.head': ('head_of_mandible',),
     'occipital_bone.condyle': ('occipital_condyle',),
     # --- spine
     'atlas.superior_articular_surface': ('superior_articular_surface_of_atlas',),
@@ -183,16 +170,12 @@ LANDMARKS = {
     **{f'{v}.superior_articular_facet': facing('zygapophysial', SPINE[SPINE.index(v) - 1]) for v in LOINS},
     **{f'{v}.inferior_articular_facet': facing('zygapophysial', SPINE[SPINE.index(v) + 1]) for v in LOINS},
     # --- ribs and breastbone. The head is the thick end that carries the two facets with the ridge between them, the
-    # tubercle the bump that carries the facet for the vertebra's transverse process and a rough part beside it, the neck
-    # what lies between the two (Gray 1918; TeachMeAnatomy, "The ribs"). The first, second, tenth, eleventh and twelfth rib
-    # have fewer landmarks.
+    # tubercle the bump that carries the facet for the vertebra's transverse process and a rough part beside it (Gray 1918;
+    # TeachMeAnatomy, "The ribs"); the ridge and the neck are painted by tools/landmark_levels/cage.py. The first, second,
+    # tenth, eleventh and twelfth rib have fewer landmarks.
     **{f'rib_{i}_{s}.head': grown('heads_of_ribs', 3.5) for i in range(1, 13) for s in SIDES},
     **{f'rib_{i}_{s}.tubercle': grown('tubercles_of_ribs', 3.0) for i in (1, *range(3, 10)) for s in SIDES},
-    **{f'rib_{i}_{s}.neck': stretch('heads_of_ribs', 'tubercles_of_ribs', 5.0, 5.0) for i in (1, *range(3, 10)) for s in SIDES},
     **{f'rib_{i}_{s}.articular_facets_of_head': ('heads_of_ribs',) for i in range(3, 10) for s in SIDES},
-    **{f'rib_{i}_{s}.crest_of_head': ridge('heads_of_ribs') for i in range(3, 10) for s in SIDES},
     'manubrium.costal_notches': touching('costal_notches', 'cartilage.costal_1', 0.6),
     'sternum_body.costal_notches': ('costal_notches',),
 }
-
-FOLLOW = ['pelvis.pubic_arch', 'pelvis.subpubic_angle', 'pelvis.pelvic_outlet']

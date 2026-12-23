@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 12692,
-   "vertices": 7211,
-   "bytes": 550668,
+   "triangles": 13594,
+   "vertices": 7662,
+   "bytes": 583144,
    "bbox": {
     "min": [
      -0.140406,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 35246,
-   "vertices": 19008,
-   "bytes": 1394076,
+   "triangles": 36650,
+   "vertices": 19710,
+   "bytes": 1444624,
    "bbox": {
     "min": [
      -0.140991,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 116466,
-   "vertices": 60584,
-   "bytes": 4376208,
+   "triangles": 122916,
+   "vertices": 63809,
+   "bytes": 4608408,
    "bbox": {
     "min": [
      -0.140919,
@@ -1046,26 +1046,26 @@
    "material": "muscle",
    "source_object": "Diaphragm",
    "triangles": {
-    "low": 620,
-    "medium": 2126,
-    "full": 7830
+    "low": 1522,
+    "medium": 3530,
+    "full": 14280
    },
    "bbox": {
     "min": [
-     -0.125284,
+     -0.125146,
      1.042213,
-     -0.066884
+     -0.066605
     ],
     "max": [
-     0.12461,
-     1.262163,
+     0.124393,
+     1.261998,
      0.100007
     ]
    },
    "center": [
-    -0.000337,
-    1.152188,
-    0.016561
+    -0.000377,
+    1.152106,
+    0.016701
    ],
    "no_lines": true
   },
@@ -1113,6 +1113,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/thorax_muscles/landmarks.json",
-  "count": 61
+  "count": 75
  }
 }

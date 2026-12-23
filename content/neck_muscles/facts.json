@@ -4200,6 +4200,105 @@
      "ref": "ykhoa-thanh-quan"
     }
    ]
+  },
+  {
+   "id": "f.cricothyroid.straight_part.identity",
+   "about": "muscle.cricothyroid.straight_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Phần thẳng đi từ sụn nhẫn gần như thẳng lên trên, đến bờ dưới mảnh sụn giáp.",
+    "en": "The straight part runs steeply up from the cricoid cartilage to the lower border of the lamina of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-cricothyroid-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.cricothyroid.oblique_part.identity",
+   "about": "muscle.cricothyroid.oblique_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhẫn giáp",
+    "en": "cricothyroid"
+   },
+   "text": {
+    "vi": "Phần chéo đi từ sụn nhẫn chếch ra sau và ra ngoài, đến sừng dưới sụn giáp.",
+    "en": "The oblique part runs back and outwards from the cricoid cartilage to the inferior horn of the thyroid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-cricothyroid-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.thyro_arytenoid.external_part.identity",
+   "about": "muscle.thyro_arytenoid.external_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Phần ngoài đi từ mặt trong góc sụn giáp ra sau đến mặt trước – ngoài sụn phễu.",
+    "en": "The external part runs from the inner surface of the angle of the thyroid cartilage back to the front and side of the arytenoid cartilage."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-thyroarytenoid-muscle"
+    },
+    {
+     "ref": "tma-larynx-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.thyro_arytenoid.thyro_epiglottic_part.identity",
+   "about": "muscle.thyro_arytenoid.thyro_epiglottic_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ giáp phễu",
+    "en": "thyro-arytenoid"
+   },
+   "text": {
+    "vi": "Cơ giáp nắp gồm các sợi đi từ mặt trong mảnh sụn giáp lên bờ sụn nắp thanh môn và nếp phễu nắp.",
+    "en": "The thyro-epiglottic part is made of fibres that run from the inner surface of the thyroid cartilage up to the edge of the epiglottis and the aryepiglottic fold."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-thyroarytenoid-muscle"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

@@ -24,10 +24,24 @@
       ]
      },
      {
-      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     },
+     {
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
       ]
      },
      {
@@ -46,13 +60,6 @@
      }
     ],
     "extra": [
-     {
-      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
-      "facts_in_text": [
-       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
-      ]
-     },
      {
       "vi": "Cơ ngực lớn được cấp máu bởi nhánh ngực của động mạch cùng vai – ngực.",
       "en": "Pectoralis major is supplied with blood by the pectoral branch of the thoracoacromial artery.",
@@ -2946,17 +2953,24 @@
    "text": {
     "core": [
      {
-      "vi": "Cơ ngực lớn bắt nguồn từ mặt trước của một phần ba trong xương đòn.",
-      "en": "Pectoralis major arises from the front of the inner third of the clavicle.",
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
       "facts_in_text": [
        "f.clavicle.pectoralis_major"
       ]
      },
      {
-      "vi": "Đầu ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức và sáu sụn sườn trên.",
-      "en": "The sternocostal head of pectoralis major arises from the front of the sternum and the upper six costal cartilages.",
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
       "facts_in_text": [
        "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     },
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
       ]
      }
     ],
@@ -2964,7 +2978,8 @@
    },
    "facts": [
     "f.clavicle.pectoralis_major",
-    "f.upper_limb_muscles.pectoralis_major.origin.1"
+    "f.upper_limb_muscles.pectoralis_major.origin.1",
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
    ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "relations"
@@ -3012,16 +3027,28 @@
     "shoulder"
    ],
    "names": {
-    "vi": "đầu đòn cơ ngực lớn",
-    "vi_alt": [],
+    "vi": "phần đòn cơ ngực lớn",
+    "vi_alt": [
+     "đầu đòn cơ ngực lớn"
+    ],
     "en": "clavicular head of pectoralis major",
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.",
+      "en": "The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3035,16 +3062,28 @@
     "shoulder"
    ],
    "names": {
-    "vi": "đầu ức sườn cơ ngực lớn",
-    "vi_alt": [],
+    "vi": "phần ức sườn cơ ngực lớn",
+    "vi_alt": [
+     "đầu ức sườn cơ ngực lớn"
+    ],
     "en": "sternocostal head of pectoralis major",
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.",
+      "en": "The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.1"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.1"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3064,10 +3103,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).",
+      "en": "The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).",
+      "facts_in_text": [
+       "f.upper_limb_muscles.pectoralis_major.origin.2"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.upper_limb_muscles.pectoralis_major.origin.2"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3367,10 +3416,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.",
+      "en": "The clavicular part arises from the outer third of the clavicle.",
+      "facts_in_text": [
+       "f.deltoid.clavicular_part.identity"
+      ]
+     },
+     {
+      "vi": "Phần này gấp cánh tay và xoay cánh tay vào trong.",
+      "en": "It flexes the arm and rotates it medially.",
+      "facts_in_text": [
+       "f.deltoid.clavicular_part.action"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.deltoid.clavicular_part.identity",
+    "f.deltoid.clavicular_part.action"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3390,10 +3457,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần cùng vai có nguyên ủy ở mỏm cùng vai.",
+      "en": "The acromial part arises from the acromion.",
+      "facts_in_text": [
+       "f.deltoid.acromial_part.identity"
+      ]
+     },
+     {
+      "vi": "Phần này dạng cánh tay.",
+      "en": "It abducts the arm.",
+      "facts_in_text": [
+       "f.deltoid.acromial_part.action"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.deltoid.acromial_part.identity",
+    "f.deltoid.acromial_part.action"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3413,10 +3498,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Phần gai vai có nguyên ủy ở gai vai.",
+      "en": "The spinal part arises from the spine of the scapula.",
+      "facts_in_text": [
+       "f.deltoid.spinal_part.identity"
+      ]
+     },
+     {
+      "vi": "Phần này duỗi cánh tay và xoay cánh tay ra ngoài.",
+      "en": "It extends the arm and rotates it laterally.",
+      "facts_in_text": [
+       "f.deltoid.spinal_part.action"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.deltoid.spinal_part.identity",
+    "f.deltoid.spinal_part.action"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3848,10 +3951,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu dài có nguyên ủy ở củ trên ổ chảo xương vai.",
+      "en": "The long head arises from the supraglenoid tubercle of the scapula.",
+      "facts_in_text": [
+       "f.biceps_brachii.long_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.biceps_brachii.long_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -3871,10 +3984,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu ngắn có nguyên ủy ở mỏm quạ xương vai.",
+      "en": "The short head arises from the coracoid process of the scapula.",
+      "facts_in_text": [
+       "f.biceps_brachii.short_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.biceps_brachii.short_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4100,10 +4223,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu dài có nguyên ủy ở củ dưới ổ chảo xương vai.",
+      "en": "The long head arises from the infraglenoid tubercle of the scapula.",
+      "facts_in_text": [
+       "f.triceps_brachii.long_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.triceps_brachii.long_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4123,10 +4256,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.",
+      "en": "The lateral head arises from the back of the humerus, above the radial groove.",
+      "facts_in_text": [
+       "f.triceps_brachii.lateral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.triceps_brachii.lateral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4146,10 +4289,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.",
+      "en": "The medial head arises from the back of the humerus, below the radial groove.",
+      "facts_in_text": [
+       "f.triceps_brachii.medial_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.triceps_brachii.medial_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4301,10 +4454,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.",
+      "en": "The humeral head arises from the medial epicondyle of the humerus.",
+      "facts_in_text": [
+       "f.pronator_teres.humeral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.pronator_teres.humeral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4324,10 +4487,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trụ có nguyên ủy ở mỏm vẹt xương trụ.",
+      "en": "The ulnar head arises from the coronoid process of the ulna.",
+      "facts_in_text": [
+       "f.pronator_teres.ulnar_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.pronator_teres.ulnar_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4553,10 +4726,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.",
+      "en": "The humeral head arises from the medial epicondyle of the humerus.",
+      "facts_in_text": [
+       "f.flexor_carpi_ulnaris.humeral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_carpi_ulnaris.humeral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4576,10 +4759,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trụ có nguyên ủy ở mỏm khuỷu và bờ sau xương trụ.",
+      "en": "The ulnar head arises from the olecranon and the posterior border of the ulna.",
+      "facts_in_text": [
+       "f.flexor_carpi_ulnaris.ulnar_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_carpi_ulnaris.ulnar_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4665,10 +4858,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay – trụ có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay và mỏm vẹt xương trụ.",
+      "en": "The humero-ulnar head arises from the medial epicondyle of the humerus and the coronoid process of the ulna.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.humero_ulnar_head.identity"
+      ]
+     },
+     {
+      "vi": "Thần kinh giữa và động mạch trụ đi giữa hai đầu của cơ này.",
+      "en": "The median nerve and the ulnar artery pass between the two heads of this muscle.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.humero_ulnar_head.between"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_digitorum_superficialis.humero_ulnar_head.identity",
+    "f.flexor_digitorum_superficialis.humero_ulnar_head.between"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -4688,10 +4899,28 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu quay có nguyên ủy ở phần trên bờ trước xương quay.",
+      "en": "The radial head arises from the upper part of the anterior border of the radius.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.radial_head.identity"
+      ]
+     },
+     {
+      "vi": "Thần kinh giữa và động mạch trụ đi giữa hai đầu của cơ này.",
+      "en": "The median nerve and the ulnar artery pass between the two heads of this muscle.",
+      "facts_in_text": [
+       "f.flexor_digitorum_superficialis.radial_head.between"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_digitorum_superficialis.radial_head.identity",
+    "f.flexor_digitorum_superficialis.radial_head.between"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5371,10 +5600,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu ngoài xương cánh tay.",
+      "en": "The humeral head arises from the lateral epicondyle of the humerus.",
+      "facts_in_text": [
+       "f.extensor_carpi_ulnaris.humeral_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.extensor_carpi_ulnaris.humeral_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5394,10 +5633,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu trụ có nguyên ủy ở bờ sau xương trụ.",
+      "en": "The ulnar head arises from the posterior border of the ulna.",
+      "facts_in_text": [
+       "f.extensor_carpi_ulnaris.ulnar_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.extensor_carpi_ulnaris.ulnar_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5813,10 +6062,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu nông có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
+      "en": "The superficial head arises from the flexor retinaculum and the tubercle of the trapezium.",
+      "facts_in_text": [
+       "f.flexor_pollicis_brevis.superficial_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_pollicis_brevis.superficial_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5836,10 +6095,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu sâu có nguyên ủy ở xương thê và xương cả.",
+      "en": "The deep head arises from the trapezoid and the capitate.",
+      "facts_in_text": [
+       "f.flexor_pollicis_brevis.deep_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.flexor_pollicis_brevis.deep_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -5991,10 +6260,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu chéo có nguyên ủy ở xương cả và nền xương bàn tay II, III.",
+      "en": "The oblique head arises from the capitate and the bases of the second and third metacarpals.",
+      "facts_in_text": [
+       "f.adductor_pollicis.oblique_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.adductor_pollicis.oblique_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },
@@ -6014,10 +6293,20 @@
     "vi_draft": false
    },
    "text": {
-    "core": [],
+    "core": [
+     {
+      "vi": "Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.",
+      "en": "The transverse head arises from the front of the third metacarpal.",
+      "facts_in_text": [
+       "f.adductor_pollicis.transverse_head.identity"
+      ]
+     }
+    ],
     "extra": []
    },
-   "facts": [],
+   "facts": [
+    "f.adductor_pollicis.transverse_head.identity"
+   ],
    "source": "made by tools/soft_landmarks/build.py",
    "found_by": "Z-Anatomy object"
   },

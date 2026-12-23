@@ -294,6 +294,7 @@ for p in report['parts']:
     if name not in SUBPARTS: continue
     objs = p['source_objects']
     assert len(objs) == len(SUBPARTS[name]), (p['id'], objs)
+    if name == 'trapezius': objs = objs[::-1]   # (the atlas gives its upper and lower part each other's names)
     sub[p['id']] = [{'id': f'muscle.{name}.{k}', 'en': en, 'vi': vi, 'source_object': o} for (k, vi, en), o in zip(SUBPARTS[name], objs)]
 write(f'content/{MID}/subparts.json', sub)
 print('subparts', len(sub))

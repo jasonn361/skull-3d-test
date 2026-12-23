@@ -909,6 +909,11 @@
 "ta": "A02.5.04.023",
 "ta_en": "adductor tubercle"
 },
+"femur.anterior_surface": {
+"la": "facies anterior",
+"ta": "A02.1.12.007",
+"ta_en": "anterior surface"
+},
 "femur.body": {
 "la": "corpus femoris",
 "ta": "A02.5.04.012",
@@ -944,6 +949,11 @@
 "ta": "A02.5.04.009",
 "ta_en": "intertrochanteric line"
 },
+"femur.lateral_border": {
+"la": "margo lateralis",
+"ta": "A02.4.01.013",
+"ta_en": "lateral border"
+},
 "femur.lateral_condyle": {
 "la": "condylus lateralis",
 "ta": "A02.5.04.024",
@@ -958,6 +968,11 @@
 "la": "linea supracondylaris lateralis",
 "ta": "A02.5.04.020",
 "ta_en": "lateral supracondylar line"
+},
+"femur.lateral_surface": {
+"la": "facies lateralis",
+"ta": "A02.1.14.002",
+"ta_en": "lateral surface"
 },
 "femur.lesser_trochanter": {
 "la": "trochanter minor",
@@ -979,6 +994,11 @@
 "ta": "A02.5.04.015",
 "ta_en": "medial lip"
 },
+"femur.medial_border": {
+"la": "margo medialis",
+"ta": "A02.4.01.012",
+"ta_en": "medial border"
+},
 "femur.medial_condyle": {
 "la": "condylus medialis",
 "ta": "A02.5.04.021",
@@ -993,6 +1013,11 @@
 "la": "linea supracondylaris medialis",
 "ta": "A02.5.04.019",
 "ta_en": "medial supracondylar line"
+},
+"femur.medial_surface": {
+"la": "facies medialis",
+"ta": "A02.4.06.010",
+"ta_en": "medial surface"
 },
 "femur.neck": {
 "la": "collum femoris",
@@ -1039,6 +1064,11 @@
 "ta": "A02.5.07.001",
 "ta_en": "fibula"
 },
+"fibula.anterior_border": {
+"la": "margo anterior",
+"ta": "A02.5.07.011",
+"ta_en": "anterior border"
+},
 "fibula.body": {
 "la": "corpus fibulae",
 "ta": "A02.5.07.006",
@@ -1059,6 +1089,11 @@
 "ta": "A02.5.07.014",
 "ta_en": "lateral malleolus"
 },
+"fibula.lateral_surface": {
+"la": "facies lateralis",
+"ta": "A02.5.07.007",
+"ta_en": "lateral surface"
+},
 "fibula.malleolar_articular_facet": {
 "la": "facies articularis malleoli lateralis",
 "ta": "A02.5.07.015",
@@ -1074,6 +1109,11 @@
 "ta": "A02.5.07.017",
 "ta_en": "malleolar groove"
 },
+"fibula.medial_surface": {
+"la": "facies medialis",
+"ta": "A02.5.07.008",
+"ta_en": "medial surface"
+},
 "fibula.neck": {
 "la": "collum fibulae",
 "ta": "A02.5.07.005",
@@ -1083,6 +1123,16 @@
 "la": "foramen nutricium",
 "ta": "A02.0.00.041",
 "ta_en": "nutrient foramen"
+},
+"fibula.posterior_border": {
+"la": "margo posterior",
+"ta": "A02.5.07.013",
+"ta_en": "posterior border"
+},
+"fibula.posterior_surface": {
+"la": "facies posterior",
+"ta": "A02.5.07.009",
+"ta_en": "posterior surface"
 },
 "foramen_lacerum": {
 "la": "foramen lacerum",
@@ -1628,6 +1678,11 @@
 "la": "articulatio incudostapedialis",
 "ta": "A15.3.02.051",
 "ta_en": "incudostapedial joint"
+},
+"joint.inferior_tibiofibular": {
+"la": "syndesmosis tibiofibularis",
+"ta": "A03.6.05.001",
+"ta_en": "tibiofibular syndesmosis"
 },
 "joint.intercarpal": {
 "la": "articulationes carpi",
@@ -5664,11 +5719,6 @@
 "ta": "A02.4.01.019",
 "ta_en": "glenoid cavity"
 },
-"scapula.glenoid_process": {
-"la": "angulus lateralis",
-"ta": "A02.4.01.017",
-"ta_en": "lateral angle"
-},
 "scapula.inferior_angle": {
 "la": "angulus inferior",
 "ta": "A02.4.01.016",
@@ -6483,6 +6533,11 @@
 "la": "margo anterior",
 "ta": "A02.4.06.012",
 "ta_en": "anterior border"
+},
+"ulna.anterior_surface": {
+"la": "facies anterior",
+"ta": "A02.4.06.008",
+"ta_en": "anterior surface"
 },
 "ulna.articular_circumference": {
 "la": "circumferentia articularis",
