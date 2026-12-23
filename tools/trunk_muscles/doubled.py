@@ -9,9 +9,10 @@
   longus colli       2,278 triangles of the close-up model (and their like on the light ones) lie twice in the same place: one
                      of the two goes.
 
-Semispinalis capitis itself is put right in two places: the atlas frays the upper border of the right one into slivers, so the right
-one is the left one mirrored (the two lay half a millimetre apart), and its back goes out by up to 0.9 mm where rectus
-capitis posterior major came through it (BUMP).
+Semispinalis capitis itself is put right in three places: the atlas frays the upper border of the right one into slivers, so the right
+one is the left one mirrored (the two lay half a millimetre apart); its back goes out by up to 0.9 mm where rectus capitis posterior
+major came through it (BUMP); and its five lower slips, which ran through longissimus, are made anew (capitis_slips.py). Under them the
+neck part gives way by a millimetre at the one height where it came through (PRESS).
 
 The strip: WAY is its middle line on the right side, found once as the widest way between its neighbours; from there it is moved
 into the middle of the room there is (centred) and every point of its skin stops CLEAR mm short of the nearest neighbour
@@ -19,7 +20,7 @@ into the middle of the room there is (centred) and every point of its skin stops
 trapezius along the nuchal ligament, which the atlas lays through semispinalis capitis (above y OVER only the back of the
 trapezius counts, SKIN mm of it). The left side is the right one mirrored.
 
-    /tmp/v/bin/python tools/trunk_muscles/doubled.py [--check]      (numpy, scipy, trimesh, embreex, fast_simplification)
+    /tmp/v/bin/python tools/trunk_muscles/doubled.py [--check]      (numpy, scipy, trimesh, embreex, fast_simplification, scikit-image)
 then  python -I tools/tendons/apply.py back_muscles --only semispinalis
       WORK=<any folder> python tools/soft_landmarks/build.py back_muscles --only muscle.spinalis_r,muscle.spinalis_l,muscle.semispinalis_r,muscle.semispinalis_l
       WORK=<any folder> python tools/soft_landmarks/build.py neck_muscles --only muscle.longus_colli_r,muscle.longus_colli_l
@@ -32,9 +33,11 @@ import numpy as np
 import trimesh
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter, gaussian_filter1d
+from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'tendons'))
+import capitis_slips as slips  # noqa: E402
 import intersections as IX  # noqa: E402
 import manual               # noqa: E402  (tools/tendons: the border of the short tendon on the occipital bone)
 from mesh_cuts import split  # noqa: E402
@@ -57,7 +60,9 @@ KEEP = {'full': (1, 1), 'medium': (3, 2), 'low': (6, 2)}    # the lines each lev
 TENDON = 1563.5          # mm: above this height both heads are tendon, on the occipital bone: the border of the tendon faces on the
                          # atlas' doubled body (the shape of semispinalis capitis it came from has no such faces: tools/tendons/manual.py)
 RAMP = 20.0              # mm each side of the border (tools/tendons/apply.py SOFT)
-SHADE = 1425.0           # mm: above it the shadow between spinalis and semispinalis is worked out again
+SHADE = {'spinalis': 1425.0, 'semispinalis': 1325.0}      # mm: above it the shadow between the two, and round the new slips, is worked out again
+PRESS, ROOM = (1388.0, 1422.0), 1.2        # mm: the heights where the neck part gives way under the new slips, and how far it may stand over them
+ROUND_ABOUT, REACH = ('longissimus', 'splenius_cervicis', 'splenius_capitis', 'iliocostalis'), 9.0     # whose shadow is new near the slips, and how near (mm)
 BUMP = 8.4, 1526.4, 10.0, 0.9              # mm: how far from the midline, height, reach, how far out
 
 
@@ -66,7 +71,7 @@ def unit(v):
 
 
 def pack(name, level='full'):
-    file = {BACK: 'muscles', NECK: 'muscles', 'vertebral_column_ligaments': 'ligaments'}.get(name, name)
+    file = {'vertebral_column_ligaments': 'ligaments'}.get(name, 'muscles' if name.endswith('_muscles') else name)
     return IX.parts_of(*IX.read_glb(os.path.join(ROOT, 'models', name, f'{file}_{level}.glb')))
 
 
@@ -194,6 +199,24 @@ def far(full, low):
     return {**out, 'indices': np.vstack([back[:a], d['indices'] + len(used), back[a:]])}, len(used)
 
 
+def lower_slips(strip_, belly):
+    """the new slips of semispinalis capitis at each level (mm, x outwards), and the ribbons they replace: spinalis with its new strip and
+    the belly as they stand now, the rest as it is stored"""
+    B, V = pack(BACK), {k: solid(d) for k, d in {**pack('vertebral_column'), **pack('thorax')}.items() if k in ('atlas', 'axis') or k.startswith('vertebra_') or (k.startswith('rib_') and not k.endswith('_l'))}
+    cover = [solid(strip_) if n == 'spinalis' else solid(B[f'muscle.{n}_r']) for n in slips.COVER]; others = [solid(B[f'muscle.{n}_r']) for n in ('multifidus', 'rotatores', 'intertransversarii', 'interspinales')]
+    a, b = run_of_head(belly); return slips.made(cover, [*others, solid(pack('thorax_muscles')['muscle.levatores_costarum_r'])], V, solid(belly, np.arange(a, b)))[0], solid(belly, np.arange(b, len(belly['indices'])))
+
+
+def with_slips(d, new, m, left):
+    """semispinalis with the slips m (mm, x outwards on its own side) in the place of the ribbons that stand behind its head part, and which
+    of its points are new or have moved (new: those that were already)"""
+    a, b = run_of_head(d); used, f = np.unique(np.asarray(d['indices']).reshape(-1, 3)[:b], return_inverse=True); f = f.reshape(-1, 3); n = len(used); side = np.array((1000, 1000, 1000) if left else (-1000, 1000, 1000), float)
+    x = np.asarray(d['POSITION'], float)[used] * side; neck = np.zeros(n, bool); neck[f[:a]] = True; i = np.flatnonzero(neck & (x[:, 1] > PRESS[0]) & (x[:, 1] < PRESS[1]))
+    q, _, k = trimesh.proximity.closest_point(m, x[i]); look = m.face_normals[k]; over = ((x[i] - q) * look).sum(1); at = (over > -0.3) & (over < ROOM) & (look[:, 2] < -0.3); x[i[at]] -= look[at] * (over[at] + 0.3)[:, None]
+    out = {c: np.vstack([np.asarray(d[c], float)[used], np.zeros((len(m.vertices), np.asarray(d[c]).shape[1]))]) for c in d if c != 'indices'}; out['POSITION'] = np.vstack([x, m.vertices]) / side; out['COLOR_0'][n:, 3] = 65535
+    moved = np.r_[np.asarray(new)[used], np.ones(len(m.vertices), bool)]; moved[i[at]] = True; return {**out, 'indices': np.vstack([f, (m.faces if left else m.faces[:, ::-1]) + n])}, moved
+
+
 def once(d):
     """a part without the block of triangles at its end that is the block before it over again; None when there is none"""
     f = np.asarray(d['indices']).reshape(-1, 3); t = np.sort(np.round(np.asarray(d['POSITION'], float)[f] * 1e5).astype(np.int64) @ np.array([1, 1 << 21, 1 << 42]), axis=1)
@@ -205,18 +228,22 @@ def once(d):
 
 
 def made():
-    ring, r, q = strip(); out = {}
+    ring, r, q = strip(); out, plain = {}, {}
     for level in LEVELS:
         P = pack(BACK, level); A = atlas(level); m = closed(light(ring, level))
         for s in 'rl':
             out[level, f'muscle.spinalis_{s}'] = joined(P[f'muscle.spinalis_{s}'], m, s == 'l'); by = f'muscle.semispinalis_{s}'
-            out[level, by] = far(out['full', by][0], A[by]) if level == 'low' else capitis(A, s)
-    return ring, r, q, out
+            d, new = far(plain['full', by][0], A[by]) if level == 'low' else capitis(A, s); plain[level, by] = d, np.arange(len(d['POSITION'])) >= new if np.ndim(new) == 0 else new
+        if level == 'full':
+            body, was = lower_slips(out['full', 'muscle.spinalis_r'][0], plain['full', 'muscle.semispinalis_r'][0])
+        for s in 'rl':
+            by = f'muscle.semispinalis_{s}'; out[level, by] = with_slips(*plain[level, by], body[level], s == 'l')
+    return ring, r, q, out, (was, body['full'])
 
 
 def areas():
     """the painted areas of the three parts of spinalis and of semispinalis: each is the run of triangles of its own body or bodies; its
-    name stands on its back, half way up"""
+    name stands in the middle of its back"""
     spec = importlib.util.spec_from_file_location('soft_build', os.path.join(HERE, '..', 'soft_landmarks', 'build.py')); SL = importlib.util.module_from_spec(spec); spec.loader.exec_module(SL)
     folder = f'models/{BACK}'; R = SL.read(f'{folder}/landmark_regions.json'); L = SL.read(f'{folder}/landmarks.json'); by = {l['id']: l for l in L['landmarks']}
     for part in [f'muscle.{n}_{s}' for n in ('spinalis', 'semispinalis') for s in 'rl']:
@@ -229,16 +256,21 @@ def areas():
                 f[level] = np.full(len(m['v']), 0.001); f[level][np.unique(m['f'][cut[level][k]:cut[level][k + 1]])] = -0.001
             mark, _ = SL.store(BACK, part, f, 0, SL.Z - 0.1); mark['c'] = R['marks'][lid]['c']
             v, n = mesh['full']['v'], mesh['full']['n'] / (np.linalg.norm(mesh['full']['n'], axis=1, keepdims=True) + 1e-12); own = f['full'] < 0; back = np.flatnonzero(own & (n[:, 2] < -0.9))
-            i = back[np.abs(v[back, 1] - np.median(v[own, 1])).argmin()]; mark['a'] = [[*SL.r5(v[i]), *[round(float(x), 3) for x in n[i]]]]; by[lid].update(p=SL.r5(v[i]), n=mark['a'][0][3:]); R['marks'][lid] = mark
+            t = mesh['full']['f'][cut['full'][k]:cut['full'][k + 1]]; c = v[t].mean(1); w = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]); size = np.linalg.norm(w, axis=1); at = np.flatnonzero(w[:, 2] < -0.7 * size)
+            at = at[np.argsort(c[at, 1])]; y = c[at, 1][np.searchsorted(np.cumsum(size[at]), size[at].sum() / 2)]; near = at[np.abs(c[at, 1] - y) < 0.008]; x = np.average(c[near, 0], weights=size[near])      # the middle of what is seen of it from behind
+            i = back[np.hypot(v[back, 0] - x, v[back, 1] - y).argmin()]; mark['a'] = [[*SL.r5(v[i]), *[round(float(x), 3) for x in n[i]]]]; by[lid].update(p=SL.r5(v[i]), n=mark['a'][0][3:]); R['marks'][lid] = mark
     SL.write_landmarks(L, f'{folder}/landmarks.json'); SL.write(R, f'{folder}/landmark_regions.json')
 
 
+def alike(a, b):
+    """the same points; or, for the slips, whose skin another version of a library may cut into other triangles, the same surface (mm)"""
+    if a['POSITION'].shape == b['POSITION'].shape and np.abs(a['POSITION'] - b['POSITION']).max() < 3e-6:
+        return True
+    a, b = solid(a), solid(b); return max(trimesh.proximity.closest_point(b, a.vertices)[1].max(), trimesh.proximity.closest_point(a, b.vertices)[1].max()) < 0.15
+
+
 def check(out):
-    bad = []
-    for (level, pid), (d, _) in out.items():
-        have = pack(BACK, level)[pid]
-        if have['POSITION'].shape != d['POSITION'].shape or np.abs(have['POSITION'] - d['POSITION']).max() > 3e-6:
-            bad.append(f'{level} {pid}')
+    bad = [f'{level} {pid}' for (level, pid), (d, _) in out.items() if not (alike if 'semispinalis' in pid else lambda a, b: a['POSITION'].shape == b['POSITION'].shape and np.abs(a['POSITION'] - b['POSITION']).max() < 3e-6)(pack(BACK, level)[pid], d)]
     bad += [f'{level} longus colli {s}' for level in LEVELS for s in 'rl' if once(pack(NECK, level)[f'muscle.longus_colli_{s}']) is not None]
     print('NO MUSCLE OF THE NECK DRAWN TWICE:', 'PASS' if not bad else 'FAIL (' + ', '.join(bad) + ': run the tool)'); sys.exit(1 if bad else 0)
 
@@ -259,11 +291,12 @@ def noted(folder, put, sizes):
 
 
 def main():
-    ring, r, q, out = made(); wide = np.linalg.norm(ring[:, 0] - ring[:, ROUND // 2], axis=1); thin = np.linalg.norm(ring[:, ROUND // 4] - ring[:, 3 * ROUND // 4], axis=1)
+    ring, r, q, out, slip = made(); wide = np.linalg.norm(ring[:, 0] - ring[:, ROUND // 2], axis=1); thin = np.linalg.norm(ring[:, ROUND // 4] - ring[:, 3 * ROUND // 4], axis=1)
     print(f'spinalis capitis: {np.linalg.norm(np.diff(ring.mean(1), axis=0), axis=1).sum():.0f} mm long, {np.median(wide):.1f} mm broad ({wide[3:-3].min():.1f} to {wide.max():.1f}), {np.median(thin):.1f} mm thick ({thin[3:-3].min():.1f} to {thin.max():.1f})')
+    print(f'semispinalis capitis: {len(slip[1].faces)} triangles of new slips for {len(slip[0].faces)} of the ribbons')
     if '--check' in sys.argv:
         check(out)
-    B = IX.bake_module()
+    B = IX.bake_module(); round_about = cKDTree(np.vstack([m.sample(6000, seed=1) for m in slip]))
     for folder in (BACK, NECK):
         put, sizes = {}, {}
         for level in LEVELS:
@@ -271,11 +304,16 @@ def main():
             if folder == BACK:
                 for s in 'rl':
                     pid, by = f'muscle.spinalis_{s}', f'muscle.semispinalis_{s}'; P[pid] = new[pid] = out[level, pid][0]; P[by] = new[by] = out[level, by][0]
+                new.update({f'muscle.{n}_{s}': P[f'muscle.{n}_{s}'] for n in ROUND_ABOUT for s in 'rl'})
                 was = {pid: {k: np.array(d[k]) for k in ('NORMAL', '_SNORMAL', '_AUX', 'COLOR_0')} for pid, d in new.items()}; shade(B, P, new, level)
-                for pid, d in new.items():      # what did not change keeps its looks; near the strip the shadow is new: the copy lay on semispinalis
-                    n = out[level, pid][1]; same = np.arange(n) if np.ndim(n) == 0 else np.flatnonzero(~n); far = same[d['POSITION'][same, 1] * 1000 < SHADE]
-                    for k, x in was[pid].items():
-                        i = far if k == '_AUX' else same; d[k] = np.array(d[k], float); d[k][i] = x[i]
+                for pid, d in new.items():      # what did not change keeps its looks; near the strip and the slips the shadow is new
+                    x = d['POSITION'] * 1000
+                    if (level, pid) in out:
+                        n = out[level, pid][1]; same = np.arange(n) if np.ndim(n) == 0 else np.flatnonzero(~n); far = same[x[same, 1] < SHADE[pid.split('.')[1][:-2]]]
+                    else:
+                        same = np.arange(len(x)); far = np.flatnonzero(round_about.query(x * ((-1, 1, 1) if pid.endswith('_r') else (1, 1, 1)))[0] > REACH)
+                    for k, old in was[pid].items():
+                        i = far if k == '_AUX' else same; d[k] = np.array(d[k], float); d[k][i] = old[i]
             else:
                 for s in 'rl':
                     pid = f'muscle.longus_colli_{s}'; d = once(P[pid])

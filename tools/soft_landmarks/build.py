@@ -721,8 +721,7 @@ lower_first = attach_names.lower_first
 # from where an area is best looked at (card id: that way, for the right side; the page opens a landmark facing the place its name
 # stands on), and, where the middle of a bent area is no good place for its name, the place (three more numbers, m). Without an
 # entry the name stands in the middle of the area, whichever way the muscle faces there
-LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.semispinalis.insertion': (0.0, 0.0, -1.0),
-        'muscle.latissimus_dorsi.origin': (0.0, 0.0, -1.0),
+LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.latissimus_dorsi.origin': (0.0, 0.0, -1.0),
         'muscle.pectoralis_major.origin': (0.35, 0.15, 0.9, -0.02, 1.32, 0.1), 'muscle.pectoralis_major.insertion': (-0.6, 0.0, 0.8),
         'muscle.pectoralis_major.clavicular_head': (-0.2, 0.0, 1.0), 'muscle.pectoralis_major.sternocostal_head': (-0.2, 0.0, 1.0),
         'muscle.pectoralis_major.abdominal_part': (-0.4, 0.0, 0.9)}
