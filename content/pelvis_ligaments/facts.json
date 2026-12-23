@@ -627,6 +627,230 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_sacrococcygeal.o",
+   "about": "lig.anterior_sacrococcygeal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng cùng – cụt trước",
+    "en": "anterior sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng cùng – cụt trước đi từ mặt chậu hông xương cùng, bắc qua khớp cùng – cụt, tới mặt trước xương cụt.",
+    "en": "Attachments: the anterior sacrococcygeal ligament runs from the pelvic surface of the sacrum, across the sacrococcygeal joint, to the front of the coccyx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "kh-sacrococcygeal-joint"
+    },
+    {
+     "ref": "els-anterior-sacrococcygeal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.anterior_sacrococcygeal.a",
+   "about": "lig.anterior_sacrococcygeal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng cùng – cụt trước",
+    "en": "anterior sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng là phần tiếp nối xuống dưới của dây chằng dọc trước và góp phần giữ xương cùng với xương cụt.",
+    "en": "Function: it continues the anterior longitudinal ligament downwards and helps hold the sacrum and the coccyx together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-anterior-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "tma-coccyx"
+    },
+    {
+     "ref": "kh-sacrococcygeal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.deep_posterior_sacrococcygeal.o",
+   "about": "lig.deep_posterior_sacrococcygeal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng cùng – cụt sau sâu",
+    "en": "deep posterior sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng cùng – cụt sau sâu đi từ mặt sau thân đốt sống cùng V tới mặt sau xương cụt, nằm dưới dây chằng cùng – cụt sau nông.",
+    "en": "Attachments: the deep posterior sacrococcygeal ligament runs from the back of the body of the fifth sacral vertebra to the back of the coccyx, under the superficial ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "els-deep-posterior-sacrococcygeal"
+    },
+    {
+     "ref": "kh-sacrococcygeal-joint"
+    },
+    {
+     "ref": "tma-coccyx"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.deep_posterior_sacrococcygeal.a",
+   "about": "lig.deep_posterior_sacrococcygeal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng cùng – cụt sau sâu",
+    "en": "deep posterior sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng tương ứng với dây chằng dọc sau của cột sống và góp phần giữ xương cùng với xương cụt.",
+    "en": "Function: it corresponds to the posterior longitudinal ligament of the spine and helps hold the sacrum and the coccyx together."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "els-deep-posterior-sacrococcygeal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.superficial_posterior_sacrococcygeal.o",
+   "about": "lig.superficial_posterior_sacrococcygeal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng cùng – cụt sau nông",
+    "en": "superficial posterior sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng cùng – cụt sau nông đi từ bờ khe cùng tới mặt sau xương cụt, phủ lên dây chằng cùng – cụt sau sâu.",
+    "en": "Attachments: the superficial posterior sacrococcygeal ligament runs from the edge of the sacral hiatus to the back of the coccyx, over the deep ligament."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "els-superficial-posterior-sacrococcygeal"
+    },
+    {
+     "ref": "kh-sacrococcygeal-joint"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.superficial_posterior_sacrococcygeal.a",
+   "about": "lig.superficial_posterior_sacrococcygeal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng cùng – cụt sau nông",
+    "en": "superficial posterior sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: dây chằng đóng kín đầu dưới ống cùng ở phía sau.",
+    "en": "Function: it closes the lower end of the sacral canal from behind."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-posterior-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "els-superficial-posterior-sacrococcygeal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_sacrococcygeal.o",
+   "about": "lig.lateral_sacrococcygeal",
+   "kind": "attachment",
+   "relation": "attachment",
+   "object": {
+    "vi": "dây chằng cùng – cụt bên",
+    "en": "lateral sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chỗ bám: dây chằng cùng – cụt bên đi từ góc dưới ngoài xương cùng tới mỏm ngang xương cụt, mỗi bên có một dây chằng.",
+    "en": "Attachments: the lateral sacrococcygeal ligament runs from the lower outer angle of the sacrum to the transverse process of the coccyx, one on each side."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lateral-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "kh-sacrococcygeal-joint"
+    },
+    {
+     "ref": "els-lateral-sacrococcygeal"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.l.lateral_sacrococcygeal.a",
+   "about": "lig.lateral_sacrococcygeal",
+   "kind": "function",
+   "relation": null,
+   "object": {
+    "vi": "dây chằng cùng – cụt bên",
+    "en": "lateral sacrococcygeal ligament"
+   },
+   "text": {
+    "vi": "Chức năng: cùng các dây chằng cùng – cụt khác, dây chằng giữ vững khớp; cùng với xương cùng và xương cụt, dây chằng giới hạn một lỗ cho nhánh trước của dây thần kinh cùng thứ năm đi qua.",
+    "en": "Function: with the other sacrococcygeal ligaments it steadies the joint; with the sacrum and the coccyx it closes an opening for the front branch of the fifth sacral nerve."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-lateral-sacrococcygeal-ligament"
+    },
+    {
+     "ref": "rp-coccyx"
+    },
+    {
+     "ref": "imaios-lateral-sacrococcygeal"
+    },
+    {
+     "ref": "kh-sacrococcygeal-joint"
+    }
+   ],
+   "neighbours": []
   }
  ]
 }

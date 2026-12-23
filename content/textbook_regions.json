@@ -43,17 +43,21 @@
    "layer": "ligament",
    "textbook": "the region's own chapter (VTT / Y Hà Nội) and TA98, as built",
    "parts": [
+    "lig.anterior_sacrococcygeal",
     "lig.anterior_sacroiliac",
+    "lig.deep_posterior_sacrococcygeal",
     "lig.iliolumbar",
     "lig.inferior_pubic",
     "lig.intercornual",
     "lig.interosseous_sacroiliac",
     "lig.interpubic_disc",
+    "lig.lateral_sacrococcygeal",
     "lig.obturator_membrane",
     "lig.posterior_sacroiliac",
     "lig.sacrococcygeal",
     "lig.sacrospinous",
     "lig.sacrotuberous",
+    "lig.superficial_posterior_sacrococcygeal",
     "lig.superior_pubic"
    ]
   },

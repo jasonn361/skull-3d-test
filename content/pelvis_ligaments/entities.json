@@ -112,6 +112,42 @@
    "vi_status": "draft"
   },
   {
+   "id": "lig.anterior_sacrococcygeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng – cụt trước",
+    "en": "anterior sacrococcygeal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.deep_posterior_sacrococcygeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng – cụt sau sâu",
+    "en": "deep posterior sacrococcygeal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.superficial_posterior_sacrococcygeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng – cụt sau nông",
+    "en": "superficial posterior sacrococcygeal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lig.lateral_sacrococcygeal",
+   "layer": "ligament",
+   "names": {
+    "vi": "dây chằng cùng – cụt bên",
+    "en": "lateral sacrococcygeal ligament"
+   },
+   "vi_status": "draft"
+  },
+  {
    "id": "lig.sacrotuberous",
    "layer": "ligament",
    "names": {
@@ -363,6 +399,17 @@
    "names": {
     "vi": "sừng cụt",
     "en": "coccygeal cornu"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.sacral_hiatus",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "khe cùng",
+    "en": "sacral hiatus"
    },
    "vi_status": "checked"
   }

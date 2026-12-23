@@ -1874,6 +1874,11 @@
 "ta": "A03.6.08.003",
 "ta_en": "anterior meniscofemoral ligament"
 },
+"lig.anterior_sacrococcygeal": {
+"la": "lig. sacrococcygeum anterius",
+"ta": "A03.2.08.004",
+"ta_en": "anterior sacrococcygeal ligament"
+},
 "lig.anterior_sacroiliac": {
 "la": "lig. sacroiliacum anterius",
 "ta": "A03.6.03.002",
@@ -1973,6 +1978,11 @@
 "la": "lig. cricotracheale",
 "ta": "A06.2.03.010",
 "ta_en": "cricotracheal ligament"
+},
+"lig.deep_posterior_sacrococcygeal": {
+"la": "lig. sacrococcygeum posterius profundum",
+"ta": "A03.2.08.003",
+"ta_en": "deep posterior sacrococcygeal ligament"
 },
 "lig.deep_transverse_metacarpal": {
 "la": "lig. metacarpale transversum profundum",
@@ -2203,6 +2213,11 @@
 "la": "retinaculum patellae laterale",
 "ta": "A03.6.08.017",
 "ta_en": "lateral patellar retinaculum"
+},
+"lig.lateral_sacrococcygeal": {
+"la": "lig. sacrococcygeum laterale",
+"ta": "A03.2.08.005",
+"ta_en": "lateral sacrococcygeal ligament"
 },
 "lig.lateral_talocalcaneal": {
 "la": "lig. talocalcaneum laterale",
@@ -2488,6 +2503,11 @@
 "la": "lig. stylomandibulare",
 "ta": "A03.1.07.008",
 "ta_en": "stylomandibular ligament"
+},
+"lig.superficial_posterior_sacrococcygeal": {
+"la": "lig. sacrococcygeum posterius superficiale",
+"ta": "A03.2.08.002",
+"ta_en": "superficial posterior sacrococcygeal ligament"
 },
 "lig.superior_costotransverse": {
 "la": "lig. costotransversarium superius",

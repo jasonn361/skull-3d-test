@@ -2120,5 +2120,29 @@
    "rib_12",
    "vertebra_l1"
   ]
+ },
+ "lig.anterior_sacrococcygeal": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
+ },
+ "lig.deep_posterior_sacrococcygeal": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
+ },
+ "lig.superficial_posterior_sacrococcygeal": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
+ },
+ "lig.lateral_sacrococcygeal": {
+  "attachments": [
+   "sacrum",
+   "coccyx"
+  ]
  }
 }

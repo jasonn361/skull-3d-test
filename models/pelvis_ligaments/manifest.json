@@ -14,8 +14,8 @@
  "bbox": {
   "min": [
    -0.086754,
-   0.81052,
-   -0.091867
+   0.810544,
+   -0.091913
   ],
   "max": [
    0.086823,
@@ -26,13 +26,13 @@
  "levels": {
   "low": {
    "file": "models/pelvis_ligaments/ligaments_low.glb",
-   "triangles": 4040,
-   "vertices": 2040,
-   "bytes": 195872,
+   "triangles": 4222,
+   "vertices": 2141,
+   "bytes": 212104,
    "bbox": {
     "min": [
      -0.086832,
-     0.810411,
+     0.810382,
      -0.092069
     ],
     "max": [
@@ -44,14 +44,14 @@
   },
   "medium": {
    "file": "models/pelvis_ligaments/ligaments_medium.glb",
-   "triangles": 8074,
-   "vertices": 4057,
-   "bytes": 357400,
+   "triangles": 8534,
+   "vertices": 4297,
+   "bytes": 384804,
    "bbox": {
     "min": [
      -0.086855,
-     0.810658,
-     -0.091857
+     0.810647,
+     -0.091913
     ],
     "max": [
      0.086799,
@@ -62,14 +62,14 @@
   },
   "full": {
    "file": "models/pelvis_ligaments/ligaments_full.glb",
-   "triangles": 14122,
-   "vertices": 7081,
-   "bytes": 599428,
+   "triangles": 14990,
+   "vertices": 7525,
+   "bytes": 643168,
    "bbox": {
     "min": [
      -0.086754,
-     0.81052,
-     -0.091867
+     0.810544,
+     -0.091913
     ],
     "max": [
      0.086823,
@@ -253,7 +253,7 @@
    "center": [
     0.036476,
     0.926424,
-    -0.070338
+    -0.070337
    ]
   },
   {
@@ -275,8 +275,8 @@
    "bbox": {
     "min": [
      -0.062241,
-     0.878686,
-     -0.091867
+     0.878718,
+     -0.091873
     ],
     "max": [
      -0.010727,
@@ -286,8 +286,8 @@
    },
    "center": [
     -0.036484,
-    0.926674,
-    -0.070297
+    0.926691,
+    -0.070299
    ]
   },
   {
@@ -303,25 +303,25 @@
    "source_object": "Sacrotuberous ligament.l",
    "triangles": {
     "low": 144,
-    "medium": 320,
-    "full": 572
+    "medium": 328,
+    "full": 560
    },
    "bbox": {
     "min": [
-     0.011448,
-     0.81052,
-     -0.07617
+     0.009449,
+     0.810544,
+     -0.080384
     ],
     "max": [
-     0.057366,
-     0.898844,
-     -0.051446
+     0.057397,
+     0.899131,
+     -0.051447
     ]
    },
    "center": [
-    0.034407,
-    0.854682,
-    -0.063808
+    0.033423,
+    0.854837,
+    -0.065915
    ]
   },
   {
@@ -336,26 +336,26 @@
    "material": "ligament",
    "source_object": "Sacrotuberous ligament.r",
    "triangles": {
-    "low": 144,
-    "medium": 332,
-    "full": 564
+    "low": 148,
+    "medium": 328,
+    "full": 572
    },
    "bbox": {
     "min": [
-     -0.059749,
-     0.811325,
-     -0.07225
+     -0.05738,
+     0.810546,
+     -0.080555
     ],
     "max": [
-     -0.009115,
-     0.893079,
-     -0.051004
+     -0.009455,
+     0.898827,
+     -0.051451
     ]
    },
    "center": [
-    -0.034432,
-    0.852202,
-    -0.061627
+    -0.033417,
+    0.854687,
+    -0.066003
    ]
   },
   {
@@ -370,26 +370,26 @@
    "material": "ligament",
    "source_object": "Sacrospinous ligament.l",
    "triangles": {
-    "low": 112,
-    "medium": 244,
-    "full": 412
+    "low": 108,
+    "medium": 240,
+    "full": 424
    },
    "bbox": {
     "min": [
-     0.009163,
-     0.865858,
-     -0.075264
+     0.009034,
+     0.853185,
+     -0.078643
     ],
     "max": [
-     0.043111,
-     0.909705,
-     -0.04888
+     0.043076,
+     0.909709,
+     -0.048856
     ]
    },
    "center": [
-    0.026137,
-    0.887781,
-    -0.062072
+    0.026055,
+    0.881447,
+    -0.063749
    ]
   },
   {
@@ -404,26 +404,26 @@
    "material": "ligament",
    "source_object": "Sacrospinous ligament.r",
    "triangles": {
-    "low": 108,
-    "medium": 236,
+    "low": 112,
+    "medium": 244,
     "full": 412
    },
    "bbox": {
     "min": [
-     -0.045646,
-     0.866484,
-     -0.070415
+     -0.043137,
+     0.853184,
+     -0.078332
     ],
     "max": [
-     -0.007926,
-     0.909274,
-     -0.050658
+     -0.009,
+     0.909654,
+     -0.048851
     ]
    },
    "center": [
-    -0.026786,
-    0.887879,
-    -0.060537
+    -0.026068,
+    0.881419,
+    -0.063592
    ]
   },
   {
@@ -648,20 +648,20 @@
    },
    "bbox": {
     "min": [
-     -0.0135,
-     0.815288,
-     0.009147
+     -0.013543,
+     0.815215,
+     0.009068
     ],
     "max": [
-     0.0135,
+     0.013542,
      0.83226,
      0.024716
     ]
    },
    "center": [
     0,
-    0.823774,
-    0.016932
+    0.823738,
+    0.016892
    ]
   },
   {
@@ -676,7 +676,7 @@
    "material": "ligament",
    "source_object": "Sacrococcygeal symphysis",
    "triangles": {
-    "low": 134,
+    "low": 116,
     "medium": 188,
     "full": 188
    },
@@ -765,6 +765,176 @@
     0.865257,
     -0.087244
    ]
+  },
+  {
+   "id": "lig.anterior_sacrococcygeal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Anterior sacrococcygeal ligament",
+   "vi": "Dây chằng cùng – cụt trước",
+   "color": "#5FA88A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Anterior sacrococcygeal ligament (built)",
+   "triangles": {
+    "low": 36,
+    "medium": 104,
+    "full": 200
+   },
+   "bbox": {
+    "min": [
+     -0.005774,
+     0.842849,
+     -0.075004
+    ],
+    "max": [
+     0.005789,
+     0.880093,
+     -0.070641
+    ]
+   },
+   "center": [
+    7e-06,
+    0.861471,
+    -0.072823
+   ]
+  },
+  {
+   "id": "lig.deep_posterior_sacrococcygeal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Deep posterior sacrococcygeal ligament",
+   "vi": "Dây chằng cùng – cụt sau sâu",
+   "color": "#4E9A7C",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Deep posterior sacrococcygeal ligament (built)",
+   "triangles": {
+    "low": 32,
+    "medium": 60,
+    "full": 124
+   },
+   "bbox": {
+    "min": [
+     -0.003605,
+     0.851192,
+     -0.086174
+    ],
+    "max": [
+     0.003601,
+     0.884052,
+     -0.081536
+    ]
+   },
+   "center": [
+    -2e-06,
+    0.867622,
+    -0.083855
+   ]
+  },
+  {
+   "id": "lig.superficial_posterior_sacrococcygeal",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "none",
+   "en": "Superficial posterior sacrococcygeal ligament",
+   "vi": "Dây chằng cùng – cụt sau nông",
+   "color": "#73B79A",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Superficial posterior sacrococcygeal ligament (built)",
+   "triangles": {
+    "low": 76,
+    "medium": 180,
+    "full": 340
+   },
+   "bbox": {
+    "min": [
+     -0.009305,
+     0.84539,
+     -0.091913
+    ],
+    "max": [
+     0.009303,
+     0.887502,
+     -0.082336
+    ]
+   },
+   "center": [
+    -1e-06,
+    0.866446,
+    -0.087125
+   ]
+  },
+  {
+   "id": "lig.lateral_sacrococcygeal_l",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "L",
+   "en": "Lateral sacrococcygeal ligament",
+   "vi": "Dây chằng cùng – cụt bên",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral sacrococcygeal ligament (built).l",
+   "triangles": {
+    "low": 32,
+    "medium": 52,
+    "full": 108
+   },
+   "bbox": {
+    "min": [
+     0.016301,
+     0.853234,
+     -0.077088
+    ],
+    "max": [
+     0.033673,
+     0.884096,
+     -0.066444
+    ]
+   },
+   "center": [
+    0.024987,
+    0.868665,
+    -0.071766
+   ]
+  },
+  {
+   "id": "lig.lateral_sacrococcygeal_r",
+   "class": "ligament",
+   "layer": "ligament",
+   "side": "R",
+   "en": "Lateral sacrococcygeal ligament",
+   "vi": "Dây chằng cùng – cụt bên",
+   "color": "#3F8C70",
+   "natural": "#C9D0D2",
+   "material": "ligament",
+   "source_object": "Lateral sacrococcygeal ligament (built).r",
+   "triangles": {
+    "low": 20,
+    "medium": 56,
+    "full": 88
+   },
+   "bbox": {
+    "min": [
+     -0.033933,
+     0.853185,
+     -0.077118
+    ],
+    "max": [
+     -0.016456,
+     0.883744,
+     -0.066171
+    ]
+   },
+   "center": [
+    -0.025194,
+    0.868465,
+    -0.071645
+   ]
   }
  ],
  "vertex_data": {
@@ -778,6 +948,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"3: Joints\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/pelvis_ligaments/landmarks.json",
-  "count": 35
+  "count": 49
  }
 }

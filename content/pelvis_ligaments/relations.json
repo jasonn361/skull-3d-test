@@ -162,6 +162,70 @@
    "b": "coccyx.coccygeal_cornu",
    "depth": "core",
    "fact": "f.l.intercornual.o"
+  },
+  {
+   "id": "r.l.anterior_sacrococcygeal.sacrum.pelvic_surface",
+   "type": "attaches_to",
+   "a": "lig.anterior_sacrococcygeal",
+   "b": "sacrum.pelvic_surface",
+   "depth": "core",
+   "fact": "f.l.anterior_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.anterior_sacrococcygeal.coccyx",
+   "type": "attaches_to",
+   "a": "lig.anterior_sacrococcygeal",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.l.anterior_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.deep_posterior_sacrococcygeal.sacrum",
+   "type": "attaches_to",
+   "a": "lig.deep_posterior_sacrococcygeal",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.l.deep_posterior_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.deep_posterior_sacrococcygeal.coccyx",
+   "type": "attaches_to",
+   "a": "lig.deep_posterior_sacrococcygeal",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.l.deep_posterior_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.superficial_posterior_sacrococcygeal.sacrum.sacral_hiatus",
+   "type": "attaches_to",
+   "a": "lig.superficial_posterior_sacrococcygeal",
+   "b": "sacrum.sacral_hiatus",
+   "depth": "core",
+   "fact": "f.l.superficial_posterior_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.superficial_posterior_sacrococcygeal.coccyx",
+   "type": "attaches_to",
+   "a": "lig.superficial_posterior_sacrococcygeal",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.l.superficial_posterior_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.lateral_sacrococcygeal.sacrum",
+   "type": "attaches_to",
+   "a": "lig.lateral_sacrococcygeal",
+   "b": "sacrum",
+   "depth": "core",
+   "fact": "f.l.lateral_sacrococcygeal.o"
+  },
+  {
+   "id": "r.l.lateral_sacrococcygeal.coccyx",
+   "type": "attaches_to",
+   "a": "lig.lateral_sacrococcygeal",
+   "b": "coccyx",
+   "depth": "core",
+   "fact": "f.l.lateral_sacrococcygeal.o"
   }
  ],
  "notes": []

@@ -13946,6 +13946,96 @@
    "licence": "terms only",
    "use": "cite",
    "lang": "la"
+  },
+  {
+   "id": "kh-sacrococcygeal-joint",
+   "title": "Sacrococcygeal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/sacrococcygeal-joint",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-anterior-sacrococcygeal",
+   "title": "Anterior sacrococcygeal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/anterior-sacrococcygeal-ligament/21473",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-deep-posterior-sacrococcygeal",
+   "title": "Deep posterior sacrococcygeal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/deep-posterior-sacrococcygeal-ligament/22479",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-superficial-posterior-sacrococcygeal",
+   "title": "Superficial posterior sacrococcygeal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/superficial-posterior-sacrococcygeal-ligament/23109",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "els-lateral-sacrococcygeal",
+   "title": "Lateral sacrococcygeal ligament (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/lateral-sacrococcygeal-ligament-left/18423",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "rp-coccyx",
+   "title": "Coccyx (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/coccyx",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "imaios-lateral-sacrococcygeal",
+   "title": "Lateral sacrococcygeal ligament (IMAIOS e-Anatomy)",
+   "publisher": "imaios",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/lateral-sacrococcygeal-ligament-1160208",
+   "lang": "en",
+   "use": "cite",
+   "licence": "not stated; read and cite only"
+  },
+  {
+   "id": "wp-anterior-sacrococcygeal-ligament",
+   "title": "Anterior sacrococcygeal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Anterior_sacrococcygeal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-posterior-sacrococcygeal-ligament",
+   "title": "Posterior sacrococcygeal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Posterior_sacrococcygeal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "wp-lateral-sacrococcygeal-ligament",
+   "title": "Lateral sacrococcygeal ligament (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_sacrococcygeal_ligament",
+   "lang": "en",
+   "use": "cite",
+   "licence": "CC BY-SA 4.0"
   }
  ]
 }

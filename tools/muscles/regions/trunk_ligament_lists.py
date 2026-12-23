@@ -45,4 +45,10 @@ PELVIS += [
     ('lig.sacrococcygeal', ['Sacrococcygeal symphysis']),
     ('lig.intercornual_r', ['Intercornual ligament.r']),
     ('lig.intercornual_l', ['Intercornual ligament.l']),
+    # shaped on the app's own sacrum and coccyx, the source atlas has none of them (tools/ligaments/sacrococcygeal.py)
+    ('lig.anterior_sacrococcygeal', ['Anterior sacrococcygeal ligament (built)']),
+    ('lig.deep_posterior_sacrococcygeal', ['Deep posterior sacrococcygeal ligament (built)']),
+    ('lig.superficial_posterior_sacrococcygeal', ['Superficial posterior sacrococcygeal ligament (built)']),
+    ('lig.lateral_sacrococcygeal_r', ['Lateral sacrococcygeal ligament (built).r']),
+    ('lig.lateral_sacrococcygeal_l', ['Lateral sacrococcygeal ligament (built).l']),
 ]

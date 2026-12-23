@@ -98,6 +98,38 @@
    "kh-pubic-symphysis",
    "tma-coccyx",
    "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.anterior_sacrococcygeal": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.deep_posterior_sacrococcygeal": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.superficial_posterior_sacrococcygeal": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
+  ],
+  "lig.lateral_sacrococcygeal": [
+   "tma-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "tma-pelvic-girdle",
+   "kh-pubic-symphysis",
+   "tma-coccyx",
+   "kh-joints-ligaments-vertebral-column"
   ]
  }
 }
