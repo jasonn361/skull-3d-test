@@ -1285,7 +1285,8 @@ def solve(S, A, D, say=print):
 
 # ------------------------------------------------------------------ onto the models' points
 def on_lines(V, lines, S):
-    """For each point of a part: the two stations of its line it lies between and how far along (i, j, t)."""
+    """For each point of a part: the two stations of its line it lies between, how far along (i, j, t), and how far off the
+    tube round them it is."""
     idx = np.concatenate([np.arange(l['first'], l['first'] + l['n']) for l in lines])
     _, k = cKDTree(S.X[idx]).query(V, k=min(6, len(idx)))
     k = idx[k.reshape(len(V), -1)]
@@ -1303,7 +1304,26 @@ def on_lines(V, lines, S):
             off = np.abs(np.linalg.norm(V - (S.X[a] + t[:, None] * ab), axis=1) - ((1 - t) * S.R[a] + t * S.R[b]))
             better = off < best[0]
             best = tuple(np.where(better, x, y) for x, y in zip((off, a, b, t), best))
-    return best[1], best[2], best[3]
+    return best[1], best[2], best[3], best[0]
+
+
+FIT = .8 * MM                 # a point of a detailed model lies at most so far off the tube round its line
+
+
+def fit(S, name, over):
+    """The lines have to be those of the models as they are now: a work folder may still hold those of an older build, and
+    another tool may have moved a part since (tools/sheets does, where it runs over a strap)."""
+    bad = []
+    for folder, stem in lib.layers_of(name):
+        for pid, d in lib.parts_of(os.path.join(lib.ROOT, 'models', folder, f'{stem}_full.glb')).items():
+            lines = S.of_part(folder, pid)
+            if not lines:
+                raise SystemExit(f'{pid} has no middle line in {lines_file(folder, over)}')
+            *_, off = on_lines(d['v'], lines, S)
+            if np.percentile(off, 99) > FIT:
+                bad.append(f'  {pid}: {np.percentile(off, 99) / MM:.1f} mm beside its line in {lines_file(folder, over)}')
+    if bad:
+        raise SystemExit('the models were not built with these lines, or something has moved them since:\n' + '\n'.join(bad) + '\nname the right lines with --lines FOLDER=WORK (the kept ones: tools/follow/lines)')
 
 
 EVERY = {'full': 1, 'medium': 2, 'low': 4}   # of a line's stations a level of detail keeps every so many (and its last): the light models' own rings stand 7 to 14 mm apart
@@ -1317,7 +1337,7 @@ def tube_of(S, lines, I, w, mean, bones, V, every, pid):
     keep = np.concatenate(keeps)
     first = np.cumsum(np.r_[0, counts[:-1]])
     sub = type('Kept', (), {'X': S.X[keep], 'R': S.R[keep], 'line': np.repeat(np.arange(len(lines)), counts), 'n': len(keep)})
-    a, b, t = on_lines(V, [{'first': int(f), 'n': int(c)} for f, c in zip(first, counts)], sub)
+    a, b, t, _ = on_lines(V, [{'first': int(f), 'n': int(c)} for f, c in zip(first, counts)], sub)
     lo, far = np.minimum(a, b), np.where(b > a, t, np.where(b < a, 1 - t, 0.0))
     end = np.isin(lo, first + np.array(counts) - 1)                  # (a point at the very end of a line: counted from the station before)
     lo, far = np.where(end, lo - 1, lo), np.where(end, 1.0, far)
@@ -1338,10 +1358,7 @@ def put(name, S, bones, I, w, mean, over, to=None, dry=False):
             path = os.path.join(lib.ROOT, 'models', folder, f'{stem}_{level}.glb')
             out = {}
             for pid, d in lib.parts_of(path).items():
-                lines = S.of_part(folder, pid)
-                if not lines:
-                    raise SystemExit(f'{pid} of {path} has no middle line in {lines_file(folder, over)}')
-                out[pid] = tube_of(S, lines, I, w, mean, bones, d['v'], EVERY[level], pid)
+                out[pid] = tube_of(S, S.of_part(folder, pid), I, w, mean, bones, d['v'], EVERY[level], pid)
             if to and not dry:
                 os.makedirs(os.path.join(to, folder), exist_ok=True)
                 path = shutil.copyfile(path, os.path.join(to, folder, os.path.basename(path)))
@@ -1375,6 +1392,7 @@ def main():
     os.makedirs(work, exist_ok=True)
     S = Stations(name, over)
     print(f'{name}: {len(S.lines)} lines of {len({(l["folder"], l["part"]) for l in S.lines})} parts, {S.n} stations')
+    fit(S, name, over)
     if args[1:] == ['stations']:
         json.dump({'places': np.round(S.X, 6).tolist()}, open(os.path.join(work, 'stations.json'), 'w'))
         print('->', os.path.join(work, 'stations.json'), '\nnext: node tools/follow/record.mjs URL', lib.SETS[name]['view'], work)
