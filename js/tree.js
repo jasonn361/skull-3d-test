@@ -624,9 +624,9 @@ export class PartsTree {
   // a selection opens the rows above its row (not remembered); scroll: bring the row into view
   reveal( id, scroll ) {
     if ( ! id || ! this.rows.has( id ) ) return;
-    const closed = this.ancestors( id ).filter( ( gid ) => ! this.isOpen( gid ) );
-    for ( const gid of this.ancestors( id ) ) this.autoOpen.add( gid );
-    if ( closed.length ) this._applyOpen();
+    const above = this.ancestors( id ), closed = !! this.filter || above.some( ( gid ) => ! this.isOpen( gid ) ); // (a search opens all by itself)
+    for ( const gid of above ) this.autoOpen.add( gid );
+    if ( closed ) this._applyOpen();
     if ( scroll ) this.scrollTo( id );
   }
 
