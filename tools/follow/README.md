@@ -15,7 +15,9 @@ After every new build of a nerve or vessel layer (a model that was built again h
 so), and when the muscles, content/joints.json, or how the app moves muscles (js/muscle_motion.js) have changed.
 
 A *set* is what lies in one bundle and is worked out together: `lower_limb` = the leg's vessels and nerves, `upper_limb`
-= the arm's (SETS in lib.py: its layers, the view the muscles are recorded in, the bones round it).
+= the arm's, `trunk` = the nerves between the ribs (SETS in lib.py: its layers, the view the muscles are recorded in, the
+bones round it). The commands below are the leg's; for another set its name and its view take their places, for the trunk
+`mix-vertebral_column-thorax-pelvis--bone-muscle` (under a minute each).
 
     PY=/tmp/bvenv/bin/python                                    # python with numpy and scipy
     $PY tools/follow/shares.py lower_limb stations              # the places along the lines
@@ -24,7 +26,7 @@ A *set* is what lies in one bundle and is worked out together: `lower_limb` = th
       mix-vertebral_column-thorax-pelvis-lower_limb--bone-muscle /tmp/follow_lower_limb
                                                                 # what the muscles there do in every movement (2 minutes)
     OMP_NUM_THREADS=3 $PY tools/follow/shares.py lower_limb     # the shares, into the models of all three levels (2 minutes)
-    $PY tools/follow/check.py                                   # must end FOLLOW: PASS (40 seconds)
+    $PY tools/follow/check.py                                   # every set that is built; must end FOLLOW: PASS (1 minute)
     NODE_PATH=$(npm root -g) node tests/motion_width.mjs \
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-nerve-vessel"         # MOTION WIDTH: PASS
     NODE_PATH=$(npm root -g) node tests/layers_move.mjs \
