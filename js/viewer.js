@@ -134,6 +134,10 @@ const SPREAD_OPEN = 0.07; // several layers on: how far the parts around the sel
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
 const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
+// ms from the end of a turn (the last finger lifts, a view is asked for) until the parts go aside for the new view; what
+// they do then is worked out meanwhile (_turnSoon). (Person, 2026-12-23: "a small delay so its not constantly updating",
+// "like 1 sec")
+const SPREAD_PAUSE = 1000;
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -493,6 +497,8 @@ export class Viewer {
       // she moved the view sideways (the target moved): the view stays where she put it, the
       // pivot no longer pulls it back to the selected part (until another part is selected)
       if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+      this._turnedAt = performance.now();
+      this._turnSoon();
     } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
     this.focusSide = null; // and the side found for it then (js/side.js): { id, theta, phi, study }
@@ -576,7 +582,12 @@ export class Viewer {
       // hand: she slid something since it was selected; seq counts events, selSeq: the
       // selection's; handAt: part -> seq of its last slide by hand; slideBase: part -> { to, seq },
       // every offset as it stood when that part left its place on its rails
-      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map() };
+      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map(),
+      // eye: the one the parts stand aside for (SpreadWorld.eyeOf); looked: { eye, seen } another one from which the
+      // selected part shows well enough as they stand (see _turnSoon)
+      eye: null, looked: null };
+    this._turn = null; // the spread's next step for a view that was turned, on its way (see _turnSoon)
+    this._turnedAt = - Infinity; // when the last turn ended (SPREAD_PAUSE)
     // the camera eases to keep the selected part and its arrows in view at the end of a spread
     // or a slide (keepInView; false: never, as some older test cases expect)
     this.keepView = true;
@@ -2004,6 +2015,7 @@ export class Viewer {
   _apartDrop() {
     const a = this._ap;
     if ( ! a.on || ! a.id ) return;
+    this._turnOff();
     a.was = a.id;
     a.id = null; a.rails = []; a.rail = { i: - 1, t: 0 }; a.rest = new THREE.Vector3();
     this.emit( 'apart', { on: true, id: null } );
@@ -2021,15 +2033,17 @@ export class Viewer {
   }
 
   // Aim the spread at the part id (null: back together), animated over ms from the offsets on
-  // screen, or at once. 'apart' ( { on, id } ) when either changed.
-  _apartAim( id, ms, keep = false ) {
-    const a = this._ap, on = !! id;
+  // screen, or at once. 'apart' ( { on, id } ) when either changed. planned: with the plan just made
+  // (_planLater), for the view it was made for: a turn meanwhile has its own time (_turnSoon).
+  _apartAim( id, ms, keep = false, planned = false ) {
+    const a = this._ap, on = !! id, W = on ? this._world( this._byKind ? this._spreadKind( id ) : null ) : null;
+    this._turnOff();
     if ( ! on && ! a.on ) {
       if ( ! a.anim && ! a.cur.size && a.u === 0 ) return; // nothing to put back
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
-    if ( on ) this._world( this._byKind ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
+    if ( on ) { W.sel = id; if ( ! planned ) W.look( this._endDir() ); } // (the others go aside for this view)
     if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
     // (while a large world's plan is on its way, 9.20.6 left everything as it was until it came: the other
     // layers stayed solid in front of the selected part and its blue outline for seconds. As before 9.20.6,
@@ -2042,6 +2056,7 @@ export class Viewer {
     else if ( on && keep && a.on ) a.to = this._apartNext( id );
     else if ( on ) { a.to = this._apartTargets( id ); this._apartFresh( id ); }
     else a.to = new Map();
+    if ( ! later ) { a.eye = on ? W.eye : null; a.looked = null; }
     if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); this._apartFresh( null ); }
     a.rail = { i: - 1, t: 0 };
     if ( on && a.back && a.backId === id ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
@@ -2068,6 +2083,7 @@ export class Viewer {
     this.emit( 'rails', this.railState );
     // (apartAround: the parts are in their places, or something else was asked for meanwhile)
     if ( this._apFree && ! later ) { const free = on && this._apFree === id && ! this.selected; this._apFree = null; if ( free ) this._apartDrop(); }
+    if ( planned ) this._turnSoon(); // (turned while the plan was made)
   }
 
   // (perf, 2026-12-19: one pick in the whole body with every layer froze the page for up to a minute.) The
@@ -2090,11 +2106,11 @@ export class Viewer {
         let miss = job.g || front ? [] : W.missing();
         while ( performance.now() - t < ( W.parts.size > PLAN_STEPS_FROM ? PLAN_SLICE_MS : PLAN_SLICE_FEW ) ) {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
-          // (the view turned meanwhile: the plan is made for the new one)
+          // (aimed again meanwhile, for another view, or other parts are drawn: the plan is made for that)
           if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
           if ( job.g.next().done ) {
             this._planJob = null;
-            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep );
+            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep, true );
             return;
           }
         }
@@ -2141,22 +2157,96 @@ export class Viewer {
 
   // The camera was turned to the selected part right after it was selected (a pick from the
   // list): the others go aside for that view, unless she has moved something by hand since.
-  // turned: she turned the model herself and it came to rest; the others go aside again only
-  // when they cover more than a little (seeAgain) of the selected part from there.
+  // turned: she turned the model herself; the others go aside again only when they cover more than
+  // a little (seeAgain) of the selected part from there (at once: the page goes by _turnSoon).
   _apartLook( turned = false ) {
-    const a = this._ap, W = this._ap.id ? this._world() : this._spreadWorld;
-    if ( ! a.on || ! a.id || a.hand || a.base || ! a.plan || ! a.plan.aside ) return;
-    // (a part just picked whose spread waits for its outline frame: the last part's spread is not made again for this view, perf)
-    if ( this.selected && a.id !== this.selected ) return;
-    const dir = this._eyeDir();
-    if ( turned ) {
-      if ( a.anim || this.tween ) return;
-      const pos = new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) );
-      if ( W.covered( a.id, dir, pos, ( k ) => { const m = this.parts.get( k ).mesh; return ! m || ! m.visible; } ) <= W.R.seeAgain + ( a.plan.over || 0 ) ) return;
-    }
-    if ( ! W.look( dir ) ) return;
-    const ms = a.anim ? a.anim.ms : this._apartMs( APART_MS );
-    this._apartAim( a.id, ms );
+    const a = this._ap;
+    if ( ! this._apartFollows() || ( turned && ( a.anim || this.tween ) ) ) return;
+    const W = this._world(), dir = this._endDir();
+    if ( W.eyeOf( dir, a.eye ) === a.eye || ( turned && W.covered( ...this._coverArgs( dir ) ) <= this._coverMost() ) ) return;
+    this._apartAim( a.id, a.anim ? a.anim.ms : this._apartMs( APART_MS ) );
+  }
+  // The spread is made again for another view: only around the part selected now (one just picked waits for its outline
+  // frame), or with none selected (apartAround), and while no part was moved by hand.
+  _apartFollows() {
+    const a = this._ap;
+    return !! ( a.on && a.id && ! a.hand && ! a.base && a.plan?.aside && ( ! this.selected || a.id === this.selected ) );
+  }
+  // what SpreadWorld.covered asks, for the parts as they stand spread; and how much of the selected part they may cover
+  _coverArgs( dir ) {
+    const a = this._ap;
+    return [ a.id, dir, new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) ), ( k ) => { const m = this.parts.get( k ).mesh; return ! m || ! m.visible; } ];
+  }
+  _coverMost() { return this._world().R.seeAgain + ( this._ap.plan.over || 0 ); }
+
+  // She turned the model, or asked for a view: where others cover the selected part from there, they go aside again,
+  // SPREAD_PAUSE after the turn's end. (Until 2026-12-23 the page waited for the rest, looked, planned and then moved
+  // them: up to four seconds after a flick with everything on, and once for every stop between two turns.)
+  // Where a turn ends is known as soon as the fingers let go (_endDir), so the look and the plan are made while the view
+  // still glides, in turns that leave the frames their time (_spareMs). The parts set off once, when the second is over,
+  // the plan is there and the view stands still to the eye. Another turn begins the second again; while a finger is on the
+  // model nothing is worked out and nothing sets off. Whatever aims the spread itself (another pick, "Put back", a Play)
+  // ends this (_apartAim). Called at the end of every turn, and at rest for what else changed the view.
+  // _turn: { id, eye: the view it is made for, seen: the parts drawn (_shownSeq), g: its steps, busy: a turn of them is on
+  // its way, go: they are done and the parts are to set off, timer }
+  _turnSoon() {
+    const a = this._ap;
+    if ( this.testing || this.suspended || ! this.level || ! this._apartFollows() ) { this._turnOff(); return; }
+    const W = this._world(), dir = this._endDir(), l = a.looked, t = this._turn, seen = this._shownSeq || 0;
+    if ( W.eyeOf( dir, a.eye ) === a.eye || ( l && l.seen === seen && W.eyeOf( dir, l.eye ) === l.eye ) ) { this._turnOff(); return; }
+    if ( t && t.id === a.id && t.seen === seen && W.eyeOf( dir, t.eye ) === t.eye ) { if ( t.go ) this._turnDue( t ); else this._turnNext( t ); return; }
+    this._turnOff();
+    this._turn = { id: a.id, eye: W.eyeOf( dir, null ), seen, g: null, busy: false, go: false, timer: 0 };
+    this._turn.g = this._turnSteps( this._turn, W, dir );
+    this._turnNext( this._turn );
+  }
+  _turnOff() { if ( this._turn ) { clearTimeout( this._turn.timer ); this._turn = null; } }
+  // still wanted: the same part is spread around, and the page shows the model
+  _turnHolds( t ) {
+    if ( this._turn !== t ) return false;
+    if ( ! this.testing && ! this.suspended && this.level && this._ap.id === t.id && t.seen === ( this._shownSeq || 0 ) && this._apartFollows() ) return true;
+    this._turnOff();
+    return false;
+  }
+  // its work as steps; true: the parts have to go aside for that view, and the plan is there
+  *_turnSteps( t, W, dir ) {
+    if ( ( yield* W.coveredSteps( ...this._coverArgs( dir ) ) ) <= this._coverMost() ) return false;
+    if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) { W.solid( k ); yield; } // (as _apartTargets has it)
+    W.look( dir ); t.eye = W.eye;
+    yield* W.plannedSteps( t.id );
+    return true;
+  }
+  // the next turn of its work: right after the next drawn frame, while frames are drawn; else now
+  _turnNext( t ) {
+    if ( t.busy ) return;
+    t.busy = true;
+    const work = () => { t.busy = false; this._turnWork( t ); };
+    if ( this._raf ) ( this._drawnQ ||= [] ).push( work ); else setTimeout( work, 0 );
+  }
+  get _fingerOn() { return !! this._held && ! this._held.end; }
+  _turnWork( t ) {
+    if ( ! this._turnHolds( t ) || t.go || this._fingerOn ) return;
+    const t0 = performance.now(), ms = this._raf ? this._spareMs() : PLAN_SLICE_MS;
+    try {
+      do {
+        const r = t.g.next();
+        if ( ! r.done ) continue;
+        if ( r.value ) { t.go = true; this._turnDue( t ); }
+        else { this._ap.looked = { eye: t.eye, seen: t.seen }; this._turnOff(); }
+        return;
+      } while ( performance.now() - t0 < ms );
+    } catch ( e ) { this._turnOff(); console.error( e ); return; }
+    this._turnNext( t );
+  }
+  // the parts set off, once it is time
+  _turnDue( t ) {
+    clearTimeout( t.timer );
+    if ( ! this._turnHolds( t ) || this._fingerOn ) return;
+    const left = this._turnedAt + SPREAD_PAUSE - performance.now();
+    if ( left > 5 || this._gliding ) { t.timer = setTimeout( () => this._turnDue( t ), left > 5 ? left : 30 ); return; }
+    // (the view stands elsewhere than foretold: once more, for where it stands)
+    if ( this._world().eyeOf( this._eyeDir(), t.eye ) !== t.eye ) { this._turnSoon(); return; }
+    this._apartAim( t.id, this._apartMs( APART_MS ) );
   }
 
   // one step of the animation (in the frame loop); false when it has ended
@@ -2772,7 +2862,7 @@ export class Viewer {
     clearTimeout( this._kivTimer );
     if ( ! this.keepView || this.testing || ! this.level ) return false;
     if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
-    if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    if ( this._gliding || this._ap.anim ) { this._kivSoon( 120 ); return false; }
     if ( this.placed && this.placed.part === this._ap.id ) { // (the view is on a landmark of it: that is what stays in view)
       const went = this.placed.follow( ms, true );
       if ( went !== null ) return went;
@@ -3289,6 +3379,9 @@ export class Viewer {
     }
     if ( ms <= 0 ) this._stepTween( Infinity );
     this.requestRender( true );
+    // (a flight that turns the view: a view button, a key)
+    if ( Math.hypot( dTheta * Math.sin( to.phi ), to.phi - s0.phi ) > 0.03 ) this._turnedAt = performance.now();
+    this._turnSoon();
   }
 
   _stepTween( now ) {
@@ -3612,7 +3705,7 @@ export class Viewer {
       if ( pulsing ) this._pulse.rested = true;
       if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
       this.emit( 'rest' );
-      this._apartLook( true );
+      this._turnSoon();
       this._learnAtRest();
     }
   };

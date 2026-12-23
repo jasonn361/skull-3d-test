@@ -214,6 +214,7 @@ export function touching( A, B ) {
 // in a view of several layers (rule front) a part is asked for its solid only when its box (the model's) comes this
 // near to what is asked about: a solid may reach a cube beyond that box, and two parts touch up to a cube apart
 const LAX = 0.01;
+const EYES_KEPT = 8; // the plans made for that many eyes before this one stay (_planFor)
 // two boxes ( { min, max } ) no further apart than d along any axis
 const nearBoxes = ( A, B, d ) => ! ( A.min[ 0 ] > B.max[ 0 ] + d || B.min[ 0 ] > A.max[ 0 ] + d || A.min[ 1 ] > B.max[ 1 ] + d || B.min[ 1 ] > A.max[ 1 ] + d || A.min[ 2 ] > B.max[ 2 ] + d || B.min[ 2 ] > A.max[ 2 ] + d );
 
@@ -415,6 +416,8 @@ export class SpreadWorld {
     }
     this._solid = new Map();
     this._plans = new Map();
+    this._shelf = new Map(); // key -> [ sel, plan ]: the plans of the part spread around, for the eyes before this one (_planFor)
+    this.sel = null;         // that part (the viewer tells)
     this._views = new Map(); // what a part shows to an eye (see _seen)
     this.eye = null; this._eyeKey = '';
     this.shown = null; this.shownKey = null;
@@ -477,7 +480,7 @@ export class SpreadWorld {
 
   solid( id ) {
     let s = this._solid.get( id );
-    if ( s === undefined ) { s = this.solidOf( id ) || null; if ( s ) { this._solid.set( id, s ); this._plans.clear(); this._hidden.clear(); this._hits.clear(); this._all = null; } }
+    if ( s === undefined ) { s = this.solidOf( id ) || null; if ( s ) { this._solid.set( id, s ); this._plans.clear(); this._shelf.clear(); this._hidden.clear(); this._hits.clear(); this._all = null; } }
     return s || null;
   }
 
@@ -489,18 +492,29 @@ export class SpreadWorld {
   // (shownKey: a view of several layers plans for the parts that are drawn, see _front; the viewer counts their changes)
   _planKey() { return JSON.stringify( RULES ) + JSON.stringify( this.over || null ) + ( this.R.aside > 0 || this.R.front > 0 ? this._eyeKey : '' ) + ( this.shownKey ? '|' + this.shownKey() : '' ); }
 
+  // The plans go with their key. Those of the part spread around (sel, set by the viewer) stay for the last few eyes: a view
+  // turned there and back, or the buttons Front, Back, Front, are planned once each.
+  _planFor( key ) {
+    if ( this._plansKey === key ) return;
+    const p = this._plans.get( this.sel ), was = this._shelf.get( key );
+    if ( p ) { this._shelf.delete( this._plansKey ); this._shelf.set( this._plansKey, [ this.sel, p ] ); }
+    for ( const k of this._shelf.keys() ) { if ( this._shelf.size <= EYES_KEPT ) break; this._shelf.delete( k ); }
+    this._plans = new Map( was ? [ was ] : [] );
+    this._hidden.clear(); this._hits.clear(); this._plansKey = key;
+  }
+
   // the plan around sel is kept already (planned hands it out at once)
-  ready( sel ) { return this._plansKey === this._planKey() && this._plans.has( sel ); }
+  ready( sel ) { const key = this._planKey(); return this._plansKey === key ? this._plans.has( sel ) : this._shelf.get( key )?.[ 0 ] === sel; }
 
   // planned as steps (see _aside); its value is the plan
   *plannedSteps( sel ) {
-    const key = this._planKey();
-    if ( this._plansKey !== key ) { this._plans.clear(); this._hidden.clear(); this._hits.clear(); this._plansKey = key; }
-    let p = this._plans.get( sel );
+    this._planFor( this._planKey() );
+    const kept = this._plans; // (another eye may be asked about before these steps have ended)
+    let p = kept.get( sel );
     if ( ! p && this.R.front > 0 ) {
       // (a view of several layers: made for this very eye, with the solids it needs; kept until another solid is made)
       p = yield* this._front( sel, this.eye || this.eyes[ 0 ] || [ 0, 0, 1 ] );
-      if ( this.solid( sel ) ) this._plans.set( sel, p );
+      if ( this.solid( sel ) ) kept.set( sel, p );
     } else if ( ! p && this.R.aside > 0 ) {
       // (a mirrored pair: one side is worked out, the other is its mirror image)
       const tw = ! this.oneSided && this.twin.get( sel ), other = tw && this.solid( tw ) && this.parts.get( sel ).c[ this.mid.axis ] < this.mid.at;
@@ -509,7 +523,7 @@ export class SpreadWorld {
       // does not: the other side's is right only from the mirror of it)
       const both = ! out && ( ! this.many || ! this.mid || Math.abs( eye[ this.mid.axis ] ) < 1e-6 );
       p = other ? this.mirrorPlan( yield* this._aside( tw, both ? eye : this.mirror( eye ) ) ) : yield* this._aside( sel, eye );
-      if ( this.solid( sel ) && ! this.missing().length ) { this._plans.set( sel, p ); if ( tw && this.solid( tw ) && both ) this._plans.set( tw, this.mirrorPlan( p ) ); }
+      if ( this.solid( sel ) && ! this.missing().length ) { kept.set( sel, p ); if ( tw && this.solid( tw ) && both ) kept.set( tw, this.mirrorPlan( p ) ); }
     } else if ( ! p ) {
       // A mirrored pair spreads as mirror images of each other: both sides are worked out on
       // their own (the small differences of the two meshes can send their neighbours different
@@ -525,9 +539,9 @@ export class SpreadWorld {
         const fa = far( a ), fb = far( b );
         const keepA = fa > fb + 1e-6 || ( Math.abs( fa - fb ) <= 1e-6 && this.parts.get( sel ).c[ this.mid.axis ] >= this.mid.at );
         p = keepA ? a : this.mirrorPlan( b );
-        if ( this.solid( tw ) && ! this.missing().length ) this._plans.set( tw, keepA ? this.mirrorPlan( a ) : b );
+        if ( this.solid( tw ) && ! this.missing().length ) kept.set( tw, keepA ? this.mirrorPlan( a ) : b );
       } else p = this.plan( sel );
-      if ( this.solid( sel ) && ! this.missing().length ) this._plans.set( sel, p );
+      if ( this.solid( sel ) && ! this.missing().length ) kept.set( sel, p );
     }
     return p;
   }
@@ -537,19 +551,24 @@ export class SpreadWorld {
   // (with several regions, and round the trunk, little goes and a rib may stand far in front of the selected part,
   // where a few degrees are centimetres: there the plan is made for the very direction, within two degrees)
   look( dir ) {
-    const u = dir && unit( dir );
-    if ( ! u ) return false;
-    if ( this.many || this.R.front > 0 ) {
-      if ( this.eye && dot( u, this.eye ) > 0.9994 ) return false;
-      if ( this.mid && Math.abs( u[ this.mid.axis ] ) < 0.035 ) u[ this.mid.axis ] = 0;
-      this.eye = unit( u ); this._eyeKey = this.eye.map( ( x ) => x.toFixed( 4 ) ).join();
-      return true;
-    }
-    const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) ), key = q.map( ( x ) => x.toFixed( 2 ) ).join();
-    if ( key === this._eyeKey ) return false;
-    this.eye = q; this._eyeKey = key;
+    const e = this.eyeOf( dir );
+    if ( ! e || e === this.eye ) return false;
+    this.eye = e; this._eyeKey = this._keyOf( e );
     return true;
   }
+  // The eye a plan for that direction is made for; `from` itself where it is no other one.
+  eyeOf( dir, from = this.eye ) {
+    const u = dir && unit( dir );
+    if ( ! u ) return from;
+    if ( this.many || this.R.front > 0 ) {
+      if ( from && dot( u, from ) > 0.9994 ) return from;
+      if ( this.mid && Math.abs( u[ this.mid.axis ] ) < 0.035 ) u[ this.mid.axis ] = 0;
+      return unit( u );
+    }
+    const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) );
+    return from && this._keyOf( q ) === this._keyOf( from ) ? from : q;
+  }
+  _keyOf( eye ) { return eye.map( ( x ) => x.toFixed( this.many || this.R.front > 0 ? 4 : 2 ) ).join(); }
 
   // What the parts ids show to the eye e: their surface cubes on a grid square to e, for every
   // square the depth of the cube nearest to the eye. axes: the grid's two directions.
@@ -596,7 +615,10 @@ export class SpreadWorld {
 
   // The share (0 to 1) of what the part sel shows to the eye that other parts cover, as they
   // stand (pos: id -> offset; skip( id ): a part that is not drawn).
-  covered( sel, dir, pos, skip = () => false ) {
+  covered( sel, dir, pos, skip ) { return run( this.coveredSteps( sel, dir, pos, skip ) ); }
+
+  // covered as steps, one for each part looked at; its value is the share
+  *coveredSteps( sel, dir, pos, skip = () => false ) {
     const e = unit( dir ), axes = this._axes( e ), c = this.R.seeCell, zero = [ 0, 0, 0 ], own = this._seen( [ sel ], e, axes ), over = new Set(), at = pos.get( sel ) || zero;
     // (a view of several layers: a part whose box, where it stands, is beside the selected part's picture or behind
     // it is not asked for its solid)
@@ -611,6 +633,7 @@ export class SpreadWorld {
       if ( lax && lax( k, sub( pos.get( k ) || zero, at ) ) ) continue;
       const v = sub( pos.get( k ) || zero, at ), P = this._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / c ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / c ), dd = dot( v, e );
       for ( let i = 0; i < P.n; i ++ ) { const d = own.m.get( P.q[ i ] + by ); if ( d !== undefined && P.d[ i ] + dd > d + 2 * VOX ) over.add( P.q[ i ] + by ); }
+      yield;
     }
     return own.n ? over.size / own.n : 0;
   }

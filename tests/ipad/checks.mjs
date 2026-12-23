@@ -57,7 +57,7 @@ async function openNotePage( t, kind ) {
 }
 
 // every flight, slide and spread has ended
-const zoomCalm = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 200 && n < 4; i ++ ) { await new Promise( ( r ) => setTimeout( r, 150 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; } } );
+const zoomCalm = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 200 && n < 4; i ++ ) { await new Promise( ( r ) => setTimeout( r, 150 ) ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._glide ? n + 1 : 0; } } );
 // Where the camera stands. out: how many of the model's points (where its parts stand, spread too; part: that part's alone)
 // lie outside the free part of the picture or are cut off at the back, of all; tall: their height on the screen
 const zoomState = ( p, part = null ) => p.evaluate( ( part ) => {
@@ -155,7 +155,7 @@ export const CHECKS = [
           if ( ! v.parts.has( id ) ) return false;
           app.pickFromList( id );
           const t0 = performance.now();
-          while ( ! ( v.selected === id && v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob && ! v._ap.anim && ! v.tween ) && performance.now() - t0 < 120000 ) await wait( 200 );
+          while ( ! ( v.selected === id && v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween ) && performance.now() - t0 < 120000 ) await wait( 200 );
           await wait( 1500 );
           return true;
         }, id );
@@ -466,7 +466,7 @@ export const CHECKS = [
             const on = performance.now() - t0;
             const faded = [ ...v.parts.values() ].filter( ( p ) => p.mesh?.visible && p.faded ).length;
             const rim = !! ( v.selected === id && v.selRim?.visible ), through = !! ( v.xray?.visible && v.xray.geometry === v.parts.get( id ).mesh.geometry );
-            while ( ! ( v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob ) && performance.now() - t0 < 60000 ) await wait( 100 );
+            while ( ! ( v._ap.on && v._ap.id === id && v._ap.plan && ! v._planJob && ! v._turn ) && performance.now() - t0 < 60000 ) await wait( 100 );
             const came = performance.now() - t0;
             await wait( 500 );
             const W = v._world(), to = new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) );
@@ -2886,7 +2886,7 @@ export const CHECKS = [
           const r = await page.evaluate( async ( sel ) => {
             const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
             if ( app.spreadReady ) await app.spreadReady;
-            const calm = async () => { let n = 0; for ( let i = 0; i < 300 && n < 4; i ++ ) { await wait( 200 ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
+            const calm = async () => { let n = 0; for ( let i = 0; i < 300 && n < 4; i ++ ) { await wait( 200 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
             await calm();
             // (each pick from the side the view opens with)
             if ( window.__from === undefined ) window.__from = v._direction(); else { v.flyTo( { ...window.__from, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 ); v.focusId = null; await calm(); }
@@ -2906,7 +2906,7 @@ export const CHECKS = [
       {
         const { ctx, page } = await t.open( '?section=mix-pelvis-lower_limb--bone&lang=en' );
         await L.dismissHints( page );
-        const dir = () => page.evaluate( async () => { const v = window.skullApp.viewer; let n = 0; for ( let i = 0; i < 200 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 200 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT ? n + 1 : 0; } return v._eyeDir(); } );
+        const dir = () => page.evaluate( async () => { const v = window.skullApp.viewer; let n = 0; for ( let i = 0; i < 200 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 200 ) ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT ? n + 1 : 0; } return v._eyeDir(); } );
         await page.evaluate( () => { const v = window.skullApp.viewer, d = v._direction(); v.flyTo( { theta: d.theta + 0.9, phi: d.phi - 0.2, radius: 1.2, target: v.controls.target.clone() }, 0 ); } );
         const a = await dir();
         await page.evaluate( () => window.skullApp.setPartsOpen( true ) ); await page.waitForTimeout( 700 );
@@ -2923,7 +2923,7 @@ export const CHECKS = [
       const { ctx, page: p } = await t.open( '?section=mix-thorax-upper_limb--bone' );
       await L.dismissHints( p );
       const still = async () => { await p.waitForFunction( () => window.skullApp?.viewer?.parts?.size > 0 && window.skullApp.viewer.level, null, { timeout: 240000 } );
-        await p.evaluate( async () => { const v = window.skullApp.viewer, t0 = performance.now(); let n = 0; while ( n < 4 && performance.now() - t0 < 120000 ) { await new Promise( ( ok ) => setTimeout( ok, 300 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._solidsBusy ? n + 1 : 0; } } ); };
+        await p.evaluate( async () => { const v = window.skullApp.viewer, t0 = performance.now(); let n = 0; while ( n < 4 && performance.now() - t0 < 120000 ) { await new Promise( ( ok ) => setTimeout( ok, 300 ) ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._solidsBusy ? n + 1 : 0; } } ); };
       const state = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( v._spreadKinds.size > 1 ? v._spreadKind( 'humerus_r' ) : null ), at = ( k ) => v._ap.to.get( k )?.toArray() || [ 0, 0, 0 ];
         const arm = [ 'radius_r', 'ulna_r', 'lunate_r', 'capitate_r', 'metacarpal_3_r', 'distal_phalanx_hand_5_r' ], d = ( a, b ) => 1000 * Math.hypot( ...at( a ).map( ( x, i ) => x - at( b )[ i ] ) );
         return { sec: window.skullApp.section.id, sel: v.selected, on: v.apart.on, humerus: Math.round( 1000 * Math.hypot( ...at( 'humerus_r' ) ) ), forearm: Math.round( 1000 * Math.hypot( ...at( 'ulna_r' ) ) ), handOff: Math.round( Math.max( ...arm.map( ( k ) => d( k, 'ulna_r' ) ) ) ), shoulder: Math.round( d( 'scapula_r', 'clavicle_r' ) ), parts: W.parts.size,
@@ -3011,7 +3011,7 @@ export const CHECKS = [
         const r = await page.evaluate( async ( sel ) => {
           const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
           v.select( sel ); await wait( 600 );
-          for ( let i = 0, n = 0; i < 300 && n < 4; i ++ ) { await wait( 150 ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; }
+          for ( let i = 0, n = 0; i < 300 && n < 4; i ++ ) { await wait( 150 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; }
           let far = 0, who = ''; for ( const [ id, p ] of v.parts ) { const o = v._apOff( id ); if ( ! p.mesh || ! o ) continue; const d = 1000 * o.length(); if ( d > far ) { far = d; who = id; } }
           const W = v._world(), to = new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) );
           return { on: v.apart.on, moved: v._ap.to.size, far, who, put: ! v._apOff( sel ) || v._apOff( sel ).length() < 1e-6, covered: Math.round( 100 * W.covered( sel, v._ap.plan?.eye || W.eye, to ) ), faded: [ ...v.parts.values() ].filter( ( q ) => q.mesh?.visible && q.faded ).length };
@@ -3031,7 +3031,7 @@ export const CHECKS = [
           out.push( { sel, longest: 0, ms: 0 } );
           if ( out.length === 1 ) seen.observe( { entryTypes: [ 'longtask' ] } );
           const t0 = performance.now(); window.skullApp.pickFromList( sel );
-          for ( let i = 0; i < 800 && ! ( v._ap.id === sel && v._ap.plan && ! v._planJob ); i ++ ) await wait( 25 );
+          for ( let i = 0; i < 800 && ! ( v._ap.id === sel && v._ap.plan && ! v._planJob && ! v._turn ); i ++ ) await wait( 25 );
           out[ out.length - 1 ].ms = Math.round( performance.now() - t0 ); await wait( 300 );
         }
         seen.disconnect(); v.renderer.render = render;
@@ -3130,7 +3130,7 @@ export const CHECKS = [
           for ( const sel of [ 'tooth_11', 'rib_5_r', 'muscle.biceps_brachii_r', 'nerve.median_r' ].filter( ( k ) => v.parts.has( k ) ) ) {
             v.setApart( false, 0 ); await wait( 300 );
             const t0 = performance.now(); app.pickFromList( sel );
-            for ( let i = 0; i < 2400 && ! ( v._ap.on && v._ap.id === sel && v._ap.plan && ! v._planJob && ! v._ap.anim ); i ++ ) await wait( 25 );
+            for ( let i = 0; i < 2400 && ! ( v._ap.on && v._ap.id === sel && v._ap.plan && ! v._planJob && ! v._turn && ! v._ap.anim ); i ++ ) await wait( 25 );
             const ms = Math.round( performance.now() - t0 ); await wait( 300 );
             const W = v._world(), to = new Map( [ ...v._ap.to ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) ), at = ( k ) => to.get( k ) || [ 0, 0, 0 ], home = W.homeOf( sel );
             const drawn = ( k ) => { const e = v.parts.get( k ).mesh.matrix.elements; return Math.hypot( e[ 12 ] - at( k )[ 0 ] * v._spreadK( k ), e[ 13 ] - at( k )[ 1 ] * v._spreadK( k ), e[ 14 ] - at( k )[ 2 ] * v._spreadK( k ) ); };
@@ -3148,7 +3148,7 @@ export const CHECKS = [
         t.ok( x.covered <= 20 && x.faded === 0, x.sel + ': it is seen (' + x.covered + '% of it covered, at most 20) and no layer is drawn see-through', JSON.stringify( x ) );
         if ( x.jaw !== null ) t.ok( x.jaw >= 4, x.sel + ': the lower jaw drops away from it (' + x.jaw + ' mm along the tooth\'s way out)', JSON.stringify( x ) );
       }
-      await p.evaluate( async () => { window.skullApp.pickFromList( 'rib_5_r' ); await new Promise( ( ok ) => setTimeout( ok, 600 ) ); const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 400 && n < 4; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 150 ) ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } } );
+      await p.evaluate( async () => { window.skullApp.pickFromList( 'rib_5_r' ); await new Promise( ( ok ) => setTimeout( ok, 600 ) ); const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 400 && n < 4; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 150 ) ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } } );
       await t.shot( 'spreadall-rib-5' );
     },
   },
@@ -3643,7 +3643,7 @@ export const CHECKS = [
       await p.evaluate( async () => { const app = window.skullApp, v = app.viewer; app.pickFromList( 'humerus_r' );
         // (the pick spreads by itself a moment later: waited for, then put back)
         const t0 = performance.now(), wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
-        while ( ! ( v.selected === 'humerus_r' && v._ap.on && ! v._planJob && ! v._ap.anim && ! v.tween ) && performance.now() - t0 < 120000 ) await wait( 200 );
+        while ( ! ( v.selected === 'humerus_r' && v._ap.on && ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween ) && performance.now() - t0 < 120000 ) await wait( 200 );
         await wait( 800 );
         v.setApart( false, 0 ); await wait( 300 ); v.parts.get( 'radius_r' ).hidden = true; v.applyVisibility(); v.emit( 'visibility' );
         const c = v.camera, g = v.controls.target; c.position.set( g.x + 0.5, g.y + 0.25, g.z - 0.45 ); c.lookAt( g ); v.controls.update(); v.requestRender( true ); } );
@@ -4028,7 +4028,7 @@ export const CHECKS = [
         const rows = await p.evaluate( async ( id ) => {
           const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
           v.renderer.render = () => {};   // (only the camera is read: no pictures drawn)
-          const settle = async () => { await wait( 700 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } };
+          const settle = async () => { await wait( 700 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn ? n + 1 : 0; } };
           const side = () => v.camera.position.clone().sub( v.controls.target ).normalize();
           app.pickFromList( id ); await settle();
           const c = v.controls.target, r = v.camera.position.distanceTo( c );
@@ -4071,7 +4071,7 @@ export const CHECKS = [
         const r = await p.evaluate( async ( [ ids, stays, left ] ) => {
           const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
           v.renderer.render = () => {};   // (only the camera is read: no pictures drawn)
-          const settle = async () => { await wait( 500 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } };
+          const settle = async () => { await wait( 500 ); for ( let w = 0, n = 0; w < 60 && n < 3; w ++ ) { await wait( 120 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn ? n + 1 : 0; } };
           const drawn = ( id, part ) => part.mesh?.visible && ! part.aux, V = v.center.constructor;
           const sides = []; for ( const y of [ - 0.3, 0.1, 0.6 ] ) for ( let k = 0; k < 12; k ++ ) sides.push( new V( Math.sin( k * Math.PI / 6 ), y, Math.cos( k * Math.PI / 6 ) ) );
           // what shows of a part from a side, as a share of what shows from its best one; open: whether it can be seen from outside at all
@@ -4098,7 +4098,7 @@ export const CHECKS = [
         for ( const [ id, turned ] of r.turned ) t.ok( turned <= 1, name + ': ' + id + ' keeps its usual side (' + turned + ' degrees from it)' );
         if ( r.n ) t.ok( r.poor.length <= 0.08 * r.n, name + ': of ' + r.n + ' parts that can be seen from outside, ' + r.poor.length + ' would be looked at from a side that shows less than a third of what their best one does (at most 8%)', r.poor.slice( 0, 8 ).join( ', ' ) );
         if ( again ) {
-          const eye = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let w = 0, n = 0; w < 80 && n < 3; w ++ ) { await new Promise( ( ok ) => setTimeout( ok, 120 ) ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob ? n + 1 : 0; } return v._eyeDir(); } );
+          const eye = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let w = 0, n = 0; w < 80 && n < 3; w ++ ) { await new Promise( ( ok ) => setTimeout( ok, 120 ) ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn ? n + 1 : 0; } return v._eyeDir(); } );
           await p.evaluate( ( id ) => window.skullApp.pickFromList( id ), again ); await p.waitForTimeout( 500 );
           const a = await eye();
           await p.evaluate( () => document.querySelector( '#layer-bar .layer-bar-chip[data-layer="muscle"]' ).click() ); await p.waitForTimeout( 800 );
@@ -4125,7 +4125,7 @@ export const CHECKS = [
         const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), { look } = await import( new URL( 'js/play_view.js', location.href ).href );
         if ( app.spreadReady ) await app.spreadReady;
         v.renderer.render = () => {}; // (only the camera and the places are read: no pictures drawn)
-        const calm = async () => { let n = 0; for ( let i = 0; i < 600 && n < 3; i ++ ) { await wait( 100 ); n = ! v._planJob && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._focusWait && ! v._drawnQ?.length ? n + 1 : 0; } };
+        const calm = async () => { let n = 0; for ( let i = 0; i < 600 && n < 3; i ++ ) { await wait( 100 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._focusWait && ! v._drawnQ?.length ? n + 1 : 0; } };
         const V = v.center.constructor, drawn = ( id, part ) => part.mesh?.visible && ! part.aux, deg = ( a, b ) => Math.round( Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) ) * 180 / Math.PI );
         const at = () => [ ...v.camera.position.toArray(), ...v.controls.target.toArray() ].map( ( x ) => x.toFixed( 4 ) ).join();
         const from = async ( theta ) => { v.setApart( false, 0 ); v.select( null ); await wait( 50 ); await calm(); v.flyTo( { theta, phi: 1.4, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 ); v.focusId = null; await wait( 50 ); await calm(); return v._eyeDir(); };
@@ -4173,6 +4173,105 @@ export const CHECKS = [
       t.ok( r.off.none[ 0 ] && r.off.none[ 1 ] === null, 'let go right after the pick: the view stays', JSON.stringify( r.off.none ) );
       t.ok( r.off.button[ 0 ] > 0.9 && r.off.button[ 1 ] === null, 'a view button right after the pick: that view', JSON.stringify( r.off.button ) );
       t.ok( r.n >= 12 && r.poor.length <= 0.1 * r.n, 'of ' + r.n + ' parts of every region and layer that can be seen from outside, ' + r.poor.length + ' would be looked at from a side where others hide them (less than a third of what their best side shows, and less than three fifths of their picture; at most 10%; the view turns for ' + r.turned + ')', r.poor.join( ', ' ) );
+      await p.evaluate( () => { delete window.skullApp.viewer.renderer.render; } );
+    },
+  },
+  {
+    // (person, 2026-12-23: "when swtiching angles the spread takes a bit to update", "allow a small delay so its not
+    // constantly updating", "Like 1 sec") The parts set off once, a second after the last finger lifted or a view was asked
+    // for, with the plan worked out by then. No second movement, no jump, nothing while a finger is on the model, and nothing
+    // at all once the spread was put back or a Play began.
+    id: 'spreadturn', title: 'After a turn the parts in the way go aside once, a second later', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const p = t.page, id = 'muscle.vastus_medialis_r';
+      await L.dismissHints( p );
+      await p.evaluate( async ( id ) => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), now = () => performance.now();
+        if ( app.spreadReady ) await app.spreadReady;
+        v.renderer.render = () => {}; // (only places and times are read: no pictures drawn)
+        const angle = ( a, b ) => Math.acos( Math.min( 1, a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ] ) ) * 180 / Math.PI;
+        const calm = async ( least = 3 ) => { let n = 0; for ( let i = 0; i < 300 && n < least; i ++ ) { await wait( 100 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._restTimer && ! v._glide ? n + 1 : 0; } };
+        // where every part is drawn (mm from its home), and how far it went to get there
+        const places = () => new Map( [ ...v.parts ].filter( ( [ , q ] ) => q.mesh ).map( ( [ k, q ] ) => [ k, [ 12, 13, 14 ].map( ( i ) => 1000 * q.mesh.matrix.elements[ i ] ) ] ) );
+        const far = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] );
+        let log = [], way = new Map(), at = null, stops = [];
+        v.controls.addEventListener( 'start', () => log.push( { k: 'down', t: now() } ) );
+        v.controls.addEventListener( 'end', () => log.push( { k: 'up', t: now() } ) );
+        const aim = v._apartAim, show = v._apartShow;
+        v._apartAim = function ( to, ...a ) { const was = this._ap.anim; if ( at ) stops.push( at ); aim.call( this, to, ...a ); if ( this._ap.anim !== was && ! this._planJob ) log.push( { k: to ? 'go' : 'home', t: now(), eye: this._eyeDir(), over: over() } ); };
+        v._apartShow = function ( ...a ) { show.apply( this, a ); const n = places(); if ( at ) for ( const [ k, x ] of n ) way.set( k, ( way.get( k ) || 0 ) + far( x, at.get( k ) || x ) ); at = n; };
+        // the share of the picked part the others cover from where the view is, as they stand (js/spread.js)
+        const over = () => { const a = v._ap; return a.on && a.id ? + v._world().covered( a.id, v._eyeDir(), new Map( [ ...a.cur ].map( ( [ k, x ] ) => [ k, x.toArray() ] ) ) ).toFixed( 3 ) : null; };
+        const T = window.__turn = { calm, over,
+          mark: () => log.push( { k: 'up', t: now() } ),   // (a button counts as the end of a turn)
+          // the muscle picked as seen from in front, the others spread around it; now: the page does not wait for them
+          async begin( now = false ) {
+            v.setApart( false, 0 ); v.select( null ); await calm( 2 );
+            v.flyTo( { theta: - 0.5, phi: 1.4, radius: v.fitDistance() * 0.95, target: v.homeTarget() }, 0 ); await calm( 2 );
+            const zero = () => { log = []; way = new Map(); at = places(); stops = []; };
+            if ( now ) { v._world()._plans.clear(); v._world()._shelf.clear(); zero(); v.select( id ); return true; }
+            v.select( id ); await wait( 100 ); await calm(); zero(); return v._ap.on && v._ap.id === id;
+          },
+          async read( still = true ) {
+            if ( still ) await calm();
+            const ups = log.filter( ( x ) => x.k === 'up' ), last = ups[ ups.length - 1 ], a = v._ap, end = places();
+            // each part's way against the straight lines from stop to stop
+            let more = 0; const line = [ ...stops, end ]; for ( const [ k, w ] of way ) { let sum = 0; for ( let i = 1; i < line.length; i ++ ) sum += far( line[ i ].get( k ), line[ i - 1 ].get( k ) ); more = Math.max( more, w - sum ); }
+            const W = a.id ? v._world() : null; let same = null;
+            if ( W && a.plan ) { W._plans.clear(); W._shelf.clear(); const q = W.planned( a.id ); same = q.to.size === a.to.size && [ ...q.to ].every( ( [ k, x ] ) => a.to.has( k ) && far( x, a.to.get( k ).toArray() ) < 1e-9 ); }
+            return { gos: log.filter( ( x ) => x.k === 'go' ).map( ( x ) => Math.round( x.t - last.t ) ), from: log.filter( ( x ) => x.k === 'go' ).map( ( x ) => x.over ), standing: log.filter( ( x ) => x.k === 'go' ).map( ( x ) => + angle( x.eye, v._eyeDir() ).toFixed( 2 ) ),
+              ups: ups.map( ( x ) => Math.round( x.t - last.t ) ), more: + more.toFixed( 2 ), over: over(), allowed: a.plan ? + ( v._world().R.seeAgain + ( a.plan.over || 0 ) ).toFixed( 3 ) : null, on: a.on, same, off: [ ...end.values() ].filter( ( x ) => Math.hypot( ...x ) > 0.001 ).length };
+          },
+        };
+        await T.calm();
+      }, id );
+      const box = await p.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return { x: ( r.left + n.left + r.right - n.right ) / 2, y: r.top + n.top + ( r.height - n.top - n.bottom ) * 0.35 }; } );
+      const swipe = ( dx, hold = 0 ) => L.fingerPath( p, L.line( box.x - dx / 2, box.y, box.x + dx / 2, box.y, 14 ), 16, hold );
+      const begin = () => p.evaluate( () => window.__turn.begin() ), read = ( still ) => p.evaluate( ( still ) => window.__turn.read( still ), still );
+      const second = ( ms ) => ms >= 950 && ms <= 1600, J = JSON.stringify;
+      // turned slowly, the finger stops and lifts
+      t.ok( await begin(), 'the parts spread around the picked muscle' );
+      await swipe( 190, 200 ); let r = await read();
+      t.ok( r.gos.length === 1 && second( r.gos[ 0 ] ), 'a turn: the parts set off once, about a second after the finger lifts (' + r.gos.join( ', ' ) + ' ms)', J( r ) );
+      t.ok( r.from[ 0 ] > r.allowed && r.over <= r.allowed && r.same, 'and the muscle is free from there (' + Math.round( 100 * r.from[ 0 ] ) + '% of it was covered, ' + Math.round( 100 * r.over ) + '% still is), by the plan for that view', J( r ) );
+      t.ok( r.more < 0.5, 'every part goes straight to its new place (' + r.more + ' mm further than that)', J( r ) );
+      const n0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 1500 );
+      t.ok( await p.evaluate( ( n ) => window.skullApp.viewer.frameCount === n, n0 ), 'then the page is quiet: nothing is drawn at rest' );
+      // a flick: the view glides on
+      await begin(); await swipe( 130 ); r = await read();
+      t.ok( r.gos.length === 1 && second( r.gos[ 0 ] ) && r.standing[ 0 ] <= 0.5 && r.over <= r.allowed, 'a flick: once, when the view stands still to the eye (' + r.gos.join( ', ' ) + ' ms after the lift, ' + r.standing[ 0 ] + ' degrees left)', J( r ) );
+      // several turns one after the other
+      await begin(); for ( let i = 0; i < 3; i ++ ) { await swipe( 65, 80 ); await p.waitForTimeout( 250 ); } r = await read();
+      t.ok( r.ups.length === 3 && r.gos.length === 1 && second( r.gos[ 0 ] ), 'three turns one after the other: once, after the last (' + r.gos.join( ', ' ) + ' ms)', J( r ) );
+      // a finger is put on the model again within the second, and stays
+      await begin(); await swipe( 190, 200 ); await p.waitForTimeout( 350 ); await L.fingerPath( p, [ [ box.x, box.y ], [ box.x, box.y ] ], 16, 1700 ); r = await read();
+      t.ok( r.ups.length === 2 && r.gos.length === 1 && second( r.gos[ 0 ] ), 'nothing sets off while a finger is on the model: the second begins again when it lifts (' + r.gos.join( ', ' ) + ' ms)', J( r ) );
+      // a view button; then one that is taken back within the second
+      await begin(); await p.evaluate( () => { window.__turn.mark(); window.skullApp.viewer.view( 'back' ); } ); r = await read();
+      t.ok( r.gos.length === 1 && second( r.gos[ 0 ] ) && r.over <= r.allowed, 'a view button: once, about a second after the tap (' + r.gos.join( ', ' ) + ' ms)', J( r ) );
+      await begin(); await p.evaluate( async () => { const v = window.skullApp.viewer, d = { ...v._direction(), radius: v.camera.position.distanceTo( v.controls.target ) }; window.__turn.mark(); v.view( 'back' ); await new Promise( ( ok ) => setTimeout( ok, 550 ) ); window.__turn.mark(); v.flyTo( { ...d, target: v.controls.target.clone() }, 300 ); } ); await p.waitForTimeout( 1500 ); r = await read();
+      t.ok( r.gos.length === 0 && r.on, 'turned there and back within the second: nothing moves', J( r ) );
+      // a second turn while the parts are on their way
+      await begin(); await swipe( 190, 200 ); await p.waitForFunction( () => window.skullApp.viewer._ap.anim, null, { polling: 5, timeout: 20000 } ).catch( () => {} ); await swipe( 170 ); r = await read();
+      t.ok( r.gos.length === 2 && second( r.gos[ 1 ] ) && r.over <= r.allowed, 'a second turn while the parts are on their way: they go on once more, after it (' + r.gos.join( ', ' ) + ' ms)', J( r ) );
+      t.ok( r.more < 0.5, 'and no part jumps or runs back and forth: each goes straight to the first place and from there to the second (' + r.more + ' mm further than that)', J( r ) );
+      // turned while the pick itself is still being worked out
+      await begin(); await p.evaluate( () => window.__turn.begin( true ) ); await swipe( 190, 0 ); r = await read();
+      t.ok( r.gos.length === 2 && r.gos[ 0 ] < 900 && second( r.gos[ 1 ] ) && r.over <= r.allowed, 'turned right after a pick: the parts spread at once, and go on once more a second after the turn (' + r.gos.join( ', ' ) + ' ms)', J( r ) );
+      // "Put back", and a Play, right after a turn
+      await begin(); await swipe( 190, 200 ); await p.waitForTimeout( 300 ); await p.evaluate( () => window.skullApp.viewer.setApart( false ) ); await p.waitForTimeout( 2200 ); r = await read();
+      t.ok( ! r.gos.length && ! r.on && ! r.off, 'put back within the second: every part goes home and stays there', J( r ) );
+      await begin(); await swipe( 190, 200 ); await p.waitForTimeout( 250 );
+      const play = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, b = document.getElementById( 'motion-play' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( ! b ) return null;
+        b.click(); let moved = 0, spread = 0, n = 0;
+        for ( let i = 0; i < 60; i ++ ) { await wait( 50 ); if ( i < 12 ) continue; n ++; if ( v._motionParts?.size ) moved ++; if ( v._ap.on || v._ap.cur.size || v._ap.anim || v._turn ) spread ++; }
+        document.getElementById( 'motion-play' )?.click(); return { n, moved, spread };
+      } );
+      r = await read();
+      t.ok( play && play.moved > play.n / 2 && ! play.spread && ! r.gos.length, 'Play right after a turn: the parts stay where the movement has them, nothing spreads into it', J( { play, r } ) );
       await p.evaluate( () => { delete window.skullApp.viewer.renderer.render; } );
     },
   },
