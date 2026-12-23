@@ -119,6 +119,8 @@ RULES = {
     'inferior_oblique.origin': lambda V, m: furthest(V, -outward(V), 0.006),
     'occipitalis.origin': lambda V, m: edge(V, DOWN, 0.005),
     'flexor_digitorum_profundus.origin': lambda V, m: m | V.near(place('ulna_r', None, (0, 0.21)), 0.003),
+    'subclavius.origin': lambda V, m: m & furthest(V, -outward(V), 0.022),                          # (where the first rib joins its cartilage: it lies on the rib for 3 cm more)
+    'subclavius.insertion': lambda V, m: m & nearer(V, 'clavicle_r', 'rib_1_r'),                    # (squeezed in between the two there: only the side to the collarbone)
     'palmaris_longus.insertion': lambda V, m: furthest(V, DOWN, 0.07) & (breadth(V) > 0.011),       # (the palm's sinew sheet itself)
     'lumbricals_hand.insertion': lambda V, m: m & furthest(V, DOWN, 0.010, each=True),              # (these end in the back sinew of their
     'extensor_digitorum_brevis.insertion': lambda V, m: m & furthest(V, FRONT, 0.015, each=True),   # finger or toe and lie along it before)
@@ -172,6 +174,11 @@ def outward(V):
 def furthest(V, way, deep, each=False):
     """The end of a muscle that lies furthest this way, so deep (m); each: of each of its bodies."""
     x = V.p @ way; at = bodies(V) if each else np.zeros(len(x), int); top = np.full(at.max() + 1, -np.inf); np.maximum.at(top, at, x); return x > top[at] - deep
+
+
+def nearer(V, bone, other):
+    """Which points lie nearer to one bone than to another."""
+    one, two = (cKDTree(place(b, None)).query(V.p)[0] for b in (bone, other)); return one < two
 
 
 def breadth(V, wide=0.002):
