@@ -14,7 +14,9 @@ How: seen along one direction (`way`, from the lower to the upper one) both are 
 the upper one's lower face, its points go down, or both sheets get thinner; the change fades out over the surface around (`SLOPE`).
 Points and triangles keep their numbers, so what is painted on them stays; landmark pins and spots go along. After any rebuild of these
 muscles (needs numpy, scipy, trimesh, embreex); then tools/nerves/build_paths.py and tools/vessels/planes.py for the arm, and
-tools/trunk_muscles/sps_ribs.py --check: the serratus posterior superior lies under the two at the shoulder blade."""
+tools/trunk_muscles/sps_ribs.py --check: the serratus posterior superior lies under the two at the shoulder blade; and
+tools/motions/peaks.py: what it names is solved again with tools/motions/drape.py (the worked-out shoulder shapes hold frames of
+these two; the file that peaks.py calls better is kept, solved again is not always better)."""
 import json
 import os
 import sys
