@@ -222,7 +222,7 @@ RULES.update({'muscle.' + k: v for k, v in ENDS.items()})
 CARRIED = {'muscle.' + k for k in (
     'vastus_medialis', 'pectineus', 'adductor_brevis', 'adductor_longus', 'adductor_magnus', 'rectus_femoris', 'vastus_lateralis', 'vastus_intermedius',
     'extensor_carpi_ulnaris', 'flexor_carpi_ulnaris', 'anconeus',
-    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'diaphragm')}
+    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'diaphragm', 'pectoralis_major')}
 
 
 MT_HEADS = np.array([(-.129, .054), (-.116, .066), (-.106, .075), (-.092, .080), (-.071, .079)])    # x, z
