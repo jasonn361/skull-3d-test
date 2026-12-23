@@ -99,7 +99,7 @@ def main():
             p, n = anchors[0]
             n = s.get('view', n)  # the side the camera looks from when it is selected
             new.append({'id': eid, 'card': cid, 'part': part, 'kind': kind, 'pos': 'G', 'source_label': LABEL,
-                        'p': r5(p), 'n': [round(float(x), 3) for x in unit(n)], 'raw_gap_mm': 0.0, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
+                        'p': r5(p), 'n': [round(float(x), 3) for x in unit(n)], 'raw_gap_mm': 0.0, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}, **({'region': 'line'} if 'band' in s else {})})
             made.add(eid)
     for lv in LEVELS:
         for k in list(R[lv]['marks']):

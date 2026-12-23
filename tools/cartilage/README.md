@@ -202,12 +202,11 @@ a landmark of its bone, and in the colours of the joint's own card. `joint_areas
 landmark and card of the six pages and the sheets that lie on it; `repaint.py` paints them from the
 finished sheets, on both sides and at every level, so that the three show one surface. It is run whole
 after the sheets are written, and again after any tool that paints those landmarks
-(`tools/joint_marks/build.py`, `tools/joints/cards.py`, `tools/pelvis/build_pelvis.py`), then
+(`tools/joint_marks/build.py`, `tools/joints/cards.py`), then `tools/landmark_levels/shapes.py` (it lays
+the pubic arch, the subpubic angle and the pelvic outlet to the symphysial surface), then
 `tools/relations/painted.py`. Two notes:
 
-- `FOLLOW`: the pelvis page's items that begin or end at the symphysial surface (the pubic arch, the
-  subpubic angle, the pelvic outlet) are made again by the pelvis tool's own rule. Do not run
-  `build_pelvis.py` whole for them: it would undo later work on that page's cards.
+- Do not run `tools/pelvis/build_pelvis.py` whole any more: it would undo later work on that page's cards.
 - When another branch has changed `landmarks.json` or `landmark_regions*.json`, take that branch's files
   and run `repaint.py` again; the two sets of painted values cannot be joined line by line.
 

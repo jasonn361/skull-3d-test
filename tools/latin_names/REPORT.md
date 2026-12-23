@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1825 entities have a Latin name; 220 have none (TA98 has no term, or held).
+1830 entities have a Latin name; 225 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -148,6 +148,11 @@
 - cuboid.metatarsal_4_facet: facet for the fourth metatarsal
 - cuboid.metatarsal_5_facet: facet for the fifth metatarsal
 - cuboid.navicular_facet: facet for the navicular
+- femur.anterior_surface: anterior surface
+- femur.lateral_border: lateral border
+- femur.lateral_surface: lateral surface
+- femur.medial_border: medial border
+- femur.medial_surface: medial surface
 - femur.spiral_line: spiral line
 - intermediate_cuneiform.metatarsal_2_facet: facet for the second metatarsal
 - intermediate_cuneiform.navicular_facet: facet for the navicular
