@@ -15,6 +15,7 @@ import { Riders } from './riders.js'; // the sheets of cartilage go with their b
 import { restOf } from './follow.js';
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
 import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the first tap
+import { Together } from './together.js'; // the parts that look alike, drawn in one go
 import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
@@ -150,6 +151,8 @@ const GHOST_OPACITY = 0.25;
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
 const SPREAD_OPEN = 0.07; // several layers on: how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
+const TAP_MOST = 280; // ms: how long the spread of the part under a resting finger is worked out ahead (tapAhead), and the longest turn of that work
+const TAP_SLICE_MS = 8;
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
 const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
@@ -167,6 +170,11 @@ const _zAxis = new THREE.Vector3( 0, 0, 1 );
 const KIV_MS = 420;
 const KIV_PART_PX = 12;
 const KIV_ARROW_PX = 30;
+// work that goes on in the page's very next turn, after whatever waits (a finger, a frame). A timer comes 4 ms late, and
+// later still while a finger lands
+const turns = new MessageChannel(), turnsOf = [];
+turns.port1.onmessage = () => turnsOf.shift()?.();
+const nextTurn = ( f ) => { turnsOf.push( f ); turns.port2.postMessage( 0 ); };
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 // adds the offset o (or nothing) to the points a[ from .. to ) (x, y, z after each other)
@@ -337,6 +345,8 @@ export class Viewer {
         setTimeout( () => this.requestRender(), 0 );
         return;
       }
+      // the parts drawn together (js/together.js): every part on its own as before, nothing else changes
+      if ( ( gl.getShaderSource( fs ) || '' ).includes( '// drawn-together' ) ) { this.together.fail( 'its shader: ' + this.shaderError ); return; }
       // the ink outlines' own shaders: the hull outlines take over, the cel look stays
       if ( ( gl.getShaderSource( fs ) || '' ).includes( '// edge-ink' ) ) {
         console.error( 'ink outline shader failed, using the hull outlines: ' + this.shaderError );
@@ -715,6 +725,8 @@ export class Viewer {
     this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, part: null } ];
     // what the first tap draws with is made ready before it (js/ahead.js)
     this.ahead = new DrawnAhead( this );
+    const some = [ ...this.parts.values() ][ 0 ];
+    if ( some ) this.ahead.add( some.mat ); // (a picked part is drawn on its own: js/together.js)
     for ( const m of [ this.xray, this.selRim ] ) this.ahead.add( m.material ); // (selLine has selRim's program)
     if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // ("Only this" leaves the other layers pale)
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
@@ -724,6 +736,11 @@ export class Viewer {
     // while they are drawn the hulls are not (the hulls' 'visible' still says which parts have an outline)
     this.ink = new EdgeInk( this );
     this._slots = new Map( [ ...this.parts.keys() ].map( ( id, i ) => [ id, i ] ) );
+    // the parts that look alike are drawn in one go (together=0 in the address: each on its own, as before)
+    this.together = new Together( this, { off: opts.together === false } );
+    if ( some ) this.together.readyAhead( this.ahead, some.mat, new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ? fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ) : null );
+    // (a part that a Play bends is drawn on its own into the outlines' map as well)
+    for ( const strand of new Set( [ ...this.parts.values() ].map( ( p ) => p.def.layer === 'nerve' || p.def.layer === 'vessel' ) ) ) this.ahead.add( this.ink.idMaterial( 0, false, strand ), null, true, { layer: ID_LAYER } );
 
     canvas.addEventListener( 'webglcontextlost', ( e ) => {
       e.preventDefault();
@@ -996,6 +1013,7 @@ export class Viewer {
     if ( this.loaded( name ) ) { this._disposeSet( set ); return false; }
     this.kept.set( name, set );
     this._keptTreesSoon();
+    this.together.ahead( set );
     return true;
   }
 
@@ -1022,6 +1040,7 @@ export class Viewer {
   }
 
   _disposeSet( set ) {
+    this.together.forget( set );
     for ( const g of set.geoms.values() ) {
       if ( g.boundsTree ) g.disposeBoundsTree();
       g.dispose();
@@ -1139,6 +1158,7 @@ export class Viewer {
       }
       this.level = name;
       this.riders.relevel( dispose ? old : null );
+      this.together.show( set );
       this.applyLevelTuning();
       this.levelTriangles = set.load.triangles;
       this._fitPts = null;
@@ -1331,6 +1351,7 @@ export class Viewer {
   }
 
   applyColours() {
+    this.together.stale = true;
     this._plain = this._isPlain();
     // outline: 2 CSS px at pixel ratio 1, 1.75 on high-density screens (never under 1.5)
     const width = ( window.devicePixelRatio || 1 ) < 1.5 ? 2 : 1.75;
@@ -1525,6 +1546,7 @@ export class Viewer {
     shared.uIso.value = shown === 1 ? 1 : 0;
     // mandible hidden: the mouth is open, so the palate is no longer a cavity
     const open = !! this.parts.get( this.section.mouth )?.hidden;
+    this.together.stale = true;
     for ( const [ id, p ] of this.parts ) {
       const roof = this.section.mouthRoof.includes( id ) || p.def.material === 'tooth';
       p.mat.uniforms.uCavFine.value = open && roof ? 1 : 0;
@@ -2203,7 +2225,10 @@ export class Viewer {
     if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && W.ready( id ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
-    const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
+    // (begun while the finger was still down: tapAhead)
+    const F = this._tap?.id === id && this._tap.W === W && this._tap.key === W._planKey() ? this._tap : null;
+    this._tap = null;
+    const job = this._planJob = { id, W, ms, keep, g: F?.g || null, key: W._planKey() };
     const step = () => {
       if ( this._planJob !== job ) return;
       const t = performance.now();
@@ -2224,6 +2249,50 @@ export class Viewer {
     };
     setTimeout( step, 0 );
     return true;
+  }
+
+  // A finger has landed on the model (js/main.js). The spread that a tap would bring is worked out while the finger is
+  // still down, so that it is ready, or nearly, when it lifts: a tap never turns the view, so the plan is the one the pick
+  // will ask for, and _planLater goes on where this stopped. Begun once the finger has rested a moment, since it may be the
+  // start of a turn; dropped when it moves away, when a second one joins or when it stays too long for a tap (tapOff).
+  // Only in the views whose layers are one world: the plans of the others take steps too long for it.
+  tapAhead( x, y ) {
+    this.tapOff();
+    // (a finger on the model counts as movement already, so it is asked whether the picture itself moves)
+    const calm = () => ! this._planJob && ! this._glide && ! this.tween && ! this._offT && ! this._ap.anim && ! this._motionParts?.size;
+    if ( ! this.spreadOnSelect || this.testing || this.suspended || ! this.treesReady || this.stressCount !== 1 || ! calm() ) return;
+    const F = this._tap = { id: null, W: null, eye: null, g: null, key: '', raf: 0, held: false };
+    const begin = () => {
+      const id = calm() && this.pick( x, y );
+      if ( ! id || id === this.selected || ! this._canCentre( id ) ) return;
+      const W = this._world( this._byKind ? this._spreadKind( id ) : null );
+      if ( ! W || ! ( W.R.front > 0 ) ) return;
+      F.id = id; F.W = W; F.eye = W.eye;
+      W.look( this._eyeDir() );
+      if ( W.ready( id ) ) return;
+      F.key = W._planKey(); F.g = W.plannedSteps( id );
+      const end = performance.now() + TAP_MOST, step = () => {
+        if ( this._tap !== F || F.held || ! F.g ) return;
+        const t = performance.now();
+        if ( t > end ) { this.tapOff(); return; }
+        try { do if ( F.g.next().done ) { F.g = null; return; } while ( performance.now() - t < TAP_SLICE_MS ); }
+        catch ( e ) { this.tapOff(); console.error( e ); return; }
+        nextTurn( step );
+      };
+      step();
+    };
+    // (two frames of the screen, 16 to 33 ms: not by a timer, which a browser may hold back while a finger lands)
+    F.raf = requestAnimationFrame( () => { F.raf = requestAnimationFrame( begin ); } );
+  }
+  // the finger lifted, moved or was joined by another. picked: the part its tap has picked; what is worked out of its plan
+  // so far waits for it, the frame with the highlight goes first
+  tapOff( picked = null ) {
+    const F = this._tap;
+    if ( ! F ) return;
+    cancelAnimationFrame( F.raf );
+    if ( picked && picked === F.id ) { F.eye = null; F.held = true; return; }
+    this._tap = null;
+    if ( F.W && F.eye ) F.W.look( F.eye ); // (what is spread now goes by the view it was made for)
   }
 
   // the direction from the model to the eye (model space), at the end of a flight that runs
@@ -3894,6 +3963,9 @@ export class Viewer {
     return out;
   }
 
+  // the outlines' map of the parts alone, as the next frame would draw it (js/selftime.js times it)
+  mapNow() { this.ink.prepass( this._surfaces(), this.together.begin( this.camera ) ? this.together : null ); }
+
   renderNow() {
     if ( this._viewName ) this._checkViewName();
     this.camera.updateProjectionMatrix();
@@ -3903,10 +3975,16 @@ export class Viewer {
     // the ink outlines: the parts' off-screen picture first; the hulls only when the ink is off
     const ink = this.ink;
     let inkOn = ink.active;
+    // the parts that are drawn together, sorted for this frame (js/together.js); null: every part on its own
+    let together = this.together.begin( this.camera, ! inkOn ) ? this.together : null;
     if ( inkOn ) {
-      try { ink.prepass( this._surfaces() ); }
-      catch ( e ) { ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) ); }
+      try { ink.prepass( this._surfaces(), together ); }
+      catch ( e ) {
+        ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) );
+        together = this.together.begin( this.camera, true ) ? this.together : null;
+      }
     }
+    const drawScene = () => { if ( together ) together.forPicture( () => renderer.render( this.scene, this.camera ) ); else renderer.render( this.scene, this.camera ); };
     ink.mesh.visible = inkOn && ! this._noInkPass; // (_noInkPass: js/selftime.js times a frame without the pass)
     this.camera.layers.set( 0 );
     if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
@@ -3917,10 +3995,10 @@ export class Viewer {
       renderer.clearDepth();
       const autoClear = renderer.autoClear;
       renderer.autoClear = false;
-      try { renderer.render( this.scene, this.camera ); }
+      try { drawScene(); }
       finally { renderer.autoClear = autoClear; }
     } else {
-      renderer.render( this.scene, this.camera );
+      drawScene();
     }
     this.lastRenderMs = performance.now() - t0;
     const info = this.renderer.info.render;

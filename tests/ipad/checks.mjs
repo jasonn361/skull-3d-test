@@ -10,6 +10,7 @@ import { everyPlay, tendonsSeen } from './play_fn.mjs';
 import { rectusOpen } from './rectus_fn.mjs';
 import { blueEdge } from './edge_fn.mjs';
 import { maskSame, maskSaid } from './mask_fn.mjs';
+import { togetherSame, togetherFine, togetherSaid } from './together_fn.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -410,11 +411,120 @@ export const CHECKS = [
       t.ok( steps.lined.length > 1 && steps.lines === steps.from, 'bones with drawn lines, picked one after the other: no program is made again (' + steps.lined.join( ', ' ) + ')', JSON.stringify( steps ) );
       t.ok( steps.layer === steps.from, 'nor when a layer is switched off and on', JSON.stringify( steps ) );
       t.ok( steps.only === steps.from, 'nor for "Only this" and "Show all"', JSON.stringify( steps ) );
-      // 5. and then nothing is drawn any more
+      // 5. the spread of a tap is worked out from the moment the finger rests on the part (viewer.tapAhead), dropped when it turns
+      // the model instead, and the same as the one worked out after the pick
+      const cdp = await p.context().newCDPSession( p ), touch = ( type, x, y ) => cdp.send( 'Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [ { x, y, id: 1 } ] } );
+      const fresh = () => p.evaluate( () => { const v = window.skullApp.viewer; v.select( null ); v.reset(); } ).then( calm ).then( () => p.evaluate( () => {
+        const v = window.skullApp.viewer, W = v._world( null ), c = document.getElementById( 'view' ); W._plans.clear(); W._shelf.clear();
+        for ( let y = 260; y < innerHeight - 200; y += 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 8, y + 8 ) && ! W.ready( id ) ) return { x: x + 4, y: y + 4, id }; }
+        return null;
+      } ) );
+      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
+      const spot = await fresh(), idle = await now();
+      await touch( 'touchStart', spot.x, spot.y ); await p.waitForTimeout( 150 ); const rests = await now();
+      await touch( 'touchMove', spot.x + 30, spot.y ); await p.waitForTimeout( 80 ); const turns = await now();
+      await touch( 'touchEnd' ); await calm();
+      t.ok( rests.on === spot.id && rests.begun && rests.selected === null && turns.on === null && turns.eye === idle.eye, 'while a finger rests on ' + spot.id + ' its spread is worked out ahead; once the finger turns the model that is dropped', JSON.stringify( { idle, rests, turns } ) );
+      const come = () => p.evaluate( () => { const v = window.skullApp.viewer, a = v._ap; return { id: a.id, plan: !! a.plan, to: [ ...a.to ].map( ( [ k, x ] ) => k + ' ' + x.toArray().map( ( n ) => n.toFixed( 6 ) ).join( ' ' ) ).sort().join( '; ' ), moved: a.to.size }; } );
+      const again = await fresh();
+      await touch( 'touchStart', again.x, again.y ); await p.waitForTimeout( 150 ); await touch( 'touchEnd' ); await p.waitForTimeout( 600 ); await calm();
+      const tapped = await come();
+      await fresh(); await p.evaluate( ( id ) => window.skullApp.viewer.select( id ), again.id ); await p.waitForTimeout( 600 ); await calm();
+      const chosen = await come();
+      t.ok( tapped.id === again.id && tapped.plan && tapped.moved > 0 && tapped.to === chosen.to, 'a tap then spreads the parts exactly as a pick by the page does (' + tapped.moved + ' parts around ' + again.id + ')', JSON.stringify( { tapped: tapped.to.slice( 0, 200 ), chosen: chosen.to.slice( 0, 200 ) } ) );
+      // 6. and then nothing is drawn any more
       await p.evaluate( () => window.skullApp.viewer.select( null ) ); await calm(); await p.waitForTimeout( 1500 );
       const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 4000 );
       const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
       t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 4 s)' );
+    },
+  },
+  {
+    // (2026-12-23) With every region and layer on, a frame set up 904 parts one by one, twice. Now the parts that look
+    // alike are drawn together (js/together.js), each still in its own place: the same picture to the pixel, in a few draws.
+    id: 'together', title: 'The parts are drawn together: the same picture, in a few draws', orientations: [ 'portrait' ],
+    query: '?section=mix-lower_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const still = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v._planJob && ! v._turn && ! v._pulse && ! v.ahead.left.length ? n + 1 : 0; } } );
+      await still();
+      // (what may never happen on an iPad, and what this browser does not show: js/together.js, its rules for shaders)
+      await p.evaluate( () => {
+        const gl = window.skullApp.viewer.renderer.getContext(), to = gl.ELEMENT_ARRAY_BUFFER, sub = gl.bufferSubData;
+        window.__corners = 0;
+        gl.bufferSubData = function ( target, ...a ) { if ( target === to ) window.__corners ++; return sub.call( this, target, ...a ); };
+      } );
+      const programs = () => p.evaluate( () => Math.max( ...window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.id ) ) );
+      const made = await programs();
+      const see = async ( name, most = 60 ) => {
+        const r = await p.evaluate( togetherSame );
+        t.ok( togetherFine( r ) && r.drawn > 2000, name + ': the same picture as with every part drawn on its own (' + togetherSaid( r ) + '; outlines\' map: ' + r.map + ')', JSON.stringify( r ) );
+        if ( most ) t.ok( r.calls <= most, name + ': ' + r.parts + ' parts drawn together and ' + r.alone + ' alone, ' + r.calls + ' draws a frame (at most ' + most + ')' );
+        return r;
+      };
+      const does = ( f, a ) => p.evaluate( f, a );
+      const first = await see( 'just opened', 40 );
+      t.ok( first.parts > 150 && first.alone === 0, 'every part shown is drawn together with others (' + first.parts + ')' );
+      const pick = await does( () => [ 'muscle.rectus_femoris_r', 'muscle.biceps_femoris_long_r' ].find( ( k ) => window.skullApp.viewer.parts.has( k ) ) );
+      await does( ( id ) => window.skullApp.pickFromList( id ), pick ); await still();
+      await see( 'a muscle picked and the rest spread' );
+      await does( () => { const v = window.skullApp.viewer; v.controls._rotateLeft( 0.9 ); v.controls._rotateUp( 0.2 ); v.controls.update(); } ); await still();
+      await see( 'and turned' );
+      await does( () => document.getElementById( 'btn-isolate' ).click() ); await still();
+      const pale = await does( () => [ ...window.skullApp.viewer.parts.values() ].filter( ( q ) => q.mesh?.visible && q.away ).length );
+      t.ok( pale > 50, '"Only this" leaves the other layers see-through (' + pale + ' parts)' );
+      await see( '"Only this"' );
+      await does( () => document.getElementById( 'btn-showall' ).click() ); await still();
+      await does( () => window.skullApp.viewer.setLook( 'coded' ) ); await still();
+      await see( 'Colour by bone' );
+      await does( () => { const v = window.skullApp.viewer; v.setLook( 'natural' ); v.setTheme( v.theme === 'light' ? 'dark' : 'light' ); } ); await still();
+      await see( 'the other theme' );
+      t.ok( await programs() === made, 'none of these had to make a program of the graphics chip: they were ready (js/ahead.js)' );
+      // a part's colour changed by some other code that says nothing to the row
+      const told = await does( () => {
+        const v = window.skullApp.viewer, T = v.together.table, q = T.list.find( ( s ) => s.p.mesh.visible && s.id !== v.selected ), u = q.p.mat.uniforms.uTendonCol, was = u.value.getHex(), had = q.look;
+        const as = () => q.look.material.uniforms.uTendonCol.value.getHex();
+        u.value.setHex( 0x00c000 ); v.renderNow(); const now = as();
+        u.value.setHex( was ); v.renderNow();
+        return { now, back: as() === was, same: q.look === had };
+      } );
+      t.ok( told.now === 0x00c000 && told.back && told.same, 'a colour changed without a word is in the very next picture', JSON.stringify( told ) );
+      await does( () => { const v = window.skullApp.viewer; v.setTheme( v.theme === 'light' ? 'dark' : 'light' ); v.setOutlines( false ); } ); await still();
+      await see( 'without outlines', 0 );
+      await does( () => window.skullApp.viewer.setOutlines( true ) ); await still();
+      // a Play bends its muscle and what goes along: those are drawn on their own, in the same picture
+      const plays = await does( () => { const b = document.getElementById( 'motion-play' ); b?.click(); return !! b; } );
+      t.ok( plays, 'the muscle\'s Play starts' );
+      await p.waitForTimeout( 1500 );
+      const bent = await see( 'a Play under way', 0 );
+      t.ok( bent.alone > 0, 'the parts it bends are drawn on their own meanwhile (' + bent.alone + ')' );
+      await does( () => window.__motion?.stop?.() ); await still(); await p.waitForTimeout( 1500 ); await still();
+      const after = await see( 'after the Play' );
+      t.ok( after.alone <= 2, 'afterwards they are drawn together again (' + after.alone + ' alone: the picked one)' );
+      const facts = await does( () => {
+        const v = window.skullApp.viewer, R = v.renderer, gl = R.getContext(), flat = new Set();
+        for ( const q of R.info.programs ) for ( const sh of gl.getAttachedShaders( q.program ) || [] ) if ( /\bflat\s+(varying|in|out)\b/.test( gl.getShaderSource( sh ) || '' ) ) flat.add( q.name );
+        return { flat: [ ...flat ], corners: window.__corners, programs: R.info.programs.length };
+      } );
+      t.ok( facts.flat.length === 0, 'no shader hands a value on "flat" (iPads write the corners of every such draw anew): ' + ( facts.flat.join( ', ' ) || 'none of ' + facts.programs ) );
+      t.ok( facts.corners === 0, 'the corners of the shapes are never written again once they are on the chip (' + facts.corners + ' times)' );
+      // nothing is drawn at rest
+      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 3000 );
+      const f1 = await does( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 3 s)' );
+      // the chip loses everything (an iPad does that to a page left in the background), and gives it back
+      const lost = await does( async () => {
+        const v = window.skullApp.viewer, x = v.renderer.getContext().getExtension( 'WEBGL_lose_context' ), wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( ! x ) return null;
+        x.loseContext(); await wait( 300 ); x.restoreContext(); await wait( 1500 );
+        return v.together.facts();
+      } );
+      await still();
+      if ( lost ) { t.ok( lost.on, 'after the drawing was lost and given back, the parts are drawn together again' ); await see( 'after that' ); }
+      // and when it cannot be: every part on its own, and the page goes on
+      const out = await does( () => { const v = window.skullApp.viewer, say = console.error; console.error = () => {}; try { v.together.fail( 'tried by the check' ); } finally { console.error = say; } v.renderNow(); return { on: v.together.facts().on, calls: v.lastInfo.calls, ink: v.ink.active }; } );
+      t.ok( ! out.on && out.calls > 100 && out.ink, 'should it fail on a device, every part is drawn on its own again (' + out.calls + ' draws)' );
     },
   },
   {
@@ -461,7 +571,7 @@ export const CHECKS = [
       const inkCheck = () => p.evaluate( async () => {
         const v = window.skullApp.viewer, R = v.renderer, ink = v.ink;
         const grab = () => { const g = ink.target, px = new Uint8Array( g.width * g.height * 4 ); R.readRenderTargetPixels( g, 0, 0, g.width, g.height, px ); return px; };
-        for ( let i = 0; i < 40 && ! ink._batch; i ++ ) { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); }
+        for ( let i = 0; i < 40 && ! v.together.facts().on; i ++ ) { v.renderNow(); await new Promise( ( ok ) => setTimeout( ok, 250 ) ); }
         const RIM = 8, W = () => ink.target.width, H = () => ink.target.height;
         const compare = ( A, B ) => {
           const w = W(), h = H(), out = { inside: 0, rim: 0, at: [] };
@@ -482,7 +592,7 @@ export const CHECKS = [
         for ( let k = 0; k < 3; k ++ ) {
           v.controls._rotateLeft( 0.8 ); v.controls.update();
           v.renderNow(); const A = grab(); calls = Math.max( calls, ink.lastCalls ); batched = ink.lastBatched;
-          ink.oneByOne = true; v.renderNow(); const B = grab(); ink.oneByOne = false;
+          ink.oneByOne = v.together.off = true; v.renderNow(); const B = grab(); ink.oneByOne = v.together.off = false;
           const c = compare( A, B ); diff += c.inside; rim = Math.max( rim, c.rim ); at.push( ...c.at );
           if ( ! k ) tried = tryIt( B );
           for ( let i = 0; i < B.length; i += 4 ) if ( B[ i ] !== 255 ) drawn ++;
@@ -492,7 +602,7 @@ export const CHECKS = [
         return { active: ink.active, diff, rim, tried, where: at.length ? ', at ' + at.join( ' ' ) : '', drawn, calls, batched, shown };
       } );
       const ink0 = await inkCheck();
-      t.ok( ink0.active && ink0.batched === ink0.shown && ink0.calls <= 4, 'with outlines on, the outlines\' picture of ' + ink0.shown + ' parts takes ' + ink0.calls + ' draws (' + ink0.batched + ' parts in one batch; 534 draws before)' );
+      t.ok( ink0.active && ink0.batched === ink0.shown && ink0.calls <= 4, 'with outlines on, the outlines\' picture of ' + ink0.shown + ' parts takes ' + ink0.calls + ' draws (' + ink0.batched + ' parts drawn together; 534 draws before)' );
       t.ok( ink0.drawn > 50000 && ink0.diff === 0 && ink0.rim <= 2, 'the outlines\' picture is the same to the pixel as with every part drawn on its own (' + ink0.diff + ' pixels differ, ' + ink0.rim + ' more on the outermost 8 rows and columns, where 2 are allowed' + ink0.where + '; ' + ink0.drawn + ' compared on the model, 3 angles)' );
       t.ok( ink0.tried, 'that comparison sees a single pixel changed by one step, right up to the rim' );
       // (2026-12-23) The outlines' pass itself is drawn only on the squares a line can reach, no longer on every pixel
@@ -651,7 +761,7 @@ export const CHECKS = [
       t.ok( off.state === 'off' && off.frames === 0 && off.time === null && off.run === null, 'a browser that draws in software is not timed: nothing drawn, nothing stored', JSON.stringify( off ) );
       t.ok( off.move === null, 'a visit in which the moving picture learned nothing stores nothing about it', off.move );
 
-      // 2. a frame that takes over 150 ms ends the timing after that one frame, for good
+      // 2. a frame that takes over 150 ms ends the timing after that frame, for good
       const slow = await p.evaluate( async () => {
         const M = await import( './js/selftime.js' ), v = window.skullApp.viewer;
         const m = new Map(), store = { getItem: ( k ) => ( m.has( k ) ? m.get( k ) : null ), setItem: ( k, x ) => { m.set( k, String( x ) ); }, removeItem: ( k ) => { m.delete( k ); } };
@@ -666,9 +776,10 @@ export const CHECKS = [
           await new Promise( ( ok ) => setTimeout( ok, 2500 ) );
         } finally { v.gpuString = gpu; v.renderNow = draw; }
         const again = new M.StageTimer( v, { id: 'a-view', version: 'x', store } );
-        return { state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
+        return { on: v.together.facts().on, state: tm.state, slow: tm.result?.slow === true, frames: tm.frames, drawn: v.frameCount - c0, again: again.state, run: m.get( 'skull.selftime.run' ) || null, kept: !! m.get( 'skull.selftime' ) };
       } );
-      t.ok( slow.state === 'done' && slow.slow && slow.frames === 1 && slow.drawn === 1, 'on a device whose frame takes over 150 ms the timing draws one frame and stops', JSON.stringify( slow ) );
+      // (the frame, one with some of the parts drawn together and one with them drawn one by one, and the finished one again)
+      t.ok( slow.state === 'done' && slow.slow && slow.frames === 4 && slow.drawn === 4 && slow.on, 'on a device whose frame takes over 150 ms the timing draws four frames, finds that drawing the parts together is not why, and stops', JSON.stringify( slow ) );
       t.ok( slow.again === 'done' && slow.kept && slow.run === null, 'and that view is not timed again', JSON.stringify( slow ) );
 
       // 3. the moving picture on a 2x screen: slow frames (this browser's) make it smaller, and what was learned is
@@ -744,7 +855,8 @@ export const CHECKS = [
           stored: localStorage.getItem( 'skull.selftime' ), run: localStorage.getItem( 'skull.selftime.run' ), shows, panel: ! document.getElementById( 'speed' ).hidden };
       } );
       const r = done.r || {};
-      t.ok( done.state === 'done' && ! r.slow && [ 'page', 'frame', 'map', 'model', 'ink', 'inkWhole', 'small' ].every( ( k ) => Number.isFinite( r[ k ] ) && r[ k ] >= 0 ) && Array.isArray( r.remade ),
+      t.ok( done.state === 'done' && ! r.slow && [ 'page', 'frame', 'map', 'model', 'ink', 'inkWhole', 'small' ].every( ( k ) => Number.isFinite( r[ k ] ) && r[ k ] >= 0 ) && Array.isArray( r.remade )
+        && Array.isArray( r.ways ) && r.ways.length === 4 && r.ways.every( ( x ) => x > 0 ),
         'left alone, the page times its frame: every stage has its number (' + JSON.stringify( r ) + ')', done.state + ' ' + done.why );
       t.ok( r.frame >= r.page && r.frame >= r.small && r.inkWhole >= r.ink, 'the numbers hang together: the page\'s own work lies inside the frame (' + r.page + ' of ' + r.frame + ' ms), the small picture is not slower (' + r.small + '), the outlines on the whole screen not faster than on their squares (' + r.inkWhole + ' against ' + r.ink + ')' );
       t.ok( done.ratio === done.high && done.masked === true && ! done.noInk && done.hash === before, 'afterwards the view is as it was: sharp, the outlines on their squares, the picture the same to the pixel', JSON.stringify( { ratio: done.ratio, masked: done.masked, noInk: done.noInk, same: done.hash === before } ) );
@@ -781,6 +893,29 @@ export const CHECKS = [
       await b.page.waitForFunction( () => window.skullApp.selfTime.state === 'done', null, { timeout: 240000, polling: 500 } ).catch( () => {} );
       const end = await b.page.evaluate( () => { const s = window.skullApp.selfTime, v = window.skullApp.viewer; return { state: s.state, tries: s.tries, ratio: v.renderer.getPixelRatio(), high: v.highRatio, masked: v.ink.masked, run: localStorage.getItem( 'skull.selftime.run' ) }; } );
       t.ok( end.state === 'done' && end.tries === 2 && end.ratio === end.high && end.masked === true && end.run === null, 'and it comes to its end at the next rest', JSON.stringify( end ) );
+      // 6. a device that is slower at drawing the parts together (js/together.js) goes back to one by one, by itself, the
+      // picture the same, and stays so until the app's next version
+      await tools( b.page );
+      const apart = await b.page.evaluate( async () => {
+        const M = await import( './js/selftime.js' ), v = window.skullApp.viewer, md = v.renderer.extensions.get( 'WEBGL_multi_draw' ), own = md.multiDrawElementsWEBGL;
+        const m = new Map(), store = { getItem: ( k ) => ( m.has( k ) ? m.get( k ) : null ), setItem: ( k, x ) => { m.set( k, String( x ) ); }, removeItem: ( k ) => { m.delete( k ); } };
+        const was = v.together.facts().on, before = window.__hash();
+        md.multiDrawElementsWEBGL = function ( ...x ) { const t0 = performance.now(); own.apply( this, x ); while ( performance.now() - t0 < 80 ); };
+        const tm = new M.StageTimer( v, { id: 'a-view', version: 'x', store, force: true } );
+        try { tm.poke(); for ( let i = 0; i < 600 && ( tm.state === 'wait' || tm.state === 'run' ); i ++ ) await new Promise( ( ok ) => setTimeout( ok, 200 ) ); } finally { md.multiDrawElementsWEBGL = own; }
+        const f = v.together.facts();
+        return { was, on: f.on, why: f.why, state: tm.state, ways: tm.result?.ways, apart: tm.result?.apart === true, same: window.__hash() === before, kept: M.fasterApart( store, 'x' ), next: M.fasterApart( store, 'y' ), rows: v.together.tables.size, line: M.timeLine( tm.result ).includes( 'one by one here' ) };
+      } );
+      t.ok( apart.was && ! apart.on && /slower/.test( apart.why ) && apart.state === 'done' && apart.apart && apart.line && apart.rows === 0, 'a device that is slower at drawing the parts together (' + ( apart.ways || [] ).slice( 0, 2 ).join( ' against ' ) + ' ms) goes back to one by one', JSON.stringify( apart ) );
+      t.ok( apart.same, 'and the picture is the same to the pixel' );
+      t.ok( apart.kept && ! apart.next, 'it is remembered for this version of the app, and tried again with the next', JSON.stringify( apart ) );
+      const opens = {};
+      for ( const mark of [ 'this', 'older' ] ) {
+        await b.page.evaluate( ( x ) => localStorage.setItem( 'skull.selftime.apart', x === 'this' ? window.skullApp.version : '1.0.0' ), mark );
+        await b.page.reload(); await L.waitReady( b.page ); await settle( b.page );
+        opens[ mark ] = await b.page.evaluate( () => window.skullApp.viewer.together.facts().on );
+      }
+      t.ok( opens.this === false && opens.older === true, 'the next visit begins with it', JSON.stringify( opens ) );
       t.ok( ! a.page.problems.length && ! b.page.problems.length, 'no errors on the pages opened for this check', [ ...a.page.problems, ...b.page.problems ].slice( 0, 6 ).join( ' | ' ) );
     },
   },
