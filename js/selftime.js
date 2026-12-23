@@ -32,7 +32,7 @@ const PX = new Uint8Array( 4 );
 export const TIME_KEY = 'skull.selftime';
 const RUN_KEY = 'skull.selftime.run';
 const WAYS_KEY = 'skull.selftime.apart'; // the app version in which this device draws the parts better one by one
-// One finished frame slower than this: nothing more is timed. (A piece draws three frames at most, the one that
+// One finished frame slower than this: nothing more is timed. (A piece draws three frames at most, the one with the lighter lists six, the one that
 // compares both ways of drawing seven, of a few parts, and none after 450 ms: so the page is never held
 // for more than about half a second, and for a fifth of that on a device that is anywhere near 60 frames a second.)
 const SLOW_MS = 150;
@@ -140,10 +140,10 @@ export class StageTimer {
     } catch ( e ) { return true; }
   }
   // the page is busy with work of its own that will end (a model being parsed, the pick trees, what a
-  // spread needs made ahead, the learning of the screen's refresh, whatever the page itself names)
+  // spread needs made ahead, the lighter lists of corners, the learning of the screen's refresh, whatever the page itself names)
   waiting() {
     const v = this.v;
-    try { return ! v.treesReady || !! v._solidsBusy || !! v.ahead?.left.length || !! v._learn?.sampling || !! v._learnBusy?.() || !! this.busy(); } catch ( e ) { return true; }
+    try { return ! v.treesReady || !! v._solidsBusy || !! v.ahead?.left.length || !! v._learn?.sampling || !! v._learnBusy?.() || !! v.together?.lighter?.T || !! this.busy(); } catch ( e ) { return true; }
   }
 
   _off( why ) { this.state = 'off'; this.why = why; }
@@ -165,8 +165,8 @@ export class StageTimer {
     const before = this._unfinished();
     this._mark( before + 1 );
     const R = { page: Infinity, sharp: Infinity, map: Infinity, noink: Infinity, plain: Infinity, small: Infinity };
-    const pieces = [ this._wake, this._ways, this._ways, this._sharp, this._stages, this._plain, this._small ];
-    const names = [ 'first frame', 'both ways of drawing', 'both ways of drawing', 'frame', 'stages', 'outlines on the whole screen', 'small picture' ];
+    const pieces = [ this._wake, this._ways, this._ways, this._sharp, this._stages, this._plain, this._light, this._small ];
+    const names = [ 'first frame', 'both ways of drawing', 'both ways of drawing', 'frame', 'stages', 'outlines on the whole screen', 'lighter lists', 'small picture' ];
     let i = 0, looks = 0;
     const end = ( why ) => {
       this._mark( before ); // (this run came to an end of its own: it does not count as unfinished)
@@ -304,7 +304,26 @@ export class StageTimer {
     return this._late( R, R.plain );
   }
 
-  // 5. the small moving picture (1 CSS px a pixel), and what re-making the canvas costs on the
+  // 5. the same frame from the lighter lists (js/lighter.js), as a slow turn draws it: what fewer triangles save on this
+  // device. (The lists are there by now: waiting() below.)
+  _light( R ) {
+    const tog = this.v.together;
+    if ( ! tog?.table?.light ) return true;
+    this._sync();
+    const best = [ Infinity, Infinity ], part = [ 1, 1 ];
+    try {
+      for ( let i = 0; i <= this._n( R ); i ++ ) for ( const k of [ 0, 1 ] ) {
+        tog.onTheMove = k === 1;
+        const ms = this._frame()[ 1 ];
+        if ( i ) best[ k ] = Math.min( best[ k ], ms ); // (the first of each brings its lists to the chip)
+        part[ k ] = tog.last.drawn;
+      }
+    } finally { tog.onTheMove = false; this._restore(); this.frames ++; }
+    R.light = [ best[ 1 ], best[ 0 ], Math.round( 100 * part[ 1 ] / Math.max( 1, part[ 0 ] ) ) ];
+    return true;
+  }
+
+  // 6. the small moving picture (1 CSS px a pixel), and what re-making the canvas costs on the
   // way there and back
   _small( R ) {
     const v = this.v, base = Math.min( window.devicePixelRatio || 1, 1 ), hi = v.highRatio;
@@ -341,6 +360,8 @@ export class StageTimer {
       remade: Number.isFinite( R.down ) && Number.isFinite( R.up ) && small !== null && sharp !== null ? [ r1( Math.max( 0, R.down - small ) ), r1( Math.max( 0, R.up - sharp ) ) ] : null,
       // (some sixty parts drawn together and one by one: the finished frames, then the page's own work in them; and how many
       // in a hundred of the model's pixels the two draw differently)
+      // (from the lighter lists, from the full ones, and the triangles that are left, in a hundred)
+      light: R.light ? [ r1( R.light[ 0 ] ), r1( R.light[ 1 ] ), R.light[ 2 ] ] : null,
       ways: R.ways ? R.ways.map( r1 ) : null, other: Number.isFinite( R.other ) ? Math.round( R.other * 1e4 ) / 100 : null,
     } );
     if ( v.together && ! v.together.table ) rec.apart = true; // (the parts are drawn one by one here)
@@ -367,6 +388,7 @@ export function timeLine( r ) {
   return ( r.slow ? `stopped at a frame of ${ ms( r.late ) } ms (${ r.piece }); before it: ` : '' ) + `frame ${ ms( r.frame ) } ms finished (the page's own work ${ ms( r.page ) }; model ${ ms( r.model ) }, outlines' map ${ ms( r.map ) }, outlines' pass ${ ms( r.ink ) }`
     + ( r.inkWhole !== null && r.inkWhole !== undefined ? `, on the whole screen ${ ms( r.inkWhole ) }` : '' ) + ')'
     + ( r.ways ? `; ${ WAYS_PARTS } parts drawn together ${ ms( r.ways[ 0 ] ) } ms (the page ${ ms( r.ways[ 2 ] ) }), one by one ${ ms( r.ways[ 1 ] ) } (${ ms( r.ways[ 3 ] ) })${ Number.isFinite( r.other ) ? `, ${ r.other } % of the pixels differ` : '' }` : '' ) + ( r.apart ? '; drawn one by one here' : '' )
+    + ( r.light ? `; with ${ r.light[ 2 ] } % of the triangles ${ ms( r.light[ 0 ] ) } ms, with all ${ ms( r.light[ 1 ] ) }` : '' )
     + ( r.small !== null && r.small !== undefined ? `; at the small moving size ${ ms( r.small ) } ms; canvas re-made in ${ r.remade ? ms( r.remade[ 0 ] ) + ' and ' + ms( r.remade[ 1 ] ) : '-' } ms` : '' )
     + `; ${ r.canvas }, ${ r.level }, ${ r.parts } parts, ${ r.calls } draws, screen ${ ms( r.refresh ) } ms${ r.learned ? '' : ' (not learned)' }, ${ r.at }`;
 }
