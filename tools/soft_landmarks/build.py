@@ -346,8 +346,9 @@ ROW_BY_ROW = {'muscle.external_intercostals', 'muscle.internal_intercostals', 'm
 # names a place on a bone: closer than that to the bone, and no farther than PLACE from the place
 AT_RIM = {'muscle.external_oblique': (0.006, 0.005), 'muscle.internal_oblique': (0.006, 0.005), 'muscle.transversus_abdominis': (0.006, 0.005),
           'muscle.diaphragm': (0.016, 0.006), 'muscle.pyramidalis': (0.006, 0.003), 'muscle.transversus_thoracis': (0.0055, 0.004)}
-# (a dome with a rounded border and no sharp rim: its rim is its lowest ring; the bones it lies on flat, painted by touch as in paint())
-DOMES = {'muscle.diaphragm': ('vertebra_l',)}
+# (a dome with a rounded border and no sharp rim: its rim is its lowest ring; the bones it lies on flat, painted by touch as in
+# paint(), and how deep past the closest gap the touch reaches, m: the crura of the diaphragm are 5 mm thick, both faces count)
+DOMES = {'muscle.diaphragm': ('vertebra_l', 0.007)}
 PLACE = 0.015
 # regions whose muscles are drawn as sheets with triangles of 6 to 20 mm: the edge of a painted area is stored to the scale of
 # the triangles (region_from_field span), or a band a few mm wide gets teeth
@@ -419,7 +420,7 @@ def lowest_ring(rid, part, lv='full'):
 
 def paint_rim(rid, part, targets, others, kind, points):
     """paint() for a flat muscle (AT_RIM); points(bone, mark): the target's points on this muscle's side"""
-    entity = content_id(part); reach, band = AT_RIM[entity]; flat = DOMES.get(entity); ring = lowest_ring if flat else rim_of
+    entity = content_id(part); reach, band = AT_RIM[entity]; flat, deep = DOMES.get(entity, (None, 0)); ring = lowest_ring if flat else rim_of
     R = ring(rid, part); on = np.zeros(len(R), bool); gap = GAP_MAX; touch = []
     for bone, mark in targets:
         whole = points(bone, None)
@@ -444,7 +445,7 @@ def paint_rim(rid, part, targets, others, kind, points):
     if touch:
         d = {lv: field_to(np.vstack(touch), meshes(rid, lv)[part]['v']) for lv in LEVELS}; near = float(d['full'].min())
         if near <= GAP_MAX:
-            gap = min(gap, near); f = {lv: np.minimum(f[lv], d[lv] - (near + BANDS[0])) if f else d[lv] - (near + BANDS[0]) for lv in LEVELS}
+            gap = min(gap, near); f = {lv: np.minimum(f[lv], d[lv] - (near + deep)) if f else d[lv] - (near + deep) for lv in LEVELS}
     return f, gap
 
 
