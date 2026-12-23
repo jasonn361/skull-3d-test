@@ -22,7 +22,7 @@ const look = ( name, ids, joined = true, own = null ) => { // own: the view's ow
   if ( ! checkTree( joinJson( trees ), { parts: [ ...parts.values() ] }, joined ) ) wrong.set( name, ids );
 };
 for ( const id of bases ) look( id + ' alone', [ id, ...( region( id ).with || [] ) ], !! region( id ).with );
-const picks = bases.filter( ( id ) => ! Mix.alone( REG, id ) ); // (the regions that can be shown together)
+const picks = bases.filter( ( id ) => ! Mix.alone( REG, id ) && ! region( id ).cut_of ); // (the regions that can be shown together; a cut view stands alone)
 for ( const set of Array.from( { length: ( 1 << picks.length ) - 1 }, ( _, m ) => picks.filter( ( _, i ) => ( m + 1 ) >> i & 1 ) ) ) for ( let m = 1; m < 1 << layers.length; m ++ ) {
   // (2026-12-22: the view as the page makes it, its files in its order: read in another order, the arm's and the head's muscles
   // with their ligaments passed here while the app fell back)

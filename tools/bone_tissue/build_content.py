@@ -1147,17 +1147,17 @@ def region(cfg, rep, facts, by_about):
             questions.append({'item': pid, 'depth': 'core', 'id': f'point_it.identity:{pid}', 'kind': 'point_it', 'template': 'identity', 'facts': []})
             questions.append({'item': pid, 'depth': 'core', 'id': f'name_it.identity:{pid}', 'kind': 'name_it', 'template': 'identity', 'facts': [], 'options': opts})
 
-    # ---------------- tree
-    groups = []
+    # ---------------- tree (js/tree.js: a heading's id holds no dot, and only a card that there is may be named)
+    heading, groups = lambda cid: cid.replace('.', '-'), []
     for g, cid, (lvi, len_), _n in GROUPS:
         if g in cfg['groups']:
-            groups.append({'kind': 'group', 'id': cid, 'label': {'vi': lvi, 'en': len_}, 'card': cid,
+            groups.append({'kind': 'group', 'id': heading(cid), 'label': {'vi': lvi, 'en': len_}, 'card': cid,
                            'children': [p for p in ids if PARTS[p][6] == g]})
-    groups += [{'kind': 'group', 'id': cid, 'label': label, 'card': cid, 'children': gids} for cid, label, gids in own_groups]
+    groups += [{'kind': 'group', 'id': heading(cid), 'label': label, 'card': cid, 'children': gids} for cid, label, gids in own_groups]
     if not groups:
         groups = list(ids)
     tree = {'version': 2, 'section': {'id': SEC}, 'label': LABEL, 'nodes': [
-        {'kind': 'region', 'id': SEC, 'label': LABEL, 'card': REGION_CARD, 'find': cfg['find'],
+        {'kind': 'region', 'id': SEC, 'label': LABEL, **({'card': REGION_CARD} if REGION_CARD else {}), 'find': cfg['find'],
          'children': [{'kind': 'layer', 'layer': 'bone', 'children': groups}]}]}
 
     # ---------------- manifest
