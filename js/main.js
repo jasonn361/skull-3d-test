@@ -18,6 +18,7 @@ import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRe
 import { SectionCard } from './card.js';
 import { readJson, readSpread, joinManifests, allUrls } from './joined.js';
 import { fetchRetry } from './net.js';
+import { NextView } from './next_view.js';
 import { CARTILAGE_COLOUR, isCartilage } from './tissue.js';
 import { Themes } from './themes.js';
 import { Home, partPicture } from './home.js';
@@ -470,8 +471,9 @@ async function start() {
     slowModelDone();
     $( 'loading' ).hidden = true;
     ui.setProgress( null );
+    // (a view that goes on with one layer more: she knows how to pick a part)
+    if ( window.__skull?.cover?.holds() ) $( 'hint' ).hidden = true; else showHint();
     endCover();
-    showHint();
     refreshSpeedFacts();
   } );
   // frame-rate readout (bottom left corner): the viewer reports about twice a second while the
@@ -1094,7 +1096,7 @@ function carryView() {
     const only = mine.length > 1 && mine.every( ( [ k, p ] ) => ( k === sel ) === ! p.hidden );
     sessionStorage.setItem( CARRY_KEY, JSON.stringify( { at: Date.now(), regions: regionsOf( section.id ), selected: sel, only,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden && ! p.aux ).map( ( [ k ] ) => k ),
-      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, beside: uprightInset,
+      apart: !! v.apart?.on, around: v.apart?.around || null, scale: v.spreadScale || 1, beside: uprightInset, list: tree && ! tree.data.fallback ? tree.place() : null,
       cam: { p: c.position.toArray(), t: v.controls.target.toArray(), up: c.up.toArray(), zoom: c.zoom } } ) );
   } catch ( e ) { /* (no store: the new page opens as before) */ }
 }
@@ -1104,36 +1106,86 @@ function regionsOf( id ) { return window.SkullMix?.selectionOf( REGISTRY, id )?.
 // 9.26.1: from the skull to the lower limb the old camera looked at empty space) Only between views that share a
 // region: adding or removing regions and layers keeps the view; a wholly different choice opens with its own.
 function takeView() {
+  const d = carriedView();
+  try { sessionStorage.removeItem( CARRY_KEY ); } catch ( e ) { /* (no store) */ }
+  return d;
+}
+let carryRead = null; // (read once: the parts list asks before the model is there)
+function carriedView() {
+  if ( carryRead ) return carryRead.d;
+  carryRead = { d: null };
   try {
-    const raw = sessionStorage.getItem( CARRY_KEY );
-    if ( ! raw ) return null;
-    sessionStorage.removeItem( CARRY_KEY );
-    const d = JSON.parse( raw );
-    if ( ! d || Date.now() - d.at >= 60000 ) return null;
-    const now = regionsOf( section.id );
-    return ( d.regions || [] ).some( ( r ) => now.includes( r ) ) ? d : null;
-  } catch ( e ) { return null; }
+    const d = JSON.parse( sessionStorage.getItem( CARRY_KEY ) || 'null' ), now = regionsOf( section.id );
+    if ( d && Date.now() - d.at < 60000 && ( d.regions || [] ).some( ( r ) => now.includes( r ) ) ) carryRead.d = d;
+  } catch ( e ) { /* (nothing carried) */ }
+  return carryRead.d;
 }
 
 const reducedMotion = () => !! window.matchMedia?.( '(prefers-reduced-motion: reduce)' ).matches;
 
 function switchSection( entry, select = null, extra = null ) {
   sectionMenu.close();
-  if ( entry === section ) return;
+  if ( entry === section ) { nextView?.drop(); return; }
   if ( window.skullApp?.notes?.holdsUnsaved( () => switchSection( entry, select, extra ) ) ) return;
+  const want = { entry, select, extra };
+  // (2026-12-23) layers or regions added or removed while she looks at the model: she keeps it in hand until the new
+  // page's files have come (js/next_view.js), then its picture stays until the new page has drawn its own
+  if ( extra?.carry && ! SELFTEST && params.get( 'ahead' ) !== '0' && viewer?.firstFrameAt && pageIs( 'model' ) && ! notePageOpen ) { nextOne().open( want ); return; }
+  nextView?.drop();
+  leaveFor( want );
+}
+
+let nextView = null;
+function nextOne() {
+  const stored = ( key ) => { try { return localStorage.getItem( key ); } catch ( e ) { return null; } };
+  return nextView = nextView || new NextView( {
+    // (as the script in index.html picks the first level of that page)
+    level: ( e ) => window.__skull.guard.pick( null, false, stored( e.detailKey ), stored( e.guardKeys.guard ), Date.now() ),
+    have: () => [ section.manifestUrl, section.treeUrl, section.levelUrl( state.level ) ].flat( Infinity ),
+    page: ( want ) => switchUrl( want.entry, want.select, want.extra && { ...want.extra, off: offOf( want ) } ),
+    code: ( e ) => ( e.motionsUrl && ! section.motionsUrl ? import.meta.resolve?.( './motion_ui.js' ) : null ),
+    show: ( want, share ) => {
+      ui.setProgress( want ? 0.02 + share * 0.96 : null );
+      const off = want ? offOf( want ).split( ',' ) : [];
+      layerBar?.come( want ? ( want.entry.layers || [] ).filter( ( l ) => ! off.includes( l ) && ! layerBar.loaded( l ) ) : null, share );
+    },
+    calm: () => {
+      if ( ! pageIs( 'model' ) || notePageOpen || featureAction( 'blockPartPick' ) || window.skullApp?.partLock ) return null;
+      if ( document.hidden || viewer._fingers.size ) return undefined;
+      return ! viewer.moving && ! document.querySelector( '#motion-play.playing, .joint-move.playing' );
+    },
+    leave: ( want ) => { if ( ! want.extra?.changed?.() ) leaveFor( want ); },
+    failed: ( want ) => ui.notice( () => t( 'load_error' ), 0, { label: () => t( 'retry' ), fn: () => { ui.notice( '', 1 ); switchSection( want.entry, want.select, want.extra ); } } ),
+  } );
+}
+// (a choice's layers to turn off, as they stand when the page changes: she may have turned one off meanwhile)
+const offOf = ( { extra } ) => ( typeof extra?.off === 'function' ? extra.off() : extra?.off || '' );
+
+// the page changes. The new one is covered until its first frame: by this page's last picture where the browser can keep
+// it, else by the app's own background and the new section's name (index.html, cover)
+function leaveFor( want ) {
+  const { entry, select } = want, extra = want.extra && { ...want.extra, off: offOf( want ) };
   state.section = entry.id;
   save( 'section' );
   if ( extra?.carry ) carryView();
   const href = switchUrl( entry, select, extra );
   // the self-test sets skullApp.navigate to see the address without leaving the page
-  const go = ( url ) => ( window.skullApp?.navigate ? window.skullApp.navigate( url ) : location.assign( url ) );
-  // a cover over the page (the app's own background and the new section's name) before the old
-  // page goes; the new page paints the same cover at once (index.html) until its first frame
+  const go = () => ( window.skullApp?.navigate ? window.skullApp.navigate( href ) : location.assign( href ) );
   const cover = window.__skull?.cover;
-  if ( ! cover ) { go( href ); return; }
-  const fade = ! reducedMotion();
-  cover.show( t( entry.labelKey ), fade, true );
-  setTimeout( () => go( href ), fade ? 140 : 0 );
+  if ( cover ) cover.leave( t( entry.labelKey ), ! reducedMotion(), !! extra?.carry && ! SELFTEST, () => { if ( window.__skull.cover.keeps ) stillStage(); go(); } ); else go();
+}
+// The model's last picture as a plain one over its canvas, just before the page goes: a browser that keeps the page's
+// picture may paint it from the page's elements, and the 3D canvas holds nothing once its frame is on the screen.
+function stillStage() {
+  try {
+    const gl = viewer.renderer.domElement, c = document.createElement( 'canvas' );
+    if ( viewer.contextLost > viewer.contextRestored || ! gl.parentNode ) return;
+    c.width = gl.width; c.height = gl.height; c.id = 'view-still';
+    viewer.renderNow();
+    c.getContext( '2d' ).drawImage( gl, 0, 0 );
+    gl.after( c );
+    window.addEventListener( 'pageshow', () => c.remove(), { once: true } );   // (the page comes back out of the browser's own store)
+  } catch ( e ) { /* (the 3D canvas itself is in the picture then) */ }
 }
 
 // A thing the search found that this page has not loaded (js/find_index.js): the view that shows it, opened with
@@ -1245,13 +1297,20 @@ function wireLayerChips() {
   // (select: a part found by the search in a layer that is not in the view, opened in the new one with that part
   // selected and in view; extra: { whole, side }, the whole it stands for, opened there, and the side it is opened
   // on: see openFound. Either way the view as it stands goes along: carry, see carryView)
-  addLayer = ( id, select = null, extra = null ) => {
-    const on = [ ...offered ].filter( ( l ) => l === id || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
-    const target = M?.resolve( REGISTRY, sel.regions, on );
-    const entry = target && sectionById( target );
+  const openWith = ( more, select, extra ) => {
+    const now = () => [ ...offered ].filter( ( l ) => more.includes( l ) || ( loaded( l ) && ! viewer?.layerOff.has( l ) ) );
+    const view = () => M?.resolve( REGISTRY, sel.regions, now() ), target = view(), entry = target && sectionById( target );
     if ( ! entry || entry === section ) return false;
-    switchSection( entry, select, { off: offFor( target, on ), carry: true, ...extra } );
+    // (more: the layers whose files are on their way; changed(): she turned another layer on or off meanwhile, so
+    // another view shows them all)
+    switchSection( entry, select, { off: () => offFor( target, now() ), carry: true, more, changed: () => view() !== target && openWith( more, select, extra ), ...extra } );
     return true;
+  };
+  addLayer = ( id, select = null, extra = null ) => {
+    // (a layer whose files are on their way, pressed again: not wanted any more)
+    const way = nextView?.want?.extra?.more || [], more = ! select && way.includes( id ) ? way.filter( ( l ) => l !== id ) : [ ...new Set( [ ...way, id ] ) ];
+    if ( ! more.length ) { nextView.drop(); return true; }
+    return openWith( more, select, extra );
   };
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName, short: layerShort, colour: layerColour, onSync: syncLayerButton,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
@@ -1336,6 +1395,14 @@ async function endCover() {
     if ( ready ) await Promise.race( [ ready.then( ( n ) => n?.addressOpen ).catch( () => {} ), new Promise( ( r ) => setTimeout( r, Math.max( 0, until - performance.now() ) ) ) ] );
   }
   await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
+  // (the old page's picture stands there: it goes when all is back as it was in it, the spread and the camera too)
+  if ( cover.holds() ) {
+    const list = carriedView()?.list;
+    const until = performance.now() + 2500;
+    while ( performance.now() < until && ( viewer.apartPending || viewer._ap.anim || viewer.tween ) ) await new Promise( ( r ) => setTimeout( r, 30 ) );
+    if ( list && tree ) tree.toPlace( list );
+    await new Promise( ( r ) => requestAnimationFrame( () => r() ) );
+  }
   cover.hide( ! reducedMotion() );
 }
 
@@ -1839,7 +1906,8 @@ function buildTree( data ) {
         if ( ! viewer?.selected ) { framingStarts(); viewer?.frameRegion( ids ); }
       } } );
   }
-  const saved = state.open[ checked.section ];
+  // (a view that goes on with a layer or a region more or less: the groups that were open there)
+  const saved = ( ! SELFTEST && carriedView()?.list?.open ) || state.open[ checked.section ];
   tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
   treeBuilds ++;
   // the layer headings' names: asked for only when a region shows two layers or more

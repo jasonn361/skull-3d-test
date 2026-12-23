@@ -943,10 +943,12 @@ export class Viewer {
   // every member's file of a level, at once; the progress counts the bytes of them all
   async _downloadAll( name, files, onProgress, plain, early ) {
     const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
-    const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
-    // (2026-12-22: the bones that only a Play needs, js/joined.js playParts: each packed or not by itself)
+    // (2026-12-23: each member packed or not by itself, as the bones that only a Play needs were already (js/joined.js
+    // playParts): the bones of a view with muscles come in the same files as those of the bones alone, so a layer turned
+    // on does not load them a second time)
+    const packed = ! this.meshoptOff && ! plain;
     const forPlay = ( i ) => !! this.section.playBones && i >= this.section.members.length;
-    const urls = files.map( ( f, i ) => ( ( forPlay( i ) ? members[ i ].packed && ! this.meshoptOff && ! plain : packed ) ? packedName( f ) : f ) );
+    const urls = files.map( ( f, i ) => ( packed && members[ i ]?.packed ? packedName( f ) : f ) );
     const expected = this.manifest.levels[ name ].bytes || 0;
     const start = performance.now();
     let got = 0;
@@ -967,7 +969,7 @@ export class Viewer {
     } ) );
     if ( skipped.length ) { this.skippedMembers = [ ...new Set( [ ...( this.skippedMembers || [] ), ...skipped ] ) ]; this.emit( 'skipped', this.skippedMembers ); }
     onProgress?.( 1 );
-    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: packed || urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
