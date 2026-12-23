@@ -2716,6 +2716,54 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.breves.identity",
+   "about": "muscle.levatores_costarum.muscle.levatores_costarum.breves",
+   "kind": "identity",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "text": {
+    "vi": "Mỗi cơ ngắn đi từ mỏm ngang của một đốt sống (từ cổ VII đến ngực XI) xuống xương sườn ngay bên dưới.",
+    "en": "Each short muscle runs from the transverse process of a vertebra (C7 to T11) down to the rib just below it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-levatores-costarum"
+    },
+    {
+     "ref": "wp-levatores-costarum"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levatores_costarum.longi.identity",
+   "about": "muscle.levatores_costarum.muscle.levatores_costarum.longi",
+   "kind": "identity",
+   "object": {
+    "vi": "các cơ nâng sườn",
+    "en": "levatores costarum"
+   },
+   "text": {
+    "vi": "Các cơ dài chỉ có ở bốn cơ nâng sườn dưới cùng: mỗi cơ vượt qua một xương sườn và bám vào xương sườn thứ hai bên dưới.",
+    "en": "Only the lowest four levatores costarum have long muscles: each passes over one rib and ends on the second rib below."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-levatores-costarum"
+    },
+    {
+     "ref": "wp-levatores-costarum"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

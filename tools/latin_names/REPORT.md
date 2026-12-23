@@ -1,6 +1,6 @@
 # Latin names report (BUILT by build.py)
 
-1815 entities have a Latin name; 169 have none (TA98 has no term, or held).
+1882 entities have a Latin name; 171 have none (TA98 has no term, or held).
 
 ## Rule names (TA term + number, or singular of a TA plural)
 
@@ -122,7 +122,9 @@
 - metatarsal_1.sesamoid_grooves: grooves for the sesamoids
 - muscle.diaphragm.left_dome: left dome of the diaphragm
 - muscle.diaphragm.right_dome: right dome of the diaphragm
+- muscle.digastric.intermediate_tendon: intermediate tendon of digastric
 - muscle.quadriceps_tendon: quadriceps tendon
+- muscle.thyro_arytenoid.external_part: external part of thyro-arytenoid
 - navicular.cuboid_facet: facet for the cuboid
 - navicular.intermediate_cuneiform_facet: facet for the intermediate cuneiform
 - navicular.lateral_cuneiform_facet: facet for the lateral cuneiform

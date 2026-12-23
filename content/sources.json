@@ -14666,6 +14666,78 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "vi"
+  },
+  {
+   "id": "kh-trapezius",
+   "title": "Trapezius muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/trapezius-muscle",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-upper-arm",
+   "title": "Muscles of the upper arm (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/muscles/upper-arm/",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-tendinous-arch-of-levator-ani",
+   "title": "Tendinous arch of levator ani (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/tendinous-arch-of-levator-ani/20558",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-orbicularis-oculi",
+   "title": "Orbicularis oculi muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Orbicularis_oculi_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-cricothyroid-muscle",
+   "title": "Cricothyroid muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cricothyroid_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-thyroarytenoid-muscle",
+   "title": "Thyroarytenoid muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Thyroarytenoid_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-adductor-pollicis-muscle",
+   "title": "Adductor pollicis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Adductor_pollicis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-digitorum-superficialis-muscle",
+   "title": "Flexor digitorum superficialis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_digitorum_superficialis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

@@ -161,7 +161,7 @@ SUBPARTS = {
     'multifidus': [('lumborum', 'phần thắt lưng', 'lumbar part'), ('thoracis', 'phần ngực', 'thoracic part'), ('cervicis', 'phần cổ', 'cervical part')],
     'interspinales': [('lumborum', 'phần thắt lưng', 'lumbar part'), ('thoracis', 'phần ngực', 'thoracic part'), ('cervicis', 'phần cổ', 'cervical part')],
     'levatores_costarum': [('breves', 'các cơ nâng sườn ngắn', 'levatores costarum breves'), ('longi', 'các cơ nâng sườn dài', 'levatores costarum longi')],
-    'levator_ani': [('pubococcygeus', 'cơ mu cụt', 'pubococcygeus'), ('puboanalis', 'cơ mu hậu môn', 'pubo-analis'), ('iliococcygeus', 'cơ chậu cụt', 'iliococcygeus'), ('tendinous_arch', 'cung gân cơ nâng hậu môn', 'tendinous arch of levator ani')],
+    'levator_ani': [('pubococcygeus', 'cơ mu cụt', 'pubococcygeus'), ('puboanalis', 'cơ mu trực tràng', 'puborectalis'), ('iliococcygeus', 'cơ chậu cụt', 'iliococcygeus'), ('tendinous_arch', 'cung gân cơ nâng hậu môn', 'tendinous arch of levator ani')],
 }
 
 S_TMA1, S_TMA2, S_TMA3 = 'tma-back-superficial', 'tma-back-intermediate', 'tma-back-intrinsic'

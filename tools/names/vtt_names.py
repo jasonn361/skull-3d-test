@@ -39,6 +39,18 @@ SWAP = {
     # (the book's three parts of the muscle: "Phần đòn", "Phần ức sườn", "Phần bụng")
     'muscle.pectoralis_major.clavicular_head': ('đầu đòn cơ ngực lớn', 'phần đòn cơ ngực lớn', '83', r'upper_limb\w*/.*'),
     'muscle.pectoralis_major.sternocostal_head': ('đầu ức sườn cơ ngực lớn', 'phần ức sườn cơ ngực lớn', '83', r'upper_limb\w*/.*'),
+    # parts of a muscle that the book names as muscles of their own, or by another word (tools/soft_landmarks/heads.py has their texts).
+    # Its "cơ dài cổ" and "cơ dài đầu" are also its names of longus colli and longus capitis (p. 39): see ALSO
+    'muscle.iliocostalis.muscle.iliocostalis.lumborum': ('phần thắt lưng cơ chậu sườn', 'cơ chậu sườn thắt lưng', '70, 71', r'back_muscles/.*'),
+    'muscle.iliocostalis.muscle.iliocostalis.thoracis': ('phần ngực cơ chậu sườn', 'cơ chậu sườn ngực', '70, 71', r'back_muscles/.*'),
+    'muscle.iliocostalis.muscle.iliocostalis.cervicis': ('phần cổ cơ chậu sườn', 'cơ chậu sườn cổ', '70, 71', r'back_muscles/.*'),
+    'muscle.longissimus.muscle.longissimus.thoracis': ('phần ngực cơ dài', 'cơ dài ngực', '70, 71', r'back_muscles/.*'),
+    'muscle.spinalis.muscle.spinalis.thoracis': ('phần ngực cơ gai', 'cơ gai ngực', '71', r'back_muscles/.*'),
+    'muscle.semispinalis.muscle.semispinalis.cervicis': ('phần cổ cơ bán gai', 'cơ bán gai cổ', '71', r'back_muscles/.*'),
+    'muscle.semispinalis.muscle.semispinalis.capitis': ('phần đầu cơ bán gai', 'cơ bán gai đầu', '71', r'back_muscles/.*'),
+    'muscle.thyro_arytenoid.thyro_epiglottic_part': ('phần giáp nắp cơ giáp phễu', 'cơ giáp nắp', '193', r'neck_muscles/.*'),
+    'muscle.lateral_pterygoid.superior_head': ('đầu trên cơ chân bướm ngoài', 'bó trên cơ chân bướm ngoài', '35', r'head_muscles/.*'),
+    'muscle.lateral_pterygoid.inferior_head': ('đầu dưới cơ chân bướm ngoài', 'bó dưới cơ chân bướm ngoài', '35', r'head_muscles/.*'),
     # (the book's ear chapter, three times "ĐM hàm"; the teeth's texts said so already. The artery has no card yet:
     #  its other name is kept on its row in content/skull/entities.json)
     'artery.maxillary': ('động mạch hàm trên', 'động mạch hàm', '155, 157, 160', None),
@@ -67,6 +79,7 @@ TEXT = [
     (r'neck_muscles/.*', 'dây chằng trâm móng', 'dây chằng trâm – móng'),
     (r'upper_limb/.*', 'cơ dạng dài và cơ duỗi ngắn ngón cái', 'cơ dạng ngón cái dài và cơ duỗi ngón cái ngắn'),
     (r'upper_limb_muscles/.*', 'thần kinh dưới đòn', 'thần kinh cơ dưới đòn'),
+    (r'head_muscles/.*', 'đầu trên: mặt dưới cánh lớn xương bướm; đầu dưới', 'bó trên: mặt dưới cánh lớn xương bướm; bó dưới'),
     # ("thoát vị đĩa đệm" is the name of the illness)
     (r'(vertebral_column|pelvis)/.*', '(?<!hoát vị )đĩa đệm', 'đĩa gian đốt sống'),
 ]
@@ -113,6 +126,8 @@ ALSO = {
     'muscle.internal_intercostals': [('các cơ liên sườn trong', 'BRS')],
     'muscle.innermost_intercostals': [('các cơ liên sườn trong cùng', 'TA, of all three layers')],
     'muscle.external_urethral_sphincter': [('cơ thắt vân', 'VTT 337')],
+    'muscle.longissimus.muscle.longissimus.cervicis': [('cơ dài cổ', 'VTT 70, 71')],
+    'muscle.longissimus.muscle.longissimus.capitis': [('cơ dài đầu', 'VTT 70, 71')],
     'lig.tibial_collateral': [('dây chằng bên trong', 'TA')],
     'lig.fibular_collateral': [('dây chằng bên ngoài', 'TA')],
     'lig.patellar': [('gân bánh chè', 'MSD, LC')],
@@ -199,7 +214,7 @@ def walk(o, at, key=None):
 
 
 # the ways the content files are written, so that a file keeps its own
-WAYS = [dict(), dict(separators=(',', ':')), dict(indent=1), dict(indent=2)]
+WAYS = [dict(), dict(separators=(',', ':')), dict(indent=1), dict(indent=2), dict(indent=0)]
 
 
 def load(path):

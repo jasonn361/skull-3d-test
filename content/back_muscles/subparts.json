@@ -4,19 +4,31 @@
    "id": "muscle.trapezius.descending_part",
    "en": "descending part",
    "vi": "phần xuống",
-   "source_object": "Ascending part of trapezius muscle.r"
+   "source_object": "Ascending part of trapezius muscle.r",
+   "facts": [
+    "f.trapezius.descending_part.identity",
+    "f.trapezius.descending_part.action"
+   ]
   },
   {
    "id": "muscle.trapezius.transverse_part",
    "en": "transverse part",
    "vi": "phần ngang",
-   "source_object": "Transverse part of trapezius muscle.r"
+   "source_object": "Transverse part of trapezius muscle.r",
+   "facts": [
+    "f.trapezius.transverse_part.identity",
+    "f.trapezius.transverse_part.action"
+   ]
   },
   {
    "id": "muscle.trapezius.ascending_part",
    "en": "ascending part",
    "vi": "phần lên",
-   "source_object": "Descending part of trapezius muscle.r"
+   "source_object": "Descending part of trapezius muscle.r",
+   "facts": [
+    "f.trapezius.ascending_part.identity",
+    "f.trapezius.ascending_part.action"
+   ]
   }
  ],
  "muscle.iliocostalis_r": [
@@ -24,19 +36,28 @@
    "id": "muscle.iliocostalis.lumborum",
    "en": "iliocostalis lumborum",
    "vi": "phần thắt lưng",
-   "source_object": "Iliocostalis lumborum muscle.r"
+   "source_object": "Iliocostalis lumborum muscle.r",
+   "facts": [
+    "f.iliocostalis.lumborum.identity"
+   ]
   },
   {
    "id": "muscle.iliocostalis.thoracis",
    "en": "iliocostalis thoracis",
    "vi": "phần ngực",
-   "source_object": "Iliocostalis thoracis muscle.r"
+   "source_object": "Iliocostalis thoracis muscle.r",
+   "facts": [
+    "f.iliocostalis.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.iliocostalis.cervicis",
    "en": "iliocostalis cervicis",
    "vi": "phần cổ",
-   "source_object": "Iliocostalis colli muscle.r"
+   "source_object": "Iliocostalis colli muscle.r",
+   "facts": [
+    "f.iliocostalis.cervicis.identity"
+   ]
   }
  ],
  "muscle.longissimus_r": [
@@ -44,19 +65,28 @@
    "id": "muscle.longissimus.thoracis",
    "en": "longissimus thoracis",
    "vi": "phần ngực",
-   "source_object": "Longissimus thoracis muscle.r"
+   "source_object": "Longissimus thoracis muscle.r",
+   "facts": [
+    "f.longissimus.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.longissimus.cervicis",
    "en": "longissimus cervicis",
    "vi": "phần cổ",
-   "source_object": "Longissimus colli muscle.r"
+   "source_object": "Longissimus colli muscle.r",
+   "facts": [
+    "f.longissimus.cervicis.identity"
+   ]
   },
   {
    "id": "muscle.longissimus.capitis",
    "en": "longissimus capitis",
    "vi": "phần đầu",
-   "source_object": "Longissimus capitis muscle.r"
+   "source_object": "Longissimus capitis muscle.r",
+   "facts": [
+    "f.longissimus.capitis.identity"
+   ]
   }
  ],
  "muscle.spinalis_r": [
@@ -64,19 +94,28 @@
    "id": "muscle.spinalis.thoracis",
    "en": "spinalis thoracis",
    "vi": "phần ngực",
-   "source_object": "Spinalis thoracis muscle.r"
+   "source_object": "Spinalis thoracis muscle.r",
+   "facts": [
+    "f.spinalis.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.spinalis.cervicis",
    "en": "spinalis cervicis",
    "vi": "phần cổ",
-   "source_object": "Spinalis colli muscle.r"
+   "source_object": "Spinalis colli muscle.r",
+   "facts": [
+    "f.spinalis.cervicis.identity"
+   ]
   },
   {
    "id": "muscle.spinalis.capitis",
    "en": "spinalis capitis",
    "vi": "phần đầu",
-   "source_object": "Spinalis capitis muscle.r"
+   "source_object": "Spinalis capitis muscle.r",
+   "facts": [
+    "f.spinalis.capitis.identity"
+   ]
   }
  ],
  "muscle.semispinalis_r": [
@@ -84,19 +123,28 @@
    "id": "muscle.semispinalis.thoracis",
    "en": "semispinalis thoracis",
    "vi": "phần ngực",
-   "source_object": "Semispinalis thoracis muscle.r"
+   "source_object": "Semispinalis thoracis muscle.r",
+   "facts": [
+    "f.semispinalis.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.semispinalis.cervicis",
    "en": "semispinalis cervicis",
    "vi": "phần cổ",
-   "source_object": "Semispinalis colli muscle.r"
+   "source_object": "Semispinalis colli muscle.r",
+   "facts": [
+    "f.semispinalis.cervicis.identity"
+   ]
   },
   {
    "id": "muscle.semispinalis.capitis",
    "en": "semispinalis capitis",
    "vi": "phần đầu",
-   "source_object": "Semispinalis capitis muscle.r"
+   "source_object": "Semispinalis capitis muscle.r",
+   "facts": [
+    "f.semispinalis.capitis.identity"
+   ]
   }
  ],
  "muscle.multifidus_r": [
@@ -104,19 +152,28 @@
    "id": "muscle.multifidus.lumborum",
    "en": "lumbar part",
    "vi": "phần thắt lưng",
-   "source_object": "Multifidus lumborum muscle.r"
+   "source_object": "Multifidus lumborum muscle.r",
+   "facts": [
+    "f.multifidus.lumborum.identity"
+   ]
   },
   {
    "id": "muscle.multifidus.thoracis",
    "en": "thoracic part",
    "vi": "phần ngực",
-   "source_object": "Multifidus thoracis muscle.r"
+   "source_object": "Multifidus thoracis muscle.r",
+   "facts": [
+    "f.multifidus.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.multifidus.cervicis",
    "en": "cervical part",
    "vi": "phần cổ",
-   "source_object": "Multifidus colli muscle.r"
+   "source_object": "Multifidus colli muscle.r",
+   "facts": [
+    "f.multifidus.cervicis.identity"
+   ]
   }
  ],
  "muscle.interspinales_r": [
@@ -124,19 +181,28 @@
    "id": "muscle.interspinales.lumborum",
    "en": "lumbar part",
    "vi": "phần thắt lưng",
-   "source_object": "Interspinales lumborum muscles.r"
+   "source_object": "Interspinales lumborum muscles.r",
+   "facts": [
+    "f.interspinales.lumborum.identity"
+   ]
   },
   {
    "id": "muscle.interspinales.thoracis",
    "en": "thoracic part",
    "vi": "phần ngực",
-   "source_object": "Interspinales thoracis muscles.r"
+   "source_object": "Interspinales thoracis muscles.r",
+   "facts": [
+    "f.interspinales.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.interspinales.cervicis",
    "en": "cervical part",
    "vi": "phần cổ",
-   "source_object": "Interspinales colli muscles.r"
+   "source_object": "Interspinales colli muscles.r",
+   "facts": [
+    "f.interspinales.cervicis.identity"
+   ]
   }
  ],
  "muscle.trapezius_l": [
@@ -144,19 +210,31 @@
    "id": "muscle.trapezius.descending_part",
    "en": "descending part",
    "vi": "phần xuống",
-   "source_object": "Ascending part of trapezius muscle.l"
+   "source_object": "Ascending part of trapezius muscle.l",
+   "facts": [
+    "f.trapezius.descending_part.identity",
+    "f.trapezius.descending_part.action"
+   ]
   },
   {
    "id": "muscle.trapezius.transverse_part",
    "en": "transverse part",
    "vi": "phần ngang",
-   "source_object": "Transverse part of trapezius muscle.l"
+   "source_object": "Transverse part of trapezius muscle.l",
+   "facts": [
+    "f.trapezius.transverse_part.identity",
+    "f.trapezius.transverse_part.action"
+   ]
   },
   {
    "id": "muscle.trapezius.ascending_part",
    "en": "ascending part",
    "vi": "phần lên",
-   "source_object": "Descending part of trapezius muscle.l"
+   "source_object": "Descending part of trapezius muscle.l",
+   "facts": [
+    "f.trapezius.ascending_part.identity",
+    "f.trapezius.ascending_part.action"
+   ]
   }
  ],
  "muscle.iliocostalis_l": [
@@ -164,19 +242,28 @@
    "id": "muscle.iliocostalis.lumborum",
    "en": "iliocostalis lumborum",
    "vi": "phần thắt lưng",
-   "source_object": "Iliocostalis lumborum muscle.l"
+   "source_object": "Iliocostalis lumborum muscle.l",
+   "facts": [
+    "f.iliocostalis.lumborum.identity"
+   ]
   },
   {
    "id": "muscle.iliocostalis.thoracis",
    "en": "iliocostalis thoracis",
    "vi": "phần ngực",
-   "source_object": "Iliocostalis thoracis muscle.l"
+   "source_object": "Iliocostalis thoracis muscle.l",
+   "facts": [
+    "f.iliocostalis.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.iliocostalis.cervicis",
    "en": "iliocostalis cervicis",
    "vi": "phần cổ",
-   "source_object": "Iliocostalis colli muscle"
+   "source_object": "Iliocostalis colli muscle",
+   "facts": [
+    "f.iliocostalis.cervicis.identity"
+   ]
   }
  ],
  "muscle.longissimus_l": [
@@ -184,19 +271,28 @@
    "id": "muscle.longissimus.thoracis",
    "en": "longissimus thoracis",
    "vi": "phần ngực",
-   "source_object": "Longissimus thoracis muscle.l"
+   "source_object": "Longissimus thoracis muscle.l",
+   "facts": [
+    "f.longissimus.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.longissimus.cervicis",
    "en": "longissimus cervicis",
    "vi": "phần cổ",
-   "source_object": "Longissimus colli muscle.l"
+   "source_object": "Longissimus colli muscle.l",
+   "facts": [
+    "f.longissimus.cervicis.identity"
+   ]
   },
   {
    "id": "muscle.longissimus.capitis",
    "en": "longissimus capitis",
    "vi": "phần đầu",
-   "source_object": "Longissimus capitis muscle.l"
+   "source_object": "Longissimus capitis muscle.l",
+   "facts": [
+    "f.longissimus.capitis.identity"
+   ]
   }
  ],
  "muscle.spinalis_l": [
@@ -204,19 +300,28 @@
    "id": "muscle.spinalis.thoracis",
    "en": "spinalis thoracis",
    "vi": "phần ngực",
-   "source_object": "Spinalis thoracis muscle.l"
+   "source_object": "Spinalis thoracis muscle.l",
+   "facts": [
+    "f.spinalis.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.spinalis.cervicis",
    "en": "spinalis cervicis",
    "vi": "phần cổ",
-   "source_object": "Spinalis colli muscle.l"
+   "source_object": "Spinalis colli muscle.l",
+   "facts": [
+    "f.spinalis.cervicis.identity"
+   ]
   },
   {
    "id": "muscle.spinalis.capitis",
    "en": "spinalis capitis",
    "vi": "phần đầu",
-   "source_object": "Spinalis capitis muscle.l"
+   "source_object": "Spinalis capitis muscle.l",
+   "facts": [
+    "f.spinalis.capitis.identity"
+   ]
   }
  ],
  "muscle.semispinalis_l": [
@@ -224,19 +329,28 @@
    "id": "muscle.semispinalis.thoracis",
    "en": "semispinalis thoracis",
    "vi": "phần ngực",
-   "source_object": "Semispinalis thoracis muscle.l"
+   "source_object": "Semispinalis thoracis muscle.l",
+   "facts": [
+    "f.semispinalis.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.semispinalis.cervicis",
    "en": "semispinalis cervicis",
    "vi": "phần cổ",
-   "source_object": "Semispinalis colli muscle.l"
+   "source_object": "Semispinalis colli muscle.l",
+   "facts": [
+    "f.semispinalis.cervicis.identity"
+   ]
   },
   {
    "id": "muscle.semispinalis.capitis",
    "en": "semispinalis capitis",
    "vi": "phần đầu",
-   "source_object": "Semispinalis capitis muscle.l"
+   "source_object": "Semispinalis capitis muscle.l",
+   "facts": [
+    "f.semispinalis.capitis.identity"
+   ]
   }
  ],
  "muscle.multifidus_l": [
@@ -244,19 +358,28 @@
    "id": "muscle.multifidus.lumborum",
    "en": "lumbar part",
    "vi": "phần thắt lưng",
-   "source_object": "Multifidus lumborum muscle.l"
+   "source_object": "Multifidus lumborum muscle.l",
+   "facts": [
+    "f.multifidus.lumborum.identity"
+   ]
   },
   {
    "id": "muscle.multifidus.thoracis",
    "en": "thoracic part",
    "vi": "phần ngực",
-   "source_object": "Multifidus thoracis muscle.l"
+   "source_object": "Multifidus thoracis muscle.l",
+   "facts": [
+    "f.multifidus.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.multifidus.cervicis",
    "en": "cervical part",
    "vi": "phần cổ",
-   "source_object": "Multifidus colli muscle.l"
+   "source_object": "Multifidus colli muscle.l",
+   "facts": [
+    "f.multifidus.cervicis.identity"
+   ]
   }
  ],
  "muscle.interspinales_l": [
@@ -264,19 +387,28 @@
    "id": "muscle.interspinales.lumborum",
    "en": "lumbar part",
    "vi": "phần thắt lưng",
-   "source_object": "Interspinales lumborum muscles.l"
+   "source_object": "Interspinales lumborum muscles.l",
+   "facts": [
+    "f.interspinales.lumborum.identity"
+   ]
   },
   {
    "id": "muscle.interspinales.thoracis",
    "en": "thoracic part",
    "vi": "phần ngực",
-   "source_object": "Interspinales thoracis muscles.l"
+   "source_object": "Interspinales thoracis muscles.l",
+   "facts": [
+    "f.interspinales.thoracis.identity"
+   ]
   },
   {
    "id": "muscle.interspinales.cervicis",
    "en": "cervical part",
    "vi": "phần cổ",
-   "source_object": "Interspinales colli muscles.l"
+   "source_object": "Interspinales colli muscles.l",
+   "facts": [
+    "f.interspinales.cervicis.identity"
+   ]
   }
  ]
 }

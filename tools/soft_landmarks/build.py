@@ -4,7 +4,7 @@ nothing card-only, everything painted on the model). One general rule for every 
   muscles    origin   ("nguyên ủy <muscle>")  the muscle's surface where it lies on the bones it arises from
              insertion ("bám tận <muscle>")   the same, on the bones it ends on
              heads     ("đầu trong <muscle>"...) the head's own surface, from the Z-Anatomy object it was made of
-                       (content/<region>/subparts.json: {part id: [{id, vi, en, source_object, depth?, facts?}]}; facts:
+                       (content/<region>/subparts.json: {part id: [{id, vi, en, source_object, depth?, facts?, own_name?}]}; facts:
                        the muscle's checked facts that speak of this head, the sentences of its card)
   ligaments  one attachment per bone it holds ("chỗ bám <ligament> vào <bone>"): where it lies on that bone
 
@@ -891,8 +891,8 @@ def build(rid, work, only=()):
             if f is None:
                 report.append(f'{part}: head {h["id"]}: object {h["source_object"]} not in the part')
                 continue
-            vi = h['vi'] if lower_first(mvi) in h['vi'] else f'{h["vi"]} {lower_first(mvi)}'
-            en = h['en'] if lower_first(men) in h['en'] else f'{h["en"]} of {lower_first(men)}'
+            vi = h['vi'] if h.get('own_name') or lower_first(mvi) in h['vi'] else f'{h["vi"]} {lower_first(mvi)}'
+            en = h['en'] if h.get('own_name') or lower_first(men) in h['en'] else f'{h["en"]} of {lower_first(men)}'
             says = [x for x in (fact(rid, i) for i in h.get('facts', [])) if x and x.get('status') == 'cross_checked']
             pieces.append((f'{entity}.{h["id"]}', (vi, en), h.get('depth', 'core'), f, says, HEAD))
         for cid, (vi, en), depth, f, facts, how in pieces:

@@ -6892,6 +6892,657 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.deltoid.clavicular_part.identity",
+   "about": "muscle.deltoid.clavicular_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Phần đòn có nguyên ủy ở 1/3 ngoài xương đòn.",
+    "en": "The clavicular part arises from the outer third of the clavicle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-deltoid-muscle"
+    },
+    {
+     "ref": "tma-shoulder-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deltoid.clavicular_part.action",
+   "about": "muscle.deltoid.clavicular_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Phần này gấp cánh tay và xoay cánh tay vào trong.",
+    "en": "It flexes the arm and rotates it medially."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deltoid-muscle"
+    },
+    {
+     "ref": "tma-shoulder-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deltoid.acromial_part.identity",
+   "about": "muscle.deltoid.acromial_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Phần cùng vai có nguyên ủy ở mỏm cùng vai.",
+    "en": "The acromial part arises from the acromion."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-deltoid-muscle"
+    },
+    {
+     "ref": "tma-shoulder-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deltoid.acromial_part.action",
+   "about": "muscle.deltoid.acromial_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Phần này dạng cánh tay.",
+    "en": "It abducts the arm."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deltoid-muscle"
+    },
+    {
+     "ref": "tma-shoulder-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deltoid.spinal_part.identity",
+   "about": "muscle.deltoid.spinal_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Phần gai vai có nguyên ủy ở gai vai.",
+    "en": "The spinal part arises from the spine of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-deltoid-muscle"
+    },
+    {
+     "ref": "tma-shoulder-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.deltoid.spinal_part.action",
+   "about": "muscle.deltoid.spinal_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ delta",
+    "en": "deltoid"
+   },
+   "text": {
+    "vi": "Phần này duỗi cánh tay và xoay cánh tay ra ngoài.",
+    "en": "It extends the arm and rotates it laterally."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "wp-deltoid-muscle"
+    },
+    {
+     "ref": "tma-shoulder-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.biceps_brachii.long_head.identity",
+   "about": "muscle.biceps_brachii.long_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Đầu dài có nguyên ủy ở củ trên ổ chảo xương vai.",
+    "en": "The long head arises from the supraglenoid tubercle of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-upper-arm"
+    },
+    {
+     "ref": "wp-biceps"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.biceps_brachii.short_head.identity",
+   "about": "muscle.biceps_brachii.short_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhị đầu cánh tay",
+    "en": "biceps brachii"
+   },
+   "text": {
+    "vi": "Đầu ngắn có nguyên ủy ở mỏm quạ xương vai.",
+    "en": "The short head arises from the coracoid process of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-upper-arm"
+    },
+    {
+     "ref": "wp-biceps"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.triceps_brachii.long_head.identity",
+   "about": "muscle.triceps_brachii.long_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Đầu dài có nguyên ủy ở củ dưới ổ chảo xương vai.",
+    "en": "The long head arises from the infraglenoid tubercle of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-upper-arm"
+    },
+    {
+     "ref": "wp-triceps"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.triceps_brachii.lateral_head.identity",
+   "about": "muscle.triceps_brachii.lateral_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Đầu ngoài có nguyên ủy ở mặt sau xương cánh tay, trên rãnh thần kinh quay.",
+    "en": "The lateral head arises from the back of the humerus, above the radial groove."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-upper-arm"
+    },
+    {
+     "ref": "wp-triceps"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.triceps_brachii.medial_head.identity",
+   "about": "muscle.triceps_brachii.medial_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ tam đầu cánh tay",
+    "en": "triceps brachii"
+   },
+   "text": {
+    "vi": "Đầu trong có nguyên ủy ở mặt sau xương cánh tay, dưới rãnh thần kinh quay.",
+    "en": "The medial head arises from the back of the humerus, below the radial groove."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-upper-arm"
+    },
+    {
+     "ref": "wp-triceps"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pronator_teres.humeral_head.identity",
+   "about": "muscle.pronator_teres.humeral_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.",
+    "en": "The humeral head arises from the medial epicondyle of the humerus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-pronator-teres-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.pronator_teres.ulnar_head.identity",
+   "about": "muscle.pronator_teres.ulnar_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ sấp tròn",
+    "en": "pronator teres"
+   },
+   "text": {
+    "vi": "Đầu trụ có nguyên ủy ở mỏm vẹt xương trụ.",
+    "en": "The ulnar head arises from the coronoid process of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-pronator-teres-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_carpi_ulnaris.humeral_head.identity",
+   "about": "muscle.flexor_carpi_ulnaris.humeral_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay.",
+    "en": "The humeral head arises from the medial epicondyle of the humerus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-flexor-carpi-ulnaris-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_carpi_ulnaris.ulnar_head.identity",
+   "about": "muscle.flexor_carpi_ulnaris.ulnar_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gấp cổ tay trụ",
+    "en": "flexor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Đầu trụ có nguyên ủy ở mỏm khuỷu và bờ sau xương trụ.",
+    "en": "The ulnar head arises from the olecranon and the posterior border of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-carpi-ulnaris-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_digitorum_superficialis.humero_ulnar_head.identity",
+   "about": "muscle.flexor_digitorum_superficialis.humero_ulnar_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Đầu cánh tay – trụ có nguyên ủy ở mỏm trên lồi cầu trong xương cánh tay và mỏm vẹt xương trụ.",
+    "en": "The humero-ulnar head arises from the medial epicondyle of the humerus and the coronoid process of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-flexor-digitorum-superficialis"
+    },
+    {
+     "ref": "tyh-co-cang-tay-ban-tay"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_digitorum_superficialis.humero_ulnar_head.between",
+   "about": "muscle.flexor_digitorum_superficialis.humero_ulnar_head",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Thần kinh giữa và động mạch trụ đi giữa hai đầu của cơ này.",
+    "en": "The median nerve and the ulnar artery pass between the two heads of this muscle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-flexor-digitorum-superficialis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_digitorum_superficialis.radial_head.identity",
+   "about": "muscle.flexor_digitorum_superficialis.radial_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Đầu quay có nguyên ủy ở phần trên bờ trước xương quay.",
+    "en": "The radial head arises from the upper part of the anterior border of the radius."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "kh-flexor-digitorum-superficialis"
+    },
+    {
+     "ref": "tyh-co-cang-tay-ban-tay"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_digitorum_superficialis.radial_head.between",
+   "about": "muscle.flexor_digitorum_superficialis.radial_head",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ gấp các ngón nông",
+    "en": "flexor digitorum superficialis"
+   },
+   "text": {
+    "vi": "Thần kinh giữa và động mạch trụ đi giữa hai đầu của cơ này.",
+    "en": "The median nerve and the ulnar artery pass between the two heads of this muscle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "tma-anterior-forearm"
+    },
+    {
+     "ref": "wp-flexor-digitorum-superficialis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.extensor_carpi_ulnaris.humeral_head.identity",
+   "about": "muscle.extensor_carpi_ulnaris.humeral_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Đầu cánh tay có nguyên ủy ở mỏm trên lồi cầu ngoài xương cánh tay.",
+    "en": "The humeral head arises from the lateral epicondyle of the humerus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-extensor-carpi-ulnaris-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.extensor_carpi_ulnaris.ulnar_head.identity",
+   "about": "muscle.extensor_carpi_ulnaris.ulnar_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ duỗi cổ tay trụ",
+    "en": "extensor carpi ulnaris"
+   },
+   "text": {
+    "vi": "Đầu trụ có nguyên ủy ở bờ sau xương trụ.",
+    "en": "The ulnar head arises from the posterior border of the ulna."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-posterior-forearm"
+    },
+    {
+     "ref": "wp-extensor-carpi-ulnaris-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_pollicis_brevis.superficial_head.identity",
+   "about": "muscle.flexor_pollicis_brevis.superficial_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Đầu nông có nguyên ủy ở mạc giữ gân gấp và củ xương thang.",
+    "en": "The superficial head arises from the flexor retinaculum and the tubercle of the trapezium."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-pollicis-brevis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.flexor_pollicis_brevis.deep_head.identity",
+   "about": "muscle.flexor_pollicis_brevis.deep_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gấp ngón cái ngắn",
+    "en": "flexor pollicis brevis"
+   },
+   "text": {
+    "vi": "Đầu sâu có nguyên ủy ở xương thê và xương cả.",
+    "en": "The deep head arises from the trapezoid and the capitate."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "wp-flexor-pollicis-brevis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.adductor_pollicis.oblique_head.identity",
+   "about": "muscle.adductor_pollicis.oblique_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Đầu chéo có nguyên ủy ở xương cả và nền xương bàn tay II, III.",
+    "en": "The oblique head arises from the capitate and the bases of the second and third metacarpals."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "wp-adductor-pollicis-muscle"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.adductor_pollicis.transverse_head.identity",
+   "about": "muscle.adductor_pollicis.transverse_head",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ khép ngón cái",
+    "en": "adductor pollicis"
+   },
+   "text": {
+    "vi": "Đầu ngang có nguyên ủy ở mặt trước xương bàn tay III.",
+    "en": "The transverse head arises from the front of the third metacarpal."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-hand-muscles"
+    },
+    {
+     "ref": "wp-adductor-pollicis-muscle"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []
