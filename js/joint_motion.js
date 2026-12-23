@@ -53,11 +53,17 @@ export function mountJointMotion( viewer, app ) {
     fetch( URL_, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( d ) => {
       if ( ! d ) return;
       data = d;
-      // the muscles of the view, where it has them (their motion ids are this file's)
-      const url = app.section?.motionsUrl;
-      const done = () => then?.();
-      if ( url ) fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( m ) => { if ( m?.muscles ) data.muscles = m.muscles; done(); } ).catch( done );
-      else done();
+      // the muscles of the view, where it has them (their motion ids are this file's). A view of several soft layers or
+      // regions has a file for each of them (js/mix.js; the skull's own muscles come in two, the head's and the neck's):
+      // all of them, as js/motion_ui.js takes them, a later file's entry for a muscle over an earlier one's.
+      // (2026-12-22: the list was asked for as one address, which there is not, so in those views a joint moved its
+      // bones and no muscle shortened or was stretched)
+      const urls = [].concat( app.section?.motionsUrl || [] );
+      Promise.all( urls.map( ( u ) => fetch( u, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).catch( () => null ) ) ).then( ( list ) => {
+        const muscles = Object.assign( {}, ...list.map( ( m ) => m?.muscles ) );
+        if ( Object.keys( muscles ).length ) data.muscles = muscles;
+        then?.();
+      } );
     } ).catch( () => {} );
   };
 
@@ -87,9 +93,9 @@ export function mountJointMotion( viewer, app ) {
       motion = new JointMotion( viewer, data, ids );
       playing = key;
       if ( viewer.apart?.on ) viewer.setApart( false, 0 );
-      const f = motion.motions[ 0 ]?.frame;
+      const own = motion.motions.filter( ( m ) => m.kind !== 'follow' ), f = own[ 0 ]?.frame; // (the kneecap goes along with the knee)
       const vw = f && ( viewer.section.views[ f.view ] || viewer.section.views.home );
-      if ( vw && motion.motions.length === 1 ) {
+      if ( vw && own.length === 1 ) {
         const W = viewer.root.matrixWorld;
         const radius = f.radius * W.getMaxScaleOnAxis(), target = new THREE.Vector3( ...f.target ).applyMatrix4( W );
         viewer.flyTo( { theta: viewer._viewTheta( vw ), phi: vw.phi, radius, target }, 500 );
@@ -118,7 +124,7 @@ export function mountJointMotion( viewer, app ) {
     const groups = new Map();
     for ( const [ , j ] of joints ) for ( const id of j.motions || [] ) {
       const m = data.motions[ id ];
-      if ( ! m || m.kind === 'posture' ) continue; // (a held position is not a movement of its own)
+      if ( ! m || m.kind === 'posture' || m.kind === 'follow' ) continue; // (a held position is not a movement of its own, nor is what goes along with one)
       if ( ! groups.has( m.kind ) ) groups.set( m.kind, [] );
       groups.get( m.kind ).push( id );
     }

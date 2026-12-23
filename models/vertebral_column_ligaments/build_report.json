@@ -20,7 +20,7 @@
    "file": "models/vertebral_column_ligaments/ligaments_low.glb",
    "triangles": 9717,
    "vertices": 5197,
-   "bytes": 420628,
+   "bytes": 477248,
    "bbox": {
     "min": [
      -0.050052,
@@ -38,7 +38,7 @@
    "file": "models/vertebral_column_ligaments/ligaments_medium.glb",
    "triangles": 20091,
    "vertices": 10384,
-   "bytes": 794408,
+   "bytes": 892544,
    "bbox": {
     "min": [
      -0.050052,
@@ -56,7 +56,7 @@
    "file": "models/vertebral_column_ligaments/ligaments_full.glb",
    "triangles": 40120,
    "vertices": 20399,
-   "bytes": 1515624,
+   "bytes": 1694012,
    "bbox": {
     "min": [
      -0.050052,
