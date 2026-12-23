@@ -1088,7 +1088,7 @@
     "en": "radial collateral ligament of the elbow"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng bên quay khớp khuỷu đi xuống từ mỏm trên lồi cầu ngoài xương cánh tay và hòa vào dây chằng vòng quanh chỏm xương quay.",
+    "vi": "Chỗ bám: dây chằng bên quay khớp khuỷu đi xuống từ mỏm trên lồi cầu ngoài xương cánh tay và hòa vào dây chằng vòng quay quanh chỏm xương quay.",
     "en": "Attachments: the radial collateral ligament of the elbow runs down from the lateral epicondyle of the humerus and blends with the annular ligament around the head of the radius."
    },
    "depth": "core",
@@ -1137,11 +1137,11 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "dây chằng vòng",
+    "vi": "dây chằng vòng quay",
     "en": "annular ligament"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng vòng bám vào bờ trước và bờ sau khuyết quay xương trụ, tạo thành một vòng ôm quanh chỏm xương quay.",
+    "vi": "Chỗ bám: dây chằng vòng quay bám vào bờ trước và bờ sau khuyết quay xương trụ, tạo thành một vòng ôm quanh chỏm xương quay.",
     "en": "Attachments: the annular ligament is attached to the front and back edges of the radial notch of the ulna and forms a collar around the head of the radius."
    },
    "depth": "core",
@@ -1162,7 +1162,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "dây chằng vòng",
+    "vi": "dây chằng vòng quay",
     "en": "annular ligament"
    },
    "text": {
@@ -1590,11 +1590,11 @@
    "kind": "attachment",
    "relation": "attachment",
    "object": {
-    "vi": "dây chằng bên trụ cổ tay",
+    "vi": "dây chằng bên cổ tay trụ",
     "en": "ulnar collateral ligament of the wrist"
    },
    "text": {
-    "vi": "Chỗ bám: dây chằng bên trụ cổ tay đi từ mỏm trâm trụ tới xương tháp và xương đậu.",
+    "vi": "Chỗ bám: dây chằng bên cổ tay trụ đi từ mỏm trâm trụ tới xương tháp và xương đậu.",
     "en": "Attachments: the ulnar collateral ligament of the wrist runs from the ulnar styloid process to the triquetrum and the pisiform."
    },
    "depth": "core",
@@ -1618,7 +1618,7 @@
    "kind": "function",
    "relation": null,
    "object": {
-    "vi": "dây chằng bên trụ cổ tay",
+    "vi": "dây chằng bên cổ tay trụ",
     "en": "ulnar collateral ligament of the wrist"
    },
    "text": {

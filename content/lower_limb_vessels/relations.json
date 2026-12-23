@@ -628,6 +628,14 @@
    "fact": "f.lower_limb_vessels.supply.vastus_intermedius.femoral"
   },
   {
+   "id": "r.muscle.articularis_genus.supplied_by.artery.femoral",
+   "type": "supplied_by",
+   "a": "muscle.articularis_genus",
+   "b": "artery.femoral",
+   "depth": "core",
+   "fact": "f.lower_limb_vessels.supply.articularis_genus.femoral"
+  },
+  {
    "id": "r.muscle.pectineus.supplied_by.artery.obturator",
    "type": "supplied_by",
    "a": "muscle.pectineus",

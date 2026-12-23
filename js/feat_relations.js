@@ -15,7 +15,7 @@ import { BLUE, ReviewModel } from './review_model.js'; // a whole is shown as th
 // red for origins (the colours of atlas attachment maps), a violet where a site has both; the
 // bones that join the selected one take a warm gold.
 export const RELATION_COLOURS = { insertion: '#1E4FB5', origin: '#B3261E', both: '#6A2C91', joins: '#E9B949' };
-const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
+const GROUP_DOT = { attachments: '#9C7A4B', joints: '#B7791F', ligaments: '#2F8F6B', muscles: '#C2483D', beneath: '#3E8E9E', nerves: '#A98600', vessels: '#C0392B', spaces: '#6B5BD2', clinical: '#51606F' };
 // (no 'spaces': that group also holds glands, so its heading "Khoang, hố, tuyến" is the word used)
 const LAYER_OF_GROUP = { joints: 'joint', ligaments: 'ligament', muscles: 'muscle', nerves: 'nerve', vessels: 'vessel', clinical: 'clinical' };
 // The heading of a group on a card of a given layer (the i18n key). "Cơ bám" (muscles attached) is said of a

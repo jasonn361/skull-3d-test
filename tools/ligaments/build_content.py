@@ -33,7 +33,7 @@ def write(p, data, compact=False):
 # Names the lower limb's data does not have. Sources (names only): D = "Đại cương hệ vận động" teaching notes
 # (Google Docs 1UyL1z_B4wvU-beBczLLD_ZGSOi5Wznrf), V = Vinmec "Khớp háng" / "Đầu gối", L = Long Châu "Giải phẫu
 # cơ khớp háng", P = Pharmacity "Khớp háng", M = MSD Manuals (VI) "Đứt dây chằng khớp cổ chân",
-# T = Physiotutors (VI) "Syndesmosis injury". (The VTT lecture's readable part stops before the lower limb.)
+# T = Physiotutors (VI) "Syndesmosis injury". (The VTT lecture's pages on the leg, 107 to 131, are readable since 2026-12-22: tools/names/vtt_names.py.)
 # (vi, en, checked, [còn gọi])
 NEW = {
     'hip_capsule': ('bao khớp hông', 'articular capsule of the hip joint', True, ['bao khớp háng']),   # bao khớp: D, L, P; khớp hông: the app's checked joint name (V: khớp háng)
@@ -55,9 +55,11 @@ ALT = {
     'head_of_femur': ['dây chằng tròn'],                 # D, L
     'anterior_cruciate': ['dây chằng bắt chéo trước'],   # D, V
     'posterior_cruciate': ['dây chằng bắt chéo sau'],    # D, V
-    'anterior_talofibular': ['dây chằng mác sên trước'], # D; M (sên-mác)
-    'posterior_talofibular': ['dây chằng mác sên sau'],  # D; M
-    'long_plantar': ['dây chằng gan chân dài'],          # Huế notes (fig. 3.14), docsachxyz Bàn chân phần 2
+    # (the main names of these four are the VTT book's, p. 111 and 131: tools/names/vtt_names.py; before 2026-12-22 these were)
+    'anterior_talofibular': ['dây chằng sên mác trước'],   # M (sên-mác)
+    'posterior_talofibular': ['dây chằng sên mác sau'],    # M
+    'calcaneofibular': ['dây chằng gót mác'],
+    'long_plantar': ['dây chằng dài ở gan chân'],
 }
 
 # the Parts tree: leg region -> [ (group id, vi, en, [ligaments]) ]; group names = the lower limb's checked joint names

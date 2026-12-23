@@ -109,7 +109,26 @@ OWN = {
     # stylohyoid (p. 37): the hyoid bone up and back, along the muscle; geniohyoid (p. 38): forwards and up
     'hyoid_up_back': slid([0.0, 0.0095, -0.006], 'elevation', 'nâng và đưa xương móng ra sau', 'the hyoid bone raised and drawn back', 'hyoid_elevation'),
     'hyoid_up_front': slid([0.0, 0.004, 0.0095], 'protraction', 'đưa xương móng ra trước và lên trên', 'the hyoid bone drawn forwards and up', 'hyoid_protraction'),
+    # articularis genus (p. 116): draws the top of the knee joint's capsule up along the front of the femur (JOINS)
+    'draw_knee_capsule': {'kind': 'contract', 'muscle': 'muscle.articularis_genus_r', 'fixed': [-0.0898, 0.554, 0.0083], 'amount': 0,
+                          'name': {'vi': 'kéo bao khớp gối lên trên', 'en': 'drawing up of the capsule of the knee joint'}},
+    # palmaris brevis (p. 94: it tenses the skin of the palm): its ends in the skin are drawn towards the palmar aponeurosis (SHAPES)
+    'draw_palm_skin': {'kind': 'contract', 'muscle': 'muscle.palmaris_brevis_r', 'fixed': [-0.256, 0.8293, 0.041], 'amount': 0.3,
+                       'name': {'vi': 'kéo da bờ trong bàn tay về phía giữa gan tay', 'en': 'drawing of the skin of the medial border of the hand towards the middle of the palm'}},
 }
+# a muscle whose shapes while it plays are worked out with its model (tools/muscles/own_pieces.py, drawn): palmaris brevis goes round
+# the border of the hand, on the muscles of the little finger, 30 % shorter and thicker, as ultrasound measured it
+SHAPES = {ARM: {'muscle.palmaris_brevis_r': 'content/drape/palmaris_brevis.json'}}
+# where a muscle draws on something no bone holds (js/muscle_motion.js, "joins"): the top of the knee joint's capsule, along the
+# ends of the seven bundles of articularis genus (tools/muscles/own_pieces.py), goes 11 mm up the bone, each bundle towards where
+# it arises. Measured by ultrasound: from rest to a full contraction the muscle's insertion moves 11.2 +- 2.1 mm in the young, 9.7
+# in the old (PMC5259576). How far down the capsule goes along is a choice: it fades out where the patella begins, 30 mm lower
+P = lambda *v: [round(x / 1000, 5) for x in v]
+JOINS = {LEG: {'knee_capsule_top': {
+    'at': [P(-93, 488.6, 7.7), P(-88.6, 494.6, 8.1), P(-83.3, 496.6, 7.6), P(-78, 494.8, 7.2), P(-73.4, 488.8, 5.5)],
+    'parts': {'muscle.articularis_genus_r': {'core': 0.003, 'fixed': [P(-101.6, 541, 2.8), P(-97, 552, 6.9), P(-89.8, 554, 8.3), P(-82.6, 552, 7.2), P(-76.2, 542, 4.4)]},
+              'lig.knee_capsule_r': {'core': 0.004, 'reach': 0.03}},
+    'move': {'muscle.articularis_genus_r': [P(-1.8, 10.8, 0.8), P(-1.6, 10.8, 1.1), P(-1.2, 10.8, 1.5), P(-0.9, 10.9, 1.6), P(-0.6, 10.9, 1.3)]}}}}
 
 
 # (the back's muscles are there on both sides)
@@ -129,6 +148,11 @@ def to_other(ids, side):
 def to_same(ids, side):
     """the bending of these joints to the muscle's side"""
     return [f'{x}_lateral_flexion_{"right" if side == "r" else "left"}' for x in ids]
+
+
+def upper_ribs(side, last):
+    """ribs 1 to last raised: the muscle's own side first, then the other (tools/motions/sternum.py: they meet at the sternum)"""
+    return [f'costovertebral_{n}_elevation{x}' for x in (('', '_l') if side == 'r' else ('_l', '')) for n in range(1, last + 1)]
 
 
 iv = lambda l: [f'intervertebral_{x}' for x in l]
@@ -161,12 +185,22 @@ PLAYS = {
     'abductor_digiti_minimi': (LEG, ['mtp_5_abduction'], 'dạng ngón chân út', 'abducts the little toe'),
     'dorsal_interossei': (LEG, ['mtp_2_abduction_medial', 'mtp_2_abduction_lateral', 'mtp_3_abduction', 'mtp_4_abduction'], 'dạng các ngón chân II–IV', 'abduct toes II to IV'),
     'plantar_interossei': (LEG, [f'mtp_{i}_adduction' for i in (3, 4, 5)], 'khép các ngón chân III–V về phía ngón II', 'adduct toes III to V towards toe II'),
+    # psoas minor (p. 66; its fact: Kenhub, Wikipedia): the lower back bends forwards, as in the Play of rectus abdominis
+    'psoas_minor': (LEG, [f'intervertebral_{x}_flexion' for x in LOWER_BACK[3:]], 'góp phần gấp thân ra trước', 'helps bend the trunk forward'),
+    'articularis_genus': (LEG, ['knee_extension', 'draw_knee_capsule'], 'kéo túi hoạt dịch trên xương bánh chè lên trên khi duỗi gối', 'pulls the suprapatellar bursa upwards as the knee extends'),
     'subclavius': (ARM, ['sink_hang', 'sink_sc'], None, None),
+    'palmaris_brevis': (ARM, ['draw_palm_skin'], 'kéo da bờ trong bàn tay về phía giữa gan tay, làm căng da gan bàn tay', 'draws the skin of the medial border of the hand towards the middle of the palm and tenses it'),
+    # (four of them: the first draws the thumb to the palm, p. 96; the fingers first, for the hand's group: tools/motions/groups.py)
+    'palmar_interossei': (ARM, [f'mcp_{i}_adduction' for i in (2, 4, 5)] + ['cmc_1_adduction'], None, None),
     # the back (p. 70) and the trunk
     **dict.fromkeys(['trapezius', 'levator_scapulae'], (BACK, lambda s: SHRUG if s == 'r' else [f'{i}_l' for i in SHRUG], None, None)),
     'iliocostalis': (BACK, STRAIGHTEN, *UP), 'longissimus': (BACK, STRAIGHTEN, *UP), 'spinalis': (BACK, STRAIGHTEN, *UP),
     'semispinalis': (BACK, lambda s: to_other(HEAD, s), 'xoay đầu và cổ sang bên đối diện', 'turns the head and neck to the other side'),
     'multifidus': (BACK, lambda s: to_other(iv(SPINE), s), *AWAY),
+    # (between the neck's vertebrae, C1 to C7, and between the lumbar ones)
+    'intertransversarii': (BACK, lambda s: to_same(HEAD[1:] + iv(LOWER_BACK[3:]), s), 'nghiêng cột sống cổ và cột sống thắt lưng sang cùng bên', 'bends the cervical and lumbar spine to the same side'),
+    # (p. 69: the first four ribs; the atlas had ribs 2 to 5, tools/trunk_muscles/sps_ribs.py)
+    'serratus_posterior_superior': (BACK, lambda s: upper_ribs(s, 4), 'nâng các xương sườn 1–4', 'elevates ribs 1–4'),
     # the lumbar spine alone turns by 4 degrees: the trunk turns in the thoracic spine
     'external_oblique': (TRUNK, lambda s: to_other(iv(SPINE), s), 'xoay thân sang bên đối diện', 'rotates the trunk to the other side'),
     'inguinal_ligament': (TRUNK, lambda s: to_other(iv(SPINE), s), None, None),   # (the lower edge of its tendon: it goes with it)
@@ -175,7 +209,10 @@ PLAYS = {
     # the throat
     'stylohyoid': (SKULL, ['hyoid_up_back'], None, None), 'geniohyoid': (SKULL, ['hyoid_up_front'], None, None),
 }
-SCALE = {'semispinalis': 0.75}   # (as the splenius, tools/motions/primary.py)
+SCALE = {'semispinalis': 0.75,   # (as the splenius, tools/motions/primary.py)
+         # the first rib carries the breastbone and with it the collarbone and the shoulder blade: raised as far as the others,
+         # by 8 degrees, it drew the blade so far forwards that the iliocostalis came out through it
+         'serratus_posterior_superior': 0.7}
 # the Play row names the movement that is played. These named the muscle's other actions too; the card's text has them all, and
 # the muscle joins in as a helper where one of them is played (HELPS)
 WORDS = {LEG: {
@@ -273,16 +310,22 @@ def bring(D, d, mid):
         x = next((o['motions'][mid] for o in D.values() if mid in o['motions']), None) or {k: v for k, v in M[side].items() if k != 'range'}
         d['motions'][mid] = copy.deepcopy(x)
         if side in RANGES: d['motions'][mid]['from'], d['motions'][mid]['to'] = RANGES[side]
-    j = d['motions'][mid]['joint']
-    if j not in d['joints']:
+    j = d['motions'][mid].get('joint')   # (none: a muscle that draws on something no bone holds)
+    if j and j not in d['joints']:
         x = next((o['joints'][j] for o in D.values() if o is not d and j in o.get('joints', {}) and o['joints'][j].get('moving')), None) or J['joints'][j]
         d['joints'][j] = copy.deepcopy({k: v for k, v in x.items() if k in ('card', 'pivot', 'axis', 'along', 'band', 'order', 'moving', 'bones')})
-        if d is D[LEG]: d['joints'][j]['order'] -= 96   # (this layer counts from the ankle: 0, knee 1, hip 2)
+        if d is D[LEG] and j in NEW_JOINTS[LEG]: d['joints'][j]['order'] -= 96   # (this layer counts from the ankle: 0, knee 1, hip 2)
     return mid
 
 
 def main():
     D = {L: json.load(open(path(L), encoding='utf-8')) for L in LAYERS}
+    # (a muscle whose model came after the layer's builder has run: tools/muscles/own_pieces.py)
+    for L, d in D.items():
+        there = {p['id'] for p in json.load(open(os.path.join(ROOT, 'models', L, 'manifest.json'), encoding='utf-8'))['parts']}
+        for b in PLAYS:
+            for pid in (f'muscle.{b}_r', f'muscle.{b}_l'):
+                if PLAYS[b][0] == L and pid in there: d['muscles'].setdefault(pid, [])
     before = copy.deepcopy(D)
     # the lists without what an earlier run put there
     for L, d in D.items():
@@ -321,6 +364,8 @@ def main():
             if not d['helps'][pid]: del d['helps'][pid]
             if vi: d.setdefault('labels', {})[pid] = {'vi': vi, 'en': en}
             if b in SCALE: d.setdefault('scale', {})[pid] = SCALE[b]
+    for L, l in JOINS.items(): D[L].setdefault('joins', {}).update(copy.deepcopy(l))
+    for L, l in SHAPES.items(): D[L].setdefault('drape', {}).update({k: v for k, v in l.items() if k in D[L]['muscles']})
     for L, l in WORDS.items():
         for pid in D[L]['muscles']:
             if pid[7:-2] in l: D[L]['labels'][pid] = dict(zip(('vi', 'en'), l[pid[7:-2]]))
