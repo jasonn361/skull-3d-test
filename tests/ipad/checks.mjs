@@ -3420,7 +3420,10 @@ export const CHECKS = [
         const calm = async () => { for ( let i = 0, n = 0; i < 400 && n < 4; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._focusWait ? n + 1 : 0; } };
         const at = ( k ) => ( v._ap.to.get( k ) || { toArray: () => [ 0, 0, 0 ] } ).toArray(), pct = ( x ) => Math.round( 100 * x );
         // how much of the selected part the others hide from where the eye is now, and how much they may
-        const state = ( W = v._world() ) => ( { sel: v.selected, covered: pct( W.covered( ...v._coverArgs( v._eyeDir() ) ) ), most: pct( v._coverMost() ), home: ! v._ap.to.has( v.selected ) } );
+        // (in squares that fit the part, 1.5 mm for the smallest, as the planner measures: at 3 mm a small ligament's few squares count
+        // as covered by what only stands beside it)
+        const state = () => { const W = v._world(), F = Object.create( W ), sel = v.selected; F.R = { ...W.R, seeCell: Math.min( W.R.seeCell, Math.max( 0.0015, W.parts.get( sel ).R / 14 ) ) }; F._views = new Map();
+          return { sel, covered: pct( F.covered( ...v._coverArgs( v._eyeDir() ) ) ), most: pct( v._coverMost() ), home: ! v._ap.to.has( sel ) }; };
         const start = async () => { v.setApart( false, 0 ); v.select( null ); v.view( 'home', 0 ); await calm(); };
         const out = { layer: [], all: [], hand: [] };
         for ( const [ id, layer ] of [ [ 'femur_r', 'muscle' ], [ 'lig.cricotracheal', 'muscle' ], [ 'muscle.brachialis_r', 'bone' ] ] ) {
