@@ -1,5 +1,5 @@
 // Start-up and wiring between the 3D view and the page controls.
-import { Viewer, THREE } from './viewer.js';
+import { Viewer, THREE, partLayer } from './viewer.js';
 import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
@@ -9,7 +9,7 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, REGISTRY, chooseSection, sectionById, sectionFromRegion } from './sections.js';
+import { SECTIONS, REGISTRY, chooseSection, sectionById, sectionFromRegion, homeOf } from './sections.js';
 import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './region_picker.js';
 import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
@@ -889,7 +889,8 @@ function wireSectionControls() {
     view: { packs: new Set( [ section.id, ...( section.members || [] ).map( ( m ) => m.id ) ] ),
       regions: window.SkullMix?.selectionOf( REGISTRY, section.id )?.regions || [ section.id ] },
     regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound,
-    notShown: () => ( viewer?.layerOff.size && tree ? { off: viewer.layerOff, marks: tree.offMarks() } : null ) } );
+    // (the parts of the layers that are turned off, each with the member of the view that holds it)
+    notShown: () => ( viewer?.layerOff.size && tree ? { rows: tree.offRows().map( ( x ) => ( { ...x, pack: homeOf( section, x.part, manifest ), layer: partLayer( viewer.parts.get( x.part )?.def ) } ) ) } : null ) } );
   wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
   // the spine's ghost is its neighbouring bones: named so, and no side to choose
@@ -1005,10 +1006,10 @@ function switchSection( entry, select = null, extra = null ) {
 // another region that region is opened, with its layer when the thing is not of the bones' model.
 // (hit.whole: the thing is the first part of this whole, which the new view opens; hit.side: the side of the part
 // whose row leads to it, '_l' or '_r': js/feat_relations.js)
-// A layer that is in the view and only turned off comes back on where it is, and the thing opens as from the parts list.
+// (hit.here: it is in this page, its layer only turned off: that comes back on where it is, and the thing opens as
+// from the parts list)
 function openFound( hit ) {
-  const held = viewer && others.view.packs.has( hit.pack ) ? partFor( hit.part || hit.id ) : null;
-  if ( held && viewer.parts.has( held ) ) { openTurnedOff( hit, held ); return; }
+  if ( hit.here ) { openTurnedOff( hit ); return; }
   const extra = { whole: hit.whole || null, side: hit.side === '_l' ? 'l' : null };
   if ( hit.near && addLayer?.( hit.layer, hit.id, extra ) ) return;
   const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
@@ -1017,15 +1018,11 @@ function openFound( hit ) {
   if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? extra : { off: offFor( id, layers ), ...extra } );
 }
 
-function openTurnedOff( hit, part ) {
+function openTurnedOff( hit ) {
   // (a review runs, or a note page holds the model to its own part: a tap picks nothing, so it turns nothing on)
-  if ( featureAction( 'blockPartPick' ) || window.skullApp?.partLock ) { pickFromTree( part ); return; }
-  for ( const layer of viewer.layersOffOf( part ) ) viewer.setLayerOff( layer, false );
-  if ( hit.pick ) { hit.pick(); return; }
-  const lm = hit.landmark && window.skullApp?.landmarks, entry = lm && ( lm.byId.get( hit.id ) || lm.byCard.get( hit.id )?.[ 0 ] );
-  // (a landmark that Core leaves out opens too, as one of another region does: "url")
-  if ( entry ) lm.select( entry.id, { source: lm.entitled( entry ) ? 'tree' : 'url' } );
-  else pickFromTree( part );
+  if ( featureAction( 'blockPartPick' ) || window.skullApp?.partLock ) { pickFromTree( hit.part ); return; }
+  for ( const layer of viewer.layersOffOf( hit.part ) ) viewer.setLayerOff( layer, false );
+  hit.pick();
 }
 
 // A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as

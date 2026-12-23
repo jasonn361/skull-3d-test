@@ -91,29 +91,37 @@ export class FindIndex {
   // a region's place in the registry (head to toe): equal hits list the higher region first
   rank( id ) { const i = ( this.registry?.regions || [] ).findIndex( ( r ) => r.id === id ); return i < 0 ? 1e6 : i; }
 
+  // the region of a view (its regions: their ids) that a member of it belongs to: itself, or the one it is a layer of
+  regionOf( pack, regions ) {
+    const of = ( this.registry?.regions || [] ).find( ( r ) => r.id === pack )?.layer_of || [];
+    return [ pack, ...of ].find( ( id ) => regions?.includes( id ) ) || regions?.[ 0 ] || pack;
+  }
+
   // The hits for a text, best first. view: { packs: the packs the page has loaded (a Set; their things are in
   // its own list), regions: the regions of the view }. A hit is an entry with its score and near (true: in a
   // region of the view, in a layer that is not loaded). Two lists, each at most `limit` long: near, then far.
   // Within a list: what a typed short form itself stands for before what only shares its first letters (lead,
   // js/search_match.js leadPlan), how well the text fits, a part before a landmark, head to toe, then the file's order.
   // sureOnly: no guesses (the page's own list already found what fits surely); vi: the page shows Vietnamese.
-  // (2026-12-22) What the page has loaded but does not show is not in its own list either: view.off, a Set of the
-  // layers turned off, whose things are found here too, and view.marks, those landmarks of them that the files do not
-  // name (js/tree.js offMarks: { id, part: the model's part, of: its card's id, names, rec, pick }).
+  // (2026-12-22) What the page has loaded but does not show, because its layer is turned off, is not in the page's own
+  // list either: view.rows, those parts and their landmarks (js/tree.js offRows: { id, part: the model's part, card,
+  // landmark, vi, en, rec, pick, pack: the member of the view that holds the part, layer }). They are near, and marked
+  // here (true). The page's own list shows every part that fits, so every such part is listed: only the landmarks and
+  // what is not loaded count for the limit.
   find( text, view, { limit = 8, sureOnly = false, vi = true } = {} ) {
     if ( ! this.entries ) return { near: [], far: [], sure: true };
     const packs = view?.packs || new Set(), regions = new Set( view?.regions || [] );
-    const off = view?.off || new Set();
-    const pool = this.entries.filter( ( x ) => ! packs.has( x.pack ) || off.has( x.layer ) );
-    for ( const m of view?.marks || [] ) {
-      const home = this.hit( m.of ) || this.hit( m.part ), known = this.byId?.get( m.id );
-      if ( home && ! known ) pool.push( { id: m.id, vi: m.names.vi || '', en: m.names.en || '', region: home.region, pack: home.pack, layer: home.layer, landmark: true, part: m.of, rec: m.rec, pick: m.pick, order: this.entries.length + pool.length } );
-    }
+    const rows = view?.rows || [], held = new Set( rows.map( ( x ) => x.card ) );
+    // (a bone that two regions share is filed under one of them: the pelvis has the hip bone, a part of the leg's files)
+    const pool = this.entries.filter( ( x ) => ! packs.has( x.pack ) && ! held.has( x.id ) );
+    // (among equals what is in the page comes before what is not loaded)
+    rows.forEach( ( x, i ) => pool.push( { ...x, here: true, region: this.regionOf( x.pack, view.regions ), order: i - rows.length } ) );
     const r = search( text, pool, ( x ) => x.rec, this.short, sureOnly, vi );
-    const hits = r.hits.map( ( { item, score, lead } ) => ( { ...item, score, lead, near: regions.has( item.region ) } ) )
+    const hits = r.hits.map( ( { item, score, lead } ) => ( { ...item, score, lead, near: !! item.here || regions.has( item.region ) } ) )
       .sort( ( a, b ) => ( b.lead ? 1 : 0 ) - ( a.lead ? 1 : 0 ) || weakest( b.score ) - weakest( a.score ) || ( a.landmark ? 1 : 0 ) - ( b.landmark ? 1 : 0 ) || b.score - a.score
         || this.rank( a.region ) - this.rank( b.region ) || a.order - b.order );
-    return { near: hits.filter( ( h ) => h.near ).slice( 0, limit ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
+    let n = 0;
+    return { near: hits.filter( ( h ) => h.near && ( ( h.here && ! h.landmark ) || ++ n <= limit ) ), far: hits.filter( ( h ) => ! h.near ).slice( 0, limit ), sure: r.sure };
   }
 
   // The thing with this id as the list holds it, for a row of a card that leads to a part of another layer or

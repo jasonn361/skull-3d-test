@@ -121,6 +121,17 @@ for ( const [ text, want ] of GOLD ) {
   if ( skull.far[ 0 ]?.id !== acl || skull.near.length ) bad( 'skull, "acl": the ligament should be the first hit under "in other regions" and nothing under "in other layers"' );
   const held = index.find( 'acl', { packs: new Set( [ 'lower_limb', byId.get( acl )?.pack ] ), regions: [ 'lower_limb' ] } );
   if ( [ ...held.near, ...held.far ].some( ( h ) => h.id === acl ) ) bad( 'leg with ligaments, "acl": offered again although the view holds it' );
+  // what the page has loaded but turned off (view.rows, js/tree.js offRows): offered near, in the region of the view
+  // that shows it, never a second time in the region its file belongs to, and not cut short; a row with rules of its
+  // own is found by them
+  const row = ( id, card, rec ) => ( { id, part: id, card, landmark: false, vi: id, en: id, rec, pick: () => {}, pack: 'pelvis', layer: 'bone' } );
+  const hip = [ 'hip_bone_r', 'hip_bone_l' ].map( ( id ) => row( id, 'hip_bone', byId.get( 'hip_bone' ).rec ) );
+  const turned = index.find( 'xuong chau', { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: hip } );
+  if ( turned.near.map( ( h ) => h.id ).join() !== 'hip_bone_r,hip_bone_l' || turned.near.some( ( h ) => h.region !== 'pelvis' || ! h.here ) || turned.far.some( ( h ) => h.id === 'hip_bone' ) )
+    bad( 'pelvis, bones off, "xuong chau": both hip bones near, in the pelvis, and not again in another region (got ' + JSON.stringify( [ turned.near.map( ( h ) => h.id + ' ' + h.region ), turned.far.map( ( h ) => h.id ) ] ) + ')' );
+  const own = Array.from( { length: 20 }, ( _, i ) => row( 'x' + i, 'x' + i, { score: ( p ) => ( p.words[ 0 ] === '36' ? 9000 : 0 ) } ) );
+  const rowsOnly = { packs: new Set( [ 'pelvis' ] ), regions: [ 'pelvis' ], rows: own };
+  if ( index.find( '36', rowsOnly ).near.length !== 20 || index.find( 'xuong chau', rowsOnly ).near.some( ( h ) => h.here ) ) bad( 'parts that are turned off: all of them that fit by their own rule should be offered, and no others' );
   const many = index.find( 'a', nowhere );
   if ( many.far.length > 8 ) bad( 'a list is longer than 8 hits (' + many.far.length + ')' );
   // a short form on the English page: not the first letters of a Vietnamese name as well (its row would show

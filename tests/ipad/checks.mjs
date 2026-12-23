@@ -3042,11 +3042,44 @@ export const CHECKS = [
       await p.waitForTimeout( 1500 );
       const got = await read();
       t.ok( String( got.selected ).startsWith( 'femur' ) && ! got.off.length && await p.evaluate( () => !! window.__same ), 'a tap on it turns the bones on where they are and opens it (the page is not loaded again)', JSON.stringify( { selected: got.selected, off: got.off } ) );
+      // (2026-12-23) a joint, which lies on several bones, opens in place too: no other page, nothing taken away
+      const clean = () => p.evaluate( () => { window.skullApp.viewer.select( null ); window.skullApp.viewer.showAll(); } );
+      await clean(); await list(); await type( '' ); await layer( 'bone' );
+      await type( 'khop goi' );
+      const joint = await read();
+      await p.locator( '#parts-drawer .other-hit[data-id="joint.knee"]' ).tap( { timeout: 8000 } ).catch( () => {} );
+      await p.waitForFunction( () => window.skullApp.viewer.selected, null, { timeout: 15000 } ).catch( () => {} );
+      await p.waitForTimeout( 1500 );
+      const knee = await p.evaluate( () => ( { same: !! window.__same, selected: window.skullApp.viewer.selected, off: [ ...window.skullApp.viewer.layerOff ], parts: window.skullApp.manifest?.parts?.length, open: window.skullApp.landmarks?.active } ) );
+      t.ok( joint.hits.includes( 'joint.knee' ) && knee.same && /^(femur|tibia|patella)/.test( knee.selected ) && ! knee.off.length && /^joint\.knee/.test( knee.open || '' ), 'bones off, "khop goi": a tap on the knee joint turns the bones on and opens the joint, on the same page', JSON.stringify( { hits: joint.hits, ...knee } ) );
+      // a region's eye hides all of it, what is off included: it stays hidden when its other layer comes back
+      await clean(); await list(); await type( '' ); await layer( 'muscle' );
+      const eye = ( name ) => p.evaluate( ( name ) => { const g = [ ...document.querySelectorAll( '#parts-tree > .tg' ) ].find( ( e ) => e.querySelector( '.nm' ).textContent === name ); g?.querySelector( '.tr-group .eye' ).click(); return !! g; }, name );
+      const thigh = () => p.evaluate( () => { const v = window.skullApp.viewer, g = [ ...document.querySelectorAll( '#parts-tree > .tg' ) ].find( ( e ) => e.querySelector( '.nm' ).textContent === 'Đùi' ), ids = [ ...g.querySelectorAll( '.tr-part' ) ].map( ( e ) => e.dataset.id );
+        return { n: ids.length, hidden: ids.filter( ( id ) => v.parts.get( id ).hidden ).length, cnt: g.querySelector( '.tr-group .cnt' ).textContent }; } );
+      await eye( 'Đùi' ); await p.waitForTimeout( 400 ); await layer( 'muscle' );
+      const gone = await thigh();
+      t.ok( gone.n > 10 && gone.hidden === gone.n && gone.cnt === '0/' + gone.n, 'the thigh hidden by its eye while the muscles are off: its muscles come back hidden too', JSON.stringify( gone ) );
       // 3. everything on again: the list as it was, what was open included
-      await p.evaluate( () => { window.skullApp.viewer.select( null ); window.skullApp.viewer.showAll(); } );
+      await clean();
       await list(); await type( '' );
       const again = await read();
       t.ok( again.ids.join() === both.ids.join() && again.count === both.count && both.heads.every( ( h ) => again.heads.includes( h ) ) && both.shown.every( ( id ) => again.shown.includes( id ) ), 'all on again: the same list, with what was open still open', JSON.stringify( { count: again.count, heads: again.heads, was: both.heads } ) );
+      // a list that was scrolled stays where it was, also in a browser that does not hold it by itself (Safari)
+      const held = await p.evaluate( async () => {
+        const box = document.getElementById( 'parts-tree' ), wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) ), top = ( e ) => Math.round( e.getBoundingClientRect().top - box.getBoundingClientRect().top );
+        const row = ( id ) => box.querySelector( '.tr-part[data-id="' + id + '"]' );
+        box.style.overflowAnchor = 'none';
+        for ( const e of box.querySelectorAll( ':scope > .tg > .tr-group' ) ) if ( ! e.classList.contains( 'open' ) ) e.querySelector( '.nm' ).click();
+        for ( const e of box.querySelectorAll( '.tg .tg .tr-group' ) ) if ( ! e.classList.contains( 'open' ) && e.getClientRects().length ) e.querySelector( '.nm' ).click();
+        await wait( 300 );
+        const bone = 'tibia_r'; box.scrollTop += top( row( bone ) ) - 2; await wait( 200 );
+        const out = [ top( row( bone ) ) ], v = window.skullApp.viewer, at = box.scrollTop;
+        for ( const off of [ true, false ] ) { v.setLayerOff( 'muscle', off ); await wait( 500 ); out.push( top( row( bone ) ) ); }
+        box.style.overflowAnchor = '';
+        return { out, at };
+      } );
+      t.ok( held.at > 100 && held.out.every( ( y ) => Math.abs( y - held.out[ 0 ] ) <= 2 ), 'the scrolled list keeps its place when a layer goes and comes back', JSON.stringify( held ) );
       t.ok( ! p.problems.length, 'no errors', p.problems.slice( 0, 6 ).join( ' | ' ) );
       await ctx.close();
       if ( t.orient !== 'portrait' ) return;
@@ -3060,6 +3093,45 @@ export const CHECKS = [
         const b = await read( q );
         t.ok( b.head === 'In other layers' && b.hits.includes( 'mandible' ), '"mandible" there: under "In other layers"', JSON.stringify( b.hits ) );
         await t.shot( 'skull-bones-off-en', q );
+        // (2026-12-23) one side by its name, and a tooth by its number: found as in the list itself
+        await type( 'right parietal', q );
+        const side = await read( q );
+        await type( 'molar 36', q );
+        const tooth = await read( q );
+        t.ok( side.hits[ 0 ] === 'parietal_bone_r' && ! side.hits.includes( 'parietal_bone_l' ) && tooth.hits.join() === 'tooth_36', '"right parietal" and "molar 36" find that side and that tooth', JSON.stringify( { side: side.hits, tooth: tooth.hits } ) );
+        await ctx.close();
+      }
+      // the teeth have a switch of their own on the skull
+      {
+        const { ctx, page: q } = await t.open( '?section=skull&lang=vi' );
+        await L.dismissHints( q ); await list( q );
+        await q.evaluate( () => { window.__same = true; window.skullApp.viewer.setLayerOff( 'tooth', true ); } );
+        await type( 'rang nanh', q );
+        const a = await read( q );
+        await t.shot( 'teeth-off', q );
+        await q.locator( '#parts-drawer .other-hit[data-id="tooth_13"]' ).tap( { timeout: 8000 } ).catch( () => {} );
+        await q.waitForFunction( () => window.skullApp.viewer.selected, null, { timeout: 15000 } ).catch( () => {} );
+        const b = await read( q );
+        t.ok( [ 13, 23, 33, 43 ].every( ( n ) => a.hits.includes( 'tooth_' + n ) ) && ! a.ids.length && b.selected === 'tooth_13' && ! b.off.length && await q.evaluate( () => !! window.__same ), 'teeth off, "rang nanh": the four canines, and a tap brings the teeth back', JSON.stringify( { hits: a.hits, selected: b.selected, off: b.off } ) );
+        await ctx.close();
+      }
+      // a bone that two regions share is found in this one; a group's name finds its parts, all of them
+      {
+        const { ctx, page: q } = await t.open( '?section=mix-vertebral_column-pelvis--bone-muscle&lang=vi' );
+        await L.dismissHints( q ); await list( q );
+        const off = ( l, on ) => q.evaluate( ( [ l, on ] ) => window.skullApp.viewer.setLayerOff( l, ! on ), [ l, on ] );
+        await off( 'bone', false );
+        await type( 'xuong chau', q );
+        const hip = await q.evaluate( () => [ ...document.querySelectorAll( '#parts-drawer .other-hit' ) ].map( ( e ) => e.dataset.id + '|' + e.querySelector( '.other-where' ).textContent ) );
+        await type( 'dot song', q );
+        const verts = await read( q );
+        await off( 'bone', true ); await off( 'muscle', false );
+        await type( 'co dung song', q );
+        const erector = await read( q );
+        t.ok( hip.filter( ( h ) => /^hip_bone_[rl]\|/.test( h ) ).join() === 'hip_bone_r|Khung chậu · xương,hip_bone_l|Khung chậu · xương' && ! hip.some( ( h ) => h.startsWith( 'hip_bone|' ) ), 'pelvis with its bones off, "xuong chau": both hip bones, in the pelvis', hip.join( ' ; ' ) );
+        t.ok( verts.hits.filter( ( h ) => /^vertebra_/.test( h ) && ! h.includes( '.' ) ).length >= 22, '"dot song" finds every vertebra that is off', verts.hits.length + ' hits' );
+        t.ok( erector.head === 'Ở lớp khác' && [ 'iliocostalis', 'longissimus', 'spinalis' ].every( ( m ) => erector.hits.includes( 'muscle.' + m + '_r' ) ), 'the muscles off, "co dung song": the three muscles of that group', JSON.stringify( erector.hits ) );
+        await t.shot( 'group-name-muscles-off', q );
         await ctx.close();
       }
       // 5. a region taken away in the picker leaves the list too

@@ -9,7 +9,7 @@
 import { t, nameOf, fill, getLang } from './i18n.js';
 import { orderedGroups } from './ui.js';
 import { modelPartId, contentPartId, loaded as contentLoaded } from './content.js';
-import { fold, record, plan, fitOf, wordsOf, leadPlan } from './search_match.js';
+import { fold, record, plan, fitOf, score, wordsOf, leadPlan, FIT } from './search_match.js';
 
 const SHOW_DRAFTS = false;   // the review status is never shown
 const DIGITS = /^\d+$/;
@@ -274,7 +274,8 @@ export class PartsTree {
       this.o.beforeTap?.();
       const v = this.o.viewer();
       const anyShown = g.parts.some( ( id ) => this._shown( v, id ) );
-      this.o.onEye( this._on( g ), anyShown );
+      // (all its parts, those of a layer that is off too: they come back as the group stands)
+      this.o.onEye( g.parts.slice(), anyShown );
     } );
     return g;
   }
@@ -346,6 +347,13 @@ export class PartsTree {
       this.o.onEye( [ p.id ], this._shown( this.o.viewer(), p.id ) );
     } );
     return row;
+  }
+
+  // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
+  // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
+  _sided( name, p, lang ) {
+    if ( ! name || ( p.side !== 'R' && p.side !== 'L' ) || ! this._pairOf( p.id ) || /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( name ) ) return name;
+    return name + ( lang === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' ) );
   }
 
   // the part of the other side, when the model has one
@@ -490,29 +498,45 @@ export class PartsTree {
   // the parts of a region, group or layer that the list holds now
   _on( g ) { return this.off.size ? g.parts.filter( ( id ) => ! this.off.has( id ) ) : g.parts.slice(); }
 
-  // The landmarks of the parts left out, for the search's list of other layers (js/find_index.js; it knows the parts
-  // themselves and the bones' landmarks, a soft layer's landmarks are only here). One for a landmark that both sides
-  // have; what the depth in use leaves out stays out, as in the list.
-  offMarks() {
-    const out = new Map();
-    for ( const id of this.off ) for ( const child of this.branches.get( id )?.rows || [] ) {
-      if ( child.visible?.() === false ) continue;
-      const card = child.whole || String( child.id ).split( '@' )[ 0 ];
-      if ( ! out.has( card ) ) out.set( card, { id: card, part: id, of: contentPartId( id ), names: child.names || {}, rec: this._childRec( child ), pick: () => child.pick() } );
+  // What the list leaves out now, for the search's list of other layers (js/find_index.js): every such part, and
+  // the landmarks that would stand under it (what the depth in use leaves out stays out, as in the list; one for a
+  // landmark that both sides have, none for one that a part in the list has too). Each is found by the same names
+  // as its row, and pick opens it as a tap on its row does.
+  offRows() {
+    const out = [], marks = new Map(), here = new Set();
+    const cardOf = ( child ) => child.whole || String( child.id ).split( '@' )[ 0 ];
+    for ( const [ id, branch ] of this.branches ) if ( ! this.off.has( id ) ) for ( const child of branch.rows ) here.add( cardOf( child ) );
+    for ( const id of this.off ) {
+      const r = this.rows.get( id ), p = r.part, said = ( lang ) => ( p[ lang ] ? ( r.num ? r.num + ' ' : '' ) + this._sided( p[ lang ], p, lang ) : '' );
+      out.push( { id, part: id, card: contentPartId( id ), landmark: false, vi: said( 'vi' ), en: said( 'en' ), rec: { score: ( words, sure ) => this._rowScore( r, words, sure ) }, pick: () => this.o.onPick( id ) } );
+      for ( const child of this.branches.get( id )?.rows || [] ) {
+        const card = cardOf( child );
+        if ( here.has( card ) || child.visible?.() === false || ( marks.has( card ) && child.id !== card ) ) continue;
+        marks.set( card, { id: card, part: id, card, landmark: true, vi: child.names?.vi || '', en: child.names?.en || '', rec: this._childRec( child ), pick: () => child.pick() } );
+      }
     }
-    return [ ...out.values() ];
+    return [ ...out, ...marks.values() ];
+  }
+
+  // How well a row fits a text (js/search_match.js score), by the rules of the rows shown (_showFound): its own
+  // names, where a word of digits goes by the number chip and the search words alone, or the name of a group it
+  // stands in.
+  _rowScore( r, p, sure ) {
+    const digits = ( w ) => ( ! DIGITS.test( w ) ? null : r.num === w || r.find.includes( w ) ? FIT.NAME : r.num.includes( w ) ? FIT.INSIDE : FIT.NONE );
+    let best = score( p, this._recOf( r ), sure, digits );
+    if ( ! p.words.some( ( w ) => DIGITS.test( w ) ) ) for ( let g = r.parent; g; g = g.parent ) if ( g.node.kind !== 'layer' ) best = Math.max( best, score( p, g.hay, sure ) );
+    return best;
   }
 
   // A layer went or came back: the rows again (a search is made again). A list that was scrolled stays at the row
   // that stood first in its window.
   _layersTurned() {
+    const box = this.root, y = ( e ) => e.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    const from = box.scrollTop > 0 ? [ ...box.querySelectorAll( '.tr' ) ].filter( ( e ) => e.getClientRects().length ).filter( ( e ) => y( e ) > - e.offsetHeight / 2 ).map( ( e ) => [ e, y( e ) ] ) : [];
     // the one layer left of a region needs no heading, as in a region that has one layer (drawing rule 1)
     const left = new Map(); // region -> its layers that hold something now
     for ( const g of this.groups.values() ) if ( g.node.kind === 'layer' && this._on( g ).length ) left.set( g.parent, ( left.get( g.parent ) || 0 ) + 1 );
     for ( const g of this.groups.values() ) if ( g.node.kind === 'layer' ) { g.alone = left.get( g.parent ) === 1; g.row.hidden = g.alone; }
-    const box = this.root, y = ( e ) => e.getBoundingClientRect().top - box.getBoundingClientRect().top;
-    const seen = () => [ ...box.querySelectorAll( '.tr' ) ].filter( ( e ) => e.getClientRects().length );
-    const from = box.scrollTop > 0 ? seen().filter( ( e ) => y( e ) > - e.offsetHeight / 2 ).map( ( e ) => [ e, y( e ) ] ) : [];
     if ( this.filter ) this.setFilter( this.typed ); else this._applyFilter();
     const stay = from.find( ( [ e ] ) => e.getClientRects().length );
     if ( stay ) box.scrollTop += y( stay[ 0 ] ) - stay[ 1 ];
@@ -581,11 +605,7 @@ export class PartsTree {
     for ( const r of this.rows.values() ) {
       const id = r.part.id;
       const p = r.part, shown = this._shown( v, id );
-      let label = r.short ? nameOf( r.short ) : nameOf( p );
-      // (2026-12-18: a part whose two sides are parts of their own and share one name, the ligaments, the head and
-      // neck muscles: its side in brackets, as the bones write it, so the two rows can be told apart)
-      if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( label ) )
-        label += lang === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
+      const label = r.short ? nameOf( r.short ) : this._sided( nameOf( p ), p, lang );
       const nm = r.name.querySelector( '.nm' ), sub = r.name.querySelector( '.sub' );
       if ( nm.textContent !== label ) nm.textContent = label;
       const subText = '';   // one language only: no second name
