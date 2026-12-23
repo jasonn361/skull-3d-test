@@ -2001,21 +2001,13 @@ export class MuscleMotion {
     this.plan = plan;
     this._readyFor( plan );
     // (the veins and nerves that run under the skin come after the muscles, on which they stay: js/follow_afloat.js)
-    const hoses = new Map( [ ...plan ].filter( ( [ , e ] ) => e.own?.t?.afloat ).map( ( [ id, e ] ) => [ id, e.own ] ) ), order = hoses.size ? [ ...[ ...plan ].filter( ( [ id ] ) => ! hoses.has( id ) ), null, ...[ ...plan ].filter( ( [ id ] ) => hoses.has( id ) ) ] : plan;
-    for ( const next of order ) {
-      if ( ! next ) {
-        const off = float( hoses, ( id ) => this._shapeNow( id, plan.get( id ) ) );
-        // (one that is not lifted and goes as a whole, or stands still, does that)
-        for ( const [ id ] of hoses ) { const e = plan.get( id ); if ( ! off.has( id ) && e.whole !== undefined ) Object.assign( e, { M: e.whole, own: null, bends: [] } ); }
-        continue;
-      }
-      const [ id, e ] = next, part = v.parts.get( id );
-      if ( ! part?.mesh ) continue;
-      if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
-      part.hullMesh.matrix.copy( part.mesh.matrix );
-      part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.own || e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides || e.lifts ) this._bendMesh( id, part, e );
-      else this._restoreMesh( id );
+    const afloat = [ ...plan ].filter( ( [ , e ] ) => e.own?.t?.afloat ), late = new Map( afloat.map( ( [ id, e ] ) => [ id, e.own ] ) );
+    for ( const [ id, e ] of plan ) if ( ! late.has( id ) ) this._pose( id, e );
+    const lifted = late.size && float( late, ( id ) => this._shapeNow( id, plan.get( id ) ) );
+    for ( const [ id, e ] of afloat ) {
+      // (one that is not lifted and goes as a whole, or stands still, does that)
+      if ( ! lifted.has( id ) && e.whole !== undefined ) Object.assign( e, { M: e.whole, own: null, bends: [] } );
+      this._pose( id, e );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
     v._motionParts = new Set( plan.keys() );
@@ -2033,6 +2025,17 @@ export class MuscleMotion {
     v._motionRelines = () => { if ( this.plan === plan ) { this._lines( plan ); v.requestRender?.( true ); } };
     this._lines( plan );
     this.look();
+  }
+
+  // one part as the plan has it: turned as a whole, and what bends of it bent
+  _pose( id, e ) {
+    const part = this.v.parts.get( id );
+    if ( ! part?.mesh ) return;
+    if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
+    part.hullMesh.matrix.copy( part.mesh.matrix );
+    part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
+    if ( e.own || e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides || e.lifts ) this._bendMesh( id, part, e );
+    else this._restoreMesh( id );
   }
 
   // the options: highlight the affected muscles; show only them (and the bones)

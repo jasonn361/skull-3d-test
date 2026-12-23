@@ -1418,24 +1418,23 @@ def no_room(S, A, D, I, w, t, ends, runs, off, far):
             b, m = t['drift_to'][run[i]], t['drift_at'][run[i]]
             for s, back in ((run[i:], run[i::-1]), (run[i::-1], run[i:])):
                 gap = np.linalg.norm(lib.placed(S.X[s], I[s], w[s], S.mean[s], A.T[m]) - (S.X[s] @ A.T[m, b, :3, :3].T + A.T[m, b, :3, 3]), axis=1)
-                there = np.flatnonzero(gap <= far)
-                if not len(there):
-                    continue
-                s = s[:there[0] + 1]
-                same = S.line[s[1:]] == S.line[s[:-1]]
-                used = np.where(same, tight[np.minimum(s[1:], s[:-1])], 1)
-                change = np.where(same, np.abs(np.diff(W[s, b])), 0)
-                full = used >= FULL / 2
-                if not full.any():
-                    continue
-                left = (change[full] / used[full]).max() * np.maximum(1 - used / FULL, 0).sum()
-                if gap[0] * (1 - left / max(1 - W[s[0], b], 1e-6)) <= far:
-                    continue
                 share = W[back, b]
-                other = trunk[back] | (D[back, I[back, 0]] < D[back, b])
-                gone = np.flatnonzero(other)
-                if len(gone) and (share[:gone[0] + 1] <= np.minimum.accumulate(share[:gone[0] + 1]) + 0.02).all():
-                    out[run[i]] = True
+                gone = np.flatnonzero(trunk[back] | (D[back, I[back, 0]] < D[back, b]))
+                if not len(gone) or (share[:gone[0] + 1] > np.minimum.accumulate(share[:gone[0] + 1]) + 0.02).any():
+                    continue
+                # (up to where it is with its bone; or as good as with it, a tenth more than `far` off: the line may run on just
+                # beyond the limit for a while, with room to spare that would not help this station)
+                for there in (np.flatnonzero(gap <= near) for near in (far, 1.1 * far)):
+                    if not len(there) or not there[0]:
+                        continue
+                    way = s[:there[0] + 1]
+                    same = S.line[way[1:]] == S.line[way[:-1]]
+                    used = np.where(same, tight[np.minimum(way[1:], way[:-1])], 1)
+                    change = np.where(same, np.abs(np.diff(W[way, b])), 0)
+                    full = used >= FULL / 2
+                    left = (change[full] / used[full]).max() * np.maximum(1 - used / FULL, 0).sum() if full.any() else np.inf
+                    if gap[0] * (1 - left / max(1 - W[way[0], b], 1e-6)) > far:
+                        out[run[i]] = True
     return out
 
 
