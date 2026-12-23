@@ -15341,6 +15341,96 @@
    "licence": "CC BY-SA 4.0; read and cite",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-rp-manubriosternal",
+   "title": "Manubriosternal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/50776",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-cartilaginous-joints",
+   "title": "Anatomy and Physiology, 9.3 Cartilaginous joints (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-3-cartilaginous-joints",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-xiphisternal",
+   "title": "Xiphisternal joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/xiphisternal-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wp-xiphisternal",
+   "title": "Xiphisternal joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Xiphisternal_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-sternoclavicular",
+   "title": "Sternoclavicular joint (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/sternoclavicular-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-sternoclavicular",
+   "title": "Sternoclavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-sternum",
+   "title": "The sternum (Gray's Anatomy 1918, theodora.com)",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_sternum.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rmm-sternal-marrow",
+   "title": "Haematological procedures: bone marrow (The Royal Marsden Manual)",
+   "publisher": "royal marsden",
+   "url": "https://rmmonline.co.uk/manual/c21-sec-0011",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-emedicine-marrow",
+   "title": "Bone marrow aspiration and biopsy (Medscape)",
+   "publisher": "medscape",
+   "url": "https://www.emedicine.com/med/topic2971.htm",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wikilectures-sternal-puncture",
+   "title": "Sternal puncture (WikiLectures)",
+   "publisher": "wikilectures",
+   "url": "https://www.wikilectures.eu/w/Sternal_puncture_(pediatrics)",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

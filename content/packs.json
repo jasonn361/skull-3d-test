@@ -357,6 +357,10 @@
   {
    "id": "cut_leg_lower",
    "url": "content/cut_leg_lower/pack.json"
+  },
+  {
+   "id": "cut_sternum",
+   "url": "content/cut_sternum/pack.json"
   }
  ]
 }

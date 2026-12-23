@@ -37,6 +37,13 @@
    "lang": "en"
   },
   {
+   "id": "kh-sternoclavicular",
+   "title": "Sternoclavicular joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/sternoclavicular-joint",
+   "lang": "en"
+  },
+  {
    "id": "gray-sternum",
    "title": "The sternum (Gray's Anatomy 1918, theodora.com)",
    "publisher": "gray",
@@ -226,25 +233,6 @@
    ]
   },
   {
-   "id": "f.lgg.sternocostal.kinds",
-   "about": "lgg.sternocostal",
-   "kind": "structure",
-   "depth": "core",
-   "where": [
-    "cut_sternum"
-   ],
-   "text": {
-    "vi": "Sụn sườn I nối với cán ức bằng một khớp sụn; sụn sườn II–VII khớp với xương ức bằng các khớp hoạt dịch.",
-    "en": "The first costal cartilage joins the manubrium by a cartilaginous joint; the second to seventh meet the sternum at synovial joints."
-   },
-   "sources": [
-    "=kh-sternocostal-joints",
-    "=uams-thorax-joints",
-    "openstax-cartilaginous-joints",
-    "=wp-sternocostal-joints"
-   ]
-  },
-  {
    "id": "f.cartilage.costal_1.joint",
    "about": "cartilage.costal_1",
    "kind": "relation",
@@ -375,8 +363,8 @@
     "cut_sternum"
    ],
    "text": {
-    "vi": "Lớp sụn này lót các khuyết sườn của xương ức, nơi xương ức khớp với các sụn sườn.",
-    "en": "This cartilage lines the costal notches of the sternum, where the bone meets the costal cartilages."
+    "vi": "Lớp sụn này lót các khuyết sườn của xương ức, nơi xương ức khớp với các sụn sườn II–VII.",
+    "en": "This cartilage lines the costal notches of the sternum, where the bone meets the second to seventh costal cartilages."
    },
    "sources": [
     "=tma-sternum",
@@ -455,7 +443,7 @@
   {
    "id": "f.lig.intra_articular_sternocostal.course",
    "about": "lig.intra_articular_sternocostal",
-   "kind": "attachment",
+   "kind": "structure",
    "depth": "core",
    "where": [
     "cut_sternum"
@@ -487,6 +475,24 @@
    ]
   },
   {
+   "id": "f.lgg.sternoclavicular.identity",
+   "about": "lgg.sternoclavicular",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_sternum"
+   ],
+   "text": {
+    "vi": "Khớp ức – đòn là khớp giữa đầu trong của xương đòn với cán ức và sụn sườn I.",
+    "en": "The sternoclavicular joint lies between the inner end of the clavicle, the manubrium and the first costal cartilage."
+   },
+   "sources": [
+    "rp-sternoclavicular",
+    "kh-sternoclavicular",
+    "=tma-sternoclavicular-joint"
+   ]
+  },
+  {
    "id": "f.bc_clavicular_notch_cartilage.identity",
    "about": "bc_clavicular_notch_cartilage",
    "kind": "structure",
@@ -505,7 +511,20 @@
    ]
   }
  ],
- "not_in": {},
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_sternum"
+   ],
+   "why": "the shell of the breastbone is less than 1 mm thick; no two sources state packed osteons for it"
+  },
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_sternum"
+   ],
+   "why": "it is about the long bones"
+  }
+ },
  "notes": [
   "The view. Four pieces: the breastbone cut from side to side along the middle of its own thickness, its back half seen from the front (the cut that the textbooks draw for the sternocostal joints, Gray fig. 315); its right half cut in the median plane; and, 4 times larger than real, the joint of the left second costal cartilage and the body cut across in the second intercostal space, where marrow is drawn.",
   "Left out because sources differ. The class of the manubriosternal joint (symphysis: Kenhub, Radiopaedia, OpenStax; synchondrosis: UAMS, TTUHSC) and of the xiphisternal joint (symphysis: Radiopaedia; synchondrosis: UAMS, Wikipedia). The kind of cartilage in the clavicular notch (fibrocartilage: TeachMeAnatomy, Radiopaedia, Kenhub; hyaline cartilage found on both surfaces in several studies: https://pmc.ncbi.nlm.nih.gov/articles/PMC12522086). The age at which the xiphisternal joint turns to bone (about 40 years: Radiopaedia, Wikipedia; old age: UAMS). Whether the seventh cartilage always reaches the xiphoid process (yes: Kenhub, Gray; in some people: TeachMeAnatomy): the card says where it meets the breastbone, which all of them state.",

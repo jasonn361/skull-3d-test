@@ -70,7 +70,8 @@ class Saw:
             return np.abs(self.run.ev(c[:, 0], c[:, 1]) - (self.run.ev(a[:, 0], a[:, 1]) + self.run.ev(b[:, 0], b[:, 1])) / 2)
         m = halved(m, lambda a, b: (far(a, b) > astray) | (np.linalg.norm(a - b, axis=1) > 20 * MM))
         x, y = m.pos[:, 0], m.pos[:, 1]
-        n = np.column_stack([m.nrm[:, 0] - m.nrm[:, 2] * self.run.ev(x, y, dx=1), m.nrm[:, 1] - m.nrm[:, 2] * self.run.ev(x, y, dy=1), m.nrm[:, 2]])
+        lean = np.where(m.nrm[:, 2] > 0.999, 0.25, 1.0) * m.nrm[:, 2]     # (the cut face itself is lit nearly as a flat one is: evenly, as a cut is drawn)
+        n = np.column_stack([m.nrm[:, 0] - lean * self.run.ev(x, y, dx=1), m.nrm[:, 1] - lean * self.run.ev(x, y, dy=1), m.nrm[:, 2]])
         return Mesh(np.column_stack([x, y, m.pos[:, 2] + self.run.ev(x, y)]), unit(n), m.tri, m.pale, m.line)
 
     def part(self, P, I, side, d=0.0):
@@ -365,7 +366,10 @@ def joints():
 def band(laid, J, solid, tol):
     """The capsules on the cut face, one band over the end of each joint (laid: what of them lies on the bone and the cartilage)."""
     over = unary_union([J['lining'], J['cavity']]).buffer(0.8 * CAPSULE)
-    return _area(unary_union([laid, over]).buffer(1.2 * MM).buffer(-1.2 * MM).simplify(tol).difference(solid).buffer(-0.05 * MM).buffer(0.05 * MM).difference(solid))
+    out = unary_union([laid, over]).buffer(1.2 * MM).buffer(-1.2 * MM).simplify(tol)
+    held = [Polygon(r) for q in polys_of(unary_union([out, solid])) for r in q.interiors]                    # (between two joints that lie close to each other the capsules leave no hole)
+    out = unary_union([out, *(g for g in held if g.area < 60 * MM * MM)])
+    return _area(out.difference(solid).buffer(-0.05 * MM).buffer(0.05 * MM).difference(solid))
 
 
 def wall(kind):
@@ -394,6 +398,18 @@ def inside(kind, deep, sp, st, rng, only=None):
     return unary_union(rooms), unary_union([_area(trabecular_holes(q, sp, st, 1.25, rng)) for q in rooms])
 
 
+def sunk(m, faces, room, clear):
+    """A surface behind a cut face, kept clear of it: what runs close under the face goes at least so far behind it (over a narrow
+    strip along the outlines, where it joins the face, less and less), so that nothing of it shows through where the straight
+    sides of the face's triangles run a little under the bent cut, nor in a joint's room, which is open in front."""
+    near = np.flatnonzero((m.pos[:, 2] > -clear) & (m.pos[:, 2] <= 0))
+    at = shapely.points(m.pos[near, :2])
+    near, at = (v[shapely.contains(faces, at)] for v in (near, at))
+    P = m.pos.copy()
+    P[near, 2] = np.where(shapely.contains(room, at), -clear, np.minimum(P[near, 2], -np.minimum(3 * shapely.distance(at, faces.boundary), clear)))
+    return Mesh(P, m.nrm, m.tri, m.pale, m.line)
+
+
 NAMES = {'disc': 'bc_manubriosternal_fibrocartilage', 'upper': 'bc_articular_cartilage', 'lower': 'bc_articular_cartilage', 'plates': 'bc_articular_cartilage',
          'xiphisternal': 'bc_xiphisternal_cartilage', 'lining': 'bc_costal_notch_cartilage', 'cavity': 'bc_sternocostal_cavity', 'ligament': 'lig.intra_articular_sternocostal',
          **{k: 'bc_compact_bone' for k in STERNUM}, **{i: CARTILAGE % i for i in range(1, 8)}}
@@ -403,7 +419,7 @@ def half(lv, rng, kind):
     """What lies behind one of the two cuts along the bone, with the layers of its cut face; laid flat."""
     S, out = sternum(), Parts()
     frame, X = S[kind], pieces(lv)
-    true, soft, deep = [], [], []
+    true, soft, deep, behind = [], [], [], []
     for k, (P, I) in X.items():
         name = k if k in STERNUM else k[0]
         if name not in STERNUM and isinstance(name, int) and kind == 'median':                                 # (the cartilages would hide behind the bone)
@@ -411,7 +427,7 @@ def half(lv, rng, kind):
         m, g = cut(P, I, frame, 0.0 if name in STERNUM else HAIR)
         if not len(m.tri):
             continue
-        out.put(NAMES[name], m)
+        behind.append((NAMES[name], m))
         if name in STERNUM:
             true.append(g)
             g = section(frame(P), I, 2, -DEEP)
@@ -428,11 +444,16 @@ def half(lv, rng, kind):
     for k, laid in skins_of(lv, kind).items():
         for q in laid:
             m, g = q.behind(frame)
-            out.put(k, m)
+            behind.append((k, m))
             skins[k] = skins.get(k, Polygon()).union(g)
     for k, g in skins.items():
         layers[k] = band(g, J, solid, 0.4 * lv['tol']) if k == 'bc_sternocostal_capsule' else _area(g.difference(solid))
     drawn = fitted(layers, min(lv['tol'], 0.3 * lv['st']), 0.4 * MM)
+    slack = 0.1 * MM + 2 * lv['astray']                                # (so far the drawn faces may run beside the bent cut)
+    faces = shapely.MultiPolygon([q for g in (unary_union([drawn[k] for k in ('wall', 'struts', 'spaces')]), *(g for k, g in drawn.items() if k not in ('wall', 'struts', 'spaces'))) for q in polys_of(g)])
+    room = unary_union([drawn[k] for k in ('lining', 'cavity', 'ligament') if k in drawn])
+    for k, m in behind:
+        out.put(k, sunk(m, faces, room, DEEP + 1.2 * slack) if isinstance(frame, Saw) else m)
     out.bone(drawn, rooms, true, DEEP, lv['tol'] * 1.2)
     for k, g in drawn.items():
         if k == 'cavity':
@@ -441,7 +462,7 @@ def half(lv, rng, kind):
             out.put(NAMES.get(k, k), prism(g, -DEEP, 0.0))
     for k, g in soft:                                                 # (where the true section goes on beyond what is drawn)
         out.put(k, prism(_area(g.difference(unary_union(list(drawn.values())))), -HAIR, -HAIR, bottom=False, walls=False))
-    return {k: frame.bent(m, 0.1 * MM + 2 * lv['astray']) if isinstance(frame, Saw) else m for k, m in out.items() if len(m.tri)}
+    return {k: frame.bent(m, slack) if isinstance(frame, Saw) else m for k, m in out.items() if len(m.tri)}
 
 
 _SKINS = {}
