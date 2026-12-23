@@ -295,10 +295,9 @@ export class LayerBar {
   build() {
     const box = this.box, ids = this.layers();
     box.textContent = '';
-    const cover = !! this.cover?.shown();
-    box.hidden = ids.length < 2 && ! cover;
+    box.hidden = ids.length < 2;
     if ( box.hidden ) return;
-    if ( ids.length >= 2 ) box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
+    box.append( el( 'span', 'layer-bar-k', t( 'picker_layers' ) ) );
     for ( const id of ids ) {
       const c = el( 'button', 'layer-bar-chip' );
       c.type = 'button';
@@ -309,29 +308,11 @@ export class LayerBar {
         this.setOff( id, ! this.isOff( id ) );
         this.sync();
       } );
-      if ( ids.length >= 2 ) box.append( c );
-    }
-    // one more switch, in the same style: a cover that opens (the rectus sheath over the abs)
-    if ( this.cover ) {
-      const c = el( 'button', 'layer-bar-cover' );
-      c.type = 'button';
-      c.append( el( 'span', 'tick' ), el( 'span', 'name', '' ) );
-      c.addEventListener( 'click', () => { this.cover.toggle(); this.sync(); } );
       box.append( c );
     }
     this.sync();
   }
   sync() {
-    const cv = this.box.querySelector( '.layer-bar-cover' );
-    if ( cv ) {
-      const shown = this.cover.shown(), on = this.cover.isOn();
-      cv.hidden = ! shown;
-      cv.classList.toggle( 'on', on );
-      cv.setAttribute( 'aria-pressed', String( on ) );
-      cv.querySelector( '.tick' ).textContent = on ? '✓' : '';
-      cv.querySelector( '.name' ).textContent = this.cover.name();
-      if ( shown && this.box.hidden ) this.box.hidden = false;
-    }
     for ( const c of this.box.querySelectorAll( '.layer-bar-chip' ) ) {
       const id = c.dataset.layer, on = this.loaded( id ) && ! this.isOff( id );
       c.classList.toggle( 'on', on );
@@ -406,9 +387,10 @@ export class OtherRegions {
   // box: #parts-other; none: #parts-none; drawer: #parts-drawer; index: the FindIndex; view: { packs, regions }
   // (what the page has loaded and the regions it shows); regions: the registry's regions; layerName( id ): a
   // layer's name in the page language; needLayers(): a promise, kept when those names are in; onGo( hit ):
-  // open the view that shows the hit, with it selected
-  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit = 8 } ) {
-    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, limit } );
+  // open the view that shows the hit, with it selected; notShown(): what is loaded but turned off, { rows }
+  // (js/find_index.js find): it is not in the parts list, so it is listed here
+  constructor( { box, none, drawer, index, view, regions, layerName, needLayers, onGo, notShown, limit = 8 } ) {
+    Object.assign( this, { box, none, drawer, index, view, regions, layerName, needLayers, onGo, notShown, limit } );
     this.token = 0;
     this.text = '';
     this.sure = false;
@@ -426,12 +408,15 @@ export class OtherRegions {
     this.text = text;
     this.sure = !! sure;
     this.follows = !! follows;
-    if ( wordsOf( text ).join( '' ).length < 2 ) { this.show( { near: [], far: [] } ); return; }
+    // (one character says too little to look everywhere, but the parts list itself takes it, "6" for the first molars:
+    // so what is in the page and only turned off is found by it too)
+    const size = wordsOf( text ).join( '' ).length, here = this.notShown?.();
+    if ( ! size || ( size < 2 && ! here ) ) { this.show( { near: [], far: [] } ); return; }
     if ( ! this.index.entries ) await this.index.load();
     if ( token !== this.token ) return;
-    const found = this.index.find( text, this.view, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en' } );
+    const found = this.index.find( text, { ...this.view, ...this.notShown?.() }, { limit: this.limit, sureOnly: this.sure, vi: getLang() !== 'en', hereOnly: size < 2 } );
     // a hit in a layer says which: the layers' names are asked for first
-    if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' ) ) await this.needLayers?.();
+    if ( [ ...found.near, ...found.far ].some( ( h ) => h.layer !== 'bone' || h.here ) ) await this.needLayers?.();
     if ( token !== this.token ) return;
     this.show( found );
   }
@@ -476,10 +461,12 @@ export class OtherRegions {
         const n = ( getLang() === 'en' ? hit.en : hit.vi ) || hit.en || hit.vi;
         // where: the region, and the layer when the thing is not of the bones' model ("Chi dưới · dây chằng":
         // one label, so the layer goes on in lower case); in a view of one region a hit of that region says
-        // its layer alone (the region is the one on the page)
-        const layer = hit.layer !== 'bone' ? this.layerName?.( hit.layer ) || '' : '';
-        const here = hit.near && layer && this.view.regions.length === 1;
-        const where = here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
+        // its layer alone (the region is the one on the page). What is loaded but turned off says its layer always,
+        // the bones too: it is what is off
+        const layer = hit.layer !== 'bone' || hit.here ? this.layerName?.( hit.layer ) || '' : '';
+        const here = layer && ( ! hit.region || ( hit.near && this.view.regions.length === 1 ) );
+        // (a landmark of what is turned off: the part it is on, "T9 Đốt sống ngực IX", which several share a name on)
+        const where = hit.on ? hit.on.charAt( 0 ).toUpperCase() + hit.on.slice( 1 ) : here ? layer : [ nameOf( region?.label ), layer.charAt( 0 ).toLowerCase() + layer.slice( 1 ) ].filter( Boolean ).join( ' · ' );
         b.append( el( 'span', 'other-name', n.charAt( 0 ).toUpperCase() + n.slice( 1 ) ), el( 'span', 'other-where', where ) );
         const c = el( 'span', 'other-go', '›' );
         c.setAttribute( 'aria-hidden', 'true' );

@@ -41,6 +41,7 @@ const EXTRA = {
   card_link: { en: 'Card: {name}', vi: 'Thẻ: {name}' },
   search_clear: { en: 'Clear the search', vi: 'Xóa ô tìm kiếm' },
   nothing_found: { en: 'Nothing found', vi: 'Không tìm thấy' },
+  parts_all_off: { en: 'No parts are showing. Turn on a layer to see its parts.', vi: 'Không có phần nào đang hiện. Hãy bật một lớp để xem các phần.' },
   eye_hide: { en: 'Hide {name}', vi: 'Ẩn {name}' },
   eye_show: { en: 'Show {name}', vi: 'Hiện {name}' },
   group_open: { en: 'Open the group {name}', vi: 'Mở nhóm {name}' },
@@ -582,7 +583,6 @@ const SECTION_TEXT = {
   picker_group_tissue: {"vi": "Mô xương và mô sụn", "en": "Inside bone and cartilage"},
   picker_region: {"vi": "Vùng", "en": "Region"},
   picker_layers: {"vi": "Lớp", "en": "Layers"},
-  rectus_sheath: {"vi": "Bao cơ thẳng bụng", "en": "Rectus sheath"},
   picker_other: {"vi": "Ở vùng khác", "en": "In other regions"},
   // (2026-12-22: the search also lists the parts of the layers that are not in the view)
   picker_other_layers: {"vi": "Ở lớp khác", "en": "In other layers"},

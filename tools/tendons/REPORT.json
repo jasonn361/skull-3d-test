@@ -947,8 +947,8 @@
    "tendon_share": 0.0
   },
   "muscle.diaphragm": {
-   "from": "source",
-   "tendon_share": 0.135
+   "from": "source, evened out",
+   "tendon_share": 0.177
   },
   "muscle.external_intercostals_l": {
    "from": "source",
@@ -960,11 +960,11 @@
   },
   "muscle.external_oblique_l": {
    "from": "textbook border",
-   "tendon_share": 0.727
+   "tendon_share": 0.244
   },
   "muscle.external_oblique_r": {
    "from": "textbook border",
-   "tendon_share": 0.724
+   "tendon_share": 0.244
   },
   "muscle.inguinal_ligament_l": {
    "from": "source",
@@ -992,11 +992,11 @@
   },
   "muscle.internal_oblique_l": {
    "from": "textbook border",
-   "tendon_share": 0.852
+   "tendon_share": 0.459
   },
   "muscle.internal_oblique_r": {
    "from": "textbook border",
-   "tendon_share": 0.853
+   "tendon_share": 0.459
   },
   "muscle.levatores_costarum_l": {
    "from": "source",
@@ -1020,27 +1020,19 @@
   },
   "muscle.quadratus_lumborum_l": {
    "from": "textbook border",
-   "tendon_share": 0.249
+   "tendon_share": 0.29
   },
   "muscle.quadratus_lumborum_r": {
    "from": "textbook border",
-   "tendon_share": 0.249
+   "tendon_share": 0.29
   },
   "muscle.rectus_abdominis_l": {
    "from": "textbook border",
-   "tendon_share": 0.158
+   "tendon_share": 0.224
   },
   "muscle.rectus_abdominis_r": {
    "from": "textbook border",
-   "tendon_share": 0.154
-  },
-  "muscle.rectus_sheath_l": {
-   "from": "whole",
-   "tendon_share": 1.0
-  },
-  "muscle.rectus_sheath_r": {
-   "from": "whole",
-   "tendon_share": 1.0
+   "tendon_share": 0.224
   },
   "muscle.subcostales_l": {
    "from": "none",
@@ -1052,11 +1044,11 @@
   },
   "muscle.transversus_abdominis_l": {
    "from": "textbook border",
-   "tendon_share": 0.573
+   "tendon_share": 0.464
   },
   "muscle.transversus_abdominis_r": {
    "from": "textbook border",
-   "tendon_share": 0.574
+   "tendon_share": 0.464
   },
   "muscle.transversus_thoracis_l": {
    "from": "source",

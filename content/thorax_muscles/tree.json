@@ -69,8 +69,6 @@
        "children": [
         "muscle.rectus_abdominis_r",
         "muscle.rectus_abdominis_l",
-        "muscle.rectus_sheath_r",
-        "muscle.rectus_sheath_l",
         "muscle.pyramidalis_r",
         "muscle.pyramidalis_l",
         "muscle.external_oblique_r",

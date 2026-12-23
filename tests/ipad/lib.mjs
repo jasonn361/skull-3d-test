@@ -124,6 +124,19 @@ export const line = ( x0, y0, x1, y1, n = 14 ) => Array.from( { length: n + 1 },
 // a slow drag (the picture follows and stops) and a quick flick (it should keep gliding)
 export const slowDrag = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 20 ), 30, 400 );
 export const flick = ( page, a, b ) => fingerPath( page, line( ...a, ...b, 10 ), 16, 0 );
+// two fingers brought together in the middle of the model's free area, `times` times: zooms out
+export async function pinchOut( page, times = 4 ) {
+  const c = await cdp( page );
+  for ( let i = 0; i < times; i ++ ) {
+    const m = await page.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return { x: ( r.left + n.left + r.right - n.right ) / 2, y: ( r.top + n.top + r.bottom - n.bottom ) / 2, r: 0.28 * Math.min( r.width - n.left - n.right, r.height - n.top - n.bottom ) }; } );
+    const at = ( r ) => [ { x: m.x - r, y: m.y - r, id: 1, radiusX: 6, radiusY: 6, force: 1 }, { x: m.x + r, y: m.y + r, id: 2, radiusX: 6, radiusY: 6, force: 1 } ];
+    await c.send( 'Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at( m.r ) } );
+    for ( let k = 1; k <= 10; k ++ ) await c.send( 'Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at( m.r + ( 10 - m.r ) * k / 10 ) } );
+    await page.waitForTimeout( 150 );
+    await c.send( 'Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] } );
+    await page.waitForTimeout( 200 );
+  }
+}
 // how far the camera turns (degrees) in `ms` from now: the one look inside the app the tests take
 export async function turnDuring( page, ms ) {
   const cam = () => page.evaluate( () => { const v = window.skullApp && window.skullApp.viewer; if ( ! v ) return null; const c = v.camera.position, t = v.controls ? v.controls.target : { x: 0, y: 0, z: 0 }; return [ c.x - t.x, c.y - t.y, c.z - t.z ]; } );

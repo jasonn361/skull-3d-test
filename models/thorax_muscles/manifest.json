@@ -26,54 +26,54 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 14970,
-   "vertices": 6465,
-   "bytes": 575116,
+   "triangles": 12692,
+   "vertices": 7211,
+   "bytes": 550668,
    "bbox": {
     "min": [
-     -0.140861,
-     0.729294,
-     -0.097857
+     -0.140406,
+     0.729791,
+     -0.097809
     ],
     "max": [
-     0.140861,
-     1.454833,
-     0.125396
+     0.140406,
+     1.454799,
+     0.129644
     ]
    }
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 37258,
-   "vertices": 16778,
-   "bytes": 1377736,
+   "triangles": 35246,
+   "vertices": 19008,
+   "bytes": 1394076,
    "bbox": {
     "min": [
-     -0.140861,
-     0.729294,
-     -0.097857
+     -0.140991,
+     0.72938,
+     -0.097846
     ],
     "max": [
-     0.140861,
-     1.454833,
-     0.125396
+     0.140991,
+     1.454787,
+     0.128522
     ]
    }
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 156807,
-   "vertices": 74837,
-   "bytes": 5700568,
+   "triangles": 116466,
+   "vertices": 60584,
+   "bytes": 4376208,
    "bbox": {
     "min": [
-     -0.140861,
+     -0.140919,
      0.729294,
-     -0.097857
+     -0.097863
     ],
     "max": [
-     0.140861,
-     1.454833,
+     0.141118,
+     1.454865,
      0.125396
     ]
    }
@@ -93,31 +93,32 @@
    "side": "R",
    "en": "Levatores costarum (right)",
    "vi": "Các cơ nâng sườn (phải)",
-   "color": "#9E4436",
+   "color": "#A23A40",
    "material": "muscle",
-   "source_object": "Levatores breves costarum.r, Levatores longi costarum.r",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 1110,
-    "medium": 2626,
-    "full": 7220
+    "low": 896,
+    "medium": 2176,
+    "full": 5760
    },
    "bbox": {
     "min": [
-     -0.076967,
-     1.125022,
-     -0.097857
+     -0.068917,
+     1.123386,
+     -0.094004
     ],
     "max": [
-     -0.023511,
-     1.454833,
-     -0.024492
+     -0.025124,
+     1.457025,
+     -0.021825
     ]
    },
    "center": [
-    -0.050239,
-    1.289928,
-    -0.061174
-   ]
+    -0.04702,
+    1.290206,
+    -0.057915
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.external_intercostals_r",
@@ -126,31 +127,32 @@
    "side": "R",
    "en": "External intercostal muscles (right)",
    "vi": "Các cơ gian sườn ngoài (phải)",
-   "color": "#B0503F",
+   "color": "#D98778",
    "material": "muscle",
-   "source_object": "External intercostal muscles.r",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 586,
-    "medium": 1170,
-    "full": 7220
+    "low": 692,
+    "medium": 1912,
+    "full": 6276
    },
    "bbox": {
     "min": [
-     -0.140834,
-     1.070476,
-     -0.096945
+     -0.138959,
+     1.057599,
+     -0.095942
     ],
     "max": [
-     -0.030281,
-     1.441147,
-     0.096611
+     -0.033583,
+     1.438561,
+     0.095269
     ]
    },
    "center": [
-    -0.085558,
-    1.255812,
-    -0.000167
-   ]
+    -0.086271,
+    1.24808,
+    -0.000336
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.internal_intercostals_r",
@@ -159,31 +161,32 @@
    "side": "R",
    "en": "Internal intercostal muscles (right)",
    "vi": "Các cơ gian sườn trong (phải)",
-   "color": "#B0503F",
+   "color": "#80463D",
    "material": "muscle",
-   "source_object": "Internal intercostal muscles.r",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 718,
-    "medium": 1260,
-    "full": 7220
+    "low": 788,
+    "medium": 2116,
+    "full": 6956
    },
    "bbox": {
     "min": [
-     -0.138552,
-     1.078193,
-     -0.093129
+     -0.136222,
+     1.072542,
+     -0.089569
     ],
     "max": [
-     -0.013463,
-     1.406824,
-     0.112307
+     -0.008874,
+     1.413535,
+     0.108364
     ]
    },
    "center": [
-    -0.076008,
-    1.242508,
-    0.009589
-   ]
+    -0.072548,
+    1.243039,
+    0.009397
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.innermost_intercostals_r",
@@ -192,31 +195,32 @@
    "side": "R",
    "en": "Innermost intercostal muscles (right)",
    "vi": "Các cơ gian sườn trong cùng (phải)",
-   "color": "#9E4436",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Innermost intercostal muscles.r",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 514,
-    "medium": 1020,
-    "full": 7220
+    "low": 364,
+    "medium": 948,
+    "full": 3144
    },
    "bbox": {
     "min": [
-     -0.13493,
-     1.084057,
-     -0.090431
+     -0.134107,
+     1.09223,
+     -0.081642
     ],
     "max": [
-     -0.043131,
-     1.408324,
-     0.096331
+     -0.0614,
+     1.398791,
+     0.057557
     ]
    },
    "center": [
-    -0.089031,
-    1.246191,
-    0.00295
-   ]
+    -0.097754,
+    1.245511,
+    -0.012043
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.subcostales_r",
@@ -225,31 +229,32 @@
    "side": "R",
    "en": "Subcostales (right)",
    "vi": "Các cơ dưới sườn (phải)",
-   "color": "#C46552",
+   "color": "#C43E2F",
    "material": "muscle",
-   "source_object": "Subcostales.r",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
     "low": 224,
-    "medium": 384,
-    "full": 384
+    "medium": 544,
+    "full": 1440
    },
    "bbox": {
     "min": [
-     -0.10907,
-     1.154688,
-     -0.095774
+     -0.091106,
+     1.152762,
+     -0.088657
     ],
     "max": [
-     -0.050256,
-     1.30851,
-     -0.074555
+     -0.046999,
+     1.311841,
+     -0.069304
     ]
    },
    "center": [
-    -0.079663,
-    1.231599,
-    -0.085165
-   ]
+    -0.069052,
+    1.232302,
+    -0.07898
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.transversus_thoracis_r",
@@ -258,31 +263,32 @@
    "side": "R",
    "en": "Transversus thoracis (right)",
    "vi": "Cơ ngang ngực (phải)",
-   "color": "#C46552",
+   "color": "#B35E4D",
    "material": "muscle",
-   "source_object": "Transversus thoracis muscle.r",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 122,
-    "medium": 288,
-    "full": 1670
+    "low": 562,
+    "medium": 982,
+    "full": 2548
    },
    "bbox": {
     "min": [
-     -0.08844,
-     1.208231,
-     0.054443
+     -0.088045,
+     1.211886,
+     0.055473
     ],
     "max": [
-     -0.002798,
-     1.356957,
-     0.105084
+     0.002671,
+     1.353519,
+     0.104424
     ]
    },
    "center": [
-    -0.045619,
-    1.282594,
-    0.079763
-   ]
+    -0.042687,
+    1.282703,
+    0.079949
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.rectus_abdominis_r",
@@ -291,83 +297,32 @@
    "side": "R",
    "en": "Rectus abdominis (right)",
    "vi": "Cơ thẳng bụng (phải)",
-   "color": "#D06253",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Rectus abdominis muscle.r",
    "triangles": {
-    "low": 218,
-    "medium": 796,
-    "full": 7220
+    "low": 1117,
+    "medium": 3517,
+    "full": 13483
    },
    "bbox": {
     "min": [
-     -0.082035,
-     0.850301,
-     0.045004
+     -0.081736,
+     0.84996,
+     0.045021
     ],
     "max": [
-     -0.003109,
-     1.258391,
-     0.119586
+     -0.003021,
+     1.253585,
+     0.119682
     ]
    },
    "center": [
-    -0.042572,
-    1.054346,
-    0.082295
-   ]
-  },
-  {
-   "id": "muscle.rectus_sheath_r",
-   "class": "muscle",
-   "layer": "muscle",
-   "side": "R",
-   "en": "Rectus sheath (right)",
-   "vi": "Bao cơ thẳng bụng (phải)",
-   "color": "#B8574A",
-   "material": "muscle",
-   "source_object": "Rectus sheath.r",
-   "triangles": {
-    "low": 1738,
-    "medium": 3696,
-    "full": 6076
-   },
-   "bbox": {
-    "min": [
-     -0.083214,
-     0.849303,
-     0.044748
-    ],
-    "max": [
-     -0.001552,
-     1.25999,
-     0.121063
-    ]
-   },
-   "center": [
-    -0.042383,
-    1.054647,
-    0.082905
+    -0.042379,
+    1.051772,
+    0.082352
    ],
-   "window": {
-    "full": 3189,
-    "medium": 1989,
-    "low": 957
-   },
-   "window_split": {
-    "full": [
-     6076,
-     3189
-    ],
-    "medium": [
-     3696,
-     1989
-    ],
-    "low": [
-     1738,
-     957
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.pyramidalis_r",
@@ -376,31 +331,32 @@
    "side": "R",
    "en": "Pyramidalis (right)",
    "vi": "Cơ tháp (phải)",
-   "color": "#C24A42",
+   "color": "#80463D",
    "material": "muscle",
-   "source_object": "Pyramidalis muscle.r",
+   "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 110,
+    "low": 82,
     "medium": 260,
-    "full": 1112
+    "full": 606
    },
    "bbox": {
     "min": [
-     -0.031073,
-     0.850319,
-     0.047971
+     -0.03063,
+     0.84925,
+     0.058433
     ],
     "max": [
-     -0.003172,
-     0.922141,
-     0.074766
+     -0.002715,
+     0.920203,
+     0.080144
     ]
    },
    "center": [
-    -0.017122,
-    0.88623,
-    0.061369
-   ]
+    -0.016672,
+    0.884726,
+    0.069289
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.external_oblique_r",
@@ -409,50 +365,32 @@
    "side": "R",
    "en": "External oblique (right)",
    "vi": "Cơ chéo bụng ngoài (phải)",
-   "color": "#B8574A",
+   "color": "#A23A40",
    "material": "muscle",
-   "source_object": "External abdominal oblique muscle.r",
+   "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 482,
-    "medium": 1648,
-    "full": 7798
+    "low": 470,
+    "medium": 1466,
+    "full": 4802
    },
    "bbox": {
     "min": [
-     -0.140861,
-     0.862045,
-     -0.055079
+     -0.146036,
+     0.873873,
+     -0.056116
     ],
     "max": [
-     -0.004902,
-     1.279727,
-     0.125396
+     -0.027858,
+     1.284333,
+     0.11066
     ]
    },
    "center": [
-    -0.072882,
-    1.070886,
-    0.035159
+    -0.086947,
+    1.079103,
+    0.027272
    ],
-   "window": {
-    "full": 3159,
-    "medium": 817,
-    "low": 240
-   },
-   "window_split": {
-    "full": [
-     7798,
-     3159
-    ],
-    "medium": [
-     1648,
-     817
-    ],
-    "low": [
-     482,
-     240
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.inguinal_ligament_r",
@@ -461,31 +399,32 @@
    "side": "R",
    "en": "Inguinal ligament (right)",
    "vi": "Dây chằng bẹn (phải)",
-   "color": "#D06253",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Inguinal ligament.r",
+   "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 110,
-    "medium": 260,
-    "full": 1056
+    "low": 104,
+    "medium": 268,
+    "full": 740
    },
    "bbox": {
     "min": [
-     -0.123825,
-     0.839713,
-     0.047639
+     -0.121921,
+     0.840511,
+     0.048522
     ],
     "max": [
-     -0.019357,
-     0.952726,
-     0.056852
+     -0.021016,
+     0.94988,
+     0.057104
     ]
    },
    "center": [
-    -0.071591,
-    0.896219,
-    0.052246
-   ]
+    -0.071468,
+    0.895195,
+    0.052813
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.internal_oblique_r",
@@ -494,50 +433,32 @@
    "side": "R",
    "en": "Internal oblique (right)",
    "vi": "Cơ chéo bụng trong (phải)",
-   "color": "#AE3F37",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Internal abdominal oblique muscle.r",
+   "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 470,
-    "medium": 1584,
-    "full": 8293
+    "low": 198,
+    "medium": 706,
+    "full": 2244
    },
    "bbox": {
     "min": [
-     -0.126891,
-     0.849945,
-     -0.053202
+     -0.123112,
+     0.85314,
+     -0.050679
     ],
     "max": [
-     -0.002901,
-     1.24124,
-     0.121855
+     -0.024905,
+     1.105938,
+     0.090188
     ]
    },
    "center": [
-    -0.064896,
-    1.045593,
-    0.034327
+    -0.074009,
+    0.979539,
+    0.019754
    ],
-   "window": {
-    "full": 2724,
-    "medium": 659,
-    "low": 226
-   },
-   "window_split": {
-    "full": [
-     8293,
-     2724
-    ],
-    "medium": [
-     1584,
-     659
-    ],
-    "low": [
-     470,
-     226
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.cremaster_r",
@@ -546,7 +467,7 @@
    "side": "R",
    "en": "Cremaster (right)",
    "vi": "Cơ bìu (phải)",
-   "color": "#D06253",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Cremaster muscle.r",
    "triangles": {
@@ -579,50 +500,32 @@
    "side": "R",
    "en": "Transversus abdominis (right)",
    "vi": "Cơ ngang bụng (phải)",
-   "color": "#B8574A",
+   "color": "#C43E2F",
    "material": "muscle",
-   "source_object": "Transversus abdominis muscle.r",
+   "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 562,
-    "medium": 1788,
-    "full": 8478
+    "low": 222,
+    "medium": 680,
+    "full": 2240
    },
    "bbox": {
     "min": [
-     -0.132863,
-     0.841395,
-     -0.063152
+     -0.11598,
+     0.853144,
+     -0.050233
     ],
     "max": [
-     -0.003539,
-     1.262138,
-     0.103905
+     -0.023923,
+     1.111899,
+     0.081438
     ]
    },
    "center": [
-    -0.068201,
-    1.051766,
-    0.020376
+    -0.069951,
+    0.982521,
+    0.015603
    ],
-   "window": {
-    "full": 5471,
-    "medium": 1237,
-    "low": 384
-   },
-   "window_split": {
-    "full": [
-     8478,
-     5471
-    ],
-    "medium": [
-     1788,
-     1237
-    ],
-    "low": [
-     562,
-     384
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.quadratus_lumborum_r",
@@ -631,31 +534,32 @@
    "side": "R",
    "en": "Quadratus lumborum (right)",
    "vi": "Cơ vuông thắt lưng (phải)",
-   "color": "#AE3F37",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Quadratus lumborum muscle.r",
    "triangles": {
-    "low": 108,
-    "medium": 384,
-    "full": 2832
+    "low": 150,
+    "medium": 468,
+    "full": 3014
    },
    "bbox": {
     "min": [
-     -0.069048,
-     0.940278,
-     -0.073897
+     -0.069128,
+     0.940414,
+     -0.073831
     ],
     "max": [
-     -0.01749,
-     1.146501,
-     -0.028519
+     -0.017697,
+     1.146801,
+     -0.028612
     ]
    },
    "center": [
-    -0.043269,
-    1.043389,
-    -0.051208
-   ]
+    -0.043412,
+    1.043608,
+    -0.051221
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.levatores_costarum_l",
@@ -664,31 +568,32 @@
    "side": "L",
    "en": "Levatores costarum (left)",
    "vi": "Các cơ nâng sườn (trái)",
-   "color": "#9E4436",
+   "color": "#A23A40",
    "material": "muscle",
-   "source_object": "Levatores breves costarum.l, Levatores longi costarum.l",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 1110,
-    "medium": 2626,
-    "full": 7220
+    "low": 896,
+    "medium": 2176,
+    "full": 5760
    },
    "bbox": {
     "min": [
-     0.023511,
-     1.125022,
-     -0.097857
+     0.025124,
+     1.123386,
+     -0.094004
     ],
     "max": [
-     0.076967,
-     1.454833,
-     -0.024492
+     0.068917,
+     1.457025,
+     -0.021825
     ]
    },
    "center": [
-    0.050239,
-    1.289927,
-    -0.061175
-   ]
+    0.04702,
+    1.290206,
+    -0.057915
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.external_intercostals_l",
@@ -697,31 +602,32 @@
    "side": "L",
    "en": "External intercostal muscles (left)",
    "vi": "Các cơ gian sườn ngoài (trái)",
-   "color": "#B0503F",
+   "color": "#D98778",
    "material": "muscle",
-   "source_object": "External intercostal muscles.l",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 586,
-    "medium": 1170,
-    "full": 7220
+    "low": 692,
+    "medium": 1912,
+    "full": 6276
    },
    "bbox": {
     "min": [
-     0.030281,
-     1.070476,
-     -0.096945
+     0.033583,
+     1.057599,
+     -0.095942
     ],
     "max": [
-     0.140834,
-     1.441147,
-     0.096611
+     0.138959,
+     1.438561,
+     0.095269
     ]
    },
    "center": [
-    0.085558,
-    1.255811,
-    -0.000167
-   ]
+    0.086271,
+    1.24808,
+    -0.000336
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.internal_intercostals_l",
@@ -730,31 +636,32 @@
    "side": "L",
    "en": "Internal intercostal muscles (left)",
    "vi": "Các cơ gian sườn trong (trái)",
-   "color": "#B0503F",
+   "color": "#80463D",
    "material": "muscle",
-   "source_object": "Internal intercostal muscles.l",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 706,
-    "medium": 1260,
-    "full": 7220
+    "low": 788,
+    "medium": 2116,
+    "full": 6956
    },
    "bbox": {
     "min": [
-     0.013463,
-     1.078193,
-     -0.093129
+     0.008874,
+     1.072542,
+     -0.089569
     ],
     "max": [
-     0.138552,
-     1.406824,
-     0.112307
+     0.136222,
+     1.413535,
+     0.108364
     ]
    },
    "center": [
-    0.076008,
-    1.242508,
-    0.009589
-   ]
+    0.072548,
+    1.243039,
+    0.009397
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.innermost_intercostals_l",
@@ -763,31 +670,32 @@
    "side": "L",
    "en": "Innermost intercostal muscles (left)",
    "vi": "Các cơ gian sườn trong cùng (trái)",
-   "color": "#9E4436",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Innermost intercostal muscles.l",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 514,
-    "medium": 1020,
-    "full": 7220
+    "low": 364,
+    "medium": 948,
+    "full": 3144
    },
    "bbox": {
     "min": [
-     0.043132,
-     1.084057,
-     -0.090431
+     0.0614,
+     1.09223,
+     -0.081642
     ],
     "max": [
-     0.13493,
-     1.408324,
-     0.096331
+     0.134107,
+     1.398791,
+     0.057557
     ]
    },
    "center": [
-    0.089031,
-    1.246191,
-    0.00295
-   ]
+    0.097754,
+    1.245511,
+    -0.012043
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.subcostales_l",
@@ -796,31 +704,32 @@
    "side": "L",
    "en": "Subcostales (left)",
    "vi": "Các cơ dưới sườn (trái)",
-   "color": "#C46552",
+   "color": "#C43E2F",
    "material": "muscle",
-   "source_object": "Subcostales.l",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
     "low": 224,
-    "medium": 384,
-    "full": 384
+    "medium": 544,
+    "full": 1440
    },
    "bbox": {
     "min": [
-     0.050256,
-     1.154688,
-     -0.095774
+     0.046999,
+     1.152762,
+     -0.088657
     ],
     "max": [
-     0.10907,
-     1.30851,
-     -0.074555
+     0.091106,
+     1.311841,
+     -0.069304
     ]
    },
    "center": [
-    0.079663,
-    1.231599,
-    -0.085165
-   ]
+    0.069052,
+    1.232302,
+    -0.07898
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.transversus_thoracis_l",
@@ -829,31 +738,32 @@
    "side": "L",
    "en": "Transversus thoracis (left)",
    "vi": "Cơ ngang ngực (trái)",
-   "color": "#C46552",
+   "color": "#B35E4D",
    "material": "muscle",
-   "source_object": "Transversus thoracis muscle.l",
+   "source_object": "drawn on the app's ribs (tools/trunk_muscles/chest_wall.py)",
    "triangles": {
-    "low": 122,
-    "medium": 288,
-    "full": 1670
+    "low": 562,
+    "medium": 982,
+    "full": 2548
    },
    "bbox": {
     "min": [
-     0.002798,
-     1.20823,
-     0.054443
+     -0.002671,
+     1.211886,
+     0.055473
     ],
     "max": [
-     0.08844,
-     1.356957,
-     0.105084
+     0.088045,
+     1.353519,
+     0.104424
     ]
    },
    "center": [
-    0.045619,
-    1.282594,
-    0.079763
-   ]
+    0.042687,
+    1.282703,
+    0.079949
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.rectus_abdominis_l",
@@ -862,83 +772,32 @@
    "side": "L",
    "en": "Rectus abdominis (left)",
    "vi": "Cơ thẳng bụng (trái)",
-   "color": "#D06253",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Rectus abdominis muscle.l",
    "triangles": {
-    "low": 218,
-    "medium": 796,
-    "full": 7220
+    "low": 1117,
+    "medium": 3517,
+    "full": 13483
    },
    "bbox": {
     "min": [
-     0.003109,
-     0.850301,
-     0.045004
+     0.003021,
+     0.84996,
+     0.045021
     ],
     "max": [
-     0.082035,
-     1.258391,
-     0.119586
+     0.081736,
+     1.253585,
+     0.119682
     ]
    },
    "center": [
-    0.042572,
-    1.054346,
-    0.082295
-   ]
-  },
-  {
-   "id": "muscle.rectus_sheath_l",
-   "class": "muscle",
-   "layer": "muscle",
-   "side": "L",
-   "en": "Rectus sheath (left)",
-   "vi": "Bao cơ thẳng bụng (trái)",
-   "color": "#B8574A",
-   "material": "muscle",
-   "source_object": "Rectus sheath.l",
-   "triangles": {
-    "low": 1732,
-    "medium": 3708,
-    "full": 6030
-   },
-   "bbox": {
-    "min": [
-     0.001574,
-     0.849346,
-     0.044766
-    ],
-    "max": [
-     0.083402,
-     1.259991,
-     0.121063
-    ]
-   },
-   "center": [
-    0.042488,
-    1.054668,
-    0.082915
+    0.042379,
+    1.051772,
+    0.082352
    ],
-   "window": {
-    "full": 3142,
-    "medium": 1963,
-    "low": 954
-   },
-   "window_split": {
-    "full": [
-     6030,
-     3142
-    ],
-    "medium": [
-     3708,
-     1963
-    ],
-    "low": [
-     1732,
-     954
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.pyramidalis_l",
@@ -947,31 +806,32 @@
    "side": "L",
    "en": "Pyramidalis (left)",
    "vi": "Cơ tháp (trái)",
-   "color": "#C24A42",
+   "color": "#80463D",
    "material": "muscle",
-   "source_object": "Pyramidalis muscle.l",
+   "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 110,
+    "low": 82,
     "medium": 260,
-    "full": 1112
+    "full": 606
    },
    "bbox": {
     "min": [
-     0.003172,
-     0.850319,
-     0.047971
+     0.002715,
+     0.84925,
+     0.058433
     ],
     "max": [
-     0.031073,
-     0.922141,
-     0.074766
+     0.03063,
+     0.920203,
+     0.080144
     ]
    },
    "center": [
-    0.017122,
-    0.88623,
-    0.061369
-   ]
+    0.016672,
+    0.884726,
+    0.069289
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.external_oblique_l",
@@ -980,50 +840,32 @@
    "side": "L",
    "en": "External oblique (left)",
    "vi": "Cơ chéo bụng ngoài (trái)",
-   "color": "#B8574A",
+   "color": "#A23A40",
    "material": "muscle",
-   "source_object": "External abdominal oblique muscle.l",
+   "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 482,
-    "medium": 1662,
-    "full": 7788
+    "low": 470,
+    "medium": 1466,
+    "full": 4802
    },
    "bbox": {
     "min": [
-     0.004902,
-     0.862045,
-     -0.055079
+     0.027858,
+     0.873873,
+     -0.056116
     ],
     "max": [
-     0.140861,
-     1.279727,
-     0.125396
+     0.146036,
+     1.284333,
+     0.11066
     ]
    },
    "center": [
-    0.072882,
-    1.070886,
-    0.035158
+    0.086947,
+    1.079103,
+    0.027272
    ],
-   "window": {
-    "full": 3126,
-    "medium": 828,
-    "low": 240
-   },
-   "window_split": {
-    "full": [
-     7788,
-     3126
-    ],
-    "medium": [
-     1662,
-     828
-    ],
-    "low": [
-     482,
-     240
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.inguinal_ligament_l",
@@ -1032,31 +874,32 @@
    "side": "L",
    "en": "Inguinal ligament (left)",
    "vi": "Dây chằng bẹn (trái)",
-   "color": "#D06253",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Inguinal ligament.l",
+   "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 110,
-    "medium": 260,
-    "full": 1056
+    "low": 104,
+    "medium": 268,
+    "full": 740
    },
    "bbox": {
     "min": [
-     0.019357,
-     0.839713,
-     0.047639
+     0.021016,
+     0.840511,
+     0.048522
     ],
     "max": [
-     0.123825,
-     0.952726,
-     0.056852
+     0.121921,
+     0.94988,
+     0.057104
     ]
    },
    "center": [
-    0.071591,
-    0.896219,
-    0.052246
-   ]
+    0.071468,
+    0.895195,
+    0.052813
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.internal_oblique_l",
@@ -1065,50 +908,32 @@
    "side": "L",
    "en": "Internal oblique (left)",
    "vi": "Cơ chéo bụng trong (trái)",
-   "color": "#AE3F37",
+   "color": "#8A2B2C",
    "material": "muscle",
-   "source_object": "Internal abdominal oblique muscle.l",
+   "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 464,
-    "medium": 1566,
-    "full": 8188
+    "low": 198,
+    "medium": 706,
+    "full": 2244
    },
    "bbox": {
     "min": [
-     0.002901,
-     0.849945,
-     -0.053202
+     0.024905,
+     0.85314,
+     -0.050679
     ],
     "max": [
-     0.126891,
-     1.24124,
-     0.121855
+     0.123112,
+     1.105938,
+     0.090188
     ]
    },
    "center": [
-    0.064896,
-    1.045593,
-    0.034327
+    0.074009,
+    0.979539,
+    0.019754
    ],
-   "window": {
-    "full": 2618,
-    "medium": 648,
-    "low": 225
-   },
-   "window_split": {
-    "full": [
-     8188,
-     2618
-    ],
-    "medium": [
-     1566,
-     648
-    ],
-    "low": [
-     464,
-     225
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.cremaster_l",
@@ -1117,7 +942,7 @@
    "side": "L",
    "en": "Cremaster (left)",
    "vi": "Cơ bìu (trái)",
-   "color": "#D06253",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Cremaster muscle.l",
    "triangles": {
@@ -1150,50 +975,32 @@
    "side": "L",
    "en": "Transversus abdominis (left)",
    "vi": "Cơ ngang bụng (trái)",
-   "color": "#B8574A",
+   "color": "#C43E2F",
    "material": "muscle",
-   "source_object": "Transversus abdominis muscle.l",
+   "source_object": "Z-Anatomy sheet with a clean rim, laid over the app's bones (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 562,
-    "medium": 1794,
-    "full": 8498
+    "low": 222,
+    "medium": 680,
+    "full": 2240
    },
    "bbox": {
     "min": [
-     0.003539,
-     0.841395,
-     -0.063152
+     0.023923,
+     0.853144,
+     -0.050233
     ],
     "max": [
-     0.132863,
-     1.262138,
-     0.103905
+     0.11598,
+     1.111899,
+     0.081438
     ]
    },
    "center": [
-    0.068201,
-    1.051766,
-    0.020376
+    0.069951,
+    0.982521,
+    0.015603
    ],
-   "window": {
-    "full": 5499,
-    "medium": 1236,
-    "low": 384
-   },
-   "window_split": {
-    "full": [
-     8498,
-     5499
-    ],
-    "medium": [
-     1794,
-     1236
-    ],
-    "low": [
-     562,
-     384
-    ]
-   }
+   "no_lines": true
   },
   {
    "id": "muscle.quadratus_lumborum_l",
@@ -1202,31 +1009,32 @@
    "side": "L",
    "en": "Quadratus lumborum (left)",
    "vi": "Cơ vuông thắt lưng (trái)",
-   "color": "#AE3F37",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Quadratus lumborum muscle.l",
    "triangles": {
-    "low": 108,
-    "medium": 384,
-    "full": 2832
+    "low": 150,
+    "medium": 468,
+    "full": 3014
    },
    "bbox": {
     "min": [
-     0.01749,
-     0.940278,
-     -0.073897
+     0.017697,
+     0.940414,
+     -0.073831
     ],
     "max": [
-     0.069048,
-     1.146501,
-     -0.028519
+     0.069128,
+     1.146801,
+     -0.028612
     ]
    },
    "center": [
-    0.043269,
-    1.043389,
-    -0.051208
-   ]
+    0.043412,
+    1.043608,
+    -0.051221
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.diaphragm",
@@ -1234,31 +1042,32 @@
    "layer": "muscle",
    "en": "Diaphragm",
    "vi": "Cơ hoành",
-   "color": "#C46552",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Diaphragm",
    "triangles": {
-    "low": 516,
-    "medium": 1882,
-    "full": 7220
+    "low": 620,
+    "medium": 2126,
+    "full": 7830
    },
    "bbox": {
     "min": [
-     -0.125748,
-     1.042253,
-     -0.067036
+     -0.125284,
+     1.042213,
+     -0.066884
     ],
     "max": [
-     0.124917,
-     1.262088,
-     0.101008
+     0.12461,
+     1.262163,
+     0.100007
     ]
    },
    "center": [
-    -0.000415,
-    1.152171,
-    0.016986
-   ]
+    -0.000337,
+    1.152188,
+    0.016561
+   ],
+   "no_lines": true
   },
   {
    "id": "muscle.linea_alba",
@@ -1266,7 +1075,7 @@
    "layer": "muscle",
    "en": "Linea alba",
    "vi": "Đường trắng",
-   "color": "#AE3F37",
+   "color": "#D98778",
    "material": "muscle",
    "source_object": "Linea alba",
    "triangles": {
@@ -1304,10 +1113,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/thorax_muscles/landmarks.json",
-  "count": 69
- },
- "window": {
-  "id": "rectus_sheath",
-  "about": "the front of the rectus sheath: the listed parts' \"window\" triangles (the last of their index) are left out while it is open (tools/trunk_muscles/sheath_window.py)"
+  "count": 61
  }
 }

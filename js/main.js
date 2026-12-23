@@ -1,5 +1,5 @@
 // Start-up and wiring between the 3D view and the page controls.
-import { Viewer, THREE } from './viewer.js';
+import { Viewer, THREE, partLayer } from './viewer.js';
 import { initText, setLang, getLang, t, textIn, applyText, nameOf, nameCap, fill } from './i18n.js';
 import * as ui from './ui.js';
 import { runSpeedTest, formatReport } from './speedtest.js';
@@ -9,7 +9,7 @@ import { Guard, GUARD_KEY, RISK_KEY, readGuard, offAt, firstLevel } from './guar
 import { PartsTree, checkTree, fallbackTree } from './tree.js';
 import { DisplayMenu } from './menu.js';
 import { RailArrows } from './rails.js';
-import { SECTIONS, REGISTRY, chooseSection, sectionById, sectionFromRegion } from './sections.js';
+import { SECTIONS, REGISTRY, chooseSection, sectionById, sectionFromRegion, homeOf } from './sections.js';
 import { RegionPicker, LayerChips, LayerBar, OtherRegions, layerOf } from './region_picker.js';
 import { FindIndex, loadShort, found as findLoaded } from './find_index.js';
 import { loadAltNames, loadLatinNames, loadRelations, loadSectionContent, loadRenames, loaded as contentLoaded, mapId } from './content.js';
@@ -68,7 +68,6 @@ const prefs = ( () => {
     lang: s.lang === 'en' ? 'en' : 'vi',
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
-    sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
     theme: s.theme === 'light' ? 'light' : 'dark',
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
     open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
@@ -108,7 +107,6 @@ const urlOverrides = {
   look: oneOf( params.get( 'look' ), [ 'natural', 'coded' ] ),
   theme: oneOf( params.get( 'bg' ), [ 'dark', 'light' ] ),
   outlines: params.has( 'outline' ) ? params.get( 'outline' ) !== '0' : null,
-  sheathOpen: params.has( 'sheath' ) ? params.get( 'sheath' ) !== 'closed' : null,
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
@@ -322,7 +320,7 @@ async function start() {
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
-      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen,
+      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -406,7 +404,6 @@ async function start() {
   viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   // (2026-12-18) a layer turned on from elsewhere (a notes page of a part whose layer was off): the buttons follow
   viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); } );
-  viewer.on( 'window', () => layerBar?.sync() );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
     clearTimeout( slowTimer );
@@ -447,7 +444,7 @@ async function start() {
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
-    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
+    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) { viewer.fpsMeter.drop(); updateInsets( false ); } syncGuard(); },
     refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
     revealCard: () => {
       if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
@@ -888,7 +885,9 @@ function wireSectionControls() {
     index: new FindIndex( { registry: REGISTRY, read: ( what ) => ( what === 'alt' ? loadAltNames() : what === 'latin' ? loadLatinNames() : what === 'short' ? loadShort() : readJson( findFile[ what ] ) ) } ),
     view: { packs: new Set( [ section.id, ...( section.members || [] ).map( ( m ) => m.id ) ] ),
       regions: window.SkullMix?.selectionOf( REGISTRY, section.id )?.regions || [ section.id ] },
-    regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound } );
+    regions: REGISTRY.regions, layerName, needLayers: loadLayers, onGo: openFound,
+    // (the parts of the layers that are turned off, each with the member of the view that holds it)
+    notShown: () => ( viewer?.layerOff.size && tree ? { rows: tree.offRows().map( ( x ) => ( { ...x, pack: homeOf( section, x.part, manifest ), layer: partLayer( viewer.parts.get( x.part )?.def ) } ) ) } : null ) } );
   wireLayerChips();
   $( 'ghost-row' ).hidden = ! section.ghost;
   // the spine's ghost is its neighbouring bones: named so, and no side to choose
@@ -1004,13 +1003,24 @@ function switchSection( entry, select = null, extra = null ) {
 // another region that region is opened, with its layer when the thing is not of the bones' model.
 // (hit.whole: the thing is the first part of this whole, which the new view opens; hit.side: the side of the part
 // whose row leads to it, '_l' or '_r': js/feat_relations.js)
+// (hit.here: it is in this page, its layer only turned off: that comes back on where it is, and the thing opens as
+// from the parts list)
 function openFound( hit ) {
+  if ( hit.here ) { openTurnedOff( hit ); return; }
   const extra = { whole: hit.whole || null, side: hit.side === '_l' ? 'l' : null };
   if ( hit.near && addLayer?.( hit.layer, hit.id, extra ) ) return;
   const M = window.SkullMix, layers = [ ...new Set( [ 'bone', hit.layer ] ) ];
   const id = hit.pack === hit.region || ! M ? hit.region : M.resolve( REGISTRY, [ hit.region ], layers );
   const entry = id && sectionById( id );
   if ( entry ) switchSection( entry, hit.id, hit.pack === hit.region ? extra : { off: offFor( id, layers ), ...extra } );
+}
+
+function openTurnedOff( hit ) {
+  // (a review runs, or a note page holds the model to its own part: a tap picks nothing, so it turns nothing on)
+  blurSearch();
+  if ( featureAction( 'blockPartPick' ) || window.skullApp?.partLock ) { pickFromTree( hit.part ); return; }
+  for ( const layer of viewer.layersOffOf( hit.part ) ) viewer.setLayerOff( layer, false );
+  hit.pick();
 }
 
 // A row of the Relations tab that leads to a thing the page has not loaded (js/feat_relations.js): the thing as
@@ -1099,10 +1109,6 @@ function wireLayerChips() {
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
-    // the rectus sheath (person, 2026-12-22 "Have both"): on = shut as on a body, off = its front cut away
-    cover: { shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
-      isOn: () => ! viewer?.windowOpen,
-      toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
     add: ( id ) => addLayer( id ) } );
   if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
 }
@@ -1423,6 +1429,7 @@ function buildTree( data ) {
       hasNotes: ( id ) => !! window.skullApp?.notes?.hasNotes( id ),
       groupNotes: ( id ) => window.skullApp?.notes?.groupNotes?.( id ) ?? null,
       onGroupNotes: ( id ) => window.skullApp?.notes?.openGroupNotes?.( id ),
+      allOff: $( 'parts-off' ),
       short: () => findLoaded.short,
       onFilter: ( text, n, sure, follows ) => others?.update( text, sure, follows ),
       onGroupOpen: ( id, ids ) => {
@@ -1447,7 +1454,7 @@ function needTree() {
 
 // names, counts and eyes of the tree, and the count on the tab ("51", or "3/51")
 function refreshTree() {
-  const total = manifest.parts.length, shown = ui.shownParts( manifest, viewer );
+  const { n: shown, total } = ui.partCounts( manifest, viewer );
   const text = shown >= total ? String( total ) : shown + '/' + total;
   if ( $( 'parts-count' ).textContent !== text ) $( 'parts-count' ).textContent = text;
   if ( tree ) tree.refresh();
@@ -1625,6 +1632,7 @@ function jumpToMark( id ) {
   if ( ! from || ! lm?.byId.has( id ) || featureAction( 'blockPartPick' ) ) return false;
   if ( lock ) { partLocked( lock ); return false; }
   const step = { part: from, tab: sectionCard?.active || null, state: relationsFeature()?.snapshot() || null, mark: id, apart: viewer.apart.on };
+  for ( const layer of viewer.layersOffOf( lm.byId.get( id ).part ) ) viewer.setLayerOff( layer, false ); // (as a row that leads to a part does)
   const shown = viewer.shownNow();
   jumping = true;
   let ok = false;
@@ -1643,6 +1651,7 @@ function goBack() {
   const lm = window.skullApp?.landmarks;
   if ( step.mark && lm?.active === step.mark ) lm.clearSelection();
   if ( step.shown ) viewer.showAgain( step.shown );
+  for ( const layer of viewer.layersOffOf( step.part ) ) viewer.setLayerOff( layer, false ); // (turned off meanwhile)
   try { if ( selectPart( step.part ) ) viewer.focusPart( step.part ); } finally { jumping = false; }
   if ( step.apart && ! viewer.apart.on && ! viewer.apartPending ) viewer.setApartSoon();
   if ( step.tab && step.tab !== 'relations' ) sectionCard?.showTab( step.tab );
@@ -2226,6 +2235,7 @@ function wirePointer() {
 
 // ---- layout: keep the skull in the middle of the free area ----
 const lastSize = { w: 0, h: 0 }; // the app's size at the last call
+let frameOwed = false; // a framing left out while a note page covered the view
 // framing: false when a framing of the page's own follows at once (it is not done twice)
 function updateInsets( animate = true, framing = true ) {
   const app = $( 'app' ).getBoundingClientRect();
@@ -2275,9 +2285,13 @@ function updateInsets( animate = true, framing = true ) {
   const resized = W !== lastSize.w || H !== lastSize.h;
   lastSize.w = W; lastSize.h = H;
   const changed = resized || [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( prev[ k ] || 0 ) - viewer.insets[ k ] ) > 0.5 );
-  if ( changed && framing && ! viewer.testing && viewer.level ) {
+  // (the iPad turned while a note page covers the view: a canvas without a size frames nothing; it is done when the page closes)
+  if ( viewer.width < 8 || viewer.height < 8 ) frameOwed ||= changed && framing;
+  else if ( ( changed && framing || frameOwed ) && ! viewer.testing && viewer.level ) {
+    frameOwed = false;
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
+    else if ( viewer.placed && viewer.placed.part === viewer.selected ) viewer.placed.again( animate ? 350 : 0 );
   }
   // the spread's arrows keep clear of the panels also when nothing in the model moves (upright,
   // the drawer floats over it); the floating "Put back" first (the arrows keep clear of it)
@@ -2452,6 +2466,7 @@ function applyViewPresets() {
       if ( viewer.controls.minDistance > far ) viewer.controls.minDistance = far;
       c.position.fromArray( k.p ); c.up.fromArray( k.up ); viewer.controls.target.fromArray( k.t );
       if ( k.zoom ) { c.zoom = k.zoom; c.updateProjectionMatrix(); }
+      viewer._updateMaxDistance?.( viewer.controls.target );   // (nor is it pulled nearer: where the camera stands is allowed)
       c.lookAt( viewer.controls.target ); viewer.controls.update();
       viewer.tween = null;   // ("only this" put back above starts a move to frame the part: not wanted here)
       viewer._viewName = null;
