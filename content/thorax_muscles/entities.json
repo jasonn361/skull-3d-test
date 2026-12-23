@@ -184,7 +184,6 @@
    "card": true,
    "members": [
     "muscle.rectus_abdominis",
-    "muscle.rectus_sheath",
     "muscle.pyramidalis",
     "muscle.external_oblique",
     "muscle.inguinal_ligament",

@@ -1,8 +1,8 @@
 """The belly wall's, the diaphragm's and the pelvic floor's Plays (person, 2026-12-22: a Play must visibly move what the
 muscle acts on; "If muscles pull other muscles then show it").
 
-Belly wall: transversus abdominis draws the wall in, and all that lies on it goes along: the sheath, the rectus, the two
-obliques, the linea alba they all end in (VTT p. 62 to 65; second: Wikipedia "Transverse abdominal muscle", TeachMeAnatomy
+Belly wall: transversus abdominis draws the wall in, and all that lies on it goes along: the rectus, the two
+obliques, the linea alba they all end in (the sheath left the model on 2026-12-22) (VTT p. 62 to 65; second: Wikipedia "Transverse abdominal muscle", TeachMeAnatomy
 "Anterolateral abdominal wall"). Both halves work together (MRI of drawing the wall in, Hides 2006, pubmed 16540858: both
 halves shorten by 1.5 cm at their front ends and the trunk's girth falls; it gives no way for the navel, so 26 mm is a
 choice: the girth falls by about a twelfth). Pyramidalis tenses the linea alba: draws its lower end down (VTT p. 64;
@@ -35,12 +35,13 @@ def belly():
     J, M, L = {}, {}, {}
     both = lambda k: {f'muscle.{k}_{s}': None for s in SIDES}
     flat = {**both('transversus_abdominis'), **both('internal_oblique'), **both('external_oblique')}
-    front = {**both('rectus_abdominis'), **both('rectus_sheath'), 'muscle.linea_alba': None, **both('pyramidalis')}
+    front = {**both('rectus_abdominis'), 'muscle.linea_alba': None, **both('pyramidalis')}
     # (when the trunk bends, the line goes evenly from the sternum's movement to the still pubis; its points lie nearest to the
     # lower ribs, which swing the other way under their vertebrae, and the midline would have an S in it)
     J['belly_front'] = {'at': [P(0, y, z) for y, z, d in MIDLINE], 'between': ['xiphoid_process', 'hip_bone_r'],
-        # (the pyramidalis pulls on its lower end alone, below: here it only goes along)
-        'parts': {i: {'core': 0.045, 'reach': 0.125, 'glide': False, 'on': True, **({'leads': False} if 'pyramidalis' in i else {})} for i in {**flat, **front}},
+        # (the pyramidalis pulls on its lower end alone, below: here it only goes along. The flat muscles end at the edge of the
+        # rectus since the sheath left the model: they pull on the line through it all the same)
+        'parts': {i: {'core': 0.045, 'reach': 0.125, 'glide': False, 'on': True, **({'leads': False} if 'pyramidalis' in i else {'leads': True} if i in flat else {})} for i in {**flat, **front}},
         'move': {i: [P(0, 0, -d) for y, z, d in MIDLINE] for i in both('transversus_abdominis')}}
     for s, x in SIDES.items():
         J[f'belly_flank_{s}'] = {'at': [P(q[0] * x, q[1], q[2]) for q, d in FLANK], 'parts': {i: {'core': 0.015, 'reach': 0.06, 'glide': False, 'on': True} for i in flat if i.endswith('_' + s)},

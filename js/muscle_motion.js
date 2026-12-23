@@ -115,7 +115,8 @@ export class MuscleMotion {
   // mouth, a muscle on another one's tendon). When one of them pulls there, the others go along:
   //   at:    the place, or a line of points when they meet along a line
   //   parts: { part id: { fixed: [x,y,z] or a line of points, the end that stays (else its own contract's), reach: how far from the place the
-  //            pull is felt, in metres (else to its far end; 0: it pulls here but is not pulled along), leads: false when it only goes along here,
+  //            pull is felt, in metres (else to its far end; 0: it pulls here but is not pulled along), leads: false when it only goes along here
+  //            (true: it pulls here although its model ends short of the place),
   //            on: the bones it is fastened to (true: all): what lies on them stays, next to them it goes less } }, or a list of ids
   //   move:  { acting muscle id: [x,y,z] or one for each point of the line } how far the place goes at the full action (else as the muscle shortens)
   //   between: [ bone, bone ] a line that hangs between two bones, the linea alba between the sternum and the pubis: when bones
@@ -139,8 +140,9 @@ export class MuscleMotion {
       if ( at.length && parts.length > ( j.move ? 0 : 1 ) ) left.push( { id, at, parts, move: j.move || {}, between: j.between } );
     }
     const lead = new Set( this.acting );
-    // (a part pulls only where it reaches, within 2 cm: one half of the lips does not pull the other half's corner by itself)
-    const pulls = ( j, p ) => { const b = this.parts.get( p ).def.bbox; return lead.has( p ) && j.parts.find( ( [ q ] ) => q === p )[ 1 ].leads !== false && j.at.some( ( a ) => Math.hypot( ...a.toArray().map( ( x, k ) => Math.max( 0, b.min[ k ] - x, x - b.max[ k ] ) ) ) < 0.02 ); };
+    // (a part pulls only where it reaches, within 2 cm: one half of the lips does not pull the other half's corner by itself;
+    // leads: true: it pulls here through a sheet that is not drawn, the flat belly muscles on the linea alba)
+    const pulls = ( j, p ) => { const b = this.parts.get( p ).def.bbox, leads = j.parts.find( ( [ q ] ) => q === p )[ 1 ].leads; return lead.has( p ) && leads !== false && ( leads === true || j.at.some( ( a ) => Math.hypot( ...a.toArray().map( ( x, k ) => Math.max( 0, b.min[ k ] - x, x - b.max[ k ] ) ) ) < 0.02 ) ); };
     while ( left.length ) {
       const now = left.filter( ( j ) => j.parts.some( ( [ p ] ) => pulls( j, p ) ) );
       if ( ! now.length ) break;
