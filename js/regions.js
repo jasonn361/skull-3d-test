@@ -334,7 +334,9 @@ export class LandmarkRegions {
       this._build();
     } else if ( old.lang !== next.lang ) this._buildLabels();
     if ( old.selected !== next.selected || key( old ) !== key( next ) ) this._syncSelected();
-    this._placeLabels( true );
+    // (nothing new to show: the names are placed with the next frame, asked for here. Placing them looks along a ray to
+    // each, and one pick calls this three times)
+    if ( key( old ) !== key( next ) || old.selected !== next.selected || old.lang !== next.lang ) this._placeLabels( true );
     this.viewer.requestRender();
   }
 

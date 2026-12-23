@@ -427,7 +427,9 @@ async function start() {
   if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
   import( './joint_motion.js' ).then( ( m ) => { app.joints = m.mountJointMotion( viewer, app ); } ).catch( ( e ) => console.warn( 'joints not loaded:', e.message ) );
-  viewer.on( 'select', onSelect );
+  viewer.on( 'select', ( id, moving ) => onSelect( id, false, moving ) );
+  // (a tap's pick is told to the page a frame later, viewer.select: whatever she does next finds the page as the pick leaves it)
+  for ( const type of [ 'pointerdown', 'keydown' ] ) window.addEventListener( type, () => viewer.tellNow(), true );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
   viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
@@ -1952,7 +1954,7 @@ function pickFromList( id ) {
   if ( selectPart( id ) ) viewer.focusPart( id );
 }
 
-function selectPart( id, { transient = false } = {} ) {
+function selectPart( id, { transient = false, soon = false } = {} ) {
   const p = viewer.parts.get( id );
   if ( ! p ) return false;
   // 2026-12-17 (his ask): while a part's notes are open (corner model, split, full) the model is that
@@ -1964,7 +1966,7 @@ function selectPart( id, { transient = false } = {} ) {
   if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
   const prev = applyingViewPresets;
   if ( transient ) applyingViewPresets = true;
-  try { viewer.select( id ); } finally { applyingViewPresets = prev; }
+  try { viewer.select( id, { soon } ); } finally { applyingViewPresets = prev; }
   return true;
 }
 
@@ -2151,7 +2153,7 @@ function rememberSelection( id ) {
 }
 
 let lastSelected = null; // the part selected before this selection (or none)
-function onSelect( id, quiet ) {
+function onSelect( id, quiet, moving = false ) {
   const part = id ? manifest.parts.find( ( p ) => p.id === id ) : null;
   const card = $( 'card' ), was = lastSelected;
   lastSelected = id || null;
@@ -2175,16 +2177,18 @@ function onSelect( id, quiet ) {
     rememberPart( id );
   }
   syncKeep();
-  refreshTree();
   // the groups above a newly selected row open (not remembered); in view when the drawer is
   // open. A quiet refresh (the language, the tips arriving) opens nothing: a group the user
   // closed stays closed.
-  if ( id && ! quiet && tree ) tree.reveal( id, false );
+  // (the list beside the rail is open from the start, before the tree's file has come: it then reveals the row itself, buildTree)
+  const list = () => { refreshTree(); if ( fresh && tree ) tree.reveal( id, false ); }, inView = () => { if ( fresh && tree && drawerOpen() ) tree.scrollTo( id ); };
+  if ( ! moving ) list();
   fitStep();
   if ( fresh ) ui.scrollCard();
   updateInsets();
-  // (the list beside the rail is open from the start, before the tree's file has come: it then reveals the row itself, buildTree)
-  if ( id && ! quiet ) { if ( drawerOpen() && tree ) tree.scrollTo( id ); hideHint(); }
+  // (right after a tap the model still moves: the card has its turn now, the list the one after the next frame)
+  if ( ! moving ) inView(); else viewer._afterDrawn( () => { if ( viewer.selected === ( id || null ) ) { list(); inView(); } } );
+  if ( fresh ) hideHint();
   // the card closed with the focus in it: the focus goes to the row of the part that was
   // selected (drawer open), else to the model
   if ( focusBack ) {
@@ -2771,7 +2775,11 @@ function wirePointer() {
         const pick = viewer.tap( d.x, d.y, d.pen, resolve );
         if ( pick && ! d.left ) {
           if ( typeof pick === 'function' ) pick();
-          else if ( ! featureAction( 'blockPartPick' ) ) { featureAction( 'beforePartPick' ); selectPart( pick ); }
+          else if ( ! featureAction( 'blockPartPick' ) ) {
+            featureAction( 'beforePartPick', pick );
+            // (the highlight first, the card right after it. In the review a pick is a choice made there: at once. A made-up tap, the self-test's, as well)
+            selectPart( pick, { soon: e.isTrusted && ! document.body.classList.contains( 'reviewing' ) } );
+          }
         }
         // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
         else if ( ! pick && ! d.left ) featureAction( 'tapEmpty', d.x, d.y )?.();

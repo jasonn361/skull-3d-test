@@ -1575,12 +1575,17 @@ export class Viewer {
 
   // ---- parts ----------------------------------------------------------
 
-  select( id ) {
+  // soon: a tap on the model: the highlight is drawn first, and who listens for 'select' (the card, the parts list, the
+  // landmarks) is told right after that frame. Told at once, their work stood between the tap and its highlight.
+  // Everything else is told at once, as whoever asks goes on with the new card. tellNow(): what is owed, now.
+  select( id, { soon = false } = {} ) {
     if ( id && ! this.parts.has( id ) ) id = null;
-    if ( id === this.selected ) return;
+    if ( id === this.selected ) { if ( ! soon ) this.tellNow(); return; }
     if ( id !== this.focusId ) this.focusId = null;
     this._focusWait = null;
     this.selected = id;
+    this._untold = null; // (a pick not told yet: this one takes its place)
+    if ( soon ) this._tellSoon( id ); // (before the spread asks for its own turn below: the card comes first)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
     if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
@@ -1612,7 +1617,20 @@ export class Viewer {
     }
     this._pulseStart();
     this.requestRender();
-    this.emit( 'select', id );
+    if ( ! soon ) this.emit( 'select', id );
+  }
+  _tellSoon( id ) {
+    const job = this._untold = { id }, tell = () => { if ( this._untold === job ) this.tellNow( true ); };
+    this._afterDrawn( tell );
+    setTimeout( tell, 250 ); // (no frame comes: the page was left right after the tap)
+  }
+  // (the second value of the event, true: the highlight has just been drawn and the model still moves, so what can wait
+  // for the next frame does)
+  tellNow( moving = false ) {
+    const job = this._untold;
+    if ( ! job ) return;
+    this._untold = null;
+    this.emit( 'select', job.id, moving );
   }
   // While parts are kept, the remaining ones are framed again (if the camera still sits where a
   // framing put it).
