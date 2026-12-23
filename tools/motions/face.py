@@ -64,6 +64,9 @@ TEMPOROPARIETALIS_TOP = [[-0.0550, 1.6577, 0.0449], [-0.0549, 1.6651, 0.0358], [
 EAR, HEAD = [-0.0649, 1.5814, -0.0299], [0, 1.62, -0.02]   # (HEAD: the middle of the skull's round)
 # the galea from its front edge over the top to the back, in the middle of its right half
 GALEA = [[-0.0278, 1.6742, 0.0617], [-0.0280, 1.6898, 0.0365], [-0.0279, 1.6983, 0.0089], [-0.0280, 1.7010, -0.0186], [-0.0280, 1.6980, -0.0463], [-0.0279, 1.6851, -0.0702], [-0.0282, 1.6647, -0.0879], [-0.0281, 1.6414, -0.0985], [-0.0278, 1.6181, -0.1029]]
+# where the buccinator is fastened (f.muscle.buccinator.origin: beside the molars of both jaws, and to the raphe behind them): from the upper jaw's
+# molars back to the raphe and forwards along the lower jaw's. From the raphe alone its end on the lower jaw came 7 mm off as the mouth opened
+BUCCINATOR_BACK = [[-0.0315, 1.5445, 0.0580], [-0.0320, 1.5465, 0.0520], [-0.0307, 1.5485, 0.0440], [-0.0280, 1.5400, 0.0430], [-0.0328, 1.5315, 0.0470], [-0.0318, 1.5275, 0.0530], [-0.0298, 1.5225, 0.0580]]
 # the cheek at half its height, from the back to the front, and how far it comes in (mm: the room between it and the teeth, less
 # a hair), on top of going back with the corner of the mouth
 CHEEK = [[-0.0341, 1.5410, 0.0500], [-0.0338, 1.5380, 0.0560], [-0.0326, 1.5370, 0.0620], [-0.0310, 1.5360, 0.0670]]
@@ -159,7 +162,7 @@ def build():
         lips = lambda o: {'muscle.orbicularis_oris_r': dict(o), 'muscle.orbicularis_oris_l': dict(o)}
         mv = lambda d: {p(k): [f(np.asarray(x) * MM) for x in v] if np.ndim(v) == 2 else f(np.asarray(v) * MM) for k, v in d.items()}
         J[f'mouth_corner_{s}'] = {'at': [f(x) for x in CORNER_LINE],
-            'parts': {**{p(k): fx(k) for k in ('zygomaticus_major', 'levator_anguli_oris', 'risorius', 'depressor_anguli_oris', 'buccinator')}, **lips({'reach': 0.045}), p('platysma'): {'reach': 0}},
+            'parts': {**{p(k): fx(k) for k in ('zygomaticus_major', 'levator_anguli_oris', 'risorius', 'depressor_anguli_oris')}, p('buccinator'): {'fixed': [f(x) for x in BUCCINATOR_BACK]}, **lips({'reach': 0.045}), p('platysma'): {'reach': 0}},
             'move': mv(corner)}
         # (2026-12-23) the nose's septal cartilage is named here so that it is no obstacle to the lip: a thin upright plate right above
         # its middle, it pushed the one half to the right and the other to the left as they rose, up to 5.7 mm apart (from 11.3.0,
