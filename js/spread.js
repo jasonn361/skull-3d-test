@@ -607,7 +607,9 @@ export class SpreadWorld {
     if ( this.many || this.R.front > 0 ) {
       if ( from && dot( u, from ) > 0.9994 ) return from;
       if ( this.mid && Math.abs( u[ this.mid.axis ] ) < 0.035 ) u[ this.mid.axis ] = 0;
-      return unit( u );
+      // (several layers: to the four digits of its key. A view's last digits hang on how many pictures the flight there took,
+      // and 1e-15 was enough for another plan now and then: the same view gives the same spread)
+      return unit( this.R.front > 0 ? u.map( ( x ) => Math.round( x * 1e4 ) / 1e4 ) : u );
     }
     const q = unit( u.map( ( x ) => Math.round( x * 5 ) / 5 ) );
     return from && this._keyOf( q ) === this._keyOf( from ) ? from : q;
