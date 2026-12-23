@@ -2822,9 +2822,12 @@ export const CHECKS = [
                 if ( same && turn > 0.01 && ! p.mesh.geometry.userData.bent ) bad.push( mid + ': ' + b + ' did not move' );
                 if ( e.some( ( x ) => ! Number.isFinite( x ) ) ) bad.push( mid + ': ' + b + ' has a broken position' );
               }
+              // (what goes along with it by itself: the kneecap as the knee bends)
+              const along = new Set( ( m.with || [] ).flatMap( ( x ) => d.motions[ x ]?.kind === 'follow' ? d.motions[ x ].moving || [] : [] ) );
               for ( const b of j.bones ) if ( ! j.moving.includes( b ) && v.parts.get( b )?.mesh ) {
-                const e = v.parts.get( b ).mesh.matrix.elements;
-                if ( ! rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 ) ) bad.push( mid + ': ' + b + ' (the near side) moved' );
+                const e = v.parts.get( b ).mesh.matrix.elements, still = rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 );
+                if ( ! still && ! along.has( b ) ) bad.push( mid + ': ' + b + ' (the near side) moved' );
+                if ( still && along.has( b ) ) bad.push( mid + ': ' + b + ' did not go along' );
               }
             }
           }
@@ -2877,6 +2880,65 @@ export const CHECKS = [
         await ctx.close();
       }
       t.ok( total >= 60, 'joints with movements across the regions (' + total + ')' );
+    },
+  },
+  {
+    // (2026-12-22) A joint's movement takes its muscles from the view's motion files: those that make it shorten and turn red,
+    // their opposites are stretched (js/joint_motion.js). A view of several regions has a file for each, and the skull's own
+    // muscles come in two (the head's and the neck's). The list was asked for as one address, which there is not, so in
+    // those views a joint moved its bones and no muscle took part. Looked at with one, two and three files.
+    id: 'jointmuscles', title: 'A joint\'s movement has its muscles, also in a view with several motion files', orientations: [ 'portrait' ],
+    async run( t ) {
+      const VIEWS = [ 'mix-lower_limb--bone-muscle', 'mix-skull--bone-muscle', 'mix-thorax-pelvis--bone-muscle', 'mix-skull-vertebral_column--bone-muscle' ];
+      let most = 0, shot = false;
+      for ( const id of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + id );
+        const r = await page.evaluate( async () => {
+          const app = window.skullApp, v = app.viewer;
+          const wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+          for ( let i = 0; i < 100 && ! app.joints; i ++ ) await wait( 100 );
+          if ( ! app.joints ) return { none: true };
+          app.joints.load();
+          for ( let i = 0; i < 100 && ! app.joints.data; i ++ ) await wait( 100 );
+          const d = app.joints.data;
+          if ( ! d ) return { none: true };
+          // (the muscles come in a moment after the joints)
+          for ( let i = 0; i < 100 && ! d.muscles; i ++ ) await wait( 100 );
+          // what the view's own files say (a later file's entry for a muscle goes over an earlier one's, as in js/motion_ui.js)
+          const urls = [].concat( app.section?.motionsUrl || [] );
+          const files = await Promise.all( urls.map( ( u ) => fetch( u, { cache: 'no-cache' } ).then( ( x ) => ( x.ok ? x.json() : null ) ).catch( () => null ) ) );
+          const want = new Map(), bad = [], played = [], same = ( a, b ) => JSON.stringify( a ) === JSON.stringify( b );
+          files.forEach( ( f, i ) => { if ( ! f ) bad.push( urls[ i ] + ' does not load' ); else for ( const [ k, list ] of Object.entries( f.muscles || {} ) ) if ( v.parts.has( k ) ) want.set( k, list ); } );
+          for ( const [ k, list ] of want ) if ( ! same( d.muscles?.[ k ], list ) ) bad.push( k + ( d.muscles?.[ k ] ? ' has another list of movements' : ' is not known to the joints' ) );
+          // one movement for each file: a muscle of it that makes a movement of a joint of this view turns red with it
+          for ( let i = 0; i < files.length; i ++ ) {
+            let found = null;
+            for ( const [ k, list ] of Object.entries( files[ i ]?.muscles || {} ) ) {
+              if ( ! v.parts.get( k )?.mesh || ! same( want.get( k ), list ) ) continue;
+              const mid = list.find( ( m ) => d.motions[ m ] && ( d.motions[ m ].moving || d.joints[ d.motions[ m ].joint ]?.moving || [] ).some( ( b ) => v.parts.get( b )?.mesh ) );
+              if ( mid ) { found = [ k, mid ]; break; }
+            }
+            if ( ! found ) { played.push( { file: urls[ i ], none: true } ); continue; }
+            app.joints.hold( [ found[ 1 ] ], 1 );
+            await wait( 300 );
+            played.push( { file: urls[ i ], muscle: found[ 0 ], motion: found[ 1 ], red: ( v.tinted || [] ).includes( found[ 0 ] ) } );
+          }
+          const last = played.filter( ( x ) => ! x.none ).pop();
+          return { files: urls.length, known: want.size, bad, played, last };
+        } );
+        if ( r.none ) { t.ok( false, id + ': the joints file loads' ); await ctx.close(); continue; }
+        most = Math.max( most, r.files );
+        t.ok( r.known > 0 && ! r.bad.length, id + ': the joints know the ' + r.known + ' muscles of its ' + ( r.files > 1 ? r.files + ' motion files' : 'motion file' ), r.bad.slice( 0, 6 ).join( '; ' ) );
+        const went = r.played.filter( ( x ) => ! x.none ), plain = went.filter( ( x ) => ! x.red );
+        t.ok( went.length > 0 && ! plain.length, id + ': a muscle turns red with a joint\'s movement that it makes, one of each file (' + went.map( ( x ) => x.muscle.replace( 'muscle.', '' ) + ' with ' + x.motion ).join( ', ' ) + ')',
+          plain.map( ( x ) => x.muscle + ' stays as it is with ' + x.motion ).join( '; ' ) );
+        if ( ! shot && r.files > 1 && r.last ) { shot = true; await t.shot( 'jointmuscles-' + id, page ); }
+        const after = await page.evaluate( async () => { const v = window.skullApp.viewer; window.skullApp.joints.stop(); await new Promise( ( ok ) => setTimeout( ok, 300 ) ); return ( v.tinted || [] ).length; } );
+        t.ok( after === 0, id + ': no muscle keeps the colour when the movement is over', after + ' still coloured' );
+        t.ok( ! page.problems.length, id + ': no errors, nothing asked for that does not exist', page.problems.slice( 0, 5 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      t.ok( most >= 2, 'a view with several motion files was among them (' + most + ')' );
     },
   },
   {
