@@ -52482,7 +52482,7 @@
  },
  "cut_leg_mid": {
   "low": {
-   "bytes": 277188,
+   "bytes": 277160,
    "parts": {
     "tibia": {
      "triangles": 280,
@@ -52732,8 +52732,8 @@
      ]
     },
     "muscle.gastrocnemius": {
-     "triangles": 1708,
-     "vertices": 2244,
+     "triangles": 1704,
+     "vertices": 2236,
      "bbox": {
       "min": [
        -0.086149,
@@ -53354,6 +53354,9 @@
    "marks": {
     "muscle.plantaris": 0.0
    },
+   "heads": {
+    "muscle.gastrocnemius": 2
+   },
    "areas": {
     "muscle.tibialis_anterior": 432.1,
     "muscle.extensor_digitorum_longus": 111.0,
@@ -53380,10 +53383,10 @@
     "vein.great_saphenous": 6.6,
     "vein.small_saphenous": 9.5
    },
-   "triangles": 33771
+   "triangles": 33767
   },
   "medium": {
-   "bytes": 332276,
+   "bytes": 332368,
    "parts": {
     "tibia": {
      "triangles": 372,
@@ -53633,8 +53636,8 @@
      ]
     },
     "muscle.gastrocnemius": {
-     "triangles": 3008,
-     "vertices": 4066,
+     "triangles": 3033,
+     "vertices": 4083,
      "bbox": {
       "min": [
        -0.086149,
@@ -54255,6 +54258,9 @@
    "marks": {
     "muscle.plantaris": 0.0
    },
+   "heads": {
+    "muscle.gastrocnemius": 2
+   },
    "areas": {
     "muscle.tibialis_anterior": 432.1,
     "muscle.extensor_digitorum_longus": 111.0,
@@ -54281,10 +54287,10 @@
     "vein.great_saphenous": 6.6,
     "vein.small_saphenous": 9.5
    },
-   "triangles": 43341
+   "triangles": 43366
   },
   "full": {
-   "bytes": 430356,
+   "bytes": 430452,
    "parts": {
     "tibia": {
      "triangles": 594,
@@ -54534,8 +54540,8 @@
      ]
     },
     "muscle.gastrocnemius": {
-     "triangles": 5527,
-     "vertices": 7645,
+     "triangles": 5558,
+     "vertices": 7687,
      "bbox": {
       "min": [
        -0.086149,
@@ -55156,6 +55162,9 @@
    "marks": {
     "muscle.plantaris": 0.0
    },
+   "heads": {
+    "muscle.gastrocnemius": 2
+   },
    "areas": {
     "muscle.tibialis_anterior": 432.1,
     "muscle.extensor_digitorum_longus": 111.0,
@@ -55182,7 +55191,7 @@
     "vein.great_saphenous": 6.6,
     "vein.small_saphenous": 9.5
    },
-   "triangles": 61015
+   "triangles": 61046
   }
  },
  "cut_thigh_mid": {
@@ -56069,6 +56078,7 @@
    },
    "pale": [],
    "marks": {},
+   "heads": {},
    "areas": {
     "muscle.sartorius": 208.4,
     "muscle.rectus_femoris": 987.2,
@@ -56981,6 +56991,7 @@
    },
    "pale": [],
    "marks": {},
+   "heads": {},
    "areas": {
     "muscle.sartorius": 208.4,
     "muscle.rectus_femoris": 987.2,
@@ -57893,6 +57904,7 @@
    },
    "pale": [],
    "marks": {},
+   "heads": {},
    "areas": {
     "muscle.sartorius": 208.4,
     "muscle.rectus_femoris": 987.2,
@@ -57925,7 +57937,7 @@
  },
  "cut_thigh_upper": {
   "low": {
-   "bytes": 347552,
+   "bytes": 347636,
    "parts": {
     "femur": {
      "triangles": 396,
@@ -58213,8 +58225,8 @@
      ]
     },
     "muscle.adductor_magnus": {
-     "triangles": 3053,
-     "vertices": 4102,
+     "triangles": 3026,
+     "vertices": 4087,
      "bbox": {
       "min": [
        -0.078893,
@@ -58839,6 +58851,9 @@
     "muscle.semitendinosus": 0.4,
     "muscle.semimembranosus": 0.33
    },
+   "heads": {
+    "muscle.adductor_magnus": 2
+   },
    "areas": {
     "muscle.gluteus_maximus": 1191.5,
     "muscle.sartorius": 235.4,
@@ -58868,10 +58883,10 @@
     "vein.deep_femoral": 21.1,
     "vein.great_saphenous": 15.4
    },
-   "triangles": 44995
+   "triangles": 44968
   },
   "medium": {
-   "bytes": 433288,
+   "bytes": 433224,
    "parts": {
     "femur": {
      "triangles": 568,
@@ -59159,8 +59174,8 @@
      ]
     },
     "muscle.adductor_magnus": {
-     "triangles": 5415,
-     "vertices": 7474,
+     "triangles": 5390,
+     "vertices": 7450,
      "bbox": {
       "min": [
        -0.078893,
@@ -59785,6 +59800,9 @@
     "muscle.semitendinosus": 0.4,
     "muscle.semimembranosus": 0.33
    },
+   "heads": {
+    "muscle.adductor_magnus": 2
+   },
    "areas": {
     "muscle.gluteus_maximus": 1191.5,
     "muscle.sartorius": 235.4,
@@ -59814,10 +59832,10 @@
     "vein.deep_femoral": 21.1,
     "vein.great_saphenous": 15.4
    },
-   "triangles": 60188
+   "triangles": 60163
   },
   "full": {
-   "bytes": 595024,
+   "bytes": 595312,
    "parts": {
     "femur": {
      "triangles": 944,
@@ -60105,8 +60123,8 @@
      ]
     },
     "muscle.adductor_magnus": {
-     "triangles": 10968,
-     "vertices": 15505,
+     "triangles": 10980,
+     "vertices": 15515,
      "bbox": {
       "min": [
        -0.07891,
@@ -60731,6 +60749,9 @@
     "muscle.semitendinosus": 0.4,
     "muscle.semimembranosus": 0.33
    },
+   "heads": {
+    "muscle.adductor_magnus": 2
+   },
    "areas": {
     "muscle.gluteus_maximus": 1191.5,
     "muscle.sartorius": 235.4,
@@ -60760,7 +60781,2700 @@
     "vein.deep_femoral": 21.1,
     "vein.great_saphenous": 15.4
    },
-   "triangles": 89164
+   "triangles": 89176
+  }
+ },
+ "cut_leg_upper": {
+  "low": {
+   "bytes": 293440,
+   "parts": {
+    "tibia": {
+     "triangles": 400,
+     "vertices": 600,
+     "bbox": {
+      "min": [
+       -0.062008,
+       0.014618,
+       -0.008
+      ],
+      "max": [
+       -0.035362,
+       0.051125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "fibula": {
+     "triangles": 200,
+     "vertices": 300,
+     "bbox": {
+      "min": [
+       -0.083922,
+       -0.001201,
+       -0.008
+      ],
+      "max": [
+       -0.071929,
+       0.014091,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 204,
+     "vertices": 318,
+     "bbox": {
+      "min": [
+       -0.080582,
+       0.001796,
+       -0.008
+      ],
+      "max": [
+       -0.040185,
+       0.04612,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "lig.interosseous_membrane_leg": {
+     "triangles": 92,
+     "vertices": 144,
+     "bbox": {
+      "min": [
+       -0.075424,
+       0.013929,
+       -0.008
+      ],
+      "max": [
+       -0.061965,
+       0.028169,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.tibialis_anterior": {
+     "triangles": 1019,
+     "vertices": 1335,
+     "bbox": {
+      "min": [
+       -0.085871,
+       0.024032,
+       -0.008
+      ],
+      "max": [
+       -0.053492,
+       0.05538,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.extensor_digitorum_longus": {
+     "triangles": 553,
+     "vertices": 688,
+     "bbox": {
+      "min": [
+       -0.088326,
+       0.008879,
+       -0.008
+      ],
+      "max": [
+       -0.073676,
+       0.028898,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.anterior_tibial": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.071109,
+       0.023224,
+       -0.008
+      ],
+      "max": [
+       -0.067774,
+       0.026555,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.anterior_tibial": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.074197,
+       0.020052,
+       -0.008
+      ],
+      "max": [
+       -0.070333,
+       0.023959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.deep_fibular": {
+     "triangles": 14,
+     "vertices": 28,
+     "bbox": {
+      "min": [
+       -0.07395,
+       0.017936,
+       -0.008
+      ],
+      "max": [
+       -0.07299,
+       0.018864,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.fibularis_longus": {
+     "triangles": 771,
+     "vertices": 1005,
+     "bbox": {
+      "min": [
+       -0.102168,
+       -0.010599,
+       -0.008
+      ],
+      "max": [
+       -0.081182,
+       0.022705,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.superficial_fibular": {
+     "triangles": 19,
+     "vertices": 35,
+     "bbox": {
+      "min": [
+       -0.082722,
+       0.010229,
+       -0.008
+      ],
+      "max": [
+       -0.081932,
+       0.011163,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gastrocnemius": {
+     "triangles": 3760,
+     "vertices": 5097,
+     "bbox": {
+      "min": [
+       -0.102554,
+       -0.055355,
+       -0.008
+      ],
+      "max": [
+       -0.004436,
+       0.023159,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.soleus": {
+     "triangles": 2282,
+     "vertices": 3051,
+     "bbox": {
+      "min": [
+       -0.097215,
+       -0.027914,
+       -0.008
+      ],
+      "max": [
+       -0.024911,
+       0.025944,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.plantaris": {
+     "triangles": 106,
+     "vertices": 146,
+     "bbox": {
+      "min": [
+       -0.046229,
+       -0.026551,
+       -0.008
+      ],
+      "max": [
+       -0.038529,
+       -0.020093,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.medial_sural_cutaneous": {
+     "triangles": 19,
+     "vertices": 35,
+     "bbox": {
+      "min": [
+       -0.050619,
+       -0.049763,
+       -0.008
+      ],
+      "max": [
+       -0.049669,
+       -0.048851,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.tibialis_posterior": {
+     "triangles": 1184,
+     "vertices": 1458,
+     "bbox": {
+      "min": [
+       -0.074625,
+       -0.000637,
+       -0.008
+      ],
+      "max": [
+       -0.046899,
+       0.027446,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.flexor_digitorum_longus": {
+     "triangles": 198,
+     "vertices": 259,
+     "bbox": {
+      "min": [
+       -0.047809,
+       0.009689,
+       -0.008
+      ],
+      "max": [
+       -0.038173,
+       0.01871,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.posterior_tibial": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.056565,
+       0.003389,
+       -0.008
+      ],
+      "max": [
+       -0.053228,
+       0.0066,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.posterior_tibial": {
+     "triangles": 79,
+     "vertices": 119,
+     "bbox": {
+      "min": [
+       -0.063125,
+       0.000867,
+       -0.008
+      ],
+      "max": [
+       -0.057926,
+       0.005667,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.tibial": {
+     "triangles": 79,
+     "vertices": 119,
+     "bbox": {
+      "min": [
+       -0.058096,
+       -0.003189,
+       -0.008
+      ],
+      "max": [
+       -0.053439,
+       0.001542,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.fibular": {
+     "triangles": 64,
+     "vertices": 98,
+     "bbox": {
+      "min": [
+       -0.071409,
+       0.000652,
+       -0.008
+      ],
+      "max": [
+       -0.068191,
+       0.003834,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.fibular": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.06843,
+       -0.003565,
+       -0.008
+      ],
+      "max": [
+       -0.065358,
+       -0.000447,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_anterior_intermuscular_septum_leg": {
+     "triangles": 116,
+     "vertices": 180,
+     "bbox": {
+      "min": [
+       -0.088807,
+       0.007621,
+       -0.008
+      ],
+      "max": [
+       -0.080774,
+       0.02321,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_posterior_intermuscular_septum_leg": {
+     "triangles": 132,
+     "vertices": 204,
+     "bbox": {
+      "min": [
+       -0.099914,
+       -0.011134,
+       -0.008
+      ],
+      "max": [
+       -0.083782,
+       0.001887,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_transverse_intermuscular_septum_leg": {
+     "triangles": 356,
+     "vertices": 540,
+     "bbox": {
+      "min": [
+       -0.074624,
+       -0.00617,
+       -0.008
+      ],
+      "max": [
+       -0.03765,
+       0.019273,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_crural_fascia": {
+     "triangles": 1512,
+     "vertices": 2274,
+     "bbox": {
+      "min": [
+       -0.103553,
+       -0.056348,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.05638,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece",
+      "slice"
+     ]
+    },
+    "bc_loose_connective_tissue": {
+     "triangles": 2100,
+     "vertices": 3234,
+     "bbox": {
+      "min": [
+       -0.100025,
+       -0.051219,
+       -0.008
+      ],
+      "max": [
+       -0.005052,
+       0.051821,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.great_saphenous": {
+     "triangles": 83,
+     "vertices": 133,
+     "bbox": {
+      "min": [
+       -0.027162,
+       -0.00391,
+       -0.008
+      ],
+      "max": [
+       -0.001857,
+       0.028274,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.small_saphenous": {
+     "triangles": 54,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       -0.048353,
+       -0.056882,
+       -0.008
+      ],
+      "max": [
+       -0.04452,
+       -0.052957,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.saphenous": {
+     "triangles": 43,
+     "vertices": 77,
+     "bbox": {
+      "min": [
+       -0.026534,
+       -0.040063,
+       -0.008
+      ],
+      "max": [
+       -0.004972,
+       0.032748,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.lateral_sural_cutaneous": {
+     "triangles": 24,
+     "vertices": 42,
+     "bbox": {
+      "min": [
+       -0.095978,
+       -0.04692,
+       -0.008
+      ],
+      "max": [
+       -0.095077,
+       -0.045948,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.common_fibular": {
+     "triangles": 24,
+     "vertices": 42,
+     "bbox": {
+      "min": [
+       -0.060295,
+       -0.057621,
+       -0.008
+      ],
+      "max": [
+       -0.059412,
+       -0.056677,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_subcutaneous_tissue": {
+     "triangles": 1552,
+     "vertices": 2286,
+     "bbox": {
+      "min": [
+       -0.107545,
+       -0.060371,
+       -0.008
+      ],
+      "max": [
+       0.00056,
+       0.06038,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_skin": {
+     "triangles": 8836,
+     "vertices": 13254,
+     "bbox": {
+      "min": [
+       -0.109168,
+       -0.06198,
+       -0.008
+      ],
+      "max": [
+       0.002168,
+       0.06198,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_epimysium": {
+     "triangles": 44,
+     "vertices": 72,
+     "bbox": {
+      "min": [
+       0.014168,
+       0.020247,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.028125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_perimysium": {
+     "triangles": 89,
+     "vertices": 139,
+     "bbox": {
+      "min": [
+       0.014168,
+       -0.036875,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.023124,
+       0.0139
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fascicle": {
+     "triangles": 9282,
+     "vertices": 13919,
+     "bbox": {
+      "min": [
+       0.014168,
+       -0.036875,
+       -5e-05
+      ],
+      "max": [
+       0.109168,
+       0.020215,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fibre": {
+     "triangles": 1411,
+     "vertices": 2134,
+     "bbox": {
+      "min": [
+       0.057374,
+       -0.00686,
+       0.0
+      ],
+      "max": [
+       0.085719,
+       0.020624,
+       0.024
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_endomysium": {
+     "triangles": 387,
+     "vertices": 579,
+     "bbox": {
+      "min": [
+       0.057738,
+       -0.006509,
+       0.01395
+      ],
+      "max": [
+       0.085411,
+       0.020324,
+       0.019
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    }
+   },
+   "boxes": {
+    "slice": [
+     -0.1092,
+     -0.062,
+     -0.008,
+     0.0022,
+     0.062,
+     0.0
+    ],
+    "piece": [
+     0.0142,
+     -0.0369,
+     -0.024,
+     0.1092,
+     0.0369,
+     0.024
+    ]
+   },
+   "times": 25,
+   "spots": {
+    "nerve.saphenous": [
+     -0.00593,
+     -0.04011,
+     -0.0049,
+     -0.03886
+    ],
+    "nerve.tibial": [
+     -0.0581,
+     -0.00319,
+     -0.05344,
+     0.00158
+    ],
+    "nerve.medial_sural_cutaneous": [
+     -0.05064,
+     -0.04977,
+     -0.04964,
+     -0.04884
+    ],
+    "nerve.common_fibular": [
+     -0.06035,
+     -0.05765,
+     -0.05932,
+     -0.05668
+    ],
+    "nerve.lateral_sural_cutaneous": [
+     -0.09605,
+     -0.04692,
+     -0.09508,
+     -0.04594
+    ],
+    "nerve.superficial_fibular": [
+     -0.08285,
+     0.01016,
+     -0.08193,
+     0.01118
+    ],
+    "nerve.deep_fibular": [
+     -0.07395,
+     0.01792,
+     -0.07299,
+     0.01888
+    ],
+    "artery.anterior_tibial": [
+     -0.07111,
+     0.02322,
+     -0.06777,
+     0.02656
+    ],
+    "artery.posterior_tibial": [
+     -0.05662,
+     0.00336,
+     -0.05323,
+     0.0066
+    ],
+    "artery.fibular": [
+     -0.07141,
+     0.00065,
+     -0.06819,
+     0.00387
+    ],
+    "vein.anterior_tibial": [
+     -0.07423,
+     0.02005,
+     -0.07032,
+     0.02396
+    ],
+    "vein.posterior_tibial": [
+     -0.06313,
+     0.00082,
+     -0.05793,
+     0.00568
+    ],
+    "vein.fibular": [
+     -0.06843,
+     -0.00356,
+     -0.0653,
+     -0.00044
+    ],
+    "vein.great_saphenous": [
+     -0.02719,
+     0.02535,
+     -0.02424,
+     0.02827
+    ],
+    "vein.small_saphenous": [
+     -0.04842,
+     -0.05692,
+     -0.04445,
+     -0.05295
+    ]
+   },
+   "cuts": {
+    "nerve.saphenous": 2,
+    "vein.great_saphenous": 2
+   },
+   "pale": [
+    "muscle.plantaris"
+   ],
+   "marks": {
+    "muscle.plantaris": 0.04
+   },
+   "heads": {
+    "muscle.gastrocnemius": 2
+   },
+   "areas": {
+    "muscle.tibialis_anterior": 581.4,
+    "muscle.extensor_digitorum_longus": 166.9,
+    "muscle.fibularis_longus": 425.6,
+    "muscle.gastrocnemius": 3498.5,
+    "muscle.soleus": 1789.5,
+    "muscle.plantaris": 32.0,
+    "muscle.tibialis_posterior": 385.3,
+    "muscle.flexor_digitorum_longus": 52.1,
+    "nerve.saphenous": 1.7,
+    "nerve.tibial": 17.4,
+    "nerve.medial_sural_cutaneous": 0.7,
+    "nerve.common_fibular": 0.8,
+    "nerve.lateral_sural_cutaneous": 0.7,
+    "nerve.superficial_fibular": 0.7,
+    "nerve.deep_fibular": 0.7,
+    "artery.anterior_tibial": 8.7,
+    "artery.posterior_tibial": 8.6,
+    "artery.fibular": 8.1,
+    "vein.anterior_tibial": 12.0,
+    "vein.posterior_tibial": 19.9,
+    "vein.fibular": 7.7,
+    "vein.great_saphenous": 9.7,
+    "vein.small_saphenous": 12.4
+   },
+   "triangles": 37324
+  },
+  "medium": {
+   "bytes": 360592,
+   "parts": {
+    "tibia": {
+     "triangles": 540,
+     "vertices": 810,
+     "bbox": {
+      "min": [
+       -0.062008,
+       0.014618,
+       -0.008
+      ],
+      "max": [
+       -0.035362,
+       0.051125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "fibula": {
+     "triangles": 284,
+     "vertices": 426,
+     "bbox": {
+      "min": [
+       -0.083922,
+       -0.001201,
+       -0.008
+      ],
+      "max": [
+       -0.071929,
+       0.014091,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 276,
+     "vertices": 426,
+     "bbox": {
+      "min": [
+       -0.080582,
+       0.001796,
+       -0.008
+      ],
+      "max": [
+       -0.04017,
+       0.04612,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "lig.interosseous_membrane_leg": {
+     "triangles": 132,
+     "vertices": 204,
+     "bbox": {
+      "min": [
+       -0.075424,
+       0.013929,
+       -0.008
+      ],
+      "max": [
+       -0.061965,
+       0.028169,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.tibialis_anterior": {
+     "triangles": 1856,
+     "vertices": 2462,
+     "bbox": {
+      "min": [
+       -0.085871,
+       0.024032,
+       -0.008
+      ],
+      "max": [
+       -0.053475,
+       0.05538,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.extensor_digitorum_longus": {
+     "triangles": 918,
+     "vertices": 1169,
+     "bbox": {
+      "min": [
+       -0.088326,
+       0.008879,
+       -0.008
+      ],
+      "max": [
+       -0.073642,
+       0.028894,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.anterior_tibial": {
+     "triangles": 84,
+     "vertices": 126,
+     "bbox": {
+      "min": [
+       -0.071109,
+       0.023224,
+       -0.008
+      ],
+      "max": [
+       -0.067774,
+       0.026555,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.anterior_tibial": {
+     "triangles": 84,
+     "vertices": 126,
+     "bbox": {
+      "min": [
+       -0.074212,
+       0.020052,
+       -0.008
+      ],
+      "max": [
+       -0.070333,
+       0.023959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.deep_fibular": {
+     "triangles": 34,
+     "vertices": 56,
+     "bbox": {
+      "min": [
+       -0.07395,
+       0.017936,
+       -0.008
+      ],
+      "max": [
+       -0.07299,
+       0.018864,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.fibularis_longus": {
+     "triangles": 1183,
+     "vertices": 1593,
+     "bbox": {
+      "min": [
+       -0.102188,
+       -0.010599,
+       -0.008
+      ],
+      "max": [
+       -0.081182,
+       0.022705,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.superficial_fibular": {
+     "triangles": 34,
+     "vertices": 56,
+     "bbox": {
+      "min": [
+       -0.082846,
+       0.010165,
+       -0.008
+      ],
+      "max": [
+       -0.081932,
+       0.011163,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gastrocnemius": {
+     "triangles": 6885,
+     "vertices": 9533,
+     "bbox": {
+      "min": [
+       -0.102565,
+       -0.05538,
+       -0.008
+      ],
+      "max": [
+       -0.004436,
+       0.023284,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.soleus": {
+     "triangles": 3942,
+     "vertices": 5428,
+     "bbox": {
+      "min": [
+       -0.097215,
+       -0.027914,
+       -0.008
+      ],
+      "max": [
+       -0.024911,
+       0.025944,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.plantaris": {
+     "triangles": 154,
+     "vertices": 208,
+     "bbox": {
+      "min": [
+       -0.046229,
+       -0.026551,
+       -0.008
+      ],
+      "max": [
+       -0.038529,
+       -0.020073,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.medial_sural_cutaneous": {
+     "triangles": 34,
+     "vertices": 56,
+     "bbox": {
+      "min": [
+       -0.050619,
+       -0.049763,
+       -0.008
+      ],
+      "max": [
+       -0.049669,
+       -0.048851,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.tibialis_posterior": {
+     "triangles": 1759,
+     "vertices": 2244,
+     "bbox": {
+      "min": [
+       -0.074625,
+       -0.000637,
+       -0.008
+      ],
+      "max": [
+       -0.046899,
+       0.027446,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.flexor_digitorum_longus": {
+     "triangles": 331,
+     "vertices": 436,
+     "bbox": {
+      "min": [
+       -0.047809,
+       0.009689,
+       -0.008
+      ],
+      "max": [
+       -0.038173,
+       0.01871,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.posterior_tibial": {
+     "triangles": 74,
+     "vertices": 112,
+     "bbox": {
+      "min": [
+       -0.056621,
+       0.003389,
+       -0.008
+      ],
+      "max": [
+       -0.053228,
+       0.0066,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.posterior_tibial": {
+     "triangles": 109,
+     "vertices": 161,
+     "bbox": {
+      "min": [
+       -0.063125,
+       0.000826,
+       -0.008
+      ],
+      "max": [
+       -0.057926,
+       0.005667,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.tibial": {
+     "triangles": 109,
+     "vertices": 161,
+     "bbox": {
+      "min": [
+       -0.058096,
+       -0.003189,
+       -0.008
+      ],
+      "max": [
+       -0.053439,
+       0.001584,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.fibular": {
+     "triangles": 79,
+     "vertices": 119,
+     "bbox": {
+      "min": [
+       -0.071409,
+       0.000652,
+       -0.008
+      ],
+      "max": [
+       -0.068191,
+       0.003834,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.fibular": {
+     "triangles": 84,
+     "vertices": 126,
+     "bbox": {
+      "min": [
+       -0.06843,
+       -0.003565,
+       -0.008
+      ],
+      "max": [
+       -0.065302,
+       -0.000447,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_anterior_intermuscular_septum_leg": {
+     "triangles": 140,
+     "vertices": 216,
+     "bbox": {
+      "min": [
+       -0.088807,
+       0.007621,
+       -0.008
+      ],
+      "max": [
+       -0.080774,
+       0.02321,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_posterior_intermuscular_septum_leg": {
+     "triangles": 156,
+     "vertices": 240,
+     "bbox": {
+      "min": [
+       -0.099914,
+       -0.011134,
+       -0.008
+      ],
+      "max": [
+       -0.083782,
+       0.001887,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_transverse_intermuscular_septum_leg": {
+     "triangles": 444,
+     "vertices": 672,
+     "bbox": {
+      "min": [
+       -0.074624,
+       -0.006175,
+       -0.008
+      ],
+      "max": [
+       -0.03765,
+       0.019273,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_crural_fascia": {
+     "triangles": 2168,
+     "vertices": 3258,
+     "bbox": {
+      "min": [
+       -0.103565,
+       -0.05638,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.05638,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece",
+      "slice"
+     ]
+    },
+    "bc_loose_connective_tissue": {
+     "triangles": 3100,
+     "vertices": 4890,
+     "bbox": {
+      "min": [
+       -0.100025,
+       -0.051219,
+       -0.008
+      ],
+      "max": [
+       -0.005052,
+       0.051821,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.great_saphenous": {
+     "triangles": 133,
+     "vertices": 203,
+     "bbox": {
+      "min": [
+       -0.027162,
+       -0.00391,
+       -0.008
+      ],
+      "max": [
+       -0.001857,
+       0.028274,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.small_saphenous": {
+     "triangles": 109,
+     "vertices": 161,
+     "bbox": {
+      "min": [
+       -0.048424,
+       -0.05692,
+       -0.008
+      ],
+      "max": [
+       -0.044449,
+       -0.052946,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.saphenous": {
+     "triangles": 78,
+     "vertices": 126,
+     "bbox": {
+      "min": [
+       -0.026534,
+       -0.04011,
+       -0.008
+      ],
+      "max": [
+       -0.004904,
+       0.032748,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.lateral_sural_cutaneous": {
+     "triangles": 29,
+     "vertices": 49,
+     "bbox": {
+      "min": [
+       -0.095978,
+       -0.04692,
+       -0.008
+      ],
+      "max": [
+       -0.095077,
+       -0.045948,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.common_fibular": {
+     "triangles": 39,
+     "vertices": 63,
+     "bbox": {
+      "min": [
+       -0.060339,
+       -0.057622,
+       -0.008
+      ],
+      "max": [
+       -0.05932,
+       -0.056677,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_subcutaneous_tissue": {
+     "triangles": 3383,
+     "vertices": 4702,
+     "bbox": {
+      "min": [
+       -0.107568,
+       -0.060371,
+       -0.008
+      ],
+      "max": [
+       0.00056,
+       0.06038,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_skin": {
+     "triangles": 9044,
+     "vertices": 13566,
+     "bbox": {
+      "min": [
+       -0.109168,
+       -0.06198,
+       -0.008
+      ],
+      "max": [
+       0.002168,
+       0.06198,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_epimysium": {
+     "triangles": 44,
+     "vertices": 72,
+     "bbox": {
+      "min": [
+       0.014168,
+       0.020247,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.028125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_perimysium": {
+     "triangles": 89,
+     "vertices": 139,
+     "bbox": {
+      "min": [
+       0.014168,
+       -0.036875,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.023124,
+       0.0139
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fascicle": {
+     "triangles": 9282,
+     "vertices": 13919,
+     "bbox": {
+      "min": [
+       0.014168,
+       -0.036875,
+       -5e-05
+      ],
+      "max": [
+       0.109168,
+       0.020215,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fibre": {
+     "triangles": 1411,
+     "vertices": 2134,
+     "bbox": {
+      "min": [
+       0.057374,
+       -0.00686,
+       0.0
+      ],
+      "max": [
+       0.085719,
+       0.020624,
+       0.024
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_endomysium": {
+     "triangles": 387,
+     "vertices": 579,
+     "bbox": {
+      "min": [
+       0.057738,
+       -0.006509,
+       0.01395
+      ],
+      "max": [
+       0.085411,
+       0.020324,
+       0.019
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    }
+   },
+   "boxes": {
+    "slice": [
+     -0.1092,
+     -0.062,
+     -0.008,
+     0.0022,
+     0.062,
+     0.0
+    ],
+    "piece": [
+     0.0142,
+     -0.0369,
+     -0.024,
+     0.1092,
+     0.0369,
+     0.024
+    ]
+   },
+   "times": 25,
+   "spots": {
+    "nerve.saphenous": [
+     -0.00593,
+     -0.04011,
+     -0.0049,
+     -0.03886
+    ],
+    "nerve.tibial": [
+     -0.0581,
+     -0.00319,
+     -0.05344,
+     0.00158
+    ],
+    "nerve.medial_sural_cutaneous": [
+     -0.05064,
+     -0.04977,
+     -0.04964,
+     -0.04884
+    ],
+    "nerve.common_fibular": [
+     -0.06035,
+     -0.05765,
+     -0.05932,
+     -0.05668
+    ],
+    "nerve.lateral_sural_cutaneous": [
+     -0.09605,
+     -0.04692,
+     -0.09508,
+     -0.04594
+    ],
+    "nerve.superficial_fibular": [
+     -0.08285,
+     0.01016,
+     -0.08193,
+     0.01118
+    ],
+    "nerve.deep_fibular": [
+     -0.07395,
+     0.01792,
+     -0.07299,
+     0.01888
+    ],
+    "artery.anterior_tibial": [
+     -0.07111,
+     0.02322,
+     -0.06777,
+     0.02656
+    ],
+    "artery.posterior_tibial": [
+     -0.05662,
+     0.00336,
+     -0.05323,
+     0.0066
+    ],
+    "artery.fibular": [
+     -0.07141,
+     0.00065,
+     -0.06819,
+     0.00387
+    ],
+    "vein.anterior_tibial": [
+     -0.07423,
+     0.02005,
+     -0.07032,
+     0.02396
+    ],
+    "vein.posterior_tibial": [
+     -0.06313,
+     0.00082,
+     -0.05793,
+     0.00568
+    ],
+    "vein.fibular": [
+     -0.06843,
+     -0.00356,
+     -0.0653,
+     -0.00044
+    ],
+    "vein.great_saphenous": [
+     -0.02719,
+     0.02535,
+     -0.02424,
+     0.02827
+    ],
+    "vein.small_saphenous": [
+     -0.04842,
+     -0.05692,
+     -0.04445,
+     -0.05295
+    ]
+   },
+   "cuts": {
+    "nerve.saphenous": 2,
+    "vein.great_saphenous": 2
+   },
+   "pale": [
+    "muscle.plantaris"
+   ],
+   "marks": {
+    "muscle.plantaris": 0.04
+   },
+   "heads": {
+    "muscle.gastrocnemius": 2
+   },
+   "areas": {
+    "muscle.tibialis_anterior": 581.4,
+    "muscle.extensor_digitorum_longus": 166.9,
+    "muscle.fibularis_longus": 425.6,
+    "muscle.gastrocnemius": 3498.5,
+    "muscle.soleus": 1789.5,
+    "muscle.plantaris": 32.0,
+    "muscle.tibialis_posterior": 385.3,
+    "muscle.flexor_digitorum_longus": 52.1,
+    "nerve.saphenous": 1.7,
+    "nerve.tibial": 17.4,
+    "nerve.medial_sural_cutaneous": 0.7,
+    "nerve.common_fibular": 0.8,
+    "nerve.lateral_sural_cutaneous": 0.7,
+    "nerve.superficial_fibular": 0.7,
+    "nerve.deep_fibular": 0.7,
+    "artery.anterior_tibial": 8.7,
+    "artery.posterior_tibial": 8.6,
+    "artery.fibular": 8.1,
+    "vein.anterior_tibial": 12.0,
+    "vein.posterior_tibial": 19.9,
+    "vein.fibular": 7.7,
+    "vein.great_saphenous": 9.7,
+    "vein.small_saphenous": 12.4
+   },
+   "triangles": 49021
+  },
+  "full": {
+   "bytes": 489012,
+   "parts": {
+    "tibia": {
+     "triangles": 820,
+     "vertices": 1230,
+     "bbox": {
+      "min": [
+       -0.062008,
+       0.014618,
+       -0.008
+      ],
+      "max": [
+       -0.035362,
+       0.051152,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "fibula": {
+     "triangles": 376,
+     "vertices": 564,
+     "bbox": {
+      "min": [
+       -0.083922,
+       -0.001201,
+       -0.008
+      ],
+      "max": [
+       -0.071929,
+       0.014091,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 432,
+     "vertices": 660,
+     "bbox": {
+      "min": [
+       -0.080582,
+       0.001796,
+       -0.008
+      ],
+      "max": [
+       -0.04017,
+       0.04612,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "lig.interosseous_membrane_leg": {
+     "triangles": 184,
+     "vertices": 282,
+     "bbox": {
+      "min": [
+       -0.075456,
+       0.013929,
+       -0.008
+      ],
+      "max": [
+       -0.061965,
+       0.028169,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.tibialis_anterior": {
+     "triangles": 3472,
+     "vertices": 4707,
+     "bbox": {
+      "min": [
+       -0.085871,
+       0.024025,
+       -0.008
+      ],
+      "max": [
+       -0.053431,
+       0.05538,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.extensor_digitorum_longus": {
+     "triangles": 1542,
+     "vertices": 2016,
+     "bbox": {
+      "min": [
+       -0.088374,
+       0.008778,
+       -0.008
+      ],
+      "max": [
+       -0.073609,
+       0.028897,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.anterior_tibial": {
+     "triangles": 104,
+     "vertices": 154,
+     "bbox": {
+      "min": [
+       -0.071109,
+       0.023224,
+       -0.008
+      ],
+      "max": [
+       -0.067774,
+       0.026555,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.anterior_tibial": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.074229,
+       0.020052,
+       -0.008
+      ],
+      "max": [
+       -0.070317,
+       0.023959,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.deep_fibular": {
+     "triangles": 54,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       -0.07395,
+       0.017923,
+       -0.008
+      ],
+      "max": [
+       -0.07299,
+       0.018877,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.fibularis_longus": {
+     "triangles": 2136,
+     "vertices": 2947,
+     "bbox": {
+      "min": [
+       -0.102188,
+       -0.010599,
+       -0.008
+      ],
+      "max": [
+       -0.081159,
+       0.022753,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.superficial_fibular": {
+     "triangles": 54,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       -0.082846,
+       0.010165,
+       -0.008
+      ],
+      "max": [
+       -0.081932,
+       0.011163,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.gastrocnemius": {
+     "triangles": 14333,
+     "vertices": 20216,
+     "bbox": {
+      "min": [
+       -0.102565,
+       -0.05538,
+       -0.008
+      ],
+      "max": [
+       -0.004433,
+       0.023284,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.soleus": {
+     "triangles": 8130,
+     "vertices": 11341,
+     "bbox": {
+      "min": [
+       -0.097215,
+       -0.027914,
+       -0.008
+      ],
+      "max": [
+       -0.024911,
+       0.025944,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.plantaris": {
+     "triangles": 302,
+     "vertices": 402,
+     "bbox": {
+      "min": [
+       -0.046258,
+       -0.026575,
+       -0.008
+      ],
+      "max": [
+       -0.038529,
+       -0.020055,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.medial_sural_cutaneous": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.050619,
+       -0.049763,
+       -0.008
+      ],
+      "max": [
+       -0.049639,
+       -0.048851,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.tibialis_posterior": {
+     "triangles": 2873,
+     "vertices": 3804,
+     "bbox": {
+      "min": [
+       -0.074625,
+       -0.000637,
+       -0.008
+      ],
+      "max": [
+       -0.046811,
+       0.02746,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "muscle.flexor_digitorum_longus": {
+     "triangles": 575,
+     "vertices": 759,
+     "bbox": {
+      "min": [
+       -0.047809,
+       0.009689,
+       -0.008
+      ],
+      "max": [
+       -0.038169,
+       0.018781,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.posterior_tibial": {
+     "triangles": 114,
+     "vertices": 168,
+     "bbox": {
+      "min": [
+       -0.056621,
+       0.003377,
+       -0.008
+      ],
+      "max": [
+       -0.053228,
+       0.0066,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.posterior_tibial": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.063129,
+       0.000817,
+       -0.008
+      ],
+      "max": [
+       -0.057926,
+       0.005676,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.tibial": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.058096,
+       -0.003189,
+       -0.008
+      ],
+      "max": [
+       -0.053438,
+       0.001584,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "artery.fibular": {
+     "triangles": 109,
+     "vertices": 161,
+     "bbox": {
+      "min": [
+       -0.071409,
+       0.000652,
+       -0.008
+      ],
+      "max": [
+       -0.068191,
+       0.00387,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.fibular": {
+     "triangles": 104,
+     "vertices": 154,
+     "bbox": {
+      "min": [
+       -0.06843,
+       -0.003565,
+       -0.008
+      ],
+      "max": [
+       -0.065302,
+       -0.000447,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_anterior_intermuscular_septum_leg": {
+     "triangles": 184,
+     "vertices": 282,
+     "bbox": {
+      "min": [
+       -0.088807,
+       0.007621,
+       -0.008
+      ],
+      "max": [
+       -0.080774,
+       0.02321,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_posterior_intermuscular_septum_leg": {
+     "triangles": 204,
+     "vertices": 312,
+     "bbox": {
+      "min": [
+       -0.099914,
+       -0.011134,
+       -0.008
+      ],
+      "max": [
+       -0.083782,
+       0.001965,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_transverse_intermuscular_septum_leg": {
+     "triangles": 640,
+     "vertices": 966,
+     "bbox": {
+      "min": [
+       -0.074624,
+       -0.006175,
+       -0.008
+      ],
+      "max": [
+       -0.03765,
+       0.019273,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_crural_fascia": {
+     "triangles": 3068,
+     "vertices": 4608,
+     "bbox": {
+      "min": [
+       -0.103565,
+       -0.05638,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.05638,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece",
+      "slice"
+     ]
+    },
+    "bc_loose_connective_tissue": {
+     "triangles": 5116,
+     "vertices": 8268,
+     "bbox": {
+      "min": [
+       -0.100025,
+       -0.051219,
+       -0.008
+      ],
+      "max": [
+       -0.005052,
+       0.051821,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.great_saphenous": {
+     "triangles": 193,
+     "vertices": 287,
+     "bbox": {
+      "min": [
+       -0.02718,
+       -0.00391,
+       -0.008
+      ],
+      "max": [
+       -0.001857,
+       0.028274,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "vein.small_saphenous": {
+     "triangles": 194,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.048424,
+       -0.05692,
+       -0.008
+      ],
+      "max": [
+       -0.044449,
+       -0.052946,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.saphenous": {
+     "triangles": 123,
+     "vertices": 189,
+     "bbox": {
+      "min": [
+       -0.026534,
+       -0.04011,
+       -0.008
+      ],
+      "max": [
+       -0.004904,
+       0.032748,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.lateral_sural_cutaneous": {
+     "triangles": 59,
+     "vertices": 91,
+     "bbox": {
+      "min": [
+       -0.096047,
+       -0.04692,
+       -0.008
+      ],
+      "max": [
+       -0.095077,
+       -0.045948,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "nerve.common_fibular": {
+     "triangles": 54,
+     "vertices": 84,
+     "bbox": {
+      "min": [
+       -0.060339,
+       -0.057622,
+       -0.008
+      ],
+      "max": [
+       -0.05932,
+       -0.056677,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_subcutaneous_tissue": {
+     "triangles": 5118,
+     "vertices": 7172,
+     "bbox": {
+      "min": [
+       -0.107568,
+       -0.060379,
+       -0.008
+      ],
+      "max": [
+       0.000568,
+       0.06038,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_skin": {
+     "triangles": 9440,
+     "vertices": 14160,
+     "bbox": {
+      "min": [
+       -0.109168,
+       -0.06198,
+       -0.008
+      ],
+      "max": [
+       0.002168,
+       0.06198,
+       0.0
+      ]
+     },
+     "pieces": [
+      "slice"
+     ]
+    },
+    "bc_epimysium": {
+     "triangles": 44,
+     "vertices": 72,
+     "bbox": {
+      "min": [
+       0.014168,
+       0.020247,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.028125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_perimysium": {
+     "triangles": 89,
+     "vertices": 139,
+     "bbox": {
+      "min": [
+       0.014168,
+       -0.036875,
+       -0.024
+      ],
+      "max": [
+       0.109168,
+       0.023124,
+       0.0139
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fascicle": {
+     "triangles": 9282,
+     "vertices": 13919,
+     "bbox": {
+      "min": [
+       0.014168,
+       -0.036875,
+       -5e-05
+      ],
+      "max": [
+       0.109168,
+       0.020215,
+       0.0
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_muscle_fibre": {
+     "triangles": 1411,
+     "vertices": 2134,
+     "bbox": {
+      "min": [
+       0.057374,
+       -0.00686,
+       0.0
+      ],
+      "max": [
+       0.085719,
+       0.020624,
+       0.024
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    },
+    "bc_endomysium": {
+     "triangles": 387,
+     "vertices": 579,
+     "bbox": {
+      "min": [
+       0.057738,
+       -0.006509,
+       0.01395
+      ],
+      "max": [
+       0.085411,
+       0.020324,
+       0.019
+      ]
+     },
+     "pieces": [
+      "piece"
+     ]
+    }
+   },
+   "boxes": {
+    "slice": [
+     -0.1092,
+     -0.062,
+     -0.008,
+     0.0022,
+     0.062,
+     0.0
+    ],
+    "piece": [
+     0.0142,
+     -0.0369,
+     -0.024,
+     0.1092,
+     0.0369,
+     0.024
+    ]
+   },
+   "times": 25,
+   "spots": {
+    "nerve.saphenous": [
+     -0.00593,
+     -0.04011,
+     -0.0049,
+     -0.03886
+    ],
+    "nerve.tibial": [
+     -0.0581,
+     -0.00319,
+     -0.05344,
+     0.00158
+    ],
+    "nerve.medial_sural_cutaneous": [
+     -0.05064,
+     -0.04977,
+     -0.04964,
+     -0.04884
+    ],
+    "nerve.common_fibular": [
+     -0.06035,
+     -0.05765,
+     -0.05932,
+     -0.05668
+    ],
+    "nerve.lateral_sural_cutaneous": [
+     -0.09605,
+     -0.04692,
+     -0.09508,
+     -0.04594
+    ],
+    "nerve.superficial_fibular": [
+     -0.08285,
+     0.01016,
+     -0.08193,
+     0.01118
+    ],
+    "nerve.deep_fibular": [
+     -0.07395,
+     0.01792,
+     -0.07299,
+     0.01888
+    ],
+    "artery.anterior_tibial": [
+     -0.07111,
+     0.02322,
+     -0.06777,
+     0.02656
+    ],
+    "artery.posterior_tibial": [
+     -0.05662,
+     0.00336,
+     -0.05323,
+     0.0066
+    ],
+    "artery.fibular": [
+     -0.07141,
+     0.00065,
+     -0.06819,
+     0.00387
+    ],
+    "vein.anterior_tibial": [
+     -0.07423,
+     0.02005,
+     -0.07032,
+     0.02396
+    ],
+    "vein.posterior_tibial": [
+     -0.06313,
+     0.00082,
+     -0.05793,
+     0.00568
+    ],
+    "vein.fibular": [
+     -0.06843,
+     -0.00356,
+     -0.0653,
+     -0.00044
+    ],
+    "vein.great_saphenous": [
+     -0.02719,
+     0.02535,
+     -0.02424,
+     0.02827
+    ],
+    "vein.small_saphenous": [
+     -0.04842,
+     -0.05692,
+     -0.04445,
+     -0.05295
+    ]
+   },
+   "cuts": {
+    "nerve.saphenous": 2,
+    "vein.great_saphenous": 2
+   },
+   "pale": [
+    "muscle.plantaris"
+   ],
+   "marks": {
+    "muscle.plantaris": 0.04
+   },
+   "heads": {
+    "muscle.gastrocnemius": 2
+   },
+   "areas": {
+    "muscle.tibialis_anterior": 581.4,
+    "muscle.extensor_digitorum_longus": 166.9,
+    "muscle.fibularis_longus": 425.6,
+    "muscle.gastrocnemius": 3498.5,
+    "muscle.soleus": 1789.5,
+    "muscle.plantaris": 32.0,
+    "muscle.tibialis_posterior": 385.3,
+    "muscle.flexor_digitorum_longus": 52.1,
+    "nerve.saphenous": 1.7,
+    "nerve.tibial": 17.4,
+    "nerve.medial_sural_cutaneous": 0.7,
+    "nerve.common_fibular": 0.8,
+    "nerve.lateral_sural_cutaneous": 0.7,
+    "nerve.superficial_fibular": 0.7,
+    "nerve.deep_fibular": 0.7,
+    "artery.anterior_tibial": 8.7,
+    "artery.posterior_tibial": 8.6,
+    "artery.fibular": 8.1,
+    "vein.anterior_tibial": 12.0,
+    "vein.posterior_tibial": 19.9,
+    "vein.fibular": 7.7,
+    "vein.great_saphenous": 9.7,
+    "vein.small_saphenous": 12.4
+   },
+   "triangles": 71961
   }
  }
 }

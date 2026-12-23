@@ -259,6 +259,46 @@ LIMBS = {
         # muscles of these groups that the slice does not meet: their group's card says so
         'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis tertius lies below this slice and is not in the picture.'},
                    'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn lát cắt này nên không có trong hình.', 'en': 'Popliteus lies above this slice and is not in the picture.'}},
+        'more': {
+            'muscle.gastrocnemius': {'vi': 'Lát cắt đi qua phần dưới của cả hai đầu cơ: đầu trong ở bên phải hình, đầu ngoài ở bên trái; đường nhạt giữa hai đầu là màng ngoài cơ của chúng.',
+                                     'en': 'The slice passes through the lower part of both heads of the muscle: the medial head on the right of the picture and the lateral head on the left; the pale line between the two is their epimysium.'}},
+    },
+    'cut_leg_upper': {
+        'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 trên cẳng chân', 'en': 'Cross-section of the upper third of the leg'},
+        'groups': [
+            ('bc_leg_bones', ('Xương và màng gian cốt', 'Bones and interosseous membrane'), ['tibia', 'fibula', 'bc_yellow_marrow', 'lig.interosseous_membrane_leg']),
+            ('bc_leg_anterior_compartment', ('Khu cẳng chân trước', 'Anterior compartment of the leg'),
+             ['muscle.tibialis_anterior', 'muscle.extensor_digitorum_longus', 'artery.anterior_tibial', 'vein.anterior_tibial', 'nerve.deep_fibular']),
+            ('bc_leg_lateral_compartment', ('Khu cẳng chân ngoài', 'Lateral compartment of the leg'), ['muscle.fibularis_longus', 'nerve.superficial_fibular']),
+            # (the nerve of the skin that still runs under the fascia here, between the two heads of gastrocnemius)
+            ('bc_leg_posterior_superficial', ('Vùng cẳng chân sau: lớp nông', 'Posterior compartment of the leg: superficial layer'),
+             ['muscle.gastrocnemius', 'muscle.soleus', 'muscle.plantaris', 'nerve.medial_sural_cutaneous']),
+            ('bc_leg_posterior_deep', ('Vùng cẳng chân sau: lớp sâu', 'Posterior compartment of the leg: deep layer'),
+             ['muscle.tibialis_posterior', 'muscle.flexor_digitorum_longus', 'artery.posterior_tibial', 'vein.posterior_tibial', 'nerve.tibial', 'artery.fibular', 'vein.fibular']),
+            ('bc_leg_fascia', ('Mạc, vách gian cơ và mô liên kết', 'Fascia, septa and connective tissue'),
+             ['bc_crural_fascia', 'bc_anterior_intermuscular_septum_leg', 'bc_posterior_intermuscular_septum_leg', 'bc_transverse_intermuscular_septum_leg', 'bc_loose_connective_tissue']),
+            ('bc_limb_skin', ('Da và mô dưới da', 'Skin and subcutaneous tissue'),
+             ['bc_subcutaneous_tissue', 'bc_skin', 'vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.lateral_sural_cutaneous', 'nerve.common_fibular']),
+            LIMB_TISSUE],
+        'where': {'vi': 'Bên trái: lát cắt ngang qua 1/3 trên cẳng chân phải, nhìn từ dưới lên; phía trước ở trên, xương chày ở bên phải. Bên phải: một mẩu ở bờ trước cơ chày trước của chính lát cắt này, vẽ lớn hơn thực tế khoảng %s lần.',
+                  'en': 'Left: a slice across the upper third of the right leg, seen from below; the front is at the top and the tibia on the right. Right: a piece from the front edge of tibialis anterior in this same cut, drawn about %s times larger than real.'},
+        'missed': {'bc_leg_anterior_compartment': {'vi': 'Cơ duỗi ngón chân cái dài và cơ mác ba nằm thấp hơn lát cắt này nên không có trong hình.',
+                                                   'en': 'Extensor hallucis longus and fibularis tertius lie below this slice and are not in the picture.'},
+                   'bc_leg_lateral_compartment': {'vi': 'Cơ mác ngắn nằm thấp hơn lát cắt này nên không có trong hình.', 'en': 'Fibularis brevis lies below this slice and is not in the picture.'},
+                   'bc_leg_posterior_deep': {'vi': 'Cơ khoeo nằm cao hơn và cơ gấp ngón chân cái dài nằm thấp hơn lát cắt này nên không có trong hình.',
+                                             'en': 'Popliteus lies above and flexor hallucis longus below this slice; neither is in the picture.'}},
+        # what this level shows of a part that its card does not say: put before the part's note
+        'more': {
+            'muscle.gastrocnemius': {'vi': 'Lát cắt đi qua cả hai đầu của cơ: đầu trong ở bên phải hình, đầu ngoài ở bên trái; đường nhạt giữa hai đầu là màng ngoài cơ của chúng.',
+                                     'en': 'The slice passes through both heads of the muscle: the medial head on the right of the picture and the lateral head on the left; the pale line between the two is their epimysium.'},
+            'nerve.medial_sural_cutaneous': {'vi': 'Trong hình, thần kinh nằm dưới mạc nông cẳng chân, trong rãnh giữa hai đầu cơ bụng chân; vị trí của nó so với mạc chỉ là gần đúng.',
+                                             'en': 'In this view the nerve lies under the deep fascia of the leg, in the groove between the two heads of gastrocnemius; its place relative to the fascia is approximate.'},
+            'nerve.lateral_sural_cutaneous': {'vi': 'Trong hình, thần kinh nằm trong mô dưới da; vị trí của nó so với mạc chỉ là gần đúng.',
+                                              'en': 'In this view the nerve lies in the subcutaneous tissue; its place relative to the fascia is approximate.'},
+            'nerve.common_fibular': {'vi': 'Ở mức này lát cắt chỉ gặp nhánh nối mác của thần kinh mác chung, nằm trong mô dưới da ở mặt sau bắp chân; thân của thần kinh nằm cao hơn lát cắt này. Vị trí của nhánh so với mạc chỉ là gần đúng.',
+                                     'en': 'At this level the slice meets only the sural communicating branch of the common fibular nerve, in the subcutaneous tissue at the back of the calf; the trunk of the nerve lies above this slice. The place of the branch relative to the fascia is approximate.'}},
+        # parts of which the slice meets only a branch: See inside on their card does not open this view
+        'only_branch': ['nerve.common_fibular'],
     },
     'cut_thigh_mid': {
         'limb': 'lower_limb', 'home': 'lower_limb', 'label': {'vi': 'Thiết đồ ngang 1/3 giữa đùi', 'en': 'Cross-section of the middle third of the thigh'},
@@ -313,6 +353,9 @@ LIMBS = {
                                   'en': 'In this view the fascia holds gluteus maximus between its two layers: the superficial layer lies right under the subcutaneous tissue and the deep layer lines the deep face of the muscle; its position and thickness are approximate.'},
             'bc_fascia_lata': {'vi': 'Trong hình, độ dày của mạc chỉ là gần đúng. Ở chỗ cơ mông lớn, lớp mạc bọc ngoài là mạc nông vùng mông.',
                                'en': 'In this view, the thickness of the fascia is approximate. Over gluteus maximus the wrapping fascia is the gluteal fascia.'}},
+        'more': {
+            'muscle.adductor_magnus': {'vi': 'Mặt cắt của cơ gồm hai phần nằm sát nhau, vì mô hình của cơ có hai phần tách nhau ở mức này; đường nhạt giữa hai phần được vẽ như màng ngoài cơ.',
+                                       'en': "The muscle's cut face is in two pieces that lie against each other, because the model of the muscle is in two parts at this level; the pale line between them is drawn like the muscle's epimysium."}},
         'close': ['bc_femoral_triangle'],
     },
 }
@@ -325,7 +368,7 @@ for _k in _built:
     for _c in (*_report[_k]['full']['parts'], *(_g[0] for _g in LIMBS[_k]['groups'])):
         LIMB_HOME.setdefault(_c, _k)
     for _c, _a in _report[_k]['full']['areas'].items():
-        if _a > _most.get(_c, (0.0, None))[0]:
+        if _a > _most.get(_c, (0.0, None))[0] and _c not in LIMBS[_k].get('only_branch', ()):
             _most[_c] = (_a, _k)
 for _k in _built:
     REGIONS.append({'sec': _k, 'label': LIMBS[_k]['label'], 'groups': [], 'shared': True, 'limb': LIMBS[_k], 'card': None, 'pick': True,
@@ -510,8 +553,8 @@ def tooth_note(cid, n, ids):
 # the limbs cut across: what is drawn round the models or only approximately (facts_research_8.json, "measures"), and on every
 # card what stands where, with the scale of the enlarged piece (pale: the muscles whose cut face is drawn pale like a tendon,
 # marks: how sure that is, the model's mean mark there; cuts: in how many places the slice meets a vessel or nerve that it
-# meets more than once; all from models_report.json)
-def limb_note(cid, cfg, times, cuts, pale, marks):
+# meets more than once; heads: the muscles that the cut shows in two pieces; all from models_report.json)
+def limb_note(cid, cfg, times, cuts, pale, marks, heads):
     v = cfg['limb']
     thick = lambda nvi, nen: {'vi': f'Trong hình, độ dày của {nvi} chỉ là gần đúng.', 'en': f'In this view, the thickness of {nen} is approximate.'}
     septum = {'vi': 'Trong hình, vị trí và độ dày của vách chỉ là gần đúng.', 'en': 'In this view, the position and the thickness of the septum are approximate.'}
@@ -558,10 +601,18 @@ def limb_note(cid, cfg, times, cuts, pale, marks):
     }
     kind = cid.split('.')[0]
     note = own.get(cid) or ((tendon if marks[cid] < 0.25 else ramp) if cid in pale else {'muscle': muscle, 'artery': vessel, 'vein': vessel, 'nerve': nerve}.get(kind))
-    if cid in cuts:               # (a nerve has given off its branches: the slice meets each of them)
+    if cid in cuts and kind == 'vein':        # (a vein of the skin with a tributary that the model has as part of it: the larger of the two faces is the vein itself)
+        assert cuts[cid] == 2, (cid, cuts[cid])
+        note = {'vi': 'Ở mức này lát cắt gặp tĩnh mạch ở hai chỗ: chỗ lớn hơn là thân tĩnh mạch, chỗ nhỏ hơn là một nhánh đổ vào nó. ' + note['vi'],
+                'en': 'At this level the slice meets the vein in two places: the larger is the vein itself and the smaller a tributary that joins it. ' + note['en']}
+    elif cid in cuts:             # (a nerve has given off its branches: the slice meets each of them)
+        assert kind == 'nerve', (cid, kind)
         n = {2: ('hai', 'two'), 3: ('ba', 'three'), 4: ('bốn', 'four'), 5: ('năm', 'five')}[cuts[cid]]
-        what = {'nerve': ('thần kinh', 'nerve'), 'artery': ('động mạch', 'artery'), 'vein': ('tĩnh mạch', 'vein')}[kind]
-        note = {'vi': f'Ở mức này lát cắt gặp {what[0]} ở {n[0]} chỗ, mỗi chỗ là một nhánh của nó. ' + note['vi'], 'en': f'At this level the slice meets the {what[1]} in {n[1]} places, each of them one of its branches. ' + note['en']}
+        note = {'vi': f'Ở mức này lát cắt gặp thần kinh ở {n[0]} chỗ, mỗi chỗ là một nhánh của nó. ' + note['vi'], 'en': f'At this level the slice meets the nerve in {n[1]} places, each of them one of its branches. ' + note['en']}
+    # (a muscle that the cut shows in two pieces, its two heads or two parts of it: the level says which they are)
+    assert cid not in heads or cid in v.get('more', {}), (cid, 'is drawn in', heads.get(cid), 'pieces at this level: its card must say what they are')
+    if cid in v.get('more', {}):
+        note = {q: v['more'][cid][q] + (' ' + note[q] if note else '') for q in ('vi', 'en')}
     where = {q: v['where'][q] % f'{times:g}'.replace('.', ',' if q == 'vi' else '.') for q in ('vi', 'en')}
     return {q: (note[q] + ' ' if note else '') + where[q] for q in ('vi', 'en')}
 
@@ -602,7 +653,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's and the limbs' cut across, in the same way
-    for n in (5, 6, 7, 8, 9, 10):
+    for n in (5, 6, 7, 8, 9, 10, 11):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -653,7 +704,7 @@ def region(cfg, rep, facts, by_about):
     if limb:                                     # (what the limb's layers own keeps its home there; the bone's marrow, the femur's view)
         times = rep['full']['times']
         home = lambda cid: 'bone_tissue' if cid in PARTS and PARTS[cid][6] != 'limb' else LIMB_HOME[cid]
-        note_of = lambda cid: limb_note(cid, cfg, times, rep['full']['cuts'], rep['full']['pale'], rep['full']['marks'])
+        note_of = lambda cid: limb_note(cid, cfg, times, rep['full']['cuts'], rep['full']['pale'], rep['full']['marks'], rep['full']['heads'])
     elif layer:                                  # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
         home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' else SEC if cid == REGION_CARD else HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else layer

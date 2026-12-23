@@ -41,7 +41,9 @@ LAYERS = {'lower_limb': (('bone', 'lower_limb', 'lower_limb_full.glb'), ('muscle
 # that lie on the muscles of one group and not midway between two (the thin sheet behind adductor magnus; the layer of the
 # gluteal fascia under gluteus maximus). covers: a wall that is one sheet with the deep fascia over the muscles of its group
 # (the gluteal fascia, which holds gluteus maximus between its two layers): there the deep fascia is that part. A wall that
-# bears the name of the fascia is a layer of it and one part with it
+# bears the name of the fascia is a layer of it and one part with it. open: a vessel or nerve of a group that runs in a
+# groove between two muscles right under the fascia (the nerve between the two heads of the calf muscle): its loose tissue
+# reaches the fascia, and no muscle is drawn over it
 VIEWS = {
     'cut_thigh_upper': {
         'limb': 'lower_limb', 'y': 0.77,
@@ -80,6 +82,21 @@ VIEWS = {
         'lines': {'bc_posterior_intermuscular_septum_thigh': 'medial'},
         'bones': {'femur': 'femur'}, 'fascia': 'bc_fascia_lata',
         'piece': ('muscle.rectus_femoris', (0.0, 1.0))},
+    'cut_leg_upper': {
+        'limb': 'lower_limb', 'y': 0.33,
+        'groups': {
+            'anterior': ('muscle.tibialis_anterior', 'muscle.extensor_digitorum_longus', 'artery.anterior_tibial', 'vein.anterior_tibial', 'nerve.deep_fibular'),
+            'lateral': ('muscle.fibularis_longus', 'nerve.superficial_fibular'),
+            'posterior_superficial': ('muscle.gastrocnemius', 'muscle.soleus', 'muscle.plantaris', 'nerve.medial_sural_cutaneous'),
+            'posterior_deep': ('muscle.tibialis_posterior', 'muscle.flexor_digitorum_longus',
+                               'artery.posterior_tibial', 'vein.posterior_tibial', 'nerve.tibial', 'artery.fibular', 'vein.fibular')},
+        'under': ('vein.great_saphenous', 'vein.small_saphenous', 'nerve.saphenous', 'nerve.lateral_sural_cutaneous', 'nerve.common_fibular'),
+        'open': ('nerve.medial_sural_cutaneous',),
+        'walls': {'bc_anterior_intermuscular_septum_leg': [('anterior', 'lateral')],
+                  'bc_posterior_intermuscular_septum_leg': [('lateral', 'posterior_superficial'), ('lateral', 'posterior_deep')],
+                  'bc_transverse_intermuscular_septum_leg': [('posterior_superficial', 'posterior_deep')]},
+        'bones': {'tibia': 'tibia', 'fibula': 'fibula'}, 'fascia': 'bc_crural_fascia',
+        'piece': ('muscle.tibialis_anterior', (0.0, 1.0))},
     'cut_leg_mid': {
         'limb': 'lower_limb', 'y': 0.25,
         'groups': {
@@ -144,6 +161,10 @@ class Glb:
         at = prim['attributes']
         belly = self._acc(at['COLOR_0'])[:, 3].astype(float) if 'COLOR_0' in at else None
         return self._acc(at['POSITION']).astype(float), self._acc(prim['indices']).reshape(-1, 3).astype(np.int64), belly
+
+
+def unit(v):
+    return v / (np.linalg.norm(v) + 1e-12)
 
 
 def rings_of(g):
@@ -418,6 +439,10 @@ class Level:
         # ---- vessels and nerves keep their place among the muscles, in a pocket of loose tissue; a bone keeps its place against all
         sheath = unary_union([g.buffer(SHEATH) for g in deep.values()]) if deep else Polygon()
         sheath = sheath.buffer(1.2 * MM, join_style=1).buffer(-1.2 * MM, join_style=1)                 # (one pocket for an artery with its veins and nerve)
+        for k in [k for k in v.get('open', ()) if k in deep]:         # (one that lies in a groove right under the fascia: its pocket reaches the fascia, no muscle closes over it)
+            for q in polys_of(deep[k]):
+                way = LineString([q.centroid, shapely.ops.nearest_points(inside.exterior, q.centroid)[0]])
+                sheath = unary_union([sheath, way.buffer(math.sqrt(q.area / math.pi) + SHEATH, cap_style=2).intersection(inside)])
         free = _area(inside.difference(hard))
         room = _area(free.difference(sheath))
         canal = {}
@@ -480,6 +505,16 @@ class Level:
             grown = {k: _area(unary_union([g, *more.get(k, [])]).buffer(0.01 * MM).buffer(-0.01 * MM)) for k, g in grown.items()}
         grown = {k: _area(g.buffer(-0.2 * MM, join_style=1).buffer(0.2 * MM, join_style=1)) for k, g in grown.items()}      # (no hair-thin tongues)
         grown = {k: _area(unary_union([q for q in polys_of(g) if q.area > 0.02 * max(p.area for p in polys_of(g))])) for k, g in grown.items()}
+        # ---- a muscle whose model is cut in two pieces here (its two heads, or two parts of it) shows both: they meet along
+        # the line midway between the two, and there each has its sheath
+        self.seams = {}
+        for k, g in grown.items():
+            heads = {i: q for i, q in enumerate(smoothed(piece).intersection(g) for piece in polys_of(raw[k]['shape'])) if q.area > 1.0 * MM ** 2}
+            lots = nearest(heads, g) if len(heads) > 1 else {}
+            lines = [evened(q, reach=1.0 * MM) for i in lots for j in lots if i < j for q in getattr(shared(lots[i], lots[j]), 'geoms', [shared(lots[i], lots[j])]) if q.length > 1.0 * MM]
+            if lines:                                                 # (each carried on a little at both ends: through the sheath round the muscle)
+                self.seams[k] = unary_union([LineString([np.array(c[0]) + 0.4 * MM * unit(np.array(c[0]) - np.array(c[1])), *c, np.array(c[-1]) + 0.4 * MM * unit(np.array(c[-1]) - np.array(c[-2]))])
+                                             for c in (list(q.coords) for q in lines)])
         walls = {name: _area(band.intersection(inside).difference(hard)) for name, band in bands.items()}
         for name, a in v.get('lines', {}).items():                    # (a sheet that lies on the muscles of one group: what they leave free on their side of the border lies beyond it)
             on = unary_union([g for k, g in grown.items() if group[k] == a])
@@ -573,6 +608,16 @@ MARROW = 'bc_yellow_marrow'
 VESSEL_WALL = {'artery': 0.35 * MM, 'vein': 0.18 * MM, 'nerve': 0.15 * MM}     # the wall of a vessel and the sheath of a nerve, as they are drawn
 
 
+def within(L, k, g, tol):
+    """The cut face of a muscle inside its sheath (g: the face as it is drawn, about the slice's middle). A muscle that the
+    model has in two pieces at this level has a sheath round each: the line along which the two meet is as wide as both."""
+    core = g.buffer(-RIM, join_style=1)
+    if k in L.seams:
+        seam = shapely.affinity.translate(L.seams[k], *-L.middle).simplify(tol)
+        core = _area(unary_union([q for q in polys_of(core.difference(seam.buffer(RIM, cap_style=2))) if q.area > (4 * RIM) ** 2]))
+    return core
+
+
 def flat(g, z=0.0, **how):
     m = prism(g, z, z, bottom=False, walls=False)
     return Mesh(m.pos, m.nrm, m.tri, **how) if how else m
@@ -642,7 +687,7 @@ def bundles_of(key, k, lv):
         L = level(key)
         g = shapely.affinity.translate(L.drawn(lv['tol'])[k], *-L.middle)
         if L.kind.get(k) == 'muscle':
-            rows = [(q, L.tendon(k, shapely.affinity.translate(q, *L.middle))) for q in polys_of(g.buffer(-RIM, join_style=1))]
+            rows = [(q, L.tendon(k, shapely.affinity.translate(q, *L.middle))) for q in polys_of(within(L, k, g, lv['tol']))]
             _BUNDLES[at] = [(q, pale, bundles(q, lv['bundle'], seed_of(k)) if lv['bundle'] and not pale else None) for q, pale in rows]
         else:
             _BUNDLES[at] = [(q, False, bundles(q, lv['lobule'], seed_of(k), big=3.0) if lv['lobule'] else None) for q in polys_of(g)]
@@ -660,7 +705,7 @@ def slab(key, lv):
         if kind == 'muscle' or k == 'bc_subcutaneous_tissue':
             out.put(k, prism(g, -THICK, 0.0, top=False))
             if kind == 'muscle':
-                out.put(k, flat(g.difference(g.buffer(-RIM, join_style=1)), pale=True))
+                out.put(k, flat(g.difference(within(L, k, g, lv['tol'])), pale=True))
             for q, pale, own in bundles_of(key, k, lv):
                 if own:
                     out.put(k, flat(q, -HAIR, line=1.0), flat(unary_union(faces(own, PEN['muscle' if kind == 'muscle' else 'fat']))))
@@ -710,8 +755,8 @@ def piece(key, lv):
     if k in here:
         out.put(k, prism(here[k], -BLOCK, 0.0))
     # the muscle: its sheath, the ground between its bundles, the bundles and their fibres
-    rim = to(D[name].difference(D[name].buffer(-RIM, join_style=1)))
-    inner = to(D[name].buffer(-RIM, join_style=1))
+    rim = to(D[name].difference(within(L, name, D[name], fine['tol'])))
+    inner = to(within(L, name, D[name], fine['tol']))
     out.put('bc_epimysium', prism(rim, -BLOCK, 0.0))
     out.put('bc_perimysium', prism(inner, -BLOCK, -2 * HAIR))
     rows = [(q, f) for _q, pale, own in bundles_of(key, name, fine) if own for (q, _g), f in zip(own, faces(own, PEN['muscle']))
@@ -802,6 +847,13 @@ def marks(key):
         rows = [(q.area, L.mark(k, q)) for q in polys_of(L.layers[k])]
         out[k] = round(sum(a * m for a, m in rows) / sum(a for a, _ in rows), 2)
     return out
+
+
+def heads(key):
+    """The muscles whose cut face is in more than one piece, each in its own sheath, with how many (the two heads of a muscle,
+    or two parts of it that the model has apart at this level): their cards say so (build_content.py)."""
+    L = level(key)
+    return {k: n for k in L.seams for n in [len(bundles_of(key, k, DETAIL['full']))] if n > 1}
 
 
 def areas(key):

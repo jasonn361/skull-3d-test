@@ -1,0 +1,90 @@
+{
+ "about": "The upper third of the leg cut across (region cut_leg_upper, y 0.33 m of the model; tools/bone_tissue/limb_cut.py): what this view adds to the leg's facts (facts_research_8.json). Two publishers or more each; a source with = in front is one the app already has. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "els-medial-sural-cutaneous-nerve",
+   "title": "Medial sural cutaneous nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/medial-sural-cutaneous-nerve-left/22522",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-sural-cutaneous-nerve",
+   "title": "Lateral sural cutaneous nerve (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/lateral-sural-cutaneous-nerve/22388",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_leg_posterior_superficial.sural_root",
+   "about": "bc_leg_posterior_superficial",
+   "kind": "location",
+   "depth": "core",
+   "where": [
+    "cut_leg_upper"
+   ],
+   "text": {
+    "vi": "Thần kinh bì bắp chân trong, nhánh của thần kinh chày, đi xuống giữa hai đầu cơ bụng chân rồi xuyên qua mạc ra nông.",
+    "en": "The medial sural cutaneous nerve, a branch of the tibial nerve, descends between the two heads of gastrocnemius and then pierces the deep fascia to become superficial."
+   },
+   "sources": [
+    "=wp-medial-sural-cutaneous-nerve",
+    "els-medial-sural-cutaneous-nerve"
+   ]
+  },
+  {
+   "id": "f.bc_limb_skin.sural_nerve",
+   "about": "bc_limb_skin",
+   "kind": "relation",
+   "depth": "core",
+   "where": [
+    "cut_leg_upper"
+   ],
+   "text": {
+    "vi": "Nhánh nối mác của thần kinh mác chung hợp với thần kinh bì bắp chân trong tạo thành thần kinh bắp chân.",
+    "en": "The sural communicating branch of the common fibular nerve joins the medial sural cutaneous nerve to form the sural nerve."
+   },
+   "sources": [
+    "=wp-sural-nerve",
+    "=tma-common-fibular-nerve",
+    "els-medial-sural-cutaneous-nerve",
+    "=uams-nerves-lower-limb"
+   ]
+  },
+  {
+   "id": "f.bc_limb_skin.lateral_sural",
+   "about": "bc_limb_skin",
+   "kind": "relation",
+   "depth": "extra",
+   "where": [
+    "cut_leg_upper"
+   ],
+   "text": {
+    "vi": "Thần kinh bì bắp chân ngoài là nhánh của thần kinh mác chung; nó xuyên qua mạc nông cẳng chân để ra dưới da.",
+    "en": "The lateral sural cutaneous nerve is a branch of the common fibular nerve; it pierces the deep fascia of the leg to reach the skin."
+   },
+   "sources": [
+    "=wp-lateral-sural-cutaneous-nerve",
+    "els-lateral-sural-cutaneous-nerve",
+    "=tma-common-fibular-nerve"
+   ]
+  }
+ ],
+ "not_in": {},
+ "notes": [
+  "The level. y 0.33 m of the model, in the upper third of the tibia (0.71 of its length) and in the shafts of both bones as their own views draw them (the tibia's marrow cavity ends at 0.80 of its length, y 0.361; the fibula's at 0.86, y 0.367). A level through popliteus (y 0.340 to 0.465) and the tendons of sartorius, gracilis and semitendinosus (down to y 0.344 to 0.351) lies where the tibia is spongy inside and the knee's own parts begin (patellar ligament from y 0.370): it is left for the knee levels, after the soft tissue thread's release of the tendon sheets, which changes nothing below y 0.3705.",
+  "The three nerves of the skin of the calf. In the model the part of the common fibular nerve holds a thin branch that leaves the trunk between y 0.45 and 0.50, runs down over the lateral head of gastrocnemius and meets the medial sural cutaneous nerve at y 0.300, where the sural nerve begins: the sural communicating branch ('nhánh nối mác', as the nerve layer's own card of the sural nerve calls it). At y 0.33 the slice meets only this branch; the trunk winds round the neck of the fibula above (the model has it from y 0.39 upward). So the card of the common fibular nerve says that only the branch is met, and See inside on the common fibular nerve does not open this view (LIMBS, only_branch).",
+  "Under or over the fascia. Wikipedia (after Gray 1918): the medial sural cutaneous nerve 'descends between the two heads of the gastrocnemius muscle. Around the middle of the back of the leg, it pierces the deep fascia to become superficial.' Elsevier Complete Anatomy: it 'descends between the two heads of gastrocnemius muscle and pierces the deep fascia proximally in the leg to become cutaneous. Here it is joined at a variable level by the sural communicating branch of the common fibular nerve'. Both: between the two heads, then through the fascia; the level differs, so no card states it. Drawn: under the fascia in the groove between the two heads, where the model has it (view key 'open': its loose tissue reaches the fascia and no muscle is drawn over it); the union with the communicating branch lies 30 mm lower in the model. The small saphenous vein beside it is drawn under the skin (Wikipedia: 'a superficial vein, being subcutaneous', it 'passes between the heads of the gastrocnemius muscle' on its way to the popliteal vein). The lateral sural cutaneous nerve (Elsevier: 'passes over the popliteus muscle and the lateral head of the gastrocnemius muscle. It descends in the leg, piercing through the crural fascia of the leg to become cutaneous') and the communicating branch (Wikipedia: it 'crosses the lateral head of the gastrocnemius to the middle of the leg, and joins with the medial sural cutaneous nerve to form the sural nerve') are drawn under the skin; no source read here says at which height each passes the fascia, so the three cards say that the place relative to the fascia is approximate.",
+  "Whether the communicating branch leaves the common fibular nerve itself (Wikipedia, Common fibular nerve; TeachMeAnatomy) or its lateral sural cutaneous branch (Elsevier; Wikipedia, Lateral sural cutaneous nerve) differs; the app's nerve layer and the model have it as a branch of the common fibular nerve, of which the lateral sural cutaneous nerve is a branch too, and the fact is worded so.",
+  "The two heads of gastrocnemius. The muscle's model is cut in two pieces (lateral head 1317 mm2, medial head 2047 mm2) that touch along the midline of the calf. The cut draws each in its own sheath: the line midway between the two pieces, as wide as two sheaths (limb_cut.py, seams). The same rule shows the two heads at the middle of the leg, and at the upper third of the thigh the two parts in which adductor magnus's model is cut there (a strip that runs from the linea aspera at y 0.74 up and inward to y 0.82, in front of the main part); that card says only that the model is in two parts.",
+  "The great saphenous vein is met twice: the vein itself along the inner border of the tibia (6.8 mm2) and a tributary on the inner side of the calf (3.0 mm2), which the model has as part of the vein from y 0.27 up to where it joins at about y 0.41. The card says: the larger is the vein itself, the smaller a tributary. The saphenous nerve is met twice as well (the nerve beside the vein and a branch on the calf)."
+ ],
+ "measures": {
+  "about": "What the drawing of the upper leg follows beyond facts_research_8.json, 'measures' (tools/bone_tissue/limb_cut.py); real mm.",
+  "from_the_models": "As in the middle of the leg. Moved off the membrane or out from under the fascia: the deep fibular nerve 0.4, the anterior tibial artery 0.4, the saphenous nerve 1.3, the communicating branch 1.2, the great saphenous vein 1.2, the small saphenous vein 1.9 (the limit is 3 mm).",
+  "drawn_round_them": "As in the middle of the leg: fascia 1.0 mm, septa and the deep transverse fascia 0.5 mm. The pocket of loose tissue of the medial sural cutaneous nerve reaches the fascia.",
+  "bones": "Compact bone as in the bones' own views: tibia 4.8 mm, fibula 3.0 mm."
+ }
+}

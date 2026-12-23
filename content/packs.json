@@ -349,6 +349,10 @@
   {
    "id": "cut_thigh_upper",
    "url": "content/cut_thigh_upper/pack.json"
+  },
+  {
+   "id": "cut_leg_upper",
+   "url": "content/cut_leg_upper/pack.json"
   }
  ]
 }
