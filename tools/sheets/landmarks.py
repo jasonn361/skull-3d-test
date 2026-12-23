@@ -12,7 +12,8 @@ Names, sentences and depth are in sheet_parts.py (MARKS); where each place lies 
                        it belongs to
 The pin of each stands on the outer face. The insertions of the muscles that build.py cuts off where a sheet begins are painted
 anew too (CUT_ON; tools/soft_landmarks/attach_extra.json leads that tool to the same place), with the pin where the place is seen
-from outside (the end lies against the sheet: the middle of what is painted looks at the sheet, and its name showed from no side).
+from outside (the end lies against the sheet: the middle of what is painted looks at the sheet, and its name showed from no side);
+and the ends of the muscles that thigh.py and forearm.py move at the femur and the ulna, as tools/soft_landmarks paints them.
 Idempotent: the cards and marks it made (source TAG) are replaced; tools/soft_landmarks/build.py leaves them alone."""
 import importlib.util
 import json
@@ -24,10 +25,12 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', 'trunk_muscles')]
+sys.path[:0] = [HERE, os.path.join(HERE, '..', 'trunk_muscles'), os.path.join(HERE, '..', 'outward')]
 import arm  # noqa: E402
+import forearm  # noqa: E402
 import leg  # noqa: E402
 import quadriceps  # noqa: E402
+import thigh  # noqa: E402
 from content import fact_id, shared  # noqa: E402
 from sheet_parts import MARKS, PACK, PARTS  # noqa: E402
 from wrap import MM, grid_normals, unit  # noqa: E402
@@ -36,6 +39,7 @@ spec = importlib.util.spec_from_file_location('soft_landmarks_build', os.path.jo
 SL = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(SL)
 TAG = 'made by tools/sheets/landmarks.py'
+SL.target_points = (lambda known: lambda bone, mark: forearm.border(*mark) if isinstance(mark, tuple) else known(bone, mark))(SL.target_points)
 BANDS, LEAST = (3 * MM, 4 * MM, 5 * MM, 6.5 * MM, 8 * MM), 25.0            # how far round its bone an attachment is painted: the first that gives so many mm2
 EDGE = 5 * MM           # and how far from the end of a strap
 AT = {'superior_extensor_retinaculum': dict(attachment_fibula='start', attachment_tibia='end'), 'inferior_extensor_retinaculum': dict(attachment_calcaneus='start', attachment_tibia='end'),
@@ -47,6 +51,7 @@ COLOURS = (0, 1, 3, 2, 4, 10, 6, 5, 7)         # places of the palette, so that 
 SOFT_ENDS = {'origin': 'muscle.biceps_brachii_r', 'attachment_flexor_retinaculum': 'muscle.flexor_retinaculum_hand_r', 'attachment_inferior_extensor_retinaculum': 'muscle.inferior_extensor_retinaculum_r'}
 
 CUT_ON = {'upper_limb_muscles': {'muscle.palmaris_longus_r': 'muscle.palmar_aponeurosis_r'}, 'lower_limb_muscles': dict.fromkeys(quadriceps.HEADS, quadriceps.TENDON)}
+MOVED = {'lower_limb_muscles': thigh.AT_FEMUR, 'upper_limb_muscles': forearm.AT_ULNA}
 
 
 def dense(part, n=0):
@@ -257,11 +262,12 @@ def build(rid):
             p, n = pin(m, f['full'], limb.outer(pid, key)); mark['a'] = [[*p, *n]]; areas['marks'][one['id']] = mark; cards['cards'].append(one)
             pins['landmarks'].append({'id': one['id'], 'card': one['id'], 'part': part, 'kind': 'area', 'pos': 'G', 'source_label': TAG, 'p': p, 'n': n, 'lod_gap_mm': {'medium': 0.0, 'low': 0.0}})
             print(f'{pid:32} {key:42} {mark["mm2"]:7.1f} mm2   {one["names"]["vi"]} | {one["names"]["en"]}')
-    for part, sheet in CUT_ON[rid].items():
-        k = part[:-2] + '.insertion'; f, gap = SL.paint(rid, part, [(sheet, None)], [rid]); mark, _ = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
+    again = [(part, 'insertion', [(sheet, None)]) for part, sheet in CUT_ON[rid].items()] + [(part, end, forearm.fixed(part, SL.attachments(part[:-2], part, [])[0][end])) for part, end in MOVED.get(rid, {}).items()]
+    for part, end, on in again:
+        k = f'{part[:-2]}.{end}'; f, gap = SL.paint(rid, part, on, [rid]); mark, _ = SL.store(rid, part, f, areas['marks'][k]['c']); areas['marks'][k] = mark
         # (its pin too on the face that is seen: the end lies against the sheet, so the middle of what is painted looks at the sheet, and the name would show from no side)
         p, n = pin(limb.soft[part], f['full'], limb.free(part, f['full'] < 0)); mark['a'] = [[*p, *n]]
-        rec = next(l for l in pins['landmarks'] if l['id'] == k); rec['p'], rec['n'] = p, n; print(f'{k} {mark["mm2"]} mm2, {gap * 1000:.2f} mm from {sheet}, pin {[round(x * 1000) for x in p]} looks {n}')
+        rec = next(l for l in pins['landmarks'] if l['id'] == k); rec['p'], rec['n'] = p, n; print(f'{k} {mark["mm2"]} mm2, {gap * 1000:.2f} mm from {" + ".join(m if isinstance(m, str) else b for b, m in on)}, pin {[round(x * 1000) for x in p]} looks {n}')
     put_cards(); put_areas(); SL.write_landmarks(pins, f'{folder}/landmarks.json'); man['landmarks']['count'] = len(pins['landmarks']); SL.write_pretty(man, f'{folder}/manifest.json')
 
 

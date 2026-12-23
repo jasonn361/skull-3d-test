@@ -1,4 +1,4 @@
-# Retinacula and aponeuroses of the arm and the leg, and the quadriceps tendon
+# Retinacula and aponeuroses of the arm and the leg, the quadriceps tendon, and muscles put back to their bones
 
 Ten tendon sheets that Z-Anatomy lacks, laid over the app's own bones, tendons, ligaments, nerves and vessels, and the
 common tendon of the four quadriceps muscles, which it lacks too. They are parts of the muscle layer (with `_r` in the
@@ -27,6 +27,9 @@ models; the left side is mirrored by the app):
 | `content.py` | writes the packs, the shared files, the Latin names and what holds each sheet in the Plays (`HELD`) |
 | `landmarks.py` | paints the landmarks and writes their cards |
 | `palm_piece.npz` | the lower end of the palmaris longus, cut off by `build.py`: the middle of the palmar aponeurosis |
+| `thigh.py` | the vastus medialis back to the linea aspera and the adductors behind it, with the deep femoral vessels between them |
+| `forearm.py` | extensor and flexor carpi ulnaris out of the ulna and at its back border, the anconeus beside them |
+| `reshape.py` | what both use to change a muscle's shape: bent by a map, wrinkles and folds taken out, thinned again |
 | `quadriceps.py` | the quadriceps tendon and the new lower ends of the four muscles; its measures and their sources stand at the top |
 | `quadriceps.npz` | the front of the rectus femoris and the outer face of the vastus intermedius as the whole muscles had them (the tendon lies there): kept by the first run of `build.py leg` for a second run on muscles that are cut |
 
@@ -37,6 +40,7 @@ Run it after any rebuild of the muscles, ligaments, nerves or vessels of the arm
 the packs from their own tables and drop these parts. The models go first, one limb at a time:
 
 ```
+python3 -I tools/tendons/apply.py lower_limb_muscles --only semimembranosus,semitendinosus,gracilis,vastus_intermedius      # their tendon marks (once)
 python3 -I tools/sheets/build.py arm              # needs numpy, scipy, trimesh, embreex, shapely, manifold3d, mapbox_earcut
 python3 -I tools/sheets/build.py leg
 python3 tools/sheets/content.py
@@ -57,6 +61,28 @@ names; in the order of a set the shading differed by up to 3 % from run to run).
 Checks: `tools/outward/turn.py REGION --check` (0 for the muscles, nerves and vessels of both limbs),
 `tools/relations/check.mjs`, `tools/layer_check.py`, `tools/caps/check.mjs`, `tools/soft_landmarks/attach_names.py`, and
 `tests/motion_attach.mjs`, `motion_clip.mjs`, `motion_visible.mjs`, `layers_move.mjs` for the Plays.
+
+## Muscles that the source has in the wrong place at a bone
+
+The cross-sections showed them (2026-12-23); the textbooks and the measures stand at the top of `thigh.py` and `forearm.py`.
+`build.py` does these first, before the sheets are laid, and leaves a model alone that has them already:
+
+- **Thigh**: the vastus medialis stopped half way round the inner side of the femur, and pectineus and the adductors ended
+  on the bare bone in front of the linea aspera. They are turned round the shaft, near the bone only: the outer faces, those
+  one sees, stay. What runs between them goes along, every cross-section of a vessel as a whole.
+- **Forearm**: the ulnar head of extensor carpi ulnaris ran down inside the ulna. It lies behind the bone now, in the hollow
+  that the humeral head leaves for it, and both go over into one tendon to metacarpal V. Flexor carpi ulnaris reaches the
+  back border, and nothing lies over that border any more.
+
+`landmarks.py` paints the ends of these muscles at the bone anew (`AT_FEMUR`, `AT_ULNA`). The back border of the ulna is a
+table in `forearm.py` (the ridge of the bone itself): the area `ulna.posterior_border` of 10.4.2 lies beside it.
+To change such a shape start from the models without the correction. Sharp folds show as ink lines in the app
+(`js/inner-lines.js`: over 76 degrees and 25 mm long): `reshape.unfolded` takes them out.
+Where flesh is drawn out over a bone (`thigh.Flap`), look at it close up, alone with the bone: slips and notches of the source's
+edge become long folds, its tendon mark becomes patches, and its small triangles become slivers that lean to all sides. So the
+edge is laid on its line height by height, the thin part gets the face of the string, the mark is worked out anew from the
+distance to the line, and `reshape.flipped` joins the points to rounder triangles there. Never flip a belly's triangles: its
+fibres are drawn by their edges.
 
 ## Rules
 

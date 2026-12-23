@@ -25,8 +25,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'trunk_muscles'), os.path.join(ROOT, 'tools', 'outward')]
 import arm  # noqa: E402
 import finish  # noqa: E402
+import forearm  # noqa: E402
 import leg  # noqa: E402
 import quadriceps  # noqa: E402
+import thigh  # noqa: E402
 import turn  # noqa: E402
 from sheet_parts import PARTS  # noqa: E402
 from intersections import field_of_mark, parts_of, read_glb, region_area_mm2, region_from_field, write_glb  # noqa: E402
@@ -66,7 +68,8 @@ NEXT = dict(gap=.1 * MM, below=1.2 * MM, deep=1.5 * MM, soft=3 * MM)      # a ve
 PALM_BOX = dict(lo=(-.295, .762, .03), hi=(-.235, .842, .075), n=(0, 0, 1))
 THEN = {'arm': [(m(0, 'lumbricals_hand', 'flexor_digitorum_superficialis', 'flexor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_digiti_minimi_brevis_hand', 'abductor_digiti_minimi_hand', 'opponens_digiti_minimi'), front, PALM_BOX, {PALM: dict(gap=.05 * MM, below=2 * MM, deep=2 * MM, soft=2.5 * MM, bell=0)}),
                 ((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
-                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)})],
+                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)}),
+                ((forearm.FCU,), around, forearm.INNER_BACK, {'nerve.medial_cutaneous_forearm_r': dict(CLEAR, deep=2 * MM)})],
         'leg': [((*STRAPS, 'nerve.sural_r', 'nerve.superficial_fibular_r'), around, ANKLE_ROUND, {BACK_VEINS: NEXT, 'artery.fibular_r': NEXT})]}
 
 
@@ -285,8 +288,10 @@ def blank(V, F, cut=None):
 def build(limb):
     region, mod = LIMBS[limb]; folder = os.path.join(ROOT, 'models', f'{region}_muscles'); marks = {k: Marks(os.path.join(ROOT, 'models', f'{region}_{k}')) for k in LAYERS}; L = {lv: Level(region, lv, marks) for lv in LEVELS}
     kept = dict(np.load(PIECE)) if os.path.exists(PIECE) else {}; P = {}; mine = set(mod.SHAPES)
+    if limb == 'leg':
+        thigh.correct(L, marks['muscles'], shift)
     if limb == 'arm':
-        full = L['full'].shapes(); moves = {pid: f for pid in arm.COURSE if (f := arm.course(full, pid))}
+        forearm.correct(L, marks['muscles']); full = L['full'].shapes(); moves = {pid: f for pid in arm.COURSE if (f := arm.course(full, pid))}
         for lv in LEVELS:
             X = L[lv].files['muscles']
             for pid, f in moves.items():
@@ -312,7 +317,8 @@ def build(limb):
             for on, h in ons.items():
                 L[lv].ride(on, [face], **h)
         ids = sorted(x for x in X['new'] if x in mine or x in CUT)      # (in one order: the shading draws its angles from one row of numbers, and a set of names has another order in every run)
-        turn.bake(X['parts'], ids, f'{region}_muscles', lv)
+        for some in (ids, sorted(X['new'] & {*thigh.BEHIND, *forearm.AT_ULNA})):
+            turn.bake(X['parts'], some, f'{region}_muscles', lv)
         for x, old in X.get('shade', {}).items():
             keep_normals(X['parts'][x], old)
         for x in ids:
