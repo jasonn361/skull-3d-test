@@ -2882,17 +2882,28 @@ export const CHECKS = [
             buttons[ 0 ]?.click(); await wait( 900 );
             for ( let i = 0; i < 50 && still(); i ++ ) await wait( 100 );
             const moved = ! still();
+            // (2026-12-23) one that starts away from rest (the bent knee is straightened) goes there first, not in one jump
+            const starts = Object.values( d.joints ).filter( ( x ) => ( x.card === cid || x.cards?.includes( cid ) ) && x.bones.includes( e.part ) ).flatMap( ( x ) => x.motions || [] ).filter( ( m ) => d.motions[ m ].from ).map( ( m ) => d.motions[ m ].kind );
+            const away = buttons.slice( 1 ).find( ( b ) => starts.includes( b.dataset.kind ) ), leads = [];
+            if ( away ) {
+              const { MuscleMotion } = await import( performance.getEntriesByType( 'resource' ).map( ( x ) => x.name ).find( ( n ) => n.includes( 'muscle_motion.js' ) ) ), set = MuscleMotion.prototype.set;
+              MuscleMotion.prototype.set = function () { leads.push( this.lead ); return set.apply( this, arguments ); };
+              away.click();
+              for ( let i = 0; i < 100 && leads.length < 2; i ++ ) await wait( 50 );
+              MuscleMotion.prototype.set = set;
+            }
             const text = box?.innerText || '';
             v.select( null ); await wait( 300 );
             // (at rest and not spread: the part's own place, whatever the spread had done before the movement)
             const back = [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ].every( ( x, i ) => Math.abs( x - moving.mesh.matrix.elements[ i ] ) < 1e-12 );
-            return { id: e.id, buttons: buttons.length, moved, back, text, now: [ ...moving.mesh.matrix.elements ].map( ( x ) => + x.toFixed( 4 ) ).join( ' ' ), sel: v.selected };
+            return { id: e.id, buttons: buttons.length, moved, away: away?.dataset.kind, lead: leads[ 0 ], back, text, now: [ ...moving.mesh.matrix.elements ].map( ( x ) => + x.toFixed( 4 ) ).join( ' ' ), sel: v.selected };
           }
           return null;
         } );
         if ( card ) {
           t.ok( card.buttons > 0, id + ': the card of ' + card.id + ' lists its movements (' + card.buttons + ')' );
           t.ok( card.moved, id + ': a movement button moves the model' );
+          if ( card.away ) t.ok( card.lead < 0.5, id + ': ' + card.away + ' starts away from rest and goes there first', card.id + ': ' + card.lead );
           t.ok( card.back, id + ': closing the selection puts the model back at rest', card.id + ' ' + card.now + ' sel ' + card.sel );
           t.ok( ! /[A-Za-z]{4,} of the|joint_/.test( card.text ), id + ': the movements block is in the page language', card.text.slice( 0, 120 ) );
         }

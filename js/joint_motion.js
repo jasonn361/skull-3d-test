@@ -10,7 +10,7 @@ import { MuscleDrape } from './muscle_drape.js';
 import { getLang, t, textIn } from './i18n.js';
 import * as THREE from 'three';
 
-const PERIOD_MS = 2600;
+const PERIOD_MS = 2600, LEAD_MS = 900; // (as in js/motion_ui.js)
 const URL_ = new URL( '../content/joints.json', import.meta.url ).href;
 
 function element( tag, className, text ) {
@@ -169,10 +169,23 @@ export function mountJointMotion( viewer, app ) {
       const key = cardId + '|' + entry.part + '|' + kind;
       if ( current === kind && raf ) { pause(); return; }
       if ( raf ) { cancelAnimationFrame( raf ); raf = 0; }
-      const m = start( key, groups.get( kind ) );
+      const fresh = ! motion || playing !== key, m = start( key, groups.get( kind ) );
       current = kind;
-      const t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
+      // (2026-12-23) one that starts away from rest (the bent knee is straightened) goes there first, not in one jump, as the
+      // muscles' Plays do (js/motion_ui.js)
+      if ( fresh && m.motions.some( ( x ) => x.from ) ) m.lead = 0;
+      let led = null;
+      let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
       const step = ( now ) => {
+        if ( m.lead < 1 ) {
+          led ??= now - ( 0.5 - Math.sin( Math.asin( 1 - 2 * m.lead ) / 3 ) ) * LEAD_MS; // (paused half way there: on from there)
+          const q = Math.min( 1, ( now - led ) / LEAD_MS );
+          m.lead = q * q * ( 3 - 2 * q );
+          m.set( 0 );
+          range.value = '0'; t0 = now;
+          raf = requestAnimationFrame( step );
+          return;
+        }
         const k = ( ( now - t0 ) % PERIOD_MS ) / PERIOD_MS;
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k );
         m.set( u );
@@ -199,7 +212,9 @@ export function mountJointMotion( viewer, app ) {
     range.addEventListener( 'input', () => {
       if ( ! current ) current = groups.keys().next().value;
       pause();
-      start( cardId + '|' + entry.part + '|' + current, groups.get( current ) ).set( + range.value );
+      const m = start( cardId + '|' + entry.part + '|' + current, groups.get( current ) );
+      m.lead = 1;
+      m.set( + range.value );
       mark();
     } );
     box.append( list, range );

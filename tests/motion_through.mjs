@@ -1,7 +1,7 @@
 // Muscles that show through others while something moves (2026-12-23): in the full action of each Play the muscles are drawn from six
 // sides, every part in a colour of its own, and holes are looked for in the picture of each muscle through which others are seen: deeper
 // ones that have come through (the latissimus dorsi through the trapezius as the arm rose, the sternocleidomastoid through the platysma
-// as the head bent). What shows like that at rest does not count.
+// as the head bent). What shows like that at rest, from any side, does not count.
 // usage: NODE_PATH=$(npm root -g) node tests/motion_through.mjs URL_WITH_?section=ID [ids...]
 //   JOINTS=1  the joints' own movement buttons (ids: movements) instead of the muscles' Plays; all those the view's own bones have
 //   MOST=2.5  FAIL from this many square centimetres on, of one muscle through another, seen from one side
@@ -40,7 +40,9 @@ const all = await p.evaluate(async (JOINTS) => {
       for (let i = 0; i < w * h; i++) if (!seen[i]) { const a = at(i); if (a && a !== k) out.set(a + '>' + k, (out.get(a + '>' + k) || 0) + 1); } }
     return out; };
   const SIDES = { front: [0, 0, 1], back: [0, 0, -1], right: [-1, 0, 0.15], left: [1, 0, 0.15], 'back right': [-0.8, 0.1, -0.6], 'front right': [-0.8, 0.1, 0.6] };
-  let rest = null; const atRest = () => { rest ||= Object.fromEntries(Object.entries(SIDES).map(([n, s]) => [n, spots(s)])); };
+  // what is seen through a muscle's own gaps at rest, from whichever of 26 sides the most: a foot that is only carried along shows the short
+  // extensor of the toes between the tendons of the long one from another side than before
+  let rest = null; const atRest = () => { if (rest) return; rest = new Map(); for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 0, 1]) if (x || y || z) for (const [k, c] of spots([x || 0.01, y, z || 0.01])) rest.set(k, Math.max(c, rest.get(k) || 0)); };
   window.__go = async (id, end) => {
     if (JOINTS) { app.joints.stop(); await wait(50); atRest(); app.joints.hold([id], end); }
     else {
@@ -50,7 +52,7 @@ const all = await p.evaluate(async (JOINTS) => {
     return true; };
   window.__through = () => {
     const list = [];
-    for (const [n, s] of Object.entries(SIDES)) for (const [k, c] of spots(s)) { const more = (c - (rest[n].get(k) || 0)) * cm2, [a, o] = k.split('>').map(i => parts[i - 1][0]); if (more > 0.1 && a.startsWith('muscle.') && o.startsWith('muscle.')) list.push([a.slice(7), o.slice(7), n, +more.toFixed(1)]); }
+    for (const [n, s] of Object.entries(SIDES)) for (const [k, c] of spots(s)) { const more = (c - (rest.get(k) || 0)) * cm2, [a, o] = k.split('>').map(i => parts[i - 1][0]); if (more > 0.1 && a.startsWith('muscle.') && o.startsWith('muscle.')) list.push([a.slice(7), o.slice(7), n, +more.toFixed(1)]); }
     if (JOINTS) app.joints.stop(); return list.sort((x, y) => y[3] - x[3]); };
   if (!JOINTS) return [...v.parts.keys()].filter(k => k.startsWith('muscle.'));
   app.joints.load(); for (let i = 0; i < 300 && !app.joints.data; i++) await wait(100);

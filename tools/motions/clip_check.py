@@ -10,7 +10,7 @@ a pair fails when its depth grows more than TOL past its depth at rest.
 
 usage: python3 tools/motions/clip_check.py [layer ...] [--muscle ID,ID]    last line: "CLIP CHECK: PASS|FAIL"
        python3 tools/motions/clip_check.py --joints [ID ...]    (2026-12-23) the joints' own movements, the buttons on the
-           joints' cards (content/joints.json), each with what goes along with it; all of them take about N minutes
+           joints' cards (content/joints.json), each with what goes along with it; all 333 take about a quarter of an hour
 """
 import json, sys, os, logging, multiprocessing, re
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')   # (small matrices: more threads only wait for one another)
