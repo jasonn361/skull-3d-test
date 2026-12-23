@@ -53,11 +53,17 @@ export function mountJointMotion( viewer, app ) {
     fetch( URL_, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( d ) => {
       if ( ! d ) return;
       data = d;
-      // the muscles of the view, where it has them (their motion ids are this file's)
-      const url = app.section?.motionsUrl;
-      const done = () => then?.();
-      if ( url ) fetch( url, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).then( ( m ) => { if ( m?.muscles ) data.muscles = m.muscles; done(); } ).catch( done );
-      else done();
+      // the muscles of the view, where it has them (their motion ids are this file's). A view of several soft layers or
+      // regions has a file for each of them (js/mix.js; the skull's own muscles come in two, the head's and the neck's):
+      // all of them, as js/motion_ui.js takes them, a later file's entry for a muscle over an earlier one's.
+      // (2026-12-22: the list was asked for as one address, which there is not, so in those views a joint moved its
+      // bones and no muscle shortened or was stretched)
+      const urls = [].concat( app.section?.motionsUrl || [] );
+      Promise.all( urls.map( ( u ) => fetch( u, { cache: 'no-cache' } ).then( ( r ) => ( r.ok ? r.json() : null ) ).catch( () => null ) ) ).then( ( list ) => {
+        const muscles = Object.assign( {}, ...list.map( ( m ) => m?.muscles ) );
+        if ( Object.keys( muscles ).length ) data.muscles = muscles;
+        then?.();
+      } );
     } ).catch( () => {} );
   };
 
