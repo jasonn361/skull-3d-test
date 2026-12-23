@@ -1,7 +1,8 @@
 """Step 2: nerve centre lines -> tubes, written as tools/muscles' raw.npz so the shared steps (decimate, bake, GLBs,
 checks) run on them unchanged (run_all.sh reuses WORK/raw.npz unless FORCE_EXTRACT is set).
 
-1. Paths: Z-Anatomy's own centre lines (tools/nerves/dump_za.py). In a region with a routes_<region>.py here, every
+1. Paths: Z-Anatomy's own centre lines (tools/nerves/dump_za.py), the arm's with the wrist set right
+   (tools/vessels/wrist.py). In a region with a routes_<region>.py here, every
    nerve then runs in the layer the textbook gives it: a stretch Z-Anatomy has in another layer is led along its
    textbook course, and every line is moved, no further than needed, out of the bones, the muscles it only passes and the
    other nerves (tools/vessels/planes.py, the same tool the vessels use; raw_report.json "_moved" lists what was moved).
@@ -114,6 +115,9 @@ def takes(piece, obj, k):
 MOVED = {}
 sys.path.insert(0, os.path.join(HERE, '..', 'vessels'))
 import clear, planes  # noqa: E402,E401
+if REGION == 'upper_limb':
+    import wrist
+    wrist.lines(za)                              # (the source's hand stands beside its place)
 if os.path.exists(planes.routes_path(REGION)):   # (the measured sizes first, so that the tube that is drawn finds its place)
     pieces = [n for _, ps in PARTS for n in ps]
     for name in clear.objects_of(PARTS):

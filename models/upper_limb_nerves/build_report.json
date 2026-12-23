@@ -18,55 +18,55 @@
  "levels": {
   "low": {
    "file": "models/upper_limb_nerves/nerves_low.glb",
-   "triangles": 13980,
-   "vertices": 7206,
-   "bytes": 546860,
+   "triangles": 13974,
+   "vertices": 7203,
+   "bytes": 546644,
    "bbox": {
     "min": [
-     -0.331309,
-     0.706345,
-     -0.108108
+     -0.336613,
+     0.704762,
+     -0.108046
     ],
     "max": [
-     -0.013103,
-     1.504746,
-     0.092185
+     -0.013096,
+     1.504799,
+     0.094193
     ]
    }
   },
   "medium": {
    "file": "models/upper_limb_nerves/nerves_medium.glb",
-   "triangles": 39988,
-   "vertices": 20210,
-   "bytes": 1483248,
+   "triangles": 39990,
+   "vertices": 20211,
+   "bytes": 1483316,
    "bbox": {
     "min": [
-     -0.33126,
-     0.706358,
+     -0.336582,
+     0.704744,
      -0.108109
     ],
     "max": [
-     -0.013125,
+     -0.013126,
      1.504802,
-     0.092193
+     0.094221
     ]
    }
   },
   "full": {
    "file": "models/upper_limb_nerves/nerves_full.glb",
-   "triangles": 80000,
-   "vertices": 40216,
-   "bytes": 2923764,
+   "triangles": 79700,
+   "vertices": 40066,
+   "bytes": 2912956,
    "bbox": {
     "min": [
-     -0.331278,
-     0.706342,
+     -0.336578,
+     0.704742,
      -0.108109
     ],
     "max": [
-     -0.013125,
+     -0.013126,
      1.504802,
-     0.092192
+     0.09422
     ]
    }
   }
@@ -94,13 +94,13 @@
      -0.035016
     ],
     "max": [
-     -0.013125,
+     -0.013126,
      1.504802,
      0.000827
     ]
    },
    "center": [
-    -0.029754,
+    -0.029755,
     1.468319,
     -0.017094
    ]
@@ -113,12 +113,12 @@
     "Posterior division of superior trunk of brachial plexus.r"
    ],
    "triangles": {
-    "low": 478,
+    "low": 476,
     "medium": 580,
     "full": 580
    },
    "vertices": {
-    "low": 245,
+    "low": 244,
     "medium": 296,
     "full": 296
    },
@@ -148,12 +148,12 @@
     "Posterior division of middle trunk of brachial plexus.r"
    ],
    "triangles": {
-    "low": 444,
+    "low": 442,
     "medium": 500,
     "full": 500
    },
    "vertices": {
-    "low": 228,
+    "low": 227,
     "medium": 256,
     "full": 256
    },
@@ -183,12 +183,12 @@
     "Posterior division of inferior trunk of brachial plexus.r"
    ],
    "triangles": {
-    "low": 408,
+    "low": 406,
     "medium": 480,
     "full": 480
    },
    "vertices": {
-    "low": 210,
+    "low": 209,
     "medium": 246,
     "full": 246
    },
@@ -282,12 +282,12 @@
     "Posterior cord of brachial plexus.r"
    ],
    "triangles": {
-    "low": 226,
+    "low": 224,
     "medium": 240,
     "full": 240
    },
    "vertices": {
-    "low": 115,
+    "low": 114,
     "medium": 122,
     "full": 122
    },
@@ -315,31 +315,31 @@
     "Dorsal scapular nerve.r"
    ],
    "triangles": {
-    "low": 368,
-    "medium": 1178,
-    "full": 2040
+    "low": 366,
+    "medium": 1174,
+    "full": 1960
    },
    "vertices": {
-    "low": 186,
-    "medium": 591,
-    "full": 1022
+    "low": 185,
+    "medium": 589,
+    "full": 982
    },
    "bbox": {
     "min": [
-     -0.058495,
-     1.304182,
+     -0.058316,
+     1.304181,
      -0.108109
     ],
     "max": [
-     -0.025787,
-     1.484952,
-     -0.008356
+     -0.025809,
+     1.484996,
+     -0.008362
     ]
    },
    "center": [
-    -0.042141,
-    1.394567,
-    -0.058233
+    -0.042062,
+    1.394589,
+    -0.058235
    ]
   },
   {
@@ -348,13 +348,13 @@
     "Long thoracic nerve.r"
    ],
    "triangles": {
-    "low": 546,
-    "medium": 1748,
+    "low": 544,
+    "medium": 1744,
     "full": 3360
    },
    "vertices": {
-    "low": 279,
-    "medium": 880,
+    "low": 278,
+    "medium": 878,
     "full": 1686
    },
    "bbox": {
@@ -381,12 +381,12 @@
     "Subclavian nerve.r"
    ],
    "triangles": {
-    "low": 186,
+    "low": 184,
     "medium": 460,
     "full": 460
    },
    "vertices": {
-    "low": 95,
+    "low": 94,
     "medium": 232,
     "full": 232
    },
@@ -414,31 +414,31 @@
     "Suprascapular nerve.r"
    ],
    "triangles": {
-    "low": 488,
-    "medium": 1564,
-    "full": 2800
+    "low": 486,
+    "medium": 1560,
+    "full": 2780
    },
    "vertices": {
-    "low": 254,
-    "medium": 792,
-    "full": 1410
+    "low": 253,
+    "medium": 790,
+    "full": 1400
    },
    "bbox": {
     "min": [
-     -0.142058,
+     -0.142157,
      1.315776,
      -0.090396
     ],
     "max": [
-     -0.053909,
-     1.436109,
-     -0.009347
+     -0.053913,
+     1.436108,
+     -0.009342
     ]
    },
    "center": [
-    -0.097984,
+    -0.098035,
     1.375942,
-    -0.049871
+    -0.049869
    ]
   },
   {
@@ -448,12 +448,12 @@
    ],
    "triangles": {
     "low": 710,
-    "medium": 2276,
+    "medium": 2272,
     "full": 3600
    },
    "vertices": {
     "low": 365,
-    "medium": 1148,
+    "medium": 1146,
     "full": 1810
    },
    "bbox": {
@@ -513,31 +513,31 @@
     "Superior subscapular nerve.r"
    ],
    "triangles": {
-    "low": 286,
-    "medium": 660,
-    "full": 660
+    "low": 292,
+    "medium": 680,
+    "full": 680
    },
    "vertices": {
-    "low": 145,
-    "medium": 332,
-    "full": 332
+    "low": 148,
+    "medium": 342,
+    "full": 342
    },
    "bbox": {
     "min": [
      -0.117743,
-     1.356609,
-     -0.084957
+     1.35478,
+     -0.086478
     ],
     "max": [
-     -0.088741,
+     -0.086033,
      1.396868,
      -0.009624
     ]
    },
    "center": [
-    -0.103242,
-    1.376739,
-    -0.047291
+    -0.101888,
+    1.375824,
+    -0.048051
    ]
   },
   {
@@ -579,13 +579,13 @@
     "Thoracodorsal nerve.r"
    ],
    "triangles": {
-    "low": 492,
-    "medium": 1576,
+    "low": 490,
+    "medium": 1572,
     "full": 3300
    },
    "vertices": {
-    "low": 252,
-    "medium": 794,
+    "low": 251,
+    "medium": 792,
     "full": 1656
    },
    "bbox": {
@@ -614,30 +614,30 @@
    ],
    "triangles": {
     "low": 838,
-    "medium": 2686,
-    "full": 3980
+    "medium": 2682,
+    "full": 3780
    },
    "vertices": {
     "low": 423,
-    "medium": 1347,
-    "full": 1994
+    "medium": 1345,
+    "full": 1894
    },
    "bbox": {
     "min": [
-     -0.286596,
-     0.864957,
+     -0.290095,
+     0.863847,
      -0.02965
     ],
     "max": [
      -0.134309,
      1.374353,
-     0.02609
+     0.028188
     ]
    },
    "center": [
-    -0.210453,
-    1.119655,
-    -0.00178
+    -0.212202,
+    1.1191,
+    -0.000731
    ]
   },
   {
@@ -654,31 +654,31 @@
     "Proper palmar digital branches of median nerve.r"
    ],
    "triangles": {
-    "low": 1798,
-    "medium": 5762,
-    "full": 12540
+    "low": 1800,
+    "medium": 5764,
+    "full": 12380
    },
    "vertices": {
-    "low": 939,
-    "medium": 2921,
-    "full": 6310
+    "low": 940,
+    "medium": 2922,
+    "full": 6230
    },
    "bbox": {
     "min": [
-     -0.331278,
-     0.706342,
-     -0.028091
+     -0.336578,
+     0.704742,
+     -0.028131
     ],
     "max": [
      -0.12692,
      1.374084,
-     0.09112
+     0.09422
     ]
    },
    "center": [
-    -0.229099,
-    1.040213,
-    0.031515
+    -0.231749,
+    1.039413,
+    0.033045
    ]
   },
   {
@@ -695,31 +695,31 @@
     "Proper palmar digital branches of ulnar nerve.r"
    ],
    "triangles": {
-    "low": 1664,
-    "medium": 5332,
-    "full": 10760
+    "low": 1672,
+    "medium": 5350,
+    "full": 10660
    },
    "vertices": {
-    "low": 864,
-    "medium": 2698,
-    "full": 5412
+    "low": 868,
+    "medium": 2707,
+    "full": 5362
    },
    "bbox": {
     "min": [
-     -0.285268,
-     0.716825,
-     -0.046335
+     -0.290243,
+     0.715225,
+     -0.046377
     ],
     "max": [
      -0.126963,
      1.369047,
-     0.090589
+     0.093689
     ]
    },
    "center": [
-    -0.206115,
-    1.042936,
-    0.022127
+    -0.208603,
+    1.042136,
+    0.023656
    ]
   },
   {
@@ -735,31 +735,31 @@
     "Posterior interosseous nerve of forearm.r"
    ],
    "triangles": {
-    "low": 1686,
+    "low": 1688,
     "medium": 5402,
-    "full": 20040
+    "full": 20300
    },
    "vertices": {
-    "low": 885,
+    "low": 886,
     "medium": 2743,
-    "full": 10062
+    "full": 10192
    },
    "bbox": {
     "min": [
-     -0.33077,
-     0.726945,
+     -0.33607,
+     0.725345,
      -0.064098
     ],
     "max": [
      -0.13016,
      1.372678,
-     0.062719
+     0.065819
     ]
    },
    "center": [
-    -0.230465,
-    1.049811,
-    -0.00069
+    -0.233115,
+    1.049011,
+    0.00086
    ]
   },
   {
@@ -770,13 +770,13 @@
     "Superior lateral brachial cutaneous nerve.r"
    ],
    "triangles": {
-    "low": 458,
-    "medium": 1470,
+    "low": 456,
+    "medium": 1466,
     "full": 2420
    },
    "vertices": {
-    "low": 235,
-    "medium": 741,
+    "low": 234,
+    "medium": 739,
     "full": 1216
    },
    "bbox": {
@@ -803,13 +803,13 @@
     "Medial brachial cutaneous nerve.r"
    ],
    "triangles": {
-    "low": 390,
-    "medium": 1248,
+    "low": 388,
+    "medium": 1244,
     "full": 1680
    },
    "vertices": {
-    "low": 197,
-    "medium": 626,
+    "low": 196,
+    "medium": 624,
     "full": 842
    },
    "bbox": {
@@ -838,14 +838,14 @@
     "Posterior branch of medial antebrachial cutaneous nerve.r"
    ],
    "triangles": {
-    "low": 764,
-    "medium": 2446,
-    "full": 6180
+    "low": 762,
+    "medium": 2440,
+    "full": 6160
    },
    "vertices": {
-    "low": 388,
-    "medium": 1229,
-    "full": 3096
+    "low": 387,
+    "medium": 1226,
+    "full": 3086
    },
    "bbox": {
     "min": [

@@ -43,7 +43,9 @@ leg.py: which Z-Anatomy objects make each part ("Obj", "Obj#0,1" = its lines 0 a
 Arm and trunk: the same steps with REGION=upper_limb / thorax, `build_content.py arm|trunk`, `landmarks.py
 upper_limb_nerves|thorax_nerves`, `soft_questions/build.py upper_limb_nerves|thorax_nerves`.
 - arm: data_arm.py, arm.py, routes_arm.py (the courses, neck to finger tips, and what Z-Anatomy lacks: lateral and medial
-  cord, the median nerve's two roots, the long thoracic nerve's root from C7). Traps in the source: the roots run behind
+  cord, the median nerve's two roots, the long thoracic nerve's root from C7). The source's hand stands too far toward the
+  little finger: tools/vessels/wrist.py takes its lines along to where tools/wrist has set our bones and tendons; the way
+  points are places of our own model. Traps in the source: the roots run behind
   scalenus medius; the posterior division of the inferior trunk goes to the lateral cord; the median and the ulnar nerve run
   inside coracobrachialis and biceps; the radial nerve gives its triceps branches at the elbow and the posterior cutaneous
   nerve of the forearm starts there, too; the anterior interosseous nerve starts above pronator teres; the ulnar nerve runs

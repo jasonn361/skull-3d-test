@@ -6,7 +6,7 @@ over and under), BESIDE and ROWS (relations the check measures), EXCEPT (what th
 The relations: VTT pages 355 to 359 (13.2.10 "Thần kinh chi trên"); Y Hà Nội, "Thần kinh chi trên" (testyhoc.vn); where
 those two are silent, the nerve's own sources in data_arm.py. The way points were read off cross sections of this model
 with its bones, muscles, ligaments and the source's arteries and veins: for the plexus cut square to the axillary artery,
-elsewhere level.
+elsewhere level. (Those of the wrist and the hand went along when tools/wrist set the hand right on the forearm.)
 
 Z-Anatomy has the roots, the three trunks and their six divisions, the posterior cord and every branch, but it runs the
 roots behind scalenus medius, lets the lateral and the medial cord shrink to a point behind the clavicle, starts the median
@@ -27,7 +27,7 @@ FORK = (-.2390, 1.1000, -.0222)                                                 
 SKIN = (-.1800, 1.1650, -.0165)                                                                    # where the medial cutaneous nerve of the forearm divides, under the skin
 PECT = (-.1112, 1.3770, .0190)                                                                     # where the lateral pectoral nerve divides, behind pectoralis major
 OUT_SUP = (-.2440, 1.0280, -.0335)                                                                 # its deep branch leaves supinator
-PISI = (-.2493, .8460, .0340)                                                                      # where the ulnar nerve divides, beside the pisiform
+PISI = (-.2576, .8472, .0397)                                                                      # where the ulnar nerve divides, on the thumb side of the pisiform, in front of the flexor retinaculum
 
 ROUTES = {
     # ---------------------------------------------------------------- roots and trunks
@@ -145,7 +145,7 @@ ROUTES = {
     'Lateral antebrachial cutaneous nerve.r#0': {'on': {'start': ('Musculocutaneous nerve.r#0', (-.2302, 1.1050, -.0130))}, 'way': [
         'start', (-.2302, 1.1050, -.0130), (-.2310, 1.0950, -.0105), (-.2335, 1.0850, -.0065), (-.2410, 1.0750, -.0008), (-.2488, 1.0650, .0055)]},
     'Lateral antebrachial cutaneous nerve.r#0+': {'way': [
-        (-.2740, .9550, .0010), (-.2768, .9350, .0040), (-.2790, .9150, .0085), (-.2815, .8950, .0140), (-.2845, .8780, .0200), (-.2865, .8650, .0260), 'end']},
+        (-.2740, .9550, .0010), (-.2768, .9350, .0040), (-.2790, .9150, .0085), (-.2815, .8950, .0140), (-.2860, .8775, .0209), (-.2900, .8639, .0281), 'end']},
     # ---------------------------------------------------------------- median nerve
     # its two roots meet lateral to the axillary artery; it runs down lateral to the brachial artery, crosses in front of it
     # near the insertion of coracobrachialis and goes on medial to it to the bend of the elbow, behind the bicipital
@@ -159,8 +159,8 @@ ROUTES = {
     # of the tendons through the carpal tunnel. Z-Anatomy runs it inside the muscle and its tendons
     'Median nerve.r#1+': {'way': [
         (-.2262, .9850, .0037), (-.2310, .9700, .0078), (-.2375, .9560, .0118), (-.2440, .9430, .0140), (-.2505, .9310, .0130), (-.2560, .9200, .0133), (-.2585, .9100, .0170), (-.2580, .9000, .0210),
-        (-.2578, .8890, .0243), (-.2588, .8780, .0275),
-        (-.2605, .8680, .0300), (-.2622, .8610, .0316), (-.2640, .8540, .0332), (-.2648, .8480, .0342), (-.2648, .8420, .0350), (-.2635, .8360, .0343), 'end']},
+        (-.2580, .8889, .0244), (-.2601, .8776, .0282),
+        (-.2632, .8672, .0316), (-.2659, .8599, .0338), (-.2686, .8526, .0359), (-.2699, .8465, .0372), (-.2701, .8404, .0381), (-.2688, .8344, .0374), 'end']},
     # it leaves behind the nerve as it comes out of pronator teres and runs down on the front of the interosseous membrane
     # between flexor digitorum profundus and flexor pollicis longus into pronator quadratus. Z-Anatomy starts it above the
     # muscle and runs it inside profundus
@@ -174,7 +174,7 @@ ROUTES = {
         'start', (-.2198, 1.0251, -.0093), (-.2186, 1.0190, -.0097), (-.2169, 1.0137, -.0104), (-.2157, 1.0080, -.0113), (-.2150, 1.0024, -.0132), (-.2121, .9950, -.0153), 'end']},
     # to the skin of the ball of the thumb and the middle of the palm: it leaves above the retinaculum and runs over it
     'Palmar branch of median nerve.r#0': {'on': {'start': ('Median nerve.r#1', (-.2570, .9000, .0212))}, 'way': [
-        'start', (-.2570, .9000, .0212), (-.2598, .8900, .0275), (-.2620, .8780, .0325), (-.2645, .8650, .0365), (-.2700, .8530, .0420), (-.2773, .8400, .0457), 'end']},
+        'start', (-.2570, .9000, .0212), (-.2600, .8899, .0276), (-.2635, .8776, .0333), (-.2679, .8640, .0385), (-.2749, .8515, .0449), (-.2826, .8384, .0488), 'end']},
     # ---------------------------------------------------------------- ulnar nerve
     # between the axillary artery and vein, medial to the brachial artery to the middle of the arm, through the medial
     # intermuscular septum, in front of the medial head of triceps, behind the medial epicondyle, between the heads of flexor
@@ -188,28 +188,28 @@ ROUTES = {
         (-.1815, 1.1350, -.0428), (-.1860, 1.1250, -.0442), (-.1905, 1.1150, -.0452), (-.1960, 1.1050, -.0445), (-.2000, 1.0950, -.0402), (-.1988, 1.0850, -.0395), (-.1965, 1.0750, -.0385),
         (-.1963, 1.0650, -.0360), (-.1978, 1.0550, -.0327), (-.1985, 1.0450, -.0300), (-.2005, 1.0350, -.0277), (-.2030, 1.0250, -.0262), (-.2065, 1.0150, -.0235), (-.2110, 1.0000, -.0168),
         (-.2140, .9850, -.0120), (-.2185, .9700, -.0072), (-.2225, .9550, -.0040), (-.2285, .9400, .0005), (-.2320, .9250, .0045), (-.2355, .9130, .0092), (-.2382, .9010, .0145), (-.2400, .8890, .0190),
-        (-.2428, .8780, .0213), (-.2445, .8680, .0246), (-.2460, .8610, .0278), (-.2475, .8540, .0310), PISI, 'end']},
+        (-.2450, .8778, .0220), (-.2486, .8700, .0250), (-.2513, .8640, .0277), (-.2537, .8595, .0304), (-.2561, .8550, .0342), (-.2571, .8520, .0372), PISI, 'end']},
     # one of the two for flexor carpi ulnaris, near the elbow, one for profundus
     'Muscular branches of ulnar nerve.r#0': {'on': {'start': ('Ulnar nerve.r#1', (-.1978, 1.0550, -.0327))}, 'way': ['start', (-.1978, 1.0550, -.0327), (-.1955, 1.0510, -.0305), (-.1930, 1.0470, -.0270), (-.1915, 1.0430, -.0230), 'end']},
     # halfway down the forearm, in front of the ulnar artery, through the fascia to the skin of the little finger's ball.
     # Z-Anatomy ends it in the middle of the palm
     'Palmar branch of ulnar nerve.r#0': {'on': {'start': ('Ulnar nerve.r#1', (-.2285, .9400, .0005))}, 'way': [
-        'start', (-.2285, .9400, .0005), (-.2325, .9250, .0075), (-.2370, .9100, .0145), (-.2405, .8950, .0205), (-.2430, .8800, .0265), (-.2455, .8650, .0325), (-.2468, .8500, .0385), (-.2462, .8350, .0425),
-        (-.2445, .8200, .0445), 'end']},
+        'start', (-.2285, .9400, .0005), (-.2325, .9250, .0075), (-.2370, .9100, .0145), (-.2405, .8950, .0205), (-.2437, .8798, .0269), (-.2484, .8641, .0342), (-.2516, .8485, .0413), (-.2515, .8334, .0456),
+        (-.2498, .8184, .0476), 'end']},
     # about 5 cm above the wrist, down and backward beneath the tendon of flexor carpi ulnaris to the back of the hand.
     # Z-Anatomy lets it leave at the wrist
     'Dorsal branch of ulnar nerve.r#1': {'on': {'start': ('Ulnar nerve.r#1', (-.2355, .9130, .0092))}, 'way': [
         'start', (-.2355, .9130, .0092), (-.2352, .9020, .0095), (-.2348, .8900, .0092), (-.2352, .8780, .0112), (-.2370, .8680, .0138), (-.2388, .8600, .0142)]},
     # (its branch to the ring and the little finger: under the skin, on the inner side of the dorsal metacarpal artery)
-    'Dorsal branch of ulnar nerve.r#1+': {'way': [(-.2450, .8114, .0197), (-.2450, .8000, .0226), (-.2452, .7930, .0245), (-.2455, .7880, .0262), (-.2460, .7835, .0283), 'end']},
+    'Dorsal branch of ulnar nerve.r#1+': {'way': [(-.2503, .8098, .0228), (-.2503, .7984, .0257), (-.2505, .7914, .0276), (-.2508, .7864, .0293), (-.2513, .7819, .0314), 'end']},
     # beside the pisiform it divides: the superficial branch goes on to the fingers, the deep one with the deep branch of the
     # ulnar artery between abductor and flexor digiti minimi, through opponens, along the deep palmar arch behind the tendons.
     # Z-Anatomy calls the nerve so from 4 cm further up
-    'Superficial branch of ulnar nerve.r#0': {'on': {'start': ('Ulnar nerve.r#1', PISI)}, 'way': ['start', PISI, (-.2499, .8400, .0358), (-.2500, .8330, .0370), 'end']},
+    'Superficial branch of ulnar nerve.r#0': {'on': {'start': ('Ulnar nerve.r#1', PISI)}, 'way': ['start', PISI, (-.2570, .8430, .0400), (-.2556, .8384, .0393), (-.2553, .8314, .0401), 'end']},
     'Deep branch of ulnar nerve.r#0': {'on': {'start': ('Ulnar nerve.r#1', PISI)}, 'way': [
-        'start', PISI, (-.2488, .8400, .0335), (-.2492, .8350, .0305), (-.2535, .8305, .0285), (-.2600, .8290, .0278), (-.2670, .8290, .0285), (-.2740, .8295, .0302), (-.2800, .8305, .0322), (-.2854, .8309, .0337), 'end']},
-    'Common palmar digital branches of ulnar nerve.r#0': {'on': {'start': ('Superficial branch of ulnar nerve.r#0', (-.2500, .8330, .0370))}, 'way': ['start', (-.2500, .8330, .0370), (-.2503, .8230, .0372), (-.2500, .8132, .0372)]},
-    'Proper palmar digital branches of ulnar nerve.r#1': {'on': {'start': ('Superficial branch of ulnar nerve.r#0', (-.2500, .8330, .0370))}, 'way': ['start', (-.2500, .8330, .0370), (-.2470, .8250, .0385), (-.2425, .8150, .0400), (-.2385, .8050, .0410)]},
+        'start', PISI, (-.2564, .8430, .0385), (-.2548, .8384, .0362), (-.2545, .8334, .0336), (-.2588, .8289, .0316), (-.2653, .8274, .0309), (-.2723, .8274, .0316), (-.2793, .8279, .0333), (-.2853, .8289, .0353), (-.2907, .8293, .0368), 'end']},
+    'Common palmar digital branches of ulnar nerve.r#0': {'on': {'start': ('Superficial branch of ulnar nerve.r#0', (-.2553, .8314, .0401))}, 'way': ['start', (-.2553, .8314, .0401), (-.2556, .8214, .0403), (-.2553, .8116, .0403)]},
+    'Proper palmar digital branches of ulnar nerve.r#1': {'on': {'start': ('Superficial branch of ulnar nerve.r#0', (-.2553, .8314, .0401))}, 'way': ['start', (-.2553, .8314, .0401), (-.2523, .8234, .0416), (-.2478, .8134, .0431), (-.2438, .8034, .0441)]},
     # ---------------------------------------------------------------- radial nerve
     # behind the axillary artery, in front of subscapularis, teres major and latissimus dorsi, round their lower border with the
     # deep brachial artery between the long and the medial head of triceps, in its groove on the back of the humerus, through
@@ -244,8 +244,8 @@ ROUTES = {
     'Superficial branch of radial nerve.r#0': {'on': {'start': ('Radial nerve.r#0', FORK)}, 'way': [
         'start', FORK, (-.2400, 1.0920, -.0180), (-.2402, 1.0840, -.0162), (-.2415, 1.0750, -.0150), (-.2442, 1.0650, -.0122), (-.2468, 1.0550, -.0100), (-.2495, 1.0450, -.0088), (-.2540, 1.0350, -.0082),
         (-.2582, 1.0250, -.0085), (-.2608, 1.0150, -.0090), (-.2635, 1.0000, -.0098), (-.2648, .9850, -.0085), (-.2668, .9700, -.0068), (-.2700, .9550, -.0065), (-.2738, .9440, -.0058), (-.2788, .9330, -.0045),
-        (-.2815, .9200, -.0030), (-.2832, .9050, -.0008), (-.2855, .8900, .0040), (-.2880, .8774, .0095), (-.2912, .8680, .0155), (-.2940, .8600, .0230), (-.2968, .8520, .0320), (-.2996, .8440, .0400), (-.3019, .8370, .0455), 'end']},
-    'Superficial branch of radial nerve.r#1': {'on': {'start': ('Superficial branch of radial nerve.r#0', (-.2880, .8774, .0095))}, 'way': ['start', (-.2880, .8774, .0095), (-.2892, .8690, .0110), (-.2895, .8610, .0132), (-.2887, .8539, .0175), 'end']},
+        (-.2815, .9200, -.0030), (-.2832, .9050, -.0008), (-.2855, .8900, .0040), (-.2880, .8774, .0095), (-.2912, .8680, .0155), (-.2947, .8598, .0234), (-.3002, .8510, .0340), (-.3049, .8424, .0431), (-.3072, .8354, .0486), 'end']},
+    'Superficial branch of radial nerve.r#1': {'on': {'start': ('Superficial branch of radial nerve.r#0', (-.2880, .8774, .0095))}, 'way': ['start', (-.2880, .8774, .0095), (-.2892, .8690, .0110), (-.2896, .8610, .0133), (-.2903, .8534, .0184), 'end']},
     # it winds round the radius between the two layers of supinator, comes out at the muscle's lower border and gives branches to
     # the superficial extensors (the line drawn on); what is left is the posterior interosseous nerve, which runs with its
     # artery between the two extensor layers, then beneath extensor pollicis longus on the membrane to the wrist joint.
@@ -255,7 +255,7 @@ ROUTES = {
         OUT_SUP, (-.2442, 1.0200, -.0365), (-.2455, 1.0100, -.0400), (-.2470, .9980, -.0420), 'end']},
     'Posterior interosseous nerve of forearm.r#0': {'on': {'start': ('Deep branch of radial nerve.r#0', OUT_SUP)}, 'way': [
         'start', OUT_SUP, (-.2430, 1.0150, -.0325), (-.2445, 1.0000, -.0300), (-.2455, .9850, -.0285), (-.2455, .9700, -.0265), (-.2455, .9550, -.0232), (-.2458, .9400, -.0172), (-.2470, .9300, -.0105),
-        (-.2490, .9220, -.0040), (-.2508, .9130, -.0005), (-.2522, .9010, .0008), (-.2550, .8890, .0022), (-.2578, .8780, .0035), (-.2612, .8680, .0045), (-.2645, .8600, .0065), (-.2660, .8455, .0125), 'end']},
+        (-.2490, .9220, -.0040), (-.2508, .9130, -.0005), (-.2522, .9010, .0008), (-.2550, .8890, .0022), (-.2578, .8780, .0035), (-.2612, .8680, .0045), (-.2645, .8600, .0065), (-.2687, .8447, .0141), 'end']},
     # ---------------------------------------------------------------- axillary nerve
     # first lateral to the radial nerve behind the artery on subscapularis, then back through the quadrangular space, between
     # the long head of triceps and the humerus, and round the surgical neck beneath deltoid with the posterior circumflex
@@ -301,8 +301,8 @@ DORSAL = {
 # (where a nerve comes to its finger past the artery: at the back of the hand it lies under the skin, the artery on the
 # interossei; in front it crosses from behind the artery to the front of it)
 BEFORE = {
-    'Dorsal digital branches of radial nerve.r#5': [(-.2662, .7898, .0220), (-.2648, .7850, .0236), (-.2636, .7800, .0264), (-.2624, .7745, .0312), (-.2610, .7691, .0361)],
-    'Proper palmar digital branches of ulnar nerve.r#0': [(-.2474, .7800, .0428), (-.2458, .7765, .0457)],
+    'Dorsal digital branches of radial nerve.r#5': [(-.2715, .7882, .0251), (-.2701, .7834, .0267), (-.2689, .7784, .0295), (-.2677, .7729, .0343), (-.2663, .7675, .0392)],
+    'Proper palmar digital branches of ulnar nerve.r#0': [(-.2527, .7784, .0459), (-.2511, .7749, .0488)],
 }
 for group, what in ((PALMAR, 'nerve'), (DORSAL, 'dorsal nerve')):
     for obj, lines in group.items():
