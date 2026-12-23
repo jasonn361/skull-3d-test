@@ -26,9 +26,9 @@
  "levels": {
   "low": {
    "file": "models/thorax_muscles/muscles_low.glb",
-   "triangles": 13594,
-   "vertices": 7662,
-   "bytes": 583144,
+   "triangles": 14190,
+   "vertices": 7905,
+   "bytes": 601300,
    "bbox": {
     "min": [
      -0.140406,
@@ -44,9 +44,9 @@
   },
   "medium": {
    "file": "models/thorax_muscles/muscles_medium.glb",
-   "triangles": 36650,
-   "vertices": 19710,
-   "bytes": 1444624,
+   "triangles": 37878,
+   "vertices": 20201,
+   "bytes": 1481452,
    "bbox": {
     "min": [
      -0.140991,
@@ -62,9 +62,9 @@
   },
   "full": {
    "file": "models/thorax_muscles/muscles_full.glb",
-   "triangles": 122916,
-   "vertices": 63809,
-   "bytes": 4608408,
+   "triangles": 123432,
+   "vertices": 63780,
+   "bytes": 4609772,
    "bbox": {
     "min": [
      -0.140919,
@@ -301,26 +301,26 @@
    "material": "muscle",
    "source_object": "Rectus abdominis muscle.r",
    "triangles": {
-    "low": 1117,
-    "medium": 3517,
-    "full": 13483
+    "low": 1396,
+    "medium": 4042,
+    "full": 13012
    },
    "bbox": {
     "min": [
-     -0.081736,
-     0.84996,
-     0.045021
+     -0.08125,
+     0.850751,
+     0.045354
     ],
     "max": [
-     -0.003021,
-     1.253585,
-     0.119682
+     -0.00275,
+     1.252675,
+     0.119348
     ]
    },
    "center": [
-    -0.042379,
-    1.051772,
-    0.082352
+    -0.042,
+    1.051713,
+    0.082351
    ],
    "no_lines": true
   },
@@ -343,18 +343,18 @@
     "min": [
      -0.03063,
      0.84925,
-     0.058433
+     0.058346
     ],
     "max": [
      -0.002715,
      0.920203,
-     0.080144
+     0.079803
     ]
    },
    "center": [
     -0.016672,
     0.884726,
-    0.069289
+    0.069075
    ],
    "no_lines": true
   },
@@ -776,26 +776,26 @@
    "material": "muscle",
    "source_object": "Rectus abdominis muscle.l",
    "triangles": {
-    "low": 1117,
-    "medium": 3517,
-    "full": 13483
+    "low": 1396,
+    "medium": 4042,
+    "full": 13012
    },
    "bbox": {
     "min": [
-     0.003021,
-     0.84996,
-     0.045021
+     0.00275,
+     0.850751,
+     0.045354
     ],
     "max": [
-     0.081736,
-     1.253585,
-     0.119682
+     0.08125,
+     1.252675,
+     0.119348
     ]
    },
    "center": [
-    0.042379,
-    1.051772,
-    0.082352
+    0.042,
+    1.051713,
+    0.082351
    ],
    "no_lines": true
   },
@@ -818,18 +818,18 @@
     "min": [
      0.002715,
      0.84925,
-     0.058433
+     0.058346
     ],
     "max": [
      0.03063,
      0.920203,
-     0.080144
+     0.079803
     ]
    },
    "center": [
     0.016672,
     0.884726,
-    0.069289
+    0.069075
    ],
    "no_lines": true
   },
@@ -1077,29 +1077,30 @@
    "vi": "Đường trắng",
    "color": "#D98778",
    "material": "muscle",
-   "source_object": "Linea alba",
+   "source_object": "drawn anew on the outline of the Z-Anatomy part (tools/trunk_muscles/belly_wall.py)",
    "triangles": {
-    "low": 114,
-    "medium": 338,
-    "full": 338
+    "low": 152,
+    "medium": 516,
+    "full": 1796
    },
    "bbox": {
     "min": [
-     -0.007988,
-     0.841131,
-     0.039246
+     -0.008948,
+     0.843,
+     0.040509
     ],
     "max": [
-     0.01005,
-     1.237017,
-     0.115282
+     0.008948,
+     1.232187,
+     0.113695
     ]
    },
    "center": [
-    0.001031,
-    1.039074,
-    0.077264
-   ]
+    0.0,
+    1.037593,
+    0.077102
+   ],
+   "no_lines": true
   }
  ],
  "vertex_data": {
