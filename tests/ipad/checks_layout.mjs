@@ -320,6 +320,104 @@ export const LAYOUT_CHECKS = [
     },
   },
   {
+    // (2026-12-23: the question's own line, half of it gone under the model's frame, on a phone after most answers)
+    id: 'answered', title: 'After an answer no line of the question is cut in half; the answer and "Next" are in view', query: '?section=mix-lower_limb--bone-muscle&home=0&lang=vi',
+    async run( t ) {
+      const p = t.page, own = p.viewportSize();
+      await L.dismissHints( p );
+      for ( const [ w, h ] of t.orient === 'portrait' ? [ [ 390, 844 ], [ 375, 667 ], [ own.width, own.height ] ] : [ [ 844, 390 ], [ own.width, own.height ] ] ) {
+        await p.setViewportSize( { width: w, height: h } ); await p.waitForTimeout( 900 );
+        // one question of every sort, each answered (wrong where it can be: that says the most)
+        const n = await p.evaluate( () => {
+          const f = window.skullApp.review, sorts = new Map();
+          for ( const q of f.engine.q.values() ) { const k = q.kind + ' ' + q.template; if ( ! sorts.has( k ) ) sorts.set( k, q ); }
+          if ( ! f.open ) f.openPanel();
+          f.beginExam( 1, null, { kind: 'quick', timed: false } );
+          f.seq = new f.seq.constructor( f.runner, 'exam', [ ...sorts.values() ].map( ( q ) => ( { id: q.item, q } ) ), {} );
+          f.showCurrent();
+          return sorts.size;
+        } );
+        const bad = [];
+        for ( let i = 0; i < n; i ++ ) {
+          await p.waitForTimeout( 480 ); // (a new question takes no tap in its first 400 ms)
+          const s = await p.evaluate( async () => {
+            const $ = ( s ) => document.querySelector( '#review-panel ' + s ), box = $( '.rv-q' ), body = $( '.rv-body' );
+            if ( $( '.rv-input' ) ) { $( '.rv-input' ).value = 'x'; $( '.rv-check' ).click(); } else if ( $( '.rv-multi' ) ) { $( '.rv-multi' ).children[ 0 ].click(); $( '.rv-check' ).click(); }
+            else ( $( '.rv-dunno' ) || $( '.rv-option:nth-child(2)' ) || $( '.rv-option' ) ).click();
+            await new Promise( ( ok ) => setTimeout( ok, 260 ) );
+            const edge = body.getBoundingClientRect().top, cut = [];
+            for ( const x of box.querySelectorAll( ':scope > p' ) ) { const g = document.createRange(); g.selectNodeContents( x ); for ( const l of g.getClientRects() ) if ( l.top < edge - 5 && l.bottom > edge + 5 ) cut.push( x.className + ' ' + Math.round( edge - l.top ) + ' px gone, ' + Math.round( l.bottom - edge ) + ' left' ); }
+            const after = $( '.rv-after' ), said = ( after.querySelector( '.rv-latin' ) || after.children[ 1 ] || after.children[ 0 ] ).getBoundingClientRect(), foot = $( '.rv-foot' ).getBoundingClientRect(), next = $( '.rv-next' ).getBoundingClientRect();
+            return { sort: box.dataset.kind, cut, hidden: said.bottom > foot.top + 1, next: next.top > 0 && next.bottom <= innerHeight + 1 };
+          } );
+          if ( s.cut.length || s.hidden || ! s.next ) bad.push( s );
+          if ( ! i ) await t.shot( w + 'x' + h );
+          await p.evaluate( () => document.querySelector( '#review-panel .rv-next' ).click() );
+        }
+        t.ok( n >= 8 && ! bad.length, w + 'x' + h + ': ' + n + ' sorts of question answered, no line of any cut in half, the answer over the foot, "Next" in view', j( bad.slice( 0, 4 ) ) );
+        await p.evaluate( () => window.skullApp.review.close() ); await p.waitForTimeout( 400 );
+      }
+    },
+  },
+  {
+    // (2026-12-23) A layer or region that is not in the page yet brings the page's next view, and there Notes, Review, the
+    // card's sections and "Review this part" stood blank until the last file had come (8 s for the leg with its muscles on
+    // the test machine). Here the notes' code, which the review waits for as well, is held back as long as the check wants.
+    id: 'soon', title: 'Notes, Review and the card\'s sections stand there from the first moment, and a tap that comes too early is kept', query: '?section=lower_limb&select=femur_r&home=0&lang=vi',
+    async run( t ) {
+      { // the Home Screen hint stands over the spread's slider, which comes and goes (2026-12-23: it covered the slider)
+        const p = t.page, tops = () => p.evaluate( () => { const r = ( id ) => { const e = document.getElementById( id ); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; }; return { hint: r( 'install-hint' )?.bottom, slider: r( 'spread-amount' )?.top, views: r( 'views' )?.top }; } );
+        await p.waitForSelector( '#install-hint', { state: 'visible', timeout: 15000 } ).catch( () => {} );
+        const l = [ await tops() ]; for ( let i = 0; i < 2; i ++ ) { await tap( p, '#btn-apart', 1300 ); l.push( await tops() ); }
+        t.ok( l.every( ( r, i ) => !! r.slider === ( i !== 1 ) && r.hint <= ( r.slider || r.views ) ), 'the Home Screen hint stands clear of the spread\'s slider, which comes and goes', j( l ) );
+      }
+      const early = async ( size, query, how = 'continue' ) => {
+        let go; const gate = new Promise( ( ok ) => { go = ok; } );
+        const { ctx, page } = await t.open( query, async ( p ) => { await noHint( p ); await p.route( '**/js/notes_ui.js*', async ( r ) => { await gate; await r[ how ]().catch( () => {} ); } ); }, size,
+          async ( p ) => { await p.waitForFunction( () => document.getElementById( 'loading' )?.hidden, null, { timeout: 120000 } ); await p.waitForSelector( '#card', { state: 'visible', timeout: 30000 } ); await p.waitForTimeout( 3500 ); } );
+        return { ctx, page, go };
+      };
+      // what stands on the rail and on the card, and where (a section: its chip, or its heading on a sheet in two columns)
+      const seen = ( p ) => p.evaluate( () => {
+        const at = ( e ) => { const r = e.getBoundingClientRect(); return e.getClientRects().length && getComputedStyle( e ).visibility !== 'hidden' ? [ r.left, r.width, r.height ].map( ( x ) => Math.round( x * 2 ) / 2 ) : null; }, rail = {}, card = {};
+        for ( const b of document.querySelectorAll( '#rail > .rail-btn' ) ) { const w = at( b ); if ( w ) rail[ b.dataset.for || b.id ] = [ ...w, Math.round( b.getBoundingClientRect().top ) ].join(); }
+        for ( const b of document.querySelectorAll( '#card-tabs > button, .card-side .sec-head' ) ) { const w = at( b ); if ( w ) card[ b.id ] = w.join(); }
+        const part = document.getElementById( 'card-review-part' ), w = at( part ); if ( w ) card[ part.id ] = w.join();
+        return { rail, card, busy: [ ...document.querySelectorAll( '[aria-busy="true"]' ) ].map( ( b ) => b.dataset.for || b.id ).join(), waits: !! at( document.querySelector( '#card-panel-notes .sec-wait' ) || document.createElement( 'i' ) ), open: !! window.skullApp.review?.open };
+      } );
+      for ( const size of t.orient === 'portrait' ? [ 'portrait', 'phone' ] : [ 'landscape' ] ) {
+        const { ctx, page: p, go } = await early( size, '?section=lower_limb&select=femur_r&home=0&lang=vi' );
+        const was = await seen( p ), secs = Object.keys( was.card ).filter( ( id ) => /-(landmarks|relations|notes)$/.test( id ) );
+        t.ok( was.rail[ 'my-notes-quick' ] && was.rail[ 'btn-review' ] && secs.length >= 3 && was.card[ 'card-review-part' ], size + ': before they are ready, Notes and Review stand on the rail, three sections and "Review this part" on the card', j( was ) );
+        await tap( p, '.rail-soon[data-for="my-notes-quick"]', 300 ); let s = await seen( p ); await t.shot( size + '-tapped', p );
+        t.ok( s.busy === 'my-notes-quick', size + ': "Notes" tapped too early shows that it was', j( s.busy ) );
+        const m = await p.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return [ r.left + n.left + 24, ( r.top + n.top + r.bottom - n.bottom ) / 2 ]; } );
+        await p.touchscreen.tap( ...m ); await p.waitForTimeout( 400 ); s = await seen( p );
+        t.ok( ! s.busy, size + ': a tap somewhere else lets go of it', j( s.busy ) );
+        if ( await p.evaluate( () => document.getElementById( 'card' ).hidden ) ) { await p.evaluate( () => window.skullApp.pickFromList( 'femur_r' ) ); await p.waitForTimeout( 900 ); }
+        await L.openCardTab( p, 'notes' ); s = await seen( p );
+        t.ok( s.waits, size + ': the card\'s Notes opened too early waits in its place' ); await t.shot( size + '-section-waits', p );
+        await tap( p, '.rail-soon[data-for="btn-review"]', 300 ); go();
+        const came = await p.waitForFunction( () => window.skullApp.review?.open, null, { timeout: 60000 } ).then( () => true, () => false ); await p.waitForTimeout( 900 );
+        t.ok( came, size + ': "Review", tapped too early, opens when it is ready' );
+        await L.closeReview( p ); await p.waitForTimeout( 700 ); s = await seen( p );
+        const moved = Object.entries( was.rail ).filter( ( [ id, at ] ) => s.rail[ id ] !== at ).concat( Object.entries( was.card ).filter( ( [ id, at ] ) => s.card[ id ] !== at ) );
+        t.ok( ! moved.length && ! await p.evaluate( () => document.querySelector( '.rail-soon' ) ), size + ': the real buttons stand exactly where their stand-ins stood', j( [ moved, s ] ) );
+        t.ok( ! s.waits && await L.visible( p, '#card-panel-notes textarea' ), size + ': the waiting section is filled in', j( s ) );
+        t.ok( ! p.problems.length, size + ': no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
+        await ctx.close();
+      }
+      { const { ctx, page: p, go } = await early( t.orient, '?section=lower_limb&select=femur_r&home=0&lang=en' );
+        await p.locator( '#card-review-part' ).scrollIntoViewIfNeeded(); await tap( p, '#card-review-part', 300 ); const s = await seen( p ); go();
+        const round = await p.waitForFunction( () => window.skullApp.review?.seq && document.body.classList.contains( 'rv-focus' ), null, { timeout: 60000 } ).then( () => true, () => false );
+        t.ok( s.busy === 'card-review-part' && round, '"Review this part" tapped too early starts the part\'s questions when they are there', j( [ s.busy, round ] ) ); await t.shot( 'round', p ); await ctx.close(); }
+      if ( t.orient === 'landscape' ) { // the notes do not come at all: their places go, the review is there without them
+        const { ctx, page: p, go } = await early( t.orient, '?section=lower_limb&select=femur_r&home=0&lang=vi', 'abort' ); go();
+        await p.waitForSelector( '#btn-review', { state: 'visible', timeout: 60000 } ); await p.waitForTimeout( 500 ); const s = await seen( p );
+        t.ok( ! s.rail[ 'my-notes-quick' ] && ! Object.keys( s.card ).some( ( id ) => /notes/.test( id ) ) && s.rail[ 'btn-review' ] && s.card[ 'card-review-part' ], 'without the notes their places are gone, the review is there', j( s ) ); await ctx.close(); }
+    },
+  },
+  {
     id: 'musclecard', title: 'A muscle\'s card: Play in reach at once, the facts in a table that says no label twice', query: '?section=mix-lower_limb--muscle-ligament&select=muscle.gluteus_maximus_r&lang=vi',
     async run( t ) {
       const p = t.page;
@@ -390,6 +488,19 @@ export const LAYOUT_CHECKS = [
         await t.shot( size + '-found', p );
         t.ok( ! p.problems.length, w + 'no errors', p.problems.slice( 0, 5 ).join( ' | ' ) );
         await ctx.close();
+      }
+      { // the bar at the foot, when it was solid, cost the 3D picture as high a strip at its top in a browser that puts the
+        // page together without a graphics card (this one): the arm was cut in a straight line under the buttons
+        const { ctx, page: p } = await t.open( '?section=upper_limb&select=humerus_r&home=0&lang=vi&bg=light', noHint, 'phone' ); await p.waitForTimeout( 1500 );
+        const rows = await p.evaluate( async ( s ) => {
+          const im = new Image(); im.src = 'data:image/png;base64,' + s; await im.decode();
+          const c = document.createElement( 'canvas' ); c.width = im.width; c.height = im.height; const g = c.getContext( '2d' ); g.drawImage( im, 0, 0 );
+          const bar = Math.round( document.getElementById( 'rail' ).getBoundingClientRect().height ), out = { bar, rows: [] };
+          for ( let y = bar - 6; y < bar + 6; y ++ ) { const d = g.getImageData( 0, y, im.width, 1 ).data; let n = 0; for ( let x = 0; x < im.width; x ++ ) { const [ r, gr, b ] = d.slice( 4 * x, 4 * x + 3 ); if ( Math.max( r, gr, b ) - Math.min( r, gr, b ) > 34 && document.elementFromPoint( x, y )?.id === 'view' ) n ++; } out.rows.push( n ); }
+          return out;
+        }, await L.shot( p ) );
+        t.ok( rows.rows[ 6 ] > 20 && rows.rows[ 5 ] > 20, 'phone: the model goes on up to the edge of the picture, it is not cut in a straight line as high as the bar', j( rows ) );
+        await t.shot( 'phone-top', p ); await ctx.close();
       }
       // the install hint of a browser tab stands whole on the screen; beside a card there is no room for it (its first line
       // stood past the top edge): it waits until the card closes

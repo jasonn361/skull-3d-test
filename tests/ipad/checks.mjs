@@ -335,6 +335,89 @@ export const CHECKS = [
     },
   },
   {
+    // (person, 2026-12-22: "Just interacting with the model in general is laggy and slow") all of a pick's work stood between
+    // the finger's lift and the picture with the highlight: the card, the list, the landmarks' names, and on an iPad the
+    // chip's programs, which are made when something is drawn with them for the first time
+    id: 'tapfirst', title: 'A tap draws its highlight first, the card and the list follow, and no program is made at it', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle-nerve',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      // 1. the programs are made while the app is left alone after it opened (js/ahead.js)
+      await p.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
+      const programs = () => p.evaluate( () => ( { last: Math.max( ...window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.id ) ), names: window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.name ) } ) );
+      const calm = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 150 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = ! v.moving && ! v._raf && ! v._pulse && ! v._planJob && ! v._turn && ! v.apartPending ? n + 1 : 0; } } );
+      const made = await programs();
+      const ahead = await p.evaluate( () => ( { left: window.skullApp.viewer.ahead.left.length, done: window.skullApp.viewer.ahead.done.length } ) );
+      t.ok( ahead.left === 0 && ahead.done >= 5 && [ 'xray', 'outline', 'landmark regions' ].every( ( n ) => made.names.includes( n ) ), 'soon after opening every program a first tap needs is made (' + ahead.done + ' ahead, ' + ahead.left + ' left)', JSON.stringify( made.names ) );
+      // 2. a tap low on the leg, where the card's sheet comes up: in this order the highlight, the card, the list
+      const pt = await p.evaluate( () => {
+        const v = window.skullApp.viewer, c = document.getElementById( 'view' );
+        for ( let y = innerHeight - 220; y > 200; y -= 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 6, y ) && id === v.pick( x - 6, y ) && document.elementFromPoint( x, y + 8 ) === c ) return { x, y, id }; }
+        return null;
+      } );
+      t.ok( !! pt, 'a part is on screen to tap' );
+      if ( ! pt ) return;
+      await p.evaluate( () => {
+        const v = window.skullApp.viewer, log = window.__log = [], tree = window.skullApp.tree.ui, refresh = tree.refresh;
+        v.on( 'frame', () => log.push( v.selected && v.selRim.visible ? 'lit' : 'frame' ) );
+        v.on( 'select', () => log.push( 'told' ) );
+        tree.refresh = function ( ...a ) { log.push( 'list' ); return refresh.apply( this, a ); };
+        for ( const k of [ 'mousedown', 'click' ] ) window.addEventListener( k, ( e ) => log.push( k + ' on ' + ( e.target.id || e.target.className || e.target.tagName ) ), true );
+        const show = v.select; v.select = function ( ...a ) { log.push( 'picked' ); return show.apply( this, a ); };
+      } );
+      await p.touchscreen.tap( pt.x, pt.y );
+      await p.waitForTimeout( 1500 ); await calm();
+      const seen = await p.evaluate( () => ( { log: window.__log.slice(), id: window.skullApp.viewer.selected, card: ! document.getElementById( 'card' ).hidden, name: document.getElementById( 'card-name' ).textContent, on: [ ...window.skullApp.tree.ui.rows ].filter( ( [ , r ] ) => r.el.classList.contains( 'on' ) ).map( ( [ id ] ) => id ) } ) );
+      const at = ( what, from = 0 ) => seen.log.indexOf( what, from ), short = seen.log.filter( ( x, i, a ) => x !== a[ i - 1 ] ).slice( 0, 12 ).join( ', ' );
+      t.ok( seen.id === pt.id && at( 'lit' ) > at( 'picked' ) && at( 'told' ) > at( 'lit' ), 'a tap on ' + pt.id + ': the frame with its highlight is drawn before the page is told of the pick (' + short + ')' );
+      t.ok( at( 'list', at( 'picked' ) ) > at( 'lit', at( 'told' ) ) && at( 'lit', at( 'told' ) ) > 0, 'the card has its turn then, and the parts list the one after the next frame' );
+      t.ok( seen.card && !! seen.name && seen.on.join() === pt.id, 'the card and the list then show that part (' + seen.name + '; ' + seen.on.join() + ')' );
+      const stray = seen.log.filter( ( x ) => / on /.test( x ) && ! / on view$/.test( x ) );
+      t.ok( ! stray.length, 'the tap\'s own late mouse events reach the model, not a button that came under the finger with the card', stray.join( ', ' ) );
+      await t.shot( 'tapped' );
+      const after = await programs();
+      t.ok( after.last === made.last, 'no program was made at the tap', after.names.join() );
+      // 3. what comes in that moment finds the page told; a pick by anything but a tap is told at once
+      const quick = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), told = [], drawn = v._afterDrawn;
+        v.on( 'select', ( id ) => told.push( id ) );
+        const [ a, b, c, d ] = [ ...v.parts.keys() ].filter( ( id ) => id !== v.selected );
+        v._afterDrawn = () => {};                       // (no frame tells the page here)
+        v.select( a, { soon: true } ); const before = told.length;
+        window.dispatchEvent( new PointerEvent( 'pointerdown', { pointerId: 77 } ) ); window.dispatchEvent( new PointerEvent( 'pointerup', { pointerId: 77 } ) );
+        const finger = told.join();
+        v.select( b, { soon: true } ); await wait( 400 ); const timer = told.join();
+        v.select( c, { soon: true } ); v.select( d ); const instead = told.join();
+        v.select( null, { soon: true } ); v.select( null ); const taken = told.map( String ).join();
+        v._afterDrawn = drawn;
+        await wait( 400 );
+        return { ok: before === 0 && finger === a && timer === [ a, b ].join() && instead === [ a, b, d ].join() && taken === [ a, b, d, 'null' ].join() && told.length === 4, told, before, finger, timer, instead };
+      } );
+      t.ok( quick.ok, 'a finger set down or a key at once tells the page first; no frame for a quarter of a second does too; a pick by the list or the app is told at once and takes the place of an untold one', JSON.stringify( quick ) );
+      // 4. the programs stay: bones with drawn lines picked one after the other, a layer switched off and on, "Only this"
+      const steps = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), last = () => Math.max( ...v.renderer.info.programs.map( ( q ) => q.id ) );
+        const lined = [ ...new Set( [ ...app.landmarks.curves.byId.values() ].map( ( r ) => r.part ) ) ].slice( 0, 3 ), out = { lined, from: last() };
+        for ( const id of [ ...lined, null, ...lined ] ) { v.select( id ); await wait( 500 ); }
+        out.lines = last();
+        v.setLayerOff( 'muscle', true ); await wait( 900 ); v.setLayerOff( 'muscle', false ); await wait( 900 );
+        out.layer = last();
+        v.select( lined[ 0 ] || 'femur_r' ); await wait( 300 ); v.isolate( v.selected ); await wait( 900 ); v.showAll(); await wait( 900 );
+        out.only = last();
+        return out;
+      } );
+      t.ok( steps.lined.length > 1 && steps.lines === steps.from, 'bones with drawn lines, picked one after the other: no program is made again (' + steps.lined.join( ', ' ) + ')', JSON.stringify( steps ) );
+      t.ok( steps.layer === steps.from, 'nor when a layer is switched off and on', JSON.stringify( steps ) );
+      t.ok( steps.only === steps.from, 'nor for "Only this" and "Show all"', JSON.stringify( steps ) );
+      // 5. and then nothing is drawn any more
+      await p.evaluate( () => window.skullApp.viewer.select( null ) ); await calm(); await p.waitForTimeout( 1500 );
+      const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 4000 );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 4 s)' );
+    },
+  },
+  {
     // (perf pass 2, 2026-12-18: "super laggy even with muscles + bones + all regions") the whole body with every layer:
     // the page's work after it opened is over soon (no spread worked out ahead), the detailed copy is not loaded ahead,
     // a frame's own work and a muscle's motion frame fit their budgets
@@ -987,6 +1070,55 @@ export const CHECKS = [
       const st = await L.notesStore( p );
       const label = st.pages.filter( ( x ) => ! x.deleted );
       if ( m ) t.ok( label.length >= + m[ 2 ], 'all ' + m[ 2 ] + ' figure pages made at once (' + label.length + ' saved)' );
+      // (2026-12-23: with a second sheet the bar went on saying 1/1)
+      const bar = ( await p.locator( '#np-place' ).textContent().catch( () => '' ) || '' ).trim(), own = label.filter( ( x ) => x.part === label[ 0 ].part ).length;
+      t.ok( bar.replace( /\s/g, '' ) === '1/' + own, 'the page\'s bar counts them all (' + bar + ')', own + ' pages of this part' );
+      // a number on a figure is a button (2026-12-23). A finger needs room: its tap up to 22 px from the middle is the
+      // number's; the Pencil and a finger that draws write right beside it, a finger that scrolls may begin on it
+      const page = () => p.evaluate( async () => {
+        const g = ( await import( './js/note_page.js' ) ).openPage(), v = innerHeight;
+        const hits = [ ...document.querySelectorAll( '.np-tag-hit' ) ].map( ( b ) => { const r = b.getBoundingClientRect(); return { n: b.dataset.n, x: r.left + r.width / 2, y: r.top + r.height / 2 }; } );
+        // the place 19 px to the side of a number, where no other is as near
+        const beside = hits.flatMap( ( h ) => [ -19, 19 ].map( ( d ) => ( { n: h.n, on: [ h.x, h.y ], x: h.x + d, y: h.y, d } ) ) )
+          .filter( ( q ) => q.y > 150 && q.y < v - 120 && hits.every( ( o ) => o.n === q.n || Math.hypot( o.x - q.x, o.y - q.y ) > 26 ) );
+        return { hits, beside, lines: g.ink.recs.filter( ( r ) => ! r.erased ).length, finger: !! g.ink.finger, oy: g.ink.getView().oy };
+      } );
+      const says = async () => {
+        await p.waitForTimeout( 450 );
+        const head = await p.locator( '#np-tag-menu .np-menu-head' ).textContent( { timeout: 1500 } ).catch( () => '' ) || '';
+        if ( head ) { await p.keyboard.press( 'Escape' ); await p.waitForTimeout( 400 ); }
+        return head.match( /\d+/ )?.[ 0 ] || '';
+      };
+      const tapBeside = async ( who ) => {
+        const a = await page(), q = a.beside[ 0 ];
+        await p.touchscreen.tap( q.x, q.y );
+        const n = await says(), b = await page();
+        t.ok( n === q.n && b.lines === a.lines, who + ': a tap 19 px beside the number ' + q.n + ' is the number\'s, no dot', JSON.stringify( { says: n, lines: [ a.lines, b.lines ] } ) );
+        return q;
+      };
+      const a0 = await page();
+      t.ok( a0.hits.length > 1 && a0.beside.length > 0 && a0.finger, 'numbers on the figures, and a finger that draws', JSON.stringify( a0 ) );
+      if ( a0.beside.length ) {
+        const q = await tapBeside( 'finger drawing on' ), way = Math.sign( q.d );
+        const near = a0.hits.flatMap( ( a, k ) => a0.hits.slice( k + 1 ).map( ( b ) => [ Math.hypot( a.x - b.x, a.y - b.y ), a, b ] ) ).filter( ( r ) => Math.min( r[ 1 ].y, r[ 2 ].y ) > 150 && Math.max( r[ 1 ].y, r[ 2 ].y ) < p.viewportSize().height - 120 ).sort( ( a, b ) => a[ 0 ] - b[ 0 ] )[ 0 ];
+        for ( const h of near ? near.slice( 1 ) : [] ) { await p.touchscreen.tap( h.x, h.y ); const n = await says(); t.ok( n === h.n, 'of the two numbers closest to each other a tap on ' + h.n + ' is its own', n || 'no menu' ); }
+        await L.fingerPath( p, L.line( q.x, q.y, q.x + way * 40, q.y + 24 ) ); await p.waitForTimeout( 500 );
+        const a1 = await page();
+        t.ok( a1.lines === a0.lines + 1, 'a line the finger begins there is drawn', JSON.stringify( [ a0.lines, a1.lines ] ) );
+        await L.penPath( p, L.line( q.x, q.y + 3, q.x + way * 40, q.y + 30 ) ); await p.waitForTimeout( 500 );
+        const a2 = await page();
+        t.ok( a2.lines === a1.lines + 1 && ! a2.finger, 'and one the Pencil begins there (fingers scroll from then on)', JSON.stringify( { lines: [ a1.lines, a2.lines ], finger: a2.finger } ) );
+        for ( let k = 0; k < 2; k ++ ) { await p.tap( '.np-tool[data-tool="undo"]' ); await p.waitForTimeout( 300 ); }
+        await tapBeside( 'finger drawing off' );
+        const h = ( await page() ).beside[ 0 ].on;
+        await L.slowDrag( p, h, [ h[ 0 ], h[ 1 ] - 90 ] ); await p.waitForTimeout( 700 );
+        const a3 = await page(), n3 = await says();
+        t.ok( a2.oy - a3.oy > 40 && ! n3 && a3.lines === a0.lines, 'a scroll may begin on a number', JSON.stringify( { moved: a2.oy - a3.oy, menu: n3, lines: a3.lines } ) );
+        const h4 = a3.beside[ 0 ];
+        await p.touchscreen.tap( ...h4.on );
+        t.ok( await says() === h4.n, 'and a tap on it is still its own' );
+        await L.slowDrag( p, [ h[ 0 ], 400 ], [ h[ 0 ], 560 ] ); await p.waitForTimeout( 700 );
+      }
       t.ok( ! await L.visible( p, 'button:text-matches("Hình tiếp|Next figures", "i")' ), 'no "Next figures" button (pages scroll)' );
       await t.shot( 'label-page' );
       const ans = await L.visible( p, '#np-answers' );
