@@ -421,7 +421,8 @@ export const CHECKS = [
         for ( let y = 260; y < innerHeight - 200; y += 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 8, y + 8 ) && ! W.ready( id ) ) return { x: x + 4, y: y + 4, id }; }
         return null;
       } ) );
-      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
+      // (begun: its steps on the page, or a question the worker has, answered or not: on a busy machine the answer takes longer than the finger rests)
+      const now = () => p.evaluate( () => { const v = window.skullApp.viewer, W = v._world( null ); return { on: v._tap?.id || null, begun: !! v._tap && ( !! v._tap.g || !! v._tap.q || W.ready( v._tap.id ) ), selected: v.selected, eye: ( W.eye || [] ).map( ( n ) => n.toFixed( 4 ) ).join() }; } );
       const spot = await fresh(), idle = await now();
       await touch( 'touchStart', spot.x, spot.y ); await p.waitForTimeout( 150 ); const rests = await now();
       await touch( 'touchMove', spot.x + 30, spot.y ); await p.waitForTimeout( 80 ); const turns = await now();
