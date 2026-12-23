@@ -3448,9 +3448,9 @@ export const CHECKS = [
         // what always goes together (the data's groups and sets)
         const unitOf = new Map();
         for ( const l of [ ...W.groups.map( ( g ) => [ g.base, ...g.members ] ), ...W.sets ] ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l );
-        for ( const e of [ W.eyes[ 0 ] || v._eyeDir(), [ 0, 0, 1 ] ] ) {
-          W.look( e );
-          const axes = W._axes( e );
+        for ( const dir of [ W.eyes[ 0 ] || v._eyeDir(), [ 0, 0, 1 ] ] ) {
+          W.look( dir );
+          const e = W.eye, axes = W._axes( e ); // (the eye the plans are made for: the direction to four digits)
           for ( let i = 0; i < all.length; i += 13 ) {
             const sel = all[ i ], home = W.homeOf( sel ), P = W.planned( sel ), d = ( k ) => { const x = P.to.get( k ); return x ? 1000 * Math.hypot( ...x ) : 0; };
             out.n ++; out.by[ v._spreadKind( sel ) ] = ( out.by[ v._spreadKind( sel ) ] || 0 ) + 1;
@@ -3473,6 +3473,8 @@ export const CHECKS = [
             const goes = new Map(), at = ( k ) => P.to.get( k ) || zero;
             for ( const [ k, o ] of P.to ) if ( P.kind.get( k ) === 'along' ) { const H = W.homeOf( k ), l = goes.get( H ) || goes.set( H, [] ).get( H ), x = l.find( ( x ) => ! apart( x.o, o ) ); if ( x ) x.n ++; else l.push( { o, n: 1 } ); }
             for ( const [ H, l ] of goes ) goes.set( H, l.sort( ( a, b ) => b.n - a.n )[ 0 ].o );
+            // (one of which every part then went aside, too, to show the selected part, has none left of that kind: its way is in the plan)
+            for ( const x of P.along ) if ( ! goes.has( W.homeOf( x.of ) ) ) goes.set( W.homeOf( x.of ), x.v );
             let others = 0;
             for ( const k of P.to.keys() ) {
               if ( W.homeOf( k ) === home ) continue;
