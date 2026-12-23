@@ -7,47 +7,10 @@ import sys
 from world import *
 from fit_wrist import B, CARP, LIG, lay, room_key
 from fit_neck import capsules, facing, stack, strap
-from fields import Grid
-from skimage import measure
+from tape import over
 
 THUMB = ["trapezium_r", "metacarpal_1_r"]
 CAP = "thumb_carpometacarpal_capsule_r"
-
-
-def over(W, keys, a, c, o, wide, reach=(1.6, 1.6), h=0.6, bridge=2.5, round_=1.2, room=9, step=0.4):
-    """the outer face of a band from point a to point c, laid over these solids like tape: the skin h mm above them (hollows narrower than `bridge` are bridged) between two planes, `wide` apart, that hold the line a c and look along o.
-    reach: how far it goes on past a and past c; its corners are round. room, step: (mm) how far round it and how finely it looks"""
-    a, c, o = (np.array(x, float) for x in (a, c, o))
-    G = Grid(np.minimum(a, c) - room, np.maximum(a, c) + room, step)
-    E = np.min([G.sd(W.solid(k)) for k in keys], 0)
-    d = ndi.distance_transform_edt(E < bridge, sampling=G.h)
-    F = np.minimum(np.where(E < bridge, bridge - d, E), E)
-    v, f, _, _ = measure.marching_cubes(ndi.gaussian_filter(F.astype(np.float32), 1.2), h, spacing=(G.h,) * 3)
-    v, f = v + G.lo, f.astype(np.int64)
-    N, A = fnormals(v, f)
-    g = np.stack(np.gradient(F, G.h), -1)[tuple(np.round((v[f].mean(1) - G.lo) / G.h).astype(int).T)]
-    if (np.einsum("ij,ij->i", N, g) * A).sum() < 0:  # its faces look away from the bones
-        f = f[:, ::-1]
-    n = np.linalg.norm(c - a)
-    x = (c - a) / n
-    o = o - o @ x * x
-    o /= np.linalg.norm(o)
-    w = np.cross(x, o)
-    s, t, u = (v - a) @ x, (v - a) @ w, (v - a) @ o
-    m = (n + reach[1] - reach[0]) / 2
-    half = (n + sum(reach)) / 2
-    r = min(wide / 2 - 0.05, round_)
-    g = r - np.hypot(np.maximum(np.abs(s - m) - (half - r), 0), np.maximum(np.abs(t) - (wide / 2 - r), 0))
-    sc = rtcs.EmbreeScene()
-    TriangleMesh(sc, v[f].astype(np.float32))
-    v, f = isocut(v, f, g)
-    # only what is seen from the side o looks to, not the far side of the bones
-    N, _ = fnormals(v, f)
-    q = v[f].mean(1) + 0.02 * N + 0.02 * o
-    seen = (N @ o > 0) & (sc.run(q.astype(np.float32), np.tile(o.astype(np.float32), (len(q), 1)), output=1)["primID"] < 0)
-    v, f = compact(v, f[seen])
-    lb = eng.bodies(len(v), f)[f[:, 0]]
-    return compact(v, f[lb == np.bincount(lb, fnormals(v, f)[1]).argmax()])
 
 
 def thumb(W):
@@ -72,32 +35,32 @@ def thumb(W):
 
 PALM = "palmar_carpometacarpal_r"
 STRAP = "palmar_trapezium_strap_r"
-OVER = ((-279.2, 842.4, 29.0), (-281.3, 835.5, 29.0), (0.7, -0.1, 0.7), 2.4)
+OVER = ((-284.5, 840.8, 32.1), (-286.6, 833.9, 32.1), (0.7, -0.1, 0.7), 2.4)
 BANDS = [
     # from the tubercle of the trapezium obliquely to the ulnar side of the palmar corner of the base ("palmar beak")
-    ("anterior_oblique_thumb_r", (-279.0, 847.8, 34.0), (-281.6, 839.4, 33.4), (0.55, -0.25, 0.8), 4.8, 0.9),
+    ("anterior_oblique_thumb_r", (-284.3, 846.2, 37.1), (-286.9, 837.8, 36.5), (0.55, -0.25, 0.8), 4.8, 0.9),
     # from the dorsoradial tubercle of the trapezium to the back edge of the base
-    ("dorsoradial_thumb_r", (-288.6, 849.6, 23.6), (-294.8, 842.8, 26.6), (-0.75, 0.45, -0.5), 5.4, 1.4),
+    ("dorsoradial_thumb_r", (-293.9, 848.0, 26.7), (-300.1, 841.2, 29.7), (-0.75, 0.45, -0.5), 5.4, 1.4),
     # from the back of the trapezium, ulnar side, to the ulnar side of the base
-    ("posterior_oblique_thumb_r", (-286.4, 842.4, 19.4), (-289.0, 837.4, 24.4), (-0.45, -0.45, -0.77), 4.0, 1.2),
+    ("posterior_oblique_thumb_r", (-291.7, 840.8, 22.5), (-294.3, 835.8, 27.5), (-0.45, -0.45, -0.77), 4.0, 1.2),
 ]
 # closed bands between two bones: the path of the middle, its ends a little inside the bones; width, thickness (mm), the way the broad side lies
 CORDS = {
     # outside the capsule, from the back and thumb side of the base of metacarpal II between the two bases to the ulnar side of the palmar corner of metacarpal I
     "first_intermetacarpal_r": [
-        ([(-286.6, 832.2, 21.6), (-287.0, 834.4, 23.8), (-285.6, 834.8, 26.0), (-284.0, 834.8, 28.0), (-282.6, 835.6, 30.2), (-282.3, 838.3, 31.5)], 2.6, 0.9, (-0.4, -0.77, 0.5))
+        ([(-291.9, 830.6, 24.7), (-292.3, 832.8, 26.9), (-290.9, 833.2, 29.1), (-289.3, 833.2, 31.1), (-287.9, 834.0, 33.3), (-287.6, 836.7, 34.6)], 2.6, 0.9, (-0.4, -0.77, 0.5))
     ],
     # capitate to metacarpal III, hamate to metacarpal IV, where the four bones meet
     "interosseous_carpometacarpal_r": [
-        ([(-263.9, 836.2, 22.4), (-262.5, 835.1, 23.0), (-261.3, 834.2, 23.6), (-261.4, 832.6, 23.9), (-262.9, 831.0, 23.8)], 1.7, 0.8, (0, 0, 1)),
-        ([(-257.6, 836.8, 23.1), (-258.9, 835.7, 23.9), (-259.8, 834.5, 24.5), (-259.9, 833.2, 24.8)], 1.8, 0.9, (0.3, 0.25, 0.9)),
+        ([(-269.2, 834.6, 25.5), (-267.8, 833.5, 26.1), (-266.6, 832.6, 26.7), (-266.7, 831.0, 27.0), (-268.2, 829.4, 26.9)], 1.7, 0.8, (0, 0, 1)),
+        ([(-262.9, 835.2, 26.2), (-264.2, 834.1, 27.0), (-265.1, 832.9, 27.6), (-265.2, 831.6, 27.9)], 1.8, 0.9, (0.3, 0.25, 0.9)),
     ],
 }
 
 
 # from the back of the styloid process of the ulna down to the back of the triquetrum (Elsevier 21969, en.wikipedia: dorsal ulnocarpal ligament), on the line of the source's object, whose third slip to the lunate
 # no text gives; the ulnar collateral and the dorsal radiocarpal ligament cross its edges and are laid again over it
-ULNO = ((-244.2, 858.4, 8.8), (-247.2, 850.2, 12.0), (-0.1, -0.1, -0.98), 4.2)
+ULNO = ((-244.2, 858.4, 8.8), (-255.3, 853.0, 13.5), (-0.1, -0.1, -0.98), 4.2)
 
 
 def ulnocarpal(W):
@@ -110,7 +73,7 @@ def ulnocarpal(W):
 
 # from the front edge of the radius to the front of the lunate, under the palmar ulnocarpal ligament: the source's palmar radiocarpal ligament has only its fibres to the capitate
 # (Gray, TeachMeAnatomy, en.wikipedia: to both rows of carpal bones, scaphoid, lunate and triquetrum first)
-LUNATE = ((-260.6, 866.4, 26.0), (-256.6, 857.0, 25.8), (0, 0, 1.0), 5.2)
+LUNATE = ((-270.2, 866.2, 25.0), (-266.2, 858.6, 29.0), (0, 0, 1.0), 5.2)
 
 
 def radiolunate(W):
@@ -148,12 +111,12 @@ SPLIT = {STAR: "palmar_intercarpal_r"}  # (lv.py: a body of a finished part that
 BASE = "wrist"  # (lv.py: whose finished levels the new parts lie on)
 # the tiles of the thumb in the parts of the fingers II to V: where the middle of each lies
 CUT = {
-    "palmar_carpometacarpal_r": [(-288.9, 847.6, 33.6), (-280.7, 837.8, 29.0)],  # (the second one is laid again: STRAP)
-    "dorsal_carpometacarpal_r": [(-290.9, 847.1, 24.3), (-289.0, 841.0, 20.6)],
-    "dorsal_metacarpal_r": [(-288.0, 835.0, 23.0)],
-    "palmar_metacarpal_r": [(-281.0, 834.0, 31.0)],
-    "interosseous_metacarpal_r": [(-285.0, 835.0, 27.0)],
-    SPLIT[STAR]: [(-265.1, 843.7, 26.2)],
+    "palmar_carpometacarpal_r": [(-294.2, 846.0, 36.7), (-286.0, 836.2, 32.1)],  # (the second one is laid again: STRAP)
+    "dorsal_carpometacarpal_r": [(-296.2, 845.5, 27.4), (-294.3, 839.4, 23.7)],
+    "dorsal_metacarpal_r": [(-293.3, 833.4, 26.1)],
+    "palmar_metacarpal_r": [(-286.3, 832.4, 34.1)],
+    "interosseous_metacarpal_r": [(-290.3, 833.4, 30.1)],
+    SPLIT[STAR]: [(-270.4, 842.1, 29.3)],
 }
 OUT = NEW + list(CUT) + [STAR, "palmar_radiocarpal_r"]
 

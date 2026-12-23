@@ -17,6 +17,7 @@ landmark tool paints where the model lies on them).
 from common import S, wp
 
 MID, BONES_REGION = 'upper_limb_ligaments', 'upper_limb'
+DATA_VERSION = '2026-12-23.1'   # the wrist set right, nine new ligaments of the hand
 MORE_BONE_REGIONS = ['thorax']
 TIPS_SEARCHED = ['rp-spinoglenoid-notch', 'tma-sternoclavicular-joint', 'tma-acromioclavicular-joint', 'tma-shoulder-joint', 'kh-shoulder-joint', 'tma-elbow-joint', 'tma-wrist-joint', 'kh-wrist-joint', 'kh-intercarpal-joints', 'kh-cmc-joints', 'tma-mcp-joint', 'tma-pip-joint']
 TITLE = ('Dây chằng chi trên', 'Ligaments of the upper limb')

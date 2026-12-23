@@ -44,14 +44,14 @@
         "vi": "Khớp thái dương – hàm dưới",
         "en": "Temporomandibular joint"
        },
-       "card": "lgg.temporomandibular",
        "children": [
         "lig.tmj_capsule",
         "lig.tmj_disc",
         "lig.lateral_temporomandibular",
         "lig.sphenomandibular",
         "lig.stylomandibular"
-       ]
+       ],
+       "card": "lgg.temporomandibular"
       }
      ]
     }

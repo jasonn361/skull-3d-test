@@ -5,7 +5,7 @@ en.wikipedia: palmar plate). In life it is 2 to 3 mm thick; here the flexor tend
 import sys
 from world import *
 from fit_fingers import B, CAPS, R
-from fit_hand import over
+from tape import over
 
 PLATE = "palmar_metacarpophalangeal_r"
 CROSS = "deep_transverse_metacarpal_r"

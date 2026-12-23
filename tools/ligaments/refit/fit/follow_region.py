@@ -52,8 +52,9 @@ GROUPS = {
     "upper_limb": {
         "shoulder": (
             ["shoulder", "sc"],
-            T("sternoclavicular_elevation", 0.5, 1.0)
-            + [x for m in ("depression", "protraction", "retraction", "posterior_rotation") for x in T("sternoclavicular_" + m, 1.0)]
+            T("sternoclavicular_elevation", 0.0, 0.5, 1.0)
+            + [x for m in ("depression", "protraction", "retraction") for x in T("sternoclavicular_" + m, 0.0, 1.0)]  # (each starts from the end of the opposite one)
+            + T("sternoclavicular_posterior_rotation", 1.0)
             + T("acromioclavicular_upward_rotation", 1.0)
             + T("acromioclavicular_downward_rotation", 1.0)
             + T("glenohumeral_flexion", 0.35, 0.7, 1.0)
@@ -150,6 +151,11 @@ HOME = {
     "lig.oblique_cord": "elbow",
     **{f"lig.{k}": "thumb" for k in ("thumb_carpometacarpal_capsule", "anterior_oblique_thumb", "posterior_oblique_thumb", "dorsoradial_thumb", "first_intermetacarpal")},
 }  # worked out with the movements that bend it, whatever joint's fit it is in; a ligament that is in no joint's fit goes with the region's first group
+
+EVEN = (1, 6.0, 16, 0)  # held at its ends alone and even in between; only then single points give way where something still comes through
+OWN = {("upper_limb", "wrist"): {"lig.dorsal_radioulnar_r": EVEN, "lig.palmar_radiocarpal_r": (1, 6.0)}}
+# part of a wall, but it goes by its own ends (slide, on[, rounds, tries]: see solve in follow.py). The dorsal radioulnar ligament twisted into points when the forearm turned: the head of the ulna took
+# the middle of its end on the radius along. The capsule's sharp fold tore the palmar radiocarpal one when the hand was bent to the palm.
 
 
 def home(region, k, known={}):
@@ -252,6 +258,10 @@ if __name__ == "__main__":
     for x in [x for x in opt_way.split(",") if x]:
         n_, a_, b_ = x.split(":")
         fl.way["lig." + n_] = (int(a_), float(b_))  # way=<ligament>:<slide>:<on>,...: these the given way
+        fl.own.add("lig." + n_)
+    for k, x in OWN.get((region, group), {}).items():
+        fl.way[k] = x
+        fl.own.add(k)
     fl.run(jobs)
     pickle.dump(
         dict(bones=fl.bones, parts={k: (fl.L[k][0], fl.X[k]) for k in fl.L}, rep=fl.rep, seq=fl.seq, poses=fl.poses, how=fl.how),

@@ -10,6 +10,7 @@ Part keys = tools/muscles/regions/vertebral_column_ligament.py (one disc per lev
 from common import S, wp
 
 MID, BONES_REGION = 'vertebral_column_ligaments', 'vertebral_column'
+DATA_VERSION = '2026-12-23.1'   # capsules of the facet joints, the ligaments of the first two vertebrae
 MORE_BONE_REGIONS = ['skull']
 TITLE = ('Dây chằng cột sống', 'Ligaments of the vertebral column')
 TIPS_SEARCHED = ['tma-vertebral-column', 'kh-joints-ligaments-vertebral-column', 'kh-vertebral-column']

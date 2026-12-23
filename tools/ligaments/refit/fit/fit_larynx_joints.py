@@ -3,7 +3,7 @@ The capsule of the cricothyroid joint was built 8 mm too far forward, between th
 the lower horn, in the small pit on the side of the cricoid. The capsule under the arytenoid was a coarse box that stood off both cartilages. Both are skins round their joint here."""
 
 from world import *
-from fit_hand import over
+from tape import over
 from fit_neck import capsules
 
 T, C = "larynx.thyroid_cartilage", "larynx.cricoid_cartilage"

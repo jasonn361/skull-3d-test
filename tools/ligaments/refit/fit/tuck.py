@@ -57,10 +57,13 @@ def shapes(region, lv):
     return {i: (S[f"{lv}/{i}__v"].astype(float) * 1000, S[f"{lv}/{i}__f"].astype(np.int64), S[f"{lv}/{i}__o"] > 0) for i in ids}
 
 
-def balls(joints, lv):
+def balls(joints, lv, now=None):
+    """now: {part: (points, ..)}, where the parts lie now, if that is no longer as in the joint's file"""
     out = []
     for j in joints:
         F = pickle.load(open(f"{WORK}/{j}_{lv}.pkl", "rb"))
+        if now:
+            F = {k: now[k] for k in ("lig." + x.replace("lig.", "") for x in F) if k in now}
         V = np.vstack([np.asarray(x[0]) for x in F.values()])
         lo, hi = V.min(0), V.max(0)
         a = int(np.argmax(hi - lo))

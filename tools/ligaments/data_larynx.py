@@ -10,6 +10,7 @@ and the hyoid (skull).
 from common import S, wp
 
 MID, BONES_REGION = 'larynx_ligaments', 'larynx_cartilages'
+DATA_VERSION = '2026-12-23.1'   # the two small joints of the larynx, the ceratocricoid ligament
 MORE_BONE_REGIONS = ['skull']
 LAYER_OF = ['skull']
 TITLE = ('Các khớp, màng và dây chằng thanh quản', 'Joints, membranes and ligaments of the larynx')

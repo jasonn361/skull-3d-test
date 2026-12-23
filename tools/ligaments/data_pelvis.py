@@ -9,6 +9,7 @@ and sacrospinous ligaments; "Pubic symphysis") and TeachMeAnatomy ("The sacroili
 from common import S, wp
 
 MID, BONES_REGION = 'pelvis_ligaments', 'pelvis'
+DATA_VERSION = '2026-12-23.1'   # the ligaments between sacrum and coccyx
 MORE_BONE_REGIONS = ['vertebral_column']
 TITLE = ('Dây chằng khung chậu', 'Ligaments of the pelvis')
 TIPS_SEARCHED = ['tma-sacroiliac-joint', 'kh-sacroiliac-joint', 'tma-pelvic-girdle', 'kh-pubic-symphysis', 'tma-coccyx', 'kh-joints-ligaments-vertebral-column']

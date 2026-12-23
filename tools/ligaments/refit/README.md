@@ -57,7 +57,7 @@ checkout of a release from before the refit: `git worktree add /tmp/live_wt 9866
    parts; both ends run into the bone or end on a smooth line on it. A few bands whose source is broken are rebuilt from their own fibres (`ruled.py`),
    the yellow ligaments from the laminae they join (`flava.py`), the plates in the midline from the spinous processes (`midline.py`). Where the source draws a row of
    small ligaments as loose tiles over the joint line (the carpometacarpal ones), each becomes one strap from bone to bone (`STRAPS` in `fit_wrist.py`);
-   the radial collateral ligament of the wrist, three sheets joined along one line in the source, is a strap to the trapezium over a slip to the scaphoid (`radial`). The wrist's capsule, in the
+   the radial collateral ligament of the wrist, three sheets joined along one line in the source, is a strap to the trapezium over a slip to the scaphoid (`radial`). The bands from the forearm to the wrist bones follow courses of their own (`COURSES`, see "The wrist set right"). The wrist's capsule, in the
    source a bag over the whole carpus down to the metacarpal bones that hides every ligament there, ends at the first carpal row and at the ulna's head, 3 mm past the joint surfaces (`ends`). Pieces of one ligament
    that cross each other keep the source's order (`check_order.py`). The rim of the shoulder socket has one even inner edge (`even_rim` in `fit_shoulder.py`), and the capsule of the sternoclavicular joint
    ends along a smooth line inside the trunk's bones, which are not there when the arm is shown alone (`even_end` in `fit_sc.py`). A free edge that runs towards the bone gets no flap down to it (`side=True`: the membranes between the front ribs).
@@ -104,6 +104,26 @@ The textbooks name ligaments that Z-Anatomy has not drawn (the list with its sou
 
 A new part of the larynx goes into `models/larynx_ligaments/manifest.json` (its id is enough) before the spine is built: `split_larynx.py` gives every other new part to the spine. Parts that are already there keep their colour (`build_region.py`).
 
+## The wrist set right
+
+The source atlas has the hand 5 to 9 mm too far toward the little finger; the app's bones, tendons and nerves were set right afterwards (`tools/wrist`). The ligaments followed:
+
+- **The tools know which wrist they have** (`place.right()`): on a checkout with the corrected bones `geo.region()` gives its own arm bones instead of those of `REFIT_SOURCE`, and `raws.py` takes the source's
+  ligaments along, each point by what the bones round it do (`place.carried`; the three that hold only radius and ulna stay). The joint cartilage that needs room has to be moved too, once:
+  `python place.py OUT`, then `REFIT_ROOM=OUT`.
+- **Bands from the forearm to the carpus** bent with the wrong places in the source. They are laid anew like tape (`tape.py`: `over` for a straight band, `fan` for a sheet with several slips along their own lines) over a taut
+  skin that bridges the hollows between the bones: `COURSES` in `fit_wrist.py` holds for every slip the points its middle runs through and its width there. `GROUND` names the deeper ligament that skin is stretched over too;
+  without it a band folds where it crosses the end of that ligament.
+- **The capsule** is made anew as well (`bag`): one even skin 0.5 mm over radius, ulna, disc, the first carpal row and their cartilage, pressed under the ligaments that lie on it, with an even border (`ends`, `PAST`).
+  Its pouch between radius and ulna ends in front of the interosseous membrane's lower tip. `REFIT_ROOM` has to hold the cartilage that is live beside the wanted sheets: where the live one is thicker it came through the capsule.
+- **`settle.py`** brought both into the finished arm without fitting it all again: the 19 ligaments between bones of the hand went along by the one shift of the hand, points and stored shares; the 16 that run over the wrist came
+  anew; all of them then gave way under the tendons as they lie now. Every place may be moved once only, the file carries a mark (`mark/wrist`).
+  `LINE` there gives single points of a band back to its straight side on the light levels, where one point out of line makes a hook (the radial collateral ligament's slip to the scaphoid).
+  `shares shoulder` takes over the shares of another group too: when the movements of its joints in `content/joints.json` changed, its ligaments were worked out again as well.
+
+The bundle in one go: `fit_wrist.py`, `fit_hand.py`, `lv.py wrist|hand LEVEL`, `settle.py place`, `settle.py tuck LEVEL`, `settle.py apply`, the models, `follow_region.py upper_limb LEVEL wrist`, `settle.py shares`, the crumbs, the models.
+Whoever fits the whole arm again (`collect.py` with all joints) needs `fit_fingers.py`, `fit_plates.py` and the others run on the corrected checkout too.
+
 ## When a joint bends (`js/follow_shares.js`)
 
 In a movement every point of a ligament goes with the bones it belongs to, not with whatever bone is nearest: its ends stay on the bones it is attached to, in between it gives way evenly like a strap,
@@ -137,8 +157,15 @@ What holds a ligament (`holders` in `follow.py`):
   the capsule does and folds along with it. Worked out on their own, the bands on the shoulder capsule came off it and bunched up when the arm was raised. One exception: a band at the rim
   of a capsule that another joint moves (the radioulnar ligaments at the rim of the wrist capsule, in pronation) would be taken into a bone by the wall; where holding it by its own ends,
   with no point moved on its own, lets less than half of that through, it goes by its own ends.
+  `OWN` in `follow_region.py` names bands that go by their own ends although they lie on a wall: the dorsal radioulnar ligament (it twisted into points when the forearm turned) and
+  the palmar radiocarpal one (the capsule's sharp fold tore it when the hand was bent to the palm). `way=` does the same for a trial. Look at a trial in pictures too: the dorsal radiocarpal and the
+  palmar ulnocarpal band let less bone through that way, but the capsule under them came through in more places, so they stay part of the wall.
 - The lists at the top hold the exceptions: `ONLY` and `LOOSE` (the ring round the head of the radius stays on the ulna while the radius turns in it, and leads only where it would come through),
   `NOT`, `SEAT` (a ligament that ends on another ligament), `SOFT`.
+- `FIRM` in `follow.py`: near these bones a ligament lies still and goes with them alone. The new capsule of the wrist was drawn along with the hand over the edge of the radius, so the lower end of the
+  radius came through it when the hand was bent up or down (1,137 mm3 over all poses, 659 in the capsule before); with the firm hold the fold lies beyond that edge (221 mm3). Tried at the shoulder and
+  the elbow too: no better there. The dorsal radioulnar ligament's end bridges a hollow of the radius: its middle, 2 mm off the bone, went with the ulna when the forearm turned.
+  The palmar radiocarpal one stays with the radius for its first 3.6 mm, so it turns where the hand turns and not at the bone's edge.
 - `HOME` in `follow_region.py`: a ligament that is in no joint's fit is worked out with the movements that bend it (the interosseous membrane of the forearm with the elbow).
 
 **After a change of a ligament's shape** its shares have to be worked out again: `put_shares.py` stops when a model's points are not the ones they were made for.

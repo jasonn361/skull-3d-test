@@ -11,6 +11,7 @@ ligaments, the superior and lateral costotransverse and the lumbocostal ligament
 from common import S, wp
 
 MID, BONES_REGION = 'thorax_ligaments', 'thorax'
+DATA_VERSION = '2026-12-23.1'   # the second rib's joint, rib membranes up to the muscles, the lumbocostal ligament behind the diaphragm
 MORE_BONE_REGIONS = ['vertebral_column']
 TITLE = ('Dây chằng lồng ngực', 'Ligaments of the thorax')
 TIPS_SEARCHED = ['tma-thoracic-spine', 'kh-costovertebral-joints', 'kh-intercostal-spaces', 'tma-ribs', 'kh-sternocostal-joints']

@@ -202,7 +202,7 @@ if problems:
 
 lv = report['levels']
 write(f'models/{MID}/manifest.json', {
-    'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': '2026-12-18.1',
+    'version': 2, 'units': 'm', 'up': 'Y', 'section': MID, 'body': 'm', 'data_version': getattr(D, 'DATA_VERSION', '2026-12-18.1'),   # (raise it in data_<region>.py when the models change: a note's picture of an older one is then drawn again, js/still.js)
     'orientation': bman.get('orientation'), 'bbox': lv['full']['bbox'],
     'levels': {k: {kk: v[kk] for kk in ('file', 'triangles', 'vertices', 'bytes', 'bbox')} for k, v in lv.items()},
     'classes': classes(parts),
@@ -241,7 +241,7 @@ C = f'content/{MID}/'
 write(C + 'tree.json', tree)
 # cards: keep the landmark cards the landmark tool added
 old = read(C + 'cards.json')['cards'] if os.path.exists(os.path.join(ROOT, C + 'cards.json')) else []
-write(C + 'cards.json', {'version': 1, 'cards': cards + [c for c in old if c.get('type') == 'landmark']})
+write(C + 'cards.json', {'version': 1, 'cards': cards + [c for c in old if c.get('type') == 'landmark']}, compact=True)
 write(C + 'facts.json', {'version': 1, 'facts': facts})
 write(C + 'tips.json', {'version': 1, 'about': f'memory tips two sources share (tools/ligaments/data_{sys.argv[1]}.py); "checked": the sources looked at where none was found',
                         'parts': tips_parts, 'checked': tips_checked})
