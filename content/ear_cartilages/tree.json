@@ -1,0 +1,40 @@
+{
+ "version": 2,
+ "section": {
+  "id": "ear_cartilages"
+ },
+ "label": {
+  "vi": "Sụn loa tai",
+  "en": "Auricular cartilage"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "ear",
+   "label": {
+    "vi": "Tai",
+    "en": "Ear"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "bone",
+     "children": [
+      {
+       "kind": "group",
+       "id": "external_ear",
+       "label": {
+        "vi": "Tai ngoài",
+        "en": "External ear"
+       },
+       "card": "external_ear",
+       "children": [
+        "ear.auricular_cartilage"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
