@@ -2229,6 +2229,7 @@ export class Viewer {
   _turnWork( t ) {
     if ( ! this._turnHolds( t ) || t.go || this._fingerOn ) return;
     const t0 = performance.now(), ms = this._raf ? this._spareMs() : PLAN_SLICE_MS;
+    if ( ! ms ) { this._turnNext( t ); return; } // (the frame just drawn left no room for it)
     try {
       do {
         if ( t.still && this._gliding ) break;
@@ -3634,9 +3635,14 @@ export class Viewer {
   }
 
   // How long (ms) one turn of other work on the page may take right after a drawn frame while the model moves, so that the
-  // next frame is on time: a third of what the last frame left free. About 4 at 60 frames a second, up to 10 where the
-  // graphics chip is what frames wait for. One such turn per drawn frame (_afterDrawn).
-  _spareMs() { return Math.max( 3, Math.min( 10, ( Math.min( 50, this._gapMs ) - this._workMs ) / 3 ) ); }
+  // next frame is on time: a third of what the page's own work leaves of a frame at 60 a second, at least 3. 0: too little
+  // for any (a step of such work takes 3 to 4, now and then 6), so none after this frame. The time is counted in a frame at
+  // 60 also where the last one took longer: frames that come at 30 a second because of such work looked half empty, and
+  // that work kept them there. One such turn per drawn frame (_afterDrawn).
+  _spareMs() {
+    const left = Math.min( 16.7, this._gapMs ) - this._workMs;
+    return left < 5 ? 0 : Math.max( 3, left / 3 );
+  }
 
   _frame = ( ts ) => {
     this._raf = 0;
