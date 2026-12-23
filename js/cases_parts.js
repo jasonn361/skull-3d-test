@@ -457,6 +457,26 @@ export async function runPartsCases( app, { check, stage, out, tapBox } ) {
         ok && placeholders[ 0 ] !== placeholders[ 1 ] && placeholders.every( ( p ) => p && ! /răng|tooth/i.test( p ) ) && none && J( back.open ) === J( [ want.top[ 0 ] ] ) && back.eyes === ( want.eyesBack ?? want.top.length - ( want.loose ? 1 : 0 ) ) && ! back.filtering && back.none, f.search );
     }
 
+    // 7b. (2026-12-23) a text that fits most of the list: its first rows at once, the others as the student comes to
+    // their end (js/tree.js _showFound); the counts say them all from the start
+    {
+      setOpen( [] );
+      const lines = () => [ ...root.querySelectorAll( '.tr' ) ].filter( visible ).length;
+      const fits = () => [ ...ui.rows.values() ].filter( ( r ) => r.fits ), shown = () => fits().filter( ( r ) => visible( r.el ) ).length; // (not rowVisible: it shows the row first)
+      const counted = () => [ ...ui.groups.values() ].filter( ( g ) => ! g.parent ).reduce( ( n, g ) => n + Number( g.cnt.textContent ), 0 );
+      search( 'n' );
+      const first = lines(), parts = [ shown() ], said = [ counted() ], most = Math.max( 0, ...[ ...ui.branches.values() ].map( ( b ) => b.rows.length ) );
+      let turns = 0;
+      for ( ; ui.walk && turns < 600; turns ++ ) { ui.last.scrollIntoView( { block: 'end' } ); await frame(); await frame(); }
+      parts.push( shown(), fits().length );
+      said.push( counted() );
+      f.broad = { first, all: lines(), parts, said, most, turns, left: !! ui.walk };
+      test( 'a text that fits most of the list shows its first rows at once and the others as the list is scrolled to its end; the counts are the same all along',
+        first >= Math.min( 60, f.broad.all ) && first <= 60 + most + 1 && ! ui.walk && parts[ 1 ] === parts[ 2 ] && said[ 0 ] === said[ 1 ], f.broad );
+      search( '' );
+      await frame();
+    }
+
     // 10. the row's selector of the older cases still works: a tap on the name selects the part
     {
       const taps = [];
