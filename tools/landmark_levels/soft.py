@@ -34,8 +34,9 @@ The ends of a ligament are those its own card names (the line "Attachments"), an
                     the tibia's intercondylar area (Gray).
 
 Left to others: the muscles of back and chest wall and the pectoralis major (OTHERS: fastened along its rim, not by the face
-that lies on the ribs), and the ends in CLOSE in tools/soft_landmarks/build.py (muscles thinner than the band painted here). What
-REACH there says of muscles that lie along their bone all the way holds here too."""
+that lies on the ribs), and the ends in CLOSE and FREE_END in tools/soft_landmarks/build.py (muscles thinner than the band
+painted here; serratus anterior and pectoralis minor, which lie on the ribs they pass and arise only with the tips of their
+slips). What REACH there says of muscles that lie along their bone all the way holds here too."""
 import os, re, sys
 import numpy as np
 import trimesh
@@ -391,7 +392,7 @@ def along_the_spine(V, marks):
 
 def asked(rid, at):
     of, _, end = at.split('@')[0].rpartition('.')
-    return rid in MUSCLES and at.startswith('muscle.') and end in KINDS and of not in OTHERS and (of, end) not in B.CLOSE or rid.endswith('_ligaments') and '.attachment_' in at
+    return rid in MUSCLES and at.startswith('muscle.') and end in KINDS and of not in OTHERS and (of, end) not in B.CLOSE and (of, end) not in B.FREE_END or rid.endswith('_ligaments') and '.attachment_' in at
 
 
 def shapes(part, ids, marks, rid):

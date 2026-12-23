@@ -352,7 +352,7 @@ def field_to(points, mv):
 
 # muscles made of several separate bodies, each with bones of its own (one per toe, finger or pair of vertebrae): each body
 # is painted by its own closest gap, or only the body that lies closest would get an area
-EACH_BODY = {'muscle.lumbricals', 'muscle.palmar_interossei', 'muscle.intertransversarii', 'muscle.articularis_genus', 'muscle.palmaris_brevis'}
+EACH_BODY = {'muscle.lumbricals', 'muscle.palmar_interossei', 'muscle.intertransversarii', 'muscle.interspinales', 'muscle.articularis_genus', 'muscle.palmaris_brevis'}
 # the muscles of the chest wall: a row of slips, each from one rib (or vertebra) of the row down to the next one or the one after.
 # A slip arises from the first bone of the row it touches and ends on the last one, whatever else it lies on in between
 ROW_BY_ROW = {'muscle.external_intercostals', 'muscle.internal_intercostals', 'muscle.innermost_intercostals', 'muscle.subcostales',
@@ -384,10 +384,37 @@ HEAD_BODIES = {'muscle.pectoralis_major': ('clavicular_head', 'sternocostal_head
 MIXED = {'muscle.trapezius': 0.012, 'muscle.levator_ani': 0.005}
 # (slips that pass over other bones of their row on the way: only the tip on each bone, the place farthest from the other end)
 TIPS = {('muscle.transversus_thoracis', 'insertion'): 0.007}
+# (the same for muscles that lie on the ribs on their way to their other end: on each rib only the slip's tip, the part within this many
+# metres of the place farthest from the other end; there both faces of the slip count, ON_BOTH past its closest gap)
+FREE_END = {('muscle.serratus_anterior', 'origin'): 0.022, ('muscle.pectoralis_minor', 'origin'): 0.024}
+ON_BOTH = 0.006
+# (a muscle of closed bodies that cover one another: on each rib only the body that lies closest to it, elsewhere every one of them,
+# each this far past its own closest gap)
+BY_BODY = {'muscle.latissimus_dorsi': 0.004}
+# (its tendon hangs over the inner lip of the iliac crest: by the usual band the area had a gap there)
+WIDER = {('muscle.quadratus_lumborum', 'origin'): 0.0055}
+# the flat muscles of the back arise from the spinous processes and the ligaments between them (VTT p. 67 to 69: "mỏm gai và dây chằng
+# gian gai"), so their whole border on the middle line is their origin: a band `BORDER` wide on both faces, as far as the border keeps
+# closer to the middle line than MIDLINE (m)
+SPINE_BORDER = {f'muscle.{m}' for m in ('trapezius', 'latissimus_dorsi', 'rhomboid_major', 'rhomboid_minor', 'serratus_posterior_superior',
+                'serratus_posterior_inferior', 'splenius_capitis', 'splenius_cervicis')}
+MIDLINE, BORDER = 0.005, 0.006
+OCCIPUT = 0.03       # (and along the upper border of the trapezius, which lies this near to the occipital bone's places in the row)
+# muscles with a slip for every bone of a row: each bone the muscle comes closer to than NEAR has a patch of its own, by the muscle's
+# closest gap to that bone. By one gap for the whole row only the bones it lies closest to had one
+EACH_BONE = {f'muscle.{m}' for m in ('levator_scapulae', 'splenius_capitis', 'splenius_cervicis', 'serratus_posterior_superior', 'serratus_posterior_inferior',
+             'latissimus_dorsi', 'iliocostalis', 'longissimus', 'spinalis', 'semispinalis', 'multifidus', 'rotatores', 'quadratus_lumborum',
+             'serratus_anterior', 'pectoralis_minor')}
+NEAR = 0.007
+# (its whole end lies on the skull, on the mastoid process and behind it on the occipital bone, below the lateral part of the nuchal line)
+WHOLE_BONE = {('muscle.splenius_capitis', 'insertion')}
+# (the lumbar slips of multifidus end on the transverse processes in the model, as VTT p. 70 has it, and only pass over the mammillary
+# processes the row names)
+INSTEAD = {('muscle.multifidus', 'origin'): ('.mammillary_process', '.transverse_process')}
 # (the way from origin to insertion, the share of a body's length its origin can take): the foot's lumbricals lie along the
-# tendons they arise from, but arise only where these part; an intertransversarius joins one vertebra to the one above,
-# and every vertebra but the last has both; the bundles of articularis genus lie on the femur all the way
-REACH = {'muscle.lumbricals': ((0, 0, 1), 0.4), 'muscle.intertransversarii': ((0, 1, 0), 0.5), 'muscle.articularis_genus': ((0, -1, 0), 0.25),
+# tendons they arise from, but arise only where these part; an intertransversarius or interspinalis joins one vertebra to the one
+# above, and every vertebra but the last has both; the bundles of articularis genus lie on the femur all the way
+REACH = {'muscle.lumbricals': ((0, 0, 1), 0.4), 'muscle.intertransversarii': ((0, 1, 0), 0.5), 'muscle.interspinales': ((0, 1, 0), 0.45), 'muscle.articularis_genus': ((0, -1, 0), 0.25),
          'muscle.palmaris_brevis': ((0.96, -0.14, -0.23), 0.25)}
 # (muscles thinner than the usual band, which would take both their faces whole: an end is what lies within this many metres of the
 # cartilage's surface, past the closest gap: the face on the cricoid's plate, the edge on its arch, the tips on the muscular process)
@@ -579,6 +606,79 @@ def shown_mm2(mesh, f):
     return float((A * np.select([n == 3, n == 1, n == 2], [1.0, s, 1 - s], 0.0)).sum() * 1e6)
 
 
+def paint_border(rid, part, top=None):
+    """{lv: field} of the band along a flat muscle's border on the middle line (SPINE_BORDER), or None. top: along its upper border,
+    where that lies nearer than OCCIPUT to these points"""
+    along, across, sign = (1, 0, -1 if part.endswith('_r') else 1) if top is None else (0, 1, -1); out, on = {}, None
+    for lv in LEVELS:
+        m = meshes(rid, lv)[part]; v, f = m['v'], m['f']; e = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1), axis=0)
+        a, b = v[e[:, 0]], v[e[:, 1]]; at = np.arange(v[:, along].min() + 0.0005, v[:, along].max(), 0.001); edge = np.full((len(at), 3), np.nan)
+        for i, y in enumerate(at):      # (the border's place on each plane across it: the outermost of the places where the plane cuts the muscle's edges)
+            k = (a[:, along] - y) * (b[:, along] - y) < 0; s = (y - a[k, along]) / (b[k, along] - a[k, along]); cut = a[k] + (b[k] - a[k]) * s[:, None]
+            if len(cut):
+                edge[i] = cut[np.argmin(cut[:, across] * sign)]
+        far = edge[:, across] * sign
+        if on is None:      # (the stretch the full model has, on every level)
+            ok = np.nan_to_num(far, nan=1.0) < MIDLINE if top is None else np.nan_to_num(far, nan=1.0) < np.nanmin(far) + 0.012
+            if top is not None:
+                ok &= field_to(top, np.nan_to_num(edge)) < OCCIPUT
+            if not ok.any():
+                return None
+            on = at[ok].min(), at[ok].max()
+        ok = np.isfinite(far) & (at >= on[0]) & (at <= on[1])
+        out[lv] = np.maximum(v[:, across] * sign - np.interp(v[:, along], at[ok], far[ok]) - BORDER, np.maximum(on[0] - v[:, along], v[:, along] - on[1]) - 0.001)
+    return out
+
+
+def tidy(m, f, least=0.1):
+    """a painted area with an even edge (the distances taken evenly over neighbouring points: over wide triangles they jump) and
+    without the scraps beside it: pieces smaller than this share of the largest one"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, same = np.unique(np.round(m['v'], 6), axis=0, return_inverse=True); same = same.ravel(); n = int(same.max()) + 1
+    t = same[m['f']]; e = np.vstack([t[:, :2], t[:, 1:], t[:, [2, 0]]]); W = coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(n, n)).tocsr()
+    g = np.zeros(n); g[same] = np.clip(f, -0.01, 0.01); was = shown_mm2(m, f)
+    for _ in range(2):
+        g = (g + W @ g / np.maximum(np.asarray(W.sum(axis=1)).ravel(), 1)) / 2
+    even = g[same]; f = even if shown_mm2(m, even) > 0.7 * was else f
+    k = np.zeros(n, bool); k[same[f < 0]] = True; e = e[k[e].all(axis=1)]
+    lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(n, n)), directed=False)[1][same]; ids = np.unique(lab[k[same]])
+    size = np.array([shown_mm2(m, np.where(lab == b, f, 0.001)) for b in ids]); out = f.copy()
+    for b in ids[size < least * size.max()] if len(ids) else []:
+        out[lab == b] = np.maximum(out[lab == b], 0.0002)
+    return out
+
+
+def paint_bones(rid, part, targets, points, kind):
+    """paint(), bone by bone (EACH_BONE), only at the free end of each slip where FREE_END says so"""
+    of, got, least = {}, [], None; entity = content_id(part)
+    for bone, mark in targets:
+        P = points(bone, None if (entity, kind) in WHOLE_BONE else mark.replace(*INSTEAD[entity, kind]) if mark and (entity, kind) in INSTEAD else mark)
+        if P is not None:
+            of.setdefault(bone, []).append(P)
+    other = [points(*x) for x in attachments(entity, part, [])[0]['insertion' if kind == 'origin' else 'origin']] if (entity, kind) in FREE_END else []
+    far = {lv: field_to(np.vstack([P for P in other if P is not None]), meshes(rid, lv)[part]['v']) for lv in LEVELS} if other else None
+    for bone, P in of.items():
+        P = np.vstack(P); rib = bone.startswith('rib_'); end = far and rib
+        f, gap = lying(rid, part, P, ON_BOTH if end else WIDER.get((entity, kind))); least = gap if least is None else min(least, gap)
+        if f is None or gap > NEAR:
+            continue
+        if entity in BY_BODY:
+            f = by_body(rid, part, P, BY_BODY[entity], rib)
+        if end:
+            v = meshes(rid, 'full')[part]['v']; tip = v[np.argmax(np.where(field_to(P, v) < gap + BANDS[0], far['full'], -1))]
+            f = {lv: np.maximum(f[lv], np.linalg.norm(meshes(rid, lv)[part]['v'] - tip, axis=1) - FREE_END[entity, kind]) for lv in LEVELS}
+        got.append({lv: tidy(meshes(rid, lv)[part], f[lv]) for lv in LEVELS})
+    return ({lv: np.min([f[lv] for f in got], axis=0) for lv in LEVELS} if got else None), least
+
+
+def by_body(rid, part, P, band, one):
+    """the part's surface on these points, every closed body of it (one: only the closest) by its own closest gap"""
+    d = {lv: field_to(P, meshes(rid, lv)[part]['v']) for lv in LEVELS}; lab = {lv: body_of(rid, part, lv) for lv in LEVELS}
+    gap = sorted((d['full'][lab['full'] == b].min(), b) for b in np.unique(lab['full'])); gap = [(g, b) for g, b in gap if g <= NEAR][:1 if one else None]
+    return {lv: np.select([lab[lv] == b for _, b in gap], [d[lv] - (g + band) for g, _ in gap], 0.001) for lv in LEVELS}
+
+
 def paint_skin(rid, part):
     """the ends of all its bodies that lie in the skin"""
     way = np.array(REACH[content_id(part)][0], float); at, f = {}, {}
@@ -604,6 +704,15 @@ def paint(rid, part, targets, others, kind=None):
         return paint_rim(rid, part, targets, others, kind, points)
     if (content_id(part), kind) in CLOSE:
         return paint_close(rid, part, targets, others, CLOSE[content_id(part), kind])
+    entity = content_id(part)
+    if entity in SPINE_BORDER and kind == 'origin':      # (the border on the spine, and what lies on other bones than the vertebrae: the occipital bone, iliac crest, ribs)
+        f = paint_border(rid, part); rest = [(b, m) for b, m in targets if not b.startswith(('vertebra_', 'axis', 'atlas'))]
+        skull = [points(b, m) for b, m in rest if b == 'occipital_bone']; g = paint_border(rid, part, np.vstack(skull)) if skull else None
+        rest = [x for x in rest if x[0] != 'occipital_bone']; h, gap = paint_bones(rid, part, rest, points, kind) if rest else (None, 0.0)
+        some = [x for x in (f, g, h) if x]
+        return ({lv: np.min([x[lv] for x in some], axis=0) for lv in LEVELS} if some else None), gap
+    if entity in EACH_BONE and kind:
+        return paint_bones(rid, part, targets, points, kind)
     at = [str(mark or '').startswith('at:') for _, mark in targets]      # (tools/sheets/landmarks.py names a stretch of the ulna's back border by its two heights)
     pts, joints = [[p for p in (points(bone, mark) for (bone, mark), j in zip(targets, at) if j == one) if p is not None] for one in (False, True)]
     if not pts and not joints:
@@ -621,14 +730,15 @@ def paint(rid, part, targets, others, kind=None):
     return {lv: np.min([f[lv] for f in fields], axis=0) for lv in LEVELS}, min(gap for f, gap in got if f)
 
 
-def lying(rid, part, P):
-    """{lv: field} of the part's surface that lies on these points, by its closest gap to them, or None, and the gap"""
+def lying(rid, part, P, touch=None):
+    """{lv: field} of the part's surface that lies on these points, by its closest gap to them (touch: a band of its own past it), or
+    None, and the gap"""
     fulls = meshes(rid, 'full')[part]
     gap = float(field_to(P, fulls['v']).min())
     if gap > GAP_MAX:
         return None, gap
     d = {lv: field_to(P, meshes(rid, lv)[part]['v']) for lv in LEVELS}
-    for band in BANDS:   # (a sliver too small to see or tap: the band grows)
+    for band in [touch] if touch else BANDS:   # (a sliver too small to see or tap: the band grows)
         f = {lv: d[lv] - (gap + band) for lv in LEVELS}
         if region_area_mm2(fulls, f['full']) >= MIN_MM2:
             break
@@ -724,7 +834,7 @@ def clear(m, at, look):
 
 def store(rid, part, f_by_lv, ci, z=Z, look=None):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
-    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED
+    mkd = {'z': z, 'k': K, 'c': ci % 12}; span = rid in SHEETS or content_id(part) in OUTLINE or content_id(part) in MIXED or content_id(part) in SPINE_BORDER
     for lv in LEVELS:
         m = meshes(rid, lv)[part]
         f = f_by_lv[lv]
@@ -763,7 +873,8 @@ def spot(mf, f, part, look=None):
 
 
 def pins(rid):
-    """the names of the areas in LOOK put on the side they are best seen from, by the areas as they are stored; nothing is painted"""
+    """the names of the areas in LOOK put on the side they are best seen from, by the areas as they are stored, and every head under the
+    ends of its muscle (a head painted before that rule hid them); nothing is painted"""
     _, folder = model_paths(rid); L, R = (read(os.path.join(folder, x)) for x in ('landmarks.json', 'landmark_regions.json')); done = []
     for l in L['landmarks']:
         cid = l['id'].split('@')[0]
@@ -772,6 +883,11 @@ def pins(rid):
         mf = meshes(rid, 'full')[l['part']]; mark = R['marks'][l['id']]; p, n = spot(mf, field_of_mark(mf, mark['full']), l['part'], LOOK[cid]); at = [[*r5(p), *[round(float(x), 3) for x in n]]]
         if mark['a'] != at:
             mark['a'] = at; l.update(p=at[0][:3], n=at[0][3:]); done.append(l['id'])
+    SUB = read(f'content/{rid}/subparts.json') if os.path.exists(os.path.join(ROOT, 'content', rid, 'subparts.json')) else {}
+    heads = {f'{content_id(e)}.{h["id"]}' for e, hs in SUB.items() if isinstance(hs, list) for h in hs}
+    for k, mark in R['marks'].items():
+        if k.split('@')[0] in heads and mark['z'] == Z:
+            mark['z'] = Z - 0.1; done.append(k)
     if done:
         write_landmarks(L, os.path.join(folder, 'landmarks.json')); write(R, os.path.join(folder, 'landmark_regions.json'))
     return done
@@ -787,7 +903,8 @@ lower_first = attach_names.lower_first
 # from where an area is best looked at (card id: that way, for the right side; the page opens a landmark facing the place its name
 # stands on), and, where the middle of a bent area is no good place for its name, the place (three more numbers, m). Without an
 # entry the name stands in the middle of the area, whichever way the muscle faces there
-LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.latissimus_dorsi.origin': (0.0, 0.0, -1.0),
+LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.trapezius.insertion': (-0.35, 0.6, -0.7),
+        **{f'{m}.origin': (0.0, 0.0, -1.0) for m in sorted(SPINE_BORDER)},
         'muscle.pectoralis_major.origin': (0.35, 0.15, 0.9, -0.02, 1.32, 0.1), 'muscle.pectoralis_major.insertion': (-0.6, 0.0, 0.8),
         'muscle.pectoralis_major.clavicular_head': (-0.2, 0.0, 1.0), 'muscle.pectoralis_major.sternocostal_head': (-0.2, 0.0, 1.0),
         'muscle.pectoralis_major.abdominal_part': (-0.4, 0.0, 0.9),

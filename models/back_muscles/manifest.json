@@ -1220,6 +1220,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/back_muscles/landmarks.json",
-  "count": 106
+  "count": 110
  }
 }

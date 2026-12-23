@@ -17,6 +17,8 @@ muscles are seen from the axis of the trunk (angle, height, distance):
            and nothing of it comes out through the sheet over it
 
 The border is laid on the external oblique of its own level; the slips of the light levels go as those of the close-up one.
+Where the rib part lies on the ribs its triangles, up to 25 mm long, are cut to FINE: the painted origins of its slips are as wide as a
+rib, and their edges ran in teeth. That changes neither the shape nor the shading.
 The shape is read from git (SOURCE), so the tool can run again at any time;
 the external oblique, the ribs and the intercostal muscles are read as they are.
 
@@ -52,6 +54,8 @@ ON = 1.5                                # mm: a point of a slip this close to th
 SHARE = 0.2                             # of the way the front of a slip's end goes back along its rib, its hind end goes too
 HOLD = 1180.0                           # mm: from this height on the rib part stays where it is
 LOOSE = 0.01                            # how fast the movement dies out along the muscle
+FINE = {'full': 4.5, 'medium': 7.0}     # mm: longest edge of the rib part where it lies this near to ribs 9 to 12
+AT_RIB = 7.0
 ROUNDS = 8
 
 
@@ -174,6 +178,32 @@ def followed(p, t, kind, close, side):
     q[I[over], 2] = top[over] - 0.2; return unrolled(q, side)
 
 
+def finer(d, level, side):
+    """the part with the triangles of its rib part cut at the middle of their edges until none is longer than FINE where it lies on the ribs"""
+    if level not in FINE: return d
+    t = np.asarray(d['indices']).reshape(-1, 3); d = {k: np.asarray(v, float) for k, v in d.items() if k != 'indices'}; kind = bodies(d['POSITION'] * 1000, t); mine = (kind[t] == 'r').all(1)
+    ribs = stored('models/thorax/thorax_full.glb'); near = cKDTree(np.concatenate([shape(ribs[f'rib_{i}_{side}'])[0] for i in range(9, 13)]))
+    while True:
+        p = d['POSITION'] * 1000; e = np.sort(np.stack([t, np.roll(t, -1, 1)], -1), -1); ends, of = np.unique(e.reshape(-1, 2), axis=0, return_inverse=True); of = of.reshape(-1, 3)
+        long = np.zeros(len(ends), bool); long[of[mine]] = True; mid = p[ends].mean(1); size = np.linalg.norm(p[ends[:, 0]] - p[ends[:, 1]], axis=1); long &= size > FINE[level]; long[long] = near.query(mid[long])[0] < AT_RIB
+        if not long.any(): break
+        longest = of[np.arange(len(t)), size[of].argmax(1)]; had = 0
+        while had < long.sum(): had = long.sum(); long[longest[long[of].any(1)]] = True      # (a triangle is cut at its longest edge first, or the cutting never ends)
+        new = np.where(long, len(p) + np.cumsum(long) - 1, -1); d = {k: np.concatenate([v, v[ends[long]].mean(1)]) for k, v in d.items()}; p = d['POSITION'] * 1000; cut, own = [], []
+        for (a, b, c), m, q in zip(t, new[of], mine):
+            k = (m >= 0).sum()
+            if k in (1, 2):      # (turned so that the first edge is cut, and with two of them the third is not)
+                i = int(np.argmax(m >= 0)) if k == 1 else (int(np.argmin(m >= 0)) + 1) % 3; (a, b, c), m = np.roll((a, b, c), -i), np.roll(m, -i)
+            if k == 0: some = [(a, b, c)]
+            elif k == 1: some = [(a, m[0], c), (m[0], b, c)]
+            elif k == 3: some = [(a, m[0], m[2]), (m[0], b, m[1]), (m[2], m[1], c), (m[0], m[1], m[2])]
+            else: some = [(m[0], b, m[1])] + ([(a, m[0], m[1]), (a, m[1], c)] if np.linalg.norm(p[a] - p[m[1]]) < np.linalg.norm(p[m[0]] - p[c]) else [(a, m[0], c), (m[0], m[1], c)])
+            cut += some; own += [q] * len(some)
+        t, mine = np.array(cut), np.array(own)
+    for k in ('NORMAL', '_SNORMAL'): d[k] /= np.linalg.norm(d[k], axis=1, keepdims=True).clip(1e-9)
+    return {**d, 'indices': t}
+
+
 def made(close={}):
     """the points of every level and side: (level, side): the part as it was, its points now, mm of it still in the external oblique"""
     out = {}
@@ -198,13 +228,13 @@ def main():
         for side in 'rl':
             d, p, left = new[level, side]; pid = PART + side
             if B is None:
-                have = np.asarray(P[pid]['POSITION'], float)
+                have = np.asarray(P[pid]['POSITION'], float); p = finer({**d, 'POSITION': p}, level, side)['POSITION']
                 if left > 0.1: bad.append(f'{level} {side}: {left:.2f} mm of the external oblique')
                 if have.shape != p.shape or np.abs(have - p).max() > 2e-6: bad.append(f'{level} {side} is not what the tool makes')
                 continue
             P[pid] = put[pid] = {**d, 'POSITION': p}
             if level == 'full': box[pid] = p.min(0), p.max(0)
-        if B is not None: shade(B, P, put, level); IX.write_glb(path, j, b, put); print(level, 'written')
+        if B is not None: shade(B, P, put, level); IX.write_glb(path, j, b, {k: finer(d, level, k[-1]) for k, d in put.items()}); print(level, 'written')
     if B is None:
         print('LATISSIMUS DORSI OVER THE EXTERNAL OBLIQUE:', 'PASS' if not bad else 'FAIL (' + '; '.join(bad) + ')'); sys.exit(1 if bad else 0)
     mp = os.path.join(ROOT, DIR, 'manifest.json'); raw = open(mp, encoding='utf-8').read(); man = json.loads(raw); r6 = lambda x: [round(float(y), 6) for y in x]   # noqa: E731
