@@ -68,7 +68,6 @@ const prefs = ( () => {
     lang: s.lang === 'en' ? 'en' : 'vi',
     look: s.look === 'coded' ? 'coded' : 'natural',
     outlines: s.outlines !== false,
-    sheathOpen: s.sheathOpen !== false, // the front of the rectus sheath cut away, so that the six-pack shows
     theme: s.theme === 'light' ? 'light' : 'dark',
     tipOpen: s.tipOpen === true, // memory tip on the name card: "more" left open last time
     open: readOpen( s.open ), // the parts tree's open groups, per section: { skull: [ group ids ] }
@@ -108,7 +107,6 @@ const urlOverrides = {
   look: oneOf( params.get( 'look' ), [ 'natural', 'coded' ] ),
   theme: oneOf( params.get( 'bg' ), [ 'dark', 'light' ] ),
   outlines: params.has( 'outline' ) ? params.get( 'outline' ) !== '0' : null,
-  sheathOpen: params.has( 'sheath' ) ? params.get( 'sheath' ) !== 'closed' : null,
   level: oneOf( params.get( 'level' ), LEVELS ),
   tipOpen: params.has( 'tip' ) ? params.get( 'tip' ) === '1' : null,
   ghost: oneOf( params.get( 'ghost' ), [ 'faint', 'off' ] ),
@@ -322,7 +320,7 @@ async function start() {
 
   try {
     viewer = new Viewer( $( 'view' ), manifest, {
-      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ), windowOpen: state.sheathOpen,
+      section, layerOff: ( params.get( 'off' ) || '' ).split( ',' ).filter( ( l ) => /^[a-z_]+$/.test( l ) ),
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
       stream: SELFTEST ? params.get( 'stream' ) === '1' : params.get( 'stream' ) !== '0',
@@ -406,7 +404,6 @@ async function start() {
   viewer.on( 'fallback', () => { ui.notice( () => t( 'fallback_note' ) ); refreshSpeedFacts(); } );
   // (2026-12-18) a layer turned on from elsewhere (a notes page of a part whose layer was off): the buttons follow
   viewer.on( 'layers', () => { chips?.sync(); layerBar?.sync(); } );
-  viewer.on( 'window', () => layerBar?.sync() );
   viewer.on( 'firstframe', ( tm ) => {
     timings.firstFrame = tm;
     clearTimeout( slowTimer );
@@ -1099,10 +1096,6 @@ function wireLayerChips() {
   layerBar = new LayerBar( { box: $( 'layer-bar' ), layerName,
     layers: () => ( M?.LAYERS || [ ...offered ] ).filter( ( l ) => offered.has( l ) ),
     loaded, isOff: ( id ) => !! viewer?.layerOff.has( id ), setOff,
-    // the rectus sheath (person, 2026-12-22 "Have both"): on = shut as on a body, off = its front cut away
-    cover: { shown: () => !! viewer?.hasWindow && loaded( 'muscle' ) && ! viewer.layerOff.has( 'muscle' ), name: () => t( 'rectus_sheath' ),
-      isOn: () => ! viewer?.windowOpen,
-      toggle: () => { state.sheathOpen = ! state.sheathOpen; blurSearch(); viewer.setWindowOpen( state.sheathOpen ); save( 'sheathOpen' ); } },
     add: ( id ) => addLayer( id ) } );
   if ( chips.shown || ! $( 'layer-bar' ).hidden ) loadLayers();
 }
