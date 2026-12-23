@@ -39,6 +39,8 @@ SOURCES = {
 }
 
 X, W = 'openstax-ap2e-lower-limb-muscles', 'wp-list-skeletal-muscles'
+# the Võ Trường Toản lecture and Y Hà Nội's lesson on the leg and foot: where an end follows the book (tools/relations/vtt_ends.py)
+VTT, YHN = 'vtt-bai-giang-giai-phau-2026', 'tyh-co-cang-chan-ban-chan'
 GL, AT, MT, HA = 'tma-gluteal-region', 'tma-anterior-thigh', 'tma-medial-thigh', 'tma-hamstrings'
 AL, LL, PL, FT = 'tma-anterior-compartment-leg', 'tma-lateral-compartment-leg', 'tma-posterior-compartment-leg', 'tma-foot-muscles'
 
@@ -246,7 +248,7 @@ INFO = {
         'i': ('the calcaneal tuberosity through the calcaneal tendon', 'ụ gót qua gân gót', [PL, W]),
         'a': ('plantarflexes the foot and flexes the knee', 'gấp gan chân và gấp cẳng chân tại khớp gối', [PL, X]),
         'n': ('tibial nerve', 'thần kinh chày', [PL, W]),
-        'b': ('sural arteries, branches of the popliteal artery', 'các động mạch cơ bụng chân, nhánh của động mạch khoeo', [W, 'kh-gastrocnemius-muscle'])},
+        'b': ('sural arteries, branches of the popliteal artery', 'các động mạch bụng chân, nhánh của động mạch khoeo', [W, 'kh-gastrocnemius-muscle'])},
     'soleus': {
         'o': ('the soleal line of the tibia and the upper fibula', 'đường cơ dép xương chày và phần trên xương mác', [PL, X]),
         'i': ('the calcaneal tuberosity through the calcaneal tendon', 'ụ gót qua gân gót', [PL]),
@@ -258,7 +260,7 @@ INFO = {
         'i': ('the calcaneus, joining the calcaneal tendon', 'xương gót, nhập vào gân gót', [PL, W]),
         'a': ('helps plantarflex the foot and flex the knee', 'góp phần gấp gan chân và gấp cẳng chân', [PL, X]),
         'n': ('tibial nerve', 'thần kinh chày', [PL, W]),
-        'b': ('sural arteries, branches of the popliteal artery', 'các động mạch cơ bụng chân, nhánh của động mạch khoeo', [W, 'kh-plantaris-muscle'])},
+        'b': ('sural arteries, branches of the popliteal artery', 'các động mạch bụng chân, nhánh của động mạch khoeo', [W, 'kh-plantaris-muscle'])},
     'popliteus': {
         'o': ('the lateral condyle of the femur and the lateral meniscus', 'lồi cầu ngoài xương đùi và sụn chêm ngoài', [PL, X, W]),
         'i': ('the posterior surface of the upper tibia, above the soleal line', 'mặt sau phần trên xương chày, trên đường cơ dép', [PL, W]),
@@ -330,19 +332,24 @@ INFO = {
         'b': ('branches of the plantar arteries', 'các nhánh của động mạch gan chân', ['sp-foot-muscles', W])},
     # layer 3
     'flexor_hallucis_brevis': {
-        'o': ('the plantar surfaces of the cuboid and lateral cuneiform', 'mặt gan chân xương hộp và xương chêm ngoài', [FT, X]),
+        # (the book, p. 131: the three cuneiforms and the ligament, no cuboid)
+        'o': ('the plantar surfaces of the three cuneiforms (medial, intermediate, lateral) and the plantar calcaneocuboid ligament',
+              'mặt gan chân của ba xương chêm (trong, giữa, ngoài) và dây chằng gót hộp gan chân', [VTT, 'wp-flexor-hallucis-brevis']),
         'i': ('both sides of the base of the proximal phalanx of the big toe, through tendons holding the sesamoids', 'hai bên nền đốt gần ngón chân cái, qua các gân chứa xương vừng', [FT, W]),
         'a': ('flexes the big toe', 'gấp ngón chân cái', [FT, X]),
         'n': ('medial plantar nerve', 'thần kinh gan chân trong', [FT, W]),
         'b': ('medial plantar artery', 'động mạch gan chân trong', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'adductor_hallucis': {
-        'o': ('oblique head: bases of metatarsals 2–4; transverse head: the ligaments of the metatarsophalangeal joints', 'đầu chéo: nền xương đốt bàn chân II–IV; đầu ngang: dây chằng các khớp bàn ngón', [FT, X, W]),
+        # (the book, p. 131, and Y Hà Nội)
+        'o': ('oblique head: the cuboid, the lateral cuneiform and the bases of metatarsals 2 and 3; transverse head: the metatarsophalangeal joints of toes 3 to 5',
+              'đầu chéo: xương hộp, xương chêm ngoài và nền xương đốt bàn chân II, III; đầu ngang: các khớp đốt bàn chân – đốt ngón chân III đến V', [VTT, YHN]),
         'i': ('the lateral side of the base of the proximal phalanx of the big toe', 'mặt ngoài nền đốt gần ngón chân cái', [FT, W]),
         'a': ('adducts the big toe and supports the transverse arch', 'khép ngón chân cái và đỡ vòm ngang gan chân', [FT, X]),
         'n': ('deep branch of the lateral plantar nerve', 'nhánh sâu thần kinh gan chân ngoài', [FT, W]),
         'b': ('the plantar arch and its first plantar metatarsal branch', 'cung động mạch gan chân và nhánh gan đốt bàn chân thứ nhất', ['sp-foot-muscles', 'ttuhsc-leg-foot'])},
     'flexor_digiti_minimi_brevis': {
-        'o': ('the base of the fifth metatarsal', 'nền xương đốt bàn chân V', [FT, X, W]),
+        # (the book, p. 132, and Y Hà Nội)
+        'o': ('the tuberosity of the cuboid and the base of the fifth metatarsal', 'lồi củ xương hộp và nền xương đốt bàn chân V', [VTT, YHN]),
         'i': ('the base of the proximal phalanx of the little toe', 'nền đốt gần ngón chân út', [FT, W]),
         'a': ('flexes the little toe', 'gấp ngón chân út', [FT, X]),
         'n': ('superficial branch of the lateral plantar nerve', 'nhánh nông thần kinh gan chân ngoài', [FT, W]),
@@ -450,3 +457,48 @@ for m in ('tibialis_posterior', 'flexor_digitorum_longus', 'flexor_hallucis_long
 # where no tip two sources share was found: the sources looked at
 TIPS_SEARCHED = ['anatomyatlases-muscle-terminology', 'meals-muscle-monikers-2', 'openstax-ap2e-lower-limb-muscles',
                  'rp-pes-anserinus-mnemonic', 'epomedicine-pes-anserinus', 'rp-posterior-ankle-tendons-mnemonic']
+
+# ---- the muscles no free model has (tools/muscles/own_pieces.py; their content: own_pieces_content.py)
+SOURCES.update({
+    'kh-psoas-minor-muscle': ('Psoas minor muscle (Kenhub)', 'kenhub', 'https://www.kenhub.com/en/library/anatomy/psoas-minor-muscle', None),
+    'wp-psoas-minor': ('Psoas minor muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Psoas_minor_muscle', 'CC BY-SA 4.0'),
+    'elsevier-psoas-minor': ('Psoas minor (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/psoas-minor/21724', None),
+    'rp-psoas-minor': ('Psoas minor muscle (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/psoas-minor?lang=us', None),
+    'folia-2024-psoas-minor': ('Psoas minor in 30 cadavers (Folia Morphologica, 2024)', 'folia-morphologica', 'https://journals.viamedica.pl/folia_morphologica/article/view/99128', None),
+    'pmc-5991928': ('Psoas minor muscle: a cadaveric morphometric study (PMC5991928)', 'pmc', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5991928/', None),
+    'dictionary-psoas': ('psoas (Dictionary.com)', 'dictionary', 'https://www.dictionary.com/browse/psoas', None),
+    'wp-articularis-genus': ('Articularis genus muscle (Wikipedia)', 'wikipedia', 'https://en.wikipedia.org/wiki/Articularis_genus_muscle', 'CC BY-SA 4.0'),
+    'elsevier-articularis-genus': ('Articularis genus muscle (Elsevier Complete Anatomy)', 'elsevier', 'https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/articularis-genus-muscle/17517', None),
+    'rp-articularis-genu': ('Articularis genu muscle (Radiopaedia)', 'radiopaedia', 'https://radiopaedia.org/articles/articularis-genu-muscle?lang=us', None),
+    'pmc-6133144': ('Articularis genus, vastus intermedius and vastus medialis: a cadaver study (Grob et al. 2018, PMC6133144)', 'pmc', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6133144/', None),
+    'pubmed-22218383': ('Articularis genus: an anatomic and MRI study in cadavers (Woodley et al. 2012)', 'pubmed', 'https://pubmed.ncbi.nlm.nih.gov/22218383', None),
+    'dictionary-articulary': ('articular (Dictionary.com)', 'dictionary', 'https://www.dictionary.com/browse/articulary', None),
+    'dictionary-genu': ('genu (Dictionary.com)', 'dictionary', 'https://www.dictionary.com/browse/genu', None),
+    'wiktionary-genu': ('genu (Wiktionary)', 'wiktionary', 'https://en.wiktionary.org/wiki/genu', 'CC BY-SA 4.0'),
+    'tma-posterior-abdominal-wall': None,
+})
+INFO['psoas_minor'] = {
+    'o': ('the bodies of T12 and L1 and the intervertebral disc between them', 'thân đốt sống ngực XII, thân đốt sống thắt lưng I và đĩa gian đốt sống ở giữa',
+          ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'wp-psoas-minor', 'folia-2024-psoas-minor']),
+    'i': ('the pecten pubis and the iliopubic eminence of the hip bone', 'đường lược xương mu và gò chậu mu của xương chậu',
+          ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'wp-psoas-minor', 'folia-2024-psoas-minor']),
+    'a': ('helps bend the trunk forward, weakly', 'góp phần gấp thân ra trước, lực yếu', ['kh-psoas-minor-muscle', 'wp-psoas-minor', W]),
+    'n': ('anterior ramus of the first lumbar nerve (L1)', 'nhánh trước thần kinh thắt lưng I (L1)', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'tma-posterior-abdominal-wall']),
+    'b': ('mainly the lumbar arteries', 'chủ yếu các động mạch thắt lưng', ['kh-psoas-minor-muscle', 'elsevier-psoas-minor', 'rp-psoas-minor'])}
+INFO['articularis_genus'] = {
+    'o': ('the front of the lower part of the femoral shaft, beneath vastus intermedius', 'mặt trước phần dưới thân xương đùi, nằm dưới cơ rộng giữa',
+          ['elsevier-articularis-genus', 'wp-articularis-genus', 'rp-articularis-genu', 'pmc-6133144']),
+    'i': ('the capsule of the knee joint at the suprapatellar bursa, above the patella', 'bao khớp gối, tại túi hoạt dịch trên xương bánh chè',
+          ['pmc-6133144', 'elsevier-articularis-genus', 'rp-articularis-genu']),
+    'a': ('pulls the suprapatellar bursa upwards when the knee extends', 'kéo túi hoạt dịch trên xương bánh chè lên trên khi duỗi gối',
+          ['elsevier-articularis-genus', 'wp-articularis-genus', W]),
+    'n': ('femoral nerve', 'thần kinh đùi', ['elsevier-articularis-genus', 'wp-articularis-genus', 'pmc-6133144']),
+    'b': ('branches of the femoral artery', 'các nhánh của động mạch đùi', ['elsevier-articularis-genus', 'wp-articularis-genus', W])}
+TIPS['psoas_minor'] = [_name('Tên “psoas” đến từ tiếng Hy Lạp psoa, nghĩa là cơ vùng thắt lưng, còn “minor” nghĩa là bé hơn; tên tiếng Việt “cơ thắt lưng bé” dịch đúng nghĩa đó.',
+                             'Psoas comes from the Greek psoa, a muscle of the loins; minor means the smaller one.',
+                             'Cơ nhỏ và mảnh, nằm trước cơ thắt lưng lớn.', 'It is a small, slender muscle in front of psoas major.',
+                             ['dictionary-psoas', 'wp-psoas-minor'])]
+TIPS['articularis_genus'] = [_name('Tên “articularis genus” trong tiếng Latin nghĩa là “thuộc khớp gối”; tên tiếng Việt “cơ khớp gối” dịch đúng nghĩa đó.',
+                                   'Articularis genus is Latin for “of the knee joint”.',
+                                   'Cơ bám vào bao khớp gối và kéo bao lên khi duỗi gối.', 'It ends on the capsule of the knee joint and pulls it up when the knee extends.',
+                                   ['dictionary-articulary', 'dictionary-genu', 'wiktionary-genu'])]

@@ -80,6 +80,8 @@ single member that says the same thing is folded into it (js/content.js `members
 
 A row may name something that the app shows as several parts (the quadriceps: four heads) or under another id. Each
 entry has the `parts` in the app's order and, when the parts list has a group with exactly these parts, its `card`.
+A group may hold one more part, of which the row is not true: it stands under `without` (the psoas minor is listed with
+the iliopsoas, but does not reach the lesser trochanter), and the check asks that nothing else is missing.
 A group card, and a set with `members` in entities.json (the carpal bones, the upper molars), need no entry. No group
 is made for a row: without a group in the parts list the row opens the first part.
 
@@ -98,4 +100,5 @@ is made for a row: without a group in the parts list the row opens the first par
 - Two packs may say the same of the same two things: one row with both sentences.
 - The heading: "Chỗ bám" is where the card's muscle or ligament is attached (`origin`, `insertion`, `attaches_to`);
   every other row stands under the layer of its far end. A nerve's muscles are "Cơ được chi phối", an artery's "Cơ
-  được cấp máu". A group that a kind of card can never have rows in is not shown.
+  được cấp máu". What runs beneath a retinaculum (`passes_under`) is "Đi bên dưới" on both cards, in the order of the
+  row's `order` on the retinaculum's. A group that a kind of card can never have rows in is not shown.
