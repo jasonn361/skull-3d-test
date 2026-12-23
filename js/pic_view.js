@@ -232,81 +232,83 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     const fs = Math.round( 12.5 * k ), padX = Math.round( 6 * k ), boxH = Math.round( fs * 1.55 ), gap = Math.round( 4 * k ), edge = Math.round( 6 * k );
     const maxW = Math.round( W * 0.34 );
     ctx.save();
-    ctx.font = '600 ' + fs + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    ctx.font = '600 ' + fs + 'px ' + getComputedStyle( document.body ).fontFamily;
     ctx.textBaseline = 'middle';
-    // a name too long for its column loses its words in brackets (an other name), then takes two lines;
-    // it is never cut
-    const wide = ( t ) => ctx.measureText( t ).width + padX * 2;
+    // a name too long for its column loses its words in brackets (an other name), then takes as many lines as it
+    // needs (person, 2026-12-22: the text fits its box): the fewest that fit, about equally long; it is never cut
+    const wide = ( t ) => Math.ceil( ctx.measureText( t ).width ) + padX * 2;
     const fit = ( t ) => {
       if ( wide( t ) <= maxW ) return [ t ];
       const bare = t.replace( /\s*\([^)]*\)\s*/g, ' ' ).trim();
       if ( bare && wide( bare ) <= maxW ) return [ bare ];
       const words = ( bare || t ).split( ' ' );
-      let best = null;
-      for ( let i = 1; i < words.length; i ++ ) {
-        const a = words.slice( 0, i ).join( ' ' ), b = words.slice( i ).join( ' ' ), w = Math.max( wide( a ), wide( b ) );
-        if ( ! best || w < best.w ) best = { w, lines: [ a, b ] };
-      }
-      return best ? best.lines : [ bare || t ];
+      // the lines when none may be wider than `room` (a word alone may)
+      const into = ( room ) => { const lines = [ words[ 0 ] ]; for ( const w of words.slice( 1 ) ) { const next = lines[ lines.length - 1 ] + ' ' + w; if ( wide( next ) <= room ) lines[ lines.length - 1 ] = next; else lines.push( w ); } return lines; };
+      let best = into( maxW );
+      for ( let room = maxW - 2 * k; room > maxW / 2; room -= 2 * k ) { const l = into( room ); if ( l.length > best.length ) break; best = l; }
+      return best;
     };
     const lineH = Math.round( fs * 1.2 );
     // as many names as the frame's height has room for in its two columns: the core ones and the
     // larger ones first
-    const per = Math.max( 1, Math.floor( ( H - edge * 2 + gap ) / ( boxH + gap ) ) );
     seen.sort( ( a, b ) => Number( b.core ) - Number( a.core ) || b.size - a.size );
-    const mid = br > bl ? ( bl + br ) / 2 : W / 2, cols = { l: [], r: [] };
+    const mid = br > bl ? ( bl + br ) / 2 : W / 2, cols = { l: [], r: [] }, used = { l: 0, r: 0 };
     const near = Math.round( 18 * k );
     for ( const q of seen ) {
-      const want = q.x < mid ? 'l' : 'r', other = want === 'l' ? 'r' : 'l';
-      if ( cols[ want ].length < per ) cols[ want ].push( q ); else if ( cols[ other ].length < per ) cols[ other ].push( q );
+      q.text = fit( q.name ); q.h = boxH + ( q.text.length - 1 ) * lineH; q.w = Math.max( ...q.text.map( wide ) );
+      const want = q.x < mid ? 'l' : 'r', side = [ want, want === 'l' ? 'r' : 'l' ].find( ( s ) => ! cols[ s ].length || used[ s ] + gap + q.h <= H - edge * 2 );
+      if ( side ) { used[ side ] += q.h + ( cols[ side ].length ? gap : 0 ); cols[ side ].push( q ); }
     }
     for ( const side of [ 'l', 'r' ] ) {
       const col = cols[ side ].sort( ( a, b ) => a.y - b.y );
       if ( ! col.length ) continue;
-      const texts = col.map( ( q ) => fit( q.name ) ), hh = boxH + ( texts.some( ( x ) => x.length > 1 ) ? lineH : 0 );
-      const top = edge + hh / 2, bottom = H - edge - hh / 2, step = hh + gap;
-      const ys = col.map( ( q ) => Math.min( bottom, Math.max( top, q.y ) ) );
-      for ( let j = 1; j < ys.length; j ++ ) ys[ j ] = Math.max( ys[ j ], ys[ j - 1 ] + step );
-      if ( ys[ ys.length - 1 ] > bottom ) ys[ ys.length - 1 ] = bottom;
-      for ( let j = ys.length - 2; j >= 0; j -- ) ys[ j ] = Math.min( ys[ j ], ys[ j + 1 ] - step );
-      // each name's end of its line; then no two lines cross: while two do, their names swap places
-      // (each swap makes the two lines shorter together, so it ends)
-      const ends = col.map( ( q, j ) => {
-        const text = texts[ j ], tw = Math.ceil( Math.min( maxW, Math.max( ...text.map( wide ) ) ) );
-        const lx = side === 'l' ? Math.max( edge, Math.min( W - edge - tw, bl - near - tw ) ) : Math.min( W - edge - tw, Math.max( edge, br + near ) );
-        return { text, tw, y: ys[ j ], lx, x: side === 'l' ? lx + tw : lx };
-      } );
-      const turn = ( a, b, c ) => Math.sign( ( b.x - a.x ) * ( c.y - a.y ) - ( b.y - a.y ) * ( c.x - a.x ) );
-      const far = ( a, b ) => Math.hypot( a.x - b.x, a.y - b.y );
-      const slot = ( i ) => ( { x: ends[ i ].x, y: ends[ i ].y } );
-      const at = col.map( ( q, j ) => j ); // name j sits at slot at[ j ]
+      // each name's end of its line
+      for ( const q of col ) {
+        q.lx = side === 'l' ? Math.max( edge, Math.min( W - edge - q.w, bl - near - q.w ) ) : Math.min( W - edge - q.w, Math.max( edge, br + near ) );
+        q.ex = side === 'l' ? q.lx + q.w : q.lx;
+      }
+      // the names from top to bottom in this order: each level with its own spot as far as the ones above and
+      // below it leave room
+      const place = () => {
+        const n = col.length, step = ( j ) => ( col[ j - 1 ].h + col[ j ].h ) / 2 + gap;
+        const ys = col.map( ( q ) => Math.min( H - edge - q.h / 2, Math.max( edge + q.h / 2, q.y ) ) );
+        for ( let j = 1; j < n; j ++ ) ys[ j ] = Math.max( ys[ j ], ys[ j - 1 ] + step( j ) );
+        ys[ n - 1 ] = Math.min( ys[ n - 1 ], H - edge - col[ n - 1 ].h / 2 );
+        for ( let j = n - 2; j >= 0; j -- ) ys[ j ] = Math.min( ys[ j ], ys[ j + 1 ] - step( j + 1 ) );
+        col.forEach( ( q, j ) => { q.ey = ys[ j ]; } );
+      };
+      place();
+      // no two lines cross: while two do, their names swap places (each swap makes the two lines shorter
+      // together, so it ends)
+      const turn = ( ax, ay, bx, by, cx, cy ) => Math.sign( ( bx - ax ) * ( cy - ay ) - ( by - ay ) * ( cx - ax ) );
+      const cross = ( a, b ) => turn( a.x, a.y, a.ex, a.ey, b.x, b.y ) * turn( a.x, a.y, a.ex, a.ey, b.ex, b.ey ) < 0 && turn( b.x, b.y, b.ex, b.ey, a.x, a.y ) * turn( b.x, b.y, b.ex, b.ey, a.ex, a.ey ) < 0;
+      const long = () => col.reduce( ( s, q ) => s + Math.hypot( q.x - q.ex, q.y - q.ey ), 0 );
       for ( let pass = 0, moved = true; moved && pass < 30; pass ++ ) {
         moved = false;
         for ( let i = 0; i < col.length; i ++ ) for ( let j = i + 1; j < col.length; j ++ ) {
-          const a = col[ i ], c = col[ j ], sa = slot( at[ i ] ), sc = slot( at[ j ] );
-          if ( turn( a, sa, c ) * turn( a, sa, sc ) < 0 && turn( c, sc, a ) * turn( c, sc, sa ) < 0 && far( a, sc ) + far( c, sa ) < far( a, sa ) + far( c, sc ) - 1e-6 ) {
-            const x = at[ i ]; at[ i ] = at[ j ]; at[ j ] = x; moved = true;
-          }
+          if ( ! cross( col[ i ], col[ j ] ) ) continue;
+          const was = long(), a = col[ i ], b = col[ j ];
+          col[ i ] = b; col[ j ] = a; place();
+          if ( long() < was - 1e-6 ) moved = true; else { col[ i ] = a; col[ j ] = b; place(); }
         }
       }
-      col.forEach( ( q, j ) => {
-        const own = ends[ j ], y = ends[ at[ j ] ].y, text = own.text, tw = own.tw;
-        const bh = boxH + ( text.length > 1 ? lineH : 0 ), bx = own.lx, by = Math.round( y - bh / 2 );
-        const ax = side === 'l' ? bx + tw : bx, ay = y;
-        // the line (a dark edge under it, so it shows on the bone and on the background)
+      col.forEach( ( q ) => {
+        const text = q.text, tw = q.w, bh = q.h, bx = q.lx, by = Math.round( q.ey - bh / 2 ), ax = q.ex, ay = q.ey;
+        // the line (a thin dark edge under it, so a pale colour shows on the bone and on a light page too)
         ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo( ax, ay ); ctx.lineTo( q.x, q.y );
-        ctx.strokeStyle = 'rgba(10,14,20,0.75)'; ctx.lineWidth = 3.2 * k; ctx.stroke();
+        ctx.strokeStyle = 'rgba(30,27,36,0.6)'; ctx.lineWidth = 2.8 * k; ctx.stroke();
         ctx.strokeStyle = q.colour; ctx.lineWidth = 1.6 * k; ctx.stroke();
+        // the mark and the name as on the main model (css/landmarks.css .lm-label), in the light and in the dark look
+        ctx.beginPath(); ctx.arc( q.x, q.y, 4.5 * k, 0, Math.PI * 2 ); ctx.fillStyle = 'rgba(30,27,36,0.55)'; ctx.fill();
         ctx.beginPath(); ctx.arc( q.x, q.y, 3.6 * k, 0, Math.PI * 2 );
         ctx.fillStyle = q.colour; ctx.fill(); ctx.lineWidth = 1.4 * k; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-        // the name: light words on a dark pill, its edge in the landmark's colour
-        const r = boxH / 2;
-        ctx.beginPath();
-        if ( ctx.roundRect ) ctx.roundRect( bx, by, tw, bh, Math.min( r, bh / 2 ) ); else ctx.rect( bx, by, tw, bh );
-        ctx.fillStyle = 'rgba(17,21,27,0.88)'; ctx.fill();
-        ctx.lineWidth = 1.4 * k; ctx.strokeStyle = q.colour; ctx.stroke();
-        ctx.fillStyle = '#f4f6fa'; ctx.textAlign = 'left';
+        const pill = ( y ) => { ctx.beginPath(); if ( ctx.roundRect ) ctx.roundRect( bx, y, tw, bh, Math.min( boxH, bh ) / 2 ); else ctx.rect( bx, y, tw, bh ); };
+        pill( by + 1.5 * k ); ctx.fillStyle = 'rgba(30,27,36,0.14)'; ctx.fill(); // (its shadow, without a blur: this is drawn at every turn)
+        pill( by ); ctx.fillStyle = '#ffffff'; ctx.fill();
+        if ( ! q.core ) ctx.setLineDash( [ 3.6 * k, 2.6 * k ] );
+        ctx.lineWidth = 1.5 * k; ctx.strokeStyle = q.colour; ctx.lineCap = 'butt'; ctx.stroke(); ctx.setLineDash( [] );
+        ctx.fillStyle = '#1e1b24'; ctx.textAlign = 'left';
         text.forEach( ( line, i ) => ctx.fillText( line, bx + padX, by + boxH / 2 + i * lineH + 0.5 * k ) );
       } );
     }
@@ -497,6 +499,9 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   draw();
   // the landmark's patches come in once they are built: a few more frames at the start
   const later = [ 120, 400, 900, 1600 ].map( ( ms ) => setTimeout( () => { if ( ! closed ) ask(); }, ms ) );
+  // (redesign) light or dark is switched beside the page: the background and the see-through parts follow at once
+  const lookWatch = new MutationObserver( ask );
+  lookWatch.observe( document.documentElement, { attributes: true, attributeFilter: [ 'data-theme' ] } );
   return {
     get frames() { return frames; },
     get closed() { return closed; },
@@ -530,6 +535,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       closed = true;
       if ( raf ) cancelAnimationFrame( raf );
       for ( const t of later ) clearTimeout( t );
+      lookWatch.disconnect();
       if ( lmWas ) { try { regions.setDisplay( lmWas ); } catch ( e ) { /* the next sync puts it right */ } }
       for ( let i = solo.length - 1; i >= 0; i -- ) solo[ i ][ 0 ].visible = solo[ i ][ 1 ];
       if ( soloWas ) { v.ghostOn = soloWas.ghost; shared.uIso.value = soloWas.iso; v._viewName = soloWas.viewName; }
@@ -549,7 +555,8 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         finish();
         if ( was.look !== v.lookMode ) v.setLook( was.look );
         if ( !! was.outlines !== !! v.outlines || was.asked !== ( v.outlinesAsked !== false ) ) v.setOutlines( was.outlines, was.asked );
-        if ( was.theme !== v.theme ) v.setTheme( was.theme );
+        const theme = app.state?.theme || was.theme; // (switched meanwhile: the view is drawn for the page's look)
+        if ( theme !== v.theme ) v.setTheme( theme );
       } catch ( e ) { /* as much as could be put back */ } finally {
         v.spreadOnSelect = was.spread;
         v.suspended = was.suspended;

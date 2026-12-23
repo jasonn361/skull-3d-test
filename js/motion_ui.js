@@ -1,7 +1,8 @@
-// The muscle motion on a muscle's card (soft tissue, 2026-12-17): a Play button and a slider under the
-// card's text. Play runs the action once there and back (rest -> full -> rest) on the model itself;
-// the slider holds it at any point. Selecting another part, closing the card or changing the level
-// puts everything back at rest. Data: the section's motions file (registry "motions").
+// The muscle motion on a muscle's card (soft tissue, 2026-12-17): a Play button and a slider, first on the
+// card's overview (redesign: under the text they were out of sight on most screens). Play runs the action once
+// there and back (rest -> full -> rest) on the model itself; the slider holds it at any point. Selecting another
+// part, closing the card or changing the level puts everything back at rest. Data: the section's motions file
+// (registry "motions").
 import { MuscleMotion, SHORT_COLOUR, LONG_COLOUR } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
 import { playView, ownSide, throughNow } from './play_view.js';
@@ -17,6 +18,20 @@ function element( tag, className, text ) {
   if ( text ) node.textContent = text;
   return node;
 }
+
+// The Play button: a triangle and "Play", or two bars and "Pause" while it runs. Both words stand in it, one of them
+// not visible (nor read out), so its width and the slider beside it stay as they are.
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path class="at-rest" d="M7.5 4.6v14.8a1 1 0 0 0 1.52.85l12-7.4a1 1 0 0 0 0-1.7l-12-7.4a1 1 0 0 0-1.52.85z"/><path class="at-play" d="M6.5 4.5h3.8v15H6.5zM13.7 4.5h3.8v15h-3.8z"/></svg>';
+function playButton() {
+  const play = element( 'button', 'motion-play' ), words = element( 'span', 'motion-play-words' );
+  play.type = 'button';
+  play.id = 'motion-play';
+  play.innerHTML = PLAY_ICON;
+  words.append( element( 'span', 'at-rest', t( 'motion_play' ) ), element( 'span', 'at-play', t( 'motion_pause' ) ) );
+  play.append( words );
+  return play;
+}
+const showPlaying = ( play, on ) => play?.classList.toggle( 'playing', on );
 
 export function mountMotion( viewer, card, url ) {
   let data = null, motion = null, raf = 0, row = null;
@@ -86,6 +101,14 @@ export function mountMotion( viewer, card, url ) {
     if ( was ) tell();
   };
   viewer.on( 'select', stop );
+  // (redesign) the model is covered (the Study page): a playing animation stands still where it is, as after a
+  // tap on Pause, instead of running on behind the page
+  const pause = () => {
+    if ( ! raf ) return;
+    cancelAnimationFrame( raf );
+    raf = 0;
+    showPlaying( document.getElementById( 'motion-play' ), false );
+  };
   // a group's card opened or closed: whatever played goes back to rest
   for ( const name of [ 'openGroup', 'closeGroup' ] ) {
     const own = card[ name ].bind( card );
@@ -166,13 +189,14 @@ export function mountMotion( viewer, card, url ) {
     const own = data.labels?.[ key ]?.[ lang ] || data.labels?.[ data.plays?.[ key ]?.like || key ]?.[ lang ];
     const names = own ? [ own ] : [ ...new Set( acts.map( ( a ) => data.motions[ a ]?.name?.[ lang ] ).filter( Boolean ) ) ];
     const label = element( 'span', 'motion-name', t( 'motion_label' ) + ': ' + names.join( ', ' ) );
-    const play = element( 'button', 'motion-play', t( 'motion_play' ) );
-    play.type = 'button';
-    play.id = 'motion-play';
+    const play = playButton();
+    showPlaying( play, !! raf && motion?.id === key );
     const range = element( 'input', 'motion-range' );
     Object.assign( range, { type: 'range', min: '0', max: '1', step: '0.01', value: String( motion?.id === key ? motion.t : 0 ) } );
     range.id = 'motion-range';
     range.setAttribute( 'aria-label', t( 'motion_scrub' ) );
+    // (the card written again while it plays, with the texts that arrived: the new slider follows)
+    const bar = () => ( range.isConnected ? range : document.getElementById( 'motion-range' ) || range );
     play.addEventListener( 'click', () => {
       if ( ! raf && motion?.id === key ) motion.framed = false; // (each Play turns the view to the muscle again)
       const fresh = motion?.id !== key;
@@ -180,8 +204,9 @@ export function mountMotion( viewer, card, url ) {
       // (2026-12-22) a Play that starts away from rest (the arm overhead) goes there first, not in one jump
       if ( fresh && [ ...m.motions, ...m.contracts ].some( ( x ) => x.from ) ) m.lead = 0;
       let led = null;
-      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); return; }
-      play.textContent = t( 'motion_pause' );
+      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; showPlaying( play, false ); return; }
+      showPlaying( play, true );
+      more.hidden = false;
       let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
       let wait = !! viewer._ap?.anim;
       const step = ( now ) => {
@@ -195,7 +220,7 @@ export function mountMotion( viewer, card, url ) {
           const q = Math.min( 1, ( now - led ) / LEAD_MS );
           m.lead = q * q * ( 3 - 2 * q );
           m.set( 0 );
-          range.value = '0'; t0 = now;
+          bar().value = '0'; t0 = now;
           raf = requestAnimationFrame( step );
           return;
         }
@@ -203,18 +228,19 @@ export function mountMotion( viewer, card, url ) {
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k ); // rest -> full -> rest, eased
         m.set( u );
         lookAgain( now );
-        range.value = String( u );
+        bar().value = String( u );
         raf = requestAnimationFrame( step );
       };
       raf = requestAnimationFrame( step );
     } );
     range.addEventListener( 'input', () => {
-      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); }
+      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; showPlaying( play, false ); }
       const m = start( key, ids );
+      more.hidden = false;
       m.lead = 1;
       m.set( + range.value );
     } );
-    const controls = element( 'div', 'motion-controls' );
+    const controls = element( 'div', 'motion-controls' ), more = element( 'div', 'motion-more' );
     controls.append( play, range );
     // the switches: colour the affected muscles; show only them (with the bones)
     const toggle = ( key, word ) => {
@@ -245,8 +271,11 @@ export function mountMotion( viewer, card, url ) {
     const role = ids.length === 1 && roleOf( ids[ 0 ] );
     const why = role?.[ lang ] ? element( 'span', 'motion-why', t( 'motion_why' ) + ': ' + role[ lang ] ) : null;
     if ( why ) why.id = 'motion-why';
-    row.append( ...( why ? [ label, why ] : [ label ] ), controls, switches, legend );
-    box.append( row );
+    // the switches and what the colours mean: once the muscle has moved
+    more.append( switches, legend );
+    more.hidden = motion?.id !== key;
+    row.append( label, controls, ...( why ? [ why ] : [] ), more );
+    box.prepend( row );
   };
-  return { stop };
+  return { stop, pause };
 }

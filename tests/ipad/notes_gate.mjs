@@ -28,7 +28,7 @@ for ( const sec of [ 'lower_limb', 'vertebral_column', 'skull' ] ) {
   const pt = await L.bonePoint( page );
   if ( ! pt ) { console.log( 'no bone', sec ); continue; }
   await page.touchscreen.tap( pt.x, pt.y ); await page.waitForTimeout( 1500 );
-  await page.tap( '#card-tab-notes' ); await page.waitForTimeout( 700 );
+  await L.openCardTab( page, 'notes' );
   await page.tap( '#note-page-add' ); await page.waitForTimeout( 700 );
   await page.locator( '.note-bg-row' ).first().tap(); await page.waitForTimeout( 1500 );
   const finger = await L.visible( page, '#np-finger' );
@@ -131,7 +131,7 @@ const gone = { pages: [], group: null, drawn: false };
 await view( 'old' );
 gone.drawn = await page.evaluate( ( id ) => window.skullApp.viewer.parts.has( id ), GONE.id );
 if ( gone.drawn ) {
-  const notesOf = async ( id ) => { await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await page.waitForTimeout( 1500 ); await page.tap( '#card-tab-notes' ); await page.waitForTimeout( 800 ); };
+  const notesOf = async ( id ) => { await page.evaluate( ( id ) => window.skullApp.pickFromList( id ), id ); await page.waitForTimeout( 1500 ); await L.openCardTab( page, 'notes' ); };
   const addPage = async ( bg ) => { await page.tap( '#note-page-add' ); await page.waitForTimeout( 700 ); await page.locator( '.note-bg-row[data-bg="' + bg + '"]' ).tap(); await page.waitForTimeout( 1500 ); };
   await notesOf( GONE.id );
   await page.locator( '#notes-body textarea' ).first().fill( GONE.text ); await page.evaluate( () => document.activeElement && document.activeElement.blur() ); await page.waitForTimeout( 1500 );
