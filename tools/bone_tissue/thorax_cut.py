@@ -542,9 +542,9 @@ def slice_(lv, rng, kind):
     return slab({'spaces': spaces, 'struts': rooms.difference(spaces), 'wall': bones.difference(rooms), **layers}, NAMES, rooms, window, lv, rng, 'cavity')
 
 
-def slab(layers, names, rooms, window, lv, rng, hollow=None):
+def slab(layers, names, rooms, window, lv, rng, hollow=None, times=TIMES):
     """A slice, enlarged: layers, names, rooms and hollow as in faced; window: the rectangle that it was cut out of a cut with (None:
-    the bone goes all through it)."""
+    the bone goes all through it); times: how many times larger than real."""
     out = Parts()
     sp, st, tol = 0.5 * lv['sp'], 0.33 * lv['st'], 0.3 * lv['tol']
     deep = 0.4 * MM
@@ -564,7 +564,7 @@ def slab(layers, names, rooms, window, lv, rng, hollow=None):
         bone, core = edges(rooms, window, SLICE, deep, sp, st, 1.2 * tol, rng)
         out.put('bc_spongy_bone', bone)
         out.put('bc_red_marrow', core)
-    return {k: m.transformed(scale(TIMES)) for k, m in out.items()}
+    return {k: m.transformed(scale(times)) for k, m in out.items()}
 
 
 def bracket(p, q, r, tick, nsides):

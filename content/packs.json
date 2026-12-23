@@ -409,6 +409,10 @@
   {
    "id": "cut_rib_12",
    "url": "content/cut_rib_12/pack.json"
+  },
+  {
+   "id": "cut_scapula",
+   "url": "content/cut_scapula/pack.json"
   }
  ]
 }

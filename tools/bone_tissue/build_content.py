@@ -12,6 +12,8 @@ import os
 import re
 import numpy as np
 
+from bone_views import VIEWS as BONES
+
 HERE = os.path.dirname(__file__)
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SEC = 'bone_tissue'
@@ -277,6 +279,10 @@ for _n, (_vi, _en) in enumerate(RIB_NAMES, 1):
             ('lgg.costotransverse', None, ['bc_rib_tubercle_cartilage']),
             ('bc_intercostal_bundle', ('Bó mạch – thần kinh gian sườn', 'Intercostal neurovascular bundle'), ['bc_costal_groove', 'vein.intercostal', 'artery.intercostal', f'nerve.intercostal_{_n}']),
         ], 'card': None, 'cut_of': [f'{i}_{sd}' for i in [f'rib_{_n}'] + [f'cartilage.costal_{_n}'] * (_n <= 10) for sd in 'rl'], 'home': 'thorax', 'group': 'trunk', 'find': []})
+# single bones (tools/bone_tissue/bone_cut.py, bone_views.py)
+for _k, _v in BONES.items():
+    if os.path.exists(J('models', _k)):
+        REGIONS.append({'sec': _k, 'label': _v['label'], 'groups': [], 'shared': True, 'bone': _v, 'card': None, 'cut_of': _v['cut_of'], 'home': _v['home'], 'group': _v['group'], 'find': []})
 # the teeth (tools/bone_tissue/tooth_cut.py): one view for each kind of tooth, opened from the right one and the left one
 TOOTH = [q + k for q in '14' for k in '1234567']
 TOOTH_HOME = {'nerve.incisive': 'cut_tooth_41', 'nerve.anterior_superior_alveolar': 'cut_tooth_11', 'artery.anterior_superior_alveolar': 'cut_tooth_11', 'nerve.middle_superior_alveolar': 'cut_tooth_14',
@@ -828,7 +834,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's, the limbs' cut across and the chest's, in the same way
-    for n in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14):
+    for n in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -880,7 +886,7 @@ HOME = {'bc_periosteum': 'bone_tissue', 'bc_red_marrow': 'bone_tissue'}
 def region(cfg, rep, facts, by_about):
     global SEC, LABEL, REGION_CARD
     SEC, LABEL, REGION_CARD = cfg['sec'], cfg['label'], cfg['card']
-    spine, tooth, limb, chest, rib = (cfg.get(k) for k in ('spine', 'tooth', 'limb', 'chest', 'rib'))
+    spine, tooth, limb, chest, rib, bone = (cfg.get(k) for k in ('spine', 'tooth', 'limb', 'chest', 'rib', 'bone'))
     layer = 'skull' if tooth else LIGAMENTS.get(SEC) or (LIGAMENTS['cut_spine'] if spine else None)
     if limb:                                     # (what the limb's layers own keeps its home there; the bone's marrow, the femur's view)
         times = rep['full']['times']
@@ -889,6 +895,9 @@ def region(cfg, rep, facts, by_about):
     elif chest:
         home = lambda cid: HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else RIB_HOME if rib else CHEST_HOME
         note_of = lambda cid: rib_note(cid, rib, rep['full']['times']) if rib else sternum_note(cid, rep['full']['times'])
+    elif bone:
+        home = lambda cid: 'bone_tissue' if cid in PARTS else SEC
+        note_of = lambda cid: {q: ' '.join(t[q] for t in (bone['own'].get(cid), bone['pictures']) if t).format(times=f"{rep['full']['times']:g}") for q in ('vi', 'en')}
     elif layer:                                  # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
         home = lambda cid: 'cut_sacrum' if cid in SACRUM_ONLY else ATLAS if cid in ATLAS_ONLY else SPINE_HOME if cid == 'bc_vertebra_model' else SEC if cid == REGION_CARD else HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else layer
@@ -897,7 +906,7 @@ def region(cfg, rep, facts, by_about):
         note_of = (lambda cid: spine_note(cid, cfg, times)) if spine else (lambda cid: tooth_note(cid, tooth, ids)) if tooth else patella_note
     else:
         home = lambda cid: 'bone_tissue' if cfg.get('shared') else HOME.get(cid, SEC)
-    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else TOOTH_GROUPS if tooth else limb['groups'] if limb else chest or []
+    groups_here = {'cut_sacrum': SACRUM_GROUPS, ATLAS: ATLAS_GROUPS}.get(SEC, SPINE_GROUPS) if spine else TOOTH_GROUPS if tooth else limb['groups'] if limb else bone['groups'] if bone else chest or []
     ids = list(rep['full']['parts'])
     row_of = dict(PARTS)
     lent, lent_facts, borrowed = {}, [], {}       # (borrowed: the text that a card here takes from another card of those layers)
@@ -941,6 +950,18 @@ def region(cfg, rep, facts, by_about):
                 assert sorted(f for rows in borrowed[cid].values() for t in rows for f in t['facts_in_text']) == sorted(said[1]), (cid, said)
         row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
         assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
+    elif bone:                                   # what lies on the bone, and its joints: the cards, facts and colours of their layers
+        for pack in bone['layers']:
+            theirs = {c['id']: c for c in read('content', pack, 'cards.json')['cards']}
+            lent = {**{k: theirs[k] for k in [*ids, *(g[0] for g in groups_here)] if k in theirs}, **lent}
+            for q in read('models', pack, 'manifest.json')['parts']:
+                pid = re.sub(r'_[rl]$', '', q['id'])
+                if pid in ids and pid in theirs:
+                    n = theirs[pid]['names']
+                    row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], q['natural'], q['color'], 'joint', n['vi_draft'])
+            lent_facts += read('content', pack, 'facts.json')['facts']
+        row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
+        assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
     elif layer:
         lent = {c['id']: c for c in read('content', layer, 'cards.json')['cards'] if not tooth or c['id'] in SPACES}
         for pid, (nat, cod) in SPACES.items() if tooth else ():
@@ -977,7 +998,7 @@ def region(cfg, rep, facts, by_about):
         if SEC == 'cut_flat_bone':   # the parietal bone's membranes are drawn thicker than real, its bone layers as the model has them
             # every card says that the piece beside the halves is enlarged (the same cut, 10 times)
             note = {k: (WIDE_HERE[k] + ' ' if cid in ('bc_periosteum', 'bc_dura_mater') else '') + PIECE_NOTE[k] for k in ('vi', 'en')}
-        if layer or limb or chest:
+        if layer or limb or chest or bone:
             note = note_of(cid)
         elif cfg.get('shared'):
             note = (SPONGY_RAY if cfg.get('ray') else SPONGY_HERE) if cid == 'bc_spongy_bone' else WIDE_HERE if cid in SCALE_NOTE else None
@@ -1051,7 +1072,7 @@ def region(cfg, rep, facts, by_about):
     hi = [max(p['bbox']['max'][i] for p in full.values()) for i in range(3)]
     m['bbox'] = {'min': lo, 'max': hi}
     m['levels'] = {lv: {'file': f'models/{SEC}/{SEC}_{lv}.glb', 'triangles': rep[lv]['triangles'], 'bytes': rep[lv]['bytes'], 'bbox': m['bbox']} for lv in ('low', 'medium', 'full')}
-    parts, mottle = [], {**MOTTLE, **MOTTLE_SPINE} if spine or chest else MOTTLE
+    parts, mottle = [], {**MOTTLE, **MOTTLE_SPINE} if spine or chest or bone else MOTTLE
     for pid in ids:
         nvi, nen, _a, _b, nat, cod, g, _o = row_of[pid]
         b = full[pid]['bbox']
@@ -1087,6 +1108,8 @@ def region(cfg, rep, facts, by_about):
     if rib:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/rib_cut.py): the right rib' + (' with its costal cartilage' if rib <= 10 else '') + ', cut lengthwise along its curve, the lower half seen from above; '
                          + ('the joint between the two and the shaft cut across, both' if rib <= 10 else 'the shaft cut across,') + f' drawn {rep["full"]["times"]:g} times larger than real.')
+    if bone:
+        m['notes_v2'] = 'A cut view (opened from a part card with "See inside"; tools/bone_tissue/bone_cut.py): ' + bone['about'].format(times=f'{rep["full"]["times"]:g}')
     if tooth:
         m['notes_v2'] = ('A cut view (opened from a part card with "See inside"; tools/bone_tissue/tooth_cut.py): a tooth in its socket with the jaw around it, cut lengthwise and drawn 4 times larger than real, '
                          'and the edge of the gum on the side of the cheek or the lip, drawn 16 times larger than real.')
@@ -1200,6 +1223,11 @@ def region(cfg, rep, facts, by_about):
     if rib:                       # (the same)
         entry['view']['partBox'], turned = rib_frame(ids, rep['full'])
         entry['view']['partView'].update(turned)
+        entry['view']['focusSphereFill'] = 0.85
+    if bone:                      # (the same: on all pieces, or on those that show it best)
+        bx = rep['full']['boxes']
+        boxes = lambda p: np.array([bx[k] for k in bone['near'].get(p, bx)])
+        entry['view']['partBox'] = {p: [*boxes(p)[:, :3].min(0).tolist(), *boxes(p)[:, 3:].max(0).tolist()] for p in ids}
         entry['view']['focusSphereFill'] = 0.85
     if tooth:                     # (the same: what both pieces show, on both; what one of them shows, on that one)
         bx = rep['full']['boxes']

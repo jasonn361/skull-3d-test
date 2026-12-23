@@ -1,0 +1,185 @@
+{
+ "about": "The shoulder blade cut open (region cut_scapula; tools/bone_tissue/bone_cut.py): facts on its bone and on the cartilage of the glenoid cavity. Two publishers or more each. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "burke-2006-scapular-thickness",
+   "title": "Burke CS et al. Scapular thickness: implications for fracture fixation. J Shoulder Elbow Surg 2006;15:645-648 (abstract)",
+   "publisher": "jses",
+   "url": "https://www.qxmd.com/r/16979064",
+   "lang": "en"
+  },
+  {
+   "id": "yoo-2012-scapular-thickness",
+   "title": "Yoo JH et al. Geometric assessment of scapular thickness by computed tomography. Clinics in Shoulder and Elbow 2012;15:73-78",
+   "publisher": "cise",
+   "url": "https://koreascience.kr/article/JAKO201212049742666.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "powell-2013-scapular-flap",
+   "title": "Powell DK et al. Scapular free flap harvest site: recognising the spectrum of radiographic post-operative appearance. Br J Radiol 2013;86:20120574",
+   "publisher": "bjr",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3608062",
+   "lang": "en"
+  },
+  {
+   "id": "shoulderdoc-scapula-fractures",
+   "title": "Scapula fractures (ShoulderDoc)",
+   "publisher": "shoulderdoc",
+   "url": "https://www.shoulderdoc.co.uk/article/639",
+   "lang": "en"
+  },
+  {
+   "id": "gray-scapula",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The scapula (shoulder blade)",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/the_scapula_shoulder_blade.html",
+   "lang": "en"
+  },
+  {
+   "id": "ehrlich-2022-scapula-trabecular",
+   "title": "Ehrlich JH et al. Trabecular bone density distribution in the scapula of patients undergoing reverse shoulder arthroplasty. JSES International 2022;6:32-39",
+   "publisher": "jses-international",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/180610/1/PIIS2666638321002267.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "zumstein-2014-shoulder-cartilage",
+   "title": "Zumstein V et al. Thickness distribution of the glenohumeral joint cartilage: a quantitative study using computed tomography. Surg Radiol Anat 2014;36:327-331",
+   "publisher": "surg-radiol-anat",
+   "url": "https://doc.rero.ch/record/324836/files/276_2013_Article_1221.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "cartilage-2023-shoulder-thickness",
+   "title": "Glenohumeral cartilage thickness: implications in prosthetic design and osteochondral allograft transplantation. Cartilage 2023;14:278-284 (abstract)",
+   "publisher": "cartilage-journal",
+   "url": "https://researchconnect.buffalo.edu/en/publications/glenohumeral-cartilage-thickness-implications-in-prosthetic-desig/",
+   "lang": "en"
+  },
+  {
+   "id": "rp-glenoid-bare-spot",
+   "title": "Glenoid bare spot (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://www.radiopaedia.org/articles/glenoid-bare-spot?lang=us",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_scapula_model.thick_and_thin",
+   "about": "bc_scapula_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_scapula"
+   ],
+   "text": {
+    "vi": "Xương vai dày nhất ở ổ chảo và mỏng nhất ở giữa thân xương.",
+    "en": "The scapula is thickest at the glenoid cavity and thinnest in the middle of its body."
+   },
+   "sources": [
+    "burke-2006-scapular-thickness",
+    "yoo-2012-scapular-thickness"
+   ]
+  },
+  {
+   "id": "f.bc_scapula_model.lateral_border",
+   "about": "bc_scapula_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_scapula"
+   ],
+   "text": {
+    "vi": "Trong ba bờ của xương vai, bờ ngoài dày nhất.",
+    "en": "Of the three borders of the scapula, the lateral border is the thickest."
+   },
+   "sources": [
+    "gray-scapula",
+    "powell-2013-scapular-flap"
+   ]
+  },
+  {
+   "id": "f.bc_compact_bone.scapula_body",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_scapula"
+   ],
+   "text": {
+    "vi": "Thân xương vai có chỗ mỏng đến mức ánh sáng xuyên qua được.",
+    "en": "The body of the scapula is so thin in places that light shines through it."
+   },
+   "sources": [
+    "gray-scapula",
+    "powell-2013-scapular-flap",
+    "shoulderdoc-scapula-fractures"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.scapula",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_scapula"
+   ],
+   "text": {
+    "vi": "Ở xương vai, xương xốp nằm ở những chỗ dày, như gai vai và bờ ngoài.",
+    "en": "In the scapula, spongy bone lies in the thick parts, such as the spine and the lateral border."
+   },
+   "sources": [
+    "gray-scapula",
+    "ehrlich-2022-scapula-trabecular"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.glenoid",
+   "about": "bc_articular_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_scapula"
+   ],
+   "text": {
+    "vi": "Lớp sụn của ổ chảo mỏng nhất ở giữa và dày hơn về phía rìa.",
+    "en": "The cartilage of the glenoid cavity is thinnest in the middle and thicker toward the edge."
+   },
+   "sources": [
+    "zumstein-2014-shoulder-cartilage",
+    "cartilage-2023-shoulder-thickness",
+    "rp-glenoid-bare-spot"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_scapula"
+   ],
+   "why": "the osteons are not drawn here"
+  },
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_scapula"
+   ],
+   "why": "it is about the long bones"
+  }
+ },
+ "notes": [
+  "The view. Three pieces: the right shoulder blade cut lengthwise halfway between its inner border and the glenoid cavity (it meets the spine, both fossae and the lateral border), the outer half seen from the midline; cut across 5 mm below the middle of the glenoid cavity, just below the spine, the lower half seen from above; and the glenoid cavity with the neck from this second cut, 3 times larger than real.",
+  "Borrowed. The labrum and the shoulder joint keep the cards of the ligament layer.",
+  "Spongy bone. Gray 1918: the head, the processes and the thickened parts contain it, the rest is a thin layer of compact bone; Ehrlich 2022 measured it in the spine, the lateral border and the base of the coracoid process.",
+  "Left out because only one source gives it: that the compact bone is thicker in the spine, the lateral border and the neck (Pitocchi 2020); holes in the thinnest places (Gray 1918)."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/bone_cut.py); real mm. No card states these unless a fact above does.",
+  "compact_bone": "Mean of the whole bone 2.0 (SD 0.63; Pitocchi 2020, CT of 32 shoulder blades, https://ideas.repec.org/a/taf/gcmbxx/v23y2020i10p642-648.html), thicker in the spine, the lateral border and at the neck: drawn 2.0 where the bone is broad and 1.25 where it is thin, so that the thinnest places are compact bone alone (approximate: the card says so).",
+  "under_the_cartilage": "1.0 (Loy 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC6055107: in the middle 0.96, in front 1.11, below 0.62).",
+  "cartilage": "1.65 in the middle, 2.3 toward the border (Zumstein 2014: middle 1.61, below 2.54, in front 2.30, above 2.10, behind 1.82; Cartilage 2023: middle 1.69, above 2.61, below 2.53). Over the outermost 3.5 it runs out (approximate: the card says so). Where it ends: as the layer of the joint cartilages has it.",
+  "whole_bone": "As the app's model has it: glenoid cavity to neck about 26, lateral border 8 to 10, middle of the body 2.2 to 3.5 (Burke 2006: glenoid cavity 25, lateral border 9.7, spine 8.3, middle of the body 3.0; Yoo 2012: 22.5, 13.8, middle third of the body 2.1).",
+  "periosteum": "0.35, thicker than real (approximate: the card says so)."
+ }
+}

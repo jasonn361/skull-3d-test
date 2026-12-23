@@ -76116,5 +76116,478 @@
    },
    "triangles": 18764
   }
+ },
+ "cut_scapula": {
+  "low": {
+   "bytes": 220120,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 9266,
+     "vertices": 10079,
+     "bbox": {
+      "min": [
+       -0.111609,
+       -0.085441,
+       -0.114744
+      ],
+      "max": [
+       0.09276,
+       0.079125,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 15368,
+     "vertices": 19932,
+     "bbox": {
+      "min": [
+       -0.07491,
+       -0.07949,
+       -0.009
+      ],
+      "max": [
+       0.088381,
+       0.068747,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1852,
+     "vertices": 2590,
+     "bbox": {
+      "min": [
+       -0.074901,
+       -0.079442,
+       -0.008937
+      ],
+      "max": [
+       0.088255,
+       0.068773,
+       -6.3e-05
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2018,
+     "vertices": 3042,
+     "bbox": {
+      "min": [
+       -0.002674,
+       -0.086495,
+       -0.009
+      ],
+      "max": [
+       0.078553,
+       0.000229,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 2424,
+     "vertices": 6834,
+     "bbox": {
+      "min": [
+       -0.089222,
+       -0.078521,
+       -0.059418
+      ],
+      "max": [
+       0.093499,
+       0.068616,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.glenoid_labrum": {
+     "triangles": 1952,
+     "vertices": 2016,
+     "bbox": {
+      "min": [
+       -0.090137,
+       -0.083743,
+       -0.061255
+      ],
+      "max": [
+       0.095336,
+       0.069731,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.1116,
+     -0.0352,
+     -0.0775,
+     -0.0352,
+     0.0791,
+     0.0
+    ],
+    "across": [
+     -0.0254,
+     0.042,
+     -0.1147,
+     0.0953,
+     0.0702,
+     0.0
+    ],
+    "joint": [
+     -0.0027,
+     -0.0865,
+     -0.009,
+     0.0859,
+     0.0002,
+     0.0
+    ]
+   },
+   "times": 3,
+   "triangles": 32880
+  },
+  "medium": {
+   "bytes": 286368,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 13364,
+     "vertices": 14302,
+     "bbox": {
+      "min": [
+       -0.111612,
+       -0.085441,
+       -0.114744
+      ],
+      "max": [
+       0.092803,
+       0.079235,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 20356,
+     "vertices": 26298,
+     "bbox": {
+      "min": [
+       -0.07491,
+       -0.07949,
+       -0.009
+      ],
+      "max": [
+       0.088381,
+       0.068747,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2534,
+     "vertices": 3531,
+     "bbox": {
+      "min": [
+       -0.074948,
+       -0.079382,
+       -0.008888
+      ],
+      "max": [
+       0.088401,
+       0.068672,
+       -0.000112
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2034,
+     "vertices": 3066,
+     "bbox": {
+      "min": [
+       -0.002674,
+       -0.086495,
+       -0.009
+      ],
+      "max": [
+       0.078553,
+       0.000229,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 2907,
+     "vertices": 11202,
+     "bbox": {
+      "min": [
+       -0.089209,
+       -0.078521,
+       -0.059446
+      ],
+      "max": [
+       0.093527,
+       0.068626,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.glenoid_labrum": {
+     "triangles": 1960,
+     "vertices": 2028,
+     "bbox": {
+      "min": [
+       -0.090137,
+       -0.083743,
+       -0.061255
+      ],
+      "max": [
+       0.095336,
+       0.069731,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.1116,
+     -0.0352,
+     -0.0775,
+     -0.0352,
+     0.0792,
+     0.0
+    ],
+    "across": [
+     -0.0254,
+     0.042,
+     -0.1147,
+     0.0953,
+     0.0702,
+     0.0
+    ],
+    "joint": [
+     -0.0027,
+     -0.0865,
+     -0.009,
+     0.0859,
+     0.0002,
+     0.0
+    ]
+   },
+   "times": 3,
+   "triangles": 43155
+  },
+  "full": {
+   "bytes": 402760,
+   "parts": {
+    "bc_compact_bone": {
+     "triangles": 23502,
+     "vertices": 24839,
+     "bbox": {
+      "min": [
+       -0.111665,
+       -0.085441,
+       -0.114778
+      ],
+      "max": [
+       0.092815,
+       0.079235,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 27428,
+     "vertices": 35460,
+     "bbox": {
+      "min": [
+       -0.07491,
+       -0.07949,
+       -0.009
+      ],
+      "max": [
+       0.088381,
+       0.068747,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 3635,
+     "vertices": 5541,
+     "bbox": {
+      "min": [
+       -0.074966,
+       -0.079345,
+       -0.008853
+      ],
+      "max": [
+       0.088313,
+       0.068729,
+       -0.000147
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_periosteum": {
+     "triangles": 2114,
+     "vertices": 3186,
+     "bbox": {
+      "min": [
+       -0.002674,
+       -0.086495,
+       -0.009
+      ],
+      "max": [
+       0.078553,
+       0.000229,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 3715,
+     "vertices": 20932,
+     "bbox": {
+      "min": [
+       -0.089213,
+       -0.078521,
+       -0.059479
+      ],
+      "max": [
+       0.09356,
+       0.068626,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "lig.glenoid_labrum": {
+     "triangles": 1992,
+     "vertices": 2076,
+     "bbox": {
+      "min": [
+       -0.090137,
+       -0.083743,
+       -0.061255
+      ],
+      "max": [
+       0.095336,
+       0.069731,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.1117,
+     -0.0352,
+     -0.0776,
+     -0.0352,
+     0.0792,
+     0.0
+    ],
+    "across": [
+     -0.0254,
+     0.042,
+     -0.1148,
+     0.0953,
+     0.0702,
+     0.0
+    ],
+    "joint": [
+     -0.0027,
+     -0.0865,
+     -0.009,
+     0.0859,
+     0.0002,
+     0.0
+    ]
+   },
+   "times": 3,
+   "triangles": 62386
+  }
  }
 }

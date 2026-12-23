@@ -35,6 +35,7 @@ from parietal_cut import BLOCK_K, parietal_block, parietal_cut
 from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
+from bone_cut import VIEWS as BONES
 from rib_cut import RIBS, pieces as rib_pieces, rib, rib_view
 from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
@@ -570,6 +571,9 @@ REGIONS['cut_sternum'] = [(_p, lambda lv, rng, p=_p: sternum_view(lv['thorax'], 
 # across the shaft (rib_cut.py), made from the right rib
 for _n in RIBS:
     REGIONS[f'cut_rib_{_n}'] = [(_p, lambda lv, rng, n=_n, p=_p: rib_view(lv['thorax'], rng, n, p), 31 + _i) for _i, _p in enumerate(rib_pieces(_n))]
+# single bones cut open (bone_cut.py): two cuts and a slice of one of them, enlarged
+for _k, (_view, _pieces, _times) in BONES.items():
+    REGIONS[_k] = [(_p, lambda lv, rng, view=_view, p=_p: view(lv['thorax'], rng, p), 31 + _i) for _i, _p in enumerate(_pieces)]
 RIB_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_costal_groove', 'vein.intercostal', 'artery.intercostal', *(f'nerve.intercostal_{_n}' for _n in RIBS),
              *(CARTILAGE % _n for _n in RIBS), 'bc_perichondrium', 'bc_rib_head_cartilage', 'bc_rib_tubercle_cartilage']
 # the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
@@ -584,7 +588,7 @@ for _lv in LEVELS:
 for _k in LIMBS:
     REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: limb_view(lv['limb'], rng, k, p), 31 + _i) for _i, _p in enumerate(('slice', 'piece'))]
 SPINAL = ('cut_spine', 'cut_sacrum')
-BOXED = (*SPINAL, 'cut_patella', 'cut_sternum', 'cut_rib', 'cut_tooth', *LIMBS)          # (their pieces come already in place; parts can be framed on one of them)
+BOXED = (*SPINAL, 'cut_patella', 'cut_sternum', 'cut_rib', 'cut_tooth', *LIMBS, *BONES)          # (their pieces come already in place; parts can be framed on one of them)
 for _p in ('half', 'across', 'rings', 'frontal', 'joint', 'whole', 'edge', 'slice', 'piece'):
     PLACE[_p] = translate(0.0, 0.0, 0.0)
 PIECE_OF = {}
@@ -623,6 +627,7 @@ ORDER = {
     # flat bone (its periosteum and red marrow are the same parts as the long bone's)
     'cut_flat_bone': ['bc_periosteum', 'bc_outer_table', 'bc_diploe', 'bc_red_marrow', 'bc_inner_table', 'bc_diploic_vein', 'bc_dura_mater'],
     'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage', 'bc_quadriceps_tendon', 'lig.patellar'],
+    'cut_scapula': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_articular_cartilage', 'lig.glenoid_labrum'],
     'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
                     *(CARTILAGE % _n for _n in range(1, 8)), 'bc_costal_notch_cartilage', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
                     'bc_clavicular_notch_cartilage'],
@@ -653,6 +658,8 @@ def build_level(job):
             rep['times'] = TIMES
         elif region.startswith('cut_spine'):
             rep['times'], rep['disc_box'] = layout(*region.split('_')[2:])[1], disc_box(*region.split('_')[2:])
+        elif region in BONES:
+            rep['times'] = BONES[region][2]
         elif region.startswith(('cut_sternum', 'cut_rib')):
             rep['times'] = THORAX_TIMES
             if region.startswith('cut_rib'):
