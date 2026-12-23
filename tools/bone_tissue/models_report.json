@@ -82330,5 +82330,1408 @@
    "times": 4,
    "triangles": 168113
   }
+ },
+ "cut_skull": {
+  "low": {
+   "bytes": 537940,
+   "parts": {
+    "nasal_bone": {
+     "triangles": 319,
+     "vertices": 304,
+     "bbox": {
+      "min": [
+       -0.179953,
+       0.008309,
+       -0.044189
+      ],
+      "max": [
+       0.114985,
+       0.1014,
+       -0.002211
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "frontal_bone": {
+     "triangles": 19573,
+     "vertices": 21660,
+     "bbox": {
+      "min": [
+       -0.16695,
+       0.02711,
+       -0.060967
+      ],
+      "max": [
+       0.158123,
+       0.133541,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "temporal_bone": {
+     "triangles": 4996,
+     "vertices": 2744,
+     "bbox": {
+      "min": [
+       -0.12418,
+       -0.050088,
+       -0.07242
+      ],
+      "max": [
+       0.179134,
+       0.057644,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "parietal_bone": {
+     "triangles": 7425,
+     "vertices": 8758,
+     "bbox": {
+      "min": [
+       -0.118756,
+       -0.085535,
+       -0.07438
+      ],
+      "max": [
+       0.180174,
+       0.139715,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "occipital_bone": {
+     "triangles": 10258,
+     "vertices": 11233,
+     "bbox": {
+      "min": [
+       -0.092047,
+       -0.101838,
+       -0.067264
+      ],
+      "max": [
+       0.166347,
+       0.084788,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "sphenoid_bone": {
+     "triangles": 6960,
+     "vertices": 6876,
+     "bbox": {
+      "min": [
+       -0.134822,
+       -0.015189,
+       -0.067688
+      ],
+      "max": [
+       0.161136,
+       0.056604,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "palatine_bone": {
+     "triangles": 1304,
+     "vertices": 1157,
+     "bbox": {
+      "min": [
+       -0.139701,
+       -0.021389,
+       -0.073888
+      ],
+      "max": [
+       0.133755,
+       0.061316,
+       -0.001887
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "ethmoid_bone": {
+     "triangles": 6145,
+     "vertices": 4481,
+     "bbox": {
+      "min": [
+       -0.148893,
+       0.004517,
+       -0.047982
+      ],
+      "max": [
+       0.12364,
+       0.0767,
+       -0.001655
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "maxilla": {
+     "triangles": 3996,
+     "vertices": 3621,
+     "bbox": {
+      "min": [
+       -0.173568,
+       -0.027964,
+       -0.080463
+      ],
+      "max": [
+       0.151704,
+       0.095349,
+       2.3e-05
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "vomer": {
+     "triangles": 50,
+     "vertices": 27,
+     "bbox": {
+      "min": [
+       0.101963,
+       0.022435,
+       -0.05999
+      ],
+      "max": [
+       0.11147,
+       0.083469,
+       -0.037723
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lacrimal_bone": {
+     "triangles": 224,
+     "vertices": 118,
+     "bbox": {
+      "min": [
+       -0.155691,
+       0.00773,
+       -0.044769
+      ],
+      "max": [
+       0.123836,
+       0.077473,
+       -0.006468
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "inferior_nasal_concha": {
+     "triangles": 248,
+     "vertices": 129,
+     "bbox": {
+      "min": [
+       -0.1551,
+       -0.013398,
+       -0.065783
+      ],
+      "max": [
+       0.121398,
+       0.076876,
+       -0.004423
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "zygomatic_bone": {
+     "triangles": 572,
+     "vertices": 292,
+     "bbox": {
+      "min": [
+       -0.151176,
+       -0.011681,
+       -0.06418
+      ],
+      "max": [
+       0.168517,
+       0.072599,
+       -0.010154
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "teeth_upper": {
+     "triangles": 1376,
+     "vertices": 730,
+     "bbox": {
+      "min": [
+       -0.172755,
+       -0.039887,
+       -0.092179
+      ],
+      "max": [
+       0.135949,
+       0.094536,
+       -0.000129
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "frontal_bone.frontal_sinus": {
+     "triangles": 6858,
+     "vertices": 9280,
+     "bbox": {
+      "min": [
+       -0.164603,
+       -0.137843,
+       -0.021785
+      ],
+      "max": [
+       0.12898,
+       0.086588,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "sphenoid_bone.sphenoidal_sinus": {
+     "triangles": 2743,
+     "vertices": 4015,
+     "bbox": {
+      "min": [
+       -0.119445,
+       0.018638,
+       -0.016336
+      ],
+      "max": [
+       -0.095387,
+       0.038849,
+       -0.002926
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "ethmoid_bone.ethmoidal_cells": {
+     "triangles": 1904,
+     "vertices": 2895,
+     "bbox": {
+      "min": [
+       -0.157086,
+       -0.139707,
+       -0.011743
+      ],
+      "max": [
+       -0.052247,
+       0.042927,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_outer_table": {
+     "triangles": 952,
+     "vertices": 1416,
+     "bbox": {
+      "min": [
+       -0.1029,
+       -0.138961,
+       -0.009
+      ],
+      "max": [
+       -0.077798,
+       -0.049707,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_diploe": {
+     "triangles": 2556,
+     "vertices": 4236,
+     "bbox": {
+      "min": [
+       -0.099511,
+       -0.117754,
+       -0.009
+      ],
+      "max": [
+       -0.08615,
+       -0.049752,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_inner_table": {
+     "triangles": 608,
+     "vertices": 924,
+     "bbox": {
+      "min": [
+       -0.093958,
+       -0.139707,
+       -0.009
+      ],
+      "max": [
+       -0.043559,
+       -0.049707,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_compact_bone": {
+     "triangles": 316,
+     "vertices": 480,
+     "bbox": {
+      "min": [
+       -0.084247,
+       -0.139707,
+       -0.009
+      ],
+      "max": [
+       -0.048238,
+       -0.121596,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 1626,
+     "vertices": 1654,
+     "bbox": {
+      "min": [
+       -0.099887,
+       -0.11804,
+       -0.0081
+      ],
+      "max": [
+       -0.085879,
+       -0.049437,
+       -0.0009
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.18,
+     -0.0399,
+     -0.0744,
+     0.0238,
+     0.1397,
+     0.0
+    ],
+    "across": [
+     0.0332,
+     -0.1018,
+     -0.0922,
+     0.1802,
+     0.1014,
+     0.0
+    ],
+    "joint": [
+     -0.1029,
+     -0.1397,
+     -0.0112,
+     -0.0436,
+     -0.0494,
+     0.0
+    ]
+   },
+   "times": 3,
+   "triangles": 81009
+  },
+  "medium": {
+   "bytes": 881488,
+   "parts": {
+    "nasal_bone": {
+     "triangles": 476,
+     "vertices": 427,
+     "bbox": {
+      "min": [
+       -0.179953,
+       0.008309,
+       -0.044189
+      ],
+      "max": [
+       0.114985,
+       0.101547,
+       -0.002211
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "frontal_bone": {
+     "triangles": 31232,
+     "vertices": 36361,
+     "bbox": {
+      "min": [
+       -0.16695,
+       0.02711,
+       -0.061189
+      ],
+      "max": [
+       0.158214,
+       0.133541,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "temporal_bone": {
+     "triangles": 10187,
+     "vertices": 5487,
+     "bbox": {
+      "min": [
+       -0.124478,
+       -0.050088,
+       -0.07242
+      ],
+      "max": [
+       0.179134,
+       0.057644,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "parietal_bone": {
+     "triangles": 13033,
+     "vertices": 17288,
+     "bbox": {
+      "min": [
+       -0.118756,
+       -0.085535,
+       -0.074499
+      ],
+      "max": [
+       0.180174,
+       0.139715,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "occipital_bone": {
+     "triangles": 19962,
+     "vertices": 23388,
+     "bbox": {
+      "min": [
+       -0.092047,
+       -0.101838,
+       -0.067264
+      ],
+      "max": [
+       0.166347,
+       0.0842,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "sphenoid_bone": {
+     "triangles": 12428,
+     "vertices": 11699,
+     "bbox": {
+      "min": [
+       -0.135008,
+       -0.015189,
+       -0.067688
+      ],
+      "max": [
+       0.161136,
+       0.05679,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "palatine_bone": {
+     "triangles": 2708,
+     "vertices": 2567,
+     "bbox": {
+      "min": [
+       -0.139701,
+       -0.021524,
+       -0.073888
+      ],
+      "max": [
+       0.133755,
+       0.061316,
+       -0.001887
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "ethmoid_bone": {
+     "triangles": 10090,
+     "vertices": 7266,
+     "bbox": {
+      "min": [
+       -0.148893,
+       0.00438,
+       -0.048119
+      ],
+      "max": [
+       0.12364,
+       0.07671,
+       -0.001655
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "maxilla": {
+     "triangles": 7986,
+     "vertices": 7161,
+     "bbox": {
+      "min": [
+       -0.173568,
+       -0.028057,
+       -0.080463
+      ],
+      "max": [
+       0.152607,
+       0.095349,
+       2.3e-05
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "vomer": {
+     "triangles": 120,
+     "vertices": 62,
+     "bbox": {
+      "min": [
+       0.101729,
+       0.022435,
+       -0.06032
+      ],
+      "max": [
+       0.111704,
+       0.083469,
+       -0.037723
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lacrimal_bone": {
+     "triangles": 494,
+     "vertices": 253,
+     "bbox": {
+      "min": [
+       -0.155923,
+       0.007616,
+       -0.044769
+      ],
+      "max": [
+       0.123836,
+       0.077473,
+       -0.006468
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "inferior_nasal_concha": {
+     "triangles": 596,
+     "vertices": 300,
+     "bbox": {
+      "min": [
+       -0.1551,
+       -0.013398,
+       -0.065897
+      ],
+      "max": [
+       0.121398,
+       0.076881,
+       -0.00412
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "zygomatic_bone": {
+     "triangles": 1242,
+     "vertices": 627,
+     "bbox": {
+      "min": [
+       -0.151372,
+       -0.011785,
+       -0.06418
+      ],
+      "max": [
+       0.169041,
+       0.072909,
+       -0.010154
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "teeth_upper": {
+     "triangles": 3064,
+     "vertices": 1574,
+     "bbox": {
+      "min": [
+       -0.172861,
+       -0.039887,
+       -0.092385
+      ],
+      "max": [
+       0.136166,
+       0.094536,
+       -0.000129
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "frontal_bone.frontal_sinus": {
+     "triangles": 8108,
+     "vertices": 10169,
+     "bbox": {
+      "min": [
+       -0.164603,
+       -0.137843,
+       -0.021816
+      ],
+      "max": [
+       0.12898,
+       0.086588,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "sphenoid_bone.sphenoidal_sinus": {
+     "triangles": 3145,
+     "vertices": 4333,
+     "bbox": {
+      "min": [
+       -0.11952,
+       0.018638,
+       -0.01635
+      ],
+      "max": [
+       -0.095387,
+       0.038849,
+       -0.002926
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "ethmoid_bone.ethmoidal_cells": {
+     "triangles": 2032,
+     "vertices": 3059,
+     "bbox": {
+      "min": [
+       -0.157086,
+       -0.139707,
+       -0.011743
+      ],
+      "max": [
+       -0.052247,
+       0.042927,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_outer_table": {
+     "triangles": 1344,
+     "vertices": 2010,
+     "bbox": {
+      "min": [
+       -0.1029,
+       -0.138961,
+       -0.009
+      ],
+      "max": [
+       -0.077798,
+       -0.049707,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_diploe": {
+     "triangles": 4292,
+     "vertices": 6876,
+     "bbox": {
+      "min": [
+       -0.100592,
+       -0.1212,
+       -0.009
+      ],
+      "max": [
+       -0.08453,
+       -0.049752,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_inner_table": {
+     "triangles": 636,
+     "vertices": 966,
+     "bbox": {
+      "min": [
+       -0.093958,
+       -0.139707,
+       -0.009
+      ],
+      "max": [
+       -0.043559,
+       -0.049707,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_compact_bone": {
+     "triangles": 340,
+     "vertices": 516,
+     "bbox": {
+      "min": [
+       -0.084247,
+       -0.139707,
+       -0.009
+      ],
+      "max": [
+       -0.048238,
+       -0.121596,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2072,
+     "vertices": 2160,
+     "bbox": {
+      "min": [
+       -0.100848,
+       -0.121836,
+       -0.0081
+      ],
+      "max": [
+       -0.084109,
+       -0.049556,
+       -0.0009
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.18,
+     -0.0399,
+     -0.0745,
+     0.0238,
+     0.1397,
+     0.0
+    ],
+    "across": [
+     0.0332,
+     -0.1018,
+     -0.0924,
+     0.1802,
+     0.1015,
+     0.0
+    ],
+    "joint": [
+     -0.1029,
+     -0.1397,
+     -0.0112,
+     -0.0436,
+     -0.0496,
+     0.0
+    ]
+   },
+   "times": 3,
+   "triangles": 135587
+  },
+  "full": {
+   "bytes": 1566812,
+   "parts": {
+    "nasal_bone": {
+     "triangles": 720,
+     "vertices": 606,
+     "bbox": {
+      "min": [
+       -0.179953,
+       0.008206,
+       -0.044189
+      ],
+      "max": [
+       0.115066,
+       0.101702,
+       -0.002211
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "frontal_bone": {
+     "triangles": 54300,
+     "vertices": 69601,
+     "bbox": {
+      "min": [
+       -0.16695,
+       0.02711,
+       -0.061189
+      ],
+      "max": [
+       0.158214,
+       0.133541,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "temporal_bone": {
+     "triangles": 17890,
+     "vertices": 9447,
+     "bbox": {
+      "min": [
+       -0.124478,
+       -0.050088,
+       -0.07242
+      ],
+      "max": [
+       0.179134,
+       0.057644,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "parietal_bone": {
+     "triangles": 29675,
+     "vertices": 42211,
+     "bbox": {
+      "min": [
+       -0.118756,
+       -0.085535,
+       -0.074457
+      ],
+      "max": [
+       0.180174,
+       0.139724,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "occipital_bone": {
+     "triangles": 40293,
+     "vertices": 50260,
+     "bbox": {
+      "min": [
+       -0.092047,
+       -0.101838,
+       -0.067264
+      ],
+      "max": [
+       0.166347,
+       0.084091,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "sphenoid_bone": {
+     "triangles": 21310,
+     "vertices": 20930,
+     "bbox": {
+      "min": [
+       -0.135149,
+       -0.015189,
+       -0.067688
+      ],
+      "max": [
+       0.161136,
+       0.05693,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "palatine_bone": {
+     "triangles": 4609,
+     "vertices": 4325,
+     "bbox": {
+      "min": [
+       -0.139701,
+       -0.021524,
+       -0.074022
+      ],
+      "max": [
+       0.133755,
+       0.061437,
+       -0.001887
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "ethmoid_bone": {
+     "triangles": 18580,
+     "vertices": 13374,
+     "bbox": {
+      "min": [
+       -0.148893,
+       0.00438,
+       -0.048119
+      ],
+      "max": [
+       0.123681,
+       0.07671,
+       -0.001655
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "maxilla": {
+     "triangles": 14427,
+     "vertices": 13087,
+     "bbox": {
+      "min": [
+       -0.173568,
+       -0.028057,
+       -0.080463
+      ],
+      "max": [
+       0.152751,
+       0.095349,
+       2.3e-05
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "vomer": {
+     "triangles": 276,
+     "vertices": 140,
+     "bbox": {
+      "min": [
+       0.101598,
+       0.022435,
+       -0.060593
+      ],
+      "max": [
+       0.111835,
+       0.083578,
+       -0.037723
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "lacrimal_bone": {
+     "triangles": 938,
+     "vertices": 475,
+     "bbox": {
+      "min": [
+       -0.155923,
+       0.007616,
+       -0.044769
+      ],
+      "max": [
+       0.123836,
+       0.077704,
+       -0.006468
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "inferior_nasal_concha": {
+     "triangles": 1068,
+     "vertices": 534,
+     "bbox": {
+      "min": [
+       -0.155124,
+       -0.013398,
+       -0.065897
+      ],
+      "max": [
+       0.121597,
+       0.076881,
+       -0.00412
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "zygomatic_bone": {
+     "triangles": 2348,
+     "vertices": 1180,
+     "bbox": {
+      "min": [
+       -0.151372,
+       -0.011785,
+       -0.06418
+      ],
+      "max": [
+       0.169041,
+       0.072957,
+       -0.009545
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "teeth_upper": {
+     "triangles": 6590,
+     "vertices": 3337,
+     "bbox": {
+      "min": [
+       -0.172884,
+       -0.039887,
+       -0.092385
+      ],
+      "max": [
+       0.13648,
+       0.094536,
+       -6.2e-05
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "frontal_bone.frontal_sinus": {
+     "triangles": 11443,
+     "vertices": 12552,
+     "bbox": {
+      "min": [
+       -0.164603,
+       -0.137843,
+       -0.0219
+      ],
+      "max": [
+       0.12898,
+       0.086588,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "sphenoid_bone.sphenoidal_sinus": {
+     "triangles": 4225,
+     "vertices": 5151,
+     "bbox": {
+      "min": [
+       -0.119535,
+       0.018638,
+       -0.016404
+      ],
+      "max": [
+       -0.095387,
+       0.038849,
+       -0.002926
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "ethmoid_bone.ethmoidal_cells": {
+     "triangles": 2319,
+     "vertices": 3419,
+     "bbox": {
+      "min": [
+       -0.157086,
+       -0.139707,
+       -0.011835
+      ],
+      "max": [
+       -0.052247,
+       0.042927,
+       0.0
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_outer_table": {
+     "triangles": 1712,
+     "vertices": 2568,
+     "bbox": {
+      "min": [
+       -0.1029,
+       -0.138961,
+       -0.009
+      ],
+      "max": [
+       -0.077798,
+       -0.049707,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_diploe": {
+     "triangles": 6564,
+     "vertices": 10272,
+     "bbox": {
+      "min": [
+       -0.100592,
+       -0.12267,
+       -0.009
+      ],
+      "max": [
+       -0.081282,
+       -0.049752,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_inner_table": {
+     "triangles": 744,
+     "vertices": 1128,
+     "bbox": {
+      "min": [
+       -0.093958,
+       -0.139707,
+       -0.009
+      ],
+      "max": [
+       -0.043559,
+       -0.049707,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_compact_bone": {
+     "triangles": 500,
+     "vertices": 762,
+     "bbox": {
+      "min": [
+       -0.093628,
+       -0.139707,
+       -0.009
+      ],
+      "max": [
+       -0.048221,
+       -0.080144,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_red_marrow": {
+     "triangles": 2958,
+     "vertices": 3112,
+     "bbox": {
+      "min": [
+       -0.100784,
+       -0.131839,
+       -0.0081
+      ],
+      "max": [
+       -0.077314,
+       -0.049621,
+       -0.0009
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.18,
+     -0.0399,
+     -0.0745,
+     0.0238,
+     0.1397,
+     0.0
+    ],
+    "across": [
+     0.0332,
+     -0.1018,
+     -0.0924,
+     0.1802,
+     0.1017,
+     0.0
+    ],
+    "joint": [
+     -0.1029,
+     -0.1397,
+     -0.0112,
+     -0.0436,
+     -0.0496,
+     0.0
+    ]
+   },
+   "times": 3,
+   "triangles": 243489
+  }
  }
 }

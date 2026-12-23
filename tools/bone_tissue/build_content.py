@@ -853,7 +853,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's, the limbs' cut across and the chest's, in the same way
-    for n in range(5, 19):
+    for n in range(5, 20):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -896,6 +896,12 @@ def rows_of(c, facts):
     rows = {d: [t for t in v if set(t['facts_in_text']) <= set(facts)] for d, v in c['text'].items()}
     assert sorted(f for v in rows.values() for t in v for f in t['facts_in_text']) == sorted(facts), (c['id'], facts)
     return rows
+
+
+def less(c, keep):
+    """A borrowed card with only the lines all of whose facts are kept."""
+    out = {**c, 'text': {d: [t for t in rows if all(keep(f) for f in t['facts_in_text'])] for d, rows in c['text'].items()}}
+    return {**out, 'facts': [f for f in c['facts'] if keep(f)]} if 'facts' in c else out
 
 
 def as_part(c):
@@ -981,17 +987,23 @@ def region(cfg, rep, facts, by_about):
             theirs = {c['id']: c for c in read('content', pack, 'cards.json')['cards']}
             there = {**theirs, **there}
             lent = {**{k: as_part(theirs[k]) if theirs[k]['type'] == 'bone' else theirs[k] for k in [*ids, *(g[0] for g in groups_here)] if k in theirs}, **lent}
-            for q in read('models', pack, 'manifest.json')['parts']:
+            for q in read('models', *([] if pack == 'skull' else [pack]), 'manifest.json')['parts']:
                 pid = re.sub(r'_[rl]$', '', q['id'])
                 if pid in ids and pid in theirs:
                     n = theirs[pid]['names']
                     nat = PARTS['bc_compact_bone'][4] if theirs[pid]['type'] == 'bone' else q['natural']
                     row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], nat, q['color'], 'joint', n['vi_draft'])
             lent_facts += read('content', pack, 'facts.json')['facts']
+        for pid, (nat, cod) in bone.get('rooms', {}).items():        # (a landmark or a group there, a part of the cut here)
+            n = there[pid]['names']
+            lent[pid] = as_part({**there[pid], 'home': bone['layers'][0]})
+            row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], nat, cod, 'joint', n['vi_draft'])
         for cid, gone in bone.get('without', {}).items():
-            text = {d: [t for t in rows if t['facts_in_text'] != [gone]] for d, rows in lent[cid]['text'].items()}
-            assert text != lent[cid]['text'], (cid, gone)
-            lent[cid] = {**lent[cid], 'text': text}
+            assert less(lent[cid], lambda f: f != gone)['text'] != lent[cid]['text'], (cid, gone)
+            lent[cid] = less(lent[cid], lambda f: f != gone)
+        for cid, kept in bone.get('only', {}).items():
+            lent[cid] = less(lent[cid], lambda f: f in kept)
+            assert {f for rows in lent[cid]['text'].values() for t in rows for f in t['facts_in_text']} == set(kept), (cid, kept)
         for cid, given in bone.get('said', {}).items():
             for card_id, told in given if isinstance(given, list) else [given]:
                 for d, rows in rows_of(there[card_id], told).items():

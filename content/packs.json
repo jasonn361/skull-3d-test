@@ -429,6 +429,10 @@
   {
    "id": "cut_midfoot",
    "url": "content/cut_midfoot/pack.json"
+  },
+  {
+   "id": "cut_skull",
+   "url": "content/cut_skull/pack.json"
   }
  ]
 }

@@ -194,3 +194,39 @@ VIEWS['cut_midfoot'] = {
     'about': 'the middle of the right foot, cut on a slant through its joints (the cut bends with them) and across through the three cuneiforms and the cuboid, and from the first cut the place where the medial '
              'and the intermediate cuneiform meet metatarsal II, drawn {times} times larger than real.',
 }
+
+
+# ------------------------------------------------------------------ the skull
+SCANNED = {'vi': 'Xương xốp và các xoang được vẽ theo phim chụp cắt lớp vi tính độ phân giải rất cao của một hộp sọ thật; trong hình, hình dạng và kích thước của chúng chỉ là gần đúng.',
+           'en': 'The spongy bone and the sinuses follow a very fine CT scan of a real skull; in this view their shape and size are approximate.'}
+LINING = {'vi': 'Lớp niêm mạc lót các xoang cũng được vẽ; độ dày của nó chỉ là gần đúng.', 'en': 'The mucous membrane that lines the sinuses is drawn too; its thickness is approximate.'}
+VAULT = 'frontal_bone', 'parietal_bone', 'occipital_bone', 'temporal_bone', 'sphenoid_bone', 'ethmoid_bone'
+FACE = 'nasal_bone', 'maxilla', 'palatine_bone', 'lacrimal_bone', 'inferior_nasal_concha', 'vomer', 'zygomatic_bone'
+SINUSES = {'frontal_bone.frontal_sinus': ('#D98F8C', '#C3313E'), 'sphenoid_bone.sphenoidal_sinus': ('#D98F8C', '#3F5E8C'), 'ethmoid_bone.ethmoidal_cells': ('#D98F8C', '#3E9C74')}
+TABLES = 'bc_outer_table', 'bc_diploe', 'bc_inner_table'
+VIEWS['cut_skull'] = {
+    'label': {'vi': 'Bên trong hộp sọ', 'en': 'Inside the skull'},
+    'cut_of': ['frontal_bone', 'occipital_bone', 'sphenoid_bone'], 'pick': True, 'home': 'skull', 'group': 'head',
+    'layers': ('skull',), 'rooms': {**SINUSES, 'teeth_upper': ('#F6F1E7', '#F6F1E7')},
+    'groups': [
+        ('cranial', None, [*VAULT, *TABLES, 'bc_compact_bone', 'bc_red_marrow']),
+        ('facial', None, list(FACE)),
+        ('bc_paranasal_sinuses', ('Các xoang cạnh mũi', 'Paranasal sinuses'), list(SINUSES)),
+        ('teeth', None, ['teeth_upper']),
+    ],
+    'without': {'frontal_bone': 'f.frontal_bone.parts', 'sphenoid_bone': 'f.sphenoid_bone.spheno_occipital', 'temporal_bone': 'f.temporal_bone.parts'},
+    'only': {'facial': [], 'teeth': ['f.teeth.parts'], 'teeth_upper': ['f.teeth.arch_count', 'f.maxilla.alveolar_process.teeth']},          # (no lower jaw here, and no milk teeth)
+    'own': {**{k: SCANNED for k in ('frontal_bone', 'parietal_bone', 'occipital_bone', 'temporal_bone', 'sphenoid_bone', 'maxilla', 'palatine_bone', *TABLES, 'bc_compact_bone', 'bc_red_marrow')},
+            **{k: said(SCANNED, LINING) for k in (*SINUSES, 'bc_paranasal_sinuses')}},
+    'pictures': {
+        'vi': 'Bên trái: hộp sọ được cắt dọc ngay bên phải đường giữa, nửa phải nhìn từ phía trong, mặt ở bên trái; mặt cắt đi sát vách mũi và răng cửa, qua các lỗ của mảnh sàng và lỗ xoang bướm. '
+              'Bên phải: hộp sọ được cắt ngang ngay trên hai ổ mắt, phần dưới nhìn từ trên xuống, mặt ở phía trên. '
+              'Phía dưới bên trái: xoang trán của mặt cắt dọc, được vẽ lớn hơn thực tế khoảng {times} lần. Xương hàm dưới không có trong hình.',
+        'en': 'Left: the skull cut lengthwise just to the right of the midline, the right half seen from the inside, the face on the left; the cut passes beside the nasal septum and the incisors and goes through the holes of the cribriform plate and the opening of the sphenoidal sinus. '
+              'Right: the skull cut across just above the orbits, the lower part seen from above, the face at the top. '
+              'Bottom left: the frontal sinus of the lengthwise cut, drawn about {times} times larger than real. The mandible is not shown.'},
+    'near': {**{k: ['half'] for k in (*VAULT, *FACE, 'sphenoid_bone.sphenoidal_sinus', 'teeth_upper')}, **{k: ['across'] for k in ('temporal_bone', 'zygomatic_bone', 'vomer')}, 'frontal_bone.frontal_sinus': ['joint', 'half'], 'ethmoid_bone.ethmoidal_cells': ['joint'],
+             **{k: ['joint'] for k in (*TABLES, 'bc_compact_bone', 'bc_red_marrow')}},
+    'about': 'the skull without its lower jaw, cut lengthwise just beside the midline (past the nasal septum and the incisors, through the holes of the cribriform plate and the opening of the sphenoidal sinus) and across just above the orbits, and from the first cut the frontal sinus, '
+             'drawn {times} times larger than real. The spongy bone and the sinuses follow a micro-CT scan: Thomas Kirchner, "A micro-CT of a human skull" (2022), https://doi.org/10.5281/zenodo.6108435, CC BY 4.0.',
+}

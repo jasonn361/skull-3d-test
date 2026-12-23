@@ -36,7 +36,7 @@ from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from bone_cut import MADE as BONES, View, view as bone_view
-import wrist_cut, foot_cut  # noqa: F401, E401 (add the views of the wrist and of the foot to bone_cut.MADE)
+import wrist_cut, foot_cut, skull_cut  # noqa: F401, E401 (add the views of the wrist, of the foot and of the skull to bone_cut.MADE)
 from rib_cut import RIBS, pieces as rib_pieces, rib, rib_view
 from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
@@ -68,6 +68,11 @@ LEVELS['full']['patella'] = dict(tsides=6, h=0.0014, seam=0.0010, tol=0.00008, s
 LEVELS['low']['thorax'] = dict(tsides=4, h=0.0075, astray=0.0002, seam=0.0040, tol=0.00025, sp=0.0026, st=0.00056)
 LEVELS['medium']['thorax'] = dict(tsides=5, h=0.0045, astray=0.0001, seam=0.0028, tol=0.00016, sp=0.0022, st=0.00048)
 LEVELS['full']['thorax'] = dict(tsides=6, h=0.0030, astray=0.00004, seam=0.0020, tol=0.0001, sp=0.0019, st=0.00043)
+# the skull's views (skull_cut.py), as in the chest's; blur, least: how far the picture of the spaces is blurred (in its steps of
+# 0.12 mm) and how large the smallest of them is (mm2)
+LEVELS['low']['skull'] = dict(tsides=4, h=0.0090, astray=0.0004, seam=0.0040, tol=0.00025, sp=0.0026, st=0.00056, blur=2.2, least=1.2)
+LEVELS['medium']['skull'] = dict(tsides=5, h=0.0060, astray=0.0002, seam=0.0028, tol=0.00014, sp=0.0022, st=0.00048, blur=1.3, least=0.5)
+LEVELS['full']['skull'] = dict(tsides=6, h=0.0045, astray=0.0001, seam=0.0020, tol=0.00008, sp=0.0019, st=0.00043, blur=0.7, least=0.16)
 # the teeth's views (tooth_cut.py), all in millimetres of the real tooth: h: the tooth's facets longer than this are split and
 # rounded; step, pulp: how fine the bone and the gum, and the pulp, are worked out; astray: how far a surface may go astray where
 # triangles are left out; tol, sp, st as above
@@ -574,7 +579,7 @@ for _n in RIBS:
     REGIONS[f'cut_rib_{_n}'] = [(_p, lambda lv, rng, n=_n, p=_p: rib_view(lv['thorax'], rng, n, p), 31 + _i) for _i, _p in enumerate(rib_pieces(_n))]
 # single bones cut open (bone_cut.py): two cuts and a slice of one of them, enlarged
 for _k in BONES:
-    REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: bone_view(k).piece(lv['thorax'], rng, p), 31 + _i) for _i, _p in enumerate(View.PIECES)]
+    REGIONS[_k] = [(_p, lambda lv, rng, k=_k, p=_p: bone_view(k).piece(lv['skull' if k in skull_cut.VIEWS else 'thorax'], rng, p), 31 + _i) for _i, _p in enumerate(View.PIECES)]
 RIB_ORDER = ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_costal_groove', 'vein.intercostal', 'artery.intercostal', *(f'nerve.intercostal_{_n}' for _n in RIBS),
              *(CARTILAGE % _n for _n in RIBS), 'bc_perichondrium', 'bc_rib_head_cartilage', 'bc_rib_tubercle_cartilage']
 # the teeth: each kind cut in its socket, and the edge of its gum enlarged (tooth_cut.py), made from the right tooth
@@ -640,6 +645,7 @@ ORDER = {
                     'bc_articular_cartilage', 'bc_talocalcaneonavicular_cavity', 'bc_calcaneocuboid_cavity', 'bc_cuneonavicular_cavity', 'bc_first_tarsometatarsal_cavity', 'bc_lateral_tarsometatarsal_cavity', 'bc_joint_capsules',
                     'lig.dorsal_intercuneiform', 'lig.plantar_intercuneiform', 'lig.interosseous_intercuneiform', 'lig.dorsal_cuneocuboid', 'lig.plantar_cuneocuboid', 'lig.interosseous_cuneocuboid',
                     'lig.interosseous_cuneometatarsal', 'lig.interosseous_metatarsal'],
+    'cut_skull': [*skull_cut.ORDER, 'teeth_upper', 'frontal_bone.frontal_sinus', 'sphenoid_bone.sphenoidal_sinus', 'ethmoid_bone.ethmoidal_cells', 'bc_outer_table', 'bc_diploe', 'bc_inner_table', 'bc_compact_bone', 'bc_red_marrow'],
     'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
                     *(CARTILAGE % _n for _n in range(1, 8)), 'bc_costal_notch_cartilage', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
                     'bc_clavicular_notch_cartilage'],
