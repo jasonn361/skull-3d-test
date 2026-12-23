@@ -2236,7 +2236,7 @@ function syncApart() {
     r.setAttribute( 'aria-label', t( 'spread_amount' ) );
     if ( + r.value !== viewer.spreadScale ) r.value = String( viewer.spreadScale );
     // (measured only when the slider comes or goes: in the middle of a click a measurement costs a forced layout)
-    if ( turns ) placeFootBoxes();
+    if ( turns ) { placeFootBoxes(); placeToasts(); if ( ! $( 'hint' ).hidden ) placeHint( $( 'hint' ) ); }
   }
   placePutBack();
 }
@@ -2876,9 +2876,7 @@ function updateInsets( animate = true, framing = true ) {
   const under = ! frame && ! wide && drawerOpen() ? railR + dw : 0;
   const over = frame ? 0 : stripB;
   if ( ( viewer.coverLeft || 0 ) !== under || ( viewer.coverTop || 0 ) !== over ) { viewer.coverLeft = under; viewer.coverTop = over; viewer.requestRender(); }
-  // (the notices stand above the stage's foot: the views, and the spread's slider while it shows)
-  const foot = rect( $( 'stage-foot' ) );
-  placeToasts( { W, H, left: ! frame && ! wide && ! phone && drawerOpen() ? railR + dw + 6 : left, right, bottom: Math.max( bottom, foot ? Math.round( H - ( foot.top - app.top ) ) + 6 : 0 ) } );
+  placeToasts( { app, H, left: ! frame && ! wide && ! phone && drawerOpen() ? railR + dw + 6 : left, right, bottom } );
   const prev = viewer.insets;
   viewer.setInsets( { left, right, top, bottom }, animate );
   // a part framed from the list or select=, or the parts shown on their own ("Only this", and the
@@ -2927,9 +2925,14 @@ function placePanels( { app, H, wide, sheet } ) {
 }
 
 // The first-visit hint and the notices: centred in the free area (the list counts upright too, where
-// it lies over the stage), at most the free width less 24 px wide, 6 px above the views.
-function placeToasts( { W, H, left, right, bottom } ) {
-  const root = document.documentElement.style;
+// it lies over the stage), at most the free width less 24 px wide, 6 px above the stage's foot: the views, and
+// the spread's slider while it shows (it comes and goes without a new free area: syncApart asks again, with nothing).
+let toastsAt = null;
+function placeToasts( at = toastsAt ) {
+  if ( ! at ) return;
+  toastsAt = at;
+  const { app, H, left, right } = at, W = app.width, foot = $( 'stage-foot' ), root = document.documentElement.style;
+  const bottom = Math.max( at.bottom, foot.getClientRects().length ? Math.round( H - ( layoutRect( foot, app ).top - app.top ) ) + 6 : 0 );
   root.setProperty( '--toast-x', Math.round( left + ( W - left - right ) / 2 ) + 'px' );
   root.setProperty( '--toast-w', Math.max( 120, Math.round( W - left - right - 24 ) ) + 'px' );
   root.setProperty( '--toast-b', Math.round( bottom + 6 ) + 'px' );

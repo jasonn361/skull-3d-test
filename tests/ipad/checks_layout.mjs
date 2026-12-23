@@ -365,6 +365,12 @@ export const LAYOUT_CHECKS = [
     // the test machine). Here the notes' code, which the review waits for as well, is held back as long as the check wants.
     id: 'soon', title: 'Notes, Review and the card\'s sections stand there from the first moment, and a tap that comes too early is kept', query: '?section=lower_limb&select=femur_r&home=0&lang=vi',
     async run( t ) {
+      { // the Home Screen hint stands over the spread's slider, which comes and goes (2026-12-23: it covered the slider)
+        const p = t.page, tops = () => p.evaluate( () => { const r = ( id ) => { const e = document.getElementById( id ); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; }; return { hint: r( 'install-hint' )?.bottom, slider: r( 'spread-amount' )?.top, views: r( 'views' )?.top }; } );
+        await p.waitForSelector( '#install-hint', { state: 'visible', timeout: 15000 } ).catch( () => {} );
+        const l = [ await tops() ]; for ( let i = 0; i < 2; i ++ ) { await tap( p, '#btn-apart', 1300 ); l.push( await tops() ); }
+        t.ok( l.every( ( r, i ) => !! r.slider === ( i !== 1 ) && r.hint <= ( r.slider || r.views ) ), 'the Home Screen hint stands clear of the spread\'s slider, which comes and goes', j( l ) );
+      }
       const early = async ( size, query, how = 'continue' ) => {
         let go; const gate = new Promise( ( ok ) => { go = ok; } );
         const { ctx, page } = await t.open( query, async ( p ) => { await noHint( p ); await p.route( '**/js/notes_ui.js*', async ( r ) => { await gate; await r[ how ]().catch( () => {} ); } ); }, size,
