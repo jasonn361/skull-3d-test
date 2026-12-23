@@ -13,7 +13,8 @@ in the middle of it (one ray every 0.4 mm). In the views the app shows there wer
 How: seen along one direction (`way`, from the lower to the upper one) both are sheets. Where the lower one's upper face stands above
 the upper one's lower face, its points go down, or both sheets get thinner; the change fades out over the surface around (`SLOPE`).
 Points and triangles keep their numbers, so what is painted on them stays; landmark pins and spots go along. After any rebuild of these
-muscles (needs numpy, scipy, trimesh, embreex); then tools/nerves/build_paths.py and tools/vessels/planes.py for the arm."""
+muscles (needs numpy, scipy, trimesh, embreex); then tools/nerves/build_paths.py and tools/vessels/planes.py for the arm, and
+tools/trunk_muscles/sps_ribs.py --check: the serratus posterior superior lies under the two at the shoulder blade."""
 import json
 import os
 import sys
