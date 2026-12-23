@@ -135,6 +135,7 @@ export function showView( app, view ) {
     v.tween = null;
     v.camera.position.fromArray( view.cam );
     v.controls.target.fromArray( view.target );
+    v._updateMaxDistance(); // (as far away as it was stored)
     v.controls.update();
   }
   v.requestRender();
