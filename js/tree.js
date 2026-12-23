@@ -641,7 +641,7 @@ export class PartsTree {
     if ( ! r ) return '';
     const p = r.part, e = r.short || p;
     let label = ( e && ( e[ l ] || e.en ) ) || '';
-    if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /\((phải|trái|right|left)\)|\b(phải|trái|right|left)$/i.test( label ) )
+    if ( ! r.short && ( p.side === 'R' || p.side === 'L' ) && this._pairOf( id ) && ! /(^|[\s(])(phải|trái|right|left)(?=$|[\s)])/i.test( label ) )
       label += l === 'vi' ? ( p.side === 'R' ? ' (phải)' : ' (trái)' ) : ( p.side === 'R' ? ' (right)' : ' (left)' );
     return label;
   }

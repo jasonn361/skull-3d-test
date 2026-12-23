@@ -1695,6 +1695,7 @@ export class Viewer {
   bringBack( id ) {
     const p = this.parts.get( id );
     if ( ! p?.hidden ) return;
+    if ( this._lent && ! this.keeping ) this._sendAway(); // (one that came for the pick before)
     p.hidden = false;
     if ( this._away( p.def ) ) this._lent = id;
     this.applyVisibility();
