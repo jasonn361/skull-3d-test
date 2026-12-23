@@ -618,17 +618,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "maxilla.infraorbital_margin",
-   "layer": "bone",
-   "external": true,
-   "part": "maxilla",
-   "names": {
-    "vi": "bờ dưới ổ mắt",
-    "en": "infraorbital margin"
-   },
-   "vi_status": "checked"
-  },
-  {
    "id": "zygomatic_bone",
    "layer": "bone",
    "external": true,

@@ -21,6 +21,11 @@ export const carriedCheck = async (what) => {
     const H = 0.005, hash = new Map();
     bones.forEach(([k, q], bi) => { const a = q.mesh.geometry.getAttribute('position').array; for (let i = 0; i < a.length; i += 3) { const key = Math.floor(a[i] / H) + ',' + Math.floor(a[i + 1] / H) + ',' + Math.floor(a[i + 2] / H); let l = hash.get(key); if (!l) hash.set(key, l = []); l.push(bi, i); } });
     const ap = (e, x, y, z) => [e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]];
+    // (2026-12-23) what a muscle draws along is not held by its bone there (motions.json, joins): the articularis genus pulls the top of the
+    // knee joint's capsule 11 mm up the femur. Not counted: that part's points as far from the place as the pull is felt ("reach")
+    const reg = window.__skull?.registry?.regions?.find((x) => x.id === window.__skull.section) || {}, drawn = {};
+    for (const u of [].concat(reg.motions || [])) for (const j of Object.values((await (await fetch(u)).json()).joins || {})) if (j.move?.[id]) for (const [k, o] of Object.entries(j.parts)) if (o.reach) (drawn[k] ||= []).push([j.at, o.reach]);
+    const goes = (k, x, y, z) => (drawn[k] || []).some(([at, r]) => at.some((a) => Math.hypot(a[0] - x, a[1] - y, a[2] - z) < r));
     const left = [], layers = new Set(); let pts = 0;
     // a nerve or a vessel brings its middle lines (js/follow_tube.js), with the bones each place of them goes with. It is
     // asked the general question below, but not about a bone that it only passes: one that no joint joins to its own
@@ -38,7 +43,7 @@ export const carriedCheck = async (what) => {
       if (own?.i) {
         for (let i = 0; i < r0.length; i += 9) {
           const p = i / 3, b = own.bones[own.i[p * 4]], M = v.parts.get(b)?.mesh?.matrix.elements;
-          if (own.w[p * 2] < 0.98 * 65535 || !M) continue;
+          if (own.w[p * 2] < 0.98 * 65535 || !M || goes(k, r0[i], r0[i + 1], r0[i + 2])) continue;
           if (isMoved.has(b)) { on++; pts++; }
           const want = ap(M, r0[i], r0[i + 1], r0[i + 2]), got = ap(W, now[i], now[i + 1], now[i + 2]);
           worst = Math.max(worst, Math.hypot(want[0] - got[0], want[1] - got[1], want[2] - got[2]));
@@ -49,6 +54,7 @@ export const carriedCheck = async (what) => {
       }
       for (let i = 0; i < r0.length; i += 9) {
         const x = r0[i], y = r0[i + 1], z = r0[i + 2], cx = Math.floor(x / H), cy = Math.floor(y / H), cz = Math.floor(z / H); const nearB = new Map();
+        if (goes(k, x, y, z)) continue;
         for (let a = -2; a <= 2; a++) for (let c = -2; c <= 2; c++) for (let d = -2; d <= 2; d++) { const l = hash.get((cx + a) + ',' + (cy + c) + ',' + (cz + d)); if (!l) continue;
           for (let j = 0; j < l.length; j += 2) { const A = bones[l[j]][1].mesh.geometry.getAttribute('position').array, o = l[j + 1], dd = (A[o] - x) ** 2 + (A[o + 1] - y) ** 2 + (A[o + 2] - z) ** 2; if (dd < 0.008 ** 2 && !(nearB.get(l[j]) < dd)) nearB.set(l[j], dd); } }
         // on a moved bone: within 2.5 mm of one of its points

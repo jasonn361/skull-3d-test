@@ -10,6 +10,9 @@ usage: python3 tools/muscle_colours/apply.py            (python with numpy and s
 """
 import collections, glob, json, math, os, random, re, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(os.path.join(HERE, '..', '..'))
+import numpy as np
+from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.sparse import coo_matrix
 from contacts import main as find_contacts
 from concurrent.futures import ProcessPoolExecutor
 from share_out import REDS, DARK, base, far
@@ -28,19 +31,43 @@ def touching():
     return near, size
 
 
-def settle(near, size, old, seed, rounds=1500000):
+def stays(size, old):
+    """what it costs to give a muscle another red than it has"""
+    return {m: 3 + size[m] / 1000 if m in old else 0 for m in sorted(size)}
+
+
+def exact(near, size, old):
+    """a red for every muscle, none shared by two that touch, with the least change: an integer programme, which finds a way whenever
+    there is one (settle, by chance, did not with the hand's and the throat's small muscles in: up to seven of them touch each other).
+    It does not look at how far the reds stand apart. None when there is no way"""
+    names = sorted(size); n = len(REDS); at = {m: i * n for i, m in enumerate(names)}; stay = stays(size, old); groups = set()
+    for a in near:
+        for b in near[a]:   # (all that touch each other at once, one group: far quicker than pair by pair)
+            g = [a, b]
+            for c in sorted(set(near[a]) & set(near[b])):
+                if all(c in near[x] for x in g): g.append(c)
+            groups.add(tuple(sorted(g)))
+    rows = [[at[m] + k for k in range(n)] for m in names] + [[at[m] + k for m in g] for g in sorted(groups) for k in range(n)]
+    A = coo_matrix((np.ones(sum(map(len, rows))), (np.repeat(np.arange(len(rows)), [len(r) for r in rows]), np.concatenate(rows))), shape=(len(rows), n * len(names))).tocsr()
+    cost = np.array([stay[m] * (c != old.get(m, c)) for m in names for c in REDS])
+    r = milp(cost, constraints=LinearConstraint(A, [1] * len(names) + [0] * (len(rows) - len(names)), 1), integrality=np.ones(len(cost)), bounds=Bounds(0, 1), options={'time_limit': 120})
+    return None if r.x is None else {m: REDS[int(np.argmax(r.x[at[m]:at[m] + n]))] for m in names}
+
+
+def settle(near, size, old, seed, start=None, rounds=1500000):
     """a red for every muscle: none shared by two that touch, as little changed as can be (a broad muscle weighs more), and what is
-    changed stands out from its neighbours; returns (pairs that still share one, cost, the reds)"""
-    rnd = random.Random(seed); names = sorted(size); book = {m: old.get(m) or rnd.choice(REDS) for m in names}
+    changed stands out from its neighbours; start: reds that already keep all apart, to be made better in small steps only;
+    returns (pairs that still share one, cost, the reds)"""
+    rnd = random.Random(seed); names = sorted(size); book = dict(start) if start else {m: old.get(m) or rnd.choice(REDS) for m in names}
     differ = {(a, b): 0 if a == b else max(0, (11 / far(a, b)) ** 2 - 1) for a in REDS for b in REDS}
-    stay = {m: 3 + size[m] / 1000 if m in old else 0 for m in names}; busy = [m for m in names if near[m]]
+    stay = stays(size, old); busy = [m for m in names if near[m]]
 
     def own(m, c, ban):
         x = stay[m] * (c != old.get(m, c)) + 0.5 * DARK.get(c, 0) * (m not in old)
         for n, mm2 in near[m].items(): u = book[n]; x += ban if u == c else differ[c, u] * 0.02 * math.sqrt(mm2)
         return x
     for s in range(rounds):
-        k = s / rounds; m, c = rnd.choice(busy), rnd.choice(REDS); o = book[m]
+        k = 0.7 + 0.3 * s / rounds if start else s / rounds; m, c = rnd.choice(busy), rnd.choice(REDS); o = book[m]
         # (most tries go back towards the red it had)
         if o != old.get(m, o) and rnd.random() < 0.3: c = old[m]
         if c == o: continue
@@ -73,6 +100,10 @@ def main(check):
     book = old
     if new or same:
         with ProcessPoolExecutor() as ex: left, _, book = min(ex.map(settle, *zip(*[(near, size, old, i) for i in range(24)])), key=lambda r: r[:2])
+        if left:
+            start = exact(near, size, old)
+            if start:
+                with ProcessPoolExecutor() as ex: left, _, book = min(ex.map(settle, *zip(*[(near, size, old, i, start, 400000) for i in range(8)])), key=lambda r: r[:2])
         if left: sys.exit(f'no way found to keep all muscles that touch apart with {len(REDS)} reds: share them out again (README.md)')
     for f, s, out in list(write(book)):
         if out != s: open(f, 'w', encoding='utf-8').write(out)

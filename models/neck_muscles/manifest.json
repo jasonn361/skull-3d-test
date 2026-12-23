@@ -357,7 +357,7 @@
    "side": "R",
    "en": "Sternothyroid",
    "vi": "Cơ ức giáp",
-   "color": "#80463D",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Sternothyroid muscle.r",
    "triangles": {
@@ -390,7 +390,7 @@
    "side": "L",
    "en": "Sternothyroid",
    "vi": "Cơ ức giáp",
-   "color": "#80463D",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Sternothyroid muscle.l",
    "triangles": {
@@ -621,7 +621,7 @@
    "side": "R",
    "en": "Scalenus posterior",
    "vi": "Cơ bậc thang sau",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Scalenus posterior muscle.r",
    "triangles": {
@@ -654,7 +654,7 @@
    "side": "L",
    "en": "Scalenus posterior",
    "vi": "Cơ bậc thang sau",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Scalenus posterior muscle.l",
    "triangles": {
@@ -753,7 +753,7 @@
    "side": "R",
    "en": "Longus capitis",
    "vi": "Cơ dài đầu",
-   "color": "#A23A40",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Longus capitis muscle.r",
    "triangles": {
@@ -786,7 +786,7 @@
    "side": "L",
    "en": "Longus capitis",
    "vi": "Cơ dài đầu",
-   "color": "#A23A40",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Longus capitis muscle.l",
    "triangles": {
@@ -885,7 +885,7 @@
    "side": "R",
    "en": "Rectus capitis lateralis",
    "vi": "Cơ thẳng đầu bên",
-   "color": "#A23A40",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Rectus lateralis capitis muscle.r",
    "triangles": {
@@ -918,7 +918,7 @@
    "side": "L",
    "en": "Rectus capitis lateralis",
    "vi": "Cơ thẳng đầu bên",
-   "color": "#A23A40",
+   "color": "#C43E2F",
    "material": "muscle",
    "source_object": "Rectus lateralis capitis muscle.l",
    "triangles": {
@@ -951,7 +951,7 @@
    "side": "R",
    "en": "Rectus capitis posterior major",
    "vi": "Cơ thẳng đầu sau lớn",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Rectus posterior major capitis muscle.r",
    "triangles": {
@@ -984,7 +984,7 @@
    "side": "L",
    "en": "Rectus capitis posterior major",
    "vi": "Cơ thẳng đầu sau lớn",
-   "color": "#8A2B2C",
+   "color": "#CB5F59",
    "material": "muscle",
    "source_object": "Rectus posterior major capitis muscle.l",
    "triangles": {
@@ -1083,7 +1083,7 @@
    "side": "R",
    "en": "Obliquus capitis superior",
    "vi": "Cơ chéo đầu trên",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Obliquus superior capitis muscle.r",
    "triangles": {
@@ -1116,7 +1116,7 @@
    "side": "L",
    "en": "Obliquus capitis superior",
    "vi": "Cơ chéo đầu trên",
-   "color": "#C43E2F",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "Obliquus superior capitis muscle.l",
    "triangles": {
@@ -1215,7 +1215,7 @@
    "side": "R",
    "en": "Superior pharyngeal constrictor",
    "vi": "Cơ khít hầu trên",
-   "color": "#CB5F59",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Superior pharyngeal constrictor.r",
    "triangles": {
@@ -1248,7 +1248,7 @@
    "side": "L",
    "en": "Superior pharyngeal constrictor",
    "vi": "Cơ khít hầu trên",
-   "color": "#CB5F59",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Superior pharyngeal constrictor.l",
    "triangles": {
@@ -1489,20 +1489,20 @@
    },
    "bbox": {
     "min": [
-     -0.019847,
-     1.463103,
-     -0.000103
+     -0.019815,
+     1.463031,
+     -0.00063
     ],
     "max": [
-     0.000626,
-     1.55103,
-     0.015048
+     0.000665,
+     1.551052,
+     0.015117
     ]
    },
    "center": [
-    -0.00961,
-    1.507067,
-    0.007472
+    -0.009575,
+    1.507041,
+    0.007244
    ]
   },
   {
@@ -1522,20 +1522,20 @@
    },
    "bbox": {
     "min": [
-     -0.000626,
-     1.463103,
-     -0.000103
+     -0.000662,
+     1.463027,
+     -0.000591
     ],
     "max": [
-     0.019847,
-     1.55103,
-     0.015132
+     0.019811,
+     1.55105,
+     0.015117
     ]
    },
    "center": [
-    0.00961,
-    1.507067,
-    0.007514
+    0.009574,
+    1.507038,
+    0.007263
    ]
   },
   {
@@ -1545,7 +1545,7 @@
    "side": "R",
    "en": "Cricothyroid",
    "vi": "Cơ nhẫn giáp",
-   "color": "#8A2B2C",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Straight part of cricothyroid muscle.r, Oblique part of cricothyroid muscle.r",
    "triangles": {
@@ -1578,7 +1578,7 @@
    "side": "L",
    "en": "Cricothyroid",
    "vi": "Cơ nhẫn giáp",
-   "color": "#8A2B2C",
+   "color": "#80463D",
    "material": "muscle",
    "source_object": "Straight part of cricothyroid muscle.l, Oblique part of cricothyroid muscle.l",
    "triangles": {
@@ -1621,20 +1621,20 @@
    },
    "bbox": {
     "min": [
-     -0.011348,
-     1.46529,
-     -0.005471
+     -0.010682,
+     1.460493,
+     0.00082
     ],
     "max": [
-     -0.002288,
-     1.479631,
-     0.000195
+     -0.00202,
+     1.47394,
+     0.006507
     ]
    },
    "center": [
-    -0.006818,
-    1.472461,
-    -0.002638
+    -0.006351,
+    1.467217,
+    0.003663
    ]
   },
   {
@@ -1654,20 +1654,20 @@
    },
    "bbox": {
     "min": [
-     0.002288,
-     1.465291,
-     -0.005471
+     0.00202,
+     1.460493,
+     0.00082
     ],
     "max": [
-     0.011348,
-     1.479631,
-     0.000195
+     0.010682,
+     1.473941,
+     0.006507
     ]
    },
    "center": [
-    0.006818,
-    1.472461,
-    -0.002638
+    0.006351,
+    1.467217,
+    0.003663
    ]
   },
   {
@@ -1677,7 +1677,7 @@
    "side": "R",
    "en": "Lateral crico-arytenoid",
    "vi": "Cơ nhẫn phễu bên",
-   "color": "#A23A40",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Lateral crico-arytenoid muscle.r",
    "triangles": {
@@ -1687,20 +1687,20 @@
    },
    "bbox": {
     "min": [
-     -0.011732,
-     1.469267,
-     -0.000853
+     -0.011631,
+     1.466593,
+     0.005158
     ],
     "max": [
-     -0.007269,
-     1.48003,
-     0.00912
+     -0.007394,
+     1.475986,
+     0.014773
     ]
    },
    "center": [
-    -0.0095,
-    1.474648,
-    0.004134
+    -0.009513,
+    1.47129,
+    0.009966
    ]
   },
   {
@@ -1710,7 +1710,7 @@
    "side": "L",
    "en": "Lateral crico-arytenoid",
    "vi": "Cơ nhẫn phễu bên",
-   "color": "#A23A40",
+   "color": "#B35E4D",
    "material": "muscle",
    "source_object": "Lateral crico-arytenoid muscle.l",
    "triangles": {
@@ -1720,20 +1720,20 @@
    },
    "bbox": {
     "min": [
-     0.007269,
-     1.469268,
-     -0.000853
+     0.007394,
+     1.466593,
+     0.005158
     ],
     "max": [
-     0.011732,
-     1.48003,
-     0.00912
+     0.011631,
+     1.475986,
+     0.014773
     ]
    },
    "center": [
-    0.0095,
-    1.474649,
-    0.004134
+    0.009513,
+    1.47129,
+    0.009966
    ]
   },
   {
@@ -1743,7 +1743,7 @@
    "side": "R",
    "en": "Thyro-arytenoid",
    "vi": "Cơ giáp phễu",
-   "color": "#80463D",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "External part of thyro-arytenoid muscle.r, Thyro-epiglottic part of thyro-arytenoid muscle.r",
    "triangles": {
@@ -1776,7 +1776,7 @@
    "side": "L",
    "en": "Thyro-arytenoid",
    "vi": "Cơ giáp phễu",
-   "color": "#80463D",
+   "color": "#8A2B2C",
    "material": "muscle",
    "source_object": "External part of thyro-arytenoid muscle.l, Thyro-epiglottic part of thyro-arytenoid muscle.l",
    "triangles": {
@@ -1875,7 +1875,7 @@
    "side": "M",
    "en": "Transverse arytenoid",
    "vi": "Cơ phễu ngang",
-   "color": "#CB5F59",
+   "color": "#A23A40",
    "material": "muscle",
    "source_object": "Transverse arytenoid muscle",
    "triangles": {
@@ -1913,6 +1913,6 @@
  "source": "Z-Anatomy Startup.blend, collection \"4: Muscular system\" (CC BY-SA 4.0)",
  "landmarks": {
   "file": "models/neck_muscles/landmarks.json",
-  "count": 124
+  "count": 108
  }
 }
