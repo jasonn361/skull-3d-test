@@ -17,6 +17,8 @@ line folds, comes off its trunk or leaves its bone in any movement of content/jo
      whole of the way, it lies off the first bone at the one end of it and off the second at the other (in front of the
      bent elbow, where the humerus and the radius come together and the radial nerve lies on both);
    - no line is folded back on itself but for a few short steps, none is drawn out much further than the muscles are.
+4. The models say which stretches run under the skin and on which muscles, as the lines and the muscles are now (afloat.py;
+   whether the app keeps them on top of these is for tests/motion_afloat.mjs to see).
 """
 import os, sys
 import numpy as np
@@ -158,9 +160,13 @@ def main():
     names = sys.argv[1:] or [n for n in lib.SETS if kept(n)]
     if not names or any(n not in lib.SETS for n in names):
         raise SystemExit(__doc__)
+    import afloat  # (it takes from this file which ends lie on another line)
     bad = sum(check(n) for n in names)
-    print(f'FOLLOW: {"FAIL" if bad else "PASS"} ({", ".join(names)})')
-    sys.exit(1 if bad else 0)
+    other = [b for n in names for b in afloat.work(n, write=False)]
+    if other:
+        print(f'  {len(other)} parts do not say on which muscles they run now ({", ".join(other[:4])}): run tools/follow/afloat.py')
+    print(f'FOLLOW: {"FAIL" if bad or other else "PASS"} ({", ".join(names)})')
+    sys.exit(1 if bad or other else 0)
 
 
 if __name__ == '__main__':

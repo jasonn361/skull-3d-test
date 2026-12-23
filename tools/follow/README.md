@@ -12,7 +12,8 @@ models, and checks it.
 ## When to run it
 
 After every new build of a nerve or vessel layer (a model that was built again has no middle lines, and check.py says
-so), and when the muscles, content/joints.json, or how the app moves muscles (js/muscle_motion.js) have changed.
+so), and when the muscles, content/joints.json, or how the app moves muscles (js/muscle_motion.js) have changed. When a
+muscle only got another surface, and what runs beside it stayed where it is, `afloat.py` alone is enough (20 seconds).
 
 A *set* is what lies in one bundle and is worked out together: `lower_limb` = the leg's vessels and nerves, `upper_limb`
 = the arm's, `trunk` = the nerves between the ribs (SETS in lib.py: its layers, the view the muscles are recorded in, the
@@ -32,6 +33,8 @@ bones round it). The commands below are the leg's; for another set its name and 
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-nerve-vessel"         # MOTION WIDTH: PASS
     NODE_PATH=$(npm root -g) node tests/layers_move.mjs \
       "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel"   # LAYERS MOVE: PASS
+    NODE_PATH=$(npm root -g) node tests/motion_afloat.mjs \
+      "http://127.0.0.1:8765/?section=mix-pelvis-lower_limb--bone-muscle-nerve-vessel"            # MOTION AFLOAT: PASS (2 minutes)
 
 The middle lines come from the layers' own builds (`/tmp/<folder>_build/lines.json`, or `--lines <folder>=<its work
 folder>`); without them the kept ones are used, so shares.py runs on a fresh copy of the repository too.
@@ -47,6 +50,8 @@ along with what was moved since the version REV.
 - record.mjs: opens the app and writes down where the muscles' points beside the lines go in every movement. The app is
   asked, so nothing of how it moves muscles is written a second time here.
 - carry.py: the kept lines go along with a model that another tool has moved.
+- afloat.py: which stretches run under the skin, on which muscles, and which way is out there (shares.py runs it at its
+  end). The app lifts them when these muscles swell (js/follow_afloat.js).
 - check.py: the models hold the lines of `lines/`, all levels move alike, no branch comes off its trunk, no line leaves
   the bone it lies on, none folds back on itself. Needs nothing but the repository; part of the checks before a release.
 - lib.py: the sets, model files in and out, the joints' turns, the hose reckoned as js/follow_tube.js does.
@@ -58,6 +63,7 @@ along with what was moved since the version REV.
 In a model file: `extras.follow` = the bones a part goes with; `extras.tube` = its middle lines (per line its number of
 stations; per station its place, three bones and their shares, and how much of the short way it takes); `extras.past` =
 the bones it only runs past, however near (`past` in lib.py; the app does not read it, tests/layers_move.mjs does);
+`extras.tube.afloat` = what afloat.py says, in the numbering of that level's stations;
 `_FOLLOW_AT` = the place of each point on those lines (the station before it, plus how far on to the next).
 
 ## What was learnt
@@ -124,6 +130,21 @@ From the arm, whose lines pass from the neck and the chest over the shoulder bla
   that left it for the forearm was not noticed as long as only the bones that move were asked about.
 - Look at what the app does with the muscles before judging the lines: until PR 116 the biceps' tendon sheet stood still in
   every joint movement, and the vein in front of it was drawn in two.
+
+What runs under the skin, on a muscle that swells:
+
+- The bones cannot say how thick a muscle gets. Lines that went with the bones as they should lay 8 to 13 mm deep in the calf
+  at the end of its own movement. So this part is done by the app, in every picture, when the muscles have their shape:
+  it holds each stretch as far off the muscle's face as it was at rest.
+- Which way is out, and what is under the skin at all, is worked out once, here. Sideways never works: in the groove between
+  the two heads of the calf the swelling one pushed the vein into the other.
+- What comes out from beneath a muscle or a strap goes back beneath it when that moves over it. The brachial vein came up
+  through the bicipital aponeurosis at the bent elbow until every stretch that a muscle covers was left alone.
+- A lifted line takes its branches along, and a lifted branch must not leave its trunk (12 mm at the elbow, in between).
+- The muscle's own cross-section has to be looked at, not its nearest points: with these the tube sank into the groove or
+  stood off it. A strip of five points side by side under every 5 mm of the line is enough, and takes a tenth of the time.
+- A nerve in the hollow of the knee or in the groin sees the sky between the muscles at rest and is hidden among them when
+  the joint is bent. That is so in the body too, and nothing is lifted out of a closed fold.
 
 ## What it does not see
 
