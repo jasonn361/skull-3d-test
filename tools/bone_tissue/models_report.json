@@ -77122,5 +77122,1909 @@
    "times": 3,
    "triangles": 120190
   }
+ },
+ "cut_wrist": {
+  "low": {
+   "bytes": 549952,
+   "parts": {
+    "radius": {
+     "triangles": 4824,
+     "vertices": 6649,
+     "bbox": {
+      "min": [
+       -0.04628,
+       0.007347,
+       -0.014766
+      ],
+      "max": [
+       -0.014131,
+       0.0365,
+       -0.000659
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "ulna": {
+     "triangles": 2691,
+     "vertices": 4175,
+     "bbox": {
+      "min": [
+       -0.01424,
+       0.013924,
+       -0.008813
+      ],
+      "max": [
+       0.00366,
+       0.03665,
+       -0.000256
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "scaphoid": {
+     "triangles": 1485,
+     "vertices": 1758,
+     "bbox": {
+      "min": [
+       -0.040008,
+       -0.000446,
+       -0.015714
+      ],
+      "max": [
+       0.045069,
+       0.042679,
+       0.00528
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lunate": {
+     "triangles": 871,
+     "vertices": 1177,
+     "bbox": {
+      "min": [
+       -0.025454,
+       0.004643,
+       -0.006512
+      ],
+      "max": [
+       -0.012764,
+       0.016019,
+       0.00208
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "triquetrum": {
+     "triangles": 1878,
+     "vertices": 2338,
+     "bbox": {
+      "min": [
+       -0.015069,
+       -0.003032,
+       -0.012579
+      ],
+      "max": [
+       0.067533,
+       0.037279,
+       0.003026
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "pisiform": {
+     "triangles": 826,
+     "vertices": 1002,
+     "bbox": {
+      "min": [
+       0.057538,
+       0.038143,
+       -0.008775
+      ],
+      "max": [
+       0.066681,
+       0.047249,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "trapezium": {
+     "triangles": 2349,
+     "vertices": 3091,
+     "bbox": {
+      "min": [
+       -0.051654,
+       -0.016825,
+       -0.003966
+      ],
+      "max": [
+       0.032986,
+       0.042294,
+       0.008288
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "trapezoid": {
+     "triangles": 659,
+     "vertices": 797,
+     "bbox": {
+      "min": [
+       -0.041015,
+       -0.016544,
+       -0.008523
+      ],
+      "max": [
+       -0.030889,
+       -0.005341,
+       0.003921
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "capitate": {
+     "triangles": 3501,
+     "vertices": 4382,
+     "bbox": {
+      "min": [
+       -0.033219,
+       -0.014519,
+       -0.010668
+      ],
+      "max": [
+       0.051954,
+       0.034586,
+       0.003458
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "hamate": {
+     "triangles": 2121,
+     "vertices": 2860,
+     "bbox": {
+      "min": [
+       -0.018266,
+       -0.014349,
+       -0.007817
+      ],
+      "max": [
+       0.061473,
+       0.03196,
+       0.002884
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "metacarpal_1": {
+     "triangles": 2925,
+     "vertices": 3895,
+     "bbox": {
+      "min": [
+       -0.072273,
+       -0.0365,
+       0.001639
+      ],
+      "max": [
+       -0.044479,
+       -0.007843,
+       0.016022
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_2": {
+     "triangles": 2096,
+     "vertices": 2958,
+     "bbox": {
+      "min": [
+       -0.045684,
+       -0.0365,
+       -0.007277
+      ],
+      "max": [
+       -0.03011,
+       -0.015178,
+       0.003668
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_3": {
+     "triangles": 1904,
+     "vertices": 2596,
+     "bbox": {
+      "min": [
+       -0.031878,
+       -0.03665,
+       -0.010059
+      ],
+      "max": [
+       -0.017766,
+       -0.013406,
+       -0.001225
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_4": {
+     "triangles": 1580,
+     "vertices": 2162,
+     "bbox": {
+      "min": [
+       -0.019419,
+       -0.036552,
+       -0.00601
+      ],
+      "max": [
+       -0.007958,
+       -0.014063,
+       0.00181
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_5": {
+     "triangles": 1888,
+     "vertices": 2540,
+     "bbox": {
+      "min": [
+       -0.009792,
+       -0.0365,
+       -0.000586
+      ],
+      "max": [
+       0.006423,
+       -0.011016,
+       0.004659
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_compact_bone": {
+     "triangles": 662,
+     "vertices": 1020,
+     "bbox": {
+      "min": [
+       0.016319,
+       -0.047252,
+       -0.012
+      ],
+      "max": [
+       0.072319,
+       0.008748,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 9916,
+     "vertices": 12840,
+     "bbox": {
+      "min": [
+       0.016319,
+       -0.047252,
+       -0.012
+      ],
+      "max": [
+       0.072319,
+       0.003633,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 1359,
+     "vertices": 2051,
+     "bbox": {
+      "min": [
+       0.016523,
+       -0.047169,
+       -0.011916
+      ],
+      "max": [
+       0.072236,
+       0.00355,
+       -8.4e-05
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 13144,
+     "vertices": 23225,
+     "bbox": {
+      "min": [
+       -0.053338,
+       -0.047252,
+       -0.016411
+      ],
+      "max": [
+       0.072319,
+       0.043187,
+       0.009094
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_radiocarpal_cavity": {
+     "triangles": 256,
+     "vertices": 252,
+     "bbox": {
+      "min": [
+       -0.04093,
+       -0.001379,
+       -0.00608
+      ],
+      "max": [
+       0.070029,
+       0.019032,
+       0.00029
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_midcarpal_cavity": {
+     "triangles": 586,
+     "vertices": 608,
+     "bbox": {
+      "min": [
+       -0.041351,
+       -0.047252,
+       -0.00608
+      ],
+      "max": [
+       0.072319,
+       0.040041,
+       0.0051
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_carpometacarpal_cavity": {
+     "triangles": 304,
+     "vertices": 308,
+     "bbox": {
+      "min": [
+       -0.043513,
+       -0.019722,
+       -0.003722
+      ],
+      "max": [
+       -0.004207,
+       -0.005678,
+       0.003813
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_thumb_carpometacarpal_cavity": {
+     "triangles": 52,
+     "vertices": 56,
+     "bbox": {
+      "min": [
+       -0.052229,
+       -0.017109,
+       0.004126
+      ],
+      "max": [
+       -0.043616,
+       -0.006497,
+       0.008202
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_distal_radioulnar_cavity": {
+     "triangles": 88,
+     "vertices": 92,
+     "bbox": {
+      "min": [
+       -0.016434,
+       0.016306,
+       -0.003035
+      ],
+      "max": [
+       -0.005228,
+       0.029823,
+       -0.001307
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_pisiform_cavity": {
+     "triangles": 30,
+     "vertices": 34,
+     "bbox": {
+      "min": [
+       0.059856,
+       0.037587,
+       -0.00058
+      ],
+      "max": [
+       0.06537,
+       0.039216,
+       -0.00056
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_joint_capsules": {
+     "triangles": 884,
+     "vertices": 1422,
+     "bbox": {
+      "min": [
+       -0.053019,
+       -0.017938,
+       -0.002094
+      ],
+      "max": [
+       0.066266,
+       0.040748,
+       0.008869
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.distal_radioulnar_disc": {
+     "triangles": 2225,
+     "vertices": 2701,
+     "bbox": {
+      "min": [
+       -0.016676,
+       0.014417,
+       -0.00652
+      ],
+      "max": [
+       -0.003187,
+       0.019327,
+       -0.000637
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.interosseous_intercarpal": {
+     "triangles": 1157,
+     "vertices": 1950,
+     "bbox": {
+      "min": [
+       -0.03908,
+       -0.012713,
+       -0.012
+      ],
+      "max": [
+       0.065184,
+       0.014791,
+       0.004898
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "lig.interosseous_metacarpal": {
+     "triangles": 634,
+     "vertices": 1051,
+     "bbox": {
+      "min": [
+       -0.031498,
+       -0.022086,
+       -0.004602
+      ],
+      "max": [
+       -0.009099,
+       -0.017897,
+       0.002519
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.radial_collateral_wrist": {
+     "triangles": 494,
+     "vertices": 847,
+     "bbox": {
+      "min": [
+       -0.043435,
+       0.002248,
+       -0.004272
+      ],
+      "max": [
+       -0.039735,
+       0.008899,
+       0.004423
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.ulnar_collateral_wrist": {
+     "triangles": 405,
+     "vertices": 676,
+     "bbox": {
+      "min": [
+       -0.007988,
+       0.007391,
+       -0.006753
+      ],
+      "max": [
+       -0.001073,
+       0.017308,
+       0.001198
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0723,
+     -0.0366,
+     -0.0148,
+     0.0064,
+     0.0366,
+     0.016
+    ],
+    "across": [
+     0.0211,
+     0.0181,
+     -0.0164,
+     0.0675,
+     0.0472,
+     0.0
+    ],
+    "joint": [
+     0.0163,
+     -0.0473,
+     -0.012,
+     0.0723,
+     0.0087,
+     0.0
+    ]
+   },
+   "times": 4,
+   "triangles": 63794
+  },
+  "medium": {
+   "bytes": 696060,
+   "parts": {
+    "radius": {
+     "triangles": 6874,
+     "vertices": 9566,
+     "bbox": {
+      "min": [
+       -0.04628,
+       0.007347,
+       -0.014766
+      ],
+      "max": [
+       -0.014131,
+       0.0365,
+       -0.000659
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "ulna": {
+     "triangles": 3615,
+     "vertices": 6044,
+     "bbox": {
+      "min": [
+       -0.01424,
+       0.013924,
+       -0.008813
+      ],
+      "max": [
+       0.003626,
+       0.036508,
+       -0.000245
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "scaphoid": {
+     "triangles": 2235,
+     "vertices": 2635,
+     "bbox": {
+      "min": [
+       -0.040008,
+       -0.000446,
+       -0.015714
+      ],
+      "max": [
+       0.045069,
+       0.042679,
+       0.00528
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lunate": {
+     "triangles": 1154,
+     "vertices": 1497,
+     "bbox": {
+      "min": [
+       -0.025454,
+       0.004643,
+       -0.006512
+      ],
+      "max": [
+       -0.012753,
+       0.016019,
+       0.00208
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "triquetrum": {
+     "triangles": 2518,
+     "vertices": 3085,
+     "bbox": {
+      "min": [
+       -0.014962,
+       -0.003032,
+       -0.012579
+      ],
+      "max": [
+       0.067533,
+       0.037293,
+       0.003026
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "pisiform": {
+     "triangles": 1055,
+     "vertices": 1224,
+     "bbox": {
+      "min": [
+       0.057538,
+       0.037978,
+       -0.00884
+      ],
+      "max": [
+       0.066681,
+       0.047249,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "trapezium": {
+     "triangles": 3109,
+     "vertices": 4094,
+     "bbox": {
+      "min": [
+       -0.051654,
+       -0.016825,
+       -0.003966
+      ],
+      "max": [
+       0.032986,
+       0.042294,
+       0.008288
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "trapezoid": {
+     "triangles": 791,
+     "vertices": 915,
+     "bbox": {
+      "min": [
+       -0.041015,
+       -0.016544,
+       -0.008523
+      ],
+      "max": [
+       -0.030889,
+       -0.005312,
+       0.003921
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "capitate": {
+     "triangles": 4802,
+     "vertices": 6112,
+     "bbox": {
+      "min": [
+       -0.033219,
+       -0.01465,
+       -0.010668
+      ],
+      "max": [
+       0.051954,
+       0.034586,
+       0.003458
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "hamate": {
+     "triangles": 2965,
+     "vertices": 3968,
+     "bbox": {
+      "min": [
+       -0.01835,
+       -0.014399,
+       -0.007871
+      ],
+      "max": [
+       0.061473,
+       0.031965,
+       0.002884
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "metacarpal_1": {
+     "triangles": 3850,
+     "vertices": 5146,
+     "bbox": {
+      "min": [
+       -0.072246,
+       -0.0365,
+       0.001338
+      ],
+      "max": [
+       -0.044479,
+       -0.007843,
+       0.016017
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_2": {
+     "triangles": 2830,
+     "vertices": 4023,
+     "bbox": {
+      "min": [
+       -0.045684,
+       -0.0365,
+       -0.007308
+      ],
+      "max": [
+       -0.03011,
+       -0.015178,
+       0.003681
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_3": {
+     "triangles": 2505,
+     "vertices": 3419,
+     "bbox": {
+      "min": [
+       -0.032042,
+       -0.0365,
+       -0.010059
+      ],
+      "max": [
+       -0.017766,
+       -0.013406,
+       -0.001225
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_4": {
+     "triangles": 2264,
+     "vertices": 3140,
+     "bbox": {
+      "min": [
+       -0.019419,
+       -0.036515,
+       -0.006085
+      ],
+      "max": [
+       -0.007908,
+       -0.014063,
+       0.00181
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_5": {
+     "triangles": 2608,
+     "vertices": 3534,
+     "bbox": {
+      "min": [
+       -0.009792,
+       -0.0365,
+       -0.000586
+      ],
+      "max": [
+       0.006438,
+       -0.011013,
+       0.004659
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_compact_bone": {
+     "triangles": 734,
+     "vertices": 1128,
+     "bbox": {
+      "min": [
+       0.016319,
+       -0.047252,
+       -0.012
+      ],
+      "max": [
+       0.072319,
+       0.008748,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 14096,
+     "vertices": 18198,
+     "bbox": {
+      "min": [
+       0.016319,
+       -0.047252,
+       -0.012
+      ],
+      "max": [
+       0.072319,
+       0.003633,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 1877,
+     "vertices": 2953,
+     "bbox": {
+      "min": [
+       0.016573,
+       -0.047268,
+       -0.01185
+      ],
+      "max": [
+       0.072169,
+       0.003483,
+       -0.00015
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 16474,
+     "vertices": 30809,
+     "bbox": {
+      "min": [
+       -0.053338,
+       -0.047252,
+       -0.016413
+      ],
+      "max": [
+       0.072319,
+       0.043192,
+       0.009094
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_radiocarpal_cavity": {
+     "triangles": 290,
+     "vertices": 280,
+     "bbox": {
+      "min": [
+       -0.04093,
+       -0.001379,
+       -0.00608
+      ],
+      "max": [
+       0.070029,
+       0.019032,
+       0.00029
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_midcarpal_cavity": {
+     "triangles": 666,
+     "vertices": 674,
+     "bbox": {
+      "min": [
+       -0.041351,
+       -0.047252,
+       -0.00608
+      ],
+      "max": [
+       0.072319,
+       0.040041,
+       0.0051
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_carpometacarpal_cavity": {
+     "triangles": 342,
+     "vertices": 346,
+     "bbox": {
+      "min": [
+       -0.043513,
+       -0.019722,
+       -0.003722
+      ],
+      "max": [
+       -0.004207,
+       -0.005678,
+       0.003813
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_thumb_carpometacarpal_cavity": {
+     "triangles": 60,
+     "vertices": 64,
+     "bbox": {
+      "min": [
+       -0.052229,
+       -0.017109,
+       0.004126
+      ],
+      "max": [
+       -0.043616,
+       -0.006497,
+       0.008202
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_distal_radioulnar_cavity": {
+     "triangles": 96,
+     "vertices": 100,
+     "bbox": {
+      "min": [
+       -0.016434,
+       0.016306,
+       -0.003035
+      ],
+      "max": [
+       -0.005228,
+       0.029823,
+       -0.001307
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_pisiform_cavity": {
+     "triangles": 30,
+     "vertices": 34,
+     "bbox": {
+      "min": [
+       0.059856,
+       0.037587,
+       -0.00058
+      ],
+      "max": [
+       0.06537,
+       0.039216,
+       -0.00056
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_joint_capsules": {
+     "triangles": 928,
+     "vertices": 1488,
+     "bbox": {
+      "min": [
+       -0.053019,
+       -0.017938,
+       -0.002094
+      ],
+      "max": [
+       0.066266,
+       0.040748,
+       0.008869
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.distal_radioulnar_disc": {
+     "triangles": 2233,
+     "vertices": 2713,
+     "bbox": {
+      "min": [
+       -0.016676,
+       0.014417,
+       -0.00652
+      ],
+      "max": [
+       -0.003187,
+       0.019327,
+       -0.000637
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.interosseous_intercarpal": {
+     "triangles": 1197,
+     "vertices": 2010,
+     "bbox": {
+      "min": [
+       -0.03908,
+       -0.012713,
+       -0.012
+      ],
+      "max": [
+       0.065184,
+       0.014791,
+       0.004898
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "lig.interosseous_metacarpal": {
+     "triangles": 650,
+     "vertices": 1075,
+     "bbox": {
+      "min": [
+       -0.031498,
+       -0.022086,
+       -0.004602
+      ],
+      "max": [
+       -0.009099,
+       -0.017897,
+       0.002519
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.radial_collateral_wrist": {
+     "triangles": 494,
+     "vertices": 847,
+     "bbox": {
+      "min": [
+       -0.043435,
+       0.002248,
+       -0.004272
+      ],
+      "max": [
+       -0.039735,
+       0.008899,
+       0.004423
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.ulnar_collateral_wrist": {
+     "triangles": 405,
+     "vertices": 676,
+     "bbox": {
+      "min": [
+       -0.007988,
+       0.007391,
+       -0.006753
+      ],
+      "max": [
+       -0.001073,
+       0.017308,
+       0.001198
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0722,
+     -0.0365,
+     -0.0148,
+     0.0064,
+     0.0365,
+     0.016
+    ],
+    "across": [
+     0.0211,
+     0.0181,
+     -0.0164,
+     0.0675,
+     0.0472,
+     0.0
+    ],
+    "joint": [
+     0.0163,
+     -0.0473,
+     -0.012,
+     0.0723,
+     0.0087,
+     0.0
+    ]
+   },
+   "times": 4,
+   "triangles": 83747
+  },
+  "full": {
+   "bytes": 923644,
+   "parts": {
+    "radius": {
+     "triangles": 10171,
+     "vertices": 15544,
+     "bbox": {
+      "min": [
+       -0.04628,
+       0.007347,
+       -0.014766
+      ],
+      "max": [
+       -0.014131,
+       0.0365,
+       -0.000567
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "ulna": {
+     "triangles": 5514,
+     "vertices": 10497,
+     "bbox": {
+      "min": [
+       -0.014244,
+       0.013924,
+       -0.008813
+      ],
+      "max": [
+       0.003648,
+       0.0365,
+       -0.000252
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "scaphoid": {
+     "triangles": 3488,
+     "vertices": 4002,
+     "bbox": {
+      "min": [
+       -0.040035,
+       -0.000446,
+       -0.015714
+      ],
+      "max": [
+       0.045189,
+       0.042679,
+       0.005307
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lunate": {
+     "triangles": 1768,
+     "vertices": 2315,
+     "bbox": {
+      "min": [
+       -0.02537,
+       0.004612,
+       -0.006512
+      ],
+      "max": [
+       -0.012752,
+       0.016032,
+       0.002129
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "triquetrum": {
+     "triangles": 3689,
+     "vertices": 4527,
+     "bbox": {
+      "min": [
+       -0.014962,
+       -0.003032,
+       -0.012579
+      ],
+      "max": [
+       0.067533,
+       0.037355,
+       0.003026
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "pisiform": {
+     "triangles": 1682,
+     "vertices": 1956,
+     "bbox": {
+      "min": [
+       0.057538,
+       0.037978,
+       -0.00884
+      ],
+      "max": [
+       0.066682,
+       0.047252,
+       0.0
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "trapezium": {
+     "triangles": 4575,
+     "vertices": 6219,
+     "bbox": {
+      "min": [
+       -0.051654,
+       -0.016825,
+       -0.003966
+      ],
+      "max": [
+       0.032986,
+       0.042294,
+       0.008288
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "trapezoid": {
+     "triangles": 1171,
+     "vertices": 1335,
+     "bbox": {
+      "min": [
+       -0.041015,
+       -0.016544,
+       -0.008523
+      ],
+      "max": [
+       -0.030889,
+       -0.005312,
+       0.003921
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "capitate": {
+     "triangles": 6548,
+     "vertices": 8634,
+     "bbox": {
+      "min": [
+       -0.033219,
+       -0.014793,
+       -0.010726
+      ],
+      "max": [
+       0.051954,
+       0.034586,
+       0.003458
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "hamate": {
+     "triangles": 4256,
+     "vertices": 5788,
+     "bbox": {
+      "min": [
+       -0.01835,
+       -0.014399,
+       -0.00793
+      ],
+      "max": [
+       0.06152,
+       0.031965,
+       0.002884
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "metacarpal_1": {
+     "triangles": 5613,
+     "vertices": 7681,
+     "bbox": {
+      "min": [
+       -0.072276,
+       -0.0365,
+       0.001338
+      ],
+      "max": [
+       -0.044546,
+       -0.007843,
+       0.016027
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_2": {
+     "triangles": 4007,
+     "vertices": 5979,
+     "bbox": {
+      "min": [
+       -0.045684,
+       -0.0365,
+       -0.007141
+      ],
+      "max": [
+       -0.03011,
+       -0.014932,
+       0.003695
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_3": {
+     "triangles": 3598,
+     "vertices": 5221,
+     "bbox": {
+      "min": [
+       -0.032042,
+       -0.0365,
+       -0.010059
+      ],
+      "max": [
+       -0.017766,
+       -0.013406,
+       -0.001225
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_4": {
+     "triangles": 2988,
+     "vertices": 4450,
+     "bbox": {
+      "min": [
+       -0.019419,
+       -0.0365,
+       -0.006078
+      ],
+      "max": [
+       -0.007948,
+       -0.014063,
+       0.00181
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "metacarpal_5": {
+     "triangles": 3721,
+     "vertices": 5390,
+     "bbox": {
+      "min": [
+       -0.009792,
+       -0.0365,
+       -0.000586
+      ],
+      "max": [
+       0.006463,
+       -0.011013,
+       0.004659
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_compact_bone": {
+     "triangles": 916,
+     "vertices": 1398,
+     "bbox": {
+      "min": [
+       0.016319,
+       -0.047252,
+       -0.012
+      ],
+      "max": [
+       0.072319,
+       0.008748,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_spongy_bone": {
+     "triangles": 18560,
+     "vertices": 23970,
+     "bbox": {
+      "min": [
+       0.016319,
+       -0.047252,
+       -0.012
+      ],
+      "max": [
+       0.072319,
+       0.003633,
+       0.0
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_yellow_marrow": {
+     "triangles": 2434,
+     "vertices": 3830,
+     "bbox": {
+      "min": [
+       0.016609,
+       -0.047056,
+       -0.011803
+      ],
+      "max": [
+       0.072123,
+       0.003437,
+       -0.000197
+      ]
+     },
+     "pieces": [
+      "joint"
+     ]
+    },
+    "bc_articular_cartilage": {
+     "triangles": 23031,
+     "vertices": 46706,
+     "bbox": {
+      "min": [
+       -0.053338,
+       -0.047252,
+       -0.016411
+      ],
+      "max": [
+       0.072319,
+       0.043198,
+       0.009094
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_radiocarpal_cavity": {
+     "triangles": 372,
+     "vertices": 351,
+     "bbox": {
+      "min": [
+       -0.04093,
+       -0.001379,
+       -0.00608
+      ],
+      "max": [
+       0.070029,
+       0.019032,
+       0.00029
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "bc_midcarpal_cavity": {
+     "triangles": 872,
+     "vertices": 871,
+     "bbox": {
+      "min": [
+       -0.041351,
+       -0.047252,
+       -0.00608
+      ],
+      "max": [
+       0.072319,
+       0.040041,
+       0.0051
+      ]
+     },
+     "pieces": [
+      "across",
+      "half",
+      "joint"
+     ]
+    },
+    "bc_carpometacarpal_cavity": {
+     "triangles": 458,
+     "vertices": 456,
+     "bbox": {
+      "min": [
+       -0.043513,
+       -0.019722,
+       -0.003722
+      ],
+      "max": [
+       -0.004207,
+       -0.005678,
+       0.003813
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_thumb_carpometacarpal_cavity": {
+     "triangles": 86,
+     "vertices": 88,
+     "bbox": {
+      "min": [
+       -0.052229,
+       -0.017109,
+       0.004126
+      ],
+      "max": [
+       -0.043616,
+       -0.006497,
+       0.008202
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_distal_radioulnar_cavity": {
+     "triangles": 112,
+     "vertices": 116,
+     "bbox": {
+      "min": [
+       -0.016434,
+       0.016306,
+       -0.003035
+      ],
+      "max": [
+       -0.005228,
+       0.029823,
+       -0.001297
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "bc_pisiform_cavity": {
+     "triangles": 40,
+     "vertices": 44,
+     "bbox": {
+      "min": [
+       0.059856,
+       0.037587,
+       -0.00058
+      ],
+      "max": [
+       0.06537,
+       0.039216,
+       -0.00056
+      ]
+     },
+     "pieces": [
+      "across"
+     ]
+    },
+    "bc_joint_capsules": {
+     "triangles": 1008,
+     "vertices": 1608,
+     "bbox": {
+      "min": [
+       -0.053019,
+       -0.017938,
+       -0.002094
+      ],
+      "max": [
+       0.066266,
+       0.040748,
+       0.008869
+      ]
+     },
+     "pieces": [
+      "across",
+      "half"
+     ]
+    },
+    "lig.distal_radioulnar_disc": {
+     "triangles": 2323,
+     "vertices": 2790,
+     "bbox": {
+      "min": [
+       -0.016676,
+       0.014417,
+       -0.00652
+      ],
+      "max": [
+       -0.003187,
+       0.019327,
+       -0.000637
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.interosseous_intercarpal": {
+     "triangles": 1335,
+     "vertices": 2173,
+     "bbox": {
+      "min": [
+       -0.03908,
+       -0.012713,
+       -0.012
+      ],
+      "max": [
+       0.065184,
+       0.014791,
+       0.004898
+      ]
+     },
+     "pieces": [
+      "half",
+      "joint"
+     ]
+    },
+    "lig.interosseous_metacarpal": {
+     "triangles": 690,
+     "vertices": 1135,
+     "bbox": {
+      "min": [
+       -0.031498,
+       -0.022086,
+       -0.004602
+      ],
+      "max": [
+       -0.009099,
+       -0.017897,
+       0.002519
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.radial_collateral_wrist": {
+     "triangles": 514,
+     "vertices": 877,
+     "bbox": {
+      "min": [
+       -0.043435,
+       0.002248,
+       -0.004272
+      ],
+      "max": [
+       -0.039735,
+       0.008899,
+       0.004423
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    },
+    "lig.ulnar_collateral_wrist": {
+     "triangles": 413,
+     "vertices": 688,
+     "bbox": {
+      "min": [
+       -0.007988,
+       0.007391,
+       -0.006753
+      ],
+      "max": [
+       -0.001073,
+       0.017308,
+       0.001198
+      ]
+     },
+     "pieces": [
+      "half"
+     ]
+    }
+   },
+   "boxes": {
+    "half": [
+     -0.0723,
+     -0.0365,
+     -0.0148,
+     0.0065,
+     0.0365,
+     0.016
+    ],
+    "across": [
+     0.0211,
+     0.018,
+     -0.0164,
+     0.0675,
+     0.0473,
+     0.0
+    ],
+    "joint": [
+     0.0163,
+     -0.0473,
+     -0.012,
+     0.0723,
+     0.0087,
+     0.0
+    ]
+   },
+   "times": 4,
+   "triangles": 115953
+  }
  }
 }

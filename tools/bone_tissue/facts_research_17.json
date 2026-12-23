@@ -1,0 +1,321 @@
+{
+ "about": "The wrist cut open (region cut_wrist; tools/bone_tissue/wrist_cut.py): facts on the bone of the carpals, on the cartilage of the wrist and on the cavities and capsules of its joints. Two publishers or more each. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "gray-carpus",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The carpus",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_carpus.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-intercarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intercarpal articulations",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/intercarpal_articulations.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-carpometacarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Carpometacarpal articulations",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/carpometacarpal_articulations.html",
+   "lang": "en"
+  },
+  {
+   "id": "gray-intermetacarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intermetacarpal articulations",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intermetacarpal_articulations.html",
+   "lang": "en"
+  },
+  {
+   "id": "msk-key-scaphoid-microarchitecture",
+   "title": "Morphometry and Microarchitecture of the Human Scaphoid (Musculoskeletal Key)",
+   "publisher": "musculoskeletalkey",
+   "url": "https://musculoskeletalkey.com/2-morphometry-and-microarchitecture-of-the-human-scaphoid/",
+   "lang": "en"
+  },
+  {
+   "id": "lee-2012-scaphoid",
+   "title": "Lee SB et al. Osseous microarchitecture of the scaphoid: Cadaveric study of regional variations and clinical implications. Clin Anat 2012;25(2):203-211",
+   "publisher": "clinical anatomy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21547958",
+   "lang": "en"
+  },
+  {
+   "id": "miyamura-2020-distal-radius",
+   "title": "Miyamura S et al. Cartilage and subchondral bone distributions of the distal radius: a 3-dimensional analysis using cadavers. Osteoarthritis Cartilage 2020;28(12):1572-1580",
+   "publisher": "osteoarthritis and cartilage",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_2438678262",
+   "lang": "en"
+  },
+  {
+   "id": "podolsky-2019-hamate",
+   "title": "Podolsky DJ et al. Suitability of Using the Hamate for Reconstruction of the Finger Middle Phalanx Base: An Assessment of Cartilage Thickness. Plast Surg (Oakv) 2019;27(3):211-216",
+   "publisher": "plastic surgery",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6696865",
+   "lang": "en"
+  },
+  {
+   "id": "kh-midcarpal-joint",
+   "title": "Midcarpal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/midcarpal-joint",
+   "lang": "en"
+  },
+  {
+   "id": "rp-carpometacarpal",
+   "title": "Carpometacarpal joints (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/83565",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyatlases-wrist-cavities",
+   "title": "Synovial cavities of the wrist and hand (Illustrated Encyclopedia of Human Anatomic Variation)",
+   "publisher": "anatomyatlases",
+   "url": "https://anatomyatlases.org/AnatomicVariants/SkeletalSystem/Images/72.shtml",
+   "lang": "en"
+  },
+  {
+   "id": "wheeless-wrist-arthrography",
+   "title": "Wrist Arthrography (Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/joints/wrist-arthrography/",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-synovial-joints",
+   "title": "OpenStax Anatomy and Physiology 2e, 9.4 Synovial Joints",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_compact_bone.carpals",
+   "about": "bc_compact_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Ở các xương cổ tay, xương đặc chỉ là một lớp mỏng bọc quanh xương xốp.",
+    "en": "In the carpal bones the compact bone is only a thin layer around the spongy bone."
+   },
+   "sources": [
+    "gray-carpus",
+    "msk-key-scaphoid-microarchitecture"
+   ]
+  },
+  {
+   "id": "f.scaphoid.trabeculae",
+   "about": "scaphoid",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Xương xốp của xương thuyền đặc nhất ở đầu gần, phía xương quay, và thưa nhất ở phần eo giữa xương.",
+    "en": "The spongy bone of the scaphoid is densest at its proximal end, toward the radius, and sparsest at its waist, the narrow middle part."
+   },
+   "sources": [
+    "msk-key-scaphoid-microarchitecture",
+    "lee-2012-scaphoid"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.wrist",
+   "about": "bc_articular_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Sụn khớp ở cổ tay mỏng, trung bình chưa tới 1 mm.",
+    "en": "The joint cartilage in the wrist is thin, less than 1 mm on average."
+   },
+   "sources": [
+    "miyamura-2020-distal-radius",
+    "podolsky-2019-hamate"
+   ]
+  },
+  {
+   "id": "f.bc_radiocarpal_cavity.closed",
+   "about": "bc_radiocarpal_cavity",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Các dây chằng gian cốt giữa xương thuyền, xương nguyệt và xương tháp ngăn ổ khớp này với ổ khớp giữa cổ tay.",
+    "en": "The interosseous ligaments between the scaphoid, the lunate and the triquetrum separate this cavity from that of the midcarpal joint."
+   },
+   "sources": [
+    "kh-midcarpal-joint",
+    "anatomyatlases-wrist-cavities",
+    "wheeless-wrist-arthrography"
+   ]
+  },
+  {
+   "id": "f.bc_distal_radioulnar_cavity.disc",
+   "about": "bc_distal_radioulnar_cavity",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Dây chằng tam giác ngăn ổ khớp này với ổ khớp quay – cổ tay.",
+    "en": "The articular disc separates this cavity from that of the wrist joint."
+   },
+   "sources": [
+    "=tma-radioulnar-joints",
+    "wheeless-wrist-arthrography"
+   ]
+  },
+  {
+   "id": "f.bc_midcarpal_cavity.extent",
+   "about": "bc_midcarpal_cavity",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Ổ khớp này rộng, hình dạng không đều, và len vào giữa các xương cạnh nhau của mỗi hàng.",
+    "en": "This cavity is large and irregular in shape, and it reaches in between the neighbouring bones of each row."
+   },
+   "sources": [
+    "gray-intercarpal",
+    "kh-midcarpal-joint"
+   ]
+  },
+  {
+   "id": "f.bc_carpometacarpal_cavity.between",
+   "about": "bc_carpometacarpal_cavity",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Ổ khớp này còn len vào giữa nền các xương bàn tay II đến V.",
+    "en": "This cavity also reaches in between the bases of the second to fifth metacarpals."
+   },
+   "sources": [
+    "=kh-cmc-joints",
+    "gray-intermetacarpal",
+    "rp-carpometacarpal"
+   ]
+  },
+  {
+   "id": "f.bc_carpometacarpal_cavity.midcarpal",
+   "about": "bc_carpometacarpal_cavity",
+   "kind": "structure",
+   "depth": "extra",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Ổ khớp này thường thông với ổ khớp giữa cổ tay.",
+    "en": "This cavity is usually continuous with that of the midcarpal joint."
+   },
+   "sources": [
+    "=kh-cmc-joints",
+    "gray-carpometacarpal",
+    "rp-carpometacarpal"
+   ]
+  },
+  {
+   "id": "f.bc_thumb_carpometacarpal_cavity.own",
+   "about": "bc_thumb_carpometacarpal_cavity",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Ổ khớp này tách riêng khỏi ổ khớp chung của các khớp cổ tay – bàn tay khác.",
+    "en": "This cavity is separate from the common cavity of the other carpometacarpal joints."
+   },
+   "sources": [
+    "rp-carpometacarpal",
+    "anatomyatlases-wrist-cavities"
+   ]
+  },
+  {
+   "id": "f.bc_joint_capsules.identity",
+   "about": "bc_joint_capsules",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Bao khớp là lớp mô sợi bao quanh khớp và đóng kín ổ khớp; mặt trong của nó được lót bởi màng hoạt dịch.",
+    "en": "A joint capsule is the layer of fibrous tissue that surrounds a joint and closes its cavity; synovial membrane lines its inner side."
+   },
+   "sources": [
+    "=bt-tma-synovial-joint",
+    "openstax-synovial-joints"
+   ]
+  },
+  {
+   "id": "f.bc_synovial_joints.identity",
+   "about": "bc_synovial_joints",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_wrist"
+   ],
+   "text": {
+    "vi": "Các khớp ở cổ tay là khớp hoạt dịch: sụn khớp phủ các mặt khớp, giữa chúng là ổ khớp, và bao khớp đóng kín ổ khớp này.",
+    "en": "The joints of the wrist are synovial joints: cartilage covers the joint surfaces, a cavity lies between them, and a capsule closes that cavity."
+   },
+   "sources": [
+    "=bt-tma-synovial-joint",
+    "openstax-synovial-joints",
+    "=tma-wrist-joint"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_wrist"
+   ],
+   "why": "the osteons are not drawn here"
+  },
+  "f.bc_yellow_marrow.location": {
+   "views": [
+    "cut_wrist"
+   ],
+   "why": "no marrow cavity is cut here; the view takes the fact on the marrow of the limbs"
+  }
+ },
+ "notes": [
+  "The view. Three pieces: the right wrist cut lengthwise from side to side through the ends of radius and ulna, the carpals and the bases of the metacarpals, the back half seen from the palm; the cut bends with the hollow of the wrist, so that it meets every joint but the pisiform's. Cut across 4.6 mm over the middle of the capitate, where it meets the pisiform, the part toward the forearm seen from the fingers. And the place where radius, scaphoid, lunate and capitate meet, from the first cut, 4 times larger than real.",
+  "The bones stand where they belong (tools/wrist): in the app's first model of the arm the hand stands too far toward the little finger. Until that model is corrected the builder moves them itself; afterwards it takes them as they are (moved.is_set_right).",
+  "Borrowed. The bones, the ligaments and the joints keep the cards of their layers; the joints' cavities say what the app's cards of these joints say, and what is said of them here.",
+  "Room for the cartilage. In the app the bones of the far row and the bases of the metacarpals nearly touch. Where two joint faces leave less room than two sheets of cartilage need, they give way, half each, by 1.4 mm at most; where a joint gapes they come closer by as much.",
+  "Cavities. Drawn as five in the lengthwise cut (Gray 1918, figure 336, has the same) and the pisiform's in the cut across. Sources differ on whether the pisiform's joint is open to the wrist joint (Gray: a cavity of its own; arthrograms: open in many), so no card says it. The midcarpal and the carpometacarpal cavity are drawn on both sides of the ligaments of the far row; the card says that they are usually continuous (round these ligaments).",
+  "Names. The cavities are named after the app's own cards of these joints; the articular disc is 'dây chằng tam giác' there (VTT).",
+  "Left out because only one source gives it: that the lunate's trabeculae run from one joint face to the other (J Orthop Res 2014, https://pubmed.ncbi.nlm.nih.gov/24615945)."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/wrist_cut.py); real mm. No card states these unless a fact above does.",
+  "cartilage": "Radius: scaphoid fossa 0.70 (SD 0.18), lunate fossa 0.75 (0.17), the ridge between them 0.89 (0.23), ulnar notch 0.64 (0.13) (Miyamura 2020); hamate 0.73 (0.08), at most 1.27 (Podolsky 2019). Drawn 0.7 on every bone, thinner where the joint leaves no room for it, and over 1.4 at its border, where it runs out (approximate).",
+  "under_the_cartilage": "Radius 2.18 (0.72) under the scaphoid fossa, 1.94 (0.93) under the lunate fossa, 1.54 (0.84) at the ridge, 1.63 (1.06) in the notch (Miyamura 2020). Drawn 1.7 on the radius, 0.8 on the ulna and 0.6 on the other bones (approximate).",
+  "compact_bone": "Trapezium 0.4 (0.2) at the back toward the thumb, 0.2 (0.1) elsewhere (Norose 2022, https://www.nature.com/articles/s41598-022-25355-3.pdf). Nothing found for the other carpals: drawn 0.35 on all of them, and thicker up the shafts of the long bones (approximate: the cards say so).",
+  "disc": "1 to 2 in its middle, up to 5 at the ulna (https://www.emedicine.com/orthoped/TOPIC349.HTM), thin in the middle and thick at its edges (PMC5381316). Drawn 1.0 in the middle and 3.6 at the styloid process.",
+  "small_ligaments": "Scapholunate: 2 to 3 thick at the back, about 1 at the front, thin where it closes the wrist joint (Wheeless). Drawn 1.6 broad in the near row and 2.0 elsewhere (approximate: the cards say so).",
+  "trabeculae": "Scaphoid: 0.20 thick and 1.81 per mm at the proximal pole, 0.18 and 1.58 at the waist (Musculoskeletal Key). Drawn thicker and further apart, as in the other cut views, in the same proportion."
+ }
+}

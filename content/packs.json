@@ -417,6 +417,10 @@
   {
    "id": "cut_hip_bone",
    "url": "content/cut_hip_bone/pack.json"
+  },
+  {
+   "id": "cut_wrist",
+   "url": "content/cut_wrist/pack.json"
   }
  ]
 }

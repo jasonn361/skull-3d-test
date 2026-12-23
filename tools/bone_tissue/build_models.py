@@ -36,6 +36,7 @@ from patella_cut import patella_view
 from sacrum_cut import sacrum_view
 from spine_cut import COLUMN, disc_box, layout, spine_view
 from bone_cut import MADE as BONES, View, view as bone_view
+import wrist_cut  # noqa: F401 (adds the wrist bones' view to bone_cut.MADE)
 from rib_cut import RIBS, pieces as rib_pieces, rib, rib_view
 from thorax_cut import CARTILAGE, PIECES as STERNUM_PIECES, STERNUM, TIMES as THORAX_TIMES, sternum_view
 from tooth_cut import CUTS as TEETH, tooth_view
@@ -629,6 +630,9 @@ ORDER = {
     'cut_patella': ['bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow', 'bc_articular_cartilage', 'bc_quadriceps_tendon', 'lig.patellar'],
     'cut_scapula': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_articular_cartilage', 'lig.glenoid_labrum'],
     'cut_hip_bone': ['bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_periosteum', 'bc_articular_cartilage', 'lig.acetabular_labrum', 'lig.transverse_acetabular'],
+    'cut_wrist': ['radius', 'ulna', 'scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate', *('metacarpal_%d' % i for i in range(1, 6)), 'bc_compact_bone', 'bc_spongy_bone', 'bc_yellow_marrow',
+                  'bc_articular_cartilage', 'bc_radiocarpal_cavity', 'bc_midcarpal_cavity', 'bc_carpometacarpal_cavity', 'bc_thumb_carpometacarpal_cavity', 'bc_distal_radioulnar_cavity', 'bc_pisiform_cavity', 'bc_joint_capsules',
+                  'lig.distal_radioulnar_disc', 'lig.interosseous_intercarpal', 'lig.interosseous_metacarpal', 'lig.radial_collateral_wrist', 'lig.ulnar_collateral_wrist'],
     'cut_sternum': [*STERNUM, 'bc_compact_bone', 'bc_spongy_bone', 'bc_red_marrow', 'bc_manubriosternal_fibrocartilage', 'bc_articular_cartilage', 'bc_xiphisternal_cartilage',
                     *(CARTILAGE % _n for _n in range(1, 8)), 'bc_costal_notch_cartilage', 'bc_sternocostal_cavity', 'bc_sternocostal_capsule', 'lig.intra_articular_sternocostal',
                     'bc_clavicular_notch_cartilage'],

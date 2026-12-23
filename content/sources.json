@@ -15764,6 +15764,123 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-gray-carpus",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The carpus",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_carpus.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intercarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intercarpal articulations",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/intercarpal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-carpometacarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Carpometacarpal articulations",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/carpometacarpal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-gray-intermetacarpal",
+   "title": "Gray H. Anatomy of the Human Body, 1918: Intermetacarpal articulations",
+   "publisher": "gray",
+   "url": "https://www.theodora.com/anatomy/intermetacarpal_articulations.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-msk-key-scaphoid-microarchitecture",
+   "title": "Morphometry and Microarchitecture of the Human Scaphoid (Musculoskeletal Key)",
+   "publisher": "musculoskeletalkey",
+   "url": "https://musculoskeletalkey.com/2-morphometry-and-microarchitecture-of-the-human-scaphoid/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-lee-2012-scaphoid",
+   "title": "Lee SB et al. Osseous microarchitecture of the scaphoid: Cadaveric study of regional variations and clinical implications. Clin Anat 2012;25(2):203-211",
+   "publisher": "clinical anatomy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21547958",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-miyamura-2020-distal-radius",
+   "title": "Miyamura S et al. Cartilage and subchondral bone distributions of the distal radius: a 3-dimensional analysis using cadavers. Osteoarthritis Cartilage 2020;28(12):1572-1580",
+   "publisher": "osteoarthritis and cartilage",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_2438678262",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-podolsky-2019-hamate",
+   "title": "Podolsky DJ et al. Suitability of Using the Hamate for Reconstruction of the Finger Middle Phalanx Base: An Assessment of Cartilage Thickness. Plast Surg (Oakv) 2019;27(3):211-216",
+   "publisher": "plastic surgery",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6696865",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-kh-midcarpal-joint",
+   "title": "Midcarpal joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/midcarpal-joint",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-rp-carpometacarpal",
+   "title": "Carpometacarpal joints (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/83565",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anatomyatlases-wrist-cavities",
+   "title": "Synovial cavities of the wrist and hand (Illustrated Encyclopedia of Human Anatomic Variation)",
+   "publisher": "anatomyatlases",
+   "url": "https://anatomyatlases.org/AnatomicVariants/SkeletalSystem/Images/72.shtml",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wheeless-wrist-arthrography",
+   "title": "Wrist Arthrography (Wheeless' Textbook of Orthopaedics)",
+   "publisher": "wheeless",
+   "url": "https://www.wheelessonline.com/joints/wrist-arthrography/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-openstax-synovial-joints",
+   "title": "OpenStax Anatomy and Physiology 2e, 9.4 Synovial Joints",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

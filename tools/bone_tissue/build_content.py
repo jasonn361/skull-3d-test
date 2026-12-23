@@ -128,6 +128,14 @@ PARTS = {
     'bc_rib_head_cartilage': ('sụn khớp đầu sườn', 'articular cartilage of the head of the rib', [], [], CARTILAGE, '#8F9FE0', 'rib', False),
     'bc_rib_tubercle_cartilage': ('sụn khớp củ sườn', 'articular cartilage of the tubercle of the rib', [], [], CARTILAGE, '#6FB7A8', 'rib', False),
     'bc_costal_groove': ('rãnh sườn', 'costal groove', [], [], '#3E9C74', '#3E9C74', 'rib', False),
+    # the wrist (names: those of its joints in the app's own cards)
+    'bc_radiocarpal_cavity': ('ổ khớp quay – cổ tay', 'cavity of the radiocarpal joint', [], ['cavity of the wrist joint'], '#3A3F47', '#3F5E8C', 'wrist', False),
+    'bc_distal_radioulnar_cavity': ('ổ khớp quay – trụ dưới', 'cavity of the distal radioulnar joint', [], [], '#3A3F47', '#7A4F8F', 'wrist', False),
+    'bc_midcarpal_cavity': ('ổ khớp giữa cổ tay', 'cavity of the midcarpal joint', [], [], '#3A3F47', '#2F7D78', 'wrist', False),
+    'bc_pisiform_cavity': ('ổ khớp xương đậu', 'cavity of the pisiform joint', [], [], '#3A3F47', '#8A5A3C', 'wrist', False),
+    'bc_carpometacarpal_cavity': ('ổ khớp cổ tay – bàn tay', 'cavity of the carpometacarpal joints', [], [], '#3A3F47', '#A04A52', 'wrist', False),
+    'bc_thumb_carpometacarpal_cavity': ('ổ khớp cổ tay – đốt bàn tay ngón cái', 'cavity of the carpometacarpal joint of the thumb', [], [], '#3A3F47', '#5F6E2E', 'wrist', False),
+    'bc_joint_capsules': ('bao khớp', 'joint capsules', [], [], '#A8A49E', '#C79BE8', 'wrist', False),
     # the limbs cut across (names: facts_research_8.json, facts_research_9.json and facts_research_10.json, notes)
     'bc_crural_fascia': ('mạc nông cẳng chân', 'deep fascia of the leg', ['mạc cẳng chân'], ['crural fascia'], '#E8E4D6', '#8FB8E0', 'limb', False),
     'bc_anterior_intermuscular_septum_leg': ('vách gian cơ trước cẳng chân', 'anterior intermuscular septum of the leg', ['vách gian cơ cẳng chân trước'], ['anterior crural intermuscular septum'], '#E4DFCF', '#6FB7A8', 'limb', False),
@@ -282,7 +290,8 @@ for _n, (_vi, _en) in enumerate(RIB_NAMES, 1):
 # single bones (tools/bone_tissue/bone_cut.py, bone_views.py)
 for _k, _v in BONES.items():
     if os.path.exists(J('models', _k)):
-        REGIONS.append({'sec': _k, 'label': _v['label'], 'groups': [], 'shared': True, 'bone': _v, 'card': None, 'cut_of': _v['cut_of'], 'home': _v['home'], 'group': _v['group'], 'find': []})
+        REGIONS.append({'sec': _k, 'label': _v['label'], 'groups': [], 'shared': True, 'bone': _v, 'card': None, 'pick': _v.get('pick'), 'cut_of': _v['cut_of'], 'home': _v['home'],
+                        'group': _v['group'], 'find': []})
 # the teeth (tools/bone_tissue/tooth_cut.py): one view for each kind of tooth, opened from the right one and the left one
 TOOTH = [q + k for q in '14' for k in '1234567']
 TOOTH_HOME = {'nerve.incisive': 'cut_tooth_41', 'nerve.anterior_superior_alveolar': 'cut_tooth_11', 'artery.anterior_superior_alveolar': 'cut_tooth_11', 'nerve.middle_superior_alveolar': 'cut_tooth_14',
@@ -478,7 +487,7 @@ for _k in _built:
 LIGAMENTS = {'cut_spine': 'vertebral_column_ligaments', 'cut_sacrum': 'pelvis_ligaments', 'cut_patella': 'lower_limb_ligaments'}
 # (the jaw's canal and the sinus of the teeth's views are spaces of the skull: the same, with the colours they have here)
 SPACES = {'space.mandibular_canal': ('#3E9C74', '#3E9C74'), 'space.maxillary_sinus': ('#3E9C74', '#3E9C74')}
-HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella', 'chest': CHEST_HOME, 'rib': RIB_HOME}      # (the home of the cards that only these views have, by the group in PARTS)
+HOME_OF = {'spine': SPINE_HOME, 'patella': 'cut_patella', 'chest': CHEST_HOME, 'rib': RIB_HOME, 'wrist': 'cut_wrist'}      # (the home of the cards that only these views have, by the group in PARTS)
 # what a view's parts are apart from bone tissue: the classes of the ligament layer and of the muscles' tendons
 CLASSES = {'cut_patella': ({'bone': {'en': 'Bone tissue', 'vi': 'Mô xương'}, 'tendon': {'en': 'Tendons', 'vi': 'Gân'}, 'ligament': {'en': 'Ligaments', 'vi': 'Dây chằng'}},
                            {'bc_quadriceps_tendon': 'tendon', 'lig.patellar': 'ligament'})}
@@ -834,7 +843,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's, the limbs' cut across and the chest's, in the same way
-    for n in range(5, 17):
+    for n in range(5, 18):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -872,6 +881,13 @@ def main():
         region(cfg, rep_all[cfg['sec']], here, {k: [f for f in v if f in here] for k, v in by_about.items()})
 
 
+def rows_of(c, facts):
+    """The lines of a card that say these facts and no others: for a card here that takes them over."""
+    rows = {d: [t for t in v if set(t['facts_in_text']) <= set(facts)] for d, v in c['text'].items()}
+    assert sorted(f for v in rows.values() for t in v for f in t['facts_in_text']) == sorted(facts), (c['id'], facts)
+    return rows
+
+
 def as_part(c):
     """A bone's card lists the landmarks painted on it: where the bone is a part of a cut, its card is a part's, with the same text."""
     return {'id': c['id'], 'type': 'part', 'names': {k: c['names'][k] for k in ('vi', 'vi_alt', 'en', 'vi_draft')}, 'home': c['home'], 'also': [], 'text': c['text'],
@@ -896,7 +912,7 @@ def region(cfg, rep, facts, by_about):
         home = lambda cid: HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else RIB_HOME if rib else CHEST_HOME
         note_of = lambda cid: rib_note(cid, rib, rep['full']['times']) if rib else sternum_note(cid, rep['full']['times'])
     elif bone:
-        home = lambda cid: 'bone_tissue' if cid in PARTS else SEC
+        home = lambda cid: HOME_OF.get(PARTS[cid][6], 'bone_tissue') if cid in PARTS else SEC
         note_of = lambda cid: {q: ' '.join(t[q] for t in (bone['own'].get(cid), bone['pictures']) if t).format(times=f"{rep['full']['times']:g}") for q in ('vi', 'en')}
     elif layer:                                  # (the parts of the ligament layer keep their own home)
         times = rep['full'].get('times')
@@ -946,24 +962,27 @@ def region(cfg, rep, facts, by_about):
         for cid in [*ids, *(g[0] for g in groups_here)]:
             said = chest_said(cid, rib)
             if said:
-                borrowed[cid] = {d: [t for t in rows if set(t['facts_in_text']) <= set(said[1])] for d, rows in there[said[0]]['text'].items()}
-                assert sorted(f for rows in borrowed[cid].values() for t in rows for f in t['facts_in_text']) == sorted(said[1]), (cid, said)
+                borrowed[cid] = rows_of(there[said[0]], said[1])
         row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
         assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
-    elif bone:                                   # what lies on the bone, and its joints: the cards, facts and colours of their layers
+    elif bone:                                   # what lies on the bone, its joints and the bones beside it: the cards, facts and colours of their layers
+        there = {}
         for pack in bone['layers']:
             theirs = {c['id']: c for c in read('content', pack, 'cards.json')['cards']}
-            lent = {**{k: theirs[k] for k in [*ids, *(g[0] for g in groups_here)] if k in theirs}, **lent}
+            there = {**theirs, **there}
+            lent = {**{k: as_part(theirs[k]) if theirs[k]['type'] == 'bone' else theirs[k] for k in [*ids, *(g[0] for g in groups_here)] if k in theirs}, **lent}
             for q in read('models', pack, 'manifest.json')['parts']:
                 pid = re.sub(r'_[rl]$', '', q['id'])
                 if pid in ids and pid in theirs:
                     n = theirs[pid]['names']
-                    row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], q['natural'], q['color'], 'joint', n['vi_draft'])
+                    nat = PARTS['bc_compact_bone'][4] if theirs[pid]['type'] == 'bone' else q['natural']
+                    row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], nat, q['color'], 'joint', n['vi_draft'])
             lent_facts += read('content', pack, 'facts.json')['facts']
         for cid, gone in bone.get('without', {}).items():
             text = {d: [t for t in rows if t['facts_in_text'] != [gone]] for d, rows in lent[cid]['text'].items()}
             assert text != lent[cid]['text'], (cid, gone)
             lent[cid] = {**lent[cid], 'text': text}
+        borrowed = {cid: rows_of(there[card], told) for cid, (card, told) in bone.get('said', {}).items()}
         row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
         assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
     elif layer:

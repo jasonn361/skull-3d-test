@@ -30,6 +30,11 @@ def model(layer, name, h=0.0):
     return surface(os.path.join(ROOT, 'models', layer, FILES[layer]), name, h)
 
 
+def solid(part):
+    """The surface of a part that is given by its (layer, name), or itself by its (points, triangles)."""
+    return model(*part) if isinstance(part[0], str) else part
+
+
 def marked(layer, mark, every=0.0):
     """The points of a bone that a landmark painted on it covers: the corners of its triangles, or points so far from each other."""
     with open(os.path.join(ROOT, 'models', layer, 'landmark_regions.json'), encoding='utf-8') as f:
@@ -50,7 +55,7 @@ class Sheet:
     def __init__(self, bone, own, thick, into=None):
         self.bone, self.thick, self.done = bone, thick, {}
         self.into = into and cKDTree(dots(*model(*into), 0.3 * MM)[0])
-        (P, I), d = model(*bone), cKDTree(dots(*model(*own), 0.2 * MM)[0])
+        (P, I), d = model(*bone), cKDTree(dots(*solid(own), 0.2 * MM)[0])
         q = dots(P, I[np.isfinite(d.query(P[I], distance_upper_bound=12 * MM)[0]).any(1)], 0.25 * MM)[0]
         on = d.query(q, distance_upper_bound=0.4 * MM)[0] < 0.3 * MM  # (its underside lies 0.15 mm over the bone)
         self.yes, self.no = cKDTree(q[on]), cKDTree(q[~on])
@@ -61,14 +66,17 @@ class Sheet:
         far = np.where(yes < no, no, -yes)
         return far if self.into is None else far + 1.2 * MM * ramp(-self.into.query(X)[0], -2.5 * MM, -1 * MM)
 
-    def laid(self, h=FINE, astray=0.0, seam=0.8 * MM):
-        """The sheet on the bone's surface, as fine as a level of detail draws that."""
-        if (h, astray, seam) not in self.done:
+    def laid(self, h=FINE, astray=0.0, seam=0.8 * MM, only=None):
+        """The sheet on the bone's surface, as fine as a level of detail draws that; only: (name, test of points): no more of it than
+        the triangles that have a corner there."""
+        key = h, astray, seam, only and only[0]
+        if key not in self.done:
             P, I = model(*self.bone, h)
-            q = self.done[h, astray, seam] = Laid(*(thin(P, I, astray) if astray else (P, I)), self.far, lambda d: d, seam)
+            P, I = thin(P, I, astray) if astray else (P, I)
+            q = self.done[key] = Laid(P, I if only is None else I[only[1](P)[I].any(1)], self.far, lambda d: d, seam)
             on = np.unique(q.I)
             q.t[on] = np.maximum(self.thick(q.t[on], q.P[on]), 0.03 * MM + 0.3 * astray)
-        return self.done[h, astray, seam]
+        return self.done[key]
 
 
 class Cut:
