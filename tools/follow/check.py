@@ -10,8 +10,12 @@ line folds, comes off its trunk or leaves its bone in any movement of content/jo
 3. Every movement of a joint, and every Play of a muscle or a group (several joints at once), is tried on the lines as
    the finest models hold them, at its end and three times on the way there:
    - a line that starts from another, or ends in it, stays on it;
-   - a line that lies on a bone stays with it (the app's own rule, tests/layers_move.mjs: 5 mm), if it goes with that
-     bone or one that a joint joins to it (the artery of the second toe passes the first phalanx of the big one at 2 mm);
+   - a line that lies on a bone stays with it, on one that does not move too (tests/layers_move.mjs asks this in the app
+     of the bones that move: 5 mm), if it goes with that bone or one that a joint joins to it (the artery of the second
+     toe passes the first phalanx of the big one at 2 mm; SETS in lib.py names more bones that lines only pass, and more
+     that they pass between) and has room to: where it goes over from one bone to the next and is pressed or drawn out as far as it may be on the
+     whole of the way, it lies off the first bone at the one end of it and off the second at the other (in front of the
+     bent elbow, where the humerus and the radius come together and the radial nerve lies on both);
    - no line is folded back on itself but for a few short steps, none is drawn out much further than the muscles are.
 """
 import os, sys
@@ -24,7 +28,7 @@ import shares  # noqa: E402
 
 MM = 0.001
 FORK = 1.0 * MM        # how far the end of a branch may come off its trunk
-OFF_BONE = 5.0 * MM    # how far a line may end from where the bone it lies on takes it
+OFF_BONE = 5.0 * MM    # how far a line may end from where the bone it lies on takes it, unless it has no room to stay with it (shares.no_room)
 FOLDED = 1 / 1000      # of all steps along the lines, how many may fold back on themselves (in the fold of the groin or behind a bent knee the muscles do)
 LONGEST = 1.1 * shares.STRETCH
 WAY = (0.25, 0.5, 0.75)   # how far on the way every movement and every Play is held too
@@ -34,9 +38,9 @@ def kept(name):
     return all(os.path.exists(os.path.join(shares.KEPT, f'{folder}.json')) for folder, _ in lib.layers_of(name))
 
 
-def models(name, S, bones, say):
+def models(name, S, bones, past, say):
     """The lines as the models hold them, against the kept ones S: the shares of every station (I, w, mean) of the finest
-    level, numbered as `bones` are."""
+    level, numbered as `bones` are. (past: the bones each part only runs past, as shares.Bones.only_past gives them.)"""
     at = {b: i for i, b in enumerate(bones)}
     I, w, mean = np.zeros((S.n, 3), int), np.zeros((S.n, 3)), np.zeros(S.n)
     for folder, stem in lib.layers_of(name):
@@ -56,6 +60,8 @@ def models(name, S, bones, say):
                 if gap.max() > 0.01 * MM or (level == 'full' and len(k) != len(here)):
                     say(f'{what}: its lines are not those of tools/follow/lines ({gap.max() / MM:.1f} mm off): run tools/follow/shares.py {name}')
                     continue
+                if set(t['past']) != set(past[folder, pid]):
+                    say(f'{what}: other bones that it only runs past ({", ".join(t["past"]) or "none"}) than tools/follow/lib.py says: run tools/follow/shares.py {name}')
                 strange = [b for b in t['bones'] if b not in at]
                 if strange:
                     say(f'{what}: goes with {", ".join(strange)}, which the set has no bone for')
@@ -85,14 +91,21 @@ def models(name, S, bones, say):
     return I, w, mean
 
 
-def forks(S, A, I, w, links):
-    """How far each end of shares.starts() comes off the place it starts from, at most, and in which movement."""
+def starts(S, links):
+    """The ends that start from another line or end in it, and the lines as they run on into one another (shares.starts,
+    shares.runs)."""
     li, lj, gap = links
     end = np.zeros(S.n, bool)
     end[[l['first'] for l in S.lines]] = end[[l['first'] + l['n'] - 1 for l in S.lines]] = True
     kind = np.array([l['part'].split('.')[0] for l in S.lines])[S.line]
     meet = (end[li] | end[lj]) & (kind[li] == kind[lj]) & (gap + S.R[li] + S.R[lj] <= np.maximum(S.R[li], S.R[lj]) + 0.5 * MM)
-    (a, b, c, t), _ = shares.starts(S, shares.beside(S, links), np.where(meet, shares.JOIN, 0.0), end)
+    ends, _, meets = shares.starts(S, shares.beside(S, links), np.where(meet, shares.JOIN, 0.0), end)
+    return ends, shares.runs(S, ends, meets)[0]
+
+
+def forks(S, A, I, w, ends):
+    """How far each of the ends of starts() comes off the place it starts from, at most, and in which movement."""
+    a, b, c, t = ends
     t = t[:, None]
     worst, at = np.zeros(len(a)), np.zeros(len(a), int)
     was = np.linalg.norm(S.X[a] - (1 - t) * S.X[b] - t * S.X[c], axis=1)
@@ -101,7 +114,7 @@ def forks(S, A, I, w, links):
         off = np.linalg.norm(X[a] - (1 - t) * X[b] - t * X[c], axis=1) - was
         at[off > worst] = m
         worst = np.maximum(worst, off)
-    return a, worst, at
+    return worst, at
 
 
 def check(name):
@@ -110,21 +123,20 @@ def check(name):
     S = shares.Stations(name, {}, kept=True)
     J = lib.joints()
     A = shares.Bones(name, [m for m, d in J['motions'].items() if d.get('kind') != 'follow'], plays=True, way=WAY)
-    I, w, S.mean = models(name, S, A.bones, say)
+    far = A.distances(S)
+    I, w, S.mean = models(name, S, A.bones, A.only_past(S, far), say)
     if not bad:
         links = shares.side_links(S)
-        D = A.distances(S)
+        D = np.where(A.passed(S), np.inf, far)
         t = shares.Trial(S, A, D).run(I, w, links)
         where = lambda s: f'{S.lines[S.line[s]]["part"]} at {np.round(S.X[s], 3).tolist()}'
-        ends, off, at = forks(S, A, I, w, links)
+        ends, runs = starts(S, links)
+        off, at = forks(S, A, I, w, ends)
         for e in np.flatnonzero(off > FORK):
-            say(f'{where(ends[e])}: comes {off[e] / MM:.1f} mm off the line it starts from ({A.ids[at[e]]})')
-        block, _ = shares.blocks_of(A)
-        ours = block[:, None] == block[None, :]
-        for j in J['joints'].values():
-            k = [A.bones.index(b) for b in j.get('bones') or [] if b in A.bones]
-            ours[np.ix_(k, k)] = True
-        on = np.where(ours[I[:, 0], t['drift_to']], t['drift'], 0.0)
+            say(f'{where(ends[0][e])}: comes {off[e] / MM:.1f} mm off the line it starts from ({A.ids[at[e]]})')
+        on = t['drift']
+        free = shares.no_room(S, A, D, I, w, t, ends, runs, np.flatnonzero(on > OFF_BONE), OFF_BONE)
+        between, on = on[free], np.where(free, 0.0, on)
         for s in np.flatnonzero(on > OFF_BONE):
             say(f'{where(s)}: ends {on[s] / MM:.1f} mm from where {A.bones[t["drift_to"][s]]} takes it, on which it lies ({A.ids[t["drift_at"][s]]})')
         back = t['press'] < 0
@@ -133,8 +145,8 @@ def check(name):
             say(f'{int(back.sum())} of {len(back)} steps along the lines fold back on themselves, the most at {where(S.ei[e])} ({A.ids[t["press_at"][e]]})')
         if t['stretch'].max() > LONGEST:
             say(f'{where(S.ei[int(t["stretch"].argmax())])}: drawn out to {t["stretch"].max():.1f} times its length')
-        print(f'{name}: {len(S.lines)} lines of {len({(l["folder"], l["part"]) for l in S.lines})} nerves and vessels in {A.single} movements and {A.plays} Plays, at their ends and {len(WAY)} times on the way; {len(ends)} forks, the widest {off.max(initial=0) / MM:.1f} mm apart; '
-              f'on a bone at most {on.max() / MM:.1f} mm off it; {int(back.sum())} of {len(back)} steps folded back; drawn out {t["stretch"].max():.1f} times at most')
+        print(f'{name}: {len(S.lines)} lines of {len({(l["folder"], l["part"]) for l in S.lines})} nerves and vessels in {A.single} movements and {A.plays} Plays, at their ends and {len(WAY)} times on the way; {len(ends[0])} forks, the widest {off.max(initial=0) / MM:.1f} mm apart; '
+              f'on a bone at most {on.max() / MM:.1f} mm off it{f" (and {len(between)} places without room to stay on theirs, up to {between.max() / MM:.0f} mm off)" if len(between) else ""}; {int(back.sum())} of {len(back)} steps folded back; drawn out {t["stretch"].max():.1f} times at most')
     for text in bad[:20]:
         print('  ' + text)
     if len(bad) > 20:
