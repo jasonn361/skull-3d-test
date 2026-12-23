@@ -11,6 +11,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 #           of its build (tools/nerves, tools/vessels: /tmp/<folder>_build by default, or --lines folder=WORK)
 #   view    the app's view the muscles' movement is recorded in (record.mjs): every region round the set, bones and muscles
 #   bones   the bone models of those regions (models/<region>/<region>_medium.glb)
+#   plays   the muscle layers of those regions: what their Plays do (content/<layer>/motions.json)
 #   apart   (part, muscle): a muscle that lies against a line of that part without the line running on it; it does not
 #           carry the line
 SETS = {
@@ -18,6 +19,7 @@ SETS = {
         'layers': [('lower_limb_vessels', 'vessels'), ('lower_limb_nerves', 'nerves')],
         'view': 'mix-vertebral_column-thorax-pelvis-lower_limb--bone-muscle',
         'bones': ['lower_limb', 'pelvis', 'vertebral_column', 'thorax'],
+        'plays': ['lower_limb_muscles', 'pelvic_muscles', 'back_muscles', 'thorax_muscles'],
         # the spermatic cord hangs down in front of the thigh, against the vein under the thigh's skin (the vessels'
         # own check accepts the two side by side: tools/vessels/routes_leg.py EXCEPT)
         'apart': [('vein.great_saphenous', 'muscle.cremaster')],
@@ -26,6 +28,7 @@ SETS = {
         'layers': [('upper_limb_vessels', 'vessels'), ('upper_limb_nerves', 'nerves')],
         'view': 'mix-vertebral_column-thorax-upper_limb--bone-muscle',
         'bones': ['upper_limb', 'vertebral_column', 'thorax'],
+        'plays': ['upper_limb_muscles', 'back_muscles', 'thorax_muscles'],
     },
 }
 LEVELS = ('full', 'medium', 'low')
@@ -177,9 +180,9 @@ def joints():
     return json.load(open(os.path.join(ROOT, 'content', 'joints.json'), encoding='utf-8'))
 
 
-def turn_of(J, m, t=1.0):
+def turn_of(J, m, t=1.0, share=1.0):
     j = J['joints'][m['joint']]
-    at = (m.get('from') or 0) + ((m.get('to') or 0) - (m.get('from') or 0)) * t
+    at = ((m.get('from') or 0) + ((m.get('to') or 0) - (m.get('from') or 0)) * t) * share
     M = np.eye(4)
     if m.get('slide'):
         M[:3, 3] = np.asarray(m['slide'], float) * at
@@ -195,19 +198,43 @@ def turn_of(J, m, t=1.0):
     return M
 
 
-def turns_of(J, motion, t=1.0):
-    """{bone id: its 4x4 turn} when the movement is held at t (js/joint_motion.js JointMotion, hold): the movements it is
-    made from (`with`) go first, in the joints' order."""
-    ids = []
-    for i in [*(J['motions'][motion].get('with') or []), motion]:
-        if i not in ids:
-            ids.append(i)
-    ms = sorted((J['motions'][i] for i in ids if J['motions'][i]['joint'] in J['joints']), key=lambda m: J['joints'][m['joint']].get('order') or 0)
+def together(J, ms, t=1.0, share=1.0):
+    """{bone id: its 4x4 turn} when the movements ms are made together: in the joints' order, the furthest out first."""
+    def order(m):
+        own = m.get('order')
+        return own if own is not None else J['joints'][m['joint']].get('order') or 0
     out = {}
-    for m in ms:
-        M = turn_of(J, m, t)
+    for m in sorted(ms, key=order):
+        M = turn_of(J, m, t, share)
         for b in m.get('moving') or J['joints'][m['joint']].get('moving') or []:
             out[b] = M @ out[b] if b in out else M
+    return out
+
+
+def turns_of(J, motion, t=1.0):
+    """{bone id: its 4x4 turn} when the movement is held at t (js/joint_motion.js JointMotion, hold), with the movements
+    it is made from (`with`)."""
+    ids = dict.fromkeys([*(J['motions'][motion].get('with') or []), motion])
+    return together(J, [J['motions'][i] for i in ids if J['motions'][i]['joint'] in J['joints']], t)
+
+
+def plays_of(name):
+    """{what plays: {bone id: its 4x4 turn}}: the Play of every muscle and of every group in the set's regions
+    (js/muscle_motion.js) at its end, and at its start where it does not start from rest. A Play moves several joints at
+    once: the sartorius bends hip and knee, turns the thigh outwards and draws it aside."""
+    out = {}
+    for layer in SETS[name]['plays']:
+        J = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
+        scale = J.get('scale') or {}
+        plays = {who: (ids, [who]) for who, ids in J['muscles'].items()}
+        plays.update({who: (p['motions'], p['acting']) for who, p in (J.get('plays') or {}).items()})
+        for who, (ids, acting) in plays.items():
+            ms = [J['motions'][i] for i in ids if J['motions'][i].get('joint') in J['joints']]
+            share = min([scale[a] for a in acting if scale.get(a, 0) > 0], default=1.0)
+            for t, when in ((1.0, 'at its end'), (0.0, 'at its start')):
+                turns = together(J, ms, t, share)
+                if any(np.abs(M - np.eye(4)).max() > 1e-9 for M in turns.values()):
+                    out[f'Play of {who} {when}'] = turns
     return out
 
 

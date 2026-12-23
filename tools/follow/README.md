@@ -65,10 +65,25 @@ the place of each point on those lines (the station before it, plus how far on t
 - The vein under the skin of the thigh lies against the spermatic cord, which does not carry it (`apart` in lib.py).
 - Where little lies beside a line, that little still says more than the nearest bones: by its distance the thigh bone
   carried the vessels under the skin of the belly along, though the belly's wall stays.
+- A Play bends several joints at once, and what one of them alone hardly shows adds up: with every joint tried alone the
+  lines were whole, yet in the Play of the sartorius (hip and knee) the femoral vessels folded, and when the whole trunk
+  bent the vessels under the skin of the belly curled. So every Play is tried too.
+- In front of the belly a whole row of bones lies about equally far off, and a place keeps three of them only. When every
+  place chose its own three, each change of them was a small step in the line. The lines that run together in the open now
+  agree on three (the hip bone, the fourth lumbar vertebra, the eighth rib); it costs them about 1 mm.
+- What a line takes over from the lines beside it has to be spread along it, or it has a notch where the other line comes
+  to lie beside it.
+- Far from the joint a hundredth of a share moves a line by millimetres, and by about that much the muscles beside it differ
+  from place to place: the skin nerve at the back of the thigh ran in waves. The shares are ironed there (a steady change
+  stays, a wave goes), not near the joint, where they have to change fast.
+- A bone was left out from 15 cm on. Its share was a few hundredths there still, and the line had a step where it ended. It
+  counts up to 30 cm now, and its share runs out by itself.
 
 ## What it does not see
 
-- Every joint is tried alone, at the end of its movement. A Play that bends several joints together adds them up.
+- Every movement and every Play is tried at its end (a Play that does not start from rest at its start too), not on the way.
+- Where the muscles go is recorded for every joint alone. In a Play the lines are asked whether they stay whole and on
+  their bones, not how far they lie from the muscles then.
 - In the fold behind the bent knee and in the groin the muscles themselves fold into one another. The lines there may not
   fold back, so they lie up to 1.5 cm deeper than the muscles beside them.
 - Where a line runs is not judged here (tools/vessels/planes.py does that): a line that lies beside the wrong toe goes
