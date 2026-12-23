@@ -565,6 +565,7 @@ export class Viewer {
     this._spreadWorld = null; this._spreadWorlds = null;
     // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
     this.spreadOnSelect = true;
+    this.spreadTogether = true; // (several layers spread as one world, see _layered)
     // the selected part is the camera's pivot: the view glides to centre on it and turning goes
     // round it (also as it moves out when spread) until it is deselected; then the pivot glides
     // back to the middle of the model (the page's default; false: the camera stays where it is)
@@ -1545,7 +1546,7 @@ export class Viewer {
           this._apartWait = id;
           if ( this.treesReady ) this._afterDrawn( () => {
             if ( this._apartWait !== id || this.selected !== id || this._ap.on ) return;
-            if ( this._solidsBusy ) return; // (the preparation running takes it up and starts it: _apartGo)
+            if ( this._solidsBusy && ! this._layered ) return; // (the preparation running takes it up and starts it: _apartGo; several layers as one world do not wait for it)
             this._apartWait = null;
             if ( ! this.setApartSoon() ) this.emit( 'apart', { on: this._ap.on, id: this._ap.id } );
           } );
@@ -1941,7 +1942,7 @@ export class Viewer {
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
-  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
+  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._byKind && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -1998,7 +1999,7 @@ export class Viewer {
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
-    if ( on ) this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
+    if ( on ) this._world( this._byKind ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
     if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
     // (while a large world's plan is on its way, 9.20.6 left everything as it was until it came: the other
     // layers stayed solid in front of the selected part and its blue outline for seconds. As before 9.20.6,
@@ -2019,7 +2020,7 @@ export class Viewer {
     a.id = on ? id : null;
     a.settled = false;
     // (soft tissue: the other kinds of parts are not drawn while spread)
-    if ( this._spreadKinds.size > 1 && ! this._inAway ) { this._inAway = true; try { this.applyVisibility(); } finally { this._inAway = false; } }
+    if ( this._byKind && ! this._inAway ) { this._inAway = true; try { this.applyVisibility(); } finally { this._inAway = false; } }
     if ( ms > 0 ) {
       const from = new Map();
       for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
@@ -2046,8 +2047,8 @@ export class Viewer {
   // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
   // True while it is on its way (the aim waits for it); false when it can be made at once.
   _planLater( id, ms, keep ) {
-    const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
-    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many ) || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    const W = this._world( this._byKind ? this._spreadKind( id ) : null ), front = !! W && W.R.front > 0; // (front: several layers as one world; its plans ask for the solids they need themselves)
+    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && W.ready( id ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
     const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
@@ -2055,7 +2056,7 @@ export class Viewer {
       if ( this._planJob !== job ) return;
       const t = performance.now();
       try {
-        let miss = job.g ? [] : W.missing();
+        let miss = job.g || front ? [] : W.missing();
         while ( performance.now() - t < ( W.parts.size > PLAN_STEPS_FROM ? PLAN_SLICE_MS : PLAN_SLICE_FEW ) ) {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
           // (the view turned meanwhile: the plan is made for the new one)
@@ -2165,9 +2166,9 @@ export class Viewer {
   // moved part's kind in _ap.paths ('near', 'out', 'way', 'pushed') and the times in computeMs
   // (the plan) and solidMs (solids that were not made yet, see _solidsSoon).
   _apartTargets( id ) {
-    const a = this._ap, W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
+    const a = this._ap, W = this._world( this._byKind ? this._spreadKind( id ) : null );
     const t0 = performance.now();
-    for ( const k of W.missing() ) W.solid( k );
+    if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) W.solid( k ); // (several layers: the plan asks for the solids it needs)
     const t1 = performance.now();
     const plan = W.planned( id ); // (kept: made ahead by _solidsSoon, or here the first time)
     a.solidMs = t1 - t0;
@@ -2214,7 +2215,7 @@ export class Viewer {
   // its rail), and what comes to collide is moved on. _ap.more: { left, rounds, fell, ms }.
   _apartMore( id ) {
     const a = this._ap, W = this._world();
-    for ( const k of W.missing() ) W.solid( k );
+    if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) W.solid( k );
     const pos = new Map();
     for ( const [ k, v ] of a.to ) pos.set( k, v.toArray() );
     // A part that was slid out before (_ap.slid: its shares along its rails then) is still on
@@ -2331,13 +2332,21 @@ export class Viewer {
     if ( ! this._kinds ) this._kinds = new Set( [ ...this.parts.keys() ].map( ( k ) => this._spreadKind( k ) ) );
     return this._kinds;
   }
+  // (Person, 2026-12-22, of the whole body with every layer on: "The spread was never correct", "all regions should
+  // spread correctly when everything is all toggled on". One kind at a time, a picked bone moved the bones of its
+  // region under a haze of see-through muscles, and a picked muscle sent its region's muscles flying one by one.)
+  // _layered: a view of several kinds of parts is one world for the spread (SpreadWorld's rule front): what stands in
+  // front of the selected part goes aside, bone, muscle or nerve, as far as it has to; the rest stays where it is and
+  // nothing is drawn see-through for the spread. _byKind: the way of 2026-12-17 (spreadTogether = false).
+  get _layered() { return this.spreadTogether && this._spreadKinds.size > 1; }
+  get _byKind() { return ! this.spreadTogether && this._spreadKinds.size > 1; }
   // a part not drawn while the spread is on: another kind than the spread's centre part
   _apartAway( id ) {
     const a = this._ap;
-    return this._spreadKinds.size > 1 && a.on && !! a.id && this._spreadKind( id ) !== this._spreadKind( a.id );
+    return this._byKind && a.on && !! a.id && this._spreadKind( id ) !== this._spreadKind( a.id );
   }
   _world( kind ) {
-    const many = this._spreadKinds.size > 1;
+    const many = this._byKind, layered = this._layered;
     const key = ! many ? 'all' : kind || this._spreadKind( this._apartWait || this.selected || this._ap.id );
     this._spreadWorlds ||= new Map();
     if ( this._spreadWorlds.has( key ) ) return ( this._spreadWorld = this._spreadWorlds.get( key ) );
@@ -2349,8 +2358,10 @@ export class Viewer {
     // (person 2026-12-18: the muscles' spread must be as plain as the bones'. Every muscle touches its neighbours, so
     // "what hangs together goes as one piece" moved the whole limb as one block: soft layers spread part by part)
     const soft = many && SOFT_LAYERS.has( key );
-    const rules = ( r ) => ( { aside: 1, ...r, ...( soft ? { seePieces: 0 } : {} ) } );
-    const data = this._spreadData && { ...this._spreadData, rules: rules( this._spreadData.rules ) };
+    const rules = ( r ) => ( { aside: 1, ...r, ...( soft ? { seePieces: 0 } : {} ), ...( layered ? { front: 1 } : {} ) } );
+    const data = ( this._spreadData || layered ) && { ...this._spreadData, rules: rules( this._spreadData?.rules ) };
+    // (several layers as one world: which of its parts are soft)
+    if ( layered ) data.soft = [ ...this.parts ].filter( ( [ , p ] ) => ! p.aux && SOFT_LAYERS.has( p.def.layer ) ).map( ( [ id ] ) => id );
     // (a view of several regions: each one's parts with its own rules; its side plane only where the mirror image
     // is drawn, which most of these views have not)
     if ( data && data.homes ) {
@@ -2407,7 +2418,7 @@ export class Viewer {
       // then the plans, one part a slice: the one a "Spread apart" waits for first; the others
       // while nothing moves, so that a selection finds its spread ready
       this._prepDone = true;
-      this._planOnce( W );
+      if ( ! ( W.R.front > 0 ) ) this._planOnce( W );
       // (2026-12-18, perf pass 2: no plans are made ahead any more, of any layer. Each one is a single task of 0.1 to
       // 1 s, and the whole body's 190 bones kept the page stuttering for some 40 s after it opened; and a plan made
       // ahead is for the view of that moment: the first turn of the model makes it stale. A plan is made when its
@@ -2438,7 +2449,7 @@ export class Viewer {
   }
   // the next kind whose solids or lists are still to be made (null: none, or a view of one kind)
   _nextPrepKind() {
-    if ( this._spreadKinds.size < 2 || ! this.level ) return null;
+    if ( ! this._byKind || ! this.level ) return null;
     for ( const k of this._spreadKinds ) {
       const W = this._spreadWorlds?.get( k );
       if ( ! W ) return k;
@@ -2456,6 +2467,9 @@ export class Viewer {
   setApartSoon() {
     if ( this._prepDone || ! this.treesReady || this._ap.on ) return this.setApart( true );
     if ( ! this.canApart() ) return false;
+    // (several layers as one world: the plan asks for the solids it needs, in turns, see _planLater; the solids of
+    // the whole body would be many seconds)
+    if ( this._layered ) { this._apartWait = null; return this.setApart( true ); }
     this._apartWait = this.selected;
     this._solidsSoon();
     return true;
