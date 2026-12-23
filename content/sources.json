@@ -14738,6 +14738,519 @@
    "licence": "CC BY-SA 4.0",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "wp-nasal-cartilages",
+   "title": "Nasal cartilages (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nasal_cartilages",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-septal-nasal-cartilage",
+   "title": "Septal nasal cartilage (Wikipedia; the text of Gray's Anatomy, 1918)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Septal_nasal_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-lateral-nasal-cartilage",
+   "title": "Lateral nasal cartilage (Wikipedia; the text of Gray's Anatomy, 1918)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lateral_nasal_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-major-alar-cartilage",
+   "title": "Major alar cartilage (Wikipedia; the text of Gray's Anatomy, 1918)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Major_alar_cartilage",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-nasal-septal-cartilage",
+   "title": "Nasal septal cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/nasal-septal-cartilage/20887",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-nasal-cartilage",
+   "title": "Lateral nasal cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/lateral-nasal-cartilage/19693",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-major-alar-cartilage",
+   "title": "Major alar cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/major-alar-cartilage/17779",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-nasal-skeleton",
+   "title": "The Nasal Skeleton (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/osteology/nasal-skeleton/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "openstax-ap2e-22-1",
+   "title": "Anatomy and Physiology 2e, 22.1 Organs and structures of the respiratory system (OpenStax)",
+   "publisher": "openstax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+   "licence": "CC BY 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "ta98-nose",
+   "title": "Terminologia Anatomica (1998): nose, nasal cartilages (A06.1.01)",
+   "publisher": "fipat",
+   "url": "https://github.com/mhalle/ta98-sqlite",
+   "licence": "terms only",
+   "use": "cite",
+   "lang": "la"
+  },
+  {
+   "id": "vinmec-xuong-sun-mui",
+   "title": "Tìm hiểu về cấu trúc xương sụn của mũi (Vinmec)",
+   "publisher": "vinmec",
+   "url": "https://www.vinmec.com/vie/bai-viet/tim-hieu-ve-cau-truc-xuong-sun-cua-mui-vi",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "longchau-cau-tao-mui",
+   "title": "Giải phẫu cấu tạo mũi và chức năng cơ bản của mũi (Long Châu)",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/giai-phau-cau-tao-mui-va-chuc-nang-co-ban-cua-mui.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "tamanh-mui",
+   "title": "Mũi (Bệnh viện Tâm Anh, Cơ thể người)",
+   "publisher": "tamanh",
+   "url": "https://tamanhhospital.vn/co-the-nguoi/mui/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "imaios-septal-posterior-process",
+   "title": "Posterior process (sphenoid process) of nasal septal cartilage - e-Anatomy (IMAIOS)",
+   "publisher": "imaios",
+   "url": "https://www.imaios.cn/en/e-anatomy/anatomical-structures/posterior-process-sphenoid-process-130932",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "radiopaedia-nasal-septal-cartilage",
+   "title": "Nasal septal cartilage (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/nasal-septal-cartilage",
+   "licence": "CC BY-NC-SA 3.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-synovial-joint",
+   "title": "Synovial Joint (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/the-basics/joints-basic/synovial-joint/",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-synovial-joint",
+   "title": "Synovial joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Synovial_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-subtalar-joint",
+   "title": "Subtalar joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Subtalar_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-patella",
+   "title": "Patella (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/patella",
+   "licence": "CC BY-NC-SA 3.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "adam-1998-cartilage-thickness",
+   "title": "Adam C, Eckstein F, Milz S, Putz R. The distribution of cartilage thickness within the joints of the lower limb of elderly individuals. J Anat 1998;193:203-214",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1467840/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "shepherd-seedhom-1999-cartilage-thickness",
+   "title": "Shepherd DET, Seedhom BB. Thickness of human articular cartilage in joints of the lower limb. Ann Rheum Dis 1999;58:27-34",
+   "publisher": "annals of the rheumatic diseases",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1752762/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-carpometacarpal-joint",
+   "title": "Carpometacarpal joint",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Carpometacarpal_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-head-of-radius",
+   "title": "Head of radius",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Head_of_radius",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "loy-2018-shoulder-cartilage",
+   "title": "Loy et al. A Biomechanical and Structural Comparison of Articular Cartilage and Subchondral Bone of the Glenoid and Humeral Head. Orthop J Sports Med 2018;6(7):2325967118785854",
+   "publisher": "orthopaedic journal of sports medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6055107/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "zhang-2018-shoulder-cartilage",
+   "title": "Zhang H, Heckelman LN, Spritzer CE, et al. In Vivo Assessment of Exercise-Induced Glenohumeral Cartilage Strain. Orthop J Sports Med 2018, doi 10.1177/2325967118784518",
+   "publisher": "orthopaedic journal of sports medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6047251/",
+   "licence": "publisher copyright; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-external-ear",
+   "title": "The External Ear (Gray's Anatomy, 1918; theodora.com)",
+   "publisher": "theodora",
+   "url": "https://www.theodora.com/anatomy/the_external_ear.html",
+   "licence": "public domain text; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-auricular-cartilage",
+   "title": "Auricular cartilage - Complete Anatomy (Elsevier)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/auricular-cartilage/17936",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-external-ear",
+   "title": "The External Ear (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/organs/ear/external-ear/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kenhub-outer-ear",
+   "title": "Outer ear (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/outer-ear",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "doccheck-pinna",
+   "title": "Ohrmuschel (DocCheck Flexikon)",
+   "publisher": "doccheck",
+   "url": "https://flexikon.doccheck.com/de/Corpus:Pinna",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "de"
+  },
+  {
+   "id": "longchau-cau-truc-tai",
+   "title": "Cấu trúc giải phẫu tai người, chức năng và các vấn đề thường gặp (Long Châu)",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/cau-truc-giai-phau-tai-nguoi-chuc-nang-va-cac-van-de-thuong-gap.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "longchau-viem-sun-vanh-tai",
+   "title": "Viêm sụn vành tai là gì? (Long Châu)",
+   "publisher": "longchau",
+   "url": "https://nhathuoclongchau.com.vn/bai-viet/viem-sun-vanh-tai-la-gi-can-can-than-voi-cac-trieu-chung-gay-viem-57116.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "ta98-ear",
+   "title": "Terminologia Anatomica (1998): external ear, auricle (A15.3.01)",
+   "publisher": "fipat",
+   "url": "https://github.com/mhalle/ta98-sqlite",
+   "licence": "terms only",
+   "use": "cite",
+   "lang": "la"
+  },
+  {
+   "id": "hansson-1977-tmj-soft-tissue",
+   "title": "Hansson T, Öberg T, Carlsson GE, Kopp S. Thickness of the soft tissue layers and the articular disk in the temporomandibular joint. Acta Odontol Scand 1977;35:77-83",
+   "publisher": "acta odontologica scandinavica",
+   "url": "https://medicaljournalssweden.se/actaodontologica/article/download/37662/42826/95386",
+   "licence": "publisher copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "flygare-1993-tmj-cartilage",
+   "title": "Flygare L, Klinge B, Rohlin M, Åkerman S, Lanke J. Calcified cartilage zone and its dimensional relationship to the articular cartilage in the human temporomandibular joint of elderly individuals. Acta Odontol Scand 1993;51:183-191",
+   "publisher": "acta odontologica scandinavica",
+   "url": "https://medicaljournalssweden.se/actaodontologica/article/download/39743/44933/97939",
+   "licence": "publisher copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pp-tmj-anatomy",
+   "title": "Anatomy of the Temporomandibular Joint (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Anatomy_of_the_Temporomandibular_Joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "mclauchlan-2002-sacroiliac",
+   "title": "McLauchlan GJ, Gardner DL. Sacral and iliac articular cartilage thickness and cellularity: relationship to subchondral bone end-plate thickness and cancellous bone density. Rheumatology 2002;41(4):375-380",
+   "publisher": "rheumatology",
+   "url": "https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_71625274",
+   "licence": "publisher copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kampen-1998-sacroiliac",
+   "title": "Kampen WU, Tillmann B. Age-related changes in the articular cartilage of human sacroiliac joint. Anat Embryol 1998;198:505-513",
+   "publisher": "anatomy and embryology",
+   "url": "https://link.springer.com/article/10.1007/s004290050200",
+   "licence": "publisher copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "becker-2010-pubic-symphysis",
+   "title": "Becker I, Woodley SJ, Stringer MD. The adult human pubic symphysis: a systematic review. J Anat 2010;217(5):475-487",
+   "publisher": "journal of anatomy",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3035856/",
+   "licence": "publisher copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlantoaxial-joint",
+   "title": "Atlantoaxial joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-atlanto-occipital-joint",
+   "title": "Atlantooccipital joint (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/atlanto-occipital-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-atlanto-axial-joint",
+   "title": "Atlanto-axial joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atlanto-axial_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-atlanto-occipital-joint",
+   "title": "Atlanto-occipital joint (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Atlanto-occipital_joint",
+   "licence": "CC BY-SA 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-median-atlantoaxial",
+   "title": "Median atlantoaxial joint (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/median-atlantoaxial-joint/20308",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-lateral-atlantoaxial",
+   "title": "Lateral atlantoaxial joint (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/joints-of-vertebral-column/lateral-atlantoaxial-joint/17421",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-atlantooccipital",
+   "title": "Atlantooccipital joint (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-head-neck/atlantooccipital-joint/17719",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-atlanto-axial",
+   "title": "Atlanto-axial joint (anatomy.app encyclopedia)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-axial-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-atlanto-occipital",
+   "title": "Atlanto-occipital joint (anatomy.app encyclopedia)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/atlanto-occipital-joint",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyapp-facet-joints",
+   "title": "Facet joints (anatomy.app encyclopedia)",
+   "publisher": "anatomy.app",
+   "url": "https://anatomy.app/encyclopedia/facet-joints",
+   "licence": "All rights reserved; read and cited, not copied",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "physiopedia-costovertebral-joints",
+   "title": "Costovertebral Joints (Physiopedia)",
+   "publisher": "physiopedia",
+   "url": "https://www.physio-pedia.com/Costovertebral_Joints",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sumayyah-patella-lecture",
+   "title": "Sumayyah E. Lecture 4, Patella (slides)",
+   "publisher": "slideshare",
+   "url": "https://www.slideshare.net/slideshow/lec-4-patella/230276977",
+   "licence": "Copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "fornalski-2003-elbow",
+   "title": "Fornalski S, Gupta R, Lee TQ. Anatomy and Biomechanics of the Elbow Joint. Tech Hand Up Extrem Surg 2003;7(4):168-178",
+   "publisher": "techniques in hand & upper extremity surgery",
+   "url": "https://courses.washington.edu/bioen520/notes/Elbow_Anatomy_&_Biomechanics_(Fornalski,).pdf",
+   "licence": "Copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "morrey-elbow-anatomy",
+   "title": "Morrey BF. Anatomy of the Elbow Joint (The Elbow and Its Disorders, chapter 2)",
+   "publisher": "musculoskeletal key",
+   "url": "https://musculoskeletalkey.com/anatomy-of-the-elbow-joint/",
+   "licence": "Copyright; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "islam-2020-elbow",
+   "title": "Islam SU, Glover A, MacFarlane RJ, Mehta N, Waseem M. The Anatomy and Biomechanics of the Elbow. Open Orthop J 2020;14:95",
+   "publisher": "the open orthopaedics journal",
+   "url": "https://openorthopaedicsjournal.com/VOLUME/14/PAGE/95/",
+   "licence": "CC BY 4.0; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "totlis-2019-trochlear-notch",
+   "title": "Totlis T, Otountzidis N, Papadopoulos S, et al. Ulnar trochlear notch articular surface has three morphological patterns: a neglected major anatomical feature. Surg Radiol Anat 2019;41:1333-1336",
+   "publisher": "surgical and radiologic anatomy",
+   "url": "https://link.springer.com/article/10.1007/s00276-019-02310-y",
+   "licence": "Copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "ao-2017-bare-area",
+   "title": "Ao R, Zhang X, Li D, Chen F, Zhou J, Yu B. The Bare Area of the Proximal Ulna: An Anatomic Study With Relevance to Chevron Osteotomy. J Hand Surg Am 2017;42(6):471.e1-471.e6",
+   "publisher": "journal of hand surgery",
+   "url": "https://pesquisa.bvsalud.org/perinatal/resource/es/mdl-28365147",
+   "licence": "Copyright; abstract read and cited",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-intermetacarpal-joints",
+   "title": "Intermetacarpal joints (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/connective-tissue-of-upper-limb-left/intermetacarpal-joints-left/18677",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }

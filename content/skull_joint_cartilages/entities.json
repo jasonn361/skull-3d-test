@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "pack": "skull_joint_cartilages",
+ "about": "Joint cartilage of the skull: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "cart.mandibular_fossa",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp hố hàm dưới và củ khớp",
+    "vi_alt": [],
+    "en": "articular cartilage of the mandibular fossa and articular tubercle"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.head_of_mandible",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp chỏm xương hàm dưới",
+    "vi_alt": [],
+    "en": "articular cartilage of the head of the mandible"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.occipital_condyle",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp lồi cầu chẩm",
+    "vi_alt": [],
+    "en": "articular cartilage of the occipital condyle"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "temporal_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương thái dương",
+    "en": "temporal bone"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "mandible",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương hàm dưới",
+    "en": "mandible"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "occipital_bone",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương chẩm",
+    "en": "occipital bone"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

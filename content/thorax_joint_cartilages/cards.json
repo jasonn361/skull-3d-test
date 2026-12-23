@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "cart.heads_of_ribs",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp đầu sườn",
+    "vi_alt": [],
+    "en": "articular cartilage of the heads of the ribs",
+    "vi_draft": true
+   },
+   "home": "thoracic_cage",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp của các đầu sườn, nơi xương sườn tiếp khớp với thân đốt sống ngực.",
+      "en": "Covers: the facets on the heads of the ribs, where the ribs meet the thoracic vertebral bodies.",
+      "facts_in_text": [
+       "f.cart.heads_of_ribs.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp đầu sườn trơn nhẵn, giảm ma sát khi đầu sườn trượt nhẹ lúc thở.",
+      "en": "Function: makes the facets smooth and cuts friction as the heads of the ribs glide a little in breathing.",
+      "facts_in_text": [
+       "f.cart.heads_of_ribs.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Đầu sườn khớp với thân đốt sống ngực cùng số và thân đốt sống ở ngay trên.",
+      "en": "The head meets the body of the thoracic vertebra of the same number and the body of the vertebra above.",
+      "facts_in_text": [
+       "f.rib_6.head.two_vertebrae"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.heads_of_ribs.o",
+    "f.cart.heads_of_ribs.a"
+   ]
+  },
+  {
+   "id": "cart.tubercles_of_ribs",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp củ sườn",
+    "vi_alt": [],
+    "en": "articular cartilage of the tubercles of the ribs",
+    "vi_draft": true
+   },
+   "home": "thoracic_cage",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: mặt khớp của các củ sườn, nơi xương sườn tiếp khớp với mỏm ngang đốt sống ngực.",
+      "en": "Covers: the facets on the tubercles of the ribs, where the ribs meet the transverse processes of the thoracic vertebrae.",
+      "facts_in_text": [
+       "f.cart.tubercles_of_ribs.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm mặt khớp củ sườn trơn nhẵn, giảm ma sát khi củ sườn trượt nhẹ lúc thở.",
+      "en": "Function: makes the facets smooth and cuts friction as the tubercles of the ribs glide a little in breathing.",
+      "facts_in_text": [
+       "f.cart.tubercles_of_ribs.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Xương sườn XI và XII không có khớp với mỏm ngang nên không có lớp sụn này.",
+      "en": "The eleventh and twelfth ribs have no joint with a transverse process, so they have no such cartilage.",
+      "facts_in_text": [
+       "f.cart.tubercles_of_ribs.ribs_1_10"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.tubercles_of_ribs.o",
+    "f.cart.tubercles_of_ribs.a",
+    "f.cart.tubercles_of_ribs.ribs_1_10"
+   ]
+  },
+  {
+   "id": "cart.costal_notches",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp khuyết sườn xương ức",
+    "vi_alt": [],
+    "en": "articular cartilage of the costal notches of the sternum",
+    "vi_draft": true
+   },
+   "home": "thoracic_cage",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: các khuyết sườn ở hai bờ bên xương ức, nơi sụn sườn II đến VII tiếp khớp với xương ức.",
+      "en": "Covers: the costal notches on the side borders of the sternum, where costal cartilages 2 to 7 meet it.",
+      "facts_in_text": [
+       "f.cart.costal_notches.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm các khuyết sườn trơn nhẵn, giảm ma sát khi các sụn sườn trượt nhẹ lúc thở.",
+      "en": "Function: makes the notches smooth and cuts friction as the costal cartilages glide a little in breathing.",
+      "facts_in_text": [
+       "f.cart.costal_notches.a"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "vi": "Sụn sườn I nối với cán ức bằng một khớp sụn; sụn sườn II–VII khớp với xương ức bằng các khớp hoạt dịch nhỏ.",
+      "en": "The first cartilage joins the manubrium by a cartilaginous joint; cartilages 2 to 7 meet the sternum at small synovial joints.",
+      "facts_in_text": [
+       "f.costal_cartilages.sternocostal"
+      ]
+     }
+    ]
+   },
+   "facts": [
+    "f.cart.costal_notches.o",
+    "f.cart.costal_notches.a"
+   ]
+  },
+  {
+   "id": "cart.clavicular_notch",
+   "type": "ligament",
+   "names": {
+    "vi": "sụn khớp khuyết đòn",
+    "vi_alt": [],
+    "en": "articular cartilage of the clavicular notch",
+    "vi_draft": true
+   },
+   "home": "thoracic_cage",
+   "also": [],
+   "text": {
+    "core": [
+     {
+      "vi": "Che phủ: khuyết đòn ở góc trên cán ức, nơi cán ức tiếp khớp với đầu ức của xương đòn; một đĩa khớp nằm giữa hai xương.",
+      "en": "Covers: the clavicular notch at the upper corner of the manubrium, where it meets the sternal end of the clavicle; an articular disc lies between the two bones.",
+      "facts_in_text": [
+       "f.cart.clavicular_notch.o"
+      ]
+     },
+     {
+      "vi": "Chức năng: làm khuyết đòn trơn nhẵn, giảm ma sát khi xương đòn chuyển động theo vai.",
+      "en": "Function: makes the notch smooth and cuts friction as the clavicle moves with the shoulder.",
+      "facts_in_text": [
+       "f.cart.clavicular_notch.a"
+      ]
+     }
+    ],
+    "extra": []
+   },
+   "facts": [
+    "f.cart.clavicular_notch.o",
+    "f.cart.clavicular_notch.a"
+   ]
+  }
+ ]
+}

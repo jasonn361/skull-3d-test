@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "id": "skull_joint_cartilages",
+ "section": "skull_joint_cartilages",
+ "label": {
+  "vi": "Sụn khớp vùng đầu",
+  "en": "Joint cartilage of the skull"
+ },
+ "files": {
+  "tree": "tree.json",
+  "cards": "cards.json",
+  "facts": "facts.json",
+  "tips": "tips.json",
+  "questions": "questions.json",
+  "entities": "entities.json",
+  "relations": "relations.json"
+ },
+ "features": {
+  "relations": true
+ },
+ "models": {
+  "manifest": "models/skull_joint_cartilages/manifest.json",
+  "landmarks": "models/skull_joint_cartilages/landmarks.json",
+  "regions": "models/skull_joint_cartilages/landmark_regions.json"
+ },
+ "vi_draft": true
+}

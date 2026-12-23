@@ -9,6 +9,8 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
 - muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's; the Play
   row's own action words ("labels") and why it matters (content/muscle_roles.json); tests/motion_visible.mjs then
   checks in the app that every joint-moving muscle moves its bones;
+- nerves and vessels: tools/follow/check.py and tests/motion_width.mjs then check that each goes with the bones as a tube
+  that keeps its width;
 - the info block (person, 2026-12-18), as facts in content/<region>/facts.json ("about": the entity) that the card's
   text shows (facts_in_text), each with two agreeing sources (status "cross_checked") or marked "sources_differ"
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),
@@ -155,6 +157,14 @@ def main():
     # (2026-12-19, the person: "the fingers are clipping with each other") no bone runs into another while a muscle
     # plays (tools/motions/clip_check.py; a few minutes: NO_CLIP=1 skips it while working, never before a merge)
     import subprocess
+    # (2026-12-23) two quick ones: "Make ligament and cartilage different colors" (the person), and no class of the app with
+    # two methods of one name (two branches that both added one join without a clash, and one of the two is lost)
+    for test, row in [('tissue_colours', ('colours', 'cartilage and ligaments', ['colours that are easy to tell apart'])),
+                      ('one_name', ('js', 'the classes', ['a name of its own for every method']))]:
+        r = subprocess.run(['node', os.path.join(ROOT, f'tests/{test}.mjs')], capture_output=True, text=True)
+        if r.returncode:
+            print(r.stdout or r.stderr)
+            problems.append(row)
     # (2026-12-22) and several layers together play the same as each on its own (tools/motions/merge_check.py)
     checks = [('range', 'joint turns within range'), ('merge', 'the same Play in a view of several layers'), ('clip', 'no bone runs into another')]
     for name, what in checks[:-1] if os.environ.get('NO_CLIP') else checks:

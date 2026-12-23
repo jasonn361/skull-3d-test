@@ -1,0 +1,268 @@
+{
+ "version": 1,
+ "pack": "vertebral_column_joint_cartilages",
+ "about": "Joint cartilage of the vertebral column: tools/cartilage/build_content.py",
+ "entities": [
+  {
+   "id": "cart.dens",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp răng đốt trục",
+    "vi_alt": [],
+    "en": "articular cartilage of the dens"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.facet_for_dens",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp hố răng đốt đội",
+    "vi_alt": [],
+    "en": "articular cartilage of the facet for the dens"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.superior_articular_surface_of_atlas",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của hố khớp trên đốt đội",
+    "vi_alt": [],
+    "en": "articular cartilage of the superior articular surface of the atlas"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.lateral_atlanto_axial",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của khớp đội – trục bên",
+    "vi_alt": [],
+    "en": "articular cartilage of the lateral atlanto-axial joint"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.zygapophysial",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp của các khớp giữa các mỏm khớp",
+    "vi_alt": [],
+    "en": "articular cartilage of the zygapophysial joints"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.costal_facets",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp hố sườn thân đốt sống ngực",
+    "vi_alt": [],
+    "en": "articular cartilage of the costal facets of the thoracic vertebral bodies"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "cart.transverse_costal_facets",
+   "layer": "bone",
+   "names": {
+    "vi": "sụn khớp hố sườn ngang",
+    "vi_alt": [],
+    "en": "articular cartilage of the transverse costal facets"
+   },
+   "vi_status": "draft"
+  },
+  {
+   "id": "lgg.atlanto_axial_lateral",
+   "layer": "bone",
+   "names": {
+    "vi": "khớp đội – trục bên",
+    "vi_alt": [],
+    "en": "lateral atlanto-axial joint"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt trục",
+    "en": "axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "atlas",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt đội",
+    "en": "atlas"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "axis.inferior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "axis",
+   "names": {
+    "vi": "mỏm khớp dưới đốt trục",
+    "en": "inferior articular process of the axis"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.superior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "mỏm khớp trên đốt sống cổ",
+    "en": "superior articular process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống cổ IV",
+    "en": "C4 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_c4.inferior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_c4",
+   "names": {
+    "vi": "mỏm khớp dưới đốt sống cổ",
+    "en": "inferior articular process of a cervical vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.superior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm khớp trên đốt sống ngực",
+    "en": "superior articular process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống ngực VIII",
+    "en": "T8 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.inferior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "mỏm khớp dưới đốt sống ngực",
+    "en": "inferior articular process of a thoracic vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.superior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm khớp trên đốt sống thắt lưng",
+    "en": "superior articular process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "đốt sống thắt lưng III",
+    "en": "L3 vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_l3.inferior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_l3",
+   "names": {
+    "vi": "mỏm khớp dưới đốt sống thắt lưng",
+    "en": "inferior articular process of a lumbar vertebra"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum.superior_articular_process",
+   "layer": "bone",
+   "external": true,
+   "part": "sacrum",
+   "names": {
+    "vi": "mỏm khớp trên xương cùng",
+    "en": "superior articular process of the sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "sacrum",
+   "layer": "bone",
+   "external": true,
+   "names": {
+    "vi": "xương cùng",
+    "en": "sacrum"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.superior_costal_facet",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "hố sườn trên",
+    "en": "superior costal facet"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.inferior_costal_facet",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "hố sườn dưới",
+    "en": "inferior costal facet"
+   },
+   "vi_status": "checked"
+  },
+  {
+   "id": "vertebra_t8.transverse_costal_facet",
+   "layer": "bone",
+   "external": true,
+   "part": "vertebra_t8",
+   "names": {
+    "vi": "hố sườn ngang",
+    "en": "transverse costal facet"
+   },
+   "vi_status": "checked"
+  }
+ ]
+}

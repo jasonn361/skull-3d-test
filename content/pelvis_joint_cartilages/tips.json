@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "about": "memory tips made from the checked facts (tools/cartilage/data_joints_pelvis.py); \"checked\": the sources looked at where none was found",
+ "parts": {},
+ "checked": {
+  "cart.auricular_surface_of_sacrum": [
+   "tma-synovial-joint",
+   "tma-sacroiliac-joint",
+   "wp-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "wp-pubic-symphysis",
+   "becker-2010-pubic-symphysis",
+   "tyh-dai-cuong-khop"
+  ],
+  "cart.auricular_surface_of_hip_bone": [
+   "tma-synovial-joint",
+   "tma-sacroiliac-joint",
+   "wp-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "wp-pubic-symphysis",
+   "becker-2010-pubic-symphysis",
+   "tyh-dai-cuong-khop"
+  ],
+  "cart.symphysial_surface": [
+   "tma-synovial-joint",
+   "tma-sacroiliac-joint",
+   "wp-sacroiliac-joint",
+   "kh-sacroiliac-joint",
+   "wp-pubic-symphysis",
+   "becker-2010-pubic-symphysis",
+   "tyh-dai-cuong-khop"
+  ]
+ }
+}

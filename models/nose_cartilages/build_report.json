@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend, nasal cartilages (CC BY-SA 4.0)",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/nose_cartilages/cartilages_low.glb",
+   "triangles": 1194,
+   "vertices": 604,
+   "bytes": 50480,
+   "bbox": {
+    "min": [
+     -0.014829,
+     1.548088,
+     0.073501
+    ],
+    "max": [
+     0.014829,
+     1.586742,
+     0.115767
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/nose_cartilages/cartilages_medium.glb",
+   "triangles": 1742,
+   "vertices": 878,
+   "bytes": 70220,
+   "bbox": {
+    "min": [
+     -0.014849,
+     1.548133,
+     0.073501
+    ],
+    "max": [
+     0.014849,
+     1.586742,
+     0.115767
+    ]
+   }
+  },
+  "full": {
+   "file": "models/nose_cartilages/cartilages_full.glb",
+   "triangles": 1742,
+   "vertices": 878,
+   "bytes": 70220,
+   "bbox": {
+    "min": [
+     -0.014849,
+     1.548133,
+     0.073501
+    ],
+    "max": [
+     0.014849,
+     1.586742,
+     0.115767
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "nose.septal_cartilage",
+   "source_objects": [
+    "Nasal septal cartilage"
+   ],
+   "triangles": {
+    "low": 328,
+    "medium": 360,
+    "full": 360
+   },
+   "vertices": {
+    "low": 166,
+    "medium": 182,
+    "full": 182
+   },
+   "bbox": {
+    "min": [
+     -0.002501,
+     1.551067,
+     0.073501
+    ],
+    "max": [
+     0.002423,
+     1.585455,
+     0.115767
+    ]
+   },
+   "center": [
+    -0.000039,
+    1.568261,
+    0.094634
+   ]
+  },
+  {
+   "id": "nose.lateral_cartilage_r",
+   "source_objects": [
+    "Lateral process of nasal septal cartilage.r"
+   ],
+   "triangles": {
+    "low": 235,
+    "medium": 347,
+    "full": 347
+   },
+   "vertices": {
+    "low": 118,
+    "medium": 174,
+    "full": 174
+   },
+   "bbox": {
+    "min": [
+     -0.013153,
+     1.553763,
+     0.082084
+    ],
+    "max": [
+     0.000012,
+     1.586742,
+     0.115658
+    ]
+   },
+   "center": [
+    -0.00657,
+    1.570252,
+    0.098871
+   ]
+  },
+  {
+   "id": "nose.lateral_cartilage_l",
+   "source_objects": [
+    "Lateral process of nasal septal cartilage.l"
+   ],
+   "triangles": {
+    "low": 235,
+    "medium": 347,
+    "full": 347
+   },
+   "vertices": {
+    "low": 118,
+    "medium": 174,
+    "full": 174
+   },
+   "bbox": {
+    "min": [
+     -0.000012,
+     1.553763,
+     0.082084
+    ],
+    "max": [
+     0.013153,
+     1.586742,
+     0.115658
+    ]
+   },
+   "center": [
+    0.00657,
+    1.570252,
+    0.098871
+   ]
+  },
+  {
+   "id": "nose.major_alar_cartilage_r",
+   "source_objects": [
+    "Major alar cartilage.r"
+   ],
+   "triangles": {
+    "low": 198,
+    "medium": 344,
+    "full": 344
+   },
+   "vertices": {
+    "low": 101,
+    "medium": 174,
+    "full": 174
+   },
+   "bbox": {
+    "min": [
+     -0.014849,
+     1.548133,
+     0.087037
+    ],
+    "max": [
+     -0.00007,
+     1.562316,
+     0.114413
+    ]
+   },
+   "center": [
+    -0.00746,
+    1.555224,
+    0.100725
+   ]
+  },
+  {
+   "id": "nose.major_alar_cartilage_l",
+   "source_objects": [
+    "Major alar cartilage.l"
+   ],
+   "triangles": {
+    "low": 198,
+    "medium": 344,
+    "full": 344
+   },
+   "vertices": {
+    "low": 101,
+    "medium": 174,
+    "full": 174
+   },
+   "bbox": {
+    "min": [
+     0.00007,
+     1.548133,
+     0.087037
+    ],
+    "max": [
+     0.014849,
+     1.562316,
+     0.114413
+    ]
+   },
+   "center": [
+    0.00746,
+    1.555224,
+    0.100725
+   ]
+  }
+ ]
+}

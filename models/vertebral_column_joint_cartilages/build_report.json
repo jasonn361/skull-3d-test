@@ -1,0 +1,560 @@
+{
+ "version": 1,
+ "units": "m",
+ "up": "Y",
+ "orientation": {
+  "anterior": "+Z",
+  "superior": "+Y",
+  "right": "-X"
+ },
+ "source": "Z-Anatomy Startup.blend: the faces of each bone that carry its \"Cartilage\" material (CC BY-SA 4.0), and where it marks none the surface that faces the neighbouring bone's; the shell on them is made by tools/cartilage/articular.py",
+ "vertex_data": {
+  "POSITION": "vec3 f32",
+  "NORMAL": "vec3 f32 smooth",
+  "COLOR_0": "vec4 u16 normalized, grey AO of the part alone (reach 40 mm), 0.2..1",
+  "_SNORMAL": "vec3 f32, normals averaged over 10 mm on the same part",
+  "_AUX": "vec4 f32: x fine AO vs all parts of the file + bones (reach 10 mm), y 1, z 1, w fine AO of the part alone"
+ },
+ "levels": {
+  "low": {
+   "file": "models/vertebral_column_joint_cartilages/cartilages_low.glb",
+   "triangles": 4730,
+   "vertices": 2643,
+   "bytes": 203244,
+   "bbox": {
+    "min": [
+     -0.0374,
+     0.962621,
+     -0.086381
+    ],
+    "max": [
+     0.0374,
+     1.552554,
+     -0.001552
+    ]
+   }
+  },
+  "medium": {
+   "file": "models/vertebral_column_joint_cartilages/cartilages_medium.glb",
+   "triangles": 24108,
+   "vertices": 12380,
+   "bytes": 903856,
+   "bbox": {
+    "min": [
+     -0.037614,
+     0.963193,
+     -0.086366
+    ],
+    "max": [
+     0.037614,
+     1.552756,
+     -0.001563
+    ]
+   }
+  },
+  "full": {
+   "file": "models/vertebral_column_joint_cartilages/cartilages_full.glb",
+   "triangles": 37676,
+   "vertices": 19164,
+   "bytes": 1392348,
+   "bbox": {
+    "min": [
+     -0.037492,
+     0.963012,
+     -0.086878
+    ],
+    "max": [
+     0.037492,
+     1.552668,
+     -0.001536
+    ]
+   }
+  }
+ },
+ "parts": [
+  {
+   "id": "cart.dens",
+   "source_objects": [
+    "axis"
+   ],
+   "triangles": {
+    "low": 92,
+    "medium": 286,
+    "full": 464
+   },
+   "vertices": {
+    "low": 50,
+    "medium": 147,
+    "full": 236
+   },
+   "bbox": {
+    "min": [
+     -0.003621,
+     1.536363,
+     -0.016249
+    ],
+    "max": [
+     0.003758,
+     1.54755,
+     -0.001996
+    ]
+   },
+   "center": [
+    0.000069,
+    1.541957,
+    -0.009123
+   ]
+  },
+  {
+   "id": "cart.facet_for_dens",
+   "source_objects": [
+    "atlas"
+   ],
+   "triangles": {
+    "low": 38,
+    "medium": 122,
+    "full": 324
+   },
+   "vertices": {
+    "low": 21,
+    "medium": 63,
+    "full": 164
+   },
+   "bbox": {
+    "min": [
+     -0.004373,
+     1.537114,
+     -0.003529
+    ],
+    "max": [
+     0.004381,
+     1.546467,
+     -0.001536
+    ]
+   },
+   "center": [
+    0.000004,
+    1.54179,
+    -0.002532
+   ]
+  },
+  {
+   "id": "cart.superior_articular_surface_of_atlas_r",
+   "source_objects": [
+    "atlas"
+   ],
+   "triangles": {
+    "low": 54,
+    "medium": 186,
+    "full": 322
+   },
+   "vertices": {
+    "low": 29,
+    "medium": 95,
+    "full": 163
+   },
+   "bbox": {
+    "min": [
+     -0.023732,
+     1.54651,
+     -0.023035
+    ],
+    "max": [
+     -0.01176,
+     1.55166,
+     -0.005783
+    ]
+   },
+   "center": [
+    -0.017746,
+    1.549085,
+    -0.014409
+   ]
+  },
+  {
+   "id": "cart.lateral_atlanto_axial_r",
+   "source_objects": [
+    "atlas",
+    "axis"
+   ],
+   "triangles": {
+    "low": 90,
+    "medium": 450,
+    "full": 666
+   },
+   "vertices": {
+    "low": 49,
+    "medium": 229,
+    "full": 337
+   },
+   "bbox": {
+    "min": [
+     -0.024168,
+     1.531451,
+     -0.021328
+    ],
+    "max": [
+     -0.008018,
+     1.539604,
+     -0.002833
+    ]
+   },
+   "center": [
+    -0.016093,
+    1.535527,
+    -0.01208
+   ]
+  },
+  {
+   "id": "cart.zygapophysial_r",
+   "source_objects": [
+    "axis",
+    "sacrum",
+    "vertebra_c3",
+    "vertebra_c4",
+    "vertebra_c5",
+    "vertebra_c6",
+    "vertebra_c7",
+    "vertebra_l1",
+    "vertebra_l2",
+    "vertebra_l3",
+    "vertebra_l4",
+    "vertebra_l5",
+    "vertebra_t1",
+    "vertebra_t10",
+    "vertebra_t11",
+    "vertebra_t12",
+    "vertebra_t2",
+    "vertebra_t3",
+    "vertebra_t4",
+    "vertebra_t5",
+    "vertebra_t6",
+    "vertebra_t7",
+    "vertebra_t8",
+    "vertebra_t9"
+   ],
+   "triangles": {
+    "low": 1736,
+    "medium": 6888,
+    "full": 11430
+   },
+   "vertices": {
+    "low": 966,
+    "medium": 3536,
+    "full": 5807
+   },
+   "bbox": {
+    "min": [
+     -0.028267,
+     0.963012,
+     -0.0805
+    ],
+    "max": [
+     -0.005672,
+     1.522356,
+     -0.015532
+    ]
+   },
+   "center": [
+    -0.016969,
+    1.242684,
+    -0.048016
+   ]
+  },
+  {
+   "id": "cart.costal_facets_r",
+   "source_objects": [
+    "vertebra_t1",
+    "vertebra_t10",
+    "vertebra_t11",
+    "vertebra_t12",
+    "vertebra_t2",
+    "vertebra_t3",
+    "vertebra_t4",
+    "vertebra_t5",
+    "vertebra_t6",
+    "vertebra_t7",
+    "vertebra_t8",
+    "vertebra_t9"
+   ],
+   "triangles": {
+    "low": 218,
+    "medium": 2964,
+    "full": 4272
+   },
+   "vertices": {
+    "low": 121,
+    "medium": 1524,
+    "full": 2178
+   },
+   "bbox": {
+    "min": [
+     -0.022595,
+     1.141219,
+     -0.068158
+    ],
+    "max": [
+     -0.011702,
+     1.439396,
+     -0.019287
+    ]
+   },
+   "center": [
+    -0.017148,
+    1.290308,
+    -0.043723
+   ]
+  },
+  {
+   "id": "cart.transverse_costal_facets_r",
+   "source_objects": [
+    "vertebra_t1",
+    "vertebra_t10",
+    "vertebra_t2",
+    "vertebra_t3",
+    "vertebra_t4",
+    "vertebra_t5",
+    "vertebra_t6",
+    "vertebra_t7",
+    "vertebra_t8",
+    "vertebra_t9"
+   ],
+   "triangles": {
+    "low": 198,
+    "medium": 1396,
+    "full": 1756
+   },
+   "vertices": {
+    "low": 117,
+    "medium": 718,
+    "full": 898
+   },
+   "bbox": {
+    "min": [
+     -0.037492,
+     1.209893,
+     -0.086878
+    ],
+    "max": [
+     -0.023512,
+     1.448062,
+     -0.033117
+    ]
+   },
+   "center": [
+    -0.030502,
+    1.328978,
+    -0.059998
+   ]
+  },
+  {
+   "id": "cart.superior_articular_surface_of_atlas_l",
+   "source_objects": [
+    "atlas"
+   ],
+   "triangles": {
+    "low": 48,
+    "medium": 174,
+    "full": 378
+   },
+   "vertices": {
+    "low": 26,
+    "medium": 89,
+    "full": 191
+   },
+   "bbox": {
+    "min": [
+     0.011812,
+     1.546651,
+     -0.022906
+    ],
+    "max": [
+     0.023663,
+     1.552668,
+     -0.005087
+    ]
+   },
+   "center": [
+    0.017737,
+    1.549659,
+    -0.013997
+   ]
+  },
+  {
+   "id": "cart.lateral_atlanto_axial_l",
+   "source_objects": [
+    "atlas",
+    "axis"
+   ],
+   "triangles": {
+    "low": 90,
+    "medium": 446,
+    "full": 708
+   },
+   "vertices": {
+    "low": 49,
+    "medium": 227,
+    "full": 358
+   },
+   "bbox": {
+    "min": [
+     0.008049,
+     1.531451,
+     -0.021328
+    ],
+    "max": [
+     0.024161,
+     1.540135,
+     -0.002833
+    ]
+   },
+   "center": [
+    0.016105,
+    1.535793,
+    -0.01208
+   ]
+  },
+  {
+   "id": "cart.zygapophysial_l",
+   "source_objects": [
+    "axis",
+    "sacrum",
+    "vertebra_c3",
+    "vertebra_c4",
+    "vertebra_c5",
+    "vertebra_c6",
+    "vertebra_c7",
+    "vertebra_l1",
+    "vertebra_l2",
+    "vertebra_l3",
+    "vertebra_l4",
+    "vertebra_l5",
+    "vertebra_t1",
+    "vertebra_t10",
+    "vertebra_t11",
+    "vertebra_t12",
+    "vertebra_t2",
+    "vertebra_t3",
+    "vertebra_t4",
+    "vertebra_t5",
+    "vertebra_t6",
+    "vertebra_t7",
+    "vertebra_t8",
+    "vertebra_t9"
+   ],
+   "triangles": {
+    "low": 1730,
+    "medium": 6816,
+    "full": 11444
+   },
+   "vertices": {
+    "low": 965,
+    "medium": 3500,
+    "full": 5814
+   },
+   "bbox": {
+    "min": [
+     0.005672,
+     0.963034,
+     -0.0805
+    ],
+    "max": [
+     0.028267,
+     1.522356,
+     -0.015532
+    ]
+   },
+   "center": [
+    0.016969,
+    1.242695,
+    -0.048016
+   ]
+  },
+  {
+   "id": "cart.costal_facets_l",
+   "source_objects": [
+    "vertebra_t1",
+    "vertebra_t10",
+    "vertebra_t11",
+    "vertebra_t12",
+    "vertebra_t2",
+    "vertebra_t3",
+    "vertebra_t4",
+    "vertebra_t5",
+    "vertebra_t6",
+    "vertebra_t7",
+    "vertebra_t8",
+    "vertebra_t9"
+   ],
+   "triangles": {
+    "low": 238,
+    "medium": 2954,
+    "full": 4232
+   },
+   "vertices": {
+    "low": 133,
+    "medium": 1519,
+    "full": 2158
+   },
+   "bbox": {
+    "min": [
+     0.011265,
+     1.141219,
+     -0.068158
+    ],
+    "max": [
+     0.022595,
+     1.439396,
+     -0.019287
+    ]
+   },
+   "center": [
+    0.01693,
+    1.290308,
+    -0.043723
+   ]
+  },
+  {
+   "id": "cart.transverse_costal_facets_l",
+   "source_objects": [
+    "vertebra_t1",
+    "vertebra_t10",
+    "vertebra_t2",
+    "vertebra_t3",
+    "vertebra_t4",
+    "vertebra_t5",
+    "vertebra_t6",
+    "vertebra_t7",
+    "vertebra_t8",
+    "vertebra_t9"
+   ],
+   "triangles": {
+    "low": 198,
+    "medium": 1426,
+    "full": 1680
+   },
+   "vertices": {
+    "low": 117,
+    "medium": 733,
+    "full": 860
+   },
+   "bbox": {
+    "min": [
+     0.023512,
+     1.20979,
+     -0.086878
+    ],
+    "max": [
+     0.037492,
+     1.448062,
+     -0.033053
+    ]
+   },
+   "center": [
+    0.030502,
+    1.328926,
+    -0.059965
+   ]
+  }
+ ]
+}

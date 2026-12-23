@@ -1,0 +1,54 @@
+{
+ "version": 2,
+ "section": {
+  "id": "pelvis_joint_cartilages"
+ },
+ "label": {
+  "vi": "Sụn khớp khung chậu",
+  "en": "Joint cartilage of the pelvis"
+ },
+ "nodes": [
+  {
+   "kind": "region",
+   "id": "lg_pelvis",
+   "label": {
+    "vi": "Khung chậu",
+    "en": "Pelvis"
+   },
+   "children": [
+    {
+     "kind": "layer",
+     "layer": "ligament",
+     "join": true,
+     "children": [
+      {
+       "kind": "group",
+       "id": "lgg_sacroiliac",
+       "label": {
+        "vi": "Khớp cùng chậu",
+        "en": "Sacroiliac joint"
+       },
+       "join": true,
+       "children": [
+        "cart.auricular_surface_of_sacrum",
+        "cart.auricular_surface_of_hip_bone"
+       ]
+      },
+      {
+       "kind": "group",
+       "id": "lgg_pubic_symphysis",
+       "label": {
+        "vi": "Khớp mu",
+        "en": "Pubic symphysis"
+       },
+       "join": true,
+       "children": [
+        "cart.symphysial_surface"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
