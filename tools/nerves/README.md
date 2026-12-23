@@ -30,6 +30,9 @@ Rebuild (leg):
     python3 tools/soft_questions/build.py lower_limb_nerves
     python3 tools/layer_check.py
 
+Then, always, tools/follow (its README has the commands): it writes the middle lines, by which the nerves go with the bones
+when a joint moves, into the new models (tools/follow/check.py must end FOLLOW: PASS).
+
 When only the courses change (same parts, names and cards), `build_content.py leg --manifest` instead of the full
 build_content.py writes the manifest alone: the cards have been edited by other tools since they were first written.
 

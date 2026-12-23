@@ -8,6 +8,8 @@ vessel, organ: registry status "member" with "layer_of"), each of its parts must
 - muscles: an action to play (the region's motions file, js/muscle_motion.js), a tendon by its muscle's; the Play
   row's own action words ("labels") and why it matters (content/muscle_roles.json); tests/motion_visible.mjs then
   checks in the app that every joint-moving muscle moves its bones;
+- nerves and vessels: tools/follow/check.py and tests/motion_width.mjs then check that each goes with the bones as a tube
+  that keeps its width;
 - the info block (person, 2026-12-18), as facts in content/<region>/facts.json ("about": the entity) that the card's
   text shows (facts_in_text), each with two agreeing sources (status "cross_checked") or marked "sources_differ"
   (then hidden, as every disputed fact): muscle = origin + insertion (kind "attachment", relation "origin"/"insertion"),

@@ -9,22 +9,29 @@
 // The turns are blended as dual quaternions: a point half way round a joint stays as far from it as it was, where a plain mean
 // of the turned places would draw it in (at a knee bent by 120 degrees to half of that).
 
+import { Hose, takeTube, mirrorTube } from './follow_tube.js';
+
 const EPS = 1e-9;
 
 export const ownShares = ( part ) => part?.mesh?.geometry?.userData.follow || null;
 
 // from the loaded attributes (g.userData.follow: the bones' ids, as GLTFLoader leaves the primitive's extras)
 export function takeShares( g ) {
-  const i = g.getAttribute( '_follow_i' ), w = g.getAttribute( '_follow_w' ), bones = g.userData.follow;
+  const i = g.getAttribute( '_follow_i' ), w = g.getAttribute( '_follow_w' ), at = g.getAttribute( '_follow_at' ), bones = g.userData.follow;
   if ( i ) g.deleteAttribute( '_follow_i' );
   if ( w ) g.deleteAttribute( '_follow_w' );
-  if ( i && w && Array.isArray( bones ) ) g.userData.follow = { bones, i: i.array, w: w.array };
+  if ( at ) g.deleteAttribute( '_follow_at' );
+  // (a nerve or a vessel brings its middle lines instead, with the shares on them: it moves as a hose, js/follow_tube.js)
+  const tube = Array.isArray( bones ) ? takeTube( g.userData.tube, at?.array ) : null;
+  delete g.userData.tube;
+  if ( tube ) g.userData.follow = { bones, tube };
+  else if ( i && w && Array.isArray( bones ) ) g.userData.follow = { bones, i: i.array, w: w.array };
   else delete g.userData.follow;
 }
 
 // the same for the mirror image of a part: its bones are those of the other side
 export function mirrorShares( f ) {
-  return { ...f, bones: f.bones.map( ( b ) => b.replace( /_([rl])$/, ( m, s ) => ( s === 'r' ? '_l' : '_r' ) ) ) };
+  return { ...f, bones: f.bones.map( ( b ) => b.replace( /_([rl])$/, ( m, s ) => ( s === 'r' ? '_l' : '_r' ) ) ), ...( f.tube ? { tube: mirrorTube( f.tube ) } : null ) };
 }
 
 const alike = ( A, B ) => {
@@ -57,7 +64,7 @@ function dual( M, q, o ) {
 export function ownTurns( f, turnOf ) {
   const turns = f.bones.map( ( b ) => turnOf( b ) || null );
   if ( turns.every( ( M ) => alike( M, turns[ 0 ] ) ) ) return { M: alike( turns[ 0 ], null ) ? null : turns[ 0 ], own: null };
-  return { M: null, own: new Blend( f, turns ) };
+  return { M: null, own: f.tube ? new Hose( f, turns, dual ) : new Blend( f, turns ) };
 }
 
 class Blend {

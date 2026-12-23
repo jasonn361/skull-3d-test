@@ -33,6 +33,10 @@ Rebuild (leg):
     python3 tools/relations/names.py && node tools/relations/across.mjs    # the rows on the cards of other packs and regions
     python3 tools/layer_check.py && node tools/relations/check.mjs
 
+Then, always, tools/follow (its README has the commands): how the lines go with the bones when a joint moves. A model that
+was built again has no middle lines, and its nerves and vessels swell and sag in every Play until shares.py has written
+them (tools/follow/check.py must end FOLLOW: PASS). The leg's nerves and vessels are worked out together.
+
 Files:
 - leg.py: which source objects make each part (pieces "Obj#0,1", "Obj#0<Other", "Obj#0>Other", "a+b", "built:<id>").
 - routes_leg.py: the course of every vessel that the source has in another layer than the books: way points read off cross
