@@ -1842,7 +1842,8 @@ function buildTree( data ) {
       } } );
   }
   const saved = state.open[ checked.section ];
-  tree.build( checked, Array.isArray( saved ) ? saved.slice() : [] );
+  // (a cut view has one heading over all: it starts open, so that those under it are seen at once)
+  tree.build( checked, Array.isArray( saved ) ? saved.slice() : section.cutOf ? checked.nodes.map( ( n ) => n.id ) : [] );
   treeBuilds ++;
   // the layer headings' names: asked for only when a region shows two layers or more
   if ( treeLayers === null && [ ...tree.groups.values() ].some( ( g ) => g.node.kind === 'layer' ) ) loadLayers();
