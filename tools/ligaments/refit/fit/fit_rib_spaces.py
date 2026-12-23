@@ -317,7 +317,9 @@ def again(S, B, n, old, muscle, bones, into, clear, cover=(), under=None, join=N
             if len(t):
                 q[1] = min(q[1], t[t[:, 1] < t[:, 1].min() + 6, 0].min() + 2)
         line = UnivariateSpline(rim_[:, 2], rim_[:, 0], k=min(3, len(rim_) - 1), s=0.2 * len(rim_))
-        edge = lambda q: line(np.clip(q, rim_[0, 2], rim_[-1, 2]))
+        half = rim_[rim_[:, 2] > (rim_[0, 2] + rim_[-1, 2]) / 2]
+        corner = half[(line(half[:, 2]) * turn).argmax(), 2]  # (the height of its upper outer corner; it is rounded off above it)
+        edge = lambda q: line(np.clip(q, rim_[0, 2], corner))  # (from that corner the piece goes straight up: round the corner it stood over the ligament's top as a tongue)
     else:
         edge = lambda q: np.full(np.shape(q), a0.max() + 1)
     # the wall laid flat: mm along it at half height
@@ -423,7 +425,8 @@ def again(S, B, n, old, muscle, bones, into, clear, cover=(), under=None, join=N
     for b, o in ((up, 1), (low, -1)):  # (a section ends where it first stands in its bone; where it only comes near it, at the nearest place, at most 2 mm past the bone's edge)
         y = np.linspace(np.interp(a, A[use], mid[use]), np.interp(a, A[use], b.mean(1)[use]), 48)
         d = bones(place(np.tile(x, 48), y.ravel())).reshape(y.shape)
-        i, lip = np.arange(len(x)), np.interp(a, A[use], (up[:, 0] if o > 0 else low[:, 1])[use]) + 2 * o
+        past = np.where(x < w(rim_[:, 0]).max() + 3, 0.2, 2) if join and o < 0 else 2  # (beside the costotransverse ligament not past it: a tip of the sheet stood out below the ligament)
+        i, lip = np.arange(len(x)), np.interp(a, A[use], (up[:, 0] if o > 0 else low[:, 1])[use]) + past * o
         q = np.where(d.min(0) > -into, o * np.fmin(o * y[d.argmin(0), i], o * lip), y[(d <= -into).argmax(0), i] + 0.4 * o)
         stop.append(ndimage.median_filter(q, 5))
 
