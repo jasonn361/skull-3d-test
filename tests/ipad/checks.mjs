@@ -1025,11 +1025,9 @@ export const CHECKS = [
         await say( 'Không tải được dữ liệu của vùng này.', 'Thử lại' ); await read( 'a message with a button', '#notice', 2 );
         await say( 'Ghi chú này chưa lưu được.', '✕', 'notice-x' ); await read( 'a message with a close button', '#notice' );
         await p.evaluate( async () => { const u = await import( './js/ui.js' ); u.notice( '', 1 ); } );
-        await p.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
-        await p.evaluate( () => window.skullApp.update.check() );
+        await L.newVersion( p );
         await read( 'the new version message', '#update-banner', 2 );
         await t.shot( look + '-new-version', p );
-        await p.unroute( '**/index.html' );
         await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
         told( 'the first hint, messages and the new version message' );
 

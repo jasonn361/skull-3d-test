@@ -16,12 +16,13 @@ import { t, getLang } from './i18n.js';
 const EVERY_MS = 10 * 60 * 1000;
 const CSS = `
 #update-banner { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--bar-b, 62px) + 10px);
-  z-index: 17; display: flex; align-items: center; gap: 10px; max-width: min(520px, calc(100% - 24px));
+  /* (max-content: a box put at 50% is else half the window wide at most, and on a phone the words stood in four lines) */
+  z-index: 17; display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(520px, calc(100% - 24px));
   padding: 4px 4px 4px 16px; border-radius: 999px; background: rgba(24, 29, 39, 0.97); color: #E9EDF3;
   box-shadow: 0 6px 24px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 15px; }
 #update-banner[hidden] { display: none; }
 #update-banner .ub-text { line-height: 1.3; }
-#update-banner button { min-height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-weight: 600;
+#update-banner button { flex: none; white-space: nowrap; min-height: 40px; min-width: 44px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-weight: 600;
   cursor: pointer; background: #E9EDF3; color: #151A22; }
 #update-banner button.ub-x { background: transparent; color: inherit; padding: 0 12px; opacity: 0.8; }
 html.np-open #update-banner { display: none; }

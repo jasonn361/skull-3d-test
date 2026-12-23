@@ -139,6 +139,12 @@ export async function setLanguage( page, lang ) {
   await page.locator( '#lang-seg button[data-lang="' + lang + '"]' ).tap(); await page.waitForTimeout( 1500 );
 }
 
+// the message that a newer version is live (js/update_check.js): the page is told of one
+export async function newVersion( page ) {
+  await page.route( '**/index.html', async ( route ) => { const r = await route.fetch(); await route.fulfill( { response: r, body: ( await r.text() ).replace( /(<meta\s+name="app-version"\s+content=")[^"]*/, '$1999.0.0' ) } ); } );
+  await page.evaluate( () => window.skullApp.update.check() );
+  await page.unroute( '**/index.html' );
+}
 // The review, shut: its X steps back one place at a time (the answers of a test, then the dashboard, then the page)
 export async function closeReview( page ) {
   for ( let i = 0; i < 4 && await page.evaluate( () => ! document.getElementById( 'review-panel' )?.hidden ); i ++ ) {

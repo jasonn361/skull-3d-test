@@ -413,6 +413,11 @@ export const LAYOUT_CHECKS = [
         const go = async ( name, fn ) => { try { await fn(); await scan( p, name ); } catch ( e ) { found.push( name + ': could not get there (' + String( e.message ).split( '\n' )[ 0 ].slice( 0, 120 ) + ')' ); } };
         await scan( p, 'card' );
         for ( const x of [ 'landmarks', 'relations', 'notes' ] ) await go( 'card ' + x, () => click( p, '#card-tab-' + x ) );
+        // (the message that a newer version is live: its words and its buttons on one line each, on a phone too)
+        await go( 'new version', async () => { await p.waitForFunction( () => !! window.skullApp.update ); await L.newVersion( p );
+          const n = await p.$$eval( '#update-banner > *', ( es ) => es.map( ( e ) => { const r = document.createRange(); r.selectNodeContents( e ); return new Set( [ ...r.getClientRects() ].map( ( c ) => Math.round( c.top ) ) ).size; } ) );
+          if ( n.length !== 3 || n.some( ( k ) => k !== 1 ) ) found.push( 'new version: the message, its button and its X take ' + n.join( ', ' ) + ' lines' ); } );
+        await p.locator( '#update-banner .ub-x' ).tap().catch( () => {} );
         await go( 'display', () => click( p, '#btn-display' ) ); await p.keyboard.press( 'Escape' );
         if ( await L.visible( p, '#btn-lang' ) ) { await go( 'languages', () => click( p, '#btn-lang' ) ); await p.keyboard.press( 'Escape' ); }
         if ( await L.visible( p, '#btn-layers' ) ) { await go( 'layers', () => click( p, '#btn-layers' ) ); await p.keyboard.press( 'Escape' ); }
