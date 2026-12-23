@@ -9,7 +9,7 @@
 //   PART=1/3  every third of them, starting with the first: three can run at once
 // Last lines: the sum over all of them, to hold against the live site's, and "MOTION THROUGH: PASS|FAIL".
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
-import { noDraw, share } from './motion_opts.mjs';
+import { noDraw, share, byEngine } from './motion_opts.mjs';
 const url = new URL(process.argv[2]), only = process.argv.slice(3), MOST = +(process.env.MOST || 2.5), JOINTS = !!process.env.JOINTS, OFF = (process.env.OFF || '').split(',').filter(Boolean);
 url.searchParams.set('level', 'full');
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 810 } });
@@ -17,7 +17,7 @@ await p.addInitScript(() => localStorage.setItem('install_hint', JSON.stringify(
 let errs = 0; p.on('pageerror', e => { errs++; console.log('ERR', e.message); });
 // (the worked-out shapes some movements have come as a file of their own, js/muscle_drape.js: how many are on their way)
 let shapes = 0; const shape = (d) => (r) => { if (r.url().includes('/content/drape/')) shapes += d; }; p.on('request', shape(1)); p.on('requestfinished', shape(-1)); p.on('requestfailed', shape(-1));
-await p.goto(url.href); await p.waitForFunction(() => window.skullApp?.joints && window.skullApp.viewer?.level && [...window.skullApp.viewer.parts.keys()].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
+await p.goto(byEngine(url.href)); await p.waitForFunction(() => window.skullApp?.joints && window.skullApp.viewer?.level && [...window.skullApp.viewer.parts.keys()].some(k => k.startsWith('muscle.')), null, { timeout: 240000 });
 await p.waitForTimeout(3000);
 const all = await p.evaluate(async ([JOINTS, OFF]) => {
   const THREE = await import('three'), app = window.skullApp, v = app.viewer, R = v.renderer, draw = R.render.bind(R), wait = (ms) => new Promise(r => setTimeout(r, ms));

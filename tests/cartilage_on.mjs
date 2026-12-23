@@ -10,6 +10,7 @@
 // which bone that is on a part that lies on several), and back as they were afterwards.
 // Run it for every view with such parts before asking for a merge.
 // The long views in parts side by side: PART=1/3 ... PART=3/3 takes every third movement, LEVELS=full,medium only those levels.
+import { byEngine } from './motion_opts.mjs';
 import { createRequire } from 'node:module'; const { chromium } = createRequire( import.meta.url )( 'playwright' );
 const url = process.argv[ 2 ];
 const [ share, shares ] = ( process.env.PART || '1/1' ).split( '/' ).map( Number ), only = process.env.LEVELS ? process.env.LEVELS.split( ',' ) : null;
@@ -17,7 +18,7 @@ if ( ! url ) { console.log( 'usage: node tests/cartilage_on.mjs URL_WITH_?sectio
 const b = await chromium.launch(); const p = await b.newPage( { viewport: { width: 1080, height: 810 } } );
 const errors = [];
 p.on( 'pageerror', ( e ) => errors.push( e.message ) );
-await p.goto( url );
+await p.goto( byEngine( url ) );
 await p.waitForFunction( () => [ ...( window.skullApp?.viewer?.parts?.values() || [] ) ].some( ( q ) => q.def?.on && q.mesh ), null, { timeout: 240000 } );
 await p.waitForTimeout( 1500 );
 const out = await p.evaluate( async ( [ share, shares, only ] ) => {
