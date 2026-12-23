@@ -753,21 +753,6 @@
    "vi_status": "checked"
   },
   {
-   "id": "set.rib.2_5",
-   "layer": "bone",
-   "names": {
-    "vi": "xương sườn II đến V",
-    "en": "ribs 2 to 5"
-   },
-   "members": [
-    "rib_2",
-    "rib_3",
-    "rib_4",
-    "rib_5"
-   ],
-   "vi_status": "checked"
-  },
-  {
    "id": "set.spinous_process.t11_l2",
    "layer": "bone",
    "names": {
@@ -2134,6 +2119,72 @@
     "vi": "nhánh trước các thần kinh sống",
     "en": "anterior rami of the spinal nerves"
    },
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c2_t1",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ II đến đốt sống ngực I",
+    "en": "transverse processes of C2 to T1"
+   },
+   "members": [
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process",
+    "vertebra_c7.transverse_process",
+    "vertebra_t1.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.transverse_process.c1_c7",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm ngang đốt sống cổ I đến VII",
+    "en": "transverse processes of C1 to C7"
+   },
+   "members": [
+    "atlas.transverse_process",
+    "axis.transverse_process",
+    "vertebra_c3.transverse_process",
+    "vertebra_c4.transverse_process",
+    "vertebra_c5.transverse_process",
+    "vertebra_c6.transverse_process",
+    "vertebra_c7.transverse_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.spinous_process.c6_t2",
+   "layer": "bone",
+   "names": {
+    "vi": "mỏm gai đốt sống cổ VI đến đốt sống ngực II",
+    "en": "spinous processes of C6 to T2"
+   },
+   "members": [
+    "vertebra_c6.spinous_process",
+    "vertebra_c7.spinous_process",
+    "vertebra_t1.spinous_process",
+    "vertebra_t2.spinous_process"
+   ],
+   "vi_status": "checked"
+  },
+  {
+   "id": "set.rib.1_4",
+   "layer": "bone",
+   "names": {
+    "vi": "xương sườn I đến IV",
+    "en": "ribs 1 to 4"
+   },
+   "members": [
+    "rib_1",
+    "rib_2",
+    "rib_3",
+    "rib_4"
+   ],
    "vi_status": "checked"
   }
  ]

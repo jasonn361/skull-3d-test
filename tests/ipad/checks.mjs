@@ -4341,6 +4341,10 @@ export const CHECKS = [
           },
         };
         await T.calm();
+        // (the page makes the shapes that the plans are worked out from at rest, in the first seconds after it opened. Turned
+        // before that, the plan makes the ones it needs itself, and the parts set off later than after a second, by as much as
+        // the computer is slow: 2026-12-23, 1.9 s here, when vastus medialis reached behind the femur, which goes aside too)
+        for ( let i = 0; i < 600 && ! v._prepDone; i ++ ) await wait( 50 );
       }, id );
       const box = await p.evaluate( () => { const v = window.skullApp.viewer, r = v.canvas.getBoundingClientRect(), n = v.insets; return { x: ( r.left + n.left + r.right - n.right ) / 2, y: r.top + n.top + ( r.height - n.top - n.bottom ) * 0.35 }; } );
       const swipe = ( dx, hold = 0 ) => L.fingerPath( p, L.line( box.x - dx / 2, box.y, box.x + dx / 2, box.y, 14 ), 16, hold );

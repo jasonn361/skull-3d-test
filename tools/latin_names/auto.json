@@ -2049,11 +2049,6 @@
 "ta": "A03.6.08.011",
 "ta_en": "fibular collateral ligament"
 },
-"lig.flexor_retinaculum_hand": {
-"la": "retinaculum musculorum flexorum",
-"ta": "A04.6.03.013",
-"ta_en": "flexor retinaculum"
-},
 "lig.glenohumeral": {
 "la": "ligg. glenohumeralia",
 "ta": "A03.5.08.003",
@@ -3214,6 +3209,11 @@
 "ta": "A04.6.02.023",
 "ta_en": "anconeus"
 },
+"muscle.articularis_genus": {
+"la": "m. articularis genus",
+"ta": "A04.7.02.024",
+"ta_en": "articularis genus"
+},
 "muscle.biceps_brachii": {
 "la": "m. biceps brachii",
 "ta": "A04.6.02.013",
@@ -3223,6 +3223,11 @@
 "la": "m. biceps femoris",
 "ta": "A04.7.02.032",
 "ta_en": "biceps femoris"
+},
+"muscle.bicipital_aponeurosis": {
+"la": "aponeurosis musculi bicipitis brachii",
+"ta": "A04.6.02.016",
+"ta_en": "bicipital aponeurosis"
 },
 "muscle.brachialis": {
 "la": "m. brachialis",
@@ -3534,6 +3539,16 @@
 "ta": "A04.7.03.003",
 "ta_en": "iliotibial tract"
 },
+"muscle.inferior_extensor_retinaculum": {
+"la": "retinaculum inferius musculorum extensorum",
+"ta": "A04.7.03.027",
+"ta_en": "inferior extensor retinaculum"
+},
+"muscle.inferior_fibular_retinaculum": {
+"la": "retinaculum musculorum fibularium inferius",
+"ta": "A04.7.03.029",
+"ta_en": "inferior fibular retinaculum"
+},
 "muscle.inferior_gemellus": {
 "la": "m. gemellus inferior",
 "ta": "A04.7.02.014",
@@ -3754,10 +3769,20 @@
 "ta": "A05.2.01.105",
 "ta_en": "palatopharyngeus"
 },
+"muscle.palmar_aponeurosis": {
+"la": "aponeurosis palmaris",
+"ta": "A04.6.03.012",
+"ta_en": "palmar aponeurosis"
+},
 "muscle.palmar_interossei": {
 "la": "mm. interossei palmares",
 "ta": "A04.6.02.067",
 "ta_en": "palmar interossei"
+},
+"muscle.palmaris_brevis": {
+"la": "m. palmaris brevis",
+"ta": "A04.6.02.053",
+"ta_en": "palmaris brevis"
 },
 "muscle.palmaris_longus": {
 "la": "m. palmaris longus",
@@ -3783,6 +3808,11 @@
 "la": "m. piriformis",
 "ta": "A04.7.02.011",
 "ta_en": "piriformis"
+},
+"muscle.plantar_aponeurosis": {
+"la": "aponeurosis plantaris",
+"ta": "A04.7.03.031",
+"ta_en": "plantar aponeurosis"
 },
 "muscle.plantar_interossei": {
 "la": "mm. interossei plantares",
@@ -3828,6 +3858,11 @@
 "la": "m. psoas major",
 "ta": "A04.7.02.004",
 "ta_en": "psoas major"
+},
+"muscle.psoas_minor": {
+"la": "m. psoas minor",
+"ta": "A04.7.02.005",
+"ta_en": "psoas minor"
 },
 "muscle.pyramidalis": {
 "la": "m. pyramidalis",
@@ -4033,6 +4068,16 @@
 "la": "m. transversus superficialis perinei",
 "ta": "A09.5.02.003",
 "ta_en": "superficial transverse perineal muscle"
+},
+"muscle.superior_extensor_retinaculum": {
+"la": "retinaculum superius musculorum extensorum",
+"ta": "A04.7.03.025",
+"ta_en": "superior extensor retinaculum"
+},
+"muscle.superior_fibular_retinaculum": {
+"la": "retinaculum musculorum fibularium superius",
+"ta": "A04.7.03.028",
+"ta_en": "superior fibular retinaculum"
 },
 "muscle.superior_gemellus": {
 "la": "m. gemellus superior",

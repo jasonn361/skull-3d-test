@@ -1271,7 +1271,7 @@
    "about": "artery.medial_plantar",
    "kind": "function",
    "text": {
-    "vi": "Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ giạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.",
+    "vi": "Động mạch gan chân trong chạy ra trước dọc bờ trong bàn chân, lúc đầu dưới sự che phủ của cơ dạng ngón chân cái rồi giữa cơ này và cơ gấp các ngón chân ngắn; nó cấp máu cho phần trong gan chân.",
     "en": "The medial plantar artery runs forwards along the medial side of the foot, at first under abductor hallucis and then between it and flexor digitorum brevis; it supplies the medial part of the sole."
    },
    "depth": "core",
@@ -2890,6 +2890,29 @@
    "muscle": "muscle.vastus_intermedius"
   },
   {
+   "id": "f.lower_limb_vessels.supply.articularis_genus.femoral",
+   "about": "artery.femoral",
+   "kind": "supply",
+   "text": {
+    "vi": "Động mạch đùi cấp máu cho cơ khớp gối.",
+    "en": "The femoral artery supplies articularis genus."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-articularis-genus"
+    },
+    {
+     "ref": "wp-articularis-genus"
+    },
+    {
+     "ref": "wp-list-skeletal-muscles"
+    }
+   ],
+   "muscle": "muscle.articularis_genus"
+  },
+  {
    "id": "f.lower_limb_vessels.supply.pectineus.obturator",
    "about": "artery.obturator",
    "kind": "supply",
@@ -3466,7 +3489,7 @@
    "about": "artery.medial_plantar",
    "kind": "supply",
    "text": {
-    "vi": "Động mạch gan chân trong cấp máu cho cơ giạng ngón chân cái.",
+    "vi": "Động mạch gan chân trong cấp máu cho cơ dạng ngón chân cái.",
     "en": "The medial plantar artery supplies abductor hallucis."
    },
    "depth": "core",
@@ -3526,7 +3549,7 @@
    "about": "artery.lateral_plantar",
    "kind": "supply",
    "text": {
-    "vi": "Động mạch gan chân ngoài cấp máu cho cơ giạng ngón chân út.",
+    "vi": "Động mạch gan chân ngoài cấp máu cho cơ dạng ngón chân út.",
     "en": "The lateral plantar artery supplies abductor digiti minimi."
    },
    "depth": "core",
