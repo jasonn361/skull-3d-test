@@ -35,6 +35,17 @@ landscape 1080x810), with touch only, and go through:
 | `seenasked` | every question that highlights a part or a group ("which part is highlighted?"), in every region with all its layers and in every cut view: at least 250 CSS px2 of it is marked where no bar or panel lies over it, and at least a quarter of its shape, whatever covers it; the same for the leg's ligaments and nerves with their layer switched off, and once through the review itself; a part that a question names ("which bone does the sartorius insert on?") stands in view, whatever the question before left, and so does every part looked at after a test or from the dashboard's lists; a test marks "the highlighted tooth" whose number it asks (portrait, about 5 minutes; it runs `seen_fn.mjs` on the page) |
 | `seenplace` | the same for every question that highlights a landmark: at least 200 CSS px2 of its paint in sight (portrait, about 6 minutes) |
 | `perf` | leg + pelvis with bones and muscles (portrait): nothing drawn and a quiet page at rest (what stands there is the finished picture, the fine lines laid on the bones), one sharp picture size while turning and sliding (2x screen), a muscle's outline drawn within 900 ms of a tap, a frame of muscle motion under 10 ms of work, a spread slider move under 8 ms |
+| `home` | a plain start opens the Study page ("Học"); the regions and layers chosen there open the model; "continue" goes back to the part last studied |
+| `looks` | light and dark: the look follows the device until one is chosen, and the choice is kept |
+| `menus` | the menus grow out of their button and fade away, on the note page too, and cost the 3D view nothing |
+| `rail` | a note page beside the rail: every place on the rail leaves it, and what was drawn stays |
+| `mynotes` | "My notes" stands in the card's place and gives it back |
+| `standwhole` | A model that stood whole on the screen stands whole beside the review's dashboard and My notes too, and goes back when they close |
+| `besidelist` | upright, with the parts list open over the model: a muscle found in a layer that was off stands in the middle of the area beside the list, and stays where it is when a layer is added from the list |
+| `round` | a round of questions fills the screen; leaving it goes back to where it was started |
+| `musclecard` | a muscle's card: Play can be tapped without scrolling, the button keeps its width while it plays; each fact stands under its label in a table and no label is said twice (muscles and ligaments, both languages) |
+| `phone` | a phone, upright (390x844) and on its side (844x390), by real taps: list, card, layers, look, language, turning it |
+| `fit` | every label fits its box in Vietnamese and in English, nothing lies over anything else, each highlight is as large as its box (measured by `fit_audit.mjs`), on an iPad and a phone |
 | `perfbig` | the whole body with every layer (portrait): a quiet page soon after opening, light frames, the outlines' picture drawn as one batch, a pick and its spread without a long stop; every part's fine lines lie on that part, and no shader asks for more than any device has (256 uniform vectors; in every check a shader above an iPad's 1024 fails, as it does there) |
 | `listlayers` | the parts list holds only what is on: with the leg's muscles switched off no muscle, no heading and no count of them is left, with every layer off a line says why the list is empty, and all on again gives the same list with what was open still open; a part, a landmark or a joint of a layer that is off is found under "Ở lớp khác", and a tap turns that layer on without loading the page again; a region hidden by its eye while a layer is off has that layer's parts hidden too when it comes back; a scrolled list keeps its place, also without the browser's own scroll anchoring; the skull opened with its bones off lists no bones or teeth and finds a side by its name and a tooth by its number; the teeth's own switch; a hip bone in the pelvis, every vertebra by "đốt sống", places that share a name each with their vertebra or tooth, and the muscles of a group by its name; and a region taken away in the picker leaves the list (from the skull on portrait only) |
 | `showmark` | "Show on model" on a landmark's card, tapped after the model was turned away, brings the landmark into the free part of the picture, large enough and not hidden: the four curves of the spine, alone and with every region on, joints after other parts were picked and spread, small places of the ribs and at the ends of the leg's bones; also from a card opened while another landmark was shown alone, after a covered landmark's bone was shown alone, after a review, with a layer turned on over an open joint, and when the iPad is turned, also with a note page open |
@@ -75,6 +86,14 @@ Before a release, run it on the exact folder that will be published and stop if 
 node tests/ipad/run.mjs --site <build>/site --out <build>/ipad-tests || exit 1
 ```
 
+What a student has on the device must be the same after the release. Two gates open the build that is live and then
+the new one at the same address (a folder with `old/` and `new/`, links are enough), and end with PASS or FAIL:
+
+```
+node tests/ipad/notes_gate.mjs ROOT              # the stored notes are the same, byte for byte
+node tests/ipad/carry_gate.mjs ROOT [portrait]   # settings, note pages, review answers and the progress numbers are too
+```
+
 Bump the release number first (`node tools/bump_version.mjs patch|minor|major`, see `VERSIONING.md`)
 and check it with `node tools/bump_version.mjs --check`.
 
@@ -99,9 +118,17 @@ languages side by side, plus `findings.md`: VI labels that wrap where EN fits, t
 low contrast, small tap targets and Vietnamese left in the English view. It is the starting
 point of the weekly bug sweep and of the audit after each major update.
 
+## The page's own self-test
+
+`?selftest=1&section=upper_limb` runs the app's built-in cases (10 to 40 minutes in the cloud; the title says
+`SELFTEST DONE` or `FAIL`, the page lists what failed). `&stages=` runs only some of them: `layout,card` the page's frame (the
+rail, the menus, the list and its search, the card's column and its sheet; 2 to 4 minutes), and `section`, `regions`,
+`language`, `features` (landmarks, relations, review), `notes`, `parts` (the parts list) by themselves.
+
 ## Adding a check
 
-Checks are in `checks.mjs`: an `id`, a `title` and `run( t )`, where `t.page` is the app,
+Checks are in `checks.mjs` (those of the layout in `checks_layout.mjs`): an `id`, a `title` and `run( t )`, where `t.page` is the app,
 `t.ok( pass, label, detail )` records a result, `t.shot( name )` saves a picture and
 `t.open( query )` opens another fresh tab. Helpers for touch gestures, picture comparison and the
-notes store are in `lib.mjs`.
+notes store are in `lib.mjs`, and so are `setList`, `openRegions`, `pickRegions` and `setLanguage`: where the page keeps
+its parts list, its region picker and its languages. A bare address opens the Study page; `?section=skull` the model.

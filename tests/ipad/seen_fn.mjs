@@ -13,9 +13,14 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
   for ( let i = 0; i < 200 && ! v.treesReady; i ++ ) await new Promise( ( r ) => setTimeout( r, 100 ) );
   if ( places ) for ( const level of [ 'full', 'medium', 'light' ] ) await lm.regions.loadLevel( level ).catch( () => {} );
   const c = v.canvas.getBoundingClientRect();
-  const bars = [ '#review-panel', '#topbar', '#layer-bar', '#cut-bar', '#parts-tab' ].map( ( s ) => document.querySelector( s ) ).filter( ( x ) => x && x.offsetParent !== null || x && getComputedStyle( x ).position === 'fixed' && ! x.hidden )
-    .map( ( x ) => x.getBoundingClientRect() ).filter( ( b ) => b.width && b.height );
-  const under = ( x, y, S ) => { const X = c.left + ( x + .5 ) * S, Y = c.top + ( y + .5 ) * S; return bars.some( ( b ) => X >= b.left && X <= b.right && Y >= b.top && Y <= b.bottom ); };
+  // where something lies over the model: a finger there would reach that instead (a round of questions, the panel, the
+  // bars), looked up once for each 2 x 2 px, the page stands still meanwhile
+  const over = new Map();
+  const under = ( x, y, S ) => {
+    const X = Math.floor( ( x + .5 ) * S / 2 ), Y = Math.floor( ( y + .5 ) * S / 2 ), k = X + ',' + Y;
+    if ( ! over.has( k ) ) { const e = document.elementFromPoint( c.left + ( X + .5 ) * 2, c.top + ( Y + .5 ) * 2 ); over.set( k, e !== v.canvas && e?.id !== 'view' ); }
+    return over.get( k );
+  };
   // a picture of the screen in which one point stands for S x S px. The small one does for nearly all; a part with fewer than
   // FEW points of its own in it (a nerve as thin as a hair) is measured again in one of the screen's own size
   const SMALL = places ? 2 : 4, FEW = 8, pictures = new Map();
@@ -100,8 +105,7 @@ export const seenAsked = async ( { places = false, layer = null, now = false } )
 export const seenNamed = async ( { after = false } = {} ) => {
   const THREE = await import( 'three' );
   const app = window.skullApp, f = app.review, e = f.engine, v = app.viewer, c = v.canvas.getBoundingClientRect(), p = new THREE.Vector3();
-  const bars = [ '#review-panel', '#topbar', '#layer-bar', '#cut-bar' ].map( ( s ) => document.querySelector( s )?.getBoundingClientRect() ).filter( ( b ) => b?.width && b.height );
-  const clear = ( x, y ) => x > c.left && x < c.right && y > c.top && y < c.bottom && ! bars.some( ( b ) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom );
+  const clear = ( x, y ) => { const e = document.elementFromPoint( x, y ); return e === v.canvas || e?.id === 'view'; };
   const fly = v.flyTo, rows = [], done = new Set();
   v.flyTo = ( to, ms, ...rest ) => fly.call( v, to, 0, ...rest );
   v.suspended = true;

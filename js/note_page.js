@@ -10,7 +10,7 @@ import { PAGE_SOON, PAGE_FULL, PIC_PER_PAGE, PIC_MAX_BYTES, shownDeleted, pageOr
 import { compareHlc } from './review.js';
 import { fold } from './tree.js';
 import { fill, getLang, nameCap, nameOf, t } from './i18n.js';
-import { notice } from './ui.js';
+import { notice, leave } from './ui.js';
 import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
@@ -57,7 +57,7 @@ function camDepth( cam, p ) {
   const f = camAxis( cam );
   return f ? ( p[ 0 ] - cam.p[ 0 ] ) * f[ 0 ] + ( p[ 1 ] - cam.p[ 1 ] ) * f[ 1 ] + ( p[ 2 ] - cam.p[ 2 ] ) * f[ 2 ] : 0;
 }
-const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_POS_KEY = 'skull.notes.miniPos', MINI_MIN = 140;
+const PINS_KEY = 'skull.notes.pins3d', SPLIT_KEY = 'skull.notes.split', MINI_KEY = 'skull.notes.mini', MINI_SIZE_KEY = 'skull.notes.miniSize', MINI_POS_KEY = 'skull.notes.miniPos', MINI_MIN = 184; // (its row of buttons fits from here on)
 // 2026-12-17 (his ask): the notes' 3D window is off until she turns it on (the 3D button of the bar: a tap
 // turns it on or off, a hold picks Mini, Split or Full); then it stays as she left it, page after page
 const VIEW_KEY = 'skull.notes.view3d', VIEW_LAST = 'skull.notes.view3dLast', VIEW_BACK = 'skull.notes.view3dBack';
@@ -518,6 +518,11 @@ function planLabel( app, part, sheet ) {
 export const LABEL_COLOURS = [ '#d1343a', '#2266c4', '#1d8a4a', '#d9780f', '#7d4cc2', '#8a5a2b', '#c23f8f', '#0f8a9a', '#6b7a12', '#3a4596',
   '#e0a000', '#ad1457', '#455a64', '#0288d1', '#7cb342', '#f06050' ]; // 16: a page of figures asks at most 16
 export const labelColour = ( i ) => LABEL_COLOURS[ i % LABEL_COLOURS.length ];
+// the same colours for the words on the paper (the answers), each darkened as far as it takes to read there: 4.5 to 1
+// on every paper (amber on white paper was 2.2 to 1)
+const LABEL_INKS = [ '#cb3238', '#2266c4', '#1a7c43', '#a35a0b', '#7d4cc2', '#8a5a2b', '#b83c88', '#0d7886', '#667411', '#3a4596',
+  '#8d6500', '#ad1457', '#455a64', '#0272b0', '#52762c', '#b6493d' ];
+const labelInk = ( i ) => LABEL_INKS[ i % LABEL_INKS.length ];
 export const TAG_R = 11; // a tag's radius (sheet units)
 const TAG_GAP = 2 * TAG_R + 5, TAG_GUTTER = 32;
 // label: { pic, pins } -> per pin, in pin order: { x, y, side: 'left' | 'right' } (sheet units).
@@ -575,9 +580,11 @@ export function labelCrossings( label, tags = labelTags( label ) ) {
   for ( let i = 0; i < P.length; i ++ ) for ( let j = i + 1; j < P.length; j ++ ) if ( turn( P[ i ], tags[ i ], P[ j ] ) * turn( P[ i ], tags[ i ], tags[ j ] ) < 0 && turn( P[ j ], tags[ j ], P[ i ] ) * turn( P[ j ], tags[ j ], tags[ i ] ) < 0 ) n ++;
   return n;
 }
+// (white digits do not read on the two light colours of LABEL_COLOURS)
+const DARK_DIGIT = new Set( [ '#e0a000', '#7cb342' ] );
 const dot = ( c, x, y, n, r, colour = '#1d1d1f' ) => {
   c.beginPath(); c.arc( x, y, r, 0, Math.PI * 2 ); c.fillStyle = colour; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
-  c.fillStyle = '#ffffff'; c.font = '700 ' + Math.round( r * 1.25 ) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = DARK_DIGIT.has( colour ) ? '#1d1d1f' : '#ffffff'; c.font = '700 ' + Math.round( r * 1.25 ) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText( String( n ), x, y + 0.5 );
 };
 // the picture of a label page (no words: the page prints them in her language): { url, w, h } or null
@@ -628,8 +635,8 @@ function paintLabelNow( app, label, sheet, size, k ) {
 }
 // the numbered lines, the leader lines, the landmarks' points and the numbered tags of a label page
 function paintLabelMarks( x, label ) {
-  x.strokeStyle = INK.RULE; x.lineWidth = 1;
   label.rows.forEach( ( r, i ) => {
+    x.strokeStyle = INK.RULE; x.lineWidth = 1; // (each time: a numbered dot leaves its own white)
     x.beginPath(); x.moveTo( r.x + 30, r.y + 16.5 ); x.lineTo( r.x + r.w, r.y + 16.5 ); x.stroke();
     if ( i < label.pins.length ) dot( x, r.x + 11, r.y, i + 1, 10, labelColour( i ) );
   } );
@@ -1480,10 +1487,14 @@ class NotePage {
     this.inerted = [];
     if ( ! on ) { this.root?.removeAttribute( 'aria-modal' ); return; }
     this.root.setAttribute( 'aria-modal', 'true' );
-    const app = $( 'app' ), keep = ( x ) => x === this.root || x === app || x.id === 'notice' || x.id === 'hint' || x.tagName === 'SCRIPT';
+    // (redesign) the side rail stays in use beside the page: its four places leave the page by the page's own
+    // close (main.js wireRail), and the look's switch works here too. The Display menu and the language are for
+    // the 3D view's side, as before the rail (the page covered them): they are not offered while a page is open.
+    const app = $( 'app' ), keep = ( x ) => x === this.root || x === app || x.id === 'notice' || x.id === 'hint' || x.id === 'rail' || x.tagName === 'SCRIPT';
     for ( const host of [ app, document.body ] ) {
       for ( const x of host.children ) if ( ! keep( x ) && ! x.inert ) { x.inert = true; this.inerted.push( x ); }
     }
+    for ( const id of [ 'btn-display', 'btn-lang' ] ) { const x = $( id ); if ( x && ! x.inert ) { x.inert = true; this.inerted.push( x ); } }
   }
   // Tab and Shift+Tab go round the page's own controls (the open strip or panel included)
   trapTab( e ) {
@@ -1566,7 +1577,7 @@ class NotePage {
     // move as the name changes): they are on a label at the foot of the page
     const pageHead = this.pageHead = el( 'div' );
     pageHead.id = 'np-pagehead';
-    pageHead.append( el( 'span', 'np-name', name ) );
+    pageHead.append( el( 'span', 'np-name' + ( name.length > 48 ? ' long' : '' ), name ) ); // (long: four lines upright, css/notes.css)
     back.addEventListener( 'click', () => this.close() );
     const place = this.place = button( 'np-place', t( 'np_pages' ) );
     place.id = 'np-place';
@@ -1820,7 +1831,7 @@ class NotePage {
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
       const a = el( 'span', 'np-label-answer', names[ i ] );
-      a.style.color = labelColour( i );
+      a.style.color = labelInk( i );
       a.style.left = ( r.x + 30 ) + 'px'; a.style.top = ( r.y + 19 ) + 'px'; a.style.width = ( r.w - 30 ) + 'px';
       box.append( a );
       // the official Latin name after the answer, on the same line (a line of its
@@ -1884,7 +1895,7 @@ class NotePage {
     c.fillStyle = '#5b6b82'; c.font = '400 13px ' + font;
     const names = this.answerNames();
     L.rows.slice( 0, L.pins.length ).forEach( ( r, i ) => {
-      c.fillStyle = labelColour( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
+      c.fillStyle = labelInk( i ); c.font = '400 13px ' + font; c.fillText( names[ i ], r.x + 30, r.y + 33 );
       const la = latinOf( L.pins[ i ]?.id ), nw = la ? c.measureText( names[ i ] ).width + 10 : 0;
       if ( la && nw < r.w - 90 ) {
         c.fillStyle = '#5b6b82'; c.font = 'italic 400 11.5px ' + font;
@@ -2048,7 +2059,7 @@ class NotePage {
     if ( ! V ) return;
     if ( this.answers && ! V.nameEl ) {
       V.nameEl = el( 'p', 'np-lm-name', this.answerNames()[ V.i ] || '' );
-      V.nameEl.style.color = labelColour( V.i );
+      V.nameEl.style.setProperty( '--c', labelColour( V.i ) );
       V.box.append( V.nameEl );
     } else if ( ! this.answers && V.nameEl ) { V.nameEl.remove(); V.nameEl = null; }
   }
@@ -2334,7 +2345,7 @@ class NotePage {
   }
   syncModes( only ) {
     const now = this.modeNow(), can = this.canSplit();
-    const all = only ? [ only ] : document.querySelectorAll( '.np-modes' );
+    const all = only ? [ only ] : document.querySelectorAll( '.np-modes:not(.np-lm)' ); // (the landmark levels beside it mark their own choice)
     for ( const g of all ) for ( const b of g.querySelectorAll( '.np-mode' ) ) {
       b.setAttribute( 'aria-pressed', String( b.dataset.mode === now ) );
       if ( b.dataset.mode === 'split' ) b.hidden = ! can;
@@ -2642,7 +2653,11 @@ class NotePage {
         Object.assign( layer.style, { left: '0', right: '0', bottom: 'auto', height: h + 'px', width: '' } );
         this.wrap.style.marginTop = h + 'px';
       } else {
-        const w = Math.round( R.width * 0.5 );
+        // (redesign) half each; beside the rail an iPad's half is a little too narrow for a page and its scroll line
+        // (22 to 26 px from the edge), which then lay on the paper: the 3D gives way by what is missing. The same
+        // for every page of the book (an A-paper shape), so the 3D keeps its size as pages turn
+        const paper = BLANK_SHEET.w * ( R.height - barH ) / BLANK_SHEET.h, lacks = paper + 2 * 29 - R.width / 2;
+        const w = Math.round( R.width / 2 - ( lacks > 0 && lacks <= 48 ? lacks : 0 ) );
         Object.assign( layer.style, { left: '0', right: 'auto', bottom: '0', width: w + 'px', height: '' } );
         this.wrap.style.marginLeft = w + 'px';
       }
@@ -4616,7 +4631,7 @@ class NotePage {
     if ( ! p ) return false;
     this.popup = null;
     p.close?.();
-    p.el.remove();
+    leave( p.el ); // (redesign) with a short fade (js/ui.js)
     if ( p.anchor ) { p.anchor.setAttribute( 'aria-expanded', 'false' ); if ( focusBack ) p.anchor.focus( { preventScroll: true } ); }
     return true;
   }
@@ -4638,7 +4653,13 @@ class NotePage {
     if ( kind === 'beside' ) {
       const q = besideSpot( a, r, box.offsetWidth, box.offsetHeight );
       box.style.left = q.x + 'px'; box.style.top = q.y + 'px';
+    } else {
+      // a low window (a phone on its side): a menu longer than the room under the bar scrolls
+      const room = Math.round( r.height - parseFloat( box.style.top ) - 8 );
+      if ( box.offsetHeight > room ) { box.style.maxHeight = room + 'px'; box.style.overflowY = 'auto'; }
     }
+    // the point it grows out of when it opens (css/app.css pop-in): its top edge, under the button's middle
+    if ( kind !== 'beside' ) box.style.setProperty( '--pop-o', Math.round( Math.max( 0, Math.min( w, a.left + a.width / 2 - r.left - parseFloat( box.style.left ) ) ) ) + 'px 0' );
     anchor.setAttribute( 'aria-expanded', 'true' );
     notice( '', 1 ); // a passing line would lie over the strip or panel
     this.popup = { el: box, anchor, close };

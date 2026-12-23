@@ -131,17 +131,17 @@ export async function runCases( app, { check, stage, out } ) {
     }
     await close();
 
-    // 5. the "Region" line in the Parts panel opens the same picker
+    // 5. the head of the parts list names the regions and opens the picker (redesign: the "Region" line under it,
+    // a second button for the same, is put away)
     app.setPartsOpen( true );
     await wait( 60 );
-    const row = $( 'region-row' );
-    f.row = { shown: visible( row ), text: row.textContent, tall: tall( row ), seg: !! $( 'section-seg' ) };
-    row.click();
+    f.row = { shown: visible( button ) && !! button.closest( '#parts-drawer' ), text: button.textContent.trim(), tall: tall( button ), line: visible( $( 'region-row' ) ), seg: !! $( 'section-seg' ) };
+    button.click();
     await wait( 60 );
-    f.row.opens = app.sectionMenu.isOpen && row.getAttribute( 'aria-expanded' ) === 'true';
+    f.row.opens = app.sectionMenu.isOpen && button.getAttribute( 'aria-expanded' ) === 'true';
     await close();
-    test( 'the Parts panel\'s "Region" line names the region (44 px), opens the picker; the old switch is gone',
-      f.row.shown && f.row.tall && f.row.text.includes( t( section.labelKey ) ) && f.row.text.includes( t( 'picker_region' ) ) && f.row.opens && ! f.row.seg, f.row );
+    test( 'the head of the parts list names the region (44 px) and opens the picker; one button does it; the old switch is gone',
+      f.row.shown && f.row.tall && f.row.text === t( section.titleKey || section.labelKey ) && f.row.opens && ! f.row.line && ! f.row.seg, f.row );
 
     // 6. the layer buttons (Parts panel) and the layer bar: only with two layers or more; a layer off is not drawn
     // and stays off whatever else shows parts ("Show all" too: only the toggles hide a layer); on shows it again

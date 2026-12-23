@@ -90,16 +90,31 @@ const FRONT_ALPHA = 0.13;
 export const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
 const fadeColour = ( d ) => ( d.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( d.layer ) ? '#B9A27A' : '#E9DFC6' );
 const fadeMats = new Map();
+// (redesign) on the light page a pale see-through part was hardly there: its colour is darker then, its faces a little
+// clearer and its edges stronger, so many of them over one another do not turn murky (not what lies in front of a
+// muscle that plays: that has its own measure, setSeeThrough)
+let fadePale = false;
+function fadeTone( m, hex ) {
+  m.uniforms.uColor.value.set( hex ).multiplyScalar( fadePale ? 0.4 : 1 );
+  m.uniforms.uAlpha.value = fadePale ? 0.05 : FADE_ALPHA;
+  m.uniforms.uEdge.value = fadePale ? 0.42 : 0.22;
+}
+function fadeTheme( theme ) {
+  if ( fadePale === ( theme === 'light' ) ) return;
+  fadePale = theme === 'light';
+  for ( const m of fadeMats.values() ) if ( m.userData.away ) fadeTone( m, m.userData.away );
+}
 function fadeMaterial( hex, front = false ) {   // (front: all but the tendon, see setSeeThrough)
   const key = hex + '|' + front;
   if ( fadeMats.has( key ) ) return fadeMats.get( key );
   const m = new THREE.ShaderMaterial( {
-    uniforms: { uColor: { value: new THREE.Color( hex ) } },
+    uniforms: { uColor: { value: new THREE.Color( hex ) }, ...( front ? {} : { uAlpha: { value: FADE_ALPHA }, uEdge: { value: 0.22 } } ) },
     vertexShader: ( front ? 'attribute vec4 color; varying float vRed; ' : '' ) + 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; ' + ( front ? 'vRed = color.a; ' : '' ) + '}',
-    fragmentShader: 'uniform vec3 uColor; varying vec3 vN; varying vec3 vV; ' + ( front ? 'varying float vRed; ' : '' ) + 'void main(){ ' + ( front ? 'if ( vRed < 0.5 ) discard; ' : '' ) + 'float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), ' +
-      ( front ? `${ FRONT_ALPHA } * ( 1.0 + 2.0 * f * f )` : `${ FADE_ALPHA } + 0.22 * f * f` ) + ' );\n#include <colorspace_fragment>\n}',
+    fragmentShader: 'uniform vec3 uColor; ' + ( front ? '' : 'uniform float uAlpha; uniform float uEdge; ' ) + 'varying vec3 vN; varying vec3 vV; ' + ( front ? 'varying float vRed; ' : '' ) + 'void main(){ ' + ( front ? 'if ( vRed < 0.5 ) discard; ' : '' ) + 'float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), ' +
+      ( front ? `${ FRONT_ALPHA } * ( 1.0 + 2.0 * f * f )` : 'uAlpha + uEdge * f * f' ) + ' );\n#include <colorspace_fragment>\n}',
     transparent: true, depthWrite: false, side: front ? THREE.FrontSide : THREE.DoubleSide,
   } );
+  if ( ! front ) { m.userData.away = hex; fadeTone( m, hex ); }
   fadeMats.set( key, m );
   return m;
 }
@@ -1200,6 +1215,7 @@ export class Viewer {
   setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
+    fadeTheme( this.theme );
     this.applyColours();
     this.requestRender();
   }
@@ -1735,7 +1751,35 @@ export class Viewer {
   reframe( ms = 350 ) {
     if ( ! this.framed || ! this.level || ! this.shownCount() ) return false;
     const d = this._direction();
+    if ( this.framed === 'whole' ) return this.frameWhole( d, ms );
     return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+
+  // ---- (redesign) a panel takes part of the screen for a while: My notes, the review's dashboard ----
+  // The whole model stands on the screen (no part framed or shown alone): as far away as the home view would be from this
+  // side, or farther.
+  isWhole() {
+    if ( this.framed || this.focusId || this.keeping || ! this.level || this.stressCount !== 1 || this._soloPart() ) return false;
+    const pose = this.poseNow(), fit = this.fitOutline( pose.theta, pose.phi, this.section.homeFill );
+    return !! fit && pose.radius > 0.95 * fit.radius;
+  }
+  // The whole model in the free area as it is now, from the side given (else the one it is seen from). Upright a panel leaves
+  // half of the screen: the top of a head stood past its edge.
+  frameWhole( dir = this._direction(), ms = 350 ) {
+    const { theta, phi } = dir, fit = this.fitOutline( theta, phi, Math.max( this.section.homeFill, 0.92 ) ); // (little room: smaller margins than the home view's)
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = 'whole';
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target, back: true }, ms );
+    return true;
+  }
+  // the free area is another one than it was then
+  areaMoved( then ) { return [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( then[ k ] || 0 ) - ( this.insets[ k ] || 0 ) ) > 0.5 ); }
+  // where the camera is, or where a flight in progress will end
+  poseNow() {
+    if ( this.tween ) { const b = this.tween.b; return { theta: b.theta, phi: b.phi, radius: b.radius, target: b.target.clone() }; }
+    const c = this.controls, s = this._toFrame( this.camera.position.clone().sub( c.target ) );
+    return { theta: s.theta, phi: s.phi, radius: s.radius, target: c.target.clone() };
   }
   // The gesture that has just ended was a tap (main.js, wirePointer: at most 8 px within 300 ms)
   // that went down at ( x, y ). It picks what was under the pointer when it LANDED, seen from the
@@ -1891,8 +1935,9 @@ export class Viewer {
   // (setApart( false )), which alone sends every part home.
 
   // a part is selected and shown, at least one other part is shown, and no stress copies
-  canApart() {
-    const p = this.selected && this.parts.get( this.selected );
+  canApart() { return this._canCentre( this.selected ); }
+  _canCentre( id ) {
+    const p = id && this.parts.get( id );
     if ( ! p || ! p.mesh || ! p.mesh.visible || this.stressCount !== 1 ) return false;
     return this.shownCount() >= 2;
   }
@@ -1914,6 +1959,14 @@ export class Viewer {
     const was = this._ap.on;
     this._apartAim( null, ms );
     return was;
+  }
+
+  // The spread around a part that is not selected (a review question about it must not give its name away): it
+  // stays where it is and the others move away from it; setApart( false ) puts them back.
+  setApartAround( id, ms = APART_MS ) {
+    if ( ! this._canCentre( id ) || ( this._ap.on && this._ap.id === id ) ) return false;
+    this._apartAim( id, this._apartMs( ms ) );
+    return true;
   }
 
   _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
@@ -1942,7 +1995,7 @@ export class Viewer {
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
-  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
+  _spreadK( id ) { return id === this.selected || id === this._ap.id ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -1967,7 +2020,7 @@ export class Viewer {
     if ( this._inAway ) return;
     if ( ! a.on && ! a.anim ) return;
     if ( shown < 2 ) this._apartAim( null, 0 );
-    else if ( a.on && a.id && a.id !== this._apFree && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+    else if ( a.on && a.id && a.id !== this._apFree && ! this._canCentre( a.id ) ) this._apartAim( null, this._apartMs( APART_MS ) );
   }
 
   // no part is selected any more while spread: every part stays where it is, without rails
