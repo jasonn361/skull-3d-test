@@ -5,6 +5,7 @@ import { LandmarkPins } from './pins.js';
 import { LandmarkRegions } from './regions.js';
 import { LandmarkCurves } from './curves.js';
 import { installTwins } from './twins.js';
+import { ReviewModel } from './review_model.js';
 import { draftBadge, factBadge, tipBox } from './tips_view.js';
 import { readJson, besideAll, joinJson } from './joined.js';
 import { renderAka, renderLatin } from './content.js';
@@ -63,7 +64,11 @@ async function readRegions( url ) {
 // options.level: the level the page starts with (a section with one regions file per level
 // loads that one first, and the others only when the page changes level)
 export async function prepareFeature( section, options = {} ) {
-  const data = await readJson( section.landmarksUrl ).catch( ( e ) => { throw new Error( 'Landmarks: ' + e.message ); } );
+  const joined = Array.isArray( section.landmarksUrl );
+  const own = await Promise.all( ( joined ? section.landmarksUrl : [ section.landmarksUrl ] ).map( ( u ) => readJson( u ) ) ).catch( ( e ) => { throw new Error( 'Landmarks: ' + e.message ); } );
+  const data = joined ? joinJson( own ) : own[ 0 ];
+  // a joined view: how many pieces of each card every member's own file has (regionOf): [ { id, cards: Map } ]
+  if ( joined ) data.homes = own.map( ( d, i ) => ( { id: section.members[ i ].id, cards: ( d?.landmarks || [] ).reduce( ( m, r ) => m.set( r.card || r.id, ( m.get( r.card || r.id ) || 0 ) + 1 ), new Map() ) } ) );
   if ( data.version !== 1 || ! Array.isArray( data.landmarks ) ) throw new Error( 'Invalid landmark data' );
   // the shaded regions, beside the landmark file: one file for the three levels (the lower limb),
   // or one file per level (regions_files, the skull: only the level in use is downloaded)
@@ -115,6 +120,9 @@ export async function prepareFeature( section, options = {} ) {
   };
 }
 
+// an item over several bones stands clear when this share of what can be seen of it from there is not covered
+const CLEAR = 0.75;
+
 class LandmarkFeature {
   constructor( app, host, data, content ) {
     this.app = app;
@@ -138,6 +146,8 @@ class LandmarkFeature {
       if ( ! this.byCard.has( card.id ) ) this.byCard.set( card.id, [] );
       this.byCard.get( card.id ).push( entry );
     }
+    this.homes = data.homes || [];
+    this.alone = null;          // what was hidden when a covered landmark's bone was shown alone (setAlone)
     this.active = null;
     this.family = null;   // the family of a tooth's landmarks that is shown while no landmark is open (null: the main parts)
     this.addressed = null;
@@ -197,6 +207,11 @@ class LandmarkFeature {
     } );
 
     this.viewer.on( 'motion', () => this.sync() );
+    // (a layer turned on while an item over several bones is open: see-through as well where it covers the item from here)
+    this.viewer.on( 'layers', () => {
+      const v = this.viewer, to = v.tween?.b || { radius: v.camera.position.distanceTo( v.controls.target ), target: v.controls.target };
+      if ( this.through && this.through === this.active ) this.uncover( this.byId.get( this.active ), { ...v._direction(), radius: to.radius, target: to.target.clone() }, v._aside );
+    } );
 
     // select= names an entry, or a card (a part found from another region: index.json holds card ids; side=l: its
     // entry on the bone of the left side, where the model has one)
@@ -330,6 +345,8 @@ class LandmarkFeature {
     if ( ! entry || ( source !== 'url' && ! this.entitled( entry ) ) ) return false;
     const bone = this.viewer.parts.get( entry.part );
     if ( ! bone?.mesh || bone.missing ) return false;
+    if ( source !== 'pin' ) this.release();
+    if ( entry.card.whole === true && source !== 'pin' ) this.gather( entry );
     if ( bone.hidden ) this.viewer.setPartsHidden( [ entry.part ], false );
     if ( source === 'tree' ) this.host.startFraming?.();
 
@@ -338,15 +355,19 @@ class LandmarkFeature {
     // a pelvis-wide item (card.whole: the inlet, the outlet, a joint between two bones) is shown on the whole
     // model: nothing spreads, no bone is left alone, and the view frames every bone from the item's side
     const whole = entry.card.whole === true;
-    const probing = source !== 'pin' && this.pins.focusPose( id );
-    const covered = probing && ! whole && this.pins.covered( id, probing );
-    if ( covered ) this.viewer.isolate( entry.part );
+    // (asked: the side that shows it, also when it is small or lies on edge from its own side)
+    const probing = source !== 'pin' && this.pins.focusPose( id, { asked: ! whole } );
+    const covered = probing && ! whole && this.coveredAt( entry, probing );
+    if ( covered ) this.setAlone( entry.part );
+    if ( probing ) this.viewer.placed = null;
 
     // where the tab's list stands, for the way back to it (opened from another landmark of it: as it was)
     if ( this.viewer.selected !== entry.part || this.card.active !== 'landmarks' ) this.listAt = null;
     else if ( ! this.active ) this.listAt = cardScroll();
     const previousAddress = this.addressed;
     this.addressed = ( source === 'url' && entry.card.depth !== 'core' ) || previousAddress === id ? id : null;
+    // (another landmark than the one that was shown alone: its own "Show on model" is not pressed yet)
+    if ( source !== 'show' && this.active !== id ) this.solo = false;
     this.active = id;
     const needsRefresh = this.viewer.selected === entry.part && this.card.active === 'landmarks';
     const spread = this.viewer.spreadOnSelect;
@@ -363,14 +384,7 @@ class LandmarkFeature {
     this.app.tree.ui.revealChild( entry.part, id, ! $( 'parts-drawer' ).hidden );
     this.markTreeSelection();
 
-    if ( probing ) {
-      const pose = whole ? this.wholePose( id ) : this.pins.focusPose( id );
-      if ( pose ) {
-        this.viewer.focusId = null;
-        const reduced = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
-        this.viewer.flyTo( pose, reduced ? 0 : ms );
-      }
-    }
+    if ( probing ) this.look( id, ms );
     if ( covered && ! this.noticed ) {
       this.noticed = true;
       notice( () => fill( t( isTooth( bone.def?.id || this.viewer.selected ) ? 'landmark_alone_tooth' : 'landmark_alone' ), { name: nameOf( bone.def ) } ), 12000 );
@@ -379,8 +393,141 @@ class LandmarkFeature {
     return true;
   }
 
-  // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame
-  wholePose( id ) {
+  // The camera goes to a landmark: to a single one as the review does (its bone framed, from the side that shows it; come
+  // closer to when it is too small to make out from there; clear of the bars), to an item over several bones as wholePose
+  // says, with what covers it see-through. It stays there (viewer.placed) until she moves it.
+  // whole: false for the piece of such an item on this one bone (a row of the Relations tab: the bone stays as it is)
+  look( id, ms = 350, whole = this.byId.get( id )?.card.whole === true ) {
+    const entry = this.byId.get( id ), viewer = this.viewer, pose = whole && this.wholePose( id );
+    if ( ! entry || whole && ! pose ) return false;
+    if ( matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) ms = 0;
+    if ( whole ) this.uncover( entry, pose );
+    viewer.focusId = null;
+    viewer.framed = false;
+    if ( whole ) viewer.flyTo( pose, ms );
+    else ( this.seer ||= new ReviewModel( this.app, this.host ) ).showLandmark( entry, { ms, both: true, way: viewer.wayLeft( entry.part ) } );
+    const placed = viewer.placed = { part: entry.part, whole, at: this.restOf( entry ), again: ( ms2 ) => this.lookAgain( id, placed, ms2 ),
+      follow: ( ms2, bars = false ) => ( whole ? false : this.lookAgain( id, placed, ms2, bars ) ) }, level = viewer.level;
+    // (the paint of this level of detail is not read yet, and how much of the place shows is measured on it: once more then)
+    if ( this.regions.load && ! this.regions.loaded.has( level ) ) this.regions.loadLevel( level ).then( () => { if ( viewer.placed === placed && viewer.level === level ) this.look( id, ms, whole ); }, () => {} );
+    return true;
+  }
+
+  // where a landmark's point stands once its bone has come to rest (it stood apart for the part picked before and goes back
+  // to its place, or a tooth comes out of its socket), world space
+  restOf( entry ) { return this.pins.worldPoint( entry.id )?.clone().add( this.viewer.wayLeft( entry.part ) ) || null; }
+
+  // The free area has changed (the card grew, the iPad turned) or the spread has moved the bone: from the side it is seen
+  // from, an item over several bones is framed again; a single landmark's camera goes along with its bone, and moves it out
+  // from under the bars (bars: false: not that). True when the camera moves; null: the landmark is not open any more.
+  lookAgain( id, placed, ms, bars = true ) {
+    const viewer = this.viewer, entry = this.byId.get( id ), side = viewer._direction();
+    if ( viewer.placed !== placed || this.active !== id && this.relationPaint?.selected !== id ) return null;
+    let pose;
+    if ( placed.whole ) pose = this.wholePose( id, side );
+    else {
+      const to = viewer.tween?.b || { radius: viewer.camera.position.distanceTo( viewer.controls.target ), target: viewer.controls.target };
+      const at = this.restOf( entry ), way = viewer.wayLeft( entry.part ), went = !! at && !! placed.at && at.distanceTo( placed.at ) > 0.001;
+      pose = { ...side, radius: to.radius, target: to.target.clone() };
+      if ( went ) { pose.target.add( at ).sub( placed.at ); placed.at = at; }
+      // (measured where the bone is drawn now)
+      pose.target.sub( way );
+      const ball = bars && this.pins.shown( id, pose, null, true )?.ball, moved = !! ball && this.seer.clearOfBars( pose, ball );
+      if ( ! went && ! moved ) return false;
+      pose.target.add( way );
+      viewer._pivotHold = entry.part;
+    }
+    if ( pose ) viewer.flyTo( { ...pose, placed }, ms );
+    return !! pose;
+  }
+
+  // Neighbours cover a landmark: its point, or (where no spread is about to clear it) nearly all of its paint (a tooth's
+  // root in the jaw: its point stands just clear of the bone). Neighbours are the parts of its own layer: the other
+  // layers fade as soon as its part is selected.
+  coveredAt( entry, pose ) {
+    const viewer = this.viewer, apart = viewer.apart, kind = viewer._spreadKind( entry.part );
+    const beside = [ ...viewer.parts ].filter( ( [ id, p ] ) => id !== entry.part && p.mesh?.visible && viewer._spreadKind( id ) === kind ).map( ( [ , p ] ) => p.mesh );
+    if ( this.pins.covered( entry.id, pose, beside ) ) return true;
+    // (selecting the part spreads the others around it; one that is selected with no spread standing or coming stays so)
+    const coming = viewer.spreadOnSelect && ! ( apart.on && apart.id === entry.part ) && ( viewer.selected !== entry.part || apart.on || viewer.apartPending );
+    if ( coming ) return false;
+    const x = this.pins.shown( entry.id, pose, beside );
+    return !! x && x.all !== null && x.all < x.own / 4;
+  }
+
+  // A landmark that a neighbour covers gets its bone alone, as "Only this" does. What that hid comes back with release().
+  setAlone( part ) {
+    const viewer = this.viewer, was = viewer.shownNow();
+    viewer.isolate( part );
+    this.alone = { was, by: viewer.isolated, shown: viewer.shownNow().ids };
+  }
+
+  // Everything comes back that stepped aside for the open landmark: the bones hidden while its own was shown alone (not
+  // when she has shown, hidden or kept parts herself since) and the parts that went see-through. True: bones came back.
+  release() {
+    const viewer = this.viewer, alone = this.alone;
+    viewer.setAside( null );
+    this.alone = this.through = null;
+    if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return false;
+    const now = viewer.shownNow().ids;
+    if ( now.length !== alone.shown.length || now.some( ( id, i ) => id !== alone.shown[ i ] ) ) return false;
+    viewer.showAgain( alone.was );
+    return true;
+  }
+
+  // The review opens with a landmark open: all that stepped aside comes back for its questions. When it closes, and the
+  // landmark is open again, it steps aside again (the camera is the review's to put back, and placed with it).
+  stand() {
+    const { solo, through } = this, { placed, _aside: aside } = this.viewer;
+    return { solo, through, placed, at: placed?.at?.clone(), aside, alone: this.release() };
+  }
+  standAgain( { solo, through, aside, alone } ) {
+    if ( alone ) this.setAlone( this.byId.get( this.active ).part );
+    this.viewer.setAside( aside );
+    this.through = through;
+    this.solo = solo;
+    this.host.refreshCard();
+    this.sync();
+  }
+
+  // An item over several bones is shown on them as they lie in the body: a bone of it that is hidden is shown, and a
+  // spread is put back together (it pulled the item's pieces apart, and the camera then went after the selected bone).
+  gather( entry ) {
+    const viewer = this.viewer;
+    viewer.setPartsHidden( ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.part ), false );
+    viewer.cancelApartSoon();
+    if ( viewer.apart.on ) viewer.setApart( false, 0 );
+  }
+
+  // In a view of several regions: the one an item over several bones belongs to, as its own landmark file has it (of two
+  // that have it, the one with more of its pieces, then the smaller one: the sacroiliac joint is the pelvis's).
+  // { id, parts: Set }, or null
+  regionOf( cardId ) {
+    const members = this.viewer.manifest?.members || [];
+    const has = this.homes.filter( ( h ) => h.cards.has( cardId ) ).map( ( h ) => ( { id: h.id, n: h.cards.get( cardId ), parts: members.find( ( m ) => m.id === h.id )?.parts || [] } ) ).filter( ( h ) => h.parts.length );
+    const best = has.sort( ( a, b ) => b.n - a.n || a.parts.length - b.parts.length )[ 0 ];
+    return best ? { id: best.id, parts: new Set( [ ...best.parts, ...( this.byCard.get( cardId ) || [] ).map( ( e ) => e.part ) ] ) } : null;
+  }
+
+  // What covers a good part of an item over several bones goes see-through while it is open: the other layers (nothing spreads
+  // for such an item, so they do not step back by themselves), and the bones of the other regions (the arm and the ribs
+  // lie over the thoracic spine). Nothing is hidden: only the toggles do that. also: ids that are see-through already
+  uncover( entry, pose, also = null ) {
+    const viewer = this.viewer, kind = viewer._spreadKind( entry.part ), region = this.regionOf( entry.card.id );
+    const shown = [ ...viewer.parts ].filter( ( [ , p ] ) => p.mesh?.visible ).map( ( [ id ] ) => id );
+    const layers = shown.filter( ( id ) => viewer._spreadKind( id ) !== kind );
+    const beside = region ? shown.filter( ( id ) => viewer._spreadKind( id ) === kind && ! region.parts.has( id ) ) : [];
+    const ids = ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id );
+    const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < CLEAR; };
+    const away = [ layers, beside ].filter( cover );
+    if ( ! away.length && layers.length && beside.length && cover( layers.concat( beside ) ) ) away.push( layers, beside );
+    this.through = entry.id;
+    viewer.setAside( new Set( [ ...also || [], ...away.flat() ] ) );
+  }
+
+  // the view of a pelvis-wide item: from the side its spot faces, every shown bone in the frame (of its own region, where
+  // the view has several). side: from there instead
+  wholePose( id, side = null ) {
     const found = this.pins.focusPose( id );
     const viewer = this.viewer;
     if ( ! found ) return null;
@@ -388,7 +535,7 @@ class LandmarkFeature {
     // (given for the right side: a left record sees it mirrored)
     const entry = this.byId.get( id ), view = entry?.card.view;
     const left = /_l$/.test( entry?.part || '' ) && view?.[ 0 ] !== 0 && Math.abs( view?.[ 0 ] ) < 3;
-    const pose = Array.isArray( view ) && view.length === 2 ? { ...found, theta: left ? - view[ 0 ] : view[ 0 ], phi: view[ 1 ] } : found;
+    const pose = side ? { ...found, ...side } : Array.isArray( view ) && view.length === 2 ? { ...found, theta: left ? - view[ 0 ] : view[ 0 ], phi: view[ 1 ] } : found;
     // (a joint or a space, card.frame "own": only the bones it lies on are framed, not the whole region)
     // (a joint or a space, card.frame "own": only its bones near its pieces are framed, not the whole region
     // nor the whole of a long bone: the elbow, not the arm)
@@ -400,24 +547,32 @@ class LandmarkFeature {
         const dx = pts[ i ] - e.p[ 0 ], dy = pts[ i + 1 ] - e.p[ 1 ], dz = pts[ i + 2 ] - e.p[ 2 ];
         if ( dx * dx + dy * dy + dz * dz < 0.0025 ) out.push( pts[ i ], pts[ i + 1 ], pts[ i + 2 ] );
       }
+      // (all of its paint too: the sacrum has a sacroiliac surface on each side)
+      for ( const q of this.regions.paintOf( e.id )?.points || [] ) out.push( q.at.x, q.at.y, q.at.z );
       return out.length ? new Float32Array( out ) : null;
     };
+    const region = own?.length ? null : this.regionOf( entry.card.id );
     const chunks = own?.length ? own.map( near ).filter( Boolean )
-      : [ ...viewer.parts.keys() ].filter( ( p ) => ! viewer.parts.get( p ).hidden ).map( ( p ) => viewer._partPoints( p ) ).filter( Boolean );
+      : [ ...viewer.parts.keys() ].filter( ( p ) => ! viewer.parts.get( p ).hidden && ( ! region || region.parts.has( p ) ) ).map( ( p ) => viewer._partPoints( p ) ).filter( Boolean );
     const points = new Float32Array( chunks.reduce( ( n, c ) => n + c.length, 0 ) );
     let at = 0;
     for ( const c of chunks ) { points.set( c, at ); at += c.length; }
     const fit = chunks.length && viewer.fitOutline( pose.theta, pose.phi, viewer.section.homeFill, points );
     if ( ! fit ) return pose;
     const radius = Math.min( Math.max( fit.radius, viewer.controls.minDistance ), viewer.controls.maxDistance );
-    return { theta: pose.theta, phi: pose.phi, radius, target: fit.target };
+    const out = { theta: pose.theta, phi: pose.phi, radius, target: fit.target };
+    // (one end of the region: not under the bars there, nor out of the picture where the camera cannot go far enough back)
+    const ball = this.pins.ballAround( ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id ) );
+    if ( ball ) ( this.seer ||= new ReviewModel( this.app, this.host ) ).clearOfBars( out, ball );
+    return out;
   }
 
   // a landmark's "Show on model": turn to it and leave only it coloured on the bone (shown even
-  // with the colours switched off); pressed again, the bone's other landmarks come back
+  // with the colours switched off); pressed again, the bone's other landmarks come back, and the parts that stepped aside
   showOnModel( id ) {
     if ( this.solo && this.active === id ) {
       this.solo = false;
+      this.release();
       this.host.refreshCard();
       this.sync();
     } else {
@@ -431,6 +586,8 @@ class LandmarkFeature {
     if ( ! this.active ) return false;
     this.active = null;
     this.solo = false;
+    this.viewer.placed = null;
+    this.release();
     if ( this.addressed ) {
       this.addressed = null;
       this.refreshTree();
@@ -717,7 +874,9 @@ class LandmarkFeature {
     const list = element( 'dl', 'landmark-meta' );
     const bone = this.viewer.parts.get( entry.part )?.def;
     const regions = this.app.tree.ui.groups;
-    const regionNames = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || t( 'region_' + id ) );
+    // (a group with no name in this view's list is left out: its id is no name)
+    const word = ( id ) => { const key = 'region_' + id; return t( key ) === key ? '' : t( key ); };
+    const regionNames = entry.card.regions.map( ( id ) => nameOf( regions.get( id )?.names ) || word( id ) || nameOf( this.content.cards.get( id )?.names ) ).filter( Boolean );
     list.append( element( 'dt', null, t( 'kind_' + entry.kind ) ), element( 'dd', null, nameCap( bone ) ) );
     if ( regionNames.length ) list.append( element( 'dt', null, t( 'group' ) ), element( 'dd', null, regionNames.join( '\u00A0· ' ) ) );
     return list;

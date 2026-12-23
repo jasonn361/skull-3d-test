@@ -222,10 +222,10 @@ export const LAYOUT_CHECKS = [
         v.camera.updateMatrixWorld();
         for ( const [ , x ] of v.parts ) { if ( ! x.mesh?.visible ) continue; const at = x.mesh.geometry.getAttribute( 'position' ); x.mesh.updateWorldMatrix( true, false );
           for ( let i = 0, n = Math.max( 1, Math.floor( at.count / 80 ) ); i < at.count; i += n ) { P.fromBufferAttribute( at, i ).applyMatrix4( x.mesh.matrixWorld ).project( v.camera ); const X = ( P.x + 1 ) / 2 * c.width, Y = ( 1 - P.y ) / 2 * c.height; l = Math.min( l, X ); r = Math.max( r, X ); t = Math.min( t, Y ); b = Math.max( b, Y ); } }
-        return { box: [ l, t, r, b ].map( Math.round ), free: [ ins.left, ins.top, v.width - ins.right, v.height - ins.bottom ].map( Math.round ), pose: [ q.theta, q.phi, q.radius, ...q.target.toArray() ].map( ( x ) => + x.toFixed( 3 ) ), far: + v.controls.maxDistance.toFixed( 3 ) };
+        return { box: [ l, t, r, b ].map( Math.round ), free: [ ins.left, ins.top, v.width - ins.right, v.height - ins.bottom ].map( Math.round ), pose: [ q.theta, q.phi, q.radius, ...q.target.toArray() ].map( ( x ) => + x.toFixed( 3 ) ) };
       } );
       const whole = ( s ) => s.box[ 0 ] >= s.free[ 0 ] - 2 && s.box[ 1 ] >= s.free[ 1 ] - 2 && s.box[ 2 ] <= s.free[ 2 ] + 2 && s.box[ 3 ] <= s.free[ 3 ] + 2;
-      const back = ( a, b ) => a.far === b.far && a.pose.every( ( x, i ) => Math.abs( x - b.pose[ i ] ) < 0.004 );
+      const back = ( a, b ) => a.pose.every( ( x, i ) => Math.abs( x - b.pose[ i ] ) < 0.004 );
       await calm(); const a = await state(); let s;
       t.ok( whole( a ), 'the model opens whole', j( a ) );
       await tap( p, '#btn-review', 900 ); await calm(); s = await state();

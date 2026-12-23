@@ -1527,7 +1527,7 @@ class NotePage {
         return { kind: 'img', url: still.url };
       }
     } else if ( here && ! this.modelChanged && ! this.offModel && canTakeStill( app ) ) {
-      const v = app.viewer, was = currentView( app ), spread = v.spreadOnSelect;
+      const v = app.viewer, was = currentView( app ), spread = v.spreadOnSelect, { focusId, framed, placed } = v;
       let still = null;
       v.spreadOnSelect = false;
       try {
@@ -1536,7 +1536,7 @@ class NotePage {
           : takeStill( app, { w: this.page.sheet.w, h: this.page.sheet.h } );
       } finally {
         showView( app, { ...was, look: null } );
-        v.spreadOnSelect = spread;
+        Object.assign( v, { spreadOnSelect: spread, focusId, framed, placed } );
       }
       if ( still ) {
         notes.writeStill( this.page.id, { w: still.w, h: still.h, model: bg.model, jpeg: dataUrlBytes( still.url ) } );

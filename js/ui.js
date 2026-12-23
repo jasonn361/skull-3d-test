@@ -68,12 +68,18 @@ export function orderedGroups( manifest, { classOrder = [], boneOrder = [] } = {
   return [ ...groups ].filter( ( [ , l ] ) => l.length );
 }
 
-// how many parts are shown (not hidden); every part before the model is there
-export function shownParts( manifest, viewer ) {
-  let n = 0;
-  for ( const p of manifest.parts ) if ( ! viewer?.parts.get( p.id )?.hidden ) n ++;
-  return n;
+// how many parts are shown (not hidden), of how many; every part before the model is there. The parts of a layer
+// that is turned off are in neither number: the parts list leaves them out (js/tree.js)
+export function partCounts( manifest, viewer ) {
+  let n = 0, total = 0;
+  for ( const p of manifest.parts ) {
+    if ( viewer?.layerOff?.size && viewer.layersOffOf( p.id ).length ) continue;
+    total ++;
+    if ( ! viewer?.parts.get( p.id )?.hidden ) n ++;
+  }
+  return { n, total };
 }
+export const shownParts = ( manifest, viewer ) => partCounts( manifest, viewer ).n;
 
 // The line under the name card's buttons: how to see several parts together, or (when some are
 // hidden) how many are shown and where to add more. Uses the real labels of the buttons.
@@ -84,7 +90,7 @@ const HINT_KEY = 'skull.keepHintVisits';
 let hintSeen = 0, hintVisits = 0;
 export function renderKeepHint( manifest, viewer ) {
   const el = $( 'keep-hint' );
-  const total = manifest.parts.length, n = shownParts( manifest, viewer );
+  const { n, total } = partCounts( manifest, viewer );
   const form = ! el ? 'none' : n >= total ? 'hint' : 'count';
   const changed = form !== keepForm;
   keepForm = form;
