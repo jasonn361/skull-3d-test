@@ -65,10 +65,10 @@ WAY = {'muscle.flexor_retinaculum_hand_r': (-.2, 0, 1)}        # its end turns d
 STRAPS = m(0, 'superior_extensor_retinaculum', 'inferior_extensor_retinaculum', 'superior_fibular_retinaculum', 'inferior_fibular_retinaculum')
 ANKLE_ROUND = dict(p=(-.083, .045, -.035), q=(-.083, .135, -.032), up=(0, 0, 1), sides=(-175, 175), wide=70 * MM)
 NEXT = dict(gap=.1 * MM, below=1.2 * MM, deep=1.5 * MM, soft=3 * MM)      # a vein or a small artery beside a nerve that was moved clear of a strap
-PALM_BOX = dict(lo=(-.295, .762, .03), hi=(-.235, .842, .075), n=(0, 0, 1))
+PALM_BOX = dict(lo=(-.3003, .7604, .0331), hi=(-.2403, .8404, .0781), n=(0, 0, 1))
 THEN = {'arm': [(m(0, 'lumbricals_hand', 'flexor_digitorum_superficialis', 'flexor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_digiti_minimi_brevis_hand', 'abductor_digiti_minimi_hand', 'opponens_digiti_minimi'), front, PALM_BOX, {PALM: dict(gap=.05 * MM, below=2 * MM, deep=2 * MM, soft=2.5 * MM, bell=0)}),
-                ((PALMARIS, PALM), front, dict(lo=(-.290, .800, .03), hi=(-.244, .870, .05), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
-                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2560, .8400, .03), hi=(-.2475, .8530, .037), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)}),
+                ((PALMARIS, PALM), front, dict(lo=(-.2953, .7984, .0331), hi=(-.2493, .8700, .0531), n=(0, 0, 1)), {'nerve.median_r': SKIN, 'nerve.ulnar_r': SKIN}),
+                (('muscle.flexor_retinaculum_hand_r', 'muscle.flexor_carpi_ulnaris_r'), front, dict(lo=(-.2640, .8385, .0325), hi=(-.2550, .8565, .0395), n=WAY['muscle.flexor_retinaculum_hand_r']), {'nerve.ulnar_r': dict(gap=.15 * MM, below=3 * MM, deep=3 * MM)}),
                 ((forearm.FCU,), around, forearm.INNER_BACK, {'nerve.medial_cutaneous_forearm_r': dict(CLEAR, deep=2 * MM)})],
         'leg': [((*STRAPS, 'nerve.sural_r', 'nerve.superficial_fibular_r'), around, ANKLE_ROUND, {BACK_VEINS: NEXT, 'artery.fibular_r': NEXT})]}
 
@@ -147,10 +147,11 @@ class Level:
             if shift(y, v[a:b]):
                 self.home(x)['new'].add(x); print(f'{"":6}   {x} moved by up to {np.linalg.norm(v[a:b] - self.home(x)["was"][x], axis=1).max() * 1e3:.2f} mm')
 
-    def finer(self, pid, moves):
-        """splits the edges that are too long to bend, where points move; the painted areas are carried over"""
+    def finer(self, pid, moves, longest=None):
+        """splits the edges that are too long to bend, where points move; the painted areas are carried over. longest: metres,
+        or a function (points, edges) -> which edges are"""
         F = self.home(pid); d = F['parts'][pid]; marks = self.marks[F['kind']]; M = {'v': d['POSITION'].astype(float), 'f': d['indices']}; keys = [k for k in marks.of(pid) if pid not in self.fresh and self.level in marks.areas[k]]
-        q, w = split_long({**d, '_was': F['was'][pid], **{k: field_of_mark(M, marks.areas[k][self.level]) for k in keys}}, moves, LONGEST[self.level])
+        q, w = split_long({**d, '_was': F['was'][pid], **{k: field_of_mark(M, marks.areas[k][self.level]) for k in keys}}, moves, longest or LONGEST[self.level])
         if not w:
             return False
         F['was'][pid] = q.pop('_was'); f = {k: q.pop(k) for k in keys}; F['parts'][pid] = q; F['new'].add(pid); print(f'{"":6}   {pid}: {len(d["indices"])} -> {len(q["indices"])} triangles')
@@ -223,11 +224,11 @@ def cut_heads(F, level, sheets, P, marks):
 
 
 def split_long(d, near, longest, rounds=5):
-    """cuts edges over `longest` that have an end at the points `near` in half until there are none left; what stands at a
+    """cuts edges over `longest` (metres, or a function: points, edges -> which) that have an end at the points `near` in half until there are none left; what stands at a
     point (every array of d) is the mean of the edge's ends. Returns the new arrays and how many points were added"""
     n0 = len(d['POSITION']); d = dict(d); p = np.unique(np.round(d['POSITION'], 6), axis=0, return_inverse=True)[1].ravel(); near = (np.bincount(p, near) > 0)[p]
     for _ in range(rounds):
-        f = d['indices']; e, at = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1), axis=0, return_inverse=True); v = d['POSITION'].astype(float); cut = (np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) > longest) & near[e].any(1)
+        f = d['indices']; e, at = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1), axis=0, return_inverse=True); v = d['POSITION'].astype(float); cut = (longest(v, e) if callable(longest) else np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) > longest) & near[e].any(1)
         if not cut.any():
             break
         mid = np.full(len(e), -1); mid[cut] = len(v) + np.arange(cut.sum()); m = mid[at.ravel()].reshape(3, -1).T; i, j = e[cut].T; T = []

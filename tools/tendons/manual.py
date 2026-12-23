@@ -159,12 +159,12 @@ RULES['muscle.quadratus_lumborum'] = lambda p, n, src, pid, region: _mark(quadra
 ENDS.update({
     # hand: slips of tendon to the extensor hoods, from the heads of the metacarpals on (Gray; YHN's plate of the hand names
     # them, "các trẽ gân đến các mui của cơ duỗi các ngón")
-    'palmar_interossei': _ends(([(-.245, .778, .040)], .013), ([(-.262, .773, .041)], .013), ([(-.290, .764, .041)], .013),
-                               ([(-.312, .805, .045)], .013)),
+    'palmar_interossei': _ends(([(-.2503, .7764, .0431)], .013), ([(-.2673, .7714, .0441)], .013), ([(-.2953, .7624, .0441)], .013),
+                               ([(-.3173, .8034, .0481)], .013)),
     # arises by "tendinous fasciculi" from the palmar aponeurosis and the flexor retinaculum (Gray); every bundle merges there into tendon-like
     # collagen (Bramke and May 2020, 19 cadavers). How long they are nobody gives: a short end on each bundle (its skin end stays red)
-    'palmaris_brevis': _ends(([(-.2548, .8421, .0363), (-.2579, .8378, .0423), (-.2565, .8335, .0418), (-.2563, .8293, .0418), (-.2547, .8250, .0412),
-                               (-.2539, .8208, .0417), (-.2517, .8166, .0423)], .0035)),
+    'palmaris_brevis': _ends(([(-.2601, .8405, .0394), (-.2632, .8362, .0454), (-.2618, .8319, .0449), (-.2616, .8277, .0449), (-.2600, .8234, .0443),
+                               (-.2592, .8192, .0448), (-.2570, .8150, .0454)], .0035)),
     # foot: tendons to the first phalanges beside the sesamoid bones (Gray; YHN's plates of the third and fourth layers)
     'flexor_hallucis_brevis': _ends(([(-.066, .013, .084)], .012), ([(-.079, .012, .086)], .012)),
     'adductor_hallucis': _ends(([(-.080, .015, .072), (-.077, .018, .064)], .010)),
