@@ -8,7 +8,7 @@ export const blueEdge = ( t ) => {
   // their black line, is only settled then)
   const quick = ( p ) => p.evaluate( () => { const v = window.skullApp.viewer, fly = v.flyTo; v.spreadOnSelect = false; v.flyTo = ( to, ms, ...rest ) => fly.call( v, to, 0, ...rest ); } );
   const still = ( p ) => p.evaluate( async () => { const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( r ) => setTimeout( r, ms ) );
-    await wait( 300 ); for ( let w = 0, n = 0; w < 200 && n < 4; w ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v.apartPending && ! v._pulse ? n + 1 : 0; } } );
+    await wait( 300 ); for ( let w = 0, n = 0; w < 200 && n < 4; w ++ ) { await wait( 100 ); n = ! v.tween && ! v._ap?.anim && ! v._offT && ! v._planJob && ! v._turn && ! v.apartPending && ! v._pulse ? n + 1 : 0; } } );
   // what is on the screen: black, how many parts have a black line, and whether the lines on screen are drawn; edge, the
   // points of the picture that the edge of the highlight covers (what changes when only that edge is taken away)
   const drawn = ( p ) => p.evaluate( () => {
