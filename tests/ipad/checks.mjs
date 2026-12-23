@@ -3186,6 +3186,7 @@ export const CHECKS = [
         [ 'thorax', [ 'rib_7_r.tubercle', 'rib_7_r.crest_of_head', 'rib_6_l.tubercle' ], 300 ],
         [ 'lower_limb', [ 'fibula.head', 'femur.fovea', 'femur.greater_trochanter' ], 300 ],
         [ 'skull', [ 'tooth.apex@tooth_12', 'mandible.angle' ], 300, [ 'tooth_12' ] ],
+        [ 'mix-lower_limb--bone-muscle', [ 'joint.knee' ], 0 ],
       ];
       const one = async ( [ sec, cards, least, before ] ) => {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -3241,6 +3242,13 @@ export const CHECKS = [
           await page.setViewportSize( { width: size.height, height: size.width } ); await page.waitForTimeout( 500 ); await page.evaluate( markRest );
           const round = await page.evaluate( markNow );
           t.ok( round.in >= 0.95 && round.px >= least / 2, 'the iPad turned: the landmark is still in the picture', JSON.stringify( round ) );
+        }
+        if ( /-muscle$/.test( sec ) ) {
+          // the muscles turned on while the knee is open: see-through over it, as with the muscles on from the start
+          const layer = ( off ) => page.evaluate( ( off ) => window.skullApp.viewer.setLayerOff( 'muscle', off ), off ), before = await gone();
+          await page.evaluate( () => window.skullApp.landmarks.clearSelection() ); await layer( true );
+          await open( cards[ 0 ] ); await page.evaluate( markRest ); const off = await gone(); await layer( false ); const on = await gone();
+          t.ok( before.through > 40 && off.through === 0 && on.through === before.through && on.hidden === 0, 'the muscles turned on over an open knee joint are see-through', JSON.stringify( [ before, off, on ] ) );
         }
         if ( sec === 'skull' ) {
           const at = () => page.evaluate( () => { const v = window.skullApp.viewer; return [ ...v.camera.position.toArray(), ...v.controls.target.toArray() ].map( ( x ) => x * 1000 ); } );
