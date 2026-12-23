@@ -215,11 +215,17 @@ EXTRA = json.load(open(os.path.join(HERE, 'attach_extra.json'), encoding='utf-8'
 SOFT_ENDS = ('muscle.', 'lig.', 'larynx.')  # ends that are parts of the soft layers' models, not of a bone region
 
 
+def away(ids, home):
+    """True when a region the muscle is a layer of shows none of these facts: they stand neither in the muscle's own pack nor with that region's bones"""
+    of = REG[home].get('layer_of') or []; of = [of] if isinstance(of, str) else of
+    return bool(ids) and any(not any(fact(r, i) for i in ids for r in (home, one)) for one in of or [home])
+
+
 def attachments(entity, part, sources, home=None):
     """{'origin': [(bone part, landmark id or None)], 'insertion': [...]}, and where each came from.
     home: the muscle's own pack, for the sentence of an end that no row leads to."""
     paired = part.endswith(('_r', '_l')); side = part[-1] if paired else 'r'
-    out, how, facts = {'origin': [], 'insertion': []}, {}, {'origin': [], 'insertion': []}
+    out, how, facts = {'origin': [], 'insertion': []}, {}, {'origin': [], 'insertion': []}; bare = set()
     for r in RELS.get(entity, []):
         if r['b'].startswith(SOFT_ENDS[2:]):   # a cartilage kept in a soft layer's model (the larynx): a part there
             c = '.'.join(r['b'].split('.')[:2])
@@ -232,13 +238,17 @@ def attachments(entity, part, sources, home=None):
         f = fact(r['_region'], r.get('fact'))
         if f and f.get('status') == 'cross_checked' and f['id'] not in [x['id'] for x in facts[r['type']]]:
             facts[r['type']].append(f)
+        elif not f:
+            bare.add(r['type'])
     # an end that no row leads to (the skin, a fascia: the textbook table says where its area lies) still has the muscle's own
-    # checked sentence on that end, and its card says it
+    # checked sentence on that end, and its card says it; so does an end with a row that has no sentence of its own (the
+    # latissimus: a sentence on the iliac crest, none on the spinous processes and the ribs), or whose sentences all stand
+    # with bones the muscle's own view does not have (its insertion on the humerus: the card had only its name to say there)
     for kind in ('origin', 'insertion'):
-        if home and not facts[kind]:
+        if home and (not facts[kind] or kind in bare or away([x['id'] for x in facts[kind]], home)):
             fact(home, None)   # (reads the pack's facts)
-            facts[kind] = [f for f in FACTS[home].values() if f.get('about') == entity and f.get('kind') == 'attachment'
-                           and f.get('relation') == kind and f.get('status') == 'cross_checked']
+            facts[kind] += [f for f in FACTS[home].values() if f.get('about') == entity and f.get('kind') == 'attachment'
+                            and f.get('relation') == kind and f.get('status') == 'cross_checked' and f['id'] not in [x['id'] for x in facts[kind]]]
     for kind in ('origin', 'insertion'):
         if (not out[kind] or entity in EACH_BODY) and EXTRA.get(entity, {}).get(kind):   # (a row may name one bone as an example)
             for b in EXTRA[entity][kind]:
@@ -603,6 +613,14 @@ def head_fields(rid, part, obj, work):
     return out
 
 
+def clear(m, at, look):
+    """which of these points of a part the part itself does not hide from someone looking at it from that side"""
+    o = m['v'][at] + look * 0.001; a, b, c = (m['v'][m['f'][:, k]] for k in range(3)); e1, e2 = b - a, c - a; h = np.cross(look, e2); d = (e1 * h).sum(1); ok = np.abs(d) > 1e-14; d = np.where(ok, d, 1.0); out = np.ones(len(at), bool)
+    for i, p in enumerate(o):
+        s = p - a; u = (s * h).sum(1) / d; q = np.cross(s, e1); v = (q @ look) / d; t = (e2 * q).sum(1) / d; out[i] = not (ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)).any()
+    return out
+
+
 def store(rid, part, f_by_lv, ci, z=Z, look=None):
     """The mark (all levels) and the record's point/normal for one painted piece; None when empty."""
     mkd = {'z': z, 'k': K, 'c': ci % 12}
@@ -625,7 +643,8 @@ def store(rid, part, f_by_lv, ci, z=Z, look=None):
     real = inside[np.abs(mf['n'][inside] - [0, 1, 0]).max(axis=1) > 1e-6]   # (a point whose faces cancel each other has the bake's stand-in normal)
     pick = real if len(real) else inside
     if look:
-        facing = mf['n'][pick] @ (np.array(look) * (-1 if part.endswith('_l') else 1, 1, 1)); pick = pick[facing > facing.max() - 0.1 * np.linalg.norm(look)]
+        look = np.array(look, float) * (-1 if part.endswith('_l') else 1, 1, 1); look /= np.linalg.norm(look); facing = mf['n'][pick] @ look
+        free = facing > facing.max() - 0.1; free[free] = clear(mf, pick[free], look); pick = pick[free] if free.any() else pick[facing > facing.max() - 0.1]; c = mf['v'][pick].mean(axis=0)
     vi = pick[np.argmin(np.linalg.norm(mf['v'][pick] - c, axis=1))]
     p, n = mf['v'][vi], mf['n'][vi] / (np.linalg.norm(mf['n'][vi]) + 1e-12)
     mkd['a'] = [[*r5(p), *[round(float(x), 3) for x in n]]]
@@ -642,7 +661,8 @@ lower_first = attach_names.lower_first
 
 # from where an area is best looked at (card id: that way, for the right side; the page opens a landmark facing the place its name
 # stands on). Without an entry the name stands in the middle of the area, whichever way the muscle faces there
-LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.semispinalis.insertion': (0.0, 0.0, -1.0)}
+LOOK = {'muscle.semispinalis.origin': (-0.6, 0.0, -0.8), 'muscle.semispinalis.insertion': (0.0, 0.0, -1.0),
+        'muscle.latissimus_dorsi.origin': (0.0, 0.0, -1.0)}
 
 
 # ---------------------------------------------------------------- one region
@@ -788,16 +808,16 @@ def bone_names(cid):
 
 
 def say(rid):
-    """an origin or insertion card without a sentence takes the muscle's own checked line on that end (what a repaint gives it too);
-    nothing is painted"""
+    """an origin or insertion card without a sentence, or with none that its own view shows (away), takes the muscle's own checked
+    line on that end (what a repaint gives it too); nothing is painted"""
     Cf = read(f'content/{rid}/cards.json'); fact(rid, None); done = []
     for c in Cf['cards']:
-        entity, _, kind = c['id'].rpartition('.')
-        if c.get('source') != TAG or kind not in ('origin', 'insertion') or any(c.get('text', {}).get(k) for k in ('core', 'extra')):
+        entity, _, kind = c['id'].rpartition('.'); has = c.get('text', {})
+        if c.get('source') != TAG or kind not in ('origin', 'insertion') or (any(has.get(k) for k in ('core', 'extra')) and not away(c.get('facts', []), rid)):
             continue
-        own = [f for f in FACTS[rid].values() if f.get('about') == entity and f.get('kind') == 'attachment' and f.get('relation') == kind and f.get('status') == 'cross_checked'][:3]
+        own = [f for f in FACTS[rid].values() if f.get('about') == entity and f.get('kind') == 'attachment' and f.get('relation') == kind and f.get('status') == 'cross_checked' and f['id'] not in c.get('facts', [])][:3]
         if own:
-            c['text'] = {'core': [said(x) for x in own], 'extra': []}; c['facts'] = [x['id'] for x in own]; done.append(c['id'])
+            c['text'] = {'core': (has.get('core') or []) + [said(x) for x in own], 'extra': has.get('extra') or []}; c['facts'] = c.get('facts', []) + [x['id'] for x in own]; done.append(c['id'])
     if done:
         write(Cf, f'content/{rid}/cards.json')
     return done
