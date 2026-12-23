@@ -1,8 +1,9 @@
 // 2026-12-15 (his ask): the view of a 3D picture on a note page changed in place. Loaded only when
 // "Đổi góc nhìn" is tapped (note_page.js imports it then). Nothing here makes a second WebGL context
 // (an old iPad has room for few): the app's own viewer draws, at the picture's size, while the note
-// page hides it, and each frame is copied into a plain 2D canvas inside the picture's frame. When the
-// edit ends, the viewer gets back its camera, size, scene (hidden parts, selection, spread) and look.
+// page covers the 3D view. Its canvas is lent to the picture's frame meanwhile (lend, below), under a plain
+// 2D canvas that takes the touches and carries the landmarks' names. When the edit ends, the canvas goes
+// home and the viewer gets back its camera, size, scene (hidden parts, selection, spread) and look.
 //
 // meta (stored with the picture's JPEG, note_page.js picMeta): { v: 1, kind: 'part' | 'view', section,
 // part, selected, hidden, apart: { on, id }, look: { mode, theme, outlines },
@@ -15,6 +16,48 @@ import { okPicView as okMeta } from './notes_store.js';
 import { nowId } from './content.js';
 
 const DEG = Math.PI / 180;
+
+// The viewer's own canvas in a window of the notes, right under the window's canvas (over) and always of its
+// size: what is drawn on it is on the screen, nothing is copied. (Each frame used to be copied into the
+// window's canvas. For a copy the page has to wait until the chip has finished the frame: in the tests' browser
+// 229 of a frame's 232 ms, 2026-12-23.) Returns { follow(), home() }.
+function lend( v, over ) {
+  const c = v.canvas, at = { parent: c.parentNode, next: c.nextSibling, tab: c.getAttribute( 'tabindex' ), hidden: c.getAttribute( 'aria-hidden' ) };
+  const was = {}, set = ( k, x ) => { if ( ! ( k in was ) ) was[ k ] = c.style[ k ]; c.style[ k ] = x; };
+  const css = getComputedStyle( over ), loose = css.position === 'absolute', o = over.style;
+  let size = '';
+  // (a canvas of the window that is placed by its style alone keeps its percentages, so the two change size together)
+  const follow = () => {
+    const now = o.top + '|' + o.width + '|' + o.height;
+    if ( now === size ) return;
+    size = now;
+    const w = over.offsetWidth, h = over.offsetHeight;
+    set( 'left', loose ? '0' : over.offsetLeft + 'px' ); set( 'top', loose ? o.top || '0' : over.offsetTop + 'px' );
+    set( 'width', loose ? o.width || '100%' : w + 'px' ); set( 'height', loose ? o.height || '100%' : h + 'px' );
+    // the window's background, as paint() makes it for a still (in the page's own colours: light and dark are followed)
+    set( 'backgroundImage', `radial-gradient(circle ${ Math.round( Math.max( w, h ) * 0.6 ) }px at 50% 45%, rgba(120,136,160,0.30), rgba(120,136,160,0) 70%), linear-gradient(180deg, var(--bg1, #1d222b), var(--bg2, #11151b))` );
+  };
+  v.lent = true; // (Viewer.resize: the window sizes it now)
+  for ( const [ k, x ] of [ [ 'position', 'absolute' ], [ 'right', 'auto' ], [ 'bottom', 'auto' ], [ 'pointerEvents', 'none' ], [ 'visibility', 'visible' ], [ 'borderRadius', css.borderRadius ] ] ) set( k, x );
+  if ( css.position === 'static' ) o.position = 'relative'; // (so it lies above)
+  o.background = 'none';
+  c.tabIndex = - 1; c.setAttribute( 'aria-hidden', 'true' );
+  over.before( c );
+  c.hidden = false;
+  follow();
+  return {
+    follow,
+    home() {
+      if ( ! v.lent ) return;
+      v.lent = false;
+      for ( const [ k, x ] of Object.entries( was ) ) c.style[ k ] = x;
+      for ( const [ k, x ] of [ [ 'tabindex', at.tab ], [ 'aria-hidden', at.hidden ] ] ) if ( x === null ) c.removeAttribute( k ); else c.setAttribute( k, x );
+      // (under a note page the 3D view is hidden, js/note_page.js)
+      c.hidden = document.documentElement.classList.contains( 'np-open' );
+      if ( at.parent ) at.parent.insertBefore( c, at.next && at.next.parentNode === at.parent ? at.next : at.parent.firstChild );
+    },
+  };
+}
 
 // One edit. canvas: the 2D canvas in the frame (its pixel size is set here). aspect: the frame's
 // width over its height. Returns the session, or null when the 3D view cannot draw now.
@@ -118,9 +161,12 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
   const dpr = Math.min( window.devicePixelRatio || 1, 2 ), sharp = opts.maxPx ? Math.min( dpr, v.highRatio || dpr ) : dpr;
   const px = Math.min( opts.maxPx || 1100, Math.max( cssSize.w, cssSize.h ) * sharp );
   const ratio = Math.max( 0.25, Math.min( opts.maxPx ? 4 : 2, px / Math.max( cw, ch ) ) );
-  canvas.width = Math.round( cw * ratio ); canvas.height = Math.round( ch * ratio );
+  // (the window's own canvas has only the names on it, and the last picture once the 3D is gone from there)
+  const full = () => { canvas.width = Math.round( cw * ratio ); canvas.height = Math.round( ch * ratio ); };
+  if ( opts.names ) full(); else canvas.width = canvas.height = 1;
   const ctx = canvas.getContext( '2d' );
-  let raf = 0, closed = false, frames = 0;
+  const lent = lend( v, canvas );
+  let raf = 0, closed = false, frames = 0, named = false;
   const place = ( w, h, k ) => {
     r.setPixelRatio( k );
     r.setSize( w, h, false );
@@ -159,7 +205,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     s.addColorStop( 0, 'rgba(120,136,160,0.30)' ); s.addColorStop( 0.7, 'rgba(120,136,160,0)' );
     c2.fillStyle = s; c2.fillRect( 0, 0, w, h );
   };
-  const paintLive = paint;
+  const names = () => drawNames( ctx, canvas.width, canvas.height, canvas.width / Math.max( 1, cssSize.w ), Math.min( cssSize.w, cssSize.h ) );
   const draw = () => {
     raf = 0;
     if ( closed ) return;
@@ -169,10 +215,10 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       r.getSize( s );
       if ( s.x !== cw || s.y !== ch || r.getPixelRatio() !== ratio ) place( cw, ch, ratio );
       aim( cw / ch );
+      lent.follow();
       v.renderNow();
-      paintLive( ctx, canvas.width, canvas.height );
-      ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
-      if ( opts.names ) drawNames( ctx, canvas.width, canvas.height, canvas.width / Math.max( 1, cssSize.w ), Math.min( cssSize.w, cssSize.h ) );
+      if ( named ) ctx.clearRect( 0, 0, canvas.width, canvas.height );
+      if ( opts.names ) named = names();
       frames ++;
       if ( opts.onFrame ) opts.onFrame( camNow() );
     } catch ( e ) { /* the next frame tries again */ }
@@ -187,9 +233,9 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     let ids = null;
     try { ids = opts.names(); } catch ( e ) { ids = null; }
     const reg = app.landmarks && app.landmarks.regions;
-    if ( ! ids || ! ids.length || ! reg || ! reg.byId ) return;
+    if ( ! ids || ! ids.length || ! reg || ! reg.byId ) return false;
     // a small frame (the corner model) has no room for names
-    if ( side < 240 ) return;
+    if ( side < 240 ) return false;
     const eye = cam.position.clone(), seen = [], pick = v.pickables ? v.pickables() : [];
     const nm = new THREE.Matrix3(), w = new THREE.Vector3(), n = new THREE.Vector3(), d = new THREE.Vector3();
     for ( const id of ids ) {
@@ -219,7 +265,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       name = name.charAt( 0 ).toLocaleUpperCase() + name.slice( 1 );
       seen.push( { x, y, name, colour: rec.colour || '#2f6fdf', core: ! rec.extra, under: !! rec.under, size: rec.size || 0 } );
     }
-    if ( ! seen.length ) return;
+    if ( ! seen.length ) return false;
     // the part's box on the screen: the names stand just beside it (not at the far edges of a wide frame)
     let bl = W, br = 0;
     for ( const pid of new Set( ids.map( ( id ) => reg.byId.get( id )?.part ).filter( Boolean ) ) ) {
@@ -315,6 +361,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
       } );
     }
     ctx.restore();
+    return true;
   };
   const ask = () => { if ( ! raf && ! closed ) raf = requestAnimationFrame( draw ); };
   // ---- the moves: one finger turns round the picture's centre, two fingers zoom and move it
@@ -513,6 +560,7 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
     pinAt, anchorAt, anchorFor,
     turn, zoom, pan,
     redraw() { ask(); },
+    follow() { lent.follow(); }, // (its window has another size)
     // the still of the view as it is now: a canvas of long side `long` CSS px at `k` (the caller makes
     // the JPEG and lets the canvas go). m: as this camera ({ p, t, up, fov }) sees it; the view itself stays
     still( long, k, m = null ) {
@@ -528,13 +576,24 @@ export function openViewEdit( app, meta, canvas, aspect, cssSize, long = 480, op
         paint( x, out.width, out.height );
         x.drawImage( v.canvas, 0, 0, out.width, out.height );
         if ( opts.names ) drawNames( x, out.width, out.height, k, Math.min( w, h ) );
-      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { Object.assign( st, own ); place( cw, ch, ratio ); }
+      } catch ( e ) { out.width = 1; out.height = 1; return null; } finally { Object.assign( st, own ); place( cw, ch, ratio ); if ( ! closed ) draw(); } // (the window's picture again)
       return out;
     },
-    // the viewer as it was: camera, size, scene, look; its own frames again
-    close() {
+    // the viewer as it was: camera, size, scene, look; its own frames again. keep: the window stays a
+    // moment longer (it fades, or its new picture is being stored) and shows the picture it had
+    close( keep = false ) {
       if ( closed ) return;
       closed = true;
+      if ( keep ) {
+        try {
+          aim( cw / ch );
+          v.renderNow();
+          full(); paint( ctx, canvas.width, canvas.height );
+          ctx.drawImage( v.canvas, 0, 0, canvas.width, canvas.height );
+          if ( opts.names ) names();
+        } catch ( e ) { /* the window goes without it */ }
+      }
+      lent.home();
       if ( raf ) cancelAnimationFrame( raf );
       for ( const t of later ) clearTimeout( t );
       lookWatch.disconnect();
