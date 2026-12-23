@@ -15,7 +15,7 @@ import { shared } from './cel-material.js';
 import { takeStill, currentView, showView, canTakeStill, modelVersion, dataUrlBytes, bytesUrl, freeViewer } from './still.js';
 import { openShare, makePicture, shareFileName, shareWays, wrapText } from './notes_share.js';
 import { Book, forgetLeaf } from './notes_book.js';
-import { latinOf } from './content.js';
+import { latinOf, nowId } from './content.js';
 import { planGroup, paintGroup, isGroupPin, goToGroupPin, withRest } from './label_group.js';
 
 export const BLANK_SHEET = { w: 810, h: 1146 }; // a blank, lined or grid page (an A-paper shape)
@@ -174,6 +174,7 @@ const $ = ( id ) => document.getElementById( id );
 // brief 38: the bands over and under the sheet (the page before, the next page): the room they lie
 // in (area px) and how far past it she pulls to go there
 export const GO_ROOM = 84, GO_PULL = 110;
+export const THUMB_LONG = 480; // px on the long side of a page's thumbnail
 // the words of a band: { kind: "Trang tiếp", where: "Trang 2 · Xương trán", text } for a target
 // { kind: 'page' | 'part' | 'region', i, name: { vi, en }, labelKey }
 export function goLabel( dir, tg ) {
@@ -321,6 +322,7 @@ const LABEL_FACING = 0.3;     // a piece of a region that faces the eye less tha
 const LABEL_AREA = 150;       // sheet units squared: an area landmark that shows less than this is not asked for
 const LABEL_ZONE = 450;       // the same for a zone (a pale wash, so it must show more to be seen)
 const LABEL_LENGTH = 24;      // sheet units: the same for a drawn line
+const LABEL_BAND = 0.001;     // m: a landmark drawn as a band is a line to point at from this half width on
 const LABEL_SAMPLES = 360;    // the most pieces of one region looked at
 function labelSamples( app, id, c ) {
   // c.meshOf (a group's label page, label_group.js): each landmark on its own part's mesh
@@ -330,11 +332,16 @@ function labelSamples( app, id, c ) {
   const blocked = ( p ) => { try { return !! lm.pins._blocked( c.eye, p, c.meshes ); } catch ( e ) { return false; } };
   const px = ( q ) => [ q.u * c.w, q.v * c.h ];
   mesh.updateWorldMatrix( true, false );
-  // a drawn line (the temporal and nuchal lines): points along it, lifted off the bone already
-  const line = curves && curves.byId && curves.byId.get( id );
-  if ( line && line.curve ) {
+  const line = curves && curves.byId && curves.byId.get( id ), rec = regions && regions.byId && regions.byId.get( id );
+  const cut = rec && typeof regions._cut === 'function' ? regions._cut( rec, level, mesh.geometry ) : null;
+  // a drawn line: points along it (of the temporal and nuchal lines lifted off the bone already; of a band along an edge
+  // or a groove lifted here; a tooth's ridges are finer than LABEL_BAND, no line can point at them)
+  const band = cut && cut.line && cut.line.w >= LABEL_BAND && cut.line.ways[ 0 ].length > 1;
+  const ways = line && line.curve ? line.curve[ level ] || line.curve.full || []
+    : band ? cut.line.ways.map( ( way ) => way.map( ( q ) => q.at.clone().addScaledVector( q.n, LABEL_LIFT ).toArray() ) ) : null;
+  if ( ways ) {
     let best = null;
-    for ( const way of line.curve[ level ] || line.curve.full || [] ) {
+    for ( const way of ways ) {
       let run = [], len = 0;
       const end = () => { if ( run.length && ( ! best || len > best.len ) ) best = { run, len }; run = []; len = 0; };
       for ( let i = 0; i < way.length; i ++ ) {
@@ -354,9 +361,7 @@ function labelSamples( app, id, c ) {
     return { kind: 'line', u: mid.u, v: mid.v, len: best.len };
   }
   // a region: the pieces (triangles) of its patch that face the eye, lie in the picture and are not behind a bone
-  const rec = regions && regions.byId && regions.byId.get( id );
   if ( ! rec ) return null;
-  const cut = typeof regions._cut === 'function' ? regions._cut( rec, level, mesh.geometry ) : null;
   const list = regions.byPart && regions.byPart.get( rec.part ) || [];
   const out = { kind: 'region', point: ( lm.byId && lm.byId.get( id ) && lm.byId.get( id ).kind ) === 'point', zone: !! rec.zone, order: list.indexOf( rec ), cut, samples: [] };
   const nm = new THREE.Matrix3().getNormalMatrix( mesh.matrixWorld );
@@ -1152,6 +1157,9 @@ function paintFigures( app, label, sheet, partId ) {
   return url && url.indexOf( 'data:image/jpeg' ) === 0 ? { url, w: sheet.w, h: sheet.h } : null;
 }
 const okFigs = ( l ) => ( l.v !== 2 && l.v !== 3 ) || ( Array.isArray( l.figs ) && l.figs.length > 0 && l.figs.every( ( f ) => f && f.pic && f.cam && Array.isArray( f.cam.p ) && Array.isArray( f.cam.q ) && Array.isArray( f.crop ) && f.crop.length === 4 ) );
+// a stored label page's plan with its landmarks as they are called now: one made before two cards of the same place
+// became one still paints the place, names it and shows it on the model. The page itself stays as it was stored.
+const nowLabel = ( l ) => ( l.pins.some( ( q ) => q && nowId( q.id ) !== q.id ) ? { ...l, pins: l.pins.map( ( q ) => ( q ? { ...q, id: nowId( q.id ) } : q ) ) } : l );
 const okLabel = ( l ) => !! l && typeof l === 'object' && Array.isArray( l.pins ) && Array.isArray( l.rows ) && Array.isArray( l.crop ) && l.crop.length === 4 && !! l.pic && l.rows.length >= l.pins.length && okFigs( l );
 
 // what label_group.js (a label page of several parts, 2026-12-15) uses of the label page's own code
@@ -1355,17 +1363,17 @@ class NotePage {
       marks = marksList( r.marks );
       count = r.count;
       boxes = r;
-      this.label = okLabel( this.page.bg && this.page.bg.label ) ? this.page.bg.label : null;
+      this.label = okLabel( this.page.bg && this.page.bg.label ) ? nowLabel( this.page.bg.label ) : null;
       background = await this.backgroundOf( r );
     }
     this.count = count;
-    this.label = okLabel( this.page.bg && this.page.bg.label ) ? this.page.bg.label : null;
+    this.label = okLabel( this.page.bg && this.page.bg.label ) ? nowLabel( this.page.bg.label ) : null;
     this.build();
     // the 3D view stops drawing (after the still): hidden, the governor quiet, the guard told
     this.host.closeMenus?.();
     // the 3D view's size as she saw it (hidden, the viewer goes down to nothing): a picture of the part keeps its shape
     this.viewSize = { w: this.app.viewer.width, h: this.app.viewer.height };
-    $( 'view' ).hidden = true;
+    if ( ! this.app.viewer.lent ) $( 'view' ).hidden = true; // (else it shows in a 3D window handed on by the page before)
     this.host.setNotePage?.( true );
     document.documentElement.classList.add( 'np-open' );
     const dev = notes.device() || {};
@@ -1413,7 +1421,7 @@ class NotePage {
         // the bands are buttons for the mouse and the Pencil; fingers on them still move the sheet
         || ( e.pointerType !== 'touch' && e.target && e.target.closest && e.target.closest( '.np-go-band, .nb-leaf' ) ) ),
       onPull: ( p, end, cancel ) => this.onPull( p, end, cancel ), onView: ( v ) => this.placeGo( v ), canPull: () => this.canPull(),
-      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ), tapFor: ( x, y, near ) => this.tagTap( x, y, near ),
+      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onQuiet: () => this.book?.makeOwn(), onUncover: ( pic ) => this.book?.letGo( pic ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ), tapFor: ( x, y, near ) => this.tagTap( x, y, near ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ),
       canDrag: ( h ) => { const b = h && this.boxes.get( h.id ); return ! b || ! b.pic || ( this.picSel && this.picSel.box === b ); }, boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy, out ) => this.onBoxDrag( list, dx, dy, out ),
@@ -1430,10 +1438,16 @@ class NotePage {
     if ( this.label ) {
       const v = this.ink.getView(), sw = this.page.sheet.w;
       const want = Math.min( this.area.clientWidth - 32, 900 ) / sw;
-      if ( this.area.clientWidth >= 900 && want > v.fit * 1.15 ) this.ink.setView( { scale: Math.min( want, v.max ), ox: ( this.area.clientWidth - sw * want ) / 2, oy: 0 } );
+      if ( this.area.clientWidth >= 900 && want > v.fit * 1.15 ) this.ink.openAt( { scale: Math.min( want, v.max ), ox: ( this.area.clientWidth - sw * want ) / 2, oy: 0 } );
     }
     // brief 48: a page turned to in the book opens where it was on the screen
-    if ( this.o.startView ) { this.ink.setView( this.o.startView ); if ( this.o.startView.glide ) this.ink.glideFrom( this.o.startView.glide ); }
+    // (2026-12-23: and it is there at once: the picture it was seen as beside the last page lies over it until its ink is drawn)
+    if ( this.o.startView ) {
+      const { glide, seen } = this.o.startView;
+      this.ink.openAt( this.o.startView );
+      if ( seen ) this.ink.cover( seen.el, seen.w );
+      if ( glide ) this.ink.glideFrom( glide );
+    }
     this.ruled = ruledBg( this.page.bg, this.page.look );
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );
@@ -1879,6 +1893,7 @@ class NotePage {
   setAnswers( on ) {
     this.answers = !! on;
     if ( this.wordsEl ) this.wordsEl.classList.toggle( 'answers', this.answers );
+    this.ink?.changed();
     this.syncLmName();
     this.syncPill();
   }
@@ -2174,9 +2189,14 @@ class NotePage {
     this.stackBoxes( list );
     this.placePins();
     if ( this.picSel ) { if ( this.boxes.get( this.picSel.box.hlc ) === this.picSel.box ) this.placePicSel(); else this.unchoosePic(); }
-    // the rules under the pictures: drawn again when a picture came, went, moved or changed its size
-    const holes = JSON.stringify( picHoles( list ) );
-    if ( holes !== ( this.holesWere || '[]' ) ) { this.holesWere = holes; if ( this.ruled && this.ink && this.ink.cx ) this.ink.fullRedraw(); }
+    // the rules under the pictures: drawn again where a picture came, went, moved or changed its size
+    const holes = picHoles( list ).map( String ), were = this.holesWere || [];
+    if ( holes.join( ';' ) !== were.join( ';' ) ) {
+      this.holesWere = holes;
+      const other = ( a, b ) => a.filter( ( h ) => ! b.includes( h ) ).map( ( h ) => h.split( ',' ).map( Number ) );
+      if ( this.ruled && this.ink && this.ink.cx ) this.ink.redrawBoxes( [ ...other( were, holes ), ...other( holes, were ) ] );
+    }
+    this.ink?.changed();
   }
   // 2026-12-17 (his ask: "when you're tapping on an overlapping image, always select the top"): the
   // boxes lie on the page in the order a tap finds them (boxAt: the last changed on top), so the one
@@ -2418,7 +2438,7 @@ class NotePage {
       miniCarry = null;
       if ( this.app.viewLease === c.lease ) this.app.viewLease = null;
       if ( c.part === this.part.id && c.px === this.miniSize() && c.session && ! c.session.closed ) { this.adoptMini( c ); return; }
-      try { c.session.close(); } catch ( e ) { /* given back */ }
+      try { c.session.close( true ); } catch ( e ) { /* given back */ }
       old = c.el;
       old.classList.add( 'np-mini-old' );
       old.id = '';
@@ -2535,7 +2555,7 @@ class NotePage {
     this.app.viewLease = m.lease;
   }
   adoptMini( c ) {
-    const box = c.el, canvas = box.querySelector( 'canvas' );
+    const box = c.el, canvas = box.querySelector( '.np-mini-canvas' ); // (the 3D view's own canvas lies in it too)
     box.id = 'np-mini';
     this.root.append( box );
     this.miniChrome( box, canvas );
@@ -2559,7 +2579,7 @@ class NotePage {
   gripMini( grip, box, canvas ) {
     let d = null;
     const size = ( ev ) => Math.round( Math.max( MINI_MIN, Math.min( d.most, d.s0 + Math.max( d.x - ev.clientX, d.y - ev.clientY ) ) ) );
-    const show = ( n ) => { box.style.width = n + 'px'; canvas.style.width = canvas.style.height = n + 'px'; };
+    const show = ( n ) => { box.style.width = n + 'px'; canvas.style.width = canvas.style.height = n + 'px'; this.mini?.session?.follow(); };
     grip.addEventListener( 'pointerdown', ( ev ) => {
       ev.stopPropagation(); ev.preventDefault();
       d = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, s0: canvas.getBoundingClientRect().width, most: this.miniMost() };
@@ -2604,7 +2624,7 @@ class NotePage {
       fullCarry = null;
       if ( this.app.viewLease === c.lease ) this.app.viewLease = null;
       if ( c.kind === kind && c.part === key && c.session && ! c.session.closed ) return this.adoptFull( c );
-      try { c.session.close(); } catch ( e ) { /* given back */ }
+      try { c.session.close( true ); } catch ( e ) { /* given back */ }
       old = c.el; // another part's: shown as it was until the new one is drawn
     }
     const fadeOld = () => { if ( ! old ) return; const o = old; old = null; o.classList.add( 'gone' ); setTimeout( () => o.remove(), 260 ); };
@@ -4061,6 +4081,7 @@ class NotePage {
         const url = bytesUrl( r.jpeg ), img = new Image();
         img.src = url;
         img.dataset.url = url;
+        img.addEventListener( 'load', () => { if ( ! this.closed ) this.ink?.changed(); }, { once: true } );
         this.picImgs.set( id, img );
         keepPic( id, img, url, this.picViews.get( id ) );
         return url;
@@ -4412,7 +4433,7 @@ class NotePage {
         if ( shot ) shot.view = { ...ed.meta, cam: ed.session.cam };
       } catch ( e ) { shot = null; }
     }
-    if ( ed.session ) ed.session.close();
+    if ( ed.session ) ed.session.close( save && !! shot );
     for ( const f of ed.off ) { try { f(); } catch ( e ) { /* gone */ } }
     if ( ed.bar ) { if ( ed.bar.querySelector( '.np-lm' ) ) this.unpaintLm(); ed.bar.remove(); }
     let ok = false;
@@ -5058,6 +5079,7 @@ class NotePage {
   }
   // a turn of the book found no page to open: the shell as a close leaves it
   endHandoff() {
+    freeViewer( this.app ); // (a 3D window that waited for the next page)
     document.documentElement.classList.remove( 'np-open' );
     $( 'view' ).hidden = false;
     this.host.setNotePage?.( false );
@@ -5105,7 +5127,7 @@ class NotePage {
       await this.close();
       // a picture of the 3D view is taken at the view's own size: the view is laid out again under
       // this page (still covered by it) before the new page takes it
-      if ( kind === 'view' || kind === 'label' ) { $( 'view' ).hidden = false; this.app.viewer.resize(); }
+      if ( kind === 'view' || kind === 'label' ) { freeViewer( this.app ); $( 'view' ).hidden = false; this.app.viewer.resize(); }
       opened = o.newPageOf ? await o.newPageOf( { bg: kind, order, enter: 'next' } ) : null;
       if ( opened && full ) opened.takeKept( this.page.id, full );   // what was drawn on the 3D and this page had no room for
     } finally {
@@ -5271,11 +5293,10 @@ class NotePage {
     try {
       ink.flush();
       if ( this.stored && ( this.changed || this.o.needThumb ) ) {
-        const url = ink.snapshot( 480, 'image/jpeg', 0.8 );
-        if ( url && url.indexOf( 'data:image/jpeg' ) === 0 ) {
-          thumb = dataUrlBytes( url );
-          this.notes.writeThumb( this.page.id, this.notes.stamp(), thumb );
-        }
+        // (2026-12-23: made while the page rested, if nothing has changed since)
+        thumb = this.book?.thumbNow() || null;
+        if ( ! thumb ) { const url = ink.snapshot( THUMB_LONG, 'image/jpeg', 0.8 ); if ( url && url.indexOf( 'data:image/jpeg' ) === 0 ) thumb = dataUrlBytes( url ); }
+        if ( thumb ) this.notes.writeThumb( this.page.id, this.notes.stamp(), thumb );
       }
     } catch ( e ) { thumb = null; }
     try { ink.release(); } catch ( e ) { /* the canvases are let go below with the page */ }

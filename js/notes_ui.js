@@ -3,7 +3,7 @@
 // two file rows of the Display menu and the failure lines. The store is js/notes_store.js; the
 // drawing screen is js/note_page.js. Mounted by main.js after the first frame, as a feature.
 import { openStore, stampOf } from './store.js';
-import { loadRenames } from './content.js';
+import { loadRenames, nowId } from './content.js';
 import { openNotes, mapId, isRetired, shownDeleted, pageOrder, otherBlocks, deletedList, TEXT_MAX, BOOKMARK } from './notes_store.js';
 import { compareHlc } from './review.js';
 import { SECTIONS, REGISTRY, sectionFromRegion, sectionWithLayer, homeOf, holds, secAlias } from './sections.js';
@@ -540,7 +540,7 @@ class NotesFeature {
     // brief 12 F: with one of this part's landmarks chosen, its pages are marked (a page made while
     // it was chosen, or a label page that asks for it)
     const lm = this.app.landmarks && this.app.landmarks.active && this.viewer.selected === b.part.id ? String( this.app.landmarks.active ) : '';
-    const hasLm = ( h ) => !! lm && ( ( h.tags || [] ).includes( lm ) || !! ( h.bg && h.bg.label && Array.isArray( h.bg.label.pins ) && h.bg.label.pins.some( ( q ) => q && q.id === lm ) ) );
+    const hasLm = ( h ) => !! lm && ( ( h.tags || [] ).some( ( x ) => nowId( x ) === lm ) || !! ( h.bg && h.bg.label && Array.isArray( h.bg.label.pins ) && h.bg.label.pins.some( ( q ) => q && nowId( q.id ) === lm ) ) );
     const key = getLang() + '|' + b.part.id + '|' + lm + '|' + list.map( ( h ) => h.id ).join( ',' );
     if ( key !== this.gridKey ) {
       this.gridKey = key;

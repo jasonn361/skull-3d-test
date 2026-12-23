@@ -32,7 +32,8 @@ const HARD = new Set( [ 'bone', 'tooth', 'cartilage' ] );
 //     landmark (true: a place on a part), part (the part a place is on, else null), rec (js/search_match.js record), order }
 // registry: content/registry.json as the page has it; index, book: the two files' data; alt, latin: the tables
 // of js/content.js (a Map each, or null).
-export function makeEntries( registry, index, book, alt = null, latin = null ) {
+export function makeEntries( ...from ) { return [ ...entriesOf( ...from ) ]; }
+function *entriesOf( registry, index, book, alt = null, latin = null ) {
   const regions = registry?.regions || [], byId = new Map( regions.map( ( r ) => [ r.id, r ] ) );
   const ents = index?.entities || {};
   const base = ( r ) => !! r && r.status === 'ready' && ! r.members?.length && ! r.mix;
@@ -47,7 +48,7 @@ export function makeEntries( registry, index, book, alt = null, latin = null ) {
     layerOf.set( '>' + m.id, at );
     for ( const id of want?.parts || [] ) if ( ! layerOf.has( id ) ) layerOf.set( id, at );
   }
-  const out = [];
+  let order = 0;
   for ( const [ id, e ] of Object.entries( ents ) ) {
     if ( ! e || ! ( e.vi || e.en ) ) continue;
     // a part of a layer region (wherever the index files it), else a thing shown in 3D in its own pack
@@ -59,10 +60,9 @@ export function makeEntries( registry, index, book, alt = null, latin = null ) {
       if ( ! at ) continue;
     }
     const a = alt?.get( id );
-    out.push( { id, vi: e.vi || '', en: e.en || '', region: at.region, pack: at.pack, layer: at.layer, landmark: !! e.part && ! layerOf.has( id ), part: e.part || null,
-      rec: record( [ e.vi, e.en, ...( a?.vi || [] ), ...( a?.en || [] ) ], [ latin?.get( id ) ] ), order: out.length } );
+    yield { id, vi: e.vi || '', en: e.en || '', region: at.region, pack: at.pack, layer: at.layer, landmark: !! e.part && ! layerOf.has( id ), part: e.part || null,
+      rec: record( [ e.vi, e.en, ...( a?.vi || [] ), ...( a?.en || [] ) ], [ latin?.get( id ) ] ), order: order ++ };
   }
-  return out;
 }
 
 export class FindIndex {
@@ -80,10 +80,17 @@ export class FindIndex {
   load() {
     if ( ! this.loading ) {
       const get = ( what ) => Promise.resolve().then( () => this.read( what ) ).catch( () => null );
-      this.loading = Promise.all( [ 'index', 'book', 'alt', 'latin', 'short' ].map( get ) ).then( ( [ index, book, alt, latin, short ] ) => {
+      this.loading = Promise.all( [ 'index', 'book', 'alt', 'latin', 'short' ].map( get ) ).then( async ( [ index, book, alt, latin, short ] ) => {
+        // (thousands of names: a few milliseconds at a time, the page goes on between)
+        const all = [];
+        let t0 = performance.now();
+        for ( const e of entriesOf( this.registry, index, book, alt, latin ) ) {
+          all.push( e );
+          if ( performance.now() - t0 > 4 ) { await new Promise( ( ok ) => setTimeout( ok, 0 ) ); t0 = performance.now(); }
+        }
         this.short = short || null;
         this.named = index?.entities || {};
-        this.entries = makeEntries( this.registry, index, book, alt, latin );
+        this.entries = all;
       } );
     }
     return this.loading;

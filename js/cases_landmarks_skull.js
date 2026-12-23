@@ -3,6 +3,7 @@
 // a tap on a suture, the names in both languages and the level change that reads a regions file.
 import { decodeBytes, decodeRuns } from './regions.js';
 import { t } from './i18n.js';
+import { checkTypicalAreas } from './cases_landmarks.js';
 
 const $ = ( id ) => document.getElementById( id );
 const wait = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
@@ -242,6 +243,11 @@ export async function runCases( app, { check, stage, out } ) {
       test( 'regions: a selected landmark is drawn last, over a region that overlaps it (its triangles are the last group of the one overlay mesh, same buffers), and deselected the order is the normal one again; shown for a tooth and for other bones',
         rows.some( ( r ) => r.pair && r.bone.startsWith( 'tooth' ) ) && proven >= 1 && rows.every( ( r ) => ! r.pair || ( r.topmost && r.normal ) ), rows );
     }
+
+    // the openings that lie elsewhere in every person (parietal, mastoid and zygomaticofacial foramina)
+    stage( 'skull landmarks: typical areas (a place that varies)' );
+    reset();
+    await checkTypicalAreas( app, feature, test, evidence );
   } finally {
     // the card's tab is kept from part to part: back to the Overview for the cases that follow
     if ( ! viewer.selected ) viewer.select( 'parietal_bone_l' );

@@ -22,7 +22,9 @@ nearest to the rim (least squares over points on the triangles). "missed" in the
 The landmarks keep their colour, their order and their cards. Their names can stand beside every hole, and the view turns so
 that one looks into the holes. Every region with these bones gets the same marks. Idempotent.
 
-    python3 tools/audit_gaps/foramina.py [bone ids]        (needs numpy, scipy, trimesh, rtree)"""
+    python3 tools/audit_gaps/foramina.py [bone ids]        (needs numpy, scipy, trimesh, rtree)
+
+Afterwards tools/landmark_levels/order.py and choices.py: which landmark lies on top, where the names stand, which wrong choices fit."""
 import os
 import sys
 

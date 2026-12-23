@@ -17,6 +17,7 @@ landscape 1080x810), with touch only, and go through:
 | `review` | the daily review is answered to the end (every question type, including tap-it) and returns to the dashboard; no "Remembered / Not yet" |
 | `exam` | in the mock exam a tap on the model does not open a part card, nothing covers the answers, handing in shows the result |
 | `answers` | after a test every question is listed with its own right answer, in words: the data of every view in both languages (`tools/right_answers/check.mjs`, 5 s, also runs by itself), then on the screen the list of misses and the same test opened again from the dashboard (portrait) |
+| `onecard` | two landmark cards for one place became one (`content/renames.json`, the outer angle of the scapula): a marked page with a 3D picture, label pages, review answers and a test, made by hand and stored under the id of the card that went, all stand on the card that stays, together with what was made there: the pages open as they were, their pictures and numbers show the place, the review counts both cards' answers, the tests open again in words, and no stored record is changed (portrait) |
 | `everyside` | a "tap it" answer is right anywhere in the asked landmark's painted area on every bone it lies on, left and right (pelvis, skull, ribs with muscles and ligaments) |
 | `reach` | every part of every layer comes up in the daily review, at the day's pace, and can be practised: the data of every view, a month lived through in every region (`tools/review_reach/check.mjs`, 40 s, also runs by itself), then on the screen in both languages the practice list under its layer headings, one muscle studied to the end, its answers kept, and the "Why not" lines of a wrong bone (portrait) |
 | `language` | the English view has no Vietnamese text (main view, every card tab, review dashboard) and switching back gives the Vietnamese view |
@@ -108,6 +109,9 @@ the new one at the same address (a folder with `old/` and `new/`, links are enou
 node tests/ipad/notes_gate.mjs ROOT              # the stored notes are the same, byte for byte
 node tests/ipad/carry_gate.mjs ROOT [portrait]   # settings, note pages, review answers and the progress numbers are too
 ```
+
+Where two landmark cards became one since the live build, `node tests/ipad/joined_gate.mjs ROOT` does what `onecard` does,
+with everything made by hand on the older build, for a person who had the old card only and for one who had both.
 
 Bump the release number first (`node tools/bump_version.mjs patch|minor|major`, see `VERSIONING.md`)
 and check it with `node tools/bump_version.mjs --check`.

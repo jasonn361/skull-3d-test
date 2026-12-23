@@ -4,6 +4,9 @@
 its kind, bones, centre, axes and movements. `js/muscle_motion.js` plays it; `js/joint_motion.js` puts a
 "Movements" block on the joints' cards. `ranges.py` holds the normal ranges with their sources.
 
+`places.json` holds the landmarks that centres and axes are measured from, as they were when the movements were made, so that
+painting a landmark again moves no joint. After a bone itself has changed: `build.py --places` (its docstring).
+
 ## Format
 
 - `joints[id]`: `card` / `cards` (landmark cards that show it), `kind` (+ `kind_name` vi/en), `mobility`

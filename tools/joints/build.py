@@ -17,13 +17,17 @@ The geometry is measured on the bones themselves, by one rule per kind of joint:
 A motion's sign is found by trying it: a test point past the joint must go the way the movement's name says.
 
     python3 tools/joints/build.py            (needs numpy scipy trimesh)
+
+The landmarks a joint is measured from stand in places.json as they were when the movements were made (geom.py): painting a
+landmark again does not move a joint. After a bone itself has changed, --places takes them from the landmark files anew; compare
+content/joints.json then, joint by joint, before anything is fitted to it.
 """
 import json, math, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from geom import (ROOT, X, Y, Z, V, parts, landmark, has_landmark, mark_points, centre, centroid, unit, pca, long_axis,  # noqa: E402
-                  sphere_fit, circle_axis_point, contact, head_of, read, normals_meet)
+from geom import (ROOT, X, Y, Z, V, parts, landmark, landmarks, mark_points, centre, centroid, unit, pca, long_axis,  # noqa: E402
+                  sphere_fit, circle_axis_point, contact, head_of, read, normals_meet, ANEW, PLACES, USED)
 import kneecap
 import riders
 from ranges import RANGES, SOURCES, agreed  # noqa: E402
@@ -774,17 +778,17 @@ def seg(jid, card, kind, up, low, pivot, level, names, rot_axis=None, cards=None
 
 
 def ribs():
-    T = {x['id']: np.array(x['p']) for x in read('models/thorax/landmarks.json')['landmarks'] if x['id'].startswith('joint.')}
+    at = lambda k: landmark(k, 'thorax') if k in landmarks('thorax') else None
     last = {}
     up_ids, down_ids = [], []
     for i in range(1, 13):
         for s in 'rl':
             rib = f'rib_{i}_{s}'
             vert = f'vertebra_t{i}'
-            head = T.get(f'joint.costovertebral@{rib}')
+            head = at(f'joint.costovertebral@{rib}')
             if head is None:
                 head = contact(rib, vert)[0]
-            tub = T.get(f'joint.costotransverse@{rib}')
+            tub = at(f'joint.costotransverse@{rib}')
             if tub is None:
                 # a floating rib has no joint at its tubercle: it turns as the rib above it does, about a line the same way
                 ax = last[s]
@@ -835,7 +839,7 @@ def ribs():
 # ================================================================ skull
 def skull():
     L = landmark
-    lm = {x['id']: x for x in read('models/skull/landmarks.json')['landmarks']}
+    lm = lambda k: landmark(k, 'skull')
     # the jaw: one bone, two joints that always move together
     mv = V('mandible')
     head_r = mv[(mv[:, 0] < 0)]
@@ -845,7 +849,7 @@ def skull():
     cr = back[back[:, 0] < 0]; cl = back[back[:, 0] > 0]
     cond_r = cr[np.argsort(-cr[:, 1])[:30]].mean(0); cond_l = cl[np.argsort(-cl[:, 1])[:30]].mean(0)
     cond_l = cond_r * [-1, 1, 1]  # (one line across, level)
-    for_p = np.array(lm['mandible.mandibular_foramen']['p'])
+    for_p = lm('mandible.mandibular_foramen')
     for_mid = for_p * [0, 1, 1]
     inc = mid([p for p in ('tooth_41', 'tooth_31') if p in P])
     inc_tip = np.array([0, max(V('tooth_41')[:, 1].max(), V('tooth_31')[:, 1].max()), inc[2]])
@@ -864,7 +868,7 @@ def skull():
     # ending at the articular tubercles (Wikipedia "Posselt's envelope of motion"; Physiopedia "TMJ movements"). The
     # turn is about the line across that takes each head from its fossa to its tubercle (the fossa-to-tubercle step
     # on the model, the 6 mm of the protrusion above) by the opening's angle.
-    at = lambda k: np.mean([lm[f'{k}@temporal_bone_{sd}']['p'] for sd in 'rl'], axis=0)
+    at = lambda k: np.mean([lm(f'{k}@temporal_bone_{sd}') for sd in 'rl'], axis=0)
     glide = (at('temporal_bone.articular_tubercle') - at('temporal_bone.mandibular_fossa')) * [0, 1, 1]
     glide = fwd * max(float(np.linalg.norm(glide)), 0.006)
     t = math.radians(open_deg); Rm = np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]])
@@ -897,10 +901,10 @@ def skull():
         cid = c.get('id', '')
         if not cid.startswith('joint.') or cid in ('joint.temporomandibular', 'joint.dentoalveolar'):  # (made above and below)
             continue
-        pieces = [x for x in lm.values() if x.get('card') == cid or x['id'] == cid]
+        pieces = [x for x in landmarks('skull').values() if x.get('card') == cid or x['id'] == cid]
         if not pieces:
             continue
-        p = np.mean([x['p'] for x in pieces], axis=0)
+        p = np.mean([lm(x['id']) for x in pieces], axis=0)
         bones = sorted({x['part'] for x in pieces})
         kind = 'synchondrosis' if cid in ('joint.spheno_occipital', 'joint.petro_occipital_fissure') else 'suture'
         joint(cid[6:], cid, kind, bones, [], p, X, Y, mobility='fixed')
@@ -978,6 +982,9 @@ def main():
     }
     with open(os.path.join(ROOT, 'content/joints.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    if ANEW:
+        with open(os.path.join(ROOT, PLACES), 'w', encoding='utf-8') as f:
+            json.dump(USED, f, separators=(',', ':'), sort_keys=True)
     played = [j for j, J in JOINTS.items() if J['motions']]
     print(len(JOINTS), 'joints,', len(played), 'with movements,', len(MOTIONS), 'motions,', len(SETS), 'sets,',
           sum(1 for m in MOTIONS.values() if m.get('range', {}).get('agreed')), 'ranges agreed by two sources;',

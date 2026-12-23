@@ -6,7 +6,7 @@ import { fill, getLang, nameOf, t } from './i18n.js';
 import { REGISTRY, SECTIONS } from './sections.js';
 import { $, granted } from './ui.js';
 import { openStore } from './store.js';
-import { loadRenames } from './content.js';
+import { loadRenames, nowId } from './content.js';
 import { ASK_KINDS, makeReview } from './progress.js';
 import { btn, dashBack, doneLine, el, questionView, startPage, storageLine, studyBlock, sureTap } from './review_ui.js';
 import { ReviewModel } from './review_model.js';
@@ -1286,16 +1286,18 @@ class ReviewFeature {
     this.setCentre( row ? this.viewer.selected : null );
     this.syncStorageLine();
   }
-  // a test from her list: its rows drawn again from the questions (a question gone since is left out)
+  // a test from her list: its rows drawn again from the questions (a question gone since is left out; what a
+  // question asked about, or she answered, under an id of before is shown as what it is now)
   openHistory( i ) {
     const x = readHistory( HISTORY_KEY( this.section ) )[ i ];
     if ( ! x ) return;
+    const now = ( r ) => ( r ? { ...r, ...( r.pick !== undefined && { pick: nowId( r.pick ) } ), ...( Array.isArray( r.picks ) && { picks: r.picks.map( nowId ) } ), ...( r.touched && { touched: nowId( r.touched ) } ) } : null );
     const day = this.runner.today();
     const rows = [];
     for ( const r of x.rows ) {
-      const q = r && this.engine.question( r.q );
+      const q = r && this.engine.question( nowId( r.q ) );
       const view = q && this.engine.view( q, { typeName: this.saved.typeName, day } );
-      if ( view ) rows.push( { view, verdict: null, resp: r.resp || null, ok: r.ok === true } );
+      if ( view ) rows.push( { view, verdict: null, resp: now( r.resp ), ok: r.ok === true } );
     }
     if ( ! rows.length ) return;
     this.openReview( rows, x.label || t( 'dash_test_' + x.kind ), () => this.renderStart(), false );
