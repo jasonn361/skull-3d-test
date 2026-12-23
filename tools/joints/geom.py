@@ -1,6 +1,6 @@
 """Geometry helpers for tools/joints/build.py: the bones' meshes (every region, the full level, the app's body frame:
 metres, +y up, +z to the front, the right side at -x), the painted landmark regions, and the fits the joints use."""
-import json, os
+import json, os, sys
 import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
@@ -21,11 +21,20 @@ def unit(a):
 
 _M, _MARKS, _L = {}, {}, {}
 PART_REGION = {}
+# A joint's centre or axis is often taken from a landmark. A landmark's pin and area move whenever it is painted again; a joint
+# must not, muscles, ligaments and cartilage are fitted to its movement. So places.json keeps them as they were when the
+# movements were made: 'pins' <region>/<id>: its place, 'marks' <region>/<id>: the triangles of its area (the full level).
+PLACES = 'tools/joints/places.json'
+ANEW = '--places' in sys.argv      # taken from the landmark files as they are now, and kept (build.py writes USED)
+USED = {'pins': {}, 'marks': {}}   # what a run has asked for
+_KEPT = {'pins': {}, 'marks': {}}
 
 
 def _load():
     if _M:
         return
+    if not ANEW:
+        _KEPT.update(read(PLACES))
     for region in REGIONS:
         scene = trimesh.load(os.path.join(ROOT, f'models/{region}/{region}_full.glb'), process=False)
         for name, g in scene.geometry.items():
@@ -33,14 +42,12 @@ def _load():
                 _M[name] = {'v': np.asarray(g.vertices, dtype=np.float64), 'f': np.asarray(g.faces, dtype=np.int64)}
                 PART_REGION[name] = region
         _MARKS[region] = read(f'models/{region}/landmark_regions.json')['marks']
-        for l in read(f'models/{region}/landmarks.json')['landmarks']:
-            _L.setdefault(l['id'], l)
+        _L[region] = {l['id']: l for l in read(f'models/{region}/landmarks.json')['landmarks']}
     scene = trimesh.load(os.path.join(ROOT, 'models/skull_full.glb'), process=False)
     for name, g in scene.geometry.items():
         _M[name] = {'v': np.asarray(g.vertices, dtype=np.float64), 'f': np.asarray(g.faces, dtype=np.int64)}
         PART_REGION[name] = 'skull'
-    for l in read('models/skull/landmarks.json')['landmarks']:
-        _L.setdefault(l['id'], l)
+    _L['skull'] = {l['id']: l for l in read('models/skull/landmarks.json')['landmarks']}
 
 
 def parts():
@@ -53,14 +60,19 @@ def V(part):
     return _M[part]['v']
 
 
-def landmark(lid):
+def landmarks(region):
+    """the landmarks of a region, by their ids (where one is: landmark())"""
     _load()
-    return np.array(_L[lid]['p'], dtype=np.float64)
+    return _L[region]
 
 
-def has_landmark(lid):
+def landmark(lid, region=None):
+    """where a landmark is: of this region's list, else of the first that has it"""
     _load()
-    return lid in _L
+    region = region or next(r for r in _L if lid in _L[r])
+    k = f'{region}/{lid}'
+    USED['pins'][k] = p = _KEPT['pins'].get(k) or _L[region][lid]['p']
+    return np.array(p, dtype=np.float64)
 
 
 def decode_runs(runs):
@@ -72,12 +84,17 @@ def decode_runs(runs):
     return out
 
 
-def mark_points(mark, part):
-    """the vertices of a painted landmark region (the full level) on its bone"""
+def mark_faces(mark, part):
+    """the triangles (their corners) of a painted landmark region (the full level) on its bone"""
     _load()
-    m = _MARKS[PART_REGION[part]][mark]['full']
-    tris = decode_runs(m['t'])
-    return V(part)[np.unique(_M[part]['f'][tris])]
+    k = f'{PART_REGION[part]}/{mark}'
+    USED['marks'][k] = runs = _KEPT['marks'].get(k) or _MARKS[PART_REGION[part]][mark]['full']['t']
+    return _M[part]['f'][decode_runs(runs)]
+
+
+def mark_points(mark, part):
+    """its vertices"""
+    return V(part)[np.unique(mark_faces(mark, part))]
 
 
 def centre(part):
@@ -164,9 +181,7 @@ def hinge_at_head(prox, dist, medial):
 def normals_meet(mark, part):
     """where the normals of a cupped (or domed) joint surface meet: the centre it turns about.
     The point nearest, by least squares, to every line through a triangle's middle along its normal."""
-    _load()
-    m = _MARKS[PART_REGION[part]][mark]['full']
-    f = _M[part]['f'][decode_runs(m['t'])]
+    f = mark_faces(mark, part)
     v = V(part)
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
     n = np.cross(b - a, c - a)

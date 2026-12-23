@@ -1897,7 +1897,7 @@ function setSearch( text ) {
   needTree().setFilter( f.value );
   // the short forms ("tmj": content/search_abbr.json) are read at the first search text; when they are in,
   // the text then in the field is searched again
-  if ( f.value && ! shortAsked ) { shortAsked = true; loadShort().then( () => { if ( f.value ) tree.setFilter( f.value ); } ); }
+  if ( f.value && ! shortAsked ) { shortAsked = true; if ( ! findLoaded.short ) loadShort().then( () => { if ( f.value ) tree.setFilter( f.value ); } ); }
 }
 
 // A framing is about to start (a pick from the tree, an eye while parts are kept, "Only this", a
@@ -1940,6 +1940,8 @@ function wireDrawer() {
   $( 'drawer-close' ).addEventListener( 'click', () => setPartsOpen( false ) );
   // the stage's search button (shown while the list is put away): the list opens with the field ready
   $( 'stage-search' ).addEventListener( 'click', () => { setPartsOpen( true ); field.focus( { preventScroll: true } ); } );
+  // (what it looks through is made ready while the keyboard comes up)
+  field.addEventListener( 'focus', () => { tree?.warm(); others?.index.load(); } );
   field.addEventListener( 'input', () => setSearch( field.value ) );
   field.addEventListener( 'keydown', ( e ) => {
     // Enter (the on-screen keyboard's Search key) takes the focus off the field and keeps the filter

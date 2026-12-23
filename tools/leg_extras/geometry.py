@@ -69,12 +69,13 @@ def obturator_crest(M, K):
 
 
 def fibular_trochlea(M):
-    """A small ridge on the calcaneus's outer surface about a finger's breadth below the tip of the lateral malleolus:
-    the most outward point of the outer surface there."""
+    """A small ridge on the calcaneus's outer surface about a finger's breadth below the tip of the lateral malleolus and a
+    little in front of it: the most outward point of the outer surface there (further on the front edge of the bone stands
+    out as much)."""
     cal, fib = M['full']['calcaneus_r'], M['full']['fibula_r']
     tip = fib['v'][np.argmin(fib['v'][:, 1])]
     v, n = cal['v'], unit(cal['n'])
-    ok = (n[:, 0] < -0.5) & (v[:, 1] < tip[1] - 0.006) & (v[:, 1] > tip[1] - 0.035) & (v[:, 2] > tip[2] - 0.01) & (v[:, 2] < tip[2] + 0.03)
+    ok = (n[:, 0] < -0.5) & (v[:, 1] < tip[1] - 0.006) & (v[:, 1] > tip[1] - 0.035) & (v[:, 2] > tip[2] - 0.01) & (v[:, 2] < tip[2] + 0.016)
     idx = np.nonzero(ok)[0]
     i = idx[np.argmin(v[idx, 0])]
     return v[i], n[i], tip

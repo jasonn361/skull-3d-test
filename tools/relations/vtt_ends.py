@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ten muscle ends as the Võ Trường Toản (VTT) lecture has them.
+"""Muscle ends as the Võ Trường Toản (VTT) lecture has them.
 
 On 2026-12-22 every origin and insertion line of the 205 muscles was read against the VTT book, and twelve said
 something else than the book. The person: "Follow the vtt book". Ten follow it here. Two are misprints of the book
@@ -18,6 +18,11 @@ The rows of the muscles' own packs come from muscle_ends.py (muscles.py), the pa
 tools/soft_landmarks/build.py --only part:end (attach_extra.json for the skin of the platysma), the questions from
 tools/soft_questions (ends.py, then build.py --keep). The builders' own tables say the same lines
 (tools/trunk_muscles/data.py, tools/head_neck/data.py, tools/muscles/leg_info.py, tools/arm_muscles/data.py).
+
+An eleventh followed on 2026-12-23: the pectoralis major's line on the clavicle stands in the bone's pack, so the first
+reading had missed it. The book (p. 83) gives the muscle three parts with an origin each, and the inner two thirds of
+the clavicle where the app had the inner third. Its part on the abdomen had no line at all: `after` puts a new fact
+behind another one, and LINES says which lines stand together on the muscle's own card.
 
 Beside the ten: serratus posterior superior arises from C6 to T2 in the book and in Y Hà Nội's lesson, not from C7 to
 T3, and our model lies on C6 to T2; its action speaks of "the upper ribs", since ribs 2 to 5 are no longer its own.
@@ -87,6 +92,26 @@ FACTS = {
     ('upper_limb_muscles', 'f.upper_limb_muscles.extensor_digiti_minimi.insertion.2'): dict(
         vi='Cơ duỗi ngón út bám tận vào mặt mu đốt gần ngón tay V.', en='Extensor digiti minimi inserts on the back of the proximal phalanx of the little finger.',
         bones=['proximal_phalanx_hand_5'], sources=[VTT, 'wp-list-skeletal-muscles']),
+    # pectoralis major, p. 83 and 84: "Phần đòn: bám vào 2/3 trong bờ trước xương đòn. Phần ức sườn: bám vào xương ức, sụn sườn I
+    # đến 6 và xương sườn 5 đến 6. Phần bụng: bám vào bao cơ thẳng bụng." (in front of the ribs that sheath is the aponeurosis of
+    # the external oblique alone, as the other two texts say)
+    ('upper_limb', 'f.clavicle.pectoralis_major'): dict(
+        vi='Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.',
+        en='The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.',
+        sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
+    ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major'): dict(
+        depth='core', vi='Phần đòn của cơ ngực lớn có nguyên ủy ở 2/3 trong bờ trước xương đòn.',
+        en='The clavicular head of pectoralis major arises from the front of the inner two thirds of the clavicle.',
+        sources=[VTT, 'tma-pectoral-muscles', 'wp-clavicle']),
+    ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.1'): dict(
+        vi='Phần ức sườn của cơ ngực lớn có nguyên ủy ở mặt trước xương ức, sụn sườn I đến VI và xương sườn V, VI.',
+        en='The sternocostal head of pectoralis major arises from the front of the sternum, costal cartilages 1 to 6 and ribs 5 and 6.',
+        sources=[VTT, 'tma-pectoral-muscles', 'wp-list-skeletal-muscles']),
+    ('upper_limb_muscles', 'f.upper_limb_muscles.pectoralis_major.origin.2'): dict(
+        after='f.upper_limb_muscles.pectoralis_major.origin.1',
+        vi='Phần bụng của cơ ngực lớn có nguyên ủy ở bao cơ thẳng bụng (cân cơ chéo bụng ngoài).',
+        en='The abdominal part of pectoralis major arises from the rectus sheath (the aponeurosis of the external oblique).',
+        bones=[], sources=[VTT, 'tma-pectoral-muscles', 'wp-pectoralis-major']),
     # serratus posterior superior, p. 69
     ('back_muscles', 'f.serratus_posterior_superior.origin'): dict(
         vi='Nguyên ủy: dây chằng gáy và mỏm gai đốt sống cổ VI đến đốt sống ngực II.', en='Origin: ligamentum nuchae and the spinous processes of C6 to T2.',
@@ -104,6 +129,13 @@ ROWS = {
     ('thorax', 'r.muscle.rectus_abdominis.insertion.xiphoid_process'): ('r.muscle.rectus_abdominis.origin.xiphoid_process', 'origin'),
     ('lower_limb', 'r.muscle.rectus_abdominis.origin.hip_bone.pubic_crest'): ('r.muscle.rectus_abdominis.insertion.hip_bone.pubic_crest', 'insertion'),
     ('pelvis', 'r.muscle.rectus_abdominis.origin.hip_bone.pubic_crest'): ('r.muscle.rectus_abdominis.insertion.hip_bone.pubic_crest', 'insertion'),
+}
+
+# (pack, card): the lines that stand together among the core lines of a muscle's own card, in this order
+LINES = {
+    ('upper_limb_muscles', 'muscle.pectoralis_major'): [
+        'f.upper_limb_muscles.pectoralis_major.from.clavicle.pectoralis_major', 'f.upper_limb_muscles.pectoralis_major.origin.1',
+        'f.upper_limb_muscles.pectoralis_major.origin.2'],
 }
 
 # a text read for one of the lines above that the app did not name yet
@@ -151,18 +183,22 @@ def main():
         for (home, fid), spec in FACTS.items():
             if home != pack:
                 continue
+            if fid not in facts and spec.get('after') in facts:
+                doc['facts'].insert(doc['facts'].index(facts[spec['after']]) + 1, {**facts[spec['after']], 'id': fid})
+                facts = {f['id']: f for f in doc['facts']}
+                changed.append(fid)
             if fid not in facts:
                 raise SystemExit('%s: no fact %s' % (path, fid))
             fact, was = facts[fid], json.dumps(facts[fid], ensure_ascii=False, sort_keys=True)
             if 'vi' in spec:
                 fact['text'] = {**fact['text'], 'vi': spec['vi'], 'en': spec['en']}
                 said[fid] = (spec['vi'], spec['en'])
-            for key in ('relation', 'bones'):
+            for key in ('relation', 'bones', 'depth'):
                 if key in spec:
                     fact[key] = spec[key]
             fact['sources'] = [{'ref': ref} for ref in spec['sources']]
             fact['status'] = 'cross_checked'
-            if json.dumps(fact, ensure_ascii=False, sort_keys=True) != was:
+            if json.dumps(fact, ensure_ascii=False, sort_keys=True) != was and fid not in changed:
                 changed.append(fid)
         if changed:
             done.append(path + ': ' + ', '.join(changed))
@@ -181,6 +217,17 @@ def main():
                     if stands and len(stands) == 1 and stands[0] in said and (line['vi'], line['en']) != said[stands[0]]:
                         line['vi'], line['en'] = said[stands[0]]
                         changed.append(card['id'])
+        for card in doc['cards']:
+            together = LINES.get((name, card['id']))
+            if not together:
+                continue
+            was, core = json.dumps(card['text'], ensure_ascii=False), card['text']['core']
+            at = next(i for i, line in enumerate(core) if line['facts_in_text'][0] in together)
+            for key, lines in card['text'].items():
+                card['text'][key] = [line for line in lines if line['facts_in_text'] not in [[fid] for fid in together]]
+            card['text']['core'][at:at] = [{'vi': said[fid][0], 'en': said[fid][1], 'facts_in_text': [fid]} for fid in together]
+            if json.dumps(card['text'], ensure_ascii=False) != was:
+                changed.append(card['id'])
         if changed:
             done.append(path + ': ' + ', '.join(dict.fromkeys(changed)))
             if not check:

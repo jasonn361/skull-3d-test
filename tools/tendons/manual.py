@@ -217,12 +217,12 @@ ENDS.update({
 })
 RULES.update({'muscle.' + k: v for k, v in ENDS.items()})
 # parts whose shape was changed after the source, with their marks carried along (tools/sheets: thigh.py, forearm.py, the four heads
-# that end at the quadriceps tendon, the thumb's muscles that make room for the straps of the wrist): apply.py leaves the marks they
-# have, unless --only names the part
+# that end at the quadriceps tendon, the thumb's muscles that make room for the straps of the wrist; the diaphragm, whose tendon ends
+# where tools/trunk_muscles/lumbar_part.py cuts it): apply.py leaves the marks they have, unless --only names the part
 CARRIED = {'muscle.' + k for k in (
     'vastus_medialis', 'pectineus', 'adductor_brevis', 'adductor_longus', 'adductor_magnus', 'rectus_femoris', 'vastus_lateralis', 'vastus_intermedius',
     'extensor_carpi_ulnaris', 'flexor_carpi_ulnaris', 'anconeus',
-    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis')}
+    'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'diaphragm', 'pectoralis_major')}
 
 
 MT_HEADS = np.array([(-.129, .054), (-.116, .066), (-.106, .075), (-.092, .080), (-.071, .079)])    # x, z
@@ -289,3 +289,18 @@ def erector_spinae(p, n, src, pid, region):
 
 for _m in ('longissimus', 'iliocostalis', 'spinalis'):
     RULES['muscle.' + _m] = erector_spinae
+
+
+def on_the_occiput(p):
+    """how far above the border of its short tendon a point of semispinalis capitis lies (metres)"""
+    return p[:, 1] - 1.5635 + 0.003 * _fringe(_right(p), np.array([0.0, 1.0, 0.0]))
+
+
+def semispinalis(p, n, src, pid, region):
+    """The short tendon of its head part on the occipital bone. Its shape comes from BodyParts3D, which marks no tendon; Z-Anatomy has the
+    same body once more, under the name of spinalis capitis (tools/trunk_muscles/doubled.py), and there the uppermost 8 to 9 mm are
+    tendon: the border runs at a height of 1562 to 1566 mm."""
+    return np.maximum(src, _mark(np.where(p[:, 1] > 1.5, on_the_occiput(p), -1.0)))
+
+
+RULES['muscle.semispinalis'] = semispinalis

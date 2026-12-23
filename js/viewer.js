@@ -3731,6 +3731,7 @@ export class Viewer {
   // ---- drawing --------------------------------------------------------
 
   resize() {
+    if ( this.lent ) return; // (in a window of the notes, which sizes it: js/pic_view.js)
     const w = Math.max( 1, this.canvas.clientWidth ), h = Math.max( 1, this.canvas.clientHeight );
     if ( w === this.width && h === this.height ) return;
     this.width = w; this.height = h;

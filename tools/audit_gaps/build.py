@@ -112,9 +112,10 @@ CARDS = {
     'column.lumbar_curvature': ('vertebral_column', 'area', 'core',
         {'vi': 'đoạn cong thắt lưng', 'vi_alt': [], 'en': 'lumbar curvature', 'vi_draft': True},
         ['f.lumbar_vertebrae.lordosis', 'f.vertebra_l3.body.deeper_front', 'f.column.curvatures.primary'], [-1.5708, 1.45], {'whole': True}),
+    # (from the side alone the front of the sacrum hides behind its own edge)
     'column.sacral_curvature': ('vertebral_column', 'area', 'core',
         {'vi': 'đoạn cong cùng cụt', 'vi_alt': [], 'en': 'sacral curvature', 'vi_draft': True},
-        ['f.column.curvatures.four', 'f.column.curvatures.primary'], [-1.5708, 1.45], {'whole': True}),
+        ['f.column.curvatures.four', 'f.column.curvatures.primary'], [-1.2, 1.45], {'whole': True}),
     'column.vertebral_canal': ('vertebral_column', 'area', 'core',
         {'vi': 'ống sống', 'vi_alt': [], 'en': 'vertebral canal', 'vi_draft': False},
         ['f.column.vertebral_canal.identity', 'f.lumbar_vertebrae.cauda', 'f.sacrum.sacral_canal.identity'], [3.1416, 0.3], {'whole': True}),

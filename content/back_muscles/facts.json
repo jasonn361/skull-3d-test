@@ -2403,6 +2403,606 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.trapezius.descending_part.identity",
+   "about": "muscle.trapezius.muscle.trapezius.descending_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "text": {
+    "vi": "Phần xuống đi từ đường gáy trên, ụ chẩm ngoài và dây chằng gáy xuống 1/3 ngoài xương đòn.",
+    "en": "The descending part runs from the superior nuchal line, the external occipital protuberance and the nuchal ligament down to the outer third of the clavicle."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapezius"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.descending_part.action",
+   "about": "muscle.trapezius.muscle.trapezius.descending_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "text": {
+    "vi": "Phần này nâng xương vai.",
+    "en": "It raises the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapezius"
+    },
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.transverse_part.identity",
+   "about": "muscle.trapezius.muscle.trapezius.transverse_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "text": {
+    "vi": "Phần ngang đi từ mỏm gai các đốt sống cổ VII đến ngực III sang mỏm cùng vai và gai vai.",
+    "en": "The transverse part runs from the spinous processes of C7 to T3 across to the acromion and the spine of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapezius"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.transverse_part.action",
+   "about": "muscle.trapezius.muscle.trapezius.transverse_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "text": {
+    "vi": "Phần này kéo xương vai về phía cột sống.",
+    "en": "It pulls the scapula towards the vertebral column."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapezius"
+    },
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.ascending_part.identity",
+   "about": "muscle.trapezius.muscle.trapezius.ascending_part",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "text": {
+    "vi": "Phần lên đi từ mỏm gai các đốt sống ngực IV đến XII lên đầu trong gai vai.",
+    "en": "The ascending part runs from the spinous processes of T4 to T12 up to the medial end of the spine of the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapezius"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.trapezius.ascending_part.action",
+   "about": "muscle.trapezius.muscle.trapezius.ascending_part",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ thang",
+    "en": "trapezius"
+   },
+   "text": {
+    "vi": "Phần này hạ xương vai.",
+    "en": "It lowers the scapula."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-trapezius"
+    },
+    {
+     "ref": "tma-back-superficial"
+    },
+    {
+     "ref": "wp-trapezius"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.lumborum.identity",
+   "about": "muscle.iliocostalis.muscle.iliocostalis.lumborum",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "text": {
+    "vi": "Cơ chậu sườn thắt lưng đi từ mào chậu và xương cùng lên góc các xương sườn dưới.",
+    "en": "Iliocostalis lumborum runs from the iliac crest and the sacrum up to the angles of the lower ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.thoracis.identity",
+   "about": "muscle.iliocostalis.muscle.iliocostalis.thoracis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "text": {
+    "vi": "Cơ chậu sườn ngực đi từ góc các xương sườn VII đến XII lên góc các xương sườn I đến VI và mỏm ngang đốt sống cổ VII.",
+    "en": "Iliocostalis thoracis runs from the angles of ribs 7 to 12 up to the angles of ribs 1 to 6 and the transverse process of C7."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.iliocostalis.cervicis.identity",
+   "about": "muscle.iliocostalis.muscle.iliocostalis.cervicis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ chậu sườn",
+    "en": "iliocostalis"
+   },
+   "text": {
+    "vi": "Cơ chậu sườn cổ đi từ góc các xương sườn III đến VI lên mỏm ngang các đốt sống cổ IV đến VI.",
+    "en": "Iliocostalis cervicis runs from the angles of ribs 3 to 6 up to the transverse processes of C4 to C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-iliocostalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.thoracis.identity",
+   "about": "muscle.longissimus.muscle.longissimus.thoracis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "text": {
+    "vi": "Cơ dài ngực đi từ gân chung của cơ dựng sống và các đốt sống thắt lưng lên mỏm ngang các đốt sống ngực và các xương sườn dưới.",
+    "en": "Longissimus thoracis runs from the common tendon of erector spinae and the lumbar vertebrae up to the transverse processes of the thoracic vertebrae and the lower ribs."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-longissimus"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.cervicis.identity",
+   "about": "muscle.longissimus.muscle.longissimus.cervicis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "text": {
+    "vi": "Phần cổ cơ dài đi từ mỏm ngang các đốt sống ngực I đến V lên mỏm ngang các đốt sống cổ II đến VI.",
+    "en": "Longissimus cervicis runs from the transverse processes of T1 to T5 up to those of C2 to C6."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.longissimus.capitis.identity",
+   "about": "muscle.longissimus.muscle.longissimus.capitis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ dài",
+    "en": "longissimus"
+   },
+   "text": {
+    "vi": "Phần đầu cơ dài đi từ các đốt sống cổ IV đến ngực V lên mỏm chũm.",
+    "en": "Longissimus capitis runs from the vertebrae C4 to T5 up to the mastoid process."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-longissimus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.thoracis.identity",
+   "about": "muscle.spinalis.muscle.spinalis.thoracis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "text": {
+    "vi": "Cơ gai ngực đi từ mỏm gai các đốt sống ngực XI đến thắt lưng II lên mỏm gai các đốt sống ngực trên.",
+    "en": "Spinalis thoracis runs from the spinous processes of T11 to L2 up to those of the upper thoracic vertebrae."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.cervicis.identity",
+   "about": "muscle.spinalis.muscle.spinalis.cervicis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "text": {
+    "vi": "Phần cổ cơ gai đi từ dây chằng gáy và mỏm gai đốt sống cổ VII lên mỏm gai các đốt sống cổ II đến IV.",
+    "en": "Spinalis cervicis runs from the nuchal ligament and the spinous process of C7 up to the spinous processes of C2 to C4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.spinalis.capitis.identity",
+   "about": "muscle.spinalis.muscle.spinalis.capitis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ gai",
+    "en": "spinalis"
+   },
+   "text": {
+    "vi": "Phần đầu cơ gai đi từ mỏm gai đốt sống cổ VII và ngực I lên xương chẩm; phần này thường hòa lẫn với cơ bán gai đầu.",
+    "en": "Spinalis capitis runs from the spinous processes of C7 and T1 up to the occipital bone; it is usually blended with semispinalis capitis."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "sp-deep-back-muscles"
+    },
+    {
+     "ref": "wp-spinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.thoracis.identity",
+   "about": "muscle.semispinalis.muscle.semispinalis.thoracis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "text": {
+    "vi": "Phần ngực cơ bán gai đi từ mỏm ngang các đốt sống ngực VI đến X lên mỏm gai các đốt sống cổ VI đến ngực IV.",
+    "en": "Semispinalis thoracis runs from the transverse processes of T6 to T10 up to the spinous processes of C6 to T4."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.cervicis.identity",
+   "about": "muscle.semispinalis.muscle.semispinalis.cervicis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "text": {
+    "vi": "Cơ bán gai cổ đi từ mỏm ngang các đốt sống ngực I đến VI lên mỏm gai các đốt sống cổ II đến V.",
+    "en": "Semispinalis cervicis runs from the transverse processes of T1 to T6 up to the spinous processes of C2 to C5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-semispinalis"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.semispinalis.capitis.identity",
+   "about": "muscle.semispinalis.muscle.semispinalis.capitis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ bán gai",
+    "en": "semispinalis"
+   },
+   "text": {
+    "vi": "Cơ bán gai đầu đi từ các đốt sống cổ IV đến ngực VI lên xương chẩm, giữa đường gáy trên và đường gáy dưới.",
+    "en": "Semispinalis capitis runs from the vertebrae C4 to T6 up to the occipital bone, between the superior and the inferior nuchal line."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-semispinalis"
+    },
+    {
+     "ref": "uams-back-muscles"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.lumborum.identity",
+   "about": "muscle.multifidus.muscle.multifidus.lumborum",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "text": {
+    "vi": "Phần thắt lưng đi từ xương cùng và mỏm núm vú các đốt sống thắt lưng chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.",
+    "en": "The lumbar part runs from the sacrum and the mammillary processes of the lumbar vertebrae up and inwards to the spinous processes above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-multifidus"
+    },
+    {
+     "ref": "tma-back-intrinsic"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.thoracis.identity",
+   "about": "muscle.multifidus.muscle.multifidus.thoracis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "text": {
+    "vi": "Phần ngực đi từ mỏm ngang các đốt sống ngực chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.",
+    "en": "The thoracic part runs from the transverse processes of the thoracic vertebrae up and inwards to the spinous processes above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-multifidus"
+    },
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.multifidus.cervicis.identity",
+   "about": "muscle.multifidus.muscle.multifidus.cervicis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nhiều chân",
+    "en": "multifidus"
+   },
+   "text": {
+    "vi": "Phần cổ đi từ mỏm khớp các đốt sống cổ IV đến VII chếch lên trên và vào trong, đến mỏm gai các đốt sống phía trên.",
+    "en": "The cervical part runs from the articular processes of C4 to C7 up and inwards to the spinous processes above."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-multifidus"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.lumborum.identity",
+   "about": "muscle.interspinales.muscle.interspinales.lumborum",
+   "kind": "identity",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "text": {
+    "vi": "Phần thắt lưng nối mỏm gai các đốt sống thắt lưng kề nhau, từ I đến V.",
+    "en": "The lumbar part joins the spinous processes of neighbouring lumbar vertebrae, L1 to L5."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.thoracis.identity",
+   "about": "muscle.interspinales.muscle.interspinales.thoracis",
+   "kind": "identity",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "text": {
+    "vi": "Phần ngực không liên tục: thường chỉ có ở đầu trên (đốt sống ngực I và II) và đầu dưới (đốt sống ngực XI và XII) của cột sống ngực.",
+    "en": "The thoracic part has gaps: it is usually found only at the top (T1 and T2) and at the bottom (T11 and T12) of the thoracic spine."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.interspinales.cervicis.identity",
+   "about": "muscle.interspinales.muscle.interspinales.cervicis",
+   "kind": "identity",
+   "object": {
+    "vi": "các cơ gian gai",
+    "en": "interspinales"
+   },
+   "text": {
+    "vi": "Phần cổ gồm sáu đôi cơ, từ giữa đốt sống cổ II và III xuống đến giữa đốt sống cổ VII và đốt sống ngực I.",
+    "en": "The cervical part is made of six pairs, from between C2 and C3 down to between C7 and T1."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "kh-intrinsic-back-muscles"
+    },
+    {
+     "ref": "wp-interspinales"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []

@@ -80,7 +80,7 @@ ENDS = {
     'mylohyoid': 'mandible | hyoid_bone',
     'geniohyoid': 'mandible | hyoid_bone',
     # shoulder and arm
-    'pectoralis_major': 'clavicle sternum_body | humerus',
+    'pectoralis_major': 'clavicle sternum_body R5-R6 | humerus',
     'pectoralis_minor': 'R3-R5 | scapula',
     'subclavius': 'rib_1 | clavicle',
     'serratus_anterior': 'R1-R8 | scapula',
