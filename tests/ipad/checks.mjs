@@ -3071,7 +3071,10 @@ export const CHECKS = [
     // part of another region goes only when it stands in front of the selected part, or with a bone that goes;
     // nothing that goes ends in the selected part; what belongs together goes as one; no part flies off and no two
     // are left inside each other. Then real picks, as drawn: an upper tooth (the jaw drops), a rib, a muscle, a nerve.
-    id: 'spreadall', title: 'Spread with every region and layer on: the picked part\'s region opens up around it, the other regions stay unless they are in front of it', orientations: [ 'portrait' ],
+    // Where the opened bones would end in the bones of the next region (the thigh bone in the hip bone, the ribs in
+    // the shoulder blade: 2,171 places over all 904 parts in 11.1.0) that region goes along, whole, and what hangs on
+    // it too. No region goes along without such a reason, and no bones of two regions are left standing in each other.
+    id: 'spreadall', title: 'Spread with every region and layer on: the picked part\'s region opens up around it, another region goes along only where its bones would end in the opened ones', orientations: [ 'portrait' ],
     query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel',
     async run( t ) {
       const p = t.page;
@@ -3080,7 +3083,14 @@ export const CHECKS = [
         const app = window.skullApp, v = app.viewer;
         if ( app.spreadReady ) await app.spreadReady;
         const W = v._world(), keep = W.eye, all = [ ...W.parts.keys() ], homes = [ ...new Set( all.map( ( k ) => W.homeOf( k ) ) ) ], name = ( h ) => all.find( ( k ) => W.homeOf( k ) === h );
-        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, inside: [], over: [], most: [], torn: [], left: [], far: [] };
+        const out = { n: 0, parts: all.length, kinds: [ ...v._spreadKinds ].sort().join(), worlds: v._spreadWorlds.size, front: W.R.front, open: Math.round( 1000 * W.R.frontOpen ), homes: homes.length, by: {}, put: [], shut: [], moved: [], calm: 0, along: 0, idle: [], split: [], joint: [], ends: 0, inside: [], over: [], most: [], torn: [], left: [], far: [] };
+        const hard = all.filter( ( k ) => ! W.soft.has( k ) ), zero = [ 0, 0, 0 ], dot = ( a, b ) => a[ 0 ] * b[ 0 ] + a[ 1 ] * b[ 1 ] + a[ 2 ] * b[ 2 ], apart = ( a, b ) => Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ) > 1e-6;
+        // how many of their cubes two parts have in each other, moved by oa and ob, more than at home
+        const { overlap } = await import( new URL( 'js/spread.js', location.href ).href );
+        const inside = ( a, oa, b, ob ) => { if ( ! W.hits( a, oa, b, ob ) ) return 0; const A = W.solid( a ), B = W.solid( b ), r = oa.map( ( x, i ) => x - ob[ i ] ); return Math.max( overlap( A, B, ...r ) - overlap( A, B ), overlap( B, A, ...r.map( ( x ) => - x ) ) - overlap( B, A ) ); };
+        // whether two regions hang together: a bone of the one within 13 mm of a bone of the other
+        const hung = new Map(), close = ( a, b ) => { const p = W.parts.get( a ), q = W.parts.get( b ); return p.min.every( ( x, i ) => x < q.max[ i ] + 0.013 && q.min[ i ] < p.max[ i ] + 0.013 ) && W.apartness( a, b, 0.013 ) < 0.013; };
+        const hangs = ( X, H ) => { const key = [ homes.indexOf( X ), homes.indexOf( H ) ].sort().join(); if ( ! hung.has( key ) ) hung.set( key, hard.some( ( a ) => W.homeOf( a ) === X && hard.some( ( b ) => W.homeOf( b ) === H && close( a, b ) ) ) ); return hung.get( key ); };
         // what always goes together (the data's groups and sets)
         const unitOf = new Map();
         for ( const l of [ ...W.groups.map( ( g ) => [ g.base, ...g.members ] ), ...W.sets ] ) for ( const k of l ) if ( ! unitOf.has( k ) ) unitOf.set( k, l );
@@ -3098,22 +3108,46 @@ export const CHECKS = [
             // of that part's outline), or it is fastened to something that goes (a muscle on a bone, kind 'with'), or it
             // belongs to a part of the selected part's region.
             const seen = W._seen( [ sel ], e, axes ); let ring = null;
-            const ahead = ( k ) => {
-              const S = W._seen( [ k ], e, axes );
-              for ( let n = 0; n < S.n; n ++ ) { const x = seen.m.get( S.q[ n ] ); if ( x !== undefined && S.d[ n ] > x ) return true; }
+            const ahead = ( k, v = zero ) => {
+              const S = W._seen( [ k ], e, axes ), by = Math.round( dot( v, axes[ 0 ] ) / W.R.seeCell ) * 8192 + Math.round( dot( v, axes[ 1 ] ) / W.R.seeCell ), up = dot( v, e );
+              for ( let n = 0; n < S.n; n ++ ) { const x = seen.m.get( S.q[ n ] + by ); if ( x !== undefined && S.d[ n ] + up > x ) return true; }
               if ( ! ring ) { ring = new Map(); for ( let n = 0; n < seen.n; n ++ ) for ( let a = - 3; a <= 3; a ++ ) for ( let b = - 3; b <= 3; b ++ ) { const q = seen.q[ n ] + a * 8192 + b, x = ring.get( q ); if ( x === undefined || seen.d[ n ] < x ) ring.set( q, seen.d[ n ] ); } }
-              for ( let n = 0; n < S.n; n ++ ) { const x = ring.get( S.q[ n ] ); if ( x !== undefined && S.d[ n ] > x ) return true; }
+              for ( let n = 0; n < S.n; n ++ ) { const x = ring.get( S.q[ n ] + by ); if ( x !== undefined && S.d[ n ] + up > x ) return true; }
               return false;
             };
+            // the regions that go along (kind 'along'), and their way: that of most of their parts
+            const goes = new Map(), at = ( k ) => P.to.get( k ) || zero;
+            for ( const [ k, o ] of P.to ) if ( P.kind.get( k ) === 'along' ) { const H = W.homeOf( k ), l = goes.get( H ) || goes.set( H, [] ).get( H ), x = l.find( ( x ) => ! apart( x.o, o ) ); if ( x ) x.n ++; else l.push( { o, n: 1 } ); }
+            for ( const [ H, l ] of goes ) goes.set( H, l.sort( ( a, b ) => b.n - a.n )[ 0 ].o );
             let others = 0;
             for ( const k of P.to.keys() ) {
               if ( W.homeOf( k ) === home ) continue;
               others ++;
+              if ( P.kind.get( k ) === 'along' ) continue; // (asked of the whole region, below)
               const kind = P.kind.get( k ), unit = ( unitOf.get( k ) || [ k ] ).filter( ( x ) => x !== sel );
-              const why = kind === 'with' ? unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ahead ) : unit.some( ( x ) => W.homeOf( x ) === home );
+              const why = kind === 'with' ? unit.some( ( x ) => W.near( x ).some( ( y ) => P.to.has( y ) && ! unit.includes( y ) ) ) : kind === 'front' ? unit.some( ( x ) => ahead( x ) || ahead( x, goes.get( W.homeOf( x ) ) ) ) : unit.some( ( x ) => W.homeOf( x ) === home );
               if ( ! why ) out.moved.push( sel + ': ' + k + ' (' + kind + ')' );
             }
             if ( ! others ) out.calm ++;
+            // A region goes along (kind 'along') only when it must: its bones would stand in those of the selected part's
+            // region if it stayed (measured here on its own, in cubes of 2 mm: 125, a cubic centimetre, or more, and at
+            // most half of that is left), or one of its bones is in front of the selected part, or it hangs on a region
+            // that goes. It goes whole, one way; but a soft part of it that would end in the selected part by that way
+            // goes with its set another way.
+            const stand = ( list, o ) => { let n = 0; for ( const a of hard ) if ( W.homeOf( a ) === home ) for ( const b of list ) n += inside( a, at( a ), b, o ); return n; };
+            const must = new Set( hard.filter( ( k ) => /front|with/.test( P.kind.get( k ) ) && W.homeOf( k ) !== home ).map( ( k ) => W.homeOf( k ) ) ); // (some of it goes aside: asked above)
+            if ( goes.size ) out.along ++;
+            for ( const [ H, o ] of goes ) {
+              const list = hard.filter( ( k ) => W.homeOf( k ) === H ), n = stand( list, zero );
+              if ( ( n >= 125 && stand( list, o ) <= n / 2 ) || list.some( ( k ) => ahead( k ) ) ) must.add( H );
+              const lost = all.filter( ( k ) => W.homeOf( k ) === H && k !== sel && ! /front|with/.test( P.kind.get( k ) ) && apart( at( k ), o ) && ! ( W.soft.has( k ) && ( unitOf.get( k ) || [ k ] ).some( ( x ) => W.hits( x, o, sel, zero ) ) ) );
+              if ( lost.length ) out.split.push( sel + ': ' + lost.length + ' of the region of ' + name( H ) + ' (' + lost[ 0 ] + ')' );
+            }
+            for ( let more = true; more; ) { more = false; for ( const H of goes.keys() ) if ( ! must.has( H ) && [ ...must ].some( ( X ) => hangs( X, H ) ) ) { must.add( H ); more = true; } }
+            for ( const H of goes.keys() ) if ( ! must.has( H ) ) out.idle.push( sel + ': the region of ' + name( H ) );
+            // no bones of two regions are left standing in each other: 250 cubes, 2 cubic centimetres, more than at home
+            let ends = 0; for ( const a of hard ) for ( const b of hard ) if ( a < b && W.homeOf( a ) !== W.homeOf( b ) && ( P.to.has( a ) || P.to.has( b ) ) ) { const n = inside( a, at( a ), b, at( b ) ); if ( n >= 250 ) { ends ++; out.joint.push( sel + ': ' + a + ' / ' + b + ' ' + n ); } }
+            if ( ends ) out.ends ++;
             // nothing that goes ends in the selected part (more of it in there than at home)
             for ( const [ k, o ] of P.to ) if ( W.hits( k, o, sel, [ 0, 0, 0 ] ) ) out.inside.push( sel + ': ' + k );
             const c = W.covered( sel, e, P.to ), pc = sel + ' ' + Math.round( 100 * c ) + '%'; if ( c > 0.2 ) out.over.push( pc ); if ( c > 0.6 ) out.most.push( pc );
@@ -3133,7 +3167,10 @@ export const CHECKS = [
       t.ok( ! r.put.length, 'the selected part stays put', r.put.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.shut.length, 'its own region opens up around it: at least four of its parts in five move', r.shut.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.moved.length, 'a part of another region goes only when it stands in front of the selected part, or with a bone that goes', r.moved.length + ': ' + r.moved.slice( 0, 6 ).join( ', ' ) );
-      t.ok( r.calm >= r.n / 3, 'the other regions stay where they are when nothing of them is in the way (in ' + r.calm + ' of ' + r.n + ' spreads no part of another region moves at all)' );
+      t.ok( r.along >= r.n / 4 && ! r.idle.length, 'a region goes along only when its bones would end in the opened ones, or with one it hangs on (some region does in ' + r.along + ' of ' + r.n + ' spreads)', r.idle.length + ': ' + r.idle.slice( 0, 6 ).join( ', ' ) );
+      t.ok( ! r.split.length, 'and it goes whole, one way', r.split.length + ': ' + r.split.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.ends <= 0.02 * r.n, 'no bones of two regions are left standing in each other (2 cubic centimetres or more in ' + r.ends + ' of ' + r.n + ' spreads, at most 2%)', r.joint.length + ': ' + r.joint.slice( 0, 6 ).join( ', ' ) );
+      t.ok( r.calm >= r.n / 4, 'the other regions stay where they are when nothing of them is in the way (in ' + r.calm + ' of ' + r.n + ' spreads no part of another region moves at all)' );
       t.ok( ! r.inside.length, 'nothing that goes ends in the selected part', r.inside.length + ': ' + r.inside.slice( 0, 6 ).join( ', ' ) );
       t.ok( ! r.most.length && r.over.length <= 0.1 * r.n, 'the selected part is seen: at most a fifth of it covered (' + ( r.n - r.over.length ) + ' of ' + r.n + ' spreads, at least 90%), never more than three fifths', [ ...r.most, ...r.over ].slice( 0, 8 ).join( ', ' ) );
       t.ok( ! r.torn.length, 'what belongs together (a jaw with its teeth) goes as one', r.torn.slice( 0, 6 ).join( ', ' ) );
