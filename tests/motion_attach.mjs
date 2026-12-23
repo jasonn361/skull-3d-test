@@ -49,10 +49,14 @@ for (const id of ids) {
     const reg = window.__skull.registry.regions.find((x) => x.id === window.__skull.section) || {}, files = [];
     for (const u of [].concat(reg.motions || [])) files.push([u, await (await fetch(u)).json()]);
     const own = await (async () => {
-      const u = files.find(([, d]) => d.drape?.[id])?.[0]; if (!u) return null;
+      // (2026-12-23) the articularis genus lies on the femur from end to end and draws the top of the knee joint's capsule 11 mm up along
+      // it: its belly slides over the bone with the capsule, its painted origin is what has to stay
+      const slides = id === 'muscle.articularis_genus_r', u = files.find(([, d]) => d.drape?.[id] || (slides && d.muscles?.[id]))?.[0]; if (!u) return null;
       const marks = (await (await fetch(u.replace(/^content\//, 'models/').replace('motions.json', 'landmark_regions.json'))).json()).marks;
       const { decodeRuns } = await import(new URL('js/regions.js', location.href).href), base = id.replace(/_[rl]$/, ''), S = new Set();
-      for (const w of ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
+      // (an insertion that the muscle's own facts put on no bone is what it draws along: palmaris brevis, the skin of the hand)
+      const free = slides || (await (await fetch(u.replace('motions.json', 'facts.json'))).json()).facts.some((f) => f.relation === 'insertion' && [].concat(f.about).includes(base) && f.bones?.length === 0);
+      for (const w of free ? ['origin'] : ['origin', 'insertion']) { const m = (marks[`${base}.${w}@${id}`] || marks[`${base}.${w}`])?.[v.level]; if (m?.t) for (const t of decodeRuns(m.t)) for (let c = 0; c < 3; c++) S.add(g.index.getX(t * 3 + c)); }
       return S;
     })();
     // (2026-12-22) motions.json "beside" and "ends" (tools/motions/carry.py): a muscle slides over a bone it only lies beside, and
@@ -67,7 +71,10 @@ for (const id of ids) {
     // (a ring that closes, the lips: its rim goes too)
     const V = v.camera.position.constructor, X = new V(), Y = new V(), S = {};
     const goes = (i, bi) => { const m = window.__mm, e = m?.plan.get(id), c = e?.contract; X.fromArray(rest, 3 * i);
-      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on?.some((b) => b.id === bones[bi][0]) && m._pullAt(part, q, X, S).w >= 0.5); };
+      return !! (c?.c.slit && m._slitAt(part, c.c, X, Y).length() > 0.001) || [...(c?.joins || []), ...(e?.pull || [])].some((q) => ! q.on?.some((b) => b.id === bones[bi][0]) && m._pullAt(part, q, X, S).w >= 0.5)
+        // (2026-12-23) a muscle that ends on a tendon which is kept clear of a bone (motions.json "onto"; "sheets": clear: the heads of the
+        // quadriceps on their tendon over the femur) slides over that bone with the tendon, within the nearer half of the tendon's reach
+        || !! (e?.rides && bones[bi][0] === m.data.sheets?.[e.rides.on.def.id]?.clear && m._rideAt(part, e.rides, X)?.near >= 0.5); };
     const measure = () => {
     const W = part.mesh.matrix.elements;
     const far = [];

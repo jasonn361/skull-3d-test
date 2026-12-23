@@ -516,8 +516,11 @@
    "id": "lig.annular_radius",
    "layer": "ligament",
    "names": {
-    "vi": "dây chằng vòng",
-    "en": "annular ligament"
+    "vi": "dây chằng vòng quay",
+    "en": "annular ligament",
+    "vi_alt": [
+     "dây chằng vòng"
+    ]
    },
    "vi_status": "checked"
   },
@@ -534,8 +537,11 @@
    "id": "lig.ulnar_collateral_wrist",
    "layer": "ligament",
    "names": {
-    "vi": "dây chằng bên trụ cổ tay",
-    "en": "ulnar collateral ligament of the wrist"
+    "vi": "dây chằng bên cổ tay trụ",
+    "en": "ulnar collateral ligament of the wrist",
+    "vi_alt": [
+     "dây chằng bên trụ cổ tay"
+    ]
    },
    "vi_status": "checked"
   },

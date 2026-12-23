@@ -19,6 +19,10 @@ way, so there it is not the nearest bone that tells how far along a point lies b
 points of them): the painted insertion, and the tips of its slips on the ribs. (The pectoralis minor did not need it: it
 came off the chest wall, into the pectoralis major.) The sternocleidomastoid's upper end has such places too, see HEAD.
 
+The lateral cricoarytenoid lies on the cricoid nearly all the way too, and the little of it that does not took up all of the
+arytenoid's turn: its tip crumpled as the glottis closed. It shortens between the places where it touches the two, the pull felt mostly
+near the arytenoid (LAID), or its middle would turn into the cricoid.
+
 usage: python3 tools/motions/carry.py        (any time after the layers' builders; needs numpy, scipy, trimesh)"""
 import json, os, re, sys
 import numpy as np
@@ -84,6 +88,8 @@ HEAD = 'muscle.sternocleidomastoid'
 # (Wikipedia "Omohyoid muscle", TeachMeAnatomy "Infrahyoid muscles"): there it goes with the collarbone, and only behind it with the shoulder
 # blade. Drawn straight from the hyoid bone to the blade it came up through the platysma as the blade turned down
 SLING = {'muscle.omohyoid': ['clavicle']}
+# (a small muscle that lies on one of its two ends nearly all the way: how much of its length next to the other end does not count as held there, and its power)
+LAID = {'muscle.lateral_crico_arytenoid': (0.3, 2.5)}
 SLIPS = {'muscle.serratus_anterior_r': range(1, 10)}   # (the ribs its slips lie on in the model; its card names the first eight, its fact's bones only rib 1)
 
 
@@ -120,6 +126,19 @@ def head(m):
     return [round(float(x), 4) for x in P.ravel()]
 
 
+def laid(layer, m, on, free, power):
+    """both ends (on: their cartilages) of a small muscle that lies on the first of them nearly all the way, each with points of the
+    muscle that touch it: within 0.8 mm of the first, and the tip within 1.2 mm of its closest gap to the second"""
+    V, throat = drape.muscle_mesh(layer, m)[0] * 1000, trimesh.load(os.path.join(ROOT, 'models/larynx_cartilages/cartilages_full.glb'), process=False)
+
+    def off(c):
+        T, g = throat.graph[c]; x = throat.geometry[g].copy(); x.apply_transform(T); x.apply_scale(1000)
+        return trimesh.proximity.closest_point(x, V)[1]
+    d = off(on[1][0]); there = V[d < d.min() + 1.2]; far = cKDTree(there).query(V)[0]; here = V[(off(on[0][0]) < 0.8) & (far > free * far.max())]
+    at = lambda P, step: [round(float(x) / 1000, 4) for x in thin(P, step).ravel()]
+    return [{'on': on[0], 'at': at(here, 1.0)}, {'on': on[1], 'at': at(there, 0.8), 'power': power}]
+
+
 def main():
     boxes, arm = bones()
     chest = lambda b: b.startswith(('rib_', 'cartilage', 'manubrium', 'sternum', 'xiphoid'))
@@ -139,6 +158,7 @@ def main():
                 if bare(m) == HEAD: two[m][0]['at'] = head(m)
                 continue
             if m in SLIPS: two[m] = slips(m, SLIPS[m])
+            if bare(m) in LAID: two[m] = laid(layer, m, [[b if b == 'larynx.cricoid_cartilage' else b + m[-2:] for b in sorted(x)] for x in e], *LAID[bare(m)])
             if any(map(chest, e[0] | e[1])) and (e[0] | e[1]) & arm: continue
             drop = (lambda b: b.startswith(('rib_', 'cartilage.'))) if (e[0] | e[1]) & arm else (lambda b: bare(b) in arm)
             lo, hi = box[m]

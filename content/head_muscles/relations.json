@@ -316,10 +316,10 @@
    "fact": "f.muscle.levator_labii_superioris_alaeque_nasi.nerve"
   },
   {
-   "id": "r.muscle.levator_labii_superioris.origin.maxilla.infraorbital_margin",
+   "id": "r.muscle.levator_labii_superioris.origin.zygomatic_bone",
    "type": "origin",
    "a": "muscle.levator_labii_superioris",
-   "b": "maxilla.infraorbital_margin",
+   "b": "zygomatic_bone",
    "depth": "core",
    "fact": "f.muscle.levator_labii_superioris.origin"
   },
@@ -757,7 +757,7 @@
    "a": "muscle.digastric",
    "b": "nerve.mandibular",
    "detail": {
-    "vi": "bụng trước: thần kinh hàm móng",
+    "vi": "bụng trước: thần kinh cơ hàm móng",
     "en": "anterior belly: nerve to mylohyoid"
    },
    "depth": "core",
@@ -817,7 +817,7 @@
    "a": "muscle.mylohyoid",
    "b": "nerve.mandibular",
    "detail": {
-    "vi": "thần kinh hàm móng",
+    "vi": "thần kinh cơ hàm móng",
     "en": "nerve to mylohyoid"
    },
    "depth": "core",

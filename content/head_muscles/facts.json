@@ -2392,24 +2392,21 @@
     "en": "levator labii superioris"
    },
    "text": {
-    "vi": "Nguyên ủy: bờ dưới ổ mắt, trên lỗ dưới ổ mắt.",
-    "en": "Origin: the infraorbital margin, above the infraorbital foramen."
+    "vi": "Nguyên ủy: bờ ngoài ổ mắt và mặt ngoài xương gò má.",
+    "en": "Origin: the outer rim of the orbit and the outer surface of the zygomatic bone."
    },
    "depth": "core",
    "status": "cross_checked",
    "sources": [
     {
-     "ref": "wp-list-muscles"
-    },
-    {
-     "ref": "tma-facial-expression"
+     "ref": "vtt-bai-giang-giai-phau-2026"
     },
     {
      "ref": "tyh-co-dau"
     }
    ],
    "bones": [
-    "maxilla.infraorbital_margin"
+    "zygomatic_bone"
    ]
   },
   {
@@ -3860,7 +3857,7 @@
     "en": "buccinator"
    },
    "text": {
-    "vi": "Mạch máu: động mạch má (nhánh của động mạch hàm trên).",
+    "vi": "Mạch máu: động mạch má (nhánh của động mạch hàm).",
     "en": "Blood supply: the buccal artery (a branch of the maxillary artery)."
    },
    "depth": "core",
@@ -4014,7 +4011,7 @@
     "en": "temporalis"
    },
    "text": {
-    "vi": "Mạch máu: các động mạch thái dương sâu (nhánh của động mạch hàm trên).",
+    "vi": "Mạch máu: các động mạch thái dương sâu (nhánh của động mạch hàm).",
     "en": "Blood supply: the deep temporal arteries (branches of the maxillary artery)."
    },
    "depth": "core",
@@ -4166,7 +4163,7 @@
     "en": "masseter"
    },
    "text": {
-    "vi": "Mạch máu: động mạch cơ cắn (nhánh của động mạch hàm trên).",
+    "vi": "Mạch máu: động mạch cơ cắn (nhánh của động mạch hàm).",
     "en": "Blood supply: the masseteric artery (a branch of the maxillary artery)."
    },
    "depth": "core",
@@ -4318,7 +4315,7 @@
     "en": "lateral pterygoid"
    },
    "text": {
-    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm.",
     "en": "Blood supply: the pterygoid branches of the maxillary artery."
    },
    "depth": "core",
@@ -4471,7 +4468,7 @@
     "en": "medial pterygoid"
    },
    "text": {
-    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm trên.",
+    "vi": "Mạch máu: các nhánh chân bướm của động mạch hàm.",
     "en": "Blood supply: the pterygoid branches of the maxillary artery."
    },
    "depth": "core",
@@ -4871,7 +4868,7 @@
     "en": "digastric"
    },
    "text": {
-    "vi": "Thần kinh: bụng trước: thần kinh hàm móng (V3); bụng sau: thần kinh mặt (dây VII).",
+    "vi": "Thần kinh: bụng trước: thần kinh cơ hàm móng (V3); bụng sau: thần kinh mặt (dây VII).",
     "en": "Nerve supply: anterior belly: nerve to mylohyoid (V3); posterior belly: facial nerve (CN VII)."
    },
    "depth": "core",
@@ -5172,7 +5169,7 @@
     "en": "mylohyoid"
    },
    "text": {
-    "vi": "Thần kinh: thần kinh hàm móng (nhánh V3).",
+    "vi": "Thần kinh: thần kinh cơ hàm móng (nhánh V3).",
     "en": "Nerve supply: nerve to mylohyoid (from V3)."
    },
    "depth": "core",

@@ -3829,6 +3829,15 @@
    "lang": "en"
   },
   {
+   "id": "radiopaedia-palmar-interossei-hand",
+   "title": "Palmar interossei muscles (hand) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/palmar-interossei-muscles-hand",
+   "licence": "CC BY-NC-SA 3.0; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "radiopaedia-rotator-cuff-mnemonic",
    "title": "Rotator cuff (mnemonic) (Radiopaedia)",
    "publisher": "radiopaedia",
@@ -13021,6 +13030,132 @@
    "lang": "vi"
   },
   {
+   "id": "dictionary-articulary",
+   "title": "articular (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/articulary",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-genu",
+   "title": "genu (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/genu",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-psoas",
+   "title": "psoas (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/psoas",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-articularis-genus",
+   "title": "Articularis genus muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/articularis-genus-muscle/17517",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-psoas-minor",
+   "title": "Psoas minor (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/psoas-minor/21724",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "folia-2024-psoas-minor",
+   "title": "Psoas minor in 30 cadavers (Folia Morphologica, 2024)",
+   "publisher": "folia-morphologica",
+   "url": "https://journals.viamedica.pl/folia_morphologica/article/view/99128",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-psoas-minor-muscle",
+   "title": "Psoas minor muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/psoas-minor-muscle",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-5991928",
+   "title": "Psoas minor muscle: a cadaveric morphometric study (PMC5991928)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5991928/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-6133144",
+   "title": "Articularis genus, vastus intermedius and vastus medialis: a cadaver study (Grob et al. 2018, PMC6133144)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6133144/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-articularis-genu",
+   "title": "Articularis genu muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/articularis-genu-muscle?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-psoas-minor",
+   "title": "Psoas minor muscle (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/psoas-minor?lang=us",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wiktionary-genu",
+   "title": "genu (Wiktionary)",
+   "publisher": "wiktionary",
+   "url": "https://en.wiktionary.org/wiki/genu",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-articularis-genus",
+   "title": "Articularis genus muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Articularis_genus_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-psoas-minor",
+   "title": "Psoas minor muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Psoas_minor_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "tyh-mach-mau-chi",
    "title": "Mạch máu chi trên và mạch máu chi dưới (Giải phẫu Y Hà Nội)",
    "publisher": "testyhoc.vn",
@@ -13813,6 +13948,24 @@
    "lang": "en"
   },
   {
+   "id": "kh-posterior-intertransversarii-colli",
+   "title": "Posterior intertransversarii colli muscles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/posterior-cervical-intertransversarii-muscles",
+   "licence": "read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-anterior-intertransversarii-colli",
+   "title": "Anterior intertransversarii colli muscles (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-back/anterior-intertransversarii-colli-muscles-right/21480",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
    "id": "els-multifidus",
    "title": "Multifidus muscles (Elsevier Complete Anatomy)",
    "publisher": "elsevier",
@@ -13946,6 +14099,501 @@
    "licence": "terms only",
    "use": "cite",
    "lang": "la"
+  },
+  {
+   "id": "wp-quadriceps-tendon",
+   "title": "Quadriceps tendon",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Quadriceps_tendon",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "fsm-knee-extensor-mechanism",
+   "title": "Disorders of the extensor mechanism of the knee (Frontline Sports Medicine)",
+   "publisher": "pressbooks",
+   "url": "https://pressbooks.pub/frontlinesportsmed/chapter/disorders-of-the-extensor-mechanism-of-the-knee-2/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "waligora-2009-quadriceps-tendon",
+   "title": "Clinical anatomy of the quadriceps femoris and extensor apparatus of the knee (Waligora 2009)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772911",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "sp-quadriceps-tendon-rupture",
+   "title": "Quadriceps tendon rupture (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.statpearls.com/point-of-care/28133",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-quadriceps",
+   "title": "Quadriceps (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/quadriceps",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tyh-co-cang-tay-ban-tay",
+   "title": "Cơ của các vùng cẳng tay và bàn tay",
+   "publisher": "testyhoc",
+   "url": "https://testyhoc.vn/co-cua-cac-vung-cang-tay-va-ban-tay",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "wp-bicipital-aponeurosis",
+   "title": "Bicipital aponeurosis",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bicipital_aponeurosis",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-bicipital-aponeurosis",
+   "title": "Bicipital aponeurosis (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/bicipital-aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-bicipital-aponeurosis",
+   "title": "Bicipital aponeurosis (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/bicipital-aponeurosis/18233",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-cubital-fossa",
+   "title": "The cubital fossa (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/cubital-fossa/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "osmosis-cubital-fossa",
+   "title": "Cubital fossa (Osmosis)",
+   "publisher": "osmosis",
+   "url": "https://www.osmosis.org/answers/cubital-fossa",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmar-aponeurosis",
+   "title": "Palmar aponeurosis",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmar_aponeurosis",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-palmar-aponeurosis",
+   "title": "Palmar aponeurosis (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/palmar-aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-hand-fascia",
+   "title": "Fascia and ligaments of the hand (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/misc/fascia-and-ligaments-of-the-hand/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-dupuytrens-contracture",
+   "title": "Dupuytren's contracture",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dupuytren%27s_contracture",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "medlineplus-dupuytren-contracture",
+   "title": "Dupuytren contracture (MedlinePlus)",
+   "publisher": "medlineplus",
+   "url": "https://medlineplus.gov/ency/article/001233.htm",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "msd-co-cung-dupuytren",
+   "title": "Co cứng Dupuytren (MSD Manuals bản tiếng Việt)",
+   "publisher": "msdmanuals",
+   "url": "https://www.msdmanuals.com/vi/professional/rối-loạn-mô-cơ-xương-và-mô-liên-kết/bệnh-lý-bàn-tay/co-cứng-dupuytren",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "vi"
+  },
+  {
+   "id": "wp-flexor-retinaculum-hand",
+   "title": "Flexor retinaculum of the hand",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_retinaculum_of_the_hand",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-carpal-tunnel",
+   "title": "The carpal tunnel (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/carpal-tunnel/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-extensor-retinaculum-wrist",
+   "title": "Extensor retinaculum of wrist (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/extensor-retinaculum-of-wrist/17913",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-extensor-retinaculum-wrist",
+   "title": "Extensor retinaculum of the wrist (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/66625",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-extensor-compartments-wrist",
+   "title": "The extensor tendon compartments of the wrist (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/upper-limb/areas/extensor-tendon-compartments-wrist/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-extensor-compartments-wrist",
+   "title": "Extensor tendon compartments of the wrist",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extensor_tendon_compartments_of_the_wrist",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "epomedicine-wrist-extensor-compartments",
+   "title": "Wrist extensor compartments (Epomedicine)",
+   "publisher": "epomedicine",
+   "url": "https://epomedicine.com/medical-students/wrist-extensor-compartments",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "orthofixar-wrist-extensor-compartments",
+   "title": "Extensor compartments of the wrist (OrthoFixar)",
+   "publisher": "orthofixar",
+   "url": "https://orthofixar.com/?p=33",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-superior-extensor-retinaculum",
+   "title": "Superior extensor retinaculum of foot",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Superior_extensor_retinaculum_of_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-extensor-retinaculum",
+   "title": "Superior extensor retinaculum of ankle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/superior-extensor-retinaculum-of-ankle/23155",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-inferior-extensor-retinaculum",
+   "title": "Inferior extensor retinaculum of the foot",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inferior_extensor_retinaculum_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-extensor-retinaculum",
+   "title": "Inferior extensor retinaculum of ankle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/inferior-extensor-retinaculum-of-ankle/23596",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-extensor-retinaculum-foot",
+   "title": "Extensor retinaculum of the foot (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/extensor-retinaculum-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-fascias-leg-foot",
+   "title": "Fascias of the leg and foot (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/fascias-of-the-leg-and-foot",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "knowmedge-anterior-leg",
+   "title": "Anterior muscles of leg (mnemonic)",
+   "publisher": "knowmedge",
+   "url": "https://knowmedge.com/medical_mnemonics/Anatomy_mnemonics/Leg:-Anterior-Muscles-of-Leg/1145",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "rp-anterior-ankle-tendons-mnemonic",
+   "title": "Anterior ankle tendons (mnemonic) (Radiopaedia)",
+   "publisher": "radiopaedia",
+   "url": "https://radiopaedia.org/articles/medial-ankle-tendons-mnemonic",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "mskmri-ankle-tendons",
+   "title": "Ankle MRI: the anterior tendons (MSK MRI)",
+   "publisher": "mskmri",
+   "url": "https://mskmri.tistory.com/1213",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-fibular-retinacula",
+   "title": "Fibular retinacula",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fibular_retinacula",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-superior-fibular-retinaculum",
+   "title": "Superior fibular retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/superior-fibular-retinaculum/23314",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-inferior-fibular-retinaculum",
+   "title": "Inferior fibular retinaculum (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/inferior-fibular-retinaculum/23879",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-retinaculum-foot",
+   "title": "Flexor retinaculum of the foot",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_retinaculum_of_the_foot",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-tarsal-tunnel",
+   "title": "Tarsal tunnel",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tarsal_tunnel",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "els-plantar-aponeurosis",
+   "title": "Plantar aponeurosis (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/plantar-aponeurosis/21470",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-plantar-fascia",
+   "title": "Plantar fascia",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plantar_fascia",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "merriam-webster-retinaculum",
+   "title": "Retinaculum (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/retinaculum",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "merriam-webster-aponeurosis",
+   "title": "Aponeurosis (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "merriam-webster-planta",
+   "title": "Planta (Merriam-Webster)",
+   "publisher": "merriam-webster",
+   "url": "https://www.merriam-webster.com/dictionary/planta",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-aponeurosis",
+   "title": "Aponeurosis (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/Aponeurosis",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "dictionary-plantar",
+   "title": "Plantar (Dictionary.com)",
+   "publisher": "dictionary",
+   "url": "https://www.dictionary.com/browse/plantar",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "anatomyatlases-palmaris-brevis",
+   "title": "Palmaris brevis: variations (Anatomy Atlases)",
+   "publisher": "anatomyatlases",
+   "url": "https://www.anatomyatlases.org/AnatomicVariants/MuscularSystem/Text/P/02Palmaris.shtml",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "elsevier-palmaris-brevis",
+   "title": "Palmaris brevis muscle (Elsevier Complete Anatomy)",
+   "publisher": "elsevier",
+   "url": "https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-upper-limb/palmaris-brevis-muscle/18491",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "etymonline-palmar",
+   "title": "palmar (Online Etymology Dictionary)",
+   "publisher": "etymonline",
+   "url": "https://www.etymonline.com/fr/word/palmar",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-palmaris-brevis-muscle",
+   "title": "Palmaris brevis muscle (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/palmaris-brevis-muscle",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "pmc-5696130",
+   "title": "Structural and functional anatomy of the palmaris brevis (Moore and Rice 2017, PMC5696130)",
+   "publisher": "pmc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5696130/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "tma-palmaris-brevis",
+   "title": "Palmaris brevis (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/encyclopaedia/p/palmaris-brevis/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-brevis-muscle",
+   "title": "Brevis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brevis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-palmaris-brevis",
+   "title": "Palmaris brevis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Palmaris_brevis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-flexor-carpi-radialis",
+   "title": "Flexor carpi radialis muscle (Wikipedia)",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Flexor_carpi_radialis_muscle",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
   }
  ]
 }

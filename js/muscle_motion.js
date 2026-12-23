@@ -13,12 +13,23 @@
 //   muscles:  { muscle part id: [ motion ids ] }
 //   joins:    { id: { at: [x,y,z] (or a line of them: an eyelid's edge, a raphe), parts: { part id: {} }, move } }
 //               where parts hold on to one another with no bone between them (see _chain and _pull below)
+//   sheets:   { part id: { ends: [ { at: [[x,y,z], ...], on: bone id, over: [muscle part ids], reach } ] } }
+//               a retinaculum or an aponeurosis: each end stays on what it is fixed to (see _sheets below)
+//             { part id: { clear: bone id } }: a thin tendon that goes with the bones as a muscle does, kept off that one (see _above)
+//   onto:     { muscle part id: [sheets] }: a muscle that ends on a sheet, not on a bone, rides on that one's bones; on a
+//             tendon that is kept off a bone (clear) it also goes with the tendon where it lies on it (see _rideOn)
 // Nothing is saved: stop() puts every point, matrix, colour and hidden part back as it was.
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { ownShares, ownTurns } from './follow_shares.js';
 
 const smooth = ( a, b, x ) => { const t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); };
+// (perf) the shares of lift nodes in a point as one row of numbers (node, share, node, share ...), the smallest left out, and
+// the nodes' lifts as another (x, y, z each; none: 0): they are gone through for every point of a tendon and of the
+// muscles on it in every picture
+const pairs = ( list ) => Float32Array.from( list.filter( ( [ , u ] ) => u > 0.002 ).flat() );
+const row = ( list ) => Float32Array.from( list.flat() );   // (all of them)
+const flatOf = ( lifts ) => { const L = new Float32Array( lifts.length * 3 ); lifts.forEach( ( v, k ) => { if ( v ) { L[ k * 3 ] = v.x; L[ k * 3 + 1 ] = v.y; L[ k * 3 + 2 ] = v.z; } } ); return L; };
 // a bone (or a cartilage) a muscle can lie on: the skull's parts carry their own classes (cranial, facial, hyoid), teeth never count
 // a part of another layer that the bones carry along in a motion (a ligament, a nerve, and any later layer)
 const carried = ( q ) => !! q.def.layer && ! [ 'bone', 'cartilage', 'tooth', 'muscle' ].includes( q.def.layer ) && ! /^(teeth|tooth)/.test( q.def.class || '' );
@@ -31,8 +42,13 @@ const REST_COLOUR = '#C9675C';
 const THICKEN = 0.75, THIN = 0.4; // (person 2026-12-18: exaggerated, so it is plain to see) at the full action, a share of each point's distance from the muscle's long axis
 const mixHex = ( a, b, k ) => '#' + new THREE.Color( a ).lerp( new THREE.Color( b ), k ).getHexString();
 const GLIDE = 0.012; // what is pulled slides over the bones and teeth within 12 mm of it
+const RIDE = 0.04; // a muscle goes along with the tendon it ends on up to 4 cm from it
+const ON = 0.5;     // what lies on a bone goes with the tendon it ends on only in the nearer half of that reach (see _rideAt)
+const HOLD = 0.025; // the bone a tendon is kept clear of holds each of its points as one 25 mm away would (see _skinWeights)
 const JOIN_CORE = 0.005; // within 5 mm of a join everything goes whole (the knot at the corner of the mouth is about 1 cm across)
-const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _pw = { w: 0, s: 0 }, _gl = new THREE.Vector3(), _gp = new THREE.Vector3();
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _pw = { w: 0, s: 0 }, _gl = new THREE.Vector3(), _gp = new THREE.Vector3(), _rs = new THREE.Vector3(), _rq = new THREE.Vector3(), _rm = new THREE.Matrix4(), _rr = new THREE.Quaternion();
+const STILL = new THREE.Matrix4().elements;   // (a bone that does not turn)
+const NONE = [];   // (no bones)
 const _hit = {}, _near = new THREE.Vector3(), _t1 = new THREE.Vector3(), _t2 = new THREE.Vector3(), _t3 = new THREE.Vector3(), _bc = new THREE.Vector3(), _s1 = new THREE.Vector3(), _s2 = new THREE.Vector3(), _s3 = new THREE.Vector3();
 
 const STERNUM = [ 'manubrium', 'sternum_body', 'xiphoid_process' ];
@@ -258,7 +274,7 @@ export class MuscleMotion {
           if ( this._skinBones( part ).some( ( b ) => moving.includes( b.id ) ) ) get( id ).bends.push( { j, M, band: j.band || 0.02 } );
           continue;
         }
-        if ( part.def.layer !== 'muscle' ) continue;
+        if ( part.def.layer !== 'muscle' || this.data.sheets?.[ id ]?.ends ) continue;
         const { lo, hi } = this._span( part, j );
         // (2026-12-18) which side of the joint's plane decides only for a muscle that touches no bone on the other
         // side: a short hip rotator lies wholly below the hip's centre yet starts on the pelvis, so it bends too
@@ -317,7 +333,551 @@ export class MuscleMotion {
     for ( const id of this.stretched ) get( id ).k = - THIN * u;
     for ( const c of this.contracts ) get( c.muscle ).k *= c.swell ?? 1;
     if ( this.drape ) for ( const id of this.drape.parts.keys() ) if ( this.parts.has( id ) ) plan.set( id, { M: null, bends: [], k: 0, drape: this.drape } );
+    if ( this.data.sheets ) this._sheets( plan );
     return plan;
+  }
+
+  // The retinacula and aponeuroses (2026-12-22): a strap across a joint does not go with the bones it happens to lie
+  // near, or the hand drags the wrist's strap off the radius and the biceps leaves its aponeurosis behind. Each end
+  // stays on what it is fixed to and the rest spans between them:
+  //   at:    the end, a line of points across the sheet
+  //   on:    the bone that carries it (none: the muscles alone do)
+  //   over:  the muscles it is fixed to or ends on: the end keeps its place on their surface as they bend and swell
+  //   reach: how far its hold goes against the other ends' (1)
+  // With one end on a bone and one on muscles alone it is a taut band: see _heldBy
+  _sheets( plan ) {
+    for ( const [ id, s ] of Object.entries( this.data.sheets ) ) {
+      if ( ! this.parts.get( id )?.mesh ) continue;
+      if ( s.clear ) {   // (when all its bones go as that one does, there is nothing to look at)
+        const e = plan.get( id ), M = plan.get( s.clear )?.M || null;
+        if ( e?.skin && this.parts.get( s.clear )?.mesh && [ ...e.skin.M.values() ].some( ( x ) => x !== M ) ) e.above = this._lifts( this.parts.get( id ), e, s.clear, M );
+        continue;
+      }
+      const ends = s.ends.map( ( q ) => ( { ...q, M: plan.get( q.on )?.M || null, over: ( q.over || [] ).filter( ( m ) => this.parts.get( m )?.mesh ) } ) );
+      if ( ! ends.some( ( q ) => q.M || q.over.some( ( m ) => plan.has( m ) ) ) ) continue;
+      const M = ends[ 0 ].M, whole = ends.every( ( q ) => ! q.over.length && ( q.M === M || ( q.M && M && q.M.elements.every( ( x, i ) => Math.abs( x - M.elements[ i ] ) < 1e-9 ) ) ) );
+      plan.set( id, whole ? { M, bends: [], k: 0 } : { M: null, bends: [], k: 0, sheet: ends } );   // (the arm raised: the wrist's strap goes with it as it is)
+    }
+    // (2026-12-23) a muscle that ends on such a tendon goes along with it there: the four heads of the quadriceps stayed
+    // behind on the femur while their tendon followed the kneecap round its end
+    for ( const [ id, list ] of Object.entries( this.data.onto || {} ) ) {
+      const part = this.parts.get( id );
+      if ( ! part?.mesh ) continue;
+      for ( const t of list ) {
+        const on = this.parts.get( t ), eT = plan.get( t );
+        if ( ! this.data.sheets?.[ t ]?.clear || ! on?.mesh || ! eT?.skin || ! eT.skin.bones.some( ( b ) => eT.skin.M.get( b.id ) ) ) continue;
+        const e = plan.get( id ) || plan.set( id, { M: null, bends: [], k: 0 } ).get( id );
+        if ( e.M ) continue;   // (it goes whole with a bone, and then so does the tendon)
+        const bone = this.data.sheets[ t ].clear, Mc = plan.get( bone )?.M || null;
+        // (round: the way round that bone that each of the tendon's other bones takes, see _roundOf)
+        eT.round ||= eT.skin.bones.map( ( b ) => ( b.id === bone ? null : this._roundOf( eT.skin.M.get( b.id ) || null, Mc ) ) );
+        e.rides = { on, e: eT, Ms: eT.skin.bones.map( ( b ) => eT.skin.M.get( b.id )?.elements || null ), kept: eT.skin.bones.findIndex( ( b ) => b.id === bone ), round: eT.round };
+        // (and there it slides over the bone its tendon is kept clear of: kept off that one in the same way. The lower end of
+        // the vastus medialis went up to 10 mm into the medial condyle as the kneecap took it down)
+        if ( eT.above && ! e.above ) e.above = this._lifts( part, e, bone, plan.get( bone )?.M || null );
+      }
+    }
+  }
+
+  // A muscle that ends on a tendon (data.onto): where it lies on the tendon it goes as the tendon's nearest point does (by
+  // that one's bones, and lifted off the bone with it), from 3 mm away less and less, and RIDE away by itself alone.
+  // S: the point before its own bones took it; P: where they took it
+  _rideOn( part, e, R0, S, P ) {
+    const r = e.rides, g = r.on.mesh.geometry, vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ix && ( ix.rideOn !== g || ix.rideBy !== r.e.skin.bones ) ) { ix.rideOn = g; ix.rideBy = r.e.skin.bones; ix.ride = new Array( vx.n ); }
+    let a = ix ? ix.ride[ vx.i ] : undefined;
+    if ( a === undefined ) { a = this._rideAt( part, r, R0 ); if ( ix ) ix.ride[ vx.i ] = a; }
+    return a ? this._rideBy( r, a, S, P ) : P;
+  }
+
+  // (a: what _rideAt found for the point)
+  _rideBy( r, a, S, P ) {
+    const { x, y, z } = S, w = a.w;
+    let X = 0, Y = 0, Z = 0;
+    for ( let j = 0; j < w.length; j += 2 ) {
+      const m = r.Ms[ w[ j ] ], k = w[ j + 1 ];
+      if ( m ) { X += ( m[ 0 ] * x + m[ 4 ] * y + m[ 8 ] * z + m[ 12 ] ) * k; Y += ( m[ 1 ] * x + m[ 5 ] * y + m[ 9 ] * z + m[ 13 ] ) * k; Z += ( m[ 2 ] * x + m[ 6 ] * y + m[ 10 ] * z + m[ 14 ] ) * k; }
+      else { X += x * k; Y += y * k; Z += z * k; }
+    }
+    const up = r.e.above;
+    if ( up?.out ) {
+      if ( a.over !== up.on ) { a.over = up.on; a.by = pairs( this._nodesAt( up.on.nodes, a.at, 0.012 * up.on.wide, up.on.wide ) ); }
+      const by = a.by, L = up.flat;
+      for ( let j = 0; j < by.length; j += 2 ) { const k = by[ j ] * 3, u = by[ j + 1 ]; X += L[ k ] * u; Y += L[ k + 1 ] * u; Z += L[ k + 2 ] * u; }
+    }
+    // (2026-12-23) a point that goes only part of the tendon's way goes that part of the way ROUND, as the tendon does round the
+    // end of the femur, not straight towards where the tendon's point is now: half way along the straight line between a place
+    // on the bone and one a sixth of a turn further round it lies inside the bone (4 mm deep at 30 mm from the axis), and the
+    // rim of the vastus medialis sank into the medial condyle there. So, about the axis of the bone that draws the tendon: its
+    // distance from the axis and its place along it each go their share of the way, and so does the side of the axis it lies
+    // on (the two directions mixed by that share: within a degree of that share of the angle, and no angle to work out)
+    const o = a.u < 0.998 && a.main >= 0 ? r.round[ a.main ] : null;
+    if ( o ) {
+      const u = a.u, ax = o.a.x, ay = o.a.y, az = o.a.z;
+      let px = P.x - o.c.x, py = P.y - o.c.y, pz = P.z - o.c.z, qx = X - o.c.x, qy = Y - o.c.y, qz = Z - o.c.z;
+      const hp = px * ax + py * ay + pz * az, hq = qx * ax + qy * ay + qz * az;
+      px -= hp * ax; py -= hp * ay; pz -= hp * az; qx -= hq * ax; qy -= hq * ay; qz -= hq * az;
+      const rp = Math.sqrt( px * px + py * py + pz * pz ), rq = Math.sqrt( qx * qx + qy * qy + qz * qz );
+      if ( rp > 1e-4 && rq > 1e-4 ) {
+        const kp = ( 1 - u ) / rp, kq = u / rq, dx = px * kp + qx * kq, dy = py * kp + qy * kq, dz = pz * kp + qz * kq, l = Math.sqrt( dx * dx + dy * dy + dz * dz );
+        if ( l > 0.2 ) {   // (not for two places on opposite sides of the axis)
+          const k = ( rp + ( rq - rp ) * u ) / l, h = hp + ( hq - hp ) * u;
+          P.set( o.c.x + h * ax + dx * k, o.c.y + h * ay + dy * k, o.c.z + h * az + dz * k );
+          return P;
+        }
+      }
+    }
+    P.x += ( X - P.x ) * a.u; P.y += ( Y - P.y ) * a.u; P.z += ( Z - P.z ) * a.u;
+    return P;
+  }
+
+  // the turn that takes what goes with one bone (Mc) to where another (M) has it now: its axis (a, through c). Null when the
+  // two go alike or the turn is too small to tell its axis
+  _roundOf( M, Mc ) {
+    if ( M === Mc ) return null;
+    const D = Mc ? _rm.copy( Mc ).invert() : _rm.identity();
+    if ( M ) D.premultiply( M );
+    if ( ! ( D.determinant() > 0.5 ) ) return null;
+    const q = _rr.setFromRotationMatrix( D ), s = Math.hypot( q.x, q.y, q.z ), w = Math.abs( q.w ), sign = q.w < 0 ? - 1 : 1;
+    if ( 2 * Math.atan2( s, w ) < 0.02 ) return null;
+    const a = new THREE.Vector3( q.x, q.y, q.z ).multiplyScalar( sign / s ), t = new THREE.Vector3().setFromMatrixPosition( D );
+    t.addScaledVector( a, - t.dot( a ) );   // (what of the shift lies across the axis: a turn about a point off the origin)
+    return { a, c: t.clone().addScaledVector( new THREE.Vector3().crossVectors( a, t ), w / s ).multiplyScalar( 0.5 ) };
+  }
+
+  // a resting point's share in its tendon's way (null: none), the tendon's bone shares there (w) and the tendon's place for it (at).
+  // What lies on a bone stays on it (as everywhere: tests/motion_attach.mjs), but for the half of the reach next to the tendon:
+  // there the muscle ends on the tendon, not on the bone, and slides over the bone with it (near: the share by the distance
+  // alone). Without that the lower rim of the vastus medialis, which lies on the femur, stayed behind in teeth
+  _rideAt( part, r, R0 ) {
+    const T = r.on, rest = this._restOf( T ), H = 0.01;
+    let h = T._rideHash;
+    if ( ! h || h.g !== T.mesh.geometry ) {
+      // (the tendon's points by cells of 10 mm, in one row, cell after cell; `from`: where each cell's points begin)
+      const lo = [ Infinity, Infinity, Infinity ], hi = [ - Infinity, - Infinity, - Infinity ];
+      for ( let i = 0; i < rest.length; i += 3 ) for ( let k = 0; k < 3; k ++ ) { lo[ k ] = Math.min( lo[ k ], rest[ i + k ] ); hi[ k ] = Math.max( hi[ k ], rest[ i + k ] ); }
+      const o = lo.map( ( v ) => Math.floor( v / H ) ), n = hi.map( ( v, k ) => Math.floor( v / H ) - o[ k ] + 1 );
+      const cell = ( i ) => ( ( Math.floor( rest[ i ] / H ) - o[ 0 ] ) * n[ 1 ] + Math.floor( rest[ i + 1 ] / H ) - o[ 1 ] ) * n[ 2 ] + Math.floor( rest[ i + 2 ] / H ) - o[ 2 ];
+      const from = new Int32Array( n[ 0 ] * n[ 1 ] * n[ 2 ] + 1 ), pts = new Int32Array( rest.length / 3 );
+      for ( let i = 0; i < rest.length; i += 3 ) from[ cell( i ) + 1 ] ++;
+      for ( let c = 1; c < from.length; c ++ ) from[ c ] += from[ c - 1 ];
+      const next = from.slice();
+      for ( let i = 0; i < rest.length; i += 3 ) pts[ next[ cell( i ) ] ++ ] = i;
+      h = T._rideHash = { g: T.mesh.geometry, lo, hi, o, n, from, pts };
+    }
+    const { x, y, z } = R0;
+    if ( x < h.lo[ 0 ] - RIDE || x > h.hi[ 0 ] + RIDE || y < h.lo[ 1 ] - RIDE || y > h.hi[ 1 ] + RIDE || z < h.lo[ 2 ] - RIDE || z > h.hi[ 2 ] + RIDE ) return null;
+    const { from, pts } = h, [ ox, oy, oz ] = h.o, [ nx, ny, nz ] = h.n, cx = Math.floor( x / H ) - ox, cy = Math.floor( y / H ) - oy, cz = Math.floor( z / H ) - oz;
+    let best = RIDE * RIDE, q = - 1;
+    // (the cells round it first: a point found within their reach is the nearest of all)
+    for ( let far = 1; far <= 4; far *= 2 ) {
+      for ( let a = Math.max( 0, cx - far ), a1 = Math.min( nx - 1, cx + far ); a <= a1; a ++ ) for ( let c = Math.max( 0, cy - far ), c1 = Math.min( ny - 1, cy + far ); c <= c1; c ++ ) {
+        for ( let d = Math.max( 0, cz - far ), d1 = Math.min( nz - 1, cz + far ), at = ( a * ny + c ) * nz + d; d <= d1; d ++, at ++ ) {
+          for ( let j = from[ at ], to = from[ at + 1 ]; j < to; j ++ ) { const i = pts[ j ], dx = rest[ i ] - x, dy = rest[ i + 1 ] - y, dz = rest[ i + 2 ] - z, dd = dx * dx + dy * dy + dz * dz; if ( dd < best ) { best = dd; q = i; } }
+        }
+      }
+      if ( best <= far * H * far * H ) break;
+    }
+    const near = q < 0 ? 0 : 1 - smooth( 0.003, RIDE, Math.sqrt( best ) );
+    if ( near < 0.002 ) return null;
+    const free = this._free( part, R0, 0.0025, 0.012 ), u = near * ( free + ( 1 - free ) * smooth( ON, 1, near ) );
+    if ( u < 0.002 ) return null;
+    // (2026-12-23) it goes as a point of the tendon would at its own place, and is lifted as the tendon is at the middle of all its
+    // points that lie up to 3 mm further off than the nearest. By the nearest point alone, two points of the muscle 0.4 mm apart
+    // went by tendon points several mm apart, with other shares of the kneecap: 7 mm apart in the bent knee (edges of 19 times
+    // their length)
+    const was = this._vx;
+    this._vx = null;
+    const w = this._skinWeights( T, r.e.skin.bones, R0 );
+    this._vx = was;
+    const reach = Math.sqrt( best ) + 0.003, qx = Math.floor( rest[ q ] / H ) - ox, qy = Math.floor( rest[ q + 1 ] / H ) - oy, qz = Math.floor( rest[ q + 2 ] / H ) - oz, at = new THREE.Vector3();
+    let sum = 0;
+    for ( let a = Math.max( 0, qx - 2 ), a1 = Math.min( nx - 1, qx + 2 ); a <= a1; a ++ ) for ( let c = Math.max( 0, qy - 2 ), c1 = Math.min( ny - 1, qy + 2 ); c <= c1; c ++ ) {
+      for ( let d = Math.max( 0, qz - 2 ), d1 = Math.min( nz - 1, qz + 2 ), cell = ( a * ny + c ) * nz + d; d <= d1; d ++, cell ++ ) {
+        for ( let j = from[ cell ], to = from[ cell + 1 ]; j < to; j ++ ) {
+          const i = pts[ j ], dx = rest[ i ] - x, dy = rest[ i + 1 ] - y, dz = rest[ i + 2 ] - z, dd = dx * dx + dy * dy + dz * dz;
+          if ( dd < reach * reach ) { const k = ( reach - Math.sqrt( dd ) ) ** 2; at.x += rest[ i ] * k; at.y += rest[ i + 1 ] * k; at.z += rest[ i + 2 ] * k; sum += k; }
+        }
+      }
+    }
+    at.multiplyScalar( 1 / sum );
+    let main = - 1, most = 0;   // (the bone that draws the tendon there, other than the one it is kept clear of)
+    for ( const [ i, k ] of w ) if ( i !== r.kept && k > most ) { most = k; main = i; }
+    return { u, near, w: Float32Array.from( w.flat() ), at, main, over: null, by: null };
+  }
+
+  // a sheet's resting point: where its ends carry it, then clear of what lies under it
+  _onSheet( part, e, R0, P ) {
+    const vx = this._vx, ix = vx && this._ix( part, vx );
+    let w = ix?.sheet?.[ vx.i ];
+    if ( ! w ) {
+      w = this._sheetW( e.sheet, R0 );
+      w.by = row( this._nodesAt( this._beneath( part ).nodes, R0 ) );
+      if ( ix ) ( ix.sheet ||= new Array( vx.n ) )[ vx.i ] = w;
+    }
+    if ( ! e.out ) { e.out = this._clear( part, e ); e.flat = flatOf( e.out ); }
+    this._between( e.sheet, w, R0, P );
+    const by = w.by, L = e.flat;
+    let x = 0, y = 0, z = 0;
+    for ( let j = 0; j < by.length; j += 2 ) { const k = by[ j ] * 3, u = by[ j + 1 ]; x += L[ k ] * u; y += L[ k + 1 ] * u; z += L[ k + 2 ] * u; }
+    P.x += x; P.y += y; P.z += z;
+    return P;
+  }
+
+  // the shares of the points that _beneath looks from in a resting point near them
+  _nodesAt( nodes, R0, reach = 0.012, wide = 1 ) {
+    const by = [], s = 2 * ( 0.0035 * wide ) ** 2;
+    for ( let k = 0; k < nodes.length; k ++ ) { const d = R0.distanceToSquared( nodes[ k ].at ); if ( d < reach * reach ) by.push( [ k, Math.exp( - d / s ) ] ); }
+    const sum = by.reduce( ( a, [ , u ] ) => a + u, 0 );
+    return by.map( ( [ k, u ] ) => [ k, u / sum ] );
+  }
+
+  // the shares of the ends in a resting point, by how near each is (ends: of all; bones: of those on a bone, among
+  // themselves); at: of an end's own points, where muscles carry it
+  _sheetW( ends, R0 ) {
+    const held = this._heldBy( ends );
+    if ( held >= 0 ) return this._fibreW( ends, held, R0 );
+    const share = ( d ) => { const sum = d.reduce( ( a, x ) => a + x, 0 ) || 1; return d.map( ( x ) => x / sum ); };
+    const near = ends.map( ( q ) => {
+      let d = Infinity;
+      for ( let i = 0; i + 1 < q.at.length; i ++ ) {
+        const a = _v1.fromArray( q.at[ i ] ), b = _v2.fromArray( q.at[ i + 1 ] ).sub( a ), u = Math.min( 1, Math.max( 0, _v3.copy( R0 ).sub( a ).dot( b ) / ( b.lengthSq() || 1 ) ) );
+        d = Math.min( d, R0.distanceTo( _v3.copy( a ).addScaledVector( b, u ) ) );
+      }
+      return ( ( q.reach || 1 ) / Math.max( d, 0.0005 ) ) ** 2;
+    } );
+    return {
+      ends: share( near ), bones: share( near.map( ( x, i ) => ends[ i ].on ? x : 0 ) ),
+      at: ends.map( ( q ) => q.over.length ? share( q.at.map( ( a ) => 1 / Math.max( R0.distanceToSquared( _v1.fromArray( a ) ), 1e-7 ) ) ) : null ),
+    };
+  }
+
+  // A sheet that muscles hold at one end and a bone at the other (the biceps' aponeurosis: from its tendon to the
+  // forearm) is taut: straight fibres run from each point of the one end to its fellow of the other. Which end the
+  // muscles hold, else -1
+  _heldBy( ends ) { return ends.length === 2 && ends.some( ( q ) => q.on ) ? ends.findIndex( ( q ) => ! q.on ) : - 1; }
+
+  // where a resting point lies among them: how far along, and between which two
+  _fibreW( ends, held, R0 ) {
+    const S = ends[ held ].at, E = ends[ 1 - held ].at, r = ( a, k ) => ( 1 - k ) * a[ 0 ] + k * a[ 1 ], best = { d: Infinity };
+    for ( let k = 0; k + 1 < S.length; k ++ ) {
+      let f = 0.5, t = 0.5, d = 0;
+      for ( let go = 0; go < 4; go ++ ) {   // (the nearest place on the piece between two fibres)
+        let ff = 1e-9, tt = 1e-9, ft = 0, fx = 0, tx = 0;
+        d = 0;
+        for ( let c = 0; c < 3; c ++ ) {
+          const s = r( [ S[ k ][ c ], S[ k + 1 ][ c ] ], f ), e = r( [ E[ k ][ c ], E[ k + 1 ][ c ] ], f ), x = R0.getComponent( c ) - r( [ s, e ], t );
+          const Qf = r( [ S[ k + 1 ][ c ] - S[ k ][ c ], E[ k + 1 ][ c ] - E[ k ][ c ] ], t ), Qt = e - s;
+          ff += Qf * Qf; tt += Qt * Qt; ft += Qf * Qt; fx += Qf * x; tx += Qt * x; d += x * x;
+        }
+        const D = ff * tt - ft * ft;
+        f = Math.min( 1, Math.max( 0, f + ( fx * tt - tx * ft ) / D ) ); t = Math.min( 1, Math.max( 0, t + ( tx * ff - fx * ft ) / D ) );
+      }
+      if ( d < best.d ) Object.assign( best, { d, k, f, t } );
+    }
+    const at = S.map( ( _, i ) => ( i === best.k ? 1 - best.f : i === best.k + 1 ? best.f : 0 ) ), two = ( a, b ) => ( held ? [ b, a ] : [ a, b ] );
+    return { ends: two( 1 - best.t, best.t ), bones: two( 0, 1 ), at: [ at, at ] };
+  }
+
+  // The bones at its ends carry the sheet; an end that only muscles hold draws it along to where they take that end.
+  // (the drawn biceps tendon lies in the bend of the elbow like the skin, where the living one stands clear of it: what
+  // the sheet between tendon and forearm would lose in length there, its end gains by going on down its own line, at
+  // most a cm)
+  _between( ends, w, R0, P ) {
+    for ( const q of ends ) if ( q.over.length && ! q.shift ) {
+      q.shift = this._ride( q );
+      if ( q.on ) continue;
+      const far = this._heldBy( ends ) >= 0 ? ends.find( ( x ) => x.on ) : null;
+      if ( far ) far.slide = [];
+      q.shift.forEach( ( D, k ) => {
+        const A = new THREE.Vector3( ...q.at[ k ] ), B = this._onBones( ends, this._sheetW( ends, A ), A, new THREE.Vector3() ), to = D.clone().add( A );
+        D.copy( to ).sub( B );
+        if ( ! far ) return;
+        const now = new THREE.Vector3( ...far.at[ k ] ), line = now.clone().sub( A ), long = line.length();
+        line.divideScalar( long );
+        if ( far.M ) { now.applyMatrix4( far.M ); line.transformDirection( far.M ); }
+        const v = now.sub( to ), a = v.dot( line ), more = long * long - v.lengthSq();
+        far.slide[ k ] = line.multiplyScalar( more > 0 ? 0.01 * Math.tanh( ( Math.sqrt( a * a + more ) - a ) / 0.01 ) : 0 );
+      } );
+    }
+    this._onBones( ends, w, R0, P );
+    ends.forEach( ( q, i ) => { const by = q.on ? q.slide : q.shift; if ( by ) w.at[ i ].forEach( ( u, k ) => { if ( u ) P.addScaledVector( by[ k ], u * w.ends[ i ] ); } ); } );
+    return P;
+  }
+
+  _onBones( ends, w, R0, P ) {
+    if ( ! ends.some( ( q ) => q.on ) ) return P.copy( R0 );
+    P.set( 0, 0, 0 );
+    ends.forEach( ( q, i ) => {
+      if ( ! q.on ) return;
+      if ( q.over.length ) q.shift ||= this._ride( q );
+      const X = _gl.copy( R0 );
+      if ( q.M ) X.applyMatrix4( q.M );
+      if ( q.over.length ) w.at[ i ].forEach( ( u, k ) => X.addScaledVector( q.shift[ k ], u ) );
+      P.addScaledVector( X, w.bones[ i ] );
+    } );
+    return P;
+  }
+
+  // What lies under a sheet at rest: the bones and muscles within a cm, their points and places along their longer edges
+  // (a tendon is long and thin: between two of its points a strap can lie on nothing but an edge). Looked at from points
+  // on the sheet's under side, 4 mm apart and closer along its rim, where a tendon comes in steeply (nodes: the place,
+  // the way out, which of the points under it may come up against it there, and how high they stand at rest: below it, or
+  // in it where the sheet is fixed to its bone)
+  _beneath( part ) {
+    const g = part.mesh.geometry, old = part._beneath;
+    if ( old?.g === g && old.src.every( ( o ) => o.q.mesh?.geometry === o.g ) ) return old;
+    const rest = this._restOf( part ), nrm = this.saved.get( part.def.id )?.nrm || g.getAttribute( 'normal' ).array, b = part.def.bbox, pad = 0.018, STEP = 0.003;
+    const src = [], pts = [], up = [], H = 0.006, hash = new Map(), key = ( x, y, z ) => ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
+    const out = ( x, y, z ) => x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad;
+    for ( const [ id, q ] of this.parts ) {
+      if ( q === part || ! q.mesh || ! q.def.bbox || this.data.sheets[ id ] || ! ( isBone( q ) || q.def.layer === 'muscle' ) ) continue;
+      if ( [ 0, 1, 2 ].some( ( k ) => q.def.bbox.min[ k ] > b.max[ k ] + pad || q.def.bbox.max[ k ] < b.min[ k ] - pad ) ) continue;
+      const a = this._restOf( q ), nq = this.saved.get( id )?.nrm || q.mesh.geometry.getAttribute( 'normal' ).array, ix = q.mesh.geometry.index?.array, at = [], from = pts.length / 3;
+      const put = ( i, j, u ) => {   // (the place u of the way from point i to point j)
+        const x = a[ i ] + ( a[ j ] - a[ i ] ) * u, y = a[ i + 1 ] + ( a[ j + 1 ] - a[ i + 1 ] ) * u, z = a[ i + 2 ] + ( a[ j + 2 ] - a[ i + 2 ] ) * u;
+        if ( out( x, y, z ) ) return;
+        const c = key( x, y, z );
+        ( hash.get( c ) || hash.set( c, [] ).get( c ) ).push( pts.length );
+        at.push( [ i, j, u ] ); pts.push( x, y, z ); up.push( nq[ i ] + nq[ j ], nq[ i + 1 ] + nq[ j + 1 ], nq[ i + 2 ] + nq[ j + 2 ] );
+      };
+      for ( let i = 0; i < a.length; i += 3 ) put( i, i, 0 );
+      for ( let f = 0; ix && f < ix.length; f ++ ) {
+        const i = ix[ f ] * 3, j = ix[ f % 3 < 2 ? f + 1 : f - 2 ] * 3;
+        if ( i > j || out( a[ i ], a[ i + 1 ], a[ i + 2 ] ) && out( a[ j ], a[ j + 1 ], a[ j + 2 ] ) ) continue;   // (each edge once: its other side has it the other way round)
+        const n = Math.ceil( Math.hypot( a[ i ] - a[ j ], a[ i + 1 ] - a[ j + 1 ], a[ i + 2 ] - a[ j + 2 ] ) / STEP );
+        for ( let u = 1; u < n; u ++ ) put( i, j, u / n );
+      }
+      if ( at.length ) src.push( { id, q, g: q.mesh.geometry, at, from } );
+    }
+    // the under side: the points of the sheet whose nearest place of what lies there is on their inner side
+    const N = new THREE.Vector3(), P = new THREE.Vector3(), lower = [];
+    for ( let i = 0; i < rest.length; i += 3 ) {
+      P.fromArray( rest, i ); N.fromArray( nrm, i ).negate();
+      let m = 0.012 * 0.012, side = 0;
+      for ( let x = - 2; x <= 2; x ++ ) for ( let y = - 2; y <= 2; y ++ ) for ( let z = - 2; z <= 2; z ++ ) for ( const k of hash.get( key( P.x + x * H, P.y + y * H, P.z + z * H ) ) || [] ) {
+        const dx = pts[ k ] - P.x, dy = pts[ k + 1 ] - P.y, dz = pts[ k + 2 ] - P.z, d = dx * dx + dy * dy + dz * dz;
+        if ( d < m ) { m = d; side = dx * N.x + dy * N.y + dz * N.z; }
+      }
+      if ( side < 0 ) lower.push( { at: P.clone(), n: N.clone() } );   // (else the outer face, or its edge)
+    }
+    // the way out: that of the under side around a point (on its rim the point's own way leans inwards)
+    const nodes = [], NEAR = 0.01, WAY = 0.005, RIM = 0.0025, IN = 0.004;
+    for ( const l of lower ) {
+      l.out = new THREE.Vector3();
+      for ( const o of lower ) { const d = o.at.distanceToSquared( l.at ); if ( d < WAY * WAY ) l.out.add( o.n ); }
+      l.out.normalize(); l.rim = l.out.dot( l.n ) < 0.9;
+    }
+    lower.sort( ( p, q ) => q.rim - p.rim );
+    for ( const l of lower ) {
+      const far = l.rim ? RIM : IN;
+      if ( nodes.some( ( n ) => n.at.distanceToSquared( l.at ) < far * far ) ) continue;
+      const P = l.at, N = l.out, n = { at: P, out: N, near: [], high: - Infinity };
+      for ( let k = 0; k < pts.length; k += 3 ) {
+        const dx = pts[ k ] - P.x, dy = pts[ k + 1 ] - P.y, dz = pts[ k + 2 ] - P.z, h = dx * N.x + dy * N.y + dz * N.z;
+        if ( h > 0.004 || h < - 0.016 ) continue;
+        const side = dx * dx + dy * dy + dz * dz - h * h;
+        n.high = Math.max( n.high, h - this._aside( side ) );
+        if ( side < NEAR * NEAR && up[ k ] * N.x + up[ k + 1 ] * N.y + up[ k + 2 ] * N.z > 0 ) n.near.push( k );   // (a tendon slides along under it; its own under side never comes up first)
+      }
+      n.high = Math.max( n.high, - 0.00015 );
+      nodes.push( n );
+    }
+    for ( const n of nodes ) n.by = row( this._nodesAt( nodes, n.at ) );
+    // (only the points that lie under a node are kept, and moved in each picture)
+    const used = new Map(), kept = [];
+    for ( const n of nodes ) for ( const k of n.near ) used.set( k, 0 );
+    for ( const s of src ) {
+      const from = s.from, at = s.at;
+      s.from = kept.length / 3; s.at = [];
+      at.forEach( ( i, j ) => { const k = ( from + j ) * 3; if ( used.has( k ) ) { used.set( k, kept.length ); s.at.push( i ); kept.push( pts[ k ], pts[ k + 1 ], pts[ k + 2 ] ); } } );
+    }
+    for ( const n of nodes ) n.near = Int32Array.from( n.near, ( k ) => used.get( k ) );
+    for ( const s of src ) s.at = Float64Array.from( s.at.flat() );   // (perf: point, point, how far between them, in one row)
+    return ( part._beneath = { g, src, rest: Float32Array.from( kept ), now: Float32Array.from( kept ), nodes } );
+  }
+
+  // what counts less the further to the side of a node it lies (d2: that distance squared): nothing off within 2 mm, then
+  // steeply more, so that a tendon that slides past a node lifts it bit by bit and not all at once
+  _aside( d2 ) { return d2 < 0.002 * 0.002 ? 0 : ( Math.sqrt( d2 ) - 0.002 ) * 2; }
+
+  // how far each of those nodes has to go out for what is under it now
+  _clear( part, e ) {
+    const { src, rest, now, nodes } = this._beneath( part ), P = new THREE.Vector3();
+    // (perf, 2026-12-23: this runs for every strap in every picture, over thousands of points. What stands still is not gone
+    // through again, and the rows of numbers are gone through by their places, with nothing made anew on the way)
+    for ( const s of src ) {
+      const { q, at, from } = s, o = this.plan.get( s.id ), p = o && ! isBone( q ) ? q.mesh.geometry.getAttribute( 'position' ).array : null, M = o?.M?.elements;
+      if ( ! p && ! M ) {
+        if ( s.moved ) { now.set( rest.subarray( from * 3, from * 3 + at.length ), from * 3 ); s.moved = false; }
+        continue;
+      }
+      s.moved = true;
+      for ( let n = 0, k = from * 3; n < at.length; n += 3, k += 3 ) {
+        let x = rest[ k ], y = rest[ k + 1 ], z = rest[ k + 2 ];
+        if ( p ) { const i = at[ n ], j = at[ n + 1 ], u = at[ n + 2 ]; x = p[ i ] + ( p[ j ] - p[ i ] ) * u; y = p[ i + 1 ] + ( p[ j + 1 ] - p[ i + 1 ] ) * u; z = p[ i + 2 ] + ( p[ j + 2 ] - p[ i + 2 ] ) * u; }
+        if ( M ) { const X = M[ 0 ] * x + M[ 4 ] * y + M[ 8 ] * z + M[ 12 ], Y = M[ 1 ] * x + M[ 5 ] * y + M[ 9 ] * z + M[ 13 ]; z = M[ 2 ] * x + M[ 6 ] * y + M[ 10 ] * z + M[ 14 ]; x = X; y = Y; }
+        now[ k ] = x; now[ k + 1 ] = y; now[ k + 2 ] = z;
+      }
+    }
+    const turns = e.sheet.map( ( q ) => ( q.on && q.M ? new THREE.Matrix3().setFromMatrix4( q.M ) : null ) );
+    const state = nodes.map( ( n ) => {
+      const w = n.w ||= this._sheetW( e.sheet, n.at ), out = new THREE.Vector3(), at = this._between( e.sheet, w, n.at, new THREE.Vector3() );
+      e.sheet.forEach( ( q, i ) => { if ( ! q.on ) return; P.copy( n.out ); if ( turns[ i ] ) P.applyMatrix3( turns[ i ] ); out.addScaledVector( P, w.bones[ i ] ); } );
+      return { at, out: out.normalize(), far: 0 };
+    } );
+    const need = nodes.map( ( n, k ) => {
+      const s = state[ k ], ax = s.at.x, ay = s.at.y, az = s.at.z, ox = s.out.x, oy = s.out.y, oz = s.out.z, near = n.near;
+      let high = n.high;
+      for ( let j = 0; j < near.length; j ++ ) {
+        const i = near[ j ], dx = now[ i ] - ax, dy = now[ i + 1 ] - ay, dz = now[ i + 2 ] - az, h = dx * ox + dy * oy + dz * oz;
+        if ( h > high ) high = Math.max( high, h - this._aside( dx * dx + dy * dy + dz * dz - h * h ) );
+      }
+      return ( s.far = high - n.high );
+    } );
+    // (between them the lifts run into one another, which takes the top off a narrow one: raised until it stands)
+    for ( let go = 0; go < 4; go ++ ) for ( let k = 0; k < nodes.length; k ++ ) {
+      const by = nodes[ k ].by;
+      let a = 0;
+      for ( let j = 0; j < by.length; j += 2 ) a += by[ j + 1 ] * state[ by[ j ] ].far;
+      state[ k ].far += Math.max( 0, need[ k ] - a );
+    }
+    return state.map( ( s ) => s.out.multiplyScalar( s.far ) );
+  }
+
+  // A thin tendon over a bone that its far end slides along (2026-12-22: the quadriceps tendon over the lower end of the
+  // femur). Between the bone it lies on and the one that draws it, its points go straight; round the bent knee that is
+  // through the condyle. So it is kept off the bone: as high above it as at rest, at most 3 mm (the joint's capsule lies in
+  // between). Looked at from points on its under side, as a sheet is, and its whole thickness lifted there
+  _above( part, e, R0, P ) {
+    const { on, out, flat } = e.above, vx = this._vx, ix = vx && this._ix( part, vx );
+    if ( ! out ) return P;   // (nothing to lift)
+    if ( ix && ix.over !== on ) { ix.over = on; ix.above = new Array( vx.n ); }
+    let by = ix?.above[ vx.i ];
+    if ( ! by ) {
+      // (a muscle that rides is thicker than its tendon: lifted whole up to 15 mm from its under side, from there less, from 25 mm not)
+      let l = this._nodesAt( on.nodes, R0, on.by ? 0.025 : 0.012 * on.wide, on.wide );
+      if ( on.by && l.length ) { const f = 1 - smooth( 0.015, 0.025, Math.sqrt( l.reduce( ( m, [ k ] ) => Math.min( m, R0.distanceToSquared( on.nodes[ k ].at ) ), Infinity ) ) ); l = l.map( ( [ k, u ] ) => [ k, u * f ] ); }
+      by = pairs( l );
+      if ( ix ) ix.above[ vx.i ] = by;
+    }
+    let x = 0, y = 0, z = 0;
+    for ( let j = 0; j < by.length; j += 2 ) { const k = by[ j ] * 3, u = by[ j + 1 ]; x += flat[ k ] * u; y += flat[ k + 1 ] * u; z += flat[ k + 2 ] * u; }
+    P.x += x; P.y += y; P.z += z;
+    return P;
+  }
+
+  // the points on a tendon's under side, 4 mm apart (the lighter models, whose own points lie further apart: 6 and 8 mm), that
+  // look at the bone and that other bones draw along: the shares of the bones there, and how high it lies over the bone at rest
+  // (rides: of a muscle that rides on such a tendon, those the tendon takes along)
+  _under( part, bone, bones, rides = null ) {
+    const g = part.mesh.geometry, q = this.parts.get( bone ), b = q.mesh.geometry, old = part._over, by = rides?.on || null;
+    if ( old?.g === g && old.b === b && old.bones === bones && old.by === by ) return old;
+    const rest = this._restOf( part ), nrm = this.saved.get( part.def.id )?.nrm || g.getAttribute( 'normal' ).array, R0 = new THREE.Vector3(), n = new THREE.Vector3(), nodes = [], me = bones.findIndex( ( o ) => o.id === bone );
+    const wide = { medium: 1.5, low: 2 }[ this.v.level ] || 1, apart = 0.004 * wide;
+    const on = { g, b, bones, by, nodes, wide, _hard: [ { lo: q.def.bbox.min, hi: q.def.bbox.max, tree: b.boundsTree || ( b._hardTree ||= new MeshBVH( b, { indirect: true } ) ), N: b.getAttribute( 'normal' ).array, P: this._restOf( q ), T: b.index.array } ] };
+    for ( let i = 0; i < rest.length; i += 3 ) {
+      R0.fromArray( rest, i );
+      if ( nodes.some( ( o ) => o.at.distanceToSquared( R0 ) < apart * apart ) ) continue;
+      const ride = rides ? this._rideAt( part, rides, R0 ) : null;
+      if ( rides && ! ride ) continue;
+      const h = this._height( on, R0, n, 0.02 );
+      if ( h < 0.02 && n.x * nrm[ i ] + n.y * nrm[ i + 1 ] + n.z * nrm[ i + 2 ] < - 0.5 ) nodes.push( { at: R0.clone(), high: Math.min( h, 0.003 ), w: bones.length ? this._skinWeights( part, bones, R0 ) : NONE, ride, seen: [ null, null ] } );
+    }
+    for ( const o of nodes ) { o.by = row( this._nodesAt( nodes, o.at, 0.012 * wide, wide ) ); o.still = ! o.ride && o.w.every( ( [ i, u ] ) => i === me || u < 0.005 ); }
+    return ( part._over = on );
+  }
+
+  // how far each of them goes out now (between them the lifts run into one another: raised until each stands, see _clear)
+  _lifts( part, e, bone, M ) {
+    const was = this._vx, X = new THREE.Vector3(), P = new THREE.Vector3(), n = new THREE.Vector3(), back = M && M.clone().invert();
+    this._vx = null;
+    const on = this._under( part, bone, e.skin?.bones || NONE, e.rides ), Ms = on.bones.map( ( b ) => e.skin.M.get( b.id ) );
+    this._vx = was;
+    let any = false;
+    const out = on.nodes.map( ( o ) => {
+      if ( o.still ) return null;
+      if ( o.w.length ) { P.set( 0, 0, 0 ); for ( const [ i, u ] of o.w ) { X.copy( o.at ); if ( Ms[ i ] ) X.applyMatrix4( Ms[ i ] ); P.addScaledVector( X, u ); } } else P.copy( o.at );
+      if ( o.ride ) this._rideBy( e.rides, o.ride, o.at, P );
+      if ( back ) P.applyMatrix4( back );
+      const far = o.high - this._seen( on, o, 0, P, n );
+      if ( ! ( far > 0 ) ) return null;
+      any = true;
+      return { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far, at: e.rides && P.clone() };
+    } );
+    if ( ! any ) return { on, out: null };
+    for ( let go = 0; go < 4; go ++ ) on.nodes.forEach( ( o, k ) => {
+      if ( ! out[ k ] ) return;
+      const by = o.by;
+      let a = 0;
+      for ( let j = 0; j < by.length; j += 2 ) { const q = out[ by[ j ] ]; if ( q ) a += by[ j + 1 ] * q.far; }
+      out[ k ].far += Math.max( 0, out[ k ].need - a );
+    } );
+    const lifts = out.map( ( o ) => o && o.n.clone().multiplyScalar( o.far ) );
+    if ( ! e.rides ) return { on, out: lifts, flat: flatOf( lifts ) };
+    // (2026-12-23) a muscle that rides goes far, over a bone that widens under it (the vastus medialis over the medial condyle,
+    // lifts of up to 14 mm): the ways out of neighbouring points differ, and one lifted by their mean still lay up to 3.5 mm in
+    // the bone. Looked at once more, from where the lifts take each, and what is still lacking shared out in the same way
+    const more = on.nodes.map( ( o, k ) => {
+      if ( ! out[ k ] ) return null;
+      P.copy( out[ k ].at );
+      if ( M ) P.applyMatrix4( M );
+      for ( let j = 0; j < o.by.length; j += 2 ) { const l = lifts[ o.by[ j ] ]; if ( l ) P.addScaledVector( l, o.by[ j + 1 ] ); }
+      if ( back ) P.applyMatrix4( back );
+      const far = o.high - this._seen( on, o, 1, P, n );
+      return far > 0.0003 ? { n: ( M ? n.transformDirection( M ) : n ).clone(), far, need: far } : null;
+    } );
+    for ( let go = 0; go < 4; go ++ ) on.nodes.forEach( ( o, k ) => {
+      if ( ! more[ k ] ) return;
+      X.set( 0, 0, 0 );
+      for ( let j = 0; j < o.by.length; j += 2 ) { const q = more[ o.by[ j ] ]; if ( q ) X.addScaledVector( q.n, o.by[ j + 1 ] * q.far ); }
+      more[ k ].far += Math.max( 0, more[ k ].need - X.dot( more[ k ].n ) );
+    } );
+    more.forEach( ( m, k ) => { if ( m ) lifts[ k ].addScaledVector( m.n, m.far ); } );
+    return { on, out: lifts, flat: flatOf( lifts ) };
+  }
+
+  // a lift node's height over the bone at the place P, and the way out from there (into n), looked for 2 cm deep (one that had
+  // gone more than 3 mm into the bone counted as clear of it). (perf) Looked for only as far off as the bone can be: no
+  // further than it was where the node was looked at last (i: on the first or the second look of _lifts), and the way gone
+  // since; and not at all while that still leaves it clear of the bone (then: a height it has at least, n as it was)
+  _seen( on, o, i, P, n ) {
+    const s = o.seen[ i ] || ( o.seen[ i ] = new Float64Array( 4 ).fill( NaN ) );
+    let far = 0.02;
+    if ( s[ 3 ] === s[ 3 ] ) {
+      const d = Math.sqrt( ( P.x - s[ 0 ] ) ** 2 + ( P.y - s[ 1 ] ) ** 2 + ( P.z - s[ 2 ] ) ** 2 );
+      if ( s[ 3 ] - d > o.high ) return s[ 3 ] - d;
+      far = Math.min( far, Math.abs( s[ 3 ] ) + d + 0.0001 );
+    }
+    const h = this._height( on, P, n, far );
+    s[ 0 ] = P.x; s[ 1 ] = P.y; s[ 2 ] = P.z; s[ 3 ] = h;
+    return h;
+  }
+
+  // how far the muscles an end lies on go, at each of its points, beyond what its bone does
+  _ride( q ) {
+    const was = this._vx, R = new THREE.Vector3(), P = new THREE.Vector3(), all = q.over.map( ( m ) => { const part = this.parts.get( m ); return { part, e: this.plan.get( m ), rest: this._restOf( part ) }; } );
+    const out = q.at.map( ( a ) => {
+      const A = new THREE.Vector3( ...a ), D = new THREE.Vector3(), near = [];
+      for ( const o of all ) for ( let i = 0; i < o.rest.length / 3; i ++ ) {
+        const d = ( o.rest[ i * 3 ] - a[ 0 ] ) ** 2 + ( o.rest[ i * 3 + 1 ] - a[ 1 ] ) ** 2 + ( o.rest[ i * 3 + 2 ] - a[ 2 ] ) ** 2;
+        if ( near.length < 6 || d < near[ 5 ].d ) { near.push( { d, o, i } ); near.sort( ( x, y ) => x.d - y.d ); near.length = Math.min( near.length, 6 ); }
+      }
+      let sum = 0;
+      for ( const { d, o, i } of near ) {
+        const u = 1 / Math.max( d, 1e-7 );
+        sum += u;
+        if ( ! o.e ) continue;
+        this._vx = { g: o.part.mesh.geometry, n: o.rest.length / 3, i, part: null, ix: null };
+        this._bendPoint( o.part, o.e, R.fromArray( o.rest, i * 3 ), P );
+        if ( o.e.M ) P.applyMatrix4( o.e.M );
+        D.addScaledVector( P.sub( R ), u );
+      }
+      D.divideScalar( sum );
+      return q.M ? D.sub( _v1.copy( A ).applyMatrix4( q.M ) ).add( A ) : D;
+    } );
+    this._vx = was;
+    return out;
   }
 
   // the plan at the full action, only to read from (whatever stands now, also on the way to a Play's start, stays)
@@ -495,6 +1055,7 @@ export class MuscleMotion {
   // one resting point of a part to where it is drawn now, before its whole turn (the mesh's matrix)
   _bendPoint( part, e, R0, P ) {
     if ( e.drape ) return e.drape.point( part.def.id, this._vx, R0, P );
+    if ( e.sheet ) return this._onSheet( part, e, R0, P );
     this._bendOwn( part, e, R0, P );
     if ( e.pull ) this._pulls( part, e, R0, P );
     if ( e.glide ) P.addScaledVector( this._glide( part, R0 ), e.glide );
@@ -656,26 +1217,36 @@ export class MuscleMotion {
   // a resting point thicker or thinner by k: P moved out from (or in to) the muscle's middle line, most half way along.
   // A flat muscle grows thicker, not wider: its wide way grows no more than its thickness does
   _swell( part, k0, R0, P ) {
-    const L = this._middle( part ), x = R0.x - L.c[ 0 ], y = R0.y - L.c[ 1 ], z = R0.z - L.c[ 2 ];
-    const along = x * L.d[ 0 ] + y * L.d[ 1 ] + z * L.d[ 2 ], u = Math.min( 1, Math.abs( along / L.half ) );
-    // (the ends stay on their bones; 2026-12-18: so does every point that lies on a bone, the broad origins
-    // such as the gluteus medius on the ilium: no swelling within 3 mm of a bone, all of it from 20 mm)
-    let k = k0 * Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
-    const f = Math.min( L.N - 1, Math.max( 0, ( along + L.half ) / ( 2 * L.half ) * L.N - 0.5 ) ), i = Math.min( L.N - 2, Math.floor( f ) ), v = f - i;
-    const at = ( l ) => l[ i ] * ( 1 - v ) + l[ i + 1 ] * v;
-    const p = x * L.e1[ 0 ] + y * L.e1[ 1 ] + z * L.e1[ 2 ] - at( L.m1 ), q = x * L.e2[ 0 ] + y * L.e2[ 1 ] + z * L.e2[ 2 ] - at( L.m2 );
-    const cs = Math.cos( at( L.th ) ), sn = Math.sin( at( L.th ) ), thin = at( L.thin );
-    const most = Math.min( thin, L.deep ), { clamp } = THREE.MathUtils;
-    // (2026-12-23) a sheet that lies round the trunk has its middle line inside the trunk: stretched, it did not get thinner but sank
-    // into what lies under it, and that came through (the serratus posterior inferior through the lats as the arm turns out)
-    if ( k < 0 ) k *= clamp( 5 - 4 * Math.max( thin, L.mid ) / L.deep, 0, 1 );
-    const wide = clamp( p * cs + q * sn, - most, most ) * k, thick = clamp( q * cs - p * sn, - L.deep, L.deep ) * k;
-    const g1 = wide * cs - thick * sn, g2 = wide * sn + thick * cs;
-    _v2.set( L.e1[ 0 ] * g1 + L.e2[ 0 ] * g2, L.e1[ 1 ] * g1 + L.e2[ 1 ] * g2, L.e1[ 2 ] * g1 + L.e2[ 2 ] * g2 );
+    // (2026-12-23, speed) which way a point goes, and how far for a thickening of 1, follows from its resting place alone:
+    // worked out once for each point of the mesh being bent (before, with its cosines and powers, for every point in every picture)
+    const vx = this._vx, ix = vx && this._ix( part, vx ), g = ix ? ( ix.swell ||= new Float32Array( vx.n * 5 ).fill( NaN ) ) : null, j = g ? vx.i * 5 : 0;
+    let gx, gy, gz, len, thinner;
+    if ( g && g[ j ] === g[ j ] ) { gx = g[ j ]; gy = g[ j + 1 ]; gz = g[ j + 2 ]; len = g[ j + 3 ]; thinner = g[ j + 4 ]; }
+    else {
+      const L = this._middle( part ), x = R0.x - L.c[ 0 ], y = R0.y - L.c[ 1 ], z = R0.z - L.c[ 2 ];
+      const along = x * L.d[ 0 ] + y * L.d[ 1 ] + z * L.d[ 2 ], u = Math.min( 1, Math.abs( along / L.half ) );
+      // (the ends stay on their bones; 2026-12-18: so does every point that lies on a bone, the broad origins
+      // such as the gluteus medius on the ilium: no swelling within 3 mm of a bone, all of it from 20 mm)
+      const k = Math.cos( u * Math.PI / 2 ) ** 1.5 * this._free( part, R0 );
+      const f = Math.min( L.N - 1, Math.max( 0, ( along + L.half ) / ( 2 * L.half ) * L.N - 0.5 ) ), i = Math.min( L.N - 2, Math.floor( f ) ), v = f - i;
+      const at = ( l ) => l[ i ] * ( 1 - v ) + l[ i + 1 ] * v;
+      const p = x * L.e1[ 0 ] + y * L.e1[ 1 ] + z * L.e1[ 2 ] - at( L.m1 ), q = x * L.e2[ 0 ] + y * L.e2[ 1 ] + z * L.e2[ 2 ] - at( L.m2 );
+      const cs = Math.cos( at( L.th ) ), sn = Math.sin( at( L.th ) ), thin = at( L.thin );
+      const most = Math.min( thin, L.deep ), { clamp } = THREE.MathUtils;
+      const wide = clamp( p * cs + q * sn, - most, most ) * k, thick = clamp( q * cs - p * sn, - L.deep, L.deep ) * k;
+      const g1 = wide * cs - thick * sn, g2 = wide * sn + thick * cs;
+      // (2026-12-23) a sheet that lies round the trunk has its middle line inside the trunk: stretched, it did not get thinner but sank
+      // into what lies under it, and that came through (the serratus posterior inferior through the lats as the arm turns out)
+      thinner = clamp( 5 - 4 * Math.max( thin, L.mid ) / L.deep, 0, 1 );
+      gx = L.e1[ 0 ] * g1 + L.e2[ 0 ] * g2; gy = L.e1[ 1 ] * g1 + L.e2[ 1 ] * g2; gz = L.e1[ 2 ] * g1 + L.e2[ 2 ] * g2;
+      len = Math.sqrt( gx * gx + gy * gy + gz * gz );
+      if ( g ) { g[ j ] = gx; g[ j + 1 ] = gy; g[ j + 2 ] = gz; g[ j + 3 ] = len; g[ j + 4 ] = thinner; }
+    }
     // (2026-12-18, the person: neighbouring muscles clipped into each other) a swelling point goes at most a
     // little under half the room to the nearest other muscle (that one may swell towards it too)
-    if ( k > 0 ) { const room = this._room( part, R0 ) * 0.45, len = _v2.length(); if ( len > room ) _v2.multiplyScalar( room / len ); }
-    P.add( _v2 );
+    let s = k0 < 0 ? k0 * thinner : k0;
+    if ( k0 > 0 && len > 0 ) { const room = this._room( part, R0 ) * 0.45; if ( len * k0 > room ) s = room / len; }
+    P.x += gx * s; P.y += gy * s; P.z += gz * s;
   }
 
   // the same without the pulls of others: by its bones, its own shortening and swelling
@@ -696,6 +1267,7 @@ export class MuscleMotion {
         P.addScaledVector( ax, - d.dot( ax ) * a );
       }
     }
+    const S = e.rides ? _rs.copy( P ) : null;
     if ( e.skin ) {
       const sk = e.skin, vx = this._vx, { x, y, z } = P;
       // (each bone's turn, looked up once for all the points)
@@ -727,13 +1299,16 @@ export class MuscleMotion {
           X += ( m[ 0 ] * x + m[ 4 ] * y + m[ 8 ] * z + m[ 12 ] ) * k; Y += ( m[ 1 ] * x + m[ 5 ] * y + m[ 9 ] * z + m[ 13 ] ) * k; Z += ( m[ 2 ] * x + m[ 6 ] * y + m[ 10 ] * z + m[ 14 ] ) * k;
         } else { X += x * k; Y += y * k; Z += z * k; }
       }
-      return P.set( X, Y, Z );
+      P.set( X, Y, Z );
+      if ( S ) this._rideOn( part, e, R0, S, P );
+      return e.above ? this._above( part, e, R0, P ) : P;
     }
     for ( const { j, M, band } of e.bends ) {
       const w = this._bendW( j, band, R0 );
       if ( w > 0 ) P.lerp( _v3.copy( P ).applyMatrix4( M ), w );
     }
-    return P;
+    if ( S ) this._rideOn( part, e, R0, S, P );
+    return S && e.above ? this._above( part, e, R0, P ) : P;
   }
 
   // A ring that closes a slit (the eyelids, the lips, a sphincter): {slit: [points of the line where its edges meet], reach,
@@ -796,11 +1371,13 @@ export class MuscleMotion {
   // the bones a muscle lies on at rest: one of its points within 4 mm of the bone's surface (part._near: within 5.5 mm)
   _touching( id, part ) {
     if ( part._touch ) return part._touch;
+    const sheet = this.data.sheets?.[ id ];   // (a sheet: the bones that hold its ends)
+    if ( sheet?.ends ) return ( part._touch = new Set( sheet.ends.map( ( q ) => q.on ).filter( Boolean ) ) );
     const out = new Set(), rest = this.saved.get( id )?.pos || part.mesh?.geometry.getAttribute( 'position' )?.array;
     if ( ! rest ) return out;
     const H = 0.008, hash = new Map();
     for ( let i = 0; i < rest.length; i += 3 ) {
-      const key = Math.floor( rest[ i ] / H ) + ',' + Math.floor( rest[ i + 1 ] / H ) + ',' + Math.floor( rest[ i + 2 ] / H );
+      const key = ( Math.floor( rest[ i ] / H ) + 512 ) * 1048576 + ( Math.floor( rest[ i + 1 ] / H ) + 512 ) * 1024 + Math.floor( rest[ i + 2 ] / H ) + 512;   // (a cell by a number: see _free)
       let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
       l.push( i );
     }
@@ -817,11 +1394,12 @@ export class MuscleMotion {
         if ( x < b.min[ 0 ] - R || x > b.max[ 0 ] + R || y < b.min[ 1 ] - R || y > b.max[ 1 ] + R || z < b.min[ 2 ] - R || z > b.max[ 2 ] + R ) continue;
         const cx = Math.floor( x / H ), cy = Math.floor( y / H ), cz = Math.floor( z / H );
         for ( let a = - 1; a <= 1; a ++ ) for ( let e = - 1; e <= 1; e ++ ) for ( let d = - 1; d <= 1; d ++ ) {
-          const l = hash.get( ( cx + a ) + ',' + ( cy + e ) + ',' + ( cz + d ) );
+          const l = hash.get( ( cx + a + 512 ) * 1048576 + ( cy + e + 512 ) * 1024 + cz + d + 512 );
           if ( l ) for ( const k of l ) { const d = Math.hypot( rest[ k ] - x, rest[ k + 1 ] - y, rest[ k + 2 ] - z ); if ( d < R ) near.add( bid ); if ( d < 0.004 ) { out.add( bid ); break search; } }
         }
       }
     }
+    for ( const s of this.data.onto?.[ id ] || [] ) { const q = this.parts.get( s ); if ( q ) for ( const x of this._touching( s, q ) ) { out.add( x ); near.add( x ); } }
     return ( part._touch = out );
   }
 
@@ -876,7 +1454,9 @@ export class MuscleMotion {
         for ( let i = 0; i < pos.count; i ++ ) {
           const x = pos.getX( i ), y = pos.getY( i ), z = pos.getZ( i );
           if ( x < b.min[ 0 ] - pad || x > b.max[ 0 ] + pad || y < b.min[ 1 ] - pad || y > b.max[ 1 ] + pad || z < b.min[ 2 ] - pad || z > b.max[ 2 ] + pad ) continue;
-          const key = Math.floor( x / H ) + ',' + Math.floor( y / H ) + ',' + Math.floor( z / H );
+          // (2026-12-23, speed: a cell by a number, as in _room; a text for each of the 125 cells round every point took a
+          // quarter of the first picture of a Play)
+          const key = ( Math.floor( x / H ) + 512 ) * 1048576 + ( Math.floor( y / H ) + 512 ) * 1024 + Math.floor( z / H ) + 512;
           let l = hash.get( key ); if ( ! l ) hash.set( key, l = [] );
           l.push( x, y, z );
         }
@@ -894,7 +1474,7 @@ export class MuscleMotion {
     const { H, hash } = part._boneHash, cx = Math.floor( R0.x / H ), cy = Math.floor( R0.y / H ), cz = Math.floor( R0.z / H );
     let m = 0.02 * 0.02;
     for ( let a = - 2; a <= 2; a ++ ) for ( let c = - 2; c <= 2; c ++ ) for ( let d = - 2; d <= 2; d ++ ) {
-      const l = hash.get( ( cx + a ) + ',' + ( cy + c ) + ',' + ( cz + d ) );
+      const l = hash.get( ( cx + a + 512 ) * 1048576 + ( cy + c + 512 ) * 1024 + cz + d + 512 );
       if ( l ) for ( let k = 0; k < l.length; k += 3 ) {
         const dx = l[ k ] - R0.x, dy = l[ k + 1 ] - R0.y, dz = l[ k + 2 ] - R0.z, dd = dx * dx + dy * dy + dz * dz;
         if ( dd < m ) m = dd;
@@ -1137,12 +1717,18 @@ export class MuscleMotion {
     let w = key && cache.get( key );
     if ( w ) return w;
     const { x, y, z } = R0;
+    // (2026-12-23) a tendon that is kept clear of a bone (sheets: clear) is not fastened to it, it only lies on it: that bone holds
+    // every point of it alike, as one HOLD away would. By the true distance the deep face of the quadriceps tendon stayed on the
+    // femur while its outer face went with the kneecap: as the knee bent, its edges were torn into teeth (edges up to 10 times
+    // their length, others folded), and so were the ends of the vasti that ride on it. Now its share of the kneecap falls off
+    // evenly with the distance from the kneecap alone, and no edge grows to more than 3 times its length
+    const kept = bones.kept ?? ( bones.kept = bones.findIndex( ( b ) => b.id === this.data.sheets?.[ part.def?.id ]?.clear ) );
     // the weights of the bones of one end (or of all), and how far off the nearest of them is
     const share = ( end ) => {
       const ds = [];   // the six nearest: [ bone, distance ]
       bones.forEach( ( b, i ) => {
         if ( end !== undefined && b.end !== end ) return;
-        const most = ds.length < 6 ? Infinity : ds[ 5 ][ 1 ], m = this._nearest( b, x, y, z, most );
+        const most = ds.length < 6 ? Infinity : ds[ 5 ][ 1 ], m = i === kept ? Math.min( HOLD * HOLD, most ) : this._nearest( b, x, y, z, most );
         if ( m >= most ) return;
         ds.push( [ i, m ] ); ds.sort( ( a, b ) => a[ 1 ] - b[ 1 ] ); if ( ds.length > 6 ) ds.pop();
       } );
@@ -1190,7 +1776,7 @@ export class MuscleMotion {
       if ( e.M ) part.mesh.matrix.copy( e.M ); else part.mesh.matrix.identity();
       part.hullMesh.matrix.copy( part.mesh.matrix );
       part.mesh.matrixWorldNeedsUpdate = part.hullMesh.matrixWorldNeedsUpdate = true;
-      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape ) this._bendMesh( id, part, e );
+      if ( e.bends.length || e.k || e.contract || e.skin || e.pull || e.glide || e.drape || e.sheet || e.rides ) this._bendMesh( id, part, e );
       else this._restoreMesh( id );
     }
     // the lines drawn on the parts go along (js/inner-lines.js: no offset of their own for these)
@@ -1248,12 +1834,12 @@ export class MuscleMotion {
     // (perf pass 2) a muscle that only lies across a joint's plane, none of its points past it (the face's muscles
     // for the jaw's joint: 100 of them, all still): nothing to bend, once its weights are known
     // (and one that follows bones none of which turns in this motion: the face's muscles over the still skull)
-    if ( ! e.k && ! e.contract && ! e.pull && e.skin && e.skin.bones.every( ( b ) => ! e.skin.M.get( b.id ) ) ) {
+    if ( ! e.k && ! e.contract && ! e.pull && ! e.rides && e.skin && e.skin.bones.every( ( b ) => ! e.skin.M.get( b.id ) ) ) {
       this._vx = null;
       if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; g.userData.bent = false; }
       return;
     }
-    if ( ! e.k && ! e.contract && ! e.pull && ! e.skin && e.bends.length && e.bends.every( ( b ) => { const a = vx.ix.bw?.get( b.j ); return a && a.left <= 0 && a.max === 0; } ) ) {
+    if ( ! e.k && ! e.contract && ! e.pull && ! e.rides && ! e.skin && e.bends.length && e.bends.every( ( b ) => { const a = vx.ix.bw?.get( b.j ); return a && a.left <= 0 && a.max === 0; } ) ) {
       this._vx = null;
       if ( s.bent ) { pos.array.set( s.pos ); pos.needsUpdate = true; if ( nrm && s.nrm ) { nrm.array.set( s.nrm ); nrm.needsUpdate = true; } s.bent = false; g.userData.bent = false; }
       return;
@@ -1267,11 +1853,16 @@ export class MuscleMotion {
       R0.fromArray( s.pos, i * 3 );
       this._bendPoint( part, e, R0, P );
       pos.setXYZ( i, P.x, P.y, P.z );
-      if ( nrm && s.nrm ) {
+      if ( nrm && s.nrm && ! e.sheet && ! e.above && ! e.rides ) {
         N.fromArray( s.nrm, i * 3 );
-        if ( e.skin ) {   // (the normal follows the nearest bone's turn)
-          const b = e.skin.by[ f.b[ f.at[ i ] ] ];
-          if ( b.M ) N.applyMatrix3( b.nr ||= new THREE.Matrix3().setFromMatrix4( b.M ) ).normalize();
+        if ( e.skin ) {   // (the normal turns with the two bones that carry the point most, each by its share: with the nearest
+          // alone a muscle bent over the knee fell into a light and a dark half with a ragged edge between them)
+          const at = f.at[ i ], k = f.k[ at ], two = k < 0.98 && f.at[ i + 1 ] - at > 1, m = e.skin.by[ f.b[ at ] ].m || STILL, o = two ? e.skin.by[ f.b[ at + 1 ] ].m || STILL : m;
+          if ( m !== STILL || o !== STILL ) {
+            const l = two ? f.k[ at + 1 ] : 0, { x, y, z } = N;
+            N.set( ( m[ 0 ] * k + o[ 0 ] * l ) * x + ( m[ 4 ] * k + o[ 4 ] * l ) * y + ( m[ 8 ] * k + o[ 8 ] * l ) * z, ( m[ 1 ] * k + o[ 1 ] * l ) * x + ( m[ 5 ] * k + o[ 5 ] * l ) * y + ( m[ 9 ] * k + o[ 9 ] * l ) * z,
+              ( m[ 2 ] * k + o[ 2 ] * l ) * x + ( m[ 6 ] * k + o[ 6 ] * l ) * y + ( m[ 10 ] * k + o[ 10 ] * l ) * z ).normalize();
+          }
         } else for ( const b of e.bends ) {
           const w = this._bendW( b.j, b.band, R0 );
           if ( w > 0 ) { Q.copy( N ).applyMatrix3( b.nr || ( b.nr = new THREE.Matrix3().setFromMatrix4( b.M ) ) ); N.lerp( Q, w ).normalize(); }
@@ -1280,6 +1871,7 @@ export class MuscleMotion {
       }
     }
     this._vx = null;
+    if ( ( e.sheet || e.above || e.rides ) && nrm && s.nrm ) this._face( g, s, pos.array, nrm.array );
     pos.needsUpdate = true;
     if ( nrm ) nrm.needsUpdate = true;
     g.userData.restPos = s.pos; g.userData.bent = true;   // (the landmarks follow: js/follow.js)
@@ -1287,6 +1879,25 @@ export class MuscleMotion {
     const now = performance.now();
     if ( ! s.boundsAt || now - s.boundsAt > 250 ) { s.boundsAt = now; g.computeBoundingSphere(); }
     part.mesh.frustumCulled = false;
+  }
+
+  // the normals of a bent sheet, from its triangles: its own, turned as the surface there has turned
+  _face( g, s, pos, nrm ) {
+    const ix = g.index.array, unit = ( N ) => { for ( let i = 0; i < N.length; i += 3 ) { const l = Math.sqrt( N[ i ] * N[ i ] + N[ i + 1 ] * N[ i + 1 ] + N[ i + 2 ] * N[ i + 2 ] ) || 1; N[ i ] /= l; N[ i + 1 ] /= l; N[ i + 2 ] /= l; } return N; };
+    const of = ( p, N ) => {
+      N.fill( 0 );
+      for ( let i = 0; i < ix.length; i += 3 ) {
+        const a = ix[ i ] * 3, b = ix[ i + 1 ] * 3, c = ix[ i + 2 ] * 3;
+        const ux = p[ b ] - p[ a ], uy = p[ b + 1 ] - p[ a + 1 ], uz = p[ b + 2 ] - p[ a + 2 ], vx = p[ c ] - p[ a ], vy = p[ c + 1 ] - p[ a + 1 ], vz = p[ c + 2 ] - p[ a + 2 ];
+        const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+        N[ a ] += x; N[ a + 1 ] += y; N[ a + 2 ] += z; N[ b ] += x; N[ b + 1 ] += y; N[ b + 2 ] += z; N[ c ] += x; N[ c + 1 ] += y; N[ c + 2 ] += z;
+      }
+      return unit( N );
+    };
+    // (perf: the row for the bent shape is kept from picture to picture)
+    const N0 = s.face ||= of( s.pos, new Float32Array( s.pos.length ) ), N1 = of( pos, s.faceNow ||= new Float32Array( pos.length ) ), R = s.nrm;
+    for ( let i = 0; i < nrm.length; i ++ ) nrm[ i ] = R[ i ] + N1[ i ] - N0[ i ];
+    unit( nrm );
   }
 
   _restoreMesh( id ) {
@@ -1309,7 +1920,7 @@ export class MuscleMotion {
   relevel() {
     for ( const id of [ ...this.saved.keys() ] ) this._restoreMesh( id );
     this._linesBack();
-    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._endBones = part._boneHash = part._freeW = part._touch = part._near = part._ixs = part._muscleHash = part._roomW = part._hard = null; }
+    for ( const id of this.plan.keys() ) { const part = this.v.parts.get( id ); if ( part ) part._skinBones = part._endBones = part._boneHash = part._freeW = part._touch = part._near = part._ixs = part._muscleHash = part._roomW = part._hard = part._beneath = part._over = part._rideHash = null; }
     this._full = this._glides = this._glideMap = this._cartPts = null;
     this.plan = new Map();
     this.set( this.t );
