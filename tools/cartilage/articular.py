@@ -812,7 +812,7 @@ class JointBorders:
                 sys.exit(f'{b}: MARKED is for a bone the source does not mark, ADDED and MORE for one it does')
             found = []
             if marked:
-                sv, sf = app(surf[so + '__v']), surf[so + '__f'].astype(np.int64)
+                sv, sf = getattr(D, 'placed', lambda b, p: p)(b, app(surf[so + '__v'])), surf[so + '__f'].astype(np.int64)
                 if flip:
                     sv, sf = sv * [-1, 1, 1], sf[:, ::-1]
                 rc = surf[so + '__c'].astype(bool)

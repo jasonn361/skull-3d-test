@@ -24,14 +24,15 @@ from glb_edit import Glb  # noqa: E402
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 PLACES = os.path.join(ROOT, 'js', 'places.js')
 WAS = {'11.2.0': '3084e995', '11.3.0': '3c91495e', '11.4.0': 'ceb56980', '11.4.1': 'ce019487', '11.5.0': '2b02ae0d'}
-REGIONS = ('upper_limb', 'upper_limb_muscles', 'upper_limb_ligaments', 'upper_limb_nerves')
+REGIONS = ('upper_limb', 'upper_limb_muscles', 'upper_limb_ligaments', 'upper_limb_nerves', 'upper_limb_joint_cartilages')
 SAME = 0.0003  # metres: a part whose places all fit to this only moved
 PIN, AREA = 0.002, 0.7  # a landmark is the same as before when its spot moved no further than this beside its bone and the smaller area is this much of the larger
 WRIST = ('scaphoid', 'lunate', 'triquetrum', 'pisiform', 'trapezium', 'trapezoid', 'capitate', 'hamate')
 
 
 def then(rev, path):
-    return subprocess.run(['git', '-C', ROOT, 'show', '%s:%s' % (rev, path)], check=True, capture_output=True).stdout
+    """a file as it was in a version before (empty: it was not there yet)"""
+    return subprocess.run(['git', '-C', ROOT, 'show', '%s:%s' % (rev, path)], capture_output=True).stdout
 
 
 def places(path):
@@ -89,7 +90,7 @@ def table():
     for r in REGIONS:
         path = 'models/%s/manifest.json' % r
         row = [json.load(open(os.path.join(ROOT, path), encoding='utf-8'))['data_version']]
-        row += [json.loads(then(rev, path))['data_version'] for rev in WAS.values()]
+        row += [json.loads(t)['data_version'] for t in (then(rev, path) for rev in WAS.values()) if t]
         rows.append('  %s: %s,' % (r, json.dumps(list(dict.fromkeys(row)))))
     return '\n'.join(rows + ['};'])
 

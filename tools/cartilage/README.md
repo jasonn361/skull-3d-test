@@ -137,6 +137,8 @@ the groups, the colour), `articular.py` + `surface_rules.py` (the builder), `she
 
 Rules of the shape (all in `articular.py`'s header):
 
+- The arm's wrist and hand stand elsewhere on the forearm than in the source (`tools/wrist`): `placed` in
+  `joints_upper_limb.py` takes the marks along with their bones. The places written in that file are those of the app's bones.
 - The shell is built on the app's own bone, on the area the source marks as joint surface. The
   source marks whole triangles, so its own border is a zigzag; the sheet ends along a smooth line
   through the middle of that zigzag which keeps the area of every piece. Where the sheets of two
@@ -148,6 +150,11 @@ Rules of the shape (all in `articular.py`'s header):
   room it is 0.05 mm thick, never a hole: there is no bare spot inside a sheet. Only where the outer
   face of a capsule lies on the bone itself it is a film of 0.005 mm, so that it shows there no more
   than the bone already does.
+- That holds at rest. In a joint bent as far as it goes a capsule lies closer on the bones, and a few
+  square millimetres of the sheets show through it. Holding the sheets under the capsules in those
+  positions as well was tried on the arm: it leaves the scaphoid's upper surface a tenth of a millimetre
+  thin. What helps is the ligament's own way in the movement (`tools/ligaments/refit/fit/follow.py`,
+  which looks at the bones with the cartilage on them): run it again when sheets have grown.
 - No steps: where something holds the sheet down its thickness changes gently (half a millimetre
   per millimetre at most), and at its border it rises from nothing along a rounded lip. The two
   faces meet in one line on the bone's surface, without a wall.
@@ -179,9 +186,13 @@ Corrected so far:
 - elbow: the groove between the capitulum and the trochlea is covered (the rim of the radial head runs
   in it); a strip 4.5 mm wide across the middle of the ulna's trochlear notch is bare, and so is a third
   of the side of the radial head.
-- wrist and hand: the rough sides of the scaphoid and the lunate are bare; added are the scaphoid's facet
-  for the trapezoid, the lunate's for the scaphoid, the trapezium's for the second metacarpal, and the
-  facets of the second to fifth metacarpal bases for each other.
+- wrist and hand: the rough sides of the scaphoid and the lunate are bare; added are the lunate's facet
+  for the scaphoid, the trapezium's for the second metacarpal, and the facets of the second to fifth
+  metacarpal bases for each other. On the scaphoid the source takes the tubercle, at the front of the lower
+  end, for the facet of the trapezium: it is bare now, the whole lower surface (trapezium, trapezoid) is
+  covered, and so is the narrow facet for the lunate. All eight wrist bones were held against three real
+  wrists (`tools/wrist`; measured only, nothing of them is in the app) to see which neighbour each side of
+  them faces; the marks of the other seven agree with them.
 - knee: the lower quarter of the kneecap's back, behind the apex, is bare.
 - ankle: the facets of the outer malleolus and of the talus for each other run down to their points.
 - foot: the outer sides of the intermediate and lateral cuneiforms and of the fifth metatarsal's base carry
