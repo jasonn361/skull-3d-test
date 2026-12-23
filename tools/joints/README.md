@@ -11,10 +11,12 @@ its kind, bones, centre, axes and movements. `js/muscle_motion.js` plays it; `js
   side), `band`, `order` (smaller = further out; played first), `moving` (every part past the joint, all regions:
   only those in the view move), `motions` (ids). A joint that glides only a little or is fixed has no `motions`.
 - `motions[id]`: `joint`, `axis`, `from` -> `to` in degrees (rest length -> fully shortened; what is PLAYED, not the
-  range), `kind`, `name` vi/en, `opposite`, `frame`, and where needed `pivot` (its own), `slide` (a shift; from/to
-  are shares of it), `with` (what always goes along with it: a held position, or a movement of kind `follow`, which has no
-  button of its own: the kneecap gliding on the femur as the knee bends, `kneecap.py`), `range` (`values` by source;
-  `agreed` only where two sources agree: only that may be shown as a number).
+  range), `kind`, `name` vi/en, `opposite`, `frame`, and where needed `pivot` (its own), `moving` (its own: what moves where
+  that is not everything past the joint), `slide` (a shift; from/to are shares of it), `with` (what always goes along with
+  it: a held position, or movements of kind `follow`, which have no button of their own: the kneecap gliding on the femur as
+  the knee bends, `kneecap.py`; the arm that keeps hanging while the shoulder is raised; the teeth a little apart while the
+  jaw goes to the side: `along_with` in `build.py`), `range` (`values` by source; `agreed` only where two sources agree: only
+  that may be shown as a number).
 - `sets[id]`: `motions` played together (a whole part of the spine, all the toes), with a name and, for the spine's
   parts, the range.
 
@@ -38,5 +40,10 @@ another file: read them from here. Missing a movement? Add it in `build.py` (one
 - The spine: a segment plays its share (White and Panjabi's segment values) of its part's sourced range.
 - Bones that meet in a joint neither drift apart nor run into each other while it moves: the kneecap (`kneecap.py`, last
   line `KNEECAP: PASS`), the head of the radius (its axis goes through the middle of the head's round rim).
-- After a change here the muscle layers' copies are brought up to date by `tools/motions/patella.py`, then `groups.py`.
+- No bone runs through another at any point of a movement: a turn stops where two bones of the models meet (`STOP` in
+  `build.py`; the range on the card stays the textbook's), or something goes along with it as in life. Check after every
+  change: `python3 tools/motions/clip_check.py --joints [ids]`, last line `CLIP CHECK: PASS`.
+- After a change here the muscle layers' copies are brought up to date by `tools/motions/patella.py`, then `groups.py`; the
+  shapes of the muscles for the shoulder girdle's own movements (`MOVES` in `tools/motions/shoulder.py`) are worked out again:
+  `python3 tools/motions/drape.py sternoclavicular_elevation [...]`, a minute or two each.
 - Check: `node tests/ipad/run.mjs --site . --only joints`.

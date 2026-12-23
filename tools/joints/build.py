@@ -121,6 +121,20 @@ KINDS = {  # the kinds of joint (Terminologia Anatomica A03.0.00), named as the 
     'suture': ('đường khớp', 'suture'), 'gomphosis': ('khớp răng – huyệt răng', 'gomphosis'),
 }
 MOBILITY = ('free', 'slight', 'fixed')
+# (2026-12-23) where a movement ends because two bones of the models would meet there, in degrees: a turn goes as far as they
+# stay apart (python3 tools/motions/clip_check.py --joints; the models have no cartilage and no discs, the toes rest a little
+# bent). What is played gets smaller by it, not the range on the card.
+STOP = {
+    'mtp_1_flexion': 22,                                                  # the sesamoid bones under the big toe's joint
+    'mtp_1_adduction': 9, 'mtp_2_abduction_lateral': 8.5, 'mtp_2_abduction_medial': 10.5,          # the toe beside it
+    'mtp_3_abduction': 11, 'mtp_3_adduction': 8.5, 'mtp_4_abduction': 13.5,
+    'radiocarpal_adduction': 18.5,                                        # the lunate bone and the ulna
+    'intervertebral_c6_c7_rotation_right': 5.9, 'intervertebral_c6_c7_rotation_left': 5.9,         # their joint surfaces
+    'costovertebral_1_elevation': 2.5, 'costovertebral_1_elevation_l': 2.5,                        # the clavicle above
+    'costovertebral_2_elevation': 5, 'costovertebral_2_elevation_l': 5,
+    'temporomandibular_depression': 26.6,                                 # the hyoid bone (as in the digastric's own Play)
+    'temporomandibular_lateral_right': 4, 'temporomandibular_lateral_left': 4,                     # the upper jaw
+}
 
 
 def rot(v, p, axis, deg):
@@ -159,13 +173,17 @@ def axis_of(j, which):
     return unit(which)
 
 
-def move(j, name, which, way, a0, a1, vi, en, rng=None, opp=None, test=None, pivot=None, view=None, slide=None, group=None):
+def move(j, name, which, way, a0, a1, vi, en, rng=None, opp=None, test=None, pivot=None, view=None, slide=None, group=None, moving=None):
     """a movement of joint j: at a positive share of the turn the test point (the middle of what moves, or `test`)
     goes `way`. a0 -> a1: the turn that is played (degrees; the muscle at rest length -> fully shortened).
-    rng: the key of the normal range (tools/joints/ranges.py). group: the kind the cards list it under."""
+    rng: the key of the normal range (tools/joints/ranges.py). group: the kind the cards list it under. moving: what moves,
+    where it is not everything past the joint."""
     J = JOINTS[j]
     mid_ = motion_id(j, name)
     assert mid_ not in MOTIONS, mid_
+    if mid_ in STOP:
+        assert STOP[mid_] < abs(a1), (mid_, 'has a stop past its end')
+        a1 = STOP[mid_] if a1 > 0 else -STOP[mid_]
     ax = axis_of(j, which)
     p = np.array(pivot if pivot is not None else J['pivot'], dtype=float)
     tp = np.array(test, dtype=float) if test is not None else mid(J['moving'])
@@ -181,6 +199,8 @@ def move(j, name, which, way, a0, a1, vi, en, rng=None, opp=None, test=None, piv
         m['pivot'] = r5(p)
     if slide is not None:
         m['slide'] = r5(slide)
+    if moving:
+        m['moving'] = moving
     if opp:
         m['opposite'] = motion_id(j, opp)
     if rng and rng in RANGES and RANGES[rng]['values']:
@@ -190,7 +210,7 @@ def move(j, name, which, way, a0, a1, vi, en, rng=None, opp=None, test=None, piv
         if ok:
             m['range']['agreed'] = ok
     # where the camera looks while it plays: the joint and the far end of what moves, at both ends of the turn
-    known = [q for q in J['moving'] if q in P]
+    known = [q for q in moving or J['moving'] if q in P]
     far = max((centroid(q) for q in known), key=lambda q: np.linalg.norm(q - p)) if known else p
     if np.linalg.norm(far - p) > 0.25:
         far = p + unit(far - p) * 0.25
@@ -209,6 +229,19 @@ def motion_id(j, name):
     if j.endswith('_r'): return f'{j[:-2]}_{name}'
     if j.endswith('_l'): return f'{j[:-2]}_{name}_l'
     return f'{j}_{name}'
+
+
+def along_with(of, name, j, axis, a0, a1, vi, en, pivot=None, moving=None):
+    """what goes along by itself with the movement (or movements) `of`: kind "follow", no button of its own; it is turned
+    before the movement it belongs to (js/joint_motion.js). a0 -> a1 with their signs: nothing is tried out here."""
+    m = {'joint': j, 'axis': r5(axis)}
+    if pivot is not None:
+        m['pivot'] = r5(pivot)
+    if moving:
+        m['moving'] = moving
+    MOTIONS[name] = {**m, 'from': a0, 'to': a1, 'kind': 'follow', 'name': {'vi': vi, 'en': en}}
+    for k in [of] if isinstance(of, str) else of:
+        MOTIONS[k].setdefault('with', []).append(name)
 
 
 def pair(j, a, b, which, way_a, da, db, vi_a, en_a, vi_b, en_b, rng_a=None, rng_b=None, test=None, rest_a=None, rest_b=None, **kw):
@@ -256,11 +289,9 @@ def lower_limb():
     # it hung 14 mm off the femur): it goes along whenever the knee bends or straightens, and has no button of its own
     for way, of, vi in (('down', 'flexion', 'xuống'), ('up', 'extension', 'lên')):
         k = MOTIONS['knee_' + of]
-        MOTIONS['knee_patella_' + way] = {
-            'joint': 'knee_r', 'axis': k['axis'], 'pivot': r5(kneecap.centre()), 'moving': ['patella_r'],
-            'from': round(k['from'] * kneecap.SHARE, 2), 'to': round(k['to'] * kneecap.SHARE, 2), 'kind': 'follow',
-            'name': {'vi': 'xương bánh chè trượt ' + vi + ' trên xương đùi', 'en': 'the patella gliding ' + way + ' on the femur'}}
-        k['with'] = ['knee_patella_' + way]
+        along_with('knee_' + of, 'knee_patella_' + way, 'knee_r', k['axis'], *(round(k[e] * kneecap.SHARE, 2) for e in ('from', 'to')),
+                   'xương bánh chè trượt ' + vi + ' trên xương đùi', 'the patella gliding ' + way + ' on the femur',
+                   pivot=kneecap.centre(), moving=['patella_r'])
     # turning of the leg on the bent knee: about the tibia's length, through the intercondylar eminence
     emin = L('tibia.intercondylar_eminence')
     pair('knee_r', 'lateral_rotation', 'medial_rotation', 'long', LAT, 20, 10, 'xoay ngoài cẳng chân (khi gối gấp)',
@@ -457,19 +488,21 @@ def upper_limb():
     # clavicle's costal tuberosity), not the joint's surfaces: turned about the joint, the clavicle's sternal end ran
     # into the manubrium (tools/motions/clip_check.py)
     cc = mark_points('clavicle.costal_tuberosity', 'clavicle_r').mean(0)
-    pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 30, 8, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
-         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front', pivot=cc)
     # (2026-12-21) raised, the convex sternal end rolls up and glides down on the manubrium's concave facet (Neumann,
     # "Kinesiology of the Musculoskeletal System", sternoclavicular joint: elevation, roll and slide in opposite
     # directions; Wikipedia "Sternoclavicular joint": in elevation the clavicle moves on the articular disc): it turns about the middle of its own sternal end (its last 15 mm). About the costal tuberosity
     # the end ran 2.3 mm into the manubrium at half the turn (tools/motions/clip_check.py); now 0.3 mm
     cv = V('clavicle_r'); se_c = cv[cv[:, 0] > cv[:, 0].max() - 0.015].mean(0)
-    MOTIONS['sternoclavicular_elevation']['pivot'] = [round(float(x), 5) for x in se_c]
-    pair('sternoclavicular_r', 'protraction', 'retraction', Y, FRONT, 20, 20, 'đưa vai ra trước', 'protraction of the shoulder girdle',
-         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front', pivot=cc)
-    # the clavicle turns about its own length as the arm is raised: its front edge goes up
-    move('sternoclavicular_r', 'posterior_rotation', 'long', UP, 0, 30, 'xoay xương đòn ra sau quanh trục dọc', 'backward rotation of the clavicle about its length',
-         'sc_rotation', test=mid(['clavicle_r']) + FRONT * 0.02, view='front')
+    # (2026-12-23) lowered from a little raised, forwards and back likewise from the other side: past 4 degrees down the shoulder
+    # blade meets rib 7, past 7 back the clavicle's middle meets the first two ribs (tools/motions/known.py says why in life too)
+    pair('sternoclavicular_r', 'elevation', 'depression', Z, UP, 30, 4, 'nâng vai (nâng xương đòn)', 'elevation of the shoulder girdle',
+         'hạ vai (hạ xương đòn)', 'depression of the shoulder girdle', 'sc_elevation', 'sc_depression', test=ac, view='front', pivot=se_c, rest_b=10)
+    pair('sternoclavicular_r', 'protraction', 'retraction', Y, FRONT, 20, 7, 'đưa vai ra trước', 'protraction of the shoulder girdle',
+         'đưa vai ra sau', 'retraction of the shoulder girdle', 'sc_protraction', 'sc_retraction', test=ac, view='front', pivot=cc, rest_b=15)
+    # the clavicle turns about its own length as the arm is raised: its front edge goes up. (2026-12-23) It turns against the
+    # shoulder blade too: taken along as one piece the blade swung 5 mm deep through the ribs. Past 20 degrees it meets the manubrium
+    move('sternoclavicular_r', 'posterior_rotation', 'long', UP, 0, 20, 'xoay xương đòn ra sau quanh trục dọc', 'backward rotation of the clavicle about its length',
+         'sc_rotation', test=mid(['clavicle_r']) + FRONT * 0.02, view='front', moving=['clavicle_r'])
     # the scapula on the clavicle: it turns in its own plane (the glenoid cavity tips up as the arm is raised)
     _, se, _ = pca(V('scapula_r'))
     plane_n = se[2]
@@ -478,10 +511,23 @@ def upper_limb():
     pair('acromioclavicular_r', 'upward_rotation', 'downward_rotation', plane_n, LAT, 30, 10, 'xoay xương vai lên trên (góc dưới ra ngoài)',
          'upward rotation of the scapula (inferior angle outwards)', 'xoay xương vai xuống dưới (góc dưới vào trong)',
          'downward rotation of the scapula (inferior angle inwards)', 'scapula_upward_rotation', None, test=inf_angle, view='back')
+    # (2026-12-23) it glides on the chest wall: as the arm is raised it turns up on the clavicle and tips back at once (Ludewig et al.
+    # 2009, PMC2657311: 11 and 19 degrees); turned in its own plane alone it ran 4 mm into rib 6
+    along_with('acromioclavicular_upward_rotation', 'acromioclavicular_tilt', 'acromioclavicular_r', axis_of('acromioclavicular_r', 'ap'), 0, 4,
+               'xương vai trượt trên thành ngực', 'the shoulder blade gliding on the chest wall')
 
     elbow_guess = (L('humerus.medial_epicondyle') + L('humerus.lateral_epicondyle')) / 2
     joint('glenohumeral_r', 'joint.glenohumeral', 'spheroid', ['scapula_r', 'humerus_r'], ['humerus_r'], gh, X, elbow_guess - gh, band=0.04,
           names=('khớp vai', 'shoulder joint'))
+    # (2026-12-23) the shoulder raised or lowered: the arm keeps hanging at the side and the shoulder blade stays nearly upright, as
+    # in a shrug (Wikipedia "Shoulder shrug"; the trapezius's own Play, tools/motions/known.py). Taken along with the clavicle as
+    # one piece, the arm swung 30 degrees out to the side
+    hanging = ('cánh tay buông thõng', 'the arm hanging down')
+    along_with('sternoclavicular_elevation', 'glenohumeral_hanging', 'glenohumeral_r', Z, 0, 30, *hanging)
+    along_with('sternoclavicular_elevation', 'glenohumeral_hanging_blade', 'glenohumeral_r', plane_n, 0, 12, *hanging)
+    along_with('sternoclavicular_elevation', 'acromioclavicular_upright', 'acromioclavicular_r', plane_n, 0, -12,
+               'xương vai giữ gần thẳng đứng', 'the scapula kept nearly upright')
+    along_with('sternoclavicular_depression', 'glenohumeral_hanging_down', 'glenohumeral_r', Z, 10, -4, *hanging)
     pair('glenohumeral_r', 'flexion', 'extension', X, FRONT, 70, 30, 'gấp cánh tay', 'flexion of the arm', 'duỗi cánh tay', 'extension of the arm',
          'shoulder_flexion', 'shoulder_extension', test=elbow_guess)
     pair('glenohumeral_r', 'abduction', 'adduction', Z, LAT, 70, 10, 'dạng cánh tay', 'abduction of the arm', 'khép cánh tay', 'adduction of the arm',
@@ -827,12 +873,20 @@ def skull():
     move('temporomandibular', 'protrusion', X, FRONT, 0, 1, 'đưa hàm dưới ra trước', 'protrusion of the mandible', 'jaw_protrusion', opp='retrusion',
          test=inc_tip, slide=fwd * 0.006)
     move('temporomandibular', 'retrusion', X, BACK, 1, 0, 'đưa hàm dưới ra sau', 'retrusion of the mandible', None, opp='protrusion', test=inc_tip, slide=fwd * 0.006)
-    # to one side: the head of that side turns in place about an upright line, the other head slides forward
+    # to one side: the head of that side turns in place, the other head slides forward and (2026-12-23) a little down its slope,
+    # so the line it turns about is not quite upright: level, it ran 1.7 mm into the sphenoid bone
+    side_axis = unit(Y + 0.15 * Z)
     lat_deg = math.degrees(RANGES['jaw_lateral']['play_mm'] / 1000 / np.linalg.norm((inc_tip - cond_r) * [1, 0, 1]))
-    move('temporomandibular', 'lateral_right', Y, LAT, 0, lat_deg, 'đưa hàm dưới sang phải', 'lateral movement of the mandible to the right', 'jaw_lateral',
+    move('temporomandibular', 'lateral_right', side_axis, LAT, 0, lat_deg, 'đưa hàm dưới sang phải', 'lateral movement of the mandible to the right', 'jaw_lateral',
          opp='lateral_left', test=inc_tip, pivot=cond_r, view='front')
-    move('temporomandibular', 'lateral_left', Y, MED, 0, lat_deg, 'đưa hàm dưới sang trái', 'lateral movement of the mandible to the left', 'jaw_lateral',
+    move('temporomandibular', 'lateral_left', side_axis, MED, 0, lat_deg, 'đưa hàm dưới sang trái', 'lateral movement of the mandible to the left', 'jaw_lateral',
          opp='lateral_right', test=inc_tip, pivot=cond_l, view='front')
+    # (2026-12-23) all of these with the teeth a little apart: closed, the back teeth ran 1.7 mm through one another on the way to
+    # the side, the front ones 0.3 mm on the way forwards
+    apart = ('hai hàm răng hơi tách nhau', 'the teeth a little apart')
+    along_with(['temporomandibular_lateral_right', 'temporomandibular_lateral_left', 'temporomandibular_protrusion'], 'temporomandibular_apart',
+               'temporomandibular', X, 0, 2, *apart, pivot=jaw_pivot)
+    along_with('temporomandibular_retrusion', 'temporomandibular_apart_back', 'temporomandibular', X, 2, 0, *apart, pivot=jaw_pivot)
     # the fixed joints of the skull: every suture and cartilage joint the skull's cards name
     cards = read('content/skull/cards.json')
     cards = cards['cards'] if isinstance(cards, dict) and 'cards' in cards else cards

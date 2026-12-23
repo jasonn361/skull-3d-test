@@ -2834,7 +2834,7 @@ export const CHECKS = [
               app.joints.hold( [ mid ], Math.abs( m.to ) >= Math.abs( m.from ) ? 1 : 0 );
               played ++;
               const turn = Math.max( Math.abs( m.to ), Math.abs( m.from ) );
-              for ( const b of j.moving ) {
+              for ( const b of m.moving || j.moving ) { // (a movement of its own bones: the clavicle rolling on the spot)
                 const p = v.parts.get( b );
                 if ( ! p?.mesh ) continue;
                 const e = p.mesh.matrix.elements, same = rest.get( b ).every( ( x, i ) => Math.abs( x - e[ i ] ) < 1e-9 );

@@ -41,6 +41,9 @@ SLIDE = 0.002      # a sheet that slides over the shoulder blade keeps this far 
 DEEP = ['subscapularis', 'serratus_anterior', 'supraspinatus', 'infraspinatus', 'teres_minor', 'subclavius', 'pectoralis_minor', 'coracobrachialis',
         'rhomboid_minor', 'rhomboid_major', 'levator_scapulae', 'brachialis', 'triceps_brachii', 'biceps_brachii', 'teres_major', 'latissimus_dorsi',
         'pectoralis_major', 'deltoid', 'trapezius']
+# the neck's straps down to the shoulder girdle: bent too in the girdle's own movements (its joints' buttons), whose full range drew the
+# platysma, carried by its two ends alone, into the muscles under it. In the muscles' Plays the page bends them (tools/motions/carry.py)
+NECK = ['sternothyroid', 'sternohyoid', 'omohyoid', 'sternocleidomastoid', 'platysma']
 
 
 # a broad sheet and what slides under it (bones, deeper muscles): that stays on its deep side
@@ -58,20 +61,24 @@ ATTACH = {
     'rhomboid_minor': ['scapula', 'vertebra_'], 'rhomboid_major': ['scapula', 'vertebra_'], 'levator_scapulae': ['scapula', 'vertebra_', 'axis', 'atlas'],
     'latissimus_dorsi': ['humerus', 'hip_bone', 'sacrum', 'vertebra_', 'rib_'], 'trapezius': ['scapula', 'clavicle', 'vertebra_', 'axis', 'atlas', 'occipital'],
     'pectoralis_major': ['humerus', 'clavicle', 'manubrium', 'sternum_body', 'cartilage.costal', 'rib_'],
+    'sternothyroid': ['larynx.thyroid', 'manubrium', 'cartilage.costal_1'], 'sternohyoid': ['hyoid', 'clavicle', 'manubrium'], 'omohyoid': ['hyoid', 'scapula'],
+    'sternocleidomastoid': ['temporal', 'occipital', 'clavicle', 'manubrium'], 'platysma': ['mandible', 'clavicle', 'manubrium'],
 }
 # the bones of them that carry its insertion (the humerus where none is named); its origin is held on the others
 INSERT = {'serratus_anterior': ('scapula',), 'rhomboid_minor': ('scapula',), 'rhomboid_major': ('scapula',), 'levator_scapulae': ('scapula',), 'pectoralis_minor': ('scapula',),
-          'subclavius': ('clavicle',), 'trapezius': ('scapula', 'clavicle'), 'biceps_brachii': ('radius',), 'triceps_brachii': ('ulna',), 'brachialis': ('ulna',)}
+          'subclavius': ('clavicle',), 'trapezius': ('scapula', 'clavicle'), 'biceps_brachii': ('radius',), 'triceps_brachii': ('ulna',), 'brachialis': ('ulna',),
+          'sternothyroid': ('larynx',), 'sternohyoid': ('hyoid',), 'omohyoid': ('hyoid',), 'sternocleidomastoid': ('temporal', 'occipital'), 'platysma': ('mandible',)}
 
 
 EDGE = {'pectoralis_major': ('manubrium', 'sternum_body', 'cartilage.costal_1_', 'cartilage.costal_2_', 'cartilage.costal_3_', 'cartilage.costal_4_', 'cartilage.costal_5_',
-                             'cartilage.costal_6_', 'cartilage.costal_7_', 'rib_5_', 'rib_6_'), 'latissimus_dorsi': ('rib_9_', 'rib_10_', 'rib_11_', 'rib_12_')}
+                             'cartilage.costal_6_', 'cartilage.costal_7_', 'rib_5_', 'rib_6_'), 'latissimus_dorsi': ('rib_9_', 'rib_10_', 'rib_11_', 'rib_12_'),
+        'platysma': ('clavicle', 'manubrium')}   # (its lower edge lies in the skin over them, which goes along)
 
 
 # muscles that lie round a joint: they go round it with its turn (a share of the turn from one end to the other)
 WRAP = {'deltoid', 'supraspinatus', 'infraspinatus', 'teres_minor', 'subscapularis', 'coracobrachialis', 'triceps_brachii', 'biceps_brachii'}
-BED = {'latissimus_dorsi', 'pectoralis_major', 'trapezius'}
-TRUNK = {'latissimus_dorsi', 'trapezius', 'pectoralis_major', 'pectoralis_minor', 'serratus_anterior', 'rhomboid_major', 'rhomboid_minor'}
+BED = {'latissimus_dorsi', 'pectoralis_major', 'trapezius', 'platysma'}
+TRUNK = {'latissimus_dorsi', 'trapezius', 'pectoralis_major', 'pectoralis_minor', 'serratus_anterior', 'rhomboid_major', 'rhomboid_minor', 'platysma'}
 FOSSA = {'infraspinatus', 'supraspinatus', 'subscapularis', 'teres_minor'}
 GLENOID = np.array([-0.1674, 1.3819, -0.0266])   # (the shoulder joint's centre, content/joints.json)
 
@@ -395,7 +402,7 @@ class Scene:
         J = json.load(open(os.path.join(ROOT, 'content', 'joints.json')))
         if layer: self.data = json.load(open(os.path.join(ROOT, 'content', layer, 'motions.json')))
         else:   # (a joint's own movement: every layer's muscles that make it or help)
-            self.data = {**J, 'muscles': {pid: [pid]}, 'helps': {}}
+            self.data = {**J, 'muscles': {pid: [*J['motions'][pid].get('with', []), pid]}, 'helps': {}}   # (js/joint_motion.js: what goes along with it first)
             for L in LAYERS:
                 for l in map(json.load(open(os.path.join(ROOT, 'content', L, 'motions.json'))).get, ('muscles', 'helps')):
                     for m, x in (l or {}).items(): self.data['helps'][m] = self.data['helps'].get(m, []) + x
@@ -406,6 +413,7 @@ class Scene:
         on = set(self.data['muscles'][pid])   # (the acting muscle and those that help it: they bulge a little more)
         self.acting = {p for src in ('muscles', 'helps') for p, l in self.data.get(src, {}).items() if on & set(l)}
         self.bones = C.load_bones()
+        self.deep = DEEP if layer else DEEP + NECK
 
     def turns(self, t, lead=1.0): return C.plan(self.data, self.data['muscles'][self.pid], t, self.scale * lead)
 
@@ -439,14 +447,14 @@ class Scene:
                 if V is None: continue
                 lo, hi = V.min(0) - 0.006, V.max(0) + 0.006
                 T = {b: t for b, t in trees.items() if np.all(self.bones[b].bounds[0] < hi) and np.all(self.bones[b].bounds[1] > lo)}
-                if base(pid) in DEEP and any(b in self.of for b in T):
+                if base(pid) in self.deep and any(b in self.of for b in T):
                     if only and base(pid) not in only: continue
                     m = Muscle(L, pid, self.bones, T)
                     gs = {self.of.get(b, -1) for b in m.hold_ids}
                     if len(gs) > 1: self.mus.append(m); continue
                     if gs and gs != {-1}: continue   # (it turns whole with one bone)
                 self.still.append((pid, V, F))
-        self.mus.sort(key=lambda m: DEEP.index(base(m.pid)))
+        self.mus.sort(key=lambda m: self.deep.index(base(m.pid)))
         lo = np.min([m.V.min(0) for m in self.mus], 0) - 0.03; hi = np.max([m.V.max(0) for m in self.mus], 0) + 0.03
         self.fields = []
         for k, g in enumerate(self.gr):
@@ -575,6 +583,8 @@ class Scene:
             M = T.get(self.gr[k][0], I4); Mi = np.linalg.inv(M)
             d, n = f.at(trimesh.transform_points(Y, Mi)); v = rd[fr] - d; h = v > 0
             Y[h] += v[h, None] * (n[h] @ M[:3, :3].T)
+        # the two sides of the neck meet in the middle: a strap that is pushed together there does not go over to the other side
+        if base(m.pid) in NECK: Y[:, 0] = np.minimum(Y[:, 0], np.maximum(m.V[fr, 0], -0.0003))
         X[fr] = Y
         return X
 
@@ -653,7 +663,8 @@ class Scene:
 
 
 # the sheets on the outside, and the deeper muscles each covers all through a Play
-COVERS = {'latissimus_dorsi': [], 'pectoralis_major': ['pectoralis_minor', 'subclavius'], 'trapezius': ['rhomboid_major', 'rhomboid_minor', 'levator_scapulae']}
+COVERS = {'latissimus_dorsi': [], 'pectoralis_major': ['pectoralis_minor', 'subclavius'], 'trapezius': ['rhomboid_major', 'rhomboid_minor', 'levator_scapulae'],
+          'platysma': ['sternohyoid', 'omohyoid', 'sternocleidomastoid']}
 LIFT = 0.012       # they are lifted back over them by this much at most
 
 

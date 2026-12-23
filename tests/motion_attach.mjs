@@ -56,11 +56,12 @@ for (const id of ids) {
       return S;
     })();
     // (2026-12-22) motions.json "beside" and "ends" (tools/motions/carry.py): a muscle slides over a bone it only lies beside, and
-    // one that lies on the ribs all the way (the serratus anterior) is fastened only at the places given ("at")
+    // one that lies on the ribs all the way (the serratus anterior) is fastened only at the places given ("at"): its painted insertion
+    // on the shoulder blade too lies nearer a rib in places
     const of = (k) => files.map(([, d]) => d[k]?.[id]).find(Boolean), beside = of('beside'), ends = of('ends');
     const held = (i, bone) => { if (beside?.includes(bone)) return false; if (!ends) return true; const e = ends.find((e) => e.on.includes(bone)); if (!e) return false; if (!e.at) return true;
       for (let j = 0; j < e.at.length; j += 3) if (Math.hypot(e.at[j] - rest[3 * i], e.at[j + 1] - rest[3 * i + 1], e.at[j + 2] - rest[3 * i + 2]) < 0.008) return true; return false; };
-    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q && (own || held(i, bones[q[0]][0]))) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
+    const att = []; for (let i = 0; i < pos.count; i += own ? 1 : 2) { if (own && !own.has(i)) continue; const q = near(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025); if (q && held(i, bones[q[0]][0])) att.push([i, q[0], q[1], nearOther(rest[3 * i], rest[3 * i + 1], rest[3 * i + 2], 0.0025, q[0])]); }
     const slide = async (t) => { rng.value = String(t); rng.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 400)); };
     const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
     // (a ring that closes, the lips: its rim goes too)

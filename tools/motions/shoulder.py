@@ -67,8 +67,8 @@ FRAMES = {'pulldown_gh': {'target': [-0.2, 1.4, -0.03], 'radius': 1.7, 'view': '
 VIEWS = {'elbow_flexion': {'target': [-0.2, 1.13, 0.06], 'radius': 1.5, 'view': 'right', 'from': [-0.75, 0.1, 0.65]}}
 LEFT = ['latissimus_dorsi', 'trapezius', 'rhomboid_major', 'rhomboid_minor', 'levator_scapulae']   # the back's muscles that move the arm or its girdle
 DRAPE = {'latissimus_dorsi': (BACK, True), 'pectoralis_major': (ARM, False), 'deltoid': (ARM, False), 'serratus_anterior': (ARM, False)}   # tools/motions/drape.py has worked out their shapes (True: for both sides)
-# ... and those of the joints' own buttons (js/joint_motion.js) that move the shoulder blade over the chest
-MOVES = ['sternoclavicular_elevation', 'sternoclavicular_protraction', 'sternoclavicular_retraction', 'acromioclavicular_upward_rotation']
+# ... and those of the joints' own buttons (js/joint_motion.js) that move the shoulder girdle (its short turn downwards does without)
+MOVES = [f'sternoclavicular_{m}' for m in ('elevation', 'depression', 'protraction', 'retraction', 'posterior_rotation')] + ['acromioclavicular_upward_rotation']
 
 other = lambda b: re.sub(r'_r$', '_l', b)
 
