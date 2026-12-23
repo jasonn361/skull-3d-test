@@ -11,14 +11,21 @@ const noHint = ( p ) => p.addInitScript( () => { try { localStorage.setItem( 'in
 const pageOpen = ( p ) => p.evaluate( async () => !! ( await import( './js/note_page.js' ) ).openPage() );
 const waitPage = ( p, want ) => p.waitForFunction( async ( want ) => !! ( await import( './js/note_page.js' ) ).openPage() === want, want, { polling: 200, timeout: 60000 } );
 
-// ---- what is moving on an element: each animation or transition, the properties it moves, how long
-const moving = ( p, sel ) => p.evaluate( ( sel ) => {
-  const el = document.querySelector( sel ); if ( ! el ) return null;
-  return el.getAnimations().map( ( a ) => ( { kind: a.transitionProperty ? 'transition:' + a.transitionProperty : 'animation:' + ( a.animationName || '' ),
-    props: [ ...new Set( a.effect.getKeyframes().flatMap( ( k ) => Object.keys( k ) ) ) ].filter( ( k ) => ! [ 'offset', 'easing', 'composite', 'computedOffset' ].includes( k ) ), ms: a.effect.getTiming().duration } ) );
-}, sel );
+// ---- a button pressed and an element looked at in one go: whether it is there, and what moves on it (each animation or
+// transition, the properties it moves, how long). In one go, because a menu comes and goes in a sixth of a second: on a
+// busy machine it was over before a second question reached the page.
+const press = ( p, btn, sel ) => p.evaluate( async ( [ btn, sel ] ) => {
+  document.querySelector( btn ).click();
+  let el = null;
+  for ( let i = 0; i < 100 && ! ( el = document.querySelector( sel ) ); i ++ ) await new Promise( ( r ) => setTimeout( r, 5 ) );
+  if ( ! el ) return null;
+  const c = getComputedStyle( el );
+  return { hidden: el.hidden, display: c.display, taps: c.pointerEvents, inert: el.inert, named: !! el.id || !! el.querySelector( '[id]' ),
+    moves: el.getAnimations().map( ( a ) => ( { kind: a.transitionProperty ? 'transition:' + a.transitionProperty : 'animation:' + ( a.animationName || '' ),
+      props: [ ...new Set( a.effect.getKeyframes().flatMap( ( k ) => Object.keys( k ) ) ) ].filter( ( k ) => ! [ 'offset', 'easing', 'composite', 'computedOffset' ].includes( k ) ), ms: a.effect.getTiming().duration } ) ) };
+}, [ btn, sel ] );
 // (only what the device draws without laying the page out again, and short)
-const cheap = ( list, name ) => !! list && list.some( ( a ) => a.kind === name ) && list.every( ( a ) => a.props.every( ( x ) => [ 'opacity', 'transform', 'display' ].includes( x ) ) && a.ms <= 200 );
+const cheap = ( seen, name ) => !! seen && seen.moves.some( ( a ) => a.kind === name ) && seen.moves.every( ( a ) => a.props.every( ( x ) => [ 'opacity', 'transform', 'display' ].includes( x ) ) && a.ms <= 200 );
 // run what moves under an element to its end (a machine without a GPU draws too few frames to wait by the clock)
 const finish = ( p, sel ) => p.evaluate( ( sel ) => { for ( const el of document.querySelectorAll( sel ) ) { for ( const a of document.getAnimations() ) if ( el.contains( a.effect?.target ) ) { try { a.finish(); } catch ( e ) { /* endless */ } } void getComputedStyle( el ).opacity; } }, sel );
 
@@ -101,14 +108,12 @@ export const LAYOUT_CHECKS = [
       // ---- menus that are hidden and shown
       const fades = await p.evaluate( () => CSS.supports( 'transition-behavior', 'allow-discrete' ) );
       for ( const [ name, btn, menu ] of [ [ 'Display', '#btn-display', '#display-menu' ], [ 'the languages', '#btn-lang', '#lang-menu' ], [ 'the region picker', '#section-btn', '#section-list' ] ] ) {
-        await click( p, btn );
-        const a = await moving( p, menu ), l0 = await layouts(); await p.waitForTimeout( 220 ); const n = await layouts() - l0; await finish( p, menu );
+        const a = await press( p, btn, menu ), l0 = await layouts(); await p.waitForTimeout( 220 ); const n = await layouts() - l0; await finish( p, menu );
         t.ok( cheap( a, 'animation:pop-in' ) && n <= 1, name + ': comes in by opacity and size alone, without laying the page out again', j( { a, layouts: n } ) );
         const at = await p.evaluate( ( s ) => document.querySelector( s ).style.getPropertyValue( '--pop-o' ), menu );
         t.ok( /^(0|100%) (0|100%)$/.test( at ), name + ': grows from the corner at its button (' + at + ')' );
-        await click( p, btn );
-        const b = await moving( p, menu ), s = await shown( menu );
-        t.ok( s.hidden && ( fades ? s.display !== 'none' && cheap( b, 'transition:opacity' ) : s.display === 'none' ), name + ': closed for the page at once, fading on the screen', j( { b, s } ) );
+        const b = await press( p, btn, menu );
+        t.ok( b.hidden && ( fades ? b.display !== 'none' && cheap( b, 'transition:opacity' ) : b.display === 'none' ), name + ': closed for the page at once, fading on the screen', j( b ) );
         await finish( p, menu ); await p.waitForTimeout( 80 );
         t.ok( ( await shown( menu ) ).display === 'none', name + ': gone after the fade' );
       }
@@ -121,22 +126,21 @@ export const LAYOUT_CHECKS = [
       t.ok( sw.own.length >= 3 && sw.own.every( ( x ) => /^(transform|opacity) (3[0-4]0|[12]\d\d|\d\d)$/.test( x ) ) && ! sw.others, 'the light and dark switch: the knob slides, all colours change in one frame', j( sw ) );
       await finish( p, '#mode-toggle' ); await click( p, '#mode-toggle' ); await finish( p, '#mode-toggle' );
       // ---- the note page: its menu is taken out of the page, a still copy fades
-      const ghosts = () => p.evaluate( () => [ ...document.querySelectorAll( '.pop-out' ) ].map( ( g ) => ( { named: !! g.id || !! g.querySelector( '[id]' ), inert: g.inert, taps: getComputedStyle( g ).pointerEvents } ) ) );
+      const ghosts = () => p.evaluate( () => document.querySelectorAll( '.pop-out' ).length );
       await click( p, '#card-tab-notes' ); await p.waitForSelector( '#note-page-add', { state: 'visible' } );
-      await click( p, '#note-page-add' ); await p.waitForSelector( '#note-bg-menu' );
-      t.ok( cheap( await moving( p, '#note-bg-menu' ), 'animation:pop-in' ), 'the new page menu comes in the same way' );
+      t.ok( cheap( await press( p, '#note-page-add', '#note-bg-menu' ), 'animation:pop-in' ), 'the new page menu comes in the same way' );
       await finish( p, '#note-bg-menu' );
       await p.locator( '.note-bg-row', { hasText: /kẻ dòng|lined/i } ).first().tap(); await p.waitForSelector( '#np-more', { state: 'visible' } ); await p.waitForTimeout( 1200 );
-      await click( p, '#np-more' ); const a = await moving( p, '#np-menu' ); await finish( p, '#np-menu' ); await click( p, '#np-more' );
-      const g = await ghosts(), out = await moving( p, '.pop-out' );
+      const a = await press( p, '#np-more', '#np-menu' ); await finish( p, '#np-menu' );
+      const out = await press( p, '#np-more', '.pop-out' );
       t.ok( cheap( a, 'animation:pop-in' ) && cheap( out, 'animation:pop-out' ), 'the note page\'s menu comes and goes the same way', j( { a, out } ) );
-      t.ok( g.length === 1 && ! g[ 0 ].named && g[ 0 ].inert && g[ 0 ].taps === 'none', 'what fades away takes no tap and has no name', j( g ) );
+      t.ok( !! out && ! out.named && out.inert && out.taps === 'none', 'what fades away takes no tap and has no name', j( out ) );
       await finish( p, '.pop-out' ); for ( let i = 0; i < 6; i ++ ) await click( p, '#np-more' ); await p.waitForTimeout( 500 );
       const left = await p.evaluate( () => ( { menus: document.querySelectorAll( '.np-pop' ).length, open: document.getElementById( 'np-more' ).getAttribute( 'aria-expanded' ) } ) );
-      t.ok( ! left.menus && left.open === 'false' && ! ( await ghosts() ).length, 'six quick taps on its button leave nothing behind', j( left ) );
+      t.ok( ! left.menus && left.open === 'false' && ! await ghosts(), 'six quick taps on its button leave nothing behind', j( left ) );
       await p.emulateMedia( { reducedMotion: 'reduce' } );
-      await click( p, '#np-more' ); const r = await moving( p, '#np-menu' ); await click( p, '#np-more' );
-      t.ok( ! r.length && ! ( await ghosts() ).length, 'with "reduce motion" on, a menu comes and goes at once', j( r ) );
+      const r = await press( p, '#np-more', '#np-menu' ); await click( p, '#np-more' );
+      t.ok( !! r && ! r.moves.length && ! await ghosts(), 'with "reduce motion" on, a menu comes and goes at once', j( r ) );
     },
   },
   {
