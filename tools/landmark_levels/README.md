@@ -9,7 +9,7 @@ They need Python with numpy, scipy, trimesh, embreex, shapely and networkx.
 1. what makes the landmarks: `tools/joint_marks`, `tools/leg_pelvis_view`, `tools/leg_extras`, `tools/shaft_landmarks`, `tools/soft_landmarks` ...
 2. `python3 tools/cartilage/repaint.py` the joint surfaces, from the cartilage that lies on them
 3. `python3 tools/landmark_levels/one_card.py` one place, one card: a landmark whose card went (`content/renames.json`) is taken out of every file
-4. `python3 tools/landmark_levels/shapes.py [--check] [page | module]` the rules (list below)
+4. `python3 tools/landmark_levels/shapes.py [--check] [--afresh] ["page landmark"]` the rules (list below); `--afresh` with one landmark's name after its rule was changed a little
 5. `python3 tools/landmark_levels/levels.py [--check] [page ...]` the medium and the light model after the detailed one
 6. `python3 tools/landmark_levels/order.py [--check]` which of two landmarks on the same ground lies on top, and where the names point
 7. `python3 tools/landmark_levels/choices.py [--check]` practice questions: no wrong choice may lie where the right one lies, or belong to a card that went; then `one_card.py --check`

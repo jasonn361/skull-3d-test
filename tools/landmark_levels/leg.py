@@ -46,6 +46,8 @@ Foot
     sulcus              talar one widens outward.
   long flexor's groove  on the back of the talus and under the shelf of the calcaneus: where the tendon of the flexor hallucis
                         longus lies (GA, RP).
+  fibular trochlea      the ridge on the outer side of the calcaneus, below and in front of the tip of the lateral malleolus,
+                        where the tendons of the two fibularis muscles part (GA, EL).
   fibularis groove      on the underside of the cuboid, where the tendon of the fibularis longus lies (GA, TM).
   tuft of the third toe the end of the head of its last bone, not the whole of it, as on the toes beside it."""
 import os, sys
@@ -289,6 +291,10 @@ def calcaneus_flexor_groove(V, have):
     return V.even(V.closed(V.tidy(m, piece=1e-5), 0.0025) & ~have('middle_talar_facet', 'posterior_talar_facet'), 0.0015), 0.001
 
 
+def fibular_trochlea(V, have):
+    return V.framed('outside', [(-51.1, 42.8), (-49.9, 44.7), (-46, 44.9), (-42.3, 44.2), (-40.8, 43), (-38.6, 38), (-42, 37.7), (-44.2, 37.4), (-46.6, 38), (-49.3, 39.8), (-50.8, 41.3)], None), 0.0008
+
+
 def cuboid_groove(V, have):
     m = V.near(cloud('muscle.fibularis_longus'), LIES) & ~have('calcaneal_articular_surface', 'metatarsal_4_facet', 'metatarsal_5_facet', 'lateral_cuneiform_facet')
     return V.even(V.tidy(m, hole=3e-5, largest=True), 0.003), 0.0015
@@ -307,4 +313,4 @@ RULES = {'femur.body': femur_body, 'femur.anterior_surface': surface('lateral', 
          'tibia.anterior_intercondylar_area': intercondylar(True), 'tibia.posterior_intercondylar_area': intercondylar(False), 'tibia.medial_malleolus': medial_malleolus, 'tibia.malleolar_groove': tibial_malleolar_groove,
          'fibula.head': fibula_head, 'fibula.lateral_malleolus': lateral_malleolus, 'fibula.malleolar_fossa': malleolar_fossa, 'fibula.malleolar_groove': fibular_malleolar_groove, 'joint.inferior_tibiofibular': lower_tibiofibular,
          'patella.base': patella_base, 'talus.head': talus_part('head'), 'talus.neck': talus_part('neck'), 'talus.body': talus_part('body'), 'talus.talar_sulcus': talar_sulcus, 'talus.fhl_groove': talus_flexor_groove,
-         'calcaneus.calcaneal_sulcus': calcaneal_sulcus, 'calcaneus.fhl_groove': calcaneus_flexor_groove, 'cuboid.fibularis_longus_groove': cuboid_groove, 'distal_phalanx_3.tuberosity': toe_tuft}
+         'calcaneus.calcaneal_sulcus': calcaneal_sulcus, 'calcaneus.fhl_groove': calcaneus_flexor_groove, 'calcaneus.fibular_trochlea': fibular_trochlea, 'cuboid.fibularis_longus_groove': cuboid_groove, 'distal_phalanx_3.tuberosity': toe_tuft}
