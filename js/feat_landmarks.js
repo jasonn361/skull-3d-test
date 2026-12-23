@@ -120,6 +120,9 @@ export async function prepareFeature( section, options = {} ) {
   };
 }
 
+// an item over several bones stands clear when this share of what can be seen of it from there is not covered
+const CLEAR = 0.75;
+
 class LandmarkFeature {
   constructor( app, host, data, content ) {
     this.app = app;
@@ -469,7 +472,7 @@ class LandmarkFeature {
     return best ? { id: best.id, parts: new Set( [ ...best.parts, ...( this.byCard.get( cardId ) || [] ).map( ( e ) => e.part ) ] ) } : null;
   }
 
-  // What covers most of an item over several bones goes see-through while it is open: the other layers (nothing spreads
+  // What covers a good part of an item over several bones goes see-through while it is open: the other layers (nothing spreads
   // for such an item, so they do not step back by themselves), and the bones of the other regions (the arm and the ribs
   // lie over the thoracic spine). Nothing is hidden: only the toggles do that.
   uncover( entry, pose ) {
@@ -478,7 +481,7 @@ class LandmarkFeature {
     const layers = shown.filter( ( id ) => viewer._spreadKind( id ) !== kind );
     const beside = region ? shown.filter( ( id ) => viewer._spreadKind( id ) === kind && ! region.parts.has( id ) ) : [];
     const ids = ( this.byCard.get( entry.card.id ) || [] ).map( ( e ) => e.id );
-    const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < 0.5; };
+    const cover = ( parts ) => { const x = this.pins.shareShown( ids, pose, parts.map( ( id ) => viewer.parts.get( id ).mesh ) ); return x !== null && x < CLEAR; };
     const away = [ layers, beside ].filter( cover );
     if ( ! away.length && layers.length && beside.length && cover( layers.concat( beside ) ) ) away.push( layers, beside );
     viewer.setAside( new Set( away.flat() ) );

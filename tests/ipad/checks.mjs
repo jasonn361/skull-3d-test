@@ -3210,7 +3210,7 @@ export const CHECKS = [
           // what covers a curve is see-through, never hidden, and comes back with the second tap and when the card closes
           const during = await gone(); await press(); const again = await gone(); await press(); await page.evaluate( () => window.skullApp.landmarks.clearSelection() );
           const after = await gone();
-          t.ok( during.hidden === 0 && ( during.through > 100 ) === ( sec === ALL && card === CURVES[ 1 ] ) && [ again, after ].every( ( x ) => x.hidden + x.through === 0 ),
+          t.ok( during.hidden === 0 && ( sec !== ALL ? during.through === 0 : during.through > 100 || ! /thoracic|lumbar/.test( card ) ) && [ again, after ].every( ( x ) => x.hidden + x.through === 0 ),
             name( card ) + ': nothing is hidden, and what was see-through comes back', JSON.stringify( [ during, again, after ] ) );
         }
         if ( sec === 'thorax' ) {
