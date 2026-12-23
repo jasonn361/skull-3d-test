@@ -8,6 +8,10 @@
    "type": "origin",
    "a": "muscle.pectoralis_major",
    "b": "manubrium",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
   },
@@ -16,6 +20,10 @@
    "type": "origin",
    "a": "muscle.pectoralis_major",
    "b": "sternum_body",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
   },
@@ -24,8 +32,48 @@
    "type": "origin",
    "a": "muscle.pectoralis_major",
    "b": "set.costal_cartilage.1_6",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
    "depth": "core",
    "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.origin.rib_5",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "rib_5",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.origin.rib_6",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "rib_6",
+   "detail": {
+    "vi": "phần ức sườn",
+    "en": "sternocostal head"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.1"
+  },
+  {
+   "id": "r.muscle.pectoralis_major.origin.muscle.external_oblique",
+   "type": "origin",
+   "a": "muscle.pectoralis_major",
+   "b": "muscle.external_oblique",
+   "detail": {
+    "vi": "phần bụng",
+    "en": "abdominal part"
+   },
+   "depth": "core",
+   "fact": "f.upper_limb_muscles.pectoralis_major.origin.2"
   },
   {
    "id": "r.muscle.pectoralis_minor.origin.set.rib.3_5",

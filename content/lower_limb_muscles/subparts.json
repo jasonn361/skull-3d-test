@@ -1,11 +1,63 @@
 {
  "muscle.gastrocnemius_r": [
-  {"id": "medial_head", "vi": "đầu trong", "en": "medial head", "source_object": "Medial head of gastrocnemius.r"},
-  {"id": "lateral_head", "vi": "đầu ngoài", "en": "lateral head", "source_object": "Lateral head of gastrocnemius.r"}],
+  {
+   "id": "medial_head",
+   "vi": "đầu trong",
+   "en": "medial head",
+   "source_object": "Medial head of gastrocnemius.r",
+   "facts": [
+    "f.gastrocnemius.medial_head.identity"
+   ]
+  },
+  {
+   "id": "lateral_head",
+   "vi": "đầu ngoài",
+   "en": "lateral head",
+   "source_object": "Lateral head of gastrocnemius.r",
+   "facts": [
+    "f.gastrocnemius.lateral_head.identity",
+    "f.gastrocnemius.lateral_head.sesamoid"
+   ]
+  }
+ ],
  "muscle.flexor_hallucis_brevis_r": [
-  {"id": "medial_head", "vi": "đầu trong", "en": "medial head", "source_object": "Medial head of flexor hallucis brevis.r"},
-  {"id": "lateral_head", "vi": "đầu ngoài", "en": "lateral head", "source_object": "Lateral head of flexor hallucis brevis.r"}],
+  {
+   "id": "medial_head",
+   "vi": "đầu trong",
+   "en": "medial head",
+   "source_object": "Medial head of flexor hallucis brevis.r",
+   "facts": [
+    "f.flexor_hallucis_brevis.medial_head.identity"
+   ]
+  },
+  {
+   "id": "lateral_head",
+   "vi": "đầu ngoài",
+   "en": "lateral head",
+   "source_object": "Lateral head of flexor hallucis brevis.r",
+   "facts": [
+    "f.flexor_hallucis_brevis.lateral_head.identity"
+   ]
+  }
+ ],
  "muscle.adductor_hallucis_r": [
-  {"id": "oblique_head", "vi": "đầu chéo", "en": "oblique head", "source_object": "Oblique head of adductor hallucis.r"},
-  {"id": "transverse_head", "vi": "đầu ngang", "en": "transverse head", "source_object": "Transverse head of adductor hallucis.r"}]
+  {
+   "id": "oblique_head",
+   "vi": "đầu chéo",
+   "en": "oblique head",
+   "source_object": "Oblique head of adductor hallucis.r",
+   "facts": [
+    "f.adductor_hallucis.oblique_head.identity"
+   ]
+  },
+  {
+   "id": "transverse_head",
+   "vi": "đầu ngang",
+   "en": "transverse head",
+   "source_object": "Transverse head of adductor hallucis.r",
+   "facts": [
+    "f.adductor_hallucis.transverse_head.identity"
+   ]
+  }
+ ]
 }

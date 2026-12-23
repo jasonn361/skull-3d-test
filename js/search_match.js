@@ -21,14 +21,12 @@
 
 // Tone marks and case left out: NFD, the combining marks removed, and the d with stroke (which has no
 // decomposition) mapped to d by hand.
-export function fold( s ) {
-  return String( s || '' ).normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /[đĐ]/g, 'd' ).toLowerCase();
-}
+export function fold( s ) { return unmarked( String( s || '' ).normalize( 'NFD' ) ); }
+const unmarked = ( nfd ) => nfd.replace( /[\u0300-\u036f]/g, '' ).replace( /[đĐ]/g, 'd' ).toLowerCase();
 
 // folded, and every run of other signs (spaces, hyphens, dashes, brackets, dots) one space
-export function plain( s ) {
-  return fold( s ).replace( /[^a-z0-9]+/g, ' ' ).trim();
-}
+export function plain( s ) { return spaced( fold( s ) ); }
+const spaced = ( folded ) => folded.replace( /[^a-z0-9]+/g, ' ' ).trim();
 
 // the words typed: plain, one entry per word (none: no search)
 export function wordsOf( text ) {
@@ -59,23 +57,33 @@ const BRACKETS = /[([][^)\]]*[)\]]?/g;
 // a name written with Vietnamese marks (a tone or vowel mark, or the d with stroke): its first letters are
 // Vietnamese ones, which no English short form stands for
 const MARKED = /[\u0300-\u036f]|[đĐ]/;
+// a name read: text = plain; out = the same without what stands in brackets ('' without brackets); inits = its first
+// letters; marked. Each name is read once: the two sides of a bone, their landmarks and the other lists share them
+const READ = new Map();
+function read( raw ) {
+  let r = READ.get( raw );
+  if ( r ) return r;
+  const nfd = raw.normalize( 'NFD' ), f = unmarked( nfd ), text = spaced( f ), own = new Set();
+  let out = '';
+  if ( ! /[([]/.test( f ) ) initials( text.split( ' ' ), own );
+  else {
+    out = spaced( f.replace( BRACKETS, ' ' ) );
+    if ( out ) initials( out.split( ' ' ), own );
+    for ( const m of f.match( BRACKETS ) || [] ) { const inner = spaced( m ); if ( inner ) initials( inner.split( ' ' ), own ); }
+  }
+  READ.set( raw, r = { text, out, inits: [ ...own ], marked: MARKED.test( nfd ) } );
+  return r;
+}
 export function record( names, more = [] ) {
   const texts = [], mid = [], inits = new Set(), kept = new Set();
   const take = ( list, inside ) => {
     for ( const raw of list || [] ) {
       if ( typeof raw !== 'string' ) continue;
-      const text = plain( raw );
+      const { text, out, inits: own, marked } = read( raw );
       if ( ! text || texts.includes( text ) ) continue;
       texts.push( text );
       if ( inside ) mid.push( text );
-      const own = new Set(), f = fold( raw );
-      if ( ! /[([]/.test( f ) ) initials( text.split( ' ' ), own );
-      else {
-        const out = plain( f.replace( BRACKETS, ' ' ) );
-        if ( out ) { if ( ! texts.includes( out ) ) texts.push( out ); initials( out.split( ' ' ), own ); }
-        for ( const m of f.match( BRACKETS ) || [] ) { const inner = plain( m ); if ( inner ) initials( inner.split( ' ' ), own ); }
-      }
-      const marked = MARKED.test( raw.normalize( 'NFD' ) );
+      if ( out && ! texts.includes( out ) ) texts.push( out );
       for ( const i of own ) { inits.add( i ); if ( marked ) kept.add( i ); }
     }
   };
@@ -104,7 +112,8 @@ export function shortForms( data ) {
 
 // How well one typed word (plain) fits a record: a FIT value. short: the table of shortForms(), or null.
 // inits: the first letters the word may stand for (all of the record's; fewer for a word that is a short form).
-export function fit( word, rec, short = null, inits = rec?.inits ) {
+// sure: no guesses, so what does not fit is told from three looks at its names (most things, at every letter typed).
+export function fit( word, rec, short = null, inits = rec?.inits, sure = false ) {
   if ( ! word || ! rec || ! rec.hay ) return FIT.NONE;
   const hay = rec.hay;
   if ( rec.texts.includes( word ) ) return FIT.NAME;
@@ -116,7 +125,7 @@ export function fit( word, rec, short = null, inits = rec?.inits ) {
   if ( hay.includes( ' ' + word + ' ' ) ) return FIT.WORD;
   if ( hay.includes( ' ' + word ) ) return FIT.START;
   if ( rec.mid.includes( word ) ) return FIT.INSIDE;
-  if ( word.length < 2 ) return FIT.NONE;
+  if ( sure || word.length < 2 ) return FIT.NONE;
   if ( short && word.length >= 3 ) {
     for ( const [ a, longs ] of short ) if ( a.length > word.length && a.startsWith( word ) && longIn( longs ) ) return FIT.SHORT_START;
   }
@@ -147,8 +156,7 @@ export const leadPlan = ( p ) => ( p?.vi && p.taken.some( Boolean ) ? { ...p, vi
 const NO_LETTERS = [];
 export function fitOf( p, i, rec, sure = false ) {
   // a word that is a short form: first letters of the Vietnamese names alone, and those on the Vietnamese page only
-  const f = fit( p.words[ i ], rec, p.short, ! p.taken[ i ] ? rec?.inits : p.vi ? rec?.kept : NO_LETTERS );
-  return sure && f < FIT.INSIDE ? FIT.NONE : f;
+  return fit( p.words[ i ], rec, p.short, ! p.taken[ i ] ? rec?.inits : p.vi ? rec?.kept : NO_LETTERS, sure );
 }
 
 // How well all the words of a plan fit a record: 0 when any word does not fit, else a number to sort by (the

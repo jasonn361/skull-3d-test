@@ -508,6 +508,11 @@ def write(make, names, made_by):
         bake(B, P, put, level); IX.write_glb(path, j, b, put); P = IX.parts_of(*IX.read_glb(path))
         sizes[level] = {'triangles': int(sum(len(d['indices']) for d in P.values())), 'vertices': int(sum(len(d['POSITION']) for d in P.values())), 'bytes': os.path.getsize(path)}
         print(level, {k: count[f'muscle.{k}_r' if f'muscle.{k}_r' in count else f'muscle.{k}'][level] for k in names}, 'whole file', sizes[level]['triangles'], 'triangles', sizes[level]['bytes'] // 1000, 'kB')
+    noted(count, box, sizes, made_by)
+
+
+def noted(count, box, sizes, made_by):
+    """the new shapes in the manifest: triangles per part and level, the box of the close-up shape, the sizes of the files"""
     mp = os.path.join(DIR, 'manifest.json'); raw = open(mp, encoding='utf-8').read(); man = json.loads(raw); r6 = lambda v: [round(float(x), 6) for x in v]   # noqa: E731
     for p in man['parts']:
         if p['id'] in count:

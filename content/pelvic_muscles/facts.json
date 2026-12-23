@@ -1105,6 +1105,141 @@
     }
    ],
    "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.pubococcygeus.identity",
+   "about": "muscle.levator_ani.muscle.levator_ani.pubococcygeus",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "text": {
+    "vi": "Cơ mu cụt đi từ mặt sau thân xương mu và phần trước cung gân ra sau đến xương cụt.",
+    "en": "Pubococcygeus runs from the back of the body of the pubis and the front of the tendinous arch back to the coccyx."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.puboanalis.identity",
+   "about": "muscle.levator_ani.muscle.levator_ani.puboanalis",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "text": {
+    "vi": "Cơ mu trực tràng đi từ mặt sau thân xương mu ra sau ống hậu môn, nối với cơ bên đối diện thành một quai cơ.",
+    "en": "Puborectalis runs from the back of the body of the pubis to behind the anal canal, where it joins the muscle of the other side in a sling."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tyh-co-mac-co-than"
+    },
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.puboanalis.action",
+   "about": "muscle.levator_ani.muscle.levator_ani.puboanalis",
+   "kind": "relation",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "text": {
+    "vi": "Quai cơ này giữ cho chỗ nối trực tràng với ống hậu môn gập lại, giúp nhịn đại tiện; khi đại tiện cơ giãn ra.",
+    "en": "The sling keeps the bend between the rectum and the anal canal, which helps to hold back the stool; it relaxes during defecation."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.iliococcygeus.identity",
+   "about": "muscle.levator_ani.muscle.levator_ani.iliococcygeus",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "text": {
+    "vi": "Cơ chậu cụt đi từ gai ngồi và phần sau cung gân đến xương cụt và dây chằng hậu môn cụt; cơ này thường mỏng.",
+    "en": "Iliococcygeus runs from the ischial spine and the back of the tendinous arch to the coccyx and the anococcygeal ligament; it is usually thin."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "vtt-bai-giang-giai-phau-2026"
+    },
+    {
+     "ref": "tma-pelvic-floor"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
+  },
+  {
+   "id": "f.levator_ani.tendinous_arch.identity",
+   "about": "muscle.levator_ani.muscle.levator_ani.tendinous_arch",
+   "kind": "identity",
+   "object": {
+    "vi": "cơ nâng hậu môn",
+    "en": "levator ani"
+   },
+   "text": {
+    "vi": "Cung gân là chỗ dày lên của mạc cơ bịt trong, đi từ mặt sau xương mu đến gai ngồi; một phần cơ nâng hậu môn bám vào đây.",
+    "en": "The tendinous arch is a thickened line of the fascia on obturator internus, from the back of the pubis to the ischial spine; part of levator ani arises from it."
+   },
+   "depth": "core",
+   "status": "cross_checked",
+   "sources": [
+    {
+     "ref": "elsevier-tendinous-arch-of-levator-ani"
+    },
+    {
+     "ref": "wp-levator-ani"
+    }
+   ],
+   "neighbours": []
   }
  ],
  "muscles": []
