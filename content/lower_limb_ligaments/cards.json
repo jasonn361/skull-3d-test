@@ -147,7 +147,9 @@
    "type": "ligament",
    "names": {
     "vi": "dây chằng vòng",
-    "vi_alt": [],
+    "vi_alt": [
+     "đai vòng"
+    ],
     "en": "zona orbicularis",
     "vi_draft": false
    },
@@ -328,7 +330,9 @@
    "type": "ligament",
    "names": {
     "vi": "dây chằng bên chày",
-    "vi_alt": [],
+    "vi_alt": [
+     "dây chằng bên trong"
+    ],
     "en": "tibial collateral ligament",
     "vi_draft": false
    },
@@ -374,7 +378,9 @@
    "type": "ligament",
    "names": {
     "vi": "dây chằng bên mác",
-    "vi_alt": [],
+    "vi_alt": [
+     "dây chằng bên ngoài"
+    ],
     "en": "fibular collateral ligament",
     "vi_draft": false
    },
@@ -703,7 +709,9 @@
    "type": "ligament",
    "names": {
     "vi": "dây chằng bánh chè",
-    "vi_alt": [],
+    "vi_alt": [
+     "gân bánh chè"
+    ],
     "en": "patellar ligament",
     "vi_draft": false
    },
@@ -1548,7 +1556,7 @@
      "dây chằng dài ở gan chân"
     ],
     "en": "long plantar ligament",
-    "vi_draft": true
+    "vi_draft": false
    },
    "home": "foot",
    "also": [],

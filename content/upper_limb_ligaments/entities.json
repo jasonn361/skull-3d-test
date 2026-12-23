@@ -604,7 +604,10 @@
    "layer": "ligament",
    "names": {
     "vi": "dây chằng vòng quay",
-    "en": "annular ligament"
+    "en": "annular ligament",
+    "vi_alt": [
+     "dây chằng vòng"
+    ]
    },
    "vi_status": "checked"
   },
@@ -622,7 +625,10 @@
    "layer": "ligament",
    "names": {
     "vi": "dây chằng bên cổ tay trụ",
-    "en": "ulnar collateral ligament of the wrist"
+    "en": "ulnar collateral ligament of the wrist",
+    "vi_alt": [
+     "dây chằng bên trụ cổ tay"
+    ]
    },
    "vi_status": "checked"
   },

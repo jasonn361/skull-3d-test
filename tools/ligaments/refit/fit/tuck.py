@@ -26,7 +26,7 @@ REG = {
     ),
     "skull": (["skull", "vertebral_column"], ["head_muscles", "neck_muscles"], ["larynx_ligaments"]),
 }
-from paths import SOURCE as LIVE, MUSCLES as MUSC, REPO as NEW, ROOM
+from paths import SOURCE as LIVE, MUSCLES as MUSC, REPO as NEW, ROOM, CARTILAGES
 
 SH = NEW + "/tools/ligaments/refit/shapes/%s.npz"
 W_, PATCH, HIDE = 600, 60.0, 0.3
@@ -170,7 +170,7 @@ def below(N, bone):
 
 
 def back(V, N, bone, low):
-    """between its points the face of a part that was pressed down may cut through the bone, or through a deeper part: there its points go back a little. low: the other solids, which did not move"""
+    """between its points the face of a part that was pressed down may cut through the bone, or through a deeper part: there its points go back a little. low: the other solids, which did not move, and the joint cartilage"""
     mv = {k: np.linalg.norm(V[k] - N[k][0], axis=1) for k in N}
     deeper = below(N, bone)
     left = 0
@@ -233,11 +233,12 @@ def tuck(region, lv, joints, rounds=None):
     inb = lambda x: (x[0].max(0) > lo).all() and (x[0].min(0) < hi).all()
     bone = Solid([x for x in Bn.values() if inb(x)])
     cart = Solid([x for x in [*Bn.values(), *K.values()] if inb(x)]) if K else None
+    sheets = load([region + "_joint_cartilages"], lv, CARTILAGES)  # (the joint cartilage as it is: a face that lies over it is not pressed into it, or the cartilage shows through)
     V = {k: x[0].copy() for k, x in N.items()}
     un = {k: x for k, x in load([region + "_ligaments"], lv, NEW).items() if k not in N}  # (parts that were not refitted)
     for it in range(rounds + 1):
         if it:
-            n = back(V, N, bone, {k: x for k, x in {**OL, **un}.items() if inb(x)})
+            n = back(V, N, bone, {k: x for k, x in {**OL, **un, **sheets}.items() if inb(x)})
             print("   points of a face still under the bone or a deeper part:", n)
         o = look({**Bn, **M, **OL, **un, **{k: (V[k], N[k][1]) for k in N}}, kind, Bl)
         print(f"   round {it}:", *tell(o), flush=True)
