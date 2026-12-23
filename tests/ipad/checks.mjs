@@ -3351,6 +3351,121 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-23) with every layer on, the pick after a slide by hand held the page for one to three seconds, and then laid the whole
+    // body out around the place where the new part stood, a few centimetres away from what had been moved (SpreadWorld._frontFrom)
+    id: 'spreadhand', title: 'With every layer on, a part slid by hand stays where it was put, and the next pick opens up around its own part at once', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const r = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( app.spreadReady ) await app.spreadReady;
+        v.renderer.render = () => {}; // (only places and times are read: no pictures drawn)
+        const calm = async () => { for ( let i = 0, n = 0; i < 400 && n < 3; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait ? n + 1 : 0; } };
+        // how long the page is held by one aim of the spread (a plan is worked out in turns, beside it)
+        let held = 0; const aim = v._apartAim;
+        v._apartAim = function ( ...a ) { const t0 = performance.now(); try { return aim.apply( this, a ); } finally { held = Math.max( held, performance.now() - t0 ); } };
+        const at = ( k ) => ( v._ap.to.get( k ) || { toArray: () => [ 0, 0, 0 ] } ).toArray(), apart = ( a, b ) => 1000 * Math.hypot( a[ 0 ] - b[ 0 ], a[ 1 ] - b[ 1 ], a[ 2 ] - b[ 2 ] ), all = () => new Map( [ ...v.parts.keys() ].map( ( k ) => [ k, at( k ) ] ) );
+        const same = ( a, b ) => [ ...a ].filter( ( [ k, x ] ) => apart( x, b.get( k ) ) > 0.01 ).map( ( [ k ] ) => k );
+        const pick = async ( id ) => { v.select( id ); await calm(); };
+        const out = [];
+        for ( const [ A, ...next ] of [ [ 'humerus_r', 'muscle.biceps_brachii_r', 'scapula_r', 'rib_5_r' ], [ 'rib_5_r', 'humerus_r', 'scapula_r' ] ] ) {
+          v.setApart( false, 0 ); v.select( null ); await calm();
+          await pick( A );
+          const o = { A, rail: v.rails.length ? Math.round( 1000 * v.rails[ 0 ].len ) : 0, picks: [] }; out.push( o );
+          if ( ! o.rail ) continue;
+          const plain = all(); // (as its pick laid it out)
+          v.railTo( 0, Math.min( 0.02, v.rails[ 0 ].len ) ); await calm();
+          const slid = at( A ), left = all();
+          for ( const B of next ) {
+            held = 0; await pick( B );
+            const W = v._world(), P = W.planned( B ), b = at( B ), ms = Math.round( held );
+            // (the others stand as the plan around B has them, seen from B; but for the few that made room)
+            const other = [ ...v.parts.keys() ].filter( ( k ) => k !== A && W.parts.has( k ) && apart( at( k ), ( P.to.get( k ) || [ 0, 0, 0 ] ).map( ( x, i ) => x + b[ i ] ) ) > 0.01 );
+            // (it stops short of its place only where it would stand in the part that was slid: 5 mm nearer it does)
+            const off = apart( b, [ 0, 0, 0 ] ), idle = off > 0.01 && ! W.hits( B, b.map( ( x ) => x * Math.max( 0, 1 - 5 / off ) ), A, at( A ) );
+            o.picks.push( { B, ms, moved: + apart( at( A ), slid ).toFixed( 3 ), in: W.hits( B, b, A, at( A ) ), off: Math.round( off ), idle, other: other.length } );
+          }
+          await pick( A );
+          o.back = same( all(), left ).slice( 0, 5 ); o.out = v.railState.i >= 0 && v.railState.t > 0;
+          v.railHome( 0 ); await calm();
+          o.home = same( all(), plain ).slice( 0, 5 );
+          v.setApart( false, 0 ); await calm();
+          o.put = [ ...v._ap.to.keys() ].length;
+        }
+        return out;
+      } );
+      const J = ( x ) => JSON.stringify( x ), picks = r.flatMap( ( o ) => o.picks.map( ( x ) => ( { A: o.A, ...x } ) ) );
+      t.ok( r.every( ( o ) => o.rail >= 6 ), 'the picked parts can be slid by hand (' + r.map( ( o ) => o.A + ' ' + o.rail + ' mm' ).join( ', ' ) + ')', J( r ) );
+      t.ok( picks.length >= 5 && picks.every( ( x ) => x.moved === 0 ), 'a part slid by hand stays where it was put when other parts are picked after it (' + picks.length + ' picks)', J( picks ) );
+      t.ok( picks.every( ( x ) => x.ms <= 150 ), 'such a pick does not hold the page (' + picks.map( ( x ) => x.ms ).join( ', ' ) + ' ms, at most 150)', J( picks ) );
+      t.ok( picks.every( ( x ) => ! x.in && ! x.idle && x.off <= 40 ), 'the part picked then goes to its place, or as near as it is free of the one that was slid (' + picks.map( ( x ) => x.off ).join( ', ' ) + ' mm off)', J( picks ) );
+      t.ok( picks.every( ( x ) => x.other <= 20 ), 'and the others open up around it as after any pick, but for the few that make room (' + picks.map( ( x ) => x.other ).join( ', ' ) + ' parts, at most 20)', J( picks ) );
+      t.ok( r.every( ( o ) => ! o.back.length && o.out ), 'the slid part picked again: its spread is as it was left, the part out on its rail', J( r ) );
+      t.ok( r.every( ( o ) => ! o.home.length ), 'and sent back it stands as if it had never been moved', J( r ) );
+      t.ok( r.every( ( o ) => o.put === 0 ), '"Put back" brings every part home', J( r ) );
+    }
+  },
+  {
+    // (2026-12-23) found by going through the spread the way a person does, step after step in random order: a layer turned on, or "Show
+    // all", with a part picked and spread around, buried that part under what came until the model was turned (the plan was made for the
+    // parts drawn before); and after one slide by hand no later pick's spread followed a turn any more
+    id: 'spreadshow', title: 'With several layers, what is turned on goes aside for the picked part at once, and the spread follows a turn also after a slide by hand', orientations: [ 'portrait' ],
+    query: '?section=mix-skull-vertebral_column-pelvis-thorax-upper_limb-lower_limb--bone-muscle-ligament-nerve-vessel&level=low',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      const r = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        if ( app.spreadReady ) await app.spreadReady;
+        v.renderer.render = () => {}; // (only places are read: no pictures drawn)
+        const calm = async () => { for ( let i = 0, n = 0; i < 400 && n < 4; i ++ ) { await wait( 60 ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT && ! v._apartWait && ! v._focusWait ? n + 1 : 0; } };
+        const at = ( k ) => ( v._ap.to.get( k ) || { toArray: () => [ 0, 0, 0 ] } ).toArray(), pct = ( x ) => Math.round( 100 * x );
+        // how much of the selected part the others hide from where the eye is now, and how much they may
+        // (in squares that fit the part, 1.5 mm for the smallest, as the planner measures: at 3 mm a small ligament's few squares count
+        // as covered by what only stands beside it)
+        const state = () => { const W = v._world(), F = Object.create( W ), sel = v.selected; F.R = { ...W.R, seeCell: Math.min( W.R.seeCell, Math.max( 0.0015, W.parts.get( sel ).R / 14 ) ) }; F._views = new Map();
+          return { sel, covered: pct( F.covered( ...v._coverArgs( v._eyeDir() ) ) ), most: pct( v._coverMost() ), home: ! v._ap.to.has( sel ) }; };
+        const start = async () => { v.setApart( false, 0 ); v.select( null ); v.view( 'home', 0 ); await calm(); };
+        const out = { layer: [], all: [], hand: [] };
+        for ( const [ id, layer ] of [ [ 'femur_r', 'muscle' ], [ 'lig.cricotracheal', 'muscle' ], [ 'muscle.brachialis_r', 'bone' ] ] ) {
+          await start(); v.setLayerOff( layer, true ); await calm();
+          app.pickFromList( id ); await calm();
+          const before = state(); v.setLayerOff( layer, false ); await calm();
+          out.layer.push( { id, layer, before, after: state() } );
+        }
+        for ( const id of [ 'larynx.arytenoid_cartilage_r', 'vertebra_t6' ] ) {
+          await start(); v.setPartsHidden( [ ...v.parts.keys() ].filter( ( k ) => k !== id && v.parts.get( k ).def.layer === 'muscle' ), true ); await calm();
+          app.pickFromList( id ); await calm();
+          const before = state(); v.showAll(); await calm();
+          out.all.push( { id, before, after: state() } );
+        }
+        await start(); app.pickFromList( 'humerus_r' ); await calm();
+        if ( v.rails.length ) v.railTo( 0, Math.min( 0.03, v.rails[ 0 ].len ) );
+        await calm();
+        const put = at( 'humerus_r' );
+        for ( const [ id, dirs ] of [ [ 'rib_5_r', [ 'back', 'front' ] ], [ 'lig.interclavicular_r', [ 'back' ] ] ] ) {
+          app.pickFromList( id ); await calm();
+          for ( const d of dirs ) {
+            v.view( d ); await calm(); await wait( 300 ); await calm();
+            const e = v._ap.eye || v._ap.looked?.eye || [ 0, 0, 0 ], now = v._eyeDir();
+            out.hand.push( { id, view: d, ...state(), eye: e[ 0 ] * now[ 0 ] + e[ 1 ] * now[ 1 ] + e[ 2 ] * now[ 2 ] > 0.99, moved: + ( 1000 * Math.hypot( ...at( 'humerus_r' ).map( ( x, i ) => x - put[ i ] ) ) ).toFixed( 3 ) } );
+          }
+        }
+        out.put = Math.round( 1000 * Math.hypot( ...put ) );
+        await start(); out.back = v._ap.to.size;
+        return out;
+      } );
+      const J = ( x ) => JSON.stringify( x ), free = ( x ) => x.covered <= x.most + 5 && x.home;
+      t.ok( r.layer.every( ( x ) => x.after.sel === x.id && free( x.after ) ), 'a layer turned on: its parts go aside for the picked one (' + r.layer.map( ( x ) => x.id + ' ' + x.after.covered + '% covered, at most ' + x.after.most ).join( ', ' ) + ')', J( r.layer ) );
+      t.ok( r.all.every( ( x ) => x.after.sel === x.id && free( x.after ) ), '"Show all": so do the parts that come back (' + r.all.map( ( x ) => x.id + ' ' + x.after.covered + '%, at most ' + x.after.most ).join( ', ' ) + ')', J( r.all ) );
+      t.ok( r.put >= 6 && r.hand.length === 3 && r.hand.every( ( x ) => x.sel === x.id && x.eye && free( x ) ), 'after a slide by hand (' + r.put + ' mm) a later pick\'s spread follows a turn (' + r.hand.map( ( x ) => x.id + ' from the ' + x.view + ' ' + x.covered + '%, at most ' + x.most ).join( ', ' ) + ')', J( r.hand ) );
+      t.ok( r.hand.every( ( x ) => x.moved === 0 ), 'and what was slid stays where it was put', J( r.hand ) );
+      t.ok( r.back === 0, '"Put back" brings every part home', J( r.back ) );
+    }
+  },
+  {
     // the person (2026-12-18): "Add all joints to everything". Generic: every ready region. Every joint of
     // content/joints.json whose bones are in the view: each of its movements turns the bones past the joint
     // (and only keeps them whole: the joint's own centre stays within the joint), the joint's bone on the

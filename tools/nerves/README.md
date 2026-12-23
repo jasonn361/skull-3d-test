@@ -30,6 +30,9 @@ Rebuild (leg):
     python3 tools/soft_questions/build.py lower_limb_nerves
     python3 tools/layer_check.py
 
+Then, always, tools/follow (its README has the commands): it writes the middle lines, by which the nerves go with the bones
+when a joint moves, into the new models (tools/follow/check.py must end FOLLOW: PASS).
+
 When only the courses change (same parts, names and cards), `build_content.py leg --manifest` instead of the full
 build_content.py writes the manifest alone: the cards have been edited by other tools since they were first written.
 
@@ -39,8 +42,11 @@ leg.py: which Z-Anatomy objects make each part ("Obj", "Obj#0,1" = its lines 0 a
 Arm and trunk: the same steps with REGION=upper_limb / thorax, `build_content.py arm|trunk`, `landmarks.py
 upper_limb_nerves|thorax_nerves`, `soft_questions/build.py upper_limb_nerves|thorax_nerves`.
 - arm: data_arm.py, arm.py, arm_build.py (cords, median roots, musculocutaneous, axillary, ulnar in its groove).
-- trunk: data_trunk.py, trunk.py, trunk_build.py (intercostal I-XI matched to their ribs, subcostal built under
-  rib XII). Both sides are real parts (`_r`/`_l`, one card; left landmarks `<card>@<part>`). Nerve -> rib rows
+- trunk: data_trunk.py, trunk.py, routes_trunk.py (the course: each intercostal nerve in the groove under its rib, between the
+  internal and the innermost intercostals, the lower ones on between internal oblique and transversus abdominis, the subcostal
+  one along rib XII; all measured on this model's ribs and muscles by tools/vessels/wall.py), trunk_build.py (the left side,
+  mirrored). `LAYER=nerve REGION=thorax planes.py <WORK>` checks them, also on which side of each muscle of the wall they run.
+  Rebuild them when the ribs or the muscles of the wall change. Both sides are real parts (`_r`/`_l`, one card; left landmarks `<card>@<part>`). Nerve -> rib rows
   (RELATIONS, "runs_on"); TAILS = the stretch in the abdominal wall (beyond 12 mm from the ribs).
 
 Head and neck (cranial nerves): REGION=head, `build_content.py head`, `landmarks.py head_nerves`

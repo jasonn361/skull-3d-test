@@ -1507,7 +1507,9 @@ export class Viewer {
       if ( show && ! away ) sig = ( Math.imul( sig, 31 ) + at ) | 0;
     }
     // (which parts are drawn changed: a spread of several layers is planned for those, see _world)
-    if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; }
+    // (the spread that is on was made for those that were drawn: at rest it is looked at again, as after a turn, see _turnSoon.
+    // A layer turned on, or "Show all", buried the picked part under what came until the model was turned.)
+    if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; if ( this._layered ) this._ap.eye = null; }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
     this._shownCount = shown;
@@ -2267,18 +2269,25 @@ export class Viewer {
     if ( ! this._apartFollows() || ( turned && ( a.anim || this.tween ) ) ) return;
     const W = this._world( null, a.id ), dir = this._endDir();
     if ( W.eyeOf( dir, a.eye ) === a.eye || ( turned && W.covered( ...this._coverArgs( dir ) ) <= this._coverMost() ) ) return;
-    this._apartAim( a.id, a.anim ? a.anim.ms : this._apartMs( APART_MS ) );
+    this._apartAgain( a.anim ? a.anim.ms : this._apartMs( APART_MS ) );
   }
   // The spread is made again for another view: only around the part selected now (one just picked waits for its outline
-  // frame), or with none selected (apartAround), and while no part was moved by hand.
+  // frame), or with none selected (apartAround), and while no part was moved by hand since it was picked (one layer: at all).
   _apartFollows() {
     const a = this._ap;
-    return !! ( a.on && a.id && ! a.hand && ! a.base && a.plan?.aside && ( ! this.selected || a.id === this.selected ) );
+    return !! ( a.on && a.id && ! a.hand && ( ! a.base || this._layered ) && a.plan?.aside && ( ! this.selected || a.id === this.selected ) );
+  }
+  // ... and is aimed so: what was moved by hand before that part was picked stays where it was put (SpreadWorld._frontFrom)
+  _apartAgain( ms ) {
+    const a = this._ap;
+    if ( a.base ) a.applied.delete( a.id );
+    this._apartAim( a.id, ms, !! a.base );
   }
   // what SpreadWorld.covered asks, for the parts as they stand spread; and how much of the selected part they may cover
   _coverArgs( dir ) {
     const a = this._ap;
-    return [ a.id, dir, new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) ), ( k ) => { const m = this.parts.get( k ).mesh; return ! m || ! m.visible; } ];
+    // (several layers: what is drawn see-through hides nothing, and nothing goes aside for it)
+    return [ a.id, dir, new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) ), ( k ) => { const p = this.parts.get( k ), m = p.mesh; return ! m || ! m.visible || ( p.away && this._layered ); } ];
   }
   _coverMost() { return this._world().R.seeAgain + ( this._ap.plan.over || 0 ); }
 
@@ -2353,7 +2362,7 @@ export class Viewer {
     if ( left > 5 || this._gliding ) { t.timer = setTimeout( () => this._turnDue( t ), left > 5 ? left : 30 ); return; }
     // (the view stands elsewhere than foretold: once more, for where it stands)
     if ( this._world().eyeOf( this._eyeDir(), t.eye ) !== t.eye ) { this._turnSoon(); return; }
-    this._apartAim( t.id, this._apartMs( APART_MS ) );
+    this._apartAgain( this._apartMs( APART_MS ) );
   }
 
   // one step of the animation (in the frame loop); false when it has ended
@@ -2485,13 +2494,15 @@ export class Viewer {
       was.s.forEach( ( x, k ) => p.addScaledVector( was.dirs[ k ], - x ) );
       // (when other parts have come to stand in the place it slid from, that place is no more:
       // the part counts from where it stands, like any part that is off its home)
-      const others = new Map( pos );
+      // (several layers: the others stand elsewhere in a moment, only what was moved by hand stays, see SpreadWorld._frontFrom)
+      const others = new Map( W.R.front > 0 ? [ ...pos ].filter( ( [ k ] ) => a.handAt.has( k ) ) : pos );
       others.delete( id );
       if ( ! W.free( id, p.toArray(), others ) ) { was = null; a.slid.delete( id ); }
       else if ( p.lengthSq() < 1e-18 ) pos.delete( id ); else pos.set( id, p.toArray() );
     }
     const again = a.applied.has( id );
     const r = W.planFrom( id, pos, again, new Set( a.handAt.keys() ) ); // her hand moves stay put
+    if ( W.R.front > 0 && r.fell ) a.applied.clear(); // (laid out anew, without what was laid out before)
     a.applied.add( id );
     a.computeMs = r.ms;
     a.plan = Object.assign( {}, r.base, { rails: r.rails, left: r.left, from: true, fell: r.fell, more: r.rounds } );
