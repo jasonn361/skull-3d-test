@@ -2902,21 +2902,23 @@ export const CHECKS = [
         await t.shot( 'spreadmix-list-' + id.replace( /--.*/, '' ), page );
         await ctx.close();
       }
-      // found by the search in a layer that is off: the layer is added and the part shown from the same angle
-      {
+      // found by the search in a layer that is off: the layer is added and the part shown, from the same angle where it
+      // shows from there (the ligament below the kneecap), else from where it can be seen (the front cruciate one, inside
+      // the knee: the view turns to it)
+      for ( const [ words, want, stays ] of [ [ 'patellar ligament', 'lig.patellar', true ], [ 'acl', 'lig.anterior_cruciate', false ] ] ) {
         const { ctx, page } = await t.open( '?section=mix-pelvis-lower_limb--bone&lang=en' );
         await L.dismissHints( page );
         const dir = () => page.evaluate( async () => { const v = window.skullApp.viewer; let n = 0; for ( let i = 0; i < 200 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 200 ) ); n = ! v._planJob && ! v._turn && ! v._ap.anim && ! v.tween && ! v._offT ? n + 1 : 0; } return v._eyeDir(); } );
         await page.evaluate( () => { const v = window.skullApp.viewer, d = v._direction(); v.flyTo( { theta: d.theta + 0.9, phi: d.phi - 0.2, radius: 1.2, target: v.controls.target.clone() }, 0 ); } );
         const a = await dir();
         await page.evaluate( () => window.skullApp.setPartsOpen( true ) ); await page.waitForTimeout( 700 );
-        await page.fill( '#parts-search', 'acl' );
-        const hit = '#parts-drawer .other-hit[data-id="lig.anterior_cruciate"]';
+        await page.fill( '#parts-search', words );
+        const hit = `#parts-drawer .other-hit[data-id="${ want }"]`;
         await page.waitForSelector( hit, { timeout: 20000 } );
         await Promise.all( [ page.waitForNavigation( { timeout: 60000 } ), page.tap( hit ) ] );
         await page.waitForFunction( () => window.skullApp?.viewer?.level && window.skullApp.viewer.selected, null, { timeout: 120000 } );
         const e = await dir(), turn = Math.round( Math.acos( Math.min( 1, a[ 0 ] * e[ 0 ] + a[ 1 ] * e[ 1 ] + a[ 2 ] * e[ 2 ] ) ) * 180 / Math.PI ), sel = await page.evaluate( () => window.skullApp.viewer.selected );
-        t.ok( /cruciate/.test( sel ) && turn <= 1, 'pelvis + leg, "acl" found in a layer that is off: shown from the angle the view had (' + turn + ' degrees)', sel );
+        t.ok( String( sel ).startsWith( want ) && ( stays ? turn <= 1 : turn >= 30 ), 'pelvis + leg, "' + words + '" found in a layer that is off: ' + ( stays ? 'shown from the angle the view had' : 'it cannot be seen from there, the view turns to it' ) + ' (' + turn + ' degrees)', sel );
         await ctx.close();
       }
       // a real pick, then regions and layers added and taken away while spread
