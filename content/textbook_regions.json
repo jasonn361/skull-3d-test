@@ -594,7 +594,6 @@
     "muscle.pyramidalis",
     "muscle.quadratus_lumborum",
     "muscle.rectus_abdominis",
-    "muscle.rectus_sheath",
     "muscle.subcostales",
     "muscle.transversus_abdominis",
     "muscle.transversus_thoracis"
@@ -744,6 +743,16 @@
     "vein.oblique_of_left_atrium",
     "vein.posterior_of_left_ventricle",
     "vein.small_cardiac"
+   ]
+  },
+  "ear_bones": {
+   "region": "skull",
+   "layer": "bone",
+   "textbook": "VTT chương 6, 6.2.2.2 Tai giữa > 6.2.2.2.3 Chuỗi xương con (trang 144 đến 147); Y Hà Nội bài 15 Tai; TA98 A15.3.02.033 to .052, ossicula auditus",
+   "parts": [
+    "malleus",
+    "incus",
+    "stapes"
    ]
   }
  }

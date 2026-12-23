@@ -4,6 +4,26 @@ import { renderAka, renderLatin } from './content.js';
 
 export const $ = ( id ) => document.getElementById( id );
 
+// A name for a narrow place, as nodes. A word of `long` letters or more can be wider than its place, so it may be
+// divided where it is built from two, after the last "o" with six letters on each side ("metacarpo-phalangeal"; it
+// was cut anywhere). The hyphen is drawn by the style sheet (.soft): what the page says stays the name.
+export function softName( name, long = 18 ) {
+  const out = [];
+  let from = 0;
+  for ( const word of name.matchAll( /\p{L}+/gu ) ) {
+    const first = word[ 0 ].length >= long && word[ 0 ].match( /^.{5,}o(?=.{6,}$)/ );
+    if ( ! first ) continue;
+    const at = word.index + first[ 0 ].length, soft = document.createElement( 'span' );
+    soft.className = 'soft';
+    out.push( name.slice( from, at ), soft );
+    from = at;
+  }
+  return [ ...out, name.slice( from ) ];
+}
+export function writeName( box, name, long ) {
+  if ( box.textContent !== name ) box.replaceChildren( ...softName( name, long ) );
+}
+
 // How far the part card is scrolled. Its body scrolls on a wide screen, the whole sheet on an upright one (css/app.css
 // "the upright sheet, content first"): both are read and set, the one that does not scroll stays at 0. With nothing
 // given the card goes to its top (another part, another tab, a landmark). A place it already has is not set again: that
@@ -11,13 +31,6 @@ export const $ = ( id ) => document.getElementById( id );
 const CARD_SCROLLS = [ 'card', 'card-body' ];
 export const cardScroll = () => CARD_SCROLLS.map( ( id ) => $( id ).scrollTop );
 export const scrollCard = ( to = [ 0, 0 ] ) => CARD_SCROLLS.map( $ ).forEach( ( box, i ) => { if ( box.scrollTop !== to[ i ] ) box.scrollTop = to[ i ]; } );
-// The card at its top, but on the upright sheet, which shows a few lines, with this element of it right under the
-// rows that stay on top.
-export function leadCard( first ) {
-  scrollCard();
-  const sheet = $( 'card' ), tabs = $( 'card-tabs' );
-  if ( first && tabs && getComputedStyle( sheet ).overflowY === 'auto' ) sheet.scrollTop = first.getBoundingClientRect().top - tabs.getBoundingClientRect().bottom;
-}
 
 // Teeth in arch order as seen from the front: right side back-to-front, then left front-to-back.
 function toothRank( fdi ) {
@@ -55,12 +68,18 @@ export function orderedGroups( manifest, { classOrder = [], boneOrder = [] } = {
   return [ ...groups ].filter( ( [ , l ] ) => l.length );
 }
 
-// how many parts are shown (not hidden); every part before the model is there
-export function shownParts( manifest, viewer ) {
-  let n = 0;
-  for ( const p of manifest.parts ) if ( ! viewer?.parts.get( p.id )?.hidden ) n ++;
-  return n;
+// how many parts are shown (not hidden), of how many; every part before the model is there. The parts of a layer
+// that is turned off are in neither number: the parts list leaves them out (js/tree.js); nor is a sac its switch keeps away
+export function partCounts( manifest, viewer ) {
+  let n = 0, total = 0;
+  for ( const p of manifest.parts ) {
+    if ( viewer?.layerOff?.size && viewer.layersOffOf( p.id ).length || viewer?.stowed( p.id ) ) continue;
+    total ++;
+    if ( ! viewer?.parts.get( p.id )?.hidden ) n ++;
+  }
+  return { n, total };
 }
+export const shownParts = ( manifest, viewer ) => partCounts( manifest, viewer ).n;
 
 // The line under the name card's buttons: how to see several parts together, or (when some are
 // hidden) how many are shown and where to add more. Uses the real labels of the buttons.
@@ -71,7 +90,7 @@ const HINT_KEY = 'skull.keepHintVisits';
 let hintSeen = 0, hintVisits = 0;
 export function renderKeepHint( manifest, viewer ) {
   const el = $( 'keep-hint' );
-  const total = manifest.parts.length, n = shownParts( manifest, viewer );
+  const { n, total } = partCounts( manifest, viewer );
   const form = ! el ? 'none' : n >= total ? 'hint' : 'count';
   const changed = form !== keepForm;
   keepForm = form;
@@ -96,11 +115,13 @@ export function renderCard( manifest, part, side = part?.side ) {
   // one language only: the line under the name holds the page language's own other names ("còn gọi: …" / "also called: …")
   renderAka( $( 'card-alt' ), part.id, t( 'aka' ) );
   renderLatin( $( 'card-latin' ), part.id );
+  // (redesign: one quiet line under the name. The group and the side read without their labels,
+  // which a screen reader still gets: the third value marks such a row)
   const facts = [];
-  facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ) ] );
+  facts.push( [ t( 'group' ), nameOf( manifest.classes[ part.class ] ), true ] );
   const sideLabel = side === 'L' ? t( 'side_left' ) : side === 'R' ? t( 'side_right' ) : t( 'side_mid' );
   // (a part with no side at all, such as a layer inside bone, has no side row)
-  if ( side !== 'none' ) facts.push( [ t( 'side' ), sideLabel ] );
+  if ( side !== 'none' ) facts.push( [ t( 'side' ), sideLabel, true ] );
   if ( part.fdi ) {
     facts.push( [ t( 'fdi' ), String( part.fdi ) ] );
     const other = toothNumbers( part.fdi );
@@ -108,10 +129,13 @@ export function renderCard( manifest, part, side = part?.side ) {
   }
   const dl = $( 'card-facts' );
   dl.textContent = '';
-  for ( const [ k, v ] of facts ) {
+  for ( const [ k, v, quiet ] of facts ) {
     const dt = document.createElement( 'dt' ); dt.textContent = k;
+    if ( quiet ) dt.className = 'quiet';
     const dd = document.createElement( 'dd' ); dd.textContent = v;
-    dl.append( dt, dd );
+    // (a pair of its own: a tooth's sign never stands on the next line without its name)
+    const pair = document.createElement( 'div' ); pair.append( dt, dd );
+    dl.append( pair );
   }
   // the memory tip is drawn by the section card (js/tips_view.js); #card-tip only keeps the bulb
   $( 'card-tip' ).hidden = true;
@@ -191,6 +215,27 @@ export function refreshNotice() {
   const n = $( 'notice' );
   if ( ! noticeNow || n.hidden ) return;
   noticeDraw( n, noticeNow.text, noticeNow.action );
+}
+
+// (redesign) A menu or popup that is taken off the page leaves with a short fade (css/app.css .pop-out) instead
+// of vanishing. From this call on it is no part of the page's logic: its ids are gone, it takes no touch, no
+// focus and no reader, and it stands where it stood (its box is pinned, in case a rule by id placed it). Off
+// for prefers-reduced-motion, in the self-test and while the page is hidden: then it is removed at once.
+const still = () => { try { return document.hidden || matchMedia( '(prefers-reduced-motion: reduce)' ).matches || new URLSearchParams( location.search ).get( 'selftest' ) === '1'; } catch ( e ) { return true; } };
+export function leave( el ) {
+  if ( ! el || ! el.isConnected ) return;
+  if ( still() || ! el.offsetWidth ) { el.remove(); return; }
+  const st = el.style;
+  Object.assign( st, { left: el.offsetLeft + 'px', top: el.offsetTop + 'px', width: el.offsetWidth + 'px', height: el.offsetHeight + 'px', right: 'auto', bottom: 'auto', margin: '0', maxWidth: 'none', maxHeight: 'none', boxSizing: 'border-box' } );
+  el.removeAttribute( 'id' );
+  for ( const n of el.querySelectorAll( '[id]' ) ) n.removeAttribute( 'id' );
+  el.setAttribute( 'aria-hidden', 'true' );
+  el.inert = true;
+  el.classList.add( 'pop-out' );
+  let gone = false;
+  const done = () => { if ( ! gone ) { gone = true; el.remove(); } };
+  el.addEventListener( 'animationend', ( e ) => { if ( e.target === el ) done(); } );
+  setTimeout( done, 240 );
 }
 
 export function setPressed( groupId, attr, value ) {

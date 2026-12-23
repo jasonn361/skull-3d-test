@@ -24,8 +24,8 @@ PRIMARY = {
     # (the pectoralis major and the latissimus dorsi have Plays of their own: tools/motions/shoulder.py, run after this)
     'pectoralis_minor': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước', 'draws the scapula forward'),
     'serratus_anterior': (r'^sternoclavicular_protraction', 'kéo xương vai ra trước, áp vào thành ngực', 'draws the scapula forward against the chest wall'),
-    'teres_major': (r'^glenohumeral_adduction', 'khép cánh tay', 'adducts the arm'),
-    'coracobrachialis': (r'^glenohumeral_flexion', 'gấp cánh tay', 'flexes the arm'),
+    # (the one movement both the VTT book, p. 84, and a second source name)
+    'coracobrachialis': (r'^glenohumeral_adduction', 'khép cánh tay', 'adducts the arm'),
     # (the person, 2026-12-22: the movement a muscle is best known for, not the one a textbook lists first)
     'biceps_brachii': (r'^elbow_flexion', 'gấp cẳng tay', 'flexes the forearm'),
     'flexor_carpi_radialis': (r'^radiocarpal_flexion', 'gấp bàn tay ở cổ tay', 'flexes the hand at the wrist'),
@@ -59,10 +59,7 @@ PRIMARY = {
 # pressed the sesamoid bones (0.6 mm; they glide in life); four fifths stays clear
 # the splenius turns the head and neck: at the full turn the facets of C6 slid 1.9 mm into C7 (the joint's cartilage
 # and capsule give in life, rigid meshes here); three quarters stays within the joint check
-# the rhomboids pull the shoulder back: past about 7 of the 20 degrees the clavicle's middle met the first two ribs
-# (the space between clavicle and first rib closes as the shoulders are braced back in life too: the costoclavicular
-# or "military brace" test, Wikipedia "Thoracic outlet syndrome"); a third stays clear
-SCALE = {'rhomboid_major': 0.35, 'rhomboid_minor': 0.35, 'abductor_hallucis': 0.8, 'splenius_capitis': 0.75, 'splenius_cervicis': 0.75, 'digastric': 0.8, 'external_intercostals': 0.9, 'subclavius': 0.5, 'adductor_hallucis': 0.75, 'flexor_hallucis_brevis': 0.7, 'flexor_hallucis_longus': 0.7}
+SCALE = {'abductor_hallucis': 0.8, 'splenius_capitis': 0.75, 'splenius_cervicis': 0.75, 'digastric': 0.8, 'external_intercostals': 0.9, 'subclavius': 0.5, 'adductor_hallucis': 0.75, 'flexor_hallucis_brevis': 0.7, 'flexor_hallucis_longus': 0.7}
 
 
 def run():

@@ -24,6 +24,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geom import (ROOT, X, Y, Z, V, parts, landmark, has_landmark, mark_points, centre, centroid, unit, pca, long_axis,  # noqa: E402
                   sphere_fit, circle_axis_point, contact, head_of, read, normals_meet)
+import kneecap
 from ranges import RANGES, SOURCES, agreed  # noqa: E402
 
 UP, DOWN, FRONT, BACK = Y, -Y, Z, -Z
@@ -70,7 +71,7 @@ for n, carpal in ((1, 'trapezium'), (2, 'trapezoid'), (3, 'capitate'), (4, 'hama
         hang(f'proximal_phalanx_hand_{n}_r', f'middle_phalanx_hand_{n}_r'); hang(f'middle_phalanx_hand_{n}_r', f'distal_phalanx_hand_{n}_r')
     else:
         hang('proximal_phalanx_hand_1_r', 'distal_phalanx_hand_1_r')
-hang('hip_bone_r', 'femur_r'); hang('femur_r', 'tibia_r'); hang('tibia_r', 'fibula_r', 'patella_r', 'talus_r')
+hang('hip_bone_r', 'femur_r'); hang('femur_r', 'tibia_r', 'patella_r'); hang('tibia_r', 'fibula_r', 'talus_r')   # (the kneecap glides on the femur: kneecap.py)
 hang('talus_r', 'calcaneus_r', 'navicular_r'); hang('calcaneus_r', 'cuboid_r')
 hang('navicular_r', 'medial_cuneiform_r', 'intermediate_cuneiform_r', 'lateral_cuneiform_r')
 for n, tarsal in ((1, 'medial_cuneiform'), (2, 'intermediate_cuneiform'), (3, 'lateral_cuneiform'), (4, 'cuboid'), (5, 'cuboid')):
@@ -251,6 +252,15 @@ def lower_limb():
     joint('knee_r', 'joint.knee', 'bicondylar', ['femur_r', 'tibia_r', 'patella_r'], ['tibia_r'], knee, kn_m - kn_l, ankle - knee, band=0.035)
     pair('knee_r', 'flexion', 'extension', 'ml', BACK, 80, 0, 'gấp cẳng chân', 'knee flexion', 'duỗi cẳng chân', 'knee extension',
          'knee_flexion', 'knee_extension', test=ankle, rest_b=70)
+    # the kneecap glides round the end of the femur, held to the shin by its ligament (kneecap.py; as one piece with the shin
+    # it hung 14 mm off the femur): it goes along whenever the knee bends or straightens, and has no button of its own
+    for way, of, vi in (('down', 'flexion', 'xuống'), ('up', 'extension', 'lên')):
+        k = MOTIONS['knee_' + of]
+        MOTIONS['knee_patella_' + way] = {
+            'joint': 'knee_r', 'axis': k['axis'], 'pivot': r5(kneecap.centre()), 'moving': ['patella_r'],
+            'from': round(k['from'] * kneecap.SHARE, 2), 'to': round(k['to'] * kneecap.SHARE, 2), 'kind': 'follow',
+            'name': {'vi': 'xương bánh chè trượt ' + vi + ' trên xương đùi', 'en': 'the patella gliding ' + way + ' on the femur'}}
+        k['with'] = ['knee_patella_' + way]
     # turning of the leg on the bent knee: about the tibia's length, through the intercondylar eminence
     emin = L('tibia.intercondylar_eminence')
     pair('knee_r', 'lateral_rotation', 'medial_rotation', 'long', LAT, 20, 10, 'xoay ngoài cẳng chân (khi gối gấp)',
@@ -505,8 +515,13 @@ def upper_limb():
     pair('elbow_r', 'flexion', 'extension', 'ml', FRONT, 120, 0, 'gấp cẳng tay', 'flexion of the forearm', 'duỗi cẳng tay', 'extension of the forearm',
          'elbow_flexion', 'elbow_extension', test=wrist, rest_b=80)
 
-    # --- the forearm: the radius turns about the line from the middle of its head to the head of the ulna
-    rh = mark_points('radius.articular_facet_of_head', 'radius_r').mean(0)
+    # --- the forearm: the radius turns about the line from the middle of its head to the head of the ulna (PMC4165238: through
+    # the centre of the radial head and the fovea of the ulna's head; DOI 10.12968/hmed.2014.75.2.72: "about a line between the
+    # radial head and the ulnar head"). The head's middle = that of its round rim (2026-12-22, the ligament thread: the plain mean of
+    # the painted points lay 3.9 mm to one side, and the head swung 5 mm out of its ring instead of turning on the spot)
+    head = mark_points('radius.head', 'radius_r'); rh = head.mean(0)
+    for _ in range(4):
+        rh = circle_axis_point(head, ulna_head - rh, rh)
     joint('radioulnar_r', 'joint.proximal_radioulnar', 'pivot', ['radius_r', 'ulna_r'], ['radius_r'], rh, tc - cap, ulna_head - rh, band=0.03,
           names=('khớp quay – trụ gần và xa', 'proximal and distal radio-ulnar joints'),
           note='the proximal and the distal radio-ulnar joint turn together, about one line (cards joint.proximal_radioulnar and joint.distal_radioulnar)')

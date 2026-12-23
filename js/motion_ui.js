@@ -1,10 +1,11 @@
-// The muscle motion on a muscle's card (soft tissue, 2026-12-17): a Play button and a slider under the
-// card's text. Play runs the action once there and back (rest -> full -> rest) on the model itself;
-// the slider holds it at any point. Selecting another part, closing the card or changing the level
-// puts everything back at rest. Data: the section's motions file (registry "motions").
+// The muscle motion on a muscle's card (soft tissue, 2026-12-17): a Play button and a slider, first on the
+// card's overview (redesign: under the text they were out of sight on most screens). Play runs the action once
+// there and back (rest -> full -> rest) on the model itself; the slider holds it at any point. Selecting another
+// part, closing the card or changing the level puts everything back at rest. Data: the section's motions file
+// (registry "motions").
 import { MuscleMotion, SHORT_COLOUR, LONG_COLOUR } from './muscle_motion.js';
 import { MuscleDrape } from './muscle_drape.js';
-import { playView } from './play_view.js';
+import { playView, ownSide, throughNow } from './play_view.js';
 import { getLang, t } from './i18n.js';
 import * as THREE from 'three';
 
@@ -18,8 +19,19 @@ function element( tag, className, text ) {
   return node;
 }
 
-// the camera on Play: turned this far from the joint's axis towards the muscle; the right leg's outer side
-const TURN = THREE.MathUtils.degToRad( 45 ), LATERAL = new THREE.Vector3( -1, 0, 0 );
+// The Play button: a triangle and "Play", or two bars and "Pause" while it runs. Both words stand in it, one of them
+// not visible (nor read out), so its width and the slider beside it stay as they are.
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path class="at-rest" d="M7.5 4.6v14.8a1 1 0 0 0 1.52.85l12-7.4a1 1 0 0 0 0-1.7l-12-7.4a1 1 0 0 0-1.52.85z"/><path class="at-play" d="M6.5 4.5h3.8v15H6.5zM13.7 4.5h3.8v15h-3.8z"/></svg>';
+function playButton() {
+  const play = element( 'button', 'motion-play' ), words = element( 'span', 'motion-play-words' );
+  play.type = 'button';
+  play.id = 'motion-play';
+  play.innerHTML = PLAY_ICON;
+  words.append( element( 'span', 'at-rest', t( 'motion_play' ) ), element( 'span', 'at-play', t( 'motion_pause' ) ) );
+  play.append( words );
+  return play;
+}
+const showPlaying = ( play, on ) => play?.classList.toggle( 'playing', on );
 
 export function mountMotion( viewer, card, url ) {
   let data = null, motion = null, raf = 0, row = null;
@@ -62,13 +74,41 @@ export function mountMotion( viewer, card, url ) {
     return d;
   };
 
+  // (2026-12-22) the painted landmarks of the muscle that acts step back while its card shows it at work, so it turns red
+  // (js/feat_landmarks.js; the setting "Show on model" stays as it is)
+  const tell = () => { viewer.motionShown = !! motion && opts.highlight; viewer.emit( 'motion', { on: viewer.motionShown } ); };
+
+  // What hides a deep muscle goes see-through while its Play runs (js/play_view.js); never what works with it, what is
+  // stretched, what it pulls along, a bone it is fastened to (data.fastened: tools/motions/attached.py) or a tendon.
+  let under = null; // { ids, aux, solid, eye: where the eye stood at the last look, at }
+  // the model was turned by hand: what lies in front now (at most twice a second, after 12 degrees)
+  const lookAgain = ( now = performance.now() ) => {
+    if ( ! under || ! motion || viewer.tween || now - under.at < 500 ) return;
+    const eye = viewer._eyeDir();
+    if ( eye[ 0 ] * under.eye[ 0 ] + eye[ 1 ] * under.eye[ 1 ] + eye[ 2 ] * under.eye[ 2 ] > 0.978 ) return;
+    under.eye = eye; under.at = now;
+    viewer.setSeeThrough( throughNow( viewer, under.ids, under.aux, under.solid ) );
+  };
+  viewer.controls?.addEventListener?.( 'end', () => { if ( under ) setTimeout( lookAgain, 520 ); } );
+
   const stop = () => {
     if ( raf ) cancelAnimationFrame( raf );
     raf = 0;
+    const was = motion;
     if ( motion ) motion.stop();
-    motion = null;
+    motion = under = null;
+    viewer.setSeeThrough?.( null );
+    if ( was ) tell();
   };
   viewer.on( 'select', stop );
+  // (redesign) the model is covered (the Study page): a playing animation stands still where it is, as after a
+  // tap on Pause, instead of running on behind the page
+  const pause = () => {
+    if ( ! raf ) return;
+    cancelAnimationFrame( raf );
+    raf = 0;
+    showPlaying( document.getElementById( 'motion-play' ), false );
+  };
   // a group's card opened or closed: whatever played goes back to rest
   for ( const name of [ 'openGroup', 'closeGroup' ] ) {
     const own = card[ name ].bind( card );
@@ -82,11 +122,12 @@ export function mountMotion( viewer, card, url ) {
   const start = ( key, ids, glide = false ) => {
     if ( ! motion || motion.id !== key ) {
       stop();
-      motion = new MuscleMotion( viewer, data, ids );
+      motion = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
       motion.id = key;
       Object.assign( motion, opts );
       const m = motion, d = drapeOf( ids );
       if ( d ) { m.drape = d.it; if ( ! d.it ) d.ready.then( () => { if ( d.it && motion === m ) { m.drape = d.it; if ( m.plan.size ) m.set( m.t ); } } ); }
+      tell();
     }
     // the spread would move the parts the motion turns: every part home first
     // (a spread still waiting for its preparation would start mid-motion; the card's button reads its state again)
@@ -96,43 +137,31 @@ export function mountMotion( viewer, card, url ) {
     if ( viewer.apart?.on ) viewer.setApart( false, glide ? undefined : 0 );
     // (a whole that a row of the Relations tab lit, the iliopsoas: the bones it moves are drawn in full again)
     viewer.setLit?.( null );
-    // (person, 2026-12-18) on Play the view turns to the side where the muscle is: looking along the joint's
-    // axis (the movement is seen flat on), turned 45 degrees towards the acting muscles, framing the joint and
-    // the part that moves
+    // (person, 2026-12-18) on Play the view turns to the side where the muscle is, when it cannot be seen from here
     if ( ! motion.framed ) {
       motion.framed = true;
-      const m0 = motion.motions[ 0 ], f = m0?.frame, j = m0 && data.joints[ m0.joint ];
-      if ( f && j ) {
-        const W = viewer.root.matrixWorld;
-        let radius = f.radius * 1.25; // (a little wider: the muscle belly and the joint both in view)
-        const target = new THREE.Vector3( ...f.target );
-        const a = new THREE.Vector3( ...( m0.axis || j.axis ) ).normalize(), pivot = new THREE.Vector3( ...j.pivot );
-        const centre = new THREE.Vector3(); let n = 0;
-        for ( const id of ids ) { const c = viewer.parts.get( id )?.def.center; if ( c ) { centre.add( new THREE.Vector3( ...c ) ); n ++; } }
-        const dir = new THREE.Vector3();
-        // (2026-12-22) a Play put together from several turns (tools/motions/shoulder.py) says itself where it is seen best
-        // from, and its picture holds the whole movement (the arm overhead)
-        let points = null;
-        if ( f.from ) { dir.fromArray( f.from ).normalize(); points = motion.extent(); }
-        else if ( n ) {
-          const mid = centre.divideScalar( n ).clone(), off = centre.sub( pivot ), along = off.dot( a );
-          // the side of the axis the muscle lies on; near the middle: the outer side (the usual side view)
-          const side = Math.abs( along ) > 0.005 ? Math.sign( along ) : Math.sign( a.dot( LATERAL ) ) || 1;
-          // turned towards the front or back side the muscle lies on (the up-down part of the offset only runs
-          // along the limb, so it is left out); the joint and the muscle's middle both in the frame
-          const perp = off.clone().addScaledVector( a, - along ); perp.y = 0; perp.addScaledVector( a, - perp.dot( a ) );
-          target.lerp( mid.add( pivot ).multiplyScalar( 0.5 ), 0.7 );
-          radius = Math.max( radius, off.length() * 3.2 );
-          dir.copy( a ).multiplyScalar( side * Math.cos( TURN ) );
-          if ( perp.lengthSq() > 1e-8 ) dir.addScaledVector( perp.normalize(), Math.sin( TURN ) );
-        }
-        radius *= W.getMaxScaleOnAxis(); target.applyMatrix4( W );
-        // (only when the muscle is hidden from where one looks: js/play_view.js)
-        const aux = new Set();
-        for ( const m of motion.motions ) for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...( m.moving || data.joints[ m.joint ]?.moving || [] ), ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
-        // (moved: the view stays on the joint, not glided back onto the muscle)
-        if ( dir.lengthSq() > 1e-8 && playView( viewer, ids, { dir: dir.transformDirection( W ), radius, target, points }, aux ) !== 'kept' ) viewer._pivotHold = viewer.selected;
+      // what the picture has to hold: the muscle, and all the places the movement takes the bones to. A small movement that
+      // turns no joint (the face's, the throat's) is come nearer to
+      const first = motion.motions[ 0 ], aux = new Set(), keep = new Set( motion.acting ), to = { ...motion.extent(), closer: ! first };
+      for ( const m of motion.motions ) {
+        const moving = motion.moving( m );
+        for ( const b of moving ) keep.add( b );
+        for ( const b of [ ...( data.joints[ m.joint ]?.bones || [] ), ...moving, ...( m.rests_on || [] ) ] ) { const q = viewer.parts.get( b ); if ( q?.aux ) aux.add( q.aux ); }
       }
+      // the side it is seen from, should it have to be turned to: the one its data names (tools/motions/known.py; a Play put
+      // together from several turns; the belly wall: from behind one would look at its inside; with a fourth number, whatever
+      // hides the muscle there), else where the least lies in front of the muscle
+      const play = data.plays?.[ key ], from = play?.from || data.seen_from?.[ play?.like || key ] || [ ...motion.motions, ...motion.contracts ].find( ( m ) => m.frame?.from )?.frame.from;
+      const axis = first && new THREE.Vector3( ...( first.axis || data.joints[ first.joint ].axis ) ).normalize();
+      to.must = from?.[ 3 ];
+      const acting = [ ...motion.acting ], solid = new Set( [ ...keep, ...motion.affected, ...acting.flatMap( ( id ) => data.fastened?.[ id ] || [] ) ] ), named = from && new THREE.Vector3( ...from.slice( 0, 3 ) ).normalize();
+      to.dir = named && from[ 3 ] !== undefined ? named : ownSide( viewer, acting, { aux, axis, way: to.way, keep, solid, from: named } );
+      // (it turns only when the muscle is hidden from where one looks: js/play_view.js)
+      const seen = viewer.motionView = playView( viewer, acting, to, aux, keep, solid ); // (motionView: for the tests)
+      // (moved: the view stays on the joint, not glided back onto the muscle)
+      if ( seen.did !== 'kept' ) viewer._pivotHold = viewer.selected;
+      under = seen.deep || seen.through.size ? { ids: acting, aux, solid, eye: viewer._eyeDir(), at: performance.now() } : null;
+      viewer.setSeeThrough( seen.through );
     }
     return motion;
   };
@@ -141,14 +170,15 @@ export function mountMotion( viewer, card, url ) {
   card.motionRow = ( part, box ) => {
     if ( data?.muscles?.[ part.id ]?.length ) row_( part.id, [ part.id ], box );
   };
-  // a group's card (the hamstrings, the quadriceps...): its members together, in the action most of them have
+  // a group's card (the hamstrings, the quadriceps...): the movement most of its muscles share (tools/motions/groups.py);
+  // no movement in common, no Play
   card.motionGroupRow = ( groupId, box ) => {
-    const ids = ( data?.groups?.[ groupId ] || [] ).filter( ( id ) => viewer.parts.has( id ) );
+    const ids = ( data?.plays?.[ groupId ]?.acting || [] ).filter( ( id ) => viewer.parts.has( id ) );
     if ( ids.length ) row_( groupId, ids, box );
   };
 
   const row_ = ( key, ids, box ) => {
-    const probe = new MuscleMotion( viewer, data, ids );
+    const probe = new MuscleMotion( viewer, data, ids, data.plays?.[ key ] );
     if ( ! probe.ok ) return;
     drapeOf( ids );
     const acts = [ ...probe.motions, ...probe.contracts ].map( ( m ) => m.id );
@@ -156,25 +186,27 @@ export function mountMotion( viewer, card, url ) {
     row = element( 'div', 'motion-row' );
     row.id = 'motion-row';
     // (a muscle's own label, when its file gives one: "nghiêng thân sang phải", not every segment's joint)
-    const own = data.labels?.[ key ]?.[ lang ] || ( ids.length === 1 && data.labels?.[ ids[ 0 ] ]?.[ lang ] );
+    const own = data.labels?.[ key ]?.[ lang ] || data.labels?.[ data.plays?.[ key ]?.like || key ]?.[ lang ];
     const names = own ? [ own ] : [ ...new Set( acts.map( ( a ) => data.motions[ a ]?.name?.[ lang ] ).filter( Boolean ) ) ];
     const label = element( 'span', 'motion-name', t( 'motion_label' ) + ': ' + names.join( ', ' ) );
-    const play = element( 'button', 'motion-play', t( 'motion_play' ) );
-    play.type = 'button';
-    play.id = 'motion-play';
+    const play = playButton();
+    showPlaying( play, !! raf && motion?.id === key );
     const range = element( 'input', 'motion-range' );
     Object.assign( range, { type: 'range', min: '0', max: '1', step: '0.01', value: String( motion?.id === key ? motion.t : 0 ) } );
     range.id = 'motion-range';
     range.setAttribute( 'aria-label', t( 'motion_scrub' ) );
+    // (the card written again while it plays, with the texts that arrived: the new slider follows)
+    const bar = () => ( range.isConnected ? range : document.getElementById( 'motion-range' ) || range );
     play.addEventListener( 'click', () => {
       if ( ! raf && motion?.id === key ) motion.framed = false; // (each Play turns the view to the muscle again)
       const fresh = motion?.id !== key;
       const m = start( key, ids, ! raf );
       // (2026-12-22) a Play that starts away from rest (the arm overhead) goes there first, not in one jump
-      if ( fresh && m.motions.some( ( x ) => x.from ) ) m.lead = 0;
+      if ( fresh && [ ...m.motions, ...m.contracts ].some( ( x ) => x.from ) ) m.lead = 0;
       let led = null;
-      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); return; }
-      play.textContent = t( 'motion_pause' );
+      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; showPlaying( play, false ); return; }
+      showPlaying( play, true );
+      more.hidden = false;
       let t0 = performance.now() - Math.acos( 1 - 2 * Math.min( 1, Math.max( 0, m.t ) ) ) / ( 2 * Math.PI ) * PERIOD_MS;
       let wait = !! viewer._ap?.anim;
       const step = ( now ) => {
@@ -188,25 +220,27 @@ export function mountMotion( viewer, card, url ) {
           const q = Math.min( 1, ( now - led ) / LEAD_MS );
           m.lead = q * q * ( 3 - 2 * q );
           m.set( 0 );
-          range.value = '0'; t0 = now;
+          bar().value = '0'; t0 = now;
           raf = requestAnimationFrame( step );
           return;
         }
         const k = ( ( now - t0 ) % PERIOD_MS ) / PERIOD_MS;
         const u = 0.5 - 0.5 * Math.cos( 2 * Math.PI * k ); // rest -> full -> rest, eased
         m.set( u );
-        range.value = String( u );
+        lookAgain( now );
+        bar().value = String( u );
         raf = requestAnimationFrame( step );
       };
       raf = requestAnimationFrame( step );
     } );
     range.addEventListener( 'input', () => {
-      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; play.textContent = t( 'motion_play' ); }
+      if ( raf ) { cancelAnimationFrame( raf ); raf = 0; showPlaying( play, false ); }
       const m = start( key, ids );
+      more.hidden = false;
       m.lead = 1;
       m.set( + range.value );
     } );
-    const controls = element( 'div', 'motion-controls' );
+    const controls = element( 'div', 'motion-controls' ), more = element( 'div', 'motion-more' );
     controls.append( play, range );
     // the switches: colour the affected muscles; show only them (with the bones)
     const toggle = ( key, word ) => {
@@ -218,7 +252,8 @@ export function mountMotion( viewer, card, url ) {
       input.addEventListener( 'change', () => {
         opts[ key ] = input.checked;
         if ( key === 'only' && input.checked && ! motion ) start( key, ids ).set( + range.value );
-        if ( motion ) { Object.assign( motion, opts ); motion.look(); }
+        if ( motion ) { Object.assign( motion, opts ); motion.look(); if ( under ) viewer.setSeeThrough( throughNow( viewer, under.ids, under.aux, under.solid ) ); }
+        tell();
       } );
       box.append( input, element( 'span', null, t( word ) ) );
       return box;
@@ -236,8 +271,11 @@ export function mountMotion( viewer, card, url ) {
     const role = ids.length === 1 && roleOf( ids[ 0 ] );
     const why = role?.[ lang ] ? element( 'span', 'motion-why', t( 'motion_why' ) + ': ' + role[ lang ] ) : null;
     if ( why ) why.id = 'motion-why';
-    row.append( ...( why ? [ label, why ] : [ label ] ), controls, switches, legend );
-    box.append( row );
+    // the switches and what the colours mean: once the muscle has moved
+    more.append( switches, legend );
+    more.hidden = motion?.id !== key;
+    row.append( label, controls, ...( why ? [ why ] : [] ), more );
+    box.prepend( row );
   };
-  return { stop };
+  return { stop, pause };
 }

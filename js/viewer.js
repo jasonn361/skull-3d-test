@@ -6,10 +6,13 @@ import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-
 import { buildTrees, treeWorkerState } from './tree_worker.js'; // brief 07: the pick trees in a worker
 import { SpreadWorld, buildSolid, solidFromRuns } from './spread.js';
 import { SKULL, POLE, packedName } from './sections.js';
+import { openSide } from './side.js'; // the side a picked part is looked at from
 import { fetchRetry } from './net.js';
+import { takeShares, mirrorShares } from './follow_shares.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
-import { shared, makeCelMaterial, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
+import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
+import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
 // brief 07: models packed with EXT_meshopt_compression (tools/meshopt_pack.py: lossless codecs, positions and
 // normals kept as float32 to 0.00001) need three's meshopt decoder; it is fetched only when a model needs it.
@@ -18,6 +21,10 @@ let meshoptDecoder = null;
 
 // the glide after a flick (see the controls' 'end'): speeds in screen px per ms, times in ms
 const GLIDE = { tau: 260, tauZoom: 200, start: 0.25, stop: 0.02, max: 4, lastMs: 60, windowMs: 100, minTravel: 12 };
+// the end of a turn (_land): of what the damping still holds (it falls by 14 % per frame at 60 a second) the last LAND_PX
+// on screen are covered in LAND_MS, twice the damping's own time: a move that slows evenly from the same speed takes that
+// long for the same way, and then it stands. Under SEEN_PX a move is not seen.
+const LAND_PX = 8, LAND_MS = 2 * 16.7 / - Math.log( 0.86 ), SEEN_PX = 0.5;
 const MESHOPT_URL = new URL( '../vendor/three/addons/libs/meshopt_' + ( new URLSearchParams( location.search ).get( 'models' ) === 'broken' ? 'missing' : 'decoder' ) + '.module.js', import.meta.url ).href; // ?models=broken: a missing file, to test the fallback
 function glbNeedsMeshopt( buffer ) {
   try {
@@ -81,19 +88,39 @@ const SOFT_SPREAD = 3;
 // (person, 2026-12-17) a layer that is on is never hidden by a pick: while a part of another layer is picked,
 // spread or shown on its own, it is drawn faded (see-through, its colour kept), so only the layer toggles hide it
 const FADE_ALPHA = 0.08;
+// (the red of a muscle that hides one that plays: see setSeeThrough)
+const FRONT_ALPHA = 0.13;
 // a part's layer (the layer toggles): its own field, else teeth, else bone (as js/region_picker.js layerOf)
 // cartilage parts (the larynx) are switched with the bones
 export const partLayer = ( d ) => ( d?.layer === 'cartilage' ? 'bone' : d?.layer ) || ( d?.material === 'tooth' ? 'tooth' : 'bone' );
+const fadeColour = ( d ) => ( d.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( d.layer ) ? '#B9A27A' : '#E9DFC6' );
 const fadeMats = new Map();
-function fadeMaterial( hex ) {
-  if ( fadeMats.has( hex ) ) return fadeMats.get( hex );
+// (redesign) on the light page a pale see-through part was hardly there: its colour is darker then, its faces a little
+// clearer and its edges stronger, so many of them over one another do not turn murky (not what lies in front of a
+// muscle that plays: that has its own measure, setSeeThrough)
+let fadePale = false;
+function fadeTone( m, hex ) {
+  m.uniforms.uColor.value.set( hex ).multiplyScalar( fadePale ? 0.4 : 1 );
+  m.uniforms.uAlpha.value = fadePale ? 0.05 : FADE_ALPHA;
+  m.uniforms.uEdge.value = fadePale ? 0.42 : 0.22;
+}
+function fadeTheme( theme ) {
+  if ( fadePale === ( theme === 'light' ) ) return;
+  fadePale = theme === 'light';
+  for ( const m of fadeMats.values() ) if ( m.userData.away ) fadeTone( m, m.userData.away );
+}
+function fadeMaterial( hex, front = false ) {   // (front: all but the tendon, see setSeeThrough)
+  const key = hex + '|' + front;
+  if ( fadeMats.has( key ) ) return fadeMats.get( key );
   const m = new THREE.ShaderMaterial( {
-    uniforms: { uColor: { value: new THREE.Color( hex ) }, uAlpha: { value: FADE_ALPHA } },
-    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), uAlpha + 0.22 * f * f );\n#include <colorspace_fragment>\n}',
-    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+    uniforms: { uColor: { value: new THREE.Color( hex ) }, ...( front ? {} : { uAlpha: { value: FADE_ALPHA }, uEdge: { value: 0.22 } } ) },
+    vertexShader: ( front ? 'attribute vec4 color; varying float vRed; ' : '' ) + 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vN = normalize( normalMatrix * normal ); vV = normalize( - mv.xyz ); gl_Position = projectionMatrix * mv; ' + ( front ? 'vRed = color.a; ' : '' ) + '}',
+    fragmentShader: 'uniform vec3 uColor; ' + ( front ? '' : 'uniform float uAlpha; uniform float uEdge; ' ) + 'varying vec3 vN; varying vec3 vV; ' + ( front ? 'varying float vRed; ' : '' ) + 'void main(){ ' + ( front ? 'if ( vRed < 0.5 ) discard; ' : '' ) + 'float f = 1.0 - abs( dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( uColor * ( 0.8 + 0.3 * f ), ' +
+      ( front ? `${ FRONT_ALPHA } * ( 1.0 + 2.0 * f * f )` : 'uAlpha + uEdge * f * f' ) + ' );\n#include <colorspace_fragment>\n}',
+    transparent: true, depthWrite: false, side: front ? THREE.FrontSide : THREE.DoubleSide,
   } );
-  fadeMats.set( hex, m );
+  if ( ! front ) { m.userData.away = hex; fadeTone( m, hex ); }
+  fadeMats.set( key, m );
   return m;
 }
 
@@ -110,6 +137,7 @@ function naturalTones( material ) {
 const CODED_CAVITY = '#4A4250';
 
 const FOV = 28;
+const FAR = 20; // metres; what lies further from the camera is not drawn (more when the camera may go further, see _updateMaxDistance)
 const GHOST_COLOR = '#96929A';
 const GHOST_OPACITY = 0.25;
 // "Spread apart": each way (ms); a slide of the selected part along a rail, stepped or sent home
@@ -117,8 +145,14 @@ const GHOST_OPACITY = 0.25;
 // What moves and where to is worked out in js/spread.js from the parts' shapes and from the
 // region's own description (setSpreadData); nothing in this file knows which region it shows.
 const APART_MS = 280;
+const SPREAD_OPEN = 0.07; // several layers on: how far the parts around the selected one open up at most (SpreadWorld rule frontOpen; 0: only what is in the way moves)
 const PLAN_STEPS_FROM = 80; // parts in a spread world above which its plans are made over many turns (_planLater)
 const PLAN_SLICE_MS = 12; // ms: the longest turn of that work
+const PLAN_SLICE_FEW = 40; // ms: the same in a world of fewer parts, whose pictures are drawn sooner
+// ms from the end of a turn (the last finger lifts, a view is asked for) until the parts go aside for the new view; what
+// they do then is worked out meanwhile (_turnSoon). (Person, 2026-12-23: "a small delay so its not constantly updating",
+// "like 1 sec")
+const SPREAD_PAUSE = 1000;
 const RAIL_MS = 180;
 const RAIL_STEP = 1 / 3;
 // free turning: how near a pole the camera may come (radians; the turn goes on past it)
@@ -276,7 +310,6 @@ export class Viewer {
     this.look = manifest.anime_look;
     this.opts = opts;
     this.layerOff = new Set( opts.layerOff || [] ); // the layers turned off (setLayerOff)
-    this.windowOpen = opts.windowOpen !== false; // the front of the rectus sheath cut away (setWindowOpen)
     this.sacsOpen = opts.sacsOpen !== false; // the pleura and the pericardium away from the lungs and the heart (setSacsOpen)
     this.section = opts.section || SKULL;
     const section = this.section;
@@ -313,7 +346,7 @@ export class Viewer {
     };
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera( FOV, 1, 0.01, 20 );
+    this.camera = new THREE.PerspectiveCamera( FOV, 1, 0.01, FAR );
     // before OrbitControls is made: it reads the camera's up once
     this.camera.up.copy( section.frame );
     this.frameQ = new THREE.Quaternion().setFromUnitVectors( section.frame, new THREE.Vector3( 0, 1, 0 ) ); // world -> section frame
@@ -333,9 +366,18 @@ export class Viewer {
     const bb = manifest.bbox;
     const bmin = new THREE.Vector3().fromArray( bb.min ), bmax = new THREE.Vector3().fromArray( bb.max );
     this.center = bmin.clone().add( bmax ).multiplyScalar( 0.5 );
+    this.halfWidth = ( bmax.x - bmin.x ) / 2;
     this.fitFromBounds = section.fitRadius == null || section.fitRadiusH == null;
     this.fitRadius = section.fitRadius ?? ( bmax.y - bmin.y ) * 0.525;
     this.fitRadiusH = section.fitRadiusH ?? ( bmax.x - bmin.x ) * 0.525;
+    // (person, 2026-12-22: "if all regions are on i cant zoom out far enough") The skull's profile brings the skull's own
+    // size, and a view of the skull with other regions has that profile (js/sections.js joinedSection): the whole body was
+    // framed as a skull. A model that does not fit into a skull's picture is framed by its own size.
+    if ( ! this.fitFromBounds && ( ( bmax.y - bmin.y ) / 2 * section.fitFill > this.fitRadius || ( bmax.x - bmin.x ) / 2 * section.fitFill > this.fitRadiusH ) ) {
+      this.fitRadius = Math.max( this.fitRadius, ( bmax.y - bmin.y ) * 0.525 );
+      this.fitRadiusH = Math.max( this.fitRadiusH, ( bmax.x - bmin.x ) * 0.525 );
+      this.fitFromBounds = true;
+    }
     // shading style (a testing option): its defaults first, URL tuning may override them later
     this.style = STYLES[ opts.style ] ? opts.style : DEFAULT_STYLE;
     for ( const [ k, v ] of Object.entries( STYLE_DEFAULTS[ this.style ] ) ) shared[ k ].value = v;
@@ -408,6 +450,8 @@ export class Viewer {
     // the model, a flight or a tap stops it at once.
     this._glide = null;
     this._flick = { log: [], dist: 0 };
+    this._landing = { ms: 0, theta: 0, phi: 0, pan: new THREE.Vector3() }; // what the last frame left of a turn, and the time it still has (_land)
+    this._gapMs = 16.7; this._workMs = 0; // the last frame: ms since the one before it, ms of the page's own work in it (_spareMs)
     const logged = ( n, k, get ) => {
       const f = controls[ n ].bind( controls );
       controls[ n ] = ( ...a ) => {
@@ -442,20 +486,23 @@ export class Viewer {
         // start when it drew none), not this moment, which can be a frame or more later; a tap
         // puts it back from where it stood (see tap())
         if ( this.tween ) this.tween.stoppedAt = this.tween.at ?? this.tween.t0;
-        this.tween = null; this.focusId = null; this.framed = false;
+        this.tween = null; this.focusId = null; this.framed = false; this.placed = null;
         // a sideways move by her while a part is selected: the pivot lets the view be at once
         if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+        if ( this._maxAt && this._maxAt.distanceToSquared( controls.target ) > 1e-10 ) this._updateMaxDistance(); // (moved sideways: see there)
       }
       this.requestRender( true );
     } );
     controls.addEventListener( 'start', () => {
       gesture = true;
+      if ( this._focusWait ) this._focusWait = this.focusId = null; // (see focusPart)
       this._glide = null; // a finger on the model catches a glide
       this._flick = { log: [], dist: 0 };
       // after a rest the controls still hold the damping of the last sharp frame (worked out from
       // the long time before it): the first move of a drag turns as at 60 frames a second
       if ( ! this._wasMoving ) controls.dampingFactor = 0.14;
-      this._held = { focusId: this.focusId, framed: this.framed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
+      this._updateMaxDistance();
+      this._held = { focusId: this.focusId, framed: this.framed, placed: this.placed, tween: this.tween, pos: this.camera.position.clone(), target: controls.target.clone(), off: { ...this.offset }, end: 0,
         up: this.camera.up.clone(), flipped: this.flipped };
     } );
     controls.addEventListener( 'end', () => {
@@ -466,11 +513,19 @@ export class Viewer {
       // she moved the view sideways (the target moved): the view stays where she put it, the
       // pivot no longer pulls it back to the selected part (until another part is selected)
       if ( this._held && this.selected && controls.target.distanceTo( this._held.target ) > 1e-6 ) this._pivotHold = this.selected;
+      this._turnedAt = performance.now();
+      this._turnSoon();
     } );
     this.focusId = null; // part the camera was last framed on by focusPart, until the user moves it
+    this.focusSide = null; // and the side found for it then (js/side.js): { id, theta, phi, study }
+    this._focusWait = null; // the part whose outline is drawn first (see focusPart)
     // the camera sits where a framing of the shown parts put it (isolate(), frameShown(), a view
     // button while keeping), until the user moves the camera; see fitId and reframe()
     this.framed = false;
+    // the camera sits on a place of a part (js/feat_landmarks.js look): { part, again( ms ), follow( ms, bars ) }, until
+    // any other flight or the user moves it. again() keeps the place in the free area when that changes; follow() goes with
+    // the part when the spread moves it (keepInView does nothing else meanwhile).
+    this.placed = null;
     // "Only this" was used: the parts shown are the ones the user keeps; picks from the list add to them
     this.keeping = false;
     this._viewName = null; // the marked view (see viewName)
@@ -520,6 +575,15 @@ export class Viewer {
     this.fpsMeter = new FpsMeter( ( fps, live, fresh, ms, n, steady ) => this.emit( 'fps', { fps, live, fresh, ms, n, steady } ) );
     // size of the moving picture, a factor on the moving pixel ratio (the detail governor sets it)
     this.moveScale = 1;
+    // ... and its steps between sharp and 1x (see lowRatio): one ladder for the frames of a Play, one for every other
+    // movement, each begun from what this device learned in this view before (option moveStart: { t, p })
+    this.moveSize = {
+      turn: new MoveSize( { steps: DYN_STEPS, start: opts.moveStart?.t } ),
+      play: new MoveSize( { steps: DYN_STEPS, start: opts.moveStart?.p } ),
+    };
+    this._dynKind = 'turn';
+    this._dyn = this.moveSize.turn.step;
+    this._poseSeen = null; this._poseAt = - Infinity; // the Play's last pose seen by a frame, and when
     // levels kept in memory (option keepLevels): name -> { geoms: id -> geometry, ... }
     this.kept = new Map();
     this.parseCount = 0; // GLB files parsed so far (a test hook: a kept level is never parsed again)
@@ -534,7 +598,12 @@ export class Viewer {
       // hand: she slid something since it was selected; seq counts events, selSeq: the
       // selection's; handAt: part -> seq of its last slide by hand; slideBase: part -> { to, seq },
       // every offset as it stood when that part left its place on its rails
-      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map() };
+      base: null, baseId: null, hand: false, seq: 0, selSeq: 0, handAt: new Map(), slideBase: new Map(),
+      // eye: the one the parts stand aside for (SpreadWorld.eyeOf); looked: { eye, seen } another one from which the
+      // selected part shows well enough as they stand (see _turnSoon)
+      eye: null, looked: null };
+    this._turn = null; // the spread's next step for a view that was turned, on its way (see _turnSoon)
+    this._turnedAt = - Infinity; // when the last turn ended (SPREAD_PAUSE)
     // the camera eases to keep the selected part and its arrows in view at the end of a spread
     // or a slide (keepInView; false: never, as some older test cases expect)
     this.keepView = true;
@@ -557,6 +626,7 @@ export class Viewer {
     this._spreadWorld = null; this._spreadWorlds = null;
     // selecting a part spreads around it (the page's default; false: only "Spread apart" does)
     this.spreadOnSelect = true;
+    this.spreadTogether = true; // (several layers spread as one world, see _layered)
     // the selected part is the camera's pivot: the view glides to centre on it and turning goes
     // round it (also as it moves out when spread) until it is deselected; then the pivot glides
     // back to the middle of the model (the page's default; false: the camera stays where it is)
@@ -606,6 +676,9 @@ export class Viewer {
     const auxIds = new Set( ( manifest.auxParts || [] ).map( ( p ) => p.id ) );
     for ( const m of manifest.members || [] ) if ( m.aux ) for ( const id of m.parts ) { const q = this.parts.get( id ); if ( q && auxIds.has( id ) ) q.aux = m.id; }
     this.auxOn = null; // the aux regions shown now (a Set of member ids), or null
+    // (2026-12-22) the bones of a view without the bones layer (js/joined.js playParts): only a Play reckons with them
+    // (js/muscle_motion.js). They are not among the parts above and have no place in the scene: part id -> { def, aux, mesh: { geometry } }
+    this.playParts = manifest.playParts?.length ? new Map( manifest.playParts.map( ( p ) => [ p.def.id, { ...p, mesh: null } ] ) ) : null;
     // the selection's look (read by the self-test): its outline colour and width
     this.highlight = { color: SEL_COLOR, rim: SEL_RIM_COLOR, width: SEL_WIDTH, rimWidth: SEL_WIDTH + SEL_RIM, pulseMs: SEL_PULSE_MS };
     this._pulse = null; // { id, t0 }: the soft pulse of a new selection
@@ -686,6 +759,13 @@ export class Viewer {
   // (this._dyn, 0 sharp .. DYN_STEPS 1x): when moving frames come slower than the screen's refresh, one step smaller
   // (at most one step in 0.4 s); when they come fast again, one step back after 2 s. A heavy view (several regions
   // and layers, a muscle playing) moves smoothly at a softer picture; a light one stays sharp. At rest: always sharp.
+  // (2026-12-23, steady 60 frames a second) The steps are js/movesize.js now. What it adds: the step is remembered
+  // per view from one visit to the next (every visit began sharp and went down again, three dips and three re-made
+  // canvases at the first turn); and a smaller picture is kept only when it made frames faster. While a Play moves
+  // many muscles the page's own work holds the frames back, not the picture's size: the picture went soft all the
+  // same and bought nothing. Now it is tried once, measured against the sharp picture, and stays sharp. The frames
+  // of a Play have a ladder of their own for that (this._dynKind, see _frame): what holds a Play back says nothing
+  // about plain turning.
   get lowRatio() {
     const base = Math.min( window.devicePixelRatio || 1, 1 ), hi = this.highRatio, s = this.moveScale;
     if ( hi <= base ) return base * s;
@@ -695,20 +775,10 @@ export class Viewer {
   // one moving frame drawn dt ms after the one before it: the moving picture's step (see lowRatio)
   _dynFrame( dt ) {
     if ( this.forcedRatio || this.moveScale < 1 || this.highRatio <= Math.min( window.devicePixelRatio || 1, 1 ) ) return;
-    const R = this.fpsMeter.refresh || 16.7, now = performance.now();
-    this._dynEma = this._dynEma ? this._dynEma * 0.75 + dt * 0.25 : dt;
-    this._dynN = ( this._dynN || 0 ) + 1;
-    if ( this._dynN < 4 || now - ( this._dynAt || 0 ) < 400 ) return;
-    const d = this._dyn || 0;
-    if ( this._dynEma > R * 1.3 && d < DYN_STEPS ) {
-      // back down soon after a step up: that step is not tried again for a while
-      if ( this._dynUp && now - this._dynAt < 1500 ) this._dynHold = now + 20000;
-      this._dyn = d + 1; this._dynUp = false;
-    } else if ( this._dynEma < R * 1.1 && d > 0 && now - this._dynAt > 2000 && now > ( this._dynHold || 0 ) ) {
-      this._dyn = d - 1; this._dynUp = true;
-    } else return;
-    this._dynAt = now; this._dynEma = 0; this._dynN = 0;
+    this.moveSize[ this._dynKind ].frame( dt, this.fpsMeter.refresh || 16.7, performance.now() );
   }
+  // what the two ladders learned, as text for the device's store (js/main.js keeps it per view)
+  moveMemory() { return moveText( this.moveSize.turn, this.moveSize.play ); }
   // a movement, a flight or the rest timer is in progress (the sharp frame is still to come)
   get moving() { return !! ( this._moving || this._glide || this.tween || this._offT || this._restTimer || this._ap.anim ); }
   get highRatio() { return Math.min( window.devicePixelRatio || 1, 2 ); }
@@ -799,7 +869,7 @@ export class Viewer {
   async download( name, onProgress, early, plain ) {
     // brief 64: a region made of other regions has one file per member at each level (joined manifest)
     const files = this.manifest.levels[ name ].files;
-    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain );
+    if ( Array.isArray( files ) && files.length > 1 ) return this._downloadAll( name, files, onProgress, plain, early );
     // brief 07: a packed region's level comes as its .mo.glb twin, unless that could not be read before
     const file = this.manifest.levels[ name ].file, packed = !! this.section.packed && ! this.meshoptOff && ! plain && packedName( file ) !== file;
     const url = packed ? packedName( file ) : file;
@@ -844,34 +914,38 @@ export class Viewer {
   }
 
   // every member's file of a level, at once; the progress counts the bytes of them all
-  async _downloadAll( name, files, onProgress, plain ) {
+  async _downloadAll( name, files, onProgress, plain, early ) {
+    const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const packed = !! this.section.packed && ! this.meshoptOff && ! plain;
-    const urls = files.map( ( f ) => ( packed ? packedName( f ) : f ) );
+    // (2026-12-22: the bones that only a Play needs, js/joined.js playParts: each packed or not by itself)
+    const forPlay = ( i ) => !! this.section.playBones && i >= this.section.members.length;
+    const urls = files.map( ( f, i ) => ( ( forPlay( i ) ? members[ i ].packed && ! this.meshoptOff && ! plain : packed ) ? packedName( f ) : f ) );
     const expected = this.manifest.levels[ name ].bytes || 0;
     const start = performance.now();
     let got = 0;
     // (2026-12-18) a layer of the view (a member region with status "member": muscles, nerves, ligaments, the
     // larynx cartilages) that cannot be had even after the retries is left out (null): its parts stay missing,
     // the rest of the model is drawn, and the page says so (event 'skipped'). A region's own bones still stop the load.
-    const members = [ ...( this.section.members || [] ), ...( this.section.auxMembers || [] ) ];
     const skipped = [];
     const buffers = await Promise.all( urls.map( async ( url, i ) => {
-      const optional = members[ i ]?.status === 'member' || i >= ( this.section.members || [] ).length;  // (the hidden bones a Play needs)
-      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); } ); } catch ( e ) {
+      const n = ( this.section.members || [] ).length, optional = ( n > 1 && members[ i ]?.status === 'member' ) || i >= n;  // (the hidden bones a Play needs; a view's only layer is not optional)
+      // (the inline script's request, for a region that brings member regions with it: the skull)
+      const begun = early?.level === name && early.url === url ? early.response : null;
+      try { return await this._getOne( url, ( n ) => { got += n; if ( expected ) onProgress?.( Math.min( 0.99, got / expected ) ); }, begun ); } catch ( e ) {
         if ( ! optional ) throw e;
         console.warn( 'layer left out:', members[ i ].id, e.message );
-        skipped.push( members[ i ].id );
+        if ( ! forPlay( i ) ) skipped.push( members[ i ].id );   // (nothing of the view is missing without those)
         return null;
       }
     } ) );
     if ( skipped.length ) { this.skippedMembers = [ ...new Set( [ ...( this.skippedMembers || [] ), ...skipped ] ) ]; this.emit( 'skipped', this.skippedMembers ); }
     onProgress?.( 1 );
-    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed, url: urls.join( ' + ' ) };
+    return { buffers, buffer: buffers[ 0 ], downloadMs: performance.now() - start, bytes: buffers.reduce( ( s, b ) => s + ( b ? b.byteLength : 0 ), 0 ), packed: packed || urls.some( ( u, i ) => u !== files[ i ] ), url: urls.join( ' + ' ) };
   }
 
   // one file of a level (tried again on a passing fault); onBytes: each chunk's size, for the progress
-  async _getOne( url, onBytes ) {
-    const res = await fetchRetry( url );
+  async _getOne( url, onBytes, begun = null ) {
+    const res = begun ? await begun.then( ( r ) => ( r.ok ? r : fetchRetry( url ) ), () => fetchRetry( url ) ) : await fetchRetry( url );
     if ( ! res.ok ) throw new Error( 'HTTP ' + res.status + ' for ' + url );
     if ( ! res.body?.getReader || this.opts.stream === false ) { const b = await res.arrayBuffer(); onBytes( b.byteLength ); return b; }
     const reader = res.body.getReader(), chunks = [];
@@ -942,7 +1016,6 @@ export class Viewer {
 
   _disposeSet( set ) {
     for ( const g of set.geoms.values() ) {
-      disposeTwin( g );
       if ( g.boundsTree ) g.disposeBoundsTree();
       g.dispose();
     }
@@ -976,6 +1049,13 @@ export class Viewer {
       const ms = Array.isArray( o.material ) ? o.material : [ o.material ];
       ms.forEach( ( m ) => m.dispose() );
     } );
+    // (the bones that only a Play needs: their points, apart from the view's parts; never drawn, so nothing of them to free)
+    const play = new Map();
+    for ( const [ id, p ] of this.playParts || [] ) {
+      const own = p.def.mirror_of ? null : found.get( id );
+      if ( own ) { prepGeometry( own ); play.set( id, own ); found.delete( id ); }
+    }
+    for ( const [ id, p ] of this.playParts || [] ) if ( play.has( p.def.mirror_of ) ) play.set( id, mirrorGeometry( play.get( p.def.mirror_of ) ) );
     // (js/joined.js: the left twins of bones modelled on the right only)
     const twins = [ ...this.parts ].filter( ( [ id, p ] ) => p.def.mirror_of && ! found.has( id ) && found.has( p.def.mirror_of ) );
     const unknown = [ ...found.keys() ].filter( ( id ) => ! this.parts.has( id ) );
@@ -994,11 +1074,6 @@ export class Viewer {
     }
     for ( const [ id, p ] of twins ) found.set( id, mirrorGeometry( found.get( p.def.mirror_of ) ) );
     this.attrCheck = { ...( this.attrCheck || {} ), [ name ]: attrs };
-    // the parts with a window (manifest part "window": the triangles before it, per level): a twin geometry without it
-    for ( const [ id, g ] of found ) {
-      const n = this.parts.get( id )?.def.window?.[ name ];
-      if ( n && g.index && n * 3 < g.index.count ) { const o = windowTwin( g, n ); if ( this._windowWant( id ) ) found.set( id, o ); }
-    }
     let triangles = 0;
     const missing = [];
     for ( const id of this.parts.keys() ) {
@@ -1006,7 +1081,7 @@ export class Viewer {
       if ( ! g ) { missing.push( id ); continue; }
       triangles += g.index ? g.index.count / 3 : g.getAttribute( 'position' ).count / 3;
     }
-    return { name, geoms: found, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
+    return { name, geoms: found, play, load: { level: name, downloadMs: dl.downloadMs, parseMs: performance.now() - t0, bytes: dl.bytes, triangles, missing, unknown, attrs } };
   }
 
   // Put a parsed level on screen in one go (no await in here): the geometry of every part, the
@@ -1048,9 +1123,9 @@ export class Viewer {
         }
         p.missing = false;
       }
+      for ( const [ id, p ] of this.playParts || [] ) { const g = set.play.get( id ); p.mesh = g ? { geometry: g } : null; }
       if ( dispose ) {
         for ( const g of old ) {
-          disposeTwin( g );
           if ( g.boundsTree ) g.disposeBoundsTree();
           g.dispose();
         }
@@ -1165,12 +1240,14 @@ export class Viewer {
   }
 
   setLook( mode ) { this.lookMode = mode === 'coded' ? 'coded' : 'natural'; this.applyColours(); this.requestRender(); }
-  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected")
-  // `asked` is the user's own switch: off, the selected part's ink and its blue line go too (the selection still
-  // shows by its see-through overlay). A cut view draws no ink by itself (on false, asked true): its blue line stays.
+  // (person 2026-12-19: "if outlines are turned off, all outlines should be turned off even when a part is selected", and
+  // 2026-12-22: "no outlines should not apply to the blue highlight") The switch is for the black lines only. `asked` is the
+  // user's own switch: off, the selected part's black line goes as every other's does; its blue edge and see-through
+  // overlay, and those of the parts a question marks, are drawn all the same (_updateXray).
   setOutlines( on, asked = on ) { this.outlines = !! on; this.outlinesAsked = !! asked; this.applyVisibility(); this._updateXray(); this.requestRender(); }
   setTheme( theme ) {
     this.theme = theme === 'light' ? 'light' : 'dark';
+    fadeTheme( this.theme );
     this.applyColours();
     this.requestRender();
   }
@@ -1296,7 +1373,7 @@ export class Viewer {
       // the blue outline and its rim go with the x-ray (they need its stencil marks)
       s.rim.geometry = s.line.geometry = s.xray.geometry;
       s.xray.visible = on;
-      s.rim.visible = s.line.visible = on && this.outlinesAsked !== false;
+      s.rim.visible = s.line.visible = on;   // (whatever the Outlines switch says: setOutlines)
     }
     this._marksFollow();
     if ( ! show ) this._pulseSet( 0 );
@@ -1353,25 +1430,57 @@ export class Viewer {
     return true;
   }
 
+  // The parts that go see-through because they hide a deep muscle that plays (a Set of ids), or null when the Play is over:
+  // their red does, their tendons and their outline stay as they are (person, 2026-12-22: "Some of the tendons disappear when
+  // the animation play"). Nothing is hidden by it, and no choice of the person is changed.
+  setSeeThrough( parts ) {
+    const next = parts?.size ? parts : null, key = ( ids ) => ( ids ? [ ...ids ].sort().join() : '' );
+    if ( key( next ) === key( this.seeThrough ) ) return;
+    this.seeThrough = next;
+    this.applyVisibility();
+    this.requestRender( true );
+  }
+
+  // (it goes where the part's own mesh goes, and has its shape: also while a Play bends it, and on another level of detail)
+  _redMesh( p ) {
+    const m = new THREE.Mesh( undefined, fadeMaterial( fadeColour( p.def ), true ) );
+    Object.defineProperty( m, 'geometry', { get: () => p.mesh.geometry, set() {} } );
+    m.raycast = noRaycast;
+    m.renderOrder = 2;
+    m.matrixAutoUpdate = false;
+    p.mesh.add( m );
+    return m;
+  }
+
   applyVisibility() {
-    let shown = 0;
+    let shown = 0, sig = 0, at = 0;
     for ( const p of this.parts.values() ) {
+      at ++;
       if ( ! p.mesh ) continue;
       // (the muscle motion's "only the affected muscles": js/muscle_motion.js; the bones stay)
       const asked = !! this._asked?.has( p.def.id ); // (setAsked)
       const show = ! p.hidden && ! p.missing && ! ( p.aux && ! this.auxOn?.has( p.aux ) ) && ( asked || ! this._isLayerOff( p ) ) && ! ( this._motionOnly && p.def.layer === 'muscle' && ! this._motionOnly.has( p.def.id ) );
       // faded: another layer than the part spread or shown on its own (not hidden: only the toggles hide a layer)
-      const faded = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
-        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) );
-      p.mesh.visible = show;
-      if ( faded !== !! p.faded ) {
-        p.faded = faded;
-        p.mesh.material = faded ? fadeMaterial( p.def.layer === 'muscle' ? '#D98A80' : SOFT_LAYERS.has( p.def.layer ) ? '#B9A27A' : '#E9DFC6' ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
-        if ( faded ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
-        p.mesh.renderOrder = faded ? 2 : 0;
+      const away = show && ! asked && ( this._apartAway( p.def.id ) || ( !! this._fadeKind && this._spreadKind( p.def.id ) !== this._fadeKind ) ||
+        ( !! this._litKind && this._spreadKind( p.def.id ) !== this._litKind ) || !! this._aside?.has( p.def.id ) );
+      // or what lies in front of a deep muscle while its Play runs (js/play_view.js; it counts as shown)
+      const front = show && ! asked && ! away && ! this.fallback && !! this.seeThrough?.has( p.def.id );
+      p.mesh.visible = show; p.away = away;
+      const as = away ? 'away' : front ? 'front' : null;
+      if ( as !== ( p.fadedAs ?? null ) ) {
+        p.fadedAs = as; p.faded = away || front;
+        // (front: the part's own mesh goes on drawing the tendon, a second one draws the red over it)
+        p.mesh.material = away ? fadeMaterial( fadeColour( p.def ) ) : front ? p.tendonMat ||= tendonOnly( p.mat ) : this.fallback && p.toonMat ? p.toonMat : p.mat;
+        if ( front && ! p.redMesh ) p.redMesh = this._redMesh( p );
+        if ( p.redMesh ) p.redMesh.visible = front;
+        if ( away ) p.mesh.layers.disable( ID_LAYER ); else p.mesh.layers.enable( ID_LAYER );
+        p.mesh.renderOrder = away ? 2 : 0;
       }
-      if ( show && ! faded && ! p.aux ) shown ++;
+      if ( show && ! away && ! p.aux ) shown ++;
+      if ( show && ! away ) sig = ( Math.imul( sig, 31 ) + at ) | 0;
     }
+    // (which parts are drawn changed: a spread of several layers is planned for those, see _world)
+    if ( sig !== this._shownSig ) { this._shownSig = sig; this._shownSeq = ( this._shownSeq || 0 ) + 1; }
     // every part back: nothing is kept any more
     if ( this.keeping && [ ...this.parts.values() ].every( ( p ) => ! p.hidden || this._away( p.def ) ) ) { this.keeping = false; this.framed = false; this._fadeKind = null; }
     this._shownCount = shown;
@@ -1423,6 +1532,7 @@ export class Viewer {
     if ( Math.abs( this.camera.near - near ) > 1e-6 ) { this.camera.near = near; this.camera.updateProjectionMatrix(); }
     const an = this._ap.anim;
     if ( an ) { if ( an.minFrom === undefined ) an.minFrom = this.controls.minDistance; an.minTo = min; } else this.controls.minDistance = min;
+    this._updateMaxDistance(); // (parts spread apart reach further out)
   }
 
   // how close the camera may come while such a card is open (metres), or 0 for the usual limit
@@ -1437,7 +1547,7 @@ export class Viewer {
   _shownRadius() {
     let s = null;
     for ( const [ id, p ] of this.parts ) {
-      if ( ! p.mesh || ! p.mesh.visible || p.faded ) continue;
+      if ( ! p.mesh || ! p.mesh.visible || p.away ) continue;
       const g = p.mesh.geometry;
       if ( ! g.boundingSphere ) g.computeBoundingSphere();
       if ( ! g.boundingSphere || g.boundingSphere.isEmpty() ) continue;
@@ -1473,9 +1583,9 @@ export class Viewer {
     if ( id && ! this.parts.has( id ) ) id = null;
     if ( id === this.selected ) return;
     if ( id !== this.focusId ) this.focusId = null;
+    this._focusWait = null;
     this.selected = id;
     if ( this._lent && this._lent !== id && ! this.keeping ) { this._sendAway(); this.emit( 'visibility' ); }
-    if ( this.windowOpen ) this._windowApply(); // (a part with a window is whole while it is selected)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
     if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
@@ -1497,7 +1607,7 @@ export class Viewer {
           this._apartWait = id;
           if ( this.treesReady ) this._afterDrawn( () => {
             if ( this._apartWait !== id || this.selected !== id || this._ap.on ) return;
-            if ( this._solidsBusy ) return; // (the preparation running takes it up and starts it: _apartGo)
+            if ( this._solidsBusy && ! this._layered ) return; // (the preparation running takes it up and starts it: _apartGo; several layers as one world do not wait for it)
             this._apartWait = null;
             if ( ! this.setApartSoon() ) this.emit( 'apart', { on: this._ap.on, id: this._ap.id } );
           } );
@@ -1527,7 +1637,8 @@ export class Viewer {
   setLayerOff( layer, off ) {
     if ( off === this.layerOff.has( layer ) ) return;
     if ( off ) this.layerOff.add( layer ); else this.layerOff.delete( layer );
-    if ( off && this.selected && ! this._asked?.has( this.selected ) && partLayer( this.parts.get( this.selected )?.def ) === layer ) this.select( null );
+    // (a tooth goes with the bones too)
+    if ( off && this.selected && ! this._asked?.has( this.selected ) && this.layersOffOf( this.selected ).includes( layer ) ) this.select( null );
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1545,6 +1656,15 @@ export class Viewer {
     this.applyVisibility();
     this.requestRender();
   }
+  // Parts that cover an item over several bones step back: drawn faded as a layer beside the picked one is, never hidden
+  // (person, 2026-12-17: only the toggles hide something). A Set of ids; null: as before (js/feat_landmarks.js uncover)
+  setAside( ids ) {
+    const next = ids?.size ? ids : null;
+    if ( ! next && ! this._aside ) return;
+    this._aside = next;
+    this.applyVisibility();
+    this.requestRender();
+  }
   // the layers turned off that keep a part from being drawn: its own, and for a tooth the bones' (the teeth go
   // with the bones). A part opened from a row of a card turns them on again (js/feat_relations.js jump).
   layersOffOf( id ) {
@@ -1556,40 +1676,6 @@ export class Viewer {
     const l = partLayer( p.def );
     return this.layerOff.has( l ) || ( l === 'tooth' && this.layerOff.has( 'bone' ) );
   }
-  // The window in the front of the rectus sheath (person, 2026-12-22: "Have both"): open, the parts over the
-  // rectus abdominis are drawn without their window triangles (the six-pack shows, as textbook figures draw it);
-  // shut, whole (as on a body). Same points either way, so selection, hidden parts, landmark paint, the camera
-  // and a motion that is playing stay as they are; the geometry is put like a change of level.
-  get hasWindow() { for ( const p of this.parts.values() ) if ( p.def.window && ! p.aux ) return true; return false; }
-  setWindowOpen( open ) {
-    open = !! open;
-    if ( open === this.windowOpen ) return;
-    this.windowOpen = open;
-    if ( this._windowApply() ) this.emit( 'level', { level: this.level } );
-    this.emit( 'window', open );
-  }
-  // A part that is selected, or whose landmark is being pointed at (windowWhole: review questions), is shown whole
-  // even while the window is open (person: anything a card refers to must be visible on the model).
-  setWindowWhole( ids ) { this.windowWhole = new Set( ids || [] ); if ( this._windowApply() ) this.requestRender(); }
-  _windowWant( id ) { return this.windowOpen && id !== this.selected && ! this.windowWhole?.has( id ); }
-  _windowApply() {
-    let any = false;
-    for ( const set of this.kept.values() ) for ( const [ id, g ] of set.geoms ) {
-      const tw = g.userData.twin;
-      if ( tw && g.userData.windowOpen !== this._windowWant( id ) ) set.geoms.set( id, tw );
-    }
-    for ( const [ id, p ] of this.parts ) {
-      if ( ! p.mesh || p.missing ) continue;
-      const g = p.mesh.geometry, tw = g.userData.twin;
-      if ( ! tw || g.userData.windowOpen === this._windowWant( id ) ) continue;
-      // (a few thousand triangles: its search tree at once, so that picking and the spread need not wait)
-      if ( ! tw.boundsTree && g.boundsTree ) tw.computeBoundsTree( this.section.landmarksUrl ? { indirect: true } : undefined );
-      p.mesh.geometry = p.hullMesh.geometry = tw;
-      any = true;
-    }
-    if ( any ) { this._fitPts = null; this.requestRender(); }
-    return any;
-  }
   // The sacs round the lungs and the heart (manifest parts with "sac": the pleura, the pericardium). Open, they are
   // away, so that the organs show as textbook figures draw them; shut, they lie over them as in the body. A sac that
   // is away is hidden like any other part: its eye in the parts list, a pick from a list or a question brings it. But
@@ -1597,6 +1683,8 @@ export class Viewer {
   get hasSacs() { for ( const p of this.parts.values() ) if ( p.def.sac && ! p.aux ) return true; return false; }
   get sacsShut() { for ( const p of this.parts.values() ) if ( p.def.sac && ! p.aux && p.hidden ) return false; return true; }
   _away( def ) { return !! def.sac && this.sacsOpen; }
+  // away as its switch says: it is no part she has hidden, so the counts of the parts leave it out
+  stowed( id ) { const p = this.parts.get( id ); return !! p?.hidden && this._away( p.def ); }
   setSacsOpen( open ) {
     this.sacsOpen = !! open;
     this._lent = null;
@@ -1630,6 +1718,7 @@ export class Viewer {
     if ( this._away( this.parts.get( id ).def ) ) this._lent = id;
     this._fadeKind = this._spreadKinds.size > 1 ? kind : null;
     this.keeping = true;
+    this.isolated = { id };   // (each time another object: whose doing it was, see js/feat_landmarks.js setAlone)
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1655,7 +1744,7 @@ export class Viewer {
     if ( this._lent && this._lent !== this.selected ) this._sendAway();
     this.keeping = false;
     this.framed = false;
-    this._fadeKind = null;
+    this._fadeKind = this._aside = null;
     this.applyVisibility();
     this.requestRender();
     this.emit( 'visibility' );
@@ -1731,7 +1820,35 @@ export class Viewer {
   reframe( ms = 350 ) {
     if ( ! this.framed || ! this.level || ! this.shownCount() ) return false;
     const d = this._direction();
+    if ( this.framed === 'whole' ) return this.frameWhole( d, ms );
     return this._frameShownFrom( d.theta, d.phi, ms );
+  }
+
+  // ---- (redesign) a panel takes part of the screen for a while: My notes, the review's dashboard ----
+  // The whole model stands on the screen (no part framed or shown alone): as far away as the home view would be from this
+  // side, or farther.
+  isWhole() {
+    if ( this.framed || this.focusId || this.keeping || ! this.level || this.stressCount !== 1 || this._soloPart() ) return false;
+    const pose = this.poseNow(), fit = this.fitOutline( pose.theta, pose.phi, this.section.homeFill );
+    return !! fit && pose.radius > 0.95 * fit.radius;
+  }
+  // The whole model in the free area as it is now, from the side given (else the one it is seen from). Upright a panel leaves
+  // half of the screen: the top of a head stood past its edge.
+  frameWhole( dir = this._direction(), ms = 350 ) {
+    const { theta, phi } = dir, fit = this.fitOutline( theta, phi, Math.max( this.section.homeFill, 0.92 ) ); // (little room: smaller margins than the home view's)
+    if ( ! fit ) return false;
+    this.focusId = null;
+    this.framed = 'whole';
+    this.flyTo( { theta, phi, radius: fit.radius, target: fit.target, back: true }, ms );
+    return true;
+  }
+  // the free area is another one than it was then
+  areaMoved( then ) { return [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( then[ k ] || 0 ) - ( this.insets[ k ] || 0 ) ) > 0.5 ); }
+  // where the camera is, or where a flight in progress will end
+  poseNow() {
+    if ( this.tween ) { const b = this.tween.b; return { theta: b.theta, phi: b.phi, radius: b.radius, target: b.target.clone() }; }
+    const c = this.controls, s = this._toFrame( this.camera.position.clone().sub( c.target ) );
+    return { theta: s.theta, phi: s.phi, radius: s.radius, target: c.target.clone() };
   }
   // The gesture that has just ended was a tap (main.js, wirePointer: at most 8 px within 300 ms)
   // that went down at ( x, y ). It picks what was under the pointer when it LANDED, seen from the
@@ -1774,7 +1891,7 @@ export class Viewer {
     if ( offMoved ) { this.offset = { ...h.off }; this._applyOffset(); }
     const id = pick();
     if ( offMoved ) { this.offset = off; this._applyOffset(); }
-    const marker = !! ( h.framed || h.focusId );
+    const marker = !! ( h.framed || h.focusId || h.placed );
     if ( h.tween || ! marker ) {
       // back to the camera of this moment, its world matrix up to date for the next frame and pick
       cam.position.copy( pos );
@@ -1798,6 +1915,7 @@ export class Viewer {
     } else draw = ! pos.equals( h.pos ) || ! target.equals( h.target );
     this.focusId = h.focusId;
     this.framed = h.framed;
+    this.placed = h.placed;
     if ( draw ) this.requestRender( true );
     return id;
   }
@@ -1828,7 +1946,7 @@ export class Viewer {
     if ( this.keeping && this.framed && this.shownCount() && ! spread ) this.reframe();
     return true;
   }
-  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.faded ) n ++; return n; }
+  shownCount() { let n = 0; for ( const p of this.parts.values() ) if ( p.mesh && p.mesh.visible && ! p.away ) n ++; return n; }
   // triangles of the parts shown, per level (from the manifest), for the detail governor
   shownTriangles() {
     const t = { low: 0, medium: 0, full: 0 };
@@ -1886,8 +2004,9 @@ export class Viewer {
   // (setApart( false )), which alone sends every part home.
 
   // a part is selected and shown, at least one other part is shown, and no stress copies
-  canApart() {
-    const p = this.selected && this.parts.get( this.selected );
+  canApart() { return this._canCentre( this.selected ); }
+  _canCentre( id ) {
+    const p = id && this.parts.get( id );
     if ( ! p || ! p.mesh || ! p.mesh.visible || this.stressCount !== 1 ) return false;
     return this.shownCount() >= 2;
   }
@@ -1911,10 +2030,41 @@ export class Viewer {
     return was;
   }
 
+  // The spread around a part that is not selected (a review question about it must not give its name away): it
+  // stays where it is and the others move away from it; setApart( false ) puts them back.
+  setApartAround( id, ms = APART_MS ) {
+    if ( ! this._canCentre( id ) || ( this._ap.on && this._ap.id === id ) ) return false;
+    this._apartAim( id, this._apartMs( ms ) );
+    return true;
+  }
+
   _apartMs( ms ) { return ms > 0 && ! reducedMotion() ? ms : 0; }
 
-  // the target offset of a part while spread (null: none)
-  _apOff( id ) { const o = this._ap.on ? this._ap.to.get( id ) || null : null; return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o; }
+  // The target offset of a part while spread (null: none). For a part just picked, whose own spread is aimed once its
+  // outline is drawn (select), it is where that spread will have it: the last part's spread is taken back first, unless she
+  // moved something by hand (_apartNext, wayLeft). The camera flew to where the last spread had put it, and then after it.
+  _apOff( id ) {
+    const a = this._ap;
+    if ( ! a.on ) return null;
+    const next = id === this.selected && a.id !== id && ! a.hand && a.baseId !== id && this.canApart();
+    const o = ( next ? a.base?.to.get( id ) : a.to.get( id ) ) || null;
+    return o && this._spreadK( id ) !== 1 ? o.clone().multiplyScalar( this._spreadK( id ) ) : o;
+  }
+
+  // How far a part has still to go from where it is drawn, to where it stands once the spread has gone on around it (it is
+  // selected: _apartNext takes the last selection's own spread back first, unless she moved something by hand) or is put
+  // back; world space. What only the plan can tell (a tooth comes out of its socket) is in it when the plan is there.
+  wayLeft( id ) {
+    const a = this._ap, aimed = a.id === id && ! this._planJob, to = ! a.on ? null : aimed || a.hand || a.baseId === id ? a.to.get( id ) : a.base?.to.get( id );
+    return this._fromDrawn( id, to );
+  }
+  // from where a part is drawn to where the offset to (model space; null: home) puts it, world space
+  _fromDrawn( id, to ) {
+    const a = this._ap, mesh = this.parts.get( id )?.mesh, way = new THREE.Vector3();
+    if ( ! mesh || ! a.on && ! a.cur.size ) return way;   // (no spread: a Play may have moved it, that is not measured here)
+    if ( to ) way.copy( to );
+    return way.sub( _v1.setFromMatrixPosition( mesh.matrix ) ).applyMatrix3( new THREE.Matrix3().setFromMatrix4( this.root.matrixWorld ) );
+  }
 
   // The spread's slider (spreadScale, 0.5 to 3; 1: the plan's own distances): every part but the
   // selected one stands that many times as far off its home, on the same line; the selected part
@@ -1922,7 +2072,7 @@ export class Viewer {
   // checks and the offsets kept are the plan's own, so a scale never changes which parts move.
   // (soft parts go SOFT_SPREAD times as far: a muscle is as thick as the room the plan makes, enough for thin
   // bones, so the gaps did not show)
-  _spreadK( id ) { return id === this.selected ? 1 : ( this.spreadScale || 1 ) * ( this._spreadKinds.size > 1 && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
+  _spreadK( id ) { return id === this.selected || id === this._ap.id ? 1 : ( this.spreadScale || 1 ) * ( this._byKind && ! this._ap.near && SOFT_LAYERS.has( this.parts.get( id )?.def.layer ) ? SOFT_SPREAD : 1 ); }
   setSpreadScale( k ) {
     k = Math.min( 3, Math.max( 0.5, + k || 1 ) );
     if ( k === this.spreadScale ) return;
@@ -1947,13 +2097,14 @@ export class Viewer {
     if ( this._inAway ) return;
     if ( ! a.on && ! a.anim ) return;
     if ( shown < 2 ) this._apartAim( null, 0 );
-    else if ( a.on && a.id && a.id !== this._apFree && ! this.canApart() ) this._apartAim( null, this._apartMs( APART_MS ) );
+    else if ( a.on && a.id && a.id !== this._apFree && ! this._canCentre( a.id ) ) this._apartAim( null, this._apartMs( APART_MS ) );
   }
 
   // no part is selected any more while spread: every part stays where it is, without rails
   _apartDrop() {
     const a = this._ap;
     if ( ! a.on || ! a.id ) return;
+    this._turnOff();
     a.was = a.id;
     a.id = null; a.rails = []; a.rail = { i: - 1, t: 0 }; a.rest = new THREE.Vector3();
     this.emit( 'apart', { on: true, id: null } );
@@ -1971,15 +2122,17 @@ export class Viewer {
   }
 
   // Aim the spread at the part id (null: back together), animated over ms from the offsets on
-  // screen, or at once. 'apart' ( { on, id } ) when either changed.
-  _apartAim( id, ms, keep = false ) {
-    const a = this._ap, on = !! id;
+  // screen, or at once. 'apart' ( { on, id } ) when either changed. planned: with the plan just made
+  // (_planLater), for the view it was made for: a turn meanwhile has its own time (_turnSoon).
+  _apartAim( id, ms, keep = false, planned = false ) {
+    const a = this._ap, on = !! id, W = on ? this._world( this._byKind ? this._spreadKind( id ) : null ) : null;
+    this._turnOff();
     if ( ! on && ! a.on ) {
       if ( ! a.anim && ! a.cur.size && a.u === 0 ) return; // nothing to put back
       if ( a.anim && ms > 0 ) return; // already on its way back
     }
     const changed = on !== a.on || ( on && id !== a.id );
-    if ( on ) this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null ).look( this._eyeDir() ); // (the others go aside for this view)
+    if ( on ) { W.sel = id; if ( ! planned ) W.look( this._endDir() ); } // (the others go aside for this view)
     if ( ! on || ( this._planJob && this._planJob.id !== id ) ) this._planJob = null;
     // (while a large world's plan is on its way, 9.20.6 left everything as it was until it came: the other
     // layers stayed solid in front of the selected part and its blue outline for seconds. As before 9.20.6,
@@ -1992,6 +2145,7 @@ export class Viewer {
     else if ( on && keep && a.on ) a.to = this._apartNext( id );
     else if ( on ) { a.to = this._apartTargets( id ); this._apartFresh( id ); }
     else a.to = new Map();
+    if ( ! later ) { a.eye = on ? W.eye : null; a.looked = null; }
     if ( ! on ) { a.rails = []; a.plan = null; a.paths = new Map(); a.rest = new THREE.Vector3(); a.applied = new Set(); a.slid = new Map(); this._apartFresh( null ); }
     a.rail = { i: - 1, t: 0 };
     if ( on && a.back && a.backId === id ) { const s = a.back, i = s.findIndex( ( x ) => x > 0 ); a.rail = { i, t: i < 0 ? 0 : s[ i ], s }; }
@@ -2000,7 +2154,7 @@ export class Viewer {
     a.id = on ? id : null;
     a.settled = false;
     // (soft tissue: the other kinds of parts are not drawn while spread)
-    if ( this._spreadKinds.size > 1 && ! this._inAway ) { this._inAway = true; try { this.applyVisibility(); } finally { this._inAway = false; } }
+    if ( this._byKind && ! this._inAway ) { this._inAway = true; try { this.applyVisibility(); } finally { this._inAway = false; } }
     if ( ms > 0 ) {
       const from = new Map();
       for ( const [ k, v ] of a.cur ) from.set( k, v.clone() );
@@ -2013,20 +2167,24 @@ export class Viewer {
       this.requestRender();
     }
     this._zoomLimit();
+    if ( this.placed && ! later ) this.placed.follow( Math.max( ms, this.tween ? this.tween.t0 + this.tween.ms - performance.now() : 0 ) );
     if ( changed ) this.emit( 'apart', { on: a.on, id: a.id } );
     this.emit( 'rails', this.railState );
     // (apartAround: the parts are in their places, or something else was asked for meanwhile)
     if ( this._apFree && ! later ) { const free = on && this._apFree === id && ! this.selected; this._apFree = null; if ( free ) this._apartDrop(); }
+    if ( planned ) this._turnSoon(); // (turned while the plan was made)
   }
 
   // (perf, 2026-12-19: one pick in the whole body with every layer froze the page for up to a minute.) The
   // plan of a large world (more than PLAN_STEPS_FROM parts) is worked out over many short turns of at most
   // PLAN_SLICE_MS (its solids, then SpreadWorld.plannedSteps), between which the page draws and takes touches;
   // when it is ready, the spread is aimed as it would have been at once. The same plan, only not all in one go.
+  // (2026-12-22: so are those of the ribcage and the spine, SpreadWorld.many, small as their worlds are: several plans
+  // are made there and the calmest is taken, and a broad muscle's held the page for seconds.)
   // True while it is on its way (the aim waits for it); false when it can be made at once.
   _planLater( id, ms, keep ) {
-    const W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
-    if ( ! W || W.parts.size <= PLAN_STEPS_FROM || ( ! W.missing().length && W.ready( id ) ) ) return false;
+    const W = this._world( this._byKind ? this._spreadKind( id ) : null ), front = !! W && W.R.front > 0; // (front: several layers as one world; its plans ask for the solids they need themselves)
+    if ( ! W || ( W.parts.size <= PLAN_STEPS_FROM && ! W.many && ! front ) || ( ( front || ! W.missing().length ) && W.ready( id ) ) ) return false;
     const j = this._planJob;
     if ( j && j.id === id && j.W === W ) { j.ms = ms; j.keep = keep; return true; }
     const job = this._planJob = { id, W, ms, keep, g: null, key: W._planKey() };
@@ -2034,14 +2192,14 @@ export class Viewer {
       if ( this._planJob !== job ) return;
       const t = performance.now();
       try {
-        let miss = job.g ? [] : W.missing();
-        while ( performance.now() - t < PLAN_SLICE_MS ) {
+        let miss = job.g || front ? [] : W.missing();
+        while ( performance.now() - t < ( W.parts.size > PLAN_STEPS_FROM ? PLAN_SLICE_MS : PLAN_SLICE_FEW ) ) {
           if ( miss.length ) { W.solid( miss.pop() ); continue; }
-          // (the view turned meanwhile: the plan is made for the new one)
+          // (aimed again meanwhile, for another view, or other parts are drawn: the plan is made for that)
           if ( ! job.g || job.key !== W._planKey() ) { job.g = W.plannedSteps( id ); job.key = W._planKey(); }
           if ( job.g.next().done ) {
             this._planJob = null;
-            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep );
+            if ( this.selected === id || this._ap.id === id ) this._apartAim( id, job.ms, job.keep, true );
             return;
           }
         }
@@ -2053,30 +2211,135 @@ export class Viewer {
   }
 
   // the direction from the model to the eye (model space), at the end of a flight that runs
-  _eyeDir() {
-    const d = this._direction(), s = Math.sin( d.phi );
+  _eyeDir( d = this._direction() ) {
+    const s = Math.sin( d.phi );
     const v = new THREE.Vector3( s * Math.sin( d.theta ), Math.cos( d.phi ), s * Math.cos( d.theta ) );
     return v.applyQuaternion( this.frameQ.clone().invert() ).transformDirection( this.root.matrixWorld.clone().invert() ).toArray();
+  }
+  // The same at the end of whatever turns the view now: a flight, the glide after a flick, the damping's rest. It is known
+  // as soon as the fingers let go: both are fixed falls, and neither the frame rate nor _land() changes how far they go.
+  // (Within a degree when the frames come slower than now, further off only where the turn goes over a pole: what is
+  // worked out for this end looks once more where the view really stands.)
+  _endDir() { return this._eyeDir( this._endAngles() ); }
+  _endAngles() {
+    const s = this._direction(), c = this.controls;
+    if ( this.tween ) return s;
+    const dt = this._gapMs, share = 1 - Math.pow( 0.86, dt / 16.7 ); // (frames as they come now)
+    let left = c._sphericalDelta.theta, down = c._sphericalDelta.phi, sign = this.flipped ? - 1 : 1;
+    // a frame's share k of what is left; past a pole as makeSafe() takes it
+    const step = ( k ) => {
+      s.theta += left * k; s.phi += down * k; left *= 1 - k; down *= 1 - k;
+      if ( s.phi < 0 || s.phi > PI ) { s.phi = s.phi < 0 ? - s.phi : 2 * PI - s.phi; s.theta += PI; left *= - 1; down *= - 1; sign *= - 1; }
+    };
+    if ( this._glide ) {
+      const g = { ...this._glide }, k = Math.exp( - dt / GLIDE.tau ), kz = Math.exp( - dt / GLIDE.tauZoom ), m = GLIDE.tau * ( 1 - k );
+      do {
+        left -= sign * g.l * m; down -= sign * g.u * m;
+        g.l *= k; g.u *= k; g.px *= k; g.py *= k; g.z *= kz;
+        step( share );
+      } while ( this._glideSpeed( g ) >= GLIDE.stop );
+    }
+    for ( let i = 0; i < 660 / dt; i ++ ) step( share );
+    step( 1 );
+    return s;
   }
 
   // The camera was turned to the selected part right after it was selected (a pick from the
   // list): the others go aside for that view, unless she has moved something by hand since.
-  // turned: she turned the model herself and it came to rest; the others go aside again only
-  // when they cover more than a little (seeAgain) of the selected part from there.
+  // turned: she turned the model herself; the others go aside again only when they cover more than
+  // a little (seeAgain) of the selected part from there (at once: the page goes by _turnSoon).
   _apartLook( turned = false ) {
-    const a = this._ap, W = this._ap.id ? this._world() : this._spreadWorld;
-    if ( ! a.on || ! a.id || a.hand || a.base || ! a.plan || ! a.plan.aside ) return;
-    // (a part just picked whose spread waits for its outline frame: the last part's spread is not made again for this view, perf)
-    if ( this.selected && a.id !== this.selected ) return;
-    const dir = this._eyeDir();
-    if ( turned ) {
-      if ( a.anim || this.tween ) return;
-      const pos = new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) );
-      if ( W.covered( a.id, dir, pos, ( k ) => { const m = this.parts.get( k ).mesh; return ! m || ! m.visible; } ) <= W.R.seeAgain + ( a.plan.over || 0 ) ) return;
-    }
-    if ( ! W.look( dir ) ) return;
-    const ms = a.anim ? a.anim.ms : this._apartMs( APART_MS );
-    this._apartAim( a.id, ms );
+    const a = this._ap;
+    if ( ! this._apartFollows() || ( turned && ( a.anim || this.tween ) ) ) return;
+    const W = this._world(), dir = this._endDir();
+    if ( W.eyeOf( dir, a.eye ) === a.eye || ( turned && W.covered( ...this._coverArgs( dir ) ) <= this._coverMost() ) ) return;
+    this._apartAim( a.id, a.anim ? a.anim.ms : this._apartMs( APART_MS ) );
+  }
+  // The spread is made again for another view: only around the part selected now (one just picked waits for its outline
+  // frame), or with none selected (apartAround), and while no part was moved by hand.
+  _apartFollows() {
+    const a = this._ap;
+    return !! ( a.on && a.id && ! a.hand && ! a.base && a.plan?.aside && ( ! this.selected || a.id === this.selected ) );
+  }
+  // what SpreadWorld.covered asks, for the parts as they stand spread; and how much of the selected part they may cover
+  _coverArgs( dir ) {
+    const a = this._ap;
+    return [ a.id, dir, new Map( [ ...a.to ].map( ( [ k, v ] ) => [ k, v.toArray() ] ) ), ( k ) => { const m = this.parts.get( k ).mesh; return ! m || ! m.visible; } ];
+  }
+  _coverMost() { return this._world().R.seeAgain + ( this._ap.plan.over || 0 ); }
+
+  // She turned the model, or asked for a view: where others cover the selected part from there, they go aside again,
+  // SPREAD_PAUSE after the turn's end. (Until 2026-12-23 the page waited for the rest, looked, planned and then moved
+  // them: up to four seconds after a flick with everything on, and once for every stop between two turns.)
+  // Where a turn ends is known as soon as the fingers let go (_endDir), so the look and the plan are made while the view
+  // still glides, in turns that leave the frames their time (_spareMs). The parts set off once, when the second is over,
+  // the plan is there and the view stands still to the eye. Another turn begins the second again; while a finger is on the
+  // model nothing is worked out and nothing sets off. Whatever aims the spread itself (another pick, "Put back", a Play)
+  // ends this (_apartAim). Called at the end of every turn, and at rest for what else changed the view.
+  // _turn: { id, eye: the view it is made for, seen: the parts drawn (_shownSeq), g: its steps, busy: a turn of them is on
+  // its way, still: they wait until the view stands still to the eye, go: they are done and the parts are to set off, timer }
+  _turnSoon() {
+    const a = this._ap;
+    if ( this.testing || this.suspended || ! this.level || ! this._apartFollows() ) { this._turnOff(); return; }
+    const W = this._world(), dir = this._endDir(), l = a.looked, t = this._turn, seen = this._shownSeq || 0;
+    if ( W.eyeOf( dir, a.eye ) === a.eye || ( l && l.seen === seen && W.eyeOf( dir, l.eye ) === l.eye ) ) { this._turnOff(); return; }
+    if ( t && t.id === a.id && t.seen === seen && W.eyeOf( dir, t.eye ) === t.eye ) { if ( t.go ) this._turnDue( t ); else this._turnNext( t ); return; }
+    this._turnOff();
+    this._turn = { id: a.id, eye: W.eyeOf( dir, null ), seen, g: null, busy: false, still: false, go: false, timer: 0 };
+    this._turn.g = this._turnSteps( this._turn, W, dir );
+    this._turnNext( this._turn );
+  }
+  _turnOff() { if ( this._turn ) { clearTimeout( this._turn.timer ); this._turn = null; } }
+  // still wanted: the same part is spread around, and the page shows the model
+  _turnHolds( t ) {
+    if ( this._turn !== t ) return false;
+    if ( ! this.testing && ! this.suspended && this.level && this._ap.id === t.id && t.seen === ( this._shownSeq || 0 ) && this._apartFollows() ) return true;
+    this._turnOff();
+    return false;
+  }
+  // its work as steps; true: the parts have to go aside for that view, and the plan is there
+  *_turnSteps( t, W, dir ) {
+    if ( ( yield* W.coveredSteps( ...this._coverArgs( dir ) ) ) <= this._coverMost() ) return false;
+    // (one layer: a step of its planner can take as long as three frames, so it waits for the end of the glide)
+    if ( ! ( W.R.front > 0 ) ) { t.still = true; yield; for ( const k of W.missing() ) { W.solid( k ); yield; } }
+    W.look( dir ); t.eye = W.eye;
+    yield* W.plannedSteps( t.id );
+    return true;
+  }
+  // the next turn of its work: right after the next drawn frame, while frames are drawn; else now
+  _turnNext( t ) {
+    if ( t.busy ) return;
+    t.busy = true;
+    const work = () => { t.busy = false; this._turnWork( t ); };
+    if ( t.still && this._gliding ) setTimeout( work, 30 );
+    else if ( this._raf ) ( this._drawnQ ||= [] ).push( work ); else setTimeout( work, 0 );
+  }
+  get _fingerOn() { return !! this._held && ! this._held.end; }
+  _turnWork( t ) {
+    if ( ! this._turnHolds( t ) || t.go || this._fingerOn ) return;
+    const t0 = performance.now(), ms = this._raf ? this._spareMs() : PLAN_SLICE_MS;
+    if ( ! ms ) { this._turnNext( t ); return; } // (the frame just drawn left no room for it)
+    try {
+      do {
+        if ( t.still && this._gliding ) break;
+        const r = t.g.next();
+        if ( ! r.done ) continue;
+        if ( r.value ) { t.go = true; this._turnDue( t ); }
+        else { this._ap.looked = { eye: t.eye, seen: t.seen }; this._turnOff(); }
+        return;
+      } while ( performance.now() - t0 < ms );
+    } catch ( e ) { this._turnOff(); console.error( e ); return; }
+    this._turnNext( t );
+  }
+  // the parts set off, once it is time
+  _turnDue( t ) {
+    clearTimeout( t.timer );
+    if ( ! this._turnHolds( t ) || this._fingerOn ) return;
+    const left = this._turnedAt + SPREAD_PAUSE - performance.now();
+    if ( left > 5 || this._gliding ) { t.timer = setTimeout( () => this._turnDue( t ), left > 5 ? left : 30 ); return; }
+    // (the view stands elsewhere than foretold: once more, for where it stands)
+    if ( this._world().eyeOf( this._eyeDir(), t.eye ) !== t.eye ) { this._turnSoon(); return; }
+    this._apartAim( t.id, this._apartMs( APART_MS ) );
   }
 
   // one step of the animation (in the frame loop); false when it has ended
@@ -2144,14 +2407,15 @@ export class Viewer {
   // moved part's kind in _ap.paths ('near', 'out', 'way', 'pushed') and the times in computeMs
   // (the plan) and solidMs (solids that were not made yet, see _solidsSoon).
   _apartTargets( id ) {
-    const a = this._ap, W = this._world( this._spreadKinds.size > 1 ? this._spreadKind( id ) : null );
+    const a = this._ap, W = this._world( this._byKind ? this._spreadKind( id ) : null );
     const t0 = performance.now();
-    for ( const k of W.missing() ) W.solid( k );
+    if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) W.solid( k ); // (several layers: the plan asks for the solids it needs)
     const t1 = performance.now();
     const plan = W.planned( id ); // (kept: made ahead by _solidsSoon, or here the first time)
     a.solidMs = t1 - t0;
     a.computeMs = performance.now() - t1;
     a.plan = plan;
+    a.near = !! plan.near; // (only what hides the selected part went, as far as it has to, see SpreadWorld._aside: drawn where it is)
     a.paths = plan.kind;
     a.rails = plan.rails.map( ( r ) => ( { dir: new THREE.Vector3().fromArray( r.dir ), len: r.len } ) );
     a.rest = new THREE.Vector3();
@@ -2192,7 +2456,7 @@ export class Viewer {
   // its rail), and what comes to collide is moved on. _ap.more: { left, rounds, fell, ms }.
   _apartMore( id ) {
     const a = this._ap, W = this._world();
-    for ( const k of W.missing() ) W.solid( k );
+    if ( ! ( W.R.front > 0 ) ) for ( const k of W.missing() ) W.solid( k );
     const pos = new Map();
     for ( const [ k, v ] of a.to ) pos.set( k, v.toArray() );
     // A part that was slid out before (_ap.slid: its shares along its rails then) is still on
@@ -2309,13 +2573,24 @@ export class Viewer {
     if ( ! this._kinds ) this._kinds = new Set( [ ...this.parts.keys() ].map( ( k ) => this._spreadKind( k ) ) );
     return this._kinds;
   }
+  // (Person, 2026-12-22, of the whole body with every layer on: "The spread was never correct", "all regions should
+  // spread correctly when everything is all toggled on". One kind at a time, a picked bone moved the bones of its
+  // region under a haze of see-through muscles, and a picked muscle sent its region's muscles flying one by one.)
+  // _layered: a view of several kinds of parts is one world for the spread (SpreadWorld's rules front and frontOpen).
+  // (Person, 2026-12-23, shown "only what is in the way moves" and "everything around the part opens up" on the same
+  // six picks: "I think b look better".) Everything of the selected part's own region opens up around it, each part a
+  // little way on its own line; what then still stands in front of it goes aside, bone, muscle or nerve, of any
+  // region, as far as it has to; the other regions stay where they are, and nothing is drawn see-through for the
+  // spread. _byKind: the way of 2026-12-17 (spreadTogether = false).
+  get _layered() { return this.spreadTogether && this._spreadKinds.size > 1; }
+  get _byKind() { return ! this.spreadTogether && this._spreadKinds.size > 1; }
   // a part not drawn while the spread is on: another kind than the spread's centre part
   _apartAway( id ) {
     const a = this._ap;
-    return this._spreadKinds.size > 1 && a.on && !! a.id && this._spreadKind( id ) !== this._spreadKind( a.id );
+    return this._byKind && a.on && !! a.id && this._spreadKind( id ) !== this._spreadKind( a.id );
   }
   _world( kind ) {
-    const many = this._spreadKinds.size > 1;
+    const many = this._byKind, layered = this._layered;
     const key = ! many ? 'all' : kind || this._spreadKind( this._apartWait || this.selected || this._ap.id );
     this._spreadWorlds ||= new Map();
     if ( this._spreadWorlds.has( key ) ) return ( this._spreadWorld = this._spreadWorlds.get( key ) );
@@ -2327,8 +2602,10 @@ export class Viewer {
     // (person 2026-12-18: the muscles' spread must be as plain as the bones'. Every muscle touches its neighbours, so
     // "what hangs together goes as one piece" moved the whole limb as one block: soft layers spread part by part)
     const soft = many && SOFT_LAYERS.has( key );
-    const rules = ( r ) => ( { aside: 1, ...r, ...( soft ? { seePieces: 0 } : {} ) } );
-    const data = this._spreadData && { ...this._spreadData, rules: rules( this._spreadData.rules ) };
+    const rules = ( r ) => ( { aside: 1, ...r, ...( soft ? { seePieces: 0 } : {} ), ...( layered ? { front: 1, frontOpen: SPREAD_OPEN } : {} ) } );
+    const data = ( this._spreadData || layered ) && { ...this._spreadData, rules: rules( this._spreadData?.rules ) };
+    // (several layers as one world: which of its parts are soft)
+    if ( layered ) data.soft = [ ...this.parts ].filter( ( [ , p ] ) => ! p.aux && SOFT_LAYERS.has( p.def.layer ) ).map( ( [ id ] ) => id );
     // (a view of several regions: each one's parts with its own rules; its side plane only where the mirror image
     // is drawn, which most of these views have not)
     if ( data && data.homes ) {
@@ -2336,6 +2613,7 @@ export class Viewer {
       data.homes = data.homes.map( ( h ) => ( { ...h, parts: h.members.flatMap( ( m ) => partsOf.get( m ) || [] ), rules: rules( h.rules ), side: this.ghostModel ? h.side : null } ) );
     }
     const W = new SpreadWorld( parts, data, ( id ) => this._solidOf( id ), up );
+    if ( layered ) { W.shown = ( id ) => { const p = this.parts.get( id ); return !! p && !! p.mesh && p.mesh.visible && ! p.away; }; W.shownKey = () => this._shownSeq || 0; }
     this._spreadWorlds.set( key, W );
     return ( this._spreadWorld = W );
   }
@@ -2385,7 +2663,7 @@ export class Viewer {
       // then the plans, one part a slice: the one a "Spread apart" waits for first; the others
       // while nothing moves, so that a selection finds its spread ready
       this._prepDone = true;
-      this._planOnce( W );
+      if ( ! ( W.R.front > 0 ) ) this._planOnce( W );
       // (2026-12-18, perf pass 2: no plans are made ahead any more, of any layer. Each one is a single task of 0.1 to
       // 1 s, and the whole body's 190 bones kept the page stuttering for some 40 s after it opened; and a plan made
       // ahead is for the view of that moment: the first turn of the model makes it stale. A plan is made when its
@@ -2416,7 +2694,7 @@ export class Viewer {
   }
   // the next kind whose solids or lists are still to be made (null: none, or a view of one kind)
   _nextPrepKind() {
-    if ( this._spreadKinds.size < 2 || ! this.level ) return null;
+    if ( ! this._byKind || ! this.level ) return null;
     for ( const k of this._spreadKinds ) {
       const W = this._spreadWorlds?.get( k );
       if ( ! W ) return k;
@@ -2434,6 +2712,9 @@ export class Viewer {
   setApartSoon() {
     if ( this._prepDone || ! this.treesReady || this._ap.on ) return this.setApart( true );
     if ( ! this.canApart() ) return false;
+    // (several layers as one world: the plan asks for the solids it needs, in turns, see _planLater; the solids of
+    // the whole body would be many seconds)
+    if ( this._layered ) { this._apartWait = null; return this.setApart( true ); }
     this._apartWait = this.selected;
     this._solidsSoon();
     return true;
@@ -2509,6 +2790,7 @@ export class Viewer {
     if ( i >= 0 && a.rail.i < 0 ) a.slideBase.set( a.id, { to: this._apartSnap().to, seq: ++ a.seq } );
     if ( i < 0 ) a.slideBase.delete( a.id );
     a.hand = true; a.handAt.set( a.id, ++ a.seq );
+    this.placed = null; // (she moves the part: keepInView follows it again)
     a.rail = { i, t: i < 0 ? 0 : c[ i ], s: c };
     if ( i < 0 ) a.slid.delete( a.id ); else a.slid.set( a.id, { s: c.slice(), dirs: R.map( ( r ) => r.dir.clone() ) } );
     const at = place();
@@ -2555,6 +2837,7 @@ export class Viewer {
     a.slid.delete( id ); a.slideBase.delete( id ); a.handAt.delete( id );
     this._forgetHand( id, sb.to.get( id ) );
     a.hand = [ ...a.handAt.values() ].some( ( s ) => s > a.selSeq );
+    this.placed = null;
     ms = this._apartMs( ms );
     if ( ms > 0 ) {
       const from = new Map();
@@ -2672,7 +2955,11 @@ export class Viewer {
     clearTimeout( this._kivTimer );
     if ( ! this.keepView || this.testing || ! this.level ) return false;
     if ( this._fingers.size || ( this.controls._pointers && this.controls._pointers.length ) ) { this._kivWant = true; return false; }
-    if ( this.tween || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    if ( this._gliding || this._ap.anim ) { this._kivSoon( 120 ); return false; }
+    if ( this.placed && this.placed.part === this._ap.id ) { // (the view is on a landmark of it: that is what stays in view)
+      const went = this.placed.follow( ms, true );
+      if ( went !== null ) return went;
+    }
     const mv = this.keepInViewMove();
     if ( ! mv ) return false;
     const d = this._direction();
@@ -2700,11 +2987,45 @@ export class Viewer {
     return Math.max( dv, dh );
   }
 
-  _updateMaxDistance() {
-    if ( ! this.fitFromBounds ) return;
-    const factor = this.stressCount > 1 ? this.stressScale * 2 : 1.3;
+  // How far away the camera may go: at least so far that the whole model is in the free area, whichever way it is turned,
+  // with the point looked at in its middle (a jaw picked in the whole body: the feet too), the parts where they stand or
+  // will stand while spread. So the limit goes with that point (target; the end of a flight in progress), the free area and
+  // the spread. A limit that gets smaller (the card closed, the parts back together) does not pull the camera in: where it
+  // stands (stands: that distance, or the one a view that is put back was looked at from) is always allowed.
+  _updateMaxDistance( target = this.tween ? this.tween.b.target : this.controls.target, stands = this.camera.position.distanceTo( this.controls.target ) ) {
+    if ( this.width < 8 || this.height < 8 ) return; // (a note page covers the view: a canvas without a size says nothing)
+    const c = this.controls, one = this.stressCount === 1, factor = one ? 1.3 : this.stressScale * 2;
+    const r = this._reachFrom( target );
     // (reach: how far back a Play had to go to hold the arm overhead, js/play_view.js)
-    this.controls.maxDistance = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0 );
+    const max = Math.max( this.section.maxDistance, this.fitDistance() * factor, this.reach || 0, one ? this.ballDistance( r, this.section.homeFill ) : 0 );
+    c.maxDistance = Math.max( max, stands );
+    ( this._maxAt ||= new THREE.Vector3() ).copy( target );
+    // nothing is cut off at the back from there
+    const far = Math.max( FAR, Math.ceil( c.maxDistance + r + 1 ) );
+    if ( far !== this.camera.far ) {
+      this.camera.far = far;
+      this.camera.updateProjectionMatrix();
+      if ( this.ink ) this.ink.far.value = far;
+    }
+  }
+
+  // The farthest any part reaches from a point (metres; the corners of the parts' boxes, hidden parts too, and a limb's
+  // faint mirror image): the radius of the ball round the point that holds the whole model.
+  _reachFrom( point ) {
+    const at = _v1.copy( point ).applyMatrix4( _m4.copy( this.root.matrixWorld ).invert() ), a = this._ap;
+    const twin = this.ghostModel && ! this.ghostFixed ? 2 * this.ghostModel.mirror_x - at.x : at.x;
+    let most = 0;
+    for ( const [ id, p ] of this.parts ) {
+      const b = ! p.aux && p.def.bbox;
+      if ( ! b ) continue;
+      const o = a?.on && a.to.get( id ), k = o ? this._spreadK( id ) : 0;
+      const x = o ? o.x * k : 0, y = o ? o.y * k : 0, z = o ? o.z * k : 0;
+      const dx = Math.max( Math.abs( b.min[ 0 ] + x - at.x ), Math.abs( b.max[ 0 ] + x - at.x ), Math.abs( b.min[ 0 ] + x - twin ), Math.abs( b.max[ 0 ] + x - twin ) );
+      const dy = Math.max( Math.abs( b.min[ 1 ] + y - at.y ), Math.abs( b.max[ 1 ] + y - at.y ) );
+      const dz = Math.max( Math.abs( b.min[ 2 ] + z - at.z ), Math.abs( b.max[ 2 ] + z - at.z ) );
+      most = Math.max( most, dx * dx + dy * dy + dz * dz );
+    }
+    return Math.sqrt( most );
   }
 
   view( name, ms = 350 ) {
@@ -2720,6 +3041,10 @@ export class Viewer {
       if ( fit ) { this.flyTo( { theta, phi, radius: fit.radius, target: fit.target }, ms ); return; }
     }
     const grid = this.stressCount > 1 ? this.stressScale : 1;
+    // (a part picked in a view of the skull with other regions: seen from this side as a pick sees it, see poseOf; from
+    // where the whole body fits it would be a dot, and the turn round it would push the feet out of the picture)
+    const part = this.stressCount === 1 && this.selected && this.section.focusFrame === 'model' && this.fitDistance() > this.section.maxDistance && this.parts.get( this.selected );
+    if ( part && part.mesh && ! part.hidden && v !== this.section.views.home ) { this.flyTo( { theta, phi, radius: this.section.maxDistance, target: this._pivotPoint( this.selected ) }, ms ); return; }
     this.flyTo( { theta, phi, radius: this.fitDistance() * grid, target: this.homeTarget() }, ms );
   }
 
@@ -2815,7 +3140,7 @@ export class Viewer {
     if ( this.stressCount !== 1 ) return null;
     let one = null;
     for ( const [ k, p ] of this.parts ) {
-      if ( ! p.mesh || ! p.mesh.visible || p.faded ) continue;
+      if ( ! p.mesh || ! p.mesh.visible || p.away ) continue;
       if ( one ) return null;
       one = k;
     }
@@ -2847,7 +3172,7 @@ export class Viewer {
   // surface points of the parts shown, for framing them together: one part as _partPoints, several
   // up to about 6000 in all (every part thinned by the same stride, so in proportion to its size)
   _shownPoints() {
-    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.faded && ! p.missing );
+    const shown = [ ...this.parts.entries() ].filter( ( [ , p ] ) => p.mesh && p.mesh.visible && ! p.away && ! p.missing );
     if ( ! shown.length ) return null;
     if ( shown.length === 1 ) return this._partPoints( shown[ 0 ][ 0 ] );
     let total = 0;
@@ -2925,7 +3250,7 @@ export class Viewer {
       // skull). Points given: never closer than the zoom limit (the flight would stop there), so
       // the centring below is done for the distance the camera will really use.
       let lo = one ? Math.max( nearest + 0.02, this.controls.minDistance ) : nearest + 0.01;
-      let hi = this.fitFromBounds ? Math.max( 4, this.controls.maxDistance ) : 4;
+      let hi = Math.max( 4, this.controls.maxDistance );
       for ( let it = 0; it < 40; it ++ ) {
         const mid = ( lo + hi ) / 2;
         if ( extent( mid ).size > fill ) lo = mid; else hi = mid;
@@ -2985,38 +3310,67 @@ export class Viewer {
     return r / Math.sin( Math.atan( Math.min( tanV * fh, tanH * fw ) * fill ) );
   }
 
-  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays and the
-  // camera only moves to the part: the spread clears what stands in front of it. (The way from the middle of the view
-  // to the part is no guide there: with the arm on, the jaw was looked at from behind and above.) Without the spread
-  // (a review question) the view turns to the part as before.
-  // side: { theta, phi } to look from (else the part's own side)
-  focusPart( id, ms = 350, side = null ) {
-    this._focusPart( id, ms, side );
+  // Turn the camera so the part faces the viewer. In a view of several regions (keepAngle) the angle stays where the part
+  // shows from it, and the camera only moves to the part; it turns for a part that others cover there, a muscle of the back
+  // seen from the front, to the side where it shows (js/side.js. Person, 2026-12-23: "turn it so it's visible"). (The way
+  // from the middle of the view to the part is no guide there: with the arm on, the jaw was looked at from behind and
+  // above.) Without the spread (a review question) the view turns to the part as before.
+  // side: { theta, phi } to look from (else the part's own side); had: several regions on, the angle that stays where the part
+  // shows from it (else the one the view has now)
+  focusPart( id, ms = 350, side = null, had = null ) {
+    // (several regions on: the search for the side takes as long as a few frames. The outline of the part just picked is
+    // drawn first; then the camera goes, and then the spread is worked out for where it goes: select() put that into the
+    // same queue. Another flight, a hand on the model or another pick meanwhile calls this one off.)
+    if ( id && ! side && this._focusWait === id && this.focusId === id ) return;
+    if ( ms > 0 && ! side && id && id === this.selected && id !== this.focusId && this.keepAngle && this.spreadOnSelect && this.level && ! this.testing && ! this.suspended ) {
+      this._focusWait = this.focusId = id;
+      this.framed = false;
+      ( this._drawnQ ||= [] ).unshift( () => {
+        if ( this._focusWait !== id ) return;
+        this._focusWait = null;
+        if ( this.focusId !== id ) return;
+        this.focusId = null; // (just picked: the side is looked for)
+        this._focusPart( id, ms, null, had );
+        this._apartLook();
+      } );
+      this.requestRender();
+      return;
+    }
+    this._focusPart( id, ms, side, had );
     if ( id === this.selected ) this._apartLook();
   }
 
-  _focusPart( id, ms, side = null ) {
+  _focusPart( id, ms, side = null, had = null ) {
     if ( ! this.parts.has( id ) ) return;
     // while parts are kept, the parts shown are framed (the whole skull is not on screen)
     if ( this.keeping && this.frameShown( ms ) ) return;
+    const now = ! side && this.keepAngle && this.spreadOnSelect ? had || this._direction() : null;
+    // The camera stands on this part already (the window was turned, a panel opened): it is framed again from the side
+    // found for it then. What is drawn may have changed since (a layer switched off), and the view would turn for it.
+    const s = this.focusSide, on = ! side && id === this.focusId, again = on && ! now && s && s.id === id && s.study === this.studySide ? s : null;
     this.focusId = id;
     this.framed = false;
-    const stay = ! side && this.keepAngle && this.spreadOnSelect;
-    this.flyTo( { ...this.poseOf( [ id ], stay ? this._direction() : side ), keepRoll: stay }, ms );
+    const pose = now && ! on ? this.poseOf( [ id ], null, { usual: now } ) : this.poseOf( [ id ], now || side || again );
+    this.focusSide = side || now ? null : { id, theta: pose.theta, phi: pose.phi, study: this.studySide };
+    this.flyTo( { ...pose, keepRoll: !! now && pose.theta === now.theta && pose.phi === now.phi }, ms );
   }
 
   // Where the camera goes for a part, or for several looked at together (a group a question asks about), seen from
-  // side ({ theta, phi }; without it the side that faces out of the model): { theta, phi, radius, target }
-  poseOf( ids, side = null ) {
+  // side ({ theta, phi }; without it the side they can be seen from, js/side.js, or with open: false the side they lie on,
+  // whatever covers them there; usual: the side that stays where they show well enough from it, whichever they lie on):
+  // { theta, phi, radius, target }
+  poseOf( ids, side = null, { open = true, usual = null } = {} ) {
     const id = ids[ 0 ], one = ids.length === 1, p = this.parts.get( id );
     const center = this.center.clone().applyMatrix4( this.root.matrixWorld );
     const all = one ? null : this._pointsOf( ids );
     const pc = one ? this.partCenter( id ) : new THREE.Box3().setFromArray( all ).getCenter( new THREE.Vector3() ).applyMatrix4( this.root.matrixWorld );
-    let { theta, phi } = side || {};
+    let { theta, phi } = side || usual || {};
     if ( ! side ) {
-      const fixed = one && this.section.partView[ id ];
-      const dir = pc.clone().sub( center );
-      if ( fixed || dir.length() < 0.018 ) {
+      const fixed = one && ! usual && this.section.partView[ id ];
+      // (by where it lies at rest, as js/side.js has it: with the parts spread around another one it may stand on the other side)
+      const dir = ( one ? new THREE.Vector3( ...p.def.center ).applyMatrix4( this.root.matrixWorld ) : pc.clone() ).sub( center );
+      if ( usual ) { /* (as given) */ }
+      else if ( fixed || dir.length() < 0.018 ) {
         const view = this.section.views[ fixed || 'front' ];
         theta = this._viewTheta( view );
         phi = view.phi;
@@ -3026,16 +3380,30 @@ export class Viewer {
         // from level or a little above: a view from below the jaw is hard to read
         phi = THREE.MathUtils.clamp( Math.acos( dir.y ), ...this.section.phiClamp );
       }
+      // In a view of both halves of the body the way from its middle to the part is the side the part lies on: it is left
+      // only where others cover the part from there. In a limb's it says nothing: a kneecap was looked at from behind. There
+      // it stays only for a part that cannot be seen from any side.
+      const limb = ! usual && Math.abs( this.center.x ) > this.halfWidth / 2, flip = this.studySide === 'left' ? - 1 : 1; // (the left limb is the right one mirrored)
+      const seen = open && ! fixed && openSide( this, ids, { theta: flip * theta, phi }, ! limb, !! usual );
+      if ( seen ) { theta = flip * seen.theta; phi = seen.phi; }
     }
     // A section with focusFit 'sphere' (the lower limb) frames the part by its own bounding
     // sphere: a set share of the free area, the distance kept within the section's limits, so a
     // small bone keeps its neighbours and rail arrows in view and a long one keeps a margin.
     const sphere = one && this.section.focusFit === 'sphere' && this.stressCount === 1 ? this.fitSphere( id ) : null;
     if ( sphere ) return { theta, phi, radius: sphere.radius, target: sphere.target };
+    // a part of a few millimetres deep in the head (the ear bones: manifest "close", the share of the free area it
+    // takes) is looked at from close by, with the bone round it; the whole skull would leave it a dot. Shown
+    // on its own it fills the view as any part does
+    const near = one && p.def.close && this.stressCount === 1 && ! this.keeping && ! this._soloPart() ? this.fitOutline( theta, phi, p.def.close, this._partPoints( id ) ) : null;
+    if ( near ) return { theta, phi, radius: near.radius, target: near.target };
     const small = one && this.section.smallPartRule( p.def );
     // A section can keep the full assembly in view or fill the free area with the selected part.
     const points = all || ( this.section.focusFrame === 'part' ? this._partPoints( id ) : null );
     const fit = this.stressCount === 1 ? this.fitOutline( theta, phi, all ? this.section.homeFill : small ? this.section.focusFillSmall : this.section.focusFill, points ) : null;
+    // (the skull's rule, the whole model in view with the part, in a view of the whole body: a part would be a dot. No further
+    // away than a skull is looked at, the part in the middle)
+    if ( fit && ! points && fit.radius > this.section.maxDistance ) return { theta, phi, radius: this.section.maxDistance, target: pc };
     if ( fit ) return { theta, phi, radius: fit.radius, target: fit.target };
     return { theta, phi, radius: this.fitDistance() * ( small ? 0.75 : 0.95 ), target: center.lerp( pc, 0.55 ) };
   }
@@ -3062,11 +3430,15 @@ export class Viewer {
     this.flyTo( { theta: s.theta + f * dTheta, phi: THREE.MathUtils.clamp( s.phi + f * dPhi, POLE, PI - POLE ), radius: s.radius * zoom, target: c.target.clone(), keepRoll: true }, 160 );
   }
 
+  // (to.placed: see placed)
   flyTo( to, ms = 350 ) {
     const c = this.controls;
+    this._focusWait = null;
+    this.placed = to.placed || null;
     // drop any damping still in flight; this step must not clamp the distance (the zoom limit of
     // a part shown alone may just have changed: the camera would jump before it flies). The end
     // of the flight is clamped below.
+    this._updateMaxDistance( to.target, to.back ? to.radius : undefined ); // (back: a view she had is put back, however far away it was)
     const lim = [ c.minDistance, c.maxDistance ];
     c.minDistance = 0; c.maxDistance = Infinity;
     this._ownUpdate = true; // not the user's gesture (see the controls' 'change')
@@ -3093,12 +3465,16 @@ export class Viewer {
       this._held.tween = this.tween;
       this._held.focusId = this.focusId;
       this._held.framed = this.framed;
+      this._held.placed = this.placed;
       // the pose this flight starts from, until it draws (see _stepTween and _viewMarkOff)
       this._held.markPos = this.camera.position.clone();
       this._held.markTarget = c.target.clone();
     }
     if ( ms <= 0 ) this._stepTween( Infinity );
     this.requestRender( true );
+    // (a flight that turns the view: a view button, a key)
+    if ( Math.hypot( dTheta * Math.sin( to.phi ), to.phi - s0.phi ) > 0.03 ) this._turnedAt = performance.now();
+    this._turnSoon();
   }
 
   _stepTween( now ) {
@@ -3308,6 +3684,32 @@ export class Viewer {
     if ( this._glideSpeed( g ) < GLIDE.stop ) this._glide = null;
     return true;
   }
+  // How far (CSS px, about) the damping's rest still takes the corner of the picture: of a turn, of a sideways move.
+  _leftPx() {
+    const c = this.controls, d = c._sphericalDelta;
+    const px = 2 * this.camera.position.distanceTo( c.target ) * Math.tan( this.camera.fov * PI / 360 ) / this.height; // (metres, at the target)
+    return Math.hypot( d.theta, d.phi ) * Math.hypot( this.width, this.height ) / 2 + c._panOffset.length() / px;
+  }
+  // the view still turns or moves so that it is seen: a flight, a glide, the end of a turn (the parts' own moves do not
+  // count: see moving)
+  get _gliding() { return !! ( this.tween || this._glide || this._leftPx() > SEEN_PX ); }
+  // The end of a turn. The damping takes the same share of the rest every frame, so the rest never ends. The controls call
+  // too small a step a standstill, so the view waited for its sharp frame, found there that the small steps had added up,
+  // moved again and waited again: a pixel's creep three times over, and the rest half a second late. So the last few
+  // pixels, once nothing adds to them, are covered in a fixed time, slowing as evenly as before, and nothing is left.
+  // Sets this frame's damping; true while there is a rest after it.
+  _land( dt ) {
+    const c = this.controls, d = c._sphericalDelta, o = c._panOffset, L = this._landing;
+    if ( ! d.theta && ! d.phi && ! o.x && ! o.y && ! o.z ) { L.ms = 0; return false; }
+    // (added to since the last frame: by a finger, the glide)
+    if ( d.theta !== L.theta || d.phi !== L.phi || ! o.equals( L.pan ) ) L.ms = 0;
+    else if ( ! L.ms && this._leftPx() <= LAND_PX ) L.ms = LAND_MS;
+    if ( ! L.ms ) return true;
+    const k = Math.max( 0, L.ms - dt ) / L.ms;
+    c.dampingFactor = 1 - k * k;
+    L.ms = Math.max( 0, L.ms - dt );
+    return L.ms > 0;
+  }
 
   requestRender( moving = false ) {
     if ( moving ) this._moving = true;
@@ -3319,6 +3721,16 @@ export class Viewer {
     this._rafGuard = setTimeout( () => {
       if ( this._raf && ! document.hidden ) { cancelAnimationFrame( this._raf ); this.rafStalls = ( this.rafStalls || 0 ) + 1; this._frame(); }
     }, 250 );
+  }
+
+  // How long (ms) one turn of other work on the page may take right after a drawn frame while the model moves, so that the
+  // next frame is on time: a third of what the page's own work leaves of a frame at 60 a second, at least 3. 0: too little
+  // for any (a step of such work takes 3 to 4, now and then 6), so none after this frame. The time is counted in a frame at
+  // 60 also where the last one took longer: frames that come at 30 a second because of such work looked half empty, and
+  // that work kept them there. One such turn per drawn frame (_afterDrawn).
+  _spareMs() {
+    const left = Math.min( 16.7, this._gapMs ) - this._workMs;
+    return left < 5 ? 0 : Math.max( 3, left / 3 );
   }
 
   _frame = ( ts ) => {
@@ -3336,6 +3748,7 @@ export class Viewer {
     // (on a slow page a frame-counted glide went on for seconds, and nothing waiting for rest
     // could run). The first frame after a rest counts as one at 60 a second, as before.
     const t = ts || now;
+    const sinceFrame = wasMoving && this._frameAt ? t - this._frameAt : 0; // (as measured: for the moving picture's steps)
     const dt = wasMoving && this._frameAt ? Math.min( 250, Math.max( 4, t - this._frameAt ) ) : 16.7;
     this._frameAt = t;
     this.controls.dampingFactor = 1 - Math.pow( 0.86, dt / 16.7 );
@@ -3345,7 +3758,9 @@ export class Viewer {
     if ( this.tween ) { this._glide = null; again = this._stepTween( now ) || again; moving = true; }
     else {
       if ( this._glide && this._stepGlide( dt ) ) { again = true; moving = true; }
-      if ( this.controls.update() ) { again = true; moving = true; }
+      const rest = this._land( dt );
+      if ( this.controls.update() || rest ) { again = true; moving = true; }
+      this._landing.theta = this.controls._sphericalDelta.theta; this._landing.phi = this.controls._sphericalDelta.phi; this._landing.pan.copy( this.controls._panOffset );
     }
     if ( ! this.tween && this._stepPivot( dt ) ) { again = true; moving = true; }
     if ( this._stepOffset( now ) ) { again = true; moving = true; }
@@ -3356,7 +3771,16 @@ export class Viewer {
       clearTimeout( this._restTimer );
       this._restTimer = setTimeout( () => { this._restTimer = 0; this.requestRender(); }, 150 );
     }
-    if ( moving && wasMoving && follows ) this._dynFrame( dt );
+    // Which ladder of the moving picture this frame belongs to. A Play makes a new set of its parts at every pose
+    // (MuscleMotion.set: viewer._motionParts): a frame that finds a new one, or found one a moment ago, is a
+    // Play's frame, and the page's own work for it is the engine's. (A Play that stands still, turned by hand, is
+    // plain turning; the moment's grace keeps the two from taking turns frame by frame, each with its own size.)
+    const pose = this._motionParts || null;
+    if ( pose && pose !== this._poseSeen ) this._poseAt = now;
+    this._poseSeen = pose;
+    if ( moving ) this._dynKind = pose && now - this._poseAt < 300 ? 'play' : 'turn';
+    if ( moving && wasMoving && follows ) this._dynFrame( sinceFrame );
+    this._dyn = this.moveSize[ this._dynKind ].step;
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
     this.renderNow();
@@ -3364,6 +3788,7 @@ export class Viewer {
     else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;
     this._endAt = performance.now();
+    this._gapMs = dt; this._workMs = this._endAt - now;
     // frame rate of motion, after the drawing, so that nothing here can cost a drawn frame;
     // nothing is counted while the context is lost (nothing is drawn then)
     const meter = this.fpsMeter;
@@ -3378,7 +3803,7 @@ export class Viewer {
       if ( pulsing ) this._pulse.rested = true;
       if ( this._keptTreesLater ) { this._keptTreesLater = false; this._keptTreesSoon(); }
       this.emit( 'rest' );
-      this._apartLook( true );
+      this._turnSoon();
       this._learnAtRest();
     }
   };
@@ -3437,7 +3862,7 @@ export class Viewer {
       try { ink.prepass( this._surfaces() ); }
       catch ( e ) { ink.failed = true; inkOn = false; console.error( 'ink outlines failed, using the hull outlines: ' + ( e && e.message ) ); }
     }
-    ink.mesh.visible = inkOn;
+    ink.mesh.visible = inkOn && ! this._noInkPass; // (_noInkPass: js/selftime.js times a frame without the pass)
     this.camera.layers.set( 0 );
     if ( ! inkOn ) this.camera.layers.enable( HULL_LAYER );
     if ( this.ghostOn && this.ghostScene && ! this._motionGhostOff && this._shownCount > 1 && ! this.keeping && this.stressCount === 1 ) {
@@ -3602,30 +4027,6 @@ export class Viewer {
   }
 }
 
-// The baked attributes come from GLTFLoader as '_snormal' and '_aux' (glTF custom
-// attributes, lower-cased); they are renamed (no copy) to plain shader names. COLOR_0
-// ('color', grey AO) stays for the fallback toon material. Nothing is computed per vertex.
-// The twin of a geometry with a window: the same points, the index without the window's triangles (they are the
-// last ones, so the triangle numbers of the landmark areas hold in both)
-function windowTwin( g, n ) {
-  const o = new THREE.BufferGeometry();
-  for ( const k in g.attributes ) o.setAttribute( k, g.attributes[ k ] );
-  o.setIndex( new THREE.BufferAttribute( g.index.array.slice( 0, n * 3 ), 1 ) );
-  o.boundingBox = g.boundingBox.clone();
-  o.boundingSphere = g.boundingSphere.clone();
-  o.userData = { ...g.userData, twin: g, windowOpen: true };
-  g.userData.twin = o;
-  g.userData.windowOpen = false;
-  return o;
-}
-function disposeTwin( g ) {
-  const o = g.userData.twin;
-  if ( ! o ) return;
-  o.userData.twin = g.userData.twin = null;
-  if ( o.boundsTree ) o.disposeBoundsTree();
-  o.dispose();
-}
-
 // (2026-12-22) the mirror image of a geometry (left for right): its own points and normals the other way round in x, and
 // every triangle turned round so that its front stays its front
 function mirrorGeometry( g ) {
@@ -3638,11 +4039,16 @@ function mirrorGeometry( g ) {
   const ix = g.index ? g.index.array.slice() : Uint32Array.from( { length: g.getAttribute( 'position' ).count }, ( _, i ) => i );
   for ( let i = 0; i < ix.length; i += 3 ) { const t = ix[ i + 1 ]; ix[ i + 1 ] = ix[ i + 2 ]; ix[ i + 2 ] = t; }
   o.setIndex( new THREE.BufferAttribute( ix, 1 ) );
+  if ( g.userData.follow ) o.userData.follow = mirrorShares( g.userData.follow );
   o.computeBoundingBox(); o.computeBoundingSphere();
   return o;
 }
 
+// The baked attributes come from GLTFLoader as '_snormal' and '_aux' (glTF custom
+// attributes, lower-cased); they are renamed (no copy) to plain shader names. COLOR_0
+// ('color', grey AO) stays for the fallback toon material. Nothing is computed per vertex.
 function prepGeometry( g ) {
+  takeShares( g );
   for ( const [ from, to ] of [ [ '_snormal', 'snormal' ], [ '_aux', 'aux' ] ] ) {
     const a = g.getAttribute( from );
     if ( a ) { g.setAttribute( to, a ); g.deleteAttribute( from ); }

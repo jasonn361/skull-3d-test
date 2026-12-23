@@ -13885,6 +13885,69 @@
    "lang": "en"
   },
   {
+   "id": "tma-middle-ear",
+   "title": "The Middle Ear (TeachMeAnatomy)",
+   "publisher": "teachmeanatomy",
+   "url": "https://teachmeanatomy.info/head/organs/ear/middle-ear/",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "kh-auditory-ossicles",
+   "title": "Auditory ossicles (Kenhub)",
+   "publisher": "kenhub",
+   "url": "https://www.kenhub.com/en/library/anatomy/auditory-ossicles",
+   "licence": "all rights reserved; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "gray1918-auditory-ossicles",
+   "title": "The Auditory Ossicles (Gray's Anatomy, 1918; theodora.com)",
+   "publisher": "theodora",
+   "url": "https://www.theodora.com/anatomy/the_auditory_ossicles.html",
+   "licence": "public domain text; read and cite",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "wp-ossicles",
+   "title": "Ossicles",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ossicles",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-incus",
+   "title": "Incus",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Incus",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "wp-stapes",
+   "title": "Stapes",
+   "publisher": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stapes",
+   "licence": "CC BY-SA 4.0",
+   "use": "adapt",
+   "lang": "en"
+  },
+  {
+   "id": "ta98-ear-bones",
+   "title": "Terminologia Anatomica (1998): auditory ossicles (A15.3.02)",
+   "publisher": "fipat",
+   "url": "https://github.com/mhalle/ta98-sqlite",
+   "licence": "terms only",
+   "use": "cite",
+   "lang": "la"
+  },
+  {
    "id": "tma-heart-chambers",
    "title": "The Chambers of the Heart (TeachMeAnatomy)",
    "publisher": "teachmeanatomy",
