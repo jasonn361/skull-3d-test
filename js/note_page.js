@@ -174,6 +174,7 @@ const $ = ( id ) => document.getElementById( id );
 // brief 38: the bands over and under the sheet (the page before, the next page): the room they lie
 // in (area px) and how far past it she pulls to go there
 export const GO_ROOM = 84, GO_PULL = 110;
+export const THUMB_LONG = 480; // px on the long side of a page's thumbnail
 // the words of a band: { kind: "Trang tiếp", where: "Trang 2 · Xương trán", text } for a target
 // { kind: 'page' | 'part' | 'region', i, name: { vi, en }, labelKey }
 export function goLabel( dir, tg ) {
@@ -1365,7 +1366,7 @@ class NotePage {
     this.host.closeMenus?.();
     // the 3D view's size as she saw it (hidden, the viewer goes down to nothing): a picture of the part keeps its shape
     this.viewSize = { w: this.app.viewer.width, h: this.app.viewer.height };
-    $( 'view' ).hidden = true;
+    if ( ! this.app.viewer.lent ) $( 'view' ).hidden = true; // (else it shows in a 3D window handed on by the page before)
     this.host.setNotePage?.( true );
     document.documentElement.classList.add( 'np-open' );
     const dev = notes.device() || {};
@@ -1413,7 +1414,7 @@ class NotePage {
         // the bands are buttons for the mouse and the Pencil; fingers on them still move the sheet
         || ( e.pointerType !== 'touch' && e.target && e.target.closest && e.target.closest( '.np-go-band, .nb-leaf' ) ) ),
       onPull: ( p, end, cancel ) => this.onPull( p, end, cancel ), onView: ( v ) => this.placeGo( v ), canPull: () => this.canPull(),
-      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ), tapFor: ( x, y, near ) => this.tagTap( x, y, near ),
+      onSettle: () => this.onSettle(), onGlide: () => this.book?.settle( true ), onQuiet: () => this.book?.makeOwn(), onUncover: ( pic ) => this.book?.letGo( pic ), onFingerTap: ( x, y ) => this.onFingerTap( x, y ), tapFor: ( x, y, near ) => this.tagTap( x, y, near ),
       boxAt: ( x, y ) => ( this.textDown ? null : this.boxAt( x, y ) ),
       canDrag: ( h ) => { const b = h && this.boxes.get( h.id ); return ! b || ! b.pic || ( this.picSel && this.picSel.box === b ); }, boxesIn: ( inside ) => this.boxesIn( inside ),
       onTextTap: ( tap ) => this.onTextTap( tap ), onBoxDrag: ( list, dx, dy, out ) => this.onBoxDrag( list, dx, dy, out ),
@@ -1430,10 +1431,16 @@ class NotePage {
     if ( this.label ) {
       const v = this.ink.getView(), sw = this.page.sheet.w;
       const want = Math.min( this.area.clientWidth - 32, 900 ) / sw;
-      if ( this.area.clientWidth >= 900 && want > v.fit * 1.15 ) this.ink.setView( { scale: Math.min( want, v.max ), ox: ( this.area.clientWidth - sw * want ) / 2, oy: 0 } );
+      if ( this.area.clientWidth >= 900 && want > v.fit * 1.15 ) this.ink.openAt( { scale: Math.min( want, v.max ), ox: ( this.area.clientWidth - sw * want ) / 2, oy: 0 } );
     }
     // brief 48: a page turned to in the book opens where it was on the screen
-    if ( this.o.startView ) { this.ink.setView( this.o.startView ); if ( this.o.startView.glide ) this.ink.glideFrom( this.o.startView.glide ); }
+    // (2026-12-23: and it is there at once: the picture it was seen as beside the last page lies over it until its ink is drawn)
+    if ( this.o.startView ) {
+      const { glide, seen } = this.o.startView;
+      this.ink.openAt( this.o.startView );
+      if ( seen ) this.ink.cover( seen.el, seen.w );
+      if ( glide ) this.ink.glideFrom( glide );
+    }
     this.ruled = ruledBg( this.page.bg, this.page.look );
     this.boxLayer = el( 'div', 'np-boxes' + ( darkSheet ? ' dark' : '' ) );
     this.ink.overlay( this.boxLayer );
@@ -1879,6 +1886,7 @@ class NotePage {
   setAnswers( on ) {
     this.answers = !! on;
     if ( this.wordsEl ) this.wordsEl.classList.toggle( 'answers', this.answers );
+    this.ink?.changed();
     this.syncLmName();
     this.syncPill();
   }
@@ -2174,9 +2182,14 @@ class NotePage {
     this.stackBoxes( list );
     this.placePins();
     if ( this.picSel ) { if ( this.boxes.get( this.picSel.box.hlc ) === this.picSel.box ) this.placePicSel(); else this.unchoosePic(); }
-    // the rules under the pictures: drawn again when a picture came, went, moved or changed its size
-    const holes = JSON.stringify( picHoles( list ) );
-    if ( holes !== ( this.holesWere || '[]' ) ) { this.holesWere = holes; if ( this.ruled && this.ink && this.ink.cx ) this.ink.fullRedraw(); }
+    // the rules under the pictures: drawn again where a picture came, went, moved or changed its size
+    const holes = picHoles( list ).map( String ), were = this.holesWere || [];
+    if ( holes.join( ';' ) !== were.join( ';' ) ) {
+      this.holesWere = holes;
+      const other = ( a, b ) => a.filter( ( h ) => ! b.includes( h ) ).map( ( h ) => h.split( ',' ).map( Number ) );
+      if ( this.ruled && this.ink && this.ink.cx ) this.ink.redrawBoxes( [ ...other( were, holes ), ...other( holes, were ) ] );
+    }
+    this.ink?.changed();
   }
   // 2026-12-17 (his ask: "when you're tapping on an overlapping image, always select the top"): the
   // boxes lie on the page in the order a tap finds them (boxAt: the last changed on top), so the one
@@ -2418,7 +2431,7 @@ class NotePage {
       miniCarry = null;
       if ( this.app.viewLease === c.lease ) this.app.viewLease = null;
       if ( c.part === this.part.id && c.px === this.miniSize() && c.session && ! c.session.closed ) { this.adoptMini( c ); return; }
-      try { c.session.close(); } catch ( e ) { /* given back */ }
+      try { c.session.close( true ); } catch ( e ) { /* given back */ }
       old = c.el;
       old.classList.add( 'np-mini-old' );
       old.id = '';
@@ -2535,7 +2548,7 @@ class NotePage {
     this.app.viewLease = m.lease;
   }
   adoptMini( c ) {
-    const box = c.el, canvas = box.querySelector( 'canvas' );
+    const box = c.el, canvas = box.querySelector( '.np-mini-canvas' ); // (the 3D view's own canvas lies in it too)
     box.id = 'np-mini';
     this.root.append( box );
     this.miniChrome( box, canvas );
@@ -2559,7 +2572,7 @@ class NotePage {
   gripMini( grip, box, canvas ) {
     let d = null;
     const size = ( ev ) => Math.round( Math.max( MINI_MIN, Math.min( d.most, d.s0 + Math.max( d.x - ev.clientX, d.y - ev.clientY ) ) ) );
-    const show = ( n ) => { box.style.width = n + 'px'; canvas.style.width = canvas.style.height = n + 'px'; };
+    const show = ( n ) => { box.style.width = n + 'px'; canvas.style.width = canvas.style.height = n + 'px'; this.mini?.session?.follow(); };
     grip.addEventListener( 'pointerdown', ( ev ) => {
       ev.stopPropagation(); ev.preventDefault();
       d = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, s0: canvas.getBoundingClientRect().width, most: this.miniMost() };
@@ -2604,7 +2617,7 @@ class NotePage {
       fullCarry = null;
       if ( this.app.viewLease === c.lease ) this.app.viewLease = null;
       if ( c.kind === kind && c.part === key && c.session && ! c.session.closed ) return this.adoptFull( c );
-      try { c.session.close(); } catch ( e ) { /* given back */ }
+      try { c.session.close( true ); } catch ( e ) { /* given back */ }
       old = c.el; // another part's: shown as it was until the new one is drawn
     }
     const fadeOld = () => { if ( ! old ) return; const o = old; old = null; o.classList.add( 'gone' ); setTimeout( () => o.remove(), 260 ); };
@@ -4061,6 +4074,7 @@ class NotePage {
         const url = bytesUrl( r.jpeg ), img = new Image();
         img.src = url;
         img.dataset.url = url;
+        img.addEventListener( 'load', () => { if ( ! this.closed ) this.ink?.changed(); }, { once: true } );
         this.picImgs.set( id, img );
         keepPic( id, img, url, this.picViews.get( id ) );
         return url;
@@ -4412,7 +4426,7 @@ class NotePage {
         if ( shot ) shot.view = { ...ed.meta, cam: ed.session.cam };
       } catch ( e ) { shot = null; }
     }
-    if ( ed.session ) ed.session.close();
+    if ( ed.session ) ed.session.close( save && !! shot );
     for ( const f of ed.off ) { try { f(); } catch ( e ) { /* gone */ } }
     if ( ed.bar ) { if ( ed.bar.querySelector( '.np-lm' ) ) this.unpaintLm(); ed.bar.remove(); }
     let ok = false;
@@ -5058,6 +5072,7 @@ class NotePage {
   }
   // a turn of the book found no page to open: the shell as a close leaves it
   endHandoff() {
+    freeViewer( this.app ); // (a 3D window that waited for the next page)
     document.documentElement.classList.remove( 'np-open' );
     $( 'view' ).hidden = false;
     this.host.setNotePage?.( false );
@@ -5105,7 +5120,7 @@ class NotePage {
       await this.close();
       // a picture of the 3D view is taken at the view's own size: the view is laid out again under
       // this page (still covered by it) before the new page takes it
-      if ( kind === 'view' || kind === 'label' ) { $( 'view' ).hidden = false; this.app.viewer.resize(); }
+      if ( kind === 'view' || kind === 'label' ) { freeViewer( this.app ); $( 'view' ).hidden = false; this.app.viewer.resize(); }
       opened = o.newPageOf ? await o.newPageOf( { bg: kind, order, enter: 'next' } ) : null;
       if ( opened && full ) opened.takeKept( this.page.id, full );   // what was drawn on the 3D and this page had no room for
     } finally {
@@ -5271,11 +5286,10 @@ class NotePage {
     try {
       ink.flush();
       if ( this.stored && ( this.changed || this.o.needThumb ) ) {
-        const url = ink.snapshot( 480, 'image/jpeg', 0.8 );
-        if ( url && url.indexOf( 'data:image/jpeg' ) === 0 ) {
-          thumb = dataUrlBytes( url );
-          this.notes.writeThumb( this.page.id, this.notes.stamp(), thumb );
-        }
+        // (2026-12-23: made while the page rested, if nothing has changed since)
+        thumb = this.book?.thumbNow() || null;
+        if ( ! thumb ) { const url = ink.snapshot( THUMB_LONG, 'image/jpeg', 0.8 ); if ( url && url.indexOf( 'data:image/jpeg' ) === 0 ) thumb = dataUrlBytes( url ); }
+        if ( thumb ) this.notes.writeThumb( this.page.id, this.notes.stamp(), thumb );
       }
     } catch ( e ) { thumb = null; }
     try { ink.release(); } catch ( e ) { /* the canvases are let go below with the page */ }
