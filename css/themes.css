@@ -33,12 +33,16 @@
 :root[data-backdrop]:not([data-backdrop="cats"]) body {
   background: var(--bg-veil), var(--bg-art) var(--bg-art-at) / cover no-repeat, linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
 }
-@media (prefers-reduced-motion: reduce) { :root[data-backdrop] body::before { transition: none; } }
 
 /* ---- Mèo / Cats: cats on the stage's lower edge, above the row of view buttons, drawn for the dark and for
    the light page ---- */
 :root[data-backdrop="cats"] { --bg-art: url(../themes/cats_night.svg); --bg-art-at: center bottom 66px; --bg-lift: 1; }
 :root[data-backdrop="cats"][data-theme="light"] { --bg-art: url(../themes/cats_day.svg); }
+/* parts spread: the slider (css/app.css #spread-amount) comes over the view buttons, and the cats go up over it
+   (data-slider: js/themes.js) */
+:root[data-backdrop="cats"] body::before { transition: transform var(--stage-ms, 0ms) cubic-bezier(0.65, 0, 0.35, 1), translate 180ms cubic-bezier(0.65, 0, 0.35, 1); }
+:root[data-backdrop="cats"][data-slider] body:not(.stage-short)::before { translate: 0 -56px; }
+@media (prefers-reduced-motion: reduce) { :root[data-backdrop] body::before { transition: none; } }
 
 /* ---- the app's painted scenes: a day picture for the light page, a night one for the dark page ---- */
 :root[data-backdrop="hills"] { --bg-art: url(../themes/hills_night.jpg); }

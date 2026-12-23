@@ -16,7 +16,8 @@
 //   stage    the picture follows the stage: with the parts list open or folded away, a card open, both, on an
 //            iPad either way up and on a phone, it stands behind the middle of the free stage, as the model
 //            does, and covers all of it; the cats can be seen in every one of these (a panel that opened over
-//            the window's lower edge once hid them); it glides with the model when a panel comes or goes, and
+//            the window's lower edge once hid them) and sit just above the view buttons, or above the spread's
+//            slider while that stands over them; it glides with the model when a panel comes or goes, and
 //            jumps when the iPad is turned, when the background is changed and with "reduce motion"; it stands
 //            still from the first paint on, whether the list opens with the page or was folded away
 //   model    with the cats, the bone against the background and the ink line against the background are
@@ -428,12 +429,18 @@ if ( run( 'layout' ) ) {
 
 // ---- stage ------------------------------------------------------------------------------------------
 if ( run( 'stage' ) ) {
-  // where the picture stands (its layer's shift), the room the panels take from the stage, and the model's own shift
+  // where the picture stands (its layer's shift), the room the panels take from the stage, and the model's own shift;
+  // slider: the spread's slider stands over the view buttons; up: the cats' own way up over it; clear: the room
+  // between the cats' feet (20 of the board's 1600 units over its lower edge) and the uppermost of the two
   const place = ( page ) => page.evaluate( () => {
     const css = getComputedStyle( document.documentElement ), px = ( k ) => parseFloat( css.getPropertyValue( k ) ) || 0, layer = getComputedStyle( document.body, '::before' );
     const m = new DOMMatrix( layer.transform ), app = document.getElementById( 'app' ).getBoundingClientRect(), v = window.skullApp.viewer;
-    return { x: m.m41, y: m.m42, l: px( '--stage-l' ), r: px( '--stage-r' ), b: px( '--stage-b' ), W: app.width, H: app.height, model: v.offsetGoal.x };
+    const up = - ( parseFloat( String( layer.translate ).split( ' ' )[ 1 ] ) || 0 ), over = /calc\(100% - ([\d.]+)px\)/.exec( layer.backgroundPosition );
+    const box = ( q ) => { const el = document.querySelector( q ); return el && el.getClientRects().length ? el.getBoundingClientRect() : null; }, slider = box( '#spread-amount' ), views = box( '#views .views-six' );
+    const feet = app.height + m.m42 - up - ( over ? + over[ 1 ] : 0 ) - 20 * Math.max( app.width, app.height ) / 1600;
+    return { x: m.m41, y: m.m42, l: px( '--stage-l' ), r: px( '--stage-r' ), b: px( '--stage-b' ), W: app.width, H: app.height, model: v.offsetGoal.x, up, slider: !! slider, clear: ( slider || views ).top - app.top - feet };
   } );
+  const seat = ( s, name ) => { if ( s.clear < 4 || s.clear > 24 ) fail( 'stage', `${ name }: the cats' feet stand ${ Math.round( s.clear ) } px above the ${ s.slider ? 'slider' : 'view buttons' } (should be 4 to 24)` ); };
   // how much of the cats is in sight: the points of the free stage that change when they come (a paw print is too faint to count)
   const catsSeen = async ( page, at ) => {
     const shots = [];
@@ -449,6 +456,7 @@ if ( run( 'stage' ) ) {
     const p = await bonePoint( page );
     if ( p ) { await page.touchscreen.tap( p.x, p.y ); await page.waitForTimeout( 2500 ); }
     if ( await page.evaluate( () => document.getElementById( 'card' ).hidden ) ) fail( 'stage', 'no part was picked, so no card opened' );
+    else if ( ! ( await place( page ) ).slider ) fail( 'stage', 'the parts were not spread, so the slider did not come' );
   };
   const look = async ( page, where ) => {
     const seen = await catsSeen( page, await place( page ) );
@@ -460,24 +468,26 @@ if ( run( 'stage' ) ) {
       if ( Math.abs( s.x - ( s.l - s.r ) / 2 ) > 0.6 || Math.abs( s.x - s.model ) > 1 ) fail( 'stage', `${ name }: the picture is not behind the middle of the stage, or not where the model is: ${ all }` );
       if ( Math.abs( s.y + lift ) > 0.6 ) fail( 'stage', `${ name }: the picture stands ${ Math.round( - s.y ) } px higher, should be ${ Math.round( lift ) }: ${ all }` );
       if ( s.x > s.l + 0.6 || s.x < - s.r - 0.6 || s.y > 0.6 || s.y < - s.b - 0.6 ) fail( 'stage', `${ name }: a strip of the stage is without the picture: ${ all }` );
+      if ( back === 'cats' ) seat( s, name ); else if ( s.up ) fail( 'stage', `${ name }: only the cats go up over the slider: ${ all }` );
     }
   };
-  // does the picture glide (for as long as the model does) or jump when this is done?
-  const glides = async ( page, what, want, act ) => {
-    await page.evaluate( () => {
-      const got = window.__glides = [];
+  // does the picture glide (for as long as the model does) or jump when this is done? (prop: its way with the
+  // stage, or the cats' own way over the slider)
+  const glides = async ( page, what, want, act, prop = 'transform' ) => {
+    await page.evaluate( ( prop ) => {
+      window.__glides = []; window.__glideProp = prop;
       window.__glideWatch ||= document.addEventListener( 'transitionrun', ( e ) => {
-        if ( e.target !== document.body || e.pseudoElement !== '::before' || e.propertyName !== 'transform' ) return;
-        const a = document.getAnimations().find( ( x ) => x.transitionProperty === 'transform' && x.effect && x.effect.target === document.body );
+        if ( e.target !== document.body || e.pseudoElement !== '::before' || e.propertyName !== window.__glideProp ) return;
+        const a = document.getAnimations().find( ( x ) => x.transitionProperty === window.__glideProp && x.effect && x.effect.target === document.body );
         window.__glides.push( a ? a.effect.getTiming().duration : 0 );
       } ) || true;
-      return got.length;
-    } );
+    }, prop );
     const from = await place( page ); await act(); await page.waitForTimeout( 900 );
     const to = await place( page ), got = await page.evaluate( () => window.__glides.join() );
-    if ( from.x === to.x && from.y === to.y ) fail( 'stage', `${ what }: the picture did not move at all` );
+    if ( prop === 'transform' ? from.x === to.x && from.y === to.y : from.up === to.up ) fail( 'stage', `${ what }: the picture did not move at all` );
     else if ( got !== want ) fail( 'stage', `${ what }: the picture ${ got ? 'glides for ' + got + ' ms' : 'jumps' } (should ${ want ? 'glide for ' + want + ' ms' : 'jump' })` );
   };
+  const putBack = async ( page ) => { await page.tap( '#btn-apart' ); await page.waitForFunction( () => document.getElementById( 'spread-amount' ).hidden, null, { timeout: 20000 } ).catch( () => fail( 'stage', 'the parts put back: the slider stays' ) ); };
   for ( const orient of [ 'landscape', 'portrait', 'phone' ] ) {
     const { ctx, page } = await open( '?section=skull&lang=vi', orient );
     await addPictures( page, [ await picture( page, { top: '#7b4a8e', bottom: '#f08a5d' } ) ] );
@@ -486,6 +496,7 @@ if ( run( 'stage' ) ) {
       await glides( page, 'the list folded away', '180', () => setList( page, false ) ); await look( page, 'landscape, the list away' );
       await tapBone( page ); await look( page, 'landscape, a card open' );
       await setList( page, true ); await page.waitForTimeout( 600 ); await look( page, 'landscape, the list and a card open' );
+      await setLook( page, 'cats', 'light' ); await glides( page, 'the parts put back', '180', () => putBack( page ), 'translate' ); seat( await place( page ), 'cats, landscape, the parts put back' );
     } else {
       await look( page, orient );
       await tapBone( page ); await look( page, orient + ', a card open' );
@@ -493,6 +504,7 @@ if ( run( 'stage' ) ) {
         await setLook( page, 'cats', 'light' ); if ( SCENES.length ) await glides( page, 'another background', '', () => page.evaluate( ( scene ) => window.skullApp.themes.setBackdrop( scene ), SCENES[ 0 ] ) );
         await glides( page, 'the iPad turned', '', () => page.setViewportSize( { width: 1080, height: 810 } ) ); await look( page, 'turned to landscape' );
         await page.emulateMedia( { reducedMotion: 'reduce' } ); await glides( page, 'the list folded away with "reduce motion"', '', () => setList( page, false ) );
+        await setLook( page, 'cats', 'light' ); await glides( page, 'the parts put back with "reduce motion"', '', () => putBack( page ), 'translate' );
       }
     }
     if ( page.problems.length ) fail( 'stage', page.problems.join( '; ' ) );

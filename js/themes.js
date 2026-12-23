@@ -130,10 +130,13 @@ export class Themes {
     this.fetching = null;
     this.both = null; // { scene, pics }: the day and the night picture of the scene that is on, held ready
     this.drawn = ''; // the pictures' tiles as last built
+    this.slider = document.getElementById( 'spread-amount' );
     this.ready = this._bring();
     this.apply();
     // the tiles' names follow the page's language (the same hook as the Home Screen card)
     if ( window.MutationObserver ) new MutationObserver( () => { this.drawn = ''; this.sync(); } ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'lang' ] } );
+    // parts spread or put back: the spread's slider comes or goes, and the cats sit over it (css/themes.css)
+    if ( window.MutationObserver && this.slider ) new MutationObserver( () => this._seat() ).observe( this.slider, { attributes: true, attributeFilter: [ 'hidden' ] } );
   }
 
   // the student's picture chosen as the background (its id), if one is
@@ -157,8 +160,12 @@ export class Themes {
     if ( shown ) r.style.setProperty( '--bg-own', 'url("' + this.own.url + '")' ); else r.style.removeProperty( '--bg-own' );
     if ( this.coming ) this._fetch( this.picId );
     this._both( scene );
+    this._seat();
     this.sync();
   }
+
+  // the cats sit on the view buttons, or on the spread's slider while it stands over them
+  _seat() { document.documentElement.toggleAttribute( 'data-slider', this.current === 'cats' && !! this.slider && ! this.slider.hidden ); }
 
   // a scene's day and night picture both, once the page is quiet: a change between the light and the dark
   // look then swaps them at once, without the bare page showing until the other file has come
