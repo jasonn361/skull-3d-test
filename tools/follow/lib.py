@@ -30,6 +30,12 @@ SETS = {
         'bones': ['upper_limb', 'vertebral_column', 'thorax'],
         'plays': ['upper_limb_muscles', 'back_muscles', 'thorax_muscles'],
     },
+    'trunk': {
+        'layers': [('thorax_nerves', 'nerves')],
+        'view': 'mix-vertebral_column-thorax-pelvis--bone-muscle',
+        'bones': ['thorax', 'vertebral_column', 'pelvis'],
+        'plays': ['thorax_muscles', 'back_muscles', 'pelvic_muscles'],
+    },
 }
 LEVELS = ('full', 'medium', 'low')
 

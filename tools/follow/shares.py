@@ -327,6 +327,8 @@ def side_links(S):
     gap = np.linalg.norm(S.X[i] - S.X[j], axis=1) - S.R[i] - S.R[j]
     keep = (S.line[i] != S.line[j]) & (gap <= SIDE_GAP)
     i, j, gap = i[keep], j[keep], gap[keep]
+    if not len(i):
+        return i, j, gap
     # of each station, the nearest station of every other line near it (both ways)
     a, b, gp = np.r_[i, j], np.r_[j, i], np.r_[gap, gap]
     o = np.lexsort((gp, S.line[b], a))
@@ -1238,7 +1240,7 @@ def solve(S, A, D, say=print):
         kink = sharp < BEND
         say(f'  round {rnd}: pressed {int(fold.sum())} steps (least {t["press"].min():.2f}), stretched {int(torn.sum())} (most {t["stretch"].max():.2f}), '
             f'bent {int((t["sharp"] < BEND).sum())} (sharpest {t["sharp"].min():.2f} radii), off their bone {int(off.sum())} (most {t["drift"][off].max(initial=0) / MM:.1f} mm), '
-            f'deeper in a bone {int(deep.sum())} (most {t["deep"][deep].max(initial=0) / MM:.1f} mm), lines into one another {int(into.sum())} (most {t["cross"].max() / MM:.1f} mm)')
+            f'deeper in a bone {int(deep.sum())} (most {t["deep"][deep].max(initial=0) / MM:.1f} mm), lines into one another {int(into.sum())} (most {t["cross"].max(initial=0) / MM:.1f} mm)')
         if rnd == ROUNDS - 1 or not (fold.any() or torn.any() or kink.any() or off.any() or deep.any() or into.any()):
             break
         # a fold, a stretch, a kink: the shares are evened out further round it, by as much as it takes (the change of the

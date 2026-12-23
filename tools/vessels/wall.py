@@ -27,6 +27,7 @@ GAP = 0.2                                                # between two of them, 
 UNDER = 1.0                                              # the nerve's middle lies at least this far below the rib's lower border
 R0, ZC = 115.0, -5.0                                     # unrolled round x = 0, z = ZC; u = the angle from the front x R0 (as belly_wall.py)
 EASE = 20                                                # mm past the last cartilage in which it eases out to the rectus
+SOFT = 8                                                 # mm over which the corners of the ribs' borders are rounded in a line
 
 
 def metres(P):
@@ -51,6 +52,11 @@ def dense(P, step=1.0):
     return CW.at(P, s, np.linspace(0, s[-1], max(2, int(np.ceil(s[-1] / step)) + 1)))
 
 
+def rounded(P):
+    """the way through the points, one every mm, with its corners rounded"""
+    return CW.soft(dense(P), SOFT)
+
+
 def widest(x, mm):
     """the largest value within mm to both sides (one value per mm)"""
     k = int(round(mm))
@@ -68,6 +74,20 @@ class Chest:
 
     def from_sternum(self, P):
         return self.sternum.query(P)[0]
+
+    def width(self, n):
+        """how far the two ribs, or their cartilages, are apart at every station of space n"""
+        S = self.wall.space(n)
+        return np.nanmin(S.low, 1) - np.nanmax(S.up, 1)
+
+    def joined(self, n, start, line, first):
+        """The points `start`, led on into the line of space n from its station `first` on, one point per mm, with the
+        corners rounded. In the wall it keeps the line's own depth, so that it stays between the same muscles."""
+        P = rounded(np.vstack([start, line[first:]]))
+        i = cKDTree(line).query(P)[1]
+        o = self.wall.space(n).o[i]
+        w = np.clip((i - first - 4) / 10, 0, 1)
+        return P + (w * np.einsum('ij,ij->i', line[i] - P, o))[:, None] * o
 
     def _free(self, S, which, depth, r):
         """how far across the middle of a tube has to lie to be clear of that rib, at `depth` under its outer lip"""
@@ -210,7 +230,7 @@ def led_on(belly, P, way, r):
     way = np.asarray(way, float)
     k = int(np.flatnonzero(q[:, 0] > way[0, 0] + 8).max()) + 1          # (the last 8 mm before them are its way over)
     b = max(0, k - 60)
-    Q = CW.soft(dense(np.vstack([q[b:k], way])), 4)
+    Q = CW.soft(dense(np.vstack([q[b:k], way])), SOFT)
     n = int(np.flatnonzero(Q[:, 0] > q[k - 1, 0]).max()) + 1            # (as many of them as came with P)
     start = np.interp(np.arange(n), np.linspace(0, n - 1, k - b), R[b:k])
     return np.vstack([P[:b], roll(Q, belly.led(Q, r, start))])

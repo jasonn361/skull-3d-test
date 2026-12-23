@@ -59,7 +59,8 @@ BELLY = {
          (139, 1005), (131, 1000), (123, 994.5), (116, 989), (109, 983.5), (102, 978), (95, 973), (88, 968), (80, 962.5), (72, 957.5), (63, 953),
          (53, 950), (42, 948), (30, 946.5), (20, 946)],
 }
-BESIDE_STERNUM = 16      # mm from the breastbone where the upper ones turn forward (they come out 8 mm nearer to it)
+BESIDE_STERNUM = 16      # mm from the breastbone where the upper ones turn forward (they come out 8 mm nearer to it) ...
+ROOM = 8                 # ... or before that, where the two cartilages are only so far apart (mm)
 MIDDLE = 30              # mm from the middle line where the lower ones do
 
 
@@ -74,17 +75,20 @@ def courses():
              wall.Faces('models/thorax_ligaments/ligaments_full.glb', 'lig.external_intercostal_membrane_r')]
     for n in START:
         if n == 12:
-            P = wall.dense(START[n])
+            P = wall.rounded(START[n])
             along[n] = P[[20, -8]] / 1000
         else:
             s, groove = chest.line(n)
-            P = np.vstack([START[n], groove[GROOVE:]])
+            P = chest.joined(n, START[n], groove, GROOVE)
             bony = min(chest.wall.bones.rib(n)[2], s[-1] - BESIDE_STERNUM) - 10
             along[n] = groove[[GROOVE + 8, int(np.searchsorted(s, bony))]] / 1000
         if n in BELLY:
             P = wall.led_on(belly, P, BELLY[n], R)
             P = P[:np.flatnonzero(P[:, 0] < -MIDDLE).max() + 1]
         else:
+            narrow = np.flatnonzero((chest.width(n) < ROOM) & (s > s[-1] / 2))      # (where the cartilages come together)
+            last = groove[narrow[0] if len(narrow) else -1]
+            P = P[:np.linalg.norm(P - last, axis=1).argmin() + 1]
             P = P[:np.flatnonzero(chest.from_sternum(P) > BESIDE_STERNUM).max() + 1]
         turn[n] = tuple((P[-1] / 1000).round(5).tolist())
         lines[n] = wall.turned_out(P, front)
@@ -110,8 +114,8 @@ ROWS = [(('y', 1.100), (0, 0, 1), ['muscle.quadratus_lumborum', 'nerve.subcostal
 
 
 # mm between a nerve's middle and its rib, where the bone lies above it: the vein and the artery find room between them; the
-# first rib has no groove, and the twelfth is only followed
-OFF_RIB = {n: {1: 7.0, 12: 8.0}.get(n, 5.5) for n in LINES}
+# first rib has no groove, the eleventh only a shallow one, and the twelfth is only followed
+OFF_RIB = {n: {1: 7.0, 11: 6.5, 12: 8.0}.get(n, 5.5) for n in LINES}
 
 
 def check(world, lines):
