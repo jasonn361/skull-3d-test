@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geom import (ROOT, X, Y, Z, V, parts, landmark, has_landmark, mark_points, centre, centroid, unit, pca, long_axis,  # noqa: E402
                   sphere_fit, circle_axis_point, contact, head_of, read, normals_meet)
 import kneecap
+import riders
 from ranges import RANGES, SOURCES, agreed  # noqa: E402
 
 UP, DOWN, FRONT, BACK = Y, -Y, Z, -Z
@@ -957,6 +958,8 @@ def main():
         if 'hyoid_bone' in J.get('moving', []): J['moving'] += [k for k in LARYNX if k not in J['moving']]
     for m in MOTIONS.values():
         if m['joint'] not in ('hyoid', 'larynx', 'cricothyroid') and 'hyoid_bone' in m.get('moving', []): m['moving'] += [k for k in LARYNX if k not in m['moving']]
+    riders.add(JOINTS)   # (the nose, the ears and the small bones in the ear go with the skull: riders.py)
+    riders.add(MOTIONS)
     for jid, J in JOINTS.items():
         k = KINDS[J['kind']]
         J['kind_name'] = {'vi': k[0], 'en': k[1]}

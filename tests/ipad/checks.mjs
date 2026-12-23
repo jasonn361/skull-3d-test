@@ -2,6 +2,7 @@
 // and in landscape. A check records what it saw with t.ok(); any failure fails the release gate.
 import * as L from './lib.mjs';
 import { carriedCheck, movedCheck } from './layers_fn.mjs';
+import { jointButtons, LIMITS, KNOWN } from './joints_fn.mjs';
 import { LAYOUT_CHECKS } from './checks_layout.mjs';
 import { seenAsked, seenNamed } from './seen_fn.mjs';
 import { markNow, markRest } from './mark_fn.mjs';
@@ -3842,6 +3843,54 @@ export const CHECKS = [
         await ctx.close();
       }
       t.ok( most >= 2, 'a view with several motion files was among them (' + most + ')' );
+    },
+  },
+  {
+    // (2026-12-23) The buttons on a joint's card, pressed one after the other: every shown muscle, tendon sheet and cartilage goes with
+    // its bones. In 11.4.0 the biceps' sheet and the palmaris longus stayed where they were while the elbow bent, up to 48 cm off, and
+    // since 11.3.0 the nose and the ears stood in the air when the head moved, with the face drawn out into strings: the checks
+    // of the muscles' Plays do not press these buttons, and no check looked at a cartilage. tests/ipad/joints_fn.mjs says what is
+    // measured. The arm and the leg whole, a part of the trunk's and the neck's buttons (all: tests/joint_buttons.mjs).
+    id: 'jointbuttons', title: 'At every button on a joint\'s card the shown muscles, tendon sheets and cartilages go with their bones', orientations: [ 'portrait' ],
+    async run( t ) {
+      const HEAD = 'mix-skull-vertebral_column--bone-muscle';
+      const VIEWS = [ [ 'mix-upper_limb--bone-muscle', 1, 'elbow_flexion' ], [ 'mix-pelvis-lower_limb--bone-muscle', 1, 'knee_flexion' ], [ 'mix-vertebral_column-thorax-pelvis--bone-muscle', 6 ], [ HEAD, 6, 'atlanto_axial_rotation_right' ] ];
+      for ( const [ sec, n, see ] of VIEWS ) {
+        const { ctx, page } = await t.open( '?section=' + sec + '&level=medium' );
+        await L.dismissHints( page );
+        await page.waitForFunction( () => window.skullApp?.viewer?.level && window.skullApp.joints && [ ...window.skullApp.viewer.parts.keys() ].some( ( k ) => k.startsWith( 'muscle.' ) ), null, { timeout: 240000 } ).catch( () => {} );
+        await page.waitForTimeout( 2500 );
+        if ( see ) {
+          await page.evaluate( async ( id ) => { const J = window.skullApp.joints; J.load(); for ( let i = 0; i < 200 && ! J.data?.muscles; i ++ ) await new Promise( ( ok ) => setTimeout( ok, 50 ) ); J.hold( [ id ], 1 ); }, see );
+          await page.waitForTimeout( 1500 ); await t.shot( 'jointbuttons-' + see, page );
+        }
+        await page.evaluate( () => { window.skullApp.viewer.renderer.render = () => {}; } );   // (places are measured here, not pictures)
+        const r = await page.evaluate( jointButtons, { limits: LIMITS, part: [ 1, n ] } );
+        if ( r.none ) { t.ok( false, sec + ': the joints and their buttons are there' ); await ctx.close(); continue; }
+        t.ok( r.buttons >= ( n > 1 ? 20 : 50 ) && r.held > 40, sec + ': ' + r.buttons + ' of ' + r.of + ' buttons pressed, ' + r.parts + ' muscles and cartilages looked at, ' + r.held + ' of them with an end on a bone' );
+        const say = ( l ) => l.filter( ( x ) => ! KNOWN[ x[ 1 ] ] ).sort( ( a, b ) => b[ 2 ] - a[ 2 ] ).slice( 0, 6 ).map( ( [ m, id, mm, bone ] ) => id + ' ' + mm + ' mm (' + bone + ') with ' + m ).join( '; ' );
+        const known = [ ...new Set( [ ...r.ends, ...r.away ].map( ( x ) => x[ 1 ] ).filter( ( id ) => KNOWN[ id ] ) ) ];
+        t.ok( ! say( r.ends ), sec + ': every end stays on its bone', say( r.ends ) );
+        t.ok( ! say( r.away ), sec + ': nothing stays behind or goes astray' + ( known.length ? ' (known: ' + known.join( ', ' ) + ')' : '' ), say( r.away ) );
+        if ( sec === HEAD ) {
+          // the same lists move the bones in the muscles' own Plays: there the nose and the ears go with the skull too
+          for ( const id of [ 'muscle.sternocleidomastoid_r', 'muscle.splenius_capitis_l' ] ) {
+            const off = await page.evaluate( async ( id ) => {
+              const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+              app.pickFromList( id );
+              let g = null; for ( let i = 0; i < 100 && ! ( g = document.getElementById( 'motion-range' ) ); i ++ ) await wait( 50 );
+              if ( ! g ) return null;
+              g.value = '1'; g.dispatchEvent( new Event( 'input' ) ); await wait( 800 );
+              const M = v.parts.get( 'maxilla_r' ).mesh.matrix.elements, turned = Math.max( ...M.map( ( x, i ) => Math.abs( x - ( i % 5 ? 0 : 1 ) ) ) );
+              const parts = [ ...v.parts ].filter( ( [ k, q ] ) => /^(nose|ear)\./.test( k ) && q.mesh );
+              return { turned, n: parts.length, behind: parts.filter( ( [ , q ] ) => q.mesh.matrix.elements.some( ( x, i ) => Math.abs( x - M[ i ] ) > 1e-5 ) ).map( ( [ k ] ) => k ) };
+            }, id );
+            t.ok( !! off && off.turned > 0.1 && off.n >= 7 && ! off.behind.length, sec + ': in the Play of ' + id + ' the nose and the ears go with the head (' + off?.n + ' parts)', off ? off.behind.join( ', ' ) : 'no Play' );
+          }
+        }
+        t.ok( ! page.problems.length, sec + ': no errors, nothing asked for that does not exist', page.problems.slice( 0, 5 ).join( ' | ' ) );
+        await ctx.close();
+      }
     },
   },
   {
