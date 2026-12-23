@@ -73,6 +73,7 @@ const FIT_RADIUS = 0.112; // metres; half the skull's height plus a small margin
 const FIT_RADIUS_H = 0.092; // half its width as seen from the usual angles
 const FIT_FILL = 0.86; // share of the free area the skull may take
 const HOME_FILL = 0.8; // home view: the skull's outline fills this share of the free area
+const CUT_FILL = 0.77; // the same for a cut view, whose free area begins under its Close button: its lower end stays clear of the hint
 const FOCUS_FILL = 0.9; // a part picked from the list (or select=): the whole skull still fits
 const FOCUS_FILL_SMALL = 0.96; // teeth and other small parts
 const MIN_DISTANCE = 0.12; // metres: how close the camera may come to the point it turns about
@@ -238,7 +239,7 @@ export function sectionFromRegion( region, regions = REGISTRY.regions, alone = f
   if ( region.select_focus ) options.selectFocus = true;
   // a cut view: the parts whose cards open it, and the region to go back to
   // (it opens facing the cut, as a textbook figure is drawn)
-  if ( Array.isArray( region.cut_of ) ) { options.cutOf = region.cut_of; options.cutHome = region.cut_home || null; options.movedParts = region.moved_parts || null; options.views = { ...( options.views || VIEWS ), home: ( options.views || VIEWS ).front }; }
+  if ( Array.isArray( region.cut_of ) ) { options.cutOf = region.cut_of; options.cutHome = region.cut_home || null; options.movedParts = region.moved_parts || null; options.views = { ...( options.views || VIEWS ), home: ( options.views || VIEWS ).front }; options.homeFill = CUT_FILL; }
   if ( region.model_strings ) options.modelStrings = region.model_strings === 'views' ? 'views' : true;
   // its layers (content/layers.json ids): two or more give the Parts panel its layer buttons
   if ( Array.isArray( region.layers ) && region.layers.length ) options.layers = [ ...region.layers ];
