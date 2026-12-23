@@ -3185,6 +3185,7 @@ export const CHECKS = [
         [ ALL, [ 'joint.atlanto_occipital', 'joint.elbow', 'joint.tarsometatarsal_4_5', 'space.lesser_sciatic_foramen' ], 0, [ 'mandible', 'femur_r' ] ],
         [ 'thorax', [ 'rib_7_r.tubercle', 'rib_7_r.crest_of_head', 'rib_6_l.tubercle' ], 300 ],
         [ 'lower_limb', [ 'fibula.head', 'femur.fovea', 'femur.greater_trochanter' ], 300 ],
+        [ 'skull', [ 'tooth.apex@tooth_12', 'mandible.angle' ], 300 ],
       ];
       const one = async ( [ sec, cards, least, before ] ) => {
         const { ctx, page } = await t.open( '?section=' + sec );
@@ -3240,6 +3241,35 @@ export const CHECKS = [
           await page.setViewportSize( { width: size.height, height: size.width } ); await page.waitForTimeout( 500 ); await page.evaluate( markRest );
           const round = await page.evaluate( markNow );
           t.ok( round.in >= 0.95 && round.px >= least / 2, 'the iPad turned: the landmark is still in the picture', JSON.stringify( round ) );
+        }
+        if ( sec === 'skull' ) {
+          const at = () => page.evaluate( () => { const v = window.skullApp.viewer; return [ ...v.camera.position.toArray(), ...v.controls.target.toArray() ].map( ( x ) => x * 1000 ); } );
+          // the jaws are back around a tooth that was shown alone (the second tap), and no spread stands: its root, in the
+          // bone, is not left covered
+          await open( cards[ 0 ] ); await page.evaluate( markRest ); await press(); await press();
+          await open( 'tooth.root@tooth_12' ); await page.evaluate( markRest );
+          const m = await page.evaluate( markNow );
+          t.ok( right( m ), 'the root of a tooth, opened after the jaws came back around it, is not covered', JSON.stringify( m ) );
+          // the review with a question that shows nothing on the model, and back: as it was
+          const was = await at();
+          await page.waitForFunction( () => window.skullApp.review?.runner && window.skullApp.review.engine?.q?.size, null, { timeout: 90000 } );
+          const bare = await page.evaluate( () => { const f = window.skullApp.review, go = () => { f.beginExam( 5, null, { kind: 'quick', timed: false, label: '' } ); return f.currentView(); };
+            document.getElementById( 'btn-review' ).click(); f.mark = () => {}; let i = 0; while ( go()?.onModel && i < 600 ) i ++; delete f.mark; f.showCurrent(); return i < 600; } );
+          await page.waitForTimeout( 500 ); await page.evaluate( () => document.querySelector( '#review-panel .rv-x' ).click() );
+          await page.waitForTimeout( 500 ); await page.evaluate( markRest );
+          const back = await page.evaluate( markNow ), now = await at(), far = Math.max( ...now.map( ( x, i ) => Math.abs( x - was[ i ] ) ) );
+          t.ok( bare && right( back ) && back.id === m.id && far < 0.5, 'after a review the landmark is shown as it was', JSON.stringify( [ bare, back, + far.toFixed( 2 ) ] ) );
+          // the iPad is turned while a note page covers the model: the landmark is in the picture once it is closed
+          await open( cards[ 1 ] ); await page.evaluate( markRest );
+          await page.locator( '#card-tab-notes' ).tap(); await page.waitForTimeout( 500 );
+          await page.locator( '#note-page-add' ).tap(); await page.waitForTimeout( 500 );
+          await page.locator( '.note-bg-row', { hasText: /kẻ dòng|lined/i } ).first().tap();
+          const paper = await page.waitForSelector( '#note-page', { timeout: 15000 } ).then( () => true, () => false ), size = page.viewportSize();
+          await page.waitForTimeout( 1000 );
+          await page.setViewportSize( { width: size.height, height: size.width } ); await page.waitForTimeout( 700 );
+          await page.locator( '.np-back' ).tap(); await page.waitForTimeout( 1000 ); await page.evaluate( markRest );
+          const round = await page.evaluate( markNow );
+          t.ok( paper && right( round ), 'the iPad turned with a note page open: the landmark is in the picture when it is closed', JSON.stringify( round ) );
         }
         if ( sec === ALL && before ) {
           // a landmark that its neighbours cover has its bone shown alone; an item over several bones opened next has them all

@@ -442,7 +442,9 @@ class LandmarkFeature {
     const viewer = this.viewer, apart = viewer.apart, kind = viewer._spreadKind( entry.part );
     const beside = [ ...viewer.parts ].filter( ( [ id, p ] ) => id !== entry.part && p.mesh?.visible && viewer._spreadKind( id ) === kind ).map( ( [ , p ] ) => p.mesh );
     if ( this.pins.covered( entry.id, pose, beside ) ) return true;
-    if ( viewer.spreadOnSelect && ! ( apart.on && apart.id === entry.part ) ) return false;
+    // (selecting the part spreads the others around it; one that is selected with no spread standing or coming stays so)
+    const coming = viewer.spreadOnSelect && ! ( apart.on && apart.id === entry.part ) && ( viewer.selected !== entry.part || apart.on || viewer.apartPending );
+    if ( coming ) return false;
     const x = this.pins.shown( entry.id, pose, beside );
     return !! x && x.all !== null && x.all < x.own / 4;
   }
@@ -455,14 +457,30 @@ class LandmarkFeature {
   }
 
   // Everything comes back that stepped aside for the open landmark: the bones hidden while its own was shown alone (not
-  // when she has shown, hidden or kept parts herself since) and the parts that went see-through.
+  // when she has shown, hidden or kept parts herself since) and the parts that went see-through. True: bones came back.
   release() {
     const viewer = this.viewer, alone = this.alone;
     viewer.setAside( null );
     this.alone = null;
-    if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return;
+    if ( ! alone || ! viewer.keeping || viewer.isolated !== alone.by ) return false;
     const now = viewer.shownNow().ids;
-    if ( now.length === alone.shown.length && now.every( ( id, i ) => id === alone.shown[ i ] ) ) viewer.showAgain( alone.was );
+    if ( now.length !== alone.shown.length || now.some( ( id, i ) => id !== alone.shown[ i ] ) ) return false;
+    viewer.showAgain( alone.was );
+    return true;
+  }
+
+  // The review opens with a landmark open: all that stepped aside comes back for its questions. When it closes, and the
+  // landmark is open again, it steps aside again (the camera is the review's to put back, and placed with it).
+  stand() {
+    const { solo } = this, { placed, _aside: aside } = this.viewer;
+    return { solo, placed, at: placed?.at?.clone(), aside, alone: this.release() };
+  }
+  standAgain( { solo, aside, alone } ) {
+    if ( alone ) this.setAlone( this.byId.get( this.active ).part );
+    this.viewer.setAside( aside );
+    this.solo = solo;
+    this.host.refreshCard();
+    this.sync();
   }
 
   // An item over several bones is shown on them as they lie in the body: a bone of it that is hidden is shown, and a

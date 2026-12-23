@@ -61,11 +61,12 @@ export class ReviewModel {
 
   // ---- the view before and after the panel ----
   save() {
-    const v = this.viewer;
+    const v = this.viewer, lm = this.app.landmarks;
     this.saved = {
       part: v.selected,
-      // the landmark she had open on its card (put back when the panel closes)
-      landmark: this.app.landmarks && this.app.landmarks.active || null,
+      // the landmark she had open on its card (put back when the panel closes), and what stepped aside for it (all of it
+      // is there for the questions)
+      landmark: lm && lm.active || null, stand: lm && lm.active && lm.stand ? lm.stand() : null,
       hidden: [ ...v.parts ].filter( ( [ , p ] ) => p.hidden ).map( ( [ id ] ) => id ),
       // a spread still being prepared counts as on (it would start under the questions)
       apart: v.apart.on || v.apartPending,
@@ -95,12 +96,16 @@ export class ReviewModel {
     v.spreadOnSelect = s.spreadOnSelect;
     const lm = this.app.landmarks;
     if ( lm && s.landmark && s.part && v.selected === s.part && lm.active !== s.landmark ) lm.select( s.landmark, { source: 'pin', ms: 0 } );
+    const stand = lm && lm.active === s.landmark && s.stand;
+    if ( stand ) lm.standAgain( stand );
     // the spread put back at once; if the viewer cannot yet (its preparation still running), the
     // way the card's button waits for it
     if ( s.apart && s.part && v.selected === s.part && ! v.apart.on && ! v.setApart( true, 0 ) && ! v.apartPending ) v.setApartSoon();
     v._pivotHold = s.hold;
     const sph = v._toFrame( s.pos.clone().sub( s.target ) );
-    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone() }, 0 );
+    v.flyTo( { theta: sph.theta, phi: sph.phi, radius: sph.radius, target: s.target.clone(), placed: stand && stand.placed }, 0 );
+    // (the spread put back may leave the bone somewhere else than where the camera was put)
+    if ( stand && stand.placed ) { stand.placed.at = stand.at; stand.placed.follow( 0 ); }
   }
 
   // parts shown for one question are hidden again when it ends

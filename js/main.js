@@ -447,7 +447,7 @@ async function start() {
     layout: updateInsets, startFraming: framingStarts, refreshCard: () => onSelect( viewer.selected, true ),
     // stage 3a: the sheet's height by name; the flag of an open note page (E3); the tree's marks
     sheetTo: ( name ) => { if ( ! isWide() && ! $( 'card' ).hidden && cardState.px ) sheetTo( name ); },
-    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) viewer.fpsMeter.drop(); syncGuard(); },
+    setNotePage: ( open ) => { notePageOpen = !! open; if ( ! open ) { viewer.fpsMeter.drop(); updateInsets( false ); } syncGuard(); },
     refreshTree, closeMenus: () => { menu.close(); sectionMenu.close(); },
     revealCard: () => {
       if ( isWide() && $( 'card' ).classList.contains( 'folded' ) ) setFold( false );
@@ -2225,7 +2225,7 @@ function wirePointer() {
 }
 
 // ---- layout: keep the skull in the middle of the free area ----
-const lastSize = { w: 0, h: 0 }; // the app's size at the last call
+const lastSize = { w: 0, h: 0, missed: false }; // the app's size at the last call; missed: it changed while a note page hid the view
 // framing: false when a framing of the page's own follows at once (it is not done twice)
 function updateInsets( animate = true, framing = true ) {
   const app = $( 'app' ).getBoundingClientRect();
@@ -2275,7 +2275,10 @@ function updateInsets( animate = true, framing = true ) {
   const resized = W !== lastSize.w || H !== lastSize.h;
   lastSize.w = W; lastSize.h = H;
   const changed = resized || [ 'left', 'right', 'top', 'bottom' ].some( ( k ) => Math.abs( ( prev[ k ] || 0 ) - viewer.insets[ k ] ) > 0.5 );
-  if ( changed && framing && ! viewer.testing && viewer.level ) {
+  // (a note page covers the view: the canvas has no size to frame anything in; once it is back)
+  const hidden = viewer.width < 2 || viewer.height < 2, missed = lastSize.missed && ! hidden;
+  if ( changed || missed ) lastSize.missed = hidden;
+  if ( ( changed || missed ) && ! hidden && framing && ! viewer.testing && viewer.level ) {
     if ( viewer.framed ) viewer.reframe( animate ? 350 : 0 );
     else if ( viewer.focusId && viewer.focusId === viewer.selected ) viewer.focusPart( viewer.focusId, animate ? 350 : 0 );
     else if ( viewer.placed && viewer.placed.part === viewer.selected ) viewer.placed.again( animate ? 350 : 0 );
