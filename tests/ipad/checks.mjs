@@ -335,6 +335,89 @@ export const CHECKS = [
     },
   },
   {
+    // (person, 2026-12-22: "Just interacting with the model in general is laggy and slow") all of a pick's work stood between
+    // the finger's lift and the picture with the highlight: the card, the list, the landmarks' names, and on an iPad the
+    // chip's programs, which are made when something is drawn with them for the first time
+    id: 'tapfirst', title: 'A tap draws its highlight first, the card and the list follow, and no program is made at it', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle-nerve',
+    async run( t ) {
+      const p = t.page;
+      await L.dismissHints( p );
+      // 1. the programs are made while the app is left alone after it opened (js/ahead.js)
+      await p.waitForFunction( () => { const v = window.skullApp.viewer; return v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length; }, null, { timeout: 90000, polling: 500 } ).catch( () => {} );
+      const programs = () => p.evaluate( () => ( { last: Math.max( ...window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.id ) ), names: window.skullApp.viewer.renderer.info.programs.map( ( q ) => q.name ) } ) );
+      const calm = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 150 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = ! v.moving && ! v._raf && ! v._pulse && ! v._planJob && ! v._turn && ! v.apartPending ? n + 1 : 0; } } );
+      const made = await programs();
+      const ahead = await p.evaluate( () => ( { left: window.skullApp.viewer.ahead.left.length, done: window.skullApp.viewer.ahead.done.length } ) );
+      t.ok( ahead.left === 0 && ahead.done >= 5 && [ 'xray', 'outline', 'landmark regions' ].every( ( n ) => made.names.includes( n ) ), 'soon after opening every program a first tap needs is made (' + ahead.done + ' ahead, ' + ahead.left + ' left)', JSON.stringify( made.names ) );
+      // 2. a tap low on the leg, where the card's sheet comes up: in this order the highlight, the card, the list
+      const pt = await p.evaluate( () => {
+        const v = window.skullApp.viewer, c = document.getElementById( 'view' );
+        for ( let y = innerHeight - 220; y > 200; y -= 12 ) for ( let x = 120; x < innerWidth - 40; x += 12 ) { if ( document.elementFromPoint( x, y ) !== c ) continue; const id = v.pick( x, y ); if ( id && id === v.pick( x + 6, y ) && id === v.pick( x - 6, y ) && document.elementFromPoint( x, y + 8 ) === c ) return { x, y, id }; }
+        return null;
+      } );
+      t.ok( !! pt, 'a part is on screen to tap' );
+      if ( ! pt ) return;
+      await p.evaluate( () => {
+        const v = window.skullApp.viewer, log = window.__log = [], tree = window.skullApp.tree.ui, refresh = tree.refresh;
+        v.on( 'frame', () => log.push( v.selected && v.selRim.visible ? 'lit' : 'frame' ) );
+        v.on( 'select', () => log.push( 'told' ) );
+        tree.refresh = function ( ...a ) { log.push( 'list' ); return refresh.apply( this, a ); };
+        for ( const k of [ 'mousedown', 'click' ] ) window.addEventListener( k, ( e ) => log.push( k + ' on ' + ( e.target.id || e.target.className || e.target.tagName ) ), true );
+        const show = v.select; v.select = function ( ...a ) { log.push( 'picked' ); return show.apply( this, a ); };
+      } );
+      await p.touchscreen.tap( pt.x, pt.y );
+      await p.waitForTimeout( 1500 ); await calm();
+      const seen = await p.evaluate( () => ( { log: window.__log.slice(), id: window.skullApp.viewer.selected, card: ! document.getElementById( 'card' ).hidden, name: document.getElementById( 'card-name' ).textContent, on: [ ...window.skullApp.tree.ui.rows ].filter( ( [ , r ] ) => r.el.classList.contains( 'on' ) ).map( ( [ id ] ) => id ) } ) );
+      const at = ( what, from = 0 ) => seen.log.indexOf( what, from ), short = seen.log.filter( ( x, i, a ) => x !== a[ i - 1 ] ).slice( 0, 12 ).join( ', ' );
+      t.ok( seen.id === pt.id && at( 'lit' ) > at( 'picked' ) && at( 'told' ) > at( 'lit' ), 'a tap on ' + pt.id + ': the frame with its highlight is drawn before the page is told of the pick (' + short + ')' );
+      t.ok( at( 'list', at( 'picked' ) ) > at( 'lit', at( 'told' ) ) && at( 'lit', at( 'told' ) ) > 0, 'the card has its turn then, and the parts list the one after the next frame' );
+      t.ok( seen.card && !! seen.name && seen.on.join() === pt.id, 'the card and the list then show that part (' + seen.name + '; ' + seen.on.join() + ')' );
+      const stray = seen.log.filter( ( x ) => / on /.test( x ) && ! / on view$/.test( x ) );
+      t.ok( ! stray.length, 'the tap\'s own late mouse events reach the model, not a button that came under the finger with the card', stray.join( ', ' ) );
+      await t.shot( 'tapped' );
+      const after = await programs();
+      t.ok( after.last === made.last, 'no program was made at the tap', after.names.join() );
+      // 3. what comes in that moment finds the page told; a pick by anything but a tap is told at once
+      const quick = await p.evaluate( async () => {
+        const v = window.skullApp.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), told = [], drawn = v._afterDrawn;
+        v.on( 'select', ( id ) => told.push( id ) );
+        const [ a, b, c, d ] = [ ...v.parts.keys() ].filter( ( id ) => id !== v.selected );
+        v._afterDrawn = () => {};                       // (no frame tells the page here)
+        v.select( a, { soon: true } ); const before = told.length;
+        window.dispatchEvent( new PointerEvent( 'pointerdown', { pointerId: 77 } ) ); window.dispatchEvent( new PointerEvent( 'pointerup', { pointerId: 77 } ) );
+        const finger = told.join();
+        v.select( b, { soon: true } ); await wait( 400 ); const timer = told.join();
+        v.select( c, { soon: true } ); v.select( d ); const instead = told.join();
+        v.select( null, { soon: true } ); v.select( null ); const taken = told.map( String ).join();
+        v._afterDrawn = drawn;
+        await wait( 400 );
+        return { ok: before === 0 && finger === a && timer === [ a, b ].join() && instead === [ a, b, d ].join() && taken === [ a, b, d, 'null' ].join() && told.length === 4, told, before, finger, timer, instead };
+      } );
+      t.ok( quick.ok, 'a finger set down or a key at once tells the page first; no frame for a quarter of a second does too; a pick by the list or the app is told at once and takes the place of an untold one', JSON.stringify( quick ) );
+      // 4. the programs stay: bones with drawn lines picked one after the other, a layer switched off and on, "Only this"
+      const steps = await p.evaluate( async () => {
+        const app = window.skullApp, v = app.viewer, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) ), last = () => Math.max( ...v.renderer.info.programs.map( ( q ) => q.id ) );
+        const lined = [ ...new Set( [ ...app.landmarks.curves.byId.values() ].map( ( r ) => r.part ) ) ].slice( 0, 3 ), out = { lined, from: last() };
+        for ( const id of [ ...lined, null, ...lined ] ) { v.select( id ); await wait( 500 ); }
+        out.lines = last();
+        v.setLayerOff( 'muscle', true ); await wait( 900 ); v.setLayerOff( 'muscle', false ); await wait( 900 );
+        out.layer = last();
+        v.select( lined[ 0 ] || 'femur_r' ); await wait( 300 ); v.isolate( v.selected ); await wait( 900 ); v.showAll(); await wait( 900 );
+        out.only = last();
+        return out;
+      } );
+      t.ok( steps.lined.length > 1 && steps.lines === steps.from, 'bones with drawn lines, picked one after the other: no program is made again (' + steps.lined.join( ', ' ) + ')', JSON.stringify( steps ) );
+      t.ok( steps.layer === steps.from, 'nor when a layer is switched off and on', JSON.stringify( steps ) );
+      t.ok( steps.only === steps.from, 'nor for "Only this" and "Show all"', JSON.stringify( steps ) );
+      // 5. and then nothing is drawn any more
+      await p.evaluate( () => window.skullApp.viewer.select( null ) ); await calm(); await p.waitForTimeout( 1500 );
+      const f0 = await p.evaluate( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 4000 );
+      const f1 = await p.evaluate( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 4 s)' );
+    },
+  },
+  {
     // (perf pass 2, 2026-12-18: "super laggy even with muscles + bones + all regions") the whole body with every layer:
     // the page's work after it opened is over soon (no spread worked out ahead), the detailed copy is not loaded ahead,
     // a frame's own work and a muscle's motion frame fit their budgets

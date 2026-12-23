@@ -11,6 +11,7 @@ import { fetchRetry } from './net.js';
 import { takeShares, mirrorShares } from './follow_shares.js';
 import { InnerLines } from './inner-lines.js'; // inner lines (see inner-lines.js)
 import { EdgeInk, HULL_LAYER, ID_LAYER } from './edge-ink.js'; // the ink outlines (see edge-ink.js)
+import { DrawnAhead } from './ahead.js'; // the chip's programs, made before the first tap
 import { MoveSize, moveText } from './movesize.js'; // the moving picture's steps (see Viewer.lowRatio)
 import { shared, makeCelMaterial, tendonOnly, makeHullMaterial, makeXrayMaterial, makeToonMaterial, deriveTones, tones, STYLES, STYLE_DEFAULTS, DEFAULT_STYLE } from './cel-material.js';
 
@@ -709,6 +710,10 @@ export class Viewer {
     this.root.add( this.xray );
     // these three mark one part; a question about several parts has a set for each (_markSet), with the same materials
     this._marks = [ { xray: this.xray, rim: this.selRim, line: this.selLine, part: null } ];
+    // what the first tap draws with is made ready before it (js/ahead.js)
+    this.ahead = new DrawnAhead( this );
+    for ( const m of [ this.xray, this.selRim ] ) this.ahead.add( m.material ); // (selLine has selRim's program)
+    if ( new Set( manifest.parts.map( ( p ) => p.layer ) ).size > 1 ) this.ahead.add( fadeMaterial( fadeColour( manifest.parts[ 0 ] ) ), null, true ); // ("Only this" leaves the other layers pale)
     this.innerLines = new InnerLines( this ); // inner lines: drawn where the outline hulls are drawn
     // the ink outlines: drawn from what is on screen, so a line holds where parts touch or overlap;
     // while they are drawn the hulls are not (the hulls' 'visible' still says which parts have an outline)
@@ -722,6 +727,7 @@ export class Viewer {
     } );
     canvas.addEventListener( 'webglcontextrestored', () => {
       this.contextRestored ++;
+      this.ahead.again();
       this.emit( 'context', { lost: false } );
       this.requestRender();
     } );
@@ -733,7 +739,7 @@ export class Viewer {
   }
 
   on( name, fn ) { ( this.listeners[ name ] ||= [] ).push( fn ); }
-  emit( name, data ) { ( this.listeners[ name ] || [] ).forEach( ( fn ) => fn( data ) ); }
+  emit( name, ...data ) { ( this.listeners[ name ] || [] ).forEach( ( fn ) => fn( ...data ) ); }
 
   // the part framed on its own: exactly one part shown and the framing marker set (else null)
   get fitId() { return this.framed ? this._soloPart() : null; }
@@ -1437,6 +1443,12 @@ export class Viewer {
     this.requestRender( true );
   }
 
+  // (what such a part is drawn with, made ready before the first Play: js/ahead.js)
+  playAhead() {
+    const p = [ ...this.parts.values() ].find( ( q ) => q.def.material === 'muscle' );
+    if ( p ) for ( const m of [ fadeMaterial( fadeColour( p.def ), true ), tendonOnly( p.mat ) ] ) this.ahead.add( m, null, true );
+  }
+
   // (it goes where the part's own mesh goes, and has its shape: also while a Play bends it, and on another level of detail)
   _redMesh( p ) {
     const m = new THREE.Mesh( undefined, fadeMaterial( fadeColour( p.def ), true ) );
@@ -1575,12 +1587,17 @@ export class Viewer {
 
   // ---- parts ----------------------------------------------------------
 
-  select( id ) {
+  // soon: a tap on the model: the highlight is drawn first, and who listens for 'select' (the card, the parts list, the
+  // landmarks) is told right after that frame. Told at once, their work stood between the tap and its highlight.
+  // Everything else is told at once, as whoever asks goes on with the new card. tellNow(): what is owed, now.
+  select( id, { soon = false } = {} ) {
     if ( id && ! this.parts.has( id ) ) id = null;
-    if ( id === this.selected ) return;
+    if ( id === this.selected ) { if ( ! soon ) this.tellNow(); return; }
     if ( id !== this.focusId ) this.focusId = null;
     this._focusWait = null;
     this.selected = id;
+    this._untold = null; // (a pick not told yet: this one takes its place)
+    if ( soon ) this._tellSoon( id ); // (before the spread asks for its own turn below: the card comes first)
     if ( this._apartWait && this._apartWait !== id ) this._apartWait = null; // (a spread waiting for another part)
     // (a part of a faded layer picked from the list: its layer is shown again)
     if ( id && this._fadeKind && this._spreadKind( id ) !== this._fadeKind ) this._fadeKind = null;
@@ -1612,7 +1629,20 @@ export class Viewer {
     }
     this._pulseStart();
     this.requestRender();
-    this.emit( 'select', id );
+    if ( ! soon ) this.emit( 'select', id );
+  }
+  _tellSoon( id ) {
+    const job = this._untold = { id }, tell = () => { if ( this._untold === job ) this.tellNow( true ); };
+    this._afterDrawn( tell );
+    setTimeout( tell, 250 ); // (no frame comes: the page was left right after the tap)
+  }
+  // (the second value of the event, true: the highlight has just been drawn and the model still moves, so what can wait
+  // for the next frame does)
+  tellNow( moving = false ) {
+    const job = this._untold;
+    if ( ! job ) return;
+    this._untold = null;
+    this.emit( 'select', job.id, moving );
   }
   // While parts are kept, the remaining ones are framed again (if the camera still sits where a
   // framing put it).
@@ -3747,7 +3777,8 @@ export class Viewer {
     this._dyn = this.moveSize[ this._dynKind ].step;
     const ratio = this.forcedRatio || ( ( moving || this._restTimer ) ? this.lowRatio : this.highRatio );
     if ( this.renderer.getPixelRatio() !== ratio ) this.renderer.setPixelRatio( ratio );
-    this.renderNow();
+    if ( moving || this._restTimer || pulsing || this._fingers.size ) this.renderNow();
+    else this.ahead.drawWith( () => this.renderNow() );
     if ( again ) this.requestRender( true );
     else if ( pulsing ) this.requestRender();
     this._wasMoving = moving;

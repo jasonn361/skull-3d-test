@@ -253,8 +253,7 @@ export class SectionCard {
   // a new part's card starts at its top
   toTop() {
     this.endTail();
-    this.body.scrollTop = 0;
-    if ( this.scroller() === this.card ) this.card.scrollTop = 0;
+    scrollCard();
   }
 
   // the card of a group of parts or of a region; names: shown when the card has none (a region's)
@@ -281,8 +280,9 @@ export class SectionCard {
     }
   }
 
-  render( manifest, part, state, side = part?.side ) {
-    const scroll = cardScroll();
+  // top: the card begins at its top, which the caller sees to: where it stands now is neither read nor kept
+  render( manifest, part, state, side = part?.side, { top = false } = {} ) {
+    const scroll = top ? null : cardScroll();
     this.context = { manifest, part, state, side };
     const group = this.group && this.content?.cards.get( this.group );
     renderCard( manifest, part, side );
@@ -342,7 +342,7 @@ export class SectionCard {
     if ( group && this.onGroupCard ) { try { this.onGroupCard( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
     // a group of muscles: its action played on the model (js/motion_ui.js)
     if ( group && this.motionGroupRow ) { try { this.motionGroupRow( group.id, this.tabs.get( 'overview' )?.panel || this.body ); } catch ( e ) { /* the card as it is */ } }
-    scrollCard( scroll );
+    if ( scroll?.some( Boolean ) ) scrollCard( scroll ); // (one that stood at its top still does)
   }
 
   changeSetting( key, value ) {

@@ -280,6 +280,7 @@ export class LandmarkRegions {
       polygonOffset: true, polygonOffsetFactor: REGION_OFFSET, polygonOffsetUnits: REGION_OFFSET,
       toneMapped: false,
     } );
+    viewer.ahead?.add( this.material, { normal: 3, tint: 3, g: 1, mark: 2, deep: 1 } ); // (the first pick finds it ready)
     this.display = { part: null, ids: [], selected: null, lang: null };
     this.overlay = null;   // { mesh, part, level, shown: [ record ], index: Map id -> n, cuts: Map id -> { tris: Map, g } }
     this.builds = 0;
@@ -334,7 +335,9 @@ export class LandmarkRegions {
       this._build();
     } else if ( old.lang !== next.lang ) this._buildLabels();
     if ( old.selected !== next.selected || key( old ) !== key( next ) ) this._syncSelected();
-    this._placeLabels( true );
+    // (nothing new to show: the names are placed with the next frame, asked for here. Placing them looks along a ray to
+    // each, and one pick calls this three times)
+    if ( key( old ) !== key( next ) || old.selected !== next.selected || old.lang !== next.lang ) this._placeLabels( true );
     this.viewer.requestRender();
   }
 
@@ -554,6 +557,7 @@ export class LandmarkRegions {
         polygonOffset: true, polygonOffsetFactor: REGION_OFFSET * 2, polygonOffsetUnits: REGION_OFFSET * 2,
         toneMapped: false,
       } );
+      this._keepProgram( material, { tp: 2, r: 1 } );
       const patch = new THREE.Mesh( geometry, material );
       patch.renderOrder = SOFT_RENDER_ORDER;
       patch.raycast = noRaycast;
@@ -576,6 +580,7 @@ export class LandmarkRegions {
       for ( const [ hidden, opacity ] of [ [ false, 1 ], [ true, 0.45 ] ] ) {
         const material = new THREE.MeshBasicMaterial( { color: tint, transparent: hidden, opacity, toneMapped: false,
           depthTest: ! hidden, depthWrite: false, depthFunc: THREE.LessEqualDepth } );
+        this._keepProgram( material, { normal: 3, uv: 2 } );
         const pipe = new THREE.Mesh( geometry, material );
         pipe.renderOrder = hidden ? SOFT_RENDER_ORDER + 1 : 6;
         pipe.raycast = noRaycast;
@@ -646,6 +651,15 @@ export class LandmarkRegions {
 
   // the ids drawn soft now (the self-test reads it)
   softShown() { return ( this.overlay?.soft || [] ).filter( ( soft ) => ! soft.tube ).map( ( soft ) => soft.id ); }
+
+  // A program goes with the last thing drawn with it, and the next bone would have it made again: a copy of the
+  // material, drawn once out of sight and kept, holds it (js/ahead.js)
+  _keepProgram( material, points ) {
+    const kind = material.type + material.name + material.transparent, kept = this._kept ||= new Set();
+    if ( kept.has( kind ) ) return;
+    kept.add( kind );
+    this.viewer.ahead?.add( material.clone(), points );
+  }
 
   // The regions of a bone are one mesh drawn in order, the later over the earlier. The selected landmark's triangles go last (the
   // same buffers cut into groups, drawn in the order of the list: no new geometry), so its region and its outline lie over every

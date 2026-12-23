@@ -345,7 +345,8 @@ async function start() {
   placeSettings( isPhone() );
   wireSectionControls();
   wireCutViews();
-  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: sheetTwoCol } );
+  // (twoCol: as placeCard last found it. Measured in the middle of a card being written, it cost a layout of the half-written card)
+  if ( section.cardsUrl ) sectionCard = new SectionCard( { onSetting: saveStudySetting, onLayout: () => updateInsets(), twoCol: () => ! isWide() && $( 'card' ).classList.contains( 'two-col' ) } );
   // (a view of a whole region has landmarks and relations; a cut view, one part from the inside, has its notes alone)
   sectionCard?.expect( section.features?.includes( 'landmarks' ) ? [ 'landmarks', 'relations', 'notes' ] : [ 'notes' ] );
   syncControls();
@@ -425,10 +426,12 @@ async function start() {
   // (a cut view is drawn without ink lines: its fine structures, the trabeculae, would be lost under them)
   viewer.setOutlines( state.outlines && ! section.cutOf, state.outlines );
   // (soft tissue, 2026-12-17) a muscle's action, played from its card (a new selection puts the model back at rest)
-  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
+  if ( section.motionsUrl && sectionCard ) import( './motion_ui.js' ).then( ( m ) => { window.__motion = m.mountMotion( viewer, sectionCard, section.motionsUrl ); viewer.playAhead(); } ).catch( ( e ) => console.warn( 'motion not loaded:', e.message ) );
   // (2026-12-18) every joint's movements, played from the joint's card (content/joints.json)
   import( './joint_motion.js' ).then( ( m ) => { app.joints = m.mountJointMotion( viewer, app ); } ).catch( ( e ) => console.warn( 'joints not loaded:', e.message ) );
-  viewer.on( 'select', onSelect );
+  viewer.on( 'select', ( id, moving ) => onSelect( id, false, moving ) );
+  // (a tap's pick is told to the page a frame later, viewer.select: whatever she does next finds the page as the pick leaves it)
+  for ( const type of [ 'pointerdown', 'keydown' ] ) window.addEventListener( type, () => viewer.tellNow(), true );
   // the free area is measured again only when the card's line under the buttons changed its form:
   // a measurement here, in the middle of a click's changes to the page, costs a forced layout
   viewer.on( 'visibility', () => { refreshTree(); const formChanged = syncKeep(); onShownChanged(); if ( formChanged ) updateInsets(); syncGuard(); } );
@@ -1204,7 +1207,13 @@ let layerBar = null;
 let addLayer = null; // ( layer, select, extra ): the view with that layer added, opened (with a part selected, or a whole opened); false when there is none
 function wireLayerChips() {
   const partsOf = ( id ) => manifest.parts.filter( ( p ) => layerOf( p ) === id ).map( ( p ) => p.id );
-  const layerOfId = ( pid ) => { const p = manifest.parts.find( ( q ) => q.id === pid ); return p ? layerOf( p ) : null; };
+  // (looked up: the chips ask it for every part at every pick, and searching the list each time took 2 ms with the whole body on)
+  let byId = null, listed = null;
+  const layerOfId = ( pid ) => {
+    if ( listed !== manifest.parts ) { listed = manifest.parts; byId = new Map( listed.map( ( p ) => [ p.id, p ] ) ); }
+    const p = byId.get( pid );
+    return p ? layerOf( p ) : null;
+  };
   const setOff = ( id, off ) => { if ( viewer ) { blurSearch(); viewer.setLayerOff( id, off ); } chips?.sync(); layerBar?.sync(); };
   chips = new LayerChips( { box: $( 'layer-chips' ), layers: section.layers, parts: partsOf, layerName,
     isHidden: ( pid ) => !! viewer?.layerOff.has( layerOfId( pid ) ),
@@ -1971,18 +1980,19 @@ function pickFromList( id ) {
   if ( selectPart( id ) ) viewer.focusPart( id );
 }
 
-function selectPart( id, { transient = false } = {} ) {
+function selectPart( id, { transient = false, soon = false } = {} ) {
   const p = viewer.parts.get( id );
   if ( ! p ) return false;
   // 2026-12-17 (his ask): while a part's notes are open (corner model, split, full) the model is that
   // part's: another part is not chosen; closing the notes frees the choice again
   const lock = window.skullApp?.partLock;
   if ( lock && ( Array.isArray( lock ) ? ! lock.includes( id ) : id !== lock ) ) { partLocked( lock ); return false; }
-  if ( sectionCard?.closeGroup() ) onSelect( viewer.selected, true );
+  // (a group's card gives way to the part's: drawn here only when the part stays the same one, else the pick draws it)
+  if ( id === viewer.selected && sectionCard?.closeGroup() ) onSelect( id, true );
   if ( p.hidden ) { p.hidden = false; viewer.applyVisibility(); viewer.emit( 'visibility' ); }
   const prev = applyingViewPresets;
   if ( transient ) applyingViewPresets = true;
-  try { viewer.select( id ); } finally { applyingViewPresets = prev; }
+  try { viewer.select( id, { soon } ); } finally { applyingViewPresets = prev; }
   return true;
 }
 
@@ -2009,7 +2019,8 @@ function stepName( id ) {
 }
 // Fills the stepper and the path for the selected part (none on a group's card, or before the
 // parts list is read). True when the stepper came or went (the card's head changed its height).
-function syncStep() {
+// fit: false: the page is not laid out for it here; the caller does that itself (fitStep), once all is written.
+function syncStep( fit = true ) {
   const box = $( 'card-step' ), path = $( 'card-path' );
   if ( ! box || ! path ) return false;
   const id = viewer?.selected, row = id && ! sectionCard?.group ? tree?.rows.get( id ) : null;
@@ -2032,22 +2043,28 @@ function syncStep() {
   if ( next ) {
     // counted inside the part's own group (the whole list for a part that stands in none)
     const mates = row.parent ? row.parent.parts.filter( ( k ) => order.includes( k ) ) : order;
-    const count = { i: mates.indexOf( id ) + 1, n: mates.length }, name = $( 'step-next-name' );
-    const lines = () => Math.round( name.offsetHeight / parseFloat( getComputedStyle( name ).lineHeight ) );
+    stepCount = { i: mates.indexOf( id ) + 1, n: mates.length };
     box.classList.remove( 'long' );
-    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), count );
-    ui.writeName( name, stepName( next ), 15 ); // (the pill is narrower than a row of the list)
-    // a long name gets the room of the count's word ("22 / 23"): in Vietnamese "Thần kinh bì cẳng tay trong"
-    // stood on three lines where the English name stood on two; the longest get the whole row, the count above it
-    // ("Collateral ligaments of the interphalangeal joints of the foot" stood on five)
-    if ( lines() > 2 ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), count );
-    if ( lines() > 3 ) { box.classList.add( 'long' ); $( 'step-pos' ).textContent = fill( t( 'step_pos' ), count ); }
+    $( 'step-pos' ).textContent = fill( t( 'step_pos' ), stepCount );
+    ui.writeName( $( 'step-next-name' ), stepName( next ), 15 ); // (the pill is narrower than a row of the list)
+    if ( fit ) fitStep();
     for ( const [ b, key, to ] of [ [ $( 'step-prev' ), 'step_prev', prev ], [ $( 'step-next' ), 'step_next', next ] ] ) {
       const said = fill( t( key ), { name: stepName( to ) } );
       b.setAttribute( 'aria-label', said ); b.title = said;
     }
   }
   return was !== box.hidden;
+}
+// a long name gets the room of the count's word ("22 / 23"): in Vietnamese "Thần kinh bì cẳng tay trong"
+// stood on three lines where the English name stood on two; the longest get the whole row, the count above it
+// ("Collateral ligaments of the interphalangeal joints of the foot" stood on five)
+let stepCount = null; // { i, n } as syncStep wrote it
+function fitStep() {
+  const box = $( 'card-step' ), name = $( 'step-next-name' );
+  if ( ! box || box.hidden || ! stepCount ) return;
+  const lines = () => Math.round( name.offsetHeight / parseFloat( getComputedStyle( name ).lineHeight ) );
+  if ( lines() > 2 ) $( 'step-pos' ).textContent = fill( t( 'step_pos_short' ), stepCount );
+  if ( lines() > 3 ) { box.classList.add( 'long' ); $( 'step-pos' ).textContent = fill( t( 'step_pos' ), stepCount ); }
 }
 function step( by ) {
   const to = viewer?.selected && stepFrom( viewer.selected, by );
@@ -2107,10 +2124,11 @@ function goBack() {
   $( 'card-back' )?.focus( { preventScroll: true } );
   if ( ! navStack.length ) $( 'card-close' ).focus( { preventScroll: true } );
 }
-function syncBack() {
+// layout: false: the caller lays the page out itself, right after.
+function syncBack( layout = true ) {
   let back = $( 'card-back' );
   const step = navStack[ navStack.length - 1 ];
-  if ( ! step ) { if ( back && ! back.hidden ) { back.hidden = true; updateInsets(); } return; }
+  if ( ! step ) { if ( back && ! back.hidden ) { back.hidden = true; if ( layout ) updateInsets(); } return; }
   if ( ! back ) {
     back = document.createElement( 'button' );
     back.type = 'button';
@@ -2125,7 +2143,7 @@ function syncBack() {
   const text = fill( t( 'rel_back' ), { name: nameCap( viewer.parts.get( step.part )?.def ) } );
   if ( back.textContent !== text ) back.textContent = text;
   back.dataset.to = step.part;
-  if ( back.hidden ) { back.hidden = false; updateInsets(); }
+  if ( back.hidden ) { back.hidden = false; if ( layout ) updateInsets(); }
 }
 
 // the card of a region or a group (the intro line of the Parts panel); names: the row's own
@@ -2161,35 +2179,42 @@ function rememberSelection( id ) {
 }
 
 let lastSelected = null; // the part selected before this selection (or none)
-function onSelect( id, quiet ) {
+function onSelect( id, quiet, moving = false ) {
   const part = id ? manifest.parts.find( ( p ) => p.id === id ) : null;
   const card = $( 'card' ), was = lastSelected;
   lastSelected = id || null;
   // focus inside the card when it closes would be lost (see below)
   const focusBack = ! id && ! card.hidden && card.contains( document.activeElement );
+  // Everything is written first and the page is laid out once, at the end: each size read in between would have the
+  // browser lay out the half-written page again (up to ten times at one pick)
+  const fresh = !! id && ! quiet; // (another part's card starts at its top: see below)
   if ( sectionCard ) {
     if ( ! quiet ) sectionCard.closeGroup();
     const side = viewer.studySide === 'left' ? 'L' : viewer.studySide === 'right' ? 'R' : part?.side;
-    sectionCard.render( manifest, part, state, side );
+    sectionCard.render( manifest, part, state, side, { top: fresh } );
   } else ui.renderCard( manifest, part );
   for ( const feature of featureHandles ) feature.afterCard?.( part );
-  syncStep();
+  syncStep( false );
   if ( ! quiet && ! jumping && navStack.length ) navStack.length = 0;
-  syncBack();
+  syncBack( false );
   if ( ! quiet ) {
     rememberSelection( id );
-    if ( id ) cardSelected();
+    if ( id ) cardSelected( false );
     rememberPart( id );
   }
   syncKeep();
-  refreshTree();
   // the groups above a newly selected row open (not remembered); in view when the drawer is
   // open. A quiet refresh (the language, the tips arriving) opens nothing: a group the user
   // closed stays closed.
-  if ( id && ! quiet && tree ) tree.reveal( id, false );
-  updateInsets();
   // (the list beside the rail is open from the start, before the tree's file has come: it then reveals the row itself, buildTree)
-  if ( id && ! quiet ) { if ( drawerOpen() && tree ) tree.scrollTo( id ); hideHint(); }
+  const list = () => { refreshTree(); if ( fresh && tree ) tree.reveal( id, false ); }, inView = () => { if ( fresh && tree && drawerOpen() ) tree.scrollTo( id ); };
+  if ( ! moving ) list();
+  fitStep();
+  if ( fresh ) ui.scrollCard();
+  updateInsets();
+  // (right after a tap the model still moves: the card has its turn now, the list the one after the next frame)
+  if ( ! moving ) inView(); else viewer._afterDrawn( () => { if ( viewer.selected === ( id || null ) ) { list(); inView(); } } );
+  if ( fresh ) hideHint();
   // the card closed with the focus in it: the focus goes to the row of the part that was
   // selected (drawer open), else to the model
   if ( focusBack ) {
@@ -2376,13 +2401,15 @@ const lowerOf = ( a, b ) => ( SHEET.indexOf( a ) <= SHEET.indexOf( b ) ? a : b )
 
 // a new part is selected (not a refresh of the card's text): the sheet opens at half the first
 // time in a visit, later at the height used last, never taller than half
-function cardSelected() {
+// top: false: the caller brings the card to its top, once the page is laid out
+function cardSelected( top = true ) {
   // "My notes" stands in the card's place: a part or a group picked meanwhile shows its card, so the list closes
   window.skullApp?.notes?.closeMyNotes?.( false );
   if ( ! cardState.first ) cardState.want = null;
   cardState.sheet = cardState.first ? cardState.last : lowerOf( cardState.last, 'half' );
   cardState.first = false;
-  if ( sectionCard ) sectionCard.toTop(); else $( 'card-body' ).scrollTop = 0;
+  sectionCard?.endTail();
+  if ( top ) ui.scrollCard();
 }
 
 // The heights a sheet can take now; while the drawer is open the sheet goes no higher than half.
@@ -2410,7 +2437,7 @@ function placeCard( W, H, barB, wide ) {
   // two columns on a wide sheet: the card's text is drawn again when that changes (card.js reads the same)
   const two = sheetTwoCol();
   if ( el.classList.contains( 'two-col' ) !== two ) { el.classList.toggle( 'two-col', two ); if ( open ) sectionCard?.refresh(); }
-  fitButtons( wide );
+  fitButtons( W, wide );
   // a drag of the sheet in progress ends when the card stops being a sheet (closed, or the
   // layout turned wide): nothing of it stays on the card
   if ( cardState.drag && ( wide || ! open ) ) dropDrag();
@@ -2444,23 +2471,47 @@ function dropDrag() {
 }
 
 let viewsHeight = 52; // (the row of views, also while it is put away)
+// The sheet's natural height and its height at its lowest, added up from its rows as they stand: nothing about the card
+// changes for it. (Measured with its height let go, then with everything under the buttons put away, the browser made
+// every line of the card twice more at each pick.) null where the rows alone do not tell: at its lowest the way back
+// goes and, on a phone, the buttons; and a scrollbar that takes room narrows the text only while the sheet scrolls.
+const PEEK_AWAY = [ 'card-tabs', 'card-body', 'keep-hint' ]; // (and .card-meta: css/app.css, #card.peek)
+function sheetRows( el ) {
+  const s = getComputedStyle( el ), px = ( v ) => parseFloat( v ) || 0;
+  if ( isPhone() || el.querySelector( '#card-back:not([hidden])' ) || el.offsetWidth - el.clientWidth > px( s.borderLeftWidth ) + px( s.borderRightWidth ) + 0.5 ) return null;
+  let full = px( s.borderTopWidth ) + px( s.borderBottomWidth ) + px( s.paddingTop ) + px( s.paddingBottom ), peek = full;
+  for ( const row of el.children ) {
+    const r = getComputedStyle( row );
+    if ( ! row.getClientRects().length || r.position === 'absolute' || r.position === 'fixed' ) continue;
+    const h = row.getBoundingClientRect().height + px( r.marginTop ) + px( r.marginBottom );
+    full += h;
+    if ( ! PEEK_AWAY.includes( row.id ) && ! row.classList.contains( 'card-meta' ) ) peek += h;
+  }
+  const side = sectionCard?.side; // (the room left free under the last section is not the card's own: card.js scrollToTab)
+  if ( side?.getClientRects().length && ! el.classList.contains( 'two-col' ) ) full -= px( getComputedStyle( side ).paddingBottom );
+  return { full: Math.round( full ), peek: Math.round( peek ) };
+}
+function sheetMeasured( el ) {
+  el.classList.add( 'measuring' );
+  const full = el.offsetHeight;
+  el.classList.add( 'peek' );
+  const peek = el.offsetHeight;
+  el.classList.remove( 'measuring', 'peek' );
+  return { full, peek };
+}
 // peek: the handle, the head, the buttons and the line under them; half: a third of the window's
 // height (a phone: about half); tall: the top 140 px under the top bar. Each at most what the content needs:
 // a height that adds nothing does not exist.
 function sheetHeights( H, barB ) {
   const el = $( 'card' );
   el.classList.remove( 'peek' );
-  el.classList.add( 'measuring' );
-  const full = el.offsetHeight;
-  el.classList.add( 'peek' );
-  const peek = el.offsetHeight;
-  el.classList.remove( 'measuring', 'peek' );
+  const low = parseFloat( getComputedStyle( el ).bottom ), { full, peek } = sheetRows( el ) || sheetMeasured( el );
   // (audit idea 3: half is 46 % of the height whatever the tab holds, so the model stays still
   // from tab to tab; it no longer shrinks to a short tab's content)
   // a third of the height, like the review panel (his ask, 2026-12-16; was 46 %)
   // (a phone: about half, as drawn for it, the model keeping 200 px between the top strip and the views)
   viewsHeight = $( 'views' ).offsetHeight || viewsHeight;
-  const low = parseFloat( getComputedStyle( el ).bottom ), views = viewsHeight + 18;
+  const views = viewsHeight + 18;
   const half = full > peek + 1 ? Math.max( peek, Math.round( isPhone() ? Math.min( 0.46 * H, H - low - barB - views - 200 ) : H / 3 ) ) : null;
   // (the tallest sheet leaves the model 140 px between the stage's top strip and the views; on a phone, where the
   // views wait under it, 120 px)
@@ -2488,14 +2539,19 @@ function syncFoldButton( open ) {
 
 // The card's buttons: on the sheet in one row, each at its own width; when they do not fit so, two
 // rows of three. Wide: two in a row (css/app.css). A label is never cut and never shrunk.
-function fitButtons( wide ) {
+const buttonsFit = new Map(); // what the row was measured for (see `now`) -> two rows or not: each case is measured once
+function fitButtons( W, wide ) {
   const row = document.querySelector( '#card .card-actions' );
-  row.classList.remove( 'two-rows', 'fit-test' );
-  if ( wide || isPhone() || $( 'card' ).hidden || row.hidden ) return; // (a phone: two in a row, as wide)
-  row.classList.add( 'fit-test' );
-  const tight = row.scrollWidth > row.clientWidth + 0.5;
-  row.classList.remove( 'fit-test' );
-  row.classList.toggle( 'two-rows', tight );
+  // (a phone: two in a row, as wide)
+  if ( wide || isPhone() || $( 'card' ).hidden || row.hidden ) { row.classList.remove( 'two-rows', 'fit-test' ); return; }
+  const now = [ W, railWidth(), document.fonts?.status, ...[ ...row.children ].filter( ( b ) => ! b.hidden ).map( ( b ) => b.textContent + '|' + ( b.dataset.other || '' ) ) ].join( '/' );
+  if ( ! buttonsFit.has( now ) ) {
+    row.classList.remove( 'two-rows' );
+    row.classList.add( 'fit-test' );
+    buttonsFit.set( now, row.scrollWidth > row.clientWidth + 0.5 );
+    row.classList.remove( 'fit-test' );
+  }
+  row.classList.toggle( 'two-rows', buttonsFit.get( now ) );
 }
 
 // The page's own fold of the side card, from numbers only: with the parts list open beside the rail,
@@ -2745,7 +2801,11 @@ function wirePointer() {
         const pick = viewer.tap( d.x, d.y, d.pen, resolve );
         if ( pick && ! d.left ) {
           if ( typeof pick === 'function' ) pick();
-          else if ( ! featureAction( 'blockPartPick' ) ) { featureAction( 'beforePartPick' ); selectPart( pick ); }
+          else if ( ! featureAction( 'blockPartPick' ) ) {
+            featureAction( 'beforePartPick', pick );
+            // (the highlight first, the card right after it. In the review a pick is a choice made there: at once. A made-up tap, the self-test's, as well)
+            selectPart( pick, { soon: e.isTrusted && ! document.body.classList.contains( 'reviewing' ) } );
+          }
         }
         // beside the bone, a tap may still be on a landmark's name (a section with landmarks)
         else if ( ! pick && ! d.left ) featureAction( 'tapEmpty', d.x, d.y )?.();
@@ -2772,6 +2832,9 @@ function wirePointer() {
 // as a sheet at the bottom (upright). The stage is what is left: its top strip (the list's chip, the
 // layers, the search button), the model, its foot (the spread's slider, the views). The canvas
 // fills the window; the viewer's insets put the model into the stage.
+// a length that the style sheet reads ("--stage-r"), written only when it is another one
+function setLength( el, name, px ) { if ( el && el.style.getPropertyValue( name ) !== px + 'px' ) el.style.setProperty( name, px + 'px' ); }
+const rootLength = ( name, px ) => setLength( document.documentElement, name, px );
 const lastSize = { w: 0, h: 0 }; // the app's size at the last call
 let lastWide = null; // the layout at the last call
 let stripKept = null; // upright: the top strip's bottom while the parts list was last closed
@@ -2783,7 +2846,7 @@ function updateInsets( animate = true, framing = true ) {
   // while the search field has focus, a change of the window's height alone (the on-screen
   // keyboard) moves nothing: no re-framing, no new insets
   if ( viewer && document.activeElement === $( 'parts-search' ) && W === lastSize.w && H !== lastSize.h ) return;
-  const wide = isWide(), phone = isPhone(), root = document.documentElement.style;
+  const wide = isWide(), phone = isPhone();
   // the layout turned: the parts list takes the new layout's own state (see setPartsOpen)
   if ( lastWide !== null && lastWide !== wide ) { lastWide = wide; setPartsOpen( listStays() && ! state.listFolded, { remember: false, layout: false } ); }
   lastWide = wide;
@@ -2797,9 +2860,9 @@ function updateInsets( animate = true, framing = true ) {
   const railR = railWidth(), dw = drawerWidth( W, wide );
   const listed = wide && drawerOpen();
   const stageL = frame ? Math.round( frame.left - app.left ) : railR + ( listed ? dw : 0 );
-  root.setProperty( '--drawer-w', dw + 'px' );
-  root.setProperty( '--card-w', cardWidth( W ) + 'px' );
-  root.setProperty( '--stage-l', stageL + 'px' );
+  rootLength( '--drawer-w', dw );
+  rootLength( '--card-w', cardWidth( W ) );
+  rootLength( '--stage-l', stageL );
   // the layers' buttons stand in the open list (upright it would cover them on the stage). Not on a phone on its
   // side: they took half the list's height there, so they stay behind their button on the stage beside it
   const few = matchMedia( FEW ).matches;
@@ -2808,7 +2871,7 @@ function updateInsets( animate = true, framing = true ) {
   // beside the list. With hardly any room there (a phone) it stays where it is, under the list
   let footL = stageL, footUnder = false;
   if ( ! frame && ! wide && drawerOpen() && W - ( railR + dw ) >= 224 ) { footL = railR + dw; footUnder = true; }
-  root.setProperty( '--foot-l', footL + 'px' );
+  rootLength( '--foot-l', footL );
   // wide: the card's fold comes first (numbers only), for the stage's right edge; upright: the
   // sheet is placed further down, once the top strip's bottom is known
   if ( wide ) placeCard( W, H, 0, true );
@@ -2829,11 +2892,11 @@ function updateInsets( animate = true, framing = true ) {
     topR = Math.max( stageR, side && folded ? fromRight( side ) : 0 );
   }
   if ( frame ) stageR = topR = Math.round( W - ( frame.right - app.left ) );
-  root.setProperty( '--stage-r', stageR + 'px' );
-  root.setProperty( '--top-r', topR + 'px' );
+  rootLength( '--stage-r', stageR );
+  rootLength( '--top-r', topR );
   // (a phone on its side: the folded card reaches down to the stage's foot, which then ends before it as the top strip does)
   const footR = wide && few ? topR : stageR;
-  root.setProperty( '--foot-r', footR + 'px' );
+  rootLength( '--foot-r', footR );
   fitViews( W - footL - footR, footUnder );
   // the top strip's bottom (0: nothing stands in it): panels under it start there (the notes' and
   // the review's panels read --bar-b), and the tallest sheet keeps clear of it
@@ -2848,13 +2911,13 @@ function updateInsets( animate = true, framing = true ) {
   // kept as it was, so the model does not move when the list opens or closes
   if ( frame ) barB = Math.round( frame.top - app.top );
   else if ( ! wide && drawerOpen() ) barB = stripKept ?? oneRow; else stripKept = wide ? null : barB;
-  root.setProperty( '--bar-b', barB + 'px' );
+  rootLength( '--bar-b', barB );
   if ( ! wide ) placeCard( W, H, barB, false );
   const card = wide ? null : reviewPanel || myNotes || rect( $( 'card' ) );
   const sheet = wide ? null : [ speed, card ].filter( Boolean ).sort( ( a, b ) => a.top - b.top )[ 0 ] || null;
   // the stage's bottom edge: the sheet's top (upright), or the bar of a phone
   const stageB = frame ? Math.round( H - ( frame.bottom - app.top ) ) : sheet ? Math.max( 0, Math.round( H - ( sheet.top - app.top ) ) ) : barHeight();
-  root.setProperty( '--stage-b', stageB + 'px' );
+  rootLength( '--stage-b', stageB );
   if ( ! phone ) placePanels( { app, H, wide, sheet } );
   // (a phone's tall sheet is for reading: the views and the spread's slider wait under it)
   document.body.classList.toggle( 'sheet-tall', phone && ! frame && ! $( 'card' ).hidden && cardState.sheet === 'tall' );
@@ -2921,21 +2984,21 @@ function drawerWidth( W, wide ) {
 function placePanels( { app, H, wide, sheet } ) {
   let bottom = 0;
   if ( ! wide && sheet ) { const low = sheet.top - app.top; if ( low >= 260 ) bottom = Math.round( H - low ); }
-  document.documentElement.style.setProperty( '--drawer-bottom', bottom + 'px' );
+  rootLength( '--drawer-bottom', bottom );
 }
 
 // The first-visit hint and the notices: centred in the free area (the list counts upright too, where
 // it lies over the stage), at most the free width less 24 px wide, 6 px above the stage's foot: the views, and
 // the spread's slider while it shows (it comes and goes without a new free area: syncApart asks again, with nothing).
+// (on them alone: a value of the root is taken on by every element, 1400 with the parts list open)
 let toastsAt = null;
 function placeToasts( at = toastsAt ) {
   if ( ! at ) return;
   toastsAt = at;
-  const { app, H, left, right } = at, W = app.width, foot = $( 'stage-foot' ), root = document.documentElement.style;
+  const { app, H, left, right } = at, W = app.width, foot = $( 'stage-foot' );
   const bottom = Math.max( at.bottom, foot.getClientRects().length ? Math.round( H - ( layoutRect( foot, app ).top - app.top ) ) + 6 : 0 );
-  root.setProperty( '--toast-x', Math.round( left + ( W - left - right ) / 2 ) + 'px' );
-  root.setProperty( '--toast-w', Math.max( 120, Math.round( W - left - right - 24 ) ) + 'px' );
-  root.setProperty( '--toast-b', Math.round( bottom + 6 ) + 'px' );
+  const to = { '--toast-x': Math.round( left + ( W - left - right ) / 2 ), '--toast-w': Math.max( 120, Math.round( W - left - right - 24 ) ), '--toast-b': Math.round( bottom + 6 ) };
+  for ( const id of [ 'hint', 'notice', 'install-hint' ] ) for ( const [ name, v ] of Object.entries( to ) ) setLength( $( id ), name, v );
 }
 
 // ---- hint toast ----
