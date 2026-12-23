@@ -443,6 +443,69 @@ export const CHECKS = [
     },
   },
   {
+    // (2026-12-23) Seen whole, most of the body's triangles are smaller than a pixel. While the model moves each part is
+    // drawn from a lighter list of corners that is off by less than half a pixel (js/lighter.js); at rest from its full one.
+    id: 'lighter', title: 'A model that moves is drawn with fewer triangles, the finished picture with all of them', orientations: [ 'portrait' ],
+    query: '?section=mix-pelvis-lower_limb--bone-muscle-ligament-nerve-vessel',
+    async run( t ) {
+      const p = t.page, does = ( f, a ) => p.evaluate( f, a );
+      await L.dismissHints( p );
+      const ready = await does( async () => {
+        const v = window.skullApp.viewer, G = v.together, wait = ( ms ) => new Promise( ( ok ) => setTimeout( ok, ms ) );
+        for ( let i = 0; i < 300 && ! ( v.treesReady && ! v._solidsBusy && ! v.moving && ! v.ahead.left.length ); i ++ ) await wait( 100 );
+        const f0 = v.frameCount, t0 = performance.now();
+        for ( let i = 0; i < 1500 && ! G.table?.light && ! G.lighter.off; i ++ ) await wait( 100 );
+        return { ...G.facts().lighter, frames: v.frameCount - f0, waited: Math.round( performance.now() - t0 ), full: G.table.corners };
+      } );
+      t.ok( ready.on && ready.corners > ready.full * 0.4, 'the lighter lists are made while the page rests (' + ready.corners + ' corners beside the ' + ready.full + ' of the full ones)', JSON.stringify( ready ) );
+      t.ok( ready.frames === 0, 'nothing is drawn for them (' + ready.frames + ' frames)' );
+      t.ok( ready.ms < 400, 'they take less than 400 ms of the page\'s time, a few at a time (' + ready.ms + ')' );
+      // the finished picture: as ever, with the new corners' buffer in place
+      const r = await does( togetherSame );
+      t.ok( togetherFine( r ) && r.drawn > 2000, 'the finished picture is the same as with every part drawn on its own (' + togetherSaid( r ) + ')', JSON.stringify( r ) );
+      // a turn with the finger: its pictures are made of fewer triangles, the last one of all
+      const box = await does( () => {
+        const v = window.skullApp.viewer, G = v.together, i = v.insets, b = v.canvas.getBoundingClientRect(), draw = v.renderNow.bind( v ), log = window.__light = [];
+        v.renderNow = () => { const move = G.onTheMove; draw(); log.push( { move, drawn: G.last.drawn, moved: Math.round( G.lighter.moved * 10 ) / 10 } ); };
+        return { x: b.left + ( i.left + v.width - i.right ) / 2, y: b.top + ( i.top + v.height - i.bottom ) / 2 };
+      } );
+      await L.fingerPath( p, L.line( box.x - 120, box.y, box.x + 120, box.y, 16 ), 30, 0 );
+      await p.waitForFunction( () => ! window.skullApp.viewer.moving, null, { timeout: 60000 } );
+      await p.waitForTimeout( 400 );
+      const log = await does( () => { const a = window.__light; delete window.skullApp.viewer.renderNow; return a; } );
+      const turn = log.filter( ( x ) => x.move ), end = log[ log.length - 1 ], few = Math.min( ...turn.map( ( x ) => x.drawn ) ), most = Math.max( ...turn.map( ( x ) => x.drawn ) );
+      t.ok( turn.length > 3 && end && ! end.move, 'a turn with the finger is drawn (' + turn.length + ' pictures) and ends with a finished one' );
+      t.ok( most < end.drawn * 0.97 && few < end.drawn * 0.75, 'its pictures are made of ' + Math.round( 100 * few / end.drawn ) + ' to ' + Math.round( 100 * most / end.drawn ) + ' % of the triangles, the finished one of all', JSON.stringify( log.slice( 0, 6 ) ) );
+      const again = await does( togetherSame );
+      t.ok( togetherFine( again ), 'after the turn too the finished picture is the full one (' + togetherSaid( again ) + ')', JSON.stringify( again ) );
+      // the picture of a slow turn beside the finished one, at the same place
+      const near = await does( () => {
+        const v = window.skullApp.viewer, G = v.together, gl = v.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, ask = v.requestRender;
+        const shot = ( light ) => { G.onTheMove = light; v.renderNow(); G.onTheMove = false; const a = new Uint8Array( W * H * 4 ); gl.readPixels( 0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a ); return a; };
+        v.requestRender = () => {};
+        const A = shot( false ), B = shot( true ), drawn = G.last.drawn; shot( false ); v.requestRender = ask;
+        let model = 0, off = 0, far = 0;
+        for ( let i = 0; i < A.length; i += 4 ) { if ( A[ i + 3 ] || B[ i + 3 ] ) model ++; const d = Math.max( Math.abs( A[ i ] - B[ i ] ), Math.abs( A[ i + 1 ] - B[ i + 1 ] ), Math.abs( A[ i + 2 ] - B[ i + 2 ] ) ); if ( d > 32 ) off ++; if ( d > 96 ) far ++; }
+        return { model, off: 100 * off / model, far: 100 * far / model, part: 100 * drawn / G.last.drawn };
+      } );
+      t.ok( near.off < 3 && near.far < 0.6, 'a slow turn\'s picture (' + near.part.toFixed( 0 ) + ' % of the triangles) looks like the finished one: ' + near.off.toFixed( 2 ) + ' % of the model\'s pixels are off by more than an eighth, ' + near.far.toFixed( 2 ) + ' % by more than three eighths', JSON.stringify( near ) );
+      const f0 = await does( () => window.skullApp.viewer.frameCount ); await p.waitForTimeout( 2500 );
+      const f1 = await does( () => window.skullApp.viewer.frameCount );
+      t.ok( f1 === f0, 'left alone, nothing is drawn (' + ( f1 - f0 ) + ' frames in 2.5 s)' );
+      // no worker: every picture from the full lists, and nothing else is different
+      await p.route( '**/lighter_worker.js*', ( q ) => q.abort() );
+      await p.reload(); await L.waitReady( p ); await L.dismissHints( p );
+      const none = await does( async () => {
+        const v = window.skullApp.viewer, G = v.together;
+        for ( let i = 0; i < 600 && ! G.lighter.off; i ++ ) await new Promise( ( ok ) => setTimeout( ok, 100 ) );
+        G.onTheMove = true; v.renderNow(); const move = G.last.drawn; G.onTheMove = false; v.renderNow();
+        return { off: G.lighter.off, why: G.lighter.why, on: G.facts().on, move, rest: G.last.drawn };
+      } );
+      t.ok( none.off && none.on && none.move === none.rest, 'without the worker the parts are still drawn together, a turn from the full lists (' + none.why + ')', JSON.stringify( none ) );
+      p.problems.splice( 0, p.problems.length, ...p.problems.filter( ( x ) => ! /lighter_worker\.js/.test( x ) ) );   // (the file held back on purpose is no error)
+    },
+  },
+  {
     // (2026-12-23) With every region and layer on, a frame set up 904 parts one by one, twice. Now the parts that look
     // alike are drawn together (js/together.js), each still in its own place: the same picture to the pixel, in a few draws.
     id: 'together', title: 'The parts are drawn together: the same picture, in a few draws', orientations: [ 'portrait' ],
@@ -450,7 +513,7 @@ export const CHECKS = [
     async run( t ) {
       const p = t.page;
       await L.dismissHints( p );
-      const still = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v._planJob && ! v._turn && ! v._pulse && ! v.ahead.left.length ? n + 1 : 0; } } );
+      const still = () => p.evaluate( async () => { const v = window.skullApp.viewer; for ( let i = 0, n = 0; i < 300 && n < 3; i ++ ) { await new Promise( ( ok ) => setTimeout( ok, 100 ) ); n = v.treesReady && ! v._solidsBusy && ! v.moving && ! v._planJob && ! v._turn && ! v._pulse && ! v.ahead.left.length && ! v.together.lighter.T ? n + 1 : 0; } } );
       await still();
       // (what may never happen on an iPad, and what this browser does not show: js/together.js, its rules for shaders)
       await p.evaluate( () => {

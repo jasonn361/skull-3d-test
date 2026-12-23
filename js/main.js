@@ -364,6 +364,7 @@ async function start() {
       antialias: params.get( 'aa' ) !== '0', forceToon: params.get( 'shader' ) === 'toon', ink: params.get( 'ink' ) !== '0',
       inkMask: params.get( 'inkmask' ) !== '0', // (inkmask=0: the ink pass on the whole screen, to compare)
       // (together=0: every part drawn on its own, to compare: js/together.js. So does a device that turned out to be faster that way)
+      lighter: params.get( 'lighter' ) !== '0', // (js/lighter.js: 0 = every moving picture from the full lists)
       together: params.has( 'together' ) ? params.get( 'together' ) !== '0' : ! fasterApart( storageOf( 'localStorage' ), VERSION ),
       moveStart: savedMove,
       style: oneOf( params.get( 'style' ), [ 'a', 'b', 'c' ] ), debug: params.get( 'debug' ),
