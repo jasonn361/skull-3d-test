@@ -1,0 +1,176 @@
+{
+ "about": "The hip bone cut open (region cut_hip_bone; tools/bone_tissue/bone_cut.py): facts on its bone, its marrow and the cartilage of the acetabulum. Two publishers or more each. Read 2026-12-23.",
+ "sources": [
+  {
+   "id": "gray-hip-bone",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The hip bone",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_hip_bone.html",
+   "lang": "en"
+  },
+  {
+   "id": "wang-2023-iliac-dysmorphism",
+   "title": "Wang M et al. Iliac dysmorphism: defining radiographic characteristics and association with pelvic osseous corridor size. Arch Orthop Trauma Surg 2023;143:1841-1847",
+   "publisher": "aots",
+   "url": "https://link.springer.com/article/10.1007/s00402-022-04376-7",
+   "lang": "en"
+  },
+  {
+   "id": "werner-2011-medial-acetabulum",
+   "title": "Werner CML et al. Relationship between Wiberg's lateral center edge angle, Lequesne's acetabular index, and medial acetabular bone stock. Skeletal Radiol 2011;40:1435-1439",
+   "publisher": "skeletal-radiology",
+   "url": "https://doc.rero.ch/record/310359/files/256_2011_Article_1141.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "anderson-2005-pelvis",
+   "title": "Anderson AE et al. Subject-specific finite element model of the pelvis: development, validation and sensitivity studies. J Biomech Eng 2005;127:364-373",
+   "publisher": "j-biomech-eng",
+   "url": "https://scispace.com/pdf/subject-specific-finite-element-model-of-the-pelvis-1rm95akrdk.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "dalstra-1995-pelvic-bone",
+   "title": "Dalstra M et al. Development and validation of a three-dimensional finite element model of the pelvic bone. J Biomech Eng 1995;117:272-278",
+   "publisher": "j-biomech-eng",
+   "url": "https://pure.tue.nl/ws/files/2025259/585383.pdf",
+   "lang": "en"
+  },
+  {
+   "id": "inagaki-2022-pelvic-hounsfield",
+   "title": "Inagaki N et al. Distribution of hounsfield unit values in the pelvic bones. BMC Musculoskelet Disord 2022;23:305",
+   "publisher": "bmc-msk",
+   "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-022-05263-3",
+   "lang": "en"
+  },
+  {
+   "id": "wyler-2007-hip-cartilage",
+   "title": "Wyler A et al. Hyaline cartilage thickness in radiographically normal cadaveric hips. Radiology 2007;242:441-449",
+   "publisher": "radiology",
+   "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2422051393",
+   "lang": "en"
+  },
+  {
+   "id": "ashwell-2016-hip-cartilage",
+   "title": "Ashwell ZR et al. Lateral acetabular coverage as a predictor of femoroacetabular cartilage thickness. J Hip Preserv Surg 2016;3:262-269",
+   "publisher": "jhps",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5883176",
+   "lang": "en"
+  },
+  {
+   "id": "statpearls-marrow-biopsy",
+   "title": "Bone Marrow Aspiration and Biopsy (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559232/",
+   "lang": "en"
+  },
+  {
+   "id": "mayo-marrow-biopsy",
+   "title": "Bone marrow biopsy and aspiration (Mayo Clinic)",
+   "publisher": "mayo-clinic",
+   "url": "https://www.mayoclinic.org/tests-procedures/bone-marrow-biopsy/about/pac-20393117",
+   "lang": "en"
+  }
+ ],
+ "facts": [
+  {
+   "id": "f.bc_hip_bone_model.thin_places",
+   "about": "bc_hip_bone_model",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_hip_bone"
+   ],
+   "text": {
+    "vi": "Ở giữa hố chậu và ở đáy ổ cối, xương mỏng và thường chỉ gồm xương đặc.",
+    "en": "In the middle of the iliac fossa and at the floor of the acetabulum, the bone is thin and often made of compact bone alone."
+   },
+   "sources": [
+    "gray-hip-bone",
+    "wang-2023-iliac-dysmorphism",
+    "werner-2011-medial-acetabulum"
+   ]
+  },
+  {
+   "id": "f.bc_spongy_bone.hip_bone",
+   "about": "bc_spongy_bone",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_hip_bone"
+   ],
+   "text": {
+    "vi": "Xương xốp của xương chậu đặc nhất ở phía trên ổ cối.",
+    "en": "The spongy bone of the hip bone is densest above the acetabulum."
+   },
+   "sources": [
+    "inagaki-2022-pelvic-hounsfield",
+    "dalstra-1995-pelvic-bone"
+   ]
+  },
+  {
+   "id": "f.bc_articular_cartilage.acetabulum",
+   "about": "bc_articular_cartilage",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_hip_bone"
+   ],
+   "text": {
+    "vi": "Lớp sụn của ổ cối dày dần từ bờ trong ra bờ ngoài.",
+    "en": "The cartilage of the acetabulum gets thicker from its inner edge to its outer edge."
+   },
+   "sources": [
+    "wyler-2007-hip-cartilage",
+    "ashwell-2016-hip-cartilage"
+   ]
+  },
+  {
+   "id": "f.bc_red_marrow.iliac_crest",
+   "about": "bc_red_marrow",
+   "kind": "structure",
+   "depth": "core",
+   "where": [
+    "cut_hip_bone"
+   ],
+   "text": {
+    "vi": "Khi cần xét nghiệm tủy xương, người ta thường lấy mẫu ở phần sau của mào chậu.",
+    "en": "When bone marrow has to be tested, the sample is usually taken from the back part of the iliac crest."
+   },
+   "sources": [
+    "statpearls-marrow-biopsy",
+    "mayo-marrow-biopsy"
+   ]
+  }
+ ],
+ "not_in": {
+  "f.bc_compact_bone.composition": {
+   "views": [
+    "cut_hip_bone"
+   ],
+   "why": "the osteons are not drawn here"
+  },
+  "f.bc_red_marrow.long_bone_ends": {
+   "views": [
+    "cut_hip_bone"
+   ],
+   "why": "it is about the long bones"
+  }
+ },
+ "notes": [
+  "The view. Three pieces: the right hip bone cut upright (a frontal cut, turned 3 degrees about the left-right axis so that it meets both the socket 4 mm behind its middle and the thinnest place of the wing), the back half seen from the front; cut across 6 mm over the middle of the socket, where its floor is thinnest, the lower half seen from above; and the outer edge of the socket's roof with the labrum from the first cut, 3 times larger than real.",
+  "Borrowed. The labrum, the transverse ligament and the hip joint keep the cards of the ligament layer.",
+  "Thin places. Gray 1918: the bottom of the acetabulum and the centre of the iliac fossa are composed entirely of compact tissue; Wang 2023: every ilium has a thin central region, in about half of them the two compact layers become one; Werner 2011: the thinnest place of the acetabulum's inner wall measures 1.08 mm on average (another CT study, BMC Musculoskelet Disord 2021 s12891-021-04419-x, 4.4 and 3.6 mm: so no number on the card).",
+  "Left out because only one source gives it: where the compact layer is thick (Anderson 2005: iliac crest, gluteal surface, acetabular rim).",
+  "Not drawn: the femur, its ligament in the socket, the joint capsule and the fat pad in the acetabular fossa; the cartilage of the auricular and the symphysial surface."
+ ],
+ "measures": {
+  "about": "What the drawing itself follows (tools/bone_tissue/bone_cut.py); real mm. No card states these unless a fact above does.",
+  "compact_bone": "Mean 1.41 (SD 0.49, from 0.44 to 4.0; Anderson 2005), thick at the iliac crest, on the gluteal surface and at the acetabular rim, thin in the acetabulum, the iliac fossa and the ischial tuberosity (Anderson 2005); 0.7 to 3.2, 2 and more at the greater sciatic notch and up the ilium from there, below 1 at the joint surfaces of the sacroiliac joint and the symphysis (Dalstra 1995). Drawn 1.4, there 2.0 and there 0.9 to 1.1 (approximate: the card says so); a wall that is cut aslant is drawn as much thicker as it then looks.",
+  "under_the_cartilage": "1.0 (0.5 to 1.2; refs in Zhang 2014, https://pmc.ncbi.nlm.nih.gov/articles/PMC3925522).",
+  "cartilage": "1.2 at the inner edge to 2.2 at the outer one (Wyler 2007: from 0.95 to 3.13; Shepherd & Seedhom 1999: means 1.35 to 2.0; Adam 1998: mean 1.3). Where it ends: as the layer of the joint cartilages has it.",
+  "spongy_bone": "None where less than 1.3 mm of room is left between the walls; its struts stand 1.3 times closer over the socket than far from it (how much: approximate).",
+  "whole_bone": "As the app's model has it: thinnest place of the wing 3.4, floor of the acetabulum from about 2.",
+  "periosteum": "0.35, thicker than real (approximate: the card says so)."
+ }
+}

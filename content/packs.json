@@ -413,6 +413,10 @@
   {
    "id": "cut_scapula",
    "url": "content/cut_scapula/pack.json"
+  },
+  {
+   "id": "cut_hip_bone",
+   "url": "content/cut_hip_bone/pack.json"
   }
  ]
 }

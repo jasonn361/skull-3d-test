@@ -834,7 +834,7 @@ def main():
     not_in = {k: list(v['views']) for k, v in R4['not_in'].items()}
     # the spine's views ("cut_spine_*": all of them; a source with = in front is one the app already has), the kneecap's,
     # the teeth's, the limbs' cut across and the chest's, in the same way
-    for n in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
+    for n in range(5, 17):
         more = json.load(open(os.path.join(HERE, f'facts_research_{n}.json'), encoding='utf-8'))
         R['sources'] += more['sources']
         R['facts'] += more['facts']
@@ -960,6 +960,10 @@ def region(cfg, rep, facts, by_about):
                     n = theirs[pid]['names']
                     row_of[pid] = (n['vi'], n['en'], n['vi_alt'], [], q['natural'], q['color'], 'joint', n['vi_draft'])
             lent_facts += read('content', pack, 'facts.json')['facts']
+        for cid, gone in bone.get('without', {}).items():
+            text = {d: [t for t in rows if t['facts_in_text'] != [gone]] for d, rows in lent[cid]['text'].items()}
+            assert text != lent[cid]['text'], (cid, gone)
+            lent[cid] = {**lent[cid], 'text': text}
         row_of['bc_articular_cartilage'] = (*PARTS['bc_articular_cartilage'][:4], CARTILAGE, *PARTS['bc_articular_cartilage'][5:])
         assert not [p for p in ids if p not in lent and p not in PARTS], [p for p in ids if p not in lent and p not in PARTS]
     elif layer:

@@ -15674,6 +15674,96 @@
    "licence": "not stated; read and cite only",
    "use": "cite",
    "lang": "en"
+  },
+  {
+   "id": "bt-gray-hip-bone",
+   "title": "Gray H. Anatomy of the Human Body, 1918: The hip bone",
+   "publisher": "gray",
+   "url": "https://theodora.com/anatomy/the_hip_bone.html",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wang-2023-iliac-dysmorphism",
+   "title": "Wang M et al. Iliac dysmorphism: defining radiographic characteristics and association with pelvic osseous corridor size. Arch Orthop Trauma Surg 2023;143:1841-1847",
+   "publisher": "aots",
+   "url": "https://link.springer.com/article/10.1007/s00402-022-04376-7",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-werner-2011-medial-acetabulum",
+   "title": "Werner CML et al. Relationship between Wiberg's lateral center edge angle, Lequesne's acetabular index, and medial acetabular bone stock. Skeletal Radiol 2011;40:1435-1439",
+   "publisher": "skeletal-radiology",
+   "url": "https://doc.rero.ch/record/310359/files/256_2011_Article_1141.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-anderson-2005-pelvis",
+   "title": "Anderson AE et al. Subject-specific finite element model of the pelvis: development, validation and sensitivity studies. J Biomech Eng 2005;127:364-373",
+   "publisher": "j-biomech-eng",
+   "url": "https://scispace.com/pdf/subject-specific-finite-element-model-of-the-pelvis-1rm95akrdk.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-dalstra-1995-pelvic-bone",
+   "title": "Dalstra M et al. Development and validation of a three-dimensional finite element model of the pelvic bone. J Biomech Eng 1995;117:272-278",
+   "publisher": "j-biomech-eng",
+   "url": "https://pure.tue.nl/ws/files/2025259/585383.pdf",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-inagaki-2022-pelvic-hounsfield",
+   "title": "Inagaki N et al. Distribution of hounsfield unit values in the pelvic bones. BMC Musculoskelet Disord 2022;23:305",
+   "publisher": "bmc-msk",
+   "url": "https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-022-05263-3",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-wyler-2007-hip-cartilage",
+   "title": "Wyler A et al. Hyaline cartilage thickness in radiographically normal cadaveric hips. Radiology 2007;242:441-449",
+   "publisher": "radiology",
+   "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2422051393",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-ashwell-2016-hip-cartilage",
+   "title": "Ashwell ZR et al. Lateral acetabular coverage as a predictor of femoroacetabular cartilage thickness. J Hip Preserv Surg 2016;3:262-269",
+   "publisher": "jhps",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5883176",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-statpearls-marrow-biopsy",
+   "title": "Bone Marrow Aspiration and Biopsy (StatPearls)",
+   "publisher": "statpearls",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559232/",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
+  },
+  {
+   "id": "bt-mayo-marrow-biopsy",
+   "title": "Bone marrow biopsy and aspiration (Mayo Clinic)",
+   "publisher": "mayo-clinic",
+   "url": "https://www.mayoclinic.org/tests-procedures/bone-marrow-biopsy/about/pac-20393117",
+   "licence": "not stated; read and cite only",
+   "use": "cite",
+   "lang": "en"
   }
  ]
 }
