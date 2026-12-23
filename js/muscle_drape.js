@@ -60,6 +60,14 @@ export class MuscleDrape {
     // a smooth curve through the steps (Catmull-Rom)
     const k = [ Math.max( lo, i - 1 ), i, i + 1, Math.min( hi, i + 2 ) ], t2 = t * t, t3 = t2 * t;
     const w = [ - 0.5 * t3 + t2 - 0.5 * t, 1.5 * t3 - 2.5 * t2 + 1, - 1.5 * t3 + 2 * t2 + 0.5 * t, 0.5 * t3 - 0.5 * t2 ];
+    // (there is no step before the first and none after the last: the curve goes on there as it comes. With the end step taken twice
+    // instead, the shapes left it and came to it at half their speed and trailed up to 9 mm behind the bones, seen at the elbow)
+    const on = ( out, a, b, c ) => {
+      const x = w[ out ]; w[ out ] = 0;
+      if ( hi - lo > 1 ) { w[ a ] += 3 * x; w[ b ] -= 3 * x; w[ c ] += x; } else { w[ a ] += 2 * x; w[ b ] -= x; }
+    };
+    if ( i - 1 < lo ) on( 0, 1, 2, 3 );
+    if ( i + 2 > hi ) on( 3, 2, 1, 0 );
     for ( const d of this.parts.values() ) {
       const m = d.n * 12, now = d.now, f = d.f, [ a, b, c, e ] = k.map( ( q ) => q * m );
       for ( let j = 0; j < m; j ++ ) now[ j ] = w[ 0 ] * f[ a + j ] + w[ 1 ] * f[ b + j ] + w[ 2 ] * f[ c + j ] + w[ 3 ] * f[ e + j ];
