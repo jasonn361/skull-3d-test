@@ -60,7 +60,9 @@ python3 tools/muscle_colours/apply.py             # each part its own red in "Co
 a change in `arm.py` or `leg.py` start from the models without the sheets, or the parts on them keep their old places.
 On its own result the whole arm does not stand quite still: the flexor retinaculum bows out into the room that the palmaris
 longus made for it, by up to 1.5 mm, and lifts the ulnar nerve further. To change one sheet, lay that one alone:
-`build.py arm --only bicipital_aponeurosis`; every other part stays as it is, to the last bit.
+`build.py arm --only bicipital_aponeurosis`; every other part stays as it is, to the last bit. `landmarks.py` has the same
+option, and needs it by now: the ends of the muscles that it paints beside the sheets have been painted again since, by
+`tools/landmark_levels`.
 
 The vessels are laid by `tools/vessels/planes.py` clear of the sheets that are there (`STRAPS`), so nothing has to be moved
 for them here. What runs beneath a sheet that has to give way (the brachial artery and its veins under the bicipital
